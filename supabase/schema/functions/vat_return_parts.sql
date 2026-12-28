@@ -66,6 +66,7 @@ declare
   v_wide int;
   j int;
   v_goods_day date; -- the day of goods that name none
+  v_delivery boolean; -- whether every goods line of the document falls due with its delivery
   v_credit boolean; -- whether the document is a credit note, whose goods are due when it is issued
 begin
   select coalesce(nullif(w.timezone, ''), 'UTC'),
@@ -187,11 +188,14 @@ begin
     v_issued := (inv.issued_at at time zone v_tz)::date;
     v_rest := v_total;
     -- goods fall due whole on their day; what is left of each rate is dated below
-    if inv.legal_snapshot ->> 'vat_exigibility_goods' = 'delivery' then
+    v_delivery := coalesce(inv.legal_snapshot ->> 'vat_exigibility_goods' = 'delivery', false);
+    if v_delivery or exists (select 1 from jsonb_array_elements(inv.lines) l where l ->> 'vat_category' = 'K') then
       v_credit := inv.total_cents < 0 or inv.credit_of_invoice_id is not null;
       -- Asked with no day of the invoice, the last day the goods name themselves is what comes back latest; goods without a day take it.
       select coalesce(nullif(max(g.due_on), '-infinity'), v_issued) into v_goods_day
-        from public.vat_goods_due((select jsonb_agg(l) from jsonb_array_elements(inv.lines) l where not public.invoice_line_abroad(l)), '-infinity', false) g;
+        from public.vat_goods_due((select jsonb_agg(l) from jsonb_array_elements(inv.lines) l where not public.invoice_line_abroad(l)
+              -- the day of goods sold inside the Union is theirs alone
+              and coalesce(l ->> 'vat_category', '') <> 'K'), '-infinity', false) g;
       for due in
         -- line by line, so that goods without VAT are told apart by their kind
         select g.due_on as d, g.percent as pct, x.c, sum(g.gross_cents)::bigint as gross, sum(g.net_cents)::bigint as net
@@ -199,7 +203,7 @@ begin
                                then coalesce(nullif(public.vat_return_untaxed_category(l, inv.buyer_country, v_country), ''), v_cats[array_position(v_rates, 0::numeric)]) end as c
                   from jsonb_array_elements(inv.lines) l
                  -- materials of work abroad are part of that work, so they are dated with it
-                 where not public.invoice_line_abroad(l)) x
+                 where not public.invoice_line_abroad(l) and (v_delivery or l ->> 'vat_category' = 'K')) x
          cross join lateral public.vat_goods_due(jsonb_build_array(x.l), case when v_credit then v_issued else v_goods_day end, v_credit) g
          group by 1, 2, 3 order by 1, 2 desc, x.c collate "C"
       loop

@@ -41,7 +41,8 @@ begin
                                          v_rev.header ->> 'currency', v_o.returns_order_id::text, v_o.id,
                                          (v_rev.header ->> 'discount_percent')::numeric);
   v_dry := public.customer_quote_dry_run(p_workspace_id, v_actor, v_o.subject_member_id,
-                                         v_rev.lines, v_rev.ordered_on);
+                                         v_rev.lines, v_rev.ordered_on,
+                                         public.document_goods_abroad(p_workspace_id, v_o.subject_member_id, v_rev.header, v_rev.lines, null, v_o.id));
   if v_o.order_type <> 'return' then
     v_dry := public.goods_abroad_joined(v_dry, public.document_goods_abroad(p_workspace_id, v_o.subject_member_id,
                                                                                 v_rev.header, v_rev.lines, null, v_o.id));

@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.customer_quote_dry_run(p_workspace uuid, p_actor members, p_subject uuid, p_lines jsonb, p_on date)
+CREATE OR REPLACE FUNCTION public.customer_quote_dry_run(p_workspace uuid, p_actor members, p_subject uuid, p_lines jsonb, p_on date, p_abroad jsonb DEFAULT NULL::jsonb)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -18,7 +18,7 @@ begin
     'due_on', greatest(p_on, public.workspace_today(p_workspace)) + 30, 'buyer_reference', '', 'purchase_order', '',
     'lines', p_lines));
   begin
-    perform set_config('deskilo.goods_abroad_apart', '1', true);
+    perform set_config('deskilo.goods_abroad_apart', coalesce((p_abroad - 'said' - 'term')::text, '1'), true);
     v_id := public.standalone_invoice_issue_core(p_workspace, p_actor, v_draft);
     select * into v_inv from public.invoices where id = v_id;
     raise exception using message = 'dry run', errcode = 'DKI02', detail = jsonb_build_object(

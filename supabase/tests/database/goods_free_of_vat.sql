@@ -1,0 +1,269 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Goods sent to another country are free of VAT when every fact the law asks for is there (1484): the table of cases with the
+-- official text beside each, then an order to Germany and one to Switzerland from the page to the invoice, the return and the
+-- credit note. Rolled back.
+begin;
+select plan(61);
+
+create function pg_temp.u(n int) returns uuid language sql immutable as $$
+  select ('00000000-0000-4000-8000-0000a1b4' || lpad(n::text, 4, '0'))::uuid;
+$$;
+create function pg_temp.today() returns date language sql stable security definer as $$
+  select public.workspace_today(pg_temp.u(101))
+$$;
+-- the answer of [p_sql] as user n, or ERR, the code and its detail
+create function pg_temp.run_as(n int, p_sql text) returns text language plpgsql as $f$
+declare v text; d text;
+begin
+  perform set_config('request.jwt.claims',
+    json_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  execute 'set local role authenticated';
+  begin
+    execute p_sql into v;
+  exception when others then
+    get stacked diagnostics d = pg_exception_detail;
+    v := 'ERR ' || sqlstate || coalesce(' ' || nullif(d, ''), '');
+  end;
+  execute 'reset role';
+  return coalesce(v, 'null');
+end $f$;
+-- the same, for a step the file cannot go on without: a refusal stops it
+create function pg_temp.must(n int, p_sql text) returns text language plpgsql as $f$
+declare v text := pg_temp.run_as(n, p_sql);
+begin
+  if v like 'ERR %' or v = 'null' then raise exception 'the step answered %: %', v, p_sql; end if;
+  return v;
+end $f$;
+
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+select pg_temp.u(1), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated',
+       'goodsfree1@example.test', '', now(), now(), now();
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags, role_permissions,
+                               vat_regime, vat_id, legal_id, street, city, postal_code, address)
+values (pg_temp.u(101), 'Abroad', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1),
+       '{"invoicing": true, "standaloneInvoicing": true, "customerQuotes": true, "locations": true, "services": true, "stockManagement": true,
+         "goodsDelivery": true, "billingCustomers": true, "salesOrders": true, "configurableSettings": true,
+         "oneTimeCustomers": true, "invoiceCreditNotes": true}', '{}',
+       'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
+       '4 avenue de Castelnau, 34120 Pézenas');
+-- its first invoice waits for no answer about VAT
+update public.workspaces set vat_regime_confirmed_at = now() where id = pg_temp.u(101);
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
+values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-01-01');
+insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from)
+values (pg_temp.u(301), pg_temp.u(101), 'Normal 20 %', 20, 'S', true, true, '2000-01-01');
+insert into public.services (id, workspace_id, name, price_cents, active, inventory_unit, tracking, stockable) values
+  (pg_temp.u(401), pg_temp.u(101), 'Mugs', 1000, true, 'piece', 'none', true);
+delete from public.validation_policies where workspace_id = pg_temp.u(101);
+
+-- saves an address of the customer [p_customer] as request r and keeps its id under the setting [p_name]
+create function pg_temp.address(p_name text, r int, p_customer text, p_address jsonb) returns void language plpgsql as $f$
+begin
+  perform set_config(p_name, pg_temp.must(1, format('select public.save_customer_address_v1(%L, %L, %L, %L::jsonb)::text',
+    pg_temp.u(101), pg_temp.u(r), current_setting(p_customer), p_address))::jsonb ->> 'id', false);
+end $f$;
+create function pg_temp.goods() returns jsonb language sql as $$
+  select jsonb_build_array(jsonb_build_object('description', 'Mugs', 'quantity', '3', 'unit_price', '10', 'basis', 'net',
+    'supply', 'goods', 'item_id', pg_temp.u(401), 'base_quantity', '1',
+    'unit', jsonb_build_object('code', 'piece', 'label', 'pc', 'un_ece_code', 'C62')))
+$$;
+-- saves a draft of [p_order] (null: a new one) for the customer [p_customer]; the server's answer
+create function pg_temp.save(p_order text, p_customer text, p_header jsonb default null) returns text language sql as $$
+  select pg_temp.run_as(1, format(
+    $s$select public.save_customer_order_draft_v1(%L, %L, %L, %L, null, null, '', '', %L::jsonb, %L::jsonb)::text$s$,
+    pg_temp.u(101), p_order,
+    (select r.draft_version from public.customer_order_revisions r where r.order_id = p_order::uuid and r.status = 'draft'),
+    current_setting(p_customer), pg_temp.goods(), p_header))
+$$;
+-- a new draft order; its id
+create function pg_temp.order_of(p_customer text, p_header jsonb default null) returns text language plpgsql as $f$
+declare v text := pg_temp.save(null, p_customer, p_header);
+begin
+  if v not like '{%' then raise exception 'the order was refused: %', v; end if;
+  return v::jsonb ->> 'order_id';
+end $f$;
+-- 'ok', or the refusal
+create function pg_temp.confirm(p_order text) returns text language sql as $$
+  select case when v like '{%' then 'ok' else v end
+    from (select pg_temp.run_as(1, format('select public.confirm_customer_order_v1(%L, %L, %s, %s)::text', pg_temp.u(101),
+                 p_order, r.revision, r.draft_version)) v
+            from public.customer_order_revisions r where r.order_id = p_order::uuid and r.status = 'draft') x
+$$;
+
+-- ── the table ──
+create temp table goods_free_case (no int, seller text, customer text, capacity text, number text, checked text, goes_from text, goes_to text,
+  postal text, sender text, said boolean, answer text, label text);
+insert into goods_free_case values
+-- BEGIN GOODS FREE CASES (number, seller's country, customer's country, capacity, VAT number, state of its check, from, to, postal code there, who sends, home VAT said, answer, why and the text it stands in)
+  (1, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'FR', '75001', 'business', false, 'home_vat', 'a valid number alone is not enough: goods that stay at home keep their VAT (BOI-TVA-CHAMP-30-20-10, § 10: the goods leave France)'),
+  (2, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'FR', '75001', 'business', true, 'ok', 'and take it once a person has said that they stay (the same § 10)'),
+  (3, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'DE', '10115', 'business', false, 'free_union', 'France to Germany with every fact (CGI art. 262 ter, I; BOI-TVA-CHAMP-30-20-10, § 10, 50, 100)'),
+  (4, 'DE', 'FR', 'business', 'FR40303265045', 'valid', 'DE', 'FR', '34120', 'business', false, 'free_union', 'Germany to France with every fact (§ 4 no. 1 b, § 6a (1) UStG)'),
+  (5, 'FR', 'DE', 'business', 'FR40303265045', 'valid', 'FR', 'DE', '10115', 'business', false, 'vat_id_home', 'a number of the seller''s own country (BOI-TVA-CHAMP-30-20-10, § 50: of another member state than France)'),
+  (6, 'DE', 'FR', 'business', 'DE123456789', 'valid', 'DE', 'FR', '34120', 'business', false, 'vat_id_home', 'the same in Germany (§ 6a (1) no. 4 UStG: of another member state)'),
+  (7, 'FR', 'DE', 'business', 'DE123456789', 'none', 'FR', 'DE', '10115', 'business', false, 'vat_check', 'a number nobody checked (BOI-TVA-CHAMP-30-20-10, § 100: valid on the day)'),
+  (8, 'FR', 'DE', 'business', 'DE123456789', 'old', 'FR', 'DE', '10115', 'business', false, 'vat_check', 'a check of another day (the same § 100)'),
+  (9, 'FR', 'DE', 'business', 'DE123456789', 'no_answer', 'FR', 'DE', '10115', 'business', false, 'vat_check_no_answer', 'a check without an answer: the invoice waits (the same § 100)'),
+  (10, 'FR', 'DE', 'business', 'DE123456789', 'invalid', 'FR', 'DE', '10115', 'business', false, 'vat_id_invalid', 'a number the service does not know (the same § 100)'),
+  (11, 'FR', 'DE', 'business', '', 'none', 'FR', 'DE', '10115', 'business', false, 'buyer_vat_id', 'no number (the same § 50: the buyer gives it)'),
+  (12, 'FR', 'DE', 'business', 'ATU12345678', 'valid', 'FR', 'DE', '10115', 'business', false, 'free_union', 'a number of a third member state is one of another member state than France (the same § 50)'),
+  (13, 'DE', 'FR', 'business', 'ATU12345678', 'valid', 'DE', 'FR', '34120', 'business', false, 'free_union', 'and than Germany (§ 6a (1) no. 4 UStG)'),
+  (14, 'FR', 'DE', 'business', 'CHE123456789', 'valid', 'FR', 'DE', '10115', 'business', false, 'vat_id_country', 'a number of no member state (the same § 50)'),
+  (15, 'FR', 'DE', 'consumer', '', 'none', 'FR', 'DE', '10115', 'business', false, 'private', 'a private customer in the Union (BOI-TVA-CHAMP-30-20-10, § 10: the buyer is a business)'),
+  (16, 'FR', 'DE', 'consumer', '', 'none', 'FR', 'FR', '75001', 'customer', true, 'customer_abroad', 'has a rule of its own, which is not here'),
+  (17, 'FR', 'DE', 'unknown', 'DE123456789', 'valid', 'FR', 'DE', '10115', 'business', false, 'buyer_capacity', 'nobody said whether the buyer is a business (the same § 10)'),
+  (18, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'DE', '10115', 'customer', false, 'free_union', 'the customer sends them inside the Union (BOI-TVA-CHAMP-30-20-10, § 40 to 50: by the seller, the buyer or for them)'),
+  (19, 'DE', 'FR', 'business', 'FR40303265045', 'valid', 'DE', 'FR', '34120', 'carrier_customer', false, 'free_union', 'also by the customer''s carrier (§ 6a (1) no. 1 UStG: the seller or the buyer)'),
+  (20, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'DE', '10115', '', false, 'sender', 'nobody said who sends them'),
+  (21, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'FR', 'AT', '1010', 'business', false, 'third_country', 'on to another member state than the buyer''s: it may be a chain of three (BOI-TVA-CHAMP-30-20-10, § 10: for that country)'),
+  (22, 'FR', 'US', 'business', '', 'none', 'FR', 'US', '10001', 'business', false, 'free_export', 'out of the Union, sent by the business (CGI art. 262, I; BOI-TVA-CHAMP-30-30-10-10, § 1, 30)'),
+  (23, 'DE', 'US', 'consumer', '', 'none', 'DE', 'US', '10001', 'carrier_business', false, 'free_export', 'or by its carrier, whoever buys (§ 6 (1) no. 1 UStG)'),
+  (24, 'FR', 'US', 'business', '', 'none', 'FR', 'US', '10001', 'customer', false, 'sender_customer', 'collected by the customer it stays refused (the same § 30: the seller sends them or has them sent)'),
+  (25, 'DE', 'US', 'business', '', 'none', 'DE', 'US', '10001', 'carrier_customer', false, 'sender_customer', 'and by the customer''s carrier (§ 6 (1) no. 1 UStG: the seller sends them)'),
+  (26, 'FR', 'CH', 'business', '', 'none', 'FR', 'CH', '8001', 'business', false, 'free_export', 'Switzerland is out of the Union (the same § 1)'),
+  (27, 'DE', 'GB', 'business', '', 'none', 'DE', 'GB', 'SW1A 1AA', 'business', false, 'free_export', 'so is Great Britain (§ 6 (1) UStG)'),
+  (28, 'DE', 'GB', 'business', 'XI123456789', 'valid', 'DE', 'GB', 'BT1 5GS', 'business', false, 'territory', 'Northern Ireland: no text was read for it'),
+  (29, 'FR', 'XI', 'business', 'XI123456789', 'valid', 'FR', 'XI', '', 'business', false, 'delivery_country', 'and its code is no country of an address'),
+  (30, 'DE', 'MC', 'business', 'FR40303265045', 'valid', 'DE', 'MC', '98000', 'business', false, 'territory', 'Monaco: no text was read for it'),
+  (31, 'FR', 'RE', 'business', '', 'none', 'FR', 'RE', '97400', 'business', false, 'territory', 'La Réunion: no text was read for it'),
+  (32, 'DE', 'FR', 'business', 'FR40303265045', 'valid', 'DE', 'FR', '97110', 'business', false, 'territory', 'nor for Guadeloupe, also under the code of France'),
+  (33, 'ES', 'DE', 'business', 'DE123456789', 'valid', 'ES', 'DE', '10115', 'business', false, 'customer_abroad', 'a seller in Spain is refused as before'),
+  (34, 'IT', 'US', 'business', '', 'none', 'IT', 'US', '10001', 'business', false, 'customer_abroad', 'and one in Italy'),
+  (35, 'FR', 'DE', 'business', 'DE123456789', 'valid', 'BE', 'DE', '10115', 'business', false, 'customer_abroad', 'goods that leave from another country than the seller''s (the same § 10: they leave France)');
+-- END GOODS FREE CASES
+-- the facts of a row, as goods_sale_facts gives them
+create function pg_temp.sale(c goods_free_case) returns jsonb language sql stable as $$
+  select jsonb_build_object('union', public.goods_free_mention(c.seller, 'union', '2026-12-28') is not null,
+    'export', public.goods_free_mention(c.seller, 'export', '2026-12-28') is not null, 'regime', 'vat_registered', 'capacity', c.capacity,
+    'vat_id', c.number, 'check', c.checked, 'sender', nullif(c.sender, ''), 'to_postal', c.postal, 'from_postal', '')
+$$;
+select is(public.goods_abroad_answer(c.customer, 'auto', c.seller, c.goes_from, c.goes_to, c.said, pg_temp.sale(c)), c.answer, c.label)
+  from goods_free_case c order by c.no;
+select is(public.goods_abroad_answer(c.customer, 'auto', c.seller, c.goes_from, c.goes_to, false, pg_temp.sale(c) || '{"deposit": true}'), 'deposit',
+  'a deposit stays refused: no text was found for it (' || c.seller || ')') from goods_free_case c where c.no in (3, 4) order by c.no;
+select is(public.goods_abroad_answer('DE', 'auto', 'FR', 'FR', 'DE', false, pg_temp.sale(c) || '{"regime": "exempt"}'), 'customer_abroad',
+  'a seller that charges no VAT has none to leave out') from goods_free_case c where c.no = 3;
+select is(array_to_string(public.goods_free_missing('DE', 'FR', 'FR', 'DE', '{"capacity": "unknown", "check": "none"}'), ' '),
+  'sender buyer_capacity buyer_vat_id', 'every fact that is missing is named at once');
+select is(concat_ws(' ', public.goods_union_last_day('FR', '2026-12-05'), public.goods_union_last_day('DE', '2026-12-31'), public.goods_union_last_day('DE', '2027-01-31')),
+  '2027-01-15 2027-01-31 2027-02-28', 'the last day: the 15th of the next month (BOI-TVA-DECLA-20-20-40, I.B), or within the next month (§ 18a (8) UStG)');
+
+-- ── from the order to the invoice ──
+create function pg_temp.party(p_company text, p_country text) returns jsonb language sql immutable as $$
+  select jsonb_build_object('company', p_company, 'country_code', p_country, 'street', 'Hafenweg 4', 'postal_code', '10115', 'city', 'Hafen')
+         || case p_country when 'DE' then '{"vat_id": "DE123456789"}'::jsonb else '{}'::jsonb end
+$$;
+-- records what the checking service answered about the number of the customer, [p_days] days ago
+create function pg_temp.checked(p_customer text, p_status text, p_days int) returns void language plpgsql as $f$
+begin
+  perform set_config('request.jwt.claims', '', true);
+  perform public.record_vies_check(current_setting(p_customer)::uuid, 'DE123456789', p_status, 'WAPI1', '');
+  perform set_config('deskilo.vies', 'record', true);
+  update public.members set vies_checked_at = vies_checked_at - make_interval(days => p_days) where id = current_setting(p_customer)::uuid;
+  perform set_config('deskilo.vies', '', true);
+end $f$;
+create function pg_temp.place(p_kind text) returns uuid language sql stable as $f$
+  select id from public.stock_locations where workspace_id = pg_temp.u(101) and kind = p_kind order by created_datetime limit 1
+$f$;
+-- what stops the invoice of an order delivered on [p_on], or 'nothing'
+create function pg_temp.missing(p_order text, p_on date default pg_temp.today()) returns text language sql as $$
+  select coalesce(nullif(pg_temp.must(1, format('select public.prepare_order_invoice_v1(%L, %L, %L, pg_temp.today() + 30)::text',
+    pg_temp.u(101), p_order, p_on))::jsonb #>> '{preview,missing}', '[]'), 'nothing')
+$$;
+-- issues the invoice of an order delivered on [p_on] and keeps its id under the setting [p_name]
+create function pg_temp.invoice(p_name text, p_order text, p_on date, r int) returns void language plpgsql as $f$
+begin
+  perform pg_temp.must(1, format('select public.invoice_customer_order_v1(%L, %L, %s, %L)::text', pg_temp.u(101), p_order,
+    pg_temp.must(1, format('select public.prepare_order_invoice_v1(%L, %L, %L, pg_temp.today() + 30)::text',
+      pg_temp.u(101), p_order, p_on))::jsonb ->> 'draft_revision', pg_temp.u(r)));
+  perform set_config(p_name, (select x.invoice_id::text from public.customer_order_invoicings x where x.order_id = p_order::uuid), false);
+end $f$;
+create function pg_temp.the(p_name text) returns public.invoices language sql stable as $$
+  select i from public.invoices i where i.id = current_setting(p_name)::uuid
+$$;
+-- what the return holds of a document: kind, amount, day
+create function pg_temp.stated(p_invoice uuid) returns text language sql stable security definer as $$
+  select string_agg(concat_ws(' ', p.category, p.net_cents, p.tax_point), ', ' order by p.category collate "C")
+    from public.vat_return_parts(pg_temp.u(101), '2020-01-01', '2040-01-01') p where p.invoice_id = p_invoice
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $fixture$
+begin
+  perform pg_temp.must(1, format('select public.stock_move_v1(%L, %L, %L::jsonb, %L)::text', pg_temp.u(101), pg_temp.u(700),
+    jsonb_build_array(jsonb_build_object('item_id', pg_temp.u(401), 'quantity', '20', 'from', pg_temp.place('supplier'),
+      'to', (select id from public.stock_locations where workspace_id = pg_temp.u(101) and code = 'MAIN'))), 'receipt'));
+  perform set_config('c.de', pg_temp.must(1, format('select public.billing_customer_create_v1(%L, %L::jsonb, ''business'')::text', pg_temp.u(101), pg_temp.party('Hafen GmbH', 'DE'))), false);
+  perform set_config('c.ch', pg_temp.must(1, format('select public.billing_customer_create_v1(%L, %L::jsonb, ''business'')::text', pg_temp.u(101), pg_temp.party('Berg AG', 'CH'))), false);
+  perform pg_temp.address('a.de', 701, 'c.de', '{"label": "Lager", "street": "Hafenweg 4", "postal_code": "10115", "city": "Berlin", "country_code": "DE"}');
+  perform pg_temp.address('a.ch', 702, 'c.ch', '{"label": "Lager", "street": "Bergweg 4", "postal_code": "8001", "city": "Zürich", "country_code": "CH"}');
+end $fixture$;
+create function pg_temp.sent(p_address text, p_way jsonb) returns jsonb language sql as $$
+  select jsonb_build_object('delivery_mode', 'delivered', 'goods_way', p_way, 'addresses',
+    jsonb_build_object('delivery', jsonb_build_object('source', 'saved', 'address_id', current_setting(p_address))))
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+select set_config('o.de', pg_temp.order_of('c.de', pg_temp.sent('a.de', null)), false);
+select is(pg_temp.confirm(current_setting('o.de')), 'ERR DKQ06 line_1_goods_sender,line_1_goods_vat_check', 'an order to Germany names what is missing, all at once');
+do $$ begin perform pg_temp.save(current_setting('o.de'), 'c.de', pg_temp.sent('a.de', '{"sender": "carrier_business"}')); perform pg_temp.checked('c.de', 'valid', 3); end $$;
+select is(pg_temp.save(current_setting('o.de'), 'c.de', pg_temp.sent('a.de', '{"sender": "somebody"}')), 'ERR DKQ06 goods_way_sender', 'who sends them is one of four');
+select is(pg_temp.confirm(current_setting('o.de')), 'ok', 'with a check of this week the order is confirmed');
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}' where id = pg_temp.u(101);
+select is(pg_temp.missing(current_setting('o.de')), '["line_1_goods_vat_check"]', 'the invoice asks for a check of its own day');
+do $$ begin perform pg_temp.checked('c.de', 'unavailable', 0); end $$;
+select is(pg_temp.missing(current_setting('o.de')), '["line_1_goods_vat_check_no_answer"]', 'and waits when the service gives no answer');
+do $$ begin perform pg_temp.checked('c.de', 'valid', 0); end $$;
+select is(pg_temp.missing(current_setting('o.de')), 'nothing', 'the answer of the day lets it go');
+do $$ begin perform pg_temp.invoice('i.de', current_setting('o.de'), pg_temp.today() - 70, 711); end $$;
+select is((select concat_ws('|', l ->> 'vat_category', l ->> 'vat_percent', l ->> 'amount_cents', i.total_cents) from pg_temp.the('i.de') i, jsonb_array_elements(i.lines) l),
+  'K|0|3000|3000', 'the invoice sells the goods inside the Union, without VAT');
+select is((select i.vat_totals #>> '{0,exemption_reason}' from pg_temp.the('i.de') i),
+  'Exonération de TVA, article 262 ter I du CGI (livraison intracommunautaire).', 'it says the article that frees them');
+select is((select concat_ws(' ', f ->> 'kind', f ->> 'from', f ->> 'to', f ->> 'sender', (f ->> 'delivered_on')::date = pg_temp.today() - 70,
+                            (f ->> 'day')::date = public.goods_union_last_day('FR', pg_temp.today() - 70))
+             from pg_temp.the('i.de') i cross join lateral (select i.lines #> '{0,commercial,tax_facts,free_of_vat}' f) x),
+  'union FR DE carrier_business t t', 'and keeps the way, who sends them, the day of delivery and the day it is stated on');
+select is((select i.parties -> 'goods_vat_check' from pg_temp.the('i.de') i),
+  jsonb_build_object('vat_id', 'DE123456789', 'status', 'valid', 'checked_on', pg_temp.today(), 'consultation', 'WAPI1'), 'with the number and the answer of the check');
+select is(pg_temp.stated(current_setting('i.de')::uuid), 'K 3000 ' || public.goods_union_last_day('FR', pg_temp.today() - 70),
+  'the return states the sale with the goods for the Union, on the last day the text allows, paid or not');
+
+select set_config('o.ch', pg_temp.order_of('c.ch', pg_temp.sent('a.ch', '{"sender": "customer"}')), false);
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);
+select is(pg_temp.confirm(current_setting('o.ch')), 'ERR DKQ06 line_1_goods_sender_customer', 'an export the customer sends is refused');
+do $$ begin perform pg_temp.save(current_setting('o.ch'), 'c.ch', pg_temp.sent('a.ch', '{"sender": "business"}')); end $$;
+select is(pg_temp.confirm(current_setting('o.ch')), 'ok', 'one the business sends is confirmed');
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}' where id = pg_temp.u(101);
+do $$ begin perform pg_temp.invoice('i.ch', current_setting('o.ch'), pg_temp.today(), 712); end $$;
+select is((select concat_ws('|', i.lines #>> '{0,vat_category}', i.lines #>> '{0,commercial,tax_facts,free_of_vat,kind}', i.vat_totals #>> '{0,exemption_reason}', i.parties ? 'goods_vat_check') from pg_temp.the('i.ch') i),
+  'G|export|Exonération de TVA, article 262 I du CGI (exportation).|f', 'its invoice says so, and needs no number');
+select is(pg_temp.stated(current_setting('i.ch')::uuid), 'G 3000 ' || pg_temp.today(), 'the return states it with the exports');
+
+-- ── goods that stay at home, and a seller whose VAT falls due with the invoice ──
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);
+select set_config('o.stay', pg_temp.order_of('c.de', '{"delivery_mode": "pickup"}'), false);
+select is(pg_temp.confirm(current_setting('o.stay')), 'ERR DKQ06 line_1_goods_home_vat', 'goods the customer collects are asked about, whatever its number');
+select is((pg_temp.must(1, format('select public.record_goods_home_vat_v1(%L, ''order'', %L, ''FR'', ''FR'', ''customer'', ''They are used in Lyon'')::text',
+  pg_temp.u(101), current_setting('o.stay')))::jsonb ->> 'state') || ' ' || pg_temp.confirm(current_setting('o.stay')), 'ok ok', 'a person says that they stay');
+select set_config('o.late', pg_temp.order_of('c.de', '{"delivery_mode": "pickup", "goods_way": {"sender": "customer", "to": "DE"}}'), false);
+select is(pg_temp.confirm(current_setting('o.late')), 'ok', 'goods the customer collects and takes to Germany are free of VAT');
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}',
+       invoice_legal = coalesce(invoice_legal, '{}'::jsonb) || '{"vat_exigibility": "invoice"}' where id = pg_temp.u(101);
+do $$ begin
+  perform pg_temp.invoice('i.stay', current_setting('o.stay'), pg_temp.today(), 714);
+  perform pg_temp.invoice('i.late', current_setting('o.late'), pg_temp.today() - 70, 715);
+end $$;
+select is((select concat_ws('|', i.lines #>> '{0,vat_category}', trim_scale((i.lines #>> '{0,vat_percent}')::numeric), i.total_cents, i.lines #>> '{0,commercial,home_vat,sender}') from pg_temp.the('i.stay') i),
+  'S|20|3600|customer', 'its invoice takes the home VAT and names the record');
+select is(pg_temp.stated(current_setting('i.late')::uuid), 'K 3000 ' || public.goods_union_last_day('FR', pg_temp.today() - 70),
+  'where VAT falls due with the invoice the last day holds as well');
+
+-- ── the credit note ──
+do $$ begin
+  perform set_config('n.de', pg_temp.must(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb, %L)::text', pg_temp.u(101), current_setting('i.de'), pg_temp.u(713),
+    jsonb_build_array(jsonb_build_object('line_id', (select i.lines #>> '{0,commercial,line_id}' from pg_temp.the('i.de') i), 'quantity', '2')), 'Two came back')), false);
+end $$;
+select is((select concat_ws(' ', l ->> 'vat_category', l ->> 'amount_cents') || ' / ' || pg_temp.stated(i.id) from public.invoices i, jsonb_array_elements(i.lines) l
+            where i.credit_of_invoice_id = current_setting('i.de')::uuid), 'K -2000 / K -2000 ' || pg_temp.today(), 'a credit note takes the sale back, on its own day');
+select * from finish();
+rollback;

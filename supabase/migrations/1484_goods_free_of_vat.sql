@@ -1,0 +1,469 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- risk: additive
+-- apps: additive
+-- (an app of the last release prints a named fact it does not know as it prints any other, and shows an invoice without VAT with the reason it froze)
+--
+-- Goods sent to another country are sold without VAT when every fact the law asks for is there.
+--
+--   * goods_abroad_answer says so, or names what is missing; quote, order and invoice read that one answer.
+--   * Which countries have the rule stands in the tax reference: the sentence of a country is its rule. France and Germany begin.
+--   * The invoice freezes the facts it was decided on, and the day the sale is stated on; the return and the list read that day.
+
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
+  select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
+$fn$;
+-- Restates the function [p_function] with each pair [old, new] of [p_pairs] put in; an anchor that is not there exactly once stops the file.
+create or replace function pg_temp.patch(p_function text, p_pairs text[]) returns void language plpgsql as $fn$
+declare
+  v text := pg_get_functiondef(p_function::regprocedure);
+begin
+  for i in 1 .. array_length(p_pairs, 1) loop
+    v := pg_temp.anchor_replace(v, p_pairs[i][1], p_pairs[i][2]);
+    if v is null then raise exception '%: anchor % is not there exactly once', p_function, i using errcode = 'DK409'; end if;
+  end loop;
+  execute v;
+end
+$fn$;
+
+-- ── the rule of a country and its sentence ──────────────────────────────────────────────────────────────────────────────
+-- BEGIN GENERATED SEED (dart run tool/build_tax_reference_seed.dart)
+insert into public.tax_reference
+  (domain, country, key, valid_from, value, source, confirmed)
+values
+('exemption_text', 'DE', 'goods_export', '1900-01-01', '{"regime":"goods_export","text":"Steuerfreie Ausfuhrlieferung (§ 4 Nr. 1 Buchst. a, § 6 UStG)."}'::jsonb, '§ 4 no. 1 a, § 6 (1), § 14 (4) no. 8 UStG: a note that the sale is free of VAT, no fixed wording; not confirmed by a professional', false),
+('exemption_text', 'DE', 'goods_union', '1900-01-01', '{"regime":"goods_union","text":"Steuerfreie innergemeinschaftliche Lieferung (§ 4 Nr. 1 Buchst. b, § 6a UStG)."}'::jsonb, '§ 4 no. 1 b, § 6a (1), § 14 (4) no. 8, § 14a (3) UStG: a note that the sale is free of VAT, no fixed wording; not confirmed by a professional', false),
+('exemption_text', 'FR', 'goods_export', '1900-01-01', '{"regime":"goods_export","text":"Exonération de TVA, article 262 I du CGI (exportation)."}'::jsonb, 'CGI art. 262, I; BOI-TVA-CHAMP-30-30-10-10, § 1, 30; BOI-TVA-DECLA-30-20-20-10, § 490, 500; not confirmed by a professional', false),
+('exemption_text', 'FR', 'goods_union', '1900-01-01', '{"regime":"goods_union","text":"Exonération de TVA, article 262 ter I du CGI (livraison intracommunautaire)."}'::jsonb, 'CGI art. 262 ter, I; BOI-TVA-CHAMP-30-20-10, § 10, 50, 100; BOI-TVA-DECLA-30-20-20-10, § 490, 500; not confirmed by a professional', false)
+on conflict (domain, country, key, valid_from) do nothing;
+-- END GENERATED SEED
+
+-- The sentence that frees goods of a seller in [p_country] sent the way [p_kind] (union, export) on the day [p_on]; null where the
+-- country has no rule here. A country's own row counts, never the general one.
+create function public.goods_free_mention(p_country text, p_kind text, p_on date) returns text
+language sql stable security definer set search_path = public as $fn$
+  select t.value ->> 'text' from public.tax_reference t
+   where t.domain = 'exemption_text' and t.key = 'goods_' || p_kind and t.country = public.eu_country_code(p_country)
+     and t.valid_from <= p_on and (t.valid_to is null or t.valid_to > p_on)
+   order by t.valid_from desc limit 1;
+$fn$;
+revoke execute on function public.goods_free_mention(text, text, date) from public, anon, authenticated;
+
+-- The last day a sale inside the Union of a seller in [p_country] is stated on when its goods were delivered on [p_delivered]: in
+-- France the 15th of the next month, in Germany within the next month.
+create function public.goods_union_last_day(p_country text, p_delivered date) returns date
+language sql immutable set search_path = public as $fn$
+  select case upper(btrim(p_country))
+    when 'FR' then (date_trunc('month', p_delivered::timestamp) + interval '1 month 14 days')::date
+    when 'DE' then (date_trunc('month', p_delivered::timestamp) + interval '2 months' - interval '1 day')::date end;
+$fn$;
+revoke execute on function public.goods_union_last_day(text, date) from public, anon, authenticated;
+
+-- Whether nothing read so far says how goods to or from the place are treated: a part of a member state outside its VAT, or a
+-- place outside a member state that counts as inside. An address there may carry the code of the state, so its postal code counts.
+create function public.goods_place_open(p_country text, p_postal text) returns boolean
+language sql immutable set search_path = public as $fn$
+  select c in ('MC', 'XI', 'GP', 'MQ', 'GF', 'RE', 'YT', 'BL', 'MF', 'PM', 'WF', 'PF', 'NC', 'TF', 'AX', 'IC', 'EA')
+      or (c = 'FR' and p ~ '^9[78]') or (c in ('GB', 'UK') and p ~ '^BT') or (c = 'ES' and p ~ '^(35|38|51|52)')
+      or (c = 'IT' and p in ('23041', '22061')) or (c = 'DE' and p in ('27498', '78266')) or (c = 'FI' and p ~ '^22')
+      or (c in ('GR', 'EL') and p = '63086')
+    from (select upper(btrim(coalesce(p_country, ''))) c, upper(regexp_replace(coalesce(p_postal, ''), '\s', '', 'g')) p) x;
+$fn$;
+revoke execute on function public.goods_place_open(text, text) from public, anon, authenticated;
+
+-- ── who sends the goods ─────────────────────────────────────────────────────────────────────────────────────────────────
+-- The header [p_header] of a quote or an order with the way of its goods checked: who sends them, and for goods the customer
+-- collects the country they go to. A header that does not name the key comes back as it is.
+create function public.goods_way_clean(p_header jsonb) returns jsonb
+language plpgsql stable set search_path = public as $fn$
+declare
+  v_way jsonb := nullif(p_header -> 'goods_way', 'null'::jsonb);
+  v_to text := public.eu_country_code(v_way ->> 'to');
+begin
+  if v_way is null then return p_header; end if;
+  if jsonb_typeof(v_way) <> 'object' or v_way - 'sender' - 'to' <> '{}'::jsonb then
+    raise exception 'the way of goods is who sends them and where they go' using errcode = 'DKQ06', detail = 'goods_way';
+  end if;
+  if coalesce(v_way ->> 'sender', '') not in ('', 'business', 'customer', 'carrier_business', 'carrier_customer') then
+    raise exception 'say who sends the goods' using errcode = 'DKQ06', detail = 'goods_way_sender';
+  end if;
+  if v_to <> '' and public.country_known(v_to, 'postal') is not true then
+    raise exception 'say which country the goods go to' using errcode = 'DKQ06', detail = 'goods_way_to';
+  end if;
+  return p_header || jsonb_build_object('goods_way', jsonb_strip_nulls(jsonb_build_object(
+    'sender', nullif(v_way ->> 'sender', ''), 'to', nullif(v_to, ''))));
+end
+$fn$;
+revoke execute on function public.goods_way_clean(jsonb) from public, anon, authenticated;
+
+select pg_temp.patch('public.document_handover_clean(jsonb)', array[array[
+  $o$  p_header := public.delivery_term_clean(p_header);$o$,
+  $n$  p_header := public.goods_way_clean(public.delivery_term_clean(p_header));$n$]]);
+select pg_temp.patch('public.customer_quote_header_clean(uuid,jsonb)', array[array[
+  $o$ - 'delivery_term'$o$, $n$ - 'delivery_term' - 'goods_way'$n$]]);
+select pg_temp.patch('public.customer_order_header_clean(uuid,jsonb)', array[array[
+  $o$ - 'delivery_term'$o$, $n$ - 'delivery_term' - 'goods_way'$n$]]);
+select pg_temp.patch('public.create_order_from_quote_v1(uuid,uuid)', array[array[
+  $o$            || case when v_rev.header ? 'delivery_term'$o$,
+  $n$            || case when v_rev.header ? 'goods_way'
+                    then jsonb_build_object('goods_way', v_rev.header -> 'goods_way') else '{}'::jsonb end
+            || case when v_rev.header ? 'delivery_term'$n$]]);
+
+-- Who sends the goods of the header [p_header]: what a person said, or the one sender of its delivery term. Null when nobody
+-- said it, when the term leaves two, and when what was said does not fit the term.
+create function public.goods_way_sender(p_header jsonb) returns text
+language sql immutable set search_path = public as $fn$
+  select case when t is null then s when s is null then case when jsonb_array_length(t) = 1 then t ->> 0 end when t ? s then s end
+    from (select nullif(p_header #>> '{goods_way,sender}', '') s, public.delivery_terms() -> (p_header #>> '{delivery_term,code}') t) x;
+$fn$;
+revoke execute on function public.goods_way_sender(jsonb) from public, anon, authenticated;
+
+-- ── the one answer ──────────────────────────────────────────────────────────────────────────────────────────────────────
+-- What the answer for goods to a customer abroad starts from, beside the ways of the lines: whether the seller's country has
+-- the rules, the regime, whether the customer is a business, its VAT number with the state of its check, who sends the goods.
+-- [p_sale] can hand in another number (vat_id), says that the check must be of today (on_day) and that a deposit is asked (deposit).
+create function public.goods_sale_facts(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_seller text, p_sale jsonb) returns jsonb
+language sql stable security definer set search_path = public as $fn$
+  select jsonb_build_object(
+    'union', public.goods_free_mention(p_seller, 'union', x.today) is not null,
+    'export', public.goods_free_mention(p_seller, 'export', x.today) is not null,
+    'regime', x.vat_regime, 'capacity', public.invoice_legal_snapshot(p_workspace_id, p_subject, '{}'::jsonb) ->> 'buyer_capacity',
+    'vat_id', x.number, 'sender', public.goods_way_sender(p_header), 'deposit', coalesce((p_sale ->> 'deposit')::boolean, false),
+    'checked_on', (x.vies_checked_at at time zone x.tz)::date, 'consultation', coalesce(x.vies_consultation, ''),
+    'check', case
+      when x.vies_status is null or public.vies_vat_parts(x.vies_vat_id, '') <> public.vies_vat_parts(x.number, '') then 'none'
+      when x.vies_status = 'unavailable' then 'no_answer'
+      when x.vies_status <> 'valid' then 'invalid'
+      when coalesce((p_sale ->> 'on_day')::boolean, false) and (x.vies_checked_at at time zone x.tz)::date <> x.today then 'old'
+      when public.member_vies_verified(p_subject, x.number) then 'valid' else 'old' end)
+    from (select w.vat_regime, coalesce(nullif(w.timezone, ''), 'UTC') tz, public.workspace_today(w.id) today, m.vies_status, m.vies_vat_id,
+                 m.vies_checked_at, m.vies_consultation,
+                 btrim(coalesce(p_sale ->> 'vat_id', public.standalone_invoice_buyer(p_workspace_id, p_subject) ->> 'vat_id', '')) number
+            from public.workspaces w join public.members m on m.id = p_subject where w.id = p_workspace_id) x;
+$fn$;
+revoke execute on function public.goods_sale_facts(uuid, uuid, jsonb, text, jsonb) from public, anon, authenticated;
+
+-- What keeps goods for a customer in [p_customer], sold from [p_seller], from being invoiced on the way [p_from] to [p_to], given the
+-- facts [p_sale] of goods_sale_facts with the postal codes of both ends: every fact that is missing, or the one reason why it is
+-- refused. Empty when they are free of VAT.
+create function public.goods_free_missing(p_customer text, p_seller text, p_from text, p_to text, p_sale jsonb) returns text[]
+language plpgsql stable set search_path = public as $fn$
+declare
+  v_missing text[] := '{}';
+  v_number text := public.eu_country_code(public.vies_vat_parts(p_sale ->> 'vat_id', '') ->> 'country');
+  v_union boolean := public.is_eu_country(p_to);
+begin
+  if p_to = '' or public.country_known(p_to, 'postal') is not true then return array['delivery_country']; end if;
+  if coalesce((p_sale ->> 'deposit')::boolean, false) then return array['deposit']; end if;
+  if public.goods_place_open(p_from, p_sale ->> 'from_postal') or public.goods_place_open(p_to, p_sale ->> 'to_postal') then
+    return array['territory'];
+  end if;
+  if p_sale ->> 'sender' is null then v_missing := array['sender']; end if;
+  if not v_union then
+    return case when p_sale ->> 'sender' in ('customer', 'carrier_customer') then array['sender_customer'] else v_missing end;
+  end if;
+  if p_sale ->> 'capacity' = 'consumer' then return array['private']; end if;
+  -- goods that end in a third country may be a chain of three businesses, and nothing here can tell
+  if p_customer <> p_to then return array['third_country']; end if;
+  if coalesce(p_sale ->> 'capacity', '') <> 'business' then v_missing := v_missing || 'buyer_capacity'::text; end if;
+  return v_missing || case
+    when coalesce(p_sale ->> 'vat_id', '') = '' then array['buyer_vat_id']
+    when v_number = p_seller then array['vat_id_home']
+    when not public.is_eu_country(v_number) then array['vat_id_country']
+    else case p_sale ->> 'check' when 'valid' then '{}'::text[] when 'invalid' then array['vat_id_invalid']
+           when 'no_answer' then array['vat_check_no_answer'] else array['vat_check'] end end;
+end
+$fn$;
+revoke execute on function public.goods_free_missing(text, text, text, text, jsonb) from public, anon, authenticated;
+
+drop function public.goods_abroad_answer(text, text, text, text, text, boolean);
+-- What can be said of goods for a customer in [p_customer], sold from [p_seller], that leave [p_from] and go to [p_to]; the
+-- tables of the pgTAP files goods_abroad and goods_free_of_vat hold the cases. 'ok' takes the home VAT; 'free_union' and 'free_export'
+-- are without VAT; 'customer_abroad' has no rule; the others name what is missing or why it is refused, the first of
+-- goods_free_missing. Without the facts [p_sale] a customer abroad has no rule.
+create function public.goods_abroad_answer(p_customer text, p_treatment text, p_seller text, p_from text, p_to text, p_said boolean,
+                                           p_sale jsonb default null)
+returns text language sql stable set search_path = public as $fn$
+  select case
+    when c = '' then 'customer_country'
+    when coalesce(p_treatment, 'auto') not in ('auto', 'domestic') then 'customer_abroad'
+    when c <> s and (p_sale is null or p_treatment = 'domestic' or p_sale ->> 'regime' is distinct from 'vat_registered' or f <> s
+                     or not coalesce((p_sale ->> case when public.is_eu_country(t) or t = '' then 'union' else 'export' end)::boolean, false)
+                     -- a private customer of another member state has a rule of its own, wherever the goods go inside the Union
+                     or (t = s and p_sale ->> 'capacity' = 'consumer' and public.is_eu_country(c))) then 'customer_abroad'
+    when c <> s and t <> s then coalesce((public.goods_free_missing(c, s, f, t, p_sale))[1],
+                                         case when public.is_eu_country(t) then 'free_union' else 'free_export' end)
+    when t = '' then 'delivery_country'
+    when c = s and f = s and t = s then 'ok'
+    when p_said then 'ok'
+    else 'home_vat' end
+    from (select public.eu_country_code(p_customer) c, public.eu_country_code(p_seller) s,
+                 public.eu_country_code(p_from) f, public.eu_country_code(p_to) t) x;
+$fn$;
+revoke execute on function public.goods_abroad_answer(text, text, text, text, text, boolean, jsonb) from public, anon, authenticated;
+
+-- The postal code of the place the goods of the business [p_workspace_id] leave from: that of the site of its sale place, else its own.
+create function public.goods_sale_postal(p_workspace_id uuid) returns text
+language sql stable security definer set search_path = public as $fn$
+  select coalesce((select nullif(s.postal_code, '')
+    from public.invoice_sale_place(p_workspace_id) p
+    cross join lateral public.stock_place_stands(p.place_id) t
+    join public.sites s on s.workspace_id = p_workspace_id and s.id = case t.kind
+      when 'site' then t.id
+      when 'level' then (select x.site_id from public.levels x where x.id = t.id)
+      when 'office' then (select x.site_id from public.offices x where x.id = t.id)
+      when 'desk' then (select x.site_id from public.desks x where x.id = t.id)
+      when 'seat' then (select x.site_id from public.seats x where x.id = t.id) end
+   limit 1), (select w.postal_code from public.workspaces w where w.id = p_workspace_id), '');
+$fn$;
+revoke execute on function public.goods_sale_postal(uuid) from public, anon, authenticated;
+
+drop function public.document_goods_abroad(uuid, uuid, jsonb, jsonb, uuid, uuid);
+-- The answer for the goods of a document: its state (ok, open, refused), what is missing, each goods line with its way and all
+-- that it lacks, and the records in force; with a delivery term also who sends the goods by it. Null without goods. A null
+-- [p_header] is an invoice that knows no way: only its customer is asked about. Goods that are not delivered change hands where
+-- they are, unless the document says where the customer takes them. [p_sale] is handed to goods_sale_facts.
+create function public.document_goods_abroad(p_workspace_id uuid, p_subject uuid, p_header jsonb, p_lines jsonb, p_quote_id uuid, p_order_id uuid,
+                                             p_sale jsonb default '{}'::jsonb)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_facts jsonb;
+  v_sale jsonb;
+  v_said jsonb;
+  v_lines jsonb;
+  v_customer_postal text;
+begin
+  if not exists (select 1 from jsonb_array_elements(case when jsonb_typeof(p_lines) = 'array' then p_lines else '[]'::jsonb end) e
+                  where e ->> 'supply' = 'goods') then return null; end if;
+  v_facts := public.goods_abroad_facts(p_workspace_id, p_subject);
+  if p_header is null then v_facts := v_facts || jsonb_build_object('from_country', v_facts -> 'seller_country');
+  elsif v_facts ->> 'customer_country' <> v_facts ->> 'seller_country' then
+    v_sale := public.goods_sale_facts(p_workspace_id, p_subject, p_header, v_facts ->> 'seller_country', p_sale)
+              || jsonb_build_object('from_postal', public.goods_sale_postal(p_workspace_id));
+    v_customer_postal := public.standalone_invoice_buyer(p_workspace_id, p_subject) ->> 'postal_code';
+  end if;
+  v_said := public.goods_home_vat_said(p_quote_id, p_order_id);
+  select jsonb_agg(jsonb_build_object('line_id', w.e -> 'line_id', 'no', w.i, 'from', v_facts ->> 'from_country', 'to', w.goes,
+           'address_id', w.d -> 'address_id', 'answer', a.answer)
+           || case when v_sale is not null and a.answer not in ('ok', 'home_vat', 'customer_abroad', 'customer_country', 'free_union', 'free_export')
+                   then jsonb_build_object('missing', to_jsonb(public.goods_free_missing(v_facts ->> 'customer_country', v_facts ->> 'seller_country',
+                                                                v_facts ->> 'from_country', w.goes, a.sale))) else '{}'::jsonb end order by w.i)
+    into v_lines
+    from (select t.e, t.i, x.d, public.eu_country_code(case
+                   when x.d is null then coalesce(nullif(p_header #>> '{goods_way,to}', ''), v_facts ->> 'from_country')
+                   -- a country that was filled in is read again where it was missing
+                   when x.d ? 'country_assumed' and x.d ->> 'source' = 'saved' then
+                     (select a.country_code from public.customer_addresses a
+                       where a.workspace_id = p_workspace_id and a.id::text = x.d ->> 'address_id')
+                   when x.d ? 'country_assumed' then v_facts ->> 'customer_country'
+                   else x.d ->> 'country_code' end) goes
+            from jsonb_array_elements(p_lines) with ordinality t (e, i)
+            cross join lateral (select public.document_line_destination(p_header, t.e) d) x
+           where t.e ->> 'supply' = 'goods') w
+   cross join lateral (select v_sale || jsonb_build_object('to_postal', case when w.d is not null then w.d ->> 'postal_code'
+                                when w.goes = v_facts ->> 'customer_country' then v_customer_postal end) sale) s
+   cross join lateral (select s.sale, public.goods_abroad_answer(v_facts ->> 'customer_country', v_facts ->> 'treatment', v_facts ->> 'seller_country',
+                         v_facts ->> 'from_country', w.goes,
+                         v_said @> jsonb_build_array(jsonb_build_object('from', v_facts ->> 'from_country', 'to', w.goes)), s.sale) answer) a;
+  return v_facts || jsonb_build_object('lines', v_lines, 'said', v_said,
+    'needs', (select coalesce(jsonb_agg(distinct m collate "C" order by m collate "C"), '[]'::jsonb) from jsonb_array_elements(v_lines) l
+               cross join lateral jsonb_array_elements_text(coalesce(l -> 'missing', jsonb_build_array(l -> 'answer'))) m
+               where m not in ('ok', 'free_union', 'free_export', 'customer_abroad')),
+    'state', case when exists (select 1 from jsonb_array_elements(v_lines) l
+                                where l ->> 'answer' in ('customer_abroad', 'deposit', 'territory', 'sender_customer', 'private', 'third_country')) then 'refused'
+                  when exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'answer' not in ('ok', 'free_union', 'free_export')) then 'open'
+                  else 'ok' end)
+    || case when p_header #>> '{delivery_term,code}' is not null and public.feature_effective(p_workspace_id, 'goodsDelivery') is true
+            then jsonb_build_object('term', p_header -> 'delivery_term'
+                   || jsonb_build_object('senders', public.delivery_terms() -> (p_header #>> '{delivery_term,code}'))) else '{}'::jsonb end
+    -- what an invoice freezes of it; a page of a customer at home has none
+    || case when v_sale is not null then jsonb_build_object('sale', v_sale - 'from_postal' - 'regime' - 'union' - 'export') else '{}'::jsonb end;
+end
+$fn$;
+revoke execute on function public.document_goods_abroad(uuid, uuid, jsonb, jsonb, uuid, uuid, jsonb) from public, anon, authenticated;
+
+-- What the answer [p_answer] stops, in the names a refusal uses: the customer's country once, everything else by its line.
+create or replace function public.goods_abroad_missing(p_answer jsonb) returns text[]
+language sql immutable set search_path = public as $fn$
+  select coalesce(array_agg(x.m order by x.n, x.o), '{}') from (
+    select case w.word when 'customer_country' then 'goods_customer_country'
+             when 'customer_abroad' then 'line_' || (l ->> 'no') || '_goods_cross_border'
+             else 'line_' || (l ->> 'no') || '_goods_' || w.word end m, min((l ->> 'no')::integer) n, min(w.i) o
+      from jsonb_array_elements(coalesce(p_answer -> 'lines', '[]'::jsonb)) l
+     cross join lateral jsonb_array_elements_text(coalesce(l -> 'missing', jsonb_build_array(l -> 'answer'))) with ordinality w (word, i)
+     where l ->> 'answer' not in ('ok', 'free_union', 'free_export') group by 1) x;
+$fn$;
+
+-- ── the invoice ─────────────────────────────────────────────────────────────────────────────────────────────────────────
+select pg_temp.patch('public.invoice_goods_abroad(public.standalone_invoice_drafts)', array[array[
+  $o$                                      v_quote, v_order);$o$,
+  $n$                                      v_quote, v_order,
+                                      -- the number is checked on the day of the invoice, and a deposit has no rule
+                                      jsonb_build_object('on_day', true, 'deposit', coalesce(p_draft.deposit_order_id, p_draft.deposit_quote_id) is not null));$n$]]);
+
+-- What the line [p_line] of the answer [p_abroad] freezes when it is without VAT, for goods delivered on [p_delivered] and an invoice
+-- of [p_issued]: which way, from, to, who sends them and the day of delivery; inside the Union also the day the sale is stated on.
+create function public.goods_free_mark(p_abroad jsonb, p_answer text, p_to text, p_delivered date, p_issued date) returns jsonb
+language sql immutable set search_path = public as $fn$
+  select jsonb_build_object('kind', substr(p_answer, 6), 'from', p_abroad ->> 'from_country', 'to', p_to,
+                            'sender', p_abroad #>> '{sale,sender}', 'delivered_on', p_delivered)
+         || case when p_answer = 'free_union' then jsonb_build_object('day',
+                   least(p_issued, public.goods_union_last_day(p_abroad ->> 'seller_country', p_delivered))) else '{}'::jsonb end;
+$fn$;
+revoke execute on function public.goods_free_mark(jsonb, text, text, date, date) from public, anon, authenticated;
+
+-- Whether the reason why the line [p_line] bears no VAT was settled line by line: work on a building abroad, or goods sent abroad.
+create function public.invoice_line_vat_settled(p_line jsonb) returns boolean
+language sql immutable set search_path = public as $fn$
+  select p_line #>> '{commercial,place_country}' is not null or p_line #> '{commercial,tax_facts,free_of_vat}' is not null;
+$fn$;
+revoke execute on function public.invoice_line_vat_settled(jsonb) from public, anon, authenticated;
+
+select pg_temp.patch('public.standalone_invoice_issue_core(uuid,public.members,public.standalone_invoice_drafts)', array[
+  array[$o$  v_said jsonb;
+begin$o$, $n$  v_said jsonb;
+  v_apart text := coalesce(current_setting('deskilo.goods_abroad_apart', true), '');
+  v_away boolean; -- whether the customer is in another country than the seller
+  v_answer text; -- the answer for the goods line, or for the goods a delivery charge belongs to
+  v_way jsonb;
+begin$n$],
+  array[$o$  if coalesce(current_setting('deskilo.goods_abroad_apart', true), '') <> '1' then$o$,
+        $n$  v_away := public.eu_country_code(v_buyer_country) <> public.eu_country_code(v_seller_country);
+  -- a dry run is told the ways of its document, and whoever asked for it says what is missing
+  if v_apart like '{%' then
+    v_abroad := v_apart::jsonb;
+  elsif v_apart <> '1' then$n$],
+  array[$o$    v_supply := coalesce(v_in ->> 'supply', '');
+    v_pct := 0;$o$,
+        $n$    v_supply := coalesce(v_in ->> 'supply', '');
+    v_pct := 0;
+    v_answer := null;
+    v_way := null;
+    if v_away and v_supply = 'goods' then
+      select l, l ->> 'answer' into v_way, v_answer from jsonb_array_elements(v_abroad -> 'lines') l where l -> 'line_id' = v_in -> 'line_id' limit 1;
+    elsif v_away and public.invoice_charge_fact(v_in, p_draft.lines) #>> '{charge,with}' = 'goods' then
+      -- a delivery charge is part of the price of the goods beside it, so it follows them; where they differ nobody splits it
+      select jsonb_agg(l) -> 0, case when count(distinct l ->> 'answer') = 1 then min(l ->> 'answer') end into v_way, v_answer
+        from jsonb_array_elements(v_abroad -> 'lines') l
+        join jsonb_array_elements(p_draft.lines) d on d -> 'line_id' = l -> 'line_id';
+      if v_way is not null and v_answer is null then
+        v_missing := v_missing || ('line_' || v_idx || '_goods_charge');
+        continue;
+      end if;
+    end if;$n$],
+  array[$o$                                                       v_buyer_country, v_treatment);$o$,
+        $n$                                                       -- goods that have an answer are refused by it, not by the country
+                                                       case when coalesce(v_answer, 'customer_abroad') <> 'customer_abroad'
+                                                            then v_seller_country else v_buyer_country end, v_treatment);$n$],
+  array[$o$    v_cat := case when v_supply in ('general', 'property', 'goods') then$o$,
+        $n$    v_cat := case when v_answer = 'free_union' then 'K' when v_answer = 'free_export' then 'G' when v_answer is not null then ''
+              when v_supply in ('general', 'property', 'goods') then$n$],
+  array[$o$           and (l ->> 'from' <> v_abroad ->> 'seller_country' or l ->> 'to' <> v_abroad ->> 'seller_country') limit 1;$o$,
+        $n$           and (v_away or l ->> 'from' <> v_abroad ->> 'seller_country' or l ->> 'to' <> v_abroad ->> 'seller_country') limit 1;$n$],
+  array[$o$      v_out := jsonb_set(v_out, '{line,commercial}', (v_out #> '{line,commercial}') || public.invoice_charge_fact(v_in, p_draft.lines));$o$,
+        $n$      if v_answer in ('free_union', 'free_export') then
+        v_out := jsonb_set(v_out, '{line,commercial,tax_facts}', coalesce(v_out #> '{line,commercial,tax_facts}', '{}'::jsonb)
+          || jsonb_build_object('free_of_vat', public.goods_free_mark(v_abroad, v_answer, v_way ->> 'to', p_draft.service_date,
+                                                                      public.workspace_today(p_workspace_id))));
+      end if;
+      v_out := jsonb_set(v_out, '{line,commercial}', (v_out #> '{line,commercial}') || public.invoice_charge_fact(v_in, p_draft.lines));$n$],
+  array[$o$                        public.vat_zero_exemption_reason(p_workspace_id, v_tp))
+                 else '{}'::jsonb end$o$,
+        $n$                        public.vat_zero_exemption_reason(p_workspace_id, v_tp))
+                 -- the sentence that frees the goods is the one of their day
+                 when exists (select 1 from jsonb_array_elements(v_lines) l
+                               where l ->> 'vat_category' = g.cat and l #> '{commercial,tax_facts,free_of_vat}' is not null)
+                 then jsonb_build_object('exemption_reason',
+                        public.goods_free_mention(v_seller_country, case g.cat when 'K' then 'union' else 'export' end, v_tp))
+                 else '{}'::jsonb end$n$],
+  array[$o$  v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);$o$,
+        $n$  -- the number the goods are free with, and what the checking service answered on the day
+  if exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' = 'K') then
+    v_parties := v_parties || jsonb_build_object('goods_vat_check', jsonb_build_object(
+      'vat_id', v_abroad #>> '{sale,vat_id}', 'status', v_abroad #>> '{sale,check}', 'checked_on', v_abroad #>> '{sale,checked_on}',
+      'consultation', v_abroad #>> '{sale,consultation}'));
+  end if;
+  v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);$n$],
+  array[$o$l ->> 'vat_category' in ('AE', 'G') and l #>> '{commercial,place_country}' is not null)$o$,
+        $n$l ->> 'vat_category' in ('AE', 'G') and public.invoice_line_vat_settled(l))$n$],
+  array[$o$where l #>> '{commercial,place_country}' is null
+                      and (l ->> 'vat_category' = 'G'$o$,
+        $n$where not public.invoice_line_vat_settled(l)
+                      and (l ->> 'vat_category' = 'G'$n$],
+  array[$o$l ->> 'vat_category' in ('G', 'E')
+                       and l #>> '{commercial,place_country}' is null)$o$,
+        $n$l ->> 'vat_category' in ('G', 'E')
+                       and not public.invoice_line_vat_settled(l))$n$]]);
+
+-- ── a dry run knows the ways of its document ────────────────────────────────────────────────────────────────────────────
+drop function public.customer_quote_dry_run(uuid, public.members, uuid, jsonb, date);
+-- What the lines [p_lines] of a document come to on the day [p_on], worked out by the issuer and rolled back. [p_abroad] is the
+-- answer for its goods, so that goods sent abroad count without VAT; whoever hands it in says what it lacks.
+create function public.customer_quote_dry_run(p_workspace uuid, p_actor public.members, p_subject uuid, p_lines jsonb, p_on date,
+                                              p_abroad jsonb default null) returns jsonb
+language plpgsql security definer set search_path = public as $fn$
+declare
+  v_draft public.standalone_invoice_drafts;
+  v_id uuid;
+  v_inv public.invoices;
+  v_detail text;
+begin
+  v_draft := jsonb_populate_record(null::public.standalone_invoice_drafts, jsonb_build_object(
+    'id', gen_random_uuid(), 'workspace_id', p_workspace, 'subject_member_id', p_subject,
+    'revision', 1, 'status', 'draft', 'service_date', p_on,
+    'due_on', greatest(p_on, public.workspace_today(p_workspace)) + 30, 'buyer_reference', '', 'purchase_order', '',
+    'lines', p_lines));
+  begin
+    perform set_config('deskilo.goods_abroad_apart', coalesce((p_abroad - 'said' - 'term')::text, '1'), true);
+    v_id := public.standalone_invoice_issue_core(p_workspace, p_actor, v_draft);
+    select * into v_inv from public.invoices where id = v_id;
+    raise exception using message = 'dry run', errcode = 'DKI02', detail = jsonb_build_object(
+      'lines', v_inv.lines, 'vat_totals', v_inv.vat_totals, 'total_cents', v_inv.total_cents,
+      'currency', v_inv.currency)::text;
+  exception
+    when sqlstate 'DKI01' then
+      get stacked diagnostics v_detail = pg_exception_detail;
+      return jsonb_build_object('missing', to_jsonb(string_to_array(v_detail, ',')), 'result', null);
+    when sqlstate 'DKI02' then
+      get stacked diagnostics v_detail = pg_exception_detail;
+      return jsonb_build_object('missing', '[]'::jsonb, 'result', v_detail::jsonb);
+  end;
+end
+$fn$;
+revoke execute on function public.customer_quote_dry_run(uuid, public.members, uuid, jsonb, date, jsonb) from public, anon, authenticated;
+
+select pg_temp.patch('public.confirm_customer_order_v1(uuid,uuid,integer,integer)', array[array[
+  $o$                                         v_rev.lines, v_rev.ordered_on);$o$,
+  $n$                                         v_rev.lines, v_rev.ordered_on,
+                                         public.document_goods_abroad(p_workspace_id, v_o.subject_member_id, v_rev.header, v_rev.lines, null, v_o.id));$n$]]);
+select pg_temp.patch('public.send_customer_quote_v1(uuid,uuid,integer,integer)', array[array[
+  $o$                                         v_rev.lines, v_rev.issued_on);$o$,
+  $n$                                         v_rev.lines, v_rev.issued_on,
+                                         public.document_goods_abroad(p_workspace_id, v_q.subject_member_id, v_rev.header, v_rev.lines, v_q.id, null));$n$]]);
+select pg_temp.patch('public.customer_order_rest_worked(public.members,public.customer_orders,public.customer_order_revisions)', array[array[
+  $o$v_lines, p_rev.ordered_on);
+  if$o$,
+  $n$v_lines, p_rev.ordered_on,
+    public.document_goods_abroad(p_order.workspace_id, p_order.subject_member_id, p_rev.header, v_lines, null, p_order.id));
+  if$n$]]);
+
+-- ── the return ──────────────────────────────────────────────────────────────────────────────────────────────────────────
+-- goods sold inside the Union are stated on the day their line froze, whatever the money or the rule of the document says
+select pg_temp.patch('public.vat_goods_due(jsonb,date,boolean)', array[array[
+  $o$           case when l #>> '{commercial,deposit,role}' is null$o$,
+  $n$           case when l #>> '{commercial,tax_facts,free_of_vat,day}' is not null then (l #>> '{commercial,tax_facts,free_of_vat,day}')::date
+                when l #>> '{commercial,deposit,role}' is null$n$]]);
+select pg_temp.patch('public.vat_return_parts(uuid,date,date)', array[
+  array[$o$    if inv.legal_snapshot ->> 'vat_exigibility_goods' = 'delivery' then$o$,
+        $n$    v_delivery := coalesce(inv.legal_snapshot ->> 'vat_exigibility_goods' = 'delivery', false);
+    if v_delivery or exists (select 1 from jsonb_array_elements(inv.lines) l where l ->> 'vat_category' = 'K') then$n$],
+  array[$o$from jsonb_array_elements(inv.lines) l where not public.invoice_line_abroad(l)), '-infinity', false) g;$o$,
+        $n$from jsonb_array_elements(inv.lines) l where not public.invoice_line_abroad(l)
+              -- the day of goods sold inside the Union is theirs alone
+              and coalesce(l ->> 'vat_category', '') <> 'K'), '-infinity', false) g;$n$],
+  array[$o$                 where not public.invoice_line_abroad(l)) x$o$,
+        $n$                 where not public.invoice_line_abroad(l) and (v_delivery or l ->> 'vat_category' = 'K')) x$n$],
+  array[$o$  v_goods_day date; -- the day of goods that name none$o$,
+        $n$  v_goods_day date; -- the day of goods that name none
+  v_delivery boolean; -- whether every goods line of the document falls due with its delivery$n$]]);
+
+select public.set_deskilo_schema_version(1484);
