@@ -10,6 +10,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'configuration_refusal.dart';
+import 'template_contents.dart';
+
+export 'configuration_rows.dart';
+export 'template_contents.dart';
 
 /// Who may see a template. Wire values by name.
 enum TemplateVisibility {
@@ -64,6 +68,11 @@ class WorkspaceTemplate implements SystemStamped {
     this.templateVersion = 1,
     this.tags = const [],
     this.regional = const RegionalSuggestion(),
+    this.kinds = const [],
+    this.nameWords = const {},
+    this.descriptionWords = const {},
+    this.configuration = const {},
+    this.holds = const {},
     this.system = SystemColumns.none,
   });
 
@@ -100,6 +109,26 @@ class WorkspaceTemplate implements SystemStamped {
   /// #1656 — where the template was made, offered at creation only.
   final RegionalSuggestion regional;
 
+  /// The kinds of business it is meant for, by their code, the main one first; empty where it does not say, and from an
+  /// older server.
+  final List<String> kinds;
+
+  /// [name] in the other languages, by their code; empty for a template in one language.
+  final Map<String, String> nameWords;
+
+  /// [description] in the other languages, by their code.
+  final Map<String, String> descriptionWords;
+
+  /// What it sets up beside the plan, as it is stored; empty from a search, which answers without it.
+  final Map<String, Object?> configuration;
+
+  /// The counts a search answers instead of the contents, only what is not zero; empty for a stored row, and from an older
+  /// server.
+  final Map<String, Object?> holds;
+
+  /// What it sets up, counted: by the server where it says so, else from the configuration itself.
+  TemplateContents get contents => holds.isEmpty ? TemplateContents.of(configuration) : TemplateContents.stated(holds);
+
   /// More than a floor plan: hours, prices, rules or features travel too.
   bool get carriesConfiguration => entities.any((e) => e != 'floor_plan');
 
@@ -114,6 +143,11 @@ class WorkspaceTemplate implements SystemStamped {
 
   /// "2 levels · 4 desks · 8 seats" — what a card says at a glance.
   ({int levels, int desks, int seats}) get counts {
+    if (floorPlan.isEmpty) {
+      final stated = JsonReader.orEmpty(holds);
+      int of(String what) => stated.intOrNull(what) ?? 0;
+      return (levels: of('levels'), desks: of('desks'), seats: of('seats'));
+    }
     var desks = 0;
     var seats = 0;
     for (final level in floorPlan.whereType<Map<Object?, Object?>>()) {
@@ -144,7 +178,25 @@ class WorkspaceTemplate implements SystemStamped {
         templateVersion: (row['template_version'] as num?)?.toInt() ?? 1,
         tags: [for (final t in row['tags'] as List? ?? const <Object?>[]) '$t'],
         regional: RegionalSuggestion.fromJson(row['regional']),
+        kinds: [for (final k in JsonReader.orEmpty(row).list('kinds')) '$k'],
+        nameWords: _wordsOf(row, 'name'),
+        descriptionWords: _wordsOf(row, 'description'),
+        configuration: JsonReader.orEmpty(JsonReader.orEmpty(row).raw('configuration')).json.cast<String, Object?>(),
+        holds: JsonReader.orEmpty(JsonReader.orEmpty(row).raw('holds')).json.cast<String, Object?>(),
       );
+
+  /// The text of [field] by language: a stored row keeps its words under the English text, a search answers them under
+  /// the name of the field.
+  static Map<String, String> _wordsOf(Map<String, Object?> row, String field) {
+    final words = JsonReader.orEmpty(row).raw('words');
+    if (words is! Map) return const {};
+    final own = words[row[field]] ?? words[field];
+    return {
+      if (own is Map)
+        for (final MapEntry(:key, :value) in own.entries)
+          if (value is String && value.isNotEmpty) '$key': value,
+    };
+  }
 }
 
 /// A template key from a name: lower-case, digits and underscores, which

@@ -105,7 +105,8 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
                 : [_baseline, _other.clamp(0, widget.templates.length - 1)];
             final shown = [
               for (final r in rows)
-                if ((!_differencesOnly ||
+                // The keys that tie the rows of a configuration together say nothing to a person.
+                if (!r.cells.any((c) => isRowReference(c.value)) && (!_differencesOnly ||
                         r.difference != ComparisonDifference.same) &&
                     (_filter.isEmpty || _matches(l10n, r.path)))
                   r,

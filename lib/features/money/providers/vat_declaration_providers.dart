@@ -68,6 +68,7 @@ VatRegisterFiles vatRegisterFiles(Ref ref) => VatRegisterFiles(
   party: ref.watch(saveVatFilingFileProvider).party,
   invoices: () => ref.read(invoicesProvider.future),
   declarations: () => ref.read(vatDeclarationsProvider.future),
+  taxPoints: () => ref.read(vatTaxPointsTodayProvider.future),
   reference: ref.watch(readyWorkspaceContextProvider)?.taxReference.set,
   monthly: switch (ref.watch(currentWorkspaceProvider).value) {
     final w? =>

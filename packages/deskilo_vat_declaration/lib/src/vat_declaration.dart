@@ -29,6 +29,13 @@ const vatExportCategory = 'Z';
 /// the Union; the document itself says AE for both.
 const vatDomesticReverseCategory = 'domestic_reverse';
 
+/// The category of goods sold to a business in another member state, in a return that keeps them apart from services for one: the
+/// code of UNCL5305. The document itself says AE for both.
+const vatUnionGoodsCategory = 'K';
+
+/// The category of a sale at home taxed at 0 %, in a return that has a box for it; the document itself says Z.
+const vatDomesticZeroCategory = 'domestic_zero';
+
 /// One per-rate line of a VAT declaration (#534): everything the period's
 /// issued invoices taxed at [percent].
 class VatDeclarationLine {
@@ -58,7 +65,7 @@ class VatDeclarationLine {
   /// The acquisition tax owed on purchases from abroad, not a sale.
   bool get isAcquisition => category == vatAcquisitionCategory;
 
-  /// Work on buildings abroad: stated apart, in no box.
+  /// Work on buildings abroad: stated apart, in no box. A return whose form tells the kinds apart has it as O instead.
   bool get isAbroad => category == vatAbroadCategory;
 
   /// Whether the line names what it is beside its rate (deductible VAT, the

@@ -7,6 +7,8 @@
 // the profile, the money nor the workspace imports another for it
 // (attention_wiring.dart registers them).
 
+import '../../features/members/application/whatsapp_group_commands.dart';
+import '../../features/members/providers/whatsapp_group_providers.dart';
 import '../../features/money/domain/billing_party_link.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/profile/application/privacy_admin.dart';
@@ -14,12 +16,15 @@ import '../../features/workspace/domain/attention.dart';
 import '../../features/workspace/domain/waiting_figures.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
+import '../../features/workspace/providers/attention_sources.dart';
 import '../../features/workspace/providers/figured_attention_source.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
 
 /// The people's sources, in the order lib/app registers them.
 final peopleAttentionSources = [
   _rightsRequestsAttention,
   _linkRequestsAttention,
+  _whatsappLeaversAttention,
 ];
 
 /// The data-subject requests still waiting for an answer (received or
@@ -96,4 +101,34 @@ final _linkRequestsAttention = figuredAttentionSource(
         waitingSince: figure.since,
       ),
   ],
+);
+
+/// Who said "I am in" of a WhatsApp group that is no longer meant for them: one line for each, for whoever manages the groups. It has
+/// no figure, because every line names its person and ends by itself.
+final _whatsappLeaversAttention = AttentionSource(
+  id: 'whatsappLeavers',
+  feature: WorkspaceFeature.whatsappIntegration,
+  // the server also answers whoever has the integrations only, but the page of the groups opens with the settings
+  permissions: const {WorkspacePermission.workspaceSettings},
+  reads: [whatsappLeaversProvider],
+  lines: (ref) async {
+    final commands = ref.watch(whatsappGroupCommandsProvider);
+    final workspaceId = await currentWorkspaceId(ref);
+    if (workspaceId == null || !ref.mounted) return const [];
+    return [
+      for (final leaver in await ref.watch(whatsappLeaversProvider(workspaceId).future))
+        Attention(
+          kind: AttentionKind.person,
+          subject: 'whatsappLeavers',
+          action: AttentionAction.takeOutOfGroup,
+          record: leaver.id,
+          route: '/workspace-settings',
+          leaver: (memberId: leaver.memberId, group: leaver.group, place: leaver.place),
+          done: () async {
+            await commands.takenOut(workspaceId, leaver.id);
+            ref.invalidate(whatsappLeaversProvider(workspaceId));
+          },
+        ),
+    ];
+  },
 );

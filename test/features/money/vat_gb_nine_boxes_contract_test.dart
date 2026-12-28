@@ -48,7 +48,11 @@ final _cases = <String, List<Map<String, Object?>>>{
     {'percent': 20, 'gross_cents': -24000, 'net_cents': -20000, 'vat_cents': -4000, 'invoice_count': 1, 'direction': 'input', 'category': 'S'},
     {'percent': 20, 'gross_cents': 6000, 'net_cents': 5000, 'vat_cents': 1000, 'invoice_count': 3, 'direction': 'input', 'category': 'S'},
   ],
-  'work on a building abroad beside a sale at home': [
+  'work on a building abroad as a return states it since the kinds stand apart': [
+    {'percent': 20, 'gross_cents': 12000, 'net_cents': 10000, 'vat_cents': 2000, 'invoice_count': 1, 'category': 'S'},
+    {'percent': 0, 'gross_cents': 470000, 'net_cents': 470000, 'vat_cents': 0, 'invoice_count': 2, 'category': 'O'},
+  ],
+  'work on a building abroad, stored in no box by an earlier return': [
     {'percent': 20, 'gross_cents': 12000, 'net_cents': 10000, 'vat_cents': 2000, 'invoice_count': 1, 'category': 'S'},
     {'percent': 0, 'gross_cents': 470000, 'net_cents': 470000, 'vat_cents': 0, 'invoice_count': 2, 'category': 'abroad'},
   ],

@@ -40,12 +40,12 @@ String setupGoalAnswerWords(AppLocalizations l10n, SetupGoal goal, SetupGoalAnsw
     SetupGoal.quote => l10n.setupGoalCanQuote,
     SetupGoal.time => l10n.setupGoalCanTime,
   },
-  SetupGoalLacks(:final piece) => _missingPiece(l10n, piece),
+  SetupGoalLacks(:final piece) => setupGoalLacksWords(l10n, piece),
   SetupGoalUnchecked() => l10n.setupGoalUnchecked,
 };
 
 /// What is missing when [piece] is, as the owner would say it.
-String _missingPiece(AppLocalizations l10n, SetupGoalPiece piece) => switch (piece) {
+String setupGoalLacksWords(AppLocalizations l10n, SetupGoalPiece piece) => switch (piece) {
   SetupGoalPiece.noClass => l10n.setupLacksClass,
   SetupGoalPiece.classFull => l10n.setupLacksPlaceInClass,
   SetupGoalPiece.noTeacher => l10n.setupLacksTeacher,

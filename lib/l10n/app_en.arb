@@ -16458,6 +16458,30 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationBringsDays": "{from} to {to}",
+  "@configurationBringsDays": {
+    "description": "Opening days in a row, by the first and the last: \"Monday to Saturday\"; {from} and {to} are names of days in lower case where the language has it"
+  },
+  "configurationBringsFunctions": "{count, plural, one{{count} feature is added} other{{count} features are added}}",
+  "@configurationBringsFunctions": {
+    "description": "How many functions a configuration switches on that a new business does not have by itself"
+  },
+  "configurationBringsHolidays": "{count, plural, one{Public holidays of your country, for {count} year} other{Public holidays of your country, for {count} years}}",
+  "@configurationBringsHolidays": {
+    "description": "Closing days a configuration brings: the public holidays of the country, {count} is the number of years"
+  },
+  "configurationBringsOwnPrices": "You set the prices yourself.",
+  "@configurationBringsOwnPrices": {
+    "description": "Said once on the page of a configuration: it states no price"
+  },
+  "configurationBringsPlaces": "{count, plural, one{{count} place} other{{count} places}}",
+  "@configurationBringsPlaces": {
+    "description": "The places of a class or a room on the page of what a configuration brings: \"12 places\""
+  },
+  "configurationBringsSettings": "{count, plural, one{{count} setting} other{{count} settings}}",
+  "@configurationBringsSettings": {
+    "description": "The line that opens the list of all settings of a configuration, {count} is their number"
+  },
   "configurationFieldCovers": "What it covers",
   "@configurationFieldCovers": {
     "description": "Name of a field: what a pass covers"
@@ -44580,7 +44604,7 @@
   "@libraryDelete": {
     "description": "Shown as a text in workspace library screen (workspace), and 1 other place."
   },
-  "libraryDeleteConfirm": "Delete « {name} »? People you shared it with lose access.",
+  "libraryDeleteConfirm": "Delete “{name}”? People you shared it with lose access.",
   "@libraryDeleteConfirm": {
     "description": "Shown as the body of a dialog in workspace library screen (workspace). Placeholders: {name} (String).",
     "placeholders": {
@@ -44728,7 +44752,7 @@
   "@libraryPreviewChanges": {
     "description": "Template apply preview (#1280): libraryPreviewChanges"
   },
-  "libraryPreviewTitle": "What « {name} » would change",
+  "libraryPreviewTitle": "What “{name}” would change",
   "@libraryPreviewTitle": {
     "description": "Template apply preview (#1280): libraryPreviewTitle",
     "placeholders": {
@@ -44774,6 +44798,10 @@
   "librarySave": "Save this space as a template",
   "@librarySave": {
     "description": "Shown as the line under a title in workspace settings screen (workspace), and 2 other places."
+  },
+  "librarySaveAction": "Save as template",
+  "@librarySaveAction": {
+    "description": "The ready-made configurations: librarySaveAction, short for the bar of the library"
   },
   "librarySaveDescription": "Description (optional)",
   "@librarySaveDescription": {
@@ -44837,7 +44865,7 @@
   "@libraryShareNobody": {
     "description": "Shown as a text in template share sheet (workspace)."
   },
-  "libraryShareTitle": "Share « {name} »",
+  "libraryShareTitle": "Share “{name}”",
   "@libraryShareTitle": {
     "description": "Shown as a text in template share sheet (workspace). Placeholders: {name} (String).",
     "placeholders": {
@@ -46053,6 +46081,15 @@
       }
     }
   },
+  "localSlotPricesToSet": "Your prices: {names}",
+  "@localSlotPricesToSet": {
+    "description": "The ready-made configurations: localSlotPricesToSet",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "localSlotRecommended": "Recommended",
   "@localSlotRecommended": {
     "description": "#1656 local_setup"
@@ -46060,6 +46097,15 @@
   "localSlotSite": "At least one site",
   "@localSlotSite": {
     "description": "#1656 local_setup"
+  },
+  "localSlotWhoTreats": "Who takes the appointments: {names}",
+  "@localSlotWhoTreats": {
+    "description": "The ready-made configurations: localSlotWhoTreats",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "mailAddressEnterAction": "Enter the e-mail address",
   "@mailAddressEnterAction": {
@@ -53115,6 +53161,23 @@
       }
     }
   },
+  "onboardingShowAllStarts": "{count, plural, one{Show all ({count})} other{Show all ({count})}}",
+  "@onboardingShowAllStarts": {
+    "description": "The ready-made configurations: onboardingShowAllStarts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStartBlank": "Start empty",
+  "@onboardingStartBlank": {
+    "description": "The ready-made configurations: onboardingStartBlank"
+  },
+  "onboardingStartBlankDesc": "You enter everything yourself, now or later.",
+  "@onboardingStartBlankDesc": {
+    "description": "The ready-made configurations: onboardingStartBlankDesc"
+  },
   "onboardingStartEmpty": "Empty plan",
   "@onboardingStartEmpty": {
     "description": "Shown as a title in onboarding screen (workspace), and 1 other place."
@@ -53146,6 +53209,10 @@
   "onboardingStepPlan": "Your plan",
   "@onboardingStepPlan": {
     "description": "The screen of the floor plans in the creation"
+  },
+  "onboardingStepStart": "What you start with",
+  "@onboardingStepStart": {
+    "description": "The ready-made configurations: onboardingStepStart"
   },
   "onboardingStepWhere": "Where",
   "@onboardingStepWhere": {
@@ -67653,6 +67720,10 @@
       }
     }
   },
+  "refusalDepositReceivedOnly": "The app makes a deposit invoice in your country only for money that has come in. Record the payment on the confirmed order, and the app makes the deposit invoice for it. Or invoice the whole.",
+  "@refusalDepositReceivedOnly": {
+    "description": "Refusal DKQ18 with the reason received_only: a deposit was asked on a quote or an order before the money came in, in a country where the app makes a deposit invoice only for money received on an order"
+  },
   "refusalEinvoiceAccountTaken": "Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business's own account.",
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
@@ -74131,7 +74202,7 @@
   "@searchWordsSettingTakeOnMaxRows": {
     "description": "other words the setting for the lines of a file is found by, comma separated"
   },
-  "searchWordsWhatsappGroups": "chat, group link, invitation link, QR code, poster",
+  "searchWordsWhatsappGroups": "chat, group link, invitation link, QR code, poster, class, send message, remove member",
   "@searchWordsWhatsappGroups": {
     "description": "Other words people search for when they mean the WhatsApp groups in the settings."
   },
@@ -95497,6 +95568,10 @@
   "@templateClearFilters": {
     "description": "#1660 template_why_match"
   },
+  "templateDetailEmpty": "This configuration has no settings to show.",
+  "@templateDetailEmpty": {
+    "description": "The ready-made configurations: templateDetailEmpty"
+  },
   "templateDetailNone": "No setting matches.",
   "@templateDetailNone": {
     "description": "#1660 template_why_match"
@@ -95524,6 +95599,60 @@
     "placeholders": {
       "max": {
         "type": "String"
+      }
+    }
+  },
+  "templateHoldsAppointments": "{count, plural, one{{count} appointment} other{{count} appointments}}",
+  "@templateHoldsAppointments": {
+    "description": "The ready-made configurations: templateHoldsAppointments",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsArticles": "{count, plural, one{{count} article} other{{count} articles}}",
+  "@templateHoldsArticles": {
+    "description": "The ready-made configurations: templateHoldsArticles",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsClasses": "{count, plural, one{{count} class} other{{count} classes}}",
+  "@templateHoldsClasses": {
+    "description": "The ready-made configurations: templateHoldsClasses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsCourses": "{count, plural, one{{count} course} other{{count} courses}}",
+  "@templateHoldsCourses": {
+    "description": "The ready-made configurations: templateHoldsCourses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsPasses": "{count, plural, one{{count} pass} other{{count} passes}}",
+  "@templateHoldsPasses": {
+    "description": "The ready-made configurations: templateHoldsPasses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsServices": "{count, plural, one{{count} service} other{{count} services}}",
+  "@templateHoldsServices": {
+    "description": "The ready-made configurations: templateHoldsServices",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -100979,6 +101108,14 @@
   "@vatDeclInputVat": {
     "description": "#2357 input VAT: vatDeclInputVat"
   },
+  "vatDeclKindReverseAtHome": "reverse charge at home",
+  "@vatDeclKindReverseAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT."
+  },
+  "vatDeclKindZeroAtHome": "taxed at 0 %",
+  "@vatDeclKindZeroAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one."
+  },
   "vatDeclLipeXml": "LIPE XML (periodic VAT settlement)",
   "@vatDeclLipeXml": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclLipeXml"
@@ -102250,6 +102387,36 @@
       }
     }
   },
+  "whatsappClassCancelled": "Cancelled",
+  "@whatsappClassCancelled": {
+    "description": "One of three ways to begin the text about a class: it does not take place."
+  },
+  "whatsappClassCancelledText": "Cancelled: {what}",
+  "@whatsappClassCancelledText": {
+    "description": "The text about a class that does not take place; what is the class with its day, time and room.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappClassChanged": "Changed",
+  "@whatsappClassChanged": {
+    "description": "One of three ways to begin the text about a class: it was changed."
+  },
+  "whatsappClassChangedText": "Changed: {what}",
+  "@whatsappClassChangedText": {
+    "description": "The text about a class that was changed; what is the class with its day, time and room.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappClassPlanned": "As planned",
+  "@whatsappClassPlanned": {
+    "description": "One of three ways to begin the text about a class: nothing changed."
+  },
   "whatsappFieldLabel": "WhatsApp number",
   "@whatsappFieldLabel": {
     "description": "Label of the WhatsApp number input"
@@ -102668,6 +102835,14 @@
   "@whatsappHint": {
     "description": "Example number in international format; localized to a plausible local example"
   },
+  "whatsappJoinedAsk": "Say that you are in the group?",
+  "@whatsappJoinedAsk": {
+    "description": "The question before somebody marks themselves as being in a WhatsApp group."
+  },
+  "whatsappJoinedWho": "When the group is no longer meant for you, whoever manages the groups is reminded with your name to take you out. You can take this back at any time.",
+  "@whatsappJoinedWho": {
+    "description": "Says who is reminded, and with what, once the group is no longer for the person."
+  },
   "whatsappNotNow": "Not now",
   "@whatsappNotNow": {
     "description": "Puts the question for the number away"
@@ -102729,6 +102904,35 @@
         "type": "String"
       }
     }
+  },
+  "whatsappSendCopied": "Copied. Paste it in the group.",
+  "@whatsappSendCopied": {
+    "description": "Said after the text was copied, because WhatsApp takes no text with an invitation."
+  },
+  "whatsappSendMessages": "Take the last messages along",
+  "@whatsappSendMessages": {
+    "description": "The switch, off at the start, that adds the last messages of the conversation to the text."
+  },
+  "whatsappSendRestricted": "Only some people may open the page behind the link.",
+  "@whatsappSendRestricted": {
+    "description": "Stands beside a link to a page not everybody of the group may open."
+  },
+  "whatsappSendTitle": "Take a text to the WhatsApp group",
+  "@whatsappSendTitle": {
+    "description": "The title of the sheet that takes a text to a WhatsApp group."
+  },
+  "whatsappSendTo": "To the group {name}",
+  "@whatsappSendTo": {
+    "description": "Names the only WhatsApp group the text can go to.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappSendWord": "Send to WhatsApp",
+  "@whatsappSendWord": {
+    "description": "The button on the page of a class that prepares a text about it for a WhatsApp group."
   },
   "whatsappShareAndAsk": "Share my number with {name} and ask for theirs",
   "@whatsappShareAndAsk": {
@@ -102800,6 +103004,65 @@
   "whatsappTakeBack": "Take back",
   "@whatsappTakeBack": {
     "description": "Ends the share of the own number"
+  },
+  "whatsappTakeOut": "Take {name} out of the group {group}",
+  "@whatsappTakeOut": {
+    "description": "A line of What needs you: somebody is no longer meant for a WhatsApp group.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappTakeOutDone": "Done",
+  "@whatsappTakeOutDone": {
+    "description": "The button that says somebody was taken out of the WhatsApp group."
+  },
+  "whatsappTakeOutHint": "DesKilo does not know who is in the WhatsApp group.",
+  "@whatsappTakeOutHint": {
+    "description": "Under the line that asks to take somebody out of a WhatsApp group."
+  },
+  "whatsappTakeOutPlace": "{name} has no place in {place} any more. Is {name} still to be in the group {group}?",
+  "@whatsappTakeOutPlace": {
+    "description": "A line of What needs you, softer: somebody had no place in a class, a course or an activity for 14 days.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappTakeOutSomebody": "Somebody",
+  "@whatsappTakeOutSomebody": {
+    "description": "Stands for the name in the line about a WhatsApp group when the name of the person is not known."
+  },
+  "whatsappTieHint": "Only the people the group is meant for see the way into it.",
+  "@whatsappTieHint": {
+    "description": "Under the choice of the WhatsApp group of a conversation."
+  },
+  "whatsappTieLabel": "WhatsApp group",
+  "@whatsappTieLabel": {
+    "description": "The choice of the WhatsApp group a conversation goes on in."
+  },
+  "whatsappTieMoved": "Somebody else changed this in the meantime. Please look at it once more.",
+  "@whatsappTieMoved": {
+    "description": "Said when two administrators change the WhatsApp group of a conversation at once."
+  },
+  "whatsappTieNone": "No group",
+  "@whatsappTieNone": {
+    "description": "The choice that ties a conversation to no WhatsApp group."
+  },
+  "whatsappTieOff": "This group is switched off, so nobody sees the way into it.",
+  "@whatsappTieOff": {
+    "description": "Under the choice when the chosen WhatsApp group is switched off."
   },
   "whatsappTitle": "WhatsApp",
   "@whatsappTitle": {

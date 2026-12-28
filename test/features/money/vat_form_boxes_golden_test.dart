@@ -75,7 +75,7 @@ Map<String, List<VatDeclarationLine>> _ledgers() {
     ];
     every.add(sale);
   }
-  for (final c in ['AE', 'E', 'Z', 'G', 'O']) {
+  for (final c in ['AE', 'E', 'Z', 'G', 'O', vatUnionGoodsCategory, vatDomesticReverseCategory, vatDomesticZeroCategory]) {
     final line = _line(0, 40000, 0, category: c);
     out['category $c'] = [line];
     every.add(line);

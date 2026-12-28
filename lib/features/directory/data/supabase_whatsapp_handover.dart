@@ -19,7 +19,7 @@ mixin SupabaseWhatsappHandover {
     try {
       raw = await connections.use(
         source,
-        (client) => client.rpc<Object?>('whatsapp_handover_v1',
+        (client) => client.rpc<Object?>(whatsappHandoverRpc,
             params: {'p_kind': kind.targetWire, 'p_conversation': contextId, 'p_messages': ?messages}),
       );
     } on Object catch (e, st) {

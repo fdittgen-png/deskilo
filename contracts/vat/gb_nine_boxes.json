@@ -179,7 +179,39 @@
       }
     },
     {
-      "name": "work on a building abroad beside a sale at home",
+      "name": "work on a building abroad as a return states it since the kinds stand apart",
+      "lines": [
+        {
+          "percent": 20,
+          "gross_cents": 12000,
+          "net_cents": 10000,
+          "vat_cents": 2000,
+          "invoice_count": 1,
+          "category": "S"
+        },
+        {
+          "percent": 0,
+          "gross_cents": 470000,
+          "net_cents": 470000,
+          "vat_cents": 0,
+          "invoice_count": 2,
+          "category": "O"
+        }
+      ],
+      "boxes": {
+        "vatDueSales": 20.0,
+        "vatDueAcquisitions": 0.0,
+        "totalVatDue": 20.0,
+        "vatReclaimedCurrPeriod": 0.0,
+        "netVatDue": 20.0,
+        "totalValueSalesExVAT": 4800,
+        "totalValuePurchasesExVAT": 0,
+        "totalValueGoodsSuppliedExVAT": 0,
+        "totalAcquisitionsExVAT": 0
+      }
+    },
+    {
+      "name": "work on a building abroad, stored in no box by an earlier return",
       "lines": [
         {
           "percent": 20,

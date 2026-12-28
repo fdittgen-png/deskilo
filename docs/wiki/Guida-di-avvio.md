@@ -292,22 +292,31 @@ Vuole provare senza conseguenze e poi gestire lo spazio reale. Uno spazio può e
 
 **Destinatari:** Proprietario
 
-Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si prenotano posti, la schermata **La Sua planimetria** mostra ogni pianta come immagine. **Pianta vuota** viene per prima ed è quella scelta: la tenga per disegnare le Sue sale, oppure tocchi una pianta pronta come *Un piccolo spazio*. A un'attività senza posti non si chiede alcuna pianta.
+Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si prenotano posti, la schermata **La Sua planimetria** mostra ogni pianta come immagine. **Pianta vuota** viene per prima ed è quella scelta: la tenga per disegnare le Sue sale, oppure tocchi una pianta pronta come *Un piccolo spazio*. Un'attività senza posti trova invece, nella schermata **Da dove parte**, la configurazione fatta per il suo genere: uno studio di yoga, per esempio, trova *Studio di yoga e movimento*. **Inizia da vuoto** viene per prima ed è quella scelta. **Vedere il contenuto** mostra tutto ciò che una configurazione porta prima che Lei la prenda, e **Mostra tutto** mostra quelle per altre attività.
 
 <p><img src="images/setup-before-template.it.b03cfc0ae.jpg" width="280"></p>
 
-*I due modelli integrati*
+*I modelli integrati*
 
 | Modello | Che cosa configura |
 |---|---|
 | Un piccolo spazio | Due piani, quattro scrivanie, otto posti, nient’altro: abbastanza per prenotare, scansionare ed esplorare fin dal primo minuto. |
 | Association de coworking (France) | Mezze giornate 7:00–13:00 e 13:00–19:00, dal lunedì al venerdì, giorni festivi, iscrizioni al 50 % e al 100 %, due carnet prepagati di mezze giornate (10 e 20), ruoli del consiglio (tesoriere, segretario, responsabile della sala), un calendario per le convalide e due piani pronti per le prenotazioni. Imposta inoltre la lingua dello spazio sul francese e il regime IVA su *non soggetto a IVA*; vengono rinominate solo tre parole (Place, Étage, Réservations). Il nome del modello è in francese in tutte le lingue dell’app. |
+| Studio di yoga e movimento | Una sala, tre lezioni, un corso per principianti, lezioni individuali, una lezione di prova e un carnet da dieci lezioni. |
+| Studio su appuntamento | Una sala trattamenti, il primo appuntamento e quello di controllo, uno più lungo, uno in video e un ciclo di sei trattamenti. |
+| Salone di parrucchiere | Due poltrone e cinque appuntamenti dal taglio al colore, aperto dal martedì al sabato. |
+| Piccolo negozio | Tre gruppi di articoli, cinque articoli, una scatola da dodici per gli acquisti, aperto dal lunedì al sabato. |
+| Impresa di servizi | Prima visita, uscita, ore di lavoro e manutenzione regolare, con preventivi e fatture. |
+| Libero professionista | Primo incontro, ore, giornate, un workshop e lavoro a prezzo fisso, con preventivi e fatture. |
 
 **Da sapere**
 
 - Un modello non contiene mai la sua identità legale, le coordinate bancarie, le sedi, gli inviti o i link ai documenti: sono suoi, e l’elenco di preparazione li indica (l’identità legale, con **Fatture** attiva, come un’area a sé).
 - Uno spazio creato da un modello può avere la fatturazione attiva e nulla con cui emettere finché non aggiunge l’identità.
 - Applicare un modello a uno spazio che ha già delle tariffe sostituisce le sue fasce di tariffa: lo usi su uno spazio nuovo.
+- Le sei configurazioni fatte per un genere di attività sono scritte nella lingua in cui Lei crea lo spazio. Dopo può rinominare tutto.
+- Non contengono alcun prezzo né alcuna persona. Ciò che non ha un prezzo resta disattivato finché non ne fissa uno, e alla fine della creazione legge che cosa resta da fare: i Suoi prezzi, e chi tiene le lezioni o gli appuntamenti.
+- Può prenderne una anche più tardi, nella biblioteca del Suo spazio. Ciò che ha già con lo stesso nome resta com'è, con il suo prezzo.
 
 **Vedi anche:** [Creare uno spazio di lavoro](Guida-utente#creare-uno-spazio)
 
@@ -2001,7 +2010,7 @@ Decide quali di questi canali esistono nel Suo spazio e a chi viene chiesto di d
 1. Apra [Funzionalità](Guida-utente#un-interruttore-di-funzionalità) e controlli gli interruttori delle notifiche: **Notifiche push**, **Notifiche tra membri**, **Scheda Eventi**, **Raggruppamento delle notifiche**, **Solleciti di pagamento**, **Solleciti di pagamento automatici** e **Integrazione WhatsApp**.
 2. Imposti le [regole di convalida](Guida-utente#regole-di-convalida-ambito-per-ambito): per ogni tipo di richiesta, quante convalide servono e chi può darle. Questo decide a chi viene chiesto, e quindi chi vede una decisione in attesa.
 3. Decida se la richiesta di un amministratore o di un proprietario si risolve da sé; vedi [Convalida automatica della richiesta di un amministratore](Guida-utente#convalida-automatica-della-richiesta-di-un-amministratore) e [Convalida automatica della richiesta di un proprietario](Guida-utente#convalida-automatica-della-richiesta-di-un-proprietario). Una richiesta già risolta non avvisa mai nessuno.
-4. Scriva il messaggio di invito che i membri ricevono e aggiunga i suoi gruppi WhatsApp; vedi [Messaggio di invito](Guida-utente#messaggio-dinvito) e [Gruppo WhatsApp](Guida-utente#gruppo-whatsapp).
+4. Scriva il messaggio di invito che i membri ricevono e aggiunga i suoi gruppi WhatsApp; vedi [Messaggio di invito](Guida-utente#messaggio-dinvito) e [Gruppo WhatsApp](Guida-utente#gruppo-whatsapp). Un gruppo può essere per tutti, per determinati ruoli o per le persone di una lezione; le notizie di una lezione vanno allora al suo gruppo dall'**Orario**.
 5. Attivi **Richieste di eliminazione prenotazioni** se i membri possono chiedere di eliminare una prenotazione passata o con check-in effettuato: qualcuno dovrà allora rispondere.
 
 **Da sapere**

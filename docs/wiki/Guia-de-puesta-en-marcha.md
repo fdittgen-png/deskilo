@@ -292,22 +292,31 @@ Usted quiere probar sin consecuencias y después llevar el espacio real. Un espa
 
 **Público:** Propietario
 
-Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio*. A un negocio sin plazas no se le pide ningún plano.
+Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio*. Un negocio sin plazas encuentra en su lugar, en la pantalla **Su punto de partida**, la configuración hecha para su actividad: un estudio de yoga, por ejemplo, encuentra *Estudio de yoga y movimiento*. **Empezar vacío** va primero y es lo que está elegido. **Ver el contenido** muestra todo lo que trae una configuración antes de que la tome, y **Mostrar todo** muestra las de otras actividades.
 
 <p><img src="images/setup-before-template.es.b03cfc0ae.jpg" width="280"></p>
 
-*Las dos plantillas incluidas*
+*Las plantillas incluidas*
 
 | Plantilla | Qué configura |
 |---|---|
 | Un pequeño espacio | Dos plantas, cuatro mesas, ocho asientos y nada más: lo justo para reservar, escanear y explorar desde el primer minuto. |
 | Association de coworking (France) | Medias jornadas de 7:00 a 13:00 y de 13:00 a 19:00, de lunes a viernes, días festivos, membresías al 50 % y al 100 %, dos bonos prepago de medias jornadas (10 y 20), roles de junta (tesorero, secretario, responsable de sala), un calendario para las validaciones y dos plantas listas para reservar. También fija el idioma del espacio en francés y el régimen de IVA en *no sujeto al IVA*; solo se renombran tres palabras (Place, Étage, Réservations). El nombre de la plantilla es francés en todos los idiomas de la aplicación. |
+| Estudio de yoga y movimiento | Una sala, tres clases, un curso para principiantes, clases particulares, una clase de prueba y un bono de diez clases. |
+| Consulta con cita previa | Una sala de tratamiento, primera cita y cita de seguimiento, una cita más larga, una por vídeo y una serie de seis tratamientos. |
+| Peluquería | Dos sillones y cinco citas, del corte al color, abierta de martes a sábado. |
+| Tienda pequeña | Tres grupos de artículos, cinco artículos, una caja de doce para las compras, abierta de lunes a sábado. |
+| Empresa de servicios | Primera visita, desplazamiento, horas de trabajo y mantenimiento regular, con presupuestos y facturas. |
+| Profesional autónomo | Primera reunión, horas, jornadas, un taller y trabajo a precio cerrado, con presupuestos y facturas. |
 
 **Conviene saber**
 
 - Una plantilla nunca incluye su identidad legal, sus datos bancarios, sus sedes, sus invitaciones ni los enlaces a documentos: eso es cosa suya, y la lista de preparación lo nombra (la identidad legal, con **Facturas** activada, como un ámbito propio).
 - Un espacio creado con una plantilla puede tener la facturación activada y nada con lo que emitir hasta que añada la identidad.
 - Aplicar una plantilla a un espacio que ya tiene tarifas sustituye sus tramos de cuota: úsela en un espacio nuevo.
+- Las seis configuraciones hechas para una actividad se escriben en el idioma en el que usted crea el espacio. Después puede cambiar todos los nombres.
+- No contienen ningún precio ni ninguna persona. Lo que no tiene precio queda desactivado hasta que fije uno, y al final de la creación usted lee lo que queda por hacer: sus precios, y quién da las clases o atiende las citas.
+- También puede tomar una más tarde, en la biblioteca de su espacio. Lo que ya tiene con el mismo nombre queda como está, con su precio.
 
 **Véase también:** [Crear un espacio](Guia-de-usuario#crear-un-espacio)
 
@@ -2001,7 +2010,7 @@ Usted decide qué canales existen en su espacio y a quién se le pide decidir qu
 1. Abra [Funciones](Guia-de-usuario#un-interruptor-de-función) y revise los interruptores de notificación: **Notificaciones push**, **Notificaciones entre miembros**, **Pestaña Eventos**, **Agrupación de notificaciones**, **Recordatorios de pago**, **Recordatorios de pago automáticos** e **Integración con WhatsApp**.
 2. Fije las [reglas de validación](Guia-de-usuario#reglas-de-validación-dominio-por-dominio): para cada tipo de solicitud, cuántas validaciones se exigen y quién puede darlas. Esto decide a quién se le pregunta, y por tanto quién ve una decisión pendiente.
 3. Decida si la solicitud de un administrador o de un propietario se resuelve por sí sola; véase [Autovalidar la solicitud de un administrador](Guia-de-usuario#validar-automáticamente-la-solicitud-de-un-administrador) y [Autovalidar la solicitud de un propietario](Guia-de-usuario#validar-automáticamente-la-solicitud-de-un-propietario). Una solicitud ya resuelta nunca avisa a nadie.
-4. Escriba el mensaje de invitación que reciben los miembros y añada sus grupos de WhatsApp; véase [Mensaje de invitación](Guia-de-usuario#mensaje-de-invitación) y [Grupo de WhatsApp](Guia-de-usuario#grupo-de-whatsapp).
+4. Escriba el mensaje de invitación que reciben los miembros y añada sus grupos de WhatsApp; véase [Mensaje de invitación](Guia-de-usuario#mensaje-de-invitación) y [Grupo de WhatsApp](Guia-de-usuario#grupo-de-whatsapp). Un grupo puede ser para todos, para ciertos roles o para las personas de una clase; las noticias de una clase van entonces a su grupo desde el **Horario**.
 5. Active **Solicitudes de eliminación de reservas** si los miembros pueden pedir que se borre una reserva pasada o con registro de entrada: alguien tendrá entonces que responder.
 
 **Conviene saber**

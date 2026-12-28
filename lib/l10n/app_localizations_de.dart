@@ -12564,6 +12564,58 @@ class AppLocalizationsDe extends AppLocalizations {
   String get composerMention => 'Jemanden erwähnen';
 
   @override
+  String configurationBringsDays(Object from, Object to) {
+    return '$from bis $to';
+  }
+
+  @override
+  String configurationBringsFunctions(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Funktionen kommen dazu',
+      one: '$count Funktion kommt dazu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsHolidays(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Gesetzliche Feiertage Ihres Landes, für $count Jahre',
+      one: 'Gesetzliche Feiertage Ihres Landes, für $count Jahr',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get configurationBringsOwnPrices => 'Preise legen Sie selbst fest.';
+
+  @override
+  String configurationBringsPlaces(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Plätze',
+      one: '$count Platz',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsSettings(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einstellungen',
+      one: '$count Einstellung',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get configurationFieldCovers => 'Was er abdeckt';
 
   @override
@@ -33697,7 +33749,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String libraryDeleteConfirm(String name) {
-    return '« $name » löschen? Personen, mit denen Sie sie geteilt haben, verlieren den Zugang.';
+    return '„$name“ löschen? Personen, mit denen Sie sie geteilt haben, verlieren den Zugang.';
   }
 
   @override
@@ -33804,7 +33856,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String libraryPreviewTitle(String name) {
-    return 'Was « $name » ändern würde';
+    return 'Was „$name“ ändern würde';
   }
 
   @override
@@ -33832,6 +33884,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get librarySave => 'Diesen Raum als Vorlage speichern';
+
+  @override
+  String get librarySaveAction => 'Als Vorlage sichern';
 
   @override
   String get librarySaveDescription => 'Beschreibung (optional)';
@@ -33880,7 +33935,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String libraryShareTitle(String name) {
-    return '« $name » teilen';
+    return '„$name“ teilen';
   }
 
   @override
@@ -34716,10 +34771,20 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String localSlotPricesToSet(String names) {
+    return 'Ihre Preise: $names';
+  }
+
+  @override
   String get localSlotRecommended => 'Empfohlen';
 
   @override
   String get localSlotSite => 'Mindestens ein Standort';
+
+  @override
+  String localSlotWhoTreats(String names) {
+    return 'Wer die Termine übernimmt: $names';
+  }
 
   @override
   String get mailAddressEnterAction => 'E-Mail-Adresse eintragen';
@@ -40120,6 +40185,24 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String onboardingShowAllStarts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle zeigen ($count)',
+      one: 'Alle zeigen ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartBlank => 'Leer beginnen';
+
+  @override
+  String get onboardingStartBlankDesc =>
+      'Sie tragen alles selbst ein, jetzt oder später.';
+
+  @override
   String get onboardingStartEmpty => 'Leerer Plan';
 
   @override
@@ -40143,6 +40226,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingStepPlan => 'Ihr Raumplan';
+
+  @override
+  String get onboardingStepStart => 'Womit Sie beginnen';
 
   @override
   String get onboardingStepWhere => 'Wo';
@@ -51334,6 +51420,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'In Ihrem Land erstellt die App eine Anzahlungsrechnung nur für Geld, das schon eingegangen ist. Erfassen Sie die Zahlung im bestätigten Auftrag, dann erstellt die App die Anzahlungsrechnung dafür. Oder stellen Sie das Ganze in Rechnung.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Ein anderes Unternehmen auf dieser Installation ist bereits mit diesem Konto verbunden. Ein Konto gehört zu einem Unternehmen: Trennen Sie es zuerst dort, oder geben Sie das eigene Konto dieses Unternehmens ein.';
 
@@ -56624,7 +56714,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsWhatsappGroups =>
-      'Chat, Gruppenlink, Einladungslink, QR-Code, Aushang';
+      'Chat, Gruppenlink, Einladungslink, QR-Code, Aushang, Kurs, Nachricht senden, Mitglied entfernen';
 
   @override
   String get seatDayAhead => 'Später';
@@ -73798,6 +73888,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get templateClearFilters => 'Suche zurücksetzen';
 
   @override
+  String get templateDetailEmpty =>
+      'Diese Konfiguration enthält keine Einstellungen, die sich zeigen lassen.';
+
+  @override
   String get templateDetailNone => 'Keine Einstellung passt.';
 
   @override
@@ -73815,6 +73909,72 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String templateExportTooMany(String max) {
     return 'Höchstens $max Vorlagen pro Arbeitsmappe. Grenzen Sie die Suche zuerst ein.';
+  }
+
+  @override
+  String templateHoldsAppointments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Termine',
+      one: '$count Termin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsArticles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel',
+      one: '$count Artikel',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Unterrichtsstunden',
+      one: '$count Unterrichtsstunde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Kurse',
+      one: '$count Kurs',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsPasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Karten',
+      one: '$count Karte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Leistungen',
+      one: '$count Leistung',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -78029,6 +78189,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vatDeclInputVat => 'Abziehbare Vorsteuer';
 
   @override
+  String get vatDeclKindReverseAtHome => 'Steuerschuld beim Kunden im Inland';
+
+  @override
+  String get vatDeclKindZeroAtHome => 'steuerpflichtig zu 0 %';
+
+  @override
   String get vatDeclLipeXml => 'LIPE-XML (periodische USt-Abrechnung)';
 
   @override
@@ -79003,6 +79169,25 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get whatsappClassCancelled => 'Abgesagt';
+
+  @override
+  String whatsappClassCancelledText(String what) {
+    return 'Abgesagt: $what';
+  }
+
+  @override
+  String get whatsappClassChanged => 'Geändert';
+
+  @override
+  String whatsappClassChangedText(String what) {
+    return 'Geändert: $what';
+  }
+
+  @override
+  String get whatsappClassPlanned => 'Wie geplant';
+
+  @override
   String get whatsappFieldLabel => 'WhatsApp-Nummer';
 
   @override
@@ -79350,6 +79535,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get whatsappHint => '+49 151 23456789';
 
   @override
+  String get whatsappJoinedAsk => 'Angeben, dass Sie in der Gruppe sind?';
+
+  @override
+  String get whatsappJoinedWho =>
+      'Wenn die Gruppe nicht mehr für Sie vorgesehen ist, wird die Person, die die Gruppen verwaltet, mit Ihrem Namen daran erinnert, Sie herauszunehmen. Sie können das jederzeit zurücknehmen.';
+
+  @override
   String get whatsappNotNow => 'Jetzt nicht';
 
   @override
@@ -79395,6 +79587,27 @@ class AppLocalizationsDe extends AppLocalizations {
   String whatsappSavedTapAgain(String action) {
     return 'Ihre Nummer ist gespeichert. Bitte tippen Sie noch einmal auf „$action“.';
   }
+
+  @override
+  String get whatsappSendCopied => 'Kopiert. Fügen Sie es in der Gruppe ein.';
+
+  @override
+  String get whatsappSendMessages => 'Die letzten Nachrichten mitnehmen';
+
+  @override
+  String get whatsappSendRestricted =>
+      'Nur manche dürfen die Seite hinter dem Link öffnen.';
+
+  @override
+  String get whatsappSendTitle => 'Einen Text in die WhatsApp-Gruppe mitnehmen';
+
+  @override
+  String whatsappSendTo(String name) {
+    return 'In die Gruppe $name';
+  }
+
+  @override
+  String get whatsappSendWord => 'An WhatsApp senden';
 
   @override
   String whatsappShareAndAsk(String name) {
@@ -79443,6 +79656,44 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsappTakeBack => 'Zurücknehmen';
+
+  @override
+  String whatsappTakeOut(String name, String group) {
+    return '$name aus der Gruppe $group herausnehmen';
+  }
+
+  @override
+  String get whatsappTakeOutDone => 'Erledigt';
+
+  @override
+  String get whatsappTakeOutHint =>
+      'DesKilo weiß nicht, wer in der WhatsApp-Gruppe ist.';
+
+  @override
+  String whatsappTakeOutPlace(String name, String place, String group) {
+    return '$name hat keinen Platz mehr in $place. Soll $name noch in der Gruppe $group sein?';
+  }
+
+  @override
+  String get whatsappTakeOutSomebody => 'Jemand';
+
+  @override
+  String get whatsappTieHint =>
+      'Nur wer für die Gruppe vorgesehen ist, sieht den Weg dorthin.';
+
+  @override
+  String get whatsappTieLabel => 'WhatsApp-Gruppe';
+
+  @override
+  String get whatsappTieMoved =>
+      'Jemand anderes hat das inzwischen geändert. Bitte sehen Sie es sich noch einmal an.';
+
+  @override
+  String get whatsappTieNone => 'Keine Gruppe';
+
+  @override
+  String get whatsappTieOff =>
+      'Diese Gruppe ist ausgeschaltet, darum sieht niemand den Weg dorthin.';
 
   @override
   String get whatsappTitle => 'WhatsApp';

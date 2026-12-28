@@ -18,7 +18,7 @@ begin
   if not public.workspace_template_readable(p_template_id) then
     raise exception 'unknown template';
   end if;
-  select * into v_tpl from public.workspace_templates where id = p_template_id;
+  select * into v_tpl from public.workspace_template_read(p_template_id, p_workspace_id);
   v_compat := public.template_compatibility(v_tpl, p_groups);
   v_head := jsonb_build_object(
     'compatibility', v_compat->>'status',

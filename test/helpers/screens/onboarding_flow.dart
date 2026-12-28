@@ -7,6 +7,7 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/demo/data/business_kind_profiles.g.dart';
 import 'package:deskilo/features/workspace/application/creation_intent.dart';
 import 'package:deskilo/features/workspace/domain/business_kind.dart';
+import 'package:deskilo/features/workspace/domain/workspace_template.dart';
 import 'package:deskilo/features/workspace/providers/business_kind_providers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,8 +30,10 @@ Future<FakeWorkspaceRepository> pumpWithoutWorkspace(
   Locale? deviceLocale,
   InMemoryCreationDraftStore? draft,
   Override? kinds,
+  List<WorkspaceTemplate> templates = const [],
 }) async {
   final repo = FakeWorkspaceRepository();
+  repo.templates.addAll(templates);
   await tester.pumpWidget(
     ProviderScope(
       overrides: [

@@ -24,6 +24,8 @@ import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/mcp/domain/mcp_access_status.dart';
 import 'package:deskilo/features/mcp/domain/mcp_context.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
+import 'package:deskilo/features/members/domain/whatsapp_group.dart';
+import 'package:deskilo/features/members/providers/whatsapp_group_providers.dart';
 import 'package:deskilo/features/money/domain/accounting_connection.dart';
 import 'package:deskilo/features/money/domain/accounting_target.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
@@ -648,6 +650,16 @@ final _fixtures = <String, _Fixture>{
     ],
   ),
   // the sessions nobody is left to teach: due when the first starts, with no age of their own
+  'whatsappLeavers': _Fixture(
+    _Shape.perRecord,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace()),
+      whatsappLeaversProvider.overrideWith(
+        (ref, id) async => [for (var i = 0; i < n; i++) WhatsappLeaver(id: 'mark-$i', memberId: 'm-$i', group: 'Team')],
+      ),
+    ],
+  ),
   'openSessions': _Fixture(
     _Shape.count,
     aged: false,
@@ -1025,6 +1037,7 @@ void main() {
       'stockCountTasks',
       'stockTransfers',
       'rightsRequests',
+      'whatsappLeavers',
       'linkRequests',
       'assistantAccess',
       'lostBookings',

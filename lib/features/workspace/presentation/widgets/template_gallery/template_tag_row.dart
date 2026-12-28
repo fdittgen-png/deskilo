@@ -4,8 +4,10 @@
 // gallery's state.
 import 'package:flutter/material.dart';
 
+import '../../../../../core/l10n/context_l10n.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/ui/edge_fade_scroll.dart';
+import '../../template_words.dart';
 
 class TemplateTagRow extends StatelessWidget {
   const TemplateTagRow({super.key, required this.tags, required this.chosen, required this.onToggle});
@@ -27,7 +29,7 @@ class TemplateTagRow extends StatelessWidget {
                   padding: const EdgeInsets.only(right: AppSpacing.sm),
                   child: FilterChip(
                     key: ValueKey('template-tag-$tag'),
-                    label: Text(tag),
+                    label: Text(templateTagName(context.l10n, tag)),
                     selected: chosen.contains(tag),
                     onSelected: (on) => onToggle(tag, on: on),
                   ),

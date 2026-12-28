@@ -6244,6 +6244,12 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationBringsDays": "{from} bis {to}",
+  "configurationBringsFunctions": "{count, plural, one{{count} Funktion kommt dazu} other{{count} Funktionen kommen dazu}}",
+  "configurationBringsHolidays": "{count, plural, one{Gesetzliche Feiertage Ihres Landes, für {count} Jahr} other{Gesetzliche Feiertage Ihres Landes, für {count} Jahre}}",
+  "configurationBringsOwnPrices": "Preise legen Sie selbst fest.",
+  "configurationBringsPlaces": "{count, plural, one{{count} Platz} other{{count} Plätze}}",
+  "configurationBringsSettings": "{count, plural, one{{count} Einstellung} other{{count} Einstellungen}}",
   "configurationFieldCovers": "Was er abdeckt",
   "configurationFieldOther": "eine weitere Angabe",
   "configurationLeftChangedHere": "Hier und in der Konfiguration geändert; was hier steht, bleibt:",
@@ -17984,7 +17990,7 @@
   },
   "libraryCustomizedHere": "Hier angepasst",
   "libraryDelete": "Vorlage löschen",
-  "libraryDeleteConfirm": "« {name} » löschen? Personen, mit denen Sie sie geteilt haben, verlieren den Zugang.",
+  "libraryDeleteConfirm": "„{name}“ löschen? Personen, mit denen Sie sie geteilt haben, verlieren den Zugang.",
   "@libraryDeleteConfirm": {
     "placeholders": {
       "name": {
@@ -18029,7 +18035,7 @@
   "libraryPartial": "Ein Teil dieser Vorlage kann hier nicht angewendet werden und bleibt außen vor.",
   "libraryPlanNames": "Diese Namen reisen mit dem Plan: {names}",
   "libraryPreviewChanges": "Änderungen ansehen",
-  "libraryPreviewTitle": "Was « {name} » ändern würde",
+  "libraryPreviewTitle": "Was „{name}“ ändern würde",
   "libraryProcessOff": "{feature} aus",
   "@libraryProcessOff": {
     "description": "Template apply preview (#1330): a feature the group switches off, under its process",
@@ -18056,6 +18062,7 @@
   "libraryPublishNothing": "Wählen Sie mindestens eine Gruppe.",
   "libraryReasonFeeSchedule": "Ihre Gebührenstaffel würde als Ganzes ersetzt.",
   "librarySave": "Diesen Raum als Vorlage speichern",
+  "librarySaveAction": "Als Vorlage sichern",
   "librarySaveDescription": "Beschreibung (optional)",
   "librarySaveName": "Name der Vorlage",
   "librarySaveTags": "Schlagwörter, durch Kommas getrennt",
@@ -18069,7 +18076,7 @@
   "libraryShareEmail": "E-Mail-Adresse",
   "libraryShareHint": "Per E-Mail einladen. Die Einladung wirkt, sobald sich diese Adresse anmeldet — ob dort schon ein Konto besteht, wird nicht verraten.",
   "libraryShareNobody": "Noch niemand eingeladen.",
-  "libraryShareTitle": "« {name} » teilen",
+  "libraryShareTitle": "„{name}“ teilen",
   "@libraryShareTitle": {
     "placeholders": {
       "name": {
@@ -18507,8 +18514,10 @@
   "localSlotPaymentDetails": "Wie Mitglieder Sie bezahlen (Bankverbindung)",
   "localSlotPaymentProvider": "Ein Online-Zahlungsanbieter",
   "localSlotPrices": "Ihre Preise, wenn Sie nicht in {currency} rechnen: {names}",
+  "localSlotPricesToSet": "Ihre Preise: {names}",
   "localSlotRecommended": "Empfohlen",
   "localSlotSite": "Mindestens ein Standort",
+  "localSlotWhoTreats": "Wer die Termine übernimmt: {names}",
   "mailAddressEnterAction": "E-Mail-Adresse eintragen",
   "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
@@ -20950,6 +20959,9 @@
   "onboardingShapeTestHint": "Sicher zum Ausprobieren: Jeder Bildschirm und jedes Dokument zeigt, dass es ein Test ist. Keine echte Abrechnung.",
   "onboardingShowAllFunctions": "{count, plural, one{Alle anzeigen (1)} other{Alle anzeigen ({count})}}",
   "onboardingShowAllPlans": "{count, plural, one{Alle Pläne anzeigen (1)} other{Alle Pläne anzeigen ({count})}}",
+  "onboardingShowAllStarts": "{count, plural, one{Alle zeigen ({count})} other{Alle zeigen ({count})}}",
+  "onboardingStartBlank": "Leer beginnen",
+  "onboardingStartBlankDesc": "Sie tragen alles selbst ein, jetzt oder später.",
   "onboardingStartEmpty": "Leerer Plan",
   "onboardingStartEmptyDesc": "Sie zeichnen Ihre Räume und Tische selbst oder ergänzen sie später.",
   "onboardingStartFrom": "Beginnen mit",
@@ -20958,6 +20970,7 @@
   "onboardingStepKind": "Was machen Sie?",
   "onboardingStepName": "Name",
   "onboardingStepPlan": "Ihr Raumplan",
+  "onboardingStepStart": "Womit Sie beginnen",
   "onboardingStepWhere": "Wo",
   "onboardingStepWork": "Wie arbeiten Sie?",
   "onboardingSummaryBillingOff": "Keine echte Abrechnung: Dokumente sind als Test markiert.",
@@ -25600,6 +25613,7 @@
   },
   "refusalDecideOwn": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.",
   "refusalDecideOwnWho": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: {who}.",
+  "refusalDepositReceivedOnly": "In Ihrem Land erstellt die App eine Anzahlungsrechnung nur für Geld, das schon eingegangen ist. Erfassen Sie die Zahlung im bestätigten Auftrag, dann erstellt die App die Anzahlungsrechnung dafür. Oder stellen Sie das Ganze in Rechnung.",
   "refusalEinvoiceAccountTaken": "Ein anderes Unternehmen auf dieser Installation ist bereits mit diesem Konto verbunden. Ein Konto gehört zu einem Unternehmen: Trennen Sie es zuerst dort, oder geben Sie das eigene Konto dieses Unternehmens ein.",
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
@@ -28977,7 +28991,7 @@
   "@searchWordsSettingTakeOnMaxRows": {
     "description": "other words the setting for the lines of a file is found by, comma separated"
   },
-  "searchWordsWhatsappGroups": "Chat, Gruppenlink, Einladungslink, QR-Code, Aushang",
+  "searchWordsWhatsappGroups": "Chat, Gruppenlink, Einladungslink, QR-Code, Aushang, Kurs, Nachricht senden, Mitglied entfernen",
   "seatDayAhead": "Später",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -37201,11 +37215,18 @@
   "templateAssociationFrName": "Coworking-Verein (Frankreich)",
   "templateChangedSinceReview": "Diese Vorlage hat sich seit Ihrer Prüfung geändert. Es wurde nichts übernommen; öffnen Sie sie erneut, um die neue Version zu prüfen.",
   "templateClearFilters": "Suche zurücksetzen",
+  "templateDetailEmpty": "Diese Konfiguration enthält keine Einstellungen, die sich zeigen lassen.",
   "templateDetailNone": "Keine Einstellung passt.",
   "templateDetailSearch": "Eine Einstellung in dieser Vorlage finden",
   "templateDetails": "Inhalt ansehen",
   "templateExportResults": "Diese Ergebnisse exportieren ({count})",
   "templateExportTooMany": "Höchstens {max} Vorlagen pro Arbeitsmappe. Grenzen Sie die Suche zuerst ein.",
+  "templateHoldsAppointments": "{count, plural, one{{count} Termin} other{{count} Termine}}",
+  "templateHoldsArticles": "{count, plural, one{{count} Artikel} other{{count} Artikel}}",
+  "templateHoldsClasses": "{count, plural, one{{count} Unterrichtsstunde} other{{count} Unterrichtsstunden}}",
+  "templateHoldsCourses": "{count, plural, one{{count} Kurs} other{{count} Kurse}}",
+  "templateHoldsPasses": "{count, plural, one{{count} Karte} other{{count} Karten}}",
+  "templateHoldsServices": "{count, plural, one{{count} Leistung} other{{count} Leistungen}}",
   "templateNoMatch": "Keine Vorlage passt. Ändern Sie die Wörter, ein Schlagwort oder eine Voraussetzung.",
   "templatePlanPictureLabel": "Plan von {name}: {contents}",
   "templatePrefer": "Bevorzugen: {capability}",
@@ -39535,6 +39556,14 @@
   "@vatDeclInputVat": {
     "description": "#2357 input VAT: vatDeclInputVat"
   },
+  "vatDeclKindReverseAtHome": "Steuerschuld beim Kunden im Inland",
+  "@vatDeclKindReverseAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT."
+  },
+  "vatDeclKindZeroAtHome": "steuerpflichtig zu 0 %",
+  "@vatDeclKindZeroAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one."
+  },
   "vatDeclLipeXml": "LIPE-XML (periodische USt-Abrechnung)",
   "@vatDeclLipeXml": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclLipeXml"
@@ -40244,6 +40273,11 @@
   },
   "whatsappAskOnly": "Nur fragen",
   "whatsappAsked": "{name} fragt nach Ihrer WhatsApp-Nummer.",
+  "whatsappClassCancelled": "Abgesagt",
+  "whatsappClassCancelledText": "Abgesagt: {what}",
+  "whatsappClassChanged": "Geändert",
+  "whatsappClassChangedText": "Geändert: {what}",
+  "whatsappClassPlanned": "Wie geplant",
   "whatsappFieldLabel": "WhatsApp-Nummer",
   "whatsappFirstStep": "Der WhatsApp-Gruppe beitreten",
   "whatsappForActivity": "Die Leute einer Aktivität",
@@ -40334,6 +40368,8 @@
   "whatsappHandoverUnsure": "Falls WhatsApp nicht aufgegangen ist, kopieren Sie den Text hier.",
   "whatsappHelper": "Optional. Für Mitglieder Ihrer Orte sichtbar, damit sie Sie über WhatsApp erreichen. Leer lassen, um die Nummer nicht mehr zu teilen.",
   "whatsappHint": "+49 151 23456789",
+  "whatsappJoinedAsk": "Angeben, dass Sie in der Gruppe sind?",
+  "whatsappJoinedWho": "Wenn die Gruppe nicht mehr für Sie vorgesehen ist, wird die Person, die die Gruppen verwaltet, mit Ihrem Namen daran erinnert, Sie herauszunehmen. Sie können das jederzeit zurücknehmen.",
   "whatsappNotNow": "Jetzt nicht",
   "whatsappNotShared": "Nicht geteilt",
   "whatsappNumberElsewhere": "Diese Unterhaltung liegt auf {host}. Ihre Nummer wird dort gespeichert.",
@@ -40347,6 +40383,12 @@
   "whatsappSaveFailed": "WhatsApp-Nummer konnte nicht gespeichert werden",
   "whatsappSaved": "WhatsApp-Nummer gespeichert",
   "whatsappSavedTapAgain": "Ihre Nummer ist gespeichert. Bitte tippen Sie noch einmal auf „{action}“.",
+  "whatsappSendCopied": "Kopiert. Fügen Sie es in der Gruppe ein.",
+  "whatsappSendMessages": "Die letzten Nachrichten mitnehmen",
+  "whatsappSendRestricted": "Nur manche dürfen die Seite hinter dem Link öffnen.",
+  "whatsappSendTitle": "Einen Text in die WhatsApp-Gruppe mitnehmen",
+  "whatsappSendTo": "In die Gruppe {name}",
+  "whatsappSendWord": "An WhatsApp senden",
   "whatsappShareAndAsk": "Meine Nummer mit {name} teilen und nach der anderen fragen",
   "whatsappShareAskBody": "Sie können dabei Ihre eigene WhatsApp-Nummer mit {name} teilen. Nur {name} sieht sie, und Sie können das jederzeit zurücknehmen.",
   "whatsappShareAskMessage": "Wollen wir in WhatsApp weiterschreiben? Meine Nummer habe ich mit Ihnen geteilt. Hier können Sie Ihre eintragen und wählen, wer sie sieht: {link}",
@@ -40356,6 +40398,16 @@
   "whatsappSharedWith": "{count, plural, =0{Mit niemandem geteilt} one{Mit {count} Person geteilt} other{Mit {count} Personen geteilt}}",
   "whatsappSharesUnread": "Mit wem Sie Ihre Nummer auf {host} teilen, lässt sich gerade nicht lesen.",
   "whatsappTakeBack": "Zurücknehmen",
+  "whatsappTakeOut": "{name} aus der Gruppe {group} herausnehmen",
+  "whatsappTakeOutDone": "Erledigt",
+  "whatsappTakeOutHint": "DesKilo weiß nicht, wer in der WhatsApp-Gruppe ist.",
+  "whatsappTakeOutPlace": "{name} hat keinen Platz mehr in {place}. Soll {name} noch in der Gruppe {group} sein?",
+  "whatsappTakeOutSomebody": "Jemand",
+  "whatsappTieHint": "Nur wer für die Gruppe vorgesehen ist, sieht den Weg dorthin.",
+  "whatsappTieLabel": "WhatsApp-Gruppe",
+  "whatsappTieMoved": "Jemand anderes hat das inzwischen geändert. Bitte sehen Sie es sich noch einmal an.",
+  "whatsappTieNone": "Keine Gruppe",
+  "whatsappTieOff": "Diese Gruppe ist ausgeschaltet, darum sieht niemand den Weg dorthin.",
   "whatsappTitle": "WhatsApp",
   "windowTitle": "{place} — {business} — {app}",
   "windowTitleNoBusiness": "{place} — {app}",

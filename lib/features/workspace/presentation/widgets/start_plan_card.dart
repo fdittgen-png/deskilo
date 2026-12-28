@@ -11,7 +11,7 @@ import 'template_plan_picture.dart';
 /// One plan a new business can start from, as a card of the creation wizard; without a [template] the empty plan, which
 /// the person draws or leaves for later.
 class StartPlanCard extends ConsumerWidget {
-  const StartPlanCard({super.key, this.template, required this.selected, required this.onChosen, this.onDetails, this.autofocus = false});
+  const StartPlanCard({super.key, this.template, required this.selected, required this.onChosen, this.onDetails, this.autofocus = false, this.places = true});
 
   final WorkspaceTemplate? template;
 
@@ -25,6 +25,9 @@ class StartPlanCard extends ConsumerWidget {
 
   /// Whether the card takes the focus when its screen opens.
   final bool autofocus;
+
+  /// Whether the business books places: without a [template] the card then speaks of an empty plan, else of starting empty.
+  final bool places;
 
   /// Opens what the template holds; the empty plan has nothing to open.
   final VoidCallback? onDetails;
@@ -81,7 +84,7 @@ class StartPlanCard extends ConsumerWidget {
     final l10n = context.l10n;
     final text = Theme.of(context).textTheme;
     final template = this.template;
-    final description = template == null ? l10n.onboardingStartEmptyDesc : templateDescription(l10n, template);
+    final description = template == null ? (places ? l10n.onboardingStartEmptyDesc : l10n.onboardingStartBlankDesc) : templateDescription(l10n, template);
     final picture = template == null ? null : templatePlanPicture(context, ref, template);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -97,7 +100,7 @@ class StartPlanCard extends ConsumerWidget {
                 children: [
                   Expanded(
                     child: Text(
-                      template == null ? l10n.onboardingStartEmpty : templateName(l10n, template),
+                      template == null ? (places ? l10n.onboardingStartEmpty : l10n.onboardingStartBlank) : templateName(l10n, template),
                       style: text.titleMedium,
                     ),
                   ),

@@ -6244,6 +6244,12 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationBringsDays": "de {from} a {to}",
+  "configurationBringsFunctions": "{count, plural, one{Se añade {count} función} other{Se añaden {count} funciones}}",
+  "configurationBringsHolidays": "{count, plural, one{Días festivos de su país, para {count} año} other{Días festivos de su país, para {count} años}}",
+  "configurationBringsOwnPrices": "Usted mismo fija los precios.",
+  "configurationBringsPlaces": "{count, plural, one{{count} plaza} other{{count} plazas}}",
+  "configurationBringsSettings": "{count, plural, one{{count} ajuste} other{{count} ajustes}}",
   "configurationFieldCovers": "Lo que cubre",
   "configurationFieldOther": "otro detalle",
   "configurationLeftChangedHere": "Cambiado aquí y en la configuración; lo que hay aquí se queda:",
@@ -18056,6 +18062,7 @@
   "libraryPublishNothing": "Elija al menos un grupo.",
   "libraryReasonFeeSchedule": "Su escala de comisiones se sustituiría entera.",
   "librarySave": "Guardar este espacio como plantilla",
+  "librarySaveAction": "Crear plantilla",
   "librarySaveDescription": "Descripción (opcional)",
   "librarySaveName": "Nombre de la plantilla",
   "librarySaveTags": "Etiquetas, separadas por comas",
@@ -18507,8 +18514,10 @@
   "localSlotPaymentDetails": "Cómo le pagan los miembros (datos bancarios)",
   "localSlotPaymentProvider": "Un proveedor de pagos en línea",
   "localSlotPrices": "Sus precios, si no cuenta en {currency}: {names}",
+  "localSlotPricesToSet": "Sus precios: {names}",
   "localSlotRecommended": "Recomendado",
   "localSlotSite": "Al menos una sede",
+  "localSlotWhoTreats": "Quién atiende las citas: {names}",
   "mailAddressEnterAction": "Introducir la dirección de correo",
   "@mailAddressEnterAction": {
     "description": "Invoice page: opens the customer's record, where the missing e-mail address is entered"
@@ -20950,6 +20959,9 @@
   "onboardingShapeTestHint": "Seguro para probar: cada pantalla y cada documento indica que es una prueba. Sin facturación real.",
   "onboardingShowAllFunctions": "{count, plural, one{Mostrar todo (1)} other{Mostrar todo ({count})}}",
   "onboardingShowAllPlans": "{count, plural, one{Mostrar todos los planos (1)} other{Mostrar todos los planos ({count})}}",
+  "onboardingShowAllStarts": "{count, plural, one{Mostrar todo ({count})} other{Mostrar todo ({count})}}",
+  "onboardingStartBlank": "Empezar vacío",
+  "onboardingStartBlankDesc": "Usted introduce todo, ahora o más tarde.",
   "onboardingStartEmpty": "Plano vacío",
   "onboardingStartEmptyDesc": "Usted dibuja sus salas y mesas, o las añade más tarde.",
   "onboardingStartFrom": "Partir de",
@@ -20958,6 +20970,7 @@
   "onboardingStepKind": "¿A qué se dedica?",
   "onboardingStepName": "Nombre",
   "onboardingStepPlan": "Su plano",
+  "onboardingStepStart": "Su punto de partida",
   "onboardingStepWhere": "Dónde",
   "onboardingStepWork": "¿Cómo trabaja?",
   "onboardingSummaryBillingOff": "Sin facturación real: los documentos se marcan como prueba.",
@@ -25600,6 +25613,7 @@
   },
   "refusalDecideOwn": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó.",
   "refusalDecideOwnWho": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó. Quién puede: {who}.",
+  "refusalDepositReceivedOnly": "En su país la aplicación solo emite una factura de anticipo por el dinero ya recibido. Registre el pago en el pedido confirmado y la aplicación emitirá la factura de anticipo correspondiente. O facture el total.",
   "refusalEinvoiceAccountTaken": "Otra empresa de esta instalación ya está conectada con esta cuenta. Una cuenta sirve a una sola empresa: desconéctela primero allí o introduzca la cuenta propia de esta empresa.",
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
@@ -28977,7 +28991,7 @@
   "@searchWordsSettingTakeOnMaxRows": {
     "description": "other words the setting for the lines of a file is found by, comma separated"
   },
-  "searchWordsWhatsappGroups": "chat, enlace del grupo, enlace de invitación, código QR, cartel",
+  "searchWordsWhatsappGroups": "chat, enlace del grupo, enlace de invitación, código QR, cartel, clase, enviar mensaje, quitar miembro",
   "seatDayAhead": "Por venir",
   "@seatDayAhead": {
     "description": "#903 seat day timeline: seatDayAhead"
@@ -37201,11 +37215,18 @@
   "templateAssociationFrName": "Asociación de coworking (Francia)",
   "templateChangedSinceReview": "Esta plantilla cambió desde que la revisó. No se aplicó nada; ábrala de nuevo para revisar la nueva versión.",
   "templateClearFilters": "Borrar la búsqueda",
+  "templateDetailEmpty": "Esta configuración no tiene ajustes que mostrar.",
   "templateDetailNone": "Ningún ajuste coincide.",
   "templateDetailSearch": "Buscar un ajuste en esta plantilla",
   "templateDetails": "Ver el contenido",
   "templateExportResults": "Exportar estos resultados ({count})",
   "templateExportTooMany": "Como máximo {max} plantillas por libro. Acote primero la búsqueda.",
+  "templateHoldsAppointments": "{count, plural, one{{count} cita} other{{count} citas}}",
+  "templateHoldsArticles": "{count, plural, one{{count} artículo} other{{count} artículos}}",
+  "templateHoldsClasses": "{count, plural, one{{count} clase} other{{count} clases}}",
+  "templateHoldsCourses": "{count, plural, one{{count} curso} other{{count} cursos}}",
+  "templateHoldsPasses": "{count, plural, one{{count} bono} other{{count} bonos}}",
+  "templateHoldsServices": "{count, plural, one{{count} servicio} other{{count} servicios}}",
   "templateNoMatch": "Ninguna plantilla coincide. Cambie las palabras, una etiqueta o un requisito.",
   "templatePlanPictureLabel": "Plano de {name}: {contents}",
   "templatePrefer": "Preferir: {capability}",
@@ -39535,6 +39556,14 @@
   "@vatDeclInputVat": {
     "description": "#2357 input VAT: vatDeclInputVat"
   },
+  "vatDeclKindReverseAtHome": "inversión del sujeto pasivo en el país",
+  "@vatDeclKindReverseAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT."
+  },
+  "vatDeclKindZeroAtHome": "sujeto al 0 %",
+  "@vatDeclKindZeroAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one."
+  },
   "vatDeclLipeXml": "XML LIPE (liquidación periódica del IVA)",
   "@vatDeclLipeXml": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclLipeXml"
@@ -40244,6 +40273,11 @@
   },
   "whatsappAskOnly": "Solo preguntar",
   "whatsappAsked": "{name} pide su número de WhatsApp.",
+  "whatsappClassCancelled": "Cancelado",
+  "whatsappClassCancelledText": "Cancelado: {what}",
+  "whatsappClassChanged": "Cambiado",
+  "whatsappClassChangedText": "Cambiado: {what}",
+  "whatsappClassPlanned": "Según lo previsto",
   "whatsappFieldLabel": "Número de WhatsApp",
   "whatsappFirstStep": "Unirse al grupo de WhatsApp",
   "whatsappForActivity": "Las personas de una actividad",
@@ -40334,6 +40368,8 @@
   "whatsappHandoverUnsure": "Si WhatsApp no se ha abierto, copie el texto aquí.",
   "whatsappHelper": "Opcional. Visible para los miembros de sus lugares para que puedan contactarle por WhatsApp. Déjelo vacío para dejar de compartirlo.",
   "whatsappHint": "+34 612 34 56 78",
+  "whatsappJoinedAsk": "¿Indicar que usted está en el grupo?",
+  "whatsappJoinedWho": "Cuando el grupo ya no sea para usted, quien gestiona los grupos recibe un recordatorio con su nombre para sacarle del grupo. Puede retirarlo en cualquier momento.",
   "whatsappNotNow": "Ahora no",
   "whatsappNotShared": "No compartido",
   "whatsappNumberElsewhere": "Esta conversación está en {host}. Su número se guarda allí.",
@@ -40347,6 +40383,12 @@
   "whatsappSaveFailed": "No se pudo guardar el número de WhatsApp",
   "whatsappSaved": "Número de WhatsApp guardado",
   "whatsappSavedTapAgain": "Su número está guardado. Toque de nuevo «{action}».",
+  "whatsappSendCopied": "Copiado. Péguelo en el grupo.",
+  "whatsappSendMessages": "Llevar los últimos mensajes",
+  "whatsappSendRestricted": "Solo algunas personas pueden abrir la página del enlace.",
+  "whatsappSendTitle": "Llevar un texto al grupo de WhatsApp",
+  "whatsappSendTo": "Al grupo {name}",
+  "whatsappSendWord": "Enviar a WhatsApp",
   "whatsappShareAndAsk": "Compartir mi número con {name} y pedir el suyo",
   "whatsappShareAskBody": "Al mismo tiempo puede compartir su propio número de WhatsApp con {name}. Solo {name} lo ve, y usted puede retirarlo en cualquier momento.",
   "whatsappShareAskMessage": "¿Seguimos en WhatsApp? He compartido mi número con usted. Aquí puede escribir el suyo y elegir quién lo ve: {link}",
@@ -40356,6 +40398,16 @@
   "whatsappSharedWith": "{count, plural, =0{No compartido con nadie} one{Compartido con {count} persona} other{Compartido con {count} personas}}",
   "whatsappSharesUnread": "Ahora no se puede leer con quién comparte su número en {host}.",
   "whatsappTakeBack": "Retirar",
+  "whatsappTakeOut": "Sacar a {name} del grupo {group}",
+  "whatsappTakeOutDone": "Hecho",
+  "whatsappTakeOutHint": "DesKilo no sabe quién está en el grupo de WhatsApp.",
+  "whatsappTakeOutPlace": "{name} ya no tiene plaza en {place}. ¿Debe seguir {name} en el grupo {group}?",
+  "whatsappTakeOutSomebody": "Alguien",
+  "whatsappTieHint": "Solo las personas a las que está destinado el grupo ven el camino.",
+  "whatsappTieLabel": "Grupo de WhatsApp",
+  "whatsappTieMoved": "Otra persona lo ha cambiado mientras tanto. Mírelo otra vez.",
+  "whatsappTieNone": "Ningún grupo",
+  "whatsappTieOff": "Este grupo está desactivado, así que nadie ve el camino.",
   "whatsappTitle": "WhatsApp",
   "windowTitle": "{place} — {business} — {app}",
   "windowTitleNoBusiness": "{place} — {app}",

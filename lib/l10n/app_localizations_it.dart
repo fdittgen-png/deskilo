@@ -12534,6 +12534,58 @@ class AppLocalizationsIt extends AppLocalizations {
   String get composerMention => 'Menziona qualcuno';
 
   @override
+  String configurationBringsDays(Object from, Object to) {
+    return 'da $from a $to';
+  }
+
+  @override
+  String configurationBringsFunctions(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Si aggiungono $count funzionalità',
+      one: 'Si aggiunge $count funzionalità',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsHolidays(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Giorni festivi del suo Paese, per $count anni',
+      one: 'Giorni festivi del suo Paese, per $count anno',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get configurationBringsOwnPrices => 'I prezzi li stabilisce lei.';
+
+  @override
+  String configurationBringsPlaces(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count posti',
+      one: '$count posto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsSettings(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count impostazioni',
+      one: '$count impostazione',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get configurationFieldCovers => 'Che cosa copre';
 
   @override
@@ -33768,6 +33820,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get librarySave => 'Salva questo spazio come modello';
 
   @override
+  String get librarySaveAction => 'Crea un modello';
+
+  @override
   String get librarySaveDescription => 'Descrizione (facoltativa)';
 
   @override
@@ -34650,10 +34705,20 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String localSlotPricesToSet(String names) {
+    return 'I suoi prezzi: $names';
+  }
+
+  @override
   String get localSlotRecommended => 'Consigliato';
 
   @override
   String get localSlotSite => 'Almeno una sede';
+
+  @override
+  String localSlotWhoTreats(String names) {
+    return 'Chi segue gli appuntamenti: $names';
+  }
 
   @override
   String get mailAddressEnterAction => 'Inserisci l\'indirizzo e-mail';
@@ -40062,6 +40127,24 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String onboardingShowAllStarts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostra tutto ($count)',
+      one: 'Mostra tutto ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartBlank => 'Inizia da vuoto';
+
+  @override
+  String get onboardingStartBlankDesc =>
+      'Inserisce tutto lei, ora o più tardi.';
+
+  @override
   String get onboardingStartEmpty => 'Pianta vuota';
 
   @override
@@ -40085,6 +40168,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get onboardingStepPlan => 'La Sua planimetria';
+
+  @override
+  String get onboardingStepStart => 'Da dove parte';
 
   @override
   String get onboardingStepWhere => 'Dove';
@@ -51255,6 +51341,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'Nel suo paese l\'app emette una fattura di acconto solo per il denaro già incassato. Registri il pagamento sull\'ordine confermato e l\'app emetterà la fattura di acconto corrispondente. Oppure fatturi il totale.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Un\'altra azienda di questa installazione è già collegata a questo account. Un account serve una sola azienda: lo scolleghi prima lì, oppure inserisca l\'account di questa azienda.';
 
@@ -56535,7 +56625,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsWhatsappGroups =>
-      'chat, link del gruppo, link di invito, codice QR, locandina';
+      'chat, link del gruppo, link di invito, codice QR, locandina, lezione, inviare messaggio, togliere membro';
 
   @override
   String get seatDayAhead => 'Più tardi';
@@ -73677,6 +73767,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get templateClearFilters => 'Cancella la ricerca';
 
   @override
+  String get templateDetailEmpty =>
+      'Questa configurazione non ha impostazioni da mostrare.';
+
+  @override
   String get templateDetailNone => 'Nessuna impostazione corrisponde.';
 
   @override
@@ -73693,6 +73787,72 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String templateExportTooMany(String max) {
     return 'Al massimo $max modelli per cartella. Restringa prima la ricerca.';
+  }
+
+  @override
+  String templateHoldsAppointments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count appuntamenti',
+      one: '$count appuntamento',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsArticles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articoli',
+      one: '$count articolo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lezioni',
+      one: '$count lezione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count corsi',
+      one: '$count corso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsPasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count carnet',
+      one: '$count carnet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servizi',
+      one: '$count servizio',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -77904,6 +78064,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get vatDeclInputVat => 'IVA detraibile';
 
   @override
+  String get vatDeclKindReverseAtHome => 'inversione contabile nel Paese';
+
+  @override
+  String get vatDeclKindZeroAtHome => 'imponibile allo 0 %';
+
+  @override
   String get vatDeclLipeXml => 'XML LIPE (liquidazione periodica IVA)';
 
   @override
@@ -78877,6 +79043,25 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get whatsappClassCancelled => 'Annullato';
+
+  @override
+  String whatsappClassCancelledText(String what) {
+    return 'Annullato: $what';
+  }
+
+  @override
+  String get whatsappClassChanged => 'Modificato';
+
+  @override
+  String whatsappClassChangedText(String what) {
+    return 'Modificato: $what';
+  }
+
+  @override
+  String get whatsappClassPlanned => 'Come previsto';
+
+  @override
   String get whatsappFieldLabel => 'Numero WhatsApp';
 
   @override
@@ -79220,6 +79405,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get whatsappHint => '+39 333 123 4567';
 
   @override
+  String get whatsappJoinedAsk => 'Indicare che lei è nel gruppo?';
+
+  @override
+  String get whatsappJoinedWho =>
+      'Quando il gruppo non è più destinato a lei, chi gestisce i gruppi riceve un promemoria con il suo nome per toglierla. Può ritirarlo in qualsiasi momento.';
+
+  @override
   String get whatsappNotNow => 'Non ora';
 
   @override
@@ -79262,6 +79454,27 @@ class AppLocalizationsIt extends AppLocalizations {
   String whatsappSavedTapAgain(String action) {
     return 'Il suo numero è salvato. Tocchi di nuovo «$action».';
   }
+
+  @override
+  String get whatsappSendCopied => 'Copiato. Lo incolli nel gruppo.';
+
+  @override
+  String get whatsappSendMessages => 'Portare gli ultimi messaggi';
+
+  @override
+  String get whatsappSendRestricted =>
+      'Solo alcune persone possono aprire la pagina del link.';
+
+  @override
+  String get whatsappSendTitle => 'Portare un testo nel gruppo WhatsApp';
+
+  @override
+  String whatsappSendTo(String name) {
+    return 'Nel gruppo $name';
+  }
+
+  @override
+  String get whatsappSendWord => 'Inviare a WhatsApp';
 
   @override
   String whatsappShareAndAsk(String name) {
@@ -79310,6 +79523,43 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get whatsappTakeBack => 'Ritira';
+
+  @override
+  String whatsappTakeOut(String name, String group) {
+    return 'Togliere $name dal gruppo $group';
+  }
+
+  @override
+  String get whatsappTakeOutDone => 'Fatto';
+
+  @override
+  String get whatsappTakeOutHint => 'DesKilo non sa chi è nel gruppo WhatsApp.';
+
+  @override
+  String whatsappTakeOutPlace(String name, String place, String group) {
+    return '$name non ha più un posto in $place. $name deve restare nel gruppo $group?';
+  }
+
+  @override
+  String get whatsappTakeOutSomebody => 'Qualcuno';
+
+  @override
+  String get whatsappTieHint =>
+      'Solo le persone a cui è destinato il gruppo vedono come arrivarci.';
+
+  @override
+  String get whatsappTieLabel => 'Gruppo WhatsApp';
+
+  @override
+  String get whatsappTieMoved =>
+      'Qualcun altro lo ha modificato nel frattempo. Controlli ancora una volta.';
+
+  @override
+  String get whatsappTieNone => 'Nessun gruppo';
+
+  @override
+  String get whatsappTieOff =>
+      'Questo gruppo è disattivato, quindi nessuno vede come arrivarci.';
 
   @override
   String get whatsappTitle => 'WhatsApp';

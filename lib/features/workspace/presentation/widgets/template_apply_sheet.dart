@@ -19,7 +19,6 @@ import '../../../../core/ui/open_modal.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/apply_template.dart';
 import '../../application/local_needs.dart';
-import '../../domain/local_setup.dart';
 import '../../domain/template_preview.dart';
 import '../../domain/template_process_view.dart';
 import '../../domain/workspace_feature.dart';
@@ -171,11 +170,12 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
                 .join(', ')),
     ];
     if (notes.isNotEmpty) AppSnack.info(context, notes.join('\n'));
-    final needs = selected.contains(TemplateGroup.pricingCredits.wire) ? await teachersToChoose(ref, widget.template.id) : const <LocalSlot>[];
+    final left = await stillToDo(ref, widget.workspaceId, widget.template.id,
+        choices: selected.contains(TemplateGroup.pricingCredits.wire));
     if (!mounted) return;
     // What did not arrive and what is still to be done, with the way to its page.
     final route = await showConfigurationRefusals(
-        context, result.refused, ConfigurationOrigin.template, needs: needs);
+        context, result.refused, ConfigurationOrigin.template, needs: left.needs, ready: left.ready);
     if (!mounted) return;
     final router = route == null ? null : GoRouter.of(context);
     Navigator.of(context).pop(count);
@@ -194,7 +194,11 @@ class _TemplateApplySheetState extends ConsumerState<TemplateApplySheet> {
     return _GroupRow(
       key: ValueKey('template-group-${g.wire}'),
       title: templateGroupLabel(l10n, g.group),
-      state: [stateLabel(l10n, g.state), if (g.customized) l10n.libraryCustomizedHere].join(' · '),
+      state: [
+        stateLabel(l10n, g.state),
+        if (g.customized) l10n.libraryCustomizedHere,
+        if (!g.arrives.isEmpty) contentsWords(l10n, g.arrives),
+      ].join(' · '),
       reason: whole ? l10n.libraryReasonFeeSchedule : (g.notes.isEmpty ? reasonText(l10n, g.reason) : null),
       notes: [
         for (final n in g.notes)

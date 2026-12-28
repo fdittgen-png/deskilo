@@ -86,7 +86,7 @@ Usted decide qué canales existen en su espacio y a quién se le pide decidir qu
 1. Abra [Funciones](help:user.features.switch) y revise los interruptores de notificación: **Notificaciones push**, **Notificaciones entre miembros**, **Pestaña Eventos**, **Agrupación de notificaciones**, **Recordatorios de pago**, **Recordatorios de pago automáticos** e **Integración con WhatsApp**.
 2. Fije las [reglas de validación](help:user.validation.overview): para cada tipo de solicitud, cuántas validaciones se exigen y quién puede darlas. Esto decide a quién se le pregunta, y por tanto quién ve una decisión pendiente.
 3. Decida si la solicitud de un administrador o de un propietario se resuelve por sí sola; véase [Autovalidar la solicitud de un administrador](help:user.validation.auto-validate-admin) y [Autovalidar la solicitud de un propietario](help:user.validation.auto-validate-owner). Una solicitud ya resuelta nunca avisa a nadie.
-4. Escriba el mensaje de invitación que reciben los miembros y añada sus grupos de WhatsApp; véase [Mensaje de invitación](help:user.workspace.settings.invitation-message) y [Grupo de WhatsApp](help:user.workspace.settings.whatsapp-group).
+4. Escriba el mensaje de invitación que reciben los miembros y añada sus grupos de WhatsApp; véase [Mensaje de invitación](help:user.workspace.settings.invitation-message) y [Grupo de WhatsApp](help:user.workspace.settings.whatsapp-group). Un grupo puede ser para todos, para ciertos roles o para las personas de una clase; las noticias de una clase van entonces a su grupo desde el **Horario**.
 5. Active **Solicitudes de eliminación de reservas** si los miembros pueden pedir que se borre una reserva pasada o con registro de entrada: alguien tendrá entonces que responder.
 
 **Conviene saber**

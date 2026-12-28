@@ -24,7 +24,7 @@ begin
   select coalesce(jsonb_object_agg(k, v_rules->k), '{}'::jsonb) into v_current
     from unnest(v_keys) k where v_rules ? k;
 
-  select t.name, a.template_key, a.template_version,
+  select (public.workspace_template_read(t.id, p_workspace_id)).name, a.template_key, a.template_version,
          (select coalesce(jsonb_object_agg(k, t.configuration->'workspace'->'booking_rules'->k), '{}'::jsonb)
             from unnest(v_keys) k
            where coalesce(t.configuration->'workspace'->'booking_rules', '{}'::jsonb) ? k)

@@ -18532,6 +18532,42 @@ abstract class AppLocalizations {
   /// **'Mention someone'**
   String get composerMention;
 
+  /// Opening days in a row, by the first and the last: "Monday to Saturday"; {from} and {to} are names of days in lower case where the language has it
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String configurationBringsDays(Object from, Object to);
+
+  /// How many functions a configuration switches on that a new business does not have by itself
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} feature is added} other{{count} features are added}}'**
+  String configurationBringsFunctions(num count);
+
+  /// Closing days a configuration brings: the public holidays of the country, {count} is the number of years
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Public holidays of your country, for {count} year} other{Public holidays of your country, for {count} years}}'**
+  String configurationBringsHolidays(num count);
+
+  /// Said once on the page of a configuration: it states no price
+  ///
+  /// In en, this message translates to:
+  /// **'You set the prices yourself.'**
+  String get configurationBringsOwnPrices;
+
+  /// The places of a class or a room on the page of what a configuration brings: "12 places"
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} place} other{{count} places}}'**
+  String configurationBringsPlaces(num count);
+
+  /// The line that opens the list of all settings of a configuration, {count} is their number
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} setting} other{{count} settings}}'**
+  String configurationBringsSettings(num count);
+
   /// Name of a field: what a pass covers
   ///
   /// In en, this message translates to:
@@ -51023,7 +51059,7 @@ abstract class AppLocalizations {
   /// Shown as the body of a dialog in workspace library screen (workspace). Placeholders: {name} (String).
   ///
   /// In en, this message translates to:
-  /// **'Delete « {name} »? People you shared it with lose access.'**
+  /// **'Delete “{name}”? People you shared it with lose access.'**
   String libraryDeleteConfirm(String name);
 
   /// Shown as a title in template gallery (workspace).
@@ -51203,7 +51239,7 @@ abstract class AppLocalizations {
   /// Template apply preview (#1280): libraryPreviewTitle
   ///
   /// In en, this message translates to:
-  /// **'What « {name} » would change'**
+  /// **'What “{name}” would change'**
   String libraryPreviewTitle(String name);
 
   /// Template apply preview (#1330): a feature the group switches off, under its process
@@ -51247,6 +51283,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save this space as a template'**
   String get librarySave;
+
+  /// The ready-made configurations: librarySaveAction, short for the bar of the library
+  ///
+  /// In en, this message translates to:
+  /// **'Save as template'**
+  String get librarySaveAction;
 
   /// Shown as the label of a field in save template sheet (workspace).
   ///
@@ -51329,7 +51371,7 @@ abstract class AppLocalizations {
   /// Shown as a text in template share sheet (workspace). Placeholders: {name} (String).
   ///
   /// In en, this message translates to:
-  /// **'Share « {name} »'**
+  /// **'Share “{name}”'**
   String libraryShareTitle(String name);
 
   /// Shown as a title in workspace library screen (workspace).
@@ -52586,6 +52628,12 @@ abstract class AppLocalizations {
   /// **'Your prices, if you do not count in {currency}: {names}'**
   String localSlotPrices(String currency, String names);
 
+  /// The ready-made configurations: localSlotPricesToSet
+  ///
+  /// In en, this message translates to:
+  /// **'Your prices: {names}'**
+  String localSlotPricesToSet(String names);
+
   /// #1656 local_setup
   ///
   /// In en, this message translates to:
@@ -52597,6 +52645,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At least one site'**
   String get localSlotSite;
+
+  /// The ready-made configurations: localSlotWhoTreats
+  ///
+  /// In en, this message translates to:
+  /// **'Who takes the appointments: {names}'**
+  String localSlotWhoTreats(String names);
 
   /// Invoice page: opens the customer's record, where the missing e-mail address is entered
   ///
@@ -61214,6 +61268,24 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Show all plans (1)} other{Show all plans ({count})}}'**
   String onboardingShowAllPlans(int count);
 
+  /// The ready-made configurations: onboardingShowAllStarts
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show all ({count})} other{Show all ({count})}}'**
+  String onboardingShowAllStarts(int count);
+
+  /// The ready-made configurations: onboardingStartBlank
+  ///
+  /// In en, this message translates to:
+  /// **'Start empty'**
+  String get onboardingStartBlank;
+
+  /// The ready-made configurations: onboardingStartBlankDesc
+  ///
+  /// In en, this message translates to:
+  /// **'You enter everything yourself, now or later.'**
+  String get onboardingStartBlankDesc;
+
   /// Shown as a title in onboarding screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -61261,6 +61333,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan'**
   String get onboardingStepPlan;
+
+  /// The ready-made configurations: onboardingStepStart
+  ///
+  /// In en, this message translates to:
+  /// **'What you start with'**
+  String get onboardingStepStart;
 
   /// #1303 staged onboarding: onboardingStepWhere
   ///
@@ -77692,6 +77770,12 @@ abstract class AppLocalizations {
   /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
   String refusalDecideOwnWho(String who);
 
+  /// Refusal DKQ18 with the reason received_only: a deposit was asked on a quote or an order before the money came in, in a country where the app makes a deposit invoice only for money received on an order
+  ///
+  /// In en, this message translates to:
+  /// **'The app makes a deposit invoice in your country only for money that has come in. Record the payment on the confirmed order, and the app makes the deposit invoice for it. Or invoice the whole.'**
+  String get refusalDepositReceivedOnly;
+
   /// Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one
   ///
   /// In en, this message translates to:
@@ -85523,7 +85607,7 @@ abstract class AppLocalizations {
   /// Other words people search for when they mean the WhatsApp groups in the settings.
   ///
   /// In en, this message translates to:
-  /// **'chat, group link, invitation link, QR code, poster'**
+  /// **'chat, group link, invitation link, QR code, poster, class, send message, remove member'**
   String get searchWordsWhatsappGroups;
 
   /// #903 seat day timeline: seatDayAhead
@@ -111313,6 +111397,12 @@ abstract class AppLocalizations {
   /// **'Clear the search'**
   String get templateClearFilters;
 
+  /// The ready-made configurations: templateDetailEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'This configuration has no settings to show.'**
+  String get templateDetailEmpty;
+
   /// #1660 template_why_match
   ///
   /// In en, this message translates to:
@@ -111342,6 +111432,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At most {max} templates per workbook. Narrow the search first.'**
   String templateExportTooMany(String max);
+
+  /// The ready-made configurations: templateHoldsAppointments
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} appointment} other{{count} appointments}}'**
+  String templateHoldsAppointments(int count);
+
+  /// The ready-made configurations: templateHoldsArticles
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} article} other{{count} articles}}'**
+  String templateHoldsArticles(int count);
+
+  /// The ready-made configurations: templateHoldsClasses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class} other{{count} classes}}'**
+  String templateHoldsClasses(int count);
+
+  /// The ready-made configurations: templateHoldsCourses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} course} other{{count} courses}}'**
+  String templateHoldsCourses(int count);
+
+  /// The ready-made configurations: templateHoldsPasses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} pass} other{{count} passes}}'**
+  String templateHoldsPasses(int count);
+
+  /// The ready-made configurations: templateHoldsServices
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} service} other{{count} services}}'**
+  String templateHoldsServices(int count);
 
   /// #1660 template_why_match
   ///
@@ -117704,6 +117830,18 @@ abstract class AppLocalizations {
   /// **'Deductible VAT'**
   String get vatDeclInputVat;
 
+  /// One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'reverse charge at home'**
+  String get vatDeclKindReverseAtHome;
+
+  /// One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one.
+  ///
+  /// In en, this message translates to:
+  /// **'taxed at 0 %'**
+  String get vatDeclKindZeroAtHome;
+
   /// #2363 VAT filing files (ES, IT): vatDeclLipeXml
   ///
   /// In en, this message translates to:
@@ -119227,6 +119365,36 @@ abstract class AppLocalizations {
   /// **'{name} asks for your WhatsApp number.'**
   String whatsappAsked(String name);
 
+  /// One of three ways to begin the text about a class: it does not take place.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get whatsappClassCancelled;
+
+  /// The text about a class that does not take place; what is the class with its day, time and room.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: {what}'**
+  String whatsappClassCancelledText(String what);
+
+  /// One of three ways to begin the text about a class: it was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get whatsappClassChanged;
+
+  /// The text about a class that was changed; what is the class with its day, time and room.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed: {what}'**
+  String whatsappClassChangedText(String what);
+
+  /// One of three ways to begin the text about a class: nothing changed.
+  ///
+  /// In en, this message translates to:
+  /// **'As planned'**
+  String get whatsappClassPlanned;
+
   /// Label of the WhatsApp number input
   ///
   /// In en, this message translates to:
@@ -119767,6 +119935,18 @@ abstract class AppLocalizations {
   /// **'+44 7912 345678'**
   String get whatsappHint;
 
+  /// The question before somebody marks themselves as being in a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Say that you are in the group?'**
+  String get whatsappJoinedAsk;
+
+  /// Says who is reminded, and with what, once the group is no longer for the person.
+  ///
+  /// In en, this message translates to:
+  /// **'When the group is no longer meant for you, whoever manages the groups is reminded with your name to take you out. You can take this back at any time.'**
+  String get whatsappJoinedWho;
+
   /// Puts the question for the number away
   ///
   /// In en, this message translates to:
@@ -119845,6 +120025,42 @@ abstract class AppLocalizations {
   /// **'Your number is saved. Please tap “{action}” again.'**
   String whatsappSavedTapAgain(String action);
 
+  /// Said after the text was copied, because WhatsApp takes no text with an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it in the group.'**
+  String get whatsappSendCopied;
+
+  /// The switch, off at the start, that adds the last messages of the conversation to the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the last messages along'**
+  String get whatsappSendMessages;
+
+  /// Stands beside a link to a page not everybody of the group may open.
+  ///
+  /// In en, this message translates to:
+  /// **'Only some people may open the page behind the link.'**
+  String get whatsappSendRestricted;
+
+  /// The title of the sheet that takes a text to a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a text to the WhatsApp group'**
+  String get whatsappSendTitle;
+
+  /// Names the only WhatsApp group the text can go to.
+  ///
+  /// In en, this message translates to:
+  /// **'To the group {name}'**
+  String whatsappSendTo(String name);
+
+  /// The button on the page of a class that prepares a text about it for a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to WhatsApp'**
+  String get whatsappSendWord;
+
   /// Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs
   ///
   /// In en, this message translates to:
@@ -119898,6 +120114,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take back'**
   String get whatsappTakeBack;
+
+  /// A line of What needs you: somebody is no longer meant for a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out of the group {group}'**
+  String whatsappTakeOut(String name, String group);
+
+  /// The button that says somebody was taken out of the WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get whatsappTakeOutDone;
+
+  /// Under the line that asks to take somebody out of a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo does not know who is in the WhatsApp group.'**
+  String get whatsappTakeOutHint;
+
+  /// A line of What needs you, softer: somebody had no place in a class, a course or an activity for 14 days.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has no place in {place} any more. Is {name} still to be in the group {group}?'**
+  String whatsappTakeOutPlace(String name, String place, String group);
+
+  /// Stands for the name in the line about a WhatsApp group when the name of the person is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody'**
+  String get whatsappTakeOutSomebody;
+
+  /// Under the choice of the WhatsApp group of a conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the people the group is meant for see the way into it.'**
+  String get whatsappTieHint;
+
+  /// The choice of the WhatsApp group a conversation goes on in.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp group'**
+  String get whatsappTieLabel;
+
+  /// Said when two administrators change the WhatsApp group of a conversation at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this in the meantime. Please look at it once more.'**
+  String get whatsappTieMoved;
+
+  /// The choice that ties a conversation to no WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'No group'**
+  String get whatsappTieNone;
+
+  /// Under the choice when the chosen WhatsApp group is switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is switched off, so nobody sees the way into it.'**
+  String get whatsappTieOff;
 
   /// Settings tile and dialog title of the opt-in WhatsApp number on my profile (#223)
   ///

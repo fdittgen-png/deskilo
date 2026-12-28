@@ -17,6 +17,15 @@ import 'demo_quote_book.dart';
 import 'demo_quote_records.dart';
 import 'demo_quotes_domain.dart';
 
+/// Refuses a deposit asked before its money in [country] where none can be asked, by the server's rule: the refusal says
+/// whether money received on an order would get its deposit invoice there.
+void refuseDepositBeforeMoney(String country) {
+  final reference = demoTaxReference();
+  if (reference.quoteDepositSupported(country)) return;
+  throw QuoteDepositRefusal(
+    reference.depositOnlyReceived(country) ? QuoteDepositRefusalKind.receivedOnly : QuoteDepositRefusalKind.country);
+}
+
 /// One part of a deposit: what is asked at one rate and category, for goods or for a service. Its `sells` is the word
 /// all its lines agree on, where at least one of them was asked and answered.
 typedef DemoDepositPart = ({
@@ -178,9 +187,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
   DemoQuote _askable(String workspaceId, String quoteId) {
     final q = _b.find(workspaceId, quoteId);
     final deposits = _commands.deposits;
-    if (!demoTaxReference().quoteDepositSupported(deposits.countryOf(workspaceId))) {
-      throw const QuoteDepositRefusal(QuoteDepositRefusalKind.country);
-    }
+    refuseDepositBeforeMoney(deposits.countryOf(workspaceId));
     if (q.status != QuoteStatus.accepted ||
         _b.orderOf(workspaceId, quoteId)?.status == 'invoiced' ||
         deposits.standing(quoteId) != null) {
