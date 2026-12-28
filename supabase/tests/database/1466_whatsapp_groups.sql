@@ -60,7 +60,7 @@ create or replace function pg_temp.direct(p_user int, p_link text) returns text 
   select coalesce(pg_temp.run_as(p_user, format('update public.workspaces set whatsapp_group = %L where id = %L returning whatsapp_group', p_link, pg_temp.u(101))), '') $f$;
 create or replace function pg_temp.mark(p_user int, p_group int, p_mark text, p_on boolean, p_version int default null) returns text language sql as $f$
   select case when a like 'ERR%' then a when (a::jsonb -> p_mark)::boolean then p_mark else '' end
-    from pg_temp.run_as(p_user, format('select public.whatsapp_group_mark_v1(%L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_group), p_mark, p_on,
+    from pg_temp.run_as(p_user, format('select public.whatsapp_group_mark_v1(%L, %L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(p_group), gen_random_uuid(), p_mark, p_on,
            coalesce(p_version, (select link_version from public.workspace_whatsapp_groups where id = pg_temp.u(p_group))))) a $f$;
 create or replace function pg_temp.notices() returns text language sql volatile as $f$
   select count(*)::text from public.events where type = 'whatsapp_link_broken' and not (payload ? 'ended') $f$;

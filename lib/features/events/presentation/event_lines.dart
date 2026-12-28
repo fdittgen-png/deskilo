@@ -355,7 +355,7 @@ String _einvoiceOutcomeUnknownLine(AppLocalizations l10n, WorkspaceEvent event) 
 
 /// The two notices about a link: one asked of the business, and one of a WhatsApp group that does not work.
 String _linkNoticeLine(AppLocalizations l10n, WorkspaceEvent event) => event.type == EventType.whatsappLinkBroken
-    ? _untilEnded(event, l10n.eventWhatsappLinkBroken('${event.payload['name'] ?? ''}'), l10n.eventWhatsappLinkBrokenEnded)
+    ? _untilEnded(event, l10n.eventWhatsappLinkBroken(event.whatsappGroupName), l10n.eventWhatsappLinkBrokenEnded)
     : _billingPartyLinkLine(l10n, event);
 
 /// #4168 — a business that bills this one asks to confirm its customer is this

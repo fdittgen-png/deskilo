@@ -2,8 +2,6 @@
 //
 // The WhatsApp groups of a business: what a person is given of those meant for them, what those who manage them see, and where both are
 // read and written. WhatsApp keeps the groups; DesKilo keeps the invitation and for whom it is.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
-import 'package:flutter/foundation.dart' show immutable;
 
 /// Whom a group can be for.
 enum WhatsappAudienceKind {
@@ -12,34 +10,23 @@ enum WhatsappAudienceKind {
   activity('activity'),
   classOf('class'),
   course('course'),
-  site('site');
+  site('site'),
+
+  /// For people a newer server names and this app does not.
+  unknown('');
 
   const WhatsappAudienceKind(this.dbValue);
 
   /// The word the server uses.
   final String dbValue;
 
-  /// The kind [value] names; one this app does not know is refused, never taken for everybody.
-  static WhatsappAudienceKind fromDb(String value) => values.firstWhere(
-    (kind) => kind.dbValue == value,
-    orElse: () => throw FormatException('unknown WhatsApp audience', value),
-  );
+  /// The kind [value] names; one this app does not know is [unknown], never everybody.
+  static WhatsappAudienceKind fromDb(String value) => values.where((kind) => kind.dbValue == value).firstOrNull ?? unknown;
 }
 
 /// For whom a group is: everybody, the holders of [roles], or the people of the one thing [id] names.
-@immutable
 class WhatsappAudience {
   const WhatsappAudience(this.kind, {this.id, this.roles = const []});
-
-  /// Reads what the server says; [id] is absent once the class, course, activity or site was deleted.
-  factory WhatsappAudience.fromJson(Object? raw) {
-    final json = JsonReader.of(raw, context: 'whatsapp audience');
-    return WhatsappAudience(
-      WhatsappAudienceKind.fromDb(json.string('kind')),
-      id: json.json['id'] as String?,
-      roles: json.json['roles'] == null ? const [] : json.strings('roles'),
-    );
-  }
 
   /// Everybody with an active membership.
   static const everybody = WhatsappAudience(WhatsappAudienceKind.everybody);
@@ -61,7 +48,6 @@ class WhatsappAudience {
 }
 
 /// One group meant for the person, with what they said of it themselves.
-@immutable
 class MyWhatsappGroup {
   const MyWhatsappGroup({
     required this.id,
@@ -73,21 +59,6 @@ class MyWhatsappGroup {
     this.joined = false,
     this.broken = false,
   });
-
-  /// Reads one entry of my_whatsapp_groups_v1.
-  factory MyWhatsappGroup.fromJson(Object? raw) {
-    final json = JsonReader.of(raw, context: 'my_whatsapp_groups_v1');
-    return MyWhatsappGroup(
-      id: json.string('id'),
-      name: json.string('name'),
-      purpose: json.string('purpose'),
-      link: json.string('link'),
-      linkVersion: json.integer('link_version'),
-      openToEverybody: json.json['open_to_everybody'] == true,
-      joined: json.json['joined'] == true,
-      broken: json.json['broken'] == true,
-    );
-  }
 
   final String id;
   final String name;
@@ -108,7 +79,6 @@ class MyWhatsappGroup {
 }
 
 /// One group as those who manage the groups see it.
-@immutable
 class ManagedWhatsappGroup {
   const ManagedWhatsappGroup({
     required this.id,
@@ -122,23 +92,6 @@ class ManagedWhatsappGroup {
     this.linkOk = true,
     this.reports = 0,
   });
-
-  /// Reads one entry of whatsapp_groups_v1.
-  factory ManagedWhatsappGroup.fromJson(Object? raw) {
-    final json = JsonReader.of(raw, context: 'whatsapp_groups_v1');
-    return ManagedWhatsappGroup(
-      id: json.string('id'),
-      name: json.string('name'),
-      purpose: json.string('purpose'),
-      link: json.string('link'),
-      audience: WhatsappAudience.fromJson(json.json['audience']),
-      inUse: json.json['in_use'] == true,
-      olderApps: json.json['older_apps'] == true,
-      linkVersion: json.integer('link_version'),
-      linkOk: json.json['link_ok'] == true,
-      reports: json.integer('reports'),
-    );
-  }
 
   final String id;
   final String name;
@@ -171,10 +124,10 @@ abstract interface class WhatsappGroupRepository {
   Future<String> open(String workspaceId, String groupId);
 
   /// Says or takes back that the caller is in the group.
-  Future<void> markJoined(String workspaceId, String groupId, {required bool joined});
+  Future<void> markJoined(String workspaceId, String groupId, {required String requestId, required bool joined});
 
   /// Says or takes back that the link [linkVersion] does not work; false when the group has another link by now and nothing was counted.
-  Future<bool> markBroken(String workspaceId, String groupId, {required bool broken, required int linkVersion});
+  Future<bool> markBroken(String workspaceId, String groupId, {required String requestId, required bool broken, required int linkVersion});
 
   /// All groups, for those who manage them.
   Future<List<ManagedWhatsappGroup>> all(String workspaceId);

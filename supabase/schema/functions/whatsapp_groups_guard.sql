@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.whatsapp_groups_guard(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
+  if public.mcp_is_delegated()
      or not (public.is_owner_of(p_workspace_id) or public.has_permission(p_workspace_id, 'workspaceSettings')
              or public.has_permission(p_workspace_id, 'manageIntegrations')) then
     raise exception 'not allowed to manage the WhatsApp groups' using errcode = 'DKN01';

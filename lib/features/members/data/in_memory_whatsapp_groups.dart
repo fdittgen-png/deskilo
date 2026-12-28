@@ -2,6 +2,7 @@
 //
 // The WhatsApp groups in memory, for the Demo and the tests: the server's rules over a list, and nothing that opens outside.
 import '../domain/whatsapp_group.dart';
+import 'whatsapp_group_rows.dart';
 
 /// Keeps the groups of one business in memory.
 class InMemoryWhatsappGroups implements WhatsappGroupRepository {
@@ -45,20 +46,23 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
   ];
 
   /// The group [groupId] when it is meant for the caller; one refusal for every other case.
-  ManagedWhatsappGroup _meant(String groupId) =>
-      _mine.firstWhere((group) => group.id == groupId, orElse: () => throw StateError('there is no such group for you'));
+  ManagedWhatsappGroup _meant(String groupId) {
+    final group = _mine.where((group) => group.id == groupId).firstOrNull;
+    if (group == null) throw StateError('there is no such group for you');
+    return group;
+  }
 
   @override
   Future<String> open(String workspaceId, String groupId) async => _meant(groupId).link;
 
   @override
-  Future<void> markJoined(String workspaceId, String groupId, {required bool joined}) async {
+  Future<void> markJoined(String workspaceId, String groupId, {required String requestId, required bool joined}) async {
     final mark = (_meant(groupId).id, me()!);
     joined ? _joined.add(mark) : _joined.remove(mark);
   }
 
   @override
-  Future<bool> markBroken(String workspaceId, String groupId, {required bool broken, required int linkVersion}) async {
+  Future<bool> markBroken(String workspaceId, String groupId, {required String requestId, required bool broken, required int linkVersion}) async {
     if (broken && _meant(groupId).linkVersion != linkVersion) return false;
     final mark = (_meant(groupId).id, me()!, linkVersion);
     broken ? _broken.add(mark) : _broken.remove(mark);
@@ -98,7 +102,7 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
       name: changes['name'] as String? ?? was.name,
       purpose: changes['purpose'] as String? ?? was.purpose,
       link: link,
-      audience: changes['audience'] == null ? was.audience : WhatsappAudience.fromJson(changes['audience']),
+      audience: changes['audience'] == null ? was.audience : whatsappAudienceOf(changes['audience']),
       inUse: changes['in_use'] as bool? ?? was.inUse,
       olderApps: was.olderApps,
       linkVersion: at >= 0 && link != was.link ? was.linkVersion + 1 : was.linkVersion,

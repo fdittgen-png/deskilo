@@ -7839,7 +7839,7 @@ routine public.save_workspace_as_template(p_workspace_id uuid, p_key text, p_nam
 routine public.save_workspace_as_template_once(p_workspace_id uuid, p_key text, p_name text, p_description text, p_visibility text, p_tags text[], p_groups text[], p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2800511d785e
 routine public.save_workspace_field(p_workspace_id uuid, p_key text, p_type text, p_labels jsonb, p_required boolean, p_personal_data boolean, p_visibility text, p_contexts text[], p_group_key text, p_sort_order integer, p_validation jsonb, p_active boolean, p_options jsonb) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:3c19a7eaf973
 routine public.save_workspace_public_page(p_workspace uuid, p_document jsonb, p_published boolean, p_mode text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b9a24b0e8df1
-routine public.save_workspace_settings(p_workspace_id uuid, p_expected_modified timestamp with time zone, p_settings jsonb) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:fabf739a9075
+routine public.save_workspace_settings(p_workspace_id uuid, p_expected_modified timestamp with time zone, p_settings jsonb) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:5a33659f3d52
 routine public.schedule_member_pause(p_member_id uuid, p_from date, p_to date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:450aca7cfd83
 routine public.schedule_member_share_change(p_member_id uuid, p_pct integer, p_effective_on date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7daa1245c0c6
 routine public.scor_reference_of(p_text text) -> text | function | invoker | immutable | exec:service_role | body:acef6676d347
@@ -8914,7 +8914,7 @@ routine public.whatsapp_group_follow() -> trigger | function | definer | volatil
 routine public.whatsapp_group_for_older_apps(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:0c0ed7b64dfb
 routine public.whatsapp_group_is_for(p_group workspace_whatsapp_groups, p_member members) -> boolean | function | definer | stable | exec:service_role | body:68eb7897fb23
 routine public.whatsapp_group_link_changed() -> trigger | function | definer | volatile | exec:service_role | body:d3d895aea4d2
-routine public.whatsapp_group_mark_v1(p_workspace_id uuid, p_group_id uuid, p_mark text, p_on boolean, p_link_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c36ab78e9b5f
+routine public.whatsapp_group_mark_v1(p_workspace_id uuid, p_group_id uuid, p_request_id uuid, p_mark text, p_on boolean, p_link_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8a875cdd141a
 routine public.whatsapp_group_mine(p_workspace_id uuid) -> SETOF workspace_whatsapp_groups | function | definer | stable | exec:service_role | body:38d8bcaf5992
 routine public.whatsapp_group_older_apps_v1(p_workspace_id uuid, p_group_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:627fe5c03db0
 routine public.whatsapp_group_older_write() -> trigger | function | definer | volatile | exec:service_role | body:0fbf2cad4ed6
@@ -8922,7 +8922,7 @@ routine public.whatsapp_group_open_v1(p_workspace_id uuid, p_group_id uuid) -> j
 routine public.whatsapp_group_save_v1(p_workspace_id uuid, p_group_id uuid, p_request_id uuid, p_seen jsonb, p_changes jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:89ffa5524d24
 routine public.whatsapp_group_sent(p jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:479309414d67
 routine public.whatsapp_group_values(p_group workspace_whatsapp_groups) -> jsonb | function | definer | stable | exec:service_role | body:ade60b7b9864
-routine public.whatsapp_groups_guard(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:e265fde2f859
+routine public.whatsapp_groups_guard(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:0014573796f7
 routine public.whatsapp_groups_order_v1(p_workspace_id uuid, p_group_ids uuid[]) -> void | function | definer | volatile | exec:authenticated,service_role | body:63eb11866e78
 routine public.whatsapp_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fdfd9176d36c
 routine public.whatsapp_link_code(p_link text) -> text | function | invoker | immutable | exec:service_role | body:061b3542919f

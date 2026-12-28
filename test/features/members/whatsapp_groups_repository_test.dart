@@ -4,6 +4,7 @@
 // it is in use and for everybody, and what people say of a link counts for that link.
 import 'package:deskilo/app/desk_members/demo_whatsapp_groups.dart';
 import 'package:deskilo/features/members/data/in_memory_whatsapp_groups.dart';
+import 'package:deskilo/features/members/data/whatsapp_group_rows.dart';
 import 'package:deskilo/features/members/domain/whatsapp_group.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -69,19 +70,19 @@ void main() {
 
   test('a report counts for the link that was shown', () async {
     final shown = (await groups.mine('ws')).single;
-    expect(await groups.markBroken('ws', 'all', broken: true, linkVersion: shown.linkVersion), isTrue);
+    expect(await groups.markBroken('ws', 'all', requestId: 'mark', broken: true, linkVersion: shown.linkVersion), isTrue);
     me = 'owner';
     expect((await groups.all('ws')).first.reports, 1);
     await groups.save('ws', groupId: 'all', requestId: 'r1', seen: {'link': _link}, changes: {'link': 'https://chat.whatsapp.com/EveryCode2'});
     expect((await groups.all('ws')).first.reports, 0);
-    expect(await groups.markBroken('ws', 'all', broken: true, linkVersion: shown.linkVersion), isFalse);
+    expect(await groups.markBroken('ws', 'all', requestId: 'mark', broken: true, linkVersion: shown.linkVersion), isFalse);
     expect((await groups.all('ws')).first.reports, 0);
   });
 
   test('that one is in the group is said and taken back, and only managers read all groups', () async {
-    await groups.markJoined('ws', 'all', joined: true);
+    await groups.markJoined('ws', 'all', requestId: 'mark', joined: true);
     expect((await groups.mine('ws')).single.joined, isTrue);
-    await groups.markJoined('ws', 'all', joined: false);
+    await groups.markJoined('ws', 'all', requestId: 'mark', joined: false);
     expect((await groups.mine('ws')).single.joined, isFalse);
     await expectLater(groups.all('ws'), throwsStateError);
   });
@@ -93,7 +94,7 @@ void main() {
     expect(demoWhatsappGroups.map((group) => group.link), everyElement(startsWith('https://chat.whatsapp.com/Demo')));
   });
 
-  test('an audience this app does not know is refused, never taken for everybody', () {
-    expect(() => WhatsappAudience.fromJson(const {'kind': 'planet'}), throwsFormatException);
+  test('an audience this app does not know is for nobody it can name, never for everybody', () {
+    expect(whatsappAudienceOf(const {'kind': 'planet'}).kind, WhatsappAudienceKind.unknown);
   });
 }

@@ -6,30 +6,30 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../core/demo/demo_persona.dart';
-import '../../core/demo/seed/demo_whatsapp_seed.dart';
 import '../../features/members/data/in_memory_whatsapp_groups.dart';
 import '../../features/members/domain/whatsapp_group.dart';
 import '../../features/members/providers/whatsapp_group_providers.dart';
 import '../../features/workspace/domain/member.dart';
+import '../../features/workspace/domain/workspace.dart' show WhatsappGroupRules;
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 
 /// The three groups the Demo starts with.
 @visibleForTesting
 const demoWhatsappGroups = [
-  ManagedWhatsappGroup(id: 'whatsapp-everybody', name: 'Community', purpose: 'News for everybody', link: demoWhatsappGroupLink, olderApps: true),
+  ManagedWhatsappGroup(id: 'whatsapp-everybody', name: 'Community', purpose: 'News for everybody', link: '${WhatsappGroupRules.linkPrefix}DemoGroupInvite1', olderApps: true),
   ManagedWhatsappGroup(
     id: 'whatsapp-team',
     name: 'Team',
     purpose: 'Who opens and who closes',
-    link: 'https://chat.whatsapp.com/DemoTeamInvite1',
+    link: '${WhatsappGroupRules.linkPrefix}DemoTeamInvite1',
     audience: WhatsappAudience(WhatsappAudienceKind.roles, roles: ['owner', 'co_owner', 'admin']),
   ),
   ManagedWhatsappGroup(
     id: 'whatsapp-yoga',
     name: 'Yoga',
     purpose: 'Changes of the hour and what to bring',
-    link: 'https://chat.whatsapp.com/DemoYogaInvite1',
+    link: '${WhatsappGroupRules.linkPrefix}DemoYogaInvite1',
     audience: WhatsappAudience(WhatsappAudienceKind.classOf, id: 'demo-yoga'),
   ),
 ];
@@ -46,7 +46,7 @@ final Override whatsappGroupsFromDemo = whatsappGroupRepositoryProvider.override
       WhatsappAudienceKind.roles => (me()?.actsAsOwner ?? false) || (me()?.isAdmin ?? false),
       // the member of the cast takes part in the class; nobody of it belongs to anything else a group can be for
       WhatsappAudienceKind.classOf => me()?.id == DemoPersona.member.memberId,
-      WhatsappAudienceKind.activity || WhatsappAudienceKind.course || WhatsappAudienceKind.site => false,
+      WhatsappAudienceKind.activity || WhatsappAudienceKind.course || WhatsappAudienceKind.site || WhatsappAudienceKind.unknown => false,
     },
     manages: () => ref.read(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings),
     onOlderLink: (workspaceId, link) => ref.read(workspaceRepositoryProvider).setWhatsappGroup(workspaceId, link),

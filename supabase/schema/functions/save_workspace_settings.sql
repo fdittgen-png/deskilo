@@ -52,7 +52,6 @@ begin
       message = 'the workspace settings changed since they were opened';
   end if;
 
-  -- the form is as fresh as the row: a link it sends is one its person chose, also when it stood here before (whatsapp_group_older_write)
   perform set_config('deskilo.whatsapp_page', case when p_expected_modified is null then '' else 'fresh' end, true);
   update public.workspaces set
     country_code = coalesce(upper(p_settings->>'country_code'), country_code),

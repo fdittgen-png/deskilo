@@ -5,6 +5,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/whatsapp_group.dart';
+import 'whatsapp_group_rows.dart';
 
 /// Reads and writes the groups through the server's functions, which check at every call who asks.
 class SupabaseWhatsappGroups implements WhatsappGroupRepository {
@@ -15,7 +16,7 @@ class SupabaseWhatsappGroups implements WhatsappGroupRepository {
   @override
   Future<List<MyWhatsappGroup>> mine(String workspaceId) async {
     final answer = await _client.rpc<List<Object?>>('my_whatsapp_groups_v1', params: {'p_workspace_id': workspaceId});
-    return [for (final group in answer) MyWhatsappGroup.fromJson(group)];
+    return [for (final group in answer) myWhatsappGroupOf(group)];
   }
 
   @override
@@ -25,25 +26,33 @@ class SupabaseWhatsappGroups implements WhatsappGroupRepository {
   ).string('link');
 
   @override
-  Future<void> markJoined(String workspaceId, String groupId, {required bool joined}) => _mark(workspaceId, groupId, 'joined', joined, null);
+  Future<void> markJoined(String workspaceId, String groupId, {required String requestId, required bool joined}) =>
+      _mark(workspaceId, groupId, requestId, (mark: 'joined', on: joined, linkVersion: null));
 
   @override
-  Future<bool> markBroken(String workspaceId, String groupId, {required bool broken, required int linkVersion}) =>
-      _mark(workspaceId, groupId, 'broken', broken, linkVersion);
+  Future<bool> markBroken(String workspaceId, String groupId, {required String requestId, required bool broken, required int linkVersion}) =>
+      _mark(workspaceId, groupId, requestId, (mark: 'broken', on: broken, linkVersion: linkVersion));
 
   /// Sends one mark and answers whether it was counted.
-  Future<bool> _mark(String workspaceId, String groupId, String mark, bool on, int? linkVersion) async {
+  Future<bool> _mark(String workspaceId, String groupId, String requestId, ({String mark, bool on, int? linkVersion}) said) async {
     final answer = await _client.rpc<Object?>(
       'whatsapp_group_mark_v1',
-      params: {'p_workspace_id': workspaceId, 'p_group_id': groupId, 'p_mark': mark, 'p_on': on, 'p_link_version': linkVersion},
+      params: {
+        'p_workspace_id': workspaceId,
+        'p_group_id': groupId,
+        'p_request_id': requestId,
+        'p_mark': said.mark,
+        'p_on': said.on,
+        'p_link_version': said.linkVersion,
+      },
     );
-    return JsonReader.of(answer, context: 'whatsapp_group_mark_v1').json['counted'] == true;
+    return JsonReader.of(answer, context: 'whatsapp_group_mark_v1').isTrue('counted');
   }
 
   @override
   Future<List<ManagedWhatsappGroup>> all(String workspaceId) async {
     final answer = await _client.rpc<List<Object?>>('whatsapp_groups_v1', params: {'p_workspace_id': workspaceId});
-    return [for (final group in answer) ManagedWhatsappGroup.fromJson(group)];
+    return [for (final group in answer) managedWhatsappGroupOf(group)];
   }
 
   @override
@@ -61,7 +70,7 @@ class SupabaseWhatsappGroups implements WhatsappGroupRepository {
       ),
       context: 'whatsapp_group_save_v1',
     );
-    return (id: answer.string('id'), becameRestricted: answer.json['became_restricted'] == true);
+    return (id: answer.string('id'), becameRestricted: answer.isTrue('became_restricted'));
   }
 
   @override

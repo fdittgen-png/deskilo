@@ -375,7 +375,7 @@ comment on function public.whatsapp_group_open_v1(uuid, uuid) is 'The present li
 -- ── what a person says of a group ───────────────────────────────────────────────────────────────────────────
 create unique index whatsapp_link_broken_once on public.events ((payload ->> 'group')) where type = 'whatsapp_link_broken' and not (payload ? 'ended');
 
-create or replace function public.whatsapp_group_mark_v1(p_workspace_id uuid, p_group_id uuid, p_mark text, p_on boolean, p_link_version integer default null)
+create or replace function public.whatsapp_group_mark_v1(p_workspace_id uuid, p_group_id uuid, p_request_id uuid, p_mark text, p_on boolean, p_link_version integer default null)
  returns jsonb
  language plpgsql
  security definer
@@ -389,6 +389,8 @@ declare
   v_mark public.workspace_whatsapp_group_marks;
   v_owner uuid;
   v_counted boolean := true;
+  v_digest text;
+  v_done jsonb;
 begin
   -- the business before its group, as the saves do; the group is held so that the third report sees the two others
   perform 1 from public.workspaces w where w.id = p_workspace_id for key share;
@@ -396,6 +398,11 @@ begin
   perform public.whatsapp_group_open_v1(p_workspace_id, p_group_id);
   if p_on is null or coalesce(p_mark, '') not in ('joined', 'broken') or (p_mark = 'broken' and p_on and p_link_version is null) then
     raise exception 'a mark says joined or broken, and of which link' using errcode = 'DKX02', detail = 'mark_malformed';
+  end if;
+  v_digest := md5(concat_ws('|', p_group_id, p_mark, p_on, p_link_version));
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'whatsapp_group_mark', v_digest);
+  if v_done is not null then
+    return v_done;
   end if;
   select * into v_group from public.workspace_whatsapp_groups g where g.id = p_group_id;
   v_me := public.my_active_member(p_workspace_id);
@@ -423,13 +430,14 @@ begin
     end if;
   end if;
   select * into v_mark from public.workspace_whatsapp_group_marks k where k.group_id = p_group_id and k.member_id = v_me.id;
-  return jsonb_build_object('id', p_group_id, 'joined', v_mark.joined_at is not null,
-                            'broken', coalesce(v_mark.broken_version = v_group.link_version, false), 'counted', v_counted, 'link_version', v_group.link_version);
+  return public.request_finish(p_workspace_id, p_request_id, 'whatsapp_group_mark', v_digest, jsonb_build_object('id', p_group_id,
+    'joined', v_mark.joined_at is not null, 'broken', coalesce(v_mark.broken_version = v_group.link_version, false), 'counted', v_counted,
+    'link_version', v_group.link_version));
 end;
 $function$;
-revoke execute on function public.whatsapp_group_mark_v1(uuid, uuid, text, boolean, integer) from public, anon;
-grant execute on function public.whatsapp_group_mark_v1(uuid, uuid, text, boolean, integer) to authenticated;
-comment on function public.whatsapp_group_mark_v1(uuid, uuid, text, boolean, integer) is 'Says for the caller alone that they are in a WhatsApp group, or that the link they were shown does not work; both can be taken back.';
+revoke execute on function public.whatsapp_group_mark_v1(uuid, uuid, uuid, text, boolean, integer) from public, anon;
+grant execute on function public.whatsapp_group_mark_v1(uuid, uuid, uuid, text, boolean, integer) to authenticated;
+comment on function public.whatsapp_group_mark_v1(uuid, uuid, uuid, text, boolean, integer) is 'Says for the caller alone that they are in a WhatsApp group, or that the link they were shown does not work; both can be taken back.';
 
 -- ── for those who manage them ───────────────────────────────────────────────────────────────────────────────
 create or replace function public.whatsapp_groups_guard(p_workspace_id uuid)
@@ -439,7 +447,7 @@ create or replace function public.whatsapp_groups_guard(p_workspace_id uuid)
  set search_path to 'public'
 as $function$
 begin
-  if auth.uid() is null or public.mcp_is_delegated()
+  if public.mcp_is_delegated()
      or not (public.is_owner_of(p_workspace_id) or public.has_permission(p_workspace_id, 'workspaceSettings')
              or public.has_permission(p_workspace_id, 'manageIntegrations')) then
     raise exception 'not allowed to manage the WhatsApp groups' using errcode = 'DKN01';
@@ -678,91 +686,6 @@ revoke execute on function public.whatsapp_group_delete_v1(uuid, uuid) from publ
 grant execute on function public.whatsapp_group_delete_v1(uuid, uuid) to authenticated;
 comment on function public.whatsapp_group_delete_v1(uuid, uuid) is 'Deletes a WhatsApp group of a business with what people said of it.';
 
--- ── an older page beside a new link ─────────────────────────────────────────────────────────────────────────
--- restates 0768: 3 of 82 lines change
-CREATE OR REPLACE FUNCTION public.save_workspace_settings(p_workspace_id uuid, p_expected_modified timestamp with time zone, p_settings jsonb)
- RETURNS jsonb
- LANGUAGE plpgsql
- SET search_path TO 'public'
-AS $function$
-declare
-  v_row public.workspaces;
-  v_templates jsonb;
-  v_same boolean;
-begin
-  if auth.uid() is null then
-    raise exception 'not authenticated' using errcode = 'P0001';
-  end if;
-  if jsonb_typeof(p_settings) is distinct from 'object' then
-    raise exception 'workspace settings are an object' using errcode = 'P0001';
-  end if;
-  if p_settings ? 'invitation_templates' then
-    select coalesce(jsonb_object_agg(e.key, btrim(e.value)), '{}'::jsonb)
-      into v_templates
-      from jsonb_each_text(coalesce(p_settings->'invitation_templates', '{}'::jsonb)) e
-     where btrim(e.value) <> '';
-  end if;
-
-  select * into v_row from public.workspaces where id = p_workspace_id for update;
-  if v_row.id is null then
-    raise exception 'only the owner and co-owners change the workspace settings' using errcode = 'P0001';
-  end if;
-
-  if p_expected_modified is not null
-     and v_row.modified_datetime is distinct from p_expected_modified then
-    v_same :=
-          v_row.country_code = coalesce(upper(p_settings->>'country_code'), v_row.country_code)
-      and v_row.currency_code = coalesce(upper(p_settings->>'currency_code'), v_row.currency_code)
-      and v_row.timezone = coalesce(p_settings->>'timezone', v_row.timezone)
-      and coalesce(v_row.whatsapp_group, '') = coalesce(btrim(p_settings->>'whatsapp_group'), v_row.whatsapp_group, '')
-      and coalesce(v_row.address, '') = coalesce(btrim(p_settings->>'address'), v_row.address, '')
-      and coalesce(v_row.default_locale, '') = coalesce(btrim(p_settings->>'default_locale'), v_row.default_locale, '')
-      and v_row.desk_opacity = coalesce((p_settings->>'desk_opacity')::int, v_row.desk_opacity)
-      and (not p_settings ? 'paper'
-           or coalesce(v_row.paper, '') = coalesce(btrim(p_settings->>'paper'), ''))
-      and (v_templates is null or coalesce(v_row.invitation_templates, '{}'::jsonb) = v_templates)
-      and (not p_settings ? 'invitation_templates' or coalesce(v_row.invitation_template, '') = '')
-      and (not p_settings ? 'new_member_defaults'
-           or coalesce(v_row.billing_rules, '{}'::jsonb)->'new_member_defaults' = p_settings->'new_member_defaults');
-    if v_same then
-      return jsonb_build_object('status', 'unchanged', 'workspace', to_jsonb(v_row));
-    end if;
-    raise exception using
-      errcode = 'DK409',
-      message = 'the workspace settings changed since they were opened';
-  end if;
-
-  -- the form is as fresh as the row: a link it sends is one its person chose, also when it stood here before (whatsapp_group_older_write)
-  perform set_config('deskilo.whatsapp_page', case when p_expected_modified is null then '' else 'fresh' end, true);
-  update public.workspaces set
-    country_code = coalesce(upper(p_settings->>'country_code'), country_code),
-    currency_code = coalesce(upper(p_settings->>'currency_code'), currency_code),
-    timezone = coalesce(p_settings->>'timezone', timezone),
-    whatsapp_group = coalesce(btrim(p_settings->>'whatsapp_group'), whatsapp_group),
-    address = coalesce(btrim(p_settings->>'address'), address),
-    default_locale = coalesce(btrim(p_settings->>'default_locale'), default_locale),
-    desk_opacity = coalesce((p_settings->>'desk_opacity')::int, desk_opacity),
-    -- #3852 -- absent keeps the paper; '' follows the country.
-    paper = case when p_settings ? 'paper' then nullif(btrim(p_settings->>'paper'), '') else paper end,
-    invitation_templates = coalesce(v_templates, invitation_templates),
-    -- #486 — the per-language templates replace the legacy single one.
-    invitation_template = case when v_templates is null then invitation_template else '' end
-   where id = p_workspace_id
-  returning * into v_row;
-  perform set_config('deskilo.whatsapp_page', '', true);
-  if v_row.id is null then
-    raise exception 'only the owner and co-owners change the workspace settings' using errcode = 'P0001';
-  end if;
-
-  if p_settings ? 'new_member_defaults' then
-    perform public.set_billing_rule(p_workspace_id, 'new_member_defaults',
-      p_settings->'new_member_defaults');
-    select * into v_row from public.workspaces where id = p_workspace_id;
-  end if;
-
-  return jsonb_build_object('status', 'saved', 'workspace', to_jsonb(v_row));
-end $function$;
-
 -- ── what travels, and what a shared text may not hold ───────────────────────────────────────────────────────
 create or replace function public.whatsapp_link_words(p_workspace_id uuid)
  returns setof text
@@ -776,186 +699,50 @@ $function$;
 revoke execute on function public.whatsapp_link_words(uuid) from public, anon, authenticated;
 comment on function public.whatsapp_link_words(uuid) is 'Every WhatsApp link of a business and its code, for the checks of a text that is shared.';
 
--- the link of the business stays with it
--- restates 0177: 1 of 108 lines change
-CREATE OR REPLACE FUNCTION public.export_workspace_configuration(p_workspace_id uuid)
- RETURNS jsonb
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare w public.workspaces;
+-- Replaces the one place a pattern names; null when it is not there exactly once.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
 begin
-  if auth.uid() is null or not public.has_permission(p_workspace_id, 'exportData') then
-    raise exception 'only an owner exports the configuration';
-  end if;
-  select * into w from public.workspaces where id = p_workspace_id;
-  if w.id is null then raise exception 'unknown workspace'; end if;
-  return jsonb_build_object(
-    'workspace', jsonb_build_object(
-      -- #4028: the source's currency and country, facts an import compares
-      'currency_code', w.currency_code,
-      'country_code', w.country_code,
-      'address', coalesce(w.address, ''),
-      'street', coalesce(w.street, ''),
-      'postal_code', coalesce(w.postal_code, ''),
-      'city', coalesce(w.city, ''),
-      'default_locale', coalesce(w.default_locale, ''),
-      'desk_opacity', coalesce(w.desk_opacity, 100),
-      'paper', w.paper,
-      'invitation_template', coalesce(w.invitation_template, ''),
-      'invitation_templates', coalesce(w.invitation_templates, '{}'::jsonb),
-      'vat_regime', coalesce(w.vat_regime, 'not_subject'),
-      'vat_id', coalesce(w.vat_id, ''),
-      'legal_id', coalesce(w.legal_id, ''),
-      'tax_exemption_reason', coalesce(w.tax_exemption_reason, ''),
-      'vat_account', coalesce(w.vat_account, ''),
-      'subscription_vat_rate', (select r.label from public.vat_rates r where r.id = w.subscription_vat_rate_id),
-      'booking_rules', coalesce(w.booking_rules, '{}'::jsonb),
-      'subscription_levels', coalesce(w.subscription_levels, '{}'::jsonb),
-      'billing_rules', coalesce(w.billing_rules, '{}'::jsonb),
-      'dunning_rules', coalesce(w.dunning_rules, '{}'::jsonb),
-      'invoice_legal', coalesce(w.invoice_legal, '{}'::jsonb),
-      'role_permissions', coalesce(w.role_permissions, '{}'::jsonb),
-      'invoice_pdf_template', coalesce(w.invoice_pdf_template, '{}'::jsonb),
-      'feature_flags', public.resolved_feature_flags(w.feature_flags),
-      'payment_instructions', coalesce(w.payment_instructions, '{}'::jsonb),
-      'business_kind', coalesce(public.setting_value(p_workspace_id, 'business.kind') #>> '{}', ''),
-      'business_more_kinds', coalesce(public.setting_value(p_workspace_id, 'business.more_kinds') #>> '{}', ''),
-      'lexicon', coalesce(w.lexicon, '{}'::jsonb),
-      'branding', coalesce(w.branding, '{}'::jsonb)),
-    'tables', case when public.has_permission(p_workspace_id, 'manageConfiguration')
-        then jsonb_build_object('workspace_setup_journeys', public.configuration_setup_export(p_workspace_id)) else '{}'::jsonb end || jsonb_build_object(
-      'vat_rates', coalesce((select jsonb_agg(jsonb_build_object(
-          'label', r.label, 'percent', r.percent, 'category', r.category,
-          'is_default', r.is_default, 'active', r.active, 'group_key', r.group_key,
-          'outside_base', r.outside_base, 'exemption_reason', r.exemption_reason,
-          'valid_from', r.valid_from, 'valid_to', r.valid_to,
-          'supersedes', (select s.label from public.vat_rates s where s.id = r.supersedes_id))
-          order by r.label, r.percent) from public.vat_rates r where r.workspace_id = p_workspace_id), '[]'::jsonb),
-      'fee_bands', coalesce((select jsonb_agg(jsonb_build_object(
-          'from_pct', b.from_pct, 'to_pct', b.to_pct, 'fee_cents', b.fee_cents,
-          'overage_fee_cents', b.overage_fee_cents)
-          order by b.from_pct) from public.fee_bands b where b.workspace_id = p_workspace_id), '[]'::jsonb),
-      'packages', coalesce((select jsonb_agg(jsonb_build_object(
-          'name', p.name, 'days', p.days, 'price_cents', p.price_cents, 'active', p.active,
-          'vat_rate', (select r.label from public.vat_rates r where r.id = p.vat_rate_id))
-          order by p.name) from public.packages p where p.workspace_id = p_workspace_id), '[]'::jsonb),
-      'services', public.configuration_rows_export(p_workspace_id, 'services'),
-      'workspace_units', public.configuration_rows_export(p_workspace_id, 'workspace_units'),
-      'session_rooms', public.configuration_rows_export(p_workspace_id, 'session_rooms'),
-      'service_categories', public.configuration_rows_export(p_workspace_id, 'service_categories'),
-      'session_entitlement_products', public.configuration_rows_export(p_workspace_id, 'session_entitlement_products'),
-      'business_settings', public.configuration_settings_export(p_workspace_id),
-      'workspace_field_definitions',
-        public.field_definitions_export(p_workspace_id),
-      'workspace_roles', public.workspace_roles_export(p_workspace_id),
-      'credit_products', coalesce((select jsonb_agg(jsonb_build_object(
-          'name', c.name, 'half_days', c.half_days, 'price_cents', c.price_cents,
-          'validity_months', c.validity_months, 'active', c.active,
-          'sort_order', c.sort_order,
-          'vat_rate', (select r.label from public.vat_rates r where r.id = c.vat_rate_id))
-          order by c.sort_order, c.name)
-        from public.credit_products c where c.workspace_id = p_workspace_id), '[]'::jsonb),
-      'closure_days', coalesce((select jsonb_agg(jsonb_build_object(
-          'day', c.day::text, 'reason', coalesce(c.reason, ''))
-          order by c.day) from public.closure_days c where c.workspace_id = p_workspace_id), '[]'::jsonb),
-      'validation_policies', coalesce((select jsonb_agg(jsonb_build_object(
-          'event_type', v.event_type, 'required_count', v.required_count,
-          'admins_may_validate', v.admins_may_validate, 'owner_required', v.owner_required,
-          'auto_validate_admin', v.auto_validate_admin, 'auto_validate_owner', v.auto_validate_owner,
-          'validator_scope', v.validator_scope, 'owner_may_self_validate', v.owner_may_self_validate,
-          'sequential', v.sequential, 'min_amount_cents', v.min_amount_cents,
-          'named_validators', cardinality(coalesce(v.eligible_admin_ids, '{}')) > 0)
-          order by v.event_type) from public.validation_policies v where v.workspace_id = p_workspace_id), '[]'::jsonb),
-      'sites', coalesce((select jsonb_agg(jsonb_build_object(
-          'name', st.name, 'street', st.street, 'postal_code', st.postal_code, 'city', st.city,
-          'country_code', st.country_code, 'subdivision', st.subdivision, 'legal_id', st.legal_id, 'is_default', st.is_default,
-          'sort_order', st.sort_order, 'vat_id', st.vat_id, 'tax_exemption_reason', st.tax_exemption_reason)
-          order by st.is_default desc, st.sort_order, st.name) from public.sites st where st.workspace_id = p_workspace_id), '[]'::jsonb),
-      'accessories', coalesce((select jsonb_agg(jsonb_build_object(
-          'name', a.name, 'supplement_cents', a.supplement_cents, 'active', a.active, 'sort_order', a.sort_order,
-          'vat_rate', (select r.label from public.vat_rates r where r.id = a.vat_rate_id))
-          order by a.sort_order, a.name) from public.accessories a where a.workspace_id = p_workspace_id), '[]'::jsonb),
-      'number_sequences', coalesce((select jsonb_agg(jsonb_build_object(
-          'journal', q.journal, 'prefix', q.prefix, 'suffix', q.suffix,
-          'date_part', q.date_part, 'digits', q.digits, 'reset', q.reset,
-          'gapless', q.gapless)
-          order by q.journal) from public.number_sequences q where q.workspace_id = p_workspace_id), '[]'::jsonb),
-      'workspace_documents', coalesce((select jsonb_agg(jsonb_build_object(
-          'title', d.title, 'category', d.category, 'provider', d.provider, 'url', d.url, 'min_role', d.min_role)
-          order by d.title, d.url) from public.workspace_documents d where d.workspace_id = p_workspace_id), '[]'::jsonb)));
-end $function$;
-
--- restates 0279
-CREATE OR REPLACE FUNCTION public.template_wording_check(p_workspace_id uuid, p_config jsonb)
- RETURNS void
- LANGUAGE plpgsql
- STABLE SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
-declare
-  w public.workspaces;
-  v_texts jsonb := '{}'::jsonb;
-  v_lang text;
-  v_text text;
-  v_needle text;
-  v_needles text[];
-begin
-  select * into w from public.workspaces where id = p_workspace_id;
-  if coalesce(p_config->'workspace'->>'invitation_template', '') <> '' then
-    v_texts := jsonb_build_object('default', p_config->'workspace'->>'invitation_template');
-  end if;
-  if jsonb_typeof(p_config->'workspace'->'invitation_templates') = 'object' then
-    v_texts := v_texts || (p_config->'workspace'->'invitation_templates');
-  end if;
-  if v_texts = '{}'::jsonb then
-    return;
-  end if;
-  v_needles := array(
-    select distinct lower(trim(n)) from unnest(array[
-      w.name, w.street, w.city, w.postal_code, w.address, w.legal_id, w.vat_id,
-      w.whatsapp_group, w.invite_code]) n
-     where char_length(trim(coalesce(n, ''))) >= 3
-    union
-    select lower(k) from public.whatsapp_link_words(p_workspace_id) k
-    union
-    select distinct lower(trim(v)) from public.members m
-      left join public.profiles p on p.id = m.user_id
-      left join auth.users u on u.id = m.user_id,
-      lateral unnest(array[m.managed_name, p.display_name, u.email::text]) v
-     where m.workspace_id = p_workspace_id and char_length(trim(coalesce(v, ''))) >= 3);
-  for v_lang, v_text in select key, value #>> '{}' from jsonb_each(v_texts) loop
-    foreach v_needle in array v_needles loop
-      if position(v_needle in lower(coalesce(v_text, ''))) > 0 then
-        raise exception using errcode = 'P0001',
-          message = format('the %s invitation text still names this space or its people; use placeholders such as {workspaceName} before publishing it', v_lang);
-      end if;
-    end loop;
-  end loop;
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'g')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new);
 end;
-$function$;
+$f$;
+revoke execute on function pg_temp.place_replace(text, text, text) from public, anon;
 
-create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
-  select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
-$fn$;
 do $patch$
 declare
   r record;
   v_def text;
 begin
   for r in select * from (values
-    ('public.import_workspace_configuration', $a$    whatsapp_group = case when v_ws ? 'whatsapp_group' then v_ws->>'whatsapp_group' else w.whatsapp_group end,
-$a$, ''),
-    ('public.configuration_text_check', $a$    select distinct lower(btrim(t.display_name)) from public.session_practitioners t$a$,
-     $a$    select lower(k) from public.whatsapp_link_words(p_workspace_id) k
+    -- a form as fresh as the row: a link it sends is one its person chose, also when it stood here before (whatsapp_group_older_write)
+    ('public.save_workspace_settings', $p$update public\.workspaces set\s+country_code =$p$,
+     $n$perform set_config('deskilo.whatsapp_page', case when p_expected_modified is null then '' else 'fresh' end, true);
+  update public.workspaces set
+    country_code =$n$),
+    ('public.save_workspace_settings', $p$where id = p_workspace_id\s+returning \* into v_row;$p$,
+     $n$where id = p_workspace_id
+  returning * into v_row;
+  perform set_config('deskilo.whatsapp_page', '', true);$n$),
+    -- no link travels with a configuration
+    ('public.export_workspace_configuration', $p$\s*'whatsapp_group', coalesce\(w\.whatsapp_group, ''\),$p$, ''),
+    ('public.import_workspace_configuration', $p$\s*whatsapp_group = case when v_ws \? 'whatsapp_group' then v_ws->>'whatsapp_group' else w\.whatsapp_group end,$p$, ''),
+    -- a shared text holds no link of any group
+    ('public.template_wording_check', $p$union\s+select distinct lower\(trim\(v\)\)$p$,
+     $n$union
+    select lower(k) from public.whatsapp_link_words(p_workspace_id) k
     union
-    select distinct lower(btrim(t.display_name)) from public.session_practitioners t$a$),
-    ('public.member_records_erase', $a$    perform public.customer_addresses_erase(p_workspace, v_id);
-$a$, $a$    delete from public.workspace_whatsapp_group_marks where member_id = v_id;
-    perform public.customer_addresses_erase(p_workspace, v_id);
-$a$)) as p(fn, old, new) loop
-    v_def := pg_temp.anchor_replace(pg_get_functiondef(r.fn::regproc), r.old, r.new);
+    select distinct lower(trim(v))$n$),
+    ('public.configuration_text_check', $p$union\s+select distinct lower\(btrim\(t\.display_name\)\)$p$,
+     $n$union
+    select lower(k) from public.whatsapp_link_words(p_workspace_id) k
+    union
+    select distinct lower(btrim(t.display_name))$n$),
+    -- what a person said of a group goes with the person
+    ('public.member_records_erase', $p$perform public\.customer_addresses_erase\(p_workspace, v_id\);$p$,
+     $n$delete from public.workspace_whatsapp_group_marks where member_id = v_id;
+    perform public.customer_addresses_erase(p_workspace, v_id);$n$)) as p(fn, pattern, new) loop
+    v_def := pg_temp.place_replace(pg_get_functiondef(r.fn::regproc), r.pattern, r.new);
     if v_def is null then
       raise exception '% is not as expected', r.fn using errcode = 'P0001';
     end if;
