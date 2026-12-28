@@ -22,7 +22,7 @@ TillItemChooser? tillItemChooserFromStock(Ref ref) {
   final held = ref.watch(myPermissionsProvider);
   if (!on.contains(WorkspaceFeature.stockManagement) || !held.contains(WorkspacePermission.manageStock)) return null;
   final laysOut = on.contains(WorkspaceFeature.counterTillLayout) && held.contains(WorkspacePermission.configureTill);
-  return (context, ref, {required workspaceId, page, tillId}) => showChooseItems(
+  return (context, ref, {required workspaceId, page, tillId}) => ChooseItems.open(
     context,
     ref,
     workspaceId: workspaceId,

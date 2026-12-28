@@ -10,58 +10,62 @@ import '../../../core/i18n/item_price.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
+import '../../../core/text/collation.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/search_field.dart';
 import '../../../core/ui/kit/select_row.dart';
-import '../domain/items_on_sale.dart';
 import '../domain/stock_config.dart';
-import '../providers/items_on_sale_providers.dart';
+import '../providers/stock_providers.dart' show itemsOnSaleProvider;
 import 'stock_config_text.dart';
 
 /// How many items the list shows before it can be searched.
 const _searchFrom = 10;
 
-/// Opens the choice of what [workspaceId] has on sale. [page] is the page of the till's layout it was opened from: the list
-/// then says where a ticked item is found. [onLayout] opens the till's layout, for who may change it. True when it was saved.
-Future<bool> showChooseItems(BuildContext context, WidgetRef ref, {required String workspaceId, String? page, VoidCallback? onLayout}) async {
-  final port = ref.read(itemsOnSaleProvider);
-  final items = await guardRead<List<SaleItem>?>(
-    domain: 'stock',
-    message: 'the items on sale were not read',
-    read: () => port.items(workspaceId),
-    fallback: (_) => null,
-  );
-  if (!context.mounted) return false;
-  if (items == null) {
-    AppSnack.error(context, context.l10n.stockReadFailed);
-    return false;
-  }
-  final choice = _Choice(items);
-  return showScopedFormSheet(context, (ref) {
-    final l10n = context.l10n;
-    return AppFormSheet(
-      title: l10n.tillChooseItems,
-      submitLabel: l10n.commonSave,
-      submitKey: const ValueKey('choose-items-save'),
-      onSubmit: () async {
-        final changes = choice.changes;
-        if (changes.isEmpty) return null;
-        try {
-          await port.save(workspaceId, changes, choice.request(changes));
-        } on StockConfigStale {
-          choice.items = await port.items(workspaceId);
-          return l10n.chooseItemsStale;
-        } on StockConfigFailure catch (e) {
-          return stockProblemText(l10n, e);
-        }
-        await savedTo(ref, const ['services']);
-        return null;
-      },
-      builder: (context, refresh) => _fields(context, choice, refresh, page: page, onLayout: onLayout),
+/// The list of what is on sale at the till.
+abstract final class ChooseItems {
+  /// Opens the choice of what [workspaceId] has on sale. [page] is the page of the till's layout it was opened from: the list
+  /// then says where a ticked item is found. [onLayout] opens the till's layout, for who may change it. True when it was saved.
+  static Future<bool> open(BuildContext context, WidgetRef ref, {required String workspaceId, String? page, VoidCallback? onLayout}) async {
+    final port = ref.read(itemsOnSaleProvider);
+    final items = await guardRead<List<SaleItem>?>(
+      domain: 'stock',
+      message: 'the items on sale were not read',
+      read: () => port.items(workspaceId),
+      fallback: (_) => null,
     );
-  });
+    if (!context.mounted) return false;
+    if (items == null) {
+      AppSnack.error(context, context.l10n.stockReadFailed);
+      return false;
+    }
+    final choice = _Choice(items);
+    final l10n = context.l10n;
+    return showScopedFormSheet(context, (ref) {
+      return AppFormSheet(
+        title: l10n.tillChooseItems,
+        submitLabel: l10n.commonSave,
+        submitKey: const ValueKey('choose-items-save'),
+        onSubmit: () async {
+          final changes = choice.changes;
+          if (changes.isEmpty) return null;
+          try {
+            await port.save(workspaceId, changes, choice.request(changes));
+          } on StockConfigFailure catch (e, st) {
+            TraceLogger.instance.warn('stock', 'the items on sale were not saved', error: e, stackTrace: st);
+            if (e is! StockConfigStale) return stockProblemText(l10n, e);
+            choice.items = await port.items(workspaceId);
+            return l10n.chooseItemsStale;
+          }
+          await savedTo(ref, const ['services']);
+          return null;
+        },
+        builder: (context, refresh) => _fields(context, choice, refresh, page: page, onLayout: onLayout),
+      );
+    });
+  }
 }
 
 /// What the person has ticked and unticked so far, over the items as they were last read.
@@ -77,7 +81,7 @@ class _Choice {
   List<SaleItem> get offered => [for (final i in items) if (i.offered) i];
 
   /// The offered items the search finds.
-  List<SaleItem> get shown => [for (final i in offered) if (i.name.toLowerCase().contains(search.trim().toLowerCase())) i];
+  List<SaleItem> get shown => [for (final i in offered) if (foldForSearch(i.name).contains(foldForSearch(search.trim()))) i];
 
   /// Whether [item] is ticked.
   bool ticked(SaleItem item) => _wanted[item.id] ?? item.sellable;

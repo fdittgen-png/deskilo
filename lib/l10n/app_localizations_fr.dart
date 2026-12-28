@@ -75683,7 +75683,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count articles peuvent être vendus',
-      one: '1 article peut être vendu',
+      one: '$count article peut être vendu',
     );
     return '$_temp0';
   }

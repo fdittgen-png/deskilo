@@ -17,10 +17,9 @@ import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
-import 'package:deskilo/features/stock/domain/items_on_sale.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_page.dart';
-import 'package:deskilo/features/stock/providers/items_on_sale_providers.dart';
+import 'package:deskilo/features/stock/presentation/choose_items_sheet.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
@@ -68,6 +67,14 @@ class _Shop implements ItemsOnSale {
         _item(i.id, i.name, price: i.priceCents, sizes: i.hasVariants, sold: to[i.id] ?? i.sellable, revision: i.revision + (to.containsKey(i.id) ? 1 : 0)),
     ];
   }
+}
+
+/// A shop whose items cannot be read.
+class _Unread extends _Shop {
+  _Unread() : super(const []);
+
+  @override
+  Future<List<SaleItem>> items(String workspaceId) => Future.error(Exception('no connection'));
 }
 
 /// The till's read of the same goods.
@@ -278,5 +285,24 @@ void main() {
     });
     await _tap(tester, 'till-new-item');
     expect(find.byKey(const ValueKey('till-key-tea')), findsOneWidget);
+  });
+
+  testWidgets('a list that cannot be read opens nothing and says so', (tester) async {
+    bool? saved;
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: Consumer(
+          builder: (context, ref, _) =>
+              TextButton(onPressed: () async => saved = await ChooseItems.open(context, ref, workspaceId: 'ws-1'), child: const Text('open')),
+        ),
+      ),
+      overrides: [...standardTestOverrides(), itemsOnSaleProvider.overrideWithValue(_Unread())],
+    );
+    await tester.tap(find.text('open'));
+    await _settle(tester);
+    expect(saved, isFalse);
+    expect(find.byKey(_save), findsNothing);
+    expect(find.byType(SnackBar), findsOneWidget);
   });
 }

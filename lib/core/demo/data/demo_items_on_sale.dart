@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What the Demo's business has on sale: the switches of its stock settings and the prices of its catalogue, changed by the
-// server's rules, all or none.
-import '../../../features/stock/domain/items_on_sale.dart';
-import '../../../features/stock/domain/stock_config.dart';
+// What the Demo's business has on sale: the switches of its stock settings and the prices of its catalogue, changed by
+// the server's rules, all or none.
+import '../../text/collation.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 import 'demo_stock_ledger.dart';
 
 /// [ItemsOnSale] in memory.
@@ -35,7 +35,7 @@ class DemoItemsOnSale implements ItemsOnSale {
             hasVariants: i.hasVariants,
             revision: (await _config.item(workspaceId, i.id))?.revision ?? 1,
           ),
-    ]..sort((a, b) => a.name.compareTo(b.name));
+    ]..sort((a, b) => compareNames(a.name, b.name));
   }
 
   @override

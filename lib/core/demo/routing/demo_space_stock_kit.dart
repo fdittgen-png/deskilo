@@ -263,7 +263,11 @@ class DemoStock {
   late final DemoStockRegistry registry;
 
   /// What the business has on sale at its till.
-  late final DemoItemsOnSale onSale = DemoItemsOnSale(ledger, config, () async => await registry.prices?.call() ?? const {});
+  late final DemoItemsOnSale onSale = DemoItemsOnSale(
+    ledger,
+    config,
+    () async => await registry.prices?.call() ?? const {},
+  );
   late final DemoStockReorder reorder;
 
   /// What the business's customer orders still need, and who can bring it.

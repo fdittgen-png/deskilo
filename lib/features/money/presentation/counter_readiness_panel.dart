@@ -130,6 +130,7 @@ class _ItemCount extends StatelessWidget {
     final text = switch (items.value) {
       0 => said ? null : l10n.tillNoItemToSell,
       final n? => l10n.tillItemsCanBeSold(n),
+      // #4414 kept: one line among others, the till behind it shows the failed read and its retry
       null => items.hasError ? l10n.tillReadinessItemsNotRead : null,
     };
     if (text == null) return const SizedBox.shrink();

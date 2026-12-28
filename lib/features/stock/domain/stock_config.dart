@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/places/plan_places.dart' show PlaceRef, PlanPlaces;
 import 'stock_refusal.dart';
 
+export 'items_on_sale.dart';
 export 'stock_refusal.dart';
 
 /// A package unit of one item: `factorNum / factorDen` of its inventory unit.

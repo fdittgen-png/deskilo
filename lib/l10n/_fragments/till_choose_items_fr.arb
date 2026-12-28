@@ -3,7 +3,7 @@
   "tillNewItem": "Nouvel article",
   "tillNothingToSell": "Rien à vendre pour l’instant",
   "tillAskItemManager": "Adressez-vous à une personne qui gère les articles.",
-  "tillItemsCanBeSold": "{count, plural, one{1 article peut être vendu} other{{count} articles peuvent être vendus}}",
+  "tillItemsCanBeSold": "{count, plural, one{{count} article peut être vendu} other{{count} articles peuvent être vendus}}",
   "tillNoItemToSell": "Aucun article ne peut encore être vendu",
   "tillReadinessRulesMet": "Les règles du pays sont respectées.",
   "tillReadinessItemsNotRead": "Les articles n’ont pas pu être lus : on ne sait donc pas si l’un d’eux peut être vendu.",

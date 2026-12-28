@@ -37812,7 +37812,7 @@
   "tillGapTseReplaced": "enregistrée pour une autre TSS",
   "tillGapTseTest": "une TSS de test, pas celle de production",
   "tillGapUnknown": "pas acceptée",
-  "tillItemsCanBeSold": "{count, plural, one{1 article peut être vendu} other{{count} articles peuvent être vendus}}",
+  "tillItemsCanBeSold": "{count, plural, one{{count} article peut être vendu} other{{count} articles peuvent être vendus}}",
   "tillJournalArchiveBroken": "{count, plural, one{Cette archive n'est pas intègre : {count} écriture a été supprimée, modifiée ou déplacée, ou sa signature n'est pas valide.} other{Cette archive n'est pas intègre : {count} écritures ont été supprimées, modifiées ou déplacées, ou leurs signatures ne sont pas valides.}}",
   "@tillJournalArchiveBroken": {
     "description": "#4371 the till journal screen",
