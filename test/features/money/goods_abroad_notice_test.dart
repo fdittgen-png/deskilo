@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/presentation/widgets/goods_abroad_notice.
 import 'package:deskilo/features/money/presentation/widgets/goods_abroad_sheets.dart';
 import 'package:deskilo/features/money/providers/goods_abroad_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,6 +19,7 @@ import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 
+final _en = AppLocalizationsEn();
 const _document = (workspaceId: 'w', subjectId: 's', isOrder: true, id: 'o');
 
 /// Keeps what was sent; fails once with [refusal].
@@ -54,7 +56,12 @@ class _Repository implements GoodsAbroadRepository {
 }
 
 /// The server's answer for one line that goes from France to Germany with the answer [answer].
-GoodsAbroad _answer(String answer, {String by = 'business', bool may = true, List<Object?> said = const []}) =>
+GoodsAbroad _answer(String answer, {
+  String by = 'business',
+  bool may = true,
+  List<Object?> said = const [],
+  Map<String, Object?>? term,
+}) =>
     GoodsAbroad.of({
       'country_by': by,
       'country_may': may,
@@ -63,6 +70,7 @@ GoodsAbroad _answer(String answer, {String by = 'business', bool may = true, Lis
         {'from': 'FR', 'to': 'DE', 'address_id': 'a1', 'answer': answer},
       ],
       'said': said,
+      'term': ?term,
     })!;
 
 Future<_Repository> _pump(WidgetTester tester, GoodsAbroad answer) async {
@@ -104,6 +112,44 @@ void main() {
     await _tap(tester, _key('goods-abroad-home-vat-submit'));
     expect(repository.sent, ['FR DE carrier_business The tax office said so']);
     expect(_key('goods-abroad-confirming'), findsNothing);
+  });
+
+  testWidgets('the sender the delivery term names is proposed, and the record keeps the one the person chose', (tester) async {
+    final repository = await _pump(tester, _answer('home_vat', term: {'code': 'EXW', 'place': 'Hamburg'}));
+    await _tap(tester, _key('goods-abroad-home-vat-FR-DE'));
+    expect(find.text(_en.goodsAbroadSenderCustomer), findsOneWidget);
+    expect(find.text(_en.goodsAbroadSenderFromTerm('EXW Hamburg')), findsOneWidget);
+    expect(repository.sent, isEmpty, reason: 'opening the sheet confirms nothing');
+    await _tap(tester, _key('goods-abroad-sender'));
+    await _tap(tester, find.text(_en.goodsAbroadSenderBusiness).last);
+    expect(find.text(_en.goodsAbroadSenderFromTerm('EXW Hamburg')), findsNothing, reason: 'this one the person chose');
+    await tester.enterText(
+      find.descendant(of: _key('goods-abroad-reason'), matching: find.byType(EditableText)),
+      'We drove them there',
+    );
+    await _tap(tester, _key('goods-abroad-home-vat-submit'));
+    expect(repository.sent, ['FR DE business We drove them there']);
+  });
+
+  testWidgets('a term that leaves two senders open proposes none and says what it means', (tester) async {
+    final repository = await _pump(tester, _answer('home_vat', term: {'code': 'DAP', 'place': 'Lyon'}));
+    await _tap(tester, _key('goods-abroad-home-vat-FR-DE'));
+    expect(find.text(_en.goodsAbroadSenderTermOpen('DAP Lyon')), findsOneWidget);
+    for (final sender in GoodsSender.values) {
+      expect(find.text(goodsSenderLabel(_en, sender)), findsNothing);
+    }
+    await _tap(tester, _key('goods-abroad-home-vat-submit'));
+    expect(repository.sent, ['FR DE null '], reason: 'who sends them is never sent without a choice');
+  });
+
+  testWidgets('without a term, or with one this app does not know, the sheet asks as before', (tester) async {
+    for (final term in [null, {'code': 'NEW', 'place': 'Lyon'}]) {
+      await _pump(tester, _answer('home_vat', term: term));
+      await _tap(tester, _key('goods-abroad-home-vat-FR-DE'));
+      expect(find.textContaining('delivery term'), findsNothing);
+      expect(find.text(_en.goodsAbroadSenderCustomer), findsNothing);
+      await tester.pumpWidget(const SizedBox.shrink());
+    }
   });
 
   testWidgets('a person with an own profile adds the country, so there is no button', (tester) async {

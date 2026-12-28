@@ -142,7 +142,7 @@ class GoodsAbroadNotice extends ConsumerWidget {
       else if (mayIssue)
         TextButton(
           key: ValueKey('goods-abroad-home-vat-${way.from}-${way.to}'),
-          onPressed: () => _ask(() => showGoodsHomeVatSheet(context, document, from: way.from, to: way.to)),
+          onPressed: () => _ask(() => showGoodsHomeVatSheet(context, document, from: way.from, to: way.to, term: answer?.term)),
           child: Text(l10n.goodsAbroadSayHomeVat),
         ),
     ];

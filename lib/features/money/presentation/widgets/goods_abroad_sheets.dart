@@ -15,6 +15,7 @@ import '../../../../core/ui/country_field.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/delivery_term.dart';
 import '../../domain/goods_abroad.dart';
 import '../../providers/goods_abroad_providers.dart';
 import 'goods_abroad_notice.dart' show goodsSenderLabel;
@@ -57,17 +58,28 @@ Future<bool> showGoodsCountrySheet(BuildContext context, GoodsDocument document,
   );
 }
 
-/// Asks who sends the goods of [document] that go [from] one country [to] another, and why the home VAT is right. Nothing is
-/// chosen beforehand.
+/// What the sheet says under who sends the goods, by the delivery term [term] of the document: that the sender [chosen] was
+/// proposed from it, or that it leaves two of them open. Null without a term, with one this app does not know, and once the
+/// person chose somebody else.
+String? _senderFromTerm(AppLocalizations l10n, DeliveryTerm? term, GoodsSender? chosen) {
+  if (term == null || DeliveryTermCode.of(term.code) == null) return null;
+  if (term.sender == null) return l10n.goodsAbroadSenderTermOpen(term.text);
+  return chosen == term.sender ? l10n.goodsAbroadSenderFromTerm(term.text) : null;
+}
+
+/// Asks who sends the goods of [document] that go [from] one country [to] another, and why the home VAT is right. The sender
+/// its delivery term [term] names is proposed; without a term, or with one that leaves two open, nothing is chosen
+/// beforehand.
 Future<bool> showGoodsHomeVatSheet(
   BuildContext context,
   GoodsDocument document, {
   required String from,
   required String to,
+  DeliveryTerm? term,
 }) {
   final l10n = context.l10n;
   final reason = TextEditingController();
-  GoodsSender? sender;
+  var sender = term?.sender;
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
@@ -93,6 +105,7 @@ Future<bool> showGoodsHomeVatSheet(
           label: l10n.goodsAbroadSenderField,
           value: sender,
           items: [for (final s in GoodsSender.values) (s, goodsSenderLabel(l10n, s))],
+          helper: _senderFromTerm(l10n, term, sender),
           onChanged: (s) {
             sender = s;
             refresh();
