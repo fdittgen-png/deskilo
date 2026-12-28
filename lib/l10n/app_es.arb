@@ -34998,6 +34998,8 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainAccepted": "Su cliente aceptó el resto: como máximo se vuelven a enviar {quantity} {unit}. Si recoge más, hágalo en una devolución aparte con «El asunto queda cerrado».",
+  "stockReversalAgainAllAccepted": "Su cliente aceptó estos artículos. No se envían de nuevo: el asunto queda cerrado. Abónelos con una factura rectificativa si se facturaron.",
   "stockReversalAgainClosed": "Ya no se entrega nada en este pedido: su resto está cerrado o se anuló. Elija «El asunto queda cerrado».",
   "stockReversalAgainEntryNo": "El asunto queda cerrado",
   "stockReversalAgainEntryYes": "Se envían de nuevo",

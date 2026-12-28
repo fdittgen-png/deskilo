@@ -86,7 +86,7 @@ void main() {
           ? {'return_id': 'ret-1', 'kind': 'customer', 'lines': <Object?>[]}
           : [
               {
-                'movement_id': 'mv-1', 'reason': 'sale', 'quantity': '8', 'reversed': '3', 'remaining': '5', 'may_go_again': true, 'again_whole': true,
+                'movement_id': 'mv-1', 'reason': 'sale', 'quantity': '8', 'reversed': '3', 'remaining': '5', 'may_go_again': true, 'again_whole': true, 'again_most': '3',
                 'reversals': [
                   for (final again in [true, false, null])
                     {'return_id': 'ret-1', 'return_line_id': 'l-$again', 'kind': 'customer', 'quantity': '1', 'movement_id': 'mv-$again', 'again': again},
@@ -101,7 +101,7 @@ void main() {
       expect(((_body(h.sent.last)['p_lines']! as List).single as Map)['again'], again);
     }
     final read = (await h.port.reversible(_ws, ['mv-1']))['mv-1']!;
-    expect((read.mayGoAgain, read.againWhole), (true, true));
+    expect((read.mayGoAgain, read.againWhole, read.againMost?.text), (true, true, '3'));
     expect([for (final r in read.reversals) r.again], [true, false, null]);
   });
 

@@ -4053,6 +4053,7 @@ Map<String, _Getter> _part5() => {
   'stockReasonValuesMissing': (l) => l.stockReasonValuesMissing,
   'stockRegistryAllPlaces': (l) => l.stockRegistryAllPlaces,
   'stockReorderPointAdd': (l) => l.stockReorderPointAdd,
+  'stockReversalAgainAllAccepted': (l) => l.stockReversalAgainAllAccepted,
   'stockReversalAgainQuestion': (l) => l.stockReversalAgainQuestion,
   'stockScanFailed': (l) => l.stockScanFailed,
   'stockScanNfc': (l) => l.stockScanNfc,

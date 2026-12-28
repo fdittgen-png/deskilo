@@ -32,6 +32,9 @@ class DemoStockReversals implements StockReversals {
 
   /// Says which movements left on a delivery whose order still takes goods.
   set mayGoAgain(bool Function(String movementId) says) => _book.mayGoAgain = says;
+
+  /// Says how much more of a movement may be sent again, where its buyer told what it accepted.
+  set againRoom(ExactQuantity? Function(String movementId) says) => _book.againRoom = says;
   final _answers = Replay<StockReturnResult>();
 
   /// How much of the movement [id] is back: what was reversed of it, less what a correction undid of that again.
@@ -45,7 +48,7 @@ class DemoStockReversals implements StockReversals {
     try {
       return run(_book);
     } on StockCodeRefused catch (e, st) {
-      Error.throwWithStackTrace(PostgrestException(message: e.message, code: e.code), st);
+      Error.throwWithStackTrace(PostgrestException(message: e.message, code: e.code, details: e.details), st);
     }
   }
 

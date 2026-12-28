@@ -441,6 +441,7 @@ Goods the customer refused can be sent again on the order they left on, without 
 | Whoever takes sold goods back says whether they are sent again. Without an answer nothing is open again, also for every return entered before the question was asked | `stock_return_v1` (`again` per line), `stock_reversals.goods_again` |
 | It is asked where goods can still leave: they left with a delivery, and the order is neither closed nor cancelled nor its invoice void | `goods_may_go_again`, `may_go_again` in `stock_reversible_v1` |
 | Yes on an order that is closed or cancelled meanwhile is refused, and the goods do not come back by that request | `goods_again_check` (DKQ16 `closed`, `cancelled`) |
+| What a linked buyer accepted is not sent again: goods go again up to what was told as sent less what was accepted. More is refused with the number that may still go again, and nothing moves. Accepted goods that come back are closed and credited | `goods_again_accepted`, `goods_again_room`, `goods_again_check` (DKQ16 `accepted,<number>`), `again_most` in `stock_reversible_v1` |
 | A return answered with yes is not corrected any more once its order is closed or cancelled: the goods would be with the customer, and nobody would invoice them. Any other return is corrected as before | `goods_again_check` (DKQ16), `goods_again_movements` |
 | Delivered is what left less what came back to be sent again. What is left to deliver, late orders, what the order still needs, and what a rest closes at follow from it | `goods_delivered`, `order_goods_left` |
 | A line whose pieces the document names goes again whole or not at all (DKJ04); the delivery names the pieces the customer has | `goods_again_check`, `goods_delivery_tracking` |
@@ -453,7 +454,7 @@ Goods the customer refused can be sent again on the order they left on, without 
 | A closed or cancelled purchase order stays as it is, and so does one whose seller cancelled, until its buyer answers | `interworkspace_replaced_settle` |
 | The return holds the invoice and the order before it asks, as a delivery and closing the rest do | `goods_again_hold` |
 
-pgTAP 1480 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt, and its correction beside a cancellation.
+pgTAP 1481 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt, and its correction beside a cancellation.
 
 ## What is still needed
 

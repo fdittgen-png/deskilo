@@ -4,7 +4,7 @@
 -- invoiced, one invoice and no credit note. Then what closes the matter, what a credit note, a void or a correction does to goods
 -- that are still to be sent again, and the buyer whose order is not linked. A desk costs the seller 2.50. Rolled back.
 begin;
-select plan(80);
+select plan(88);
 
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
@@ -292,14 +292,13 @@ select is((select trim_scale(sum(g.quantity_left)) || ' left' from public.order_
 do $do$ begin perform pg_temp.ordered('y2', '8'); perform pg_temp.ships('y2', '8'); perform pg_temp.books('y2', '0', '8'); perform pg_temp.takes('y2', 1, '{5}', true); perform pg_temp.takes('y2', 1, '{3}', false); end $do$;
 select is(pg_temp.cancels(pg_temp.sales('y2')), 'ERR DKQ03', 'goods that came back for good still count: the order is invoiced and credited');
 do $do$ begin perform pg_temp.ordered('y3', '8'); perform pg_temp.ships('y3', '5'); perform pg_temp.books('y3', '5'); perform pg_temp.ships('y3', '3'); perform pg_temp.books('y3', '0', '3');
-  perform pg_temp.takes('y3', 1, '{5}', true); perform pg_temp.takes('y3', 2, '{3}', true); end $do$;
-select is(pg_temp.cancels(pg_temp.sales('y3')) || ' ' || pg_temp.agrees('y3') || '; ' || pg_temp.both('y3'), 'cancelled applied; cancelled, cancelled, in_sync', '5 were accepted and came back too: the same');
-do $do$ begin perform pg_temp.ordered('y4', '8'); perform pg_temp.ships('y4', '8'); perform pg_temp.books('y4', '8'); perform pg_temp.takes('y4', 1, '{8}', true); end $do$;
+  perform pg_temp.takes('y3', 1, '{5}', false); perform pg_temp.takes('y3', 2, '{3}', true); end $do$;
+select is(pg_temp.cancels(pg_temp.sales('y3')), 'ERR DKQ03', '5 were accepted and came back too: that matter is closed, so they count');
+do $do$ begin perform pg_temp.ordered('y4', '8'); perform pg_temp.ships('y4', '8'); perform pg_temp.takes('y4', 1, '{8}', true); perform pg_temp.books('y4', '8'); end $do$;
 select is(pg_temp.cancels(pg_temp.sales('y4')) || '; ' || pg_temp.both('y4'), 'ERR DKQ03 buyer_done; confirmed, received, in_sync',
-  'the buyer has booked all 8 as accepted, and a complete purchase order is not cancelled: neither is this one, with a reason of its own');
-do $do$ begin perform pg_temp.ordered('y5', '8'); perform pg_temp.ships('y5', '6'); perform pg_temp.books('y5', '3', '3');
-  perform pg_temp.must(pg_temp.as_user(2, (select format('select public.close_purchase_order_rest_v1(%L, %L, %s, ''Enough'', gen_random_uuid())::text', pg_temp.u(102), (o).id, (o).revision) from pg_temp.purchase('y5') o)));
-  perform pg_temp.takes('y5', 1, '{6}', true); end $do$;
+  'called back on their way, but the buyer booked all 8 as arrived, and a complete purchase order is not cancelled: neither is this one, with a reason of its own');
+do $do$ begin perform pg_temp.ordered('y5', '8'); perform pg_temp.ships('y5', '6'); perform pg_temp.takes('y5', 1, '{6}', true); perform pg_temp.books('y5', '6');
+  perform pg_temp.must(pg_temp.as_user(2, (select format('select public.close_purchase_order_rest_v1(%L, %L, %s, ''Enough'', gen_random_uuid())::text', pg_temp.u(102), (o).id, (o).revision) from pg_temp.purchase('y5') o))); end $do$;
 select is(pg_temp.cancels(pg_temp.sales('y5')), 'ERR DKQ03 buyer_done', 'the same where the buyer closed its rest');
 -- an order of 8 nobody else has a copy of, all of it sent; known as p_k
 create function pg_temp.alone(p_k text) returns void language plpgsql as $f$
@@ -354,6 +353,38 @@ select is((select string_agg((select o.status from public.customer_orders o wher
 do $do$ begin perform pg_temp.back(k, '2', false), pg_temp.back(k, '3', true), pg_temp.closes(k) from unnest(array['alone z2', 'z2']) k; end $do$;
 select is((select string_agg((select (o.closed_at is not null)::text from public.customer_orders o where o.id = pg_temp.order_of(k)) || ' ' || pg_temp.undoes(k, true) || ' ' || pg_temp.undoes(k, false), '; ' order by k) from unnest(array['alone z2', 'z2']) k),
   'true ERR DKQ16 closed, 0 ok, 2; true ERR DKQ16 closed, 0 ok, 2', 'after the rest is closed too; a return answered with closed is corrected as before');
+
+-- ── what the buyer accepted is not sent again ───────────────────────────────────────────────────────────
+-- what whoever takes a parcel back reads: whether it is asked, and how much of it may go again
+create function pg_temp.asked(p_k text, p_parcel int default 1) returns text language sql as $f$
+  select pg_temp.as_user(1, format('select concat_ws('' '', x ->> ''may_go_again'', x ->> ''again_most'') from jsonb_array_elements(public.stock_reversible_v1(%L, %L)) x limit 1', pg_temp.u(101), pg_temp.sold(p_k, p_parcel)))
+$f$;
+do $do$ begin perform pg_temp.ordered('g1', '8'); perform pg_temp.ships('g1', '8'); perform pg_temp.books('g1', '5', '3'); perform set_config('again.hand', pg_temp.on_hand(), true); end $do$;
+select is(pg_temp.asked('g1') || '; ' || pg_temp.takes('g1', 1, '{8}', true) || '; ' || pg_temp.stands('g1') || ' | ' || (pg_temp.on_hand()::numeric - current_setting('again.hand')::numeric),
+  'true 3; ERR DKQ16 accepted,3; A 8, left 0; B 5 in, 3 refused, 0 again, received; 8/0/0 | 0', '5 of 8 were accepted: all 8 are not sent again, 3 may be, and nothing moves');
+select is(pg_temp.takes('g1', 1, '{3}', true) || '; ' || pg_temp.asked('g1') || '; ' || pg_temp.takes('g1', 1, '{1}', true) || '; ' || pg_temp.takes('g1', 1, '{5}', false) || '; ' || pg_temp.stands('g1'),
+  'ok; false 0; ERR DKQ16 accepted,0; ok; A 5, left 3; B 5 in, 3 refused, 3 again, partly_received; 0/0/0', '3 again and the 5 accepted ones closed: both sides have 3 open');
+select is(pg_temp.ships('g1', '4') || '; ' || pg_temp.ships('g1', '3') || '; ' || pg_temp.stands('g1') || '; ' || pg_temp.books('g1', '3') || '; ' || pg_temp.stands('g1'),
+  'ERR DKJ03 line:3; ok; A 8, left 0; B 5 in, 3 refused, 3 again, partly_received; 3/3/3; ok; A 8, left 0; B 8 in, 3 refused, 3 again, received; 3/0/0', 'the 3 are on their way, and the buyer receives them');
+-- closed first, in one parcel of an order that goes on
+do $do$ begin perform pg_temp.ordered('g2', '16'); perform pg_temp.ships('g2', '8'); perform pg_temp.books('g2', '5', '3'); perform pg_temp.takes('g2', 1, '{5}', false); perform pg_temp.takes('g2', 1, '{3}', true); end $do$;
+select is(pg_temp.stands('g2'), 'A 5, left 11; B 5 in, 3 refused, 3 again, partly_received; 0/0/0', 'the same with more of the order to come');
+do $do$ begin perform pg_temp.ships('g2', '8');
+  alter table public.interworkspace_deliveries disable trigger user; -- nobody rewrites the moment a row was made
+  update public.interworkspace_deliveries x set created_datetime = now() + interval '1 minute', modified_datetime = now() + interval '1 minute' where x.order_id = (select id from t where k = 'g2') and x.number = 2;
+  alter table public.interworkspace_deliveries enable trigger user;
+  perform public.interworkspace_replaced_settle(pg_temp.row_of('g2')); end $do$;
+select is(pg_temp.stands('g2'), 'A 13, left 3; B 5 in, 3 refused, 3 again, partly_received; 8/8/8', 'a parcel that left after the booking is not the one that was booked: the 3 stay open');
+-- two parcels of one quantity, the first refused in full and back
+do $do$ begin perform pg_temp.ordered('g3', '6'); perform pg_temp.ships('g3', '3'); perform pg_temp.books('g3', '0', '3'); perform pg_temp.ships('g3', '3'); perform pg_temp.takes('g3', 1, '{3}', true); end $do$;
+select is(pg_temp.stands('g3') || '; ' || pg_temp.books('g3', '3') || '; ' || pg_temp.stands('g3'),
+  'A 3, left 3; B 0 in, 3 refused, 3 again, partly_received; 3/3/3; ok; A 3, left 3; B 3 in, 3 refused, 3 again, partly_received; 3/0/0', 'the first of two alike parcels refused in full and back: both sides agree');
+-- the first called back on its way, some of the second refused
+do $do$ begin perform pg_temp.ordered('g4', '6'); perform pg_temp.ships('g4', '3'); perform pg_temp.takes('g4', 1, '{3}', true); perform pg_temp.ships('g4', '3'); perform pg_temp.books('g4', '2', '1'); perform pg_temp.takes('g4', 2, '{1}', true); end $do$;
+select is(pg_temp.stands('g4'), 'A 2, left 4; B 2 in, 1 refused, 1 again, partly_received; 2/0/0', 'the first called back on its way, one of the second refused: both sides have 4 open');
+-- credited instead of sent again: the refused goods are used up
+do $do$ begin perform pg_temp.refused_three('g5'); perform pg_temp.bills('g5'); perform pg_temp.credits('g5', 'g5 note', '3'); end $do$;
+select is(pg_temp.asked('g5') || '; ' || pg_temp.takes('g5', 1, '{1}', true), 'false 0; ERR DKQ16 accepted,0', 'the 3 refused were credited: none of the 5 accepted goes again in their place');
 
 -- ── before the buyer books ──────────────────────────────────────────────────────────────────────────────
 do $do$ begin perform pg_temp.ordered('b1', '8'); perform pg_temp.ships('b1', '8'); perform pg_temp.takes('b1', 1, '{8}', true); end $do$;

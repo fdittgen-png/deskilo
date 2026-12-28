@@ -264,6 +264,22 @@
   "@stockReversalAgainClosed": {
     "description": "The form in which goods a customer returned are taken back: refused, because the order was closed or cancelled meanwhile."
   },
+  "stockReversalAgainAccepted": "Your customer accepted the rest: at most {quantity} {unit} can be sent again. If you take more back, do it in a return of its own with “The matter is closed”.",
+  "@stockReversalAgainAccepted": {
+    "description": "The form in which goods a customer returned are taken back: the buyer told how much it accepted, and only what it refused can be sent again.",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "stockReversalAgainAllAccepted": "Your customer accepted these goods. They are not sent again: the matter is closed. Credit them if they were invoiced.",
+  "@stockReversalAgainAllAccepted": {
+    "description": "The form in which goods a customer returned are taken back: the buyer accepted all that is left, so nobody is asked whether the goods are sent again."
+  },
   "stockReversalAgainNoDelivery": "These goods did not leave on a delivery of an order, so they cannot be sent again. Choose “The matter is closed”.",
   "@stockReversalAgainNoDelivery": {
     "description": "The form in which goods a customer returned are taken back: refused, because the goods left without a delivery."

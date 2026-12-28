@@ -114,6 +114,17 @@ class _ReversalDraft {
   /// Whether only a part of a line comes back whose pieces the order names, so that it cannot be sent again.
   bool get partOfWhole => allows.againWhole && (quantity ?? ExactQuantity.zero) < allows.quantity;
 
+  /// Whether the buyer accepted some of what is left: only the others are sent again.
+  bool get someAccepted => allows.againMost != null && allows.againMost! < allows.remaining;
+
+  /// Whether more is to be sent again than the buyer left open.
+  bool get tooMuchAgain => asksAgain && (again ?? false) && someAccepted && (quantity ?? ExactQuantity.zero) > allows.againMost!;
+
+  /// How much of the goods may be sent again, because the buyer accepted the others.
+  String _acceptedText(AppLocalizations l10n, ExactQuantity most) => most > ExactQuantity.zero
+      ? l10n.stockReversalAgainAccepted(format.shownQuantity(most), source.unit)
+      : l10n.stockReversalAgainAllAccepted;
+
   bool get needsPlace => kind != StockReturnKind.correction;
 
   ExactQuantity? get quantity => stockQuantityOrNull(fields.text('quantity'), locale: locale);
@@ -125,6 +136,7 @@ class _ReversalDraft {
       if (q == null || q <= ExactQuantity.zero) 'quantity': stockRefusalText(l10n, StockRefusal.quantityInvalid),
       if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(format.shownQuantity(allows.remaining), source.unit),
       if (asksAgain && again == null) 'again': l10n.stockReversalAgainMissing,
+      if (tooMuchAgain) 'again': _acceptedText(l10n, allows.againMost!),
     };
   }
 
@@ -159,6 +171,7 @@ class _ReversalDraft {
   String? _againRefusal(AppLocalizations l10n, Object error) => switch (GoodsAgainRefusal.of(error)) {
     GoodsAgainRefusal.closed when kind == StockReturnKind.correction => l10n.stockReversalAgainNotCorrected,
     GoodsAgainRefusal.closed => l10n.stockReversalAgainClosed,
+    GoodsAgainRefusal.accepted => _acceptedText(l10n, GoodsAgainRefusal.mostOf(error)!),
     GoodsAgainRefusal.whole => l10n.stockReversalAgainWhole,
     GoodsAgainRefusal.noDelivery when again ?? false => l10n.stockReversalAgainNoDelivery,
     GoodsAgainRefusal.noDelivery || null => null,
@@ -196,6 +209,7 @@ class _ReversalDraft {
           ),
         ],
       ),
+      if (someAccepted) Text(_acceptedText(l10n, allows.againMost!), key: const ValueKey('stock-reversal-again-accepted')),
       // the quantity is typed above: what it means for the answer follows it
       ListenableBuilder(
         listenable: _typed,
@@ -248,6 +262,10 @@ class _ReversalDraft {
       ),
       const FormGap(),
       if (asksAgain) ..._askAgain(context, refresh),
+      if (kind == StockReturnKind.customer && allows.acceptedByBuyer) ...[
+        Text(l10n.stockReversalAgainAllAccepted, key: const ValueKey('stock-reversal-again-accepted'), style: theme),
+        const FormGap(),
+      ],
       AppTextField(
         key: const ValueKey('stock-reversal-note'),
         controller: fields['note'],

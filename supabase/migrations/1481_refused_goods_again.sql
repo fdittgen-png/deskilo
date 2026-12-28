@@ -7,6 +7,7 @@
 -- Goods a customer refused can be sent again on the order they came from. Whoever takes them back says which it is: they are
 -- sent again, or the matter is closed. Sent again means: no credit note, no second invoice, and the quantity is open again on the
 -- sales order and, where two linked businesses share the order, on the purchase order. Closed stays as it was.
+-- What a linked buyer accepted is not sent again: on such an order goods go again up to what was told as sent less what was accepted.
 --
 --   * The answer stands on the reversal (stock_reversals.goods_again); null says that nobody was asked, and counts as closed.
 --   * What a delivery line still counts for is worked out from the reversals every time: a return that is corrected no longer opens
@@ -145,6 +146,60 @@ returns boolean language sql stable security definer set search_path = '' as $fn
 $fn$;
 revoke execute on function public.goods_again_whole(uuid, uuid) from public, anon, authenticated;
 
+-- The buyer's order line that stands behind a line of the seller, and what the buyer accepted of it, where the two share the order and
+-- tell each other what left. No row for any other sale: nobody told what was accepted.
+create or replace function public.goods_again_accepted(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_line_id uuid)
+returns table (order_id uuid, purchase_order_id uuid, purchase_line_id uuid, accepted numeric)
+language sql stable security definer set search_path = '' as $fn$
+  with linked as materialized (
+    select o.id, o as shared, p as purchase from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id
+     where o.id = any (array(select x from public.interworkspace_orders_of(p_workspace_id, p_source_kind, p_source_id) x)) and public.interworkspace_tells(o)
+     order by o.id limit 1
+  )
+  select o.id, l.order_id, l.id, l.received_quantity
+    from linked o
+   cross join lateral public.interworkspace_paired((o.shared).line_matches, jsonb_build_object('lines', public.interworkspace_shipped_lines(o.shared)), public.interworkspace_purchase_terms(o.purchase)) t
+    join public.purchase_order_lines l on l.order_id = (o.purchase).id and l.id = (t.purchase ->> 'id')::uuid
+   where t.sale ->> 'id' = p_line_id::text and coalesce(t.sale #>> '{unit,code}' = t.purchase #>> '{unit,code}', true)
+   limit 1;
+$fn$;
+revoke execute on function public.goods_again_accepted(uuid, text, uuid, uuid) from public, anon, authenticated;
+
+-- How much more of the goods of one sale may be sent again, in the unit of the stock: what was told as sent on the line less what the
+-- buyer accepted of it and less what already came back for that, credited since or not. Below zero once more came back. A line that goes
+-- again whole or not at all has no room for a part. Null where no buyer told what it accepted: then all of it may.
+create or replace function public.goods_again_room(p_workspace_id uuid, p_movement_id uuid)
+returns numeric language sql stable security definer set search_path = '' as $fn$
+  with sale as materialized (
+    select gl.id, gl.line_id, gl.quantity, d.source_kind, d.source_id, m.item_id, m.variant_id
+      from public.goods_delivery_movements gm
+      join public.stock_movements m on m.workspace_id = gm.workspace_id and m.id = gm.movement_id
+      join public.goods_delivery_lines gl on gl.workspace_id = gm.workspace_id and gl.id = gm.delivery_line_id
+      join public.goods_deliveries d on d.workspace_id = gl.workspace_id and d.id = gl.delivery_id
+     where gm.workspace_id = p_workspace_id and gm.movement_id = p_movement_id limit 1
+  ), part as materialized (
+    select s.*, a.order_id, a.purchase_line_id, a.accepted
+      from sale s cross join lateral public.goods_again_accepted(p_workspace_id, s.source_kind, s.source_id, s.line_id) a
+  ), room as (
+    select g.gone, g.again, round((
+             (select coalesce(sum((e ->> 'quantity')::numeric), 0) from public.interworkspace_deliveries t cross join lateral jsonb_array_elements(t.lines) e
+               where t.order_id = p.order_id and e ->> 'line' = p.purchase_line_id::text)
+             - p.accepted
+             - (select coalesce(sum(public.goods_delivery_line_again(o) + coalesce((
+                         select sum(c.quantity) from public.goods_again_credited c join public.invoices n on n.id = c.credit_invoice_id
+                          where c.workspace_id = o.workspace_id and c.delivery_line_id = o.id and n.voided_at is null), 0)), 0)
+                  from public.interworkspace_deliveries t join public.goods_delivery_lines o on o.workspace_id = p_workspace_id and o.delivery_id = t.delivery_id
+                 where t.order_id = p.order_id and o.line_id = p.line_id and o.id <> p.id)
+           ) * g.gone / p.quantity - g.again, 6) as quantity
+      from part p cross join lateral (
+        select sum(m.quantity) as gone, sum(public.goods_movement_again(m.workspace_id, m.id)) as again
+          from public.goods_delivery_movements gm join public.stock_movements m on m.workspace_id = gm.workspace_id and m.id = gm.movement_id
+         where gm.workspace_id = p_workspace_id and gm.delivery_line_id = p.id and m.item_id = p.item_id and m.variant_id is not distinct from p.variant_id) g
+  )
+  select case when r.quantity > 0 and r.quantity < r.gone - r.again and public.goods_again_whole(p_workspace_id, p_movement_id) then 0 else r.quantity end from room r;
+$fn$;
+revoke execute on function public.goods_again_room(uuid, uuid) from public, anon, authenticated;
+
 -- What the page of a document reads of each line of these deliveries: how much of it came back and is sent again, in the unit of the
 -- document, and the movements it left with, from which goods are taken back. Read by whoever reads the deliveries.
 create or replace function public.goods_deliveries_back_v1(p_workspace_id uuid, p_delivery_ids uuid[])
@@ -205,15 +260,18 @@ end;
 $fn$;
 revoke execute on function public.goods_again_hold(uuid, text, jsonb) from public, anon, authenticated;
 
--- Refuses goods that cannot be sent again: they left on no delivery, their document takes no more goods, or the document names the
--- pieces of the line and only some of them came back, for such a line leaves whole. Refuses as well to correct a return whose goods
+-- Refuses goods that cannot be sent again: they left on no delivery, their document takes no more goods, the buyer accepted them, or the
+-- document names the pieces of the line and only some of them came back, for such a line leaves whole. What the buyer accepted is read with
+-- its order held, so that a booking and this return take turns. Refuses as well to correct a return whose goods
 -- were to be sent again once the document takes no more goods: they would be with the customer, and nobody would invoice them.
 -- Asked when the return is written.
 create or replace function public.goods_again_check(p_workspace_id uuid, p_kind text, p_lines jsonb)
-returns void language plpgsql stable security definer set search_path = '' as $fn$
+returns void language plpgsql security definer set search_path = '' as $fn$
 declare
   r record;
+  g record;
   v_why text;
+  v_orders uuid[];
 begin
   for r in select distinct on (gl.id) gl as part, gl.id, d.source_kind, d.source_id
              from public.goods_again_movements(p_workspace_id, p_kind, p_lines) s (movement_id)
@@ -232,6 +290,31 @@ begin
        and exists (select 1 from jsonb_array_elements(public.goods_delivery_source_lines(p_workspace_id, r.source_kind, r.source_id)) x
                     where x #>> '{commercial,line_id}' = (r.part).line_id::text and jsonb_typeof(x #> '{stock,units}') = 'array') then
       raise exception 'a line whose pieces are named is delivered whole' using errcode = 'DKJ04', detail = (r.part).line_id::text;
+    end if;
+  end loop;
+  if p_kind <> 'customer' then return; end if;
+  -- the lines first, then who stands behind each: asked once a line, not once a delivery of the business
+  with parts as materialized (
+    select distinct d.source_kind, d.source_id, gl.line_id
+      from public.goods_again_movements(p_workspace_id, p_kind, p_lines) s (movement_id)
+      join public.goods_delivery_movements gm on gm.workspace_id = p_workspace_id and gm.movement_id = s.movement_id
+      join public.goods_delivery_lines gl on gl.workspace_id = gm.workspace_id and gl.id = gm.delivery_line_id
+      join public.goods_deliveries d on d.workspace_id = gl.workspace_id and d.id = gl.delivery_id
+  )
+  select array_agg(distinct a.purchase_order_id) into v_orders
+    from parts x cross join lateral public.goods_again_accepted(p_workspace_id, x.source_kind, x.source_id, x.line_id) a;
+  perform 1 from public.purchase_orders p where p.id = any (v_orders) order by p.id for update;
+  -- how much might have come back instead: what is left now and what this return took of the same goods
+  for g in select s.movement_id, public.goods_again_room(p_workspace_id, s.movement_id) as room
+             from public.goods_again_movements(p_workspace_id, p_kind, p_lines) s (movement_id) order by s.movement_id loop
+    if g.room < 0 then
+      raise exception 'the buyer accepted these goods: they are not sent again' using errcode = 'DKQ16', detail = 'accepted,' || (
+        select trim_scale(greatest(g.room + sum((e ->> 'quantity')::numeric), 0))
+          from public.goods_delivery_movements gm join public.stock_movements m on m.workspace_id = gm.workspace_id and m.id = gm.movement_id
+          join public.goods_delivery_movements x on x.workspace_id = gm.workspace_id and x.delivery_line_id = gm.delivery_line_id
+          join public.stock_movements y on y.workspace_id = x.workspace_id and y.id = x.movement_id and y.item_id = m.item_id and y.variant_id is not distinct from m.variant_id
+          join jsonb_array_elements(p_lines) e on (e ->> 'source_movement_id')::uuid = y.id and e -> 'again' = 'true'::jsonb
+         where gm.workspace_id = p_workspace_id and gm.movement_id = g.movement_id);
     end if;
   end loop;
 end;
@@ -476,24 +559,42 @@ AS $function$
 $function$;
 revoke execute on function public.purchase_order_arrival_state(uuid) from public, anon, authenticated;
 
--- What the seller's deliveries say per line of the purchase order: shipped, less what came back, and how much of the refused goods it
--- has back and sends again. Goods taken back can be the refused ones only in a parcel the buyer's bookings reach, and a parcel taken
--- back whole only when as much was refused: else it was called back before it arrived.
+-- What the seller's deliveries say per line of the purchase order: shipped, less what came back; how much of the refused goods it has
+-- back and sends again; and how much of what the buyer booked, accepted or refused, went back. Goods taken back can be booked ones only in
+-- a parcel that arrived:
+--   * a parcel that left after the last booking is none of them, as long as the earlier ones cover what is booked;
+--   * a parcel back in part arrived when the bookings reach it, counted over the parcels before it that arrived;
+--   * a parcel back whole arrived when what is booked cannot be reached without it, or when as much was refused and the bookings reach it;
+--     else it was called back on its way.
+-- Whatever is to go again beyond the goods that were never booked was refused, in whichever parcel it came.
 create or replace function public.interworkspace_refused_back(p_order public.interworkspace_orders)
-returns table (line_id uuid, shipped numeric, refused_back numeric, refused_again numeric)
+returns table (line_id uuid, shipped numeric, refused_back numeric, refused_again numeric, booked_back numeric)
 language sql stable security definer set search_path = '' as $fn$
   with told as (
-    select l.id, (e ->> 'quantity')::numeric as quantity, coalesce((e ->> 'taken_back')::numeric, 0) as back, coalesce((e ->> 'again')::numeric, 0) as again,
+    select l.id, d.number, (e ->> 'quantity')::numeric as quantity, coalesce((e ->> 'taken_back')::numeric, 0) as back, coalesce((e ->> 'again')::numeric, 0) as again,
            l.rejected_quantity, l.received_quantity + l.rejected_quantity as booked,
-           coalesce(sum((e ->> 'quantity')::numeric) over (partition by l.id order by d.number range unbounded preceding exclude group), 0) as earlier
+           coalesce(d.created_datetime <= (select max(r.created_datetime) from public.purchase_order_receipts r
+             join public.purchase_order_receipt_lines rl on rl.receipt_id = r.id where rl.order_line_id = l.id), false) as before
       from public.interworkspace_deliveries d
      cross join lateral jsonb_array_elements(d.lines) e
       join public.purchase_order_lines l on l.order_id = p_order.purchase_order_id and l.id = (e ->> 'line')::uuid
      where d.order_id = p_order.id
+  ), near as (
+    select t.*, t.before or coalesce(sum(t.quantity) filter (where t.before) over (partition by t.id), 0) < t.booked as reached from told t
+  ), came as (
+    select n.*, n.reached and (n.back < n.quantity or sum(n.quantity) filter (where n.reached) over (partition by n.id) - n.quantity < n.booked
+             or n.quantity <= n.rejected_quantity
+                and coalesce(sum(n.quantity) filter (where n.reached) over (partition by n.id order by n.number rows between unbounded preceding and 1 preceding), 0) < n.booked) as arrived
+      from near n
+  ), counted as (
+    select c.*, c.booked - coalesce(sum(c.quantity) filter (where c.arrived) over (partition by c.id order by c.number rows between unbounded preceding and 1 preceding), 0) as rest
+      from came c
   )
-  select t.id, sum(t.quantity - t.back), coalesce(sum(t.back) filter (where t.refused), 0), coalesce(sum(t.again) filter (where t.refused), 0)
-    from (select x.*, x.earlier < x.booked and (x.back < x.quantity or x.quantity <= x.rejected_quantity) as refused from told x) t
-   group by t.id;
+  select c.id, sum(c.quantity - c.back), coalesce(sum(c.back) filter (where c.arrived and c.rest > 0), 0),
+         greatest(coalesce(sum(c.again) filter (where c.arrived and c.rest > 0), 0),
+                  coalesce(sum(c.again) filter (where c.reached), 0) - greatest(coalesce(sum(c.quantity) filter (where c.reached), 0) - min(c.booked), 0)),
+         coalesce(sum(greatest(c.back - greatest(c.quantity - c.rest, 0), 0)) filter (where c.arrived and c.rest > 0), 0)
+    from counted c group by c.id;
 $fn$;
 revoke execute on function public.interworkspace_refused_back(public.interworkspace_orders) from public, anon, authenticated;
 
@@ -521,7 +622,7 @@ $fn$;
 revoke execute on function public.interworkspace_replaced_settle(public.interworkspace_orders) from public, anon, authenticated;
 
 -- What the buyer reads of the shipment of its order. On its way is what was shipped and did not come back, less all that arrived of the
--- line; refused goods the seller has back are off once. A receipt proposes that, but no more than the line has open.
+-- line; of the goods the buyer booked, those the seller has back are off once. A receipt proposes that, but no more than the line has open.
 -- restates 1451
 create or replace function public.interworkspace_shipment(p_order interworkspace_orders)
  RETURNS jsonb
@@ -539,7 +640,8 @@ AS $function$
      where d.order_id = p_order.id
   ), per_line as (
     select l.id, l.line_no, l.seller_ships_on, coalesce(t.shipped, 0) as shipped,
-           greatest(coalesce(t.shipped, 0) - l.received_quantity - l.rejected_quantity + least(l.rejected_quantity, coalesce(t.refused_back, 0)), 0) as on_the_way,
+           greatest(coalesce(t.shipped, 0) - l.received_quantity - l.rejected_quantity
+             + greatest(least(l.rejected_quantity, coalesce(t.refused_back, 0)), coalesce(t.booked_back, 0)), 0) as on_the_way,
            case when o.state in ('sent', 'partly_received') and o.closed_at is null then greatest(l.quantity - l.received_quantity - l.rejected_quantity + l.replaced_quantity, 0) else 0 end as open
       from public.purchase_orders o join public.purchase_order_lines l on l.order_id = o.id
       left join public.interworkspace_refused_back(p_order) t on t.line_id = l.id
@@ -811,10 +913,16 @@ end;$b$),
     from jsonb_array_elements(v_rows) x;
   perform public.goods_again_check(p_workspace_id, p_kind, p_lines);$b$),
       -- whether whoever takes the goods back is asked, and what was answered
-      (13, 'stock_reversible_v1(uuid,uuid[])', $a$      'reversals', coalesce(r.list,$a$, $b$      'may_go_again', m.quantity > coalesce(r.total, 0) and public.goods_may_go_again(p_workspace_id, m.id),
+      (13, 'stock_reversible_v1(uuid,uuid[])', $a$      'reversals', coalesce(r.list,$a$, $b$      'may_go_again', coalesce(g.most > 0, g.may), 'again_most', trim_scale(g.most)::text,
       'again_whole', public.goods_again_whole(p_workspace_id, m.id),
       'reversals', coalesce(r.list,$b$),
       (14, 'stock_reversible_v1(uuid,uuid[])', $a$'movement_id', x.movement_id)$a$, $b$'movement_id', x.movement_id, 'again', x.goods_again)$b$),
+      -- how much of what is left may go again, where the buyer told what it accepted
+      (20, 'stock_reversible_v1(uuid,uuid[])', $a$ r on true
+     where$a$, $b$ r on true
+      left join lateral (select y.may, case when y.may then greatest(least(m.quantity - coalesce(r.total, 0), public.goods_again_room(p_workspace_id, m.id)), 0) end as most
+        from (select m.quantity > coalesce(r.total, 0) and public.goods_may_go_again(p_workspace_id, m.id) as may) y) g on true
+     where$b$),
       -- a credit note stands for the invoice it corrects: the orders behind that one are held, and told when goods are to be sent again,
       -- for a void credit note took none of them off, and none are sent on a void invoice
       (15, 'void_invoice(uuid)', $a$'invoice', p_invoice_id);$a$, $b$'invoice', coalesce(v_invoice.credit_of_invoice_id, p_invoice_id));$b$),
@@ -854,4 +962,4 @@ end;$b$),
 end $do$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1480);
+select public.set_deskilo_schema_version(1481);

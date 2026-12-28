@@ -69146,6 +69146,15 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockRequiredSupplier => 'Choisissez un fournisseur.';
 
   @override
+  String stockReversalAgainAccepted(String quantity, String unit) {
+    return 'Votre client a accepté le reste : $quantity $unit au plus peuvent être livrés de nouveau. Si vous en reprenez davantage, faites-le dans un retour à part avec « L\'affaire est close ».';
+  }
+
+  @override
+  String get stockReversalAgainAllAccepted =>
+      'Votre client a accepté ces marchandises. Elles ne sont pas livrées de nouveau : l\'affaire est close. Établissez un avoir si elles ont été facturées.';
+
+  @override
   String get stockReversalAgainClosed =>
       'Plus rien n\'est livré sur cette commande : son reste est clos, ou elle a été annulée. Choisissez « L\'affaire est close ».';
 

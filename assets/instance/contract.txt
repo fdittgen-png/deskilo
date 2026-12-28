@@ -6380,12 +6380,14 @@ routine public.generate_closure_days(p_workspace_id uuid, p_country text, p_year
 routine public.get_setup_journey(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2e0f71331bdd
 routine public.get_setup_step_draft(p_workspace_id uuid, p_step text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:25b8cb9ff27d
 routine public.give_lease_notice_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_notice_given_on date, p_effective_end date, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:89afe0970c69
-routine public.goods_again_check(p_workspace_id uuid, p_kind text, p_lines jsonb) -> void | function | definer | stable | exec:service_role | body:e61cb7dee04d
+routine public.goods_again_accepted(p_workspace_id uuid, p_source_kind text, p_source_id uuid, p_line_id uuid) -> TABLE(order_id uuid, purchase_order_id uuid, purchase_line_id uuid, accepted numeric) | function | definer | stable | exec:service_role | body:6a2c1d051f8f
+routine public.goods_again_check(p_workspace_id uuid, p_kind text, p_lines jsonb) -> void | function | definer | volatile | exec:service_role | body:f94d42fe2f7d
 routine public.goods_again_closed(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> text | function | definer | stable | exec:service_role | body:83c83573a6f8
 routine public.goods_again_credit(p_workspace_id uuid, p_invoice_id uuid, p_credit_id uuid, p_line text, p_quantity numeric, p_credited numeric) -> jsonb | function | definer | volatile | exec:service_role | body:ae5f06728ca4
 routine public.goods_again_documents(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(kind text, id uuid) | function | definer | stable | exec:service_role | body:aa91e7d97c51
 routine public.goods_again_hold(p_workspace_id uuid, p_kind text, p_lines jsonb) -> void | function | definer | volatile | exec:service_role | body:714f8f114f53
 routine public.goods_again_movements(p_workspace_id uuid, p_kind text, p_lines jsonb) -> SETOF uuid | function | definer | stable | exec:service_role | body:968f27ed7427
+routine public.goods_again_room(p_workspace_id uuid, p_movement_id uuid) -> numeric | function | definer | stable | exec:service_role | body:cbe180df5601
 routine public.goods_again_whole(p_workspace_id uuid, p_movement_id uuid) -> boolean | function | definer | stable | exec:service_role | body:911c1a145f2d
 routine public.goods_delivered(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(line_id uuid, delivered numeric) | function | definer | stable | exec:service_role | body:1d757d124464
 routine public.goods_deliveries_back_v1(p_workspace_id uuid, p_delivery_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f0c2be75fccc
@@ -6529,7 +6531,7 @@ routine public.interworkspace_purchase_code(p_workspace_id uuid, p_supplier uuid
 routine public.interworkspace_purchase_sent() -> trigger | function | definer | volatile | exec:service_role | body:476da61b4926
 routine public.interworkspace_purchase_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:944626fda147
 routine public.interworkspace_received(p_workspace_id uuid, p_id uuid, OUT me uuid, OUT found_order interworkspace_orders) -> record | function | definer | volatile | exec:service_role | body:45cf0b9fa4a5
-routine public.interworkspace_refused_back(p_order interworkspace_orders) -> TABLE(line_id uuid, shipped numeric, refused_back numeric, refused_again numeric) | function | definer | stable | exec:service_role | body:3291317e2926
+routine public.interworkspace_refused_back(p_order interworkspace_orders) -> TABLE(line_id uuid, shipped numeric, refused_back numeric, refused_again numeric, booked_back numeric) | function | definer | stable | exec:service_role | body:cde473c68aee
 routine public.interworkspace_replaced_settle(p_order interworkspace_orders) -> void | function | definer | volatile | exec:service_role | body:bed29edd14c5
 routine public.interworkspace_request(p_request_id uuid) -> void | function | definer | stable | exec:service_role | body:96c6144b62cd
 routine public.interworkspace_rights(p_workspace_id uuid, OUT sells boolean, OUT buys boolean, OUT adds boolean) -> record | function | definer | stable | exec:service_role | body:0c5250071572
@@ -6544,7 +6546,7 @@ routine public.interworkspace_seller_code(p_workspace_id uuid, p_item uuid, p_va
 routine public.interworkspace_seller_item(p_workspace_id uuid, p_customer uuid, p_code text) -> TABLE(item_id uuid, variant_id uuid) | function | definer | stable | exec:service_role | body:2cfce0c32c9a
 routine public.interworkspace_settle(p_id uuid, p_reason text, p_detail jsonb) -> void | function | definer | volatile | exec:service_role | body:6ac14258b3b6
 routine public.interworkspace_settle_difference(p_workspace_id uuid, p_id uuid, p_take boolean, p_digest text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:4b85f38aac58
-routine public.interworkspace_shipment(p_order interworkspace_orders) -> jsonb | function | definer | stable | exec:service_role | body:369b60109281
+routine public.interworkspace_shipment(p_order interworkspace_orders) -> jsonb | function | definer | stable | exec:service_role | body:6f6e38d05975
 routine public.interworkspace_shipped_lines(p_order interworkspace_orders) -> jsonb | function | definer | stable | exec:service_role | body:868da93ba45e
 routine public.interworkspace_side(p_order interworkspace_orders, p_side text) -> jsonb | function | definer | stable | exec:service_role | body:92b4aeedbcac
 routine public.interworkspace_stands(p_order interworkspace_orders) -> boolean | function | definer | stable | exec:service_role | body:30f2270b5b6e
@@ -8676,7 +8678,7 @@ routine public.stock_resolve_code_v1(p_workspace_id uuid, p_code text) -> jsonb 
 routine public.stock_resolve_codes_v1(p_workspace_id uuid, p_codes text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6815bbd1a0a1
 routine public.stock_return_v1(p_workspace_id uuid, p_request_id uuid, p_return_id uuid, p_kind text, p_lines jsonb, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d78251d60982
 routine public.stock_returns_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:20ba809ab789
-routine public.stock_reversible_v1(p_workspace_id uuid, p_movement_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d39f1cfd1a4c
+routine public.stock_reversible_v1(p_workspace_id uuid, p_movement_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:17a618981168
 routine public.stock_scope_moves(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_lot_id uuid, p_location_id uuid) -> integer | function | definer | stable | exec:service_role | body:77c0ced89c17
 routine public.stock_scope_on_hand(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_lot_id uuid, p_location_id uuid) -> numeric | function | definer | stable | exec:service_role | body:c4540557059d
 routine public.stock_sees_cost(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:a7c1e84e0ad6

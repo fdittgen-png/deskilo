@@ -16,7 +16,8 @@ AS $function$
      where d.order_id = p_order.id
   ), per_line as (
     select l.id, l.line_no, l.seller_ships_on, coalesce(t.shipped, 0) as shipped,
-           greatest(coalesce(t.shipped, 0) - l.received_quantity - l.rejected_quantity + least(l.rejected_quantity, coalesce(t.refused_back, 0)), 0) as on_the_way,
+           greatest(coalesce(t.shipped, 0) - l.received_quantity - l.rejected_quantity
+             + greatest(least(l.rejected_quantity, coalesce(t.refused_back, 0)), coalesce(t.booked_back, 0)), 0) as on_the_way,
            case when o.state in ('sent', 'partly_received') and o.closed_at is null then greatest(l.quantity - l.received_quantity - l.rejected_quantity + l.replaced_quantity, 0) else 0 end as open
       from public.purchase_orders o join public.purchase_order_lines l on l.order_id = o.id
       left join public.interworkspace_refused_back(p_order) t on t.line_id = l.id

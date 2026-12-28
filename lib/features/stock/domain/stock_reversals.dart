@@ -63,6 +63,7 @@ class StockReversible {
     required this.reversals,
     this.mayGoAgain = false,
     this.againWhole = false,
+    this.againMost,
   });
 
   final String movementId;
@@ -77,6 +78,13 @@ class StockReversible {
 
   /// Whether the order names the pieces of this line, so that it is sent again whole or not at all.
   final bool againWhole;
+
+  /// How much of what is left may be sent again: a linked buyer told how much it accepted, and that is not sent again.
+  /// Null where nobody said.
+  final ExactQuantity? againMost;
+
+  /// Whether the buyer accepted all that is left, so that nobody is asked: the matter is closed.
+  bool get acceptedByBuyer => !mayGoAgain && !fullyReversed && againMost == ExactQuantity.zero;
 
   bool get fullyReversed => remaining <= ExactQuantity.zero;
 }

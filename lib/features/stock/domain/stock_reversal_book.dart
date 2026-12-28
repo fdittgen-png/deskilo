@@ -15,10 +15,13 @@ import 'stock_reversals.dart';
 /// A refusal the server raises under a code of its own rather than with a reason: a return or a count (DKG04, DKG05,
 /// DKG07, DKG16 to DKG20).
 final class StockCodeRefused implements TypedRefusal {
-  const StockCodeRefused(this.code, this.message);
+  const StockCodeRefused(this.code, this.message, [this.details]);
 
   final String code;
   final String message;
+
+  /// What the server names beside its sentence, such as how much would have been allowed.
+  final String? details;
 
   @override
   String toString() => 'StockCodeRefused($code, $message)';
@@ -52,6 +55,21 @@ class StockReversalBook {
   /// Whether goods that left with this movement can be sent again on their order; whoever keeps the deliveries says so.
   bool Function(String movementId) mayGoAgain = (_) => false;
 
+  /// How much more of the goods of this movement may be sent again, as far as its buyer told what it accepted; null
+  /// where nobody told, and then all of it may.
+  ExactQuantity? Function(String movementId) againRoom = (_) => null;
+
+  /// How much of what is left on [m] may be sent again.
+  ExactQuantity _againMost(StockMovementRow m) {
+    final left = m.quantity - _reversed(m.id);
+    final room = againRoom(m.id);
+    if (room == null || room > left) return left;
+    return room < ExactQuantity.zero ? ExactQuantity.zero : room;
+  }
+
+  /// Whether the document of [id] takes goods again, and something is left to come back.
+  bool _takesAgain(StockMovementRow m) => m.quantity > _reversed(m.id) && mayGoAgain(m.id);
+
   /// What each of [movementIds] allows to be reversed (0867 stock_reversible_v1).
   Map<String, StockReversible> reversible(List<String> movementIds) => {
     for (final id in movementIds)
@@ -63,7 +81,8 @@ class StockReversalBook {
           reversed: _reversed(id),
           remaining: m.quantity - _reversed(id),
           reversals: List.unmodifiable(_bySource[id] ?? const []),
-          mayGoAgain: m.quantity > _reversed(id) && mayGoAgain(id),
+          mayGoAgain: _takesAgain(m) && _againMost(m) > ExactQuantity.zero,
+          againMost: _takesAgain(m) ? _againMost(m) : null,
         ),
   };
 
@@ -117,7 +136,7 @@ class StockReversalBook {
   /// Checks every line against its source before anything moves (0867:265-380).
   List<_Planned> _plan(StockReturnKind kind, List<StockReturnLineDraft> lines) {
     final planned = <_Planned>[];
-    final taken = <String, ExactQuantity>{};
+    final taken = <String, ExactQuantity>{}, again = <String, ExactQuantity>{};
     for (final l in lines) {
       final source = _ledger.movement(l.sourceMovementId);
       // a movement of this business, of an item it keeps (0867:309-313)
@@ -136,6 +155,15 @@ class StockReversalBook {
       final already = taken[source.id] ?? ExactQuantity.zero;
       final left = source.quantity - _reversed(source.id) - already;
       if (quantity > left) throw StockCodeRefused(DkCode.dkg17, 'only ${left.text} can still be reversed on this movement');
+      // what the buyer accepted is not sent again
+      if (l.again ?? false) {
+        final most = _againMost(source);
+        final asked = (again[source.id] ?? ExactQuantity.zero) + quantity;
+        if (asked > most) {
+          throw StockCodeRefused(DkCode.dkq16, 'the buyer accepted these goods: they are not sent again', 'accepted,${most.text}');
+        }
+        again[source.id] = asked;
+      }
       taken[source.id] = already + quantity;
       planned.add((source: source, quantity: quantity, line: l));
     }

@@ -34998,6 +34998,8 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainAccepted": "Die Kundin oder der Kunde hat den Rest angenommen: Höchstens {quantity} {unit} werden noch einmal geliefert. Nehmen Sie mehr zurück, dann in einer eigenen Rücknahme mit „Die Sache ist abgeschlossen“.",
+  "stockReversalAgainAllAccepted": "Die Kundin oder der Kunde hat diese Ware angenommen. Sie wird nicht noch einmal geliefert: Die Sache ist abgeschlossen. Schreiben Sie sie gut, wenn sie berechnet wurde.",
   "stockReversalAgainClosed": "Zu dieser Bestellung wird nichts mehr geliefert: Ihr Rest ist geschlossen, oder sie wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.",
   "stockReversalAgainEntryNo": "Die Sache ist abgeschlossen",
   "stockReversalAgainEntryYes": "Wird noch einmal geliefert",

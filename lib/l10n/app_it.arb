@@ -34998,6 +34998,8 @@
   "@stockRequiredSupplier": {
     "description": "#4402 the supplier article sheet: said under the supplier when none is chosen yet (the app's own check)"
   },
+  "stockReversalAgainAccepted": "Il cliente ha accettato il resto: si possono inviare di nuovo al massimo {quantity} {unit}. Se ne riprende di più, lo faccia in un reso a parte con «La questione è chiusa».",
+  "stockReversalAgainAllAccepted": "Il cliente ha accettato questa merce. Non viene inviata di nuovo: la questione è chiusa. La accrediti con una nota di credito se è stata fatturata.",
   "stockReversalAgainClosed": "Su questo ordine non si consegna più nulla: il resto è chiuso oppure è stato annullato. Scelga «La questione è chiusa».",
   "stockReversalAgainEntryNo": "La questione è chiusa",
   "stockReversalAgainEntryYes": "Inviata di nuovo",

@@ -39,6 +39,7 @@ class SupabaseStockReversals implements StockReversals {
       remaining: ExactQuantity.parse(r.string('remaining')),
       mayGoAgain: r.boolOr('may_go_again', fallback: false),
       againWhole: r.boolOr('again_whole', fallback: false),
+      againMost: switch (r.raw('again_most')) { final Object most => ExactQuantity.parse('$most'), null => null },
       reversals: [
         for (final x in r.list('reversals'))
           _entry(JsonReader.of(x, context: 'stock_reversible_v1.reversals')),
