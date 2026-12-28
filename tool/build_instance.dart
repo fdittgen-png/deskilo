@@ -35,6 +35,12 @@ const Map<String, bool> functionVerifyJwt = {
   // #2562 — another installation posts identity statuses; the envelope's
   // HMAC is the authority, checked by federation_inbox_accept.
   'federation-inbox': false,
+  // A business on another server; the envelope signed with the key of the link is the authority, checked by
+  // business_inbox_accept.
+  'business-inbox': false,
+  // The database job through the gateway (the anon key) with the Vault secret in x-deskilo-outbox-secret, or a person's
+  // own session to open an invitation or agree to one.
+  'business-outbox': true,
   // #4735 — a calendar client subscribes with the person's address and sends no token; the address is the authority,
   // known to me_calendar_feed_read_v1 as a hash only. Tested in supabase/functions/me-calendar-feed/handler_test.ts.
   'me-calendar-feed': false,
