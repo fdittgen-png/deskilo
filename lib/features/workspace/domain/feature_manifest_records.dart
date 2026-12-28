@@ -101,4 +101,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     defaultOn: false,
     since: 1411,
   ),
+  // Connect a supplier or a customer with their business on another DesKilo server. Asked for.
+  WorkspaceFeature.businessesOnOtherServers: FeatureManifestEntry(
+    feature: WorkspaceFeature.businessesOnOtherServers,
+    surface: FeatureSurface.money,
+    tier: FeatureTier.platform,
+    requires: WorkspaceFeature.interWorkspaceOrders,
+    defaultOn: false,
+    since: 1489,
+  ),
 };

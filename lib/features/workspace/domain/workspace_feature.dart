@@ -486,7 +486,8 @@ enum WorkspaceFeature {
   interWorkspaceOrders,
 
   /// An item says what it is made of, and its page how many can still be made.
-  stockRecipes;
+  stockRecipes,
+  businessesOnOtherServers;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;

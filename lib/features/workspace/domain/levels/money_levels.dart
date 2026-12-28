@@ -43,6 +43,7 @@ const List<SetupLevel> moneyLevels = [
       WorkspaceFeature.invoiceAddressWindow,
       // #4164 — the people and businesses invoiced without an account.
       WorkspaceFeature.billingCustomers,
+      WorkspaceFeature.businessesOnOtherServers,
     },
   ),
 ];

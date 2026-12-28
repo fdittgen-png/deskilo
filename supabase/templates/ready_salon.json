@@ -161,6 +161,7 @@
         "bookForOthers": true,
         "bookingGate": true,
         "bookingPolicies": true,
+        "businessesOnOtherServers": false,
         "businessesSummary": true,
         "calendarFileExport": true,
         "calendarHub": true,

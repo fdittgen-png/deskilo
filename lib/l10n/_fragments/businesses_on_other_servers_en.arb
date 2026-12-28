@@ -1,0 +1,11 @@
+{
+  "@@locale": "en",
+  "featureBusinessesOnOtherServersTitle": "Businesses on other servers",
+  "@featureBusinessesOnOtherServersTitle": {
+    "description": "the name of the feature switch businessesOnOtherServers"
+  },
+  "featureBusinessesOnOtherServersDesc": "Connect a supplier or a customer with their business on another DesKilo server.",
+  "@featureBusinessesOnOtherServersDesc": {
+    "description": "what the feature switch businessesOnOtherServers does, on the features page"
+  }
+}

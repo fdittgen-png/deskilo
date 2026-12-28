@@ -11145,6 +11145,8 @@
   "featureBookingGateTitle": "Buchungsprüfung",
   "featureBookingPoliciesDesc": "Konfigurierbares Buchungsverhalten: vergangene Buchungen, Minutenbuchungen außerhalb der Arbeitszeiten, Admin-Check-out.",
   "featureBookingPoliciesTitle": "Buchungsregeln",
+  "featureBusinessesOnOtherServersDesc": "Connect a supplier or a customer with their business on another DesKilo server.",
+  "featureBusinessesOnOtherServersTitle": "Businesses on other servers",
   "featureBusinessesSummaryDesc": "Wer zwei oder mehr Unternehmen führt, öffnet die App auf einer Übersicht aller: die Buchungen und Sitzungen des Tages, was auf einen wartet, und die offenen Beträge, jeweils in der eigenen Währung. Ein Tippen öffnet ein Unternehmen. Ausgeschaltet öffnet die App im zuletzt genutzten Unternehmen.",
   "@featureBusinessesSummaryDesc": {
     "description": "#4621 the summary of my businesses"

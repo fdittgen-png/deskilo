@@ -33346,6 +33346,18 @@ abstract class AppLocalizations {
   /// **'Booking policies'**
   String get featureBookingPoliciesTitle;
 
+  /// what the feature switch businessesOnOtherServers does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'Connect a supplier or a customer with their business on another DesKilo server.'**
+  String get featureBusinessesOnOtherServersDesc;
+
+  /// the name of the feature switch businessesOnOtherServers
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses on other servers'**
+  String get featureBusinessesOnOtherServersTitle;
+
   /// #4621 the summary of my businesses
   ///
   /// In en, this message translates to:

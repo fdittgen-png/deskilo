@@ -240,6 +240,7 @@ String featureDescription(AppLocalizations l10n, WorkspaceFeature feature) => sw
       WorkspaceFeature.deliveryCharges => l10n.featureDeliveryChargesDesc,
       WorkspaceFeature.customerItemCodes => l10n.featureCustomerItemCodesDesc,
       WorkspaceFeature.interWorkspaceOrders => l10n.featureInterWorkspaceOrdersDesc,
+      WorkspaceFeature.businessesOnOtherServers => l10n.featureBusinessesOnOtherServersDesc,
 };
 
 /// #2454 — "Available in the European Union, Norway": the countries a

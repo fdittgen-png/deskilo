@@ -11145,6 +11145,8 @@
   "featureBookingGateTitle": "Garde-fou de réservation",
   "featureBookingPoliciesDesc": "Comportement de réservation configurable : réservations passées, réservations à la minute hors heures, check-out par un admin.",
   "featureBookingPoliciesTitle": "Règles de réservation",
+  "featureBusinessesOnOtherServersDesc": "Connect a supplier or a customer with their business on another DesKilo server.",
+  "featureBusinessesOnOtherServersTitle": "Businesses on other servers",
   "featureBusinessesSummaryDesc": "Une personne qui gère deux entreprises ou plus ouvre l'application sur une synthèse de toutes : les réservations et séances du jour, ce qui l'attend et les sommes dues, chacune dans sa devise. Un appui ouvre une entreprise. Désactivée, l'application s'ouvre dans la dernière entreprise utilisée.",
   "@featureBusinessesSummaryDesc": {
     "description": "#4621 the summary of my businesses"

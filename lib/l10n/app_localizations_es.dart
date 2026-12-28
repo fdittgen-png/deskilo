@@ -21772,6 +21772,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get featureBookingPoliciesTitle => 'Políticas de reserva';
 
   @override
+  String get featureBusinessesOnOtherServersDesc =>
+      'Connect a supplier or a customer with their business on another DesKilo server.';
+
+  @override
+  String get featureBusinessesOnOtherServersTitle =>
+      'Businesses on other servers';
+
+  @override
   String get featureBusinessesSummaryDesc =>
       'Quien dirige dos o más negocios abre la aplicación en un resumen de todos: las reservas y sesiones del día, lo que le espera y lo que se le debe, cada uno en su moneda. Un toque abre un negocio. Desactivado, la aplicación se abre en el último negocio usado.';
 

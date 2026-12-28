@@ -29233,6 +29233,14 @@
   "@featureBookingPoliciesTitle": {
     "description": "Shown as a text in feature names (workspace)."
   },
+  "featureBusinessesOnOtherServersDesc": "Connect a supplier or a customer with their business on another DesKilo server.",
+  "@featureBusinessesOnOtherServersDesc": {
+    "description": "what the feature switch businessesOnOtherServers does, on the features page"
+  },
+  "featureBusinessesOnOtherServersTitle": "Businesses on other servers",
+  "@featureBusinessesOnOtherServersTitle": {
+    "description": "the name of the feature switch businessesOnOtherServers"
+  },
   "featureBusinessesSummaryDesc": "A person who runs two or more businesses opens the app on a summary of them all: today's bookings and sessions, what needs them, and the money owed, each in its own currency. One tap opens a business. Off, the app opens in the last business used.",
   "@featureBusinessesSummaryDesc": {
     "description": "#4621 the summary of my businesses"
