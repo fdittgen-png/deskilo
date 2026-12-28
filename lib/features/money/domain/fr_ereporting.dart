@@ -257,7 +257,12 @@ FrEReport frEReport(
 }
 
 /// The report of [start]..[end] cut out of [events], for whoever has read them already to know the months.
-FrEReport frEReportOf(FrReportEvents events, {required DateTime start, required DateTime end, String currency = 'EUR'}) {
+FrEReport frEReportOf(
+  FrReportEvents events, {
+  required DateTime start,
+  required DateTime end,
+  required String currency,
+}) {
   final (:sales, :money, :unresolved) = events.within(start, end);
   final b2cSales = <(DateTime, String, double), FrTransaction>{};
   final intlSales = <FrTransaction>[];

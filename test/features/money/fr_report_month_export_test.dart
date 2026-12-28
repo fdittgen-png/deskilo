@@ -119,8 +119,7 @@ void main() {
         await _openSheet(tester);
         if (month != null) {
           await _tap(tester, find.byKey(_month));
-          await tester.tap(find.byKey(ValueKey('sales-report-month-$month')).last);
-          await tester.pumpAndSettle();
+          await _tap(tester, find.byKey(ValueKey('sales-report-month-$month')).last);
         }
         await _tap(tester, find.byKey(const ValueKey('accounting-export-fr_ereporting')));
       }
@@ -171,8 +170,7 @@ void main() {
     expect(find.textContaining('FEB'), findsWidgets, reason: 'the refusal names the document');
     await _openSheet(tester);
     await _tap(tester, find.byKey(_month));
-    await tester.tap(find.byKey(const ValueKey('sales-report-month-2026-12')).last);
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('sales-report-month-2026-12')).last);
     await _tap(tester, find.byKey(const ValueKey('accounting-export-fr_ereporting')));
     expect(_days(saved.single.content), ['Transaction 2026-12-05 500.00']);
   });
@@ -218,8 +216,7 @@ void main() {
     var asked = 0;
     await choice(tester, const Locale('en'), () async => asked++ == 0 ? throw StateError('no answer') : (months: [DateTime(2027, 2), DateTime(2027)]));
     expect(find.byKey(_month), findsNothing);
-    await tester.tap(find.byKey(const ValueKey('sales-report-months-retry')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(const ValueKey('sales-report-months-retry')));
     expect(find.byKey(_month), findsOneWidget);
   });
 
