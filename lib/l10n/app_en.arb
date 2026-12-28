@@ -53144,7 +53144,7 @@
   "@orderAddressRefused": {
     "description": "The confirmation of an order was refused: its goods are delivered and it has no address."
   },
-  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
+  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later.",
   "@orderAdvanceHint": {
     "description": "at the top of the form that records a payment received before the order is invoiced"
   },
@@ -53174,6 +53174,10 @@
         "type": "String"
       }
     }
+  },
+  "orderAdvanceVatHint": "VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later.",
+  "@orderAdvanceVatHint": {
+    "description": "in the place of orderAdvanceHint where the business charges VAT and the app knows no deposit invoice for its country"
   },
   "orderAmountsOnConfirm": "Amounts are worked out when you confirm the order, from your own tax settings.",
   "@orderAmountsOnConfirm": {

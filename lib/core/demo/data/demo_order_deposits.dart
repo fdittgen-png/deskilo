@@ -104,6 +104,16 @@ class DemoOrderDeposits implements QuoteDepositPort {
       _supported(workspaceId) &&
       _invoices(workspaceId);
 
+  /// Why the business of [workspaceId] has no deposit invoice for money on an order, by the server's rule; null where it has
+  /// one, or owes no VAT on that money.
+  NoDepositReason? _noneReason(String workspaceId) => !_commands.deposits.chargesVat(workspaceId)
+      ? null
+      : !_supported(workspaceId)
+      ? NoDepositReason.country
+      : _invoices(workspaceId)
+      ? null
+      : NoDepositReason.switchedOff;
+
   bool _supported(String workspaceId) =>
       demoTaxReference().quoteDepositSupported(_commands.deposits.countryOf(workspaceId));
 
@@ -127,6 +137,7 @@ class DemoOrderDeposits implements QuoteDepositPort {
         for (final d in book.standingOf(orderId: o.id, quoteId: o.quoteId)) book.sayOfOrder(d),
       ],
       'deposits_apply': _applies(workspaceId, o),
+      'deposits_none_reason': _noneReason(workspaceId)?.wire,
       'deposits_missing': [
         for (final a in left)
           if (a.missing case final missing?) {'payment_id': a.id, 'amount_minor': a.minor, 'missing': missing},

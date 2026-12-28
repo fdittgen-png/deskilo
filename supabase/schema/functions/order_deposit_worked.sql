@@ -15,8 +15,7 @@ declare
   v_detail text;
 begin
   if not public.order_deposit_applies(p_order) then
-    return jsonb_strip_nulls(jsonb_build_object('state', 'none', 'amount_minor', p_amount, 'vat_minor', 0, 'missing', '[]'::jsonb,
-      'reason', public.order_deposit_none_reason(p_order.workspace_id, coalesce(p_day, public.workspace_today(p_order.workspace_id)))));
+    return jsonb_build_object('state', 'none', 'amount_minor', p_amount, 'vat_minor', 0, 'missing', '[]'::jsonb);
   end if;
   select * into v_actor from public.members m where m.id = p_actor_id;
   begin

@@ -103,7 +103,11 @@ class OrderAdvanceCard extends ConsumerWidget {
         customerName: customer,
         method: order.shown?.header.paymentMethod,
         amountMinor: left > 0 ? left : null,
-        advice: makesDeposit ? l10n.orderDepositPaymentHint : l10n.orderAdvanceHint,
+        advice: switch (payment.deposits?.noneReason) {
+          _ when makesDeposit => l10n.orderDepositPaymentHint,
+          NoDepositReason.country => l10n.orderAdvanceVatHint,
+          _ => l10n.orderAdvanceHint,
+        },
         answer: answer,
         instead: mayAsk ? (label: l10n.quoteDepositAsk, open: () => _askDeposit(context)) : null,
         record: (entry, requestId) async {

@@ -14,5 +14,6 @@
   "orderAdvancePending": "{amount} registrati in anticipo, in attesa di conferma",
   "orderAssignAdvance": "Assegna {amount} a questa fattura",
   "orderAdvanceTooHigh": "I pagamenti di un ordine non superano mai il suo totale. Si possono ancora registrare {amount}.",
-  "orderAdvanceHint": "Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura. A seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria."
+  "orderAdvanceVatHint": "L'IVA su questo denaro può essere dovuta appena viene ricevuto. L'app non emette alcun documento per questo nel suo paese. Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura.",
+  "orderAdvanceHint": "Una volta confermato, questo pagamento è un credito sul conto del cliente, che assegnerà in seguito alla fattura."
 }

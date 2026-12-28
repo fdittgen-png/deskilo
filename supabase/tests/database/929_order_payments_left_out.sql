@@ -128,10 +128,9 @@ begin
          v ->> 'draft_revision', pg_temp.u(p_r), v ->> 'review_digest'))::jsonb;
   return v ->> 'invoice_id';
 end $f$;
--- what the form is told about a payment of [p_cents] on order [p_o]: its state, and why no document is made
-create function pg_temp.told(p_o text, p_cents int) returns text language sql as $$
-  select pg_temp.run_as(1, format('select (x ->> ''state'') || coalesce('' '' || (x ->> ''reason''), '''') from public.order_payment_deposit_v1(%L, %L, %s) x',
-    pg_temp.u(101), p_o, p_cents))
+-- why a payment on order [p_o] makes no deposit invoice, as its page reads it
+create function pg_temp.told(p_o text) returns text language sql as $$
+  select coalesce(pg_temp.payment(p_o) ->> 'deposits_none_reason', 'none') || ' ' || (pg_temp.payment(p_o) ->> 'deposits_apply')
 $$;
 -- what user [n] reads of the payments without a document in the period: amount, reason, what is missing, and whether it is of before the period
 create function pg_temp.listed(p_from date, p_to date, n int default 1, p_w int default 101) returns text language sql as $$
@@ -152,13 +151,13 @@ do $$ begin
 end $$;
 
 -- ── what the form is told before the money is recorded ──
-select is(pg_temp.told(current_setting('lo.a'), 1000), 'made', 'a country that knows deposits announces the deposit invoice');
+select is(pg_temp.told(current_setting('lo.a')), 'none true', 'a country that knows deposits announces the deposit invoice');
 delete from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country = 'FR';
-select is(pg_temp.told(current_setting('lo.a'), 1000), 'none country', 'a country without one is named as the reason');
+select is(pg_temp.told(current_setting('lo.a')), 'country false', 'a country without one is named as the reason');
 do $$ begin perform set_config('lo.l1', pg_temp.paid(current_setting('lo.a'), 1000, 401)::text, false); end $$;
 select is(pg_temp.this_month(), '1000 country', 'and the list names a payment recorded there');
 update public.workspaces set vat_regime = 'exempt' where id = pg_temp.u(101);
-select is(pg_temp.told(current_setting('lo.a'), 1000), 'none', 'a business without VAT is told nothing');
+select is(pg_temp.told(current_setting('lo.a')), 'none false', 'a business without VAT is told nothing');
 delete from public.workspace_vat_statuses where workspace_id = pg_temp.u(101);
 select is(pg_temp.this_month(), 'nothing', 'and has nothing in the list');
 update public.workspaces set vat_regime = 'vat_registered' where id = pg_temp.u(101);
@@ -192,7 +191,7 @@ do $$ begin perform pg_temp.knows('FR'); end $$;
 select is(pg_temp.this_month(), '2000 not_made earlier, 1000 not_made', 'payments of before can have their deposit invoice');
 update public.workspaces set feature_flags = feature_flags || '{"standaloneInvoicing": false}' where id = pg_temp.u(101);
 select is(pg_temp.this_month(), '2000 switched_off earlier, 1000 switched_off', 'not while standalone invoices are off, and the list says so');
-select is(pg_temp.told(current_setting('lo.a'), 1000), 'ERR DKQ10', 'the form of an order is closed then, so it needs no words for it');
+select is(pg_temp.pay(current_setting('lo.a'), 1000, 409), 'ERR DKQ10', 'no payment is recorded on an order then, so its form needs no words for it');
 update public.workspaces set feature_flags = feature_flags || '{"standaloneInvoicing": true}' where id = pg_temp.u(101);
 select is(pg_temp.run_as(1, format('select public.make_order_deposit_v1(%L, %L, %L) ->> ''state''', pg_temp.u(101), current_setting('lo.a'), current_setting('lo.l2'))), 'made', 'it is made as on the page of the order');
 select is(pg_temp.this_month(), '1000 not_made', 'and the payment leaves the list');

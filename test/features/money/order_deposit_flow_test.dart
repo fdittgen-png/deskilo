@@ -452,6 +452,26 @@ void main() {
       }
     });
 
+    testWidgets('where the country knows no deposit invoice the form says so before the money is recorded', (tester) async {
+      server
+        ..payment = {...depositPayment(), 'deposits_apply': false, 'deposits_none_reason': 'country'}
+        ..answers['order_payment_deposit_v1'] = (_) => (200, {'state': 'none'});
+      await _open(tester, server);
+      await _openForm(tester);
+      expect(find.text(_en.orderAdvanceVatHint), findsOneWidget);
+      expect(find.text(_en.orderAdvanceHint), findsNothing, reason: 'it stands in the place of the other words');
+    });
+
+    testWidgets('a business that owes no VAT on it is not told of any', (tester) async {
+      server
+        ..payment = {...depositPayment(), 'deposits_apply': false, 'deposits_none_reason': null}
+        ..answers['order_payment_deposit_v1'] = (_) => (200, {'state': 'none'});
+      await _open(tester, server);
+      await _openForm(tester);
+      expect(find.text(_en.orderAdvanceHint), findsOneWidget);
+      expect(find.text(_en.orderAdvanceVatHint), findsNothing);
+    });
+
     testWidgets('an older server shows the page of today and is asked nothing', (tester) async {
       server
         ..payment = {'state': 'none', 'advance_minor': 1000, 'advance_pending_minor': 500, 'advances': <Object?>[]}

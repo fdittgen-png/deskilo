@@ -40014,7 +40014,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura. Según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura.';
+      'Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -40030,6 +40030,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String orderAdvanceTooHigh(String amount) {
     return 'Los pagos de un pedido nunca superan su total. Aún se pueden registrar $amount.';
   }
+
+  @override
+  String get orderAdvanceVatHint =>
+      'El IVA de este dinero puede devengarse en cuanto se recibe. La aplicación no emite ningún documento para ello en su país. Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura.';
 
   @override
   String get orderAmountsOnConfirm =>

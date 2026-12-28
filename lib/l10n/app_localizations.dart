@@ -61253,7 +61253,7 @@ abstract class AppLocalizations {
   /// at the top of the form that records a payment received before the order is invoiced
   ///
   /// In en, this message translates to:
-  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.'**
+  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.'**
   String get orderAdvanceHint;
 
   /// on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00
@@ -61273,6 +61273,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The payments of an order never pass its total. {amount} can still be recorded.'**
   String orderAdvanceTooHigh(String amount);
+
+  /// in the place of orderAdvanceHint where the business charges VAT and the app knows no deposit invoice for its country
+  ///
+  /// In en, this message translates to:
+  /// **'VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.'**
+  String get orderAdvanceVatHint;
 
   /// sales orders: the orders list, editor and page (#4623)
   ///

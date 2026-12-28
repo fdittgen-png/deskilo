@@ -19733,6 +19733,7 @@ const Set<String> uiLabelKeys = {
   'onboardingWorkIntro',
   'orderAddressRefused',
   'orderAdvanceHint',
+  'orderAdvanceVatHint',
   'orderAmountsOnConfirm',
   'orderCancelAction',
   'orderCancelKeep',

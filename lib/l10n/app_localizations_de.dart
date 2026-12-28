@@ -40157,7 +40157,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.';
+      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -40173,6 +40173,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderAdvanceTooHigh(String amount) {
     return 'Die Zahlungen eines Auftrags übersteigen nie seine Summe. $amount können noch erfasst werden.';
   }
+
+  @override
+  String get orderAdvanceVatHint =>
+      'Auf dieses Geld kann Umsatzsteuer fällig werden, sobald es eingeht. Die App erstellt in Ihrem Land keinen Beleg dafür. Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen.';
 
   @override
   String get orderAmountsOnConfirm =>

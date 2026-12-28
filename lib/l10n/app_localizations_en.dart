@@ -39761,7 +39761,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.';
+      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -39777,6 +39777,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderAdvanceTooHigh(String amount) {
     return 'The payments of an order never pass its total. $amount can still be recorded.';
   }
+
+  @override
+  String get orderAdvanceVatHint =>
+      'VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.';
 
   @override
   String get orderAmountsOnConfirm =>

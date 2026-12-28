@@ -7916,6 +7916,7 @@ Map<String, _Getter> _part11() => {
   'notificationsSystemOff': (l) => l.notificationsSystemOff,
   'onboardingCreateTab': (l) => l.onboardingCreateTab,
   'orderAddressRefused': (l) => l.orderAddressRefused,
+  'orderAdvanceVatHint': (l) => l.orderAdvanceVatHint,
   'orderContactEmail': (l) => l.orderContactEmail,
   'orderContactFact': (l) => l.orderContactFact,
   'orderRestRefusedClosed': (l) => l.orderRestRefusedClosed,

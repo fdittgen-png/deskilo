@@ -5,7 +5,7 @@
 --
 -- Payments on orders that have no document.
 --
---   * The form that records a payment on an order is told why no deposit invoice is made: the country knows none.
+--   * An order says why a payment on it makes no deposit invoice, so that the form can say it before the money is recorded.
 --   * The check before a VAT return lists the confirmed payments on orders that have neither an invoice nor a deposit invoice.
 --   * A final invoice that is refused because the rate of the VAT changed since the deposit says that this is why.
 
@@ -34,11 +34,10 @@ language sql stable security definer set search_path = public as $$
 $$;
 revoke execute on function public.order_deposit_none_reason(uuid, date) from public, anon, authenticated;
 
--- the answer to the form carries the reason; without one the key is not there
-select pg_temp.patch('public.order_deposit_worked(public.customer_orders,bigint,uuid,date)',
-  $a$return jsonb_build_object('state', 'none', 'amount_minor', p_amount, 'vat_minor', 0, 'missing', '[]'::jsonb);$a$,
-  $a$return jsonb_strip_nulls(jsonb_build_object('state', 'none', 'amount_minor', p_amount, 'vat_minor', 0, 'missing', '[]'::jsonb,
-      'reason', public.order_deposit_none_reason(p_order.workspace_id, coalesce(p_day, public.workspace_today(p_order.workspace_id)))));$a$);
+-- the order says it on its page, before anything is recorded; null where a deposit invoice is made, or no VAT is owed
+select pg_temp.patch('public.order_deposits_json(public.customer_orders)', $a$'deposits_apply', public.order_deposit_applies(p_order),$a$,
+  $a$'deposits_apply', public.order_deposit_applies(p_order),
+    'deposits_none_reason', public.order_deposit_none_reason(p_order.workspace_id, public.workspace_today(p_order.workspace_id)),$a$);
 
 -- The confirmed payments on orders that have no document: neither the order's invoice nor a deposit invoice. By the day the
 -- money came in, up to the end of the period; one of before the period is listed for as long as it has no document, because
