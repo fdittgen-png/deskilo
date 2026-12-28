@@ -260,9 +260,9 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
   }
 
   @override
-  Future<GoodsAbroad?> ofFreeInvoice(String workspaceId, String subjectId) async {
+  Future<GoodsAbroadFacts?> facts(String workspaceId, String subjectId) async {
     _require(workspaceId, const [WorkspacePermission.issueInvoices]);
-    return GoodsAbroad.ofFreeInvoice(_facts(workspaceId, subjectId));
+    return GoodsAbroadFacts.of(_facts(workspaceId, subjectId));
   }
 
   @override

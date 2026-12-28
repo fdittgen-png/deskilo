@@ -36,13 +36,14 @@ enum DeliveryMode {
 /// An address of a document: the one chosen, with what was copied from it once the server took it.
 @immutable
 class HandoverAddress {
-  const HandoverAddress({this.addressId, this.draft = const CustomerAddressDraft()});
+  const HandoverAddress({this.addressId, this.draft = const CustomerAddressDraft(), this.countryAssumed = false});
 
   /// Reads an address of the header, a choice or a copy; a missing text reads as empty.
   factory HandoverAddress.fromJson(Object? raw) {
     final r = JsonReader.of(raw, context: 'handover address');
     return HandoverAddress(
       addressId: r.stringOrNull('address_id'),
+      countryAssumed: r.isTrue('country_assumed'),
       draft: CustomerAddressDraft(
         label: r.stringOr('label'),
         recipient: r.stringOr('recipient'),
@@ -62,6 +63,9 @@ class HandoverAddress {
 
   /// What the address said when it was taken; empty while it is only chosen.
   final CustomerAddressDraft draft;
+
+  /// Whether the address said no country when it was taken, so the server wrote the business's own.
+  final bool countryAssumed;
 
   /// The address a line of a document says itself, as [raw] holds it; null when it says none.
   static HandoverAddress? ofLine(Object? raw) => raw is Map ? HandoverAddress.fromJson(raw) : null;

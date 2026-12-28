@@ -5,19 +5,44 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/goods_abroad_commands.dart';
 import '../data/supabase_goods_abroad_repository.dart';
+import '../domain/customer_address.dart';
 import '../domain/goods_abroad.dart';
+import 'billing_customer_providers.dart' show billingCustomersWithOneTimeProvider;
 import 'credit_providers.dart' show moneyClientProvider;
+import 'customer_address_providers.dart' show customerAddressesProvider;
+import 'customer_contact_providers.dart' show CustomerKey;
 
 /// Where a confirmed home VAT and a missing country are written.
 final goodsAbroadRepositoryProvider = Provider<GoodsAbroadRepository>(
   (ref) => SupabaseGoodsAbroadRepository(ref.watch(moneyClientProvider)),
 );
 
-/// What can be said of goods on an invoice written free for a customer.
-final freeInvoiceGoodsProvider = FutureProvider.autoDispose
-    .family<GoodsAbroad?, ({String workspaceId, String subjectId})>(
-      name: 'freeInvoiceGoodsProvider',
-      (ref, customer) => ref.watch(goodsAbroadRepositoryProvider).ofFreeInvoice(customer.workspaceId, customer.subjectId),
+/// What is known of a customer for goods on a document being written. No silent retry: the form offers its own.
+final goodsAbroadFactsProvider = FutureProvider.autoDispose.family<GoodsAbroadFacts?, CustomerKey>(
+  name: 'goodsAbroadFactsProvider',
+  (ref, customer) => ref.watch(goodsAbroadRepositoryProvider).facts(customer.workspaceId, customer.subjectId),
+  retry: (_, _) => null,
+);
+
+/// What the form of a quote or an order reads of a customer: the facts and, where goods are delivered, the saved addresses.
+typedef GoodsFormReads = ({GoodsAbroadFacts facts, List<CustomerAddress> addresses});
+
+/// The reads of a form for one customer, together, so that neither is shown without the other. Null where nothing is known.
+final goodsFormReadsProvider = FutureProvider.autoDispose
+    .family<GoodsFormReads?, ({CustomerKey customer, bool delivered})>(
+      name: 'goodsFormReadsProvider',
+      (ref, key) async {
+        final (:workspaceId, :subjectId) = key.customer;
+        final facts = await ref.watch(goodsAbroadFactsProvider(key.customer).future);
+        if (facts == null) return null;
+        const none = <CustomerAddress>[];
+        if (!key.delivered) return (facts: facts, addresses: none);
+        final customers = await ref.watch(billingCustomersWithOneTimeProvider(workspaceId).future);
+        // a member of the business is no billing customer and has no saved addresses to read
+        if (!customers.any((c) => c.subjectId == subjectId)) return (facts: facts, addresses: none);
+        return (facts: facts, addresses: await ref.watch(customerAddressesProvider(key.customer).future));
+      },
+      retry: (_, _) => null,
     );
 
 /// Who said that the home VAT is right for the goods of an invoice.

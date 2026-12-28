@@ -25034,6 +25034,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Version du logiciel';
 
   @override
+  String get goodsAbroadAddressGone =>
+      'L’adresse de livraison choisie n’est pas une adresse de ce client. Choisissez-en une autre.';
+
+  @override
+  String get goodsAbroadAfterSaving =>
+      'La confirmation est demandée après l’enregistrement.';
+
+  @override
   String get goodsAbroadAskAddressCountry =>
       'L’adresse de livraison n’a pas de pays.';
 
@@ -25149,6 +25157,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get goodsAbroadTitleRefused =>
       'Cette marchandise ne peut pas encore être facturée';
+
+  @override
+  String get goodsAbroadUnread =>
+      'DesKilo n’a pas pu vérifier si cette marchandise peut être facturée.';
 
   @override
   String get goodsDeliverAction => 'Livrer';

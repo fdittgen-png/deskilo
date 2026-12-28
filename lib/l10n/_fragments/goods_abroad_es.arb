@@ -28,5 +28,8 @@
   "goodsAbroadProblemCountry": "Elija un país de la lista.",
   "goodsAbroadProblemKept": "Lo confirmado se conserva tal cual. Confirme de nuevo si ahora es distinto.",
   "goodsAbroadProblemRight": "No tiene permiso para hacerlo. Pida ayuda a alguien que gestione clientes y facturas.",
-  "goodsAbroadProblemOther": "No se ha guardado nada. Inténtelo de nuevo."
+  "goodsAbroadProblemOther": "No se ha guardado nada. Inténtelo de nuevo.",
+  "goodsAbroadAfterSaving": "La confirmación se pide después de guardar.",
+  "goodsAbroadUnread": "DesKilo no ha podido comprobar si esta mercancía se puede facturar.",
+  "goodsAbroadAddressGone": "La dirección de entrega elegida no es de este cliente. Elija otra."
 }

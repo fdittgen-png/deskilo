@@ -116,28 +116,6 @@ class GoodsAbroad {
     );
   }
 
-  /// What can be said of the goods of an invoice written free, from the [facts] of its customer. Such an invoice knows no
-  /// delivery address, so only the customer is asked about. Null for a server that answers no facts.
-  static GoodsAbroad? ofFreeInvoice(Object? facts) {
-    if (facts is! Map) return null;
-    final r = JsonReader.of(facts, context: 'goods abroad facts');
-    final home = r.stringOr('seller_country');
-    final answer = goodsAbroadAnswer(
-      customer: r.stringOr('customer_country'),
-      treatment: r.stringOrNull('treatment') ?? 'auto',
-      seller: home,
-      way: (from: home, to: home, said: false),
-      // the facts name every country by its one code already
-      codeOf: (code) => code,
-    );
-    return of({
-      ...facts,
-      'lines': [
-        {'from': home, 'to': home, 'answer': answer.word},
-      ],
-    });
-  }
-
   /// The records in [raw]: who said that the home VAT is right, each with its way.
   static List<GoodsHomeVatSaid> saidOf(Object? raw) => [
     for (final row in raw is List ? raw : const <Object?>[])
@@ -181,14 +159,98 @@ class GoodsAbroad {
   };
 }
 
-/// The document whose goods are asked about. An invoice written free is neither a quote nor an order: its id is empty, and
-/// only its customer can be given a country.
+/// Where the goods of one line of a document being written go: the country, null for an address that is none of the
+/// customer's, and the saved address it was read from.
+typedef GoodsGoing = ({String? to, String? addressId});
+
+/// What the server knows of a customer before a document holds goods for them. Every country stands under its one code.
+class GoodsAbroadFacts {
+  const GoodsAbroadFacts._(this._raw, {
+    required this.customerCountry,
+    required this.treatment,
+    required this.sellerCountry,
+    required this.fromCountry,
+  });
+
+  /// Reads the answer of `goods_abroad_facts_v1`; null for a server that answers none.
+  static GoodsAbroadFacts? of(Object? raw) {
+    if (raw is! Map) return null;
+    final r = JsonReader.of(raw, context: 'goods abroad facts');
+    return GoodsAbroadFacts._(
+      raw,
+      customerCountry: r.stringOr('customer_country'),
+      treatment: r.stringOrNull('treatment') ?? 'auto',
+      sellerCountry: r.stringOr('seller_country'),
+      fromCountry: r.stringOr('from_country'),
+    );
+  }
+
+  /// The answer as the server gave it, for who may supply a missing country.
+  final Map<Object?, Object?> _raw;
+
+  /// The customer's country, empty for none, and how the customer is taxed.
+  final String customerCountry, treatment;
+
+  /// The country the business sells from, and the one its goods leave.
+  final String sellerCountry, fromCountry;
+
+  /// What can be said of goods on an invoice written free. It knows no delivery address, so only the customer is asked
+  /// about.
+  GoodsAbroad ofFreeInvoice() =>
+      _answer([(to: sellerCountry, addressId: null)], from: sellerCountry, said: const [], codeOf: (code) => code);
+
+  /// What can be said of the goods of a quote or an order as its form stands: each line goes where [going] says, and [said]
+  /// is what was said about the home VAT of the document so far. [codeOf] gives the one code of a country that has two.
+  GoodsAbroad ofForm(
+    Iterable<GoodsGoing> going, {
+    required List<GoodsHomeVatSaid> said,
+    required String Function(String code) codeOf,
+  }) => _answer(going, from: fromCountry, said: said, codeOf: codeOf);
+
+  /// The answer for goods that leave [from] and go where [going] says.
+  GoodsAbroad _answer(
+    Iterable<GoodsGoing> going, {
+    required String from,
+    required List<GoodsHomeVatSaid> said,
+    required String Function(String code) codeOf,
+  }) {
+    final of = GoodsAbroad.of(_raw)!;
+    return GoodsAbroad._(
+      byPerson: of.byPerson,
+      countryMay: of.countryMay,
+      addressMay: of.addressMay,
+      said: said,
+      lines: [
+        for (final (:to, :addressId) in going)
+          if (codeOf((to ?? '').trim().toUpperCase()) case final goes)
+            (
+              from: from,
+              to: goes,
+              addressId: addressId,
+              answer: switch (goodsAbroadAnswer(
+                customer: customerCountry,
+                treatment: treatment,
+                seller: sellerCountry,
+                way: (from: from, to: goes, said: said.any((s) => s.from == from && s.to == goes)),
+                codeOf: codeOf,
+              )) {
+                GoodsAbroadAnswer.deliveryCountry when to == null => GoodsAbroadAnswer.unknown,
+                final answer => answer,
+              },
+            ),
+      ],
+    );
+  }
+}
+
+/// The document whose goods are asked about. An invoice written free is neither a quote nor an order, and a new
+/// quote or order is not saved yet: the id is empty, and only a missing country can be supplied.
 typedef GoodsDocument = ({String workspaceId, String subjectId, bool isOrder, String id});
 
 /// Writes what a person supplies about goods that cross a border, and reads what no document carries.
 abstract interface class GoodsAbroadRepository {
-  /// What can be said of goods on an invoice written free for the customer [subjectId]; null where nothing is known.
-  Future<GoodsAbroad?> ofFreeInvoice(String workspaceId, String subjectId);
+  /// What is known of the customer [subjectId] for goods on a document being written; null where nothing is known.
+  Future<GoodsAbroadFacts?> facts(String workspaceId, String subjectId);
 
   /// Who said that the home VAT is right for the goods of the invoice [invoiceId], for who issues invoices or sees the
   /// finances; everybody else is refused.

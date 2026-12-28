@@ -49,6 +49,7 @@ import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/start_customer.dart';
 import '../widgets/document_handover_field.dart';
+import '../widgets/goods_abroad_form_notice.dart';
 import '../widgets/seller_facts_way.dart';
 import 'money_view_data.dart';
 
@@ -145,6 +146,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
         final read = await commands.read(workspaceId, value.quoteId);
         if (!mounted) return false;
         final saved = read?.draft?.lines;
+        _form.goodsSaid = read?.draft?.goodsAbroad?.said ?? _form.goodsSaid;
         _form.doc
           ..takeLineIds(saved ?? const <StandaloneLine>[])
           // only once the server kept them: a refused save leaves each line the day entered for it
@@ -437,6 +439,16 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
               : (handover) => _form
                   ..handover = handover
                   ..changed(),
+        ),
+        GoodsAbroadFormNotice(
+          key: const ValueKey('quote-goods-abroad'),
+          workspaceId: workspaceId,
+          subjectId: doc.subject,
+          lines: doc.toLines(context),
+          handover: _form.handover,
+          isOrder: false,
+          isNew: _form.version == null,
+          said: _form.goodsSaid,
         ),
         // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited: beside the form at
         // the desk, after its fields below that

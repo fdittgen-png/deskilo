@@ -38,9 +38,13 @@ String goodsHomeVatSaidText(BuildContext context, GoodsHomeVatSaid said) {
 
 /// The notice of one document; nothing while every line is at home and nobody said anything.
 class GoodsAbroadNotice extends ConsumerWidget {
-  const GoodsAbroadNotice({super.key, required this.document, required this.answer, this.onAnswered});
+  const GoodsAbroadNotice({super.key, required this.document, required this.answer, this.onAnswered, this.inForm = false});
 
   final GoodsDocument document;
+
+  /// Whether the document is being written. Its home VAT is then not confirmed here: the server records that for the
+  /// document as it was saved.
+  final bool inForm;
 
   /// Called after an answer was taken, for a page that has more to read again than the documents.
   final VoidCallback? onAnswered;
@@ -133,7 +137,9 @@ class GoodsAbroadNotice extends ConsumerWidget {
     final l10n = context.l10n;
     return [
       Text(l10n.goodsAbroadAskHomeVat(localizedCountryName(l10n, way.from), localizedCountryName(l10n, way.to))),
-      if (mayIssue)
+      if (inForm)
+        Text(l10n.goodsAbroadAfterSaving, key: const ValueKey('goods-abroad-after-saving'))
+      else if (mayIssue)
         TextButton(
           key: ValueKey('goods-abroad-home-vat-${way.from}-${way.to}'),
           onPressed: () => _ask(() => showGoodsHomeVatSheet(context, document, from: way.from, to: way.to)),

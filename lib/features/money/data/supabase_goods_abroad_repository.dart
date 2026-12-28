@@ -12,7 +12,7 @@ class SupabaseGoodsAbroadRepository implements GoodsAbroadRepository {
   final SupabaseClient _client;
 
   @override
-  Future<GoodsAbroad?> ofFreeInvoice(String workspaceId, String subjectId) async => GoodsAbroad.ofFreeInvoice(
+  Future<GoodsAbroadFacts?> facts(String workspaceId, String subjectId) async => GoodsAbroadFacts.of(
     await _client.rpc<Object?>('goods_abroad_facts_v1', params: {'p_workspace_id': workspaceId, 'p_subject': subjectId}),
   );
 

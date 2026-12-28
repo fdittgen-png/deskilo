@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 
 import '../../domain/customer_quote.dart';
+import '../../domain/goods_abroad.dart' show GoodsHomeVatSaid;
 import '../../domain/standalone_invoice.dart' show DocumentTerms;
 import '../standalone/document_composer.dart' show CommercialDocumentDraft;
 import '../standalone/line_asks.dart';
@@ -25,6 +26,9 @@ class QuoteEditorForm extends ChangeNotifier {
 
   /// How the goods change hands and where they go.
   DocumentHandover handover = const DocumentHandover();
+
+  /// What was said about the home VAT of the quote's goods, as the server last answered.
+  List<GoodsHomeVatSaid> goodsSaid = const [];
   String? quoteId;
   int? version;
   int? revision;
@@ -74,6 +78,7 @@ class QuoteEditorForm extends ChangeNotifier {
       ..termsProfileId = draft.paymentTermProfileId;
     wantedOn = draft.header.requestedOn;
     handover = draft.header.handover;
+    goodsSaid = draft.goodsAbroad?.said ?? const [];
     doc.reference.text = draft.buyerReference;
     doc.order.text = draft.purchaseOrder;
     doc.notes.text = draft.notes;

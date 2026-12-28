@@ -38250,6 +38250,18 @@ abstract class AppLocalizations {
   /// **'Software version'**
   String get gobdProcedureVersionHeading;
 
+  /// In the form of a quote or an order, when the address chosen belongs to another customer or is archived
+  ///
+  /// In en, this message translates to:
+  /// **'The delivery address chosen is not one of this customer’s. Choose another one.'**
+  String get goodsAbroadAddressGone;
+
+  /// In the form of a quote or an order, under the sentence that the home VAT has to be confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'You are asked to confirm this after saving.'**
+  String get goodsAbroadAfterSaving;
+
   /// The delivery address has no country
   ///
   /// In en, this message translates to:
@@ -38430,6 +38442,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'These goods cannot be invoiced yet'**
   String get goodsAbroadTitleRefused;
+
+  /// In the form of a quote or an order, when the check of the goods failed; a Try again button stands beside it
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo could not check whether these goods can be invoiced.'**
+  String get goodsAbroadUnread;
 
   /// #4561 the goods delivery of an invoice or a quote
   ///

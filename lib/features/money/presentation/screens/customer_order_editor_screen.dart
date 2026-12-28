@@ -27,8 +27,6 @@ import '../../../../core/settings/active_settings.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
-import '../../../../core/ui/kit/bottom_action_bar.dart';
-import '../../../../l10n/app_localizations.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/line_numbering.dart';
@@ -36,11 +34,13 @@ import '../../domain/order_project_choice.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
+import '../../providers/goods_abroad_providers.dart' show goodsAbroadFactsProvider;
 import '../../providers/line_price_provider.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
-import '../orders/order_dates_parts.dart';
+import '../orders/order_editor_actions.dart';
 import '../orders/order_editor_form.dart';
+import '../orders/order_editor_line_facts.dart';
 import '../orders/order_header_fields.dart';
 import '../orders/order_kind_fields.dart';
 import '../orders/order_line_fields.dart';
@@ -51,12 +51,11 @@ import '../standalone/document_buyer.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/document_lines_room.dart';
 import '../standalone/line_asks.dart';
-import '../standalone/line_facts.dart';
 import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
-import '../standalone/standalone_line_form.dart' show StandaloneLineForm;
 import '../standalone/start_customer.dart';
+import '../widgets/goods_abroad_form_notice.dart';
 import 'money_view_data.dart';
 
 class CustomerOrderEditorScreen extends ConsumerStatefulWidget {
@@ -172,9 +171,10 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         // a removed line took its link with it; the others keep theirs
         _form.origins = read?.draft?.lineOrigins ?? _form.origins;
         _form.dates = read?.draft?.lineDates ?? _form.dates;
+        _form.goodsSaid = read?.draft?.goodsAbroad?.said ?? _form.goodsSaid;
         // a one-time customer is the order's from its first save: later saves name it
         _form.doc.subject ??= read?.subjectId;
-        if (input.oneTimeParty != null) ref.invalidate(billingCustomersProvider(workspaceId));
+        if (input.oneTimeParty != null) ref..invalidate(billingCustomersProvider(workspaceId))..invalidate(goodsAbroadFactsProvider);
         // the page's close now leads to the order it made
         if (mounted) setState(() {});
         ref.invalidate(customerOrdersProvider(workspaceId));
@@ -283,7 +283,13 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
                 onChoose: (customer) => _startFor(id, customer),
               ),
             Expanded(child: body),
-            if (id != null) ListenableBuilder(listenable: _form, builder: (context, _) => _actions(context, id)),
+            if (id != null)
+              OrderEditorActions(
+                form: _form,
+                // recorder-key-exempt: hands the callbacks on to the keyed buttons
+                onSave: () => unawaited(_saveDraft(id)),
+                onConfirm: () => unawaited(_confirm(id)),
+              ),
           ],
         ),
       ),
@@ -297,39 +303,6 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     note: context.l10n.orderAmountsOnConfirm,
     noteKey: const ValueKey('order-amounts-on-confirm'),
   );
-
-  /// Save draft and Confirm, the main one last, under what the last action
-  /// answered. Neither is offered before the order has a customer.
-  Widget _actions(BuildContext context, String workspaceId) {
-    final l10n = context.l10n;
-    final off = _form.busy || (_form.doc.subject == null && !_form.oneTime.on);
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (_form.said case final said?)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(AppSpacing.md, AppSpacing.sm, AppSpacing.md, AppSpacing.sm),
-            child: Text(said, key: const ValueKey('order-said')),
-          ),
-        if (_form.said != null) LeadToMissing(draft: _form.doc, keyPrefix: 'order'),
-        BottomActionBar(
-          actions: [
-            OutlinedButton(
-              key: const ValueKey('order-save-draft'),
-              onPressed: off ? null : () => unawaited(_saveDraft(workspaceId)),
-              child: Text(l10n.quoteSaveDraft, textAlign: TextAlign.center),
-            ),
-            FilledButton(
-              key: const ValueKey('order-confirm-now'),
-              onPressed: off ? null : () => unawaited(_confirm(workspaceId)),
-              child: Text(l10n.orderConfirm, textAlign: TextAlign.center),
-            ),
-          ],
-        ),
-      ],
-    );
-  }
 
   Widget _body(BuildContext context, String workspaceId, CustomerOrder? order) {
     if (order != null && !_form.loaded) _form.load(order);
@@ -445,7 +418,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
           onChanged: () => _edited(workspaceId),
           charges: (own: _form.header.policies.deliveryCharges),
           pricing: _pricesOf(workspaceId),
-          lineFacts: (line) => _lineFacts(l10n, line),
+          lineFacts: (line) => orderEditorLineFacts(context, _form, _pricing, line),
           // the day each line is wanted by, locked while the order's own day is set
           lineDay: (
             ofDocument: doc.endDate,
@@ -481,20 +454,21 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
             _edited(workspaceId);
           },
         ),
+        // a return is never invoiced, so nothing is asked about its goods
+        if (_form.header.type != OrderType.returnOrder)
+          GoodsAbroadFormNotice(
+            key: const ValueKey('order-goods-abroad'),
+            workspaceId: workspaceId,
+            subjectId: doc.subject,
+            lines: doc.toLines(context),
+            handover: _form.header.handover,
+            isOrder: true,
+            isNew: _form.orderId == null,
+            retail: _form.header.type == OrderType.retail,
+            said: _form.goodsSaid,
+          ),
         if (!(LongTaskLayout.maybeOf(context)?.summaryBeside ?? false)) _summary(),
       ]),
     );
-  }
-
-  /// What the editor knows of [line]: the quote line it came from, matched by the line's identity, so a line keeps
-  /// naming it however it is renumbered or moved, and the day the seller promised to ship it (its day wanted is in
-  /// its field), and where its price comes from.
-  List<LineFact> _lineFacts(AppLocalizations l10n, StandaloneLineForm line) {
-    final key = 'order-line-${_form.doc.lines.indexOf(line)}';
-    return [
-      if (_form.origins[line.lineId] case final origin?) orderLineOriginFact(l10n, origin, key: '$key-from-quote'),
-      ...orderLineDateFacts(context, _form.dates[line.lineId], keyPrefix: key, wanted: false),
-      ...?_pricing?.facts(l10n, line, key: '$key-price-source'),
-    ];
   }
 }

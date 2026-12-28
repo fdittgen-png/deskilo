@@ -33229,6 +33229,14 @@
   "@gobdProcedureVersionHeading": {
     "description": "Procedure documentation (#2375): heading"
   },
+  "goodsAbroadAddressGone": "The delivery address chosen is not one of this customer’s. Choose another one.",
+  "@goodsAbroadAddressGone": {
+    "description": "In the form of a quote or an order, when the address chosen belongs to another customer or is archived"
+  },
+  "goodsAbroadAfterSaving": "You are asked to confirm this after saving.",
+  "@goodsAbroadAfterSaving": {
+    "description": "In the form of a quote or an order, under the sentence that the home VAT has to be confirmed"
+  },
   "goodsAbroadAskAddressCountry": "The delivery address has no country.",
   "@goodsAbroadAskAddressCountry": {
     "description": "The delivery address has no country"
@@ -33380,6 +33388,10 @@
   "goodsAbroadTitleRefused": "These goods cannot be invoiced yet",
   "@goodsAbroadTitleRefused": {
     "description": "Heading of the notice: the customer is abroad"
+  },
+  "goodsAbroadUnread": "DesKilo could not check whether these goods can be invoiced.",
+  "@goodsAbroadUnread": {
+    "description": "In the form of a quote or an order, when the check of the goods failed; a Try again button stands beside it"
   },
   "goodsDeliverAction": "Deliver",
   "@goodsDeliverAction": {

@@ -378,10 +378,10 @@ void main() {
     expect((said.from, said.to, said.sender, said.reason), ('FR', 'DE', GoodsSender.business, 'Fair in Berlin'));
     expect(await twin.saidOnInvoice(_ws, 'another-invoice'), isEmpty);
     final noCountry = demoGoodsAbroadOf(_Bench(country: '').fixture, DemoSpaceKey.home);
-    expect((await noCountry.ofFreeInvoice(_ws, _Bench._customer))!.lines.single.answer, GoodsAbroadAnswer.customerCountry);
+    expect((await noCountry.facts(_ws, _Bench._customer))!.ofFreeInvoice().lines.single.answer, GoodsAbroadAnswer.customerCountry);
     bench.fixture.becomePersona(DemoPersona.member);
     await expectLater(twin.saidOnInvoice(_ws, id), throwsA(isA<PostgrestException>()));
-    await expectLater(twin.ofFreeInvoice(_ws, _Bench._customer), throwsA(isA<PostgrestException>()));
+    await expectLater(twin.facts(_ws, _Bench._customer), throwsA(isA<PostgrestException>()));
   });
 
   test('what was said on a quote holds for its order', () async {

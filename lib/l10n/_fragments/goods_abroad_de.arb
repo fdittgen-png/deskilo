@@ -28,5 +28,8 @@
   "goodsAbroadProblemCountry": "Wählen Sie ein Land aus der Liste.",
   "goodsAbroadProblemKept": "Was bestätigt wurde, bleibt, wie es ist. Bestätigen Sie erneut, wenn jetzt etwas anderes gilt.",
   "goodsAbroadProblemRight": "Sie dürfen das nicht. Wenden Sie sich an jemanden, der Kunden und Rechnungen verwaltet.",
-  "goodsAbroadProblemOther": "Es wurde nichts gespeichert. Bitte versuchen Sie es erneut."
+  "goodsAbroadProblemOther": "Es wurde nichts gespeichert. Bitte versuchen Sie es erneut.",
+  "goodsAbroadAfterSaving": "Die Bestätigung wird nach dem Speichern abgefragt.",
+  "goodsAbroadUnread": "DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.",
+  "goodsAbroadAddressGone": "Die gewählte Lieferadresse gehört nicht zu diesem Kunden. Wählen Sie eine andere."
 }

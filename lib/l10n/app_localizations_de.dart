@@ -25012,6 +25012,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Softwarestand';
 
   @override
+  String get goodsAbroadAddressGone =>
+      'Die gewählte Lieferadresse gehört nicht zu diesem Kunden. Wählen Sie eine andere.';
+
+  @override
+  String get goodsAbroadAfterSaving =>
+      'Die Bestätigung wird nach dem Speichern abgefragt.';
+
+  @override
   String get goodsAbroadAskAddressCountry =>
       'Bei der Lieferadresse fehlt das Land.';
 
@@ -25127,6 +25135,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get goodsAbroadTitleRefused =>
       'Diese Ware kann noch nicht in Rechnung gestellt werden';
+
+  @override
+  String get goodsAbroadUnread =>
+      'DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.';
 
   @override
   String get goodsDeliverAction => 'Liefern';

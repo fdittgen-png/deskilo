@@ -22,7 +22,10 @@ class FreeInvoiceGoodsNotice extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) => GoodsAbroadNotice(
     document: (workspaceId: workspaceId, subjectId: subjectId, isOrder: false, id: ''),
-    answer: ref.watch(freeInvoiceGoodsProvider((workspaceId: workspaceId, subjectId: subjectId))).settled,
+    answer: ref
+        .watch(goodsAbroadFactsProvider((workspaceId: workspaceId, subjectId: subjectId)))
+        .settled
+        ?.ofFreeInvoice(),
     onAnswered: onAnswered,
   );
 }

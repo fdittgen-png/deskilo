@@ -50,6 +50,9 @@ class OrderEditorForm extends ChangeNotifier {
 
   /// The days of each line by its identity, as the server last answered: the editor shows the ship day beside the line.
   Map<String, OrderLineDates> dates = const {};
+
+  /// What was said about the home VAT of the order's goods, as the server last answered.
+  List<GoodsHomeVatSaid> goodsSaid = const [];
   bool loaded = false;
   bool busy = false;
   String? said;
@@ -77,6 +80,7 @@ class OrderEditorForm extends ChangeNotifier {
     revision = draft.revision;
     origins = draft.lineOrigins;
     dates = draft.lineDates;
+    goodsSaid = draft.goodsAbroad?.said ?? const [];
     doc.replaceLines(draft.lines);
     doc.charges.declined = header.chargesDeclined;
     acceptPrices(doc.lines, draft.acceptedLines, discount: header.discountPercent);

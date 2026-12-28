@@ -28,5 +28,8 @@
   "goodsAbroadProblemCountry": "Scelga un Paese dall’elenco.",
   "goodsAbroadProblemKept": "Quanto confermato resta com’è. Confermi di nuovo se ora vale altro.",
   "goodsAbroadProblemRight": "Non Le è consentito. Si rivolga a chi gestisce clienti e fatture.",
-  "goodsAbroadProblemOther": "Non è stato salvato nulla. Riprovi."
+  "goodsAbroadProblemOther": "Non è stato salvato nulla. Riprovi.",
+  "goodsAbroadAfterSaving": "La conferma viene chiesta dopo il salvataggio.",
+  "goodsAbroadUnread": "DesKilo non ha potuto verificare se questa merce può essere fatturata.",
+  "goodsAbroadAddressGone": "L’indirizzo di consegna scelto non è di questo cliente. Ne scelga un altro."
 }

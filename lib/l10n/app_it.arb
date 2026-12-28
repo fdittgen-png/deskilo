@@ -12888,6 +12888,8 @@
   "gobdProcedureSystemHeading": "Sistema e ambito",
   "gobdProcedureTitle": "Documentazione delle procedure (Verfahrensdokumentation) — {workspace}",
   "gobdProcedureVersionHeading": "Versione del software",
+  "goodsAbroadAddressGone": "L’indirizzo di consegna scelto non è di questo cliente. Ne scelga un altro.",
+  "goodsAbroadAfterSaving": "La conferma viene chiesta dopo il salvataggio.",
   "goodsAbroadAskAddressCountry": "L’indirizzo di consegna non ha un Paese.",
   "goodsAbroadAskCustomerCountry": "Il cliente non ha un Paese. Da esso dipende l’IVA della merce.",
   "goodsAbroadAskHomeVat": "La merce va da {from} a {to}. Qualcuno deve dire che l’IVA nazionale è quella giusta.",
@@ -12917,6 +12919,7 @@
   "goodsAbroadTitleOk": "Questa merce può essere fatturata",
   "goodsAbroadTitleOpen": "Manca un dato per poter fatturare questa merce",
   "goodsAbroadTitleRefused": "Questa merce non può ancora essere fatturata",
+  "goodsAbroadUnread": "DesKilo non ha potuto verificare se questa merce può essere fatturata.",
   "goodsDeliverAction": "Consegnare",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"

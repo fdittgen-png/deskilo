@@ -12888,6 +12888,8 @@
   "gobdProcedureSystemHeading": "System und Umfang",
   "gobdProcedureTitle": "Verfahrensdokumentation — {workspace}",
   "gobdProcedureVersionHeading": "Softwarestand",
+  "goodsAbroadAddressGone": "Die gewählte Lieferadresse gehört nicht zu diesem Kunden. Wählen Sie eine andere.",
+  "goodsAbroadAfterSaving": "Die Bestätigung wird nach dem Speichern abgefragt.",
   "goodsAbroadAskAddressCountry": "Bei der Lieferadresse fehlt das Land.",
   "goodsAbroadAskCustomerCountry": "Beim Kunden fehlt das Land. Davon hängt die Umsatzsteuer der Ware ab.",
   "goodsAbroadAskHomeVat": "Die Ware geht von {from} nach {to}. Jemand muss sagen, dass die inländische Umsatzsteuer richtig ist.",
@@ -12917,6 +12919,7 @@
   "goodsAbroadTitleOk": "Diese Ware kann in Rechnung gestellt werden",
   "goodsAbroadTitleOpen": "Es fehlt noch etwas, bevor diese Ware in Rechnung gestellt werden kann",
   "goodsAbroadTitleRefused": "Diese Ware kann noch nicht in Rechnung gestellt werden",
+  "goodsAbroadUnread": "DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.",
   "goodsDeliverAction": "Liefern",
   "@goodsDeliverAction": {
     "description": "#4561 the goods delivery of an invoice or a quote"

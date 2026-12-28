@@ -151,5 +151,17 @@
   "goodsAbroadProblemOther": "Nothing was saved. Please try again.",
   "@goodsAbroadProblemOther": {
     "description": "Any other failure"
+  },
+  "goodsAbroadAfterSaving": "You are asked to confirm this after saving.",
+  "@goodsAbroadAfterSaving": {
+    "description": "In the form of a quote or an order, under the sentence that the home VAT has to be confirmed"
+  },
+  "goodsAbroadUnread": "DesKilo could not check whether these goods can be invoiced.",
+  "@goodsAbroadUnread": {
+    "description": "In the form of a quote or an order, when the check of the goods failed; a Try again button stands beside it"
+  },
+  "goodsAbroadAddressGone": "The delivery address chosen is not one of this customer’s. Choose another one.",
+  "@goodsAbroadAddressGone": {
+    "description": "In the form of a quote or an order, when the address chosen belongs to another customer or is archived"
   }
 }
