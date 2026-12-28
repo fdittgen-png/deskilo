@@ -368,8 +368,8 @@ class _CiiWriter {
       ram('InvoiceCurrencyCode', invoice.currency);
       paymentMeans();
       // One group per rate — CII's equivalent of the UBL subtotals.
-      for (final total in totals.breakdown) {
-        taxGroup(total);
+      for (final (i, total) in totals.breakdown.indexed) {
+        taxGroup(total, statesTaxPoint: i == 0);
       }
       billingPeriod();
       paymentTerms();
@@ -420,7 +420,9 @@ class _CiiWriter {
     });
   }
 
-  void taxGroup(InvoiceVatTotal total) {
+  /// BG-23 -- the VAT of one rate. The day of the VAT is one for the whole invoice, but CII has its place inside a rate: the
+  /// group that [statesTaxPoint] carries it, and the rules of EN 16931 refuse it in a second one (CII-SR-461).
+  void taxGroup(InvoiceVatTotal total, {required bool statesTaxPoint}) {
     builder.element('ram:ApplicableTradeTax', nest: () {
       money('CalculatedAmount', sign * total.vatCents);
       ram('TypeCode', 'VAT');
@@ -437,7 +439,7 @@ class _CiiWriter {
         ram('ExemptionReasonCode', totals.exemptionCode);
       }
       // BT-7 -- the day the money of a deposit came in, as the UBL states it
-      if (invoice.depositReceivedOn case final day?) {
+      if (invoice.depositReceivedOn case final day? when statesTaxPoint) {
         builder.element('ram:TaxPointDate', nest: () => builder.element('udt:DateString', attributes: {'format': '102'}, nest: ymd(day)));
       }
       if (total.category != 'O') {
