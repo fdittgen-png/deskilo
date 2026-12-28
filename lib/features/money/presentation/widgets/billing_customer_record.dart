@@ -29,7 +29,7 @@ import '../../providers/customer_roles_seam.dart';
 import '../customer_codes/customer_codes_section.dart';
 import '../customer_name_text.dart';
 import '../other_server/connect_business.dart';
-import '../other_server/remote_link_section.dart';
+import '../other_server/remote_link_section.dart' show RemoteLinkSection, remoteLinkShown;
 import '../screens/money_view_data.dart';
 import 'billing_access_dialog.dart';
 import 'billing_customer_sheet.dart' show billingCustomerProblemText;
@@ -183,7 +183,7 @@ class BillingCustomerRecord extends ConsumerWidget {
         _Section(
           title: l10n.linkedBusinessTitle,
           children: [
-            _linkState(context, ref),
+            if (link != null || !canManage || !remoteLinkShown(ref, workspaceId, id)) _linkState(context, ref),
             if (link case BillingPartyLink(state: BillingPartyLinkState.confirmed, :final id))
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.sm),

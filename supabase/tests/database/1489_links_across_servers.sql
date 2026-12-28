@@ -3,7 +3,7 @@
 -- send them. The list of servers, the invitation, its opening and claim with every refusal, the agreement with an answer that is
 -- lost, pause, resume, end, messages late or twice or changed, then the same from the side that accepts. Rolled back.
 begin;
-select plan(146);
+select plan(149);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8489-%s', lpad(n::text, 12, '0'))::uuid
@@ -128,6 +128,8 @@ select pg_temp.invited('inv', 'buyer', 11, 22);
 select is((select count(*) from public.remote_link_invitations where revoked_at is not null and ticket_secret_id is null)::int, 1, 'a new invitation ends the older open one and its ticket');
 -- opened from the other server
 select is(pg_temp.claimed('link.open', 31) #>> '{answer,card,name}', 'Room 1', 'the other side sees who invites');
+select is(pg_temp.claimed('link.open', 31, 0, '{"card": {"name": null, "country": null, "tax_number": null, "trade_business_id": null}}') #>> '{answer,card,name}', 'Room 1', 'without saying who looks');
+select is(pg_temp.claimed('link.claim', 33, 0, '{"card": {"name": null}}') ->> 'outcome', 'malformed', 'refused: a claim says who claims');
 select is(pg_temp.claimed('link.open', 31, 600) ->> 'outcome', 'applied', 'also with a clock that is wrong by ten minutes');
 select is(pg_temp.claimed('link.open', 31, -1200) ->> 'outcome', 'clock_differs', 'twenty minutes are too many');
 select is(pg_temp.peer(repeat('0', 64), 'claim:' || pg_temp.v('link'), null, 32, '{}'), '{"outcome": "unauthorized"}'::jsonb, 'without the ticket: unauthorized');
@@ -213,6 +215,7 @@ select is(pg_temp.settled('{"outcome": "no_answer"}') ->> 'state', 'cancelled', 
 select public.store_setting(null, 'instance.max_businesses', '1', 'test', null);
 select pg_temp.keep('ticket', repeat('ab', 32)), pg_temp.keep('link', pg_temp.u(50)::text), pg_temp.keep('peer_nonce', repeat('cd', 32));
 select pg_temp.keep('text', 'deskilo://connect?server=b.example.org&link=' || pg_temp.u(50) || '#' || repeat('ab', 32));
+select is((select string_agg(k, ',' order by k collate "C") from jsonb_object_keys((pg_temp.as_user(1, $q$select public.remote_link_open_v1(pg_temp.v('ws')::uuid, pg_temp.v('text'))->>'body'$q$))::jsonb -> 'card') k), 'environment,installation_id,origin', 'looking at an invitation tells the other server no name, country or tax number');
 select is((pg_temp.as_user(1, $q$select public.remote_link_open_v1(pg_temp.v('ws')::uuid, pg_temp.v('text'))->>'url'$q$)), 'https://b.example.org/functions/v1/business-inbox', 'the question for the card goes to the server in the text');
 select ok(pg_temp.as_user(1, $q$select public.remote_link_accept_v1(pg_temp.v('ws')::uuid, 'hello', 'buyer', pg_temp.u(11), pg_temp.u(51))::text$q$) like 'ERR DKR07%unreadable%', 'a text that is no invitation');
 select ok(pg_temp.as_user(1, $q$select public.remote_link_accept_v1(pg_temp.v('ws')::uuid, replace(pg_temp.v('text'), 'b.example', 'd.example'), 'buyer', pg_temp.u(11), pg_temp.u(51))::text$q$) like 'ERR DKR06%', 'a server that is not named');

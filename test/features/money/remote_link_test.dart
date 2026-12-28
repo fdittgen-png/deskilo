@@ -13,12 +13,14 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/help/help_anchors.dart';
 import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/data/supabase_remote_link_repository.dart';
+import 'package:deskilo/features/money/domain/party_link.dart' show PartyLinkKind;
 import 'package:deskilo/features/money/domain/remote_link.dart';
 import 'package:deskilo/features/money/presentation/other_server/agree_remote_link_task.dart';
 import 'package:deskilo/features/money/presentation/other_server/connect_business.dart';
 import 'package:deskilo/features/money/presentation/other_server/open_remote_invitation_task.dart';
 import 'package:deskilo/features/money/presentation/other_server/remote_invitation_task.dart';
 import 'package:deskilo/features/money/presentation/other_server/remote_link_section.dart';
+import 'package:deskilo/features/money/presentation/widgets/party_link_card.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/instance_responsibles.dart';
@@ -137,12 +139,22 @@ void main() {
       await _show(tester, _text);
       expect(find.text(_l10n.otherServerFrom('werkhof.example')), findsOneWidget);
       expect(find.text(_l10n.otherServerCheck), findsOneWidget);
+      expect(find.textContaining(_l10n.countryNameDE, findRichText: true), findsOneWidget, reason: 'the country by its name');
       await _tap(tester, 'remote-invitation-agree');
       expect(server.links.single.partyId, _party.id);
       expect(find.text(_l10n.otherServerWaitingThem), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('the card of a connected supplier does not say that it is linked to no business', (tester) async {
+    const card = PartyLinkCard(workspaceId: 'ws', kind: PartyLinkKind.supplier, subjectId: 'supplier-1', subjectName: 'Werkhof');
+    await _pump(tester, _server([_link(RemoteLinkState.active)]), page: card);
+    expect(find.text(_l10n.otherServerActive), findsOneWidget);
+    expect(find.text(_l10n.billingCustomerLinkNone), findsNothing);
+    await _pump(tester, _server([_link(RemoteLinkState.ended)]), page: card);
+    expect(find.text(_l10n.billingCustomerLinkNone), findsOneWidget, reason: 'a connection that ended is none');
+  });
 
   testWidgets('without the function the way is the one on this server', (tester) async {
     var here = 0;

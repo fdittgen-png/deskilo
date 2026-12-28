@@ -7861,7 +7861,7 @@ routine public.remote_link_adopt(p_link_id uuid) -> void | function | definer | 
 routine public.remote_link_agree_v1(p_link_id uuid, p_seen text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8113be0db932
 routine public.remote_link_attention(p_link_id uuid, p_why text) -> void | function | definer | volatile | exec:service_role | body:d3498d0f7e9b
 routine public.remote_link_card(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:31be08610f3a
-routine public.remote_link_card_problem(p_workspace_id uuid, p_card jsonb, p_claims boolean) -> text | function | definer | stable | exec:service_role | body:843f11b23c3f
+routine public.remote_link_card_problem(p_workspace_id uuid, p_card jsonb, p_claims boolean) -> text | function | definer | stable | exec:service_role | body:3df5c69afe81
 routine public.remote_link_claim_put(p_workspace_id uuid, p_link_id uuid, p_origin text, p_ticket text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:f10a23a6db2a
 routine public.remote_link_claimed(p_link_id uuid, p_source uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:3e9d5d38f53c
 routine public.remote_link_end(p_link_id uuid, p_by_us boolean) -> void | function | definer | volatile | exec:service_role | body:b4a5b556a1a5
@@ -7871,7 +7871,7 @@ routine public.remote_link_key(p_ticket text, p_text text) -> text | function | 
 routine public.remote_link_keys(p_ticket text, p_link_id uuid, p_generation integer, p_inviting_nonce text, p_accepting_nonce text) -> jsonb | function | invoker | immutable | exec:service_role | body:36ce385ab959
 routine public.remote_link_keys_put(p_link_id uuid, p_ticket text, p_peer_nonce text) -> void | function | definer | volatile | exec:service_role | body:b4316dc02c2c
 routine public.remote_link_mine(p_link_id uuid, p_agrees boolean, p_feature boolean) -> remote_business_links | function | definer | volatile | exec:service_role | body:23cfc30cc722
-routine public.remote_link_open_v1(p_workspace_id uuid, p_link_text text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:31a63d5a24a2
+routine public.remote_link_open_v1(p_workspace_id uuid, p_link_text text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4c80c584913c
 routine public.remote_link_party_free(p_workspace_id uuid, p_side text, p_party_id uuid) -> void | function | definer | stable | exec:service_role | body:6114329ee539
 routine public.remote_link_renew_v1(p_link_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0cfd1e9fea3d
 routine public.remote_link_secret_put(p_value text) -> uuid | function | definer | volatile | exec:service_role | body:8fa84c23e07c

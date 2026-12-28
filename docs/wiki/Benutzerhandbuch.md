@@ -4026,7 +4026,7 @@ Ein anderes Unternehmen hat Ihnen eine Einladung gesendet. Sie sehen nach, wer e
 
 **Gut zu wissen**
 
-- **Unternehmen anzeigen** sendet auch den Namen, das Land und die Steuernummer Ihres Unternehmens und die Adresse Ihres Servers an den Server, von dem die Einladung kommt.
+- **Unternehmen anzeigen** teilt dem Server, von dem die Einladung kommt, nur die Adresse und die technische Nummer Ihres Servers mit und ob Ihres ein Test-Unternehmen ist. Der Name, das Land und die Steuernummer Ihres Unternehmens gehen erst dorthin, wenn ein Admin **Zustimmen** wählt.
 - Möchte das andere Unternehmen Ihr Lieferant sein, öffnen Sie die Einladung bei einem Lieferanten; möchte es Ihr Kunde sein, bei einem Kunden. Die Seite sagt es, wenn es der falsche ist.
 - Eine Einladung, die benutzt, zurückgezogen, abgelaufen oder unvollständig ist, lässt sich nicht öffnen. Bitten Sie um eine neue.
 

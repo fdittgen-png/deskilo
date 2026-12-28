@@ -1335,7 +1335,7 @@ Une autre entreprise vous a envoyé une invitation. Vous regardez qui elle est e
 
 **Bon à savoir**
 
-- **Voir l’entreprise** envoie aussi le nom, le pays et le numéro fiscal de votre entreprise et l’adresse de votre serveur au serveur d’où vient l’invitation.
+- **Voir l’entreprise** indique au serveur d’où vient l’invitation seulement l’adresse et le numéro technique de votre serveur, et si la vôtre est une entreprise de test. Le nom, le pays et le numéro fiscal de votre entreprise n’y partent que lorsqu’un admin choisit **Donner mon accord**.
 - Si l’autre entreprise veut être votre fournisseur, ouvrez l’invitation chez un fournisseur ; si elle veut être votre client, chez un client. La page le dit quand ce n’est pas le bon.
 - Une invitation déjà utilisée, retirée, périmée ou incomplète ne peut pas être ouverte. Demandez-en une nouvelle.
 

@@ -455,12 +455,14 @@ returns jsonb language sql stable security definer set search_path = '' as $fn$
 $fn$;
 revoke execute on function public.remote_link_card(uuid) from public, anon, authenticated;
 
--- Why the business of [p_card] cannot be linked with this one, or null: its server, live with test, the same business.
+-- Why the business of [p_card] cannot be linked with this one, or null: its server, live with test, the same business. Who only
+-- looks at an invitation says no name, country or lasting id yet; who claims it ([p_claims]) says them.
 create function public.remote_link_card_problem(p_workspace_id uuid, p_card jsonb, p_claims boolean)
 returns text language plpgsql stable security definer set search_path = '' as $fn$
 begin
-  if jsonb_typeof(p_card) is distinct from 'object' or coalesce(length(p_card ->> 'name'), 0) not between 1 and 300
-     or not public.country_code_ok(coalesce(p_card ->> 'country', ''), true) or length(p_card ->> 'tax_number') > 60
+  if jsonb_typeof(p_card) is distinct from 'object' or length(p_card ->> 'tax_number') > 60
+     or (p_claims and (coalesce(length(p_card ->> 'name'), 0) not between 1 and 300
+                       or not public.country_code_ok(coalesce(p_card ->> 'country', ''), true)))
      or coalesce(p_card ->> 'environment', '') not in ('live', 'test') or not public.server_origin_valid(p_card ->> 'origin')
      or not pg_input_is_valid(coalesce(p_card ->> 'installation_id', ''), 'uuid')
      or (p_claims and not pg_input_is_valid(coalesce(p_card ->> 'trade_business_id', ''), 'uuid')) then
@@ -841,6 +843,8 @@ revoke execute on function public.remote_link_withdraw_v1(uuid) from public, ano
 grant execute on function public.remote_link_withdraw_v1(uuid) to authenticated;
 
 -- The question for the card behind an invitation, signed with its ticket; the server function carries it and brings the answer.
+-- It says which server asks and whether the business is a test one, so that a pair that cannot connect is refused at once; the
+-- name, the country and the tax number of the business go out only when an admin agrees (link.claim).
 create function public.remote_link_open_v1(p_workspace_id uuid, p_link_text text)
 returns jsonb language plpgsql volatile security definer set search_path = public as $fn$
 declare
@@ -850,7 +854,8 @@ begin
   perform public.remote_link_actor(p_workspace_id,
     case when public.has_permission(p_workspace_id, 'managePurchases') then 'buyer' else 'seller' end, false);
   select * into t from public.remote_link_text_read(p_workspace_id, p_link_text);
-  v_body := jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.open', 'link_id', t.link_id, 'generation', 1, 'card', public.remote_link_card(p_workspace_id))::text;
+  v_body := jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.open', 'link_id', t.link_id, 'generation', 1,
+    'card', public.remote_link_card(p_workspace_id) - '{name,country,tax_number,trade_business_id}'::text[])::text;
   return jsonb_build_object('server', t.origin,
     -- for a link that is there already: which address it holds until now, when the invitation comes from another
     'renews', (select jsonb_build_object('server', l.peer_origin, 'server_changed', l.peer_origin <> t.origin)

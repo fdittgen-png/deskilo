@@ -27,6 +27,14 @@ import 'open_remote_invitation_task.dart' show InvitedParty;
 import 'remote_invitation_task.dart';
 import 'remote_link_words.dart';
 
+/// Whether the record [partyId] has a connection with a business on another server, or an open invitation to one: then the
+/// page does not say beside it that the record is linked to no business.
+bool remoteLinkShown(WidgetRef ref, String workspaceId, String partyId) {
+  // empty-ok: a read that failed is said by the section itself
+  final links = ref.watch(remoteLinksProvider(workspaceId)).settled;
+  return (links?.linkOf(partyId)?.isLive ?? false) || links?.invitationOf(partyId) != null;
+}
+
 /// Asks once whether [link] ends and says what stops then; true when the person wants it.
 @visibleForTesting
 Future<bool> showEndRemoteLink(BuildContext context, RemoteLink link) async {

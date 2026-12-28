@@ -1335,7 +1335,7 @@ Un’altra azienda Le ha mandato un invito. Lei guarda chi è e acconsente.
 
 **Da sapere**
 
-- **Mostra azienda** invia anche il nome, il paese e il codice fiscale della Sua azienda e l’indirizzo del Suo server al server da cui viene l’invito.
+- **Mostra azienda** comunica al server da cui viene l’invito solo l’indirizzo e il numero tecnico del Suo server e se la Sua è un’azienda di prova. Il nome, il paese e il codice fiscale della Sua azienda partono solo quando un admin sceglie **Acconsenti**.
 - Se l’altra azienda vuole essere il Suo fornitore, apra l’invito presso un fornitore; se vuole essere un Suo cliente, presso un cliente. La pagina lo dice quando non è quello giusto.
 - Un invito già usato, ritirato, scaduto o incompleto non si può aprire. Ne chieda uno nuovo.
 

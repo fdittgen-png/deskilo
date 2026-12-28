@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart' show causeUnknown;
+import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -69,7 +70,10 @@ class OtherBusinessCard extends ConsumerWidget {
       children: [
         SectionHeading(l10n.otherServerFrom(business.serverName)),
         LabeledRow(label: l10n.suppliersFieldName, value: said(filmedName(ref, business.server, business.name ?? ''))),
-        LabeledRow(label: l10n.workspaceCountryLabel, value: said(business.country)),
+        LabeledRow(label: l10n.workspaceCountryLabel, value: said(switch (business.country) {
+          final code? when code.isNotEmpty => localizedCountryName(l10n, code),
+          _ => null,
+        })),
         LabeledRow(label: l10n.otherServerTax, value: said(business.taxNumber)),
         LabeledRow(label: l10n.backendServerTitle, value: business.server),
         LabeledRow(label: l10n.otherServerKind, value: business.isTest ? l10n.otherServerTest : l10n.otherServerLive),

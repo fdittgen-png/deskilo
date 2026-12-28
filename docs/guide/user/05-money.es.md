@@ -1335,7 +1335,7 @@ Otra empresa le ha enviado una invitación. Usted mira quién es y acepta.
 
 **Conviene saber**
 
-- **Ver empresa** envía también el nombre, el país y el número fiscal de su empresa y la dirección de su servidor al servidor del que viene la invitación.
+- **Ver empresa** indica al servidor del que viene la invitación solo la dirección y el número técnico de su servidor, y si la suya es una empresa de prueba. El nombre, el país y el número fiscal de su empresa solo salen cuando un admin elige **Aceptar**.
 - Si la otra empresa quiere ser su proveedor, abra la invitación en un proveedor; si quiere ser su cliente, en un cliente. La página lo dice cuando no es el correcto.
 - Una invitación usada, retirada, caducada o incompleta no se puede abrir. Pida una nueva.
 

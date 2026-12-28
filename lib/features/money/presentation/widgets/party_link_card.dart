@@ -33,7 +33,7 @@ import '../../domain/supplier_saved_values.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/supplier_providers.dart';
 import '../other_server/connect_business.dart';
-import '../other_server/remote_link_section.dart';
+import '../other_server/remote_link_section.dart' show RemoteLinkSection, remoteLinkShown;
 import 'billing_party_link_texts.dart';
 import 'link_auto_accept_row.dart';
 import 'linked_business_details.dart';
@@ -110,6 +110,7 @@ class PartyLinkCard extends ConsumerWidget {
     final l10n = context.l10n;
     final links = ref.watch(partyLinksProvider((workspaceId, kind)));
     final live = links.value?.where((l) => l.subjectId == subjectId && l.isLive).firstOrNull;
+    final elsewhere = kind == PartyLinkKind.supplier && remoteLinkShown(ref, workspaceId, subjectId);
     return Card(
       key: ValueKey('party-link-card-$subjectId'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [ListTile(
@@ -120,10 +121,12 @@ class PartyLinkCard extends ConsumerWidget {
           retryKey: const ValueKey('party-link-retry'),
           onRetry: () => ref.invalidate(partyLinksProvider((workspaceId, kind))),
           refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
-          data: (_) => Text(
-            live == null ? l10n.billingCustomerLinkNone : _liveText(context, ref, live),
-            key: const ValueKey('party-link-state'),
-          ),
+          data: (_) => live == null && elsewhere
+              ? const SizedBox.shrink()
+              : Text(
+                  live == null ? l10n.billingCustomerLinkNone : _liveText(context, ref, live),
+                  key: const ValueKey('party-link-state'),
+                ),
         ),
         trailing: kind == PartyLinkKind.supplier
             ? ConnectBusinessButton(

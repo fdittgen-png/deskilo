@@ -13,7 +13,8 @@ begin
   perform public.remote_link_actor(p_workspace_id,
     case when public.has_permission(p_workspace_id, 'managePurchases') then 'buyer' else 'seller' end, false);
   select * into t from public.remote_link_text_read(p_workspace_id, p_link_text);
-  v_body := jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.open', 'link_id', t.link_id, 'generation', 1, 'card', public.remote_link_card(p_workspace_id))::text;
+  v_body := jsonb_build_object('method', 'hmac-sha256-v1', 'kind', 'link.open', 'link_id', t.link_id, 'generation', 1,
+    'card', public.remote_link_card(p_workspace_id) - '{name,country,tax_number,trade_business_id}'::text[])::text;
   return jsonb_build_object('server', t.origin,
     -- for a link that is there already: which address it holds until now, when the invitation comes from another
     'renews', (select jsonb_build_object('server', l.peer_origin, 'server_changed', l.peer_origin <> t.origin)

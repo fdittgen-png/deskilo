@@ -3854,7 +3854,7 @@ Another business sent you an invitation. You look at who it is and agree.
 
 **Good to know**
 
-- **Show business** also sends the name, the country and the tax number of your business and the address of your server to the server the invitation came from.
+- **Show business** tells the server the invitation came from only the address and the technical number of your server and whether yours is a test business. The name, the country and the tax number of your business go there when an admin chooses **Agree**.
 - If the other business wants to be your supplier, open the invitation at a supplier; if it wants to be your customer, at a customer. The page says so when it is the wrong one.
 - An invitation that was used, withdrawn, has run out or is not complete cannot be opened. Ask for a new one.
 
