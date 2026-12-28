@@ -30,7 +30,7 @@ select is((select string_agg(g.name || ' ' || g.link || ' ' || g.audience || ' '
 select is((select count(*)::int from public.workspaces w join before_upgrade b on b.id = w.id where w.whatsapp_group is distinct from b.whatsapp_group), 0,
   'older apps read what they read before');
 select is((select string_agg(public.whatsapp_link_ok(g.link)::text, ',' order by g.workspace_id) from public.workspace_whatsapp_groups g join before_upgrade b on b.id = g.workspace_id),
-  'true,false,false', 'a link that is no whole invitation is named as such');
+  'true,false,true', 'a link that is no whole invitation is named as such');
 update public.workspaces w set address = '1 rue Haute', whatsapp_group = b.whatsapp_group from before_upgrade b where b.id = w.id;
 select is((select count(*)::int from public.workspaces w join before_upgrade b on b.id = w.id where w.whatsapp_group = b.whatsapp_group and w.address = '1 rue Haute'), 4,
   'a page that sends such a link back with another setting is not refused');

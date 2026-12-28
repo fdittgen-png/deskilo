@@ -6,6 +6,7 @@ CREATE OR REPLACE FUNCTION public.whatsapp_link_ok(p_link text)
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
--- after the code WhatsApp itself appends how the link was shared: mode, or s, p and ilr
-  select coalesce(p_link ~ '^https://chat\.whatsapp\.com/(invite/)?[A-Za-z0-9_-]{4,64}/?(\?(mode|s|p|ilr)=[A-Za-z0-9_]{1,40}(&(mode|s|p|ilr)=[A-Za-z0-9_]{1,40})*)?$', false)
+-- after the code any query of plain name=value pairs is taken, at most 200 characters of it: which names WhatsApp appends is its own choice
+  select coalesce(p_link ~ '^https://chat\.whatsapp\.com/(invite/)?[A-Za-z0-9_-]{4,64}/?(\?[A-Za-z0-9._%-]+=[A-Za-z0-9._%-]*(&[A-Za-z0-9._%-]+=[A-Za-z0-9._%-]*)*)?$'
+                  and char_length(split_part(p_link, '?', 2)) <= 200, false)
 $function$

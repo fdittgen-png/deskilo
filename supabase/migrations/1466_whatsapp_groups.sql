@@ -8,8 +8,8 @@
 --   * workspace_whatsapp_groups holds them. A link leaves the table only through the functions below, each of which checks who asks.
 --   * One group at most is the one older apps see. workspaces.whatsapp_group follows it while it is in use and for everybody, and is
 --     empty otherwise; no other group takes its place.
---   * What an older app writes into that column changes the link of that group and nothing else. A link that was replaced there is
---     remembered, so a page that still holds it does not bring it back.
+--   * What an older app writes into that column changes the link of that group and nothing else, and is refused while the group is not
+--     shown there. A link that was replaced there is remembered, so a page that still holds it does not bring it back.
 --   * A person marks for themselves "I am in" and "the link does not work". The second counts for the link it was said of.
 
 -- ── the link ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -19,11 +19,12 @@ create or replace function public.whatsapp_link_ok(p_link text)
  immutable
  set search_path to 'public'
 as $function$
--- after the code WhatsApp itself appends how the link was shared: mode, or s, p and ilr
-  select coalesce(p_link ~ '^https://chat\.whatsapp\.com/(invite/)?[A-Za-z0-9_-]{4,64}/?(\?(mode|s|p|ilr)=[A-Za-z0-9_]{1,40}(&(mode|s|p|ilr)=[A-Za-z0-9_]{1,40})*)?$', false)
+-- after the code any query of plain name=value pairs is taken, at most 200 characters of it: which names WhatsApp appends is its own choice
+  select coalesce(p_link ~ '^https://chat\.whatsapp\.com/(invite/)?[A-Za-z0-9_-]{4,64}/?(\?[A-Za-z0-9._%-]+=[A-Za-z0-9._%-]*(&[A-Za-z0-9._%-]+=[A-Za-z0-9._%-]*)*)?$'
+                  and char_length(split_part(p_link, '?', 2)) <= 200, false)
 $function$;
 revoke execute on function public.whatsapp_link_ok(text) from public, anon, authenticated;
-comment on function public.whatsapp_link_ok(text) is 'Whether a text is an invitation into a WhatsApp group: the address, a code, and nothing after it than what WhatsApp appends.';
+comment on function public.whatsapp_link_ok(text) is 'Whether a text is an invitation into a WhatsApp group: the address, a code, and after it at most a query of plain name=value pairs.';
 
 create or replace function public.whatsapp_link_code(p_link text)
  returns text
@@ -35,7 +36,7 @@ as $function$
   select coalesce(case when public.whatsapp_link_ok(p_link) then substring(p_link from '^https://chat\.whatsapp\.com/(?:invite/)?([A-Za-z0-9_-]+)') end, p_link)
 $function$;
 revoke execute on function public.whatsapp_link_code(text) from public, anon, authenticated;
-comment on function public.whatsapp_link_code(text) is 'What makes two links the same invitation: the code, without what WhatsApp appends.';
+comment on function public.whatsapp_link_code(text) is 'What makes two links the same invitation: the code, without the query after it.';
 
 -- ── the tables ──────────────────────────────────────────────────────────────────────────────────────────────
 do $keys$
@@ -212,6 +213,8 @@ declare
   v_shown text := public.whatsapp_group_for_older_apps(new.id);
   v_sent text := btrim(new.whatsapp_group);
   v_group public.workspace_whatsapp_groups;
+  -- the marked group is switched off or not for everybody
+  v_hidden boolean;
 begin
   -- the column follows its group, or is sent back as it was shown (also the empty one of a group that is not for everybody)
   if v_sent = v_shown then
@@ -219,16 +222,21 @@ begin
     return new;
   end if;
   select * into v_group from public.workspace_whatsapp_groups g where g.workspace_id = new.id and g.older_apps for update;
+  v_hidden := v_group.id is not null and not (v_group.in_use and v_group.audience = 'everybody');
   new.whatsapp_group := v_shown;
   if v_sent <> '' then
-    if v_group.link = v_sent then
+    if v_group.link = v_sent or (v_hidden and public.whatsapp_link_code(v_group.link) = public.whatsapp_link_code(v_sent)) then
       return new;
     end if;
     -- a page that was opened before the link was replaced or its group deleted; a page as fresh as the row means what it sends
-    if coalesce(current_setting('deskilo.whatsapp_page', true), '') <> 'fresh' and (v_group.id is null or v_group.link <> '')
+    if coalesce(current_setting('deskilo.whatsapp_page', true), '') <> 'fresh' and (v_group.id is null or v_group.link <> '' or v_hidden)
        and exists (select 1 from public.workspace_whatsapp_links_replaced r
                     where r.workspace_id = new.id and r.code = public.whatsapp_link_code(v_sent)) then
       return new;
+    end if;
+    -- the field stood empty: who fills it means a group everybody sees, and this one is not
+    if v_hidden then
+      raise exception 'the WhatsApp group of this field is switched off or not for everybody' using errcode = 'DKX02', detail = 'whatsapp_group_not_shown';
     end if;
     if not public.whatsapp_link_ok(v_sent) then
       raise exception 'this is not an invitation into a WhatsApp group' using errcode = 'DKX02', detail = 'whatsapp_link_malformed';
