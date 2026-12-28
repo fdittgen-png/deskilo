@@ -1,0 +1,6 @@
+# restates template_customizations (0232) and workspace_template_readable (0199) from their snapshots
+# (supabase/schema/functions, pg_get_functiondef of the replayed schema), which no later file patched. Against them the
+# readable one gains the call of holds_template_audience, and the other compares with every earlier application instead
+# of the last. pgTAP 1478, 55 and 263 run both.
+template_customizations@1478
+workspace_template_readable@1478
