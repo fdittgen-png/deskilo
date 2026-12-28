@@ -423,9 +423,9 @@ class TillKey {
   /// Whether it is sold in sizes or colours, which the till cannot ring up: its key says so.
   final bool hasVariants;
 
-  /// Whether a tap can sell it: no sizes or colours, and not known to be without a price. A price that was not read (a till
-  /// without a connection) hides nothing.
-  bool get canBeSold => !hasVariants && grossMinor != 0;
+  /// Whether a tap can sell it: it has no sizes or colours. A key is made only for an item that is active and on sale, and a
+  /// price of 0 is free of charge.
+  bool get canBeSold => !hasVariants;
 
   /// The group of keys it sits under (the name of the item's till category); null for the keys without one.
   final String? category;

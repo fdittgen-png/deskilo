@@ -204,7 +204,7 @@ void main() {
     expect(find.descendant(of: find.byKey(const ValueKey('till-basket')), matching: find.textContaining('Magnesium')), findsWidgets);
   });
 
-  test('what can be rung up: every page once, also in a loop; not an item off sale, without a price or with sizes', () {
+  test('what can be rung up: every page once, also in a loop; a free item too, not one with sizes', () {
     const keys = [
       TillKey(id: 'beer', name: 'Beer', unit: 'piece', grossMinor: 350),
       TillKey(id: 'coffee', name: 'Coffee', unit: 'piece', grossMinor: 0),
@@ -212,6 +212,21 @@ void main() {
     ];
     Set<String> reached(List<TillPage> pages) => tillReachableItems(TillLayout(name: 'F', pages: pages), keys, width: 390, height: 844);
     expect(reached([_page('A', [_opens(1, 'B')]), _page('B', [_opens(0, 'A'), _sells('beer', col: 1), _sells('gone', col: 2)])]), {'beer'});
-    expect(reached([_page('A', [_sells('coffee'), _sells('magnesium', col: 1)])]), isEmpty);
+    expect(reached([_page('A', [_sells('coffee'), _sells('magnesium', col: 1)])]), {'coffee'});
+    expect(reached([_page('A', [_sells('magnesium')])]), isEmpty);
+  });
+
+  testWidgets('a layout with only a free item stands, and its key sells it', (tester) async {
+    await _open(
+      tester,
+      pages: [_page('Hot', [_sells('coffee')])],
+      goods: const [StockItem(id: 'coffee', name: 'Coffee', unit: 'piece')],
+      services: [const ServiceItem(id: 'coffee', workspaceId: 'ws-1', name: 'Coffee', priceCents: 0, active: true, stockable: true)],
+    );
+    expect(find.byKey(const ValueKey('till-layout-laid-out')), findsOneWidget);
+    expect(find.text('Free of charge'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('till-layout-key-0')));
+    await _settle(tester);
+    expect(find.descendant(of: find.byKey(const ValueKey('till-basket')), matching: find.textContaining('Coffee')), findsWidgets);
   });
 }

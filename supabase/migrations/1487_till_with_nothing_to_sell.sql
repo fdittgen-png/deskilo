@@ -5,8 +5,9 @@
 -- 1487 -- a till with nothing to sell.
 --
 --   * A till board draws the published layout only while an item can be rung up on it: on a page's grid as the board
---     chooses it stands the key of an item that is active, on sale, has a price and no sizes or colours. A key that opens
---     an empty page no longer hides the keys made from the items. The app keeps the same rule (till_reach.dart).
+--     chooses it stands the key of an item that is active, on sale and kept without sizes or colours; a price of 0 is free of
+--     charge and counts. A key that opens an empty page no longer hides the keys made from the items. The app keeps the
+--     same rule (till_reach.dart).
 --   * An item with sizes or colours is not handed to a board: a board has no way to ask which one is sold.
 --   * till_layout_problems names a cell of an unknown kind also as the first call of a connection.
 
@@ -50,7 +51,7 @@ begin
                            limit 1) shown
       cross join lateral jsonb_path_query(shown.grid, '$.cells[*] ? (@.kind == "item_key").params.item_id') x
       join public.services i on i.id::text = x #>> '{}'
-     where i.workspace_id = p_workspace_id and i.active and i.sellable and i.price_cents > 0
+     where i.workspace_id = p_workspace_id and i.active and i.sellable
        and not public.item_has_variants(i.id));
 end
 $fn$;

@@ -30,7 +30,7 @@ begin
                            limit 1) shown
       cross join lateral jsonb_path_query(shown.grid, '$.cells[*] ? (@.kind == "item_key").params.item_id') x
       join public.services i on i.id::text = x #>> '{}'
-     where i.workspace_id = p_workspace_id and i.active and i.sellable and i.price_cents > 0
+     where i.workspace_id = p_workspace_id and i.active and i.sellable
        and not public.item_has_variants(i.id));
 end
 $function$

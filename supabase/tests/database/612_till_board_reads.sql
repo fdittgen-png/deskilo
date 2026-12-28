@@ -4,7 +4,7 @@
 -- (no item key and no category key) reads as no layout; the till's newest open draft, never another
 -- till's; nothing for a member who may not sell. Rolled back.
 begin;
-select plan(18);
+select plan(20);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -143,6 +143,12 @@ $f$;
 select ok(pg_temp.opens('tablet', 901), 'a category key that opens a page with an item keeps the layout');
 select ok(not pg_temp.opens('desk', 901), 'an item on a grid the board does not show does not count');
 select ok(not pg_temp.opens('tablet', 903), 'nor does an item off sale');
+insert into public.services (id, workspace_id, name, price_cents, active, sellable, sort_order) values
+  (pg_temp.u(904), pg_temp.u(101), 'Tap water', 0, true, true, 4),
+  (pg_temp.u(905), pg_temp.u(101), 'Old leaflet', 0, true, false, 5);
+select ok(pg_temp.opens('tablet', 904), 'an item on sale free of charge counts');
+select ok(not pg_temp.opens('tablet', 905), 'an item off sale without a price does not');
+delete from public.services where id in (pg_temp.u(904), pg_temp.u(905));
 insert into public.item_variants (workspace_id, item_id, canonical) values (pg_temp.u(101), pg_temp.u(901), 'size:m');
 select ok(not pg_temp.opens('tablet', 901), 'nor one with sizes');
 select is((select array_agg(x ->> 'name' order by x ->> 'name') from jsonb_array_elements(pg_temp.cat(2, current_setting('t.b')::uuid)::jsonb -> 'items') x),
