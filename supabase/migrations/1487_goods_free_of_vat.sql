@@ -954,7 +954,7 @@ select pg_temp.patch('public.vat_return_parts(uuid,date,date)', array[
 create table public.goods_proof_records (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces (id) on delete cascade,
-  invoice_id uuid not null references public.invoices (id) on delete cascade,
+  invoice_id uuid not null,
   -- the country the goods it proves went to: one invoice can hold goods for several
   country_to text not null check (country_to ~ '^[A-Z]{2}$'),
   kind text not null check (kind in ('transport', 'carrier_invoice', 'insurance', 'payment', 'authority', 'warehouse',
@@ -969,7 +969,8 @@ create table public.goods_proof_records (
   withdrawn_by_member_id uuid,
   withdrawn_on date,
   withdrawn_reason text check (char_length(btrim(withdrawn_reason)) between 3 and 500),
-  check (num_nulls(withdrawn_by_member_id, withdrawn_on, withdrawn_reason) in (0, 3))
+  check (num_nulls(withdrawn_by_member_id, withdrawn_on, withdrawn_reason) in (0, 3)),
+  foreign key (workspace_id, invoice_id) references public.invoices (workspace_id, id) on delete cascade
 );
 comment on table public.goods_proof_records is
   'The transport and customs papers of goods invoiced without VAT: kind, issuer, number, day, a note and who recorded it. Only added to; a wrong entry is withdrawn once, with a reason, and stays. The papers themselves are kept outside.';
