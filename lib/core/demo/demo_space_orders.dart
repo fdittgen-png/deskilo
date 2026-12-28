@@ -102,7 +102,8 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       final today = DateTime(now.year, now.month, now.day);
       // Monday of this week: the day the telephone order came in.
       _seedTelephoneOrders(orders, key.id, handover, monday: _mondayOf(now), today: today);
-      orders.seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7));
+      final accepted = quotes.seededId(key.id, demoQuoteWithOrder);
+      orders.seedConfirmedFromQuote(key.id, accepted, on: addCalendarDays(today, -7));
       return seedPaidDeposit(orders, key.id, now)
         ..seedConfirmed(
           key.id,
