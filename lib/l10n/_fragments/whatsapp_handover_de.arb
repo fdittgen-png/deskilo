@@ -47,5 +47,7 @@
   "messengerEventWhatsappAsked": "{actor} hat nach einer WhatsApp-Nummer gefragt",
   "whatsappHandoverReady": "Alles ist geprüft. Tippen Sie noch einmal, um WhatsApp zu öffnen.",
   "whatsappSharesUnread": "Mit wem Sie Ihre Nummer auf {host} teilen, lässt sich gerade nicht lesen.",
+  "whatsappNumberElsewhere": "Diese Unterhaltung liegt auf {host}. Ihre Nummer wird dort gespeichert.",
+  "whatsappSavedTapAgain": "Ihre Nummer ist gespeichert. Bitte tippen Sie noch einmal auf „{action}“.",
   "linkNotOpened": "Der Link wurde nicht geöffnet. Keine App auf diesem Gerät hat ihn angenommen."
 }

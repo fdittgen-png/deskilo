@@ -4,15 +4,16 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/instance/instance_builder.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
 import '../../../../core/phone/phone_entry.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/trace_logger.dart';
+import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/app_text_field.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/conversation_link.dart';
@@ -46,19 +47,22 @@ class WhatsappWay {
   final String business;
 
   /// Asks the server anew, because the other one may have changed who sees the number, and goes the way it answers. Whoever
-  /// comes [back] from writing the own number goes on from there, and without one the way ends.
-  Future<void> start({bool back = false}) async {
+  /// has [saved] the own number on the way goes on from there.
+  Future<void> start({bool saved = false}) async {
     final l10n = context.l10n;
     final newest = bodies.take(WhatsappHandoverRules.maxAsked).toList();
     final asked = ref.read(clockProvider).now();
     final answer = await _now(ref, place, [for (final m in newest) if (!m.locked) m.id]);
     if (!context.mounted) return;
     ref.invalidate(whatsappHandoverProvider(place));
+    // Whoever has just written the number hears why nothing opens, and that it need not be written again.
+    if (saved && (answer == null || answer.state == WhatsappState.mineMissing)) {
+      AppSnack.info(context, l10n.whatsappSavedTapAgain(l10n.whatsappHandoverGoOn));
+      return;
+    }
     if (answer == null || !answer.state.offered) return;
     if (answer.state == WhatsappState.mineMissing) {
-      if (back) return;
-      await context.push(whatsappNumberRoute);
-      return context.mounted ? start(back: true) : null;
+      return await OwnWhatsappNumber(context, ref, place).write() && context.mounted ? start(saved: true) : null;
     }
     if (answer.state == WhatsappState.theirsMissing) return _ask(mineOpen: answer.mineOpen);
     final link = whatsappBackLink(place, await _installation());
@@ -108,9 +112,10 @@ class WhatsappWay {
     if (chosen == null || !context.mounted) return;
     final share = chosen == WhatsappAsk.shareAndAsk;
     // Shared first: the message says that it is, and a question that was asked this week already does not undo it.
-    if (share && !await shareWhatsappNumber(context, ref, place, on: true)) return;
+    if (share && !await OwnWhatsappNumber(context, ref, place).share(on: true)) return;
     if (!context.mounted) return;
-    const link = '${InstanceAuthConfig.siteUrl}#$whatsappNumberRoute';
+    // The account of the person: the settings of a business have no field for the number.
+    const link = '${InstanceAuthConfig.siteUrl}#${Routes.meTabMe}';
     await runMessenger(
       context,
       message: 'ask for a whatsapp number failed',

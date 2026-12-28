@@ -8,6 +8,7 @@ import 'dart:convert';
 import 'package:deskilo/core/backend/connected_installations.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/links/link_launcher.dart';
+import 'package:deskilo/core/navigation/feature_sheets.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/directory/data/supabase_messenger_repository.dart';
 import 'package:deskilo/features/directory/domain/conversation_link.dart';
@@ -24,7 +25,6 @@ import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -33,19 +33,31 @@ import 'whatsapp_support.dart';
 
 const _place = (kind: MessageContextKind.account, id: 'c1', source: '');
 
-/// Shows the header line and the question above the input field of a conversation of two, with a page for the own number
-/// that [enter] is written on. What the person writes down lands in [written].
+/// Shows the header line and the question above the input field of a conversation of two, with a field for the own number
+/// whose answer [enter] gives: whether one was saved. What the person writes down lands in [written].
 Future<void> _pumpStrip(
   WidgetTester tester,
   WhatsappServer server, {
   List<String>? written,
   List<Uri>? opened,
-  VoidCallback? enter,
+  bool Function()? enter,
 }) async {
-  final router = GoRouter(routes: [
-    GoRoute(
-      path: '/',
-      builder: (_, _) => Scaffold(
+  await tester.pumpWidget(ProviderScope(
+    retry: (_, _) => null,
+    overrides: [
+      recordingPrivacyProvider.overrideWithValue(false),
+      messengerRepositoryProvider.overrideWith((ref, _) => server),
+      conversationInstallationProvider.overrideWith((ref, _) => 'inst-1'),
+      whatsappNumberOpenerProvider.overrideWithValue((_, {required source}) async => enter?.call() ?? false),
+      linkLauncherProvider.overrideWithValue((uri) async {
+        opened?.add(uri);
+        return true;
+      }),
+    ],
+    child: MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(
         body: ListView(children: [
           WhatsappHandoverStrip(
             place: _place,
@@ -59,34 +71,6 @@ Future<void> _pumpStrip(
           const WhatsappAskedBar(place: _place, who: 'Bea'),
         ]),
       ),
-    ),
-    GoRoute(
-      path: whatsappNumberRoute,
-      builder: (context, _) => TextButton(
-        onPressed: () {
-          enter?.call();
-          context.pop();
-        },
-        child: const Text('number page'),
-      ),
-    ),
-  ]);
-  addTearDown(router.dispose);
-  await tester.pumpWidget(ProviderScope(
-    retry: (_, _) => null,
-    overrides: [
-      recordingPrivacyProvider.overrideWithValue(false),
-      messengerRepositoryProvider.overrideWith((ref, _) => server),
-      conversationInstallationProvider.overrideWith((ref, _) => 'inst-1'),
-      linkLauncherProvider.overrideWithValue((uri) async {
-        opened?.add(uri);
-        return true;
-      }),
-    ],
-    child: MaterialApp.router(
-      routerConfig: router,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
     ),
   ));
   await tester.pumpAndSettle();
@@ -166,7 +150,7 @@ void main() {
       expect(server.calls, isEmpty);
       await tapKey(tester, 'whatsapp-ask-send');
       expect(server.calls, ['ask']);
-      expect(server.asked.single, contains('#/settings'));
+      expect(server.asked.single, contains('#/me?tab=me'));
       expect(byKey('whatsapp-shared'), findsNothing);
     });
 
@@ -221,23 +205,21 @@ void main() {
       expect(server.calls, isEmpty);
     });
 
-    testWidgets('without an own number they write it first, and it is shared when they are back', (tester) async {
+    testWidgets('without an own number they write it first, and it is shared once it is saved', (tester) async {
       final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.mineMissing, asked: true);
       await _pumpStrip(tester, server,
-          enter: () => server.whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: sheetNumber, asked: true));
+          enter: () {
+        expect(server.calls, isEmpty);
+        return true;
+      });
       await tapKey(tester, 'whatsapp-asked-share');
-      expect(server.calls, isEmpty);
-      await tester.tap(find.text('number page'));
-      await tester.pumpAndSettle();
       expect(server.calls, ['share']);
     });
 
-    testWidgets('back without a number, nothing is shared', (tester) async {
+    testWidgets('left without a number, nothing is shared', (tester) async {
       final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.mineMissing, asked: true);
       await _pumpStrip(tester, server);
       await tapKey(tester, 'whatsapp-asked-share');
-      await tester.tap(find.text('number page'));
-      await tester.pumpAndSettle();
       expect(server.calls, isEmpty);
       expect(byKey('whatsapp-asked'), findsOneWidget);
     });
@@ -246,11 +228,22 @@ void main() {
   testWidgets('without an own number the way leads to where it is written, and goes on when it is there', (tester) async {
     final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.mineMissing);
     await _pumpStrip(tester, server,
-        enter: () => server.whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: sheetNumber));
+        enter: () {
+      server.whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: sheetNumber);
+      return true;
+    });
     await tapKey(tester, 'whatsapp-handover');
-    await tester.tap(find.text('number page'));
-    await tester.pumpAndSettle();
     expect(find.byType(WhatsappHandoverSheet), findsOneWidget);
+  });
+
+  testWidgets('saved, but the server still answers without it: the person hears that, and no field opens again', (tester) async {
+    final server = WhatsappServer()..whatsappAnswer = const WhatsappHandover(WhatsappState.mineMissing);
+    var opened = 0;
+    await _pumpStrip(tester, server, enter: () => ++opened > 0);
+    await tapKey(tester, 'whatsapp-handover');
+    expect(opened, 1);
+    expect(find.text('Your number is saved. Please tap “Go on in WhatsApp” again.'), findsOneWidget);
+    expect(find.byType(WhatsappHandoverSheet), findsNothing);
   });
 
   testWidgets('switched off in the business: nothing is offered', (tester) async {

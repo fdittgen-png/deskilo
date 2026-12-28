@@ -7966,6 +7966,7 @@ const Set<String> uiKeys = {
   'whatsapp-handover-text',
   'whatsapp-handover-to',
   'whatsapp-needs-correction',
+  'whatsapp-number-elsewhere',
   'whatsapp-returned',
   'whatsapp-returned-close',
   'whatsapp-returned-yes',

@@ -77852,6 +77852,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappNotShared => 'Not shared';
 
   @override
+  String whatsappNumberElsewhere(String host) {
+    return 'This conversation is on $host. Your number is saved there.';
+  }
+
+  @override
   String get whatsappNumberFirst => 'Please enter your WhatsApp number first.';
 
   @override
@@ -77865,6 +77870,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get whatsappSaved => 'WhatsApp number saved';
+
+  @override
+  String whatsappSavedTapAgain(String action) {
+    return 'Your number is saved. Please tap “$action” again.';
+  }
 
   @override
   String whatsappShareAndAsk(String name) {

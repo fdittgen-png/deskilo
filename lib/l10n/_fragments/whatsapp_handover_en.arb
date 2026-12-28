@@ -276,6 +276,24 @@
       }
     }
   },
+  "whatsappNumberElsewhere": "This conversation is on {host}. Your number is saved there.",
+  "@whatsappNumberElsewhere": {
+    "description": "Above the field for the own WhatsApp number, opened from a conversation that another installation holds: where the number is saved",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappSavedTapAgain": "Your number is saved. Please tap “{action}” again.",
+  "@whatsappSavedTapAgain": {
+    "description": "Snack: the own WhatsApp number was just saved, but the server did not answer with it, so WhatsApp was not opened; action is the text of whatsappHandoverGoOn",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
   "linkNotOpened": "The link did not open. No app on this device took it.",
   "@linkNotOpened": {
     "description": "Snack: a link to a web page, an e-mail or a telephone number was not opened by the system"

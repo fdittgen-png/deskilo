@@ -4,9 +4,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/feature_sheets.dart' show whatsappNumberOpenerProvider;
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/messenger.dart';
@@ -14,27 +14,36 @@ import '../../providers/messenger_providers.dart';
 import '../../providers/whatsapp_handover_providers.dart';
 import 'refusal_text.dart';
 
-/// The page on which the own WhatsApp number is written.
-const whatsappNumberRoute = '/settings';
+/// The own number of a person in the conversation at [place]: written where they tap, and shared with the other one.
+class OwnWhatsappNumber {
+  const OwnWhatsappNumber(this.context, this.ref, this.place);
 
-/// Shares the own number with the other one of [place], or takes it back; whether that is done. A person without a number is
-/// led to where it is written first, and the way goes on when they come back with one.
-Future<bool> shareWhatsappNumber(BuildContext context, WidgetRef ref, WhatsappPlace place, {required bool on}) async {
-  final answer = whatsappHandoverProvider(place);
-  if (on && ref.read(answer).value?.state == WhatsappState.mineMissing) {
-    await context.push(whatsappNumberRoute);
-    if (!context.mounted) return false;
-    final now = await ref.refresh(answer.future);
-    if (!context.mounted || now == null || now.state == WhatsappState.mineMissing) return false;
+  final BuildContext context;
+  final WidgetRef ref;
+  final WhatsappPlace place;
+
+  /// Opens the field over the conversation, for the installation that holds it; whether a number was saved. Leaving the
+  /// field is an answer too, and ends the way without a word.
+  Future<bool> write() async {
+    final open = ref.read(whatsappNumberOpenerProvider);
+    return open != null && await open(context, source: place.source);
   }
-  final done = await runMessenger(
-    context,
-    message: 'share a whatsapp number failed',
-    errorText: context.l10n.portalActionFailed,
-    action: () => ref.read(messengerActionsProvider(source: place.source)).shareWhatsapp(place.kind, place.id, on: on),
-  );
-  if (context.mounted) readWhatsappAgain(ref);
-  return done;
+
+  /// Shares the number with the other one, or takes it back; whether that is done. A person without a number writes it
+  /// first, and the way goes on once it is saved.
+  Future<bool> share({required bool on}) async {
+    if (on && ref.read(whatsappHandoverProvider(place)).value?.state == WhatsappState.mineMissing) {
+      if (!await write() || !context.mounted) return false;
+    }
+    final done = await runMessenger(
+      context,
+      message: 'share a whatsapp number failed',
+      errorText: context.l10n.portalActionFailed,
+      action: () => ref.read(messengerActionsProvider(source: place.source)).shareWhatsapp(place.kind, place.id, on: on),
+    );
+    if (context.mounted) readWhatsappAgain(ref);
+    return done;
+  }
 }
 
 /// What a person chose when the other one has no number to show.
@@ -122,7 +131,9 @@ class WhatsappSharedMark extends ConsumerWidget {
   /// Shows with whom the number is shared, and takes it back when the person says so.
   Future<void> _show(BuildContext context, WidgetRef ref) async {
     final end = await showAppDialog<bool>(context: context, builder: (_) => WhatsappSharedDialog(who: who));
-    if (end == true && context.mounted) await shareWhatsappNumber(context, ref, place, on: false);
+    if (end == true && context.mounted) {
+      await OwnWhatsappNumber(context, ref, place).share(on: false);
+    }
   }
 
   @override
@@ -161,7 +172,7 @@ class WhatsappAskedBar extends ConsumerWidget {
             children: [
               FilledButton.tonal(
                 key: const ValueKey('whatsapp-asked-share'),
-                onPressed: () => unawaited(shareWhatsappNumber(context, ref, place, on: true)),
+                onPressed: () => unawaited(OwnWhatsappNumber(context, ref, place).share(on: true)),
                 child: Text(l10n.whatsappShareWith(name)),
               ),
               TextButton(

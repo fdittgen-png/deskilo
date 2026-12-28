@@ -193,7 +193,6 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
 - It reads **Not shared** until you set it.
 - Who sees the number is under **Who can see my contact details?** in [Who sees me](help:user.privacy.audiences).
-- The row only appears when your workspace uses WhatsApp.
 - You can also share the number with one person, from your conversation with them, whatever you chose there. **Shared with … people** in [Who sees me](help:user.privacy.audiences) lists them, each with **Take back**.
 
 **See also:** [Who sees me](help:user.privacy.audiences)

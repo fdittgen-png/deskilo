@@ -101784,6 +101784,15 @@
   "@whatsappNotShared": {
     "description": "Settings tile subtitle when no WhatsApp number is shared"
   },
+  "whatsappNumberElsewhere": "This conversation is on {host}. Your number is saved there.",
+  "@whatsappNumberElsewhere": {
+    "description": "Above the field for the own WhatsApp number, opened from a conversation that another installation holds: where the number is saved",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
   "whatsappNumberFirst": "Please enter your WhatsApp number first.",
   "@whatsappNumberFirst": {
     "description": "Refusal: nothing to share"
@@ -101803,6 +101812,15 @@
   "whatsappSaved": "WhatsApp number saved",
   "@whatsappSaved": {
     "description": "Success snackbar after saving or clearing the WhatsApp number"
+  },
+  "whatsappSavedTapAgain": "Your number is saved. Please tap “{action}” again.",
+  "@whatsappSavedTapAgain": {
+    "description": "Snack: the own WhatsApp number was just saved, but the server did not answer with it, so WhatsApp was not opened; action is the text of whatsappHandoverGoOn",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
   },
   "whatsappShareAndAsk": "Share my number with {name} and ask for theirs",
   "@whatsappShareAndAsk": {

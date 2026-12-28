@@ -2114,7 +2114,6 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 
 - Dice **No compartido** hasta que lo fije.
 - Quién ve el número se decide en **¿Quién puede ver mis datos de contacto?**, dentro de [Quién me ve](#elegir-quién-me-ve).
-- La fila solo aparece cuando su espacio usa WhatsApp.
 - También puede compartir el número con una sola persona, desde su conversación con ella, sea cual sea esa elección. **Compartido con … personas** en [Quién me ve](#elegir-quién-me-ve) las enumera, cada una con **Retirar**.
 
 **Véase también:** [Quién me ve](#elegir-quién-me-ve)

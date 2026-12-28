@@ -118747,6 +118747,12 @@ abstract class AppLocalizations {
   /// **'Not shared'**
   String get whatsappNotShared;
 
+  /// Above the field for the own WhatsApp number, opened from a conversation that another installation holds: where the number is saved
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is on {host}. Your number is saved there.'**
+  String whatsappNumberElsewhere(String host);
+
   /// Refusal: nothing to share
   ///
   /// In en, this message translates to:
@@ -118776,6 +118782,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp number saved'**
   String get whatsappSaved;
+
+  /// Snack: the own WhatsApp number was just saved, but the server did not answer with it, so WhatsApp was not opened; action is the text of whatsappHandoverGoOn
+  ///
+  /// In en, this message translates to:
+  /// **'Your number is saved. Please tap “{action}” again.'**
+  String whatsappSavedTapAgain(String action);
 
   /// Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs
   ///
