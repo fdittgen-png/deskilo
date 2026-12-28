@@ -25,7 +25,6 @@ final _wordOf = <String, String Function(AppLocalizations)>{
   'base_fee_cents': (l) => l.planBaseFeeLabel,
   'between_days': (l) => l.dunningBetweenDays,
   'category': (l) => l.servicesCategory,
-  'company_id': (l) => l.exportColumnNameCompany,
   'count_every_days': (l) => l.itemGroupCountEvery,
   'country': (l) => l.workspaceCountryLabel,
   'country_code': (l) => l.workspaceCountryLabel,

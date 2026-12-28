@@ -509,8 +509,7 @@ $function$;
 
 -- What the import would do with the rows of one table, as items of the change set. p_tables: everything that arrives with
 -- them, so that a row is not told to stay out for want of a place or a row that comes along.
--- restates 1463: with what arrives beside the rows
-create or replace function public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text, p_tables jsonb)
+create or replace function public.configuration_rows_items_beside(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text, p_tables jsonb)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
 declare
   v_out jsonb := '[]'::jsonb; v_row jsonb; v_d jsonb; v_name text; v_seen uuid[] := '{}'; v_r record;
@@ -553,7 +552,7 @@ $function$;
 -- restates 1463: one line, for rows that arrive with nothing else
 create or replace function public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text)
 returns jsonb language sql stable security definer set search_path to 'public' as $function$
-  select public.configuration_rows_items(p_workspace_id, p_table, p_rows, p_mode, '{}'::jsonb);
+  select public.configuration_rows_items_beside(p_workspace_id, p_table, p_rows, p_mode, '{}'::jsonb);
 $function$;
 
 -- Refuses to save a configuration of which any text, of a list, of the plan, of a setting of the business or of its own
@@ -650,7 +649,7 @@ revoke execute on function public.configuration_list_known(uuid,jsonb,jsonb,json
 revoke execute on function public.configuration_band_taken(uuid,jsonb,jsonb,uuid[]) from public, anon, authenticated;
 revoke execute on function public.configuration_list_write(uuid,jsonb,uuid,jsonb,jsonb) from public, anon, authenticated;
 revoke execute on function public.configuration_session_weeks(uuid,jsonb,text,boolean) from public, anon, authenticated;
-revoke execute on function public.configuration_rows_items(uuid,text,jsonb,text,jsonb) from public, anon, authenticated;
+revoke execute on function public.configuration_rows_items_beside(uuid,text,jsonb,text,jsonb) from public, anon, authenticated;
 revoke execute on function public.configuration_lists_import(uuid,jsonb,text,boolean) from public, anon, authenticated;
 revoke execute on function public.preview_workspace_configuration(uuid,jsonb,text) from public, anon, authenticated;
 revoke execute on function public.configuration_row_spec() from public, anon, authenticated;
@@ -796,7 +795,7 @@ begin
   end if;
   return public.export_workspace_configuration(p_workspace_id)$n$),
     ('configuration_change_set(uuid,jsonb,text[],text)', $p$v_items := v_items \|\| public\.configuration_rows_items\(p_to, v_k, v_src_t->v_k, p_mode\);$p$,
-      $n$v_items := v_items || public.configuration_rows_items(p_to, v_k, v_src_t->v_k, p_mode, v_src_t);$n$),
+      $n$v_items := v_items || public.configuration_rows_items_beside(p_to, v_k, v_src_t->v_k, p_mode, v_src_t);$n$),
     ('configuration_change_set(uuid,jsonb,text[],text)', $p$if v_k = 'workspace_setup_journeys' then$p$,
       $n$if v_k = 'session_settings' then
           v_items := v_items || public.configuration_session_weeks(p_to, v_src_t->v_k, p_mode, false);
