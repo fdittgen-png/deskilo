@@ -66,6 +66,14 @@ insert into listed (sig, tables, reason) values
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on, under the sites or the configuration right'),
   ('import_floor_plan(uuid,jsonb)', 'levels,reservations',
    'writes or checks: returns an id, nothing, or a refusal about what the caller acts on, under the sites right'),
+  ('booking_floors(uuid,uuid[])', 'reservations',
+   'callable by the service role only'),
+  ('kpi_capacity_rooms(uuid,uuid,tstzmultirange)', 'desks,offices,reservations,seats',
+   'callable by the service role only'),
+  ('kpi_capacity_seats(uuid,timestamp with time zone,timestamp with time zone,uuid,tstzmultirange,tstzmultirange)', 'reservations',
+   'callable by the service role only'),
+  ('site_figures_v1(uuid,text,text)', 'reservations',
+   'figures under their own reading rights, which name sites and no booking or room'),
   ('kpi_cost_allocation(uuid,text,text)', 'desks,levels,offices,seats',
    'figures under their own reading right, which name the rooms they are about'),
   ('kpi_resource_counts(uuid,timestamp with time zone,timestamp with time zone,uuid)', 'desks,offices,reservations,seats',
@@ -247,7 +255,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 94, 'the list holds 94 reasoned exceptions');
+select ok((select count(*) from listed) = 98, 'the list holds 98 reasoned exceptions');
 
 select * from finish();
 rollback;

@@ -17,6 +17,7 @@ class DrawerEntry {
     this.selected = false,
     this.route,
     this.tabs = const [],
+    this.words,
   });
   final String key;
   final IconData icon;
@@ -28,6 +29,9 @@ class DrawerEntry {
   /// The tabs of this page that have an address of their own. The menu does not list them; the search finds them by
   /// name, under the same rights as the entry.
   final List<DrawerEntryTab> tabs;
+
+  /// The everyday words, separated by commas, by which the search finds this page besides its name.
+  final String? words;
 }
 
 /// One tab of a page the menu opens: the [key] its search result is known by, its name and its address.

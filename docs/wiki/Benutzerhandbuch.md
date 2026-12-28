@@ -5499,6 +5499,28 @@ Sie möchten wissen, wofür ein Raum, ein Saal, ein Zimmer, ein Tisch, ein Bespr
 - Die Seite hat eine eigene Adresse: Sie können sie kopieren oder als Lesezeichen speichern. Wer sie öffnet, sieht, was er sehen darf.
 - Ein einzelner Platz und ein Parkplatz haben keine eigene Seite; tippen Sie auf dem Plan darauf.
 
+<!-- anchor: user.space.site-figures -->
+### Die Standorte nebeneinander
+
+**Zielgruppe:** Inhaber · Administrator:in
+
+Ihr Unternehmen hat mehr als einen Standort, und Sie möchten sehen, was jeder eingebracht und gekostet hat und wie er genutzt wurde.
+
+**Schritte**
+
+1. Öffnen Sie **Reporting**, dann **Standorte nebeneinander**. Auch die Seite eines Standorts führt dorthin, mit **Standorte vergleichen**.
+2. Wählen Sie Monat, Quartal oder Jahr und blättern Sie mit den Pfeilen. Die Seite beginnt mit dem laufenden Monat.
+3. Jeder Standort hat eine Zeile, auf dem Telefon eine Karte: **Buchungen**, **Vermietungen**, **Kurse**, **Kosten**, **Genutzte Stunden** und **Waren heute**.
+4. Sehen Sie sich **Nicht zugeordnet** an: Diese Beträge nennen keinen Standort. Darunter steht, warum, und wo Sie etwas tun können, öffnet die Seite das passende Formular.
+5. **Summe** ist die Zahl des ganzen Unternehmens.
+
+**Gut zu wissen**
+
+- Buchungen stehen ohne Steuer, Vermietungen und Kurse mit Steuer. Deshalb zählt die Seite keine Zahlen verschiedener Art zusammen und zeigt keinen Gewinn. Zwei Währungen stehen getrennt.
+- Die Waren sind die von heute, gleich welchen Zeitraum Sie gewählt haben.
+- Sie sehen nur die Zahlen, die Sie auch für das ganze Unternehmen öffnen dürfen. Eine, die fehlt, wird nicht genannt.
+- Eine Etage, die gewechselt hat, zählt bei jedem Standort für die Tage, an denen sie dort war. Ein gelöschter Standort bleibt, als gelöscht gekennzeichnet, in den Zeiträumen stehen, in denen er etwas hatte.
+
 <!-- anchor: user.space.editor.seat -->
 ### Einen Platz einrichten
 
@@ -7404,7 +7426,7 @@ Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wie
 **Gut zu wissen**
 
 - Sie enthält Einstellungen und den Etagenplan. Nie enthält sie Mitglieder, Buchungen oder Geldangaben, auch nicht den Einladungscode oder Zahlungszugangsdaten.
-- Ist **Konfiguration in der Raumdatei** an, enthält die Datei auch Tarife, Umsatzsteuersätze, Regeln, Rollen und mehr.
+- Ist **Konfiguration in der Raumdatei** an, enthält die Datei auch Tarife, Umsatzsteuersätze, Regeln, Rollen, Ihre eigenen Einheiten, Ihre Aktivitäten, Leistungen und Mehrfachkarten und die Kursräume. Eine Lehrkraft, ein Kunde, eine verkaufte Karte und ein Zähler reisen nie mit, und ein Preis behält seine Währung: Ein Raum, der in einer anderen rechnet, gibt eigene an.
 - Die Datei wird auf Ihrem Gerät gespeichert.
 
 **Siehe auch:** [Den Space importieren (XML)](#den-space-importieren-xml)
@@ -7425,6 +7447,7 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 **Gut zu wissen**
 
 - Sie ersetzt den aktuellen Etagenplan und überschreibt die Einstellungen. Das lässt sich nicht rückgängig machen.
+- Was dieser Raum unter demselben Namen hat, bleibt, wie es ist, ebenso was hier geändert wurde. Danach nennt **Nicht übernommen** jede Zeile, die nicht angekommen ist, und den Grund, mit **Einrichten** neben dem, was Sie hier ergänzen. Eine Vorlage, die auf einen Raum angewendet wird, antwortet genauso und nennt unter **Hier noch zu tun** die Kurse, denen noch eine Lehrkraft fehlt.
 - Sobald ein Space Buchungen hat, wird nur die Konfiguration angewendet. Der Etagenplan bleibt erhalten, und die App sagt es.
 - Eine Datei, die nicht lesbar oder nicht von DesKilo ist, wird mit einer klaren Meldung abgelehnt.
 - Enthält die Datei eine Konfiguration und ist **Konfiguration in der Raumdatei** in diesem Space ausgeschaltet, fragt die App zuerst: **Aktivieren und übernehmen** wendet sie an, **Ohne Konfiguration importieren** importiert den Rest, und die Vorschau zeigt dann „Konfiguration: nicht übernommen.“ Nur wer die Konfiguration ändern darf, bekommt das Einschalten angeboten.

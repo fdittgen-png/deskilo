@@ -716,6 +716,7 @@ expenseRepartitionWizard:
   page closes: /money/repartition-wizard -> /money
 multiSite:
   page closes: /settings/sites -> /settings
+  page closes: /site-figures -> /workspace-overview
   settings goes: settings-sites
   settings goes: master-data-sites
 vatGroups:

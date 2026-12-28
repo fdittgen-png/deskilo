@@ -241,6 +241,7 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/report-editor', PageKind.document, 'reports', 'report-editor'),
   ('/money/status', PageKind.dashboard, 'money', 'status'),
   ('/bi', PageKind.dashboard, 'reports', 'analysis'),
+  ('/site-figures', PageKind.dashboard, 'reports', 'site-figures'),
   // #3860 — a record open beside its table: the table keeps its staying
   // columns, the pane its reading measure, together the work area.
   (

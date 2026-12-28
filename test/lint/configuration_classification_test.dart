@@ -21,6 +21,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import '../helpers/lint/configuration_classification.dart' show deployableEntityKeys, workspaceColumns;
+import '../helpers/lint/configuration_table_decisions.dart';
+import 'export_schema.dart' show replaySchema;
 
 const _matrix = 'docs/domain/CONFIGURATION_MATRIX.md';
 
@@ -38,7 +40,8 @@ const _matrix = 'docs/domain/CONFIGURATION_MATRIX.md';
 /// to skip.
 Set<String> classifiedNames() {
   final names = <String>{};
-  for (final line in File(_matrix).readAsLinesSync()) {
+  // the tables of a business are answered for in a section of their own: a table's name says nothing about a setting
+  for (final line in withoutTableDecisions(File(_matrix).readAsLinesSync())) {
     if (!line.startsWith('|')) continue;
     final cells = line.split('|').map((c) => c.trim()).toList();
     if (cells.length < 3) continue;
@@ -84,6 +87,38 @@ void main() {
         reason: 'these keys of `deployable_entities()` have no row in the '
             'configuration matrix:\n  ${missing.join('\n  ')}\n'
             'A new entity is unclassified until somebody says what it is.');
+  });
+
+  group('every table of a business travels or stays, with a reason', () {
+    final entities = entityTables();
+    final exports = configurationExportSource();
+    List<String> problems(Set<String> tables, Map<String, TableDecision> decisions) =>
+        tableDecisionProblems(tables: tables, decisions: decisions, entities: entities, exports: exports);
+
+    test('the matrix answers for each of them, and for none that is gone', () {
+      final tables = {
+        for (final t in replaySchema().values)
+          if (t.columns.contains('workspace_id')) t.name,
+      };
+      expect(tables.length, greaterThan(350), reason: 'the migrations were read as almost no table');
+      expect(problems(tables, tableDecisions(File(_matrix).readAsLinesSync())), isEmpty,
+          reason: 'add the table to "Tables of a business" in $_matrix: the entity that carries it, or stays and why');
+    });
+
+    test('a new table, a table that is gone and a table no entity carries are each named', () {
+      const stays = (goes: 'stays', why: 'a sale of this business');
+      expect(problems({'invoices', 'yoga_mats'}, {'invoices': stays}), ['yoga_mats: no decision']);
+      expect(problems({'invoices'}, {'invoices': stays, 'yoga_mats': stays}), ['yoga_mats: there is no such table']);
+      expect(problems({'invoices'}, {'invoices': (goes: 'services', why: 'x')}),
+          ['invoices: said to travel with services, which does not carry it']);
+      expect(problems({'invoices'}, {'invoices': (goes: 'mats', why: 'x')}), ['invoices: there is no entity mats']);
+      expect(problems({'services'}, {'services': stays}), ['services: said to stay, and services carries it']);
+      expect(problems({'invoices'}, {'invoices': (goes: 'stays', why: '')}), ['invoices: no reason']);
+    });
+
+    test('a table said to travel inside another one is read by the export', () {
+      expect(problems({'service_category_rooms'}, {'service_category_rooms': (goes: 'activities', why: 'x')}), isEmpty);
+    });
   });
 
   test('the parse reproduces the table it claims to read', () {

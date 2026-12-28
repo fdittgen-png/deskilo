@@ -12564,6 +12564,77 @@ class AppLocalizationsDe extends AppLocalizations {
   String get composerMention => 'Jemanden erwähnen';
 
   @override
+  String get configurationFieldCovers => 'Was er abdeckt';
+
+  @override
+  String get configurationFieldOther => 'eine weitere Angabe';
+
+  @override
+  String get configurationLeftChangedHere =>
+      'Hier und in der Konfiguration geändert; was hier steht, bleibt:';
+
+  @override
+  String get configurationLeftClash =>
+      'Dieses Unternehmen hat etwas Eigenes mit diesem Namen, und es bleibt:';
+
+  @override
+  String get configurationLeftCurrency =>
+      'In einer anderen Währung bepreist; geben Sie hier einen Preis an:';
+
+  @override
+  String get configurationLeftFeature =>
+      'Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:';
+
+  @override
+  String get configurationLeftKeptHere =>
+      'Das hat dieses Unternehmen selbst angegeben, und es behält es:';
+
+  @override
+  String get configurationLeftNotCarried =>
+      'Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:';
+
+  @override
+  String get configurationLeftOther => 'Das ist nicht angekommen.';
+
+  @override
+  String get configurationLeftPermission =>
+      'Das dürfen Sie nicht ändern, deshalb bleibt es, wie es ist:';
+
+  @override
+  String get configurationLeftPrice =>
+      'Die Konfiguration nennt keinen Preis; geben Sie hier einen an:';
+
+  @override
+  String get configurationLeftUnknownHere =>
+      'Hier nicht bekannt, deshalb nicht angekommen:';
+
+  @override
+  String get configurationLeftUnlinked =>
+      'Worauf es sich bezieht, ist nicht angekommen; wählen Sie es hier:';
+
+  @override
+  String get configurationLeftValue =>
+      'Der Wert ist hier nicht erlaubt, deshalb bleibt es, wie es ist:';
+
+  @override
+  String get configurationLeftVatRate =>
+      'Dieses Unternehmen hat diesen Steuersatz nicht; wählen Sie hier einen:';
+
+  @override
+  String configurationNamesAPerson(String part, String field) {
+    return '$part, $field: Ein Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es dort heraus und speichern Sie dann noch einmal.';
+  }
+
+  @override
+  String configurationNamesAPersonHere(String field) {
+    return '$field: Dieser Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es oben heraus und speichern Sie dann noch einmal.';
+  }
+
+  @override
+  String get configurationPreviewStays =>
+      'Was dieses Unternehmen unter demselben Namen hat, bleibt, wie es ist. Danach lesen Sie, was nicht angekommen ist.';
+
+  @override
   String configurationRefusedPricesFile(String source, String target) {
     return 'Preise wurden nicht übernommen: Diese Datei ist in $source, dieses Unternehmen rechnet in $target.';
   }
@@ -12585,6 +12656,29 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get configurationRefusedTitle => 'Nicht übernommen';
+
+  @override
+  String configurationRowChangedHere(String part, String name, String fields) {
+    return '$part: „$name“ wurde hier geändert. Das bleibt, wie es ist: $fields.';
+  }
+
+  @override
+  String configurationRowClash(String part, String name) {
+    return '$part: „$name“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.';
+  }
+
+  @override
+  String configurationRowKeptHere(String part) {
+    return '$part: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.';
+  }
+
+  @override
+  String configurationRowOther(String part, String name) {
+    return '$part: „$name“ bitte ansehen.';
+  }
+
+  @override
+  String get configurationStillToDo => 'Hier noch zu tun';
 
   @override
   String get configureWorkspaceTitle => 'Bereich konfigurieren';
@@ -15701,6 +15795,9 @@ class AppLocalizationsDe extends AppLocalizations {
       '501;Papierhaus Weidenbach;Ines Hartwig;Steinbruch 12;21335;Lüneburg;DE\n502;Kaffeerösterei Fennmoor;Piet Fennmoor;Am Kai 5;23552;Lübeck;DE\n503;;Lena Marsch;Feldrain 40;18055;Rostock;DE\n504;Büromöbel Eichhorst;Karl Eichhorst;Bahnhofshof 27;19053;Schwerin;DE\n505;Reinigung Hellbrunn;Rosa Hellbrunn;Klostergang 8;23966;Wismar;DE';
 
   @override
+  String get deployEntityActivities => 'Aktivitäten';
+
+  @override
   String get deployEntityBookingRules => 'Buchungsregeln';
 
   @override
@@ -15738,6 +15835,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get deployEntityServices => 'Services';
+
+  @override
+  String get deployEntitySetupAnswers => 'Antworten der Einrichtung';
 
   @override
   String get deployEntityTariffs => 'Tarife';
@@ -34515,6 +34615,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese fügen Sie selbst hinzu; eine Vorlage überträgt sie nie:';
 
   @override
+  String localSlotClassTeacher(String names) {
+    return 'Wer unterrichtet: $names';
+  }
+
+  @override
   String get localSlotEinvoicePlatform =>
       'Ihr Konto bei der E-Rechnungsplattform';
 
@@ -34536,6 +34641,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get localSlotPaymentProvider => 'Ein Online-Zahlungsanbieter';
+
+  @override
+  String localSlotPrices(String currency, String names) {
+    return 'Ihre Preise, wenn Sie nicht in $currency rechnen: $names';
+  }
 
   @override
   String get localSlotRecommended => 'Empfohlen';
@@ -64783,6 +64893,148 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get siteExemptionReason => 'Befreiungsvermerk (diese Einheit)';
+
+  @override
+  String get siteFiguresBookingsHelp =>
+      'Für Buchungen berechnet, ohne Steuer, nach dem Monat der Rechnung.';
+
+  @override
+  String get siteFiguresClasses => 'Kurse';
+
+  @override
+  String get siteFiguresClassesHelp =>
+      'Was die gehaltenen Kurse wert waren, mit Steuer, nach dem Tag des Kurses.';
+
+  @override
+  String get siteFiguresCompare => 'Standorte vergleichen';
+
+  @override
+  String get siteFiguresCosts => 'Kosten';
+
+  @override
+  String get siteFiguresCostsHelp =>
+      'Was das Unternehmen zahlt, wie in den Kostenzahlen, nach dem Tag des Belegs.';
+
+  @override
+  String siteFiguresDeleted(String name) {
+    return '$name (gelöscht)';
+  }
+
+  @override
+  String get siteFiguresDeletedUnnamed => 'Ein gelöschter Standort';
+
+  @override
+  String get siteFiguresEmpty =>
+      'In diesem Zeitraum wurde an keinem Standort etwas berechnet, ausgegeben oder gebucht.';
+
+  @override
+  String get siteFiguresFixClasses => 'Kursräumen ihren Platz geben';
+
+  @override
+  String get siteFiguresFixCosts => 'Kostenregel hinzufügen';
+
+  @override
+  String get siteFiguresFixGoods => 'Sagen, wo die Lagerplätze stehen';
+
+  @override
+  String get siteFiguresGoods => 'Waren heute';
+
+  @override
+  String get siteFiguresGoodsHelp =>
+      'Was die Waren im Lager gekostet haben, Stand heute und nicht des Zeitraums.';
+
+  @override
+  String get siteFiguresHours => 'Genutzte Stunden';
+
+  @override
+  String siteFiguresHoursAmount(String hours) {
+    return '$hours Std.';
+  }
+
+  @override
+  String get siteFiguresHoursHelp =>
+      'Stunden, in denen Plätze während der Öffnungszeiten gebucht waren.';
+
+  @override
+  String get siteFiguresMeaning => 'Was die Zahlen zählen';
+
+  @override
+  String get siteFiguresNoSiteBookings =>
+      'Rechnungszeilen für einen Monat, in dem jemand an mehreren Standorten gebucht hat, oder eine Buchung ohne Platz. Niemand kann sagen, zu welchem Standort sie gehören.';
+
+  @override
+  String get siteFiguresNoSiteClasses =>
+      'Kurse in einem Kursraum, der keinen Platz im Plan nennt.';
+
+  @override
+  String get siteFiguresNoSiteCosts =>
+      'Kosten, die keinen Ort nennen und die keine Regel verteilt, oder die zwei Regeln beanspruchen.';
+
+  @override
+  String get siteFiguresNoSiteGoods =>
+      'Waren an einem Lagerplatz, der nirgends steht.';
+
+  @override
+  String get siteFiguresNoSiteHours =>
+      'Stunden auf einer Etage, die gelöscht wurde.';
+
+  @override
+  String get siteFiguresNoSiteRentals =>
+      'Vermietungen, deren Platz nicht mehr bekannt ist.';
+
+  @override
+  String get siteFiguresNoneOpen =>
+      'Keine Zahl der Standorte ist für Sie zugänglich.';
+
+  @override
+  String get siteFiguresNotOver =>
+      'Der Zeitraum läuft noch; die Zahlen können sich ändern.';
+
+  @override
+  String get siteFiguresNotPlaced => 'Nicht zugeordnet';
+
+  @override
+  String siteFiguresNotPlacedMeaning(String figure, String why) {
+    return '$figure: $why';
+  }
+
+  @override
+  String get siteFiguresOneSite =>
+      'Es gibt nur einen Standort, also nichts zu vergleichen.';
+
+  @override
+  String siteFiguresPartly(String figures) {
+    return 'Einige Beträge fehlen bei: $figures.';
+  }
+
+  @override
+  String get siteFiguresRentals => 'Vermietungen';
+
+  @override
+  String get siteFiguresRentalsHelp =>
+      'Vermietete Plätze und Räume, mit Steuer, nach dem ersten Tag der Miete.';
+
+  @override
+  String get siteFiguresRoomHours => 'Raumstunden';
+
+  @override
+  String get siteFiguresRoomHoursHelp =>
+      'Stunden, in denen Räume ohne Sitzplatz während der Öffnungszeiten gebucht waren.';
+
+  @override
+  String get siteFiguresSearchWords =>
+      'Standorte vergleichen, welcher Standort bringt mehr ein, Umsatz je Standort, Kosten je Standort, Filialen';
+
+  @override
+  String get siteFiguresSum => 'Summe';
+
+  @override
+  String siteFiguresTakenOver(String day) {
+    return 'Die Standorte der Etagen sind seit dem $day Tag für Tag bekannt. Für die Zeit davor zählt jede Etage zu dem Standort, den sie an diesem Tag hatte.';
+  }
+
+  @override
+  String get siteFiguresTitle => 'Standorte nebeneinander';
 
   @override
   String get siteLegalId => 'Registrierung der Betriebsstätte';

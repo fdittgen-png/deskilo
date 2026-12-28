@@ -40,6 +40,15 @@ begin
       if p_mode = 'merge' and v_k = 'feature_flags' then
         v_after := public.imported_feature_flags(v_after);
       end if;
+      -- what the business said it is stays: the import keeps it, so the preview says so
+      if v_k like 'business\_%' and (coalesce(v_src_ws->>'business_kind', '') = ''
+           or p_mode = 'merge' and coalesce(v_dst->'workspace'->>'business_kind', '') <> '') then
+        if v_k = 'business_kind' and coalesce(v_after #>> '{}', '') not in ('', v_dst->'workspace'->>'business_kind') then
+          v_items := v_items || jsonb_build_object('scope', 'workspace', 'op', 'change', 'key', v_k,
+            'before', v_dst->'workspace'->v_k, 'after', v_dst->'workspace'->v_k, 'attention', true, 'reason', 'kept_here');
+        end if;
+        continue;
+      end if;
       if v_k = 'lexicon' then
         v_after := public.imported_lexicon(v_dst->'workspace'->'lexicon', v_after, p_mode);
       end if;
@@ -84,6 +93,17 @@ begin
     else
       for v_k in select jsonb_array_elements_text(v_e->'tables') loop
         if p_mode = 'merge' and not v_src_t ? v_k then continue; end if;
+        -- the import leaves alone what the source does not carry at all
+        if not v_src_t ? v_k and (v_k in ('business_settings', 'workspace_setup_journeys') or exists (
+             select 1 from jsonb_array_elements(public.configuration_row_spec()) s where s.value->>'table' = v_k)) then continue; end if;
+        if v_k = 'workspace_setup_journeys' then
+          v_items := v_items || public.configuration_setup_items(p_to, v_src_t->v_k);
+          continue;
+        end if;
+        if public.configuration_rows_keyed(v_src_t->v_k) then
+          v_items := v_items || public.configuration_rows_items(p_to, v_k, v_src_t->v_k, p_mode);
+          continue;
+        end if;
 
         -- A fee schedule is one setting: compared and replaced whole.
         if p_mode = 'merge' and v_k = 'fee_bands' then

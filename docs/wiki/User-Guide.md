@@ -5499,6 +5499,28 @@ You want to know what a room, a hall, a table, a meeting room, a floor or a whol
 - The page has an address of its own: copy or bookmark it. Whoever opens it sees what they may see.
 - A single seat and a parking space have no page of their own; tap them on the plan.
 
+<!-- anchor: user.space.site-figures -->
+### The sites side by side
+
+**Audience:** Owner · Administrator
+
+Your business has more than one site, and you want to see what each one brought in, cost and was used.
+
+**Steps**
+
+1. Open **Reporting**, then **Sites side by side**. The page of a site leads there too, with **Compare the sites**.
+2. Choose **Month**, **Quarter** or **Year** and step back and forth with the arrows. The page starts with the current month.
+3. Each site has a row, or a card on a phone: **Bookings**, **Rentals**, **Classes**, **Costs**, **Hours used** and **Goods today**.
+4. Look at **Not placed**: these amounts name no site. Below, the page says why and, where you can do something, opens the form that places them.
+5. **Sum** is the figure of the whole business.
+
+**Good to know**
+
+- Bookings are without tax, rentals and classes with tax. So the page adds up no figures of different kinds and shows no profit. Two currencies stand apart.
+- Goods are those of today, whatever period you chose.
+- You see only the figures you may also open for the whole business. One that is missing is not named.
+- A floor that moved counts at each site for the days it was there. A deleted site stays, marked as deleted, in the periods in which it had something.
+
 <!-- anchor: user.space.editor.seat -->
 ### Set up a seat
 
@@ -7404,7 +7426,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 **Good to know**
 
 - It carries settings and the floor plan. It never holds members, bookings or money data, nor the invite code or payment credentials.
-- With **Configuration in the space file** on, the file also carries tariffs, VAT rates, rules, roles and more.
+- With **Configuration in the space file** on, the file also carries tariffs, VAT rates, rules, roles, your own units, your activities, services and passes, and the rooms for classes. A teacher, a customer, a sold pass and a counter never travel, and a price keeps its currency: a space that counts in another one gives its own.
 - The file is saved on your device.
 
 **See also:** [Import the space (XML)](#import-the-space-xml)
@@ -7425,6 +7447,7 @@ You want to apply an exported file to a space.
 **Good to know**
 
 - It replaces the current floor plan and overwrites the settings. This cannot be undone.
+- What this space has under the same name stays as it is, and so does what was changed here. Afterwards **Not applied** names each row that stayed out and why, with **Set up** next to what you complete here. A template applied to a space answers in the same way, and lists the classes that still need a teacher under **Still to be done here**.
 - Once a space has bookings, only the configuration is applied. The floor plan is kept, and the app says so.
 - A file that is not readable, or not from DesKilo, is refused with a clear message.
 - When the file carries a configuration and **Configuration in the space file** is off in this space, the app asks first: **Switch it on and apply** applies it, **Import without the configuration** imports the rest, and the preview then reads “Configuration: not applied.” Only somebody who may change the configuration is offered to switch it on.

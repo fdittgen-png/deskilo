@@ -104,6 +104,7 @@ Map<String, Object> menuTargetTree({required bool desk}) => {
     'reports-finance',
     'reports-documents',
     'bi',
+    'site-figures',
     'reports-templates',
   ],
   'people': {

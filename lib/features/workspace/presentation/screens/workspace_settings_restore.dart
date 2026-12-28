@@ -1,7 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/files/file_drop.dart';
 import '../../../../core/files/file_picker.dart';
@@ -117,7 +120,8 @@ class WorkspaceSettingsRestore {
     host.reseed();
     _announce(data, brandRefused: brandRefused, planKept: planKept);
     // #4028 — what the file could not bring here, said where it is read.
-    await showConfigurationRefusals(context, refused, ConfigurationOrigin.file);
+    final route = await showConfigurationRefusals(context, refused, ConfigurationOrigin.file);
+    if (route != null && context.mounted) unawaited(context.push<void>(route));
   }
 
   /// The picked file, parsed and placement-checked; null when cancelled
@@ -250,6 +254,11 @@ class WorkspaceSettingsRestore {
                           configurationCount.settings,
                           configurationCount.tables,
                           configurationCount.rows),
+                ),
+              if (configurationCount != null)
+                Text(
+                  l10n.configurationPreviewStays,
+                  key: const ValueKey('restore-preview-stays'),
                 ),
               if (configuration != null && !choice.apply)
                 Text(l10n
