@@ -32,6 +32,7 @@ import '../settings/active_settings.dart';
 import '../time/clock.dart';
 import 'data/customer_kpi_repository.dart';
 import 'data/demo_document_charges.dart';
+import 'data/demo_order_deposits.dart';
 import 'data/demo_orders_domain.dart'
     show
         SalesPolicyScope,
@@ -191,15 +192,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       demoBusinessLinks(fixture);
       return demoPartyLinkEngagements(fixture, demoPartyLinks(fixture, buying.home.suppliers), demoEngagementsNow(ref));
     }),
-    // the deposits asked of the space's orders, through the same money
-    orderDepositPortProvider.overrideWith(
-      (ref) => (ref.watch(customerOrderRepositoryProvider) as FakeCustomerOrderRepository).deposits!,
-    ),
-    // and the payments on those orders that have no document
-    orderPaymentsLeftOutReaderProvider.overrideWith(
-      (ref) => (ref.watch(customerOrderRepositoryProvider) as FakeCustomerOrderRepository).deposits!
-        ..customerName = ((space, id) => fixture.stores.home.billingAccess.customerOf(space, id)?.displayName),
-    ),
+    ..._orderDepositOverrides(fixture),
     // the deposits of those quotes, through the same space's money
     quoteDepositPortProvider.overrideWith(
       (ref) => (ref.watch(customerQuoteRepositoryProvider) as FakeCustomerQuoteRepository).deposits,
@@ -488,4 +481,15 @@ DemoRecordJoinings _joiningsOf(Ref ref, DemoSpaces<DemoSpaceStores> stores) {
   final employees = demoEmployeesOf(ref);
   return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))
     ..employees = employees;
+}
+
+/// The deposits asked of the space's orders, and the payments on those orders that have no document, through the same money.
+List<Override> _orderDepositOverrides(DemoFixture fixture) {
+  DemoOrderDeposits deposits(Ref ref) =>
+      (ref.watch(customerOrderRepositoryProvider) as FakeCustomerOrderRepository).deposits!
+        ..customerName = ((space, id) => fixture.stores.home.billingAccess.customerOf(space, id)?.displayName);
+  return [
+    orderDepositPortProvider.overrideWith(deposits),
+    orderPaymentsLeftOutReaderProvider.overrideWith(deposits),
+  ];
 }
