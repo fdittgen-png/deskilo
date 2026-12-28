@@ -11,9 +11,9 @@ import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/goods_abroad.dart';
+import '../../providers/customer_vat_number_providers.dart' show shownVatId;
 import '../quotes/quote_text.dart' show quoteDate;
 import '../screens/money_view_data.dart' show MoneyViewData;
-import 'customer_vat_numbers_section.dart' show shownVatId;
 import 'goods_abroad_sheets.dart';
 import 'goods_abroad_steps.dart';
 
@@ -70,8 +70,7 @@ class GoodsAbroadNotice extends ConsumerWidget {
   /// for goods that are not sold at all.
   String? _unnamedVatId(GoodsAbroad a) {
     final vatId = a.sale?.vatId ?? soldWith;
-    final named = a.sale?.check == 'valid' && a.freeTo(GoodsAbroadAnswer.freeUnion).isNotEmpty;
-    return vatId.isEmpty || a.refused || named ? null : vatId;
+    return vatId.isEmpty || a.refused || a.freeVatId != null ? null : vatId;
   }
 
   @override

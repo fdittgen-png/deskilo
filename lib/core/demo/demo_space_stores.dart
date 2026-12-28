@@ -11,7 +11,6 @@
 // #3302, #3797, #3866 — the two spaces that start empty, the development
 // twin and Leipzig, have stores of their own: a record made in one is never
 // read, or written, in another.
-import '../../features/money/domain/customer_vat_number.dart' show CustomerVatId;
 import 'data/accounting_connection_repository.dart';
 import 'data/asset_valuation_repository.dart';
 import 'data/bank_statement_demo_seed.dart';
@@ -21,6 +20,7 @@ import 'data/book_profile_repository.dart';
 import 'data/demo_class_week.dart' show demoClassesOf;
 import 'data/demo_cost_allocation_repository.dart';
 import 'data/demo_customer_to_member.dart';
+import 'data/demo_customers_domain.dart' show CustomerVatId;
 import 'data/demo_feature_gate.dart';
 import 'data/demo_money.dart';
 import 'data/demo_record_joinings.dart';

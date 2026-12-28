@@ -11,10 +11,10 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../../features/money/domain/customer_vat_number.dart' show bareVatId;
 import '../../../../features/money/domain/vies_check.dart';
 import '../../../../features/money/domain/vies_repository.dart';
 import '../../../codes/dk_code.dart';
+import '../demo_customers_domain.dart' show bareVatId;
 
 /// What the rule says of [vatId]: its status and, for an outage, why.
 ({ViesStatus status, String detail}) _rule(String vatId) {

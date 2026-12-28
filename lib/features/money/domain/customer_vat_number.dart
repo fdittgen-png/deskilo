@@ -18,7 +18,7 @@ class CustomerVatNumber {
     id: r.stringOr('id'),
     vatId: r.stringOr('vat_id'),
     country: r.stringOr('country'),
-    check: ViesCheck.fromRow(Map<String, dynamic>.from(r.json)),
+    check: ViesCheck.fromRow(r.json),
   );
 
   final String id;
@@ -50,6 +50,13 @@ class CustomerVatNumbers {
   final String firstCountry;
   final List<CustomerVatNumber> numbers;
 
+  /// These numbers with each one written as [as] says; the ids, the countries and the checks stay.
+  CustomerVatNumbers written(String Function(String vatId) as) => CustomerVatNumbers(
+    may: may,
+    firstCountry: firstCountry,
+    numbers: [for (final n in numbers) CustomerVatNumber(id: n.id, vatId: as(n.vatId), country: n.country, check: n.check)],
+  );
+
   /// The id of the further number that is [vatId]; null when it is the first one of the record or none of them.
   String? idOf(String vatId) =>
       numbers.where((n) => n.country != firstCountry && bareVatId(n.vatId) == bareVatId(vatId)).firstOrNull?.id;
@@ -67,9 +74,8 @@ abstract interface class CustomerVatNumberRepository {
   Future<CustomerVatNumbers> remove(String workspaceId, String subjectId, String numberId);
 }
 
-/// [vatId] in capitals without spaces and signs, Greece under the letters of its numbers, to compare two of them.
-String bareVatId(String vatId) =>
-    vatId.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '').replaceFirst(RegExp('^GR'), 'EL');
+/// [vatId] in capitals without spaces and signs, to compare two of them.
+String bareVatId(String vatId) => vatId.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
 
 /// The two letters [vatId] begins with; '' for a number that names no country.
 String vatIdPrefix(String vatId) => RegExp('^[A-Z]{2}').stringMatch(bareVatId(vatId)) ?? '';

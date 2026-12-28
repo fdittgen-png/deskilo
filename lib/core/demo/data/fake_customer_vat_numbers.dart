@@ -5,9 +5,10 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show euCountryCode;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/customer_vat_number.dart';
 import '../../codes/dk_code.dart';
+import '../demo_table.dart';
 import '../demo_workspace_context.dart' show demoTaxReference;
+import 'demo_customers_domain.dart';
 import 'money/demo_vies_repository.dart' show DemoViesChecks;
 
 /// One kept number: whose it is, where, and the number itself.
@@ -35,7 +36,7 @@ class FakeCustomerVatNumberRepository implements CustomerVatNumberRepository {
   /// An error every read raises while it is set, for tests.
   Object? failReads;
 
-  final List<_Kept> _kept = [];
+  final _kept = DemoTable<_Kept>((n) => n.id);
   int _next = 1;
 
   static String _code(String code) => euCountryCode(code, reference: demoTaxReference());
@@ -44,7 +45,8 @@ class FakeCustomerVatNumberRepository implements CustomerVatNumberRepository {
   CustomerVatId? _first(String workspaceId, String subjectId) {
     final record = recordOf(workspaceId, subjectId);
     final vatId = record.vatId.trim(), named = vatIdPrefix(vatId);
-    return vatId.isEmpty ? null : (vatId: vatId, country: _code(named.isEmpty ? record.country.trim().toUpperCase() : named));
+    if (vatId.isEmpty) return null;
+    return (vatId: vatId, country: _code(named.isEmpty ? record.country.trim().toUpperCase() : named));
   }
 
   /// The kept rows of a customer, by country.
@@ -64,27 +66,26 @@ class FakeCustomerVatNumberRepository implements CustomerVatNumberRepository {
 
   /// The number [numberId] of the customer [subjectId]; null when it has none by that id.
   String? vatIdOf(String subjectId, String numberId) =>
-      _kept.where((n) => n.id == numberId && n.subjectId == subjectId).firstOrNull?.vatId;
+      switch (_kept.byId(numberId)) { final n? when n.subjectId == subjectId => n.vatId, _ => null };
 
   /// The ids of the numbers a joining would move from [subjectId].
   List<String> idsOf(String workspaceId, String subjectId) => [for (final n in _of(workspaceId, subjectId)) n.id];
 
   /// Whether [subjectId] has a number of the country of the number [id] already, the first one among them.
   bool hasTwin(String workspaceId, String id, String subjectId) {
-    final country = _kept.where((n) => n.id == id).firstOrNull?.country;
+    final country = _kept.byId(id)?.country;
     return all(workspaceId, subjectId).any((n) => n.country == country);
   }
 
   /// Gives the number [id] to [subjectId].
   void move(String workspaceId, String id, String subjectId) {
-    final at = _kept.indexWhere((n) => n.id == id);
-    if (at < 0) return;
-    final n = _kept[at];
-    _kept[at] = (id: id, workspaceId: workspaceId, subjectId: subjectId, country: n.country, vatId: n.vatId);
+    final n = _kept.byId(id);
+    if (n == null) return;
+    _kept.upsert((id: id, workspaceId: workspaceId, subjectId: subjectId, country: n.country, vatId: n.vatId));
   }
 
   /// How the number [id] stands, '' when it is gone.
-  String stands(String workspaceId, String id) => _kept.where((n) => n.id == id).firstOrNull?.vatId ?? '';
+  String stands(String workspaceId, String id) => _kept.byId(id)?.vatId ?? '';
 
   Never _refuse(String code, [String? detail]) =>
       throw PostgrestException(message: 'customer VAT number: $code', code: code, details: detail);
@@ -117,14 +118,11 @@ class FakeCustomerVatNumberRepository implements CustomerVatNumberRepository {
     if (named.isEmpty || number.length > 40 || bareVatId(number).length < 4) _refuse(DkCode.dku25, 'country');
     final country = _code(named);
     if (_first(workspaceId, subjectId)?.country == country) _refuse(DkCode.dku25, 'first');
-    final at = _kept.indexWhere(
-      (n) => n.workspaceId == workspaceId && n.subjectId == subjectId && n.country == country,
-    );
-    final kept = (
-      id: at < 0 ? 'customer-vat-number-${_next++}' : _kept[at].id,
+    final had = _of(workspaceId, subjectId).where((n) => n.country == country).firstOrNull;
+    _kept.upsert((
+      id: had?.id ?? 'customer-vat-number-${_next++}',
       workspaceId: workspaceId, subjectId: subjectId, country: country, vatId: number, //
-    );
-    at < 0 ? _kept.add(kept) : _kept[at] = kept;
+    ));
     return _answer(workspaceId, subjectId);
   }
 

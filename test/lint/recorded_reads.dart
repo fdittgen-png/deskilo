@@ -59,12 +59,7 @@ const Set<String> shownPeopleReads = {
 };
 
 /// The reads of people that answer the server's own words at all times; a page that shows them invents the names itself.
-const Set<String> _ownWordsReads = {
-  'customerAddressesProvider',
-  'customerContactsProvider',
-  'customerVatNumbersProvider',
-  'orderContactSuggestionsProvider',
-};
+const Set<String> _ownWordsReads = {'customerAddressesProvider', 'customerContactsProvider', 'orderContactSuggestionsProvider'};
 
 /// The end of the call whose opening bracket stands at [open] in [text].
 int _callEnd(String text, int open) {

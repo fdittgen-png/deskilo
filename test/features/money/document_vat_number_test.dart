@@ -6,6 +6,7 @@ import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/core/navigation/routes.dart' show Routes, customerQuery;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
@@ -84,6 +85,14 @@ class _Bench {
         // the business is read before a form opens, as in the app: a form closes when its business changes
         GoRoute(path: '/', builder: (_, _) => const Text('start')),
         GoRoute(path: '/page', builder: (_, _) => page),
+        GoRoute(
+          path: Routes.moneyCustomers,
+          builder: (context, s) => TextButton(
+            key: const ValueKey('back'),
+            onPressed: () => context.pop(),
+            child: Text('customer ${s.uri.queryParameters[customerQuery]}'),
+          ),
+        ),
         for (final kind in ['quotes', 'orders'])
           GoRoute(path: '/money/$kind/:id', builder: (_, s) => Text('$kind ${s.pathParameters['id']}')),
       ],
@@ -167,6 +176,17 @@ void main() {
     expect(find.text('Without VAT: goods for a business in Germany.'), findsOneWidget);
     // the sentence of the checked number names it already
     expect(find.textContaining(_german), findsOneWidget);
+  });
+
+  testWidgets('a number of the seller’s country leads to the record’s page, and the order takes the one added there', (tester) async {
+    final bench = _Bench();
+    await bench.open(tester, CustomerOrderScreen(orderId: await bench.order()));
+    expect(find.text('Sold with the customer’s VAT number $_first.'), findsOneWidget);
+    await _press(tester, 'goods-abroad-do-vat_id_home');
+    expect(find.text('customer $_customer'), findsOneWidget);
+    await bench.has(_german);
+    await _press(tester, 'back');
+    expect(find.text('Sold with the customer’s VAT number $_german.'), findsOneWidget);
   });
 
   testWidgets('a chosen number that was removed is seen replaced, and the form asks for another one', (tester) async {

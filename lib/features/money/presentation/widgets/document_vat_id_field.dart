@@ -10,7 +10,7 @@ import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/customer_vat_number.dart';
 import '../../domain/document_handover.dart';
-import 'customer_vat_numbers_section.dart' show shownVatId;
+import '../../providers/customer_vat_number_providers.dart' show shownVatId;
 
 /// The choice of the number; "by itself" comes first and names the number it leads to.
 class DocumentVatIdField extends ConsumerWidget {

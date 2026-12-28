@@ -19,7 +19,7 @@ import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_vat_number_providers.dart';
 import '../screens/money_view_data.dart' show MoneyViewData;
 import 'billing_customer_opener.dart';
-import 'customer_vat_numbers_section.dart' show shownVatId, showsVatNumbersOf;
+import 'customer_vat_numbers_section.dart' show showsVatNumbersOf;
 
 /// The place where a missing fact is filled in.
 enum _Way { sender, business, customer, check }
@@ -54,8 +54,7 @@ String? _refusedText(AppLocalizations l10n, GoodsAbroadAnswer answer) => switch 
 /// [recording].
 List<String> goodsFreeTexts(AppLocalizations l10n, GoodsAbroad a, {required bool recording}) => [
   for (final to in a.freeTo(GoodsAbroadAnswer.freeUnion)) l10n.goodsAbroadFreeUnion(localizedCountryName(l10n, to)),
-  if (a.sale case (:final vatId, check: 'valid', sender: _)
-      when vatId.isNotEmpty && a.freeTo(GoodsAbroadAnswer.freeUnion).isNotEmpty)
+  if (a.freeVatId case final vatId?)
     l10n.goodsAbroadFreeNumber(shownVatId(vatId, recording: recording)),
   for (final to in a.freeTo(GoodsAbroadAnswer.freeExport)) l10n.goodsAbroadFreeExport(localizedCountryName(l10n, to)),
 ];

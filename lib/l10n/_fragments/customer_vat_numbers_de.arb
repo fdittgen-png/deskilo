@@ -2,81 +2,81 @@
   "@@locale": "de",
   "customerVatNumbersTitle": "USt-IdNrn. in anderen Ländern",
   "@customerVatNumbersTitle": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "customerVatNumbersNone": "Noch keine USt-IdNr. eines anderen Landes.",
   "@customerVatNumbersNone": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "customerVatNumberAdd": "Neue USt-IdNr.",
   "@customerVatNumberAdd": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "customerVatNumberHint": "Sie beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789. Sie ersetzt die Nummer, die der Kunde aus diesem Land schon hat.",
   "@customerVatNumberHint": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "customerVatNumberRemove": "Entfernen",
   "@customerVatNumberRemove": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "customerVatNumberRemoveTitle": "{number} entfernen?",
   "@customerVatNumberRemoveTitle": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
     "placeholders": {
       "number": {
         "type": "String",
-        "description": "a VAT number, such as DE123456789"
+        "description": "the VAT number as it is recorded, a reference"
       }
     }
   },
   "customerVatNumberRemoveText": "Bereits ausgestellte Rechnungen behalten diese Nummer. Offene Angebote und Aufträge nehmen eine andere Nummer des Kunden.",
   "@customerVatNumberRemoveText": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "customerVatNumberSaveFailed": "Die USt-IdNr. wurde nicht gespeichert. Versuchen Sie es noch einmal.",
   "@customerVatNumberSaveFailed": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "customerVatNumberRemoveFailed": "Die USt-IdNr. wurde nicht entfernt. Versuchen Sie es noch einmal.",
   "@customerVatNumberRemoveFailed": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "documentVatIdField": "USt-IdNr. des Kunden",
   "@documentVatIdField": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "documentVatIdByItself": "Von selbst: {number}",
   "@documentVatIdByItself": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
     "placeholders": {
       "number": {
         "type": "String",
-        "description": "a VAT number, such as DE123456789"
+        "description": "the VAT number as it is recorded, a reference"
       }
     }
   },
   "documentVatIdHelper": "Von selbst ist es die Nummer des Landes, in das die Ware geht, sonst die erste des Kunden.",
   "@documentVatIdHelper": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with"
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
   },
   "documentVatIdGone": "Der Kunde hat die USt-IdNr. {number} nicht mehr. Wählen Sie eine andere.",
   "@documentVatIdGone": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
     "placeholders": {
       "number": {
         "type": "String",
-        "description": "a VAT number, such as DE123456789"
+        "description": "the VAT number as it is recorded, a reference"
       }
     }
   },
   "goodsAbroadSoldWith": "Verkauft mit der USt-IdNr. {number} des Kunden.",
   "@goodsAbroadSoldWith": {
-    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with",
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
     "placeholders": {
       "number": {
         "type": "String",
-        "description": "a VAT number, such as DE123456789"
+        "description": "the VAT number as it is recorded, a reference"
       }
     }
   }

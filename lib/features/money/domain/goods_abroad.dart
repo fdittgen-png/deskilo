@@ -134,6 +134,12 @@ class GoodsAbroad {
       if (l.answer == free) l.to,
   };
 
+  /// The customer's VAT number goods are without VAT with, checked and valid; null while none are.
+  String? get freeVatId => switch (sale) {
+    (:final vatId, check: 'valid', sender: _) when vatId.isNotEmpty && freeTo(GoodsAbroadAnswer.freeUnion).isNotEmpty => vatId,
+    _ => null,
+  };
+
   /// This answer as the invoice made from the document gives it, whose check named [missing]. An invoice asks more than the
   /// document it comes from, a check of the number made on its own day say, so a line that was free here waits for that too.
   /// The lines of an invoice are numbered anew, so what it lacks counts for every free line.

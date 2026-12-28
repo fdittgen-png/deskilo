@@ -8,7 +8,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show IssuingGateValue, TaxDomain, TaxReferenceQueries;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../../../features/money/domain/customer_vat_number.dart' show vatIdSoldWith;
 import '../../../../codes/dk_code.dart';
 import '../../../../country/postal_geography.dart';
 import '../../../../settings/setting_defaults.g.dart' show SettingDefaults;

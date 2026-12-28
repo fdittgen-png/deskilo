@@ -5,7 +5,6 @@
 // (the revision check, the right, a customer only).
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/money/domain/customer_vat_number.dart' show CustomerVatId;
 import '../../codes/dk_code.dart';
 import '../../text/collation.dart';
 import 'demo_customer_to_member.dart';
@@ -67,9 +66,11 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   late final FakeCustomerVatNumberRepository vatNumbers = FakeCustomerVatNumberRepository(
     mayManage: () => mayManage(),
     isCustomer: (workspaceId, subjectId) => of(workspaceId).any((p) => p.subjectId == subjectId),
-    recordOf: (workspaceId, subjectId) => switch (of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft) {
-      final d? => (vatId: d.vatId, country: d.countryCode),
-      null => personOf(workspaceId, subjectId),
+    recordOf: (workspaceId, subjectId) {
+      final record = of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft;
+      return record == null
+          ? personOf(workspaceId, subjectId)
+          : (vatId: record.vatId, country: record.countryCode);
     },
   );
 

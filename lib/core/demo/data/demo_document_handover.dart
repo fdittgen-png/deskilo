@@ -3,9 +3,16 @@
 // How the goods of a Demo quote or order change hands and where they go, with the server's rules (document_handover_clean,
 // document_handover_defaults, document_addresses_set, document_delivery_address_missing): what
 // a new document takes, the choice of an address, and the copy the document keeps; and the VAT number it names.
-import '../../../features/money/domain/customer_vat_number.dart' show CustomerVatId, vatIdAmong;
 import 'demo_orders_domain.dart'
-    show DeliveryMode, DocumentHandover, GoodsSender, HandoverAddress, OrderType, StandaloneLine;
+    show
+        CustomerVatId,
+        DeliveryMode,
+        DocumentHandover,
+        GoodsSender,
+        HandoverAddress,
+        OrderType,
+        StandaloneLine,
+        vatIdAmong;
 
 /// The addresses a Demo document takes for the customer [subjectId]: the saved one [addressId], the customer's own with
 /// [own], or without a choice the default one, else its own; null when the customer has none, and [refused] when the one
@@ -40,8 +47,8 @@ class DemoDocumentHandover {
   final List<CustomerVatId> Function(String workspaceId, String subjectId) vatIdsOf;
   static List<CustomerVatId> _noVatIds(String _, String _) => const [];
 
-  /// What a save [sent] of the header, the VAT number it names written as [subjectId] has it; another one is refused. A header
-  /// that names none comes back as it is: the twin of document_vat_id_clean.
+  /// What a save [sent] of the header, the VAT number it names written as [subjectId] has it; another one is refused. A
+  /// header that names none comes back as it is: the twin of document_vat_id_clean.
   Map<String, Object?> vatIdChecked(
     String workspaceId,
     String subjectId,

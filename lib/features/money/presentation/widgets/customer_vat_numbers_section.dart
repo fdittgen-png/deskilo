@@ -8,17 +8,14 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/privacy/recording_privacy.dart' show recordingRegistration;
-import '../../../../core/privacy/recording_providers.dart';
+import '../../../../core/parties/customer_capacity.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/open_modal.dart';
 import '../../domain/billing_customer.dart';
-import '../../domain/customer_vat_number.dart';
 import '../../domain/vies_check.dart';
 import '../../providers/customer_contact_providers.dart' show CustomerKey;
 import '../../providers/customer_vat_number_providers.dart';
@@ -32,15 +29,11 @@ import 'member_billing_tiles.dart' show ViesCheckTile;
 bool showsVatNumbersOf(BillingParty customer) =>
     customer.keepsRecord &&
     !customer.oneTime &&
-    switch (customer.capacity) {
-      'business' => true,
+    switch (CustomerCapacity.fromWire(customer.capacity)) {
+      CustomerCapacity.business => true,
       null => customer.draft.company.isNotEmpty || customer.draft.vatId.isNotEmpty,
       _ => false,
     };
-
-/// [vatId] as it is shown: an invented one while [recording].
-String shownVatId(String vatId, {required bool recording}) =>
-    recording ? recordingRegistration(vatId, vatId: vatId, legalId: '').vatId : vatId;
 
 /// The further VAT numbers of [customer]; with [canManage] and the server's word the doors to add and remove them.
 class CustomerVatNumbersSection extends ConsumerWidget {
@@ -62,31 +55,12 @@ class CustomerVatNumbersSection extends ConsumerWidget {
     if (asked) await saved.readAgain();
   }
 
-  /// Asks once whether [number], [shown] to the person, goes, and removes it.
-  Future<void> _remove(BuildContext context, WidgetRef ref, CustomerVatNumber number, String shown) async {
+  /// Asks once whether [number] goes, and removes it.
+  Future<void> _remove(BuildContext context, WidgetRef ref, CustomerVatNumber number) async {
     final l10n = context.l10n;
     final saved = SavedTables(ref, const ['customer_vat_numbers']);
     final commands = ref.read(customerVatNumberCommandsProvider);
-    final agreed = await showAppDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(l10n.customerVatNumberRemoveTitle(shown)),
-        content: Text(l10n.customerVatNumberRemoveText, key: const ValueKey('customer-vat-number-remove-text')),
-        actions: [
-          TextButton(
-            key: const ValueKey('customer-vat-number-remove-cancel'),
-            onPressed: () => Navigator.of(dialog).pop(false),
-            child: Text(MaterialLocalizations.of(dialog).cancelButtonLabel),
-          ),
-          FilledButton(
-            key: const ValueKey('customer-vat-number-remove-confirm'),
-            onPressed: () => Navigator.of(dialog).pop(true),
-            child: Text(l10n.customerVatNumberRemove),
-          ),
-        ],
-      ),
-    );
-    if (agreed != true || !context.mounted) return;
+    if (!await confirmVatNumberRemoval(context, number.vatId) || !context.mounted) return;
     final removed = await runGuarded(
       context,
       domain: 'money',
@@ -100,7 +74,6 @@ class CustomerVatNumbersSection extends ConsumerWidget {
   /// One number with its country and its check; what the person may do stands under it.
   Widget _entry(BuildContext context, WidgetRef ref, CustomerVatNumber number, {required bool may}) {
     final l10n = context.l10n;
-    final shown = shownVatId(number.vatId, recording: ref.watch(recordingPrivacyProvider));
     final maySend = MoneyViewData.mayIssueInvoices(ref) && MoneyViewData.gates(ref).supplierLookupOn;
     return Column(
       key: ValueKey('customer-vat-number-${number.id}'),
@@ -109,7 +82,7 @@ class CustomerVatNumbersSection extends ConsumerWidget {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: Icon(number.check.status == ViesStatus.valid ? Icons.verified_outlined : Icons.fact_check_outlined),
-          title: Text(shown),
+          title: Text(number.vatId),
           subtitle: Text(
             '${localizedCountryName(l10n, number.country)}\n${ViesCheckTile.statusText(l10n, number.check, appFormatOf(context))}',
           ),
@@ -127,7 +100,7 @@ class CustomerVatNumbersSection extends ConsumerWidget {
               if (may)
                 TextButton(
                   key: ValueKey('customer-vat-number-remove-${number.id}'),
-                  onPressed: () => _remove(context, ref, number, shown),
+                  onPressed: () => _remove(context, ref, number),
                   child: Text(l10n.customerVatNumberRemove),
                 ),
             ],

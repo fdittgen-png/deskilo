@@ -7,6 +7,7 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/presentation/widgets/billing_customer_record.dart';
+import 'package:deskilo/features/money/presentation/widgets/customer_vat_number_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/customer_vat_numbers_section.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter/material.dart';
@@ -144,6 +145,26 @@ void main() {
     expect(_key('customer-vat-number-add'), findsNothing);
     expect(find.text('Remove'), findsNothing);
     expect(find.text('Check now'), findsNothing);
+  });
+
+  testWidgets('a save that got no answer says that the cause is not known, and a removal is taken back by closing it', (tester) async {
+    final bench = _Bench();
+    bench.customers.vatNumbers.requireInvoices = (_) => throw Exception('no answer');
+    await bench.open(tester);
+    final page = tester.element(find.byType(CustomerVatNumbersSection));
+    final saved = showCustomerVatNumberSheet(page, (workspaceId: _ws, subjectId: _customer));
+    await _still(tester);
+    await _save(tester, 'DE100000017');
+    expect(find.textContaining('The VAT number was not saved.'), findsOneWidget);
+    Navigator.of(tester.element(_key('customer-vat-number-save'))).pop();
+    await _still(tester);
+    expect(await saved, isFalse);
+
+    final removed = confirmVatNumberRemoval(page, 'DE100000017');
+    await _still(tester);
+    await tester.tapAt(const Offset(4, 4));
+    await _still(tester);
+    expect(await removed, isFalse);
   });
 
   testWidgets('a read that failed says so and is tried again', (tester) async {

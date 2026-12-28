@@ -21,6 +21,16 @@ import 'sales_policy.dart';
 // repository, so its readers need no second import for them
 export 'customer_address.dart' show CustomerAddress, CustomerAddressDraft, CustomerAddressRepository, validateCustomerAddress;
 export 'customer_group.dart' show CustomerGroup, CustomerGroupRepository, OfferedCustomerGroups, validateCustomerGroup;
+export 'customer_vat_number.dart'
+    show
+        CustomerVatId,
+        CustomerVatNumber,
+        CustomerVatNumberRepository,
+        CustomerVatNumbers,
+        bareVatId,
+        vatIdAmong,
+        vatIdPrefix,
+        vatIdSoldWith;
 export 'former_member_facts.dart' show FormerMemberFacts, FormerMemberRecord;
 export 'payment_method.dart' show PaymentMethod;
 

@@ -10,7 +10,6 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
-import 'package:deskilo/features/money/domain/customer_vat_number.dart';
 import 'package:deskilo/features/money/domain/vies_check.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -142,6 +141,22 @@ void main() {
       )),
       throwsA(isA<QuoteRefusal>().having((e) => e.missing, 'missing', ['buyer_vat_id'])),
     );
+  });
+
+  test('two customers joined: a number goes along unless the other one has that country already', () async {
+    final bench = _Bench();
+    bench.customers.seed(_ws, const BillingParty(
+      subjectId: 'c-other', revision: 1, capacity: 'business', draft: BillingPartyDraft(company: 'Other', vatId: 'AT100000211'),
+    ));
+    await bench.numbers.save(_ws, _customer, _german);
+    await bench.numbers.save(_ws, _customer, _austrian);
+    final [austrian, german] = bench.numbers.idsOf(_ws, _customer);
+    // the first number of the record counts too
+    expect((bench.numbers.hasTwin(_ws, austrian, 'c-other'), bench.numbers.hasTwin(_ws, german, 'c-other')), (true, false));
+    bench.numbers.move(_ws, german, 'c-other');
+    expect(bench.numbers.stands(_ws, german), _german);
+    expect((await bench.numbers.numbers(_ws, 'c-other')).numbers.single.vatId, _german);
+    expect((await bench.numbers.numbers(_ws, _customer)).numbers.single.vatId, _austrian);
   });
 
   test('by itself: the only other country the goods go to decides, else the first number', () {
