@@ -25396,6 +25396,7 @@
   "recordJoinKindPlaces": "{n, plural, one{1 posto prenotato} other{{n} posti prenotati}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{1 bozza di preventivo} other{{n} bozze di preventivo}}",
   "recordJoinKindSubscriptions": "{n, plural, one{1 abbonamento} other{{n} abbonamenti}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{1 partita IVA} other{{n} partite IVA}}",
   "recordJoinMore": "{n, plural, one{Corrisponde 1 altra scheda. Scriva di più del nome.} other{Corrispondono altre {n} schede. Scriva di più del nome.}}",
   "recordJoinMoves": "{n, plural, one{Passa alla scheda che resta: {what}.} other{Passano alla scheda che resta: {what}.}}",
   "recordJoinMovesNothing": "Non c’è nulla da trasferire.",

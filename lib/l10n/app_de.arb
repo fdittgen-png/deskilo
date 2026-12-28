@@ -25396,6 +25396,7 @@
   "recordJoinKindPlaces": "{n, plural, one{1 gebuchter Platz} other{{n} gebuchte Plätze}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{1 Angebotsentwurf} other{{n} Angebotsentwürfe}}",
   "recordJoinKindSubscriptions": "{n, plural, one{1 Abo} other{{n} Abos}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{1 USt-IdNr.} other{{n} USt-IdNrn.}}",
   "recordJoinMore": "{n, plural, one{1 weiterer Eintrag passt. Geben Sie mehr vom Namen ein.} other{{n} weitere Einträge passen. Geben Sie mehr vom Namen ein.}}",
   "recordJoinMoves": "{n, plural, one{{what} wechselt.} other{{what} wechseln.}}",
   "recordJoinMovesNothing": "Es muss nichts wechseln.",

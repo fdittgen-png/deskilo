@@ -50521,6 +50521,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindVatNumbers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n números de IVA',
+      one: '1 número de IVA',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinMore(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

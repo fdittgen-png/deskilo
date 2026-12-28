@@ -50691,6 +50691,17 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindVatNumbers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n USt-IdNrn.',
+      one: '1 USt-IdNr.',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinMore(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,

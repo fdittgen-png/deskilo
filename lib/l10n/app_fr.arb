@@ -25396,6 +25396,7 @@
   "recordJoinKindPlaces": "{n, plural, one{{n} place réservée} other{{n} places réservées}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{{n} brouillon de devis} other{{n} brouillons de devis}}",
   "recordJoinKindSubscriptions": "{n, plural, one{{n} abonnement} other{{n} abonnements}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{{n} numéro de TVA} other{{n} numéros de TVA}}",
   "recordJoinMore": "{n, plural, one{{n} autre fiche correspond. Saisissez davantage du nom.} other{{n} autres fiches correspondent. Saisissez davantage du nom.}}",
   "recordJoinMoves": "{n, plural, =0{Rien n’est à transférer.} one{{what} : transfert vers la fiche qui reste.} other{{what} : transfert vers la fiche qui reste.}}",
   "recordJoinMovesNothing": "Rien n’est à transférer.",

@@ -66858,6 +66858,15 @@
       }
     }
   },
+  "recordJoinKindVatNumbers": "{n, plural, one{1 VAT number} other{{n} VAT numbers}}",
+  "@recordJoinKindVatNumbers": {
+    "description": "how many of the kind vat_numbers move with a joining, a part of the sentence recordJoinMoves",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "recordJoinMore": "{n, plural, one{1 more record matches. Type more of the name.} other{{n} more records match. Type more of the name.}}",
   "@recordJoinMore": {
     "description": "more records match than are listed; n is how many",

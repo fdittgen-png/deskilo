@@ -25396,6 +25396,7 @@
   "recordJoinKindPlaces": "{n, plural, one{1 plaza reservada} other{{n} plazas reservadas}}",
   "recordJoinKindQuoteDrafts": "{n, plural, one{1 borrador de presupuesto} other{{n} borradores de presupuesto}}",
   "recordJoinKindSubscriptions": "{n, plural, one{1 suscripción} other{{n} suscripciones}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{1 número de IVA} other{{n} números de IVA}}",
   "recordJoinMore": "{n, plural, one{1 ficha más coincide. Escriba más del nombre.} other{{n} fichas más coinciden. Escriba más del nombre.}}",
   "recordJoinMoves": "{n, plural, one{Pasa a la ficha que se queda: {what}.} other{Pasan a la ficha que se queda: {what}.}}",
   "recordJoinMovesNothing": "No hay nada que pasar.",

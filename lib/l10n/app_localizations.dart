@@ -76823,6 +76823,12 @@ abstract class AppLocalizations {
   /// **'{n, plural, one{1 subscription} other{{n} subscriptions}}'**
   String recordJoinKindSubscriptions(int n);
 
+  /// how many of the kind vat_numbers move with a joining, a part of the sentence recordJoinMoves
+  ///
+  /// In en, this message translates to:
+  /// **'{n, plural, one{1 VAT number} other{{n} VAT numbers}}'**
+  String recordJoinKindVatNumbers(int n);
+
   /// more records match than are listed; n is how many
   ///
   /// In en, this message translates to:
