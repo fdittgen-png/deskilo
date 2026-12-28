@@ -16,6 +16,7 @@ import '../demo_frozen_terms.dart';
 import 'demo_charge_facts.dart';
 import 'demo_deposit_book.dart';
 import 'demo_goods_abroad.dart';
+import 'demo_goods_proofs.dart';
 import 'demo_invoice_goods.dart';
 import 'demo_line_tax.dart';
 import 'demo_rental_lines.dart';
@@ -67,6 +68,9 @@ class DemoStandaloneBook {
 
   /// What is said of goods that cross a border, on the quotes, the orders and the invoices of the space.
   late final DemoGoodsAbroad abroad = DemoGoodsAbroad(() => business, money.clock);
+
+  /// The papers that prove the goods the space invoiced without VAT.
+  late final DemoGoodsProofs proofs = DemoGoodsProofs(() => business, money.clock, () => money.invoices);
 
   /// The deposits asked on the space's quotes, and what a final invoice takes off for them.
   late final DemoDepositBook deposits = DemoDepositBook(this);
