@@ -1,0 +1,19 @@
+{
+  "tillChooseItems": "Elegir artículos",
+  "tillNewItem": "Artículo nuevo",
+  "tillNothingToSell": "Todavía no hay nada que vender",
+  "tillAskItemManager": "Pregunte a alguien que gestione los artículos.",
+  "tillItemsCanBeSold": "{count, plural, one{Se puede vender 1 artículo} other{Se pueden vender {count} artículos}}",
+  "tillNoItemToSell": "Todavía no se puede vender ningún artículo",
+  "tillReadinessRulesMet": "Se cumplen las reglas del país.",
+  "tillReadinessItemsNotRead": "No se pudieron leer los artículos, así que no se sabe si alguno se puede vender.",
+  "chooseItemsIntro": "Un artículo marcado está a la venta en la caja.",
+  "chooseItemsFromPage": "Un artículo marcado está a la venta en la caja. La disposición de la caja no cambia: un artículo que no tiene tecla en ella, tampoco en «{page}», está en «Todos los artículos».",
+  "chooseItemsLayout": "Abrir la disposición de la caja",
+  "chooseItemsNotOnSale": "No está a la venta",
+  "chooseItemsVariants": "Tallas y colores: se vende con factura",
+  "chooseItemsSearch": "Buscar un artículo",
+  "chooseItemsNone": "Ningún artículo tiene precio todavía. Cree un artículo nuevo o ponga el precio de uno en su página.",
+  "chooseItemsNoMatch": "Ningún artículo se llama así.",
+  "chooseItemsStale": "Un artículo cambió entretanto, así que no se guardó nada. La lista vuelve a estar al día y su selección se conserva: revísela y guarde otra vez."
+}

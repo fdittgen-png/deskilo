@@ -64,8 +64,9 @@ class TillRoute extends ConsumerWidget {
               .watch(stockItemsProvider(workspaceId))
               .whenData((items) => [
                 for (final i in items)
-                  if (i.active)
+                  if (i.active && i.sellable)
                     TillKey(
+                      hasVariants: i.hasVariants,
                       id: i.id,
                       name: i.name,
                       unit: i.unit,

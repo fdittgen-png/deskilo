@@ -5848,7 +5848,7 @@ routine public.counter_actor(p_workspace_id uuid) -> uuid | function | definer |
 routine public.counter_adapter_on(p_workspace_id uuid, p_adapter text) -> boolean | function | definer | stable | exec:service_role | body:6808e9df02df
 routine public.counter_adapters() -> text[] | function | invoker | immutable | exec:service_role | body:2799d9dd3b95
 routine public.counter_approver_answer(p_workspace_id uuid, p_approver_member_id uuid, p_permission text, p_pin text) -> text | function | definer | volatile | exec:service_role | body:9ed41ef55320
-routine public.counter_board_catalogue_v1(p_workspace_id uuid, p_till_id uuid, p_max integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8e18abf6acd2
+routine public.counter_board_catalogue_v1(p_workspace_id uuid, p_till_id uuid, p_max integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4e61e1d9e590
 routine public.counter_board_open_draft_v1(p_workspace_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e58796e7316
 routine public.counter_board_receipt_draft_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4eb28d66af6
 routine public.counter_board_receipt_finalize_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:03ffb93755a1
@@ -6752,6 +6752,7 @@ routine public.item_group_save_v1(p_workspace_id uuid, p_request_id uuid, p_grou
 routine public.item_group_unit_values(p_item_id uuid) -> TABLE(sale_unit text, sale_num bigint, sale_den bigint, sale_price bigint, purchase_unit text, purchase_num bigint, purchase_den bigint) | function | definer | stable | exec:service_role | body:80790331a108
 routine public.item_groups_depth() -> trigger | function | invoker | volatile | exec:service_role | body:d4c86b15b62f
 routine public.item_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e98a226efa1
+routine public.item_has_variants(p_item_id uuid) -> boolean | function | definer | stable | exec:service_role | body:f9e882dc81cf
 routine public.item_is_composed(p_item_id uuid) -> boolean | function | definer | stable | exec:service_role | body:992d280583d7
 routine public.item_made_of(p_item_id uuid, p_variant_id uuid, p_day date) -> TABLE(item_id uuid, variant_id uuid, unit text) | function | definer | stable | exec:service_role | body:c2ce9a5ff1bc
 routine public.item_override_save_v1(p_workspace_id uuid, p_request_id uuid, p_item_id uuid, p_expected_revision integer, p_parameter text, p_mode text, p_value jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87a3cb7e4190
@@ -8450,6 +8451,7 @@ routine public.set_house_members_welcome(p_house uuid, p_on boolean) -> void | f
 routine public.set_installation_feature_v1(p_key text, p_on boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:87f1738c2213
 routine public.set_invitation_roles(p_workspace_id uuid, p_code text, p_role_keys text[]) -> void | function | definer | volatile | exec:authenticated,service_role | body:d1e11ac65ec9
 routine public.set_invoice_pdf_template(p_workspace_id uuid, p_template jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:560c04ff789f
+routine public.set_items_on_sale_v1(p_workspace_id uuid, p_request_id uuid, p_items jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a452dbc7499a
 routine public.set_level_kind_v1(p_workspace_id uuid, p_level_id uuid, p_kind text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:60810e505bbf
 routine public.set_level_site(p_level_id uuid, p_site_id uuid, p_day date) -> void | function | definer | volatile | exec:authenticated,service_role | body:ecec083c243c
 routine public.set_managed_access(p_member_id uuid, p_access jsonb) -> void | function | definer | volatile | exec:authenticated,service_role | body:607080ce52c9
@@ -8910,6 +8912,7 @@ routine public.template_snapshot(p_template workspace_templates, p_workspace_id 
 routine public.template_supported_schema_versions() -> integer[] | function | invoker | immutable | exec:authenticated,service_role | body:53e229c024d6
 routine public.template_walk_payload(p_configuration jsonb, p_floor_plan jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:349b76de70cc
 routine public.template_wording_check(p_workspace_id uuid, p_config jsonb) -> void | function | definer | stable | exec:service_role | body:46805d0f83fb
+routine public.till_board_reaches_item(p_workspace_id uuid, p_layout jsonb) -> boolean | function | definer | stable | exec:service_role | body:588658a8029f
 routine public.till_category_code_for(p_workspace_id uuid, p_name text) -> text | function | definer | stable | exec:service_role | body:f46134778efb
 routine public.till_category_in_force(s services) -> text | function | invoker | stable | exec:authenticated,service_role | body:8b4e3946706e
 routine public.till_category_known() -> trigger | function | definer | volatile | exec:service_role | body:722b0f05ee6e
@@ -8918,7 +8921,7 @@ routine public.till_layout_functions() -> SETOF text | function | invoker | immu
 routine public.till_layout_kinds() -> TABLE(kind text, min_cols integer, min_rows integer) | function | invoker | immutable | exec:service_role | body:d3df071d1c14
 routine public.till_layout_max_bytes() -> integer | function | invoker | immutable | exec:service_role | body:c09ad6eba05a
 routine public.till_layout_max_grid_side() -> integer | function | invoker | immutable | exec:service_role | body:3a779ffed504
-routine public.till_layout_problems(p_workspace_id uuid, p_name text, p_layout jsonb, p_max_cells integer) -> text[] | function | definer | stable | exec:service_role | body:5bcfba46c13d
+routine public.till_layout_problems(p_workspace_id uuid, p_name text, p_layout jsonb, p_max_cells integer) -> text[] | function | definer | stable | exec:service_role | body:230ae7696ded
 routine public.till_layout_publish_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_expected_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f51623025526
 routine public.till_layout_reset_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f320b4400f09
 routine public.till_layout_save_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_name text, p_expected_version integer, p_layout jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5ae3fc7e2d12

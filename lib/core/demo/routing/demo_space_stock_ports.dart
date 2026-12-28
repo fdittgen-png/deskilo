@@ -92,6 +92,7 @@ List<Override> demoStockPortOverrides(DemoStocks stocks) => [
   ),
   // #4169 — and edits its units, codes and places in memory.
   stockConfigCommandsProvider.overrideWith((ref) => stocks.of(ref).config),
+  itemsOnSaleProvider.overrideWith((ref) => stocks.of(ref).onSale),
   supplierTermsReaderProvider.overrideWith(
     (ref) => stocks.of(ref).config,
   ), // #4521

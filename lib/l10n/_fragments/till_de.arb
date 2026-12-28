@@ -8,7 +8,6 @@
   "tillOpSignFiscal": "fiskalischen Beleg signieren",
   "tillOpExportFiscal": "Fiskaldaten exportieren",
   "tillKeysTitle": "Artikel zum Kassieren",
-  "tillKeysEmpty": "Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.",
   "tillBasketTitle": "Warenkorb",
   "tillBasketEmpty": "Tippen Sie auf einen Artikel, um einen Verkauf zu beginnen.",
   "tillQuantityTitle": "Verkaufte Menge",

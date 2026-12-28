@@ -1,0 +1,19 @@
+{
+  "tillChooseItems": "Scegli gli articoli",
+  "tillNewItem": "Nuovo articolo",
+  "tillNothingToSell": "Ancora niente da vendere",
+  "tillAskItemManager": "Chieda a una persona che gestisce gli articoli.",
+  "tillItemsCanBeSold": "{count, plural, one{1 articolo può essere venduto} other{{count} articoli possono essere venduti}}",
+  "tillNoItemToSell": "Non si può ancora vendere nessun articolo",
+  "tillReadinessRulesMet": "Le regole del paese sono rispettate.",
+  "tillReadinessItemsNotRead": "Non è stato possibile leggere gli articoli: non si sa quindi se uno si può vendere.",
+  "chooseItemsIntro": "Un articolo spuntato è in vendita alla cassa.",
+  "chooseItemsFromPage": "Un articolo spuntato è in vendita alla cassa. La disposizione della cassa resta com’è: un articolo che non vi ha un tasto, nemmeno in «{page}», si trova in «Tutti gli articoli».",
+  "chooseItemsLayout": "Apri la disposizione della cassa",
+  "chooseItemsNotOnSale": "Non in vendita",
+  "chooseItemsVariants": "Taglie e colori: vendita con fattura",
+  "chooseItemsSearch": "Cerca un articolo",
+  "chooseItemsNone": "Nessun articolo ha ancora un prezzo. Crei un articolo nuovo o dia un prezzo a un articolo nella sua pagina.",
+  "chooseItemsNoMatch": "Nessun articolo ha questo nome.",
+  "chooseItemsStale": "Nel frattempo un articolo è cambiato, quindi non è stato salvato nulla. L’elenco è di nuovo aggiornato e le sue scelte sono conservate: le controlli e salvi di nuovo."
+}

@@ -5875,6 +5875,15 @@
   "chargeCodeWithService": "Eine eigene Leistung",
   "chargeCodesEmpty": "Noch keine Lieferkosten.",
   "chargeCodesSubtitle": "Fracht, Verpackung und Handling, die auf Ihren Angeboten und Aufträgen stehen können",
+  "chooseItemsFromPage": "Ein Artikel mit Haken ist an der Kasse im Verkauf. Das Layout der Kasse bleibt, wie es ist: Ein Artikel, der darauf keine Taste hat, auch nicht unter „{page}“, steht unter „Alle Artikel“.",
+  "chooseItemsIntro": "Ein Artikel mit Haken ist an der Kasse im Verkauf.",
+  "chooseItemsLayout": "Layout der Kasse öffnen",
+  "chooseItemsNoMatch": "Kein Artikel heißt so.",
+  "chooseItemsNone": "Noch kein Artikel hat einen Preis. Legen Sie einen neuen Artikel an, oder geben Sie einem Artikel auf seiner Seite einen Preis.",
+  "chooseItemsNotOnSale": "Nicht im Verkauf",
+  "chooseItemsSearch": "Artikel suchen",
+  "chooseItemsStale": "Ein Artikel wurde inzwischen geändert, deshalb wurde nichts gespeichert. Die Liste ist wieder aktuell, Ihre Auswahl ist erhalten: Prüfen Sie sie und speichern Sie noch einmal.",
+  "chooseItemsVariants": "Größen und Farben: Verkauf mit Rechnung",
   "chromeChipWithHint": "{label}, {hint}",
   "chromeRoleAs": "als {role}",
   "claimRefusedAlreadyInPayment": "Eine dieser Rechnungen ist bereits in einer anderen Zahlung. Es wurde nichts belastet.",
@@ -37499,6 +37508,8 @@
       }
     }
   },
+  "tillAllItems": "Alle Artikel",
+  "tillAskItemManager": "Fragen Sie jemanden, der die Artikel verwaltet.",
   "tillAskedGives": "Gewicht: {weight}",
   "tillAskedHint": "Der Betrag, den die Kundschaft möchte, zum Beispiel 5,00: die Kasse berechnet das genaue Gewicht.",
   "tillAskedInvalid": "Geben Sie einen Betrag über null ein, den der Preis dieses Artikels ergeben kann.",
@@ -37541,6 +37552,7 @@
     "description": "#4366 the till"
   },
   "tillChangeDue": "Rückgeld: {amount}",
+  "tillChooseItems": "Artikel wählen",
   "tillCommissioningBasis": "Grundlage: {basis}",
   "tillCommissioningCommissioned": "In Betrieb genommen: die Nachweise, die dieses Land verlangt, sind erfasst.",
   "tillCommissioningExempt": "Befreit bis {date}",
@@ -37834,6 +37846,7 @@
   "tillGapTseReplaced": "für eine andere TSS erfasst",
   "tillGapTseTest": "eine Test-TSS, nicht die produktive",
   "tillGapUnknown": "nicht anerkannt",
+  "tillItemsCanBeSold": "{count, plural, one{1 Artikel kann verkauft werden} other{{count} Artikel können verkauft werden}}",
   "tillJournalArchiveBroken": "{count, plural, one{Dieses Archiv ist nicht vollständig: ein Eintrag wurde entfernt, geändert oder verschoben, oder seine Signatur gilt nicht.} other{Dieses Archiv ist nicht vollständig: {count} Einträge wurden entfernt, geändert oder verschoben, oder ihre Signaturen gelten nicht.}}",
   "@tillJournalArchiveBroken": {
     "description": "#4371 the till journal screen",
@@ -37980,7 +37993,7 @@
   },
   "tillKeyInStock": "{quantity} auf Lager",
   "tillKeyPrice": "{amount} pro {unit}",
-  "tillKeysEmpty": "Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.",
+  "tillKeyVariants": "Größen und Farben werden mit einer Rechnung verkauft",
   "tillKeysTitle": "Schnelltasten",
   "@tillKeysTitle": {
     "description": "#4366 the till: the quick keys, the name of their help symbol"
@@ -38055,7 +38068,6 @@
   "tillLayoutKindUnknown": "Ein Element, das diese App nicht kennt",
   "tillLayoutLoadNew": "Neues Layout laden",
   "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
-  "tillLayoutNoItemKey": "Keine Taste im Layout dieser Kasse verkauft einen Artikel. Fügen Sie dem Layout Artikeltasten hinzu (Kasse, dann Layout) oder legen Sie Artikel im Lager an.",
   "tillLayoutNoRoom": "Auf diesem Raster ist kein freier Platz für dieses Element.",
   "tillLayoutNotPublished": "Das Layout wurde nicht veröffentlicht.",
   "tillLayoutNotSaved": "Das Layout wurde nicht gespeichert.",
@@ -38130,7 +38142,9 @@
   "tillLotOnHand": "{quantity} {unit} vorrätig",
   "tillNeedsConnectionLine": "„{line}“ kann offline nicht so verkauft werden: Es wird verkauft, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
   "tillNeedsConnectionSale": "Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.",
+  "tillNewItem": "Neuer Artikel",
   "tillNextCustomer": "Nächster Kunde",
+  "tillNoItemToSell": "Es kann noch kein Artikel verkauft werden",
   "tillNotCommissioned": "Diese Kasse ist hier noch nicht in Betrieb genommen.",
   "tillNotForCounter": "Dieser Artikel ist an der Kasse nicht verkäuflich.",
   "@tillNotForCounter": {
@@ -38147,6 +38161,7 @@
   "tillNoteOffline": "Weder Kunde noch Notiz, solange die Kasse offline verkauft",
   "tillNoteTitle": "Notiz auf dem Bon",
   "tillNothingToReprint": "Noch kein Verkauf zum erneuten Drucken.",
+  "tillNothingToSell": "Noch nichts zu verkaufen",
   "tillOfflineBanner": "Offline – nur Barzahlung. Die Verkäufe bleiben auf diesem Gerät und werden gesendet, sobald die Verbindung wieder da ist.",
   "@tillOfflineBanner": {
     "description": "#4373 the till sells offline: the banner"
@@ -38314,6 +38329,8 @@
   "tillOutageReopenReason": "Begründung",
   "tillOutageReopenReasonMissing": "Geben Sie an, warum weiter verkauft wird.",
   "tillOutageReopened": "Verkauf vom Inhaber wieder geöffnet bis {until}.",
+  "tillPageNoItem": "Noch kein Artikel in {page}",
+  "tillPageOtherSize": "{page} hat bei dieser Bildschirmgröße keinen Artikel",
   "tillPayCash": "Bar kassieren",
   "tillPayInvoiceAboveDue": "Das ist mehr als der offene Betrag ({due}).",
   "tillPayInvoiceAmountBad": "Geben Sie den gezahlten Betrag ein.",
@@ -38454,12 +38471,14 @@
   "tillReadinessConfirmed": "Von einer Steuerberatung bestätigt.",
   "tillReadinessEvidence": "Nachweis: {evidence}",
   "tillReadinessEvidenceTitle": "Rechtsgrundlage und Nachweis",
+  "tillReadinessItemsNotRead": "Die Artikel konnten nicht gelesen werden. Es ist daher nicht bekannt, ob einer verkauft werden kann.",
   "tillReadinessNotCertified": "Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).",
   "@tillReadinessNotCertified": {
     "description": "#4371 the French till journal"
   },
   "tillReadinessOffline": "Ein Verkauf braucht eine Verbindung: Die Kasse verkauft nicht offline, und ein Verkauf, dessen Antwort verloren ging, wartet auf seine Bestätigung.",
   "tillReadinessOpen": "Kassenbereitschaft und Einstellungen",
+  "tillReadinessRulesMet": "Die Regeln des Landes sind erfüllt.",
   "tillReadinessSells": "Bereit: Die Kasse darf verkaufen.",
   "tillReadinessSettings": "Kasseneinstellungen",
   "tillReadinessSettingsScope": "Diese Einstellungen gelten für den ganzen Betrieb: jede Kasse und jeden Standort.",

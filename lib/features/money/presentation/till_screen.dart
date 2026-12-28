@@ -25,7 +25,7 @@ import 'till_invoice_payment_task.dart';
 export 'till_counter.dart' show TillScanReader;
 
 /// The till. [keys] are the items it offers, read by the route from the stock: the till does not know the stock.
-class TillScreen extends ConsumerWidget {
+class TillScreen extends ConsumerStatefulWidget {
   const TillScreen({super.key, required this.workspaceId, required this.keys, this.scan, this.currency = ''});
 
   /// The open business; null while it is being read.
@@ -39,8 +39,33 @@ class TillScreen extends ConsumerWidget {
   final String currency;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final workspaceId = this.workspaceId;
+  ConsumerState<TillScreen> createState() => _TillScreenState();
+}
+
+/// Holds the keys as a value the readiness sheet listens to: it stands beside this page, and the items chosen in it are
+/// counted there at once.
+class _TillScreenState extends ConsumerState<TillScreen> {
+  late final ValueNotifier<AsyncValue<List<TillKey>>> _keys = ValueNotifier(widget.keys);
+
+  @override
+  void didUpdateWidget(TillScreen old) {
+    super.didUpdateWidget(old);
+    if (old.keys == widget.keys) return;
+    // after this frame: the sheet is no part of this page and cannot be built from here
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _keys.value = widget.keys;
+    });
+  }
+
+  @override
+  void dispose() {
+    _keys.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final TillScreen(:workspaceId, :keys, :scan, :currency) = widget;
     return Scaffold(
       appBar: pageBar(context,
         title: context.l10n.tillTitle,
@@ -59,7 +84,7 @@ class TillScreen extends ConsumerWidget {
               key: const ValueKey('till-readiness'),
               tooltip: context.l10n.tillReadinessOpen,
               icon: const Icon(Icons.fact_check_outlined),
-              onPressed: () => unawaited(showCounterReadinessSheet(context, workspaceId: workspaceId)),
+              onPressed: () => unawaited(showCounterReadinessSheet(context, workspaceId: workspaceId, keys: _keys)),
             ),
           HelpDot(context.l10n.tillTitle, anchor: MoneyHelpAnchor.moneyTill),
         ],

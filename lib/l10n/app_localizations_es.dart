@@ -11554,6 +11554,38 @@ class AppLocalizationsEs extends AppLocalizations {
       'El transporte, el embalaje y la manipulación que pueden llevar sus presupuestos y pedidos';
 
   @override
+  String chooseItemsFromPage(String page) {
+    return 'Un artículo marcado está a la venta en la caja. La disposición de la caja no cambia: un artículo que no tiene tecla en ella, tampoco en «$page», está en «Todos los artículos».';
+  }
+
+  @override
+  String get chooseItemsIntro =>
+      'Un artículo marcado está a la venta en la caja.';
+
+  @override
+  String get chooseItemsLayout => 'Abrir la disposición de la caja';
+
+  @override
+  String get chooseItemsNoMatch => 'Ningún artículo se llama así.';
+
+  @override
+  String get chooseItemsNone =>
+      'Ningún artículo tiene precio todavía. Cree un artículo nuevo o ponga el precio de uno en su página.';
+
+  @override
+  String get chooseItemsNotOnSale => 'No está a la venta';
+
+  @override
+  String get chooseItemsSearch => 'Buscar un artículo';
+
+  @override
+  String get chooseItemsStale =>
+      'Un artículo cambió entretanto, así que no se guardó nada. La lista vuelve a estar al día y su selección se conserva: revísela y guarde otra vez.';
+
+  @override
+  String get chooseItemsVariants => 'Tallas y colores: se vende con factura';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -74367,6 +74399,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get tillAllItems => 'Todos los artículos';
+
+  @override
+  String get tillAskItemManager =>
+      'Pregunte a alguien que gestione los artículos.';
+
+  @override
   String tillAskedGives(String weight) {
     return 'Peso: $weight';
   }
@@ -74502,6 +74541,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String tillChangeDue(String amount) {
     return 'Cambio a devolver: $amount';
   }
+
+  @override
+  String get tillChooseItems => 'Elegir artículos';
 
   @override
   String tillCommissioningBasis(String basis) {
@@ -75344,6 +75386,17 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillGapUnknown => 'no aceptada';
 
   @override
+  String tillItemsCanBeSold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se pueden vender $count artículos',
+      one: 'Se puede vender 1 artículo',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillJournalArchiveBroken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -75487,8 +75540,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get tillKeysEmpty =>
-      'Todavía no hay nada que vender. Añada primero artículos en el stock.';
+  String get tillKeyVariants =>
+      'Las tallas y los colores se venden con una factura';
 
   @override
   String get tillKeysTitle => 'Teclas rápidas';
@@ -75644,10 +75697,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'Hay un nuevo diseño publicado para esta caja.';
-
-  @override
-  String get tillLayoutNoItemKey =>
-      'Ninguna tecla del diseño de esta caja vende un artículo. Añada teclas de artículo al diseño (Caja, luego Diseño) o añada artículos en el stock.';
 
   @override
   String get tillLayoutNoRoom =>
@@ -75837,7 +75886,13 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una venta a un cliente o con una nota no se hace sin conexión: se hace cuando vuelva la conexión. La cesta se conserva.';
 
   @override
+  String get tillNewItem => 'Artículo nuevo';
+
+  @override
   String get tillNextCustomer => 'Siguiente cliente';
+
+  @override
+  String get tillNoItemToSell => 'Todavía no se puede vender ningún artículo';
 
   @override
   String get tillNotCommissioned =>
@@ -75875,6 +75930,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillNothingToReprint => 'Aún no hay ninguna venta que reimprimir.';
+
+  @override
+  String get tillNothingToSell => 'Todavía no hay nada que vender';
 
   @override
   String get tillOfflineBanner =>
@@ -76080,6 +76138,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String tillPageNoItem(String page) {
+    return 'Todavía no hay artículos en $page';
+  }
+
+  @override
+  String tillPageOtherSize(String page) {
+    return '$page no tiene artículos en este tamaño de pantalla';
+  }
+
+  @override
   String get tillPayCash => 'Cobrar en efectivo';
 
   @override
@@ -76271,6 +76339,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillReadinessEvidenceTitle => 'Base legal y prueba';
 
   @override
+  String get tillReadinessItemsNotRead =>
+      'No se pudieron leer los artículos, así que no se sabe si alguno se puede vender.';
+
+  @override
   String get tillReadinessNotCertified =>
       'Condiciones técnicas de un diario de caja inalterable (Francia): los registros están encadenados, firmados y cerrados por periodo. No certificado: no existe certificado (NF 525 o equivalente) para este software.';
 
@@ -76280,6 +76352,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillReadinessOpen => 'Disponibilidad y ajustes de la caja';
+
+  @override
+  String get tillReadinessRulesMet => 'Se cumplen las reglas del país.';
 
   @override
   String get tillReadinessSells => 'Lista: la caja puede vender.';
