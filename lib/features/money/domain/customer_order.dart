@@ -150,6 +150,12 @@ class CustomerOrder {
       status == OrderStatus.confirmed && closed == null && invoice == null && draft == null &&
       delivery?.state == OrderDeliveryState.partial;
 
+  /// Whether the order can be cancelled: it stands, its rest is not closed, and nothing of a delivery counts any more. Goods that
+  /// all came back to be sent again do not count.
+  bool get cancellable =>
+      status == OrderStatus.confirmed && closed == null &&
+      !(delivery?.lines.any((l) => l.delivered > ExactQuantity.zero) ?? false);
+
   /// Why a cancelled order was cancelled, as the issuer wrote it.
   final String cancelReason;
 
@@ -268,6 +274,9 @@ enum OrderRefusalKind {
 
   /// DKQ01, DKQ03, DKQ05: the order is unknown, or in a state that does not allow this.
   state,
+
+  /// DKQ03 with the detail `buyer_done`: the linked buyer's own order is complete or closed, so this one is not cancelled.
+  buyerDone,
 
   /// DKQ06 (or DKI01): the order is not complete; [OrderRefusal.missing] names what.
   incomplete,

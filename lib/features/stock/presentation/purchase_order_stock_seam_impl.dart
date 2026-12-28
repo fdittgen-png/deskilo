@@ -203,8 +203,8 @@ class _ReceiptPutAway implements ReceiptPutAway {
                 if (e.value > ExactQuantity.zero) (lineNo: e.key, quantity: e.value.text),
             ],
             rejected: [
-              for (final MapEntry(key: lineNo, value: ReceiptRejection(quantity: refused, :reason)) in delivery.rejected.entries)
-                if (refused > ExactQuantity.zero) (lineNo: lineNo, quantity: refused.text, reason: reason),
+              for (final MapEntry(key: lineNo, value: ReceiptRejection(quantity: refused, :reason, :again)) in delivery.rejected.entries)
+                if (refused > ExactQuantity.zero) (lineNo: lineNo, quantity: refused.text, reason: reason, again: again),
             ],
             note: delivery.note.trim(),
           ),

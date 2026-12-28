@@ -189,12 +189,14 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     );
   }
 
-  /// [l] with the day its seller [ships] it, where one is given, and with what [arrived] and was [rejected] now added.
+  /// [l] with the day its seller [ships] it, where one is given, and with what [arrived] and was [rejected] now added; [replaced] is how much of
+  /// what was refused comes again.
   PurchaseOrderLine _lineWith(
     PurchaseOrderLine l, {
     ({DateTime? on})? ships,
     ExactQuantity? arrived,
     ExactQuantity? rejected,
+    ExactQuantity? replaced,
   }) => PurchaseOrderLine(
     lineNo: l.lineNo,
     serviceId: l.serviceId,
@@ -209,7 +211,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     // #4963: exactly what was checked, added as the server's numeric adds it
     receivedQuantity: l.receivedQuantity + (arrived ?? ExactQuantity.zero),
     rejectedQuantity: l.rejectedQuantity + (rejected ?? ExactQuantity.zero),
-    replacedQuantity: l.replacedQuantity,
+    replacedQuantity: replaced ?? l.replacedQuantity,
   );
 
   /// Writes the [lines] and the day both linked businesses agreed on into the order [orderId]; its state follows from what
@@ -494,6 +496,38 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     return done;
   }
 
+  /// Says how much of the refused goods comes again as the server does: once per request, no more than was refused and no less
+  /// than already arrived in their place.
+  @override
+  Future<PurchaseOrder> goodsAgain(
+    String workspaceId,
+    String orderId,
+    int lineNo,
+    ExactQuantity quantity,
+    String requestId,
+  ) async {
+    if (_requests[requestId] case final done?) return done;
+    final i = _index(orderId);
+    if (i < 0) throw _restRefused(RestRefusalWords.unknown);
+    final o = orders[i];
+    if (o.state == PurchaseOrderState.closed) throw _restRefused(RestRefusalWords.closed);
+    if (o.state == PurchaseOrderState.cancelled) throw _restRefused(RestRefusalWords.cancelled);
+    if (o.state == PurchaseOrderState.draft) throw _refused('only a sent order receives its goods');
+    final line = o.lines.where((l) => l.lineNo == lineNo).firstOrNull;
+    if (line == null || quantity.isNegative || quantity > line.rejectedQuantity) {
+      throw _refused('no more comes again than was refused', DkCode.dkx12);
+    }
+    if (line.receivedQuantity + line.rejectedQuantity - quantity > line.ordered) {
+      throw demoRefused(DkCode.dkx12, 'others already arrived in their place', {'line_no': lineNo, 'problem': 'came_again'});
+    }
+    final lines = [for (final l in o.lines) if (l.lineNo == lineNo) _lineWith(l, replaced: quantity) else l];
+    return _requests[requestId] = orders[i] = _with(o, lines: lines, state: _arrivalOf(lines));
+  }
+
+  /// How far the goods of [lines] arrived: complete once nothing of them is to come.
+  PurchaseOrderState _arrivalOf(List<PurchaseOrderLine> lines) =>
+      lines.every((l) => l.remaining.isZero) ? PurchaseOrderState.received : PurchaseOrderState.partlyReceived;
+
   @override
   Future<List<PurchaseOrderSend>> fetchSends(String workspaceId) async =>
       sends.reversed.toList();
@@ -639,7 +673,12 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
     if (problems.isNotEmpty) throw _refused('invalid delivery', DkCode.dkx12);
     final lines = [
       for (final l in o.lines)
-        _lineWith(l, arrived: draft.quantities[l.lineNo], rejected: draft.rejected[l.lineNo]?.quantity),
+        _lineWith(
+          l,
+          arrived: draft.quantities[l.lineNo],
+          rejected: draft.rejected[l.lineNo]?.quantity,
+          replaced: (draft.rejected[l.lineNo]?.again ?? false) ? l.replacedQuantity + draft.rejected[l.lineNo]!.quantity : null,
+        ),
     ];
     receipts.add(
       PurchaseOrderReceipt(
@@ -661,13 +700,10 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
         },
       ),
     );
-    final complete = lines.every((l) => l.remaining.isZero);
     return _requests[requestId] = orders[i] = _with(
       o,
       lines: lines,
-      state: complete
-          ? PurchaseOrderState.received
-          : PurchaseOrderState.partlyReceived,
+      state: _arrivalOf(lines),
     );
   }
 

@@ -12,7 +12,9 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../domain/purchase_order.dart';
+import '../../domain/purchase_order_receipt.dart';
 import '../../providers/credit_providers.dart' show businessChargesVatProvider;
+import 'purchase_goods_again.dart';
 import 'purchase_labels.dart';
 
 /// The least width of a column of figures; the item takes [_itemShare] of them.
@@ -52,7 +54,7 @@ class PurchaseOrderLines extends ConsumerWidget {
       (label: l10n.purchaseOrderColumnOrdered, cell: (l) => quantity(l, l.ordered)),
       if (_delivers) ...[
         (label: l10n.purchaseOrderColumnReceived, cell: (l) => quantity(l, l.receivedQuantity)),
-        (label: l10n.purchaseOrderReceiveRejected, cell: (l) => quantity(l, l.rejectedQuantity)),
+        (label: l10n.purchaseOrderReceiveRejected, cell: (l) => _refused(context, l, quantity(l, l.rejectedQuantity))),
         if (inStock case final goods?)
           (label: l10n.purchaseOrderColumnInStock, cell: (l) => goods[l.lineNo] ?? const Text(_none)),
       ],
@@ -60,6 +62,11 @@ class PurchaseOrderLines extends ConsumerWidget {
       (label: withVat ? l10n.purchaseOrderColumnTotal : l10n.purchasesGross, cell: (l) => Text(money.formatMinor(l.netCents))),
     ];
   }
+
+  /// The refused [quantity] of the line [l], and below it how much of it still comes again.
+  Widget _refused(BuildContext context, PurchaseOrderLine l, Widget quantity) => l.stillComesAgain > ExactQuantity.zero
+      ? Column(crossAxisAlignment: CrossAxisAlignment.end, children: [quantity, PurchaseLineComesAgain(line: l)])
+      : quantity;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

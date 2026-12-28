@@ -40363,6 +40363,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderCancelAction => 'Annulla l\'ordine';
 
   @override
+  String get orderCancelBuyerDone =>
+      'L\'ordine del Suo cliente è già completo o chiuso: questo ordine non può più essere annullato.';
+
+  @override
   String get orderCancelKeep => 'Mantieni l\'ordine';
 
   @override
@@ -47596,6 +47600,66 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get purchaseEntryWhoPaid => 'Chi ha pagato?';
+
+  @override
+  String get purchaseGoodsAgainCame =>
+      'Altra merce è già arrivata al suo posto: non si può più annullare.';
+
+  @override
+  String purchaseGoodsAgainClosedLine(String quantity, String item) {
+    return 'Rifiutato e chiuso: $quantity di $item';
+  }
+
+  @override
+  String purchaseGoodsAgainCount(String quantity) {
+    return '$quantity in arrivo di nuovo';
+  }
+
+  @override
+  String purchaseGoodsAgainLinked(String supplier) {
+    return '$supplier indica se questa merce viene inviata di nuovo.';
+  }
+
+  @override
+  String get purchaseGoodsAgainMissing =>
+      'Indichi che cosa succede alla merce rifiutata.';
+
+  @override
+  String get purchaseGoodsAgainNo => 'La questione è chiusa';
+
+  @override
+  String get purchaseGoodsAgainNoHint =>
+      'Non è aperta nell\'ordine. Se è stata fatturata, il fornitore Le deve una nota di credito.';
+
+  @override
+  String get purchaseGoodsAgainOpen => 'Alla fine viene inviata di nuovo';
+
+  @override
+  String purchaseGoodsAgainOpenLine(String quantity, String item) {
+    return 'Rifiutato e inviato di nuovo: $quantity di $item';
+  }
+
+  @override
+  String get purchaseGoodsAgainQuestion =>
+      'Che cosa succede alla merce rifiutata?';
+
+  @override
+  String get purchaseGoodsAgainStop => 'Non arriva più';
+
+  @override
+  String purchaseGoodsAgainStopText(String quantity, String item) {
+    return '$quantity di $item non sono più aperti nell\'ordine. Se sono stati fatturati, il fornitore Le deve una nota di credito.';
+  }
+
+  @override
+  String get purchaseGoodsAgainStopTitle => 'Questa merce non arriva più?';
+
+  @override
+  String get purchaseGoodsAgainYes => 'Il fornitore la invia di nuovo';
+
+  @override
+  String get purchaseGoodsAgainYesHint =>
+      'La quantità è di nuovo aperta nell\'ordine.';
 
   @override
   String get purchaseLinkInbox => 'Collega una fattura ricevuta';
@@ -68974,6 +69038,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get stockReversalAgainWhole =>
       'L\'ordine nomina i pezzi di questa riga: si può inviare di nuovo solo la riga intera, non una parte.';
+
+  @override
+  String get stockReversalAgainWholeAccepted =>
+      'Questa riga viene consegnata solo per intero e almeno una parte è stata accettata: non può essere inviata di nuovo.';
 
   @override
   String get stockReversalAgainYes => 'Viene inviata di nuovo';

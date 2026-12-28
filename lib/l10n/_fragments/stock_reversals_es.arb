@@ -51,5 +51,6 @@
   "stockReversalAgainNoDelivery": "Estos artículos no salieron con una entrega de un pedido, así que no se pueden enviar de nuevo. Elija «El asunto queda cerrado».",
   "stockReversalAgainNotCorrected": "El pedido de estos artículos está cerrado o anulado: esta devolución ya no se puede corregir.",
   "stockReversalAgainAccepted": "Su cliente aceptó el resto: como máximo se vuelven a enviar {quantity} {unit}. Si recoge más, hágalo en una devolución aparte con «El asunto queda cerrado».",
-  "stockReversalAgainAllAccepted": "Su cliente aceptó estos artículos. No se envían de nuevo: el asunto queda cerrado. Abónelos con una factura rectificativa si se facturaron."
+  "stockReversalAgainAllAccepted": "Su cliente aceptó estos artículos. No se envían de nuevo: el asunto queda cerrado. Abónelos con una factura rectificativa si se facturaron.",
+  "stockReversalAgainWholeAccepted": "Esta línea solo se entrega entera y al menos una parte se aceptó: no se puede enviar de nuevo."
 }

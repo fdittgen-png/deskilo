@@ -13,6 +13,7 @@ import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_receipt.dart';
 import '../purchase_order_stock_seam.dart';
 import '../screens/money_view_data.dart';
+import 'purchase_goods_again.dart';
 import 'purchase_order_bill_action.dart';
 import 'purchase_order_lines.dart';
 import 'purchase_order_receive_button.dart';
@@ -44,6 +45,8 @@ class PurchaseOrderReceiptActions extends ConsumerWidget {
         PurchaseOrderLines(order: order, inStock: goods?.cells),
         ...?goods?.below,
         if (canWrite && order.receivable) PurchaseOrderReceiveButton(order: order, workspaceId: workspaceId),
+        if (canWrite && PurchaseGoodsAgainActions.offered(order))
+          PurchaseGoodsAgainActions(order: order, workspaceId: workspaceId),
         // a draft is not at the supplier yet: no bill can name it
         if (readsBills && order.state != PurchaseOrderState.draft)
           PurchaseOrderBillAction(order: order, workspaceId: workspaceId, canWrite: canWrite),

@@ -51,5 +51,6 @@
   "stockReversalAgainNoDelivery": "Ces marchandises ne sont pas parties avec une livraison d'une commande et ne peuvent donc pas être livrées de nouveau. Choisissez « L'affaire est close ».",
   "stockReversalAgainNotCorrected": "La commande de ces marchandises est close ou annulée : ce retour ne peut plus être corrigé.",
   "stockReversalAgainAccepted": "Votre client a accepté le reste : {quantity} {unit} au plus peuvent être livrés de nouveau. Si vous en reprenez davantage, faites-le dans un retour à part avec « L'affaire est close ».",
-  "stockReversalAgainAllAccepted": "Votre client a accepté ces marchandises. Elles ne sont pas livrées de nouveau : l'affaire est close. Établissez un avoir si elles ont été facturées."
+  "stockReversalAgainAllAccepted": "Votre client a accepté ces marchandises. Elles ne sont pas livrées de nouveau : l'affaire est close. Établissez un avoir si elles ont été facturées.",
+  "stockReversalAgainWholeAccepted": "Cette ligne n'est livrée qu'en entier, et une partie au moins a été acceptée : elle ne peut pas être livrée de nouveau."
 }

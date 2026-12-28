@@ -120,10 +120,13 @@ class _ReversalDraft {
   /// Whether more is to be sent again than the buyer left open.
   bool get tooMuchAgain => asksAgain && (again ?? false) && someAccepted && (quantity ?? ExactQuantity.zero) > allows.againMost!;
 
-  /// How much of the goods may be sent again, because the buyer accepted the others.
-  String _acceptedText(AppLocalizations l10n, ExactQuantity most) => most > ExactQuantity.zero
-      ? l10n.stockReversalAgainAccepted(format.shownQuantity(most), source.unit)
-      : l10n.stockReversalAgainAllAccepted;
+  /// How much of the goods may be sent again, because the buyer accepted the others. Of a line that is delivered whole only
+  /// nothing goes again once the buyer accepted any of it.
+  String _acceptedText(AppLocalizations l10n, ExactQuantity most) => switch (most > ExactQuantity.zero) {
+    true => l10n.stockReversalAgainAccepted(format.shownQuantity(most), source.unit),
+    false when allows.againWhole => l10n.stockReversalAgainWholeAccepted,
+    false => l10n.stockReversalAgainAllAccepted,
+  };
 
   bool get needsPlace => kind != StockReturnKind.correction;
 
@@ -263,7 +266,7 @@ class _ReversalDraft {
       const FormGap(),
       if (asksAgain) ..._askAgain(context, refresh),
       if (kind == StockReturnKind.customer && allows.acceptedByBuyer) ...[
-        Text(l10n.stockReversalAgainAllAccepted, key: const ValueKey('stock-reversal-again-accepted'), style: theme),
+        Text(_acceptedText(l10n, ExactQuantity.zero), key: const ValueKey('stock-reversal-again-accepted'), style: theme),
         const FormGap(),
       ],
       AppTextField(

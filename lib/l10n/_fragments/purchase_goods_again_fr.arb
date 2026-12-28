@@ -1,0 +1,17 @@
+{
+  "purchaseGoodsAgainCount": "{quantity} à livrer de nouveau",
+  "purchaseGoodsAgainLinked": "{supplier} indique si ces marchandises sont livrées de nouveau.",
+  "purchaseGoodsAgainQuestion": "Que deviennent les marchandises refusées ?",
+  "purchaseGoodsAgainYes": "Le fournisseur les livre de nouveau",
+  "purchaseGoodsAgainYesHint": "La quantité est de nouveau ouverte sur la commande.",
+  "purchaseGoodsAgainNo": "L'affaire est close",
+  "purchaseGoodsAgainNoHint": "Elles ne sont pas ouvertes sur la commande. Si elles ont été facturées, le fournisseur vous doit un avoir.",
+  "purchaseGoodsAgainMissing": "Veuillez indiquer ce que deviennent les marchandises refusées.",
+  "purchaseGoodsAgainOpen": "Elles sont finalement livrées de nouveau",
+  "purchaseGoodsAgainStop": "Elles ne viennent plus",
+  "purchaseGoodsAgainClosedLine": "Refusé, affaire close : {quantity} de {item}",
+  "purchaseGoodsAgainOpenLine": "Refusé, livré de nouveau : {quantity} de {item}",
+  "purchaseGoodsAgainStopTitle": "Ces marchandises ne viennent plus ?",
+  "purchaseGoodsAgainStopText": "{quantity} de {item} ne seront plus ouverts sur la commande. Si ces marchandises ont été facturées, le fournisseur vous doit un avoir.",
+  "purchaseGoodsAgainCame": "D'autres marchandises sont déjà arrivées à leur place : cela ne peut plus être annulé."
+}

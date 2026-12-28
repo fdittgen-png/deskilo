@@ -287,5 +287,9 @@
   "stockReversalAgainNotCorrected": "The order of these goods is closed or cancelled, so this return can no longer be corrected.",
   "@stockReversalAgainNotCorrected": {
     "description": "The form in which goods a customer returned are taken back: refused, when a return whose goods are sent again is corrected after its order was closed or cancelled."
+  },
+  "stockReversalAgainWholeAccepted": "This line is delivered whole only, and at least a part of it was accepted: it cannot be sent again.",
+  "@stockReversalAgainWholeAccepted": {
+    "description": "The form in which goods a customer returned are taken back: a line whose pieces the order names, of which the customer accepted some."
   }
 }

@@ -40279,6 +40279,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderCancelAction => 'Cancelar el pedido';
 
   @override
+  String get orderCancelBuyerDone =>
+      'El pedido de su cliente ya está completo o cerrado, así que este pedido ya no se puede cancelar.';
+
+  @override
   String get orderCancelKeep => 'Conservar el pedido';
 
   @override
@@ -47501,6 +47505,66 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get purchaseEntryWhoPaid => '¿Quién pagó?';
+
+  @override
+  String get purchaseGoodsAgainCame =>
+      'Ya llegaron otros en su lugar, así que esto ya no se puede deshacer.';
+
+  @override
+  String purchaseGoodsAgainClosedLine(String quantity, String item) {
+    return 'Rechazado y cerrado: $quantity de $item';
+  }
+
+  @override
+  String purchaseGoodsAgainCount(String quantity) {
+    return '$quantity llegan de nuevo';
+  }
+
+  @override
+  String purchaseGoodsAgainLinked(String supplier) {
+    return '$supplier indica si estos artículos se envían de nuevo.';
+  }
+
+  @override
+  String get purchaseGoodsAgainMissing =>
+      'Indique qué ocurre con los artículos rechazados.';
+
+  @override
+  String get purchaseGoodsAgainNo => 'El asunto queda cerrado';
+
+  @override
+  String get purchaseGoodsAgainNoHint =>
+      'No quedan abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.';
+
+  @override
+  String get purchaseGoodsAgainOpen => 'Al final se envían de nuevo';
+
+  @override
+  String purchaseGoodsAgainOpenLine(String quantity, String item) {
+    return 'Rechazado y enviado de nuevo: $quantity de $item';
+  }
+
+  @override
+  String get purchaseGoodsAgainQuestion =>
+      '¿Qué ocurre con los artículos rechazados?';
+
+  @override
+  String get purchaseGoodsAgainStop => 'Ya no llegan';
+
+  @override
+  String purchaseGoodsAgainStopText(String quantity, String item) {
+    return '$quantity de $item dejan de estar abiertos en el pedido. Si se facturaron, el proveedor le debe una factura rectificativa.';
+  }
+
+  @override
+  String get purchaseGoodsAgainStopTitle => '¿Estos artículos ya no llegan?';
+
+  @override
+  String get purchaseGoodsAgainYes => 'El proveedor los envía de nuevo';
+
+  @override
+  String get purchaseGoodsAgainYesHint =>
+      'La cantidad vuelve a estar abierta en el pedido.';
 
   @override
   String get purchaseLinkInbox => 'Vincular una factura recibida';
@@ -68872,6 +68936,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockReversalAgainWhole =>
       'El pedido nombra las piezas de esta línea: solo se puede enviar de nuevo la línea entera, no una parte.';
+
+  @override
+  String get stockReversalAgainWholeAccepted =>
+      'Esta línea solo se entrega entera y al menos una parte se aceptó: no se puede enviar de nuevo.';
 
   @override
   String get stockReversalAgainYes => 'Se envían de nuevo';

@@ -201,10 +201,14 @@ void main() {
       expect(w.repo.receipts, isEmpty, reason: 'nothing is recorded without the reason');
       await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-reason-1')), 'Torn bags');
       await _tap(tester, 'purchase-order-receive-confirm');
+      expect(w.repo.receipts, isEmpty, reason: 'nor before it is said whether others come for them');
+      await _tap(tester, 'purchase-order-receive-again-yes-1');
+      await _tap(tester, 'purchase-order-receive-confirm');
 
       final receipt = w.repo.receipts.single;
       expect(receipt.lines, {1: ExactQuantity.parse('15')});
-      expect(receipt.rejected, {1: ReceiptRejection(quantity: ExactQuantity.parse('5'), reason: 'Torn bags')});
+      expect(receipt.rejected, {1: ReceiptRejection(quantity: ExactQuantity.parse('5'), reason: 'Torn bags', again: true)});
+      expect(w.repo.orders.single.lines.single.replacedQuantity, ExactQuantity.parse('5'), reason: 'with the put-away in one act');
       expect(tester.takeException(), isNull, reason: 'nothing overflows');
     });
   }

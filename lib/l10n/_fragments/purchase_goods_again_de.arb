@@ -1,0 +1,17 @@
+{
+  "purchaseGoodsAgainCount": "{quantity} kommen noch einmal",
+  "purchaseGoodsAgainLinked": "{supplier} gibt an, ob diese Ware noch einmal geliefert wird.",
+  "purchaseGoodsAgainQuestion": "Was geschieht mit der abgelehnten Ware?",
+  "purchaseGoodsAgainYes": "Der Lieferant liefert sie noch einmal",
+  "purchaseGoodsAgainYesHint": "Die Menge ist in der Bestellung wieder offen.",
+  "purchaseGoodsAgainNo": "Die Sache ist abgeschlossen",
+  "purchaseGoodsAgainNoHint": "Die Ware ist in der Bestellung nicht offen. Wurde sie berechnet, schuldet Ihnen der Lieferant eine Gutschrift.",
+  "purchaseGoodsAgainMissing": "Bitte geben Sie an, was mit der abgelehnten Ware geschieht.",
+  "purchaseGoodsAgainOpen": "Sie wird doch noch einmal geliefert",
+  "purchaseGoodsAgainStop": "Sie kommt nicht mehr",
+  "purchaseGoodsAgainClosedLine": "Abgelehnt und abgeschlossen: {quantity} {item}",
+  "purchaseGoodsAgainOpenLine": "Abgelehnt und noch einmal erwartet: {quantity} {item}",
+  "purchaseGoodsAgainStopTitle": "Kommt diese Ware nicht mehr?",
+  "purchaseGoodsAgainStopText": "{quantity} {item} sind dann in der Bestellung nicht mehr offen. Wurde die Ware berechnet, schuldet Ihnen der Lieferant eine Gutschrift.",
+  "purchaseGoodsAgainCame": "An ihrer Stelle ist schon andere Ware angekommen. Das lässt sich nicht mehr zurücknehmen."
+}

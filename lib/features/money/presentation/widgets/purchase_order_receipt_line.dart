@@ -13,6 +13,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../domain/purchase_order.dart';
 import '../../domain/purchase_order_receipt.dart';
+import 'purchase_goods_again.dart';
 import 'purchase_labels.dart';
 
 /// The window width from which a line stands as one row.
@@ -29,6 +30,7 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
     required this.fields,
     required this.accepted,
     required this.rejects,
+    required this.again,
     super.key,
   });
 
@@ -42,6 +44,9 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
 
   /// Whether the line rejects anything, so its reason is asked.
   final bool Function() rejects;
+
+  /// Whether the supplier sends others for what is rejected: asked, or who says it.
+  final Widget again;
 
   @override
   Widget build(BuildContext context) {
@@ -86,6 +91,8 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
                 label: context.l10n.purchaseOrderReceiveRejectionReason,
                 maxLength: TextLimits.goodsReceiptRejectionReason,
               ),
+              const FormGap.small(),
+              again,
             ],
           ],
         );
@@ -118,6 +125,7 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
           key: ValueKey('purchase-order-receive-ordered-${line.lineNo}'),
           style: theme.bodySmall,
         ),
+        PurchaseLineComesAgain(line: line),
         if (!taken.isNegative)
           Text(
             l10n.purchaseOrderReceiveAccepted(purchaseQuantityInUnit(l10n, format, taken, line.unit)),

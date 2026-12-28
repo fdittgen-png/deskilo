@@ -40025,6 +40025,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderCancelAction => 'Cancel the order';
 
   @override
+  String get orderCancelBuyerDone =>
+      'Your customer\'s own order is already complete or closed, so this order can no longer be cancelled.';
+
+  @override
   String get orderCancelKeep => 'Keep the order';
 
   @override
@@ -47202,6 +47206,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseEntryWhoPaid => 'Who paid?';
+
+  @override
+  String get purchaseGoodsAgainCame =>
+      'Others already arrived in their place, so this can no longer be taken back.';
+
+  @override
+  String purchaseGoodsAgainClosedLine(String quantity, String item) {
+    return 'Rejected and closed: $quantity of $item';
+  }
+
+  @override
+  String purchaseGoodsAgainCount(String quantity) {
+    return '$quantity come again';
+  }
+
+  @override
+  String purchaseGoodsAgainLinked(String supplier) {
+    return '$supplier says whether these goods are sent again.';
+  }
+
+  @override
+  String get purchaseGoodsAgainMissing =>
+      'Please say what happens with the rejected goods.';
+
+  @override
+  String get purchaseGoodsAgainNo => 'The matter is closed';
+
+  @override
+  String get purchaseGoodsAgainNoHint =>
+      'They are not open on the order. If they were billed, the supplier owes you a credit note.';
+
+  @override
+  String get purchaseGoodsAgainOpen => 'They are sent again after all';
+
+  @override
+  String purchaseGoodsAgainOpenLine(String quantity, String item) {
+    return 'Rejected and sent again: $quantity of $item';
+  }
+
+  @override
+  String get purchaseGoodsAgainQuestion =>
+      'What happens with the rejected goods?';
+
+  @override
+  String get purchaseGoodsAgainStop => 'They do not come any more';
+
+  @override
+  String purchaseGoodsAgainStopText(String quantity, String item) {
+    return '$quantity of $item are then no longer open on the order. If they were billed, the supplier owes you a credit note.';
+  }
+
+  @override
+  String get purchaseGoodsAgainStopTitle => 'Do these goods not come any more?';
+
+  @override
+  String get purchaseGoodsAgainYes => 'The supplier sends them again';
+
+  @override
+  String get purchaseGoodsAgainYesHint =>
+      'The quantity is open again on the order.';
 
   @override
   String get purchaseLinkInbox => 'Link a received invoice';
@@ -68373,6 +68437,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stockReversalAgainWhole =>
       'The order names the pieces of this line: only the whole line can be sent again, not a part of it.';
+
+  @override
+  String get stockReversalAgainWholeAccepted =>
+      'This line is delivered whole only, and at least a part of it was accepted: it cannot be sent again.';
 
   @override
   String get stockReversalAgainYes => 'They are sent again';

@@ -51,5 +51,6 @@
   "stockReversalAgainNoDelivery": "Questa merce non è uscita con una consegna di un ordine, quindi non può essere inviata di nuovo. Scelga «La questione è chiusa».",
   "stockReversalAgainNotCorrected": "L'ordine di questa merce è chiuso o annullato: questo reso non può più essere corretto.",
   "stockReversalAgainAccepted": "Il cliente ha accettato il resto: si possono inviare di nuovo al massimo {quantity} {unit}. Se ne riprende di più, lo faccia in un reso a parte con «La questione è chiusa».",
-  "stockReversalAgainAllAccepted": "Il cliente ha accettato questa merce. Non viene inviata di nuovo: la questione è chiusa. La accrediti con una nota di credito se è stata fatturata."
+  "stockReversalAgainAllAccepted": "Il cliente ha accettato questa merce. Non viene inviata di nuovo: la questione è chiusa. La accrediti con una nota di credito se è stata fatturata.",
+  "stockReversalAgainWholeAccepted": "Questa riga viene consegnata solo per intero e almeno una parte è stata accettata: non può essere inviata di nuovo."
 }
