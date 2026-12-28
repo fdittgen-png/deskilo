@@ -387,12 +387,11 @@ class _WorkspaceSettingsScreenState
           } on WorkspaceSettingsConflict catch (caught, caughtStack) {
             TraceLogger.instance.log(TraceLevel.info, 'workspace', 'workspace_settings_screen: WorkspaceSettingsConflict handled', error: caught, stackTrace: caughtStack);
             // Nothing was written; everything typed stays on screen.
-            if (mounted) {
-              AppSnack.error(
-                context,
-                l10n.workspaceSettingsConflict,
-              );
-            }
+            if (mounted) AppSnack.error(context, l10n.workspaceSettingsConflict);
+            return;
+          } on WhatsappGroupNotShown catch (caught, caughtStack) {
+            TraceLogger.instance.log(TraceLevel.info, 'workspace', 'workspace_settings_screen: WhatsappGroupNotShown handled', error: caught, stackTrace: caughtStack);
+            if (mounted) AppSnack.error(context, l10n.workspaceWhatsappGroupNotShown);
             return;
           }
           ref

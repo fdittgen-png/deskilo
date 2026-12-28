@@ -36,6 +36,7 @@ import 'app/space_rental/room_rate_card.dart' show openRoomRateCardFromApp;
 import 'app/take_on_wiring.dart';
 import 'app/till_wiring.dart';
 import 'app/time_drafts_wiring.dart';
+import 'app/whatsapp_groups_wiring.dart';
 import 'core/cache/read_retry.dart';
 import 'core/files/file_saver.dart';
 import 'core/instance/tax_reference_bundle_asset.dart';
@@ -183,7 +184,7 @@ Future<void> main() async {
         privateValuesFromAccount, // #2552
         eventSourceOpenersFromMoney, // #2573
         ...realtimeWiringFromApp, // #2495
-        ...recorderTargetsFromApp, employmentFromApp, // #4158
+        ...recorderTargetsFromApp, employmentFromApp, whatsappGroupsFromApp, // #4158
         ...featureSheetsFromApp, clientRecordsFromApp, clientRecordDisposalFromApp, clientRecordHoldsFromApp, // #2495, #4182
       ],
       child: const DeskiloRoot(),

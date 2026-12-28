@@ -30,6 +30,8 @@ begin
       w.whatsapp_group, w.invite_code]) n
      where char_length(trim(coalesce(n, ''))) >= 3
     union
+    select lower(k) from public.whatsapp_link_words(p_workspace_id) k
+    union
     select distinct lower(trim(v)) from public.members m
       left join public.profiles p on p.id = m.user_id
       left join auth.users u on u.id = m.user_id,

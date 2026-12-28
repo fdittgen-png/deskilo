@@ -27534,6 +27534,10 @@
   "@eventTypeUsageRecordDelete": {
     "description": "#833 - event type: removing a usage record"
   },
+  "eventTypeWhatsappLinkBroken": "WhatsApp link does not work",
+  "@eventTypeWhatsappLinkBroken": {
+    "description": "The type name of the notice in the feed."
+  },
   "eventUsageCorrectionLine": "{actor} asks to be billed {to} instead of {from}",
   "@eventUsageCorrectionLine": {
     "description": "#833 - feed line for an early-departure request",
@@ -27596,6 +27600,19 @@
         "type": "int"
       }
     }
+  },
+  "eventWhatsappLinkBroken": "People say that the link of the WhatsApp group {name} does not work. Copy a new one in WhatsApp and replace it in the settings.",
+  "@eventWhatsappLinkBroken": {
+    "description": "The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventWhatsappLinkBrokenEnded": "Replaced",
+  "@eventWhatsappLinkBrokenEnded": {
+    "description": "Suffix of the notice once the group has a new link."
   },
   "eventsDecisionsHidden": "{count, plural, one{{count} more to decide, hidden by the filter. Show all} other{{count} more to decide, hidden by the filter. Show all}}",
   "@eventsDecisionsHidden": {
@@ -103622,6 +103639,10 @@
   "workspaceWhatsappGroupLabel": "WhatsApp group link",
   "@workspaceWhatsappGroupLabel": {
     "description": "Label of the WhatsApp-group invite-link field in the workspace settings (#231)."
+  },
+  "workspaceWhatsappGroupNotShown": "Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.",
+  "@workspaceWhatsappGroupNotShown": {
+    "description": "Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel."
   },
   "workspaceWhatsappGroupTitle": "WhatsApp group",
   "@workspaceWhatsappGroupTitle": {

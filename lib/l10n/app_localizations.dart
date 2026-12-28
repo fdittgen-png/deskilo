@@ -31018,6 +31018,12 @@ abstract class AppLocalizations {
   /// **'Usage record removal'**
   String get eventTypeUsageRecordDelete;
 
+  /// The type name of the notice in the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp link does not work'**
+  String get eventTypeWhatsappLinkBroken;
+
   /// #833 - feed line for an early-departure request
   ///
   /// In en, this message translates to:
@@ -31047,6 +31053,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{current}/{required, plural, one{1 validation} other{{required} validations}}'**
   String eventValidations(int current, int required);
+
+  /// The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.
+  ///
+  /// In en, this message translates to:
+  /// **'People say that the link of the WhatsApp group {name} does not work. Copy a new one in WhatsApp and replace it in the settings.'**
+  String eventWhatsappLinkBroken(String name);
+
+  /// Suffix of the notice once the group has a new link.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced'**
+  String get eventWhatsappLinkBrokenEnded;
 
   /// Button in the alerts when the category filter leaves out requests the reader has to decide; it lifts the filter.
   ///
@@ -120852,6 +120870,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp group link'**
   String get workspaceWhatsappGroupLabel;
+
+  /// Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.'**
+  String get workspaceWhatsappGroupNotShown;
 
   /// Section title of the WhatsApp-group block on the workspace settings screen (#231). WhatsApp is a brand name.
   ///
