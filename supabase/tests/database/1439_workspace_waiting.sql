@@ -189,7 +189,7 @@ create function pg_temp.sources(w jsonb) returns text language sql as $f$
 
 select is((select w -> 'failed' from said where n = 1), '[]'::jsonb, 'the owner reads every source');
 select is(pg_temp.sources((select w from said where n = 1)),
-  'accountingConnections,bankLines,eInvoiceInbox,linkRequests,linkedInvoices,members,placeOffers,purchaseApprovals,reversals,rightsRequests,settlementReviews,stockCountTasks,stockCounts,stockLow,stockTransfers,vatReturns',
+  'accountingConnections,bankLines,eInvoiceInbox,goodsProofs,linkRequests,linkedInvoices,members,placeOffers,purchaseApprovals,reversals,rightsRequests,settlementReviews,stockCountTasks,stockCounts,stockLow,stockTransfers,vatReturns',
   'and has a figure of each');
 select is(pg_temp.differs(1), '', 'each figure of the owner is what the single read gives');
 select is((select string_agg(source, ',' order by source collate "C") from single
@@ -257,7 +257,7 @@ do $$ begin
   update public.workspaces set feature_flags = feature_flags || '{"vatDeclarations": false, "stockManagement": false}' where id = pg_temp.u(101);
 end $$;
 select is(pg_temp.sources(pg_temp.waiting(1)),
-  'accountingConnections,bankLines,eInvoiceInbox,linkRequests,linkedInvoices,members,placeOffers,purchaseApprovals,reversals,rightsRequests,settlementReviews',
+  'accountingConnections,bankLines,eInvoiceInbox,goodsProofs,linkRequests,linkedInvoices,members,placeOffers,purchaseApprovals,reversals,rightsRequests,settlementReviews',
   'a function that is off gives no figure, and the stock is not read at all');
 select * from finish();
 rollback;
