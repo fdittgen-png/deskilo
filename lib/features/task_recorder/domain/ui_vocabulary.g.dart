@@ -3373,6 +3373,7 @@ const Set<String> uiKeys = {
   'invoice-credit-reason',
   'invoice-credit-reason-note',
   'invoice-credit-submit',
+  'invoice-delivery-term',
   'invoice-detail-due',
   'invoice-detail-einvoice-receipt',
   'invoice-detail-folded',

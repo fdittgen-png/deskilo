@@ -415,7 +415,7 @@ sealed class Invoice with _$Invoice implements SystemStamped {
       _ => null,
     },
     documentLanguage: row['document_language'] as String?, formatLocale: row['format_locale'] as String?, paper: row['paper'] as String?, keepsOriginal: row['keeps_original'] == true,
-    paymentMethod: JsonReader.of(row).stringOr('payment_method'),
+    paymentMethod: JsonReader.of(row).stringOr('payment_method'), deliveryTerm: _deliveryTermOf(row['parties']),
     totalCents: (row['total_cents'] as num).toInt(),
     currency: row['currency'] as String,
     memberName: row['member_name'] as String? ?? '',
@@ -446,10 +446,6 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     },
     correctionReason:
         (row['parties'] as Map?)?['correction_reason'] as String? ?? '',
-    deliveryTerm: switch ((row['parties'] as Map?)?['delivery_term']) {
-      {'code': final String code, 'place': final String place} => '$code $place',
-      _ => '',
-    },
     attendance: [
       for (final entry
           in ((row['details'] as Map?)?['attendance'] as List? ?? const []))
@@ -463,6 +459,12 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     ],
   );
 }
+
+/// The delivery term the [parties] of an invoice keep, its code and place as entered; '' when they name none.
+String _deliveryTermOf(Object? parties) => switch (parties) {
+  {'delivery_term': {'code': final String code, 'place': final String place}} => '$code $place',
+  _ => '',
+};
 
 /// The breakdown the documents render, one entry per rate: the SNAPSHOT wins
 /// when there is one (the signature covers it); only a pre-0072 invoice derives
