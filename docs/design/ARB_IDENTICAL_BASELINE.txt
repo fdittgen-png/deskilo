@@ -204,6 +204,7 @@ de validationScopeAdmins
 de vatDeclStatus
 de vatRateLabelField
 de vatRegisterEs347
+de whatsappGroupName
 de whatsappTitle
 de wordingSurfaceNavigation
 de workspaceConfigColName

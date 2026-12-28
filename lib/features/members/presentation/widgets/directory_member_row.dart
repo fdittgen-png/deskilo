@@ -220,30 +220,3 @@ class DirectoryMemberRow extends StatelessWidget {
     );
   }
 }
-
-/// Tappable card above the list opening the owner-set WhatsApp group
-/// (#231/#232); the caller renders it only when a link is configured.
-class DirectoryGroupTile extends StatelessWidget {
-  const DirectoryGroupTile({super.key, required this.onOpen});
-
-  final VoidCallback onOpen;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Card(
-      key: const ValueKey('directory-group'),
-      margin: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.screenGutter,
-        vertical: AppSpacing.sm,
-      ),
-      child: ListTile(
-        key: const ValueKey('directory-open-group'),
-        leading: const Icon(Icons.groups_outlined),
-        title: Text(l10n.directoryOpenGroup),
-        trailing: const Icon(Icons.open_in_new),
-        onTap: onOpen,
-      ),
-    );
-  }
-}

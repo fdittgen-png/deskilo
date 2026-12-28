@@ -31,7 +31,7 @@ Vuole vedere chi c'è nel suo spazio di lavoro, chi è presente oggi e chi sta p
 
 - Sono elencati solo i membri attivi, in ordine alfabetico.
 - L'elenco non mostra alcun indirizzo e-mail. Gli amministratori e i proprietari trovano una persona con il suo indirizzo e lo leggono nella pagina di quella persona. I membri non vedono alcun indirizzo: tra membri, il contatto resta su scelta.
-- Se il suo proprietario ha configurato un gruppo WhatsApp, una riga **Apri il gruppo WhatsApp** compare sopra l'elenco.
+- I gruppi WhatsApp destinati a lei stanno sopra l'elenco. Un tocco apre il gruppo in WhatsApp; nel menu della riga ci sono **Ci sono già** e **Il link non funziona**.
 
 **Vedi anche:** [La pagina di un membro](help:user.collaborate.member-page) · [Scrivere a un membro](help:user.collaborate.contact)
 

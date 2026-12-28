@@ -21,6 +21,7 @@ import '../../domain/invitation_message.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
+import '../../providers/community_groups_list.dart';
 import '../../providers/workspace_providers.dart';
 import '../widgets/new_member_defaults_tiles.dart';
 import '../widgets/workspace_form_group.dart';
@@ -41,6 +42,8 @@ class WorkspaceParameterTiles {
     required this.helpTopic,
     required this.onCountryPicked,
     required this.onTemplateLang,
+    required this.workspaceId,
+    required this.onGroupsChanged,
   });
 
   final WorkspaceSettingsHost host;
@@ -55,6 +58,12 @@ class WorkspaceParameterTiles {
 
   /// Pages the invitation draft to another language.
   final ValueChanged<String> onTemplateLang;
+
+  /// The business whose settings these are.
+  final String workspaceId;
+
+  /// After a change of a WhatsApp group: the row of the business may have moved with it.
+  final VoidCallback onGroupsChanged;
 
   BuildContext get context => host.context;
   WidgetRef get ref => host.ref;
@@ -198,36 +207,16 @@ class WorkspaceParameterTiles {
                   const SizedBox(height: AppSpacing.xl),
                   ]);
 
-  /// The community: the WhatsApp group and the invitation message.
+  /// The community: the WhatsApp groups and the invitation message.
   WorkspaceFormGroup _community(AppLocalizations l10n) =>
                   WorkspaceFormGroup(id: 'community', title: l10n.uxWorkspaceCommunity, icon: Icons.forum_outlined, hasFields: true, children: [
-                  // #231 — the community's WhatsApp group; the link is
-                  // shown to members in the directory (#232).
-                  Text(
-                    l10n.workspaceWhatsappGroupTitle,
-                    style: Theme.of(context).textTheme.titleMedium,
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    l10n.workspaceWhatsappGroupHelper,
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                  const SizedBox(height: AppSpacing.md),
-                  AppTextField(
-                    key: const Key('workspaceSettingsWhatsappGroup'),
-                    controller: form.whatsappGroup,
-                    enabled: !busy,
-                    keyboardType: TextInputType.url,
-                    label: l10n.workspaceWhatsappGroupLabel,
-                    help: HelpDot(helpTopic,
-                      anchor: HelpAnchor.workspaceWhatsappGroup,
+                  // each group is saved on its own, so nothing of it rides the Save of this page
+                  if (ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.whatsappIntegration))
+                    ref.watch(communityGroupsListProvider)(
+                      workspaceId: workspaceId,
+                      help: HelpDot(helpTopic, anchor: HelpAnchor.workspaceWhatsappGroup),
+                      afterChange: onGroupsChanged,
                     ),
-                    // The rule of the server; empty is valid and clears the link.
-                    validator: (value) =>
-                        form.acceptsWhatsappGroup(value?.trim() ?? '')
-                            ? null
-                            : (l10n.workspaceWhatsappGroupInvalid),
-                  ),
                   const SizedBox(height: AppSpacing.xl),
                   // 0049 — the invitation message template. Tags are
                   // listed as selectable chips; empty uses the localized

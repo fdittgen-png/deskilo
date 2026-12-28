@@ -31,7 +31,7 @@ You want to see who is in your workspace, who is here today and who is about to 
 
 - Only active members are listed, in alphabetical order.
 - No e-mail address stands in the list. Administrators and owners find a person by their address and read it on the person's own page. Members see no address: between members, contact stays opt-in.
-- If your owner set up a WhatsApp group, a **Open WhatsApp group** line sits above the list.
+- The WhatsApp groups meant for you stand above the list. A tap opens the group in WhatsApp; the menu of the line holds **I am in** and **The link does not work**.
 
 **See also:** [A member's page](help:user.collaborate.member-page) · [Writing to a member](help:user.collaborate.contact)
 

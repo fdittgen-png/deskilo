@@ -1330,7 +1330,7 @@ You want to see who is in your workspace, who is here today and who is about to 
 
 - Only active members are listed, in alphabetical order.
 - No e-mail address stands in the list. Administrators and owners find a person by their address and read it on the person's own page. Members see no address: between members, contact stays opt-in.
-- If your owner set up a WhatsApp group, a **Open WhatsApp group** line sits above the list.
+- The WhatsApp groups meant for you stand above the list. A tap opens the group in WhatsApp; the menu of the line holds **I am in** and **The link does not work**.
 
 **See also:** [A member's page](help:user.collaborate.member-page) · [Writing to a member](help:user.collaborate.contact)
 
@@ -6644,20 +6644,24 @@ You want your postal address on the paper the space sends out.
 
 **Audience:** Owner · Administrator with the permission
 
-You want members to find your community's WhatsApp group.
+You have one or more WhatsApp groups, and each person should find the ones meant for them.
 
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.en.b254ff59b.jpg)
 
 **Steps**
 
 1. In [Workspace](app:/workspace-settings?section=community), open **Community & invitations**.
-2. Paste the group's invite link into **WhatsApp group link**.
-3. Tap **Save**.
+2. Tap **Add a group** and enter the name, what the group is for and the **Invitation link**. In WhatsApp, open the group, tap its name and choose “Invite via link”.
+3. Under **For whom**, choose everybody, certain roles, or the people of an activity, a class, a course or a site.
+4. Tap **Save**. The line of a group opens its form again; its menu moves it up or down, shows its **QR code for the wall** and deletes it.
 
 **Good to know**
 
-- The link must be a chat.whatsapp.com invite link, otherwise the field says so.
-- Leave it empty to show nothing.
+- Each group is shown above the list of members, and only to the people it is for. Nobody else learns its name or its link.
+- The QR code leads to a page of DesKilo, which looks each time whether the group is meant for the person. A print stays right when you replace the link.
+- If you reset the link in WhatsApp, the old one stops working: enter the new one here. Do that too when a group for everybody becomes one for some.
+- The line of a group says how many people report that its link does not work.
+- **Older versions of the app** know one group only. The link of the group you choose there is also shown by them to people whose membership still waits or is paused. **None** shows them no link.
 
 **See also:** [Invitation message](help:user.workspace.settings.invitation-message)
 
@@ -12541,7 +12545,7 @@ You decide which of these channels exist in your space and who is asked to decid
 1. Open [Features](help:user.features.switch) and check the notification switches: **Push notifications**, **Member notifications**, **Events tab**, **Notification feed grouping**, **Payment reminders**, **Automatic payment reminders** and **WhatsApp integration**.
 2. Set the [validation rules](help:user.validation.overview): for each kind of request, how many validations are required and who may give them. This decides who is asked, and so who sees a decision waiting.
 3. Decide whether an administrator's or an owner's own request settles itself; see [Auto-validate an administrator's own request](help:user.validation.auto-validate-admin) and [Auto-validate an owner's own request](help:user.validation.auto-validate-owner). A request that is settled already never pings anyone.
-4. Write the invitation message members receive, and paste the community group link; see [Invitation message](help:user.workspace.settings.invitation-message) and [WhatsApp group](help:user.workspace.settings.whatsapp-group).
+4. Write the invitation message members receive, and add your WhatsApp groups; see [Invitation message](help:user.workspace.settings.invitation-message) and [WhatsApp group](help:user.workspace.settings.whatsapp-group).
 5. Switch on **Booking deletion requests** if members may ask to delete a past or checked-in booking: someone then has to answer.
 
 **Good to know**

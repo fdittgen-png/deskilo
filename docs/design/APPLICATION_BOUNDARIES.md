@@ -54,6 +54,7 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `me -> auth`
 - `me -> directory`
 - `me -> events`
+- `me -> members`
 - `me -> money`
 - `me -> profile`
 - `me -> reservations`

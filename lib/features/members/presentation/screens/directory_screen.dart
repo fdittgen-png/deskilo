@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/links/open_outside.dart';
 import '../../../../core/presence/presence_rules.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/settings/directory_windows.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -28,8 +28,10 @@ import '../../../workspace/providers/workspace_providers.dart';
 import '../../application/directory_card.dart';
 import '../../domain/directory_status.dart';
 import '../../providers/directory_providers.dart';
+import '../../providers/whatsapp_group_providers.dart';
 import '../member_profile_link.dart';
 import '../widgets/directory_member_row.dart';
+import '../widgets/my_whatsapp_groups.dart';
 
 
 /// Member directory (#224, epic #222): every member sees the workspace's
@@ -45,8 +47,8 @@ import '../widgets/directory_member_row.dart';
 ///
 /// Directory v2 (#232, epic #229) adds the self-set status line (#231)
 /// under the name, a tap-to-open public-profile sheet, swipe-right to
-/// WhatsApp on rows of sharing members, and the owner-configured
-/// WhatsApp-group tile (#231) above the list.
+/// WhatsApp on rows of sharing members, and the
+/// WhatsApp groups meant for the person above the list.
 ///
 /// Deliberately NOT role-gated (unlike /members, the owner management
 /// screen): visibility of names and WhatsApp numbers inside a workspace
@@ -139,10 +141,8 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
     final notesOn = ref
         .watch(enabledFeaturesSyncProvider)
         .contains(WorkspaceFeature.memberNotifications);
-    // The owner-set group link (#231) shows the tile for ALL members.
-    final groupUri = whatsappOn
-        ? ref.watch(currentWorkspaceProvider).value?.whatsappGroupUri
-        : null;
+    // The WhatsApp groups meant for the person; which they are the server says.
+    final groupsOf = whatsappOn ? ref.watch(currentWorkspaceProvider).value?.id : null;
     // Feature off → strip the numbers, so every whatsappUri-derived
     // affordance (row swipe, chat buttons, sheet) vanishes together.
     final profiles = whatsappOn
@@ -168,8 +168,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
             child: ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
-                if (groupUri != null)
-                  DirectoryGroupTile(onOpen: () => openOutside(context, ref, groupUri, domain: 'members')),
+                if (groupsOf != null) MyWhatsappGroups(workspaceId: groupsOf),
                 ..._searchAndNoOne(
                   l10n,
                   anyone: everyone.isNotEmpty,
@@ -308,6 +307,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
       ..invalidate(reservationsForMonthProvider)
       ..invalidate(directoryReservationsProvider)
       ..invalidate(targetNamesProvider);
+    unawaited(savedTo(ref, const [whatsappGroupsTable]));
     await ref.read(workspaceMembersProvider.future);
   }
 

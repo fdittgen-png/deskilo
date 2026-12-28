@@ -11,7 +11,7 @@ import '../../helpers/section_jump.dart';
 
 const _save = Key('workspaceSettingsSave');
 const _list = ValueKey('workspace-sections');
-const _whatsapp = Key('workspaceSettingsWhatsappGroup');
+const _invitation = Key('workspaceSettingsInvitationTemplate');
 
 /// The sections in the order of the list, "Business" first.
 const _order = ['business', 'general', 'payments', 'community', 'appearance', 'membership', 'tools', 'danger'];
@@ -76,12 +76,12 @@ void main() {
     await pumpWorkspaceSettings(tester, expand: false, byRoute: true, size: const Size(390, 500));
     await tester.tap(_row('community'));
     await _settle(tester);
-    final top = tester.getTopLeft(find.text('WhatsApp group')).dy;
+    final top = tester.getTopLeft(find.text('WhatsApp groups')).dy;
     await tester.drag(find.byType(SingleChildScrollView).first, const Offset(0, -300));
     await _settle(tester);
     await tapSection(tester, 'workspace-section-community');
     await _settle(tester);
-    expect(tester.getTopLeft(find.text('WhatsApp group')).dy, top);
+    expect(tester.getTopLeft(find.text('WhatsApp groups')).dy, top);
   });
 
   for (final width in [390.0, 1440.0]) {
@@ -95,7 +95,7 @@ void main() {
       expect(_mayPress(tester), isFalse);
       await tapSection(tester, 'workspace-section-community');
       await _settle(tester);
-      await tester.enterText(find.byKey(_whatsapp), 'https://chat.whatsapp.com/abc');
+      await tester.enterText(find.byKey(_invitation), 'Welcome');
       await tester.pump();
       expect(_mayPress(tester), isTrue);
       await tapSection(tester, 'workspace-section-business');
@@ -103,19 +103,6 @@ void main() {
       expect(_mayPress(tester), isTrue, reason: 'something is unsaved');
     });
   }
-
-  testWidgets('a refused field of another section is brought to the front at 390', (tester) async {
-    await _pump(tester, 390);
-    await tapSection(tester, 'workspace-section-community');
-    await _settle(tester);
-    await tester.enterText(find.byKey(_whatsapp), 'https://example.invalid/');
-    await tapSection(tester, 'workspace-section-business');
-    await _settle(tester);
-    expect(find.byKey(_whatsapp), findsNothing);
-    await tester.tap(find.byKey(_save));
-    await _settle(tester);
-    expect(find.text('Must be a chat.whatsapp.com invite link').hitTestable(), findsOneWidget);
-  });
 
   testWidgets('a country nobody can save is refused in its own section', (tester) async {
     await _pump(tester, 390);

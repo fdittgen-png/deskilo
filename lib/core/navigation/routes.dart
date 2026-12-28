@@ -268,6 +268,12 @@ abstract final class Routes {
   static const vat = '/vat';
   static const vatDeclarations = '/vat-declarations';
   static const workspaceCode = '/workspace-code';
+
+  /// The page behind the QR code of a WhatsApp group of a business; [whatsappGroupOf] fills both in.
+  static const whatsappGroup = '/whatsapp-group/:workspaceId/:groupId';
+
+  static String whatsappGroupOf(String groupId, {required String workspaceId}) =>
+      whatsappGroup.replaceFirst(':workspaceId', Uri.encodeComponent(workspaceId)).replaceFirst(':groupId', Uri.encodeComponent(groupId));
   static const workspaceOverview = '/workspace-overview';
   static const workspaceSettings = '/workspace-settings';
 

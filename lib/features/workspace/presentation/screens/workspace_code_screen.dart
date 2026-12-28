@@ -20,9 +20,9 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../core/ui/qr_png.dart';
 import '../../domain/invite_uri.dart';
 import '../../providers/workspace_providers.dart';
-import '../qr_png.dart';
 import '../widgets/invite_sheet.dart';
 
 /// Owner surface (#88): role-scoped invites. Every invite is bound to a

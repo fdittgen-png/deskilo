@@ -2001,7 +2001,7 @@ Usted decide qué canales existen en su espacio y a quién se le pide decidir qu
 1. Abra [Funciones](Guia-de-usuario#un-interruptor-de-función) y revise los interruptores de notificación: **Notificaciones push**, **Notificaciones entre miembros**, **Pestaña Eventos**, **Agrupación de notificaciones**, **Recordatorios de pago**, **Recordatorios de pago automáticos** e **Integración con WhatsApp**.
 2. Fije las [reglas de validación](Guia-de-usuario#reglas-de-validación-dominio-por-dominio): para cada tipo de solicitud, cuántas validaciones se exigen y quién puede darlas. Esto decide a quién se le pregunta, y por tanto quién ve una decisión pendiente.
 3. Decida si la solicitud de un administrador o de un propietario se resuelve por sí sola; véase [Autovalidar la solicitud de un administrador](Guia-de-usuario#validar-automáticamente-la-solicitud-de-un-administrador) y [Autovalidar la solicitud de un propietario](Guia-de-usuario#validar-automáticamente-la-solicitud-de-un-propietario). Una solicitud ya resuelta nunca avisa a nadie.
-4. Escriba el mensaje de invitación que reciben los miembros y pegue el enlace del grupo de la comunidad; véase [Mensaje de invitación](Guia-de-usuario#mensaje-de-invitación) y [Grupo de WhatsApp](Guia-de-usuario#grupo-de-whatsapp).
+4. Escriba el mensaje de invitación que reciben los miembros y añada sus grupos de WhatsApp; véase [Mensaje de invitación](Guia-de-usuario#mensaje-de-invitación) y [Grupo de WhatsApp](Guia-de-usuario#grupo-de-whatsapp).
 5. Active **Solicitudes de eliminación de reservas** si los miembros pueden pedir que se borre una reserva pasada o con registro de entrada: alguien tendrá entonces que responder.
 
 **Conviene saber**

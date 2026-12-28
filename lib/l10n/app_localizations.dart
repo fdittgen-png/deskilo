@@ -39532,7 +39532,7 @@ abstract class AppLocalizations {
   /// A guide step on the page of one record, while none is open; the kind comes from the page.
   ///
   /// In en, this message translates to:
-  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} file{file} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.'**
+  /// **'Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} file{file} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} whatsappGroup{WhatsApp group} other{one}} you mean.'**
   String guideHostOpenRecord(String kind);
 
   /// #1867 live guide host
@@ -39700,7 +39700,7 @@ abstract class AppLocalizations {
   /// The page of one record, named after the kind of record it shows.
   ///
   /// In en, this message translates to:
-  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} file{File} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}'**
+  /// **'{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} file{File} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} whatsappGroup{WhatsApp group} other{Record}}'**
   String guideRecordKind(String kind);
 
   /// The guides and their editor: guideSecondBody
@@ -85496,6 +85496,12 @@ abstract class AppLocalizations {
   /// **'import, csv, excel, spreadsheet, file size, move, migration, switch software'**
   String get searchWordsSettingTakeOnMaxRows;
 
+  /// Other words people search for when they mean the WhatsApp groups in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'chat, group link, invitation link, QR code, poster'**
+  String get searchWordsWhatsappGroups;
+
   /// #903 seat day timeline: seatDayAhead
   ///
   /// In en, this message translates to:
@@ -119203,6 +119209,342 @@ abstract class AppLocalizations {
   /// **'WhatsApp number'**
   String get whatsappFieldLabel;
 
+  /// A line among the first steps of a new member: it opens the page of the WhatsApp group meant for them.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the WhatsApp group'**
+  String get whatsappFirstStep;
+
+  /// For whom a group is.
+  ///
+  /// In en, this message translates to:
+  /// **'The people of an activity'**
+  String get whatsappForActivity;
+
+  /// For whom a group is.
+  ///
+  /// In en, this message translates to:
+  /// **'The people of a class'**
+  String get whatsappForClass;
+
+  /// For whom a group is: a course that is booked as a whole.
+  ///
+  /// In en, this message translates to:
+  /// **'The people of a course over several dates'**
+  String get whatsappForCourse;
+
+  /// For whom a group is.
+  ///
+  /// In en, this message translates to:
+  /// **'Everybody'**
+  String get whatsappForEverybody;
+
+  /// In place of the name of a class, course, activity or site that was deleted or is over.
+  ///
+  /// In en, this message translates to:
+  /// **'no longer there'**
+  String get whatsappForGone;
+
+  /// For whom a group is.
+  ///
+  /// In en, this message translates to:
+  /// **'Certain roles'**
+  String get whatsappForRoles;
+
+  /// For whom a group is.
+  ///
+  /// In en, this message translates to:
+  /// **'The people of a site'**
+  String get whatsappForSite;
+
+  /// For whom a group is, when this app does not know the kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Set in a newer version of the app'**
+  String get whatsappForUnknown;
+
+  /// Field of the form: which activity, class, course or site.
+  ///
+  /// In en, this message translates to:
+  /// **'Which one'**
+  String get whatsappForWhich;
+
+  /// Button in the settings, and the title of the form of a new group.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a group'**
+  String get whatsappGroupAdd;
+
+  /// After a report about a link that has been replaced already.
+  ///
+  /// In en, this message translates to:
+  /// **'This link was replaced in the meantime. Try the new one.'**
+  String get whatsappGroupBrokenReplaced;
+
+  /// After a person reported that a link does not work; it promises nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you, noted.'**
+  String get whatsappGroupBrokenThanks;
+
+  /// Title of the question before a group is deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the group “{name}”?'**
+  String whatsappGroupDeleteAsk(String name);
+
+  /// What goes with a deleted group.
+  ///
+  /// In en, this message translates to:
+  /// **'Its link goes with it, and so does what people said about it. A printed QR code then leads nowhere. The group in WhatsApp stays as it is.'**
+  String get whatsappGroupDeleteWhat;
+
+  /// Title of the form of a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the group'**
+  String get whatsappGroupEdit;
+
+  /// A change or an opening of a WhatsApp group failed for a technical reason.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Nothing was changed. Try again.'**
+  String get whatsappGroupFailed;
+
+  /// Field of the form of a group: for whom it is.
+  ///
+  /// In en, this message translates to:
+  /// **'For whom'**
+  String get whatsappGroupFor;
+
+  /// Under the field “For whom”.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose for whom the group is.'**
+  String get whatsappGroupForInvalid;
+
+  /// A save of a group that was deleted meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is no longer there. Close the form and look at the list again.'**
+  String get whatsappGroupGone;
+
+  /// Second of three sentences on the invitation link.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the link there and enter it here.'**
+  String get whatsappGroupHowCopy;
+
+  /// First of three sentences on the invitation link. WhatsApp's own words.
+  ///
+  /// In en, this message translates to:
+  /// **'In WhatsApp, open the group, tap its name and choose “Invite via link”.'**
+  String get whatsappGroupHowFind;
+
+  /// Third of three sentences on the invitation link.
+  ///
+  /// In en, this message translates to:
+  /// **'If you reset the link in WhatsApp, the old one stops working: then enter the new one here.'**
+  String get whatsappGroupHowReset;
+
+  /// Switch of the form of a group.
+  ///
+  /// In en, this message translates to:
+  /// **'In use'**
+  String get whatsappGroupInUse;
+
+  /// Under the switch “In use”.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off, nobody is shown the group.'**
+  String get whatsappGroupInUseHelp;
+
+  /// Under the name of a group the person said they are in.
+  ///
+  /// In en, this message translates to:
+  /// **'You said that you are in this group'**
+  String get whatsappGroupJoinedMark;
+
+  /// Field of the form of a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation link'**
+  String get whatsappGroupLink;
+
+  /// In the line of a group whose stored link is incomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The link is not a whole invitation'**
+  String get whatsappGroupLinkIncomplete;
+
+  /// Under the link field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the whole invitation link, as WhatsApp gives it: https://chat.whatsapp.com/…'**
+  String get whatsappGroupLinkInvalid;
+
+  /// After moving a group in a list that changed meanwhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody changed the groups in the meantime. This is the list as it is now.'**
+  String get whatsappGroupListChanged;
+
+  /// Menu entry and button: the person reports that the invitation link does not work.
+  ///
+  /// In en, this message translates to:
+  /// **'The link does not work'**
+  String get whatsappGroupMenuBroken;
+
+  /// Menu entry: takes back the report that the link does not work.
+  ///
+  /// In en, this message translates to:
+  /// **'The link works after all'**
+  String get whatsappGroupMenuBrokenBack;
+
+  /// Menu entry: the person says that they are in this WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'I am in'**
+  String get whatsappGroupMenuJoined;
+
+  /// Menu entry: takes back that the person is in this WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'I am not in any more'**
+  String get whatsappGroupMenuNotJoined;
+
+  /// Field of the form of a group.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get whatsappGroupName;
+
+  /// Under the name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name of at most 80 characters.'**
+  String get whatsappGroupNameInvalid;
+
+  /// A save by somebody without the right to it.
+  ///
+  /// In en, this message translates to:
+  /// **'You may not change the WhatsApp groups here.'**
+  String get whatsappGroupNotAllowed;
+
+  /// One and the same sentence for a WhatsApp group that is off, gone or not meant for the person.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is not open to you here. Ask the people who run the place.'**
+  String get whatsappGroupNotForYou;
+
+  /// A note under the button that opens the group.
+  ///
+  /// In en, this message translates to:
+  /// **'In WhatsApp the people of the group can see your telephone number.'**
+  String get whatsappGroupNumberSeen;
+
+  /// In the line of a group that is not in use.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off'**
+  String get whatsappGroupOff;
+
+  /// In the line of the group older versions of the app show.
+  ///
+  /// In en, this message translates to:
+  /// **'Shown in older versions of the app'**
+  String get whatsappGroupOlderMark;
+
+  /// Button that opens the invitation into the group.
+  ///
+  /// In en, this message translates to:
+  /// **'Open in WhatsApp'**
+  String get whatsappGroupOpen;
+
+  /// Title of the page behind the printed QR code.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp group'**
+  String get whatsappGroupPageTitle;
+
+  /// Field of the form of a group.
+  ///
+  /// In en, this message translates to:
+  /// **'What the group is for'**
+  String get whatsappGroupPurpose;
+
+  /// Under the field that says what the group is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter at most 300 characters.'**
+  String get whatsappGroupPurposeInvalid;
+
+  /// Menu entry and title: the printable QR code of a group.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code for the wall'**
+  String get whatsappGroupQr;
+
+  /// Shown when the image of the QR code of a WhatsApp group could not be shared or saved.
+  ///
+  /// In en, this message translates to:
+  /// **'The QR code could not be handed on.'**
+  String get whatsappGroupQrFailed;
+
+  /// Under the QR code.
+  ///
+  /// In en, this message translates to:
+  /// **'The code leads to a page of DesKilo, which looks each time whether the group is meant for the person. It stays right when you replace the link.'**
+  String get whatsappGroupQrHelp;
+
+  /// Read out in place of the QR code.
+  ///
+  /// In en, this message translates to:
+  /// **'QR code to the page of the group {name}'**
+  String whatsappGroupQrLabel(String name);
+
+  /// Button: hands the QR code on as an image, to print it.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the image'**
+  String get whatsappGroupQrShare;
+
+  /// In the line of a group whose link was reported.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 person says that the link does not work} other{{count} people say that the link does not work}}'**
+  String whatsappGroupReports(int count);
+
+  /// The advice after a group for everybody became one for some.
+  ///
+  /// In en, this message translates to:
+  /// **'Until now everybody could see the link of this group, and some may have kept it. Reset it in WhatsApp and enter the new one here.'**
+  String get whatsappGroupRestrictedAdvice;
+
+  /// Title of the advice after a group for everybody became one for some.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the link in WhatsApp'**
+  String get whatsappGroupRestrictedTitle;
+
+  /// Under the heading of the list of groups in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Each group is shown only to the people it is for, above the list of members.'**
+  String get whatsappGroupsIntro;
+
+  /// The list of groups in the settings is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'No group yet.'**
+  String get whatsappGroupsNone;
+
+  /// Heading of the list of groups in the settings.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp groups'**
+  String get whatsappGroupsTitle;
+
   /// Going on in WhatsApp from a conversation: About
   ///
   /// In en, this message translates to:
@@ -119425,6 +119767,24 @@ abstract class AppLocalizations {
   /// **'Please enter your WhatsApp number first.'**
   String get whatsappNumberFirst;
 
+  /// What the choice does, in neutral words. “None” is whatsappOlderNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Older versions of the app know one group only. The link of the group chosen here is also shown by them to people whose membership still waits or is paused. “None” shows them no link.'**
+  String get whatsappOlderHelp;
+
+  /// No group is shown by older versions of the app.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get whatsappOlderNone;
+
+  /// Heading and field: which group older versions of the app show.
+  ///
+  /// In en, this message translates to:
+  /// **'Older versions of the app'**
+  String get whatsappOlderTitle;
+
   /// Asked once when the person is back in DesKilo
   ///
   /// In en, this message translates to:
@@ -119436,6 +119796,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Yes, note it'**
   String get whatsappReturnYes;
+
+  /// One of the roles a group can be for.
+  ///
+  /// In en, this message translates to:
+  /// **'Members without another role'**
+  String get whatsappRoleMember;
 
   /// Error snackbar when saving the WhatsApp number fails
   ///
@@ -120936,36 +121302,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pick a time zone from the list'**
   String get workspaceTimezoneUnknown;
-
-  /// Helper under the WhatsApp-group section of the workspace settings screen (#231); the chat.whatsapp.com URL is a fixed technical shape.
-  ///
-  /// In en, this message translates to:
-  /// **'Shown to members so they can join the community\'s WhatsApp group. Paste the group\'s invite link (https://chat.whatsapp.com/…). Leave empty to show nothing.'**
-  String get workspaceWhatsappGroupHelper;
-
-  /// Validation error when the entered group link does not start with https://chat.whatsapp.com/ (#231).
-  ///
-  /// In en, this message translates to:
-  /// **'Must be a chat.whatsapp.com invite link'**
-  String get workspaceWhatsappGroupInvalid;
-
-  /// Label of the WhatsApp-group invite-link field in the workspace settings (#231).
-  ///
-  /// In en, this message translates to:
-  /// **'WhatsApp group link'**
-  String get workspaceWhatsappGroupLabel;
-
-  /// Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.'**
-  String get workspaceWhatsappGroupNotShown;
-
-  /// Section title of the WhatsApp-group block on the workspace settings screen (#231). WhatsApp is a brand name.
-  ///
-  /// In en, this message translates to:
-  /// **'WhatsApp group'**
-  String get workspaceWhatsappGroupTitle;
 
   /// Snackbar when the parsed plan fails the editor's placement rules client-side (#165)
   ///

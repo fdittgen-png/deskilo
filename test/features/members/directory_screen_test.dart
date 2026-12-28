@@ -23,6 +23,7 @@ import 'package:intl/intl.dart';
 import '../../helpers/fake_profile_repository.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/directory_screen.dart';
+import '../../helpers/whatsapp_groups.dart';
 
 
 /// Text of the chip under [key], or null when it does not render.
@@ -429,11 +430,9 @@ void main() {
   });
 
   testWidgets(
-      'the group tile appears when the workspace has a WhatsApp group '
-      'link and opens it through the link seam', (tester) async {
+      'the WhatsApp group meant for the person stands above the list and '
+      'opens through the link seam', (tester) async {
     final seeded = seedDirectory();
-    await seeded.workspace
-        .setWhatsappGroup('ws-1', 'https://chat.whatsapp.com/AbCdEf123');
     final launched = <Uri>[];
     await pumpDirectory(
       tester,
@@ -445,15 +444,16 @@ void main() {
         launched.add(uri);
         return true;
       },
+      whatsappGroups: groupsFor('student', groups: [everybody]),
     );
 
     expect(find.text('Open WhatsApp group'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('directory-group')));
+    await tester.tap(find.byKey(const ValueKey('whatsapp-group-all')));
     await tester.pumpAndSettle();
 
     expect(
       launched.single.toString(),
-      'https://chat.whatsapp.com/AbCdEf123',
+      everybody.link,
     );
   });
 

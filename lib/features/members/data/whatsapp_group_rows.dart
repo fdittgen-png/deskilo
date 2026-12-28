@@ -5,16 +5,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import '../domain/whatsapp_group.dart';
 
-/// For whom a group is; the id is absent once the class, course, activity or site was deleted.
-WhatsappAudience whatsappAudienceOf(Object? raw) {
-  final json = JsonReader.of(raw, context: 'whatsapp audience');
-  return WhatsappAudience(
-    WhatsappAudienceKind.fromDb(json.string('kind')),
-    id: json.stringOrNull('id'),
-    roles: [for (final role in json.list('roles')) '$role'],
-  );
-}
-
 /// One entry of my_whatsapp_groups_v1.
 MyWhatsappGroup myWhatsappGroupOf(Object? raw) {
   final json = JsonReader.of(raw, context: 'my_whatsapp_groups_v1');

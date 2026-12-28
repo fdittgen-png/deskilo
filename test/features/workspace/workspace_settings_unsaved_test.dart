@@ -32,7 +32,7 @@ Future<void> _back(WidgetTester tester) async {
 
 Future<void> _typeInGroup(WidgetTester tester) async {
   await toggleWorkspaceSettingsGroup(tester, 'community');
-  final field = find.byKey(const Key('workspaceSettingsWhatsappGroup'));
+  final field = find.byKey(const Key('workspaceSettingsInvitationTemplate'));
   await tester.ensureVisible(field);
   await _settle(tester);
   await tester.enterText(field, 'https://chat.whatsapp.com/AbcdEfgh1234');
