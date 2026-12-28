@@ -206,6 +206,11 @@ void main() {
         await _open(tester, w, size, movement: 'demo-stock-movement-9');
         await _tapOpen(tester);
         expect(find.text(_en.stockReversalAgainQuestion), findsOneWidget);
+        expect(
+          find.text('Mugs: 2 ${_en.standaloneUnitPiece}, MAIN-SHELF-A · Shelf A → ${_en.invoicingColCustomer}'),
+          findsOneWidget,
+          reason: 'what moved, how much of it, from where and where to, each in its place',
+        );
         await _choose(tester, 'stock-move-place', 'SHELF-A · Shelf A');
         await tester.enterText(find.byKey(const ValueKey('stock-reversal-quantity')), '1');
         await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
@@ -216,6 +221,7 @@ void main() {
         await _settle(tester);
         await tester.tap(find.byKey(const ValueKey('stock-reversal-again-yes')));
         await _settle(tester);
+        expect(find.text(_en.stockReversalAgainMissing), findsNothing, reason: 'it is answered');
         await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
         await _settle(tester);
         final made = (await w.reversals.reversible('ws-1', ['demo-stock-movement-9']))['demo-stock-movement-9']!;
@@ -238,7 +244,7 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('stock-reversal-again-yes')));
         await tester.tap(find.byKey(const ValueKey('stock-reversal-submit')));
         await _settle(tester);
-        expect(find.text(accepted), findsNWidgets(2), reason: 'and again at the answer');
+        expect(find.text(accepted), findsOneWidget, reason: 'as the problem of the answer, and not a second time');
         expect(w.ledger.balance('demo-item-mugs', 'demo-place-shelf').text, '10', reason: 'nothing moved');
       });
 
