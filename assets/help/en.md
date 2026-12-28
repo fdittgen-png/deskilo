@@ -7089,6 +7089,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 
 - It carries settings and the floor plan. It never holds members, bookings or money data, nor the invite code or payment credentials.
 - With **Configuration in the space file** on, the file also carries tariffs, VAT rates, rules, roles, your own units, your activities, services and passes, and the rooms for classes. A teacher, a customer, a sold pass and a counter never travel, and a price keeps its currency: a space that counts in another one gives its own.
+- The lists you set up travel as well: item groups and variants, expense categories, customer groups, payment terms, charges, guest passes and the prices of places. Item codes, recipes, reports and everything of the till stay, and so does a price agreed for one teacher.
 - The file is saved on your device.
 
 **See also:** [Import the space (XML)](help:user.workspace.export.space-import)
@@ -7108,7 +7109,7 @@ You want to apply an exported file to a space.
 **Good to know**
 
 - It replaces the current floor plan and overwrites the settings. This cannot be undone.
-- What this space has under the same name stays as it is, and so does what was changed here. Afterwards **Not applied** names each row that stayed out and why, with **Set up** next to what you complete here. A template applied to a space answers in the same way, and lists the classes that still need a teacher under **Still to be done here**.
+- What this space has under the same name stays as it is, and so does what was changed here. The preview names each row that stays out and why, and afterwards **Not applied** names them again, with **Set up** next to what you complete here. A template applied to a space answers in the same way, and lists the classes that still need a teacher under **Still to be done here**.
 - Once a space has bookings, only the configuration is applied. The floor plan is kept, and the app says so.
 - A file that is not readable, or not from DesKilo, is refused with a clear message.
 - When the file carries a configuration and **Configuration in the space file** is off in this space, the app asks first: **Switch it on and apply** applies it, **Import without the configuration** imports the rest, and the preview then reads “Configuration: not applied.” Only somebody who may change the configuration is offered to switch it on.
@@ -9924,6 +9925,7 @@ You settled the configuration on one side and want the other to have it.
 **Good to know**
 
 - A deployment always goes into the side you stand on. Nothing can be pushed onto the other side by mistake.
+- The preview names each row that stays out, with the reason; after the deployment you read the same again.
 - Every deployment lands in the **Journal**. **Roll back** on the latest one puts back what the side held before.
 - Floor plans are merged: what only this side has is kept, because a seat may hold a booking. Badge tags never travel.
 - Members, bookings, invoices, payments, events and credentials never travel.
