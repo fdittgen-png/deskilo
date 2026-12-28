@@ -22,5 +22,9 @@
   "counterPaymentReverse": "Storna questo pagamento",
   "counterPaymentReverseConfirm": "Stornare il pagamento {number}? I suoi mezzi di pagamento vengono restituiti dal cassetto e l'importo torna dovuto sulla fattura. Non si può annullare.",
   "counterPaymentReversed": "Pagamento stornato: scontrino {number}",
+  "tillReceiptPaysInvoice": "Pagamento della fattura {number}",
+  "tillReceiptPaymentBack": "Pagamento della fattura {number} stornato",
+  "counterPaymentListed": "Pagamento di fattura {number}",
+  "counterPaymentListedBack": "Pagamento di fattura {number}, storna {original}",
   "tillOpSettleInvoice": "incasso di una fattura"
 }

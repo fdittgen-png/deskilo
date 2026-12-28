@@ -1087,7 +1087,7 @@ constraint counter_tse_transactions.counter_tse_transactions_qr_code_data_check 
 constraint counter_tse_transactions.counter_tse_transactions_signature_algorithm_check CHECK (((signature_algorithm IS NULL) OR (char_length(signature_algorithm) <= 100)))
 constraint counter_tse_transactions.counter_tse_transactions_signature_value_check CHECK (((signature_value IS NULL) OR (char_length(signature_value) <= 2000)))
 constraint counter_tse_transactions.counter_tse_transactions_state_check CHECK ((state = ANY (ARRAY['requested'::text, 'unknown'::text, 'signed'::text, 'failed'::text, 'cancelled'::text])))
-constraint counter_tse_transactions.counter_tse_transactions_transfer_kind CHECK (((transfer_kind IS NULL) OR (transfer_kind = ANY (ARRAY['refund'::text, 'paid_in'::text, 'paid_out'::text, 'invoice_payment'::text]))))
+constraint counter_tse_transactions.counter_tse_transactions_transfer_kind CHECK (((transfer_kind IS NULL) OR (transfer_kind = ANY (ARRAY['refund'::text, 'paid_in'::text, 'paid_out'::text, 'invoice_payment'::text, 'invoice_payment_reversal'::text]))))
 constraint counter_tse_transactions.counter_tse_transactions_tss_serial_number_check CHECK (((tss_serial_number IS NULL) OR (char_length(tss_serial_number) <= 200)))
 constraint counter_tse_transactions.counter_tse_transactions_tx_id_key UNIQUE (tx_id)
 constraint counter_tse_transactions.counter_tse_transactions_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -5873,8 +5873,8 @@ routine public.counter_goods_parts(p_workspace_id uuid, p_item_id uuid, p_varian
 routine public.counter_goods_return_v1(p_workspace_id uuid, p_request_id uuid, p_correction_id uuid, p_lines jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:712e35aeb180
 routine public.counter_invoice_given_back(p_workspace_id uuid, p_invoice_id uuid) -> bigint | function | definer | stable | exec:service_role | body:d035e8159570
 routine public.counter_invoice_part_confirm(p_event_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:service_role | body:ef2ef0133ea0
-routine public.counter_invoice_payment_reverse_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_receipt_id uuid, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ec8659ead201
-routine public.counter_invoice_payment_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_invoice_id uuid, p_amount_minor bigint, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1b93ec0a35de
+routine public.counter_invoice_payment_reverse_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_receipt_id uuid, p_approval_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:60ea15823605
+routine public.counter_invoice_payment_v1(p_workspace_id uuid, p_request_id uuid, p_till_session_id uuid, p_invoice_id uuid, p_amount_minor bigint, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ececa9b0a9ad
 routine public.counter_item_lots_v1(p_workspace_id uuid, p_item_id uuid, p_till_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0e5d55f1597e
 routine public.counter_journal_append(p_workspace_id uuid, p_stream text, p_kind text, p_ref_id uuid, p_body jsonb) -> counter_journal_entries | function | definer | volatile | exec:service_role | body:3693ac39dd41
 routine public.counter_journal_archive_v1(p_workspace_id uuid, p_close_entry_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:128578e2f7dc
@@ -5983,7 +5983,7 @@ routine public.counter_tse_session_closed() -> trigger | function | definer | vo
 routine public.counter_tse_status_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c846ec7f1cad
 routine public.counter_tse_sweep_v1(p_workspace_id uuid, p_limit integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f3ea41a3cc8a
 routine public.counter_tse_transactions_final_guard() -> trigger | function | invoker | volatile | exec:service_role | body:5d0ac3f893d8
-routine public.counter_tse_transfer_begin_v1(p_workspace_id uuid, p_request_id uuid, p_call jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d41c0a372abf
+routine public.counter_tse_transfer_begin_v1(p_workspace_id uuid, p_request_id uuid, p_call jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2a76337b40ad
 routine public.counter_tse_transfer_data(p_amounts jsonb, p_currency text) -> jsonb | function | invoker | immutable | exec:service_role | body:35c3ee93949c
 routine public.counter_tse_transfer_signed(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_data jsonb) -> counter_tse_transactions | function | invoker | stable | exec:service_role | body:2a58bf96c235
 routine public.counter_tse_tx_brief(p_tx counter_tse_transactions) -> jsonb | function | definer | stable | exec:service_role | body:5106d2f5938c
@@ -10140,6 +10140,7 @@ trigger setting_definitions.zz_system_columns_stamp CREATE TRIGGER zz_system_col
 trigger setting_values.business_kind_setting_check CREATE TRIGGER business_kind_setting_check BEFORE INSERT OR UPDATE OF value ON public.setting_values FOR EACH ROW WHEN ((new.key = ANY (ARRAY['business.kind'::text, 'business.more_kinds'::text]))) EXECUTE FUNCTION business_kind_setting_check()
 trigger setting_values.counter_commissioning_mode_guard CREATE TRIGGER counter_commissioning_mode_guard BEFORE INSERT OR UPDATE ON public.setting_values FOR EACH ROW EXECUTE FUNCTION counter_commissioning_mode_guard()
 trigger setting_values.counter_journal_on_setting CREATE TRIGGER counter_journal_on_setting AFTER INSERT ON public.setting_values FOR EACH ROW EXECUTE FUNCTION counter_journal_on_event()
+trigger setting_values.counter_journal_on_setting_changed CREATE TRIGGER counter_journal_on_setting_changed AFTER UPDATE ON public.setting_values FOR EACH ROW WHEN ((old.value IS DISTINCT FROM new.value)) EXECUTE FUNCTION counter_journal_on_event()
 trigger setting_values.refresh_public_kinds CREATE TRIGGER refresh_public_kinds AFTER INSERT OR UPDATE ON public.setting_values FOR EACH ROW WHEN ((new.key = ANY (ARRAY['business.kind'::text, 'business.more_kinds'::text]))) EXECUTE FUNCTION refresh_public_profile_cards()
 trigger setting_values.refresh_public_kinds_removed CREATE TRIGGER refresh_public_kinds_removed AFTER DELETE ON public.setting_values FOR EACH ROW WHEN ((old.key = ANY (ARRAY['business.kind'::text, 'business.more_kinds'::text]))) EXECUTE FUNCTION refresh_public_profile_cards()
 trigger setting_values.setting_values_room_hire_service CREATE TRIGGER setting_values_room_hire_service BEFORE INSERT OR UPDATE OF value ON public.setting_values FOR EACH ROW WHEN ((new.key = 'sessions.room_hire_service'::text)) EXECUTE FUNCTION session_room_hire_service_check()

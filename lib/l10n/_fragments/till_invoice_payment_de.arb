@@ -22,5 +22,9 @@
   "counterPaymentReverse": "Diese Zahlung zurückbuchen",
   "counterPaymentReverseConfirm": "Zahlung {number} zurückbuchen? Ihre Zahlungsmittel werden aus der Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Das kann nicht rückgängig gemacht werden.",
   "counterPaymentReversed": "Zahlung zurückgebucht: Beleg {number}",
+  "tillReceiptPaysInvoice": "Zahlung der Rechnung {number}",
+  "tillReceiptPaymentBack": "Zahlung der Rechnung {number} zurückgebucht",
+  "counterPaymentListed": "Rechnungszahlung {number}",
+  "counterPaymentListedBack": "Rechnungszahlung {number}, bucht {original} zurück",
   "tillOpSettleInvoice": "Zahlung einer Rechnung annehmen"
 }

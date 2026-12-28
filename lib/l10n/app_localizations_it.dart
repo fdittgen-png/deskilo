@@ -13021,6 +13021,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String counterPaymentListed(String number) {
+    return 'Pagamento di fattura $number';
+  }
+
+  @override
+  String counterPaymentListedBack(String number, String original) {
+    return 'Pagamento di fattura $number, storna $original';
+  }
+
+  @override
   String get counterPaymentReverse => 'Storna questo pagamento';
 
   @override
@@ -76365,6 +76375,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String tillReceiptPaidLine(String tender, String amount) {
     return '$tender: $amount';
+  }
+
+  @override
+  String tillReceiptPaymentBack(String number) {
+    return 'Pagamento della fattura $number stornato';
+  }
+
+  @override
+  String tillReceiptPaysInvoice(String number) {
+    return 'Pagamento della fattura $number';
   }
 
   @override

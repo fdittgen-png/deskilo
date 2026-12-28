@@ -73,7 +73,9 @@ DSFinV-K (BMF-Bekanntmachung vom 30. Oktober 2026 zur Version 3.0).
    **Ein- und Auszahlungen** als eigene Transaktionen (Geldtransfer).
 6. **Zahlung einer Rechnung an der Kasse**: als eigener Beleg, von der TSE als Forderungsauflösung signiert, mit dem
    Betrag je Zahlart und ohne Aufteilung nach Umsatzsteuer (die Steuer stand auf der Rechnung). Sie zählt nicht als
-   Umsatz. Die Stornierung einer solchen Zahlung ist an einer deutschen Kasse noch nicht möglich.
+   Umsatz. Wird eine solche Zahlung zurückgebucht, signiert die TSE dies
+   vor der Belegnummer ebenso, mit negativen Beträgen je Zahlart; der eigene Beleg verweist auf die Zahlung, und die Lade der
+   offenen Schicht zahlt den Betrag aus.
 
 ## 7. Ausfall der TSE (AEAO zu § 146a Nr. 1.14)
 
@@ -112,6 +114,7 @@ DSFinV-K (BMF-Bekanntmachung vom 30. Oktober 2026 zur Version 3.0).
 | #4932 | Inbetriebnahme mit Nachweisen und Ausnahmen; Ausfallgrenze |
 | B6 | Erster Belegdruck mit TSE-Werten und QR-Code aus dem unveränderlichen Beleg |
 | #5016 | Zahlung einer Rechnung an der Kasse als Forderungsauflösung signiert |
+| #4934 | Zurückgebuchte Zahlung einer Rechnung signiert, in der DSFinV-K negativ und mit Verweis auf die Zahlung |
 | #4370, #4934 | DSFinV-K-Export nach Aufzeichnungsdatum (2.4 und 3.0), Exportprotokoll, Mitteilungsbogen |
 
 ## 10. Offene Punkte (nicht durchgeführt)

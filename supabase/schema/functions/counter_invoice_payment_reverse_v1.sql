@@ -31,6 +31,7 @@ declare
   v_amount bigint;
   v_left bigint;
   v_second jsonb;
+  v_tse public.counter_tse_transactions;
 begin
   v_me := public.counter_actor(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'recordOutgoingPayments') then
@@ -45,18 +46,9 @@ begin
   if v_done is not null then
     return v_done || jsonb_build_object('replayed', true);
   end if;
-  -- the country first, then the journal, then the drawer: the order of the payment itself (1171)
+  -- the country first, then the drawer: the order of the payment itself (1171)
   v_op := public.counter_require_operation(p_workspace_id, 'settle_invoice');
   perform public.counter_require_operation(p_workspace_id, 'reconcile_tender');
-  if public.feature_effective(p_workspace_id, 'counterIscaFr') then
-    perform public.refuse('DKL01', jsonb_build_object('reason', 'journal', 'operation', 'settle_invoice'),
-      'a journalled till reverses no payment of an invoice yet');
-  end if;
-  -- #5016 -- the TSE signs the payment; its reversal is not signed yet, so none is made under the register obligation
-  if public.counter_tse_required(p_workspace_id) then
-    perform public.refuse('DKL01', jsonb_build_object('reason', 'tse', 'operation', 'settle_invoice'),
-      'a German till reverses no payment of an invoice yet');
-  end if;
   v_sess := public.counter_payment_session(p_workspace_id, p_till_session_id);
 
   -- the payment receipt, then its invoice, its match and its part: the lock order of 0660
@@ -119,6 +111,15 @@ begin
   -- measured is all that goes back for the invoice, whose row is held
   v_second := public.counter_second_person(p_workspace_id, v_me, 'refund', v_pay_rcpt.id, p_request_id, v_amount,
     public.counter_invoice_given_back(p_workspace_id, v_inv.id) + v_amount, p_approval_id);
+  -- under Germany's register obligation the TSE signs it before the number: the tenders of the payment going out, so below zero
+  if public.counter_tse_required(p_workspace_id) then
+    v_tse := public.counter_tse_transfer_signed(p_workspace_id, p_request_id, v_sess.till_id,
+      public.counter_tse_transfer_data(
+        (select jsonb_object_agg(g.kind, g.total) from (
+           select case when t.kind = 'cash' then 'CASH' else 'NON_CASH' end kind, -sum(t.amount_minor)::bigint total
+             from public.counter_tenders t where t.receipt_id = v_pay_rcpt.id and t.state = 'accepted' group by 1) g), v_pay_rcpt.currency)
+        || '{"receipt_type": "RECEIPT"}'::jsonb);
+  end if;
   v_number := public.next_document_number(p_workspace_id, 'receipt');
   insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period, occurred_on)
   values (p_workspace_id, v_ledger.member_id, 'charge', 'refund', v_ledger.amount_cents,
@@ -161,6 +162,9 @@ begin
       'specification', v_op.specification, 'specification_version', v_op.specification_version,
       'effective_from', v_op.effective_from, 'adapter', v_op.adapter, 'confirmed', v_op.confirmed),
     'corrects', jsonb_build_object('receipt_id', v_pay_rcpt.id, 'number', v_pay_rcpt.number));
+  if v_tse.id is not null then
+    v_frozen := v_frozen || jsonb_build_object('tse', public.counter_tse_block(v_tse));
+  end if;
   insert into public.counter_receipts (workspace_id, state, kind, currency, financial_subject_id, source_kind, source_ref, number,
                                        frozen, total_minor, tax_minor, operation_id, fiscal_assumption, created_by_member_id,
                                        finalized_by_member_id, finalized_at, till_session_id, corrects_receipt_id)

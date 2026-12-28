@@ -244,6 +244,9 @@ class CounterBookReceipt {
 
   /// #4970 -- a payment of an invoice taken at the till; #5031 -- with [correctsId] set, the reversal of one.
   bool get isPayment => kind == 'payment';
+
+  /// Below zero for a receipt that gives a payment of an invoice back: it is stored above zero, the minus is taken when read.
+  int get direction => isPayment && correctsId != null ? -1 : 1;
   bool get finalized => state == 'finalized';
 
   /// What is still to be refunded against this correction.
@@ -429,8 +432,8 @@ String counterReceiptText(CounterBookReceipt r, {required String title, required
   for (final l in r.lines) {
     out.writeln('${l.quantity} ${l.unit} ${l.label}  ${money(l.grossMinor)}'.replaceAll(RegExp(' +'), ' '));
   }
-  out
-    ..writeln('$total ${money(r.totalMinor)}')
-    ..writeln('$tax ${money(r.taxMinor)}');
+  out.writeln('$total ${money(r.direction * r.totalMinor)}');
+  // a payment of an invoice has no tax of its own: it stood on the invoice
+  if (!r.isPayment) out.writeln('$tax ${money(r.taxMinor)}');
   return out.toString().trimRight();
 }
