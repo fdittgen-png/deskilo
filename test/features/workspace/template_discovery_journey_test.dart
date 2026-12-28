@@ -166,7 +166,7 @@ void main() {
     expect(find.byType(TemplateDetailScreen), findsOneWidget);
     expect(
       find.byKey(
-        const ValueKey('template-detail-section-workspace.feature_flags'),
+        const ValueKey('template-detail-section-features'),
       ),
       findsOneWidget,
     );

@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4166 -- a line of a Demo quote or order frozen as the issuer freezes it (moved out of fake_customer_orders.dart).
+import '../money/standalone/demo_standalone_rules.dart' show demoLineAmounts;
 import 'demo_quotes_domain.dart' show StandaloneLine;
 
 /// A line of a Demo quote or order as the issuer freezes it when the document
 /// is sent or confirmed: the invoice line snapshot (`label`, the exact facts in
 /// `commercial`), never the input. Its amounts are worked out at the Demo
-/// seller's one rate, half up per line; nothing here is a second tax engine.
+/// seller's one rate as the issuer does (demoLineAmounts); nothing here is a second tax engine.
 /// [l] frozen at [vatPercent] in [currency]; a [category] the buyer decides (#4855: reverse charge, export, exempt)
 /// freezes it at no tax, as the issuer does.
 Map<String, Object?> demoFrozenLine(
@@ -15,11 +16,8 @@ Map<String, Object?> demoFrozenLine(
   required String currency,
   String category = '',
 }) {
-  final quantity = double.tryParse(l.quantity) ?? 0;
-  final price = double.tryParse(l.unitPrice) ?? 0;
-  final net = (quantity * price * 100).round();
   final percent = category.isEmpty ? vatPercent : 0;
-  final tax = (net * percent / 100).round();
+  final (:net, :gross) = demoLineAmounts(l, percent, currency: currency) ?? (net: 0, gross: 0);
   final frozenCategory = category.isEmpty ? 'S' : category;
   return {
     'kind': 'service',
@@ -29,7 +27,7 @@ Map<String, Object?> demoFrozenLine(
     if (l.itemId != null) 'stock': {'item_id': l.itemId, 'variant_id': ?l.variantId},
     'quantity': 1,
     'vat_percent': percent,
-    'amount_cents': net + tax,
+    'amount_cents': gross,
     'vat_category': frozenCategory,
     'commercial': {
       'version': 1,
@@ -49,8 +47,8 @@ Map<String, Object?> demoFrozenLine(
       'amounts': {
         'currency': currency,
         'net_minor': '$net',
-        'tax_minor': '$tax',
-        'gross_minor': '${net + tax}',
+        'tax_minor': '${gross - net}',
+        'gross_minor': '$gross',
         'rule': 'half_up_per_line',
       },
     },

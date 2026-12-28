@@ -11,6 +11,7 @@ import 'package:deskilo/core/realtime/realtime_wiring.dart';
 import 'package:deskilo/features/money/domain/purchase_tax_repository.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/order_payments_left_out_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRate;
@@ -74,8 +75,17 @@ List<Override> purchaseTaxOverrides(
   vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'n', label: 'Standard', percent: 20, isDefault: true)]),
 ];
 
-/// The standard answer of a test about something else: no bill is missing from the return, so filing asks nothing.
-Override noBillLeftOut() => purchaseTaxRepositoryProvider.overrideWithValue(purchasesWithoutDocument().taxes);
+/// Every payment on an order has its document.
+class NoOrderPaymentLeftOut implements OrderPaymentsLeftOutReader {
+  @override
+  Future<List<OrderPaymentLeftOut>> read(OrderPaymentsPeriod period) async => const [];
+}
+
+/// The standard answers of a test about something else: nothing is missing from the return, so filing asks nothing.
+List<Override> nothingLeftOut() => [
+  purchaseTaxRepositoryProvider.overrideWithValue(purchasesWithoutDocument().taxes),
+  orderPaymentsLeftOutReaderProvider.overrideWithValue(NoOrderPaymentLeftOut()),
+];
 
 /// Shows [child] alone in a window of [width] with text at [scale]; one that is a whole [page] scrolls by itself. A failed
 /// read stays failed until it is asked again.

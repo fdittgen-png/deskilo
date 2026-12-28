@@ -12,7 +12,9 @@ import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../domain/purchase_tax_repository.dart';
+import '../../providers/order_payments_left_out_providers.dart';
 import '../../providers/purchase_providers.dart';
+import 'order_payments_left_out_section.dart';
 import 'purchase_tax_button.dart';
 
 /// What [rows] come to in words: how many bills are left out with their VAT, each currency by itself, and how many are counted
@@ -100,18 +102,29 @@ class VatFilingQuestion {
 
   final WidgetRef ref;
 
-  /// Asks once more before the return of [start] to [end] is filed while bills are missing from it, or while nobody could read
-  /// whether there are. True when it may go on.
-  Future<bool> mayFile(BuildContext context, String workspaceId, DateTime start, DateTime end) async {
-    List<VatLeftOut>? rows;
+  /// What [reading] answers; null, with a trace, when it could not be read.
+  static Future<List<T>?> _orNull<T>(Future<List<T>> reading) async {
     try {
-      rows = await ref.read(statePurchaseTaxProvider).leftOut(workspaceId, start, end);
+      return await reading;
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'what the return leaves out was not read', error: e, stackTrace: st);
+      return null;
     }
+  }
+
+  /// Asks once more before the return of [start] to [end] is filed while bills are missing from it or payments on orders have
+  /// no document, or while nobody could read whether there are any. True when it may go on.
+  Future<bool> mayFile(BuildContext context, String workspaceId, DateTime start, DateTime end) async {
+    final (bills, payments) = await (
+      _orNull(ref.read(statePurchaseTaxProvider).leftOut(workspaceId, start, end)),
+      _orNull(ref.read(orderPaymentsLeftOutReaderProvider).read((workspaceId: workspaceId, from: start, to: end))),
+    ).wait;
     if (!context.mounted) return false;
-    if (rows != null && rows.isEmpty) return true;
-    final said = rows == null ? [context.l10n.vatLeftOutUnread] : _sentences(context, rows);
+    final said = [
+      ...bills == null ? [context.l10n.vatLeftOutUnread] : _sentences(context, bills),
+      ?payments == null ? context.l10n.orderPaymentsLeftOutUnread : orderPaymentsLeftOutSentence(context, payments),
+    ];
+    if (said.isEmpty) return true;
     final go = await showAppDialog<bool>(
       context: context,
       builder: (_) => VatFileAnywayDialog(said: said),

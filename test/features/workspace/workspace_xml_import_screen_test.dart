@@ -23,6 +23,7 @@ import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_identity_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_import.dart';
 import 'package:deskilo/features/workspace/domain/workspace_xml.dart';
+import 'package:deskilo/features/workspace/presentation/widgets/configuration_left_list.dart';
 import 'package:deskilo/features/workspace/providers/workspace_import_providers.dart';
 import 'package:file_selector/file_selector.dart';
 import 'package:flutter/material.dart';
@@ -64,6 +65,14 @@ class RecordingImportRepository implements WorkspaceImportRepository {
 
   /// #4028 — what [importConfiguration] answers it left out.
   List<ConfigurationRefusal> refused = const [];
+
+  /// What [previewConfiguration] answers; null as a server that does not know the question.
+  List<ConfigurationRefusal>? previewed = const [];
+
+  @override
+  Future<List<ConfigurationRefusal>> previewConfiguration(
+      String workspaceId, Map<String, Object?> configuration) async =>
+      previewed ?? (throw Exception('unknown function'));
 
   @override
   Future<List<ConfigurationRefusal>> importConfiguration(
@@ -608,6 +617,34 @@ void main() {
         findsOneWidget);
     expect(find.text('Something went wrong. Please try again.'), findsNothing);
   });
+
+  for (final previewed in [
+    const [ConfigurationRefusal(entity: 'customer_groups', code: ConfigurationRefusalCode.clash, name: 'Regulars')],
+    null,
+  ]) {
+    testWidgets(
+        previewed == null
+            ? 'a server that cannot say what stays out holds the restore back in nothing'
+            : 'what the file would leave out is said before anything is changed', (tester) async {
+      final importRepository = RecordingImportRepository()..previewed = previewed;
+      await pumpWorkspaceSettings(
+        tester,
+        picker: (_) async => xmlFile(importableXml(configuration: kTestConfiguration)),
+        importRepository: importRepository,
+        workspaceRepository: FakeWorkspaceRepository.withWorkspace(),
+        floorPlan: CountingFloorPlanRepository()..seedSmallPlan(),
+      );
+      await tapImportTile(tester);
+      expect(find.byType(ConfigurationLeftList), previewed == null ? findsNothing : findsOneWidget);
+      expect(find.byKey(const ValueKey('restore-preview-left')), previewed == null ? findsNothing : findsOneWidget);
+      expect(find.textContaining('Regulars'), previewed == null ? findsNothing : findsOneWidget);
+      expect(find.byKey(const Key('workspaceXmlImportConfirm')), findsOneWidget,
+          reason: 'a server that does not answer holds nothing back');
+      expect(importRepository.configurations, isEmpty);
+      await tester.tap(find.byKey(const Key('workspaceXmlImportCancel')));
+      await tester.pumpAndSettle();
+    });
+  }
 
   // #2331 — the configuration transfer is not a hidden prerequisite: a
   // space that has it off is ASKED, never silently skipped.

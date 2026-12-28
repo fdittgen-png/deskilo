@@ -9,6 +9,7 @@ import 'dart:async';
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/core/i18n/format_prefs.dart';
 import 'package:deskilo/core/ui/kit/skeleton.dart';
+import 'package:deskilo/features/members/presentation/member_profile_link.dart';
 import 'package:deskilo/features/members/presentation/screens/member_page.dart';
 import 'package:deskilo/features/members/presentation/widgets/member_page_skeleton.dart';
 import 'package:deskilo/features/profile/domain/profile.dart';
@@ -127,7 +128,7 @@ Member _member(
 
 /// Pumps the page of [memberId] over [_seed]; [more] are bookings added to
 /// the seeded ones.
-Future<void> _pumpPage(
+Future<FakeProfileRepository> _pumpPage(
   WidgetTester tester,
   String memberId, {
   bool viewerOwner = true,
@@ -151,6 +152,7 @@ Future<void> _pumpPage(
         profile: s.profile,
       ));
   await tester.pumpAndSettle();
+  return s.profile;
 }
 
 String _subtitle(WidgetTester tester, String key) =>
@@ -481,6 +483,58 @@ void main() {
     await tester.tap(find.text('Dora'));
     await tester.pumpAndSettle();
   }
+
+  testWidgets('chat on WhatsApp on the page of a member shows what goes along first, without a quotation', (tester) async {
+    await _pumpPage(tester, 'member-3');
+    await tester.tap(find.byKey(const ValueKey('member-page-action-wa')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('whatsapp-handover-sheet')), findsOneWidget);
+    expect(find.byKey(const ValueKey('whatsapp-handover-count')), findsNothing);
+  });
+
+  testWidgets('chat on WhatsApp asks the server first: the number it has now, or a sentence and no sheet', (tester) async {
+    final server = await _pumpPage(tester, 'member-3');
+    void numberIs(String number) {
+      final ben = server.profiles.indexWhere((p) => p.id == 'user-3');
+      server.profiles[ben] = server.profiles[ben].copyWith(whatsapp: number);
+    }
+
+    numberIs('+491709999999');
+    await tester.tap(find.byKey(const ValueKey('member-page-action-wa')));
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(find.byKey(const ValueKey('whatsapp-handover-to'))).data, contains('9999'));
+    Navigator.of(tester.element(find.byKey(const ValueKey('whatsapp-handover-sheet')))).pop();
+    await tester.pumpAndSettle();
+    numberIs('');
+    await tester.tap(find.byKey(const ValueKey('member-page-action-wa')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('whatsapp-handover-sheet')), findsNothing);
+    expect(find.text('There is no WhatsApp number to use here any more.'), findsOneWidget);
+  });
+
+  testWidgets('the short profile offers no WhatsApp where the business switched it off', (tester) async {
+    for (final on in [true, false]) {
+      final s = _seed(flags: {'memberPage': false, 'whatsappIntegration': on});
+      await pumpApp(
+        tester,
+        Consumer(builder: (context, ref, _) {
+          // The short profile shows what is known already, as on the pages that open it.
+          ref
+            ..watch(memberProfilesProvider)
+            ..watch(workspaceMembersProvider);
+          return TextButton(onPressed: () => openMemberProfile(context, ref, memberId: 'member-3'), child: const Text('profile'));
+        }),
+        overrides: standardTestOverrides(
+            workspace: s.workspace, reservations: s.reservations, floorPlan: s.floorPlan, profile: s.profile),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('profile'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('directory-contact-close')), findsOneWidget);
+      expect(find.byKey(const ValueKey('directory-sheet-wa-member-3')), on ? findsOneWidget : findsNothing);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
 
   testWidgets('the directory row opens the PAGE when the flag is on',
       (tester) async {

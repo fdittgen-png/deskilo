@@ -31,6 +31,7 @@ import '../settings/active_settings.dart';
 import '../time/clock.dart';
 import 'data/customer_kpi_repository.dart';
 import 'data/demo_document_charges.dart';
+import 'data/demo_order_deposits.dart';
 import 'data/demo_orders_domain.dart'
     show
         SalesPolicyScope,
@@ -44,6 +45,7 @@ import 'data/demo_workspace_domain.dart';
 import 'data/fake_billing_customers.dart' show FakeBillingCustomerRepository;
 import 'data/fake_business_payables.dart';
 import 'data/fake_business_receivables.dart';
+import 'data/fake_customer_orders.dart';
 import 'data/fake_customer_quotes.dart';
 import 'data/item_kpi_repository.dart';
 import 'data/kpi_repositories.dart';
@@ -189,6 +191,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       demoBusinessLinks(fixture);
       return demoPartyLinkEngagements(fixture, demoPartyLinks(fixture, buying.home.suppliers), demoEngagementsNow(ref));
     }),
+    ..._orderDepositOverrides(fixture),
     // the deposits of those quotes, through the same space's money
     quoteDepositPortProvider.overrideWith(
       (ref) => (ref.watch(customerQuoteRepositoryProvider) as FakeCustomerQuoteRepository).deposits,
@@ -477,4 +480,15 @@ DemoRecordJoinings _joiningsOf(Ref ref, DemoSpaces<DemoSpaceStores> stores) {
   final employees = demoEmployeesOf(ref);
   return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))
     ..employees = employees;
+}
+
+/// The deposits asked of the space's orders, and the payments on those orders that have no document, through the same money.
+List<Override> _orderDepositOverrides(DemoFixture fixture) {
+  DemoOrderDeposits deposits(Ref ref) =>
+      (ref.watch(customerOrderRepositoryProvider) as FakeCustomerOrderRepository).deposits!
+        ..customerName = ((space, id) => fixture.stores.home.billingAccess.customerOf(space, id)?.displayName);
+  return [
+    orderDepositPortProvider.overrideWith(deposits),
+    orderPaymentsLeftOutReaderProvider.overrideWith(deposits),
+  ];
 }

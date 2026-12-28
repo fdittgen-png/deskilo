@@ -44,7 +44,7 @@ select is(
   (select jsonb_agg(p.value->>'entity')
      from jsonb_array_elements(public.template_publication_preview(
        current_setting('deskilo.pub.ws')::uuid, array['hours_booking'])->'published') p),
-  '["booking_rules", "business_settings"]'::jsonb,
+  '["booking_rules", "business_settings", "session_settings"]'::jsonb,
   'choosing a group narrows what would be published');
 
 select set_config('deskilo.pub.tpl', public.save_workspace_as_template(
@@ -53,7 +53,7 @@ select set_config('deskilo.pub.tpl', public.save_workspace_as_template(
 reset role;
 select is(
   (select entities from public.workspace_templates where id = current_setting('deskilo.pub.tpl')::uuid),
-  array['booking_rules', 'business_settings'],
+  array['booking_rules', 'business_settings', 'session_settings'],
   'the saved template carries exactly the chosen group');
 select is(
   (select jsonb_array_length(floor_plan) from public.workspace_templates

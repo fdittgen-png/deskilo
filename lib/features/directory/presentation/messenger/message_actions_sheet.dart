@@ -16,10 +16,14 @@ import '../../../workspace/providers/recorded_note_words.dart';
 import '../../domain/message_marks.dart';
 import '../../domain/messenger.dart';
 import '../../providers/messenger_providers.dart';
+import '../../providers/whatsapp_handover_providers.dart';
 import 'edit_message_dialog.dart';
 import 'forward_target_sheet.dart';
 import 'message_history_sheet.dart';
 import 'refusal_text.dart';
+import 'whatsapp_handover_strip.dart';
+
+export 'whatsapp_handover_places.dart' show businessWhatsappAsked, businessWhatsappStrip;
 
 /// The message an action sheet is about — whichever thread it sits in.
 class MessageRef {
@@ -69,7 +73,7 @@ Duration _editWindow(WidgetRef ref, MessageKind kind) {
   return kind == MessageKind.memberNote ? w.editWindow : w.accountEditWindow;
 }
 
-enum _Action { forward, lock, history, delete, star, edit, copy, info }
+enum _Action { whatsapp, forward, lock, history, delete, star, edit, copy, info }
 
 /// #1824 — what can be done with one message, in every thread: forward
 /// it (absent when the author locked it), lock or unlock it (its author
@@ -109,6 +113,18 @@ Future<void> showMessageActions(
     whenChanged: onChanged,
     onInfo: onInfo,
   ).run(picked);
+}
+
+/// The conversation of [message], as the way to WhatsApp names it.
+WhatsappPlace _whatsappPlace(MessageRef message) =>
+    (kind: message.contextKind, id: message.contextId, source: message.source);
+
+/// Whether [message] may be taken along to WhatsApp: its conversation offers the way, which its header has asked already,
+/// and nobody locked the message.
+bool _whatsappOffered(WidgetRef ref, MessageRef message) {
+  final way = whatsappHandoverProvider(_whatsappPlace(message));
+  return !message.isNotice && !message.noForward && message.body.isNotEmpty && ref.exists(way) &&
+      (ref.read(way).value?.state.offered ?? false);
 }
 
 Widget _actionsBody(
@@ -190,6 +206,13 @@ Widget _actionsBody(
             title: Text(l10n.taskWizardEdit),
             onTap: () => Navigator.of(sheet).pop(_Action.edit),
           ),
+        if (forwarding && _whatsappOffered(ref, message))
+          ListTile(
+            key: const ValueKey('message-action-whatsapp'),
+            leading: const Icon(Icons.chat_outlined),
+            title: Text(l10n.directoryWhatsapp),
+            onTap: () => Navigator.of(sheet).pop(_Action.whatsapp),
+          ),
         if (forwarding && !message.noForward)
           ListTile(
             key: const ValueKey('message-action-forward'),
@@ -259,27 +282,33 @@ class _MessageActionRun {
   final VoidCallback? whenChanged;
   final VoidCallback? onInfo;
 
+  /// Gives the message my reaction, or takes it back when it is the one picked again.
+  Future<void> _reactWith(String emoji) async {
+    final ok = await runMessenger(
+      context,
+      message: 'react to message failed',
+      errorText: context.l10n.portalActionFailed,
+      action: () => ref.read(messengerActionsProvider(source: message.source)).react(
+            message.kind,
+            message.messageId,
+            emoji == message.myReaction ? null : emoji,
+          ),
+    );
+    if (ok) whenChanged?.call();
+  }
+
+  /// Does what was picked in the sheet: a reaction or one of the actions.
   Future<void> run(Object picked) async {
     final l10n = context.l10n;
     final actions = ref.read(messengerActionsProvider(source: message.source));
-    if (picked is ({String emoji})) {
-      final ok = await runMessenger(
-        context,
-        message: 'react to message failed',
-        errorText: l10n.portalActionFailed,
-        action: () => actions.react(
-          message.kind,
-          message.messageId,
-          picked.emoji == message.myReaction ? null : picked.emoji,
-        ),
-      );
-      if (ok) whenChanged?.call();
-      return;
-    }
+    if (picked is ({String emoji})) return _reactWith(picked.emoji);
     final action = picked as _Action;
     final failed =
         l10n.portalActionFailed;
     switch (action) {
+      case _Action.whatsapp:
+        await WhatsappWay(context, ref, _whatsappPlace(message),
+            bodies: [(id: message.messageId, text: message.body, mine: message.mine, locked: message.noForward)]).start();
       case _Action.forward:
         final target = await pickForwardTarget(
           context,

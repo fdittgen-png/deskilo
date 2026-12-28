@@ -101,6 +101,24 @@ class ConfigurationRefusal {
         if (e is Map) ConfigurationRefusal._fromJson(e),
   ];
 
+  /// What [item] of a preview says of a row of the part [entity] that does not simply arrive: once for the row, or once
+  /// for each detail that stays out. Nothing where the row arrives as it is.
+  static List<ConfigurationRefusal> ofItem(String entity, Map<Object?, Object?> item) {
+    final r = JsonReader.of(item, context: 'configuration_item');
+    final reason = r.stringOrNull('reason') ?? '';
+    if (reason.isEmpty) return const [];
+    final fields = [for (final f in r.list('fields')) '$f'];
+    return [
+      for (final field in fields.isEmpty ? const [''] : fields)
+        ConfigurationRefusal(
+          entity: entity,
+          code: ConfigurationRefusalCode.parse(reason),
+          name: r.stringOr('key'),
+          field: field,
+        ),
+    ];
+  }
+
   /// [all] by reason, in the order the reasons first appear.
   static Map<ConfigurationRefusalCode, List<ConfigurationRefusal>> byReason(List<ConfigurationRefusal> all) {
     final out = <ConfigurationRefusalCode, List<ConfigurationRefusal>>{};

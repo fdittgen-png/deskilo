@@ -104,6 +104,9 @@ extension on XmlDocument {
       findAllElements(name).map((e) => e.innerText);
 }
 
+/// What an invoice freezes whose VAT waits for the money.
+const _whenPaid = {'schema': 1, 'seller_country': 'IT', 'vat_exigibility': 'payment'};
+
 /// The code each method takes in ModalitaPagamento. The list has none for an online wallet, so a wallet stays the transfer
 /// it was, like "other", a word of a newer server and no method at all.
 const _paymentCodes = {
@@ -223,6 +226,18 @@ void main() {
       );
       expect(doc.all('DatiBollo'), isEmpty);
     });
+  });
+
+  test('a business that settles VAT when it is paid states RF17 and VAT that falls due later', () {
+    final doc = _doc(invoice: _invoice().copyWith(legalSnapshot: _whenPaid));
+    expect(doc.one('RegimeFiscale'), 'RF17');
+    expect(doc.all('EsigibilitaIVA'), ['D']);
+  });
+
+  test('a business that settles VAT when it is paid names no day for a line without VAT', () {
+    final doc = _doc(invoice: _invoice(percent: 0, category: 'AE').copyWith(legalSnapshot: _whenPaid));
+    expect(doc.one('RegimeFiscale'), 'RF17');
+    expect(doc.all('EsigibilitaIVA'), isEmpty);
   });
 
   test('a seller charging no VAT is on the flat-rate regime (RF19)', () {

@@ -1654,6 +1654,9 @@ Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb 
 - Nur die Personen einer Unterhaltung können sie öffnen; Inhaber und Administratoren eines Betriebs können sie nicht lesen. Nachrichten sind nicht Ende-zu-Ende-verschlüsselt: Wer den Server betreibt, auf dem eine Unterhaltung liegt, kann technisch darauf zugreifen. Siehe [Ihre Daten, Ihre Rechte](help:user.privacy.consent).
 - Eine Nachricht, die Sie geschrieben haben, zeigt einen Haken, wenn sie zugestellt ist, und einen farbigen Doppelhaken, sobald sie gelesen wurde. Eine archivierte Unterhaltung behält ihren Verlauf. Eine stummgeschaltete bleibt still, wird aber weiter mitgezählt.
 - Aus dem Workspace führt **Meine Nachrichten öffnen** (in den Hinweisen) hierher.
+- In einem Gespräch zu zweit öffnet **In WhatsApp weiter** WhatsApp mit der Nummer der anderen Person, wenn Sie sie sehen dürfen. Den Text lesen und ändern Sie vorher. DesKilo erfährt nicht, was Sie dort schreiben.
+- Zurück in DesKilo können Sie vermerken, dass es dort weiterging, oder aufschreiben, was vereinbart wurde. Ohne Ihre Antwort wird nichts eingetragen.
+- Sehen Sie keine Nummer, können Sie einmal in der Woche danach fragen und dabei Ihre eigene mit dieser einen Person teilen. **Ihre Nummer ist geteilt** im Gespräch nimmt das zurück.
 
 **Siehe auch:** [Einem Mitglied schreiben](help:user.collaborate.contact) · [Eine Unterhaltung oder eine Gruppe beginnen](help:user.collaborate.messages-new)
 
@@ -2023,7 +2026,7 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 
 - Es steht auf **Nicht geteilt**, bis Sie es festlegen.
 - Wer die Nummer sieht, legen Sie unter **Wer kann meine Kontaktdaten sehen?** in [Wer mich sieht](help:user.privacy.audiences) fest.
-- Die Zeile erscheint nur, wenn Ihr Workspace WhatsApp nutzt.
+- Sie können die Nummer auch mit einer einzelnen Person teilen, aus dem Gespräch mit ihr und unabhängig von dieser Wahl. **Mit … Personen geteilt** in [Wer mich sieht](help:user.privacy.audiences) nennt sie, jede mit **Zurücknehmen**.
 
 **Siehe auch:** [Wer mich sieht](help:user.privacy.audiences)
 
@@ -3974,14 +3977,14 @@ Ihr Kunde hat ein Angebot angenommen und zahlt einen Teil, bevor Sie beginnen. D
 
 **Schritte**
 
-1. Öffnen Sie das angenommene Angebot oder den bestätigten Auftrag daraus und wählen Sie unter **Mehr** die Aktion **Anzahlung verlangen**. Beim Auftrag bietet sie auch das Formular **Zahlung erfassen** an, unter seinem Hinweis.
+1. Öffnen Sie das angenommene Angebot oder den bestätigten Auftrag, mit oder ohne Angebot dahinter, und wählen Sie unter **Mehr** die Aktion **Anzahlung verlangen**. Beim Auftrag bietet sie auch das Formular **Zahlung erfassen** an, unter seinem Hinweis.
 2. Wählen Sie **Ein Anteil** (30 % sind vorgeschlagen) oder **Ein Betrag**, der die MwSt. enthält. Legen Sie das **Fälligkeitsdatum** fest und tippen Sie auf **Rechnung prüfen**: Sie lesen Netto, MwSt. und Gesamtbetrag, verteilt auf die Sätze des Angebots. Noch ist nichts ausgestellt.
 3. Tippen Sie auf **Rechnung ausstellen**, dann auf **Rechnung öffnen**, um sie wie jede andere zu senden.
 4. Ist die Anzahlung bezahlt, tippen Sie auf **Den Rest berechnen**; das steht dort, wo vorher **Dieses Angebot berechnen** stand. Die Prüfung zeigt die vereinbarten Zeilen, darunter die abgezogene Anzahlung und was bleibt.
 
 **Was der Kunde bekommt.** Eine Rechnung mit eigener Nummer, die das Angebot nennt und, wenn Sie einen Anteil verlangt haben, auch diesen. In Frankreich heißt die Anzahlung eines Privatkunden *arrhes*. Die Schlussrechnung nennt die Nummer der Anzahlungsrechnung.
 
-**Was das Angebot sagt.** Das Angebot und sein Auftrag zeigen **Anzahlung** mit dem Betrag und der Rechnung, die sich von dort öffnet. Darunter steht, wie sie bezahlt ist: noch nicht bezahlt und der Tag der Fälligkeit, teilweise bezahlt und was noch offen ist, **Eine Zahlung wartet auf Freigabe.** oder der Tag der Zahlung.
+**Was das Angebot sagt.** Das Angebot zeigt **Anzahlung** mit dem Betrag und der Rechnung, die sich von dort öffnet. Der Auftrag führt sie unter **Anzahlungen** auf, mit ihrer Umsatzsteuer. Darunter steht, wie sie bezahlt ist: noch nicht bezahlt und der Tag der Fälligkeit, teilweise bezahlt und was noch offen ist, **Eine Zahlung wartet auf Freigabe.** oder der Tag der Zahlung.
 
 **Wenn sie nicht bezahlt ist.** Der Rest lässt sich erst berechnen, wenn die Anzahlung ganz bezahlt ist. Bis dahin sagt **Rechnung prüfen**, was offen ist, und bietet zwei Wege an: **Zahlung erfassen** oder **Anzahlungsrechnung stornieren** mit einer Gutschrift. Danach berechnen Sie das Ganze oder verlangen eine neue Anzahlung. Wartet eine Zahlung auf Freigabe, muss sie zuerst freigegeben werden.
 
@@ -3989,10 +3992,11 @@ Ihr Kunde hat ein Angebot angenommen und zahlt einen Teil, bevor Sie beginnen. D
 
 **Gut zu wissen**
 
-- Ein Angebot hat eine Anzahlung zugleich, über null und unter seinem Gesamtbetrag. Ist sie ganz gutgeschrieben, können Sie eine neue verlangen.
+- Ein Angebot hat eine Anzahlung zugleich, über null und unter seinem Gesamtbetrag. Ist sie ganz gutgeschrieben, können Sie eine neue verlangen. Ein Auftrag kann mehrere haben, eine nach der anderen: die nächste, sobald die vorige bezahlt ist, und zusammen nie über seiner Summe.
 - Ist der Auftrag kleiner geworden als seine Anzahlung, lässt sich der Rest nicht berechnen: Stornieren Sie die Anzahlungsrechnung und berechnen Sie das Ganze.
+- Hat sich der Umsatzsteuersatz geändert, seit die Anzahlungsrechnung ausgestellt wurde, kann die Schlussrechnung nicht erstellt werden. Die Prüfung sagt es; eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.
 - Eine Anzahlung auf ein Angebot gibt es dort, wo das Land Ihres Unternehmens sie berechnet: heute Frankreich und das Vereinigte Königreich. Anderswo sagt es die Prüfung, und Sie berechnen das Angebot im Ganzen.
-- Sie brauchen das Recht, Rechnungen auszustellen, und **Kundenangebote** muss eingeschaltet sein. Ist es aus, zeigt der Auftrag eine schon verlangte Anzahlung weiter, und der Rest wird von dort berechnet.
+- Sie brauchen das Recht, Rechnungen auszustellen, und für eine Anzahlung auf ein Angebot muss **Kundenangebote** eingeschaltet sein. Ist es aus, zeigt der Auftrag eine schon verlangte Anzahlung weiter, und der Rest wird von dort berechnet.
 
 **Siehe auch:** [Eine Rechnung verfolgen](help:user.invoicing.open) · [Gutschriften](help:user.money.invoices.credit-note) · [Eine Gutschrift zurückzahlen](help:user.money.invoices.pay-back)
 
@@ -4034,7 +4038,11 @@ Ein bestätigter Auftrag ändert sich nie. Unter **Korrekturen** öffnet **Ände
 
 **Wie er bezahlt wird.** Ein Kunde kann eine übliche Zahlungsart haben: Wählen Sie sie unter **Übliche Zahlungsart** im Editor des Kunden (angezeigt, solange Kundenaufträge eingeschaltet sind). Ein neuer Auftrag dieses Kunden zeigt sie unter **Zahlungsart** und übernimmt sie, außer Sie wählen eine andere Zahlungsart oder **Keine**. Der Auftrag behält seine Zahlungsart, wenn sich die des Kunden später ändert, und ist der Auftrag bestätigt, steht seine Zahlungsart mit ihm fest; eine Änderung behält sie. Der Auftrag und seine gedruckte Bestätigung nennen **Zahlungsart:** neben den Zahlungsbedingungen. Ist der Auftrag berechnet, sagen der Auftrag und die Liste, ob seine Rechnung **Unbezahlt**, **Teilweise bezahlt** mit dem noch offenen Betrag oder **Bezahlt** ist: Das wird an der Rechnung und ihren Zahlungen abgelesen, sodass eine zurückgenommene Zahlung sie wieder öffnet. Eine stornierte Rechnung zeigt **Rechnung storniert**, und auf sie ist nichts offen; der Auftrag bleibt berechnet. Eine Gutschrift senkt den offenen Betrag, und eine ganz gutgeschriebene Rechnung zeigt **Gutgeschrieben**. Vor der Rechnung wird nichts angezeigt. Die Rechnung des Auftrags übernimmt die Zahlungsart: Sie druckt dieselbe Angabe **Zahlungsart:** neben ihren Zahlungsbedingungen, und auch ihre elektronische Form nennt sie, Ihr Konto dabei nur bei einer Überweisung. Eine Rechnung ohne Auftrag oder eine früher ausgestellte nennt keine Zahlungsart. Die Zahlungsart ist eine Angabe: Sie löst keine Gebühr und keine Zahlung aus.
 
-**Im Voraus bezahlt.** Kommt Geld vor der Rechnung an, öffnen Sie den bestätigten Auftrag und wählen **Zahlung erfassen**: Der Kunde ist der des Auftrags, die Zahlungsart die dort vereinbarte und der Betrag der Rest seiner Summe; ändern Sie, was abweicht. Die Zahlungen eines Auftrags übersteigen nie seine Summe. Wie jede Zahlung, die Sie für jemand anderen erfassen, wartet sie auf ihre Bestätigung, und bis dahin sagt der Auftrag, dass der Betrag darauf wartet. Ein Kunde ohne Konto kann sie nicht bestätigen, das tun Ihre Prüfer: jemand anderes als Sie, oder Sie als Inhaber, wenn in der Validierungsregel für Zahlungen **Die Inhaberschaft darf das Eigene freigeben** eingeschaltet ist. Danach sagt der Auftrag, wie viel im Voraus erhalten wurde, und das Geld ist ein Guthaben auf dem Konto des Kunden. Sie ist keine Rechnung, und es wird keine Umsatzsteuer darauf berechnet: Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern. Ist der Auftrag aus einem Angebot entstanden und lässt sich eine Anzahlung verlangen, bietet das Formular unter diesem Satz **Anzahlung verlangen** an: siehe [Anzahlung auf ein Angebot](help:user.money.quotes.deposit). Ist der Auftrag abgerechnet, schlägt er **… dieser Rechnung zuordnen** vor; das öffnet die Zahlung mit den offenen Rechnungen des Kunden, nichts wird von selbst zugeordnet. Stornieren Sie den Auftrag, bleibt das Guthaben auf dem Konto des Kunden. Ist der Auftrag berechnet, wird eine Zahlung auf seiner Rechnung erfasst, wie auf jeder anderen: Öffnen Sie sie und tippen Sie auf **Zahlung erhalten**; dieselbe Zahlungsart und der noch offene Betrag sind schon eingetragen, siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
+**Im Voraus bezahlt.** Kommt Geld vor der Rechnung an, öffnen Sie den bestätigten Auftrag und wählen **Zahlung erfassen**: Der Kunde ist der des Auftrags, die Zahlungsart die dort vereinbarte und der Betrag der Rest seiner Summe; ändern Sie, was abweicht. Die Zahlungen eines Auftrags übersteigen nie seine Summe. Wie jede Zahlung, die Sie für jemand anderen erfassen, wartet sie auf ihre Bestätigung, und bis dahin sagt der Auftrag, dass der Betrag darauf wartet. Ein Kunde ohne Konto kann sie nicht bestätigen, das tun Ihre Prüfer: jemand anderes als Sie, oder Sie als Inhaber, wenn in der Validierungsregel für Zahlungen **Die Inhaberschaft darf das Eigene freigeben** eingeschaltet ist. Danach sagt der Auftrag, wie viel im Voraus erhalten wurde, und das Geld ist ein Guthaben auf dem Konto des Kunden. Wo das Land Ihres Unternehmens Anzahlungen berechnet, bekommt die Zahlung eine eigene Rechnung: siehe unten **Eine Anzahlungsrechnung für erhaltenes Geld**. Anderswo sagt das Formular vor dem Erfassen, dass auf dieses Geld Umsatzsteuer fällig werden kann, sobald es eingeht, und dass die App in Ihrem Land keinen Beleg dafür erstellt; die Zahlung steht dann in einer Liste neben der Voranmeldung, siehe [Rechnungen, die in der Voranmeldung fehlen](help:user.money.vat.left-out). Ein Unternehmen ohne Umsatzsteuer liest diesen Satz nicht. Ist der Auftrag abgerechnet, schlägt er **… dieser Rechnung zuordnen** vor; das öffnet die Zahlung mit den offenen Rechnungen des Kunden, nichts wird von selbst zugeordnet. Stornieren Sie den Auftrag, bleibt das Guthaben auf dem Konto des Kunden. Ist der Auftrag berechnet, wird eine Zahlung auf seiner Rechnung erfasst, wie auf jeder anderen: Öffnen Sie sie und tippen Sie auf **Zahlung erhalten**; dieselbe Zahlungsart und der noch offene Betrag sind schon eingetragen, siehe [Eine Rechnung verfolgen](help:user.invoicing.open).
+
+**Eine Anzahlungsrechnung für erhaltenes Geld.** Heute in Frankreich und im Vereinigten Königreich, wenn **Einzelrechnungen** eingeschaltet ist, bekommt eine Zahlung, die Sie auf einem bestätigten Auftrag erfassen, eine Anzahlungsrechnung über genau ihren Betrag, sobald sie bestätigt ist, ob hinter dem Auftrag ein Angebot steht oder nicht. Bevor Sie sie erfassen, nennt das Formular den Betrag und die Umsatzsteuer dieser Rechnung. Der Auftrag führt seine Anzahlungsrechnungen unter **Anzahlungen** auf, jede mit Betrag, Umsatzsteuer und Stand der Zahlung, und die Schlussrechnung zieht sie alle ab. Fehlt etwas für die Rechnung, zum Beispiel eine Adresse, wird die Zahlung trotzdem erfasst und bleibt ein Guthaben: Der Auftrag sagt, was fehlt, bietet **Kundendaten ergänzen** oder **Angaben des Unternehmens ergänzen** an und danach **Anzahlungsrechnung erstellen**. Für Geld, das noch nicht da ist, wählen Sie **Anzahlung verlangen**: siehe [Anzahlung auf ein Angebot](help:user.money.quotes.deposit). Solange eine solche Anzahlung nicht bezahlt ist, erfasst **Zahlung erfassen** das Geld auf ihrer Rechnung. Eine Zahlung mit einem Tag in einem abgeschlossenen Buchungszeitraum wird nicht erfasst; wählen Sie einen Tag in einem offenen. Wird eine Zahlung zurückgenommen, wird die daraus erstellte Anzahlungsrechnung gutgeschrieben; hat die Schlussrechnung sie schon abgezogen oder wurde ein Teil gutgeschrieben, ist der Rest wieder unbezahlt. Stornieren Sie den Auftrag, bestehen seine Anzahlungsrechnungen weiter: Geben Sie das Geld zurück, stornieren Sie sie mit einer Gutschrift.
+
+**Wenn sich der Umsatzsteuersatz dazwischen ändert.** Hat sich der Umsatzsteuersatz des Auftrags geändert, nachdem seine Anzahlungsrechnung ausgestellt wurde, kann die App die Schlussrechnung nicht erstellen. **Rechnung prüfen** sagt es dann und stellt nichts aus; eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.
 
 **Ein Rabatt auf den Auftrag.** Unter **Auftragsrabatt** im Editor geben Sie einen Prozentsatz von 0 bis 100 auf den ganzen Auftrag. Jede Position, die etwas aus Ihrem Katalog verkauft, kostet dann ihren Listenpreis abzüglich dieses Prozentsatzes und zeigt **Auftragsrabatt** mit dem Listenpreis und dem Prozentsatz daneben. Er tritt an die Stelle dessen, was mit dem Kunden vereinbart ist, und einer Aktion, auch wenn diese niedriger sind: Neben der Position lesen Sie weiterhin, was der **verhandelte Preis wäre**. Von Hand eingegebene Preise bleiben, ebenso Positionen, die nichts aus dem Katalog verkaufen, etwa eine Lieferpauschale, und Artikel ohne Listenpreis. Der Rabatt wird immer vom Listenpreis abgezogen und zählt daher einmal, so oft Sie auch speichern. Leeren Sie das Feld und speichern Sie, nehmen die Positionen wieder ihre hinterlegten Preise. Eine Änderung behält den Rabatt und die bestätigten Preise; ändern Sie dort den Rabatt, werden seine Positionen neu berechnet. Der höchste erlaubte Rabatt ist die Einstellung **Höchster Rabatt auf einen Auftrag**. Ein Angebot hat keinen solchen Rabatt.
 
@@ -7090,6 +7098,7 @@ Sie möchten eine Datei mit Etagenplan und Einstellungen, als Sicherung, zur Wie
 
 - Sie enthält Einstellungen und den Etagenplan. Nie enthält sie Mitglieder, Buchungen oder Geldangaben, auch nicht den Einladungscode oder Zahlungszugangsdaten.
 - Ist **Konfiguration in der Raumdatei** an, enthält die Datei auch Tarife, Umsatzsteuersätze, Regeln, Rollen, Ihre eigenen Einheiten, Ihre Aktivitäten, Leistungen und Mehrfachkarten und die Kursräume. Eine Lehrkraft, ein Kunde, eine verkaufte Karte und ein Zähler reisen nie mit, und ein Preis behält seine Währung: Ein Raum, der in einer anderen rechnet, gibt eigene an.
+- Auch die Listen, die Sie anlegen, reisen mit: Artikelgruppen und Varianten, Ausgabenkategorien, Kundengruppen, Zahlungsbedingungen, Zuschläge, Gästepässe und die Preise der Plätze. Artikelcodes, Rezepturen, Berichte und alles von der Kasse bleiben, ebenso ein Preis, der mit einer Lehrkraft vereinbart ist.
 - Die Datei wird auf Ihrem Gerät gespeichert.
 
 **Siehe auch:** [Den Space importieren (XML)](help:user.workspace.export.space-import)
@@ -7109,7 +7118,7 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 **Gut zu wissen**
 
 - Sie ersetzt den aktuellen Etagenplan und überschreibt die Einstellungen. Das lässt sich nicht rückgängig machen.
-- Was dieser Raum unter demselben Namen hat, bleibt, wie es ist, ebenso was hier geändert wurde. Danach nennt **Nicht übernommen** jede Zeile, die nicht angekommen ist, und den Grund, mit **Einrichten** neben dem, was Sie hier ergänzen. Eine Vorlage, die auf einen Raum angewendet wird, antwortet genauso und nennt unter **Hier noch zu tun** die Kurse, denen noch eine Lehrkraft fehlt.
+- Was dieser Raum unter demselben Namen hat, bleibt, wie es ist, ebenso was hier geändert wurde. Die Vorschau nennt jede Zeile, die nicht ankommt, und den Grund, und danach nennt **Nicht übernommen** sie noch einmal, mit **Einrichten** neben dem, was Sie hier ergänzen. Eine Vorlage, die auf einen Raum angewendet wird, antwortet genauso und nennt unter **Hier noch zu tun** die Kurse, denen noch eine Lehrkraft fehlt.
 - Sobald ein Space Buchungen hat, wird nur die Konfiguration angewendet. Der Etagenplan bleibt erhalten, und die App sagt es.
 - Eine Datei, die nicht lesbar oder nicht von DesKilo ist, wird mit einer klaren Meldung abgelehnt.
 - Enthält die Datei eine Konfiguration und ist **Konfiguration in der Raumdatei** in diesem Space ausgeschaltet, fragt die App zuerst: **Aktivieren und übernehmen** wendet sie an, **Ohne Konfiguration importieren** importiert den Rest, und die Vorschau zeigt dann „Konfiguration: nicht übernommen.“ Nur wer die Konfiguration ändern darf, bekommt das Einschalten angeboten.
@@ -8281,6 +8290,28 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 
 **Siehe auch:** [Umsatzsteuer-ID](help:user.money.vat.number) · [Registernummer](help:user.money.legal.legal-id)
 
+### Pauschalregelung in Italien
+
+**Zielgruppe:** Inhaber
+
+Ein italienischer Betrieb, der keine Umsatzsteuer berechnet, gibt an, welche Pauschalregelung für ihn gilt. Die Antwort bestimmt den Hinweis auf seinen Rechnungen und den Code der Regelung in seinen E-Rechnungen.
+
+**Schritte**
+
+1. Öffnen Sie [Rechtliche Identität & E-Rechnung](app:/legal-identity).
+2. Wählen Sie unter **Berechnen Sie Umsatzsteuer?** eine der beiden Antworten ohne Umsatzsteuer.
+3. Lassen Sie unter **Welche Pauschalregelung gilt für Sie?** **Die gewöhnliche oder keine** stehen, oder wählen Sie **Die für Vereine (Art. 86 des Gesetzesdekrets 117/2017)**.
+4. Tippen Sie auf **Speichern**.
+
+**Gut zu wissen**
+
+- Die Frage erscheint nur bei einem Betrieb in Italien, der keine Umsatzsteuer berechnet. Ohne Ihre Wahl gilt die gewöhnliche Regelung.
+- Art. 86 gilt für eingetragene Freiwilligenorganisationen und Vereine zur sozialen Förderung, die ihn gewählt haben. Die App prüft es nicht: Entscheiden Sie das mit Ihrer Beratung.
+- Mit Art. 86 druckt die Rechnung den Verweis auf diesen Artikel. Eine E-Rechnung, die ab dem 11. Januar 2027 geschrieben wird, nennt den Code RF21; eine frühere nennt RF19, weil das Format bis dahin keinen anderen kennt.
+- Eine Rechnung behält die Regelung, mit der sie ausgestellt wurde, und ihre Gutschrift nennt dieselbe, gleich was Sie später wählen.
+
+**Siehe auch:** [Grund der Steuerbefreiung](help:user.money.vat.exemption-reason) · [Steuerregime](help:user.money.vat.regime)
+
 ### Reverse-Charge für EU-Unternehmen
 
 **Zielgruppe:** Inhaber
@@ -8366,6 +8397,7 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 - Die Wahl wird auf jeder Rechnung gedruckt und bestimmt gleichermaßen die [Umsatzsteuererklärung](help:user.money.vat.declaration), den Umsatzsteuerbericht und die FEC- und DATEV-Exporte; DATEV erhält das Datum der Steuerperiode in Feld 116.
 - Welche Option für Sie gilt, ist eine steuerliche Frage für Ihre Buchhaltung.
 - Eine Rechnung behält die Regel, die sie aufgedruckt hat: auf Zahlungseingänge ausgestellt, wartet sie auf das Geld; mit der Option für die Sollbesteuerung entsteht die Steuer bei Ausstellung, gleich was der Bereich später wählt.
+- In Italien steht es auch in der E-Rechnung, wenn Sie die Umsatzsteuer erst bei Zahlung abführen: die Regelung RF17 und eine Steuer, die später fällig wird. Sie folgt der Regel, mit der die Rechnung ausgestellt wurde, wie der gedruckte Satz.
 
 **Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Waren und Dienstleistungen in Frankreich](help:user.money.vat.due-goods)
 
@@ -8456,6 +8488,7 @@ Wenn keine Umsatzsteuer berechnet wird, verlangt das Gesetz meist, dass der Grun
 
 - Die App schlägt den üblichen Satz vor. Ihre Steuerberatung bestätigt, dass er für Sie gilt.
 - Der Satz steht auf jeder Rechnung ohne Umsatzsteuer, auch auf denen eines kleinen Unternehmens. Die App stellt diese Rechnungen selbst aus.
+- In Italien nennen die Sätze zur Pauschalregelung und zur Umsatzsteuer bei Zahlung ab dem 1. Januar 2027 das neue Gesetz. Ein bis zum 31. Dezember 2026 ausgestelltes Dokument behält seinen Satz, auch auf einer Kopie und auf einer späteren Gutschrift.
 
 **Siehe auch:** [Steuerregime](help:user.money.vat.regime)
 
@@ -8650,6 +8683,13 @@ Sie möchten, dass jede genehmigte Lieferantenrechnung in der Umsatzsteuer-Voran
 - **Vor der Abgabe fragt die App nach.** Solange eine Rechnung fehlt oder die Liste nicht gelesen werden konnte, fragen **Als abgegeben markieren**, die Datei für das Finanzamt und **Über MTD einreichen** zuerst. **Abbrechen** gibt nichts ab. **Trotzdem abgeben** macht ohne die fehlenden Rechnungen weiter.
 - **Eine Rechnung aus einem schon abgegebenen Zeitraum** bleibt in der Liste späterer Voranmeldungen, bis ihre Vorsteuer angegeben ist. Die nächste Voranmeldung, die Sie vorbereiten, führt sie dann als Berichtigung.
 - Ein Betrieb, der keine Umsatzsteuer berechnet, zieht keine Vorsteuer ab: Seine Rechnungen verlangen nichts.
+- **Zahlungen zu Aufträgen ohne Beleg** stehen in einer eigenen Liste, auf der Seite der Voranmeldung und in der Prüfung eines Zeitraums: bestätigtes Geld auf einem Auftrag, der weder seine Rechnung noch eine Anzahlungsrechnung hat, mit Auftrag, Kunde, Tag und Betrag. Die Liste ändert die Zahlen der Voranmeldung nicht. Ein Unternehmen ohne Umsatzsteuer hat keine. Bei jeder Zahlung steht, warum sie dort ist:
+  - Die App erstellt in Ihrem Land keine Anzahlungsrechnung (heute tut sie es in Frankreich und im Vereinigten Königreich): Fragen Sie eine Steuerberatung, wie die Umsatzsteuer darauf gemeldet wird.
+  - Einzelrechnungen sind ausgeschaltet: Schalten Sie **Einzelrechnungen** ein, dann kann die Anzahlungsrechnung erstellt werden.
+  - Für die Rechnung fehlt etwas: Die Liste nennt es. Ergänzen Sie es auf der Seite des Auftrags und wählen Sie dann **Anzahlungsrechnung erstellen**.
+  - Es wurde keine Anzahlungsrechnung erstellt, zum Beispiel weil das Geld einging, bevor die App sie erstellte: Wählen Sie **Anzahlungsrechnung erstellen**. Die Zahlung verlässt die Liste, und die Prüfung und die Voranmeldung werden neu gelesen.
+  - Ein Teil ging an eine andere Rechnung: Für den Rest kann keine Anzahlungsrechnung erstellt werden. Rechnen Sie den Auftrag ab, dann verlässt die Zahlung die Liste.
+- **Geld aus einem früheren Zeitraum** bleibt in dieser Liste, bis es einen Beleg hat, und sagt es: Es kann schon in einer früheren Meldung stehen. Sehen Sie dort nach, bevor Sie die Anzahlungsrechnung erstellen. Der Knopf braucht das Recht, Rechnungen auszustellen; wer die Finanzen nur lesen darf, sieht die Zahlungen und **Auftrag öffnen**. Vor der Abgabe fragt die App auch nach diesen Zahlungen.
 
 **Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](help:user.money.vat.declaration) · [Eine Lieferantenrechnung ausfüllen](help:user.money.purchases.bill-form)
 
@@ -8837,6 +8877,7 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 - Eine Rechnung, die signiert wurde, bevor Sie Ihre Identität vervollständigt haben, behält, womit sie ausgestellt wurde. Markieren Sie sie als fehlerhaft und stellen Sie eine Ersatzrechnung aus, wenn es darauf ankommt.
 - Welchen Weg ein Kunde nutzen muss, hängt von Ihrem Land und vom Kunden ab. Klären Sie das mit Ihrer Buchhaltung.
 - Geht die Antwort der Plattform verloren, nachdem das Dokument möglicherweise gesendet wurde, zeigt die Rechnung **Ergebnis unbekannt** und **Senden** wird nicht mehr angeboten. Prüfen Sie den Eintrag der Plattform, tippen Sie dann auf **Festhalten, was passiert ist** und geben Sie an, was Sie gefunden haben, woher Sie sicher sind und was Sie geprüft haben. Wer Rechnungen ausstellen darf, kann das einmal tun; dabei wird nichts gesendet.
+- Eine Rechnung, die gesendet wurde, wird nicht neu geschrieben: Senden Sie sie erneut, gilt die Datei, die hinausging, auch wenn sich die Regeln seither geändert haben. Hat die Plattform sie abgelehnt, berichtigen Sie den Fehler und senden Sie erneut: Eine neue Datei geht hinaus, und die abgelehnte bleibt aufbewahrt.
 
 **Siehe auch:** [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview) · [Der Bildschirm Rechnungsstellung](help:user.invoicing.hub)
 
@@ -9925,6 +9966,7 @@ Sie haben die Konfiguration auf einer Seite festgelegt und möchten, dass die an
 **Gut zu wissen**
 
 - Eine Ausrollung geht immer in die Seite, auf der Sie stehen. Nichts kann versehentlich auf die andere Seite geschoben werden.
+- Die Vorschau nennt jede Zeile, die nicht ankommt, mit dem Grund; nach der Ausrollung lesen Sie dasselbe noch einmal.
 - Jede Ausrollung landet im **Journal**. **Zurückrollen** bei der letzten stellt wieder her, was die Seite vorher hatte.
 - Raumpläne werden zusammengeführt: Was nur diese Seite hat, bleibt erhalten, weil ein Platz eine Buchung tragen kann. Badge-Tags reisen nie mit.
 - Mitglieder, Buchungen, Rechnungen, Zahlungen, Ereignisse und Zugangsdaten reisen nie mit.

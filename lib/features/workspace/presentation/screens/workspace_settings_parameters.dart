@@ -222,11 +222,9 @@ class WorkspaceParameterTiles {
                     help: HelpDot(helpTopic,
                       anchor: HelpAnchor.workspaceWhatsappGroup,
                     ),
-                    // Same prefix check as the 0029 column constraint
-                    // (WhatsappGroupRules cross-pins both); empty is
-                    // valid and clears the link.
+                    // The rule of the server; empty is valid and clears the link.
                     validator: (value) =>
-                        WhatsappGroupRules.isValid(value?.trim() ?? '')
+                        form.acceptsWhatsappGroup(value?.trim() ?? '')
                             ? null
                             : (l10n.workspaceWhatsappGroupInvalid),
                   ),

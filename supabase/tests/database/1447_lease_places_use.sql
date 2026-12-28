@@ -364,7 +364,10 @@ select set_config('t.text', pg_temp.use(1, current_setting('t.one')::jsonb, '203
 select ok(current_setting('t.text') like '%Seat 1%' and current_setting('t.text') like '%Yoga%', 'G: the answer names places and classes');
 select is((select count(*)::int from public.members m where m.workspace_id = pg_temp.a() and current_setting('t.text') like '%' || m.id || '%'), 0, 'G: no member');
 select is((select count(*)::int from unnest(array['Mia Martin', 'Theo Petit', 'Ana Blanche', pg_temp.u(402)::text, 'after the knee', '123457', '1599', 'SCI Les Halles',
-  pg_temp.u(91)::text]) x where current_setting('t.text') like '%' || x || '%'), 0, 'G: no name of a person, no note, no amount and no lessor');
+  pg_temp.u(91)::text]) x where case when x ~ '^\d+$'
+    -- An amount is looked for beside the ids: a random one can hold its digits.
+    then regexp_replace(current_setting('t.text'), '[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}', '', 'g') else current_setting('t.text') end
+    like '%' || x || '%'), 0, 'G: no name of a person, no note, no amount and no lessor');
 
 -- ── H: a site, and a room in it ────────────────────────────────────────
 insert into public.sites (id, workspace_id, name, sort_order) values

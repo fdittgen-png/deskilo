@@ -61,6 +61,7 @@ const Map<String, List<String>> _viewers = {
   'adjustment': ['viewFinances', 'issueInvoices'],
   'badge_security_alert': ['workspaceSettings'],
   'billing_party_link_requested': ['manageMembers'],
+  'whatsapp_link_broken': ['workspaceSettings', 'manageIntegrations'],
   'commitment_variance': ['managePurchases', 'viewFinances'],
   'credential_change': ['manageIntegrations'],
   'einvoice_outcome_unknown': ['issueInvoices'],

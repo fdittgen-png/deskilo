@@ -14,5 +14,6 @@
   "orderAdvancePending": "{amount} enregistrés d'avance, en attente de confirmation",
   "orderAssignAdvance": "Affecter {amount} à cette facture",
   "orderAdvanceTooHigh": "Les paiements d'une commande ne dépassent jamais son total. {amount} peuvent encore être enregistrés.",
-  "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture. Selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture."
+  "orderAdvanceVatHint": "La TVA sur cet argent peut être exigible dès qu'il est reçu. L'application n'établit pas de document pour cela dans votre pays. Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture.",
+  "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture."
 }

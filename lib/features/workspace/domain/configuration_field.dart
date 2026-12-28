@@ -6,7 +6,7 @@ import 'deployment.dart';
 /// A field of a configuration row that has a word of its own on the pages.
 enum ConfigurationField {
   name(['name', 'label', 'code']),
-  description(['description']),
+  description(['description', 'reason']),
   price(['price', 'price_cents', 'price_minor']),
   vatRate(['vat_rate']),
   duration(['duration_minutes']),
@@ -43,7 +43,40 @@ const _partOfTable = <String, DeploymentEntity?>{
   'service_categories': DeploymentEntity.activities,
   'services': DeploymentEntity.services,
   'session_entitlement_products': DeploymentEntity.passes,
+  'unit_conversions': DeploymentEntity.units,
+  'item_groups': DeploymentEntity.itemGroups,
+  'item_units': DeploymentEntity.services,
+  'item_dimensions': DeploymentEntity.itemVariants,
+  'item_dimension_values': DeploymentEntity.itemVariants,
+  'item_variants': DeploymentEntity.itemVariants,
+  'expense_categories': DeploymentEntity.expenseCategories,
+  'customer_groups': DeploymentEntity.customerGroups,
+  'payment_term_profiles': DeploymentEntity.paymentTerms,
+  'charge_codes': DeploymentEntity.chargeCodes,
+  'guest_pass_offers': DeploymentEntity.guestPasses,
+  'price_rule_lines': DeploymentEntity.priceRules,
+  'price_rule_fallbacks': DeploymentEntity.priceRules,
+  'space_rental_fees': DeploymentEntity.spaceRental,
+  'floor_plan': DeploymentEntity.floorPlan,
+  'packages': DeploymentEntity.packages,
+  'accessories': DeploymentEntity.accessories,
+  'credit_products': DeploymentEntity.creditProducts,
+  'closure_days': DeploymentEntity.closureDays,
+  'vat_rates': DeploymentEntity.vat,
+  'workspace_roles': DeploymentEntity.workspaceRoles,
+  'workspace_field_definitions': DeploymentEntity.fieldDefinitions,
+  'fee_bands': DeploymentEntity.tariffs,
+  'plans': DeploymentEntity.tariffs,
+  'validation_policies': DeploymentEntity.validationRules,
+  'workspace_documents': DeploymentEntity.documentLinks,
+  'workspace_setup_journeys': DeploymentEntity.setupAnswers,
+  'business_settings': DeploymentEntity.businessSettings,
+  'session_settings': DeploymentEntity.sessionSettings,
+  'sites': DeploymentEntity.sites,
 };
+
+/// The part of a configuration the rows of [table] belong to; null for a table this app does not know.
+DeploymentEntity? partOfConfigurationTable(String table) => _partOfTable[table];
 
 /// The place the server names as "table.field"; null when it names none this app can point to.
 ConfigurationTextPlace? configurationTextPlace(String wire) {

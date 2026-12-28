@@ -1,0 +1,40 @@
+{
+  "@@locale": "en",
+  "orderPaymentsLeftOutTitle": "Payments on orders without a document",
+  "@orderPaymentsLeftOutTitle": {
+    "description": "Heading in the check of a period and on the page of a VAT return, above the payments on sales orders that have neither an invoice nor a deposit invoice"
+  },
+  "orderPaymentsLeftOutIntro": "VAT may fall due on this money when it comes in. No document states it, so the figures of the return do not contain it.",
+  "@orderPaymentsLeftOutIntro": {
+    "description": "Under orderPaymentsLeftOutTitle: why the payments are listed"
+  },
+  "orderPaymentsLeftOutCount": "{count, plural, one{{count} payment on an order has no document: {amount}. VAT may fall due on it.} other{{count} payments on orders have no document: {amount}. VAT may fall due on them.}}",
+  "@orderPaymentsLeftOutCount": {
+    "description": "In the question before a VAT return is filed: how many payments on orders have no document, with their total; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentsLeftOutReason": "{reason, select, country{The app makes no deposit invoice in your country. A tax adviser can say how the VAT on it is stated.} switched_off{Standalone invoices are switched off, so no deposit invoice can be made.} part_used{A part of this payment went to another invoice, so no deposit invoice can be made for the rest.} not_made{No deposit invoice has been made for it.} other{No document states it.}}",
+  "@orderPaymentsLeftOutReason": {
+    "description": "Under one payment on an order: why it has no document. reason is a word of the server: country, switched_off, part_used, not_made",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentsLeftOutEarlier": "This money came in before this period. It may already stand in an earlier return.",
+  "@orderPaymentsLeftOutEarlier": {
+    "description": "Under one payment on an order: the money came in before the first day of the period shown"
+  },
+  "orderPaymentsLeftOutUnread": "Whether payments on orders have no document could not be read.",
+  "@orderPaymentsLeftOutUnread": {
+    "description": "In place of the list of payments on orders without a document, or in the question before a return is filed: the list could not be read"
+  }
+}

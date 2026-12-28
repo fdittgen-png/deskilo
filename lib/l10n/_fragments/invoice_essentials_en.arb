@@ -120,6 +120,14 @@
   "@invoiceMissingSellerQstNumber": {
     "description": "#2361: invoiceMissingSellerQstNumber"
   },
+  "flatRateQuestion": "Which flat-rate regime are you under?",
+  "@flatRateQuestion": {"description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateQuestion"},
+  "flatRateOrdinary": "The ordinary one, or none",
+  "@flatRateOrdinary": {"description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateOrdinary"},
+  "flatRateAssociations": "The one for associations (art. 86 of Legislative Decree 117/2017)",
+  "@flatRateAssociations": {"description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociations"},
+  "flatRateAssociationsHint": "Art. 86 is for registered voluntary organisations and associations of social promotion that have chosen it. Decide this with your adviser: the app does not check it.",
+  "@flatRateAssociationsHint": {"description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociationsHint"},
   "vatAnswerPrints": "Without VAT, your invoices print: {text}",
   "@vatAnswerPrints": {"description": "The question about VAT on the legal identity form: vatAnswerPrints", "placeholders": {"text": {"type": "String"}}},
   "vatAnswerOtherText": "Use another text",

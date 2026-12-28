@@ -5,6 +5,7 @@
   "depositHoldAwaiting": "Un pago de la factura de anticipo {number} espera aprobación. El resto se puede facturar en cuanto esté aprobado.",
   "depositHoldCheckAgain": "La factura de anticipo {number} tiene que estar pagada antes de facturar el resto. Compruebe la factura otra vez para ver si lo está.",
   "depositHoldExceeds": "La factura de anticipo {number} descuenta más de lo que hay que facturar: el resto quedaría por debajo de cero. Anule la factura de anticipo con una rectificativa y facture después el total.",
+  "depositHoldRateChanged": "El tipo de IVA ha cambiado desde que se emitió la factura de anticipo, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.",
   "depositHoldCancel": "Anular la factura de anticipo",
   "standaloneFactDepositUnpaid": "la factura de anticipo no está pagada por completo",
   "standaloneFactDepositExceeds": "el anticipo es mayor que lo que hay que facturar",

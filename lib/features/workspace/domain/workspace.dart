@@ -6,18 +6,27 @@ import '../../../core/jurisdiction/installed_postal_layouts.dart';
 
 part 'workspace.freezed.dart';
 
-/// Rules for the owner-set WhatsApp group link (#231). The prefix is
-/// enforced twice with this single constant: the settings-form validator
-/// and the 0029 column check (`whatsapp_group ~
-/// '^https://chat\.whatsapp\.com/'`) — cross-pinned by test.
+/// What a link into a WhatsApp group looks like. The server judges by the same
+/// rule (whatsapp_link_ok); one table of examples is read by the tests of both.
 abstract final class WhatsappGroupRules {
   /// Every WhatsApp group invite link starts with this — anything else
   /// is not a group invite and is rejected client- AND server-side.
   static const String linkPrefix = 'https://chat.whatsapp.com/';
 
+  /// Whether [link] is an invitation into a WhatsApp group.
+  ///
+  /// The address, a code, and after it at most a query of plain name=value
+  /// pairs: which names WhatsApp appends is its own choice.
+  static bool isInvitation(String link) =>
+      _invitation.hasMatch(link) && link.split('?').skip(1).join('?').length <= 200;
+
+  static final _invitation = RegExp(
+    '^${RegExp.escape(linkPrefix)}(invite/)?[A-Za-z0-9_-]{4,64}/?'
+    r'(\?[A-Za-z0-9._%-]+=[A-Za-z0-9._%-]*(&[A-Za-z0-9._%-]+=[A-Za-z0-9._%-]*)*)?$',
+  );
+
   /// '' (no group) or a real chat.whatsapp.com invite link.
-  static bool isValid(String link) =>
-      link.isEmpty || link.startsWith(linkPrefix);
+  static bool isValid(String link) => link.isEmpty || isInvitation(link);
 }
 
 /// One coworking community (spec §3). Currency defaults from the country;

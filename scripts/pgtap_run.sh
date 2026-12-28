@@ -17,6 +17,10 @@
 # PGTAP_JOBS=1 runs the files one after another in the database itself (the
 # nightly does, so a file that leaks state into another still shows).
 #
+# On copies, a file that runs longer than three minutes is named once a minute
+# with its query and what it waits for, and stopped after fifteen; the ten
+# slowest files stand at the end (scripts/lib/pgtap_watch.sh).
+#
 #   scripts/pgtap_run.sh <db-url>
 #
 # Exit 1 when a file fails. The output is pg_prove's, so
@@ -24,6 +28,7 @@
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 . scripts/lib/db_copies.sh
+. scripts/lib/pgtap_watch.sh
 
 DB_URL=${1:?usage: scripts/pgtap_run.sh <db-url>}
 JOBS=${PGTAP_JOBS:-4}
@@ -57,8 +62,12 @@ if [ "$JOBS" -le 1 ]; then
 elif copies_make "$DB_URL" "$JOBS"; then
   # The largest first: the one file that takes most of a minute is by far the largest, and started last it would run on
   # alone while the other copies stand idle.
+  export PGTAP_TIMES=$COPIES_LOCKS/times
+  pgtap_watch & watch=$!
   # shellcheck disable=SC2012,SC2046 # one word per file: no name in the tree has a space
   pg_prove --psql-bin scripts/lib/psql_on_copy.sh -j "$JOBS" $(ls -S "${files[@]}") || rc=1
+  kill "$watch"; wait "$watch"
+  pgtap_slowest
   copies_drop || rc=1
 else
   echo "::error::the copies of the database could not be made"; rc=1

@@ -7,7 +7,11 @@
 // country leaves its tax rates out. The Demo has no server, so its
 // in-memory import applies the same rule and answers the same refusals.
 
+import 'package:deskilo/features/workspace/domain/configuration_field.dart';
 import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
+import 'package:deskilo/features/workspace/domain/workspace_import.dart';
+import 'package:deskilo/features/workspace/domain/workspace_xml.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 /// The priced entities (those that require `vat` in `deployable_entities`)
 /// and what each carries: its tables and its business-level keys.
@@ -16,11 +20,17 @@ const Map<String, ({List<String> tables, List<String> keys})> _priced = {
     tables: ['fee_bands'],
     keys: ['subscription_levels', 'billing_rules'],
   ),
-  'services': (tables: ['services'], keys: []),
+  'services': (tables: ['services', 'item_units'], keys: []),
   'packages': (tables: ['packages'], keys: []),
   'accessories': (tables: ['accessories'], keys: []),
   'credit_products': (tables: ['credit_products'], keys: []),
   'passes': (tables: ['session_entitlement_products'], keys: []),
+  'item_groups': (tables: ['item_groups'], keys: []),
+  'item_variants': (tables: ['item_dimensions', 'item_dimension_values', 'item_variants'], keys: []),
+  'charge_codes': (tables: ['charge_codes'], keys: []),
+  'guest_passes': (tables: ['guest_pass_offers'], keys: []),
+  'price_rules': (tables: ['price_rule_lines', 'price_rule_fallbacks'], keys: []),
+  'space_rental': (tables: ['space_rental_fees'], keys: []),
 };
 const _vat = (tables: ['vat_rates'], keys: ['subscription_vat_rate']);
 
@@ -59,6 +69,7 @@ bool _keyed(Object? rows) =>
 /// [configuration] as a business counting in [currency] in [country]
 /// takes it, and what it left out. A configuration that states neither
 /// is taken whole.
+@visibleForTesting
 ({Map<String, Object?> configuration, List<ConfigurationRefusal> refused})
 fenceDemoConfiguration(
   Map<String, Object?> configuration, {
@@ -155,4 +166,118 @@ fenceDemoConfiguration(
     configuration: {...configuration, 'workspace': ws, 'tables': tables},
     refused: [...refused, ...rowsRefused],
   );
+}
+
+/// The name a person tells [row] by.
+String _nameOf(Map<Object?, Object?> row) => '${row['name'] ?? row['label'] ?? row['code'] ?? ''}'.trim();
+
+/// [configuration] without the rows whose name another row has already, in the file or in [here], which stays; and
+/// one refusal for each, as the server names them. A row is told by its key, so the same row again is no clash.
+@visibleForTesting
+({Map<String, Object?> configuration, List<ConfigurationRefusal> refused}) withoutDemoClashes(
+  Map<String, Object?> configuration,
+  Map<String, Object?> here,
+) {
+  final refused = <ConfigurationRefusal>[];
+  final (arriving, standing) = (configuration['tables'], here['tables']);
+  if (arriving is! Map) return (configuration: configuration, refused: refused);
+  List<Object?> kept(String table, List<Object?> rows) {
+    final keyOf = <String, String>{
+      if (standing is Map)
+        if (standing[table] case final List<Object?> own)
+          for (final r in own.whereType<Map<Object?, Object?>>()) _nameOf(r).toLowerCase(): '${r['row_key'] ?? ''}',
+    };
+    final out = <Object?>[];
+    for (final r in rows.whereType<Map<Object?, Object?>>()) {
+      final (name, key) = (_nameOf(r), '${r['row_key']}');
+      if (name.isEmpty || keyOf.putIfAbsent(name.toLowerCase(), () => key) == key) {
+        out.add(r);
+      } else {
+        refused.add(ConfigurationRefusal(
+          entity: partOfConfigurationTable(table)?.wire ?? table,
+          code: ConfigurationRefusalCode.clash,
+          name: name,
+        ));
+      }
+    }
+    return out;
+  }
+
+  final tables = <String, Object?>{
+    for (final MapEntry(:key, :value) in arriving.entries)
+      '$key': _keyed(value) ? kept('$key', value as List<Object?>) : value,
+  };
+  return (configuration: {...configuration, 'tables': tables}, refused: refused);
+}
+
+/// #1373 — the configuration import and export, in memory.
+///
+/// Demo has no server to import into, so this keeps the tree the session
+/// exported and hands it back: enough for the journey that shows what an
+/// export looks like, and nothing that could reach a project.
+class InMemoryWorkspaceImport implements WorkspaceImportRepository {
+  InMemoryWorkspaceImport({this.placeOf});
+
+  /// #4028 — the currency and country of a Demo business: its export
+  /// states them, and an import into another one is fenced as the
+  /// server fences it (0779).
+  final ({String currency, String country})? Function(String workspaceId)? placeOf;
+
+  final Map<String, Map<String, Object?>> configurations = {};
+  final List<String> importedPlans = [];
+
+  @override
+  Future<void> importFloorPlan(String workspaceId, WorkspaceXmlData data) async {
+    importedPlans.add(workspaceId);
+  }
+
+  @override
+  Future<Map<String, Object?>> exportConfiguration(String workspaceId) async {
+    final tree = configurations[workspaceId] ?? const <String, Object?>{};
+    final place = placeOf?.call(workspaceId);
+    if (place == null) return tree;
+    return {
+      ...tree,
+      'workspace': {
+        ...?(tree['workspace'] as Map?)?.cast<String, Object?>(),
+        'currency_code': place.currency,
+        'country_code': place.country,
+      },
+    };
+  }
+
+  @override
+  Future<List<ConfigurationRefusal>> importConfiguration(
+      String workspaceId, Map<String, Object?> configuration) async {
+    final taken = _taken(workspaceId, configuration);
+    // A part that arrives alone changes that part only, as on the server.
+    final standing = configurations[workspaceId];
+    final (own, arrived) = (standing?['tables'], taken.configuration['tables']);
+    configurations[workspaceId] = {
+      ...?standing,
+      ...taken.configuration,
+      if (own is Map || arrived is Map)
+        'tables': {
+          if (own is Map) ...own.cast<String, Object?>(),
+          if (arrived is Map) ...arrived.cast<String, Object?>(),
+        },
+    }..remove('plan_follows');
+    return taken.refused;
+  }
+
+  @override
+  Future<List<ConfigurationRefusal>> previewConfiguration(
+          String workspaceId, Map<String, Object?> configuration) async =>
+      _taken(workspaceId, configuration).refused;
+
+  /// What the business [workspaceId] takes of [configuration], and what stays out: the preview and the import say the
+  /// same because both ask here.
+  ({Map<String, Object?> configuration, List<ConfigurationRefusal> refused}) _taken(
+      String workspaceId, Map<String, Object?> configuration) {
+    final clashes = withoutDemoClashes(configuration, configurations[workspaceId] ?? const {});
+    final place = placeOf?.call(workspaceId);
+    if (place == null) return clashes;
+    final fenced = fenceDemoConfiguration(clashes.configuration, currency: place.currency, country: place.country);
+    return (configuration: fenced.configuration, refused: [...clashes.refused, ...fenced.refused]);
+  }
 }

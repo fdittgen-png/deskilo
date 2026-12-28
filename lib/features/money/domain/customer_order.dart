@@ -18,6 +18,7 @@ import 'customer_order_type.dart';
 import 'order_closed_rest.dart';
 import 'order_dates.dart';
 import 'order_delivery.dart';
+import 'order_deposit.dart';
 import 'order_results.dart';
 import 'quote_conversion.dart';
 import 'quote_deposit.dart';
@@ -44,8 +45,10 @@ export 'goods_delivery.dart' show DeliverableLine, goodsLinesOfQuote;
 export 'order_closed_rest.dart';
 export 'order_dates.dart';
 export 'order_delivery.dart';
+export 'order_deposit.dart';
 export 'order_discount.dart';
 export 'order_line_origin.dart';
+export 'order_payments_left_out.dart';
 // what a save, a confirmation or a conversion answers
 export 'order_results.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
@@ -299,6 +302,15 @@ enum OrderRefusalKind {
   /// DKC18: the payments of the order would pass its total; [OrderRefusal.missing] says what can still be recorded, in
   /// minor units.
   advanceTooHigh,
+
+  /// DKQ23: a deposit invoice of the order is unpaid; [OrderRefusal.missing] holds its number and what is open.
+  depositUnpaid,
+
+  /// DKQ02 on a payment: the VAT of its deposit invoice changed since it was shown.
+  depositVatChanged,
+
+  /// DKQ16 on a confirmation: the change goes below the deposits that stand; [OrderRefusal.missing] says by how much.
+  belowDeposits,
 }
 
 /// The fact the server names when the party of a customer met once is refused: it is no object, it is sent beside a
@@ -319,7 +331,7 @@ class OrderRefusal implements TypedRefusal {
 
 /// The server's reads and writes of sales orders.
 abstract interface class CustomerOrderRepository
-    implements OrderShipDatesWriter, OrderPaymentRecorder, OrderRestCloser, OrderSupplyReader {
+    implements OrderShipDatesWriter, OrderPaymentRecorder, OrderDepositWork, OrderRestCloser, OrderSupplyReader {
   /// The orders of the business, newest first, only those in [status] and of
   /// the kind [type] when they are given, and only the late ones with [late], with the count of every state over
   /// all the orders of that kind (of every kind without [type]).

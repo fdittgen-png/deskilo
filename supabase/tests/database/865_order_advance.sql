@@ -6,6 +6,8 @@
 -- the command that assigns any payment. Another business reads and writes nothing. Rolled back.
 begin;
 select plan(46);
+-- the business of this file is where no deposit invoice is known: there a payment stays a credit (927 has the others)
+delete from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country = 'FR';
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00536910' || lpad(n::text, 4, '0'))::uuid;
@@ -105,7 +107,8 @@ begin
 end $f$;
 -- the payment of order p_o as user 1 reads it, and its advance alone
 create function pg_temp.payment(p_o text) returns jsonb language sql as $$
-  select pg_temp.must(1, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), p_o))::jsonb -> 'payment'
+  -- the keys of the deposits are 927's
+  select (pg_temp.must(1, format('select public.customer_order_v1(%L, %L)::text', pg_temp.u(101), p_o))::jsonb -> 'payment') - 'deposits' - 'deposits_apply' - 'deposits_missing' - 'deposits_none_reason'
 $$;
 create function pg_temp.advance(p_o text) returns text language sql as $$ select pg_temp.payment(p_o) ->> 'advance_minor' $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
@@ -162,7 +165,7 @@ select ok(current_setting('adv.p3') ~ '^[0-9a-f-]{36}$', 'what was withdrawn cou
 update public.events set status = 'rejected', decided_at = now() where id = current_setting('adv.p3')::uuid;
 select is(pg_temp.pay(current_setting('adv.a'), 6001, 509), 'ERR DKC18 6000', 'nor what was refused');
 select is(pg_temp.payment(current_setting('adv.a')) ->> 'advance_pending_minor', '4000', 'and neither awaits a confirmation');
-select ok(pg_get_functiondef('public.record_order_payment_v1(uuid,uuid,integer,text,date,text,uuid)'::regprocedure) ~ 'for update',
+select ok(pg_get_functiondef('public.record_order_payment_v1(uuid,uuid,integer,text,date,text,uuid,bigint)'::regprocedure) ~ 'for update',
   'two requests at once take turns under the order''s lock');
 
 -- ── confirmed: a credit of the customer the order knows ──

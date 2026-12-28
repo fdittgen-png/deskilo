@@ -48,6 +48,16 @@ class FakeDeploymentRepository implements DeploymentRepository {
     DeployableEntity(key: 'class_rooms', kind: 'master_data'),
     DeployableEntity(key: 'activities', kind: 'master_data', requires: ['class_rooms']),
     DeployableEntity(key: 'passes', kind: 'master_data', requires: ['vat', 'activities', 'services']),
+    DeployableEntity(key: 'item_groups', kind: 'master_data', requires: ['vat', 'units']),
+    DeployableEntity(key: 'item_variants', kind: 'master_data', requires: ['vat', 'services']),
+    DeployableEntity(key: 'expense_categories', kind: 'master_data'),
+    DeployableEntity(key: 'customer_groups', kind: 'master_data'),
+    DeployableEntity(key: 'payment_terms', kind: 'master_data'),
+    DeployableEntity(key: 'charge_codes', kind: 'master_data', requires: ['vat']),
+    DeployableEntity(key: 'guest_passes', kind: 'master_data', requires: ['vat']),
+    DeployableEntity(key: 'session_settings', kind: 'master_data'),
+    DeployableEntity(key: 'price_rules', kind: 'master_data', requires: ['vat', 'passes', 'class_rooms', 'floor_plan']),
+    DeployableEntity(key: 'space_rental', kind: 'master_data', requires: ['vat', 'floor_plan']),
     DeployableEntity(key: 'features', kind: 'configuration'),
   ];
 
@@ -55,6 +65,19 @@ class FakeDeploymentRepository implements DeploymentRepository {
 
   /// What the preview answers per entity key (added, changed, removed).
   Map<String, (int, int, int)> diffs = {};
+
+  /// The rows of each part that stay out, as the server lists them in its preview; the deployment answers the same.
+  Map<String, List<Map<String, Object?>>> left = {};
+
+  /// What the preview says of the part [e].
+  EntityDiff _diffOf(DeployableEntity e) => EntityDiff.fromJson({
+        'key': e.key,
+        'kind': e.kind,
+        'added': diffs[e.key]?.$1 ?? 0,
+        'changed': diffs[e.key]?.$2 ?? 0,
+        'removed': diffs[e.key]?.$3 ?? 0,
+        'items': left[e.key] ?? const <Object?>[],
+      });
 
   /// Every deploy asked, in order.
   final List<({String from, String to, List<String> entities})> deployed = [];
@@ -79,20 +102,13 @@ class FakeDeploymentRepository implements DeploymentRepository {
       direction: _direction(toWorkspaceId),
       entries: [
         for (final e in registry)
-          if (entities.contains(e.key))
-            EntityDiff(
-              key: e.key,
-              kind: e.kind,
-              added: diffs[e.key]?.$1 ?? 0,
-              changed: diffs[e.key]?.$2 ?? 0,
-              removed: diffs[e.key]?.$3 ?? 0,
-            ),
+          if (entities.contains(e.key)) _diffOf(e),
       ],
     );
   }
 
   @override
-  Future<String> deploy(
+  Future<DeploymentOutcome> deploy(
       String fromWorkspaceId, String toWorkspaceId, List<String> entities) async {
     requireDeployments?.call(toWorkspaceId);
     deployed.add((from: fromWorkspaceId, to: toWorkspaceId, entities: entities));
@@ -109,7 +125,7 @@ class FakeDeploymentRepository implements DeploymentRepository {
         createdAt: clock().add(Duration(minutes: deployed.length)),
       ),
     );
-    return id;
+    return (id: id, refused: [for (final e in registry) if (entities.contains(e.key)) ..._diffOf(e).left]);
   }
 
   @override

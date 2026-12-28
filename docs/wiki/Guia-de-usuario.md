@@ -1726,6 +1726,9 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 - Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un negocio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](#tus-datos-tus-derechos).
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
+- En una conversación de dos, **Seguir en WhatsApp** abre WhatsApp con el número de la otra persona, si le deja verlo. Antes usted lee y cambia el texto. DesKilo no sabe lo que escribe allí.
+- De vuelta en DesKilo puede anotar que siguió allí o escribir lo que se acordó. Sin su respuesta no se escribe nada.
+- Si no ve ningún número, puede pedirlo una vez por semana y compartir a la vez el suyo solo con esa persona. **Su número está compartido**, en la conversación, permite retirarlo.
 
 **Véase también:** [Escribir a un miembro](#escribir-a-un-miembro) · [Iniciar una conversación o un grupo](#iniciar-una-conversación-o-un-grupo)
 
@@ -2111,7 +2114,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 
 - Dice **No compartido** hasta que lo fije.
 - Quién ve el número se decide en **¿Quién puede ver mis datos de contacto?**, dentro de [Quién me ve](#elegir-quién-me-ve).
-- La fila solo aparece cuando su espacio usa WhatsApp.
+- También puede compartir el número con una sola persona, desde su conversación con ella, sea cual sea esa elección. **Compartido con … personas** en [Quién me ve](#elegir-quién-me-ve) las enumera, cada una con **Retirar**.
 
 **Véase también:** [Quién me ve](#elegir-quién-me-ve)
 
@@ -4151,14 +4154,14 @@ Su cliente aceptó un presupuesto y paga una parte antes de que usted empiece. E
 
 **Pasos**
 
-1. Abra el presupuesto aceptado, o el pedido confirmado hecho a partir de él, y elija **Pedir un anticipo** en **Más**. En el pedido también lo ofrece el formulario **Registrar un pago**, debajo de su indicación.
+1. Abra el presupuesto aceptado, o el pedido confirmado, con o sin presupuesto detrás, y elija **Pedir un anticipo** en **Más**. En el pedido también lo ofrece el formulario **Registrar un pago**, debajo de su indicación.
 2. Elija **Un porcentaje** (se propone el 30 %) o **Un importe**, que incluye el IVA. Fije la **Fecha de vencimiento** y toque **Comprobar la factura**: lee la base, el IVA y el total, repartidos entre los tipos del presupuesto. Todavía no se emite nada.
 3. Toque **Emitir la factura** y después **Abrir la factura** para enviarla como cualquier otra.
 4. Cuando el anticipo esté pagado, toque **Facturar el resto**, que aparece donde estaba **Facturar este presupuesto**. La comprobación muestra las líneas acordadas, debajo el anticipo que se descuenta y lo que queda.
 
 **Qué recibe el cliente.** Una factura con su propio número que nombra el presupuesto y, si pidió un porcentaje, ese porcentaje. En Francia el anticipo de un cliente particular se llama *arrhes*. La factura final nombra el número de la factura de anticipo.
 
-**Qué dice el presupuesto.** El presupuesto y su pedido muestran **Anticipo** con su importe y su factura, que se abre desde ahí. Debajo se lee cómo está pagado: aún sin pagar y el día en que vence, pagado en parte y lo que queda por pagar, **Hay un pago a la espera de aprobación.** o el día en que se pagó.
+**Qué dice el presupuesto.** El presupuesto muestra **Anticipo** con su importe y su factura, que se abre desde ahí. El pedido lo enumera en **Anticipos**, con su IVA. Debajo se lee cómo está pagado: aún sin pagar y el día en que vence, pagado en parte y lo que queda por pagar, **Hay un pago a la espera de aprobación.** o el día en que se pagó.
 
 **Si no está pagado.** El resto solo se puede facturar cuando el anticipo está pagado por completo. Hasta entonces **Comprobar la factura** dice lo que falta y ofrece dos caminos: **Registrar un pago**, o **Anular la factura de anticipo** con una factura rectificativa. Después factura el conjunto o pide otro anticipo. Si un pago espera aprobación, primero hay que aprobarlo.
 
@@ -4166,10 +4169,11 @@ Su cliente aceptó un presupuesto y paga una parte antes de que usted empiece. E
 
 **Conviene saber**
 
-- Un presupuesto tiene un solo anticipo a la vez, superior a cero e inferior a su total. Cuando se ha abonado por completo, puede pedir otro.
+- Un presupuesto tiene un solo anticipo a la vez, superior a cero e inferior a su total. Cuando se ha abonado por completo, puede pedir otro. Un pedido puede tener varios, uno tras otro: el siguiente cuando el anterior está pagado, y juntos nunca por encima de su total.
 - Si el pedido quedó por debajo de su anticipo, el resto no se puede facturar: anule la factura de anticipo y facture el conjunto.
+- Si el tipo de IVA ha cambiado desde que se emitió la factura de anticipo, no se puede emitir la factura final. La comprobación lo dice; un asesor fiscal puede decirle cómo se factura esta venta.
 - El anticipo sobre un presupuesto es posible donde el país de su empresa lo factura: hoy Francia y el Reino Unido. En los demás, la comprobación lo dice y usted factura el presupuesto completo.
-- Necesita el derecho a emitir facturas y tener activados los **Presupuestos de clientes**. Si están desactivados, el pedido sigue mostrando un anticipo ya pedido, y el resto se factura desde ahí.
+- Necesita el derecho a emitir facturas y, para un anticipo sobre un presupuesto, tener activados los **Presupuestos de clientes**. Si están desactivados, el pedido sigue mostrando un anticipo ya pedido, y el resto se factura desde ahí.
 
 **Véase también:** [Seguir una factura](#seguir-una-factura) · [Facturas rectificativas](#facturas-rectificativas) · [Devolver el importe de una rectificativa](#devolver-el-importe-de-una-rectificativa)
 
@@ -4212,7 +4216,11 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Cómo se paga.** Un cliente puede tener una forma de pago habitual: elíjala en **Forma de pago habitual** en el editor del cliente (se muestra mientras los pedidos de clientes están activados). Un pedido nuevo de ese cliente la muestra en **Forma de pago** y la toma, salvo que elija otra forma o **Ninguna**. El pedido conserva su forma cuando la del cliente cambia después, y una vez confirmado el pedido su forma queda fijada con él; una modificación la conserva. El pedido y su confirmación impresa indican **Forma de pago:** junto a las condiciones de pago. Una vez facturado el pedido, el pedido y la lista dicen si su factura está **Sin pagar**, **Pagada en parte** con lo que queda pendiente, o **Pagada**: se lee en la factura y sus pagos, así que un pago anulado la vuelve a abrir. Una factura que anuló muestra **Factura anulada** y no debe nada; el pedido sigue facturado. Un abono reduce lo pendiente, y una factura abonada por completo muestra **Abonada**. Antes de la factura no se muestra nada. La factura del pedido toma la forma de pago: imprime la misma indicación **Forma de pago:** junto a sus condiciones de pago, y su formato electrónico también la indica, con su cuenta solo para una transferencia. Una factura sin pedido, o emitida antes, no indica ninguna forma. La forma de pago es una información: no añade gastos ni inicia ningún pago.
 
-**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. No es una factura y no se calcula IVA sobre él: según la legislación aplicable a su empresa, un anticipo puede necesitar su propia factura. Si el pedido viene de un presupuesto y se puede pedir un anticipo, el formulario ofrece **Pedir un anticipo** debajo de esa frase: vea [Un anticipo sobre un presupuesto](#un-anticipo-sobre-un-presupuesto). Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](#seguir-una-factura).
+**Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. Donde el país de su empresa factura los anticipos, el pago recibe su propia factura: vea más abajo **Una factura de anticipo por el dinero recibido**. En los demás, el formulario dice antes de registrarlo que el IVA de este dinero puede devengarse en cuanto se recibe y que la aplicación no emite ningún documento para ello en su país; el pago figura entonces en una lista junto a la declaración de IVA, consulte [Facturas que faltan en la declaración de IVA](#facturas-que-faltan-en-la-declaración-de-iva). Una empresa sin IVA no lee esa frase. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](#seguir-una-factura).
+
+**Una factura de anticipo por el dinero recibido.** Hoy en Francia y el Reino Unido, con **Facturas independientes** activado, un pago que registra en un pedido confirmado recibe una factura de anticipo por su importe exacto en cuanto se confirma, haya o no un presupuesto detrás del pedido. Antes de registrarlo, el formulario dice el importe y el IVA de esa factura. El pedido enumera sus facturas de anticipo en **Anticipos**, cada una con su importe, su IVA y cómo está pagada, y la factura final las descuenta todas. Si falta algo para la factura, por ejemplo una dirección, el pago se registra igualmente y queda como saldo a favor: el pedido dice qué falta, ofrece **Completar el cliente** o **Completar los datos de la empresa**, y después **Emitir la factura de anticipo**. Para pedir dinero que aún no ha llegado, elija **Pedir un anticipo**: vea [Un anticipo sobre un presupuesto](#un-anticipo-sobre-un-presupuesto). Mientras ese anticipo no está pagado, **Registrar un pago** registra el dinero en su factura. Un pago con fecha en un periodo contable cerrado no se registra; elija un día de uno abierto. Si un pago se retira, la factura de anticipo hecha a partir de él se abona; si la factura final ya la descontó, o se abonó una parte, lo que queda de ella vuelve a estar sin pagar. Si cancela el pedido, sus facturas de anticipo siguen vigentes: cuando devuelva el dinero, anúlelas con una factura rectificativa.
+
+**Cuando el tipo de IVA cambia entretanto.** Si el tipo de IVA del pedido cambió después de emitirse su factura de anticipo, la aplicación no puede emitir la factura final. **Comprobar la factura** lo dice entonces y no se emite nada; un asesor fiscal puede decirle cómo se factura esta venta.
 
 **Un descuento en el pedido.** En **Descuento del pedido**, en el editor, indique un porcentaje de 0 a 100 para todo el pedido. Cada línea que vende algo de su catálogo cuesta entonces su precio de lista menos ese porcentaje, y muestra **Descuento del pedido** con el precio de lista y el porcentaje al lado. Sustituye lo acordado con el cliente y una promoción, también cuando son más bajos: junto a la línea sigue leyendo cuál **sería el precio negociado**. Los precios introducidos a mano se mantienen, igual que las líneas que no venden nada del catálogo, por ejemplo unos gastos de envío, y los artículos sin precio de lista. El descuento se resta siempre del precio de lista, así que cuenta una sola vez por muchas veces que guarde. Vacíe el campo y guarde, y las líneas vuelven a sus precios configurados. Una modificación conserva el descuento y los precios confirmados; si cambia ahí el descuento, sus líneas se calculan de nuevo. El mayor descuento permitido es el ajuste **Descuento máximo de un pedido**. Un presupuesto no tiene este descuento.
 
@@ -7428,6 +7436,7 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 
 - Contiene los ajustes y el plano. Nunca incluye miembros, reservas ni datos de dinero, ni el código de invitación ni las credenciales de pago.
 - Con **Configuración en el archivo del espacio** activada, el archivo incluye también tarifas, tipos de IVA, reglas, roles, sus propias unidades, sus actividades, servicios y bonos, y las salas de clases. Un profesor, un cliente, un bono vendido y un contador no viajan nunca, y un precio conserva su moneda: un espacio que cuenta en otra pone los suyos.
+- También viajan las listas que usted prepara: grupos y variantes de artículos, categorías de gastos, grupos de clientes, condiciones de pago, cargos, pases de invitado y los precios de los puestos. Los códigos de artículos, las recetas, los informes y todo lo de la caja se quedan, igual que un precio acordado con un profesor.
 - El archivo se guarda en su dispositivo.
 
 **Véase también:** [Importar el espacio (XML)](#importar-el-espacio-xml)
@@ -7448,7 +7457,7 @@ Usted quiere aplicar a un espacio un archivo exportado.
 **Conviene saber**
 
 - Sustituye el plano actual y sobrescribe los ajustes. No se puede deshacer.
-- Lo que este espacio tiene con el mismo nombre queda como está, igual que lo que se cambió aquí. Después, **No aplicado** nombra cada fila que no llegó y por qué, con **Configurar** junto a lo que usted completa aquí. Una plantilla aplicada a un espacio responde igual y cita en **Aún por hacer aquí** las clases a las que aún les falta un profesor.
+- Lo que este espacio tiene con el mismo nombre queda como está, igual que lo que se cambió aquí. La vista previa nombra cada fila que no llega y por qué, y después **No aplicado** las nombra otra vez, con **Configurar** junto a lo que usted completa aquí. Una plantilla aplicada a un espacio responde igual y cita en **Aún por hacer aquí** las clases a las que aún les falta un profesor.
 - Cuando un espacio ya tiene reservas, solo se aplica la configuración. El plano se conserva, y la app lo dice.
 - Un archivo ilegible, o que no es de DesKilo, se rechaza con un mensaje claro.
 - Cuando el archivo incluye una configuración y **Configuración en el archivo del espacio** está desactivada en este espacio, la app pregunta antes: **Activar y aplicar** la aplica, **Importar sin la configuración** importa el resto, y la vista previa indica entonces «Configuración: no aplicada.» Solo a quien puede cambiar la configuración se le ofrece activarla.
@@ -8690,6 +8699,29 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 
 **Véase también:** [Número de IVA](#número-de-iva) · [Número de registro](#número-de-registro)
 
+<!-- anchor: user.money.vat.flat-rate -->
+### Régimen a tanto alzado en Italia
+
+**Público:** Propietario
+
+Una empresa italiana que no cobra IVA indica qué régimen a tanto alzado tiene. La respuesta decide la mención de sus facturas y el código del régimen en sus facturas electrónicas.
+
+**Pasos**
+
+1. Abra [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. En **¿Cobra IVA?**, elija una de las dos respuestas sin IVA.
+3. En **¿Qué régimen a tanto alzado tiene?**, deje **El ordinario, o ninguno** o elija **El de las asociaciones (art. 86 del Decreto Legislativo 117/2017)**.
+4. Pulse **Guardar**.
+
+**Conviene saber**
+
+- La pregunta solo aparece para una empresa en Italia que no cobra IVA. Si no elige nada, vale el régimen ordinario.
+- El art. 86 es para las organizaciones de voluntariado y las asociaciones de promoción social inscritas que lo han elegido. La aplicación no lo comprueba: decídalo con su asesor.
+- Con el art. 86 la factura imprime la referencia a ese artículo. Una factura electrónica escrita a partir del 11 de enero de 2027 indica el código RF21; escrita antes de ese día indica RF19, porque el formato no conoce otro hasta entonces.
+- Una factura conserva el régimen con el que se emitió, y su factura rectificativa dice lo mismo, elija lo que elija después.
+
+**Véase también:** [Motivo por el que no se cobra IVA](#motivo-por-el-que-no-se-cobra-iva) · [Régimen de IVA](#régimen-de-iva)
+
 <!-- anchor: user.money.vat.reverse-charge -->
 ### Inversión del sujeto pasivo para empresas de la UE
 
@@ -8779,6 +8811,7 @@ El IVA de cada factura se devenga el día que fija la ley de su país: con el co
 - La elección se imprime en cada factura y determina por igual la [declaración de IVA](#preparar-la-declaración-del-iva), el informe de IVA y las exportaciones FEC y DATEV.
 - Qué opción le corresponde es una cuestión fiscal para su gestor.
 - Una factura conserva la regla que imprimió: emitida según cobros, espera al pago; con la opción por el devengo a la emisión, es exigible al emitirse, elija lo que elija después el espacio.
+- En Italia, si ingresa el IVA cuando le pagan, la factura electrónica también lo dice: el régimen RF17 y un IVA que se devenga más tarde. Sigue la regla con la que se emitió la factura, como la frase impresa.
 
 **Véase también:** [Preparar la declaración del IVA](#preparar-la-declaración-del-iva) · [Bienes y servicios en Francia](#bienes-y-servicios-en-francia)
 
@@ -8873,6 +8906,7 @@ Cuando no se cobra IVA, la ley suele exigir que el motivo figure impreso en la f
 
 - La aplicación propone la frase habitual. Su gestor confirma que es la que le corresponde.
 - La frase se imprime en cada factura sin IVA, también en las de una pequeña empresa. La aplicación emite por sí misma estas facturas.
+- En Italia, las frases del régimen a tanto alzado y del IVA al cobro citan la nueva ley desde el 1 de enero de 2027. Un documento emitido hasta el 31 de diciembre de 2026 conserva su frase, también en una copia y en una factura rectificativa posterior.
 
 **Véase también:** [Régimen de IVA](#régimen-de-iva)
 
@@ -9075,6 +9109,13 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 - **Antes de presentar, la aplicación pregunta.** Mientras falte una factura, o si no se ha podido leer la lista, **Marcar como presentada**, el archivo de presentación y **Presentar por MTD** preguntan primero. **Cancelar** no presenta nada. **Presentar de todos modos** continúa sin las facturas que faltan.
 - **Una factura de un periodo ya presentado** sigue en la lista de las declaraciones posteriores hasta que se indique su IVA. La siguiente declaración que prepare la recoge entonces como corrección.
 - Una empresa que no cobra IVA no lo deduce: sus facturas no piden nada.
+- **Los pagos de pedidos sin documento** tienen su propia lista, en la página de la declaración y en la comprobación de un periodo: dinero confirmado de un pedido que no tiene ni su factura ni una factura de anticipo, con el pedido, el cliente, el día y el importe. La lista no cambia las cifras de la declaración. Una empresa sin IVA no tiene ninguno. Cada pago dice por qué está ahí:
+  - La aplicación no emite facturas de anticipo en su país (hoy lo hace en Francia y el Reino Unido): pregunte a un asesor fiscal cómo se declara el IVA de ese pago.
+  - Las facturas independientes están desactivadas: active **Facturas independientes** y se podrá emitir la factura de anticipo.
+  - Falta algo para la factura: la lista lo nombra. Complételo en la página del pedido y elija después **Emitir la factura de anticipo**.
+  - No se ha emitido ninguna factura de anticipo, por ejemplo porque el dinero se recibió antes de que la aplicación las emitiera: elija **Emitir la factura de anticipo**. El pago sale de la lista, y la comprobación y la declaración se leen de nuevo.
+  - Una parte se destinó a otra factura: no se puede emitir una factura de anticipo por el resto. Facture el pedido y el pago saldrá de la lista.
+- **El dinero de un periodo anterior** permanece en esa lista hasta que tiene un documento, y la lista lo dice: es posible que ya figure en una declaración anterior. Mírelo allí antes de emitir la factura de anticipo. El botón requiere el derecho de emitir facturas; quien solo puede leer las finanzas ve los pagos y **Abrir el pedido**. Antes de presentar, la aplicación le pregunta también por estos pagos.
 
 **Véase también:** [Preparar la declaración del IVA](#preparar-la-declaración-del-iva) · [Rellenar una factura de proveedor](#rellenar-una-factura-de-proveedor)
 
@@ -9271,6 +9312,7 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 - Una factura firmada antes de que completara su identidad conserva lo que tenía al emitirse. Márquela como errónea y emita una sustitutiva si es importante.
 - Qué canal debe usar un cliente depende de su país y del cliente. Confírmelo con su gestor.
 - Si se pierde la respuesta de la plataforma cuando el documento pudo haberse enviado, la factura muestra **resultado desconocido** y ya no se ofrece **Enviar**. Compruebe el registro de la plataforma, pulse **Registrar lo ocurrido** e indique lo que encontró, por qué está seguro y qué comprobó. Quien pueda emitir facturas puede hacerlo una vez; no se envía nada con ello.
+- Una factura que ya salió no se escribe de nuevo: si la envía otra vez, vale el archivo que salió, aunque las reglas hayan cambiado desde entonces. Si la plataforma la rechazó, corrija el error y envíela de nuevo: sale un archivo nuevo y el rechazado se conserva.
 
 **Véase también:** [La plataforma de facturación electrónica](#la-plataforma-de-facturación-electrónica) · [La pantalla de Facturación](#la-pantalla-de-facturación)
 
@@ -10451,6 +10493,7 @@ Ha dejado lista la configuración en una cara y quiere que la otra la tenga.
 **Conviene saber**
 
 - Un despliegue entra siempre en la cara en la que usted está. No se puede empujar nada a la otra cara por error.
+- La vista previa nombra cada fila que no llega, con el motivo; después del despliegue lo lee otra vez.
 - Cada despliegue queda en el **Diario**. **Deshacer** en el último devuelve lo que la cara tenía antes.
 - Los planos se fusionan: lo que solo tiene esta cara se conserva, porque un puesto puede tener una reserva. Las etiquetas de credencial nunca viajan.
 - Los miembros, las reservas, las facturas, los pagos, los eventos y las credenciales nunca viajan.

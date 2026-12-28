@@ -28,7 +28,7 @@ class QuoteDepositCard extends StatelessWidget {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final amount = _depositMoney(context, deposit, deposit.amountCents);
-    final paid = _paymentWords(context);
+    final paid = depositPaymentWords(context, deposit);
     return KitCard(
       key: ValueKey('$keys-deposit'),
       child: Column(
@@ -60,20 +60,20 @@ class QuoteDepositCard extends StatelessWidget {
       ),
     );
   }
+}
 
-  /// Whether the deposit was paid, in words; null for a state this app does not know, of which nothing is claimed.
-  String? _paymentWords(BuildContext context) {
-    final l10n = context.l10n;
-    return switch ((deposit.state, deposit.dueOn, deposit.paidOn)) {
-      (QuoteDepositState.unpaid, final due?, _) => l10n.quoteDepositUnpaidDue(quoteDate(context, due)),
-      (QuoteDepositState.unpaid, null, _) => l10n.quoteDepositUnpaid,
-      (QuoteDepositState.partly, _, _) => l10n.quoteDepositPartly(_depositMoney(context, deposit, deposit.dueCents)),
-      (QuoteDepositState.awaitingApproval, _, _) => l10n.quoteDepositAwaiting,
-      (QuoteDepositState.paid, _, final day?) => l10n.quoteDepositPaidOn(quoteDate(context, day)),
-      (QuoteDepositState.paid, _, null) => l10n.quoteDepositPaid,
-      (QuoteDepositState.unknown, _, _) => null,
-    };
-  }
+/// Whether the deposit was paid, in words; null for a state this app does not know, of which nothing is claimed.
+String? depositPaymentWords(BuildContext context, QuoteDeposit deposit) {
+  final l10n = context.l10n;
+  return switch ((deposit.state, deposit.dueOn, deposit.paidOn)) {
+    (QuoteDepositState.unpaid, final due?, _) => l10n.quoteDepositUnpaidDue(quoteDate(context, due)),
+    (QuoteDepositState.unpaid, null, _) => l10n.quoteDepositUnpaid,
+    (QuoteDepositState.partly, _, _) => l10n.quoteDepositPartly(_depositMoney(context, deposit, deposit.dueCents)),
+    (QuoteDepositState.awaitingApproval, _, _) => l10n.quoteDepositAwaiting,
+    (QuoteDepositState.paid, _, final day?) => l10n.quoteDepositPaidOn(quoteDate(context, day)),
+    (QuoteDepositState.paid, _, null) => l10n.quoteDepositPaid,
+    (QuoteDepositState.unknown, _, _) => null,
+  };
 }
 
 /// [cents] of [deposit] as money of its own currency.

@@ -20,6 +20,7 @@ import 'demo_document_dates.dart';
 import 'demo_document_handover.dart';
 import 'demo_line_prices.dart';
 import 'demo_order_delivery.dart';
+import 'demo_order_deposits.dart';
 import 'demo_order_rest.dart';
 import 'demo_order_supply.dart';
 import 'demo_orders_domain.dart';
@@ -27,6 +28,7 @@ import 'fake_customer_order_dates.dart';
 import 'fake_customer_order_rows.dart';
 import 'fake_customer_order_seams.dart';
 import 'fake_customer_order_story.dart';
+import 'money/demo_standalone_invoice_commands.dart';
 import 'quotes/demo_frozen_line.dart';
 import 'quotes/demo_invoice_through_money.dart';
 import 'quotes/demo_quote_rules.dart' show demoLinesMissing;
@@ -111,6 +113,20 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// #4880 -- when set (the Demo always sets it), an order is invoiced through the space's own money, as every other
   /// invoice; unset, the money-less widget tests read a placeholder invoice.
   StandaloneInvoiceCommands? invoicing;
+
+  /// The payments and deposits of the orders, through the same money; null in the widget tests without one.
+  late final DemoOrderDeposits? deposits = switch (invoicing) {
+    final DemoStandaloneInvoiceCommands commands => DemoOrderDeposits((
+      find: _find,
+      all: () => [
+        for (final MapEntry(key: workspaceId, value: rows) in _byWorkspace.entries)
+          for (final o in rows) (workspaceId, o),
+      ],
+      check: (call) => _check(call, write: true),
+      currency: currency,
+    ), commands),
+    _ => null,
+  };
   final Set<String> _delivered = {};
 
   /// Whether an invoice takes its order's goods out of the stock itself (deliveries are switched off); unset, never.
@@ -121,6 +137,21 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// What the space's seed still delivers: a read of the orders waits for it. Unset, nothing.
   Future<void>? deliveriesSeeded;
+
+  /// What the space's orders start with that takes a moment (a payment and its deposit invoice); unset, nothing.
+  Future<void> Function()? onFirstRead;
+  Future<void>? _starting;
+
+  /// Waits until what the orders start with is there. It runs once, at the first read; reads that come meanwhile wait for
+  /// the same start, and nothing is kept of it afterwards.
+  Future<void> _started() async {
+    if (deliveriesSeeded case final seeded?) await seeded;
+    final start = onFirstRead;
+    if (start == null) return;
+    await (_starting ??= start());
+    onFirstRead = null;
+    _starting = null;
+  }
 
   /// Whether a customer may be delivered in parts, as the space's customers read it; unset, the default holds.
   PartialDelivery Function(String workspaceId, String subjectId) partialDeliveryOf = (_, _) => PartialDelivery.standard;
@@ -210,7 +241,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   @override
   Future<OrderSupply?> supply(String workspaceId, String orderId) async {
     _check('supply');
-    if (deliveriesSeeded case final seeded?) await seeded;
+    await _started();
     // an order of another business is refused as the server refuses it
     final o = _of(workspaceId).byId(orderId) ?? (throw const OrderRefusal(OrderRefusalKind.notAllowed));
     final needs = _needsOf(o);
@@ -249,7 +280,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   @override
   Future<List<OrderBacklogLine>> backlog(String workspaceId) async {
     _check('backlog');
-    if (deliveriesSeeded case final seeded?) await seeded;
+    await _started();
     return demoOrderBacklog([for (final o in _of(workspaceId)) (order: o, delivery: _delivery(o))]);
   }
 
@@ -526,6 +557,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     for (final a in _find(workspaceId, orderId).advances) a.input,
   ];
 
+  /// The last order of [workspaceId], seeded, and what it comes to.
+  ({String id, int totalCents}) lastSeeded(String workspaceId) {
+    final o = _of(workspaceId).last;
+    return (id: o.id, totalCents: o.revisions.last.totalCents);
+  }
+
   /// The last order of [workspaceId], seeded, with [input] received in advance: a credit of its customer when
   /// [confirmed], else awaiting its confirmation.
   void seedAdvanceLast(String workspaceId, OrderPaymentInput input, {bool confirmed = true}) {
@@ -579,7 +616,9 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
 
   /// The order as `customer_order_v1` answers it (demoOrderView), with what this repository knows of it.
   CustomerOrder _view(DemoOrderRow o) => demoOrderView(
-    o..deposit = depositOf(o.quoteId),
+    o
+      ..deposit = depositOf(o.quoteId)
+      ..prepaid = deposits?.json(_spaceOf(o), o),
     currency: currency,
     referenceOf: _referenceOf,
     goods: _goods(o),
@@ -599,7 +638,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     bool late = false,
   }) async {
     _check('orders');
-    if (deliveriesSeeded case final seeded?) await seeded;
+    await _started();
     typesAsked.add(type);
     final all = _of(workspaceId).reversed.where((o) => type == null || o.kind.type == type);
     final shown = [for (final o in all) if (status == null || o.status == status) _view(o)];
@@ -623,7 +662,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   @override
   Future<CustomerOrder> orderById(String workspaceId, String orderId) async {
     _check('order');
-    if (deliveriesSeeded case final seeded?) await seeded;
+    await _started();
     return _view(_find(workspaceId, orderId));
   }
 
@@ -800,6 +839,13 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
         demoDeliveryAddressMissing(rev.header, rev.lines)) {
       throw const OrderRefusal(OrderRefusalKind.addressMissing, missing: [DocumentHandover.addressFact]);
     }
+    // as the server: an amendment is not confirmed below the deposits that stand
+    if (o.status == OrderStatus.confirmed) {
+      final dry = DemoOrderRevision(rev.revision, rev.orderedOn, rev.lines)..header = rev.header;
+      _freeze(dry);
+      final over = (deposits?.standingMinor(o) ?? 0) - dry.totalCents;
+      if (over > 0) throw OrderRefusal(OrderRefusalKind.belowDeposits, missing: ['$over']);
+    }
     for (final earlier in o.revisions.where((r) => r.confirmed)) {
       earlier.superseded = true;
     }
@@ -866,8 +912,8 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
         o,
         delivery,
         seen: (revision: revision, totalMinor: totalMinor),
-        reason: why,
-        requestId: requestId,
+        request: (reason: why, requestId: requestId),
+        prepaidMinor: deposits?.prepaidMinor(o),
         freeze: _freeze,
       ),
       reason: why,
@@ -906,7 +952,30 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return version;
   }
 
-  /// As the server: a confirmed order without an invoice, the same request once, and never more than the order's total.
+  /// What a payment of [amountMinor] on the order that came in on [paidOn] would make, refused as the payment itself
+  /// would be.
+  @override
+  Future<PaymentDeposit> paymentDeposit(
+    String workspaceId,
+    String orderId, {
+    required int amountMinor,
+    required DateTime paidOn,
+  }) async {
+    _check('paymentDeposit', write: true);
+    return await deposits?.paymentDeposit(workspaceId, orderId, amountMinor, paidOn) ??
+        const PaymentDeposit(PaymentDepositState.none);
+  }
+
+  /// Makes the deposit invoice a payment is still missing, once.
+  @override
+  Future<PaymentDeposit> makeDeposit(String workspaceId, String orderId, {required String paymentId}) async {
+    _check('makeDeposit', write: true);
+    return await deposits?.makeDeposit(workspaceId, orderId, paymentId) ??
+        const PaymentDeposit(PaymentDepositState.none);
+  }
+
+  /// Records a payment before the invoice, as the server does: a confirmed order without an invoice, the same request
+  /// once, and never more than what is left of the order's total.
   @override
   Future<String> recordPayment(
     String workspaceId,
@@ -915,6 +984,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     required String requestId,
   }) async {
     _check('recordPayment', write: true);
+    if (deposits case final through?) return through.record(workspaceId, orderId, input, requestId);
     final o = _find(workspaceId, orderId);
     final had = o.advances.where((a) => a.requestId == requestId).firstOrNull;
     if (had != null) {
@@ -1055,7 +1125,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
           paymentMethod: rev.header[CustomerOrderHeader.paymentMethodKey] as String? ?? '');
       final prepared = await demoPrepareInvoice(
           commands, workspaceId, draft, (totalCents: rev.totalCents, currency: currency, digestKey: o.id),
-          quoteId: o.quoteId);
+          finalOf: (quoteId: o.quoteId, orderId: o.id));
       o
         ..draft = prepared.draftId
         ..draftRevision = prepared.prep.draftRevision

@@ -315,7 +315,7 @@ String _otherLine(
   EventType.einvoiceOutcomeUnknown => _einvoiceOutcomeUnknownLine(l10n, event),
   EventType.stockLow => stockLowLine(l10n, event, names),
   EventType.stockCountOverdue => _stockCountOverdueLine(l10n, event),
-  EventType.billingPartyLinkRequested => _billingPartyLinkLine(l10n, event),
+  EventType.billingPartyLinkRequested || EventType.whatsappLinkBroken => _linkNoticeLine(l10n, event),
   EventType.supplierPartyLink => _supplierPartyLine(l10n, event, actor),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
   EventType.soleDecision => soleDecisionLine(l10n, event, actor, currency),
@@ -352,6 +352,11 @@ String _einvoiceOutcomeUnknownLine(AppLocalizations l10n, WorkspaceEvent event) 
       : l10n.eventEinvoiceOutcomeUncertain;
   return _untilEnded(event, line, l10n.eventEinvoiceNoticeEnded);
 }
+
+/// The two notices about a link: one asked of the business, and one of a WhatsApp group that does not work.
+String _linkNoticeLine(AppLocalizations l10n, WorkspaceEvent event) => event.type == EventType.whatsappLinkBroken
+    ? _untilEnded(event, l10n.eventWhatsappLinkBroken(event.whatsappGroupName), l10n.eventWhatsappLinkBrokenEnded)
+    : _billingPartyLinkLine(l10n, event);
 
 /// #4168 — a business that bills this one asks to confirm its customer is this
 /// business; once the request is answered or withdrawn, says so. It names

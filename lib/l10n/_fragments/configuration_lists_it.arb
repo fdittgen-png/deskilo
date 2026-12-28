@@ -1,0 +1,7 @@
+{
+  "deployEntityItemVariants": "Varianti degli articoli",
+  "deployEntityChargeCodes": "Spese aggiuntive",
+  "deployEntitySessionSettings": "Con quanto anticipo si prepara l’orario",
+  "deployEntityPriceRules": "Prezzi per luogo e quantità",
+  "deployEntitySpaceRental": "Prezzi per l’affitto di una sala intera"
+}

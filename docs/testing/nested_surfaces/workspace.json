@@ -23,7 +23,6 @@
     "lib/features/workspace/presentation/screens/workspace_library_screen.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/screens/workspace_settings_backup.dart::showAppDialog>SpaceCodesOptionsDialog": 1,
     "lib/features/workspace/presentation/screens/workspace_settings_restore.dart::showAppDialog>ResetConfirmDialog": 1,
-    "lib/features/workspace/presentation/screens/workspace_settings_restore.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart::showAppDialog>NfcTapDialog": 1,
     "lib/features/workspace/presentation/widgets/badge_manager_dialog.dart::showAppDialog>inline": 1,
     "lib/features/workspace/presentation/widgets/bi_export_sheet.dart::showAppSheet>_BiExportSheet": 1,

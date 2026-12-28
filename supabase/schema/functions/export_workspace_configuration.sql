@@ -23,7 +23,6 @@ begin
       'postal_code', coalesce(w.postal_code, ''),
       'city', coalesce(w.city, ''),
       'default_locale', coalesce(w.default_locale, ''),
-      'whatsapp_group', coalesce(w.whatsapp_group, ''),
       'desk_opacity', coalesce(w.desk_opacity, 100),
       'paper', w.paper,
       'invitation_template', coalesce(w.invitation_template, ''),
@@ -48,7 +47,8 @@ begin
       'lexicon', coalesce(w.lexicon, '{}'::jsonb),
       'branding', coalesce(w.branding, '{}'::jsonb)),
     'tables', case when public.has_permission(p_workspace_id, 'manageConfiguration')
-        then jsonb_build_object('workspace_setup_journeys', public.configuration_setup_export(p_workspace_id)) else '{}'::jsonb end || jsonb_build_object(
+        then jsonb_build_object('workspace_setup_journeys', public.configuration_setup_export(p_workspace_id)) else '{}'::jsonb end || (select jsonb_object_agg(e.value->>'table', public.configuration_rows_export(p_workspace_id, e.value->>'table'))
+        from jsonb_array_elements(public.configuration_row_spec()) e where e.value ? 'list') || jsonb_build_object(
       'vat_rates', coalesce((select jsonb_agg(jsonb_build_object(
           'label', r.label, 'percent', r.percent, 'category', r.category,
           'is_default', r.is_default, 'active', r.active, 'group_key', r.group_key,
@@ -70,6 +70,7 @@ begin
       'service_categories', public.configuration_rows_export(p_workspace_id, 'service_categories'),
       'session_entitlement_products', public.configuration_rows_export(p_workspace_id, 'session_entitlement_products'),
       'business_settings', public.configuration_settings_export(p_workspace_id),
+      'session_settings', coalesce((select jsonb_agg(jsonb_build_object('generate_weeks_ahead', s.generate_weeks_ahead)) from public.session_settings s where s.workspace_id = p_workspace_id), '[]'::jsonb),
       'workspace_field_definitions',
         public.field_definitions_export(p_workspace_id),
       'workspace_roles', public.workspace_roles_export(p_workspace_id),

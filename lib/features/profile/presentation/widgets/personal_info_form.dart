@@ -8,14 +8,12 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/country/country_catalog.dart';
-import '../../../../core/i18n/country_names.dart';
 import '../../../../core/jurisdiction/address_region_draft.dart';
 import '../../../../core/jurisdiction/installed_postal_layouts.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/people/already_here.dart';
 import '../../../../core/people/same_person.dart';
 import '../../../../core/phone/phone_entry.dart';
-import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/address_region_field.dart';
 import '../../../../core/ui/country_field.dart';
@@ -25,6 +23,10 @@ import '../../../../core/ui/phone_field.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/personal_info.dart';
 import '../courtesy_words.dart';
+import 'personal_info_layout.dart';
+import 'personal_info_preview.dart';
+
+export 'personal_info_layout.dart' show PersonalInfoLayout;
 
 /// Edits a [PersonalInfo]; [onSave] receives the normalized value.
 /// Every field carries a `personal-info-<field>` key for tests.
@@ -40,6 +42,7 @@ class PersonalInfoForm extends StatefulWidget {
     this.extraSection,
     this.saveLabel,
     this.whoIsHere,
+    this.layout = PersonalInfoLayout.oneColumn,
   });
 
   final PersonalInfo initial;
@@ -72,6 +75,9 @@ class PersonalInfoForm extends StatefulWidget {
 
   /// Makes the question who is here already, for a person who is new; null does not ask. The form lets go of it.
   final AlreadyHere Function(PersonFacts Function() facts)? whoIsHere;
+
+  /// How the fields share the room of the page or task the form stands in.
+  final PersonalInfoLayout layout;
 
   @override
   State<PersonalInfoForm> createState() => _PersonalInfoFormState();
@@ -254,6 +260,7 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     legalId: _legal.text,
   ).normalized();
 
+  /// One text field of the identity, bound to [controller] and keyed by [keySuffix].
   Widget _field(
     TextEditingController controller,
     String keySuffix,
@@ -262,42 +269,37 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     TextCapitalization capitalization = TextCapitalization.words,
     bool autocorrect = true,
     List<String>? autofill,
-  }) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: AppTextField(
-      key: ValueKey('personal-info-$keySuffix'),
-      controller: controller,
-      enabled: !widget.saving,
-      keyboardType: type,
-      autofillHints: autofill,
-      textCapitalization: capitalization,
-      autocorrect: autocorrect,
-      label: label,
-    ),
+  }) => AppTextField(
+    key: ValueKey('personal-info-$keySuffix'),
+    controller: controller,
+    enabled: !widget.saving,
+    keyboardType: type,
+    autofillHints: autofill,
+    textCapitalization: capitalization,
+    autocorrect: autocorrect,
+    label: label,
   );
 
   /// #3650 — the identity phone in the form kit's phone field, read in the
   /// person's own country. A number kept from before is not refused: it
   /// says what it is missing until it is edited.
-  Widget _phoneField(AppLocalizations l10n) => Padding(
-    padding: const EdgeInsets.only(bottom: AppSpacing.md),
-    child: PhoneField(
-      number: _phone,
-      country: _phoneCountry,
-      label: l10n.personalInfoPhone,
-      fieldKey: 'personal-info-phone',
-      helper: _phone.text.trim() == widget.initial.phone.trim()
-          ? phoneProblemText(
-              l10n,
-              parsePhone(widget.initial.phone, country: widget.initial.countryCode),
-            )
-          : null,
-      error: _phoneError,
-      enabled: !widget.saving,
-      onChanged: () {
-        if (_phoneError != null) setState(() => _phoneError = null);
-      },
-    ),
+  Widget _phoneField(AppLocalizations l10n) => PhoneField(
+    number: _phone,
+    country: _phoneCountry,
+    label: l10n.personalInfoPhone,
+    fieldKey: 'personal-info-phone',
+    helper: _phone.text.trim() == widget.initial.phone.trim()
+        ? phoneProblemText(
+            l10n,
+            parsePhone(widget.initial.phone, country: widget.initial.countryCode),
+          )
+        : null,
+    error: _phoneError,
+    enabled: !widget.saving,
+    besideCountry: widget.layout.pairs,
+    onChanged: () {
+      if (_phoneError != null) setState(() => _phoneError = null);
+    },
   );
 
   /// The country, then the region its addresses have (#3649).
@@ -335,12 +337,12 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
   Widget _companyField(AppLocalizations l10n) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      _field(
+      underGap(_field(
         _company,
         'company',
         l10n.personalInfoCompany,
         autofill: const [AutofillHints.organizationName],
-      ),
+      )),
       if (!widget.managed)
         Padding(
           padding: const EdgeInsets.only(bottom: AppSpacing.md),
@@ -353,146 +355,137 @@ class _PersonalInfoFormState extends State<PersonalInfoForm> {
     ],
   );
 
-  /// The block as documents print it, under the name; a word when empty.
-  String _preview(AppLocalizations l10n, PersonalInfo value) {
-    final lines = [
-      value.fullName,
-      value.postalBlock(
-        workspaceCountry: widget.workspaceCountry,
-        courtesyWord: courtesyWord(l10n, value.courtesy),
-        countryName: (code) => localizedCountryName(l10n, code),
+  /// The width of the postal code in a form of one column.
+  static const double _postalWidth = 140;
+
+  /// Postal code and city: one line where both labels are read whole, on a phone too; a form of one column keeps its
+  /// narrow postal code.
+  List<Widget> _postalAndCity(AppLocalizations l10n) {
+    final postal = _field(
+      _postal,
+      'postal-code',
+      l10n.personalInfoPostalCode,
+      capitalization: TextCapitalization.characters,
+      autocorrect: false,
+      autofill: const [AutofillHints.postalCode],
+    );
+    final city = _field(_city, 'city', l10n.personalInfoCity, autofill: const [AutofillHints.addressCity]);
+    if (widget.layout.pairs) {
+      return widget.layout.pair(
+        (l10n.personalInfoPostalCode, l10n.personalInfoCity),
+        postal,
+        city,
+        flex: (2, 3),
+        minRoom: 0,
+      );
+    }
+    return [
+      underGap(
+        Row(
+          children: [
+            SizedBox(width: _postalWidth, child: postal),
+            const SizedBox(width: AppSpacing.md),
+            Expanded(child: city),
+          ],
+        ),
       ),
-    ].where((l) => l.isNotEmpty).join('\n');
-    return lines.isEmpty ? l10n.personalInfoNone : lines;
+    ];
   }
+
+  /// The fields of the identity, in the order they are asked, each group with who was found by it.
+  List<Widget> _fields(AppLocalizations l10n) => [
+    underGap(
+      AppDropdownField<Courtesy>(
+        key: const ValueKey('personal-info-courtesy'),
+        label: l10n.courtesyLabel,
+        helper: widget.managed ? l10n.courtesyHintManaged : l10n.courtesyHint,
+        value: _courtesy,
+        items: [for (final c in Courtesy.values) (c, courtesyOptionLabel(l10n, c))],
+        onChanged: widget.saving ? null : (v) => setState(() => _courtesy = v ?? _courtesy),
+      ),
+    ),
+    ...widget.layout.pair(
+      (l10n.personalInfoFirstName, l10n.personalInfoLastName),
+      _field(
+        _first,
+        'first-name',
+        l10n.personalInfoFirstName,
+        type: TextInputType.name,
+        autofill: const [AutofillHints.givenName],
+      ),
+      _field(
+        _last,
+        'last-name',
+        l10n.personalInfoLastName,
+        type: TextInputType.name,
+        autofill: const [AutofillHints.familyName],
+      ),
+    ),
+    ..._found(const {'name', 'name_postal_code'}),
+    _companyField(l10n),
+    underGap(
+      _field(
+        _street,
+        'street',
+        l10n.personalInfoStreet,
+        type: TextInputType.streetAddress,
+        autofill: const [AutofillHints.streetAddressLine1],
+      ),
+    ),
+    ..._postalAndCity(l10n),
+    ..._countryAndRegion(l10n),
+    underGap(_phoneField(l10n)),
+    underGap(
+      _field(
+        _email,
+        'email',
+        l10n.personalInfoEmail,
+        type: TextInputType.emailAddress,
+        capitalization: TextCapitalization.none,
+        autocorrect: false,
+        autofill: const [AutofillHints.email],
+      ),
+    ),
+    ..._found(const {'email', 'phone'}),
+    // the longer label gets the wider field
+    ...widget.layout.pair(
+      (l10n.personalInfoVatId, l10n.personalInfoLegalId),
+      _field(
+        _vat,
+        'vat-id',
+        l10n.personalInfoVatId,
+        capitalization: TextCapitalization.characters,
+        autocorrect: false,
+      ),
+      _field(
+        _legal,
+        'legal-id',
+        l10n.personalInfoLegalId,
+        capitalization: TextCapitalization.characters,
+        autocorrect: false,
+      ),
+      flex: (2, 3),
+      last: true,
+    ),
+    ..._found(const {'vat_id', 'legal_id'}),
+  ];
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final value = _value;
-    final preview = _preview(l10n, value);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(
-          widget.intro ??
-              l10n.personalInfoSubtitle,
-          style: theme.textTheme.bodyMedium,
-        ),
-        const SizedBox(height: AppSpacing.lg),
-        Padding(
-          padding: const EdgeInsets.only(bottom: AppSpacing.md),
-          child: AppDropdownField<Courtesy>(
-            key: const ValueKey('personal-info-courtesy'),
-            label: l10n.courtesyLabel,
-            helper: widget.managed ? l10n.courtesyHintManaged : l10n.courtesyHint,
-            value: _courtesy,
-            items: [for (final c in Courtesy.values) (c, courtesyOptionLabel(l10n, c))],
-            onChanged: widget.saving
-                ? null
-                : (v) => setState(() => _courtesy = v ?? _courtesy),
-          ),
-        ),
-        _field(
-          _first,
-          'first-name',
-          l10n.personalInfoFirstName,
-          type: TextInputType.name,
-          autofill: const [AutofillHints.givenName],
-        ),
-        _field(
-          _last,
-          'last-name',
-          l10n.personalInfoLastName,
-          type: TextInputType.name,
-          autofill: const [AutofillHints.familyName],
-        ),
-        ..._found(const {'name', 'name_postal_code'}),
-        _companyField(l10n),
-        _field(
-          _street,
-          'street',
-          l10n.personalInfoStreet,
-          type: TextInputType.streetAddress,
-          autofill: const [AutofillHints.streetAddressLine1],
-        ),
-        Row(
-          children: [
-            SizedBox(
-              width: 140,
-              child: _field(
-                _postal,
-                'postal-code',
-                l10n.personalInfoPostalCode,
-                capitalization: TextCapitalization.characters,
-                autocorrect: false,
-                autofill: const [AutofillHints.postalCode],
-              ),
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: _field(
-                _city,
-                'city',
-                l10n.personalInfoCity,
-                autofill: const [AutofillHints.addressCity],
-              ),
-            ),
-          ],
-        ),
-        ..._countryAndRegion(l10n),
-        _phoneField(l10n),
-        _field(
-          _email,
-          'email',
-          l10n.personalInfoEmail,
-          type: TextInputType.emailAddress,
-          capitalization: TextCapitalization.none,
-          autocorrect: false,
-          autofill: const [AutofillHints.email],
-        ),
-        ..._found(const {'email', 'phone'}),
-        _field(
-          _vat,
-          'vat-id',
-          l10n.personalInfoVatId,
-          capitalization: TextCapitalization.characters,
-          autocorrect: false,
-        ),
-        _field(
-          _legal,
-          'legal-id',
-          l10n.personalInfoLegalId,
-          capitalization: TextCapitalization.characters,
-          autocorrect: false,
-        ),
-        ..._found(const {'vat_id', 'legal_id'}),
-        // The block exactly as the envelope window and the invoice will
-        // print it — so what the person sees here is what gets posted.
-        Text(
-          l10n.personalInfoPreview,
-          style: theme.textTheme.labelLarge,
-        ),
-        const SizedBox(height: AppSpacing.xs),
-        Container(
-          key: const ValueKey('personal-info-preview'),
-          width: double.infinity,
-          padding: AppSpacing.mdAll,
-          decoration: BoxDecoration(
-            border: Border.all(color: theme.colorScheme.outlineVariant),
-            borderRadius: AppRadius.mdAll,
-          ),
-          child: Text(preview, style: theme.textTheme.bodyMedium),
-        ),
-        if (widget.extraSection != null) widget.extraSection!,
-        const SizedBox(height: AppSpacing.lg),
-        FilledButton(
-          key: const ValueKey('personal-info-save'),
-          onPressed: widget.saving ? null : _save,
-          child: Text(widget.saveLabel ?? l10n.commonSave),
-        ),
+    return PersonalInfoArrangement(
+      layout: widget.layout,
+      intro: widget.intro ?? l10n.personalInfoSubtitle,
+      fields: _fields(l10n),
+      after: [
+        PersonalInfoPreview(value: _value, workspaceCountry: widget.workspaceCountry),
+        ?widget.extraSection,
       ],
+      save: FilledButton(
+        key: const ValueKey('personal-info-save'),
+        onPressed: widget.saving ? null : _save,
+        child: Text(widget.saveLabel ?? l10n.commonSave),
+      ),
     );
   }
 }

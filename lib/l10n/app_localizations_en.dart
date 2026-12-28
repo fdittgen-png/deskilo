@@ -15653,6 +15653,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deployEntityBookingRules => 'Booking rules';
 
   @override
+  String get deployEntityChargeCodes => 'Extra charges';
+
+  @override
   String get deployEntityCreditProducts => 'Prepaid carnets on sale';
 
   @override
@@ -15677,7 +15680,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deployEntityInvitations => 'Invitation templates';
 
   @override
+  String get deployEntityItemVariants => 'Variants of goods';
+
+  @override
   String get deployEntityPaymentInstructions => 'Payment instructions';
+
+  @override
+  String get deployEntityPriceRules => 'Prices by place and quantity';
 
   @override
   String get deployEntityReminders => 'Reminder rules';
@@ -15689,7 +15698,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get deployEntityServices => 'Services';
 
   @override
+  String get deployEntitySessionSettings =>
+      'How far ahead the timetable is made';
+
+  @override
   String get deployEntitySetupAnswers => 'Answers of the setup';
+
+  @override
+  String get deployEntitySpaceRental => 'Prices for hiring a whole room';
 
   @override
   String get deployEntityTariffs => 'Tariffs';
@@ -15849,6 +15865,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String depositHoldPartly(String number, String amount) {
     return 'The deposit invoice $number is only partly paid: $amount is still due. The rest can be invoiced once it is paid in full, or once it is cancelled with a credit note.';
   }
+
+  @override
+  String get depositHoldRateChanged =>
+      'The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {
@@ -20307,6 +20327,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventTypeUsageRecordDelete => 'Usage record removal';
 
   @override
+  String get eventTypeWhatsappLinkBroken => 'WhatsApp link does not work';
+
+  @override
   String eventUsageCorrectionLine(String actor, String from, String to) {
     return '$actor asks to be billed $to instead of $from';
   }
@@ -20336,6 +20359,14 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$current/$_temp0';
   }
+
+  @override
+  String eventWhatsappLinkBroken(String name) {
+    return 'People say that the link of the WhatsApp group $name does not work. Copy a new one in WhatsApp and replace it in the settings.';
+  }
+
+  @override
+  String get eventWhatsappLinkBrokenEnded => 'Replaced';
 
   @override
   String eventsDecisionsHidden(int count) {
@@ -24307,6 +24338,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'The person starts with this plan. You can change it later.';
+
+  @override
+  String get flatRateAssociations =>
+      'The one for associations (art. 86 of Legislative Decree 117/2017)';
+
+  @override
+  String get flatRateAssociationsHint =>
+      'Art. 86 is for registered voluntary organisations and associations of social promotion that have chosen it. Decide this with your adviser: the app does not check it.';
+
+  @override
+  String get flatRateOrdinary => 'The ordinary one, or none';
+
+  @override
+  String get flatRateQuestion => 'Which flat-rate regime are you under?';
 
   @override
   String floorSiteBetween(String site, String from, String to) {
@@ -33754,6 +33799,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get linkNotOpened =>
+      'The link did not open. No app on this device took it.';
+
+  @override
   String get linkedAccountsIntro =>
       'Sign into this account with any linked identity. The available providers depend on your server.';
 
@@ -38062,6 +38111,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String messengerEventWhatsappAsked(String actor) {
+    return '$actor asked for a WhatsApp number';
+  }
+
+  @override
   String get messengerForward => 'Forward';
 
   @override
@@ -39761,7 +39815,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.';
+      'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -39779,12 +39833,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderAdvanceVatHint =>
+      'VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.';
+
+  @override
   String get orderAmountsOnConfirm =>
       'Amounts are worked out when you confirm the order, from your own tax settings.';
 
   @override
   String orderAssignAdvance(String amount) {
     return 'Assign $amount to this invoice';
+  }
+
+  @override
+  String orderBelowDeposits(String amount) {
+    return 'The new total is $amount below the deposit invoices of this order. Cancel one of them with a credit note first, then confirm the change.';
   }
 
   @override
@@ -39889,6 +39952,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderDeliveryUnknown(String word) {
     return 'Unknown delivery state: $word';
   }
+
+  @override
+  String orderDepositCannotBeMade(String missing) {
+    return 'The deposit invoice cannot be made yet. Missing: $missing. The payment can be recorded all the same, and the invoice made later.';
+  }
+
+  @override
+  String get orderDepositCompleteBusiness => 'Complete the business\'s details';
+
+  @override
+  String get orderDepositCompleteCustomer => 'Complete the customer';
+
+  @override
+  String orderDepositLine(String amount, String vat) {
+    return '$amount, of which $vat VAT';
+  }
+
+  @override
+  String get orderDepositMake => 'Make the deposit invoice';
+
+  @override
+  String orderDepositMissingFor(String amount, String missing) {
+    return '$amount received. The deposit invoice is not made yet, because this is missing: $missing.';
+  }
+
+  @override
+  String get orderDepositNotMade => 'The deposit invoice was not made.';
+
+  @override
+  String orderDepositOpen(String amount) {
+    return '$amount open';
+  }
+
+  @override
+  String get orderDepositPaymentHint =>
+      'Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.';
+
+  @override
+  String orderDepositPaymentWaits(String number) {
+    return 'A payment on the deposit invoice $number of this order waits for its confirmation. Nothing more is recorded until then.';
+  }
+
+  @override
+  String orderDepositUnpaidNamed(String number, String amount) {
+    return 'The deposit invoice $number of this order is not paid: $amount is open. The payment is recorded on that invoice.';
+  }
+
+  @override
+  String get orderDepositUnread =>
+      'Whether this payment makes a deposit invoice could not be read. Nothing is recorded yet.';
+
+  @override
+  String get orderDepositVatChanged =>
+      'The VAT of the deposit invoice changed since it was shown. Nothing is recorded yet: check the new amount and record the payment again.';
+
+  @override
+  String get orderDepositWhenConfirmed =>
+      'Its deposit invoice is made when the payment is confirmed.';
+
+  @override
+  String orderDepositWillBeMade(String amount, String vat) {
+    return 'A deposit invoice over $amount is made, with $vat VAT.';
+  }
+
+  @override
+  String orderDepositWillBeMadeNoVat(String amount) {
+    return 'A deposit invoice over $amount is made, without VAT.';
+  }
+
+  @override
+  String get orderDepositsStand =>
+      'The order is cancelled, and these deposit invoices still stand. If the money is given back, cancel them with a credit note.';
+
+  @override
+  String get orderDepositsTitle => 'Deposits';
 
   @override
   String orderDiscountAboveMost(String percent) {
@@ -40078,6 +40216,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'The answer to the payment sent first was lost, and it may already be recorded. Nothing more was recorded now. Go back to the order and look at its payments before you record another one.';
+
+  @override
+  String get orderPaymentBack => 'Back to the order';
+
+  @override
   String get orderPaymentMethodFact =>
       'the payment method, which is one of the methods of the list';
 
@@ -40097,12 +40242,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPaymentMethodNone => 'None';
 
   @override
+  String get orderPaymentNotRecorded => 'The payment was not recorded.';
+
+  @override
   String orderPaymentUnpaid(String amount) {
     return 'Unpaid · $amount open';
   }
 
   @override
+  String get orderPaymentUnreached =>
+      'The answer did not come back, so it is not known whether the payment was recorded. Press the button again without changing anything: the same payment is never recorded twice. Or go back to the order to see where it stands.';
+
+  @override
   String get orderPaymentVoid => 'Invoice cancelled';
+
+  @override
+  String orderPaymentsLeftOutCount(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count payments on orders have no document: $amount. VAT may fall due on them.',
+      one:
+          '$count payment on an order has no document: $amount. VAT may fall due on it.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutEarlier =>
+      'This money came in before this period. It may already stand in an earlier return.';
+
+  @override
+  String get orderPaymentsLeftOutIntro =>
+      'VAT may fall due on this money when it comes in. No document states it, so the figures of the return do not contain it.';
+
+  @override
+  String orderPaymentsLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'country': 'The app makes no deposit invoice in your country. A tax adviser can say how the VAT on it is stated.',
+      'switched_off': 'Standalone invoices are switched off, so no deposit invoice can be made.',
+      'part_used': 'A part of this payment went to another invoice, so no deposit invoice can be made for the rest.',
+      'not_made': 'No deposit invoice has been made for it.',
+      'other': 'No document states it.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutTitle =>
+      'Payments on orders without a document';
+
+  @override
+  String get orderPaymentsLeftOutUnread =>
+      'Whether payments on orders have no document could not be read.';
 
   @override
   String get orderProjectClosed =>
@@ -50679,6 +50872,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Open the stock';
+
+  @override
+  String get refusalOrderDepositUnpaid =>
+      'A deposit invoice of this order is still unpaid. Record the payment on that invoice.';
 
   @override
   String get refusalPayableHeld =>
@@ -77941,7 +78138,148 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatYouCanDoTitle => 'What you can do here';
 
   @override
+  String get whatsappAskOnly => 'Only ask';
+
+  @override
+  String whatsappAsked(String name) {
+    return '$name asks for your WhatsApp number.';
+  }
+
+  @override
   String get whatsappFieldLabel => 'WhatsApp number';
+
+  @override
+  String get whatsappHandoverAbout => 'About our conversation in DesKilo';
+
+  @override
+  String whatsappHandoverAboutBusiness(String business) {
+    return 'About our conversation at $business';
+  }
+
+  @override
+  String whatsappHandoverAboutPlace(String business) {
+    return 'About $business';
+  }
+
+  @override
+  String get whatsappHandoverAgreed => 'Write down what was agreed';
+
+  @override
+  String get whatsappHandoverAgreedPrefix => 'From WhatsApp: ';
+
+  @override
+  String get whatsappHandoverAskBody =>
+      'DesKilo can show you no number for this conversation. You can ask with a message, once a week.';
+
+  @override
+  String whatsappHandoverAskMessage(String link) {
+    return 'Shall we go on in WhatsApp? You can enter your number here and choose who sees it: $link';
+  }
+
+  @override
+  String get whatsappHandoverAskSend => 'Send';
+
+  @override
+  String get whatsappHandoverAskTitle => 'No WhatsApp number to use';
+
+  @override
+  String get whatsappHandoverAskedAlready =>
+      'The question was already asked in the last seven days.';
+
+  @override
+  String get whatsappHandoverChanged =>
+      'Something changed in the meantime. Please look at the text once more.';
+
+  @override
+  String get whatsappHandoverContext => 'Take the conversation along';
+
+  @override
+  String get whatsappHandoverCopyNumber => 'Copy number';
+
+  @override
+  String get whatsappHandoverCopyText => 'Copy text';
+
+  @override
+  String whatsappHandoverCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last $count messages',
+      one: 'Last message',
+      zero: 'No message',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappHandoverFilmed =>
+      'While the screen is being recorded, DesKilo does not go on to WhatsApp.';
+
+  @override
+  String get whatsappHandoverGoOn => 'Go on in WhatsApp';
+
+  @override
+  String get whatsappHandoverGone =>
+      'There is no WhatsApp number to use here any more.';
+
+  @override
+  String whatsappHandoverLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages may not be forwarded and stay here.',
+      one: '$count message may not be forwarded and stays here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappHandoverNotAsked =>
+      'DesKilo could not check this just now. Nothing was opened or copied. Please try again.';
+
+  @override
+  String get whatsappHandoverNotCopied =>
+      'Copying did not work. Please select the text and copy it yourself.';
+
+  @override
+  String get whatsappHandoverNotOpened =>
+      'WhatsApp could not be opened here. Copy the text and the number instead.';
+
+  @override
+  String whatsappHandoverNotice(String name) {
+    return '$name went on in WhatsApp';
+  }
+
+  @override
+  String get whatsappHandoverOpen => 'Open WhatsApp';
+
+  @override
+  String get whatsappHandoverPrivacy =>
+      'You send it yourself in WhatsApp. DesKilo does not learn what is written there.';
+
+  @override
+  String whatsappHandoverQuoteMine(String text) {
+    return 'Me: $text';
+  }
+
+  @override
+  String whatsappHandoverQuoteTheirs(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get whatsappHandoverReady =>
+      'Everything is checked. Tap once more to open WhatsApp.';
+
+  @override
+  String get whatsappHandoverText => 'Text';
+
+  @override
+  String get whatsappHandoverTitle => 'This goes along to WhatsApp';
+
+  @override
+  String get whatsappHandoverUnsure =>
+      'If WhatsApp did not open, copy the text here.';
 
   @override
   String get whatsappHelper =>
@@ -77951,13 +78289,83 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappHint => '+44 7912 345678';
 
   @override
+  String get whatsappNotNow => 'Not now';
+
+  @override
   String get whatsappNotShared => 'Not shared';
+
+  @override
+  String whatsappNumberElsewhere(String host) {
+    return 'This conversation is on $host. Your number is saved there.';
+  }
+
+  @override
+  String get whatsappNumberFirst => 'Please enter your WhatsApp number first.';
+
+  @override
+  String get whatsappReturnQuestion => 'Did you go on in WhatsApp?';
+
+  @override
+  String get whatsappReturnYes => 'Yes, note it';
 
   @override
   String get whatsappSaveFailed => 'Could not save the WhatsApp number';
 
   @override
   String get whatsappSaved => 'WhatsApp number saved';
+
+  @override
+  String whatsappSavedTapAgain(String action) {
+    return 'Your number is saved. Please tap “$action” again.';
+  }
+
+  @override
+  String whatsappShareAndAsk(String name) {
+    return 'Share my number with $name and ask for theirs';
+  }
+
+  @override
+  String whatsappShareAskBody(String name) {
+    return 'You can share your own WhatsApp number with $name at the same time. Only $name sees it, and you can take it back at any time.';
+  }
+
+  @override
+  String whatsappShareAskMessage(String link) {
+    return 'Shall we go on in WhatsApp? I have shared my number with you. You can enter yours here and choose who sees it: $link';
+  }
+
+  @override
+  String whatsappShareWith(String name) {
+    return 'Share my number with $name';
+  }
+
+  @override
+  String get whatsappShared => 'Your number is shared';
+
+  @override
+  String whatsappSharedBody(String name) {
+    return '$name sees your WhatsApp number, whatever you chose under Who sees me. You can take it back at any time.';
+  }
+
+  @override
+  String whatsappSharedWith(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Shared with $count people',
+      one: 'Shared with $count person',
+      zero: 'Shared with nobody',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whatsappSharesUnread(String host) {
+    return 'With whom you share your number on $host cannot be read now.';
+  }
+
+  @override
+  String get whatsappTakeBack => 'Take back';
 
   @override
   String get whatsappTitle => 'WhatsApp';
@@ -78873,6 +79281,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceWhatsappGroupLabel => 'WhatsApp group link';
+
+  @override
+  String get workspaceWhatsappGroupNotShown =>
+      'Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.';
 
   @override
   String get workspaceWhatsappGroupTitle => 'WhatsApp group';

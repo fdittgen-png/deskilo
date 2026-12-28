@@ -116,6 +116,15 @@ begin
   if v_body ->> 'vat_exigibility' = 'payment' and public.vat_goods_tax_point(v_body ->> 'seller_country', public.workspace_today(p_workspace_id)) is not null then
     v_body := v_body || jsonb_build_object('vat_exigibility_goods', public.vat_goods_tax_point(v_body ->> 'seller_country', public.workspace_today(p_workspace_id)));
   end if;
+  -- the flat-rate regime of the seller, while it charges no VAT and the country on this document has that regime today
+  if coalesce(p_parties #>> '{seller,vat_regime}', (select w.vat_regime from public.workspaces w where w.id = p_workspace_id)) <> 'vat_registered'
+     and exists (select 1 from public.tax_reference t
+                  where t.domain = 'exemption_text' and t.country = v_body ->> 'seller_country'
+                    and t.key = 'exempt_' || (v_legal ->> 'flat_rate_regime')
+                    and t.valid_from <= public.workspace_today(p_workspace_id)
+                    and (t.valid_to is null or t.valid_to > public.workspace_today(p_workspace_id))) then
+    v_body := v_body || jsonb_build_object('flat_rate_regime', v_legal ->> 'flat_rate_regime');
+  end if;
   return v_body || jsonb_build_object('fingerprint',
     encode(extensions.digest(convert_to(v_body::text, 'UTF8'), 'sha256'), 'hex'));
 end;

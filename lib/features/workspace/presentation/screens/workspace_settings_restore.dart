@@ -28,6 +28,7 @@ import '../../domain/workspace_permission.dart';
 import '../../domain/workspace_xml.dart';
 import '../../domain/workspace_xml_configuration.dart';
 import '../../providers/workspace_providers.dart';
+import '../widgets/configuration_left_list.dart';
 import '../widgets/configuration_refusals_dialog.dart';
 import '../widgets/configuration_transfer_prompt.dart';
 import '../widgets/reset_confirm_dialog.dart';
@@ -104,7 +105,7 @@ class WorkspaceSettingsRestore {
     final (content, data) = read;
     final choice = await _configurationChoice(data);
     if (choice == null) return;
-    if (!await _confirm(data, choice)) return;
+    if (!await _confirm(data, choice, await _leftOut(workspace, data, choice))) return;
     if (!context.mounted) return;
 
     final (:planKept, :refused) =
@@ -219,9 +220,24 @@ class WorkspaceSettingsRestore {
     );
   }
 
-  /// The preview and its destructive confirm; true when confirmed.
+  /// What the configuration of the file would leave out here, read before anything is changed. Nothing while the
+  /// transfer is still off, and nothing where the server does not answer: the result says it afterwards.
+  Future<List<ConfigurationRefusal>> _leftOut(
+      Workspace workspace, WorkspaceXmlData data, ({bool apply, bool switchOn}) choice) async {
+    final configuration = data.configuration;
+    if (!choice.apply || choice.switchOn || configuration == null) return const [];
+    try {
+      return await previewWorkspaceConfiguration(ref, workspace.id, configuration);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('workspace', 'preview of a configuration file not read', error: e, stackTrace: st);
+      return const [];
+    }
+  }
+
+  /// The preview and its destructive confirm, with what stays out ([left]); true when confirmed.
   Future<bool> _confirm(
-      WorkspaceXmlData data, ({bool apply, bool switchOn}) choice) async {
+      WorkspaceXmlData data, ({bool apply, bool switchOn}) choice, List<ConfigurationRefusal> left) async {
+    if (!context.mounted) return false;
     final l10n = context.l10n;
     final counts = workspaceXmlPlanCounts(data);
     final configuration = data.configuration;
@@ -259,6 +275,12 @@ class WorkspaceSettingsRestore {
                 Text(
                   l10n.configurationPreviewStays,
                   key: const ValueKey('restore-preview-stays'),
+                ),
+              if (left.isNotEmpty)
+                ConfigurationLeftList(
+                  key: const ValueKey('restore-preview-left'),
+                  refused: left,
+                  origin: ConfigurationOrigin.file,
                 ),
               if (configuration != null && !choice.apply)
                 Text(l10n
@@ -322,6 +344,9 @@ class WorkspaceSettingsRestore {
     final planKept = await importWorkspaceFloorPlan(ref, workspace.id, data,
         keepOnReservations: choice.apply);
     if (!planKept) progress.anythingApplied = true;
+    if (choice.apply && configuration != null) {
+      refused = [...refused, ...await importPlaceLists(ref, workspace.id, configuration)];
+    }
     return (planKept: planKept, refused: refused);
   }
 

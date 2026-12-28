@@ -117,6 +117,15 @@ class FakeStore implements TransmissionStore {
     const binding = [i.hash, i.format, i.receiverScheme, i.receiverId].join(
       "|",
     );
+    // a refused file keeps its row and leaves the place to a changed one
+    for (const r of this.rows.values()) {
+      const v = r.verdict as { status?: string; document?: string };
+      if (r.key === key && r.binding !== binding &&
+          (r.phase === "rejected" ||
+            (r.phase === "accepted" && [v.status, v.document].includes("rejected")))) {
+        r.key = `${key}|refused|${r.id}`;
+      }
+    }
     const found = [...this.rows.values()].find((r) => r.key === key);
     if (found && found.binding !== binding &&
         (found.phase === "prepared" || found.phase === "failed")) {
@@ -138,7 +147,9 @@ class FakeStore implements TransmissionStore {
     }
     if (found) {
       return Promise.resolve(
-        found.binding !== binding
+        // the file that left answers for one written anew; another syntax or receiver conflicts
+        found.format !== i.format || found.artifact.receiverScheme !== i.receiverScheme ||
+          found.artifact.receiverId !== i.receiverId
           ? { outcome: "conflict", id: found.id, phase: found.phase }
           : {
             outcome: "existing",
@@ -492,7 +503,7 @@ Deno.test("O4: a lost answer after dispatch is uncertain and never resent", asyn
     await call(s, p.fetchImpl, bodyOf({ content_base64: btoa("x") })),
   );
   assertEquals(again.body.phase, "uncertain");
-  assertEquals(third.body.error, "binding_changed");
+  assertEquals(third.body.phase, "uncertain"); // written anew: the file that may have left answers
   assertEquals(p.posts.length, 1);
 });
 
@@ -554,7 +565,7 @@ Deno.test("O7: a replay of an accepted transmission returns its receipt and uplo
   assertEquals(s.rows.size, 1);
 });
 
-Deno.test("O8: changed bytes or recipient conflict, with a fresh request each time", async () => {
+Deno.test("O8: bytes written anew are answered with the file that left, another recipient conflicts; neither uploads", async () => {
   const s = new FakeStore();
   const p = provider(ok);
   await call(s, p.fetchImpl, bodyOf());
@@ -572,11 +583,12 @@ Deno.test("O8: changed bytes or recipient conflict, with a fresh request each ti
       bodyOf({ receiver_id: "someone-else", receiver_scheme: "0088" }),
     ),
   );
-  assertEquals(bytes.status, 409);
-  assertEquals(bytes.body.error, "binding_changed");
+  assertEquals(bytes.status, 200);
+  assertEquals(bytes.body.external_id, "X1");
+  assertEquals(who.status, 409);
   assertEquals(who.body.error, "binding_changed");
   assertEquals(p.posts.length, 1);
-  assertEquals([...s.rows.values()][0].external_id, "X1");
+  assertEquals([...s.rows.values()][0].artifact.sha256, await hash("<xml>one</xml>"));
 });
 
 Deno.test("O9: a failed status query leaves the upload receipt and the phase", async () => {
@@ -1892,16 +1904,35 @@ Deno.test("#4324: a failed row whose receiver changed is prepared again and sent
   assertEquals(s.rows.size, 1);
 });
 
-Deno.test("#4324: the conflict that remains is a 409 once the document left", async () => {
+Deno.test("the conflict that remains is a 409: the document left for another receiver", async () => {
   const s = new FakeStore();
   const p = provider(ok);
   await call(s, p.fetchImpl, bodyOf());
   const again = await read(
-    await call(s, p.fetchImpl, bodyOf({ content_base64: btoa("<xml>other</xml>") })),
+    await call(s, p.fetchImpl, bodyOf({ receiver_scheme: "iso", receiver_id: "9" })),
   );
   assertEquals(again.status, 409);
   assertEquals(again.body.error, "binding_changed");
   assertEquals(p.posts.length, 1);
+});
+
+Deno.test("a file the network refused is replaced by a changed one, which leaves; the refused one is kept", async () => {
+  const s = new FakeStore();
+  await call(s, provider(() => new Response("no", { status: 400 })).fetchImpl, bodyOf());
+  const p = provider(ok);
+  const same = await read(await call(s, p.fetchImpl, bodyOf()));
+  assertEquals(same.body.phase, "rejected"); // the same file again: its refusal answers
+  assertEquals(p.posts.length, 0);
+  const again = await read(
+    await call(s, p.fetchImpl, bodyOf({ content_base64: btoa("<xml>two</xml>") })),
+  );
+  assertEquals(again.status, 200);
+  assertEquals(again.body.phase, "accepted");
+  assertEquals(p.posts.length, 1);
+  assertEquals([...s.rows.values()].map((r) => [r.phase, r.artifact.sha256]), [
+    ["rejected", await hash("<xml>one</xml>")],
+    ["accepted", await hash("<xml>two</xml>")],
+  ]);
 });
 
 Deno.test("#4324: a request holding a document the row replaced sends nothing", async () => {

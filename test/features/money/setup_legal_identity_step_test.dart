@@ -198,4 +198,21 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets('the guide asks an Italian business without VAT for its flat-rate regime and keeps the rest', (tester) async {
+    final repo = _repo();
+    repo.workspaces[0] = repo.workspaces[0].copyWith(countryCode: 'IT', vatRegime: 'exempt');
+    await _pump(tester, repo);
+    final choice = find.byKey(const ValueKey('setup-legal-flat-rate-associations'));
+    await tester.ensureVisible(choice);
+    await tester.tap(choice);
+    await tester.pump();
+    final save = find.byKey(const ValueKey('setup-legal-save'));
+    await tester.ensureVisible(save);
+    await tester.tap(save);
+    await tester.pump();
+    await tester.pump();
+    final saved = repo.workspaces.first.invoiceLegal;
+    expect((saved['flat_rate_regime'], saved['payment_terms']), ('associations', 'Payable within 14 days'));
+  });
 }

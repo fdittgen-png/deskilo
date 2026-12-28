@@ -19,6 +19,8 @@ declare
   v_lang text;
   v_label text;
   v_split jsonb;
+  v_taken jsonb;
+  v_below bigint;
 begin
   select r.* into v_rev from public.customer_quote_decisions d
     join public.customer_quote_revisions r on r.id = d.revision_id where d.quote_id = p_quote.id;
@@ -39,8 +41,10 @@ begin
     perform public.refuse('DKQ06', jsonb_build_object('field', 'percent'), 'the share of a deposit is above 0 and below 100');
   end if;
   v_amount := coalesce(p_amount, round(v_total * p_percent / 100)::bigint);
-  if v_amount <= 0 or v_amount >= v_total then
-    perform public.refuse('DKQ06', jsonb_build_object('field', 'amount', 'below', v_total),
+  v_taken := public.order_deposits_taken(v_order, p_quote.id);
+  v_below := least(v_total, v_total + 1 - (select coalesce(sum((t ->> 'gross_minor')::bigint), 0) from jsonb_array_elements(v_taken) t));
+  if v_amount <= 0 or v_amount >= v_below then
+    perform public.refuse('DKQ06', jsonb_build_object('field', 'amount', 'below', v_below),
                           'a deposit is above zero and below the total');
   end if;
   select w.currency_code, nullif(w.default_locale, '') into v_currency, v_lang
@@ -48,7 +52,7 @@ begin
   v_digits := public.currency_minor_digits(v_currency);
   v_label := public.deposit_document_label(public.quote_deposit_subject(p_quote.reference, p_percent, v_lang), v_lang,
                public.quote_deposit_is_arrhes(p_quote.workspace_id, p_quote.subject_member_id));
-  v_split := public.quote_deposit_split(v_frozen -> 'lines', v_typed, v_amount);
+  v_split := public.quote_deposit_split_left(v_frozen -> 'lines', v_typed, v_amount, v_taken);
   return jsonb_build_object('amount_minor', v_amount, 'split', v_split, 'lines', (
     select jsonb_agg(jsonb_strip_nulls(jsonb_build_object(
              'line_id', md5('quote_deposit:' || p_draft_id::text || ':' || s.o)::uuid,

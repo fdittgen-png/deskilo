@@ -80,7 +80,6 @@ begin
     postal_code = case when v_ws ? 'postal_code' then v_ws->>'postal_code' else w.postal_code end,
     city = case when v_ws ? 'city' then v_ws->>'city' else w.city end,
     default_locale = case when v_ws ? 'default_locale' then v_ws->>'default_locale' else w.default_locale end,
-    whatsapp_group = case when v_ws ? 'whatsapp_group' then v_ws->>'whatsapp_group' else w.whatsapp_group end,
     desk_opacity = case when v_ws ? 'desk_opacity' then (v_ws->>'desk_opacity')::smallint else w.desk_opacity end,
     -- #3852 -- '' follows the country; a paper the country does not allow
     -- leaves the target's own.
@@ -348,6 +347,10 @@ begin
     end loop;
   end if;
 
+  -- what names a place waits for the plan when the plan comes after this
+  if p_configuration->>'plan_follows' is distinct from 'true' then
+    v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.configuration_lists_import(p_workspace_id, v_t, p_mode, true));
+  end if;
   return public.export_workspace_configuration(p_workspace_id)
     || case when jsonb_array_length(v_fence->'refused') > 0
          then jsonb_build_object('refused', v_fence->'refused') else '{}'::jsonb end;

@@ -5,7 +5,8 @@
 // they are asked, these pin: every file runs once, the copies are made while
 // the database is closed and removed afterwards, a failed file or a copy that
 // cannot be made is a red run, and PGTAP_JOBS=1 (the nightly) uses the database
-// itself. The last one pins the lock two running files are kept apart by.
+// itself. Two pin what is said about a slow file and the list of the slowest.
+// The last one pins the lock two running files are kept apart by.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -120,6 +121,78 @@ void main() {
     expect(filesOf(prove).toSet(), all);
     expect(run.indexOf('create database'), -1);
   });
+
+  test('a slow file is named with its query, and stopped at the limit', () async {
+    // The database answers with one file over the first limit; over the second
+    // one it stands only when the test says so.
+    Future<StandInRun> slow({required bool stopped}) => runWithStandIns(
+      ['scripts/pgtap_run.sh', localUrl],
+      programs: {
+        'pg_prove': 'sleep 2',
+        'psql': r'''
+case "$*" in
+  *'count(*) from pg_extension'*) echo 0 ;;
+  *pg_get_userbyid*) echo postgres ;;
+  *'secs => 180'*) echo '77|test_copy_2|slow.sql runs for 200 s; query: select 1' ;;
+  *'secs => 900'*) [ -z "$OVER" ] || echo '77|test_copy_2|slow.sql runs for 901 s' ;;
+  *pg_stat_user_tables*) echo '#     members: planner 0 rows, live 250' ;;
+esac''',
+      },
+      environment: {
+        'PGTAP_JOBS': '4',
+        'PGTAP_LOOK': '0.3',
+        'OVER': stopped ? 'yes' : '',
+      },
+    );
+    final run = await slow(stopped: false);
+    expect(run.exitCode, 0, reason: run.output);
+    expect(
+      '# slow: slow.sql runs for 200 s'.allMatches(run.output).length,
+      greaterThan(1),
+    );
+    expect('planner 0 rows'.allMatches(run.output), hasLength(1));
+    expect(run.indexOf('/test_copy_2 '), greaterThanOrEqualTo(0));
+    expect(run.indexOf('pg_terminate_backend(77)'), -1);
+
+    final ended = await slow(stopped: true);
+    expect(
+      ended.output,
+      contains('a pgTAP file is stopped after 900 s: slow.sql runs for 901 s'),
+    );
+    expect(ended.indexOf('pg_terminate_backend(77)'), greaterThanOrEqualTo(0));
+  });
+
+  test(
+    'the slowest files stand at the end, and a red file stays red',
+    () async {
+      final run = await runWithStandIns(
+        ['scripts/pgtap_run.sh', localUrl],
+        programs: {
+          // It starts two of the files, as pg_prove does, and passes their exit on.
+          'pg_prove': r'''
+"$2" --file supabase/tests/database/a.sql && "$2" --file supabase/tests/database/b.sql''',
+          'psql': r'''
+case "$*" in
+  *'count(*) from pg_extension'*) echo 0 ;;
+  *pg_get_userbyid*) echo postgres ;;
+  *a.sql*) echo "named $PGAPPNAME"; sleep 2 ;;
+  *b.sql*) exit 3 ;;
+esac''',
+        },
+        environment: {'PGTAP_JOBS': '4'},
+      );
+      expect(run.exitCode, 1);
+      expect(run.output, contains('named pgtap:a.sql'));
+      expect(
+        run.output,
+        matches(
+          RegExp(
+            r'# the ten slowest files:\n#   [23] s  a\.sql\n#   [01] s  b\.sql',
+          ),
+        ),
+      );
+    },
+  );
 
   test('a file has its copy to itself until its program ends', () async {
     // Three files, two copies: the stand-in for psql fails when it finds

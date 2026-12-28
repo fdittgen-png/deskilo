@@ -23648,6 +23648,12 @@ abstract class AppLocalizations {
   /// **'Booking rules'**
   String get deployEntityBookingRules;
 
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra charges'**
+  String get deployEntityChargeCodes;
+
   /// #1271 T1: deployEntityCreditProducts
   ///
   /// In en, this message translates to:
@@ -23696,11 +23702,23 @@ abstract class AppLocalizations {
   /// **'Invitation templates'**
   String get deployEntityInvitations;
 
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Variants of goods'**
+  String get deployEntityItemVariants;
+
   /// #1010 deploy entity: payment instructions
   ///
   /// In en, this message translates to:
   /// **'Payment instructions'**
   String get deployEntityPaymentInstructions;
+
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices by place and quantity'**
+  String get deployEntityPriceRules;
 
   /// #988/#990 deployments: deployEntityReminders
   ///
@@ -23720,11 +23738,23 @@ abstract class AppLocalizations {
   /// **'Services'**
   String get deployEntityServices;
 
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'How far ahead the timetable is made'**
+  String get deployEntitySessionSettings;
+
   /// Part of a configuration: what was answered in the setup
   ///
   /// In en, this message translates to:
   /// **'Answers of the setup'**
   String get deployEntitySetupAnswers;
+
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices for hiring a whole room'**
+  String get deployEntitySpaceRental;
 
   /// #988/#990 deployments: deployEntityTariffs
   ///
@@ -24001,6 +24031,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The deposit invoice {number} is only partly paid: {amount} is still due. The rest can be invoiced once it is paid in full, or once it is cancelled with a credit note.'**
   String depositHoldPartly(String number, String amount);
+
+  /// in place of depositHoldExceeds: the final invoice is refused because the VAT rate of the sale changed after its deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.'**
+  String get depositHoldRateChanged;
 
   /// the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted
   ///
@@ -31018,6 +31054,12 @@ abstract class AppLocalizations {
   /// **'Usage record removal'**
   String get eventTypeUsageRecordDelete;
 
+  /// The type name of the notice in the feed.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp link does not work'**
+  String get eventTypeWhatsappLinkBroken;
+
   /// #833 - feed line for an early-departure request
   ///
   /// In en, this message translates to:
@@ -31047,6 +31089,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{current}/{required, plural, one{1 validation} other{{required} validations}}'**
   String eventValidations(int current, int required);
+
+  /// The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.
+  ///
+  /// In en, this message translates to:
+  /// **'People say that the link of the WhatsApp group {name} does not work. Copy a new one in WhatsApp and replace it in the settings.'**
+  String eventWhatsappLinkBroken(String name);
+
+  /// Suffix of the notice once the group has a new link.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaced'**
+  String get eventWhatsappLinkBrokenEnded;
 
   /// Button in the alerts when the category filter leaves out requests the reader has to decide; it lifts the filter.
   ///
@@ -37592,6 +37646,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The person starts with this plan. You can change it later.'**
   String get firstPlanHelper;
+
+  /// The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociations
+  ///
+  /// In en, this message translates to:
+  /// **'The one for associations (art. 86 of Legislative Decree 117/2017)'**
+  String get flatRateAssociations;
+
+  /// The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociationsHint
+  ///
+  /// In en, this message translates to:
+  /// **'Art. 86 is for registered voluntary organisations and associations of social promotion that have chosen it. Decide this with your adviser: the app does not check it.'**
+  String get flatRateAssociationsHint;
+
+  /// The flat-rate regime of a business without VAT, asked in Italy: flatRateOrdinary
+  ///
+  /// In en, this message translates to:
+  /// **'The ordinary one, or none'**
+  String get flatRateOrdinary;
+
+  /// The flat-rate regime of a business without VAT, asked in Italy: flatRateQuestion
+  ///
+  /// In en, this message translates to:
+  /// **'Which flat-rate regime are you under?'**
+  String get flatRateQuestion;
 
   /// a site a floor had, with its first and last day
   ///
@@ -51674,6 +51752,12 @@ abstract class AppLocalizations {
   /// **'On since {date}, switched on by {person}.'**
   String linkAutoAcceptSinceBy(String date, String person);
 
+  /// Snack: a link to a web page, an e-mail or a telephone number was not opened by the system
+  ///
+  /// In en, this message translates to:
+  /// **'The link did not open. No app on this device took it.'**
+  String get linkNotOpened;
+
   /// Shown as the text in linked accounts screen (auth).
   ///
   /// In en, this message translates to:
@@ -58556,6 +58640,12 @@ abstract class AppLocalizations {
   /// **'Sent by {actor}'**
   String messengerEventSent(String actor);
 
+  /// History line of a message
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} asked for a WhatsApp number'**
+  String messengerEventWhatsappAsked(String actor);
+
   /// Action: forward a message into another conversation (#1824)
   ///
   /// In en, this message translates to:
@@ -61253,7 +61343,7 @@ abstract class AppLocalizations {
   /// at the top of the form that records a payment received before the order is invoiced
   ///
   /// In en, this message translates to:
-  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.'**
+  /// **'Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.'**
   String get orderAdvanceHint;
 
   /// on an order's page: what was recorded as received before the invoice and nobody confirmed yet; the amount arrives formatted, such as €40.00
@@ -61274,6 +61364,12 @@ abstract class AppLocalizations {
   /// **'The payments of an order never pass its total. {amount} can still be recorded.'**
   String orderAdvanceTooHigh(String amount);
 
+  /// in the place of orderAdvanceHint where the business charges VAT and the app knows no deposit invoice for its country
+  ///
+  /// In en, this message translates to:
+  /// **'VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer\'s account, and you assign it to the invoice later.'**
+  String get orderAdvanceVatHint;
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -61285,6 +61381,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Assign {amount} to this invoice'**
   String orderAssignAdvance(String amount);
+
+  /// A changed order is not confirmed: its new total is below the deposit invoices that stand, by this amount; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The new total is {amount} below the deposit invoices of this order. Cancel one of them with a credit note first, then confirm the change.'**
+  String orderBelowDeposits(String amount);
 
   /// sales orders: the orders list, editor and page (#4623)
   ///
@@ -61447,6 +61549,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown delivery state: {word}'**
   String orderDeliveryUnknown(String word);
+
+  /// Under the amount of an order payment, and after a try to make the invoice: what the deposit invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice cannot be made yet. Missing: {missing}. The payment can be recorded all the same, and the invoice made later.'**
+  String orderDepositCannotBeMade(String missing);
+
+  /// Button: opens the legal details of the business to add what the deposit invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the business\'s details'**
+  String get orderDepositCompleteBusiness;
+
+  /// Button: opens the customer to add what the deposit invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the customer'**
+  String get orderDepositCompleteCustomer;
+
+  /// One deposit invoice of an order: its amount and the VAT in it; the amounts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, of which {vat} VAT'**
+  String orderDepositLine(String amount, String vat);
+
+  /// Button: makes the deposit invoice a recorded payment is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Make the deposit invoice'**
+  String get orderDepositMake;
+
+  /// A payment of the order whose deposit invoice could not be made; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received. The deposit invoice is not made yet, because this is missing: {missing}.'**
+  String orderDepositMissingFor(String amount, String missing);
+
+  /// What did not happen, before the sentence that the cause is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice was not made.'**
+  String get orderDepositNotMade;
+
+  /// What is still open on a deposit invoice; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} open'**
+  String orderDepositOpen(String amount);
+
+  /// Above the form of an order payment that makes a deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.'**
+  String get orderDepositPaymentHint;
+
+  /// On the page of an order: the money of its unpaid deposit invoice was recorded and is not confirmed yet; the number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'A payment on the deposit invoice {number} of this order waits for its confirmation. Nothing more is recorded until then.'**
+  String orderDepositPaymentWaits(String number);
+
+  /// An unpaid deposit invoice of the order: its money is recorded there; the number is a reference, the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} of this order is not paid: {amount} is open. The payment is recorded on that invoice.'**
+  String orderDepositUnpaidNamed(String number, String amount);
+
+  /// Under the amount of an order payment: the server did not answer what the payment makes
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this payment makes a deposit invoice could not be read. Nothing is recorded yet.'**
+  String get orderDepositUnread;
+
+  /// In the form of an order payment: the VAT differs from what was shown, nothing was recorded
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT of the deposit invoice changed since it was shown. Nothing is recorded yet: check the new amount and record the payment again.'**
+  String get orderDepositVatChanged;
+
+  /// Below a payment of the order that waits for its confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Its deposit invoice is made when the payment is confirmed.'**
+  String get orderDepositWhenConfirmed;
+
+  /// Under the amount of an order payment: the deposit invoice it makes and its VAT; the amounts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice over {amount} is made, with {vat} VAT.'**
+  String orderDepositWillBeMade(String amount, String vat);
+
+  /// The same without VAT; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice over {amount} is made, without VAT.'**
+  String orderDepositWillBeMadeNoVat(String amount);
+
+  /// On a cancelled order whose deposit invoices were not credited
+  ///
+  /// In en, this message translates to:
+  /// **'The order is cancelled, and these deposit invoices still stand. If the money is given back, cancel them with a credit note.'**
+  String get orderDepositsStand;
+
+  /// Heading of the list of deposit invoices on the page of an order
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits'**
+  String get orderDepositsTitle;
 
   /// under the order discount field: the percentage typed is above the largest one the business allows
   ///
@@ -61736,6 +61946,18 @@ abstract class AppLocalizations {
   /// **'Order {number}'**
   String orderPageTitle(String number);
 
+  /// In the form of an order payment: an earlier payment sent from this form may be recorded, this changed one was not
+  ///
+  /// In en, this message translates to:
+  /// **'The answer to the payment sent first was lost, and it may already be recorded. Nothing more was recorded now. Go back to the order and look at its payments before you record another one.'**
+  String get orderPaymentAlreadySent;
+
+  /// Button in the form of an order payment: closes it and shows the order again
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the order'**
+  String get orderPaymentBack;
+
   /// what an order refused for its payment method lacks, inside the sentence that says the order is not complete
   ///
   /// In en, this message translates to:
@@ -61766,17 +61988,65 @@ abstract class AppLocalizations {
   /// **'None'**
   String get orderPaymentMethodNone;
 
+  /// What did not happen, before the sentence that the cause is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not recorded.'**
+  String get orderPaymentNotRecorded;
+
   /// the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency
   ///
   /// In en, this message translates to:
   /// **'Unpaid · {amount} open'**
   String orderPaymentUnpaid(String amount);
 
+  /// In the form of an order payment: no answer came, the same press sends the same payment
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come back, so it is not known whether the payment was recorded. Press the button again without changing anything: the same payment is never recorded twice. Or go back to the order to see where it stands.'**
+  String get orderPaymentUnreached;
+
   /// the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it
   ///
   /// In en, this message translates to:
   /// **'Invoice cancelled'**
   String get orderPaymentVoid;
+
+  /// In the question before a VAT return is filed: how many payments on orders have no document, with their total; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} payment on an order has no document: {amount}. VAT may fall due on it.} other{{count} payments on orders have no document: {amount}. VAT may fall due on them.}}'**
+  String orderPaymentsLeftOutCount(int count, String amount);
+
+  /// Under one payment on an order: the money came in before the first day of the period shown
+  ///
+  /// In en, this message translates to:
+  /// **'This money came in before this period. It may already stand in an earlier return.'**
+  String get orderPaymentsLeftOutEarlier;
+
+  /// Under orderPaymentsLeftOutTitle: why the payments are listed
+  ///
+  /// In en, this message translates to:
+  /// **'VAT may fall due on this money when it comes in. No document states it, so the figures of the return do not contain it.'**
+  String get orderPaymentsLeftOutIntro;
+
+  /// Under one payment on an order: why it has no document. reason is a word of the server: country, switched_off, part_used, not_made
+  ///
+  /// In en, this message translates to:
+  /// **'{reason, select, country{The app makes no deposit invoice in your country. A tax adviser can say how the VAT on it is stated.} switched_off{Standalone invoices are switched off, so no deposit invoice can be made.} part_used{A part of this payment went to another invoice, so no deposit invoice can be made for the rest.} not_made{No deposit invoice has been made for it.} other{No document states it.}}'**
+  String orderPaymentsLeftOutReason(String reason);
+
+  /// Heading in the check of a period and on the page of a VAT return, above the payments on sales orders that have neither an invoice nor a deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Payments on orders without a document'**
+  String get orderPaymentsLeftOutTitle;
+
+  /// In place of the list of payments on orders without a document, or in the question before a return is filed: the list could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'Whether payments on orders have no document could not be read.'**
+  String get orderPaymentsLeftOutUnread;
 
   /// Under the project of an order when that project was closed since.
   ///
@@ -77475,6 +77745,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the stock'**
   String get refusalOpenStock;
+
+  /// Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice of this order is still unpaid. Record the payment on that invoice.'**
+  String get refusalOrderDepositUnpaid;
 
   /// #4968 purchase controls
   ///
@@ -118903,11 +119179,209 @@ abstract class AppLocalizations {
   /// **'What you can do here'**
   String get whatYouCanDoTitle;
 
+  /// Asks for the number without sharing the own one
+  ///
+  /// In en, this message translates to:
+  /// **'Only ask'**
+  String get whatsappAskOnly;
+
+  /// Above the input field of a conversation
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks for your WhatsApp number.'**
+  String whatsappAsked(String name);
+
   /// Label of the WhatsApp number input
   ///
   /// In en, this message translates to:
   /// **'WhatsApp number'**
   String get whatsappFieldLabel;
+
+  /// Going on in WhatsApp from a conversation: About
+  ///
+  /// In en, this message translates to:
+  /// **'About our conversation in DesKilo'**
+  String get whatsappHandoverAbout;
+
+  /// Going on in WhatsApp from a conversation: AboutBusiness
+  ///
+  /// In en, this message translates to:
+  /// **'About our conversation at {business}'**
+  String whatsappHandoverAboutBusiness(String business);
+
+  /// First line of a text to a member met in the directory, without a conversation
+  ///
+  /// In en, this message translates to:
+  /// **'About {business}'**
+  String whatsappHandoverAboutPlace(String business);
+
+  /// Going on in WhatsApp from a conversation: Agreed
+  ///
+  /// In en, this message translates to:
+  /// **'Write down what was agreed'**
+  String get whatsappHandoverAgreed;
+
+  /// Going on in WhatsApp from a conversation: AgreedPrefix
+  ///
+  /// In en, this message translates to:
+  /// **'From WhatsApp: '**
+  String get whatsappHandoverAgreedPrefix;
+
+  /// Going on in WhatsApp from a conversation: AskBody
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo can show you no number for this conversation. You can ask with a message, once a week.'**
+  String get whatsappHandoverAskBody;
+
+  /// Going on in WhatsApp from a conversation: AskMessage
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we go on in WhatsApp? You can enter your number here and choose who sees it: {link}'**
+  String whatsappHandoverAskMessage(String link);
+
+  /// Going on in WhatsApp from a conversation: AskSend
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get whatsappHandoverAskSend;
+
+  /// Going on in WhatsApp from a conversation: AskTitle
+  ///
+  /// In en, this message translates to:
+  /// **'No WhatsApp number to use'**
+  String get whatsappHandoverAskTitle;
+
+  /// Going on in WhatsApp from a conversation: AskedAlready
+  ///
+  /// In en, this message translates to:
+  /// **'The question was already asked in the last seven days.'**
+  String get whatsappHandoverAskedAlready;
+
+  /// The number or a quoted message changed while the sheet was open
+  ///
+  /// In en, this message translates to:
+  /// **'Something changed in the meantime. Please look at the text once more.'**
+  String get whatsappHandoverChanged;
+
+  /// Switch: the reference, the quotation and the link go along, or only what the person wrote
+  ///
+  /// In en, this message translates to:
+  /// **'Take the conversation along'**
+  String get whatsappHandoverContext;
+
+  /// Going on in WhatsApp from a conversation: CopyNumber
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get whatsappHandoverCopyNumber;
+
+  /// Going on in WhatsApp from a conversation: CopyText
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get whatsappHandoverCopyText;
+
+  /// Going on in WhatsApp from a conversation: Count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No message} one{Last message} other{Last {count} messages}}'**
+  String whatsappHandoverCount(int count);
+
+  /// Shown in place of the sheet while the screen is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'While the screen is being recorded, DesKilo does not go on to WhatsApp.'**
+  String get whatsappHandoverFilmed;
+
+  /// Going on in WhatsApp from a conversation: GoOn
+  ///
+  /// In en, this message translates to:
+  /// **'Go on in WhatsApp'**
+  String get whatsappHandoverGoOn;
+
+  /// The number is not available any more at the tap
+  ///
+  /// In en, this message translates to:
+  /// **'There is no WhatsApp number to use here any more.'**
+  String get whatsappHandoverGone;
+
+  /// Going on in WhatsApp from a conversation: LeftOut
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}'**
+  String whatsappHandoverLeftOut(int count);
+
+  /// The server could not be asked at the tap
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo could not check this just now. Nothing was opened or copied. Please try again.'**
+  String get whatsappHandoverNotAsked;
+
+  /// The clipboard refused
+  ///
+  /// In en, this message translates to:
+  /// **'Copying did not work. Please select the text and copy it yourself.'**
+  String get whatsappHandoverNotCopied;
+
+  /// Going on in WhatsApp from a conversation: NotOpened
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not be opened here. Copy the text and the number instead.'**
+  String get whatsappHandoverNotOpened;
+
+  /// Going on in WhatsApp from a conversation: Notice
+  ///
+  /// In en, this message translates to:
+  /// **'{name} went on in WhatsApp'**
+  String whatsappHandoverNotice(String name);
+
+  /// Going on in WhatsApp from a conversation: Open
+  ///
+  /// In en, this message translates to:
+  /// **'Open WhatsApp'**
+  String get whatsappHandoverOpen;
+
+  /// Going on in WhatsApp from a conversation: Privacy
+  ///
+  /// In en, this message translates to:
+  /// **'You send it yourself in WhatsApp. DesKilo does not learn what is written there.'**
+  String get whatsappHandoverPrivacy;
+
+  /// Going on in WhatsApp from a conversation: QuoteMine
+  ///
+  /// In en, this message translates to:
+  /// **'Me: {text}'**
+  String whatsappHandoverQuoteMine(String text);
+
+  /// Going on in WhatsApp from a conversation: QuoteTheirs
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {text}'**
+  String whatsappHandoverQuoteTheirs(String name, String text);
+
+  /// In a browser: the server confirmed the text and the number, and a second tap opens WhatsApp
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is checked. Tap once more to open WhatsApp.'**
+  String get whatsappHandoverReady;
+
+  /// Going on in WhatsApp from a conversation: Text
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get whatsappHandoverText;
+
+  /// Going on in WhatsApp from a conversation: Title
+  ///
+  /// In en, this message translates to:
+  /// **'This goes along to WhatsApp'**
+  String get whatsappHandoverTitle;
+
+  /// A browser does not say whether WhatsApp opened
+  ///
+  /// In en, this message translates to:
+  /// **'If WhatsApp did not open, copy the text here.'**
+  String get whatsappHandoverUnsure;
 
   /// Helper text under the WhatsApp input explaining opt-in visibility and how to clear
   ///
@@ -118921,11 +119395,41 @@ abstract class AppLocalizations {
   /// **'+44 7912 345678'**
   String get whatsappHint;
 
+  /// Puts the question for the number away
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get whatsappNotNow;
+
   /// Settings tile subtitle when no WhatsApp number is shared
   ///
   /// In en, this message translates to:
   /// **'Not shared'**
   String get whatsappNotShared;
+
+  /// Above the field for the own WhatsApp number, opened from a conversation that another installation holds: where the number is saved
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is on {host}. Your number is saved there.'**
+  String whatsappNumberElsewhere(String host);
+
+  /// Refusal: nothing to share
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your WhatsApp number first.'**
+  String get whatsappNumberFirst;
+
+  /// Asked once when the person is back in DesKilo
+  ///
+  /// In en, this message translates to:
+  /// **'Did you go on in WhatsApp?'**
+  String get whatsappReturnQuestion;
+
+  /// Leaves the line that the person went on in WhatsApp
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, note it'**
+  String get whatsappReturnYes;
 
   /// Error snackbar when saving the WhatsApp number fails
   ///
@@ -118938,6 +119442,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp number saved'**
   String get whatsappSaved;
+
+  /// Snack: the own WhatsApp number was just saved, but the server did not answer with it, so WhatsApp was not opened; action is the text of whatsappHandoverGoOn
+  ///
+  /// In en, this message translates to:
+  /// **'Your number is saved. Please tap “{action}” again.'**
+  String whatsappSavedTapAgain(String action);
+
+  /// Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs
+  ///
+  /// In en, this message translates to:
+  /// **'Share my number with {name} and ask for theirs'**
+  String whatsappShareAndAsk(String name);
+
+  /// Explains sharing the own number with one person
+  ///
+  /// In en, this message translates to:
+  /// **'You can share your own WhatsApp number with {name} at the same time. Only {name} sees it, and you can take it back at any time.'**
+  String whatsappShareAskBody(String name);
+
+  /// The message that asks, when the own number was shared with it
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we go on in WhatsApp? I have shared my number with you. You can enter yours here and choose who sees it: {link}'**
+  String whatsappShareAskMessage(String link);
+
+  /// Button in a conversation: shares the own WhatsApp number with this one person only
+  ///
+  /// In en, this message translates to:
+  /// **'Share my number with {name}'**
+  String whatsappShareWith(String name);
+
+  /// In the head of a conversation whose other one sees the own number by a share
+  ///
+  /// In en, this message translates to:
+  /// **'Your number is shared'**
+  String get whatsappShared;
+
+  /// Explains a share with one person
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sees your WhatsApp number, whatever you chose under Who sees me. You can take it back at any time.'**
+  String whatsappSharedBody(String name);
+
+  /// Me, Who sees what: with how many people the WhatsApp number is shared one by one
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Shared with nobody} one{Shared with {count} person} other{Shared with {count} people}}'**
+  String whatsappSharedWith(int count);
+
+  /// Me, Who sees me: another installation of the person did not answer, so its shares are not known
+  ///
+  /// In en, this message translates to:
+  /// **'With whom you share your number on {host} cannot be read now.'**
+  String whatsappSharesUnread(String host);
+
+  /// Ends the share of the own number
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get whatsappTakeBack;
 
   /// Settings tile and dialog title of the opt-in WhatsApp number on my profile (#223)
   ///
@@ -120384,6 +120948,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp group link'**
   String get workspaceWhatsappGroupLabel;
+
+  /// Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.'**
+  String get workspaceWhatsappGroupNotShown;
 
   /// Section title of the WhatsApp-group block on the workspace settings screen (#231). WhatsApp is a brand name.
   ///

@@ -43,6 +43,11 @@ abstract class TemplateRepository {
   /// may read the template; it writes nothing.
   Future<TemplateInspection> inspectWorkspaceTemplate(String templateId);
 
+  /// What stayed out when the last configuration was applied to
+  /// [workspaceId]: a business created from one is answered with its id
+  /// alone. `manageConfiguration`; nothing where none was applied.
+  Future<TemplateApplyResult> leftOutOf(String workspaceId);
+
   /// Snapshots [workspaceId] through `template_publication_rules` (#1276);
   /// the same key again updates in place and bumps the version.
   ///

@@ -375,6 +375,17 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
   /// The credits moved to another member: credit id → the credit that member got.
   final movedCredits = <String, String>{};
 
+  /// Whether the books of the space are closed on a day; unset, none is.
+  bool Function(DateTime day)? booksClosedOn;
+
+  /// Told when the payment a request asked for was confirmed, with the credit it became: a payment on an order then makes
+  /// its deposit invoice. Unset, nobody is told.
+  Future<void> Function(String eventId, String creditId)? onPaymentCredited;
+
+  /// Told before a payment's credit is taken back at the bank or moved to another customer: the deposit invoice made from
+  /// it goes with it. Unset, nobody is told.
+  Future<void> Function(String creditId)? onPaymentBack;
+
   /// #2380 (0657) — invoiceId → one row per payment of its match, oldest
   /// first, as invoice_match_payments keeps them: [InvoiceMatch.paidCents]
   /// is that payment's amount. The aggregate stays [invoiceMatchesStore].

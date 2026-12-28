@@ -1726,6 +1726,9 @@ Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'ent
 - Seules les personnes d'une conversation peuvent l'ouvrir ; les propriétaires et les administrateurs d'une entreprise ne peuvent pas la lire. Les messages ne sont pas chiffrés de bout en bout : la personne qui fait tourner le serveur où vit une conversation peut techniquement y accéder. Voir [Vos données, vos droits](#vos-données-vos-droits).
 - Un message que vous avez écrit affiche une coche lorsqu'il est remis et une double coche en couleur une fois lu. Une conversation archivée garde son historique. Une conversation en sourdine reste silencieuse mais est toujours comptée.
 - Depuis l'espace, **Ouvrir ma messagerie** (dans Alertes) mène ici.
+- Dans une conversation à deux, **Continuer sur WhatsApp** ouvre WhatsApp avec le numéro de l'autre personne, si elle vous le laisse voir. Vous lisez et modifiez le texte avant. DesKilo ne sait pas ce que vous y écrivez.
+- De retour dans DesKilo, vous pouvez noter que vous avez continué là-bas, ou écrire ce qui a été convenu. Sans votre réponse, rien n'est écrit.
+- Si vous ne voyez pas de numéro, vous pouvez le demander une fois par semaine et partager en même temps le vôtre avec cette seule personne. **Votre numéro est partagé**, dans la conversation, permet de le reprendre.
 
 **Voir aussi:** [Écrire à un membre](#écrire-à-un-membre) · [Démarrer une conversation ou un groupe](#démarrer-une-conversation-ou-un-groupe)
 
@@ -2111,7 +2114,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 
 - La ligne indique **Non partagé** tant que vous ne l'avez pas renseigné.
 - Qui voit le numéro se règle sous **Qui peut voir mes coordonnées ?** dans [Qui me voit](#choisir-qui-me-voit).
-- La ligne n'apparaît que si votre espace utilise WhatsApp.
+- Vous pouvez aussi partager le numéro avec une seule personne, depuis votre conversation avec elle, quel que soit ce choix. **Partagé avec … personnes** dans [Qui me voit](#choisir-qui-me-voit) les énumère, chacune avec **Reprendre**.
 
 **Voir aussi:** [Qui me voit](#choisir-qui-me-voit)
 
@@ -4151,14 +4154,14 @@ Votre client a accepté un devis et règle une partie avant que vous commenciez.
 
 **Étapes**
 
-1. Ouvrez le devis accepté, ou la commande confirmée qui en est issue, et choisissez **Demander un acompte** sous **Plus**. Sur la commande, le formulaire **Enregistrer un paiement** le propose aussi, sous son indication.
+1. Ouvrez le devis accepté, ou la commande confirmée, avec ou sans devis derrière elle, et choisissez **Demander un acompte** sous **Plus**. Sur la commande, le formulaire **Enregistrer un paiement** le propose aussi, sous son indication.
 2. Choisissez **Un pourcentage** (30 % est proposé) ou **Un montant**, TVA comprise. Fixez la **Date d’échéance** et touchez **Vérifier la facture** : vous lisez le HT, la TVA et le total, répartis entre les taux du devis. Rien n'est encore émis.
 3. Touchez **Émettre la facture**, puis **Ouvrir la facture** pour l'envoyer comme toute autre.
 4. Une fois l'acompte payé, touchez **Facturer le reste**, à la place de **Facturer ce devis**. La vérification montre les lignes convenues, en dessous l'acompte déduit, puis ce qui reste.
 
 **Ce que reçoit le client.** Une facture avec son propre numéro, qui cite le devis et, si vous avez demandé un pourcentage, ce pourcentage. En France, l'acompte d'un client particulier s'appelle *arrhes*. La facture finale cite le numéro de la facture d'acompte.
 
-**Ce que dit le devis.** Le devis et sa commande montrent **Acompte** avec son montant et sa facture, qui s'ouvre de là. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, **Un paiement attend une validation.** ou le jour du paiement.
+**Ce que dit le devis.** Le devis montre **Acompte** avec son montant et sa facture, qui s'ouvre de là. La commande le liste sous **Acomptes**, avec sa TVA. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, **Un paiement attend une validation.** ou le jour du paiement.
 
 **S'il n'est pas payé.** Le reste ne peut être facturé qu'une fois l'acompte entièrement payé. D'ici là, **Vérifier la facture** dit ce qui reste dû et propose deux issues : **Enregistrer un paiement**, ou **Annuler la facture d’acompte** par un avoir. Ensuite vous facturez le tout, ou vous demandez un nouvel acompte. Si un paiement attend une validation, il doit d'abord être validé.
 
@@ -4166,10 +4169,11 @@ Votre client a accepté un devis et règle une partie avant que vous commenciez.
 
 **Bon à savoir**
 
-- Un devis a un seul acompte à la fois, supérieur à zéro et inférieur à son total. Une fois qu'il a été entièrement crédité, vous pouvez en demander un autre.
+- Un devis a un seul acompte à la fois, supérieur à zéro et inférieur à son total. Une fois qu'il a été entièrement crédité, vous pouvez en demander un autre. Une commande peut en avoir plusieurs, l'un après l'autre : le suivant quand le précédent est payé, et ensemble jamais plus que son total.
 - Si la commande est devenue plus petite que son acompte, le reste ne peut pas être facturé : annulez la facture d'acompte et facturez le tout.
+- Si le taux de TVA a changé depuis l'émission de la facture d'acompte, la facture finale ne peut pas être établie. La vérification le dit ; un conseiller fiscal peut dire comment facturer cette vente.
 - L'acompte sur un devis est possible là où le pays de votre entreprise le facture : aujourd'hui la France et le Royaume-Uni. Ailleurs, la vérification le dit et vous facturez le devis en entier.
-- Il vous faut le droit d'émettre des factures, et les **Devis clients** activés. Quand ils sont désactivés, la commande montre encore un acompte déjà demandé, et le reste se facture de là.
+- Il vous faut le droit d'émettre des factures et, pour un acompte sur un devis, les **Devis clients** activés. Quand ils sont désactivés, la commande montre encore un acompte déjà demandé, et le reste se facture de là.
 
 **Voir aussi:** [Suivre une facture](#suivre-une-facture) · [Avoirs](#avoirs) · [Rembourser un avoir au client](#rembourser-un-avoir-au-client)
 
@@ -4212,7 +4216,11 @@ Une commande confirmée ne change jamais. Sous **Corrections**, **Modifier** ouv
 
 **Comment elle est payée.** Un client peut avoir un moyen de paiement habituel : choisissez-le sous **Moyen de paiement habituel** dans l'éditeur du client (affiché tant que les commandes clients sont activées). Une nouvelle commande de ce client l'affiche sous **Moyen de paiement** et le prend, sauf si vous choisissez un autre moyen ou **Aucun**. La commande garde son moyen quand celui du client change ensuite, et une fois la commande confirmée son moyen est fixé avec elle ; une modification le garde. La commande et sa confirmation imprimée indiquent **Moyen de paiement :** à côté des conditions de paiement. Une fois la commande facturée, la commande et la liste disent si sa facture est **Non payée**, **Payée en partie** avec ce qui reste, ou **Payée** : c'est lu sur la facture et ses paiements, si bien qu'un paiement repris la rouvre. Une facture que vous avez annulée affiche **Facture annulée** et ne doit plus rien ; la commande reste facturée. Un avoir réduit ce qui reste à payer, et une facture entièrement créditée affiche **Créditée**. Avant la facture rien n'est affiché. La facture de la commande reprend le moyen : elle imprime la même mention **Moyen de paiement :** à côté de ses conditions de paiement, et sa forme électronique l'indique aussi, avec votre compte pour un virement seulement. Une facture sans commande, ou émise auparavant, n'indique aucun moyen. Le moyen est une information : il n'ajoute aucuns frais et ne déclenche aucun paiement.
 
-**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Ce n'est pas une facture et aucune TVA n'y est calculée : selon le droit applicable à votre entreprise, un acompte peut nécessiter sa propre facture. Si la commande est issue d'un devis et qu'un acompte peut être demandé, le formulaire propose **Demander un acompte** sous cette phrase : voyez [Un acompte sur un devis](#un-acompte-sur-un-devis). Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](#suivre-une-facture).
+**Payée d'avance.** Quand de l'argent arrive avant la facture, ouvrez la commande confirmée et choisissez **Enregistrer un paiement** : le client est celui de la commande, le moyen de paiement celui qui y est convenu, et le montant ce qui reste de son total ; changez ce qui diffère. Les paiements d'une commande ne dépassent jamais son total. Comme tout paiement que vous enregistrez pour quelqu'un d'autre, il attend sa confirmation, et d'ici là la commande dit que le montant l'attend. Un client sans compte ne peut pas le confirmer, vos valideurs le font : quelqu'un d'autre que vous, ou vous en tant que propriétaire si la règle de validation des paiements dit **Le propriétaire peut valider le sien**. Ensuite la commande dit combien a été reçu d'avance, et l'argent est un crédit sur le compte du client. Là où le pays de votre entreprise facture les acomptes, le paiement reçoit sa propre facture : voyez plus bas **Une facture d'acompte pour l'argent reçu**. Ailleurs, le formulaire dit avant l'enregistrement que la TVA sur cet argent peut être exigible dès qu'il est reçu et que l'application n'établit pas de document pour cela dans votre pays ; le paiement figure alors dans une liste à côté de la déclaration de TVA, voir [Les factures absentes de la déclaration de TVA](#les-factures-absentes-de-la-déclaration-de-tva). Une entreprise sans TVA ne lit pas cette phrase. Une fois la commande facturée, elle propose **Affecter … à cette facture**, qui ouvre le paiement avec les factures ouvertes du client ; rien n'est affecté tout seul. Si vous annulez la commande, le crédit reste sur le compte du client. Une fois la commande facturée, un paiement s'enregistre sur sa facture, comme sur toute autre : ouvrez-la et touchez **Paiement reçu** ; le même moyen de paiement et ce qui reste dû sont déjà remplis, voir [Suivre une facture](#suivre-une-facture).
+
+**Une facture d'acompte pour l'argent reçu.** Aujourd'hui en France et au Royaume-Uni, avec **Factures ponctuelles** activé, un paiement que vous enregistrez sur une commande confirmée reçoit une facture d'acompte de son montant exact dès qu'il est confirmé, qu'il y ait ou non un devis derrière la commande. Avant l'enregistrement, le formulaire dit le montant et la TVA de cette facture. La commande liste ses factures d'acompte sous **Acomptes**, chacune avec son montant, sa TVA et l'état de son paiement, et la facture finale les déduit toutes. S'il manque quelque chose pour la facture, une adresse par exemple, le paiement est enregistré quand même et reste un crédit : la commande dit ce qui manque, propose **Compléter le client** ou **Compléter les informations de l'entreprise**, puis **Établir la facture d'acompte**. Pour demander de l'argent qui n'est pas encore arrivé, choisissez **Demander un acompte** : voyez [Un acompte sur un devis](#un-acompte-sur-un-devis). Tant qu'un tel acompte n'est pas payé, **Enregistrer un paiement** enregistre l'argent sur sa facture. Un paiement daté dans une période comptable clôturée n'est pas enregistré ; choisissez un jour d'une période ouverte. Si un paiement est repris, la facture d'acompte qui en est issue est créditée ; si la facture finale l'a déjà déduite, ou si une partie en a été créditée, ce qui en reste est de nouveau impayé. Si vous annulez la commande, ses factures d'acompte restent valables : quand vous rendez l'argent, annulez-les par un avoir.
+
+**Quand le taux de TVA change entre-temps.** Si le taux de TVA de la commande a changé après l'émission de sa facture d'acompte, l'application ne peut pas établir la facture finale. **Vérifier la facture** le dit alors et rien n'est émis ; un conseiller fiscal peut dire comment facturer cette vente.
 
 **Une remise sur la commande.** Sous **Remise sur la commande** dans l'éditeur, donnez un pourcentage de 0 à 100 sur toute la commande. Chaque ligne qui vend un élément de votre catalogue coûte alors son prix catalogue moins ce pourcentage, et affiche **Remise sur la commande** avec le prix catalogue et le pourcentage à côté. Elle remplace ce qui est convenu avec le client et une promotion, même quand ceux-ci sont plus bas : à côté de la ligne, vous lisez toujours ce que **le prix négocié serait**. Les prix saisis à la main restent, tout comme les lignes qui ne vendent rien du catalogue, des frais de livraison par exemple, et les articles sans prix catalogue. La remise est toujours déduite du prix catalogue : elle compte une seule fois, quel que soit le nombre d'enregistrements. Videz le champ et enregistrez : les lignes reprennent leurs prix configurés. Une modification garde la remise et les prix confirmés ; changez-y la remise et ses lignes sont recalculées. La remise maximale autorisée est le réglage **Remise maximale sur une commande**. Un devis n'a pas de telle remise.
 
@@ -7428,6 +7436,7 @@ Vous voulez un fichier contenant le plan et les réglages, pour le garder en sau
 
 - Il contient les réglages et le plan. Il ne contient jamais de membres, de réservations ni de données financières, ni le code d'invitation ou les identifiants de paiement.
 - Avec **Configuration dans le fichier de l'espace** activée, le fichier contient aussi les tarifs, les taux de TVA, les règles, les rôles, vos propres unités, vos activités, services et carnets, et les salles des cours. Un professeur, un client, un carnet vendu et un compteur ne voyagent jamais, et un prix garde sa devise : un espace qui compte dans une autre indique les siens.
+- Les listes que vous préparez voyagent aussi : groupes et variantes d'articles, catégories de dépenses, groupes de clients, conditions de paiement, frais, pass invités et prix des places. Les codes d'articles, les recettes, les rapports et tout ce qui touche à la caisse restent, comme un prix convenu avec un professeur.
 - Le fichier est enregistré sur votre appareil.
 
 **Voir aussi:** [Importer l'espace (XML)](#importer-lespace-xml)
@@ -7448,7 +7457,7 @@ Vous voulez appliquer un fichier exporté à un espace.
 **Bon à savoir**
 
 - Cela remplace le plan actuel et écrase les réglages. Impossible de revenir en arrière.
-- Ce que cet espace a sous le même nom reste tel quel, comme ce qui a été modifié ici. Ensuite, **Non appliqué** nomme chaque ligne qui n'est pas arrivée et pourquoi, avec **Configurer** à côté de ce que vous complétez ici. Un modèle appliqué à un espace répond de la même façon et cite sous **Encore à faire ici** les cours qui attendent encore un professeur.
+- Ce que cet espace a sous le même nom reste tel quel, comme ce qui a été modifié ici. L'aperçu nomme chaque ligne qui n'arrive pas et pourquoi, et ensuite **Non appliqué** les nomme de nouveau, avec **Configurer** à côté de ce que vous complétez ici. Un modèle appliqué à un espace répond de la même façon et cite sous **Encore à faire ici** les cours qui attendent encore un professeur.
 - Dès qu'un espace a des réservations, seule la configuration est appliquée. Le plan est conservé, et l'application le dit.
 - Un fichier illisible, ou qui ne vient pas de DesKilo, est refusé avec un message clair.
 - Quand le fichier contient une configuration et que **Configuration dans le fichier de l'espace** est désactivée dans cet espace, l'application demande d'abord : **Activer et appliquer** l'applique, **Importer sans la configuration** importe le reste, et l'aperçu indique alors « Configuration : non appliquée. » Seule une personne qui peut modifier la configuration se voit proposer de l'activer.
@@ -8690,6 +8699,29 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 
 **Voir aussi:** [Numéro de TVA](#numéro-de-tva) · [Numéro d'immatriculation](#numéro-dimmatriculation)
 
+<!-- anchor: user.money.vat.flat-rate -->
+### Régime forfaitaire en Italie
+
+**Public:** Propriétaire
+
+Une entreprise italienne qui ne facture pas la TVA indique le régime forfaitaire dont elle relève. La réponse détermine la mention de ses factures et le code du régime dans ses factures électroniques.
+
+**Étapes**
+
+1. Ouvrez [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Sous **Facturez-vous la TVA ?**, choisissez une des deux réponses sans TVA.
+3. Sous **Quel régime forfaitaire est le vôtre ?**, gardez **Le régime ordinaire, ou aucun**, ou choisissez **Celui des associations (art. 86 du décret législatif 117/2017)**.
+4. Touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- La question n'apparaît que pour une entreprise en Italie qui ne facture pas la TVA. Sans choix de votre part, le régime ordinaire s'applique.
+- L'art. 86 concerne les organisations de bénévoles et les associations de promotion sociale inscrites qui l'ont choisi. L'application ne le vérifie pas : décidez-en avec votre conseil.
+- Avec l'art. 86, la facture imprime la référence à cet article. Une facture électronique écrite à partir du 11 janvier 2027 indique le code RF21 ; écrite avant ce jour, elle indique RF19, car le format n'en connaît pas d'autre jusque-là.
+- Une facture garde le régime avec lequel elle a été émise, et son avoir dit la même chose, quel que soit votre choix ultérieur.
+
+**Voir aussi:** [Motif de non-application de la TVA](#motif-de-non-application-de-la-tva) · [Régime de TVA](#régime-de-tva)
+
 <!-- anchor: user.money.vat.reverse-charge -->
 ### Autoliquidation pour les entreprises de l'UE
 
@@ -8779,6 +8811,7 @@ La TVA de chaque facture devient exigible le jour que fixe la loi de votre pays 
 - Le choix est imprimé sur chaque facture — l'option pour les débits avec la mention légale — et pilote à l'identique la [déclaration de TVA](#préparer-la-déclaration-de-tva), le rapport de TVA et les exports FEC et DATEV. Un espace français qui n'avait jamais choisi suit les encaissements pour les services et les livraisons pour les biens, et son propriétaire en est averti une fois.
 - L'option qui vous concerne est une question fiscale pour votre comptable.
 - Une facture garde la règle qu'elle a imprimée : émise sur les encaissements, elle attend le paiement ; portant l'option pour les débits, elle est exigible dès son émission, quel que soit le choix ultérieur de l'espace.
+- En Italie, si vous versez la TVA à l'encaissement, la facture électronique le dit aussi : le régime RF17 et une TVA exigible plus tard. Elle suit la règle avec laquelle la facture a été émise, comme la mention imprimée.
 
 **Voir aussi:** [Préparer la déclaration de TVA](#préparer-la-déclaration-de-tva) · [Biens et services en France](#biens-et-services-en-france)
 
@@ -8873,6 +8906,7 @@ Quand aucune TVA n'est facturée, la loi exige généralement que le motif soit 
 
 - L'app propose la phrase habituelle. Votre comptable confirme que c'est bien celle qui s'applique à vous.
 - La phrase est imprimée sur chaque facture sans TVA, y compris celles d'une petite entreprise. L'app émet elle-même ces factures.
+- En Italie, les mentions du régime forfaitaire et de la TVA à l'encaissement citent la nouvelle loi à partir du 1er janvier 2027. Un document émis jusqu'au 31 décembre 2026 garde sa mention, aussi sur une copie et sur un avoir établi plus tard.
 
 **Voir aussi:** [Régime de TVA](#régime-de-tva)
 
@@ -9075,6 +9109,13 @@ Vous voulez que chaque facture fournisseur approuvée compte dans la déclaratio
 - **Avant le dépôt, l'application demande confirmation.** Tant qu'une facture manque, ou que la liste n'a pas pu être lue, **Marquer comme déposée**, le fichier de dépôt et **Déposer via MTD** posent d'abord la question. **Annuler** ne dépose rien. **Déclarer quand même** continue sans les factures absentes.
 - **Une facture d'une période déjà déposée** reste dans la liste des déclarations suivantes jusqu'à ce que sa TVA soit indiquée. La prochaine déclaration que vous préparez la reprend alors comme correction.
 - Une entreprise qui ne facture pas de TVA n'en déduit pas : ses factures ne demandent rien.
+- **Les paiements sur commandes sans document** ont leur propre liste, sur la page de la déclaration et dans la vérification d'une période : l'argent confirmé sur une commande qui n'a ni sa facture ni une facture d'acompte, avec la commande, le client, le jour et le montant. La liste ne change pas les chiffres de la déclaration. Une entreprise sans TVA n'en a pas. Chaque paiement dit pourquoi il y figure :
+  - L'application n'établit pas de facture d'acompte dans votre pays (elle le fait aujourd'hui en France et au Royaume-Uni) : demandez à un conseiller fiscal comment déclarer la TVA correspondante.
+  - Les factures ponctuelles sont désactivées : activez **Factures ponctuelles**, et la facture d'acompte peut être établie.
+  - Il manque quelque chose pour la facture : la liste le nomme. Complétez-le sur la page de la commande, puis choisissez **Établir la facture d'acompte**.
+  - Aucune facture d'acompte n'a été établie, par exemple parce que l'argent a été reçu avant que l'application n'en établisse : choisissez **Établir la facture d'acompte**. Le paiement quitte la liste, et la vérification et la déclaration sont relues.
+  - Une partie a servi à une autre facture : aucune facture d'acompte ne peut être établie pour le reste. Facturez la commande, et le paiement quitte la liste.
+- **L'argent d'une période précédente** reste dans cette liste tant qu'il n'a pas de document, et la liste le dit : il peut déjà figurer dans une déclaration précédente. Regardez-y avant d'établir la facture d'acompte. Le bouton demande le droit d'émettre des factures ; qui peut seulement lire les finances voit les paiements et **Ouvrir la commande**. Avant le dépôt, l'application vous interroge aussi sur ces paiements.
 
 **Voir aussi:** [Préparer la déclaration de TVA](#préparer-la-déclaration-de-tva) · [Remplir une facture fournisseur](#remplir-une-facture-fournisseur)
 
@@ -9271,6 +9312,7 @@ Vous voulez remettre une facture émise sous sa forme lisible par une machine.
 - Une facture signée avant que vous ayez complété votre identité garde ce avec quoi elle a été émise. Marquez-la comme erronée et émettez-en une de remplacement si cela compte.
 - Le canal que doit utiliser un client dépend de votre pays et du client. Confirmez avec votre comptable.
 - Si la réponse de la plateforme se perd alors que le document a peut-être été envoyé, la facture affiche **résultat inconnu** et **Envoyer** n'est plus proposé. Vérifiez l'enregistrement de la plateforme, puis touchez **Consigner ce qui s'est passé** et indiquez ce que vous avez constaté, pourquoi vous en êtes sûr et ce que vous avez vérifié. Une personne autorisée à émettre des factures peut le faire une fois ; rien n'est envoyé par ce geste.
+- Une facture déjà partie n'est pas réécrite : si vous l'envoyez de nouveau, c'est le fichier parti qui vaut, même si les règles ont changé depuis. Si la plateforme l'a refusée, corrigez l'erreur et envoyez-la de nouveau : un nouveau fichier part, et le fichier refusé est conservé.
 
 **Voir aussi:** [La plateforme de facturation électronique](#la-plateforme-de-facturation-électronique) · [L'écran Facturation](#lécran-facturation)
 
@@ -10451,6 +10493,7 @@ Vous avez stabilisé la configuration d'un côté et vous voulez que l'autre l'a
 **Bon à savoir**
 
 - Un déploiement va toujours dans le côté où vous vous trouvez. Rien ne peut être poussé par erreur sur l'autre côté.
+- L'aperçu nomme chaque ligne qui n'arrive pas, avec la raison ; après le déploiement, vous lisez la même chose.
 - Chaque déploiement est consigné dans le **Journal**. **Revenir en arrière** sur le dernier remet ce que le côté contenait avant.
 - Les plans sont fusionnés : ce que seul ce côté possède est conservé, car une place peut porter une réservation. Les étiquettes de badge ne voyagent jamais.
 - Les membres, les réservations, les factures, les paiements, les événements et les identifiants ne voyagent jamais.

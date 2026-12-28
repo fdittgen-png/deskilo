@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -117,9 +119,10 @@ class _MemberPageBody extends ConsumerWidget {
   final String? Function(String memberId) nameOf;
 
   /// What the cards decide on, gathered once: who looks, what they may
-  /// do, and which features are on.
+  /// do, and which features are on. [onWhatsapp] is the account of the
+  /// member where they show a number.
   (MemberPageContext, Set<MemberPageSection>) _facts(BuildContext context, WidgetRef ref,
-      {required Member? me, required bool isSelf, required Uri? whatsappProfileUri}) {
+      {required Member? me, required bool isSelf, required String? onWhatsapp}) {
     final l10n = context.l10n;
     final features = ref.watch(enabledFeaturesSyncProvider);
     final perms = ref.watch(myPermissionsProvider);
@@ -131,7 +134,6 @@ class _MemberPageBody extends ConsumerWidget {
     final canAdmin = me?.canAdminister ?? false;
     final isOwner = me?.actsAsOwner ?? false;
     final whatsappOn = features.contains(WorkspaceFeature.whatsappIntegration);
-    final whatsappUri = whatsappOn ? whatsappProfileUri : null;
     final sections = memberPageSections(
       MemberPageFacts(
         isSelf: isSelf,
@@ -182,7 +184,9 @@ class _MemberPageBody extends ConsumerWidget {
       pending: pending,
       canAdmin: canAdmin,
       isOwner: isOwner,
-      whatsappUri: whatsappUri,
+      onWhatsapp: whatsappOn && onWhatsapp != null
+          ? () => unawaited(WhatsappChat(onWhatsapp, name).open(context, ref))
+          : null,
       canMessage: canMessage,
       servicesOn: servicesOn,
       reportsOn: reportsOn,
@@ -262,7 +266,7 @@ class _MemberPageBody extends ConsumerWidget {
     final (:info, :upcoming) = memberBookingsOf(member.id, reservations, now);
 
     final (c, sections) = _facts(context, ref,
-        me: me, isSelf: isSelf, whatsappProfileUri: profile?.whatsappUri);
+        me: me, isSelf: isSelf, onWhatsapp: profile?.whatsappUri == null ? null : profile?.id);
     final canMessage = c.canMessage;
     final quickActions = memberQuickActions(c);
 

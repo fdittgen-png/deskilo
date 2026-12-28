@@ -397,6 +397,7 @@
   "user.money.legal.insurance": "Assicurazione professionale",
   "user.money.legal.special-mentions": "Menzioni particolari",
   "user.money.vat.regime": "Regime IVA",
+  "user.money.vat.flat-rate": "Regime forfetario in Italia",
   "user.money.vat.reverse-charge": "Inversione contabile per imprese UE",
   "user.money.vat.vies": "Verifica della partita IVA (VIES)",
   "user.money.vat.recap": "Elenchi riepilogativi (Intrastat servizi)",

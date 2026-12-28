@@ -21125,6 +21125,10 @@
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
   },
+  "deployEntityChargeCodes": "Extra charges",
+  "@deployEntityChargeCodes": {
+    "description": "The name of a part of a saved configuration."
+  },
   "deployEntityCreditProducts": "Prepaid carnets on sale",
   "@deployEntityCreditProducts": {
     "description": "#1271 T1: deployEntityCreditProducts"
@@ -21157,9 +21161,17 @@
   "@deployEntityInvitations": {
     "description": "#988/#990 deployments: deployEntityInvitations"
   },
+  "deployEntityItemVariants": "Variants of goods",
+  "@deployEntityItemVariants": {
+    "description": "The name of a part of a saved configuration."
+  },
   "deployEntityPaymentInstructions": "Payment instructions",
   "@deployEntityPaymentInstructions": {
     "description": "#1010 deploy entity: payment instructions"
+  },
+  "deployEntityPriceRules": "Prices by place and quantity",
+  "@deployEntityPriceRules": {
+    "description": "The name of a part of a saved configuration."
   },
   "deployEntityReminders": "Reminder rules",
   "@deployEntityReminders": {
@@ -21173,9 +21185,17 @@
   "@deployEntityServices": {
     "description": "#988/#990 deployments: deployEntityServices"
   },
+  "deployEntitySessionSettings": "How far ahead the timetable is made",
+  "@deployEntitySessionSettings": {
+    "description": "The name of a part of a saved configuration."
+  },
   "deployEntitySetupAnswers": "Answers of the setup",
   "@deployEntitySetupAnswers": {
     "description": "Part of a configuration: what was answered in the setup"
+  },
+  "deployEntitySpaceRental": "Prices for hiring a whole room",
+  "@deployEntitySpaceRental": {
+    "description": "The name of a part of a saved configuration."
   },
   "deployEntityTariffs": "Tariffs",
   "@deployEntityTariffs": {
@@ -21396,6 +21416,10 @@
         "type": "String"
       }
     }
+  },
+  "depositHoldRateChanged": "The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.",
+  "@depositHoldRateChanged": {
+    "description": "in place of depositHoldExceeds: the final invoice is refused because the VAT rate of the sale changed after its deposit invoice"
   },
   "depositHoldUnpaid": "The deposit invoice {number} is not paid yet: {amount} is due. The rest can be invoiced once it is paid, or once it is cancelled with a credit note.",
   "@depositHoldUnpaid": {
@@ -27534,6 +27558,10 @@
   "@eventTypeUsageRecordDelete": {
     "description": "#833 - event type: removing a usage record"
   },
+  "eventTypeWhatsappLinkBroken": "WhatsApp link does not work",
+  "@eventTypeWhatsappLinkBroken": {
+    "description": "The type name of the notice in the feed."
+  },
   "eventUsageCorrectionLine": "{actor} asks to be billed {to} instead of {from}",
   "@eventUsageCorrectionLine": {
     "description": "#833 - feed line for an early-departure request",
@@ -27596,6 +27624,19 @@
         "type": "int"
       }
     }
+  },
+  "eventWhatsappLinkBroken": "People say that the link of the WhatsApp group {name} does not work. Copy a new one in WhatsApp and replace it in the settings.",
+  "@eventWhatsappLinkBroken": {
+    "description": "The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "eventWhatsappLinkBrokenEnded": "Replaced",
+  "@eventWhatsappLinkBrokenEnded": {
+    "description": "Suffix of the notice once the group has a new link."
   },
   "eventsDecisionsHidden": "{count, plural, one{{count} more to decide, hidden by the filter. Show all} other{{count} more to decide, hidden by the filter. Show all}}",
   "@eventsDecisionsHidden": {
@@ -32585,6 +32626,22 @@
   "firstPlanHelper": "The person starts with this plan. You can change it later.",
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
+  },
+  "flatRateAssociations": "The one for associations (art. 86 of Legislative Decree 117/2017)",
+  "@flatRateAssociations": {
+    "description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociations"
+  },
+  "flatRateAssociationsHint": "Art. 86 is for registered voluntary organisations and associations of social promotion that have chosen it. Decide this with your adviser: the app does not check it.",
+  "@flatRateAssociationsHint": {
+    "description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociationsHint"
+  },
+  "flatRateOrdinary": "The ordinary one, or none",
+  "@flatRateOrdinary": {
+    "description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateOrdinary"
+  },
+  "flatRateQuestion": "Which flat-rate regime are you under?",
+  "@flatRateQuestion": {
+    "description": "The flat-rate regime of a business without VAT, asked in Italy: flatRateQuestion"
   },
   "floorSiteBetween": "{site}, {from} to {to}",
   "@floorSiteBetween": {
@@ -45203,6 +45260,10 @@
       }
     }
   },
+  "linkNotOpened": "The link did not open. No app on this device took it.",
+  "@linkNotOpened": {
+    "description": "Snack: a link to a web page, an e-mail or a telephone number was not opened by the system"
+  },
   "linkedAccountsIntro": "Sign into this account with any linked identity. The available providers depend on your server.",
   "@linkedAccountsIntro": {
     "description": "Shown as the text in linked accounts screen (auth)."
@@ -50969,6 +51030,15 @@
       }
     }
   },
+  "messengerEventWhatsappAsked": "{actor} asked for a WhatsApp number",
+  "@messengerEventWhatsappAsked": {
+    "description": "History line of a message",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      }
+    }
+  },
   "messengerForward": "Forward",
   "@messengerForward": {
     "description": "Action: forward a message into another conversation (#1824)"
@@ -53144,7 +53214,7 @@
   "@orderAddressRefused": {
     "description": "The confirmation of an order was refused: its goods are delivered and it has no address."
   },
-  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later. Depending on the law your business is under, an advance may need an invoice of its own.",
+  "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later.",
   "@orderAdvanceHint": {
     "description": "at the top of the form that records a payment received before the order is invoiced"
   },
@@ -53175,6 +53245,10 @@
       }
     }
   },
+  "orderAdvanceVatHint": "VAT may fall due on this money when it comes in. The app makes no document for it in your country. Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later.",
+  "@orderAdvanceVatHint": {
+    "description": "in the place of orderAdvanceHint where the business charges VAT and the app knows no deposit invoice for its country"
+  },
   "orderAmountsOnConfirm": "Amounts are worked out when you confirm the order, from your own tax settings.",
   "@orderAmountsOnConfirm": {
     "description": "sales orders: the orders list, editor and page (#4623)"
@@ -53185,6 +53259,16 @@
     "placeholders": {
       "amount": {
         "type": "String"
+      }
+    }
+  },
+  "orderBelowDeposits": "The new total is {amount} below the deposit invoices of this order. Cancel one of them with a credit note first, then confirm the change.",
+  "@orderBelowDeposits": {
+    "description": "A changed order is not confirmed: its new total is below the deposit invoices that stand, by this amount; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
       }
     }
   },
@@ -53346,6 +53430,142 @@
         "type": "String"
       }
     }
+  },
+  "orderDepositCannotBeMade": "The deposit invoice cannot be made yet. Missing: {missing}. The payment can be recorded all the same, and the invoice made later.",
+  "@orderDepositCannotBeMade": {
+    "description": "Under the amount of an order payment, and after a try to make the invoice: what the deposit invoice is missing",
+    "placeholders": {
+      "missing": {
+        "type": "String",
+        "example": "the customer's address"
+      }
+    }
+  },
+  "orderDepositCompleteBusiness": "Complete the business's details",
+  "@orderDepositCompleteBusiness": {
+    "description": "Button: opens the legal details of the business to add what the deposit invoice is missing"
+  },
+  "orderDepositCompleteCustomer": "Complete the customer",
+  "@orderDepositCompleteCustomer": {
+    "description": "Button: opens the customer to add what the deposit invoice is missing"
+  },
+  "orderDepositLine": "{amount}, of which {vat} VAT",
+  "@orderDepositLine": {
+    "description": "One deposit invoice of an order: its amount and the VAT in it; the amounts arrive formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      },
+      "vat": {
+        "type": "String",
+        "example": "€50.00"
+      }
+    }
+  },
+  "orderDepositMake": "Make the deposit invoice",
+  "@orderDepositMake": {
+    "description": "Button: makes the deposit invoice a recorded payment is missing"
+  },
+  "orderDepositMissingFor": "{amount} received. The deposit invoice is not made yet, because this is missing: {missing}.",
+  "@orderDepositMissingFor": {
+    "description": "A payment of the order whose deposit invoice could not be made; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      },
+      "missing": {
+        "type": "String",
+        "example": "the customer's address"
+      }
+    }
+  },
+  "orderDepositNotMade": "The deposit invoice was not made.",
+  "@orderDepositNotMade": {
+    "description": "What did not happen, before the sentence that the cause is not known"
+  },
+  "orderDepositOpen": "{amount} open",
+  "@orderDepositOpen": {
+    "description": "What is still open on a deposit invoice; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      }
+    }
+  },
+  "orderDepositPaymentHint": "Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.",
+  "@orderDepositPaymentHint": {
+    "description": "Above the form of an order payment that makes a deposit invoice"
+  },
+  "orderDepositPaymentWaits": "A payment on the deposit invoice {number} of this order waits for its confirmation. Nothing more is recorded until then.",
+  "@orderDepositPaymentWaits": {
+    "description": "On the page of an order: the money of its unpaid deposit invoice was recorded and is not confirmed yet; the number is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "2026-014"
+      }
+    }
+  },
+  "orderDepositUnpaidNamed": "The deposit invoice {number} of this order is not paid: {amount} is open. The payment is recorded on that invoice.",
+  "@orderDepositUnpaidNamed": {
+    "description": "An unpaid deposit invoice of the order: its money is recorded there; the number is a reference, the amount arrives formatted",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "example": "2026-014"
+      },
+      "amount": {
+        "type": "String",
+        "example": "€200.00"
+      }
+    }
+  },
+  "orderDepositUnread": "Whether this payment makes a deposit invoice could not be read. Nothing is recorded yet.",
+  "@orderDepositUnread": {
+    "description": "Under the amount of an order payment: the server did not answer what the payment makes"
+  },
+  "orderDepositVatChanged": "The VAT of the deposit invoice changed since it was shown. Nothing is recorded yet: check the new amount and record the payment again.",
+  "@orderDepositVatChanged": {
+    "description": "In the form of an order payment: the VAT differs from what was shown, nothing was recorded"
+  },
+  "orderDepositWhenConfirmed": "Its deposit invoice is made when the payment is confirmed.",
+  "@orderDepositWhenConfirmed": {
+    "description": "Below a payment of the order that waits for its confirmation"
+  },
+  "orderDepositWillBeMade": "A deposit invoice over {amount} is made, with {vat} VAT.",
+  "@orderDepositWillBeMade": {
+    "description": "Under the amount of an order payment: the deposit invoice it makes and its VAT; the amounts arrive formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      },
+      "vat": {
+        "type": "String",
+        "example": "€50.00"
+      }
+    }
+  },
+  "orderDepositWillBeMadeNoVat": "A deposit invoice over {amount} is made, without VAT.",
+  "@orderDepositWillBeMadeNoVat": {
+    "description": "The same without VAT; the amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String",
+        "example": "€300.00"
+      }
+    }
+  },
+  "orderDepositsStand": "The order is cancelled, and these deposit invoices still stand. If the money is given back, cancel them with a credit note.",
+  "@orderDepositsStand": {
+    "description": "On a cancelled order whose deposit invoices were not credited"
+  },
+  "orderDepositsTitle": "Deposits",
+  "@orderDepositsTitle": {
+    "description": "Heading of the list of deposit invoices on the page of an order"
   },
   "orderDiscountAboveMost": "At most {percent} is allowed on an order.",
   "@orderDiscountAboveMost": {
@@ -53616,6 +53836,14 @@
       }
     }
   },
+  "orderPaymentAlreadySent": "The answer to the payment sent first was lost, and it may already be recorded. Nothing more was recorded now. Go back to the order and look at its payments before you record another one.",
+  "@orderPaymentAlreadySent": {
+    "description": "In the form of an order payment: an earlier payment sent from this form may be recorded, this changed one was not"
+  },
+  "orderPaymentBack": "Back to the order",
+  "@orderPaymentBack": {
+    "description": "Button in the form of an order payment: closes it and shows the order again"
+  },
   "orderPaymentMethodFact": "the payment method, which is one of the methods of the list",
   "@orderPaymentMethodFact": {
     "description": "what an order refused for its payment method lacks, inside the sentence that says the order is not complete"
@@ -53641,6 +53869,10 @@
   "@orderPaymentMethodNone": {
     "description": "the choice of the payment method fields (order and customer) that says no method is named"
   },
+  "orderPaymentNotRecorded": "The payment was not recorded.",
+  "@orderPaymentNotRecorded": {
+    "description": "What did not happen, before the sentence that the cause is not known"
+  },
   "orderPaymentUnpaid": "Unpaid · {amount} open",
   "@orderPaymentUnpaid": {
     "description": "the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency",
@@ -53650,9 +53882,50 @@
       }
     }
   },
+  "orderPaymentUnreached": "The answer did not come back, so it is not known whether the payment was recorded. Press the button again without changing anything: the same payment is never recorded twice. Or go back to the order to see where it stands.",
+  "@orderPaymentUnreached": {
+    "description": "In the form of an order payment: no answer came, the same press sends the same payment"
+  },
   "orderPaymentVoid": "Invoice cancelled",
   "@orderPaymentVoid": {
     "description": "the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it"
+  },
+  "orderPaymentsLeftOutCount": "{count, plural, one{{count} payment on an order has no document: {amount}. VAT may fall due on it.} other{{count} payments on orders have no document: {amount}. VAT may fall due on them.}}",
+  "@orderPaymentsLeftOutCount": {
+    "description": "In the question before a VAT return is filed: how many payments on orders have no document, with their total; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentsLeftOutEarlier": "This money came in before this period. It may already stand in an earlier return.",
+  "@orderPaymentsLeftOutEarlier": {
+    "description": "Under one payment on an order: the money came in before the first day of the period shown"
+  },
+  "orderPaymentsLeftOutIntro": "VAT may fall due on this money when it comes in. No document states it, so the figures of the return do not contain it.",
+  "@orderPaymentsLeftOutIntro": {
+    "description": "Under orderPaymentsLeftOutTitle: why the payments are listed"
+  },
+  "orderPaymentsLeftOutReason": "{reason, select, country{The app makes no deposit invoice in your country. A tax adviser can say how the VAT on it is stated.} switched_off{Standalone invoices are switched off, so no deposit invoice can be made.} part_used{A part of this payment went to another invoice, so no deposit invoice can be made for the rest.} not_made{No deposit invoice has been made for it.} other{No document states it.}}",
+  "@orderPaymentsLeftOutReason": {
+    "description": "Under one payment on an order: why it has no document. reason is a word of the server: country, switched_off, part_used, not_made",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "orderPaymentsLeftOutTitle": "Payments on orders without a document",
+  "@orderPaymentsLeftOutTitle": {
+    "description": "Heading in the check of a period and on the page of a VAT return, above the payments on sales orders that have neither an invoice nor a deposit invoice"
+  },
+  "orderPaymentsLeftOutUnread": "Whether payments on orders have no document could not be read.",
+  "@orderPaymentsLeftOutUnread": {
+    "description": "In place of the list of payments on orders without a document, or in the question before a return is filed: the list could not be read"
   },
   "orderProjectClosed": "This project is closed. The order keeps it.",
   "@orderProjectClosed": {
@@ -67431,6 +67704,10 @@
   "refusalOpenStock": "Open the stock",
   "@refusalOpenStock": {
     "description": "#4170 a sale refused for what the main store holds"
+  },
+  "refusalOrderDepositUnpaid": "A deposit invoice of this order is still unpaid. Record the payment on that invoice.",
+  "@refusalOrderDepositUnpaid": {
+    "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   },
   "refusalPayableHeld": "This bill is held: it differs from the goods accepted. A person who approves expenses releases it before it is paid.",
   "@refusalPayableHeld": {
@@ -101926,9 +102203,189 @@
   "@whatYouCanDoTitle": {
     "description": "#2085 giving roles: whatYouCanDoTitle"
   },
+  "whatsappAskOnly": "Only ask",
+  "@whatsappAskOnly": {
+    "description": "Asks for the number without sharing the own one"
+  },
+  "whatsappAsked": "{name} asks for your WhatsApp number.",
+  "@whatsappAsked": {
+    "description": "Above the input field of a conversation",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "whatsappFieldLabel": "WhatsApp number",
   "@whatsappFieldLabel": {
     "description": "Label of the WhatsApp number input"
+  },
+  "whatsappHandoverAbout": "About our conversation in DesKilo",
+  "@whatsappHandoverAbout": {
+    "description": "Going on in WhatsApp from a conversation: About"
+  },
+  "whatsappHandoverAboutBusiness": "About our conversation at {business}",
+  "@whatsappHandoverAboutBusiness": {
+    "description": "Going on in WhatsApp from a conversation: AboutBusiness",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverAboutPlace": "About {business}",
+  "@whatsappHandoverAboutPlace": {
+    "description": "First line of a text to a member met in the directory, without a conversation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverAgreed": "Write down what was agreed",
+  "@whatsappHandoverAgreed": {
+    "description": "Going on in WhatsApp from a conversation: Agreed"
+  },
+  "whatsappHandoverAgreedPrefix": "From WhatsApp: ",
+  "@whatsappHandoverAgreedPrefix": {
+    "description": "Going on in WhatsApp from a conversation: AgreedPrefix"
+  },
+  "whatsappHandoverAskBody": "DesKilo can show you no number for this conversation. You can ask with a message, once a week.",
+  "@whatsappHandoverAskBody": {
+    "description": "Going on in WhatsApp from a conversation: AskBody"
+  },
+  "whatsappHandoverAskMessage": "Shall we go on in WhatsApp? You can enter your number here and choose who sees it: {link}",
+  "@whatsappHandoverAskMessage": {
+    "description": "Going on in WhatsApp from a conversation: AskMessage",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverAskSend": "Send",
+  "@whatsappHandoverAskSend": {
+    "description": "Going on in WhatsApp from a conversation: AskSend"
+  },
+  "whatsappHandoverAskTitle": "No WhatsApp number to use",
+  "@whatsappHandoverAskTitle": {
+    "description": "Going on in WhatsApp from a conversation: AskTitle"
+  },
+  "whatsappHandoverAskedAlready": "The question was already asked in the last seven days.",
+  "@whatsappHandoverAskedAlready": {
+    "description": "Going on in WhatsApp from a conversation: AskedAlready"
+  },
+  "whatsappHandoverChanged": "Something changed in the meantime. Please look at the text once more.",
+  "@whatsappHandoverChanged": {
+    "description": "The number or a quoted message changed while the sheet was open"
+  },
+  "whatsappHandoverContext": "Take the conversation along",
+  "@whatsappHandoverContext": {
+    "description": "Switch: the reference, the quotation and the link go along, or only what the person wrote"
+  },
+  "whatsappHandoverCopyNumber": "Copy number",
+  "@whatsappHandoverCopyNumber": {
+    "description": "Going on in WhatsApp from a conversation: CopyNumber"
+  },
+  "whatsappHandoverCopyText": "Copy text",
+  "@whatsappHandoverCopyText": {
+    "description": "Going on in WhatsApp from a conversation: CopyText"
+  },
+  "whatsappHandoverCount": "{count, plural, =0{No message} one{Last message} other{Last {count} messages}}",
+  "@whatsappHandoverCount": {
+    "description": "Going on in WhatsApp from a conversation: Count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappHandoverFilmed": "While the screen is being recorded, DesKilo does not go on to WhatsApp.",
+  "@whatsappHandoverFilmed": {
+    "description": "Shown in place of the sheet while the screen is recorded"
+  },
+  "whatsappHandoverGoOn": "Go on in WhatsApp",
+  "@whatsappHandoverGoOn": {
+    "description": "Going on in WhatsApp from a conversation: GoOn"
+  },
+  "whatsappHandoverGone": "There is no WhatsApp number to use here any more.",
+  "@whatsappHandoverGone": {
+    "description": "The number is not available any more at the tap"
+  },
+  "whatsappHandoverLeftOut": "{count, plural, one{{count} message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}",
+  "@whatsappHandoverLeftOut": {
+    "description": "Going on in WhatsApp from a conversation: LeftOut",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappHandoverNotAsked": "DesKilo could not check this just now. Nothing was opened or copied. Please try again.",
+  "@whatsappHandoverNotAsked": {
+    "description": "The server could not be asked at the tap"
+  },
+  "whatsappHandoverNotCopied": "Copying did not work. Please select the text and copy it yourself.",
+  "@whatsappHandoverNotCopied": {
+    "description": "The clipboard refused"
+  },
+  "whatsappHandoverNotOpened": "WhatsApp could not be opened here. Copy the text and the number instead.",
+  "@whatsappHandoverNotOpened": {
+    "description": "Going on in WhatsApp from a conversation: NotOpened"
+  },
+  "whatsappHandoverNotice": "{name} went on in WhatsApp",
+  "@whatsappHandoverNotice": {
+    "description": "Going on in WhatsApp from a conversation: Notice",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverOpen": "Open WhatsApp",
+  "@whatsappHandoverOpen": {
+    "description": "Going on in WhatsApp from a conversation: Open"
+  },
+  "whatsappHandoverPrivacy": "You send it yourself in WhatsApp. DesKilo does not learn what is written there.",
+  "@whatsappHandoverPrivacy": {
+    "description": "Going on in WhatsApp from a conversation: Privacy"
+  },
+  "whatsappHandoverQuoteMine": "Me: {text}",
+  "@whatsappHandoverQuoteMine": {
+    "description": "Going on in WhatsApp from a conversation: QuoteMine",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverQuoteTheirs": "{name}: {text}",
+  "@whatsappHandoverQuoteTheirs": {
+    "description": "Going on in WhatsApp from a conversation: QuoteTheirs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverReady": "Everything is checked. Tap once more to open WhatsApp.",
+  "@whatsappHandoverReady": {
+    "description": "In a browser: the server confirmed the text and the number, and a second tap opens WhatsApp"
+  },
+  "whatsappHandoverText": "Text",
+  "@whatsappHandoverText": {
+    "description": "Going on in WhatsApp from a conversation: Text"
+  },
+  "whatsappHandoverTitle": "This goes along to WhatsApp",
+  "@whatsappHandoverTitle": {
+    "description": "Going on in WhatsApp from a conversation: Title"
+  },
+  "whatsappHandoverUnsure": "If WhatsApp did not open, copy the text here.",
+  "@whatsappHandoverUnsure": {
+    "description": "A browser does not say whether WhatsApp opened"
   },
   "whatsappHelper": "Optional. Visible to members of your places so they can reach you on WhatsApp. Leave empty to stop sharing it.",
   "@whatsappHelper": {
@@ -101938,9 +102395,34 @@
   "@whatsappHint": {
     "description": "Example number in international format; localized to a plausible local example"
   },
+  "whatsappNotNow": "Not now",
+  "@whatsappNotNow": {
+    "description": "Puts the question for the number away"
+  },
   "whatsappNotShared": "Not shared",
   "@whatsappNotShared": {
     "description": "Settings tile subtitle when no WhatsApp number is shared"
+  },
+  "whatsappNumberElsewhere": "This conversation is on {host}. Your number is saved there.",
+  "@whatsappNumberElsewhere": {
+    "description": "Above the field for the own WhatsApp number, opened from a conversation that another installation holds: where the number is saved",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappNumberFirst": "Please enter your WhatsApp number first.",
+  "@whatsappNumberFirst": {
+    "description": "Refusal: nothing to share"
+  },
+  "whatsappReturnQuestion": "Did you go on in WhatsApp?",
+  "@whatsappReturnQuestion": {
+    "description": "Asked once when the person is back in DesKilo"
+  },
+  "whatsappReturnYes": "Yes, note it",
+  "@whatsappReturnYes": {
+    "description": "Leaves the line that the person went on in WhatsApp"
   },
   "whatsappSaveFailed": "Could not save the WhatsApp number",
   "@whatsappSaveFailed": {
@@ -101949,6 +102431,86 @@
   "whatsappSaved": "WhatsApp number saved",
   "@whatsappSaved": {
     "description": "Success snackbar after saving or clearing the WhatsApp number"
+  },
+  "whatsappSavedTapAgain": "Your number is saved. Please tap “{action}” again.",
+  "@whatsappSavedTapAgain": {
+    "description": "Snack: the own WhatsApp number was just saved, but the server did not answer with it, so WhatsApp was not opened; action is the text of whatsappHandoverGoOn",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShareAndAsk": "Share my number with {name} and ask for theirs",
+  "@whatsappShareAndAsk": {
+    "description": "Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShareAskBody": "You can share your own WhatsApp number with {name} at the same time. Only {name} sees it, and you can take it back at any time.",
+  "@whatsappShareAskBody": {
+    "description": "Explains sharing the own number with one person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShareAskMessage": "Shall we go on in WhatsApp? I have shared my number with you. You can enter yours here and choose who sees it: {link}",
+  "@whatsappShareAskMessage": {
+    "description": "The message that asks, when the own number was shared with it",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShareWith": "Share my number with {name}",
+  "@whatsappShareWith": {
+    "description": "Button in a conversation: shares the own WhatsApp number with this one person only",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShared": "Your number is shared",
+  "@whatsappShared": {
+    "description": "In the head of a conversation whose other one sees the own number by a share"
+  },
+  "whatsappSharedBody": "{name} sees your WhatsApp number, whatever you chose under Who sees me. You can take it back at any time.",
+  "@whatsappSharedBody": {
+    "description": "Explains a share with one person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappSharedWith": "{count, plural, =0{Shared with nobody} one{Shared with {count} person} other{Shared with {count} people}}",
+  "@whatsappSharedWith": {
+    "description": "Me, Who sees what: with how many people the WhatsApp number is shared one by one",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappSharesUnread": "With whom you share your number on {host} cannot be read now.",
+  "@whatsappSharesUnread": {
+    "description": "Me, Who sees me: another installation of the person did not answer, so its shares are not known",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappTakeBack": "Take back",
+  "@whatsappTakeBack": {
+    "description": "Ends the share of the own number"
   },
   "whatsappTitle": "WhatsApp",
   "@whatsappTitle": {
@@ -103142,6 +103704,10 @@
   "workspaceWhatsappGroupLabel": "WhatsApp group link",
   "@workspaceWhatsappGroupLabel": {
     "description": "Label of the WhatsApp-group invite-link field in the workspace settings (#231)."
+  },
+  "workspaceWhatsappGroupNotShown": "Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.",
+  "@workspaceWhatsappGroupNotShown": {
+    "description": "Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel."
   },
   "workspaceWhatsappGroupTitle": "WhatsApp group",
   "@workspaceWhatsappGroupTitle": {

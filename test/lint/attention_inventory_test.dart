@@ -174,6 +174,7 @@ const Map<EventType, _Event> _eventTypes = {
   ),
   EventType.billingPartyLinkRequested: _Condition('linkRequests'),
   EventType.supplierPartyLink: _notice,
+  EventType.whatsappLinkBroken: _notice,
   EventType.soleDecision: _notice,
   EventType.purchaseTaxQualified: _notice,
   EventType.purchaseHoldEnded: _notice,

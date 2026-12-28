@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 493,
-            "columns": 7998,
+            "tables": 494,
+            "columns": 8010,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1371
+            "foreignKeys": 1372
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "8820eaa18e3aa2caea3ffb3899c521aa8b4d2e5c6e1b87e725529fd91a2a3ccc",
+        "checksum": "e4731a4cd9ff8dd3da010f96ac5f25ded7897debce91f11e46ac8dd4b681b2a8",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1461,
+        "schemaMarker": 1464,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -19836,6 +19836,181 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "UNIQUE (workspace_id, request_id, stage)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "configuration_row_origins",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "row_table",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "row_key",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "row_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "brought",
+                    "type": "boolean",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "applied",
+                    "type": "jsonb",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "comment": "Which row of this business an arriving configuration row became. brought: the configuration made it (false: an equal row was already here and is only referred to). applied: the values as they arrived, to tell a change made here from a newer version. Written by configuration_rows_import only.",
+            "indexes": [
+                {
+                    "name": "configuration_row_origins_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX configuration_row_origins_pkey ON public.configuration_row_origins USING btree (workspace_id, row_table, row_key)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "configuration_row_origins_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "workspace_id",
+                        "row_table",
+                        "row_key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (workspace_id, row_table, row_key)"
+                },
+                {
+                    "name": "configuration_row_origins_row_key_check",
+                    "type": "check",
+                    "columns": [
+                        "row_key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((row_key ~ '^r[0-9a-f]{32}$'::text))"
+                },
+                {
+                    "name": "configuration_row_origins_row_table_check",
+                    "type": "check",
+                    "columns": [
+                        "row_table"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((row_table ~ '^[a-z_]{1,63}$'::text))"
+                },
+                {
+                    "name": "configuration_row_origins_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "system_columns_order",

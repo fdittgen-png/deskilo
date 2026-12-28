@@ -1654,6 +1654,9 @@ You want all your conversations in one list, whichever business or server they b
 - Only the people in a conversation can open it; a business's owners and administrators cannot read it. Messages are not end-to-end encrypted: whoever runs the server a conversation lives on can technically reach it. See [Your data, your rights](help:user.privacy.consent).
 - A message you wrote shows a tick when delivered and a coloured double tick once read. An archived conversation keeps its history. A muted one stays silent but is still counted.
 - From the workspace, **Open my messenger** (in Alerts) leads here.
+- In a conversation of two, **Go on in WhatsApp** opens WhatsApp with the other person's number, when they let you see it. You read and change the text first. DesKilo does not learn what you write there.
+- Back in DesKilo you can note that you went on there, or write down what was agreed. Without your answer nothing is written.
+- If you see no number, you can ask for it once a week, and share your own with this one person at the same time. **Your number is shared** in the conversation takes it back.
 
 **See also:** [Writing to a member](help:user.collaborate.contact) · [Start a conversation or a group](help:user.collaborate.messages-new)
 
@@ -2023,7 +2026,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
 - It reads **Not shared** until you set it.
 - Who sees the number is under **Who can see my contact details?** in [Who sees me](help:user.privacy.audiences).
-- The row only appears when your workspace uses WhatsApp.
+- You can also share the number with one person, from your conversation with them, whatever you chose there. **Shared with … people** in [Who sees me](help:user.privacy.audiences) lists them, each with **Take back**.
 
 **See also:** [Who sees me](help:user.privacy.audiences)
 
@@ -3974,14 +3977,14 @@ Your customer accepted a quote and pays a part before you begin. That part gets 
 
 **Steps**
 
-1. Open the accepted quote, or the confirmed order made from it, and choose **Ask for a deposit** under **More**. On the order, the form **Record a payment** offers it too, below its hint.
+1. Open the accepted quote, or the confirmed order, with or without a quote behind it, and choose **Ask for a deposit** under **More**. On the order, the form **Record a payment** offers it too, below its hint.
 2. Choose **A share** (30 % is proposed) or **An amount**, which includes the VAT. Set the **Due date** and tap **Check the invoice**: you read the net, the VAT and the total, shared over the rates of the quote. Nothing is issued yet.
 3. Tap **Issue the invoice**, then **Open the invoice** to send it like any other.
 4. Once the deposit is paid, tap **Invoice the rest**, which stands where **Invoice this quote** stood. The check shows the agreed lines, below them the deposit that is taken off, and what remains.
 
 **What the customer gets.** An invoice with its own number that names the quote and, where you asked a share, that share. In France the deposit of a private customer is called *arrhes*. The final invoice names the number of the deposit invoice.
 
-**What the quote says.** The quote and its order show **Deposit** with its amount and its invoice, which opens from there. Below it stands how it is paid: not paid yet and the day it is due, partly paid and what is still due, **A payment waits for approval.**, or the day it was paid.
+**What the quote says.** The quote shows **Deposit** with its amount and its invoice, which opens from there. The order lists it under **Deposits**, with its VAT. Below it stands how it is paid: not paid yet and the day it is due, partly paid and what is still due, **A payment waits for approval.**, or the day it was paid.
 
 **When it is not paid.** The rest can be invoiced only once the deposit is paid in full. Until then **Check the invoice** says what is due and offers two ways: **Record a payment**, or **Cancel the deposit invoice** with a credit note. After that you invoice the whole, or ask for another deposit. While a payment waits for approval, it has to be approved first.
 
@@ -3989,10 +3992,11 @@ Your customer accepted a quote and pays a part before you begin. That part gets 
 
 **Good to know**
 
-- A quote has one deposit at a time, above zero and below its total. Once it was credited in full, you can ask for another.
+- A quote has one deposit at a time, above zero and below its total. Once it was credited in full, you can ask for another. An order can have several, one after the other: the next once the one before is paid, and together never above its total.
 - If the order became smaller than its deposit, the rest cannot be invoiced: cancel the deposit invoice and invoice the whole.
+- If the VAT rate changed since the deposit invoice was issued, the final invoice cannot be made. The check says so; a tax adviser can say how this sale is invoiced.
 - A deposit on a quote is possible where the country of your business invoices one: France and the United Kingdom today. Elsewhere the check says so, and you invoice the quote as a whole.
-- You need the right to issue invoices, and **Customer quotes** switched on. While it is off, the order still shows a deposit that was asked, and the rest is invoiced from there.
+- You need the right to issue invoices, and for a deposit on a quote **Customer quotes** switched on. While it is off, the order still shows a deposit that was asked, and the rest is invoiced from there.
 
 **See also:** [Follow one invoice](help:user.invoicing.open) · [Credit notes](help:user.money.invoices.credit-note) · [Pay back a credit note](help:user.money.invoices.pay-back)
 
@@ -4034,7 +4038,11 @@ A confirmed order never changes. Under **Corrections**, **Amend** opens another 
 
 **How it is paid.** A customer can have a usual payment method: choose it under **Usual payment method** in the customer's editor (shown while sales orders are on). A new order of that customer shows it under **Payment method** and takes it, unless you choose another method or **None**. The order keeps its method when the customer's changes later, and once the order is confirmed its method is fixed with it; an amendment keeps it. The order and its printed confirmation say **Payment method:** beside the payment terms. Once the order is invoiced, the order and the list say whether its invoice is **Unpaid**, **Partly paid** with what is still open, or **Paid**: this is read from the invoice and its payments, so a payment taken back makes it open again. An invoice you cancelled reads **Invoice cancelled** and owes nothing; the order stays invoiced. A credit note lowers what is open, and an invoice credited in full reads **Credited**. Before the invoice nothing is shown. The invoice of the order takes the method with it: it prints the same **Payment method:** beside its payment terms, and its electronic form states it too, with your account for a bank transfer only. An invoice without an order, or one issued before this existed, states no method. The method is information: it charges no fee and starts no payment.
 
-**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. It is no invoice and no VAT is worked out on it: depending on the law your business is under, an advance may need an invoice of its own. Where the order was made from a quote and a deposit can be asked, the form offers **Ask for a deposit** below that sentence: see [A deposit on a quote](help:user.money.quotes.deposit). Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](help:user.invoicing.open).
+**Paid in advance.** When money comes in before the invoice, open the confirmed order and choose **Record a payment**: the customer is the order's, the method the one agreed on it, and the amount what is left of its total; change what differs. The payments of one order never pass its total. Like every payment you record for somebody else, it waits for its confirmation, and until then the order says that the amount awaits it. A customer without an account cannot confirm it, so your validators do: somebody other than you, or you as the owner where the validation rule for payments says **The owner may validate their own**. Then the order says how much was received in advance, and the money is a credit on the customer's account. Where the country of your business invoices deposits, the payment gets an invoice of its own: see **A deposit invoice for money received** below. Elsewhere the form says before you record it that VAT may fall due on this money when it comes in and that the app makes no document for it in your country; the payment is then listed beside the VAT return, see [Bills missing from the VAT return](help:user.money.vat.left-out). A business without VAT does not read that sentence. Once the order is invoiced, it proposes **Assign … to this invoice**, which opens the payment with the customer's open invoices; nothing is assigned by itself. If you cancel the order, the credit stays on the customer's account. Once the order is invoiced, a payment is recorded on its invoice, like on any other: open it and tap **Payment received**, with the same method and what is still due already filled in; see [Follow one invoice](help:user.invoicing.open).
+
+**A deposit invoice for money received.** In France and the United Kingdom today, with **Standalone invoices** switched on, a payment you record on a confirmed order gets a deposit invoice of exactly its amount as soon as it is confirmed, whether or not a quote stands behind the order. Before you record it, the form says the amount and the VAT of that invoice. The order lists its deposit invoices under **Deposits**, each with its amount, its VAT and how it is paid, and the final invoice takes them all off. If something is missing for the invoice, an address for example, the payment is recorded all the same and stays a credit: the order says what is missing, offers **Complete the customer** or **Complete the business's details**, and then **Make the deposit invoice**. To ask for money that has not come yet, choose **Ask for a deposit**: see [A deposit on a quote](help:user.money.quotes.deposit). While such a deposit is unpaid, **Record a payment** records the money on its invoice. A payment dated in a closed book period is not recorded; choose a day in an open one. If a payment is taken back, the deposit invoice made from it is credited; where the final invoice already took it off, or a part of it was credited, what is left of it is unpaid again. If you cancel the order, its deposit invoices still stand: when you give the money back, cancel them with a credit note.
+
+**When the VAT rate changes in between.** If the VAT rate of the order changed after its deposit invoice was issued, the app cannot make the final invoice. **Check the invoice** then says so and issues nothing; a tax adviser can say how this sale is invoiced.
 
 **A discount on the order.** Under **Order discount** in the editor, give a percentage from 0 to 100 on the whole order. Each line that sells something of your catalogue then costs its list price less that percentage, and reads **Order discount** with the list price and the percentage beside it. It stands in place of what was agreed with the customer and of a promotion, also when those are lower: beside the line you still read what the **negotiated price would be**. Prices entered by hand stay, and so do lines that sell nothing of the catalogue, a delivery charge for example, and items without a list price. The discount is always taken from the list price, so it counts once however often you save. Empty the field and save, and the lines take their configured prices again. An amendment keeps the discount and the confirmed prices; change the discount there and its lines are priced again. The largest discount allowed is the setting **Largest discount on an order**. A quotation has no such discount.
 
@@ -7090,6 +7098,7 @@ You want a file with the floor plan and settings, to keep as a backup, to reuse 
 
 - It carries settings and the floor plan. It never holds members, bookings or money data, nor the invite code or payment credentials.
 - With **Configuration in the space file** on, the file also carries tariffs, VAT rates, rules, roles, your own units, your activities, services and passes, and the rooms for classes. A teacher, a customer, a sold pass and a counter never travel, and a price keeps its currency: a space that counts in another one gives its own.
+- The lists you set up travel as well: item groups and variants, expense categories, customer groups, payment terms, charges, guest passes and the prices of places. Item codes, recipes, reports and everything of the till stay, and so does a price agreed for one teacher.
 - The file is saved on your device.
 
 **See also:** [Import the space (XML)](help:user.workspace.export.space-import)
@@ -7109,7 +7118,7 @@ You want to apply an exported file to a space.
 **Good to know**
 
 - It replaces the current floor plan and overwrites the settings. This cannot be undone.
-- What this space has under the same name stays as it is, and so does what was changed here. Afterwards **Not applied** names each row that stayed out and why, with **Set up** next to what you complete here. A template applied to a space answers in the same way, and lists the classes that still need a teacher under **Still to be done here**.
+- What this space has under the same name stays as it is, and so does what was changed here. The preview names each row that stays out and why, and afterwards **Not applied** names them again, with **Set up** next to what you complete here. A template applied to a space answers in the same way, and lists the classes that still need a teacher under **Still to be done here**.
 - Once a space has bookings, only the configuration is applied. The floor plan is kept, and the app says so.
 - A file that is not readable, or not from DesKilo, is refused with a clear message.
 - When the file carries a configuration and **Configuration in the space file** is off in this space, the app asks first: **Switch it on and apply** applies it, **Import without the configuration** imports the rest, and the preview then reads “Configuration: not applied.” Only somebody who may change the configuration is offered to switch it on.
@@ -8281,6 +8290,28 @@ You declare how your organisation stands with VAT. The choice decides which numb
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
+### Flat-rate regime in Italy
+
+**Audience:** Owner
+
+An Italian business that charges no VAT says which flat-rate regime it is under. The answer decides the note on its invoices and the code of the regime in its electronic invoices.
+
+**Steps**
+
+1. Open [Legal identity & e-invoicing](app:/legal-identity).
+2. Under **Do you charge VAT?**, choose one of the two answers without VAT.
+3. Under **Which flat-rate regime are you under?**, keep **The ordinary one, or none**, or choose **The one for associations (art. 86 of Legislative Decree 117/2017)**.
+4. Tap **Save**.
+
+**Good to know**
+
+- The question appears only for a business in Italy that charges no VAT. If you leave it alone, the ordinary regime counts.
+- Art. 86 is for registered voluntary organisations and associations of social promotion that have chosen it. The app does not check it: decide it with your adviser.
+- Under art. 86 the invoice prints the reference to that article. An electronic invoice written on or after 11 January 2027 states the code RF21; one written before that day states RF19, as the format of that time knows no other.
+- An invoice keeps the regime it was issued with, and its credit note says the same, whatever you choose later.
+
+**See also:** [Reason no VAT is charged](help:user.money.vat.exemption-reason) · [VAT regime](help:user.money.vat.regime)
+
 ### Reverse charge for EU businesses
 
 **Audience:** Owner
@@ -8366,6 +8397,7 @@ Each invoice's VAT falls due on the day the law of your country sets — when yo
 - The choice is printed on every invoice and drives the [VAT declaration](help:user.money.vat.declaration), the VAT report and the FEC and DATEV exports alike. A French space that never chose follows payments for services and deliveries for goods, and its owner is told once.
 - Which option applies to you is a tax question for your accountant.
 - An invoice keeps the rule it printed: one issued on receipts waits for the money, one that printed the option for the debits is due when issued, whatever the space chooses later.
+- In Italy, if you settle VAT when you are paid, the electronic invoice says so too: the regime RF17, and VAT that falls due later. It reads the rule the invoice was issued with, as the printed sentence does.
 
 **See also:** [Preparing the VAT return](help:user.money.vat.declaration) · [Goods and services in France](help:user.money.vat.due-goods)
 
@@ -8456,6 +8488,7 @@ When no VAT is charged, the law usually wants the reason printed on the invoice.
 
 - The app proposes the usual sentence. Your accountant confirms that it is the one that applies to you.
 - The sentence is printed on every invoice without VAT, also on those of a small business. The app issues these invoices itself.
+- In Italy the sentences of the flat rate and of VAT settled when you are paid name the new law from 1 January 2027. A document issued until 31 December 2026 keeps its sentence, also on a copy and on a credit note made later.
 
 **See also:** [VAT regime](help:user.money.vat.regime)
 
@@ -8650,6 +8683,13 @@ You want every approved supplier bill to count in the VAT return. DesKilo leaves
 - **Before filing, the app asks.** While a bill is missing, or the list could not be read, **Mark as filed**, the filing file and **Submit through MTD** ask first. **Cancel** files nothing. **File all the same** goes on without the missing bills.
 - **A bill of a period already filed** stays on the list of later returns until its VAT is stated. The next return you prepare then carries it as a correction.
 - A business that charges no VAT deducts none: its bills ask for nothing.
+- **Payments on orders without a document** stand in a list of their own, on the page of the return and in the check of a period: confirmed money on a sales order that has neither its invoice nor a deposit invoice, with the order, the customer, the day and the amount. The list does not change the figures of the return. A business without VAT has none. Each payment says why it is there:
+  - The app makes no deposit invoice in your country (it does so in France and the United Kingdom today): ask a tax adviser how the VAT on it is stated.
+  - Standalone invoices are switched off: switch on **Standalone invoices**, and the deposit invoice can be made.
+  - Something is missing for the invoice: the list names it. Complete it on the page of the order, then choose **Make the deposit invoice**.
+  - No deposit invoice has been made for it, for example because the money came in before the app made them: choose **Make the deposit invoice**. The payment leaves the list, and the check and the return are read again.
+  - A part of it went to another invoice: no deposit invoice can be made for the rest. Invoice the order, and the payment leaves the list.
+- **Money of an earlier period** stays in that list until it has a document, and says so: it may already stand in an earlier return. Look there before you make the deposit invoice. The button needs the right to issue invoices; whoever may only read the finances sees the payments and **Open the order**. Before a return is filed, the app asks about these payments too.
 
 **See also:** [Preparing the VAT return](help:user.money.vat.declaration) · [Fill in a supplier bill](help:user.money.purchases.bill-form)
 
@@ -8837,6 +8877,7 @@ You want to hand an issued invoice over in its machine-readable form.
 - An invoice signed before you completed your identity keeps what it was issued with. Mark it erroneous and issue a replacement if it matters.
 - Which channel a customer must use depends on your country and the customer. Confirm with your accountant.
 - If the platform's answer is lost after the document may have left, the invoice shows **outcome unknown** and **Send** is not offered again. Check the platform's own record, then tap **Record what happened** and say what you found, why you are sure and what you checked. Someone who may issue invoices can do this once; nothing is sent by it.
+- An invoice that has left is not written anew: sending it again answers with the file that left, even if the rules have changed since. If the platform refused it, correct what was wrong and send it again: a new file leaves, and the refused one is kept.
 
 **See also:** [The e-invoicing platform](help:user.money.einvoice.overview) · [The Invoicing screen](help:user.invoicing.hub)
 
@@ -9925,6 +9966,7 @@ You settled the configuration on one side and want the other to have it.
 **Good to know**
 
 - A deployment always goes into the side you stand on. Nothing can be pushed onto the other side by mistake.
+- The preview names each row that stays out, with the reason; after the deployment you read the same again.
 - Every deployment lands in the **Journal**. **Roll back** on the latest one puts back what the side held before.
 - Floor plans are merged: what only this side has is kept, because a seat may hold a booking. Badge tags never travel.
 - Members, bookings, invoices, payments, events and credentials never travel.

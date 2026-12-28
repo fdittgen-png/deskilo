@@ -25,6 +25,7 @@ import '../domain/new_workspace.dart';
 import '../domain/template_outline.dart';
 import '../domain/template_preview.dart';
 import '../domain/workspace_repository.dart';
+import '../domain/workspace_template.dart';
 
 /// What creating a workspace meant.
 enum StartOutcome {
@@ -154,6 +155,9 @@ class WorkspaceStart {
     );
     return (outcome: StartOutcome.created, workspaceId: id);
   }
+
+  /// What stayed out of [workspaceId] when it was created from a configuration, asked of the server that created it.
+  Future<TemplateApplyResult> leftOutOf(String workspaceId) => _workspaces.leftOutOf(workspaceId);
 
   /// #1652 — reads [pasted] (a code, a link or a whole message) and asks
   /// THIS server what it would do, without writing. An invitation issued

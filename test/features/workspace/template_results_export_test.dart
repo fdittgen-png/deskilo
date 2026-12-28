@@ -309,13 +309,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.byKey(
-        const ValueKey('template-detail-section-workspace.feature_flags'),
+        const ValueKey('template-detail-section-features'),
       ),
       findsOneWidget,
     );
     expect(
       find.byKey(
-        const ValueKey('template-detail-section-tables.validation_policies'),
+        const ValueKey('template-detail-section-validation_rules'),
       ),
       findsOneWidget,
     );
@@ -324,6 +324,8 @@ void main() {
       findsOneWidget,
       reason: 'an OFF feature is shown, as No',
     );
+    expect(find.textContaining('tables.'), findsNothing, reason: 'words, never a path');
+    expect(find.textContaining('required_count'), findsNothing);
     await tester.enterText(
       find.byKey(const ValueKey('template-detail-search')),
       'refund',
@@ -339,9 +341,19 @@ void main() {
     );
     expect(
       find.byKey(
-        const ValueKey('template-detail-section-workspace.feature_flags'),
+        const ValueKey('template-detail-section-features'),
       ),
       findsNothing,
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('template-detail-search')),
+      'required_count',
+    );
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const ValueKey('template-detail-section-validation_rules')),
+      findsOneWidget,
+      reason: 'the technical name finds it as well',
     );
     await tester.enterText(
       find.byKey(const ValueKey('template-detail-search')),

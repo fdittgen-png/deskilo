@@ -14,7 +14,7 @@ import 'settings_labels.dart';
 import 'widgets/deployment_preview_task.dart';
 
 /// What [field] is called on the pages; one without a word of its own is "another detail".
-String _fieldName(AppLocalizations l10n, ConfigurationField field) => switch (field) {
+String configurationFieldName(AppLocalizations l10n, ConfigurationField field) => switch (field) {
   ConfigurationField.name => l10n.servicesName,
   ConfigurationField.description => l10n.servicesDescription,
   ConfigurationField.price => l10n.servicesPrice,
@@ -48,7 +48,7 @@ String configurationRowSentence(AppLocalizations l10n, TemplateRowNote note) {
     TemplateRowReason.changedHere => l10n.configurationRowChangedHere(
       part,
       name,
-      {for (final f in note.fields) _fieldName(l10n, ConfigurationField.fromWire(f))}.join(', '),
+      {for (final f in note.fields) configurationFieldName(l10n, ConfigurationField.fromWire(f))}.join(', '),
     ),
     TemplateRowReason.keptHere => l10n.configurationRowKeptHere(part),
     TemplateRowReason.unknown => l10n.configurationRowOther(part, name),
@@ -95,7 +95,7 @@ List<({String text, String? route})> configurationLeftRows(AppLocalizations l10n
     if (r.name.isEmpty || r.entity == DeploymentEntity.setupAnswers.wire) continue;
     final name = _rowName(l10n, r.entity, r.name);
     final onlyField = r.code == ConfigurationRefusalCode.changedHere || r.code == ConfigurationRefusalCode.unlinked;
-    rows.add(onlyField && r.field.isNotEmpty ? '$name (${_fieldName(l10n, ConfigurationField.fromWire(r.field))})' : name);
+    rows.add(onlyField && r.field.isNotEmpty ? '$name (${configurationFieldName(l10n, ConfigurationField.fromWire(r.field))})' : name);
   }
   return [
     for (final MapEntry(key: entity, value: rows) in names.entries)
@@ -111,11 +111,11 @@ List<({String text, String? route})> configurationLeftRows(AppLocalizations l10n
 String configurationNamesAPerson(AppLocalizations l10n, ConfigurationTextPlace where) {
   final part = where.part;
   if (part != null) {
-    return l10n.configurationNamesAPerson(deploymentEntityName(l10n, part.wire), _fieldName(l10n, where.field));
+    return l10n.configurationNamesAPerson(deploymentEntityName(l10n, part.wire), configurationFieldName(l10n, where.field));
   }
   return l10n.configurationNamesAPersonHere(switch (where.field) {
     ConfigurationField.name => l10n.librarySaveName,
     ConfigurationField.description => l10n.librarySaveDescription,
-    final field => _fieldName(l10n, field),
+    final field => configurationFieldName(l10n, field),
   });
 }

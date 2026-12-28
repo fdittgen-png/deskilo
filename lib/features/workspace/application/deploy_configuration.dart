@@ -103,8 +103,8 @@ class Deployments {
     );
   }
 
-  /// Deploys exactly what [previewed] described. Returns the journal id.
-  Future<String> apply(PreviewedDeployment previewed) => _deployments.deploy(
+  /// Deploys exactly what [previewed] described; answers the journal's line and what stayed out.
+  Future<DeploymentOutcome> apply(PreviewedDeployment previewed) => _deployments.deploy(
         previewed.fromWorkspaceId,
         previewed.toWorkspaceId,
         previewed.entities,

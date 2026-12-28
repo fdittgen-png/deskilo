@@ -8,6 +8,8 @@
 // line, not a bubble. With `captureProtection` on the thread holds the
 // window's protection; off, it never asks the platform.
 import 'package:deskilo/core/capture/capture_protection.dart';
+import 'package:deskilo/core/demo/data/conversation_visibility.dart';
+import 'package:deskilo/features/directory/domain/messenger.dart';
 import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/member_note.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/conversation_thread.dart';
@@ -34,6 +36,8 @@ pumpSpaceThread(
   WidgetTester tester, {
   Map<String, dynamic> flags = const {},
   List<MemberNote>? notes,
+  ConversationKind kind = ConversationKind.group,
+  WhatsappHandover? whatsapp,
 }) async {
   const channel = MethodChannel(CaptureProtection.channelName);
   final binary =
@@ -49,12 +53,19 @@ pumpSpaceThread(
     ..conversations.add(
       Conversation(
         id: 'c1',
-        kind: ConversationKind.group,
-        title: 'Étage 2 group',
+        kind: kind,
+        otherMemberId: kind == ConversationKind.group ? null : 'member-2',
+        title: kind == ConversationKind.group ? 'Étage 2 group' : '',
         lastAt: DateTime.utc(2026, 7, 15, 8),
       ),
     );
   workspace.conversationMessages['c1'] = notes ?? [note('n1')];
+  if (kind == ConversationKind.direct) {
+    workspace.participants['c1'] = const [
+      ConversationParticipant(memberId: 'member-1', isAdmin: false),
+      ConversationParticipant(memberId: 'member-2', isAdmin: false),
+    ];
+  }
   final messenger = FakeMessengerRepository()
     ..inboxRows.addAll([
       {
@@ -70,6 +81,8 @@ pumpSpaceThread(
         'last_at': '2026-07-15T07:00:00Z',
       },
     ]);
+  if (whatsapp != null) messenger.whatsappAnswer = whatsapp;
+  messenger.business = workspace.wordsForWhatsapp;
   final protection = CaptureProtection(web: false);
   await pumpApp(tester, const Scaffold(body: ConversationThread(conversationId: 'c1')), overrides: standardTestOverrides(
         workspace: workspace,
@@ -89,6 +102,39 @@ Future<void> openActions(WidgetTester tester, String id) async {
 }
 
 void main() {
+  testWidgets('a conversation of two of a business has the way to WhatsApp above it, a group has none', (tester) async {
+    const answer = WhatsappHandover(WhatsappState.ready, number: '+33612345678', asked: true);
+    await pumpSpaceThread(tester, kind: ConversationKind.direct, whatsapp: answer);
+    expect(find.byKey(const ValueKey('whatsapp-handover')), findsOneWidget);
+    expect(find.byKey(const ValueKey('whatsapp-asked')), findsOneWidget);
+    await pumpSpaceThread(tester, whatsapp: answer);
+    expect(find.byKey(const ValueKey('whatsapp-handover')), findsNothing);
+    expect(find.byKey(const ValueKey('whatsapp-asked')), findsNothing);
+  });
+
+  testWidgets('the newest message of a business conversation goes along to WhatsApp', (tester) async {
+    await pumpSpaceThread(tester,
+        kind: ConversationKind.direct,
+        notes: [note('n1'), note('n2', minute: 5), note('n3', minute: 9)],
+        whatsapp: const WhatsappHandover(WhatsappState.ready, number: '+33612345678'));
+    await tester.tap(find.byKey(const ValueKey('whatsapp-handover')));
+    await tester.pumpAndSettle();
+    final sheet = find.byKey(const ValueKey('whatsapp-handover-sheet'));
+    expect(find.descendant(of: sheet, matching: find.textContaining('body of n3')), findsOneWidget);
+    expect(find.descendant(of: sheet, matching: find.textContaining('body of n1')), findsNothing);
+  });
+
+  testWidgets('a business that forwards nothing quotes nothing to WhatsApp', (tester) async {
+    await pumpSpaceThread(tester,
+        kind: ConversationKind.direct,
+        flags: const {'messageForwarding': false},
+        whatsapp: const WhatsappHandover(WhatsappState.ready, number: '+33612345678'));
+    await tester.tap(find.byKey(const ValueKey('whatsapp-handover')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('whatsapp-handover-left')), findsOneWidget);
+    expect(find.descendant(of: find.byKey(const ValueKey('whatsapp-handover-sheet')), matching: find.textContaining('body of n1')), findsNothing);
+  });
+
   testWidgets('with forwarding on, a space message is forwarded as a '
       'member note into another conversation', (tester) async {
     final (messenger, _, _) = await pumpSpaceThread(tester);

@@ -35,6 +35,7 @@ import 'environment_pill.dart';
 import 'foreground_poll.dart';
 import 'message_actions_sheet.dart';
 import 'refusal_text.dart';
+import 'whatsapp_handover_places.dart';
 
 /// #1824 — one conversation of the unified inbox that is not a space
 /// thread of the space I am in: an account conversation, an inquiry, or
@@ -401,13 +402,8 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
       context,
       message: 'react to message failed',
       errorText: context.l10n.portalActionFailed,
-      action: () => ref
-          .read(messengerActionsProvider(source: widget.source))
-          .react(
-            message.kind,
-            message.id,
-            marks.myReaction(message.id) == emoji ? null : emoji,
-          ),
+      action: () => ref.read(messengerActionsProvider(source: widget.source))
+          .react(message.kind, message.id, marks.myReaction(message.id) == emoji ? null : emoji),
     );
     ref.invalidate(messageMarksProvider(_marksKey));
   }
@@ -447,7 +443,7 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
         openGroup: openGroup,
         block: widget.kind == MessageContextKind.account && widget.peer != null ? _block : null,
       ),
-      said: [?widget.banner],
+      said: [?widget.banner, if (messages.hasValue) contextWhatsappStrip(_whatsapp, who: widget.title, business: widget.subtitle, messages: messages.requireValue, write: (text) { _body.text = text; return _send(); })],
       child: CaptureShield(
         onScreenshot: _recordCapture,
         child: Column(
@@ -466,12 +462,15 @@ class _ContextThreadState extends ConsumerState<ContextThreadScreen> {
             ),
             if (_draft.restored.isNotEmpty) const DraftSessionNote(),
             ?note,
-            _composer(),
+            WhatsappAskedBar(place: _whatsapp, who: widget.title), _composer(),
           ],
         ),
       ),
     );
   }
+
+  /// This conversation, as the way to WhatsApp names it.
+  WhatsappPlace get _whatsapp => (kind: widget.kind, id: _contextId, source: widget.source);
 
   Widget _list(List<ContextMessage> rows, {required bool full}) => ContextThreadList(
         rows: rows,

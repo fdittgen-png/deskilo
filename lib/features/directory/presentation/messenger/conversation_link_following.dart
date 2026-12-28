@@ -1,12 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../auth/providers/auth_providers.dart';
 import '../../domain/conversation_link.dart';
 import '../../domain/messenger.dart';
+import '../../providers/conversation_link_providers.dart';
 import '../../providers/messenger_providers.dart';
 
 /// Follows a link to one conversation (`?conversation=`, ConversationLink)
@@ -20,11 +24,15 @@ mixin ConversationLinkFollowing<T extends ConsumerStatefulWidget>
   ProviderSubscription<AsyncValue<UnifiedInbox>>? _linkWatch;
   String? _linkAnswered;
 
+  /// The link whose installation is being looked for.
+  String? _linkNamed;
+
   /// Opens the conversation its source authorized.
   void openAuthorized(InboxEntry entry);
 
   /// Stops waiting on a link's source.
   void stopFollowing() {
+    _linkNamed = null;
     _linkWatch?.close();
     _linkWatch = null;
   }
@@ -56,6 +64,29 @@ mixin ConversationLinkFollowing<T extends ConsumerStatefulWidget>
     }
 
     if (link == null) return answer(LinkVerdict.refused, null);
+    if (link.namesInstallation) return unawaited(_followNamed(raw, link, answer));
+    _watchInbox(link, answer);
+  }
+
+  /// Finds the server of this device that is the installation [link] names, and follows the link there. A link to an
+  /// installation the person does not use opens nothing.
+  Future<void> _followNamed(String raw, ConversationLink link, void Function(LinkVerdict, InboxEntry?) answer) async {
+    _linkNamed = raw;
+    String? source;
+    try {
+      source = await readForTap(ref, conversationSourceProvider(link.source).future);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('messages', 'the installation of a link was not found', error: e, stackTrace: st);
+      if (mounted && _linkNamed == raw) answer(LinkVerdict.unreachable, null);
+      return;
+    }
+    // Another link came, or the page went, while the server was looked for.
+    if (!mounted || _linkNamed != raw) return;
+    source == null ? answer(LinkVerdict.refused, null) : _watchInbox(link.at(source), answer);
+  }
+
+  /// Waits until the source of [link] says in the inbox whether the conversation is the person's.
+  void _watchInbox(ConversationLink link, void Function(LinkVerdict, InboxEntry?) answer) {
     // the inbox kept on the device may be older than the conversation: it is read once more before the link is refused
     var readAgain = false;
     _linkWatch = ref.listenManual(messengerInboxProvider, (_, inbox) {

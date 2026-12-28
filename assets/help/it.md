@@ -1654,6 +1654,9 @@ Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o ser
 - Solo le persone di una conversazione possono aprirla; i proprietari e gli amministratori di un'attività non possono leggerla. I messaggi non sono cifrati end-to-end: chi gestisce il server su cui vive una conversazione può tecnicamente accedervi. Veda [I suoi dati, i suoi diritti](help:user.privacy.consent).
 - Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta colorata una volta letto. Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
 - Dallo spazio di lavoro, **Apri i miei messaggi** (in Avvisi) porta qui.
+- In una conversazione a due, **Continua su WhatsApp** apre WhatsApp con il numero dell'altra persona, se le permette di vederlo. Prima legge e cambia il testo. DesKilo non sa che cosa vi scrive.
+- Tornando in DesKilo può annotare di aver continuato lì, o scrivere ciò che è stato concordato. Senza la sua risposta non viene scritto nulla.
+- Se non vede alcun numero, può chiederlo una volta alla settimana e condividere insieme il suo solo con quella persona. **Il Suo numero è condiviso**, nella conversazione, permette di ritirarlo.
 
 **Vedi anche:** [Scrivere a un membro](help:user.collaborate.contact) · [Avviare una conversazione o un gruppo](help:user.collaborate.messages-new)
 
@@ -2023,7 +2026,7 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 
 - Indica **Non condiviso** finché non lo imposta.
 - Chi vede il numero si decide sotto **Chi può vedere i miei recapiti?** in [Chi mi vede](help:user.privacy.audiences).
-- La riga compare solo quando il suo spazio di lavoro usa WhatsApp.
+- Può anche condividere il numero con una sola persona, dalla conversazione con lei, qualunque sia quella scelta. **Condiviso con … persone** in [Chi mi vede](help:user.privacy.audiences) le elenca, ognuna con **Ritira**.
 
 **Vedi anche:** [Chi mi vede](help:user.privacy.audiences)
 
@@ -3974,14 +3977,14 @@ Il suo cliente ha accettato un preventivo e paga una parte prima che Lei cominci
 
 **Passaggi**
 
-1. Apra il preventivo accettato, o l'ordine confermato che ne deriva, e scelga **Chiedere un acconto** sotto **Altro**. Nell'ordine lo propone anche il modulo **Registra un pagamento**, sotto la sua indicazione.
+1. Apra il preventivo accettato, o l'ordine confermato, con o senza un preventivo alle spalle, e scelga **Chiedere un acconto** sotto **Altro**. Nell'ordine lo propone anche il modulo **Registra un pagamento**, sotto la sua indicazione.
 2. Scelga **Una percentuale** (è proposto il 30 %) o **Un importo**, IVA inclusa. Fissi la **Data di scadenza** e tocchi **Controllare la fattura**: legge l'imponibile, l'IVA e il totale, ripartiti tra le aliquote del preventivo. Nulla è ancora emesso.
 3. Tocchi **Emettere la fattura**, poi **Aprire la fattura** per inviarla come ogni altra.
 4. Quando l'acconto è pagato, tocchi **Fatturare il resto**, che sta al posto di **Fatturare questo preventivo**. Il controllo mostra le righe concordate, sotto l'acconto detratto e ciò che resta.
 
 **Che cosa riceve il cliente.** Una fattura con un numero proprio, che cita il preventivo e, se ha chiesto una percentuale, quella percentuale. In Francia l'acconto di un cliente privato si chiama *arrhes*. La fattura finale cita il numero della fattura di acconto.
 
-**Che cosa dice il preventivo.** Il preventivo e il suo ordine mostrano **Acconto** con il suo importo e la sua fattura, che si apre da lì. Sotto si legge come è pagato: non ancora pagato e il giorno di scadenza, pagato in parte e ciò che resta da pagare, **Un pagamento è in attesa di approvazione.** oppure il giorno del pagamento.
+**Che cosa dice il preventivo.** Il preventivo mostra **Acconto** con il suo importo e la sua fattura, che si apre da lì. L'ordine lo elenca sotto **Acconti**, con la sua IVA. Sotto si legge come è pagato: non ancora pagato e il giorno di scadenza, pagato in parte e ciò che resta da pagare, **Un pagamento è in attesa di approvazione.** oppure il giorno del pagamento.
 
 **Se non è pagato.** Il resto si può fatturare solo quando l'acconto è pagato per intero. Fino ad allora **Controllare la fattura** dice che cosa manca e offre due vie: **Registra un pagamento**, oppure **Annulla la fattura di acconto** con una nota di credito. Poi fattura il tutto o chiede un altro acconto. Se un pagamento è in attesa di approvazione, prima va approvato.
 
@@ -3989,10 +3992,11 @@ Il suo cliente ha accettato un preventivo e paga una parte prima che Lei cominci
 
 **Da sapere**
 
-- Un preventivo ha un solo acconto alla volta, superiore a zero e inferiore al suo totale. Quando è stato accreditato per intero, può chiederne un altro.
+- Un preventivo ha un solo acconto alla volta, superiore a zero e inferiore al suo totale. Quando è stato accreditato per intero, può chiederne un altro. Un ordine può averne più di uno, uno dopo l'altro: il successivo quando il precedente è pagato, e insieme mai oltre il suo totale.
 - Se l'ordine è diventato più piccolo del suo acconto, il resto non si può fatturare: annulli la fattura di acconto e fatturi il tutto.
+- Se l'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, la fattura finale non si può emettere. La verifica lo dice; un consulente fiscale può dirLe come si fattura questa vendita.
 - L'acconto su un preventivo è possibile dove il paese della sua azienda lo fattura: oggi la Francia e il Regno Unito. Altrove il controllo lo dice, e Lei fattura il preventivo per intero.
-- Le serve il diritto di emettere fatture, con i **Preventivi ai clienti** attivati. Se sono disattivati, l'ordine mostra ancora un acconto già chiesto, e il resto si fattura da lì.
+- Le serve il diritto di emettere fatture e, per un acconto su un preventivo, i **Preventivi ai clienti** attivati. Se sono disattivati, l'ordine mostra ancora un acconto già chiesto, e il resto si fattura da lì.
 
 **Vedi anche:** [Seguire una fattura](help:user.invoicing.open) · [Note di credito](help:user.money.invoices.credit-note) · [Rimborsare una nota di credito](help:user.money.invoices.pay-back)
 
@@ -4034,7 +4038,11 @@ Un ordine confermato non cambia mai. In **Correzioni**, **Modifica** apre un'alt
 
 **Come viene pagato.** Un cliente può avere un metodo di pagamento abituale: sceglietelo in **Metodo di pagamento abituale** nell'editor del cliente (mostrato finché gli ordini dei clienti sono attivi). Un nuovo ordine di quel cliente lo mostra in **Metodo di pagamento** e lo prende, salvo che scegliate un altro metodo o **Nessuno**. L'ordine tiene il suo metodo quando quello del cliente cambia dopo, e una volta confermato l'ordine il suo metodo è fissato con esso; una modifica lo tiene. L'ordine e la sua conferma stampata indicano **Metodo di pagamento:** accanto alle condizioni di pagamento. Una volta fatturato l'ordine, l'ordine e l'elenco dicono se la sua fattura è **Non pagata**, **Pagata in parte** con ciò che resta da pagare, o **Pagata**: si legge dalla fattura e dai suoi pagamenti, così un pagamento annullato la riapre. Una fattura che avete annullato mostra **Fattura annullata** e non deve più nulla; l'ordine resta fatturato. Una nota di credito riduce ciò che resta da pagare, e una fattura accreditata per intero mostra **Accreditata**. Prima della fattura non si mostra nulla. La fattura dell'ordine riprende il metodo: stampa la stessa indicazione **Metodo di pagamento:** accanto alle sue condizioni di pagamento, e anche la sua forma elettronica lo indica, con il vostro conto solo per un bonifico. Una fattura senza ordine, o emessa prima, non indica alcun metodo. Il metodo è un'informazione: non aggiunge spese e non avvia alcun pagamento.
 
-**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Non è una fattura e non vi si calcola IVA: a seconda della legge a cui è soggetta la sua azienda, un anticipo può richiedere una fattura propria. Se l'ordine deriva da un preventivo e si può chiedere un acconto, il modulo propone **Chiedere un acconto** sotto quella frase: veda [Un acconto su un preventivo](help:user.money.quotes.deposit). Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](help:user.invoicing.open).
+**Pagato in anticipo.** Quando il denaro arriva prima della fattura, apra l'ordine confermato e scelga **Registra un pagamento**: il cliente è quello dell'ordine, il metodo quello concordato e l'importo ciò che resta del suo totale; cambi ciò che è diverso. I pagamenti di un ordine non superano mai il suo totale. Come ogni pagamento che registra per qualcun altro, attende la sua conferma, e fino ad allora l'ordine dice che l'importo la attende. Un cliente senza account non può confermarlo, lo fanno i suoi validatori: qualcuno diverso da Lei, oppure Lei come proprietario se la regola di convalida dei pagamenti dice **La proprietà può convalidare il proprio**. Poi l'ordine dice quanto è stato ricevuto in anticipo, e il denaro è un credito sul conto del cliente. Dove il paese della sua azienda fattura gli acconti, il pagamento riceve una fattura propria: veda più sotto **Una fattura di acconto per il denaro ricevuto**. Altrove il modulo dice, prima della registrazione, che l'IVA su questo denaro può essere dovuta appena viene ricevuto e che l'app non emette alcun documento per questo nel Suo paese; il pagamento sta poi in un elenco accanto alla dichiarazione IVA, veda [Fatture che mancano nella dichiarazione IVA](help:user.money.vat.left-out). Un'azienda senza IVA non legge questa frase. Una volta fatturato, l'ordine propone **Assegna … a questa fattura**, che apre il pagamento con le fatture aperte del cliente; nulla viene assegnato da solo. Se annulla l'ordine, il credito resta sul conto del cliente. Quando l'ordine è fatturato, un pagamento si registra sulla sua fattura, come su ogni altra: la apra e tocchi **Pagamento ricevuto**; lo stesso metodo e ciò che resta da pagare sono già compilati, vedere [Seguire una fattura](help:user.invoicing.open).
+
+**Una fattura di acconto per il denaro ricevuto.** Oggi in Francia e nel Regno Unito, con **Fatture singole** attivato, un pagamento che registra su un ordine confermato riceve una fattura di acconto del suo importo esatto appena è confermato, che dietro l'ordine ci sia o no un preventivo. Prima della registrazione il modulo dice l'importo e l'IVA di quella fattura. L'ordine elenca le sue fatture di acconto sotto **Acconti**, ognuna con il suo importo, la sua IVA e lo stato del pagamento, e la fattura finale le detrae tutte. Se manca qualcosa per la fattura, per esempio un indirizzo, il pagamento viene registrato comunque e resta un credito: l'ordine dice che cosa manca, propone **Completa il cliente** o **Completa i dati dell'azienda**, e poi **Emetti la fattura di acconto**. Per chiedere denaro non ancora arrivato, scelga **Chiedere un acconto**: veda [Un acconto su un preventivo](help:user.money.quotes.deposit). Finché un tale acconto non è pagato, **Registra un pagamento** registra il denaro sulla sua fattura. Un pagamento con una data in un periodo contabile chiuso non viene registrato; scelga un giorno di uno aperto. Se un pagamento viene ripreso, la fattura di acconto che ne deriva viene accreditata; se la fattura finale l'ha già detratta, o se una parte è stata accreditata, ciò che ne resta è di nuovo da pagare. Se annulla l'ordine, le sue fatture di acconto restano valide: quando restituisce il denaro, le annulli con una nota di credito.
+
+**Quando l'aliquota IVA cambia nel frattempo.** Se l'aliquota IVA dell'ordine è cambiata dopo l'emissione della sua fattura di acconto, l'app non può emettere la fattura finale. **Controllare la fattura** allora lo dice e non si emette nulla; un consulente fiscale può dirLe come si fattura questa vendita.
 
 **Uno sconto sull'ordine.** In **Sconto sull'ordine**, nell'editor, indicare una percentuale da 0 a 100 sull'intero ordine. Ogni riga che vende qualcosa del catalogo costa allora il suo prezzo di listino meno quella percentuale, e mostra **Sconto sull'ordine** con il prezzo di listino e la percentuale accanto. Prende il posto di quanto concordato con il cliente e di una promozione, anche quando sono più bassi: accanto alla riga si legge comunque quale **sarebbe il prezzo negoziato**. I prezzi inseriti a mano restano, come le righe che non vendono nulla del catalogo, per esempio le spese di consegna, e gli articoli senza prezzo di listino. Lo sconto è sempre tolto dal prezzo di listino, quindi conta una volta sola, per quante volte si salvi. Svuotando il campo e salvando, le righe riprendono i prezzi configurati. Una modifica mantiene lo sconto e i prezzi confermati; cambiando lì lo sconto, le sue righe sono ricalcolate. Lo sconto massimo consentito è l'impostazione **Sconto massimo su un ordine**. Un preventivo non ha questo sconto.
 
@@ -7090,6 +7098,7 @@ Vuole un file con la piantina e le impostazioni, da conservare come copia di sic
 
 - Contiene le impostazioni e la piantina. Non contiene mai membri, prenotazioni o dati finanziari, né il codice d'invito o le credenziali di pagamento.
 - Con **Configurazione nel file dello spazio** attiva, il file contiene anche tariffe, aliquote IVA, regole, ruoli, le sue unità, le sue attività, i servizi e i carnet, e le sale dei corsi. Un insegnante, un cliente, un carnet venduto e un contatore non viaggiano mai, e un prezzo mantiene la sua valuta: uno spazio che conta in un'altra indica i propri.
+- Viaggiano anche le liste che Lei prepara: gruppi e varianti di articoli, categorie di spesa, gruppi di clienti, condizioni di pagamento, addebiti, pass per ospiti e i prezzi dei posti. I codici degli articoli, le ricette, i report e tutto ciò che riguarda la cassa restano, come un prezzo concordato con un insegnante.
 - Il file viene salvato sul suo dispositivo.
 
 **Vedi anche:** [Importare lo spazio (XML)](help:user.workspace.export.space-import)
@@ -7109,7 +7118,7 @@ Vuole applicare a uno spazio un file esportato.
 **Da sapere**
 
 - Sostituisce la piantina attuale e sovrascrive le impostazioni. Non si può annullare.
-- Ciò che questo spazio ha con lo stesso nome resta com'è, come ciò che è stato modificato qui. Dopo, **Non applicato** nomina ogni riga che non è arrivata e perché, con **Configura** accanto a ciò che si completa qui. Un modello applicato a uno spazio risponde allo stesso modo e cita sotto **Ancora da fare qui** i corsi a cui manca ancora un insegnante.
+- Ciò che questo spazio ha con lo stesso nome resta com'è, come ciò che è stato modificato qui. L'anteprima nomina ogni riga che non arriva e perché, e dopo **Non applicato** le nomina di nuovo, con **Configura** accanto a ciò che si completa qui. Un modello applicato a uno spazio risponde allo stesso modo e cita sotto **Ancora da fare qui** i corsi a cui manca ancora un insegnante.
 - Quando uno spazio ha già delle prenotazioni, viene applicata solo la configurazione. La piantina viene mantenuta, e l'app lo dice.
 - Un file illeggibile, o che non proviene da DesKilo, viene rifiutato con un messaggio chiaro.
 - Quando il file contiene una configurazione e **Configurazione nel file dello spazio** è disattivata in questo spazio, l'app chiede prima: **Attiva e applica** la applica, **Importa senza la configurazione** importa il resto, e l'anteprima indica allora «Configurazione: non applicata.» Solo chi può modificare la configurazione si vede proporre di attivarla.
@@ -8281,6 +8290,28 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 
 **Vedi anche:** [Partita IVA](help:user.money.vat.number) · [Numero di registrazione](help:user.money.legal.legal-id)
 
+### Regime forfetario in Italia
+
+**Destinatari:** Proprietario
+
+Un'attività italiana che non addebita l'IVA indica in quale regime forfetario si trova. La risposta stabilisce la dicitura delle sue fatture e il codice del regime nelle sue fatture elettroniche.
+
+**Passaggi**
+
+1. Apra [Identità legale e fatturazione elettronica](app:/legal-identity).
+2. Sotto **Addebita l’IVA?**, scelga una delle due risposte senza IVA.
+3. Sotto **Qual è il Suo regime forfetario?**, lasci **Quello ordinario, o nessuno** oppure scelga **Quello delle associazioni (art. 86 D.Lgs. 117/2017)**.
+4. Tocchi **Salva**.
+
+**Da sapere**
+
+- La domanda appare solo per un'attività in Italia che non addebita l'IVA. Se non sceglie nulla, vale il regime ordinario.
+- L'art. 86 riguarda le organizzazioni di volontariato e le associazioni di promozione sociale iscritte che lo hanno scelto. L'app non lo verifica: lo decida con il Suo consulente.
+- Con l'art. 86 la fattura stampa il riferimento a questo articolo. Una fattura elettronica scritta dall'11 gennaio 2027 riporta il codice RF21; scritta prima di quel giorno riporta RF19, perché fino ad allora il formato non ne conosce un altro.
+- Una fattura conserva il regime con cui è stata emessa, e la sua nota di credito dice lo stesso, qualunque cosa scelga in seguito.
+
+**Vedi anche:** [Motivo del mancato addebito dell'IVA](help:user.money.vat.exemption-reason) · [Regime IVA](help:user.money.vat.regime)
+
 ### Inversione contabile per imprese UE
 
 **Destinatari:** Proprietario
@@ -8366,6 +8397,7 @@ L'IVA di ogni fattura diventa esigibile il giorno che fissa la legge del suo Pae
 - La scelta è stampata su ogni fattura e guida allo stesso modo la [dichiarazione IVA](help:user.money.vat.declaration), il rapporto IVA e le esportazioni FEC e DATEV.
 - Quale opzione si applichi a Lei è una questione fiscale per il Suo commercialista.
 - Una fattura conserva la regola che ha stampato: emessa per cassa, attende il pagamento; con l'opzione per l'emissione è esigibile all'emissione, qualunque cosa lo spazio scelga in seguito.
+- In Italia, se versa l'IVA quando viene pagato, lo dice anche la fattura elettronica: il regime RF17 e un'IVA esigibile più tardi. Segue la regola con cui la fattura è stata emessa, come la frase stampata.
 
 **Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [Beni e servizi in Francia](help:user.money.vat.due-goods)
 
@@ -8456,6 +8488,7 @@ Quando non si applica l'IVA, la legge di solito vuole che il motivo sia stampato
 
 - L'app propone la frase consueta. Il Suo commercialista conferma che è quella che si applica a Lei.
 - La frase è stampata su ogni fattura senza IVA, anche su quelle di una piccola impresa. L'app emette direttamente queste fatture.
+- In Italia le diciture del regime forfetario e dell'IVA per cassa citano la nuova legge dal 1° gennaio 2027. Un documento emesso fino al 31 dicembre 2026 conserva la sua dicitura, anche su una copia e su una nota di credito successiva.
 
 **Vedi anche:** [Regime IVA](help:user.money.vat.regime)
 
@@ -8650,6 +8683,13 @@ Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKil
 - **Prima della presentazione l'app chiede conferma.** Finché manca una fattura, o se l'elenco non è stato letto, **Segna come presentata**, il file di presentazione e **Inviare tramite MTD** chiedono prima. **Annulla** non presenta nulla. **Presentare comunque** prosegue senza le fatture mancanti.
 - **Una fattura di un periodo già presentato** resta nell'elenco delle dichiarazioni successive finché non se ne indica l'IVA. La prossima dichiarazione che prepara la riporta allora come correzione.
 - Un'attività che non applica l'IVA non la detrae: le sue fatture non chiedono nulla.
+- **I pagamenti di ordini senza documento** hanno un elenco proprio, nella pagina della dichiarazione e nella verifica di un periodo: denaro confermato su un ordine che non ha né la sua fattura né una fattura di acconto, con l'ordine, il cliente, il giorno e l'importo. L'elenco non cambia i dati della dichiarazione. Un'azienda senza IVA non ne ha. Ogni pagamento dice perché è lì:
+  - L'app non emette fatture di acconto nel Suo paese (oggi lo fa in Francia e nel Regno Unito): chieda a un consulente fiscale come si dichiara la relativa IVA.
+  - Le fatture singole sono disattivate: attivi **Fatture singole** e la fattura di acconto si potrà emettere.
+  - Manca qualcosa per la fattura: l'elenco lo nomina. Lo completi nella pagina dell'ordine, poi scelga **Emetti la fattura di acconto**.
+  - Non è stata emessa alcuna fattura di acconto, per esempio perché il denaro è arrivato prima che l'app le emettesse: scelga **Emetti la fattura di acconto**. Il pagamento esce dall'elenco, e la verifica e la dichiarazione vengono lette di nuovo.
+  - Una parte è andata a un'altra fattura: per il resto non si può emettere una fattura di acconto. Fatturi l'ordine e il pagamento esce dall'elenco.
+- **Il denaro di un periodo precedente** resta in quell'elenco finché non ha un documento, e l'elenco lo dice: potrebbe già figurare in una dichiarazione precedente. Guardi lì prima di emettere la fattura di acconto. Il pulsante richiede il diritto di emettere fatture; chi può solo leggere le finanze vede i pagamenti e **Aprire l'ordine**. Prima della presentazione l'app chiede conferma anche per questi pagamenti.
 
 **Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 
@@ -8837,6 +8877,7 @@ Vuole consegnare una fattura emessa nella sua forma leggibile dalle macchine.
 - Una fattura firmata prima che completasse la Sua identità conserva ciò con cui è stata emessa. La segni come errata e ne emetta una sostitutiva se è importante.
 - Quale canale debba usare un cliente dipende dal Suo Paese e dal cliente. Lo confermi con il Suo commercialista.
 - Se la risposta della piattaforma si perde quando il documento potrebbe essere partito, la fattura mostra **esito sconosciuto** e **Invia** non viene più proposto. Verifichi la registrazione della piattaforma, poi tocchi **Registrare cosa è successo** e indichi ciò che ha trovato, perché ne è sicuro e cosa ha verificato. Chi può emettere fatture può farlo una volta; con questo non viene inviato nulla.
+- Una fattura già partita non viene riscritta: se la invia di nuovo, vale il file che è partito, anche se nel frattempo le regole sono cambiate. Se la piattaforma l'ha rifiutata, corregga l'errore e la invii di nuovo: parte un nuovo file e quello rifiutato viene conservato.
 
 **Vedi anche:** [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview) · [La schermata Fatturazione](help:user.invoicing.hub)
 
@@ -9925,6 +9966,7 @@ Ha messo a punto la configurazione su un lato e vuole che l'altro la riceva.
 **Da sapere**
 
 - Una distribuzione va sempre nel lato su cui si trova. Nulla può essere spinto per errore sull'altro lato.
+- L'anteprima nomina ogni riga che non arriva, con il motivo; dopo la distribuzione si legge di nuovo la stessa cosa.
 - Ogni distribuzione finisce nel **Giornale**. **Torna indietro** sull'ultima ripristina ciò che il lato conteneva prima.
 - Le piantine vengono unite: ciò che c'è solo su questo lato viene conservato, perché un posto può avere una prenotazione. I tag dei badge non viaggiano mai.
 - Membri, prenotazioni, fatture, pagamenti, eventi e credenziali non viaggiano mai.

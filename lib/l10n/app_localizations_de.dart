@@ -15801,6 +15801,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deployEntityBookingRules => 'Buchungsregeln';
 
   @override
+  String get deployEntityChargeCodes => 'Zusätzliche Kosten';
+
+  @override
   String get deployEntityCreditProducts => 'Verkaufte Guthabenkarten';
 
   @override
@@ -15825,7 +15828,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deployEntityInvitations => 'Einladungsvorlagen';
 
   @override
+  String get deployEntityItemVariants => 'Varianten von Artikeln';
+
+  @override
   String get deployEntityPaymentInstructions => 'Zahlungshinweise';
+
+  @override
+  String get deployEntityPriceRules => 'Preise nach Ort und Menge';
 
   @override
   String get deployEntityReminders => 'Mahnregeln';
@@ -15837,7 +15846,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get deployEntityServices => 'Services';
 
   @override
+  String get deployEntitySessionSettings =>
+      'Wie weit im Voraus der Stundenplan entsteht';
+
+  @override
   String get deployEntitySetupAnswers => 'Antworten der Einrichtung';
+
+  @override
+  String get deployEntitySpaceRental => 'Preise für die Miete ganzer Räume';
 
   @override
   String get deployEntityTariffs => 'Tarife';
@@ -15998,6 +16014,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String depositHoldPartly(String number, String amount) {
     return 'Die Anzahlungsrechnung $number ist erst zum Teil bezahlt: $amount sind noch fällig. Der Rest kann abgerechnet werden, sobald sie ganz bezahlt oder mit einer Gutschrift storniert ist.';
   }
+
+  @override
+  String get depositHoldRateChanged =>
+      'Der Umsatzsteuersatz hat sich geändert, seit die Anzahlungsrechnung ausgestellt wurde. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {
@@ -20521,6 +20541,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventTypeUsageRecordDelete => 'Nutzungssatz entfernen';
 
   @override
+  String get eventTypeWhatsappLinkBroken => 'WhatsApp-Link funktioniert nicht';
+
+  @override
   String eventUsageCorrectionLine(String actor, String from, String to) {
     return '$actor bittet um $to statt $from';
   }
@@ -20550,6 +20573,14 @@ class AppLocalizationsDe extends AppLocalizations {
     );
     return '$current/$_temp0';
   }
+
+  @override
+  String eventWhatsappLinkBroken(String name) {
+    return 'Der Link der WhatsApp-Gruppe $name funktioniert laut Meldungen nicht. Kopieren Sie in WhatsApp einen neuen und ersetzen Sie ihn in den Einstellungen.';
+  }
+
+  @override
+  String get eventWhatsappLinkBrokenEnded => 'Ersetzt';
 
   @override
   String eventsDecisionsHidden(int count) {
@@ -24555,6 +24586,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get firstPlanHelper =>
       'Die Person startet mit diesem Tarif. Sie können ihn später ändern.';
+
+  @override
+  String get flatRateAssociations =>
+      'Die für Vereine (Art. 86 des Gesetzesdekrets 117/2017)';
+
+  @override
+  String get flatRateAssociationsHint =>
+      'Art. 86 gilt für eingetragene Freiwilligenorganisationen und Vereine zur sozialen Förderung, die ihn gewählt haben. Entscheiden Sie das mit Ihrer Beratung: Die App prüft es nicht.';
+
+  @override
+  String get flatRateOrdinary => 'Die gewöhnliche oder keine';
+
+  @override
+  String get flatRateQuestion => 'Welche Pauschalregelung gilt für Sie?';
 
   @override
   String floorSiteBetween(String site, String from, String to) {
@@ -34097,6 +34142,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get linkNotOpened =>
+      'Der Link wurde nicht geöffnet. Keine App auf diesem Gerät hat ihn angenommen.';
+
+  @override
   String get linkedAccountsIntro =>
       'Melden Sie sich mit einer verknüpften Identität bei diesem Konto an. Die verfügbaren Anbieter hängen von Ihrem Server ab.';
 
@@ -38446,6 +38495,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String messengerEventWhatsappAsked(String actor) {
+    return '$actor hat nach einer WhatsApp-Nummer gefragt';
+  }
+
+  @override
   String get messengerForward => 'Weiterleiten';
 
   @override
@@ -40157,7 +40211,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderAdvanceHint =>
-      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen. Je nach dem Recht, dem Ihr Unternehmen unterliegt, kann eine Anzahlung eine eigene Rechnung erfordern.';
+      'Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen.';
 
   @override
   String orderAdvancePending(String amount) {
@@ -40175,12 +40229,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderAdvanceVatHint =>
+      'Auf dieses Geld kann Umsatzsteuer fällig werden, sobald es eingeht. Die App erstellt in Ihrem Land keinen Beleg dafür. Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen.';
+
+  @override
   String get orderAmountsOnConfirm =>
       'Die Beträge werden berechnet, wenn Sie den Auftrag bestätigen, nach Ihren eigenen Steuereinstellungen.';
 
   @override
   String orderAssignAdvance(String amount) {
     return '$amount dieser Rechnung zuordnen';
+  }
+
+  @override
+  String orderBelowDeposits(String amount) {
+    return 'Die neue Summe liegt $amount unter den Anzahlungsrechnungen dieses Auftrags. Stornieren Sie zuerst eine davon mit einer Gutschrift und bestätigen Sie dann die Änderung.';
   }
 
   @override
@@ -40285,6 +40348,83 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderDeliveryUnknown(String word) {
     return 'Unbekannter Lieferstatus: $word';
   }
+
+  @override
+  String orderDepositCannotBeMade(String missing) {
+    return 'Die Anzahlungsrechnung kann noch nicht erstellt werden. Es fehlt: $missing. Die Zahlung lässt sich trotzdem erfassen, die Rechnung später erstellen.';
+  }
+
+  @override
+  String get orderDepositCompleteBusiness =>
+      'Angaben des Unternehmens ergänzen';
+
+  @override
+  String get orderDepositCompleteCustomer => 'Kundendaten ergänzen';
+
+  @override
+  String orderDepositLine(String amount, String vat) {
+    return '$amount, darin $vat USt.';
+  }
+
+  @override
+  String get orderDepositMake => 'Anzahlungsrechnung erstellen';
+
+  @override
+  String orderDepositMissingFor(String amount, String missing) {
+    return '$amount erhalten. Die Anzahlungsrechnung ist noch nicht erstellt, weil Folgendes fehlt: $missing.';
+  }
+
+  @override
+  String get orderDepositNotMade =>
+      'Die Anzahlungsrechnung wurde nicht erstellt.';
+
+  @override
+  String orderDepositOpen(String amount) {
+    return '$amount offen';
+  }
+
+  @override
+  String get orderDepositPaymentHint =>
+      'Sobald die Zahlung bestätigt ist, erhält sie eine eigene Anzahlungsrechnung. Die Schlussrechnung zieht sie ab.';
+
+  @override
+  String orderDepositPaymentWaits(String number) {
+    return 'Eine Zahlung auf die Anzahlungsrechnung $number dieses Auftrags wartet auf ihre Bestätigung. Bis dahin wird nichts weiter erfasst.';
+  }
+
+  @override
+  String orderDepositUnpaidNamed(String number, String amount) {
+    return 'Die Anzahlungsrechnung $number dieses Auftrags ist nicht bezahlt: $amount sind offen. Die Zahlung wird bei dieser Rechnung erfasst.';
+  }
+
+  @override
+  String get orderDepositUnread =>
+      'Ob diese Zahlung eine Anzahlungsrechnung ergibt, konnte nicht gelesen werden. Es ist noch nichts erfasst.';
+
+  @override
+  String get orderDepositVatChanged =>
+      'Die USt. der Anzahlungsrechnung hat sich seit der Anzeige geändert. Es ist noch nichts erfasst: Prüfen Sie den neuen Betrag und erfassen Sie die Zahlung erneut.';
+
+  @override
+  String get orderDepositWhenConfirmed =>
+      'Die Anzahlungsrechnung entsteht, sobald die Zahlung bestätigt ist.';
+
+  @override
+  String orderDepositWillBeMade(String amount, String vat) {
+    return 'Es entsteht eine Anzahlungsrechnung über $amount, darin $vat USt.';
+  }
+
+  @override
+  String orderDepositWillBeMadeNoVat(String amount) {
+    return 'Es entsteht eine Anzahlungsrechnung über $amount, ohne USt.';
+  }
+
+  @override
+  String get orderDepositsStand =>
+      'Der Auftrag ist storniert, diese Anzahlungsrechnungen bestehen weiter. Wird das Geld zurückgezahlt, stornieren Sie sie mit einer Gutschrift.';
+
+  @override
+  String get orderDepositsTitle => 'Anzahlungen';
 
   @override
   String orderDiscountAboveMost(String percent) {
@@ -40475,6 +40615,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'Die Antwort auf die zuerst gesendete Zahlung ging verloren, sie kann schon erfasst sein. Jetzt wurde nichts weiter erfasst. Gehen Sie zum Auftrag zurück und sehen Sie seine Zahlungen an, bevor Sie eine weitere erfassen.';
+
+  @override
+  String get orderPaymentBack => 'Zurück zum Auftrag';
+
+  @override
   String get orderPaymentMethodFact =>
       'die Zahlungsart, die eine der Zahlungsarten der Liste ist';
 
@@ -40494,12 +40641,59 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderPaymentMethodNone => 'Keine';
 
   @override
+  String get orderPaymentNotRecorded => 'Die Zahlung wurde nicht erfasst.';
+
+  @override
   String orderPaymentUnpaid(String amount) {
     return 'Unbezahlt · $amount offen';
   }
 
   @override
+  String get orderPaymentUnreached =>
+      'Die Antwort kam nicht zurück, daher ist unklar, ob die Zahlung erfasst wurde. Drücken Sie noch einmal auf die Schaltfläche, ohne etwas zu ändern: Dieselbe Zahlung wird nie zweimal erfasst. Oder gehen Sie zum Auftrag zurück, um seinen Stand zu sehen.';
+
+  @override
   String get orderPaymentVoid => 'Rechnung storniert';
+
+  @override
+  String orderPaymentsLeftOutCount(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Zahlungen zu Aufträgen haben keinen Beleg: $amount. Darauf kann Umsatzsteuer fällig werden.',
+      one:
+          '$count Zahlung zu einem Auftrag hat keinen Beleg: $amount. Darauf kann Umsatzsteuer fällig werden.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutEarlier =>
+      'Dieses Geld ist vor diesem Zeitraum eingegangen. Es kann schon in einer früheren Meldung stehen.';
+
+  @override
+  String get orderPaymentsLeftOutIntro =>
+      'Auf dieses Geld kann Umsatzsteuer fällig werden, sobald es eingeht. Kein Beleg weist es aus, deshalb ist es in den Zahlen der Meldung nicht enthalten.';
+
+  @override
+  String orderPaymentsLeftOutReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'country': 'Die App erstellt in Ihrem Land keine Anzahlungsrechnung. Eine Steuerberatung kann sagen, wie die Umsatzsteuer darauf gemeldet wird.',
+      'switched_off': 'Einzelrechnungen sind ausgeschaltet, deshalb kann keine Anzahlungsrechnung erstellt werden.',
+      'part_used': 'Ein Teil dieser Zahlung ging an eine andere Rechnung, deshalb kann für den Rest keine Anzahlungsrechnung erstellt werden.',
+      'not_made': 'Dafür wurde keine Anzahlungsrechnung erstellt.',
+      'other': 'Kein Beleg weist es aus.',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get orderPaymentsLeftOutTitle => 'Zahlungen zu Aufträgen ohne Beleg';
+
+  @override
+  String get orderPaymentsLeftOutUnread =>
+      'Ob Zahlungen zu Aufträgen keinen Beleg haben, konnte nicht gelesen werden.';
 
   @override
   String get orderProjectClosed =>
@@ -51173,6 +51367,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Lager öffnen';
+
+  @override
+  String get refusalOrderDepositUnpaid =>
+      'Eine Anzahlungsrechnung zu diesem Auftrag ist noch offen. Erfassen Sie die Zahlung bei dieser Rechnung.';
 
   @override
   String get refusalPayableHeld =>
@@ -78770,7 +78968,149 @@ class AppLocalizationsDe extends AppLocalizations {
   String get whatYouCanDoTitle => 'Was Sie hier tun können';
 
   @override
+  String get whatsappAskOnly => 'Nur fragen';
+
+  @override
+  String whatsappAsked(String name) {
+    return '$name fragt nach Ihrer WhatsApp-Nummer.';
+  }
+
+  @override
   String get whatsappFieldLabel => 'WhatsApp-Nummer';
+
+  @override
+  String get whatsappHandoverAbout => 'Zu unserem Gespräch in DesKilo';
+
+  @override
+  String whatsappHandoverAboutBusiness(String business) {
+    return 'Zu unserem Gespräch bei $business';
+  }
+
+  @override
+  String whatsappHandoverAboutPlace(String business) {
+    return 'Zu $business';
+  }
+
+  @override
+  String get whatsappHandoverAgreed => 'Festhalten, was vereinbart wurde';
+
+  @override
+  String get whatsappHandoverAgreedPrefix => 'Aus WhatsApp: ';
+
+  @override
+  String get whatsappHandoverAskBody =>
+      'DesKilo kann Ihnen für dieses Gespräch keine Nummer zeigen. Sie können mit einer Nachricht danach fragen, einmal in der Woche.';
+
+  @override
+  String whatsappHandoverAskMessage(String link) {
+    return 'Wollen wir in WhatsApp weiterschreiben? Hier können Sie Ihre Nummer eintragen und wählen, wer sie sieht: $link';
+  }
+
+  @override
+  String get whatsappHandoverAskSend => 'Senden';
+
+  @override
+  String get whatsappHandoverAskTitle => 'Keine WhatsApp-Nummer verfügbar';
+
+  @override
+  String get whatsappHandoverAskedAlready =>
+      'Danach wurde in den letzten sieben Tagen schon gefragt.';
+
+  @override
+  String get whatsappHandoverChanged =>
+      'Inzwischen hat sich etwas geändert. Bitte sehen Sie den Text noch einmal an.';
+
+  @override
+  String get whatsappHandoverContext => 'Das Gespräch mitnehmen';
+
+  @override
+  String get whatsappHandoverCopyNumber => 'Nummer kopieren';
+
+  @override
+  String get whatsappHandoverCopyText => 'Text kopieren';
+
+  @override
+  String whatsappHandoverCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Letzte $count Nachrichten',
+      one: 'Letzte Nachricht',
+      zero: 'Keine Nachricht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappHandoverFilmed =>
+      'Solange der Bildschirm aufgezeichnet wird, geht es nicht zu WhatsApp weiter.';
+
+  @override
+  String get whatsappHandoverGoOn => 'In WhatsApp weiter';
+
+  @override
+  String get whatsappHandoverGone =>
+      'Hier steht keine WhatsApp-Nummer mehr zur Verfügung.';
+
+  @override
+  String whatsappHandoverLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Nachrichten dürfen nicht weitergeleitet werden und bleiben hier.',
+      one: '$count Nachricht darf nicht weitergeleitet werden und bleibt hier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappHandoverNotAsked =>
+      'DesKilo konnte das gerade nicht prüfen. Es wurde nichts geöffnet und nichts kopiert. Bitte versuchen Sie es noch einmal.';
+
+  @override
+  String get whatsappHandoverNotCopied =>
+      'Das Kopieren hat nicht geklappt. Bitte markieren Sie den Text und kopieren Sie ihn selbst.';
+
+  @override
+  String get whatsappHandoverNotOpened =>
+      'WhatsApp ließ sich hier nicht öffnen. Kopieren Sie stattdessen den Text und die Nummer.';
+
+  @override
+  String whatsappHandoverNotice(String name) {
+    return '$name hat in WhatsApp weitergeschrieben';
+  }
+
+  @override
+  String get whatsappHandoverOpen => 'WhatsApp öffnen';
+
+  @override
+  String get whatsappHandoverPrivacy =>
+      'Sie senden es selbst in WhatsApp. DesKilo erfährt nicht, was dort geschrieben wird.';
+
+  @override
+  String whatsappHandoverQuoteMine(String text) {
+    return 'Ich: $text';
+  }
+
+  @override
+  String whatsappHandoverQuoteTheirs(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get whatsappHandoverReady =>
+      'Alles ist geprüft. Tippen Sie noch einmal, um WhatsApp zu öffnen.';
+
+  @override
+  String get whatsappHandoverText => 'Ihr Text';
+
+  @override
+  String get whatsappHandoverTitle => 'Das geht mit zu WhatsApp';
+
+  @override
+  String get whatsappHandoverUnsure =>
+      'Falls WhatsApp nicht aufgegangen ist, kopieren Sie den Text hier.';
 
   @override
   String get whatsappHelper =>
@@ -78780,7 +79120,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get whatsappHint => '+49 151 23456789';
 
   @override
+  String get whatsappNotNow => 'Jetzt nicht';
+
+  @override
   String get whatsappNotShared => 'Nicht geteilt';
+
+  @override
+  String whatsappNumberElsewhere(String host) {
+    return 'Diese Unterhaltung liegt auf $host. Ihre Nummer wird dort gespeichert.';
+  }
+
+  @override
+  String get whatsappNumberFirst =>
+      'Bitte tragen Sie zuerst Ihre WhatsApp-Nummer ein.';
+
+  @override
+  String get whatsappReturnQuestion =>
+      'Haben Sie in WhatsApp weitergeschrieben?';
+
+  @override
+  String get whatsappReturnYes => 'Ja, vermerken';
 
   @override
   String get whatsappSaveFailed =>
@@ -78788,6 +79147,59 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsappSaved => 'WhatsApp-Nummer gespeichert';
+
+  @override
+  String whatsappSavedTapAgain(String action) {
+    return 'Ihre Nummer ist gespeichert. Bitte tippen Sie noch einmal auf „$action“.';
+  }
+
+  @override
+  String whatsappShareAndAsk(String name) {
+    return 'Meine Nummer mit $name teilen und nach der anderen fragen';
+  }
+
+  @override
+  String whatsappShareAskBody(String name) {
+    return 'Sie können dabei Ihre eigene WhatsApp-Nummer mit $name teilen. Nur $name sieht sie, und Sie können das jederzeit zurücknehmen.';
+  }
+
+  @override
+  String whatsappShareAskMessage(String link) {
+    return 'Wollen wir in WhatsApp weiterschreiben? Meine Nummer habe ich mit Ihnen geteilt. Hier können Sie Ihre eintragen und wählen, wer sie sieht: $link';
+  }
+
+  @override
+  String whatsappShareWith(String name) {
+    return 'Meine Nummer mit $name teilen';
+  }
+
+  @override
+  String get whatsappShared => 'Ihre Nummer ist geteilt';
+
+  @override
+  String whatsappSharedBody(String name) {
+    return '$name sieht Ihre WhatsApp-Nummer, unabhängig davon, was Sie unter „Wer mich sieht“ gewählt haben. Sie können das jederzeit zurücknehmen.';
+  }
+
+  @override
+  String whatsappSharedWith(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mit $count Personen geteilt',
+      one: 'Mit $count Person geteilt',
+      zero: 'Mit niemandem geteilt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whatsappSharesUnread(String host) {
+    return 'Mit wem Sie Ihre Nummer auf $host teilen, lässt sich gerade nicht lesen.';
+  }
+
+  @override
+  String get whatsappTakeBack => 'Zurücknehmen';
 
   @override
   String get whatsappTitle => 'WhatsApp';
@@ -79712,6 +80124,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get workspaceWhatsappGroupLabel => 'Link zur WhatsApp-Gruppe';
+
+  @override
+  String get workspaceWhatsappGroupNotShown =>
+      'Es wurde nichts gespeichert. Die Gruppe des Feldes „Link zur WhatsApp-Gruppe“ ist ausgeschaltet oder nur für einige Personen bestimmt, ihr Link wird hier nicht geändert. Leeren Sie das Feld, um den Rest zu speichern.';
 
   @override
   String get workspaceWhatsappGroupTitle => 'WhatsApp-Gruppe';

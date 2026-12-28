@@ -441,8 +441,8 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
             onBack: _back,
             onOpen: onOpen,
           ),
-        Expanded(child: list),
-        composer,
+        if (conversation != null && !conversation.isGroup) businessWhatsappStrip(conversationId, who: title, me: me?.id, newest: newest, write: (body) => _send(context, ref, body)), Expanded(child: list),
+        if (conversation != null && !conversation.isGroup) businessWhatsappAsked(conversationId, who: title), composer,
       ]),
     );
 

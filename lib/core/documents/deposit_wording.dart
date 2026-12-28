@@ -47,14 +47,31 @@ const _quoteWord = {'fr': 'devis ', 'de': 'Angebot ', 'es': 'presupuesto ', 'it'
 
 /// The subject of the deposit asked on the quote [reference] in [language] (as [depositLineLabel] reads it), with the
 /// share when a share was asked: "devis DEV-2026-0001 (30 %)". Used by the Demo, which issues its deposits itself.
-String quoteDepositSubject(String reference, {required String language, num? percent}) {
+String quoteDepositSubject(String reference, {required String language, num? percent}) =>
+    _subject(_quoteWord, 'quote ', reference, language: language, percent: percent);
+
+/// The word for an order before its number, as the server writes it (order_deposit_draft_lines); English is the fallback.
+const _orderWord = {'fr': 'commande ', 'de': 'Auftrag ', 'es': 'pedido ', 'it': 'ordine '};
+
+/// The subject of a deposit on the order [reference] in [language], as [quoteDepositSubject] says the one of a quote.
+String orderDepositSubject(String reference, {required String language, num? percent}) =>
+    _subject(_orderWord, 'order ', reference, language: language, percent: percent);
+
+/// [reference] after its word in [language] out of [words], or after [english], with the share when one was asked.
+String _subject(
+  Map<String, String> words,
+  String english,
+  String reference, {
+  required String language,
+  num? percent,
+}) {
   final key = _keyOf(language);
-  final head = '${_quoteWord[key] ?? 'quote '}$reference';
+  final head = '${words[key] ?? english}$reference';
   if (percent == null) return head;
   final share = percent == percent.roundToDouble()
       ? percent.round().toString()
       : percent.toString();
-  return '$head (${_quoteWord.containsKey(key) ? share.replaceFirst('.', ',') : share} %)';
+  return '$head (${words.containsKey(key) ? share.replaceFirst('.', ',') : share} %)';
 }
 
 /// The line that takes a deposit invoice off a final invoice, before its number, as the server writes it

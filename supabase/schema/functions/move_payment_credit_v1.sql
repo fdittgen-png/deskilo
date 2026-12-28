@@ -27,6 +27,7 @@ begin
   if p_request_id is null then
     raise exception 'a request id is required' using errcode = '22023';
   end if;
+  perform public.order_payment_hold(p_credit_id);
   select * into v_credit from public.ledger_entries where id = p_credit_id for update;
   -- The same request again answers what it answered and changes nothing.
   select * into v_done from public.ledger_credit_moves
@@ -47,6 +48,8 @@ begin
                                                        or m.reversal_ledger_id = p_credit_id) then
     raise exception 'this credit was already moved' using errcode = '22023';
   end if;
+  -- the deposit invoice made from this payment goes with it; an invoice somebody assigned it to still refuses
+  perform public.order_deposit_payment_back(p_credit_id);
   if exists (select 1 from public.invoice_match_payments p
               where p.payment_ledger_id = p_credit_id or p.credit_ledger_id = p_credit_id)
      or exists (select 1 from public.invoice_matches m

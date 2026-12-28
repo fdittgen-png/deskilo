@@ -11,7 +11,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../core/ids/request_id.dart';
 import '../core/navigation/feature_sheets.dart'
     show FeatureSheet, clientRecordsOfferedProvider, clientRecordsOpenerProvider, featureSheetsProvider,
-        memberProfileOpenerProvider, settingEditOpenerProvider;
+        memberProfileOpenerProvider, settingEditOpenerProvider, whatsappNumberOpenerProvider;
 import '../core/navigation/needed_function.dart' show neededFunctionsProvider;
 import '../core/navigation/note_money_records.dart';
 import '../core/state/keeps_shown_people.dart';
@@ -54,6 +54,7 @@ import '../features/money/providers/service_sale_unit_provider.dart';
 import '../features/money/providers/standalone_invoice_providers.dart' show invoiceServiceCatalogueProvider;
 import '../features/money/providers/supplier_item_terms_provider.dart';
 import '../features/plan/providers/floor_plan_providers.dart' show levelsProvider;
+import '../features/profile/presentation/widgets/whatsapp_dialog.dart';
 import '../features/profile/providers/profile_providers.dart' show retentionPoliciesProvider;
 import '../features/projects/providers/project_providers.dart' show projectListProvider;
 import '../features/stock/application/save_agreed_article.dart';
@@ -129,6 +130,8 @@ final List<Override> featureSheetsFromApp = [
     FeatureSheet.mailSender: _openMailSender,
   }),
   memberProfileOpenerProvider.overrideWithValue(openMemberProfile),
+  // the field a conversation needs filled before it goes on in WhatsApp (directory never imports the profile's pages).
+  whatsappNumberOpenerProvider.overrideWithValue(WhatsappDialog.ask),
   // the one setting a page of another feature needs changed (money never imports the workspace's settings for it).
   settingEditOpenerProvider.overrideWithValue(SettingEditSheet.openKey),
   // #4182 -- a customer's client records, from the billing customer's record (money never imports members).
