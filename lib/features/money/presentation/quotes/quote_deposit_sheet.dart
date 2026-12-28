@@ -29,6 +29,7 @@ import '../../providers/customer_quote_providers.dart';
 import '../orders/order_text.dart' show orderRefusalText;
 import '../screens/money_view_data.dart';
 import '../standalone/invoice_from_document_sheet.dart';
+import '../standalone/invoiced_goods.dart';
 import 'quote_text.dart';
 
 /// The share a deposit is asked with until the person writes another.
@@ -95,7 +96,11 @@ Future<bool> _showAskDepositOfQuote(
   required String workspaceId,
   required String quoteId,
   required String subjectId,
-}) => _showAsk(context, workspaceId: workspaceId, documentId: quoteId, subjectId: subjectId, commands: quoteDepositCommandProvider);
+}) => _showAsk(
+  context,
+  goods: goodsOfQuote(workspaceId: workspaceId, quoteId: quoteId, subjectId: subjectId),
+  commands: quoteDepositCommandProvider,
+);
 
 /// Opens the same sheet for [order]. The money is asked of the order, also where a quote stands behind it; only a server
 /// that knows no deposits of orders is asked for the quote's.
@@ -104,20 +109,17 @@ Future<bool> showAskDepositOfOrder(BuildContext context, {required String worksp
     ? _showAskDepositOfQuote(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId)
     : _showAsk(
         context,
-        workspaceId: workspaceId,
-        documentId: order.id,
-        subjectId: order.subjectId,
+        goods: goodsOfOrder(workspaceId: workspaceId, orderId: order.id, subjectId: order.subjectId),
         commands: orderDepositCommandProvider,
       );
 
-/// The sheet over one document, a quote or an order, whose [commands] prepare and issue its deposit.
+/// The sheet over one document, the quote or the order [goods] names, whose [commands] prepare and issue its deposit.
 Future<bool> _showAsk(
   BuildContext context, {
-  required String workspaceId,
-  required String documentId,
-  required String subjectId,
+  required InvoicedGoods goods,
   required Provider<QuoteDepositCommands> commands,
 }) {
+  final (:workspaceId, :subjectId, isOrder: _, id: documentId) = goods.document;
   final format = appFormatOf(context);
   final front = _DepositFront(format);
   return showInvoiceFromDocument(
@@ -125,6 +127,7 @@ Future<bool> _showAsk(
     InvoiceFromDocument(
       keys: 'quote-deposit',
       documentId: documentId,
+      goods: goods,
       // a deposit has no payment terms of its own: it falls due as an invoice of this customer does
       terms: (workspaceId: workspaceId, profileId: null, memberId: subjectId),
       front: front,

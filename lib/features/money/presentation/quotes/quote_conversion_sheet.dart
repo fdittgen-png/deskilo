@@ -16,6 +16,7 @@ import '../../domain/previewed_document.dart';
 import '../../providers/customer_quote_providers.dart';
 import '../orders/order_text.dart' show stillToDeliverText;
 import '../standalone/invoice_from_document_sheet.dart';
+import '../standalone/invoiced_goods.dart';
 import 'quote_text.dart';
 
 /// The conversion sheet of an accepted quote.
@@ -37,6 +38,7 @@ abstract final class QuoteConversion {
       InvoiceFromDocument(
         keys: 'quote-convert',
         documentId: quote.id,
+        goods: goodsOfQuote(workspaceId: workspaceId, quoteId: quote.id, subjectId: quote.subjectId),
         terms: (workspaceId: workspaceId, profileId: accepted.paymentTermProfileId, memberId: quote.subjectId),
         words: (l10n) => InvoiceFromDocumentWords(
           title: quoteStepLabel(l10n, quote, SalesStep.invoice),

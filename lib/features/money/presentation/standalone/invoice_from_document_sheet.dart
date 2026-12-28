@@ -36,6 +36,7 @@ import '../../providers/money_providers.dart' show invoicesProvider;
 import '../../providers/payment_term_profile_providers.dart';
 import '../../providers/standalone_invoice_providers.dart';
 import '../quotes/quote_deposit_hold.dart';
+import '../widgets/goods_abroad_notice.dart';
 import '../widgets/linked_delivery.dart';
 import 'invoice_from_document.dart';
 import 'previewed_document_card.dart';
@@ -272,7 +273,8 @@ class _InvoiceFromDocumentState
   bool get _rateChanged =>
       (_attempt.basis?.depositRateChanged ?? false) && DepositHold.of(_missing) == DepositHold.exceeds;
 
-  /// The invoice is checked again when the person comes back from the payment or the credit note of the deposit.
+  /// The invoice is checked again when the person comes back from the payment or the credit note of the deposit, or has
+  /// supplied what its goods lacked.
   Future<void> _checkAgain() async {
     if (mounted && !_attempt.busy && !_attempt.isUnknown) await _check();
   }
@@ -334,6 +336,12 @@ class _InvoiceFromDocumentState
         key: _key('check'),
         onPressed: _attempt.busy || _attempt.isUnknown ? null : _check,
         child: Text(l10n.quoteConvertCheck),
+      ),
+      GoodsAbroadNotice(
+        document: _source.goods.document,
+        answer: _source.goods.answer(ref),
+        // recorder-key-exempt: the notice's own buttons carry their keys
+        onAnswered: () => unawaited(_checkAgain()),
       ),
       if (said != null) ...[const FormGap(), Text(said, key: _key('said'))],
       if (rateChanged) ...[const FormGap(), Text(l10n.depositHoldRateChanged, key: _key('deposit-rate-changed'))],
