@@ -4855,6 +4855,18 @@ La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa s
 
 Tre impostazioni dell'attività limitano ciò che viene accettato: **La cassa può vendere senza connessione per**, **Vendite senza connessione per sessione di cassa, al massimo** e **Il prezzo di una vendita senza connessione può variare di**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
 
+**Dove sono conservate le vendite e che cosa è stato provato.** Conservare una vendita, riaprire l'app, due finestre aperte e la riparazione sono stati provati sull'archivio che l'app usa davvero:
+
+| Dispositivo | Conservato in | Provato |
+| --- | --- | --- |
+| Chrome | l'archivio del browser, cifrato | automaticamente, a ogni modifica dell'app |
+| Edge su un Mac | l'archivio del browser, cifrato | a mano |
+| Safari e Firefox | l'archivio del browser, cifrato | non ancora |
+| L'app su Android, iPhone e iPad | il portachiavi del dispositivo | non ancora |
+| L'app su un computer Mac, Windows o Linux | il portachiavi del dispositivo | non ancora |
+
+Dove la tabella dice «non ancora» valgono le stesse regole, ma provate una volta con una piccola vendita prima di farci affidamento.
+
 ### Scontrini e risposte della carta alla cassa
 
 **Destinatari:** Amministratore · Proprietario

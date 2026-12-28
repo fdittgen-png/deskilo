@@ -351,7 +351,7 @@ jobs:
         run: |
           mkdir -p shard
           browser() {
-            timeout --kill-after=10 180 flutter test --platform chrome --file-reporter json:shard/browser-startup.jsonl test/browser/deployment_base_web_test.dart
+            timeout --kill-after=10 180 flutter test --platform chrome --file-reporter json:shard/browser-startup.jsonl test/browser/deployment_base_web_test.dart test/browser/till_offline_store_web_test.dart
           }
           code=0; browser || code=$?
           if [ "$code" = 124 ] || [ "$code" = 137 ]; then

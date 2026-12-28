@@ -198,6 +198,8 @@ void main() {
     expect(browser['timeout-minutes'], lessThanOrEqualTo(10));
     expect(script, contains('timeout --kill-after='));
     expect(script, contains('test/browser/deployment_base_web_test.dart'));
+    // the till's offline sales on the browser's own storage
+    expect(script, contains('test/browser/till_offline_store_web_test.dart'));
     expect(script, contains('quality_browser_evidence.dart shard/browser-startup.jsonl'));
     expect(_run(gate), contains('steps.browser_startup.outcome'));
     final upload = steps.firstWhere((s) => '${s['uses']}'.startsWith('actions/upload-artifact'));

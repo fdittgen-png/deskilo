@@ -11,7 +11,7 @@ copy() { # <installed name> <name here>
   elif head -1 "$from/$1" | grep -q '^#!'; then { head -1 "$from/$1"; echo "$licence"; tail -n +2 "$from/$1"; } > "$to/$2"
   else { echo "$licence"; cat "$from/$1"; } > "$to/$2"; fi
 }
-for f in analyze.sh anchor_check.py check.sh contract_merge.py db.py export_look.py since_green.py first_tests.txt lane_map.txt lane_map_picks.py merge_int.sh \
+for f in analyze.sh anchor_check.py check.sh contract_merge.py db.py export_look.py since_green.py first_tests.txt lane_map.txt lane_map_picks.py merge_int.sh number_only.py \
   red.py regen.sh rules.py rules_first.txt rules_seconds.txt snapshot_check.py sql_check.sh sql_parse_check.py tests.sh tool_picks.py walk_picks.py word_picks.py provider_hash.dart; do
   copy "$f" "$f"
 done

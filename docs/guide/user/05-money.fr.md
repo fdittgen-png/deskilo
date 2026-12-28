@@ -2388,6 +2388,18 @@ La caisse cherche d'elle-même sa connexion, et **Chercher la connexion maintena
 
 Trois réglages de l'entreprise bornent ce qui est accepté : **La caisse peut vendre sans connexion pendant**, **Ventes sans connexion par session de caisse, au plus** et **Le prix d'une vente sans connexion peut différer de**. Si les données hors ligne de l'appareil sont illisibles, rien ne se vend hors ligne, et la caisse dit pourquoi. Des données écrites par une version plus récente de l'application attendent sa mise à jour : rien n'est supprimé. Si le stockage de l'appareil n'a pas répondu, **Relire** essaie à nouveau. Des données lisibles mais incohérentes sont réparées par un responsable avec **Réparer les données hors ligne** : chaque vente identifiable est gardée une fois et envoyée, et deux ventes différentes sous un même numéro sont retenues. Des données illisibles sont supprimées par un responsable avec **Supprimer les données hors ligne**, après un avertissement : leurs ventes ne sont pas envoyées. Avant une réparation ou une suppression, les données sont mises de côté sur l'appareil telles quelles, avec qui a décidé ; sans place pour cette copie, rien n'est supprimé. Seul qui peut configurer les caisses répare ou supprime ; un caissier apprend qu'un responsable décide.
 
+**Où les ventes sont gardées, et ce qui a été testé.** Garder une vente, rouvrir l'application, deux fenêtres ouvertes et la réparation ont été essayés sur le stockage que l'application utilise vraiment :
+
+| Appareil | Gardé dans | Testé |
+| --- | --- | --- |
+| Chrome | le stockage du navigateur, chiffré | automatiquement, à chaque modification de l'application |
+| Edge sur un Mac | le stockage du navigateur, chiffré | à la main |
+| Safari et Firefox | le stockage du navigateur, chiffré | pas encore |
+| L'application sur Android, iPhone et iPad | le trousseau de clés de l'appareil | pas encore |
+| L'application sur un ordinateur Mac, Windows ou Linux | le trousseau de clés de l'appareil | pas encore |
+
+Là où le tableau dit « pas encore », les mêmes règles s'appliquent, mais essayez une fois avec une petite vente avant de vous y fier.
+
 <!-- anchor: user.money.till.receipts -->
 ### Tickets et réponses de carte à la caisse
 

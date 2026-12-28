@@ -4855,6 +4855,18 @@ The till looks for its connection again by itself, and **Look for the connection
 
 Three settings of the business bound what is accepted: **The till may sell without a connection for**, **Sales without a connection per till session at most** and **The price of a sale without a connection may differ by**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
 
+**Where the sales are kept, and what was tested.** Keeping a sale, opening the app again, two open copies and the repair were tried on the storage the app really uses:
+
+| Device | Kept in | Tested |
+| --- | --- | --- |
+| Chrome | the browser's storage, encrypted | automatically, with every change of the app |
+| Edge on a Mac | the browser's storage, encrypted | by hand |
+| Safari and Firefox | the browser's storage, encrypted | not yet |
+| The app on Android, iPhone and iPad | the device's key store | not yet |
+| The app on a Mac, Windows or Linux computer | the device's key store | not yet |
+
+Where the table says "not yet", the same rules apply, but try it once with a small sale before you rely on it.
+
 ### Receipts and card answers at the till
 
 **Audience:** Administrator · Owner

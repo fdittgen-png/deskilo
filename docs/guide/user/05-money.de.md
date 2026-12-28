@@ -2388,6 +2388,18 @@ Die Kasse sucht ihre Verbindung von selbst wieder, **Verbindung jetzt suchen** t
 
 Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Die Kasse darf ohne Verbindung verkaufen für**, **Verkäufe ohne Verbindung je Kassensitzung höchstens** und **Der Preis eines Verkaufs ohne Verbindung darf abweichen um**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
 
+**Wo die Verkäufe liegen und was geprüft ist.** Einen Verkauf behalten, die App neu öffnen, zwei offene Fenster und die Reparatur wurden auf dem Speicher ausprobiert, den die App wirklich benutzt:
+
+| Gerät | Gespeichert in | Geprüft |
+| --- | --- | --- |
+| Chrome | im Speicher des Browsers, verschlüsselt | automatisch, bei jeder Änderung der App |
+| Edge auf einem Mac | im Speicher des Browsers, verschlüsselt | von Hand |
+| Safari und Firefox | im Speicher des Browsers, verschlüsselt | noch nicht |
+| Die App auf Android, iPhone und iPad | im Schlüsselspeicher des Geräts | noch nicht |
+| Die App auf einem Mac-, Windows- oder Linux-Computer | im Schlüsselspeicher des Geräts | noch nicht |
+
+Wo „noch nicht“ steht, gelten dieselben Regeln; probieren Sie es einmal mit einem kleinen Verkauf aus, bevor Sie sich darauf verlassen.
+
 <!-- anchor: user.money.till.receipts -->
 ### Belege und Kartenantworten an der Kasse
 
