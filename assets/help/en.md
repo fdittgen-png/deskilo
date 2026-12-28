@@ -9736,6 +9736,12 @@ What you sell at the till is not in these files yet. The app says how many sales
 - A file is blocked until problems in the source are fixed. The message names what is missing, and its button opens the page where you enter it. When there is no button, the message says why, for example that the page is closed to you.
 - Some formats note that DesKilo is not certified software in your country.
 - The documents in the year archive are printed with your own invoice template. If the template cannot be read, no archive is saved, and **Try again** starts it once more.
+- **France e-reporting (B2C, international, payments)** is made for one month. When there are several, choose it in **Month of the report**: it lists the months with a sale or a payment to report, and the latest is already chosen. DesKilo writes the file and sends nothing.
+  - Goods stand in the month of their delivery and services in the month of their invoice, also when one invoice holds both. Money for services stands in the month it came in, so a month with only a payment has a report too.
+  - When money came in for an invoice with goods and services, the month of that money has no report yet: the message names the invoice.
+  - A deposit from a private person stands among the payments of the month it came in, and the sale later states only the rest. A deposit from a business abroad stands among the sales, on the day of its invoice.
+  - If you chose **On invoices (accrual)**, the report lists no money for services, and a deposit counts on the day of its invoice.
+  - The report of an earlier month, made again, now also shows services that were missing before. Compare it with the file you handed on.
 
 **See also:** [VAT account](help:user.money.vat.account) · [The invoice register](help:user.invoicing.register)
 

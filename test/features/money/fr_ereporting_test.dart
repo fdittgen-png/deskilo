@@ -19,6 +19,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
+import '../../helpers/fr_ereport.dart';
+
 const _write = bool.fromEnvironment('WRITE_GOLDEN');
 const _golden = 'test/features/money/goldens/exports/fr_ereporting.xml';
 

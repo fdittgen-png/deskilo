@@ -122,6 +122,32 @@ class AccountingExportSource {
     required List<Invoice> invoices,
   }) => exportYearBooks(_source, workspaceId, year, invoices, loaded: invoices);
 
+  /// Every document of [invoices] with what was paid on it, for a report by month: the money of a month can pay a document of
+  /// an earlier year, and the source answers for the documents of one year at a time. Null when it no longer agrees with
+  /// [invoices].
+  Future<({List<Invoice> invoices, Map<String, InvoiceMatch> matches, Map<String, List<TaxPointPayment>> instalments})?> readAllYears({
+    required String workspaceId,
+    required List<Invoice> invoices,
+  }) async {
+    final years = await Future.wait([
+      for (final year in {for (final i in invoices) i.issuedAt.year})
+        exportYearBooks(_source, workspaceId, year, invoices, loaded: invoices),
+    ]);
+    final documents = <Invoice>[];
+    final matches = <String, InvoiceMatch>{};
+    final instalments = <String, List<TaxPointPayment>>{};
+    for (final books in years) {
+      if (books == null) return null;
+      // each document with what its own year says of it
+      for (final i in books.invoices) {
+        documents.add(i);
+        if (books.matches[i.id] case final match?) matches[i.id] = match;
+        if (books.instalments[i.id] case final paid?) instalments[i.id] = paid;
+      }
+    }
+    return (invoices: documents, matches: matches, instalments: instalments);
+  }
+
   /// The input of [formatId]'s export of [year] from [invoices] (the list
   /// the person holds) in a workspace of [country]: the one snapshot, then
   /// for a posted format the one postings read. Null when the source was

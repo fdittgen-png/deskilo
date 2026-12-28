@@ -1,0 +1,15 @@
+{
+  "@@locale": "en",
+  "salesReportMonth": "Month of the report",
+  "@salesReportMonth": {
+    "description": "Label of the choice of the month the French sales report (e-reporting file) is made for"
+  },
+  "salesReportMonthHelp": "The months with a sale or a payment to report. The latest one is chosen.",
+  "@salesReportMonthHelp": {
+    "description": "Under the choice of the month of the French sales report: which months are offered, and that the latest one is preselected"
+  },
+  "salesReportMonthsReading": "Looking for the months to report…",
+  "@salesReportMonthsReading": {
+    "description": "Shown under the French sales report while the months with a sale or a payment are looked up"
+  }
+}

@@ -11,6 +11,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fr_ereport.dart';
 import 'goods_due_fixture.dart';
 
 /// Who buys: a private person in France, and a business abroad.

@@ -10251,6 +10251,12 @@ Ciò che Lei vende alla cassa non è ancora in questi file. Prima che Lei scelga
 - Un file è bloccato finché non si risolvono i problemi nella fonte. Il messaggio indica che cosa manca e il suo pulsante apre la pagina in cui Lei lo inserisce. Se non c'è un pulsante, il messaggio dice perché, per esempio che la pagina è chiusa per Lei.
 - Alcuni formati ricordano che DesKilo non è un software certificato nel Suo Paese.
 - I documenti dell'archivio dell'esercizio sono stampati con il suo modello di fattura. Se il modello non si può leggere, nessun archivio viene salvato, e **Riprova** ricomincia.
+- **E-reporting Francia (B2C, internazionale, pagamenti)** si fa per un mese. Se ce n'è più di uno, lo scelga in **Mese del rapporto**: l'elenco mostra i mesi con una vendita o un pagamento da dichiarare, e l'ultimo è già scelto. DesKilo scrive il file e non invia nulla.
+  - I beni figurano nel mese della loro consegna e i servizi nel mese della loro fattura, anche quando una fattura contiene entrambi. Il denaro dei servizi figura nel mese in cui è arrivato: anche un mese con un solo pagamento ha quindi un rapporto.
+  - Se è arrivato denaro per una fattura con beni e servizi, il mese di quel denaro non ha ancora un rapporto: il messaggio indica la fattura.
+  - L'acconto di un privato figura tra i pagamenti del mese in cui è arrivato, e la vendita successiva indica solo il resto. L'acconto di un'impresa estera figura tra le vendite, nel giorno della sua fattura.
+  - Se ha scelto **Alla fattura (criterio ordinario)**, il rapporto non riporta denaro per i servizi, e un acconto conta nel giorno della sua fattura.
+  - Il rapporto di un mese precedente, rifatto, mostra ora anche servizi che prima mancavano. Lo confronti con il file che ha consegnato.
 
 **Vedi anche:** [Conto IVA](#conto-iva) · [Il registro fatture](#il-registro-fatture)
 

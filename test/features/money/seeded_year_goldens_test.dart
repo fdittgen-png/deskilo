@@ -62,6 +62,7 @@ import 'package:deskilo_xlsx/deskilo_xlsx.dart' show XlsxAmount, XlsxDate;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fr_ereport.dart';
 import 'support/seeded_export_year.dart';
 
 final _update =
