@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/delivery_term.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
@@ -29,7 +30,11 @@ class OrderEditorForm extends ChangeNotifier {
   set header(CustomerOrderHeader header) {
     // the order's own word on its charges changed: what a refusal said of it holds no longer
     if (header.policies.deliveryCharges != _header.policies.deliveryCharges) doc.charges.refusedBy = null;
-    _header = header;
+    // another term is entered: what stopped the last save holds no longer
+    if (header.handover.term != _header.handover.term) doc.termRefused = null;
+    // a return asks for no term, so one half typed before would stop its save without a field to say so
+    final halfTyped = header.type == OrderType.returnOrder && header.handover.term?.refused == DeliveryTerm.placeFact;
+    _header = halfTyped ? header.withHandover(header.handover.withTerm(null)) : header;
   }
 
   /// Whether the order's kind is fixed: it is once the order was confirmed.
@@ -50,6 +55,9 @@ class OrderEditorForm extends ChangeNotifier {
 
   /// The days of each line by its identity, as the server last answered: the editor shows the ship day beside the line.
   Map<String, OrderLineDates> dates = const {};
+
+  /// What was said about the home VAT of the order's goods, as the server last answered.
+  List<GoodsHomeVatSaid> goodsSaid = const [];
   bool loaded = false;
   bool busy = false;
   String? said;
@@ -77,6 +85,7 @@ class OrderEditorForm extends ChangeNotifier {
     revision = draft.revision;
     origins = draft.lineOrigins;
     dates = draft.lineDates;
+    goodsSaid = draft.goodsAbroad?.said ?? const [];
     doc.replaceLines(draft.lines);
     doc.charges.declined = header.chargesDeclined;
     acceptPrices(doc.lines, draft.acceptedLines, discount: header.discountPercent);

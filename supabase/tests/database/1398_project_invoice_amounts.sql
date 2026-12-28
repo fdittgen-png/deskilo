@@ -144,6 +144,8 @@ select is(pg_temp.got('update', jsonb_build_object('id', pg_temp.u(511), 'custom
   'DKG11 {"field": "vat_rate_id", "reason": "unknown"}', 'a rate of another business is refused');
 
 -- ── goods leave the stock, at their own rate ──
+-- goods are invoiced only to a customer whose country is said
+update public.profiles set country_code = 'FR' where id = pg_temp.u(2);
 select is(pg_temp.twin(101, 501, '{616,617}', jsonb_build_array(
     pg_temp.typed('P · W', '4', '25', jsonb_build_object('supply', 'goods', 'item_id', pg_temp.u(401), 'unit', '{"code": "piece", "label": "pc", "un_ece_code": "C62"}'::jsonb)),
     pg_temp.typed('P · W', '2.5', '12', '{"unit": {"code": "m2", "label": "m2", "un_ece_code": "MTK"}}'))), '13000 2600 15600 as typed', 'four chairs and 2.5 m2 at their quantity and unit');

@@ -402,6 +402,7 @@ class _Content extends ConsumerWidget {
             ),
           if (asksForPart) MissingWay(address: Routes.moneyOrderEditMissing(order.id), keyPrefix: 'order'),
           OrderSummaryCard(
+            workspaceId: workspaceId,
             order: order,
             customer: names[order.subjectId],
             deliveriesOn: MoneyViewData.gates(ref).goodsDeliveryOn,

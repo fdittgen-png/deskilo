@@ -111,6 +111,10 @@ $$;
 create function pg_temp.confirmed(p_customer text, p_lines jsonb, p_header jsonb default null) returns text language plpgsql as $f$
 declare v text := pg_temp.order_of(p_customer, p_lines, p_header); c text;
 begin
+  -- goods that go to Berlin wait for somebody who says that the home VAT is right
+  if p_lines::text || coalesce(p_header::text, '') like '%' || current_setting('a.berlin') || '%' then
+    perform pg_temp.must(1, format('select public.record_goods_home_vat_v1(%L, ''order'', %L, ''FR'', ''DE'', ''business'', ''asked at the tax office'')::text', pg_temp.u(101), v));
+  end if;
   c := pg_temp.confirm(v);
   if c <> 'ok' then raise exception 'the confirmation was refused: %', c; end if;
   return v;
@@ -252,6 +256,7 @@ declare v text;
 begin
   v := pg_temp.must(1, format($s$select public.save_customer_quote_draft_v1(%L, null, null, %L, null, null, '', '', '', %L::jsonb)::text$s$,
     pg_temp.u(101), current_setting('c.depot'), p_lines))::jsonb ->> 'quote_id';
+  perform pg_temp.must(1, format('select public.record_goods_home_vat_v1(%L, ''quote'', %L, ''FR'', ''DE'', ''business'', ''asked at the tax office'')::text', pg_temp.u(101), v));
   perform pg_temp.must(1, format('select public.send_customer_quote_v1(%L, %L, 1, 1)::text', pg_temp.u(101), v));
   perform pg_temp.must(1, format($s$select public.record_customer_quote_decision_v1(%L, %L, 1, 'accepted', %L, 'email', 'mail')::text$s$,
     pg_temp.u(101), v, pg_temp.today()));

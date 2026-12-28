@@ -53,7 +53,8 @@ ReportBands _quoteBands(AppLocalizations l10n) {
         '# {{ workspace }}\n{{ workspace_address }}\n${reportSellerNumbers(l10n)}\n---\n'
         '{{ client_name }}\n{{ client_address }}\n---\n'
         '# $title {{ number }}\n> $issuedLine · '
-        "${l10n.quoteValidUntil('{{ valid_until }}')}",
+        "${l10n.quoteValidUntil('{{ valid_until }}')}"
+        "{% if delivery_term != nil and delivery_term != \"\" %}\n> ${l10n.handoverTermLine('{{ delivery_term }}')}{% endif %}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
     body:
         // #4996 -- each line under its number
@@ -88,7 +89,8 @@ ReportBands _orderBands(AppLocalizations l10n) {
         "{% if origin_quote != \"\" %}\n> ${l10n.orderFromQuote('{{ origin_quote }}')}{% endif %}"
         "{% if order_discount != nil and order_discount != \"\" %}\n> ${l10n.orderDiscountLine('{{ order_discount }}')}{% endif %}"
         "{% if handover != nil and handover != \"\" %}\n> {{ handover }}{% endif %}"
-        "{% if ship_to != nil and ship_to != \"\" %}\n> {{ ship_to }}{% endif %}",
+        "{% if ship_to != nil and ship_to != \"\" %}\n> {{ ship_to }}{% endif %}"
+        "{% if delivery_term != nil and delivery_term != \"\" %}\n> ${l10n.handoverTermLine('{{ delivery_term }}')}{% endif %}",
     continuation: '{{ workspace }} — $title {{ number }}\n---',
     body:
         // #4996 -- each line under its number, with its own days when the order's do not stand for them

@@ -43,6 +43,7 @@ import '../widgets/linked_delivery.dart';
 import '../widgets/seller_facts_way.dart';
 import 'document_buyer.dart';
 import 'document_composer.dart';
+import 'free_invoice_goods_notice.dart';
 import 'line_asks.dart';
 import 'line_pricing.dart';
 import 'line_unit_text.dart';
@@ -50,6 +51,7 @@ import 'previewed_document_card.dart';
 import 'rental_invoiced_banner.dart';
 import 'rental_offer.dart';
 import 'rental_take_over.dart';
+import 'standalone_invoice_actions.dart';
 import 'standalone_invoice_bar.dart';
 import 'standalone_line_form.dart';
 import 'standalone_missing_text.dart';
@@ -256,11 +258,17 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     if (draft == null) return;
     _priceMoved = false;
     await _attempt.check(() => ref.read(standaloneIssuanceProvider).check(workspaceId: workspaceId, draft: draft));
-    if (mounted) setState(() => _doc.takeMissing(_attempt.missing, const []));
+    if (!mounted) return;
+    setState(() => _doc.takeMissing(_attempt.missing, const []));
     // the identities the server kept for the lines, so the next save keeps them
     if (widget.projectDraft != null) _projectBasis = _attempt.basis ?? _projectBasis;
-    if (mounted) _doc.takeLineIds(_attempt.basis?.lines ?? const <StandaloneLine>[]);
-    if (mounted && _priceMoved) _attempt.edited();
+    _doc.takeLineIds(_attempt.basis?.lines ?? const <StandaloneLine>[]);
+    if (_priceMoved) _attempt.edited();
+  }
+
+  /// Checks the invoice again after something it lacks was given elsewhere, unless a request is under way.
+  void _checkAgain(String workspaceId) {
+    if (mounted && !_attempt.busy && !_attempt.isUnknown) unawaited(_check(workspaceId));
   }
 
   Future<void> _issue(String workspaceId) async {
@@ -371,7 +379,10 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
           ],
           ..._status(context, workspaceId),
           const FormGap(),
-          _actions(context, workspaceId, locked),
+          StandaloneInvoiceActions(
+            onCheck: locked || _doc.subject == null ? null : () => _check(workspaceId),
+            onIssue: locked || !(_attempt.document?.ready ?? false) ? null : () => _issue(workspaceId),
+          ),
         ],
       ),
     );
@@ -453,6 +464,13 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     return [
       const FormGap(),
       ?_trouble(context, workspaceId),
+      if (_doc.subject case final subject? when _doc.lines.any((line) => line.goodsUnit != null))
+        FreeInvoiceGoodsNotice(
+          workspaceId: workspaceId,
+          subjectId: subject,
+          // recorder-key-exempt: the notice's own buttons carry their keys
+          onAnswered: () => _checkAgain(workspaceId),
+        ),
       if (preview != null && preview.ready)
         PreviewedDocumentCard(
           key: const ValueKey('standalone-preview'),
@@ -473,28 +491,5 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
       if (preview != null && preview.ready)
         LinkedDeliveryLine(workspaceId: workspaceId, memberId: _doc.subject, choice: _straight, enabled: !_attempt.busy && !_attempt.isUnknown),
     ];
-  }
-
-  Widget _actions(BuildContext context, String workspaceId, bool locked) {
-    final l = context.l10n;
-    return Row(
-      children: [
-        Expanded(
-          child: OutlinedButton(
-            key: const ValueKey('standalone-check'),
-            onPressed: locked || _doc.subject == null ? null : () => _check(workspaceId),
-            child: Text(l.standaloneInvoicePreview),
-          ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: FilledButton(
-            key: const ValueKey('standalone-issue'),
-            onPressed: locked || !(_attempt.document?.ready ?? false) ? null : () => _issue(workspaceId),
-            child: Text(l.standaloneInvoiceIssue),
-          ),
-        ),
-      ],
-    );
   }
 }

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // How the goods of a Demo quote or order change hands and where they go, with the server's rules (document_handover_clean,
-// document_handover_defaults, document_addresses_set, document_delivery_address_missing, document_tax_place_warning): what
+// document_handover_defaults, document_addresses_set, document_delivery_address_missing): what
 // a new document takes, the choice of an address, and the copy the document keeps.
 import 'demo_orders_domain.dart'
-    show DeliveryMode, DocumentHandover, HandoverAddress, OrderType, StandaloneLine, lineDestinations;
+    show DeliveryMode, DocumentHandover, HandoverAddress, OrderType, StandaloneLine;
 
 /// The addresses a Demo document takes for the customer [subjectId]: the saved one [addressId], the customer's own with
 /// [own], or without a choice the default one, else its own; null when the customer has none, and [refused] when the one
@@ -47,6 +47,12 @@ class DemoDocumentHandover {
   }) {
     if (header[DocumentHandover.modeKey] case final mode? when DeliveryMode.of('$mode') == DeliveryMode.unknown) {
       refuse(DocumentHandover.modeKey);
+    }
+    if (header[DocumentHandover.termKey] != null) {
+      final named = DocumentHandover.of(header).term;
+      if (named == null) refuse(DocumentHandover.termKey);
+      if (named.refused case final part?) refuse(part);
+      header = {...header, DocumentHandover.termKey: named.toWire()};
     }
     final rest = {...header}..remove(DocumentHandover.addressesKey);
     if (header[DocumentHandover.modeKey] != DeliveryMode.delivered.wire) return rest;
@@ -127,11 +133,3 @@ bool demoDeliveryAddressMissing(Map<String, Object?> header, List<StandaloneLine
     header[DocumentHandover.modeKey] == DeliveryMode.delivered.wire &&
     header[DocumentHandover.addressesKey] == null &&
     lines.any((l) => l.suppliesGoods && l.deliveryAddress == null);
-
-/// Whether the goods of a document of [header] and [lines] go to another country than its customer's.
-bool demoTaxPlaceWarning(Map<String, Object?> header, List<StandaloneLine> lines) =>
-    switch (header[DocumentHandover.addressesKey]) {
-      {'invoice': {'country_code': final Object own}} =>
-        lineDestinations(DocumentHandover.of(header), lines).values.any((to) => to.draft.countryCode != own),
-      _ => false,
-    };

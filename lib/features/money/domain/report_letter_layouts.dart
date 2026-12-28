@@ -147,7 +147,7 @@ String defaultLetterLayoutXml(String kindId, LetterStrings s,
     {% if client_vat_id != "" %}<text style="small">${_esc(s.vatNumber)}: {{ client_vat_id }}</text>{% endif %}{% if client_member_number != "" %}<text style="small">${_esc(s.memberNumber)}: {{ client_member_number }}</text>{% endif %}
     {% if client_legal_id != "" %}<text style="small">{{ client_legal_id }}</text>{% endif %}
     {% if purchase_order != "" %}<text style="small">$orderRef {{ purchase_order }}</text>{% endif %}
-    {% if buyer_reference != "" %}<text style="small">$serviceRef {{ buyer_reference }}</text>{% endif %}
+    {% if buyer_reference != "" %}<text style="small">$serviceRef {{ buyer_reference }}</text>{% endif %}${_deliveryTermLine(s)}
     <spacer size="4mm"/>
 $linesTable
     <rule/>
@@ -365,6 +365,10 @@ String _orderArticleRow(String kindId, LetterStrings s) => kindId == 'order' ? _
 const _valueColumns = '''
       <col w="70%"/><col w="30%" align="right"/>''';
 
+/// The line of the delivery term, in a quote, an order and an invoice alike. Nothing where the document names none.
+String _deliveryTermLine(LetterStrings s) =>
+    '{% if delivery_term != nil and delivery_term != "" %}<text style="small">${_esc(s.deliveryTerm)} {{ delivery_term }}</text>{% endif %}';
+
 /// #4166 — the body of a quote: its reference (never an invoice number), its
 /// date and validity, the customer's own references, the lines, the net, the
 /// VAT per rate, the total, the notes and the regards.
@@ -374,6 +378,7 @@ String _quoteBody(LetterStrings s, String title, String linesTable) =>
     <text style="small">${_esc(s.issuedOn)} {{ issued }} · ${_esc(s.validUntil)} {{ valid_until }}</text>
     {% if purchase_order != "" %}<text style="small">${_esc(s.orderRef)} {{ purchase_order }}</text>{% endif %}
     {% if buyer_reference != "" %}<text style="small">${_esc(s.serviceRef)} {{ buyer_reference }}</text>{% endif %}
+    ${_deliveryTermLine(s)}
     <spacer size="4mm"/>
 $linesTable
     <rule/>
@@ -402,6 +407,7 @@ String _orderBody(LetterStrings s, String title, String linesTable) =>
     {% if order_discount != nil and order_discount != "" %}<text style="small">${_esc(s.orderDiscount)} {{ order_discount }}</text>{% endif %}
     {% if handover != nil and handover != "" %}<text style="small">{{ handover }}</text>{% endif %}
     {% if ship_to != nil and ship_to != "" %}<text style="small">{{ ship_to }}</text>{% endif %}
+    ${_deliveryTermLine(s)}
     <spacer size="4mm"/>
 $linesTable
     <rule/>

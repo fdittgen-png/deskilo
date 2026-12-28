@@ -185,6 +185,10 @@
   "@reportFieldMeaningVatTotal": {
     "description": "#966 report guide: meaning of vat_total"
   },
+  "reportFieldMeaningDeliveryTerm": "The delivery term, code and place as entered, such as DAP Lyon",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
+  },
   "reportFieldMeaningFinalInvoice": "True on an invoice that takes a deposit invoice off",
   "@reportFieldMeaningFinalInvoice": {
     "description": "report guide: meaning of final_invoice"

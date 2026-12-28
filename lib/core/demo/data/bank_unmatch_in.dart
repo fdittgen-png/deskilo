@@ -55,17 +55,22 @@ bool demoUnmatchIsReplay(String? answeredLine, String lineId) {
 /// earlier payment. The new row is what the aggregate grew by. A further
 /// payment whose row is there already, because the match itself kept it, adds
 /// none; nor does one that waits for its approval, whose row is there while the
-/// match stands as it was.
+/// match stands as it was. The payment counts from [day]; without one from the
+/// day of the match.
 void demoRecordMatchPayment(
   DemoMoney money,
   String invoiceId,
-  InvoiceMatch? before,
-) {
+  InvoiceMatch? before, {
+  DateTime? day,
+}) {
   final after = money.invoiceMatchesStore[invoiceId]!;
   if (identical(after, before)) return;
   final kept = money.invoiceMatchPaymentsStore[invoiceId]?.fold<int>(0, (sum, r) => sum + r.paidCents);
   if (before != null && kept == after.paidCents) return;
-  final row = after.copyWith(paidCents: after.paidCents - (before?.paidCents ?? 0));
+  final row = after.copyWith(
+    paidCents: after.paidCents - (before?.paidCents ?? 0),
+    matchedAt: day ?? after.matchedAt,
+  );
   final rows = money.invoiceMatchPaymentsStore;
   rows[invoiceId] = [
     if (before != null) ...(rows[invoiceId] ?? [before]),
@@ -156,9 +161,8 @@ DemoUnmatchTarget demoUnmatchPart({
   }
   final (:row, :rest) = _paymentRows(money, invoiceId, match, paymentId);
   bool closed(DateTime at) => demoBooksClosedOn(at, closedThrough);
-  if (closed(row.matchedAt) ||
-      closed(match.matchedAt) ||
-      (rest.isNotEmpty && closed(rest.last.matchedAt))) {
+  // A payment that stays in a closed month does not hold a later one: it counted there already.
+  if (closed(row.matchedAt) || closed(match.matchedAt)) {
     throw _refusal(
       DkCode.dkb06,
       'this payment is dated inside a closed period of the books',
@@ -189,7 +193,7 @@ void demoApplyUnmatch(
   } else {
     // What the remaining payments make the match: their sum, and the
     // latest one's link, note and date; below the total, a part payment.
-    final latest = rest.last;
+    final latest = rest.reduce((a, b) => b.matchedAt.isBefore(a.matchedAt) ? a : b);
     final paid = target.match.paidCents - target.row.paidCents;
     money.invoiceMatchPaymentsStore[invoice.id] = rest;
     money.invoiceMatchesStore[invoice.id] = target.match.copyWith(

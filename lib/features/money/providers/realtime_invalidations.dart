@@ -13,6 +13,7 @@ import 'customer_quote_providers.dart';
 import 'einvoice_inbox_providers.dart';
 import 'expense_schedule_providers.dart';
 import 'former_member_providers.dart';
+import 'goods_abroad_providers.dart' show goodsAbroadFactsProvider;
 import 'goods_delivery_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
@@ -179,6 +180,8 @@ final moneyInvalidations = [
     const ['billing_customers'],
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],
   ),
+  // the country a customer or a member lives in says what goods on a document being written still need
+  InvalidationContribution(const ['billing_customers', 'members'], [goodsAbroadFactsProvider]),
   // a customer's code stands on its two cards and on the drafts of its orders
   InvalidationContribution(const ['customer_item_codes'], [customerItemCodesProvider, customerOrderProvider]),
   InvalidationContribution(const ['invoice_matches'], [invoiceMatchesProvider]),

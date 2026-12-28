@@ -111,7 +111,6 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
             : {
                 ...wire..remove('default_for_delivery'),
                 if (wire['recipient'] == '') 'recipient': mine['recipient'],
-                if (wire['country_code'] == '') 'country_code': d.countryCode,
                 'source': 'saved',
                 'address_id': saved?.id,
               },
@@ -247,21 +246,32 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
   bool isOneTime(String workspaceId, String subjectId) =>
       of(workspaceId).any((p) => p.subjectId == subjectId && p.oneTime);
 
+  /// Gives the customer [subjectId] the country [code] its record lacks, at the record's next revision.
+  void giveCountry(String workspaceId, String subjectId, String code) {
+    final rows = of(workspaceId);
+    for (final (at, p) in rows.indexed) {
+      if (p.subjectId != subjectId || p.draft.countryCode.isNotEmpty) continue;
+      rows[at] = _copy(p, oneTime: p.oneTime, group: p.group, country: code);
+      return;
+    }
+  }
+
   /// Removes the one-time customer [subjectId] whose draft order was discarded; a regular customer stays.
   @override
   void releaseOneTime(String workspaceId, String subjectId) =>
       of(workspaceId).removeWhere((p) => p.subjectId == subjectId && p.oneTime);
 
-  /// [p] with its one-time mark set to [oneTime] and listed in [group], everything else kept.
+  /// [p] with its one-time mark set to [oneTime] and listed in [group], with the [country] it lacked, everything else kept.
   static BillingParty _copy(
     BillingParty p, {
     required bool oneTime,
     CustomerGroup? group,
     DemoStanding? standing,
+    String? country,
   }) => BillingParty(
     subjectId: p.subjectId,
-    revision: p.revision,
-    draft: p.draft,
+    revision: country == null ? p.revision : p.revision + 1,
+    draft: country == null ? p.draft : _draftIn(p.draft, country),
     status: standing?.status ?? p.status,
     capacity: p.capacity,
     archived: p.archived,
@@ -270,6 +280,13 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     group: group,
     formerMember: standing == null ? p.formerMember : standing.left && standing.wasMember,
     leftOn: standing == null ? p.leftOn : (standing.left ? standing.leftOn : null),
+  );
+
+  /// [d] in the country [code].
+  static BillingPartyDraft _draftIn(BillingPartyDraft d, String code) => BillingPartyDraft(
+    courtesy: d.courtesy, firstName: d.firstName, lastName: d.lastName, company: d.company, street: d.street,
+    postalCode: d.postalCode, city: d.city, subdivision: d.subdivision, countryCode: code, vatId: d.vatId,
+    legalId: d.legalId, email: d.email, phone: d.phone,
   );
 
   /// How the member [id] stands today; null for a customer who never was a member.
@@ -761,6 +778,28 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
 
   /// Adds [address] to [workspaceId].
   void seed(String workspaceId, CustomerAddress address) => _of(workspaceId)[address.id] = address;
+
+  /// The country of the address [id], '' while it says none or is gone.
+  String countryOf(String workspaceId, String id) => _of(workspaceId)[id]?.draft.countryCode ?? '';
+
+  /// Gives the address [id] the country [code] it lacks, at its next revision; a country that stands is kept.
+  void giveCountry(String workspaceId, String id, String code) {
+    final all = _of(workspaceId);
+    final a = all[id];
+    if (a == null || a.draft.countryCode.isNotEmpty) return;
+    final d = a.draft;
+    all[id] = CustomerAddress(
+      id: id,
+      subjectId: a.subjectId,
+      draft: CustomerAddressDraft(
+        label: d.label, recipient: d.recipient, street: d.street, postalCode: d.postalCode, city: d.city,
+        subdivision: d.subdivision, countryCode: code, phone: d.phone, note: d.note,
+        defaultForDelivery: d.defaultForDelivery,
+      ),
+      archived: a.archived,
+      revision: a.revision + 1,
+    );
+  }
 
   final _preferred = DemoPreferredOnMove();
 

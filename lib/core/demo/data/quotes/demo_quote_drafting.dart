@@ -6,6 +6,7 @@
 import '../demo_document_charges.dart';
 import '../demo_document_handover.dart' show DemoLineAddresses;
 import '../demo_line_prices.dart';
+import '../money/standalone/demo_goods_abroad.dart';
 import 'demo_quote_book.dart';
 import 'demo_quote_records.dart';
 import 'demo_quote_rules.dart';
@@ -161,7 +162,10 @@ class DemoQuoteDrafting {
     if (rev.version != version) {
       throw const QuoteRefusal(QuoteRefusalKind.stale);
     }
-    final missing = demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen);
+    final missing = [
+      ...DemoGoodsAbroad.missing(_b.abroad?.answer(workspaceId, DemoQuoteBook.goodsOf(q, rev))),
+      ...demoLinesMissing(rev.lines, variantsOpen: rev.variantsOpen),
+    ];
     if (missing.isNotEmpty) throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: missing);
     // as the server: a configured price that moved since the draft was saved is seen before it is offered
     final moved = await demoPricesMoved(_b.linePrices, rev.lines, document: _priced(workspaceId, q, rev.issuedOn));

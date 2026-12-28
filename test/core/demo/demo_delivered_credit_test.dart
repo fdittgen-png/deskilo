@@ -48,7 +48,7 @@ void main() {
     final commands = container.read(standaloneInvoiceCommandsProvider);
     orders.seedConfirmed(
       demoFirstSpaceId,
-      subjectId: 'demo-customer-weiss',
+      subjectId: 'demo-customer-lumi',
       lines: const [_cable],
       orderedOn: journey.fixture.seededAt,
     );

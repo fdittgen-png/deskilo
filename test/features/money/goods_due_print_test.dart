@@ -9,7 +9,9 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/invoice_pdf_template.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo/features/money/domain/report_letter_layouts.dart';
+import 'package:deskilo/features/money/domain/report_placeholder.dart';
 import 'package:deskilo/features/money/presentation/invoice_documents.dart';
+import 'package:deskilo/features/money/presentation/invoice_sheet_mentions.dart';
 import 'package:deskilo/features/money/presentation/report_defaults.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
@@ -200,6 +202,42 @@ void main() {
       ];
       expect(places, isNot(contains(-1)), reason: text);
       expect(places, [...places]..sort());
+    });
+
+    testWidgets('prints a text longer than a page to its last word', (tester) async {
+      final long = [for (var i = 1; i <= 1500; i++) 'mot$i'].join(' ');
+      final invoice = _issued(_kinds['both']!, legal: _frozen(goodsApart)).copyWith(
+        legalSnapshot: {..._frozen(goodsApart), 'special_mentions': long},
+      );
+      final text = await _print(tester, invoice, plain, of: _business(legal: {..._stated, 'special_mentions': long}));
+      expect(
+        [for (final word in RegExp(r'\bmot\d+\b').allMatches(text)) word[0]],
+        long.split(' '),
+        reason: 'every word once and in order, over as many pages as it takes',
+      );
+      expect(_times(text, _services), 1);
+    });
+
+    test('has a line for every legal text a shipped design prints', () {
+      final l10n = lookupAppLocalizations(const Locale('fr'));
+      final letter = defaultLetterLayoutXml('invoice', const LetterStrings());
+      final bands = defaultInvoiceTemplate(l10n);
+      final designed = '$letter ${bands.header} ${bands.body} ${bands.footer}';
+      final data = {for (final field in ReportPlaceholder.values) field.key: '<${field.key}>'};
+      final said = plainSheetMentions(data, l10n: l10n, printed: _complete(), creditReason: '').join('\n');
+      const inTheHeadOrTheTotals = {
+        'number', 'workspace_address', 'client_address', 'period', 'issued', 'issued_by', 'replaces',
+        'total', 'payments', 'net_total', 'vat_total', 'paid_so_far', 'credited', 'remaining_to_pay',
+      };
+      // How to pay and where the customer sat: a service of the design, which no law asks of an invoice.
+      const notRequired = {
+        'iban', 'bic', 'account_holder', 'invoice_reference', 'client_member_number', 'site_name', 'usage_sites',
+      };
+      final left = {
+        for (final field in ReportPlaceholder.values)
+          if (designed.contains('{{ ${field.key} }}') && !said.contains('<${field.key}>')) field.key,
+      };
+      expect(left.difference(notRequired), inTheHeadOrTheTotals);
     });
 
     testWidgets('says why a credit note was issued once', (tester) async {

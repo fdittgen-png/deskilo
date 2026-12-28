@@ -1,8 +1,8 @@
 {
   "@@locale": "en",
-  "recordedPaymentsColMatched": "Matched on",
+  "recordedPaymentsColMatched": "Counts from",
   "@recordedPaymentsColMatched": {
-    "description": "#3627 payments table column: the day the payment was matched to its invoice"
+    "description": "Payments table column: the day from which the payment counts on its invoice, which is the day the money came as long as that day is open"
   },
   "statementDeskColLine": "Line",
   "@statementDeskColLine": {

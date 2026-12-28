@@ -11,6 +11,7 @@ import '../../domain/previewed_document.dart';
 import '../../domain/quote_conversion.dart';
 import '../../domain/quote_deposit.dart';
 import '../../providers/payment_term_profile_providers.dart';
+import 'invoiced_goods.dart';
 
 /// What the agreed document says on the sheet, in its own words.
 @immutable
@@ -63,7 +64,11 @@ class InvoiceFromDocument {
     this.front,
     this.serviceDated = true,
     this.deposit,
+    required this.goods,
   });
+
+  /// What is said of the document's goods that cross a border, with the buttons that supply what is missing.
+  final InvoicedGoods goods;
 
   /// Reads the deposit that stands on the document, watched while it holds the invoice up; null where none can.
   final QuoteDeposit? Function(WidgetRef ref)? deposit;

@@ -18,7 +18,7 @@
 -- entered. The tables of the platform (sign-in, files, secrets) keep the real time as well; no figure is read from them.
 -- What the app answers differently is marked "todo": what goods cost a business that cannot deduct their VAT (June). In July and August B
 -- enters the cost with the VAT itself.
--- Money of a customer that is entered after the day it came is posted on the day of the entry (July, B).
+-- Money of a customer that is entered after the day it came counts on the day it came (July, B).
 -- A step the server is there to refuse is tried and undone; its answer is asserted. So is the other way three refused bags can go in July:
 -- sent again on their own order, without a credit note. The story goes on with the credit note, and its figures are worked out for that.
 -- After each month eight comparisons (line_1 to line_8, before July) read the same figure from different places of the app. A difference
@@ -168,7 +168,7 @@
 -- correction of July that is dated in August. 6 B opens July again for the 62.00 of Fay and closes it. 10 the bags to Ana, A19. 12 A17 and the
 -- roaster paid. 14 A18, 16 paid. 20 A15 paid. 23 B5. 31 C3, paid. 1 September G3. 3 to 5 September checks, return, August closed.
 begin;
-select plan(141);
+select plan(142);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -927,7 +927,7 @@ $f$;
 
 -- 1. The statement of each customer, its invoices less the money that came in, and the list of open invoices say the same, and so do the
 -- bills of each supplier less the money that left and the list of what is owed; the journal comes to the sum of both. A payment counts from
--- the day it was entered, as it does on the statement.
+-- the day the money came, as it does on the statement; an online one, which carries no day, from its entry.
 create function pg_temp.line_1(p_month date) returns text language plpgsql as $f$
 declare v text := ''; r record; n int; v_end date := pg_temp.ends(p_month); v_today date; v_day date; v_list jsonb; v_owed jsonb; v_in bigint; v_out bigint; v_one bigint;
 begin
@@ -940,7 +940,7 @@ begin
         v_one := pg_temp.on_statement(n, r.id, v_day);
         v := v || pg_temp.differs(format('%s, %s on %s', pg_temp.letter(n), r.name, v_day), 'statement', v_one, 'invoices less payments',
           (select coalesce(sum(i.total_cents), 0) from public.invoices i where i.member_id = r.id and (i.issued_at at time zone 'Europe/Paris')::date <= v_day)
-          - (select coalesce(sum(l.amount_cents), 0) from public.ledger_entries l where l.member_id = r.id and l.kind = 'credit' and l.category = 'payment' and (l.created_at at time zone 'Europe/Paris')::date <= v_day));
+          - (select coalesce(sum(l.amount_cents), 0) from public.ledger_entries l where l.member_id = r.id and l.kind = 'credit' and l.category = 'payment' and coalesce(l.occurred_on, (l.created_at at time zone 'Europe/Paris')::date) <= v_day));
         if v_day = v_end then v_in := v_in + v_one; end if;
       end loop;
       v := v || pg_temp.differs(format('%s, %s today', pg_temp.letter(n), r.name), 'statement', v_one, 'open invoices',
@@ -959,13 +959,13 @@ begin
 end $f$;
 
 -- what the documents of business n make due in a month, for each rate and kind of VAT: goods with their invoice, a service and a deposit
--- with the money, each part of a payment as its share of the invoice. An invoice of goods stays one when a deposit is taken off in a line of its own
+-- with the money, on the day it came, each part of a payment as its share of the invoice. An invoice of goods stays one when a deposit is taken off in a line of its own
 create function pg_temp.due(n int, p_month date) returns table (percent numeric, category text, net bigint, vat bigint) language sql stable as $f$
   select (t ->> 'percent')::numeric, t ->> 'category', sum(round((t ->> 'net_cents')::int * x.share))::bigint, sum(round((t ->> 'vat_cents')::int * x.share))::bigint
     from public.invoices i cross join lateral (select coalesce(bool_or(l #>> '{commercial,supply}' = 'goods'), false) as goods from jsonb_array_elements(i.lines) l) g
     cross join lateral (select case when g.goods then case when (i.issued_at at time zone 'Europe/Paris')::date between p_month and pg_temp.ends(p_month) then 1 else 0 end
         else (select coalesce(sum(p.amount_cents), 0)::numeric / nullif(i.total_cents, 0) from public.invoice_match_payments p join public.ledger_entries l on l.id = p.payment_ledger_id
-          where p.invoice_id = i.id and (l.created_at at time zone 'Europe/Paris')::date between p_month and pg_temp.ends(p_month)) end as share) x
+          where p.invoice_id = i.id and coalesce(l.occurred_on, (l.created_at at time zone 'Europe/Paris')::date) between p_month and pg_temp.ends(p_month)) end as share) x
     cross join lateral jsonb_array_elements(i.vat_totals) t
    where i.workspace_id = pg_temp.u(100 + n) and x.share <> 0 group by 1, 2
 $f$;
@@ -1640,7 +1640,7 @@ declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102);
 begin
   -- 6: Ana had 57 pages printed and not 75. July is closed and its return filed: A cancels the invoice by a credit note of today and issues
   -- the right one. B finds a transfer of Fay of 30 July: the closed month takes no payment, so B opens it again with the reason, enters the
-  -- payment on its day and closes the month
+  -- payment on its day, hands the books of July to the accountant once more and closes the month
   perform clock.move('2027-08-06 09:00+02');
   perform pg_temp.credits('A16', 'A14', 75, '57 pages au lieu de 75');
   perform pg_temp.bills(1, 'A17', pg_temp.u(204)::text, '2027-08-06', jsonb_build_array(jsonb_build_object('line_id', gen_random_uuid(), 'description', 'Impression, pages', 'quantity', '57',
@@ -1651,15 +1651,26 @@ begin
     and period_from = '2027-07-01'), 'p_reason', 'Virement de Fay Vert du 30 juillet oublié'));
   perform pg_temp.paid(2, 'B4', 6200, '2027-07-30');
   perform pg_temp.checks(2, 'check after the correction', '2027-07-01');
+  perform pg_temp.does(2, 'July exported again', 'record_book_export_v1', jsonb_build_object('p_workspace_id', b, 'p_format_id', 'generic-journal', 'p_from', '2027-07-01', 'p_to', '2027-07-31',
+    'p_sha256', repeat('c', 64), 'p_bytes', 1100, 'p_rows', 11, 'p_documents', (select count(*) from public.invoices where workspace_id = b
+      and (issued_at at time zone 'Europe/Paris')::date between '2027-07-01' and '2027-07-31')));
   perform pg_temp.does(2, 'July closed again', 'close_book_period_v1', jsonb_build_object('p_workspace_id', b, 'p_from', '2027-07-01', 'p_to', '2027-07-31'));
 end $do$;
 select matches(pg_temp.id('asked: money of 30 July'), '^ERR DKB08 ', 'a payment dated in the closed July is refused');
 select is((select string_agg(case when p.reopened_at is null then 'closed' else 'opened again: ' || p.reopen_reason end, '; ' order by p.closed_at) from public.book_periods p
   where p.workspace_id = pg_temp.u(102) and p.period_from = '2027-07-01'), 'opened again: Virement de Fay Vert du 30 juillet oublié; closed', 'B: July was opened again with its reason, and is closed');
-select is(pg_temp.id('check after the correction')::jsonb ->> 'state', 'clean', 'B: the check finds no difference after the correction');
-select is(pg_temp.changed('2027-07-01'), '2 money: in 40.00, out 295.48, fees 0.00, now in 102.00, out 295.48, fees 0.00',
-  'the corrections change one answer for July, the money of B; the statement of 31 July still reads as on that day, when Fay was open');
-update as_closed set answer = 'in 102.00, out 295.48, fees 0.00' where month = '2027-07-01' and business = 2 and question = 'money';
+select is((select string_agg(k || ' ' || (d ->> 'reason'), ', ' order by k collate "C") from jsonb_each(pg_temp.id('check after the correction')::jsonb) e(k, v)
+  cross join lateral jsonb_array_elements(case when jsonb_typeof(v) = 'object' and jsonb_typeof(v -> 'differences') = 'array' then v -> 'differences' else '[]' end) d),
+  'exports changed_after_export', 'B: after the correction the check says one thing: the books of July changed after their export, so they are exported again');
+select is(pg_temp.changed('2027-07-01'), '2 money: in 40.00, out 295.48, fees 0.00, now in 102.00, out 295.48, fees 0.00' || E'\n' || '2 open: customers: Fay VERT 62.00; suppliers: nothing, now customers: nothing; suppliers: nothing',
+  'the corrections change two answers for July, the money of B and what Fay owed on the 31st: the statement of a day agrees with its journal');
+select is((select string_agg(n.question, ', ' order by n.question collate "C") from pg_temp.long_answers('2027-07-01') n join long_as_closed c using (business, question) where c.month = '2027-07-01' and c.answer is distinct from n.answer),
+  'journal, return, statement of Fay VERT', 'and of the long answers the journal, the return and the statement of Fay, in B alone');
+-- July was closed a second time in B: from here on it is what stood at that close that must not change
+delete from as_closed where month = '2027-07-01' and business = 2;
+insert into as_closed select '2027-07-01', * from pg_temp.answers('2027-07-01') where business = 2;
+delete from long_as_closed where month = '2027-07-01' and business = 2;
+insert into long_as_closed select '2027-07-01', * from pg_temp.long_answers('2027-07-01') where business = 2;
 select pg_temp.agree('2027-07-01', 'after its correction');
 
 do $do$
@@ -1801,8 +1812,7 @@ select pg_temp.agree('2027-08-01', 'just closed');
 select pg_temp.agree('2027-06-01', 'read again later');
 select pg_temp.agree('2027-07-01', 'read again later');
 
--- what the money of Fay shows: the closed month had to be opened for it, but the journal of July does not have it
-select todo('money of a customer that is entered later is posted, and its VAT is due, on the day it was entered and not on the day it came', 1);
+-- what the money of Fay shows: the closed month had to be opened for it, and the journal of July has it
 select is((select pg_temp.eur(coalesce(sum(cents), 0)) from pg_temp.journal(2, '2027-07-01', '2027-07-31') where role = 'bank' and kind = 'receipt'), '102.00', 'B: the journal of July has all the money that came in July');
 
 select * from finish();

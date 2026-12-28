@@ -17,6 +17,7 @@ begin
     raise exception 'goods change hands as they are, at the counter, by pick-up or delivered' using errcode = 'DKQ06',
       detail = 'delivery_mode';
   end if;
+  p_header := public.delivery_term_clean(p_header);
   if v_sent is null then return p_header; end if;
   if jsonb_typeof(v_sent) = 'object' and v_sent ? 'invoice' then return p_header - 'addresses'; end if;
   -- an address is chosen, never written: a text sent beside the choice would be a second truth about the customer

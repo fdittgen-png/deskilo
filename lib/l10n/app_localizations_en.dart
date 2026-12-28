@@ -24813,6 +24813,141 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gobdProcedureVersionHeading => 'Software version';
 
   @override
+  String get goodsAbroadAddressGone =>
+      'The delivery address chosen is not one of this customer’s. Choose another one.';
+
+  @override
+  String get goodsAbroadAfterSaving =>
+      'You are asked to confirm this after saving.';
+
+  @override
+  String get goodsAbroadAskAddressCountry =>
+      'The delivery address has no country.';
+
+  @override
+  String get goodsAbroadAskCustomerCountry =>
+      'The customer has no country. It decides the VAT of the goods.';
+
+  @override
+  String goodsAbroadAskHomeVat(String from, String to) {
+    return 'The goods go from $from to $to. Somebody has to say that the home VAT is right.';
+  }
+
+  @override
+  String goodsAbroadConfirming(String from, String to) {
+    return 'You confirm that the VAT of your own country is right for these goods, although they go from $from to $to. Your name and the day are kept.';
+  }
+
+  @override
+  String get goodsAbroadCustomerAbroad =>
+      'The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.';
+
+  @override
+  String get goodsAbroadFactCustomerCountry => 'the customer’s country';
+
+  @override
+  String get goodsAbroadFactDeliveryCountry =>
+      'the country of the delivery address';
+
+  @override
+  String get goodsAbroadFactHomeVat =>
+      'the goods go to or from another country, and nobody has confirmed the home VAT yet';
+
+  @override
+  String get goodsAbroadGiveCountry => 'Add the country';
+
+  @override
+  String get goodsAbroadManagerAdds =>
+      'Somebody who may manage customers can add the country.';
+
+  @override
+  String get goodsAbroadPersonAdds =>
+      'This person keeps their own details and adds the country in their profile.';
+
+  @override
+  String get goodsAbroadProblemCountry => 'Choose a country from the list.';
+
+  @override
+  String get goodsAbroadProblemKept =>
+      'What was confirmed is kept as it is. Confirm again if something else holds now.';
+
+  @override
+  String get goodsAbroadProblemOther => 'Nothing was saved. Please try again.';
+
+  @override
+  String get goodsAbroadProblemReason =>
+      'Give a reason of 3 to 500 characters.';
+
+  @override
+  String get goodsAbroadProblemRight =>
+      'You are not allowed to do this. Ask somebody who manages customers and invoices.';
+
+  @override
+  String get goodsAbroadProblemSender => 'Choose who sends the goods.';
+
+  @override
+  String get goodsAbroadProblemWay =>
+      'The goods of this document no longer go that way. Close this and look at the document again.';
+
+  @override
+  String get goodsAbroadReasonField => 'Why the home VAT is right';
+
+  @override
+  String goodsAbroadSaid(
+    String from,
+    String to,
+    String name,
+    String day,
+    String sender,
+    String reason,
+  ) {
+    return 'Home VAT from $from to $to confirmed by $name on $day. $sender. $reason';
+  }
+
+  @override
+  String get goodsAbroadSayHomeVat => 'Confirm the home VAT';
+
+  @override
+  String get goodsAbroadSenderBusiness => 'We send them ourselves';
+
+  @override
+  String get goodsAbroadSenderCarrierBusiness => 'A carrier we ordered';
+
+  @override
+  String get goodsAbroadSenderCarrierCustomer =>
+      'A carrier the customer ordered';
+
+  @override
+  String get goodsAbroadSenderCustomer => 'The customer takes them there';
+
+  @override
+  String get goodsAbroadSenderField => 'Who sends the goods';
+
+  @override
+  String goodsAbroadSenderFromTerm(String term) {
+    return 'From the delivery term $term. Choose another sender if the goods go another way.';
+  }
+
+  @override
+  String goodsAbroadSenderTermOpen(String term) {
+    return 'By the delivery term $term the business sends the goods, itself or with a carrier it ordered. Choose which.';
+  }
+
+  @override
+  String get goodsAbroadTitleOk => 'These goods can be invoiced';
+
+  @override
+  String get goodsAbroadTitleOpen =>
+      'Something is missing before these goods can be invoiced';
+
+  @override
+  String get goodsAbroadTitleRefused => 'These goods cannot be invoiced yet';
+
+  @override
+  String get goodsAbroadUnread =>
+      'DesKilo could not check whether these goods can be invoiced.';
+
+  @override
   String get goodsBackAction => 'Take goods back';
 
   @override
@@ -26125,8 +26260,74 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get handoverTaxPlaceWarning =>
-      'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.';
+  String get handoverTermCfr =>
+      'We pay the ship to the port; the customer bears the risk once the goods are on board.';
+
+  @override
+  String get handoverTermCif =>
+      'We pay the ship and the insurance to the port; the customer bears the risk once the goods are on board.';
+
+  @override
+  String get handoverTermCip =>
+      'We pay the carriage and the insurance to the place; the customer bears the risk once the carrier has the goods.';
+
+  @override
+  String get handoverTermCodeRefused =>
+      'This delivery term was not accepted. Choose another one, or None.';
+
+  @override
+  String get handoverTermCpt =>
+      'We pay the carriage to the place; the customer bears the risk once the carrier has the goods.';
+
+  @override
+  String get handoverTermDap =>
+      'We bring the goods to the place; the customer unloads them.';
+
+  @override
+  String get handoverTermDdp =>
+      'We bring the goods to the place and pay the import duties; the customer unloads them.';
+
+  @override
+  String get handoverTermDpu =>
+      'We bring the goods to the place and unload them.';
+
+  @override
+  String get handoverTermExw =>
+      'The customer collects the goods at the place and carries them from there.';
+
+  @override
+  String get handoverTermFas =>
+      'We bring the goods to the quay of the port, beside the ship the customer ordered.';
+
+  @override
+  String get handoverTermFca =>
+      'We hand the goods at the place to the carrier the customer ordered.';
+
+  @override
+  String get handoverTermField => 'Delivery term';
+
+  @override
+  String get handoverTermFob =>
+      'We load the goods in the port onto the ship the customer ordered.';
+
+  @override
+  String get handoverTermHint =>
+      'Says who carries the goods how far. It is printed and decides no VAT.';
+
+  @override
+  String handoverTermLine(String term) {
+    return 'Delivery term: $term';
+  }
+
+  @override
+  String get handoverTermNone => 'None';
+
+  @override
+  String get handoverTermPlaceField => 'Place of the delivery term';
+
+  @override
+  String get handoverTermPlaceMissing =>
+      'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.';
 
   @override
   String heldClassesNoEngagement(String teacher) {
@@ -50183,11 +50384,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordWentIntoOther => 'This record was joined with another one';
 
   @override
-  String get recordedPaymentsColMatched => 'Matched on';
+  String get recordedPaymentsColMatched => 'Counts from';
 
   @override
   String get recordedPaymentsEmpty =>
-      'No payments were matched to an invoice in this period.';
+      'No payment on an invoice counts in this period.';
 
   @override
   String get recordedPaymentsMore => 'Show more payments';
@@ -50769,7 +50970,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed.';
+      'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed. Reopen the period with a reason, undo the match, then close the period again.';
 
   @override
   String get refusalBankMatchSeveralPayments =>
@@ -53243,6 +53444,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The declaration\'s caution to verify before filing';
 
   @override
+  String get reportFieldMeaningDeliveryTerm =>
+      'The delivery term, code and place as entered, such as DAP Lyon';
+
+  @override
   String get reportFieldMeaningDepositInvoice =>
       'True on an invoice that asks for a deposit';
 
@@ -55478,6 +55683,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String salesNextStepByOthers(String step) {
     return 'Next step: “$step”. Someone who may issue invoices can do it.';
   }
+
+  @override
+  String get salesReportMonth => 'Month of the report';
+
+  @override
+  String get salesReportMonthHelp =>
+      'The months with a sale or a payment to report. The latest one is chosen.';
+
+  @override
+  String get salesReportMonthsReading => 'Looking for the months to report…';
 
   @override
   String salesRevisionInDraft(String revision) {

@@ -35,9 +35,9 @@ const _onlyInTheStatus = {'status_from', 'status_to'};
 
 /// What each trading document says besides its lines and totals: the value of each name in the data of the test.
 const _facts = {
-  'quote': ['issued', 'valid_until', 'purchase_order', 'buyer_reference', 'note', 'payment_terms'],
+  'quote': ['issued', 'valid_until', 'purchase_order', 'buyer_reference', 'delivery_term', 'note', 'payment_terms'],
   'order': [
-    'ordered', 'wanted', 'shipped', 'purchase_order', 'origin_quote', 'order_discount', 'handover', 'ship_to', //
+    'ordered', 'wanted', 'shipped', 'purchase_order', 'origin_quote', 'order_discount', 'handover', 'ship_to', 'delivery_term', //
     'note', 'payment_terms',
   ],
   'delivery_note': ['delivered', 'source', 'ship_to', 'carrier', 'tracking_code'],

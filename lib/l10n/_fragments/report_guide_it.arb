@@ -185,6 +185,10 @@
   "@reportFieldMeaningVatTotal": {
     "description": "#966 report guide: meaning of vat_total"
   },
+  "reportFieldMeaningDeliveryTerm": "La condizione di consegna, codice e luogo come inseriti, per esempio DAP Lione",
+  "@reportFieldMeaningDeliveryTerm": {
+    "description": "report guide: meaning of delivery_term"
+  },
   "reportFieldMeaningFinalInvoice": "Vero su una fattura che detrae una fattura di acconto",
   "@reportFieldMeaningFinalInvoice": {
     "description": "report guide: meaning of final_invoice"

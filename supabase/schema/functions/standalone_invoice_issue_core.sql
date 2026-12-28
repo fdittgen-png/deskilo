@@ -46,6 +46,8 @@ declare
   v_rentals jsonb;
   v_place text; -- the other country the building of a line stands in; null at home and where nothing was said
   v_place_vat text;
+  v_abroad jsonb; -- the answer for the goods of this invoice; null without goods and in a dry run
+  v_said jsonb;
 begin
   if p_draft.status <> 'draft' then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'draft_closed';
@@ -86,6 +88,15 @@ begin
   v_buyer_country := coalesce(nullif(v_buyer ->> 'country', ''), v_ws.country_code);
   v_site := public.document_site_for_member(v_subject.id);
   v_seller_country := public.member_issuer_country(p_workspace_id, v_subject.id);
+  -- a document with goods never reads a missing country as the home one: it asks, and only a dry run counts on
+  if v_buyer ? 'country_missing' and exists (select 1 from jsonb_array_elements(p_draft.lines) e where e ->> 'supply' = 'goods') then
+    v_buyer_country := v_seller_country;
+  end if;
+  v_buyer := v_buyer - 'country_missing';
+  if coalesce(current_setting('deskilo.goods_abroad_apart', true), '') <> '1' then
+    v_abroad := public.invoice_goods_abroad(p_draft);
+    v_missing := v_missing || array(select m from unnest(public.goods_abroad_missing(v_abroad)) m where m not like '%\_goods\_cross\_border');
+  end if;
   v_capacity := coalesce(public.invoice_legal_snapshot(
                   p_workspace_id, v_subject.id, '{}'::jsonb) ->> 'buyer_capacity', 'unknown');
   select r.id into v_default_rate from public.vat_rates r
@@ -167,6 +178,15 @@ begin
       if v_place is not null then
         v_out := jsonb_set(v_out, '{line,commercial,place_country}', to_jsonb(v_place));
       end if;
+      -- goods at home for the VAT that left the country: the line names the record. Its reason and who said it stay in the
+      -- record, because the customer reads the lines
+      if v_supply = 'goods' and v_abroad is not null then
+        select s - 'reason' - 'by' into v_said from jsonb_array_elements(v_abroad -> 'lines') l
+          join jsonb_array_elements(v_abroad -> 'said') s on s ->> 'from' = l ->> 'from' and s ->> 'to' = l ->> 'to'
+         where l -> 'line_id' = v_in -> 'line_id'
+           and (l ->> 'from' <> v_abroad ->> 'seller_country' or l ->> 'to' <> v_abroad ->> 'seller_country') limit 1;
+        if found then v_out := jsonb_set(v_out, '{line,commercial,home_vat}', v_said); end if;
+      end if;
       v_out := jsonb_set(v_out, '{line,commercial}', (v_out #> '{line,commercial}') || public.invoice_charge_fact(v_in, p_draft.lines));
       if p_draft.deposit_quote_id is not null or p_draft.deposit_order_id is not null then
         v_out := jsonb_set(v_out, '{line,commercial,deposit}', jsonb_strip_nulls(jsonb_build_object('role', 'asked',
@@ -243,6 +263,11 @@ begin
       'order', left(btrim(coalesce(p_draft.purchase_order, '')), 120)))
       || public.member_einvoice_address(v_subject.id));
 
+  -- the delivery term of the order or the quote whose goods are invoiced
+  if v_abroad ? 'term' and coalesce(p_draft.origin_order_id, p_draft.origin_quote_id) is not null
+     and exists (select 1 from jsonb_array_elements(p_draft.lines) e where e ->> 'supply' = 'goods') then
+    v_parties := v_parties || jsonb_build_object('delivery_term', (v_abroad -> 'term') - 'senders');
+  end if;
   v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);
   if v_capacity_unknown then v_essentials := array_append(v_essentials, 'buyer_capacity_unknown'::text); end if;
   -- the business has judged the VAT of its buildings abroad line by line, and their reason is the law's own: what the totals ask about

@@ -32,9 +32,8 @@ file, worked out by hand before the first run.
 | 7 A closed month stays | every answer of the month, and its journal, return, export and customer statements word for word, after the next months. Fault: a document dated into closed June | 2026-12-28 | a97d55915f |
 | 8 Each reads only its own | three owners, a member of the staff without finances and a customer: every table that carries a business, and the reading functions that need no more than a business and days. Fault: a policy that opens the invoices | 2026-12-28 | a97d55915f |
 
-Two points are marked `todo` in the file, because the app answers something else than is asked for: the cost of goods whose VAT cannot be
-deducted (June), and money of a customer that is entered days after it came, which the journal posts on the day of the entry (July). The
-first of them is the one difference the comparisons name: the lots of B cost 4.19 less than the bills say.
+One point is marked `todo` in the file, because the app answers something else than is asked for: the cost of goods whose VAT cannot be
+deducted (June). It is also the one difference the comparisons name: the lots of B cost 4.19 less than the bills say.
 
 ## What people still have to show
 

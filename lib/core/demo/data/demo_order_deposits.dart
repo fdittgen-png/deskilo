@@ -20,6 +20,7 @@ import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
 import 'fake_customer_order_rows.dart';
 import 'money/demo_payment_apply.dart';
+import 'money/demo_payment_day.dart';
 import 'money/demo_waiting_match.dart' show demoPaidInClosedBooks;
 import 'quotes/demo_invoice_through_money.dart';
 import 'quotes/demo_quote_deposits.dart';
@@ -396,8 +397,8 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
     final invoice = await _issue(workspaceId, o, draft, 'order-deposit-$credit', a.amountMinor,
         by: (paymentId: credit, percent: null));
     a.depositMissing = null;
-    final now = _money.clock();
-    final paid = a.input.paidOn;
+    final document = _money.invoices.firstWhere((i) => i.id == invoice.invoiceId);
+    final payment = _money.ledger.firstWhere((e) => e.id == credit);
     _money
       ..usePayment(credit, a.amountMinor)
       // the money was confirmed already: assigning it to its own deposit invoice asks nobody a second time
@@ -406,11 +407,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
         paidCents: a.amountMinor,
         resolution: MatchResolution.exact.wire,
         paymentLedgerId: credit,
-        // the VAT falls due on the day the money came in; where the books of that day are closed meanwhile it stays in the
-        // open period
-        matchedAt: paid.isBefore(_commands.today) && !(_money.booksClosedOn?.call(paid) ?? false)
-            ? DateTime(paid.year, paid.month, paid.day, 12)
-            : now,
+        matchedAt: demoPaymentDay(_money, document, payment, ofOrder: true),
       );
     return PaymentDeposit(PaymentDepositState.made, vatMinor: draft.vat);
   }
@@ -520,7 +517,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
         lines: made.lines,
       ),
       (totalCents: amount, currency: _orders.currency, digestKey: 'deposit-${o.id}'),
-      askedFor: made.kinds,
+      deposit: (kinds: made.kinds, quoteId: null, orderId: o.id),
     );
     _open[o.id] = (
       draftId: prepared.draftId,

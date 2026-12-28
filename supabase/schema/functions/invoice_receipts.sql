@@ -35,7 +35,8 @@ AS $function$
   ), known as (
     -- the last payment the books knew when the period was closed
     select distinct on (m.id, s.invoice_id) m.id as period_id, m.period_from, m.period_to, s.invoice_id as payer_id, s."position" as pos, s.paid_at, s.day, s.to_cents
-      from marked m join standing s on s.paid_at <= m.closed_at
+      from marked m join standing s on coalesce((select p.booked_at from public.invoice_match_payments p
+                                                 where p.invoice_id = s.invoice_id and p.payment_ledger_id = s.payment_ledger_id), s.paid_at) <= m.closed_at
      order by m.id, s.invoice_id, s."position" desc
   ), kept as (
     -- Only where that payment lies in the period does the period show the invoice: the sum so far, less what was paid
