@@ -285,7 +285,7 @@ do $g$ begin
   perform set_config('q.h', pg_temp.quote(1, 101, jsonb_build_array(pg_temp.line('100', 301, 471))), false);
   perform pg_temp.ask(1, 101, current_setting('q.h'), 30, null);
 end $g$;
-select is(pg_temp.ask(4, 102, current_setting('q.g'), 30, null), 'ERR DKQ18 {"reason": "country", "country": "DE"}', 'another country is refused with a code of its own');
+select is(pg_temp.ask(4, 102, current_setting('q.g'), 30, null), 'ERR DKQ18 {"reason": "country", "country": "IT"}', 'another country is refused with a code of its own');
 select throws_ok(format('update public.standalone_invoice_drafts set due_on = due_on where deposit_quote_id = %L', current_setting('q.h')),
                  'DKQ09', null, 'the deposit''s draft changes only through the quote');
 select is(pg_temp.issue(current_setting('q.h'), '99', 561) like 'ERR DKQ02%', true, 'a draft changed since its preview is not issued');

@@ -2,7 +2,7 @@
 -- Deposit invoices in Germany, Austria and Spain (1473): which document a payment in advance gets, on which day its VAT is
 -- stated in the return, and what the final invoice takes off. Rolled back.
 begin;
-select plan(3);
+select plan(18);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00570020' || lpad(n::text, 4, '0'))::uuid;
@@ -169,8 +169,93 @@ begin
 end $f$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
-select is(pg_temp.answered_in('DE', 'DE136695976'), 'ERR DKQ18, ERR DKQ18, false', 'Germany: no deposit on a quote, on an order or for an appointment');
-select is(pg_temp.answered_in('AT', 'ATU13585627'), 'ERR DKQ18, ERR DKQ18, false', 'Austria: the same');
-select is(pg_temp.answered_in('ES', 'ESB12345674'), 'ERR DKQ18, ERR DKQ18, false', 'Spain: the same');
+
+-- the return of the business as a list: the day counted from today, the rate and the amount with VAT, of the invoices [p_ids]
+create function pg_temp.stated(p_ids text[]) returns text language sql as $$
+  select coalesce(string_agg((p.tax_point - pg_temp.today()) || ': ' || p.percent || '% ' || p.gross_cents || '/' || (p.gross_cents - p.net_cents), ', '
+           order by p.tax_point, p.percent desc, p.gross_cents desc), 'nothing')
+    from public.vat_return_parts(pg_temp.u(101), '2000-01-01', '2100-01-01') p where p.invoice_id::text = any (p_ids)
+$$;
+-- a deposit of [p_percent] per cent asked on a quote or on an order; answers its invoice
+create function pg_temp.asked(p_kind text, p_id text, p_percent int, p_r int) returns text language plpgsql as $f$
+declare v jsonb;
+begin
+  v := pg_temp.must(1, format('select public.prepare_%s_deposit_v1(%L, %L, %s, null, %L)::text', p_kind, pg_temp.u(101), p_id, p_percent, pg_temp.today() + 10))::jsonb;
+  return pg_temp.must(1, format('select public.issue_%s_deposit_v1(%L, %L, %s, %L%s)::text', p_kind, pg_temp.u(101), p_id, v ->> 'draft_revision', pg_temp.u(p_r),
+    case when p_kind = 'order' then ', null' else '' end))::jsonb ->> 'invoice_id';
+end $f$;
+-- [p_cents] of invoice [p_i] came in [p_ago] days before today
+create function pg_temp.money(p_i text, p_cents int, p_ago int, p_r int) returns void language sql as $$
+  select pg_temp.must(1, format('select public.take_invoice_payment_v1(%L, %L, %s, ''bank_transfer'', %L, '''', %L)::text', pg_temp.u(101), p_i, p_cents,
+    pg_temp.today() - p_ago, pg_temp.u(p_r)))
+$$;
+-- the reduced rate of 10 % becomes [p_percent] today
+create function pg_temp.rate_becomes(p_percent int) returns void language plpgsql as $f$
+begin
+  update public.vat_rates set valid_to = pg_temp.today() where id = pg_temp.u(302);
+  insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from, supersedes_id)
+  values (pg_temp.u(309), pg_temp.u(101), 'New', p_percent, 'S', false, true, pg_temp.today(), pg_temp.u(302));
+end $f$;
+-- the walk [p_what] in [p_country], undone after it; answers what it noted, step by step
+create function pg_temp.walk(p_what text, p_country text, p_vat_id text, p_option text default null) returns text language plpgsql as $f$
+declare v_said text; v_d text; v_o text; v_f text;
+begin
+  begin
+    perform pg_temp.move_to(p_country, p_vat_id);
+    if p_option is not null then update public.workspaces set invoice_legal = jsonb_build_object('vat_tax_point', p_option, 'vat_exigibility', 'payment') where id = pg_temp.u(101); end if;
+    if p_what = 'paid' then
+      v_o := pg_temp.accepted_quote(jsonb_build_array(pg_temp.line('1200')));
+      v_d := pg_temp.asked('quote', v_o, 25, 501);
+      v_said := 'asked ' || pg_temp.stated(array[v_d]);
+      perform pg_temp.money(v_d, 12000, 9, 502);
+      v_said := v_said || ' | part ' || pg_temp.stated(array[v_d]);
+      perform pg_temp.money(v_d, 18000, 4, 503);
+      v_said := v_said || ' | full ' || pg_temp.stated(array[v_d]);
+    elsif p_what = 'final' then
+      v_o := pg_temp.new_order(jsonb_build_array(pg_temp.line('1200')));
+      v_d := pg_temp.asked('order', v_o, 25, 511);
+      perform pg_temp.money(v_d, 30000, 4, 512);
+      v_f := pg_temp.final_invoice(v_o, 513);
+      v_said := pg_temp.stated(array[v_d]) || ' | final ' || pg_temp.stated(array[v_f]);
+      if p_option = 'cash' then
+        perform pg_temp.money(v_f, 90000, 0, 514);
+        v_said := v_said || ' | paid ' || pg_temp.stated(array[v_f]);
+      end if;
+    elsif p_what like 'rate %' then
+      v_o := pg_temp.new_order(jsonb_build_array(pg_temp.line('1000', 302) || '{"basis": "net"}'));
+      v_d := pg_temp.asked('order', v_o, split_part(p_what, ' ', 3)::int, 521);
+      perform pg_temp.money(v_d, 1100 * split_part(p_what, ' ', 3)::int, 4, 522);
+      perform pg_temp.rate_becomes(split_part(p_what, ' ', 2)::int);
+      v_f := pg_temp.final_invoice(v_o, 523);
+      v_said := case when v_f like 'missing%' then v_f else (select i.total_cents::text from public.invoices i where i.id::text = v_f)
+        || ' | ' || pg_temp.stated(array[v_f]) end;
+    end if;
+    raise exception 'back' using errcode = 'P0777', detail = v_said;
+  exception when sqlstate 'P0777' then get stacked diagnostics v_said = pg_exception_detail; end;
+  return v_said;
+end $f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+select is(pg_temp.answered_in('DE', 'DE136695976') like '{%, {%, false', true, 'Germany: a deposit is asked on a quote and on an order, not for an appointment');
+select is(pg_temp.walk('paid', 'DE', 'DE136695976'), 'asked nothing | part -9: 20% 12000/2000 | full -9: 20% 12000/2000, -4: 20% 18000/3000',
+  'Germany: nothing while it is unpaid, and each part on the day of its money');
+select is(pg_temp.walk('final', 'DE', 'DE136695976'), '-4: 20% 30000/5000 | final 0: 20% 90000/15000', 'Germany: the final invoice states what is left, in its own period');
+select is(pg_temp.walk('final', 'DE', 'DE136695976', 'cash'), '-4: 20% 30000/5000 | final nothing | paid 0: 20% 90000/15000', 'Germany, cash accounting: the deposit counts once');
+select is(pg_temp.answered_in('AT', 'ATU13585627') like '{%, {%, false', true, 'Austria: a deposit is asked on a quote and on an order, not for an appointment');
+select is(pg_temp.walk('paid', 'AT', 'ATU13585627'), 'asked nothing | part -9: 20% 12000/2000 | full -9: 20% 12000/2000, -4: 20% 18000/3000',
+  'Austria: nothing while it is unpaid, and each part on the day of its money');
+select is(pg_temp.walk('final', 'AT', 'ATU13585627'), '-4: 20% 30000/5000 | final 0: 20% 90000/15000', 'Austria: the final invoice states what is left, in its own period');
+select is(pg_temp.walk('final', 'AT', 'ATU13585627', 'cash'), '-4: 20% 30000/5000 | final nothing | paid 0: 20% 90000/15000', 'Austria, cash accounting: the deposit counts once');
+select is(pg_temp.answered_in('ES', 'ESB12345674') like '{%, {%, false', true, 'Spain: a deposit is asked on a quote and on an order, not for an appointment');
+select is(pg_temp.walk('paid', 'ES', 'ESB12345674'), 'asked nothing | part -9: 20% 12000/2000 | full -9: 20% 12000/2000, -4: 20% 18000/3000',
+  'Spain: nothing while it is unpaid, and each part on the day of its money');
+select is(pg_temp.walk('final', 'ES', 'ESB12345674'), '-4: 20% 30000/5000 | final 0: 20% 90000/15000', 'Spain: the final invoice states what is left, in its own period');
+select is(pg_temp.walk('final', 'ES', 'ESB12345674', 'cash'), '-4: 20% 30000/5000 | final ' || (make_date(extract(year from pg_temp.today())::int + 1, 12, 31) - pg_temp.today()) || ': 20% 90000/15000 | paid 0: 20% 90000/15000', 'Spain, cash accounting: the deposit counts once');
+select is((select count(*) from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country in ('IT', 'BE')), 0::bigint, 'Italy and Belgium keep their sentence');
+select is(pg_temp.walk('rate 12 10', 'DE', 'DE136695976'), '101000 | 0: 12% 112000/12000, 0: 10% -11000/-1000', 'Germany: the new rate for the whole sale, and the deposit off with its own tax');
+select is(pg_temp.walk('rate 12 99', 'DE', 'DE136695976'), '3100 | 0: 12% 112000/12000, 0: 10% -108900/-9900', 'Germany: also when nearly all of it was paid before');
+select is(pg_temp.walk('rate 5 99', 'DE', 'DE136695976'), 'missing ["deposit_exceeds"]', 'Germany: a deposit above the whole sale stays refused');
+select is(pg_temp.walk('rate 12 10', 'AT', 'ATU13585627'), 'missing ["deposit_exceeds"]', 'Austria: no rule is recorded, so the final invoice is refused');
+select is(pg_temp.walk('rate 12 10', 'ES', 'ESB12345674'), 'missing ["deposit_exceeds"]', 'Spain: the same');
 select * from finish();
 rollback;

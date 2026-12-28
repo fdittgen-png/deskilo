@@ -46,6 +46,11 @@ begin
     from jsonb_array_elements(p_deducted) with ordinality e (l, o);
   v_shares := public.deposit_shares(v_ws.id, v_day, to_jsonb(v_sold), v_deposits);
   if not exists (select 1 from jsonb_array_elements(v_shares) s where (s ->> 'changed')::boolean) or not public.deposit_rate_kept(v_ws.id) then
+    if public.deposit_new_rate_whole(v_ws.id) and exists (select 1 from jsonb_array_elements(v_shares) s where (s ->> 'changed')::boolean) then
+      if exists (select 1 from jsonb_array_elements(v_shares) s where (s ->> 'rest')::bigint > 0) then return null; end if;
+      return jsonb_build_object('corrected', (select jsonb_agg(v_deposits -> ((s ->> 'o')::int - 1) #> '{l,commercial,line_id}')
+                                                from jsonb_array_elements(v_shares) s where (s ->> 'changed')::boolean));
+    end if;
     return '[]'::jsonb;
   end if;
 
