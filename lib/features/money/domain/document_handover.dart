@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// How the goods of a quote or an order change hands, and where they go: two keys of the document's header store. The
+// How the goods of a quote or an order change hands, where they go and by which delivery term: keys of the document's header store. The
 // server takes the addresses, copies of what the customer's record says when they are chosen; an app only chooses which.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import 'customer_address.dart';
+import 'delivery_term.dart';
 
 /// How the goods of a document change hands.
 enum DeliveryMode {
@@ -94,14 +95,14 @@ class HandoverAddress {
   bool get taken => [draft.street, draft.postalCode, draft.city].any((part) => part.isNotEmpty);
 }
 
-/// The two keys of a document's header, read and changed together.
+/// The keys of a document's header that say how its goods reach the customer, read and changed together.
 @immutable
 class DocumentHandover {
   const DocumentHandover([this._values = const {}]);
 
-  /// The two keys of [header]; every other key is left out.
+  /// These keys of [header]; every other key is left out.
   factory DocumentHandover.of(Map<String, Object?> header) => DocumentHandover({
-    for (final key in const [modeKey, addressesKey])
+    for (final key in const [modeKey, addressesKey, termKey])
       if (header.containsKey(key)) key: header[key],
   });
 
@@ -110,6 +111,9 @@ class DocumentHandover {
 
   /// The header key of the addresses, as the server names it (also in what it refuses).
   static const addressesKey = 'addresses';
+
+  /// The header key of the delivery term, as the server names it (also in what it refuses).
+  static const termKey = 'delivery_term';
 
   /// The fact the server names when the address chosen is none of the customer's, or none is there.
   static const addressFact = 'delivery_address';
@@ -128,6 +132,12 @@ class DocumentHandover {
     _ => null,
   };
 
+  /// The delivery term, such as DAP Lyon; null when the document names none.
+  DeliveryTerm? get term => DeliveryTerm.of(_values[termKey]);
+
+  /// The document with [term]; null takes the stored one away, which a key left out would not.
+  DocumentHandover withTerm(DeliveryTerm? term) => DocumentHandover({..._values, termKey: term?.toWire()});
+
   /// The document with its goods changing hands as [mode] says. The addresses stay: the server drops them for a mode
   /// that needs none.
   DocumentHandover withMode(DeliveryMode mode) => DocumentHandover({..._values, modeKey: mode.wire});
@@ -139,7 +149,7 @@ class DocumentHandover {
     addressesKey: {'delivery': HandoverAddress(addressId: addressId).toWire()},
   });
 
-  /// The two keys as a save takes them; a key the document never named is left out, so the server decides it. Addresses
+  /// The keys as a save takes them; a key the document never named is left out, so the server decides it. Addresses
   /// sent back as they were read change nothing.
   Map<String, Object?> toWire() => {..._values};
 }

@@ -4,6 +4,11 @@
 // marks of supabase/tests/database/goods_abroad.sql are the table both answer to. Below it the answer as a page reads it.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'delivery_term.dart';
+import 'goods_sender.dart';
+
+export 'goods_sender.dart';
+
 /// The answer for the goods of one line of a document.
 enum GoodsAbroadAnswer {
   /// The line can be invoiced.
@@ -55,26 +60,6 @@ GoodsAbroadAnswer goodsAbroadAnswer({
   return GoodsAbroadAnswer.homeVat;
 }
 
-/// Who sends goods that cross a border.
-enum GoodsSender {
-  business('business'),
-  customer('customer'),
-
-  /// A carrier the business ordered.
-  carrierBusiness('carrier_business'),
-
-  /// A carrier the customer ordered.
-  carrierCustomer('carrier_customer');
-
-  const GoodsSender(this.wire);
-
-  /// The server's word.
-  final String wire;
-
-  /// The sender the server calls [word]; null for a word this app does not know.
-  static GoodsSender? of(String word) => values.where((s) => s.wire == word).firstOrNull;
-}
-
 /// One goods line of the answer: where it goes, and what can be said of it.
 typedef GoodsAbroadLine = ({String from, String to, String? addressId, GoodsAbroadAnswer answer});
 
@@ -89,6 +74,7 @@ class GoodsAbroad {
     required this.addressMay,
     required this.lines,
     required this.said,
+    this.term,
   });
 
   /// Reads `goods_abroad`; null for a document without goods and for a server that does not answer it.
@@ -113,6 +99,7 @@ class GoodsAbroad {
           ),
       ],
       said: saidOf(r.raw('said')),
+      term: DeliveryTerm.of(r.raw('term')),
     );
   }
 
@@ -139,6 +126,9 @@ class GoodsAbroad {
 
   /// What was said about the home VAT, the latest of each way.
   final List<GoodsHomeVatSaid> said;
+
+  /// The delivery term of the document, whose sender is proposed to whoever confirms the home VAT; it changes no answer.
+  final DeliveryTerm? term;
 
   /// Whether a line has the answer [answer].
   bool has(GoodsAbroadAnswer answer) => lines.any((l) => l.answer == answer);

@@ -163,6 +163,7 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
           : answers.every((a) => a == GoodsAbroadAnswer.ok.word)
           ? 'ok'
           : 'open',
+      'term': ?DocumentHandover.of(document.header).term?.toWire(),
     };
   }
 

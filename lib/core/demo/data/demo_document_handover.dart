@@ -48,6 +48,12 @@ class DemoDocumentHandover {
     if (header[DocumentHandover.modeKey] case final mode? when DeliveryMode.of('$mode') == DeliveryMode.unknown) {
       refuse(DocumentHandover.modeKey);
     }
+    if (header[DocumentHandover.termKey] != null) {
+      final named = DocumentHandover.of(header).term;
+      if (named == null) refuse(DocumentHandover.termKey);
+      if (named.refused case final part?) refuse(part);
+      header = {...header, DocumentHandover.termKey: named.toWire()};
+    }
     final rest = {...header}..remove(DocumentHandover.addressesKey);
     if (header[DocumentHandover.modeKey] != DeliveryMode.delivered.wire) return rest;
     final held = header[DocumentHandover.addressesKey];
