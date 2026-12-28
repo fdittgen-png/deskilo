@@ -2,12 +2,14 @@
 //
 // A notice never covers the bar it reports on: a bar at the end of a page says how high it is for as long as it is there,
 // and a notice stands above it (#4646), whether the bar fills the width or floats.
+import 'package:deskilo/core/trace/refusal_action.dart';
 import 'package:deskilo/core/ui/app_durations.dart';
 import 'package:deskilo/core/ui/app_snack.dart';
 import 'package:deskilo/core/ui/kit/bottom_action_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/let_go.dart';
 import 'me_kit/me_host.dart';
 
 Widget _page({required double? bar}) => Scaffold(
@@ -17,6 +19,15 @@ Widget _page({required double? bar}) => Scaffold(
         child: Builder(
           builder: (context) =>
               TextButton(onPressed: () => AppSnack.success(context, 'paid'), child: const Text('pay')),
+        ),
+      ),
+      Align(
+        alignment: Alignment.topRight,
+        child: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => AppSnack.error(context, 'refused', wayOut: RefusalAction.run('Enter the number', () {})),
+            child: const Text('refuse'),
+          ),
         ),
       ),
       if (bar != null)
@@ -65,6 +76,22 @@ void main() {
     await tester.pump(AppDurations.notice);
     await tester.pumpAndSettle();
     expect(find.text('paid'), findsNothing);
+  });
+
+  testWidgets('a notice on the screen is not lost when memory is cleaned up: it moves up and closes on a press', (
+    tester,
+  ) async {
+    await pumpInMe(tester, const _Choosing());
+    await tester.tap(find.text('refuse'));
+    await tester.pumpAndSettle();
+    await tester.runAsync(throwAwayWhatNobodyHolds);
+    await tester.tap(find.text('choose'));
+    await tester.pumpAndSettle();
+    expect(find.text('refused'), findsOneWidget);
+    expect(tester.getRect(find.text('refused')).bottom, lessThan(tester.getRect(find.byKey(const ValueKey('bar'))).top));
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(find.text('refused'), findsNothing);
   });
 
   testWidgets('a notice stands above a floating bar, and at the foot of the page once the bar has gone', (
