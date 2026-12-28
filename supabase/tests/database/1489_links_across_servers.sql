@@ -3,7 +3,7 @@
 -- send them. The list of servers, the invitation, its opening and claim with every refusal, the agreement with an answer that is
 -- lost, pause, resume, end, messages late or twice or changed, then the same from the side that accepts. Rolled back.
 begin;
-select plan(145);
+select plan(146);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8489-%s', lpad(n::text, 12, '0'))::uuid
@@ -147,6 +147,9 @@ select pg_temp.keep('answer', pg_temp.claimed('link.claim', 33)::text);
 select is(pg_temp.v('answer')::jsonb ->> 'outcome', 'applied', 'the claim is taken');
 select is((select state from public.remote_business_links where link_id = pg_temp.v('link')::uuid), 'waiting_us', 'and now this business has to agree');
 select is((jsonb_path_query_first(pg_temp.as_user(1, 'select public.my_waiting_v1()::text')::jsonb, '$[*] ? (@.workspace_id == $w)', jsonb_build_object('w', pg_temp.v('ws'))) #>> '{other_servers,count}'), '1', 'which waits in the list of who may agree');
+update public.workspaces set feature_flags = feature_flags || '{"businessesOnOtherServers": false}' where id = pg_temp.v('ws')::uuid;
+select is((jsonb_path_query_first(pg_temp.as_user(1, 'select public.my_waiting_v1()::text')::jsonb, '$[*] ? (@.workspace_id == $w)', jsonb_build_object('w', pg_temp.v('ws'))) #>> '{other_servers,count}'), '0', 'but not while the function is off');
+update public.workspaces set feature_flags = feature_flags || '{"businessesOnOtherServers": true}' where id = pg_temp.v('ws')::uuid;
 select is(pg_temp.claimed('link.claim', 33), jsonb_build_object('outcome', 'duplicate', 'answer', pg_temp.v('answer')::jsonb -> 'answer'), 'its answer was lost: the same claim gets the same answer');
 select is(pg_temp.claimed('link.claim', 34) ->> 'outcome', 'invitation_used', 'a third business with the same invitation: used');
 select is((select count(*) from vault.decrypted_secrets where decrypted_secret = pg_temp.v('ticket'))::int, 0, 'the ticket is gone');

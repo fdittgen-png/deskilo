@@ -1461,7 +1461,7 @@ $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
 
 -- a connection with a business on another server waits for this side, or a message did not arrive: one entry each
--- restates 1437: 25 of 160 lines change
+-- restates 1437: 26 of 161 lines change
 create or replace function public.my_waiting_v1()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1591,6 +1591,7 @@ begin
                                          (l.state = 'waiting_us' and public.is_admin_of(l.workspace_id), l.created_datetime),
                                          (h.link_id is not null and public.is_admin_of(l.workspace_id), null)) w(waits, since)
              where me.user_id = auth.uid() and me.status = 'active' and w.waits
+               and public.feature_effective(me.workspace_id, 'businessesOnOtherServers')
                and public.has_permission(me.workspace_id, case l.side when 'buyer' then 'managePurchases' else 'manageBillingCustomers' end)
              group by 1) x;
   exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
