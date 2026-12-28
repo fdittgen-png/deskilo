@@ -20,6 +20,7 @@ import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/currency_field.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/field_pair.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/employment_commands.dart';
 import '../../domain/employment.dart';
@@ -163,21 +164,36 @@ class _TermDraft {
     };
   }
 
-  /// The two days, and under the first one what new terms do to the open ones of [read].
+  /// The two days, and under them what new terms do to the open ones of [read].
   List<Widget> days(Employment read, VoidCallback refresh) {
     final from = first;
     final ends = term == null && from != null && read.openBefore(from) != null;
     return [
-      AppDateField(
-        key: const ValueKey('employment-first'),
-        label: l10n.bookPeriodsFrom,
-        fieldKey: _Field.first.name,
-        value: first,
-        isRequired: needsFirst,
-        onChanged: (day) {
-          first = day.date;
-          refresh();
-        },
+      FieldPair(
+        labels: (l10n.bookPeriodsFrom, l10n.bookPeriodsTo),
+        minRoom: FieldPairMetrics.pairMinWidth,
+        first: AppDateField(
+          key: const ValueKey('employment-first'),
+          label: l10n.bookPeriodsFrom,
+          fieldKey: _Field.first.name,
+          value: first,
+          isRequired: needsFirst,
+          onChanged: (day) {
+            first = day.date;
+            refresh();
+          },
+        ),
+        second: AppDateField(
+          key: const ValueKey('employment-last'),
+          label: l10n.bookPeriodsTo,
+          helper: l10n.employmentLastDayHelper,
+          fieldKey: _Field.last.name,
+          value: last,
+          onChanged: (day) {
+            last = day.date;
+            refresh();
+          },
+        ),
       ),
       if (ends) ...[
         const FormGap.small(),
@@ -186,39 +202,30 @@ class _TermDraft {
           key: const ValueKey('employment-ends-open'),
         ),
       ],
-      const FormGap(),
-      AppDateField(
-        key: const ValueKey('employment-last'),
-        label: l10n.bookPeriodsTo,
-        helper: l10n.employmentLastDayHelper,
-        fieldKey: _Field.last.name,
-        value: last,
-        onChanged: (day) {
-          last = day.date;
-          refresh();
-        },
-      ),
     ];
   }
 
   /// The fields of what the pay office is told.
   List<Widget> payFields(VoidCallback refresh) => [
-    AppAmountField(
-      key: const ValueKey('employment-amount'),
-      controller: fields.of(_Field.amount),
-      label: l10n.employmentAmount,
-      helper: l10n.employmentAmountHelper,
-      fieldKey: _Field.amount.name,
-      currency: currency,
-      allowNegative: false,
-    ),
-    const FormGap(),
-    CurrencyField(
-      controller: fields.of(_Field.currency),
-      label: l10n.employmentCurrency,
-      fieldKey: _Field.currency.name,
-      textKey: const ValueKey('employment-currency'),
-      onChanged: (_) => refresh(),
+    FieldPair(
+      labels: (l10n.employmentAmount, l10n.employmentCurrency),
+      minRoom: FieldPairMetrics.pairMinWidth,
+      first: AppAmountField(
+        key: const ValueKey('employment-amount'),
+        controller: fields.of(_Field.amount),
+        label: l10n.employmentAmount,
+        helper: l10n.employmentAmountHelper,
+        fieldKey: _Field.amount.name,
+        currency: currency,
+        allowNegative: false,
+      ),
+      second: CurrencyField(
+        controller: fields.of(_Field.currency),
+        label: l10n.employmentCurrency,
+        fieldKey: _Field.currency.name,
+        textKey: const ValueKey('employment-currency'),
+        onChanged: (_) => refresh(),
+      ),
     ),
     const FormGap(),
     AppTextField(
