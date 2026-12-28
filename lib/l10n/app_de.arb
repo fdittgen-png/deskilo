@@ -12765,6 +12765,10 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "flatRateAssociations": "Die für Vereine (Art. 86 des Gesetzesdekrets 117/2017)",
+  "flatRateAssociationsHint": "Art. 86 gilt für eingetragene Freiwilligenorganisationen und Vereine zur sozialen Förderung, die ihn gewählt haben. Entscheiden Sie das mit Ihrer Beratung: Die App prüft es nicht.",
+  "flatRateOrdinary": "Die gewöhnliche oder keine",
+  "flatRateQuestion": "Welche Pauschalregelung gilt für Sie?",
   "floorSiteBetween": "{site}, {from} bis {to}",
   "floorSiteDayAhead": "Eine Etage zieht heute um oder an einem vergangenen Tag. Wählen Sie einen früheren Tag.",
   "floorSiteDayClosed": "Die Bücher sind für diesen Tag geschlossen. Der erste offene Tag ist der {day}.",

@@ -157,6 +157,23 @@ void main() {
     expect(saved.taxExemptionReason, 'Franchise en base de TVA');
   });
 
+  testWidgets('an Italian business without VAT chooses art. 86 and leaves it again', (tester) async {
+    final repo = FakeWorkspaceRepository.withWorkspace();
+    repo.workspaces[0] = repo.workspaces[0].copyWith(countryCode: 'IT', vatRegime: 'exempt');
+    await pumpIdentity(tester, workspace: repo);
+    for (final (choice, stored) in const [('associations', 'associations'), ('ordinary', null)]) {
+      await tester.ensureVisible(find.byKey(ValueKey('legal-identity-flat-rate-$choice')));
+      await tester.pump();
+      await tester.tap(find.byKey(ValueKey('legal-identity-flat-rate-$choice')));
+      await tester.pump();
+      await reveal(tester, const ValueKey('legal-identity-save'));
+      await tester.tap(find.byKey(const ValueKey('legal-identity-save')));
+      await tester.pump();
+      await tester.pump(_menuAnimation);
+      expect(repo.workspaces.single.invoiceLegal['flat_rate_regime'], stored);
+    }
+  });
+
   testWidgets('three changes of the answer about VAT keep both numbers', (tester) async {
     final workspace = await pumpIdentity(tester);
     await tester.enterText(find.byKey(const ValueKey('legal-identity-legal-id')), '812345678');

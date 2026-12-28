@@ -5240,6 +5240,7 @@ constraint workspaces.workspaces_currency_code_check CHECK ((currency_code ~ '^[
 constraint workspaces.workspaces_default_locale_check CHECK ((char_length(default_locale) <= 5))
 constraint workspaces.workspaces_desk_opacity_check CHECK (((desk_opacity >= 20) AND (desk_opacity <= 100)))
 constraint workspaces.workspaces_environment_check CHECK ((environment = ANY (ARRAY['dev'::text, 'prod'::text])))
+constraint workspaces.workspaces_flat_rate_regime_known CHECK ((COALESCE((invoice_legal ->> 'flat_rate_regime'::text), 'associations'::text) = 'associations'::text))
 constraint workspaces.workspaces_invitation_template_check CHECK ((char_length(invitation_template) <= 2000))
 constraint workspaces.workspaces_invite_code_key UNIQUE (invite_code)
 constraint workspaces.workspaces_legal_id_check CHECK ((char_length(legal_id) <= 30))
@@ -6467,8 +6468,8 @@ routine public.invoice_legacy_line_labels(p_lines jsonb, p_format_locale text) -
 routine public.invoice_legal_freeze() -> trigger | function | definer | volatile | exec:service_role | body:67311434d5a5
 routine public.invoice_legal_language_freeze() -> trigger | function | definer | volatile | exec:service_role | body:976f3fd583ac
 routine public.invoice_legal_paper_freeze() -> trigger | function | definer | volatile | exec:service_role | body:c90f7f5e0358
-routine public.invoice_legal_snapshot(p_workspace_id uuid, p_member_id uuid, p_parties jsonb) -> jsonb | function | definer | stable | exec:service_role | body:814ac0747b30
-routine public.invoice_legal_snapshot_credited(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:f0b9c5825730
+routine public.invoice_legal_snapshot(p_workspace_id uuid, p_member_id uuid, p_parties jsonb) -> jsonb | function | definer | stable | exec:service_role | body:0a90b3b59e89
+routine public.invoice_legal_snapshot_credited(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:05ab280efe10
 routine public.invoice_legal_snapshot_ruled(p_invoice invoices) -> jsonb | function | definer | stable | exec:service_role | body:15d849abca77
 routine public.invoice_line_abroad(p_line jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:d1ab72cdbdcd
 routine public.invoice_line_description(p_line jsonb) -> text | function | invoker | immutable | exec:service_role | body:d7cbcac20db2
@@ -7320,7 +7321,7 @@ routine public.practitioner_busy_times(p_workspace_id uuid, p_practitioner_id uu
 routine public.premises_lease_json(l premises_leases) -> jsonb | function | definer | stable | exec:service_role | body:5a4a5ae8ff5a
 routine public.premises_leases_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bffbb07cafb1
 routine public.prepare_einvoice_test_v1(p_workspace_id uuid, p_provider text, p_actor uuid, p_by_name text, p_format text, p_hash text, p_file_name text, p_mime_type text, p_bytes bytea, p_declared jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:15e2568b2c89
-routine public.prepare_einvoice_v1(p_workspace_id uuid, p_invoice_id uuid, p_provider text, p_destination text, p_environment text, p_actor uuid, p_by_name text, p_format text, p_hash text, p_file_name text, p_mime_type text, p_receiver_scheme text, p_receiver_id text, p_bytes bytea, p_declared jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:e24212c31a0f
+routine public.prepare_einvoice_v1(p_workspace_id uuid, p_invoice_id uuid, p_provider text, p_destination text, p_environment text, p_actor uuid, p_by_name text, p_format text, p_hash text, p_file_name text, p_mime_type text, p_receiver_scheme text, p_receiver_id text, p_bytes bytea, p_declared jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:8b6b1a876e52
 routine public.prepare_order_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_percent numeric, p_amount_minor bigint, p_due_on date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:98889017e2ed
 routine public.prepare_order_invoice_v1(p_workspace_id uuid, p_order_id uuid, p_service_date date, p_due_on date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ee728d6112f3
 routine public.prepare_quote_conversion_v1(p_workspace_id uuid, p_quote_id uuid, p_service_date date, p_due_on date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:112aa9955431

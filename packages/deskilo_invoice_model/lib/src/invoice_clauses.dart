@@ -41,6 +41,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
 import 'clause_terms.dart';
+import 'flat_rate_regime.dart';
 import 'invoice_legal.dart';
 import 'payment_terms.dart';
 import 'report_strings.dart';
@@ -199,6 +200,7 @@ class LegalClauseSnapshot {
     this.vatExigibility = 'invoice',
     this.goodsExigibility = '',
     this.notesOn = '',
+    this.flatRateRegime = '',
     this.fingerprint = '',
     this.terms,
   });
@@ -230,6 +232,9 @@ class LegalClauseSnapshot {
   /// The day whose statutory notes a credit note prints (`notes_on`): that of the invoice it credits. Empty where the
   /// document's own day decides.
   final String notesOn;
+
+  /// The flat-rate regime of the seller at issue ([associationsFlatRate]), empty for the ordinary one.
+  final String flatRateRegime;
   final String fingerprint;
 
   /// #4522 -- the payment-term profile in force at issue; null where the invoice was issued under none, and then the clauses
@@ -257,6 +262,7 @@ class LegalClauseSnapshot {
       vatExigibility: r.stringOr('vat_exigibility', 'invoice'),
       goodsExigibility: r.stringOr(goodsExigibilityKey),
       notesOn: r.stringOr(notesDayKey),
+      flatRateRegime: r.stringOr(flatRateRegimeKey),
       fingerprint: r.stringOr('fingerprint'),
       terms: ClauseTerms.fromJson(r.objectOrEmpty('terms')),
     );

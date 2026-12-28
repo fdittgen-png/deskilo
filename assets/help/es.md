@@ -8286,6 +8286,28 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 
 **Véase también:** [Número de IVA](help:user.money.vat.number) · [Número de registro](help:user.money.legal.legal-id)
 
+### Régimen a tanto alzado en Italia
+
+**Público:** Propietario
+
+Una empresa italiana que no cobra IVA indica qué régimen a tanto alzado tiene. La respuesta decide la mención de sus facturas y el código del régimen en sus facturas electrónicas.
+
+**Pasos**
+
+1. Abra [Identidad legal y facturación electrónica](app:/legal-identity).
+2. En **¿Cobra IVA?**, elija una de las dos respuestas sin IVA.
+3. En **¿Qué régimen a tanto alzado tiene?**, deje **El ordinario, o ninguno** o elija **El de las asociaciones (art. 86 del Decreto Legislativo 117/2017)**.
+4. Pulse **Guardar**.
+
+**Conviene saber**
+
+- La pregunta solo aparece para una empresa en Italia que no cobra IVA. Si no elige nada, vale el régimen ordinario.
+- El art. 86 es para las organizaciones de voluntariado y las asociaciones de promoción social inscritas que lo han elegido. La aplicación no lo comprueba: decídalo con su asesor.
+- Con el art. 86 la factura imprime la referencia a ese artículo. Una factura electrónica escrita a partir del 11 de enero de 2027 indica el código RF21; escrita antes de ese día indica RF19, porque el formato no conoce otro hasta entonces.
+- Una factura conserva el régimen con el que se emitió, y su factura rectificativa dice lo mismo, elija lo que elija después.
+
+**Véase también:** [Motivo por el que no se cobra IVA](help:user.money.vat.exemption-reason) · [Régimen de IVA](help:user.money.vat.regime)
+
 ### Inversión del sujeto pasivo para empresas de la UE
 
 **Público:** Propietario
@@ -8371,6 +8393,7 @@ El IVA de cada factura se devenga el día que fija la ley de su país: con el co
 - La elección se imprime en cada factura y determina por igual la [declaración de IVA](help:user.money.vat.declaration), el informe de IVA y las exportaciones FEC y DATEV.
 - Qué opción le corresponde es una cuestión fiscal para su gestor.
 - Una factura conserva la regla que imprimió: emitida según cobros, espera al pago; con la opción por el devengo a la emisión, es exigible al emitirse, elija lo que elija después el espacio.
+- En Italia, si ingresa el IVA cuando le pagan, la factura electrónica también lo dice: el régimen RF17 y un IVA que se devenga más tarde. Sigue la regla con la que se emitió la factura, como la frase impresa.
 
 **Véase también:** [Preparar la declaración del IVA](help:user.money.vat.declaration) · [Bienes y servicios en Francia](help:user.money.vat.due-goods)
 
@@ -8461,6 +8484,7 @@ Cuando no se cobra IVA, la ley suele exigir que el motivo figure impreso en la f
 
 - La aplicación propone la frase habitual. Su gestor confirma que es la que le corresponde.
 - La frase se imprime en cada factura sin IVA, también en las de una pequeña empresa. La aplicación emite por sí misma estas facturas.
+- En Italia, las frases del régimen a tanto alzado y del IVA al cobro citan la nueva ley desde el 1 de enero de 2027. Un documento emitido hasta el 31 de diciembre de 2026 conserva su frase, también en una copia y en una factura rectificativa posterior.
 
 **Véase también:** [Régimen de IVA](help:user.money.vat.regime)
 
@@ -8849,6 +8873,7 @@ Quiere entregar una factura emitida en su forma legible por máquina.
 - Una factura firmada antes de que completara su identidad conserva lo que tenía al emitirse. Márquela como errónea y emita una sustitutiva si es importante.
 - Qué canal debe usar un cliente depende de su país y del cliente. Confírmelo con su gestor.
 - Si se pierde la respuesta de la plataforma cuando el documento pudo haberse enviado, la factura muestra **resultado desconocido** y ya no se ofrece **Enviar**. Compruebe el registro de la plataforma, pulse **Registrar lo ocurrido** e indique lo que encontró, por qué está seguro y qué comprobó. Quien pueda emitir facturas puede hacerlo una vez; no se envía nada con ello.
+- Una factura que ya salió no se escribe de nuevo: si la envía otra vez, vale el archivo que salió, aunque las reglas hayan cambiado desde entonces. Si la plataforma la rechazó, corrija el error y envíela de nuevo: sale un archivo nuevo y el rechazado se conserva.
 
 **Véase también:** [La plataforma de facturación electrónica](help:user.money.einvoice.overview) · [La pantalla de Facturación](help:user.invoicing.hub)
 
