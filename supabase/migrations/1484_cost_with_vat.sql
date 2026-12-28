@@ -244,4 +244,4 @@ $a$, $a$'total_cost_minor', l.total_cost_minor,
                'vat_minor', (select coalesce(sum(c.amount_minor), 0) from public.stock_lot_vat_changes c where c.lot_id = l.id),
 $a$);
 
-select public.set_deskilo_schema_version(1482);
+select public.set_deskilo_schema_version(1484);
