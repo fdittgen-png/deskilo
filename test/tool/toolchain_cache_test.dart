@@ -136,7 +136,7 @@ void main() {
       }
       return _bash(
         'set -euo pipefail; cache="$cacheDir"; '
-        '''eval "\$(sed -n '/^sha() {/,/^}/p;/^fetch() {/,/^}/p' tool/einvoice/validate.sh)"; '''
+        '''eval "\$(sed -n '/^sha() {/,/^}/p;/^download() {/,/^}/p;/^fetch() {/,/^}/p' tool/einvoice/validate.sh)"; '''
         'fetch https://example.invalid/v.jar "${_tmp.path}/v.jar" $want',
         env: {
           ...Platform.environment,
