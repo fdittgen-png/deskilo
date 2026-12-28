@@ -290,6 +290,18 @@ void main() {
       expect((mine.visibility, mine.templateVersion), (TemplateVisibility.shared, 2));
     });
 
+    testWidgets('leaves it closed where another owner closed it meanwhile', (tester) async {
+      final space = (await _library(tester)).workspace;
+      await open(tester);
+      await _tap(tester, find.byKey(const ValueKey('save-template-shared')));
+      await _tap(tester, save);
+      await open(tester);
+      final id = space.templates.singleWhere((t) => t.key == 'our_loft').id;
+      await space.setWorkspaceTemplateVisibility(id, TemplateVisibility.private);
+      await _tap(tester, save);
+      expect(space.templates.singleWhere((t) => t.id == id).visibility, TemplateVisibility.private);
+    });
+
     testWidgets('waits for a choice where the configurations could not be read', (tester) async {
       await _library(tester, templates: () => Future.error(Exception('no answer')));
       await open(tester);

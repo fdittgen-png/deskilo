@@ -87,9 +87,12 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
   List<WorkspaceTemplate>? get _templates => ref.read(workspaceTemplatesProvider).value;
 
   /// The own configuration of this name, which the save turns into its next version; null for a new one.
-  WorkspaceTemplate? get _before {
+  WorkspaceTemplate? get _before => _beforeIn(_templates ?? const []);
+
+  /// The one among [templates].
+  WorkspaceTemplate? _beforeIn(List<WorkspaceTemplate> templates) {
     final key = templateKeyFrom(_name.text.trim());
-    return _templates?.where((t) => t.ownedBy(widget.workspaceId) && t.key == key).firstOrNull;
+    return templates.where((t) => t.ownedBy(widget.workspaceId) && t.key == key).firstOrNull;
   }
 
   /// Whether it has a name, and it is known who may see it afterwards.
@@ -121,12 +124,12 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
       domain: 'workspace',
       message: 'save template failed',
       requestId: _requestId,
-      action: () => publishTemplate(
+      action: () async => publishTemplate(
         ref,
         widget.workspaceId,
         name: _name.text.trim(),
         description: _description.text.trim(),
-        visibility: _visibility,
+        visibility: await _visibilityNow(),
         tags: [
           for (final t in _tags.text.split(','))
             if (t.trim().isNotEmpty) t.trim().toLowerCase(),
@@ -152,6 +155,14 @@ class _SaveTemplateSheetState extends ConsumerState<_SaveTemplateSheet> {
       }),
     );
     if (ok && mounted) Navigator.of(context).pop(true);
+  }
+
+  /// Who may see it as the save writes it: the choice made here, else what the configuration has at this moment. Read
+  /// again for that, because another owner may have closed it since the list was read.
+  Future<TemplateVisibility> _visibilityNow() async {
+    if (_chosenVisibility case final chosen?) return chosen;
+    final now = await ref.refresh(workspaceTemplatesProvider.future);
+    return _beforeIn(now)?.visibility ?? TemplateVisibility.private;
   }
 
   /// Why the last save was refused, above what is to be changed.
