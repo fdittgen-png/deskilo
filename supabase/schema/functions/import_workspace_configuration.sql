@@ -80,7 +80,6 @@ begin
     postal_code = case when v_ws ? 'postal_code' then v_ws->>'postal_code' else w.postal_code end,
     city = case when v_ws ? 'city' then v_ws->>'city' else w.city end,
     default_locale = case when v_ws ? 'default_locale' then v_ws->>'default_locale' else w.default_locale end,
-    whatsapp_group = case when v_ws ? 'whatsapp_group' then v_ws->>'whatsapp_group' else w.whatsapp_group end,
     desk_opacity = case when v_ws ? 'desk_opacity' then (v_ws->>'desk_opacity')::smallint else w.desk_opacity end,
     -- #3852 -- '' follows the country; a paper the country does not allow
     -- leaves the target's own.

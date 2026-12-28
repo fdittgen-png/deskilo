@@ -23,7 +23,6 @@ begin
       'postal_code', coalesce(w.postal_code, ''),
       'city', coalesce(w.city, ''),
       'default_locale', coalesce(w.default_locale, ''),
-      'whatsapp_group', coalesce(w.whatsapp_group, ''),
       'desk_opacity', coalesce(w.desk_opacity, 100),
       'paper', w.paper,
       'invitation_template', coalesce(w.invitation_template, ''),

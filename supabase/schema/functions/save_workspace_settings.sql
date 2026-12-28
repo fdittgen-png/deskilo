@@ -52,6 +52,8 @@ begin
       message = 'the workspace settings changed since they were opened';
   end if;
 
+  -- the form is as fresh as the row: a link it sends is one its person chose, also when it stood here before (whatsapp_group_older_write)
+  perform set_config('deskilo.whatsapp_page', case when p_expected_modified is null then '' else 'fresh' end, true);
   update public.workspaces set
     country_code = coalesce(upper(p_settings->>'country_code'), country_code),
     currency_code = coalesce(upper(p_settings->>'currency_code'), currency_code),
@@ -67,6 +69,7 @@ begin
     invitation_template = case when v_templates is null then invitation_template else '' end
    where id = p_workspace_id
   returning * into v_row;
+  perform set_config('deskilo.whatsapp_page', '', true);
   if v_row.id is null then
     raise exception 'only the owner and co-owners change the workspace settings' using errcode = 'P0001';
   end if;
