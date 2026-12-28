@@ -5501,7 +5501,7 @@ routine public.bank_receipt_credits(p_ledger_id uuid) -> TABLE(ledger_id uuid, w
 routine public.bank_refund_facts(p_workspace_id uuid, p_invoice_id uuid, p_refund_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:6c93524882ef
 routine public.bank_refund_offers(p_workspace_id uuid, p_currency text, p_amount_cents bigint) -> TABLE(invoice_id uuid, refund_id uuid, paid_at timestamp with time zone) | function | definer | stable | exec:service_role | body:68958af531ba
 routine public.bank_refunds_unpaid(p_workspace_id uuid) -> TABLE(invoice_id uuid, refund_id uuid, paid_at timestamp with time zone, currency text, amount_cents bigint) | function | definer | stable | exec:service_role | body:06ca2727855f
-routine public.bank_statement_candidates(p_statement_id uuid, p_takes_payouts boolean, p_pays_bills boolean) -> TABLE(line_id uuid, declared jsonb, refunds jsonb, pairs jsonb, returns jsonb) | function | definer | stable | exec:service_role | body:906d7f4d69b7
+routine public.bank_statement_candidates(p_statement_id uuid, p_takes_payouts boolean, p_pays_bills boolean) -> TABLE(line_id uuid, declared jsonb, refunds jsonb, pairs jsonb, returns jsonb) | function | definer | stable | exec:service_role | body:4f9013655605
 routine public.bank_statement_counts(p_workspace_id uuid) -> TABLE(statement_id uuid, lines bigint, open bigint) | function | definer | stable | exec:service_role | body:17affe7e439e
 routine public.bank_statement_line_fill() -> trigger | function | invoker | volatile | exec:service_role | body:8e3a5b9be051
 routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:232524fb9ba8

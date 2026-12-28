@@ -284,16 +284,18 @@ begin
   return left(v_found, 400);
 end;
 $$;
--- How many movements of all four statements have each list of candidates for the person [p_user].
+-- Whether movements of the four statements have several candidates in each list, for the person [p_user]. Each statement is read
+-- once and all ten lists are counted from that answer.
 create function pg_temp.lists(p_user int) returns text language plpgsql as $$
 begin
   perform set_config('request.jwt.claims', json_build_object('sub', pg_temp.i('user', p_user), 'role', 'authenticated', 'aal', 'aal2')::text, true);
-  return (select string_agg(k.key || case when f.n > 0 then ' yes' else ' no' end, ', ' order by k.key collate "C")
+  return (with read as materialized (
+            select e.line from generate_series(1, 4) s
+             cross join lateral jsonb_array_elements(public.bank_statement_lines_v1(pg_temp.i('statement', s))) e(line))
+          select string_agg(k.key || case when f.n > 0 then ' yes' else ' no' end, ', ' order by k.key collate "C")
             from unnest(array['payout_candidates', 'declared_candidates', 'outgoing_candidates', 'refund_candidates', 'bill_candidates', 'expected_candidates',
                               'supplier_credit_candidates', 'waiting_bills', 'pair_candidates', 'return_candidates']) k(key)
-           cross join lateral (select count(*) as n from generate_series(1, 4) s
-                                cross join lateral jsonb_array_elements(public.bank_statement_lines_v1(pg_temp.i('statement', s))) e
-                                where jsonb_array_length(e -> k.key) > 1) f);
+           cross join lateral (select count(*) as n from read r where jsonb_array_length(r.line -> k.key) > 1) f);
 end;
 $$;
 
