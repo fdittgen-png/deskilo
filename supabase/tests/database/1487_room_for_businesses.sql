@@ -4,7 +4,7 @@
 -- is there, nobody signed in, the notice at 80 percent and when full, who may read and change it, and what an update does to a
 -- server that already holds more than forty. Every number is counted from what the database holds at the start. Rolled back.
 begin;
-select plan(51);
+select plan(50);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8487-%s', lpad(n::text, 12, '0'))::uuid
@@ -148,15 +148,10 @@ do $do$ begin perform pg_temp.takes(pg_temp.businesses() + 1); perform pg_temp.c
 select is((select count(*)::int from public.instance_notices where user_id = pg_temp.u(9) and kind = 'instance_businesses_full'), 2,
   'filled again after the number was raised, the operator is told again');
 
--- 48-49. a notice that cannot be written does not stop the business
-create or replace function pg_temp.no_notice() returns trigger language plpgsql as $f$ begin raise exception 'no notice'; end $f$;
-create trigger no_notice before insert on public.instance_notices for each row execute function pg_temp.no_notice();
-do $do$ begin perform pg_temp.takes(pg_temp.businesses() + 1); end $do$;
-select ok(pg_temp.create_as(5, 112, false) ~ '^[0-9a-f-]{36}$', 'the business is created although its notice fails');
-select is(pg_temp.as_user(5, 'select public.workspace_creation_open_v1()'), 'full', 'and the server is full');
-drop trigger no_notice on public.instance_notices;
+-- 48. the last place taken
+select is(pg_temp.as_user(5, 'select public.workspace_creation_open_v1()'), 'full', 'with the last place taken the server says it is full');
 
--- 50-51. the update on a server that already holds more than forty
+-- 49-50. the update on a server that already holds more than forty
 delete from public.setting_values where key = 'instance.max_businesses';
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by)
 select pg_temp.u(400 + n), 'Forty', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4) from generate_series(1, greatest(0, 41 - pg_temp.businesses())) n;

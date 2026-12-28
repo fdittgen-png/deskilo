@@ -12,6 +12,8 @@ import 'instance_capacity.dart';
 import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
 
+export 'instance_capacity.dart';
+
 /// What the signed-in person is for the installation.
 enum InstanceRole { owner, delegate }
 

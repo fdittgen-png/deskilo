@@ -4,6 +4,7 @@
 // database, the people and the largest tables; no business is named. Its operator changes the number and opens or closes the
 // server with the second factor; the server refuses anyone else.
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
@@ -12,13 +13,13 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/adaptive/page_measure.dart';
+import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../workspace/domain/instance_capacity.dart';
 import '../../../workspace/providers/instance_providers.dart';
-import '../../providers/mcp_providers.dart';
 import 'second_factor_sheet.dart';
 
 /// The form's number of businesses, by its key.
@@ -51,8 +52,8 @@ class _Figures extends ConsumerWidget {
 
   /// Asks for the second factor when this session has none, then opens the form.
   Future<void> _change(BuildContext context, WidgetRef ref) async {
-    if (!await askSecondFactor(context, ref) || !context.mounted) return;
-    await _showCapacityForm(context, capacity: capacity, change: ref.read(changeInstanceCapacityProvider));
+    if (!await SecondFactorSheet.ask(context, ref) || !context.mounted) return;
+    await showTask<bool>(context, size: TaskSize.standard, builder: (_) => InstanceCapacityForm(capacity: capacity));
   }
 
   @override
@@ -133,53 +134,75 @@ String _size(BuildContext context, int bytes) {
   };
 }
 
-/// The form of how many businesses the server takes and whether it takes new ones, sent through [change].
-Future<bool> _showCapacityForm(
-  BuildContext context, {
-  required InstanceCapacity capacity,
-  required Future<void> Function({required int limit, required bool takesNew}) change,
-}) {
-  final l10n = context.l10n;
-  final fields = FormControllers({_limitField: '${capacity.limit}'});
-  var takesNew = capacity.takesNew;
-  return showAppFormSheet(
-    context,
-    AppFormSheet(
+/// The form of how many businesses the server takes and whether it takes new ones.
+@visibleForTesting
+class InstanceCapacityForm extends ConsumerStatefulWidget {
+  const InstanceCapacityForm({required this.capacity, super.key});
+
+  /// What the server says now, and the numbers it accepts.
+  final InstanceCapacity capacity;
+
+  @override
+  ConsumerState<InstanceCapacityForm> createState() => _InstanceCapacityFormState();
+}
+
+class _InstanceCapacityFormState extends ConsumerState<InstanceCapacityForm> {
+  late final _fields = FormControllers({_limitField: '${widget.capacity.limit}'});
+  late bool _takesNew = widget.capacity.takesNew;
+
+  /// The number typed, or null when the server does not accept it.
+  int? get _limit => widget.capacity.limitTyped(_fields.text(_limitField));
+
+  @override
+  void dispose() {
+    _fields.dispose();
+    super.dispose();
+  }
+
+  /// Sends both values; what was typed stays when the server refuses or does not answer.
+  Future<String?> _save() {
+    final l10n = context.l10n;
+    return guardSave(
+      domain: 'instance',
+      message: 'number of businesses not saved',
+      action: () => ref.read(changeInstanceCapacityProvider)(limit: _limit!, takesNew: _takesNew),
+      problem: (error) => knownRefusalText(l10n, error) ?? l10n.instanceCapacityNotSaved,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return AppFormSheet(
       title: l10n.instanceCapacityChange,
       submitLabel: l10n.commonSave,
       submitKey: const ValueKey('instance-capacity-save'),
-      onDispose: fields.dispose,
       validate: () => {
-        if (capacity.limitTyped(fields.text(_limitField)) == null)
-          _limitField: l10n.instanceCapacityLimitWrong(capacity.limitMin, capacity.limitMax),
+        if (_limit == null) _limitField: l10n.instanceCapacityLimitWrong(widget.capacity.limitMin, widget.capacity.limitMax),
       },
-      onSubmit: () => guardSave(
-        domain: 'instance',
-        message: 'number of businesses not saved',
-        action: () => change(limit: capacity.limitTyped(fields.text(_limitField))!, takesNew: takesNew),
-        problem: (error) => knownRefusalText(l10n, error) ?? l10n.instanceCapacityNotSaved,
-      ),
+      onSubmit: _save,
       builder: (context, refresh) => [
         AppTextField(
           key: const ValueKey('instance-capacity-limit'),
-          controller: fields[_limitField],
+          controller: _fields[_limitField],
           fieldKey: _limitField,
           label: l10n.instanceCapacityLimit,
           helper: l10n.instanceCapacityLimitHelper,
           keyboardType: TextInputType.number,
+          inputFormatters: [FilteringTextInputFormatter.digitsOnly],
         ),
         const FormGap(),
         AppSwitchRow(
           key: const ValueKey('instance-capacity-open'),
           title: l10n.instanceCapacityOpen,
           subtitle: l10n.instanceCapacityOpenHint,
-          value: takesNew,
+          value: _takesNew,
           onChanged: (on) {
-            takesNew = on;
+            _takesNew = on;
             refresh();
           },
         ),
       ],
-    ),
-  );
+    );
+  }
 }

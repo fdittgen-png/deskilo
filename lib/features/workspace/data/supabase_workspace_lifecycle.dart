@@ -6,11 +6,8 @@
 
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../core/backend/schema_version.dart';
 import '../../../core/data/paged_fetch.dart';
 import '../../../core/data/server_names.dart';
-import '../../../core/trace/trace_logger.dart';
-import '../domain/creation_room.dart';
 import '../domain/feature_flags_write.dart';
 import '../domain/workspace.dart';
 import '../domain/workspace_feature.dart';
@@ -56,15 +53,8 @@ mixin SupabaseWorkspaceLifecycle on SupabaseWorkspaceRows
   }
 
   @override
-  Future<CreationRoom> creationRoom() async {
-    try {
-      return CreationRoom.fromWire(await client.rpc<Object?>('workspace_creation_open_v1'));
-    } on PostgrestException catch (e, st) {
-      if (!isMissingFunction(e)) rethrow;
-      TraceLogger.instance.warn('workspace', 'this server does not say whether it takes new businesses', error: e, stackTrace: st);
-      return CreationRoom.open;
-    }
-  }
+  Future<CreationRoom> creationRoom() async =>
+      CreationRoom.fromWire(await client.rpc<Object?>('workspace_creation_open_v1'));
 
   @override
   Future<String> createWorkspace(NewWorkspace creation) async {

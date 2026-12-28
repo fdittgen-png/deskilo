@@ -25,16 +25,11 @@ begin
     end if;
   end if;
   if v_businesses >= v_limit or v_businesses * 100 >= v_limit * 80 then
-    -- a notice that cannot be written never costs somebody the business
-    begin
-      perform public.instance_notify_operators(
-        case when v_businesses >= v_limit then 'instance_businesses_full' else 'instance_businesses_nearly_full' end,
-        -- one notice per operator and subject: the number in it lets a changed limit tell again
-        format(case when v_businesses >= v_limit then '%s businesses: full' else '%s businesses: 80 percent' end, v_limit),
-        jsonb_build_object('businesses', v_businesses, 'limit', v_limit));
-    exception when others then
-      raise warning 'the operators were not told how full the server is: %', sqlerrm;
-    end;
+    perform public.instance_notify_operators(
+      case when v_businesses >= v_limit then 'instance_businesses_full' else 'instance_businesses_nearly_full' end,
+      -- one notice per operator and subject: the number in it lets a changed limit tell again
+      format(case when v_businesses >= v_limit then '%s businesses: full' else '%s businesses: 80 percent' end, v_limit),
+      jsonb_build_object('businesses', v_businesses, 'limit', v_limit));
   end if;
   return new;
 end;

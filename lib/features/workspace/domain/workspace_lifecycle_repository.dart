@@ -7,6 +7,7 @@ import 'workspace_overview.dart';
 import 'workspace_settings_save.dart';
 
 export 'business_start.dart' show BusinessStart, BusinessStartProfileChanged;
+export 'creation_room.dart';
 export 'new_workspace.dart' show NewWorkspace;
 
 /// Creating, switching, configuring and resetting a workspace; environment, dev mode and feature flags.

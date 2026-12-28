@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import '../../../features/workspace/domain/instance_capacity.dart';
 import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
 import '../../../features/workspace/domain/instance_trace_timings.dart';
+import '../../settings/setting_defaults.g.dart';
 
 /// #1829 — in-memory instance owner and delegates for tests and Demo
 /// (where nobody is named: the visitor is not a Deskilo account).
@@ -61,7 +61,7 @@ class FakeInstanceRepository implements InstanceRepository {
   /// know these figures yet.
   InstanceCapacity? room = const InstanceCapacity(
     businesses: 12,
-    limit: 50,
+    limit: SettingDefaults.instanceMaxBusinesses,
     limitMin: 1,
     limitMax: 500,
     takesNew: true,

@@ -12,15 +12,14 @@ import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../../core/ui/inline_banner.dart';
 import '../../../../../core/ui/kit/page_bar.dart';
-import '../../../domain/creation_room.dart';
 import '../../../providers/creation_room_provider.dart';
 
 /// Whether the creation stops because the server takes no new business. Watched at every step, so that the question is asked
 /// once and not again on the way back. With [sent], a creation whose answer never arrived is still repeated: the server
 /// answers it with the business it made.
 bool stopsForRoom(WidgetRef ref, {required bool sent}) {
-  final room = ref.watch(creationRoomProvider).value ?? CreationRoom.open;
-  return !sent && room != CreationRoom.open;
+  final room = ref.watch(creationRoomProvider).value;
+  return !sent && (room?.isShut ?? false);
 }
 
 /// The page that stands in for the form while the server has no room.

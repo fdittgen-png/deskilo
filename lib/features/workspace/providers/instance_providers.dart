@@ -10,7 +10,6 @@ import '../application/instance_roles.dart';
 import '../data/supabase_installation_features_repository.dart';
 import '../data/supabase_instance_repository.dart';
 import '../domain/installation_features.dart';
-import '../domain/instance_capacity.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';

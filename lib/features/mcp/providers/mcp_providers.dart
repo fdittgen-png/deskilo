@@ -383,6 +383,20 @@ EligibilityReview eligibilityReview(Ref ref) => EligibilityReview(
   instance: ref.watch(activeMcpTargetProvider).value?.instance,
 );
 
+/// The review of [eligibilityReviewProvider] once the server it speaks for is verified, for a page that nothing else asked
+/// about it. One that could not be verified is asked again at the next read.
+@riverpod
+Future<EligibilityReview> verifiedEligibilityReview(Ref ref) async {
+  final commands = ref.watch(mcpCommandsProvider);
+  final target = ref.watch(activeMcpTargetProvider.future);
+  try {
+    return EligibilityReview(commands, instance: (await target).instance);
+  } on Object {
+    ref.invalidate(activeMcpTargetProvider);
+    rethrow;
+  }
+}
+
 @riverpod
 AssistantAccess assistantAccess(Ref ref) => AssistantAccess(
   ref.watch(mcpCommandsProvider),

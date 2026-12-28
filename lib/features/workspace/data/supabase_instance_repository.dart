@@ -3,7 +3,6 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/schema_version.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../domain/instance_capacity.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';

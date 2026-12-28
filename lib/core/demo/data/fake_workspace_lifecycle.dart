@@ -4,7 +4,6 @@
 // files; the state it reads is `FakeWorkspaceState`.
 import 'dart:async';
 
-import 'package:deskilo/features/workspace/domain/creation_room.dart';
 import 'package:deskilo/features/workspace/domain/feature_flags_write.dart';
 import 'package:deskilo/features/workspace/domain/membership_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';

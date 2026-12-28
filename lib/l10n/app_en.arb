@@ -36645,7 +36645,7 @@
   },
   "instanceBusinessesOf": "{businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}",
   "@instanceBusinessesOf": {
-    "description": "Diagnostics page: how many businesses are on the server, of how many it takes",
+    "description": "Diagnostics page: how many businesses are on the server, of how many it takes [not a count: businesses] it stands before \"of\", the word follows the limit",
     "placeholders": {
       "businesses": {
         "type": "int"
@@ -36705,7 +36705,7 @@
   },
   "instanceCapacityLimitWrong": "Enter a whole number from {min} to {max}.",
   "@instanceCapacityLimitWrong": {
-    "description": "The form of the limit: the number is no whole number between the two",
+    "description": "The form of the limit: the number is no whole number between the two [not a count: min, max] the two ends of a range",
     "placeholders": {
       "min": {
         "type": "int"
@@ -37589,7 +37589,7 @@
   },
   "instanceNoticeFull": "This server is full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Nobody can create a business until you change the limit under Diagnostics.",
   "@instanceNoticeFull": {
-    "description": "A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed",
+    "description": "A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before \"of\", the word follows the limit",
     "placeholders": {
       "businesses": {
         "type": "int"
@@ -37601,7 +37601,7 @@
   },
   "instanceNoticeNearlyFull": "This server is nearly full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Change the limit under Diagnostics.",
   "@instanceNoticeNearlyFull": {
-    "description": "A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed",
+    "description": "A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before \"of\", the word follows the limit",
     "placeholders": {
       "businesses": {
         "type": "int"

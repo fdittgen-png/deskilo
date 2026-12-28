@@ -6,7 +6,7 @@ import '../domain/creation_room.dart';
 import 'workspace_core_providers.dart';
 
 /// Whether the server the next business is created on (this one, or the host chosen) takes one: asked once while a creation
-/// is open. A question that fails counts as open: nobody is kept from creating by it, and the server still refuses.
+/// is open. A question that fails is [CreationRoom.unknown]: nobody is kept from creating by it.
 final creationRoomProvider = FutureProvider.autoDispose<CreationRoom>(
   (ref) async {
     final start = ref.watch(workspaceStartProvider);
@@ -14,7 +14,7 @@ final creationRoomProvider = FutureProvider.autoDispose<CreationRoom>(
       return await start.room();
     } on Object catch (e, st) {
       TraceLogger.instance.warn('workspace', 'whether the server takes a new business was not answered', error: e, stackTrace: st);
-      return CreationRoom.open;
+      return CreationRoom.unknown;
     }
   },
   retry: (_, _) => null,

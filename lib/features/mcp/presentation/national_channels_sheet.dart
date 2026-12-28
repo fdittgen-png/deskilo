@@ -19,7 +19,6 @@ import '../../../core/ui/adaptive/task_surface.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/kit/page_bar.dart';
-import '../providers/mcp_providers.dart';
 import 'widgets/second_factor_sheet.dart';
 
 /// Longest reference the server keeps: a reference fits, a key does not.
@@ -101,7 +100,7 @@ class _IssuerTile extends ConsumerWidget {
 
   /// Asks for the second factor when this session has none, then opens the form.
   Future<void> _record(BuildContext context, WidgetRef ref) async {
-    if (!await askSecondFactor(context, ref) || !context.mounted) return;
+    if (!await SecondFactorSheet.ask(context, ref) || !context.mounted) return;
     await showNationalChannelForm(
       context,
       issuer: issuer,

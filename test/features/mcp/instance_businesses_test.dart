@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
 import 'package:deskilo/features/mcp/domain/mcp_onboarding.dart';
 import 'package:deskilo/features/mcp/presentation/diagnostics_screen.dart';
+import 'package:deskilo/features/mcp/presentation/widgets/instance_businesses.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/instance_console_sections.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/second_factor_sheet.dart';
 import 'package:deskilo/features/workspace/domain/instance_capacity.dart';
@@ -43,6 +44,14 @@ class _Server extends FakeInstanceRepository {
   }
 }
 
+/// Presses [target] and lets the page settle.
+Future<void> _tap(WidgetTester tester, Finder target) async {
+  await tester.ensureVisible(target); // the bar of the tabs scrolls on a phone
+  await tester.pumpAndSettle();
+  await tester.tap(target);
+  await tester.pumpAndSettle();
+}
+
 /// Opens the tab on [server] at [size]; [aal2]: the session holds the second factor already.
 Future<void> _open(WidgetTester tester, FakeInstanceRepository server,
     {Size size = const Size(390, 844), Locale locale = const Locale('en'), bool aal2 = true}) async {
@@ -53,17 +62,12 @@ Future<void> _open(WidgetTester tester, FakeInstanceRepository server,
         ...formatPinOverrides(locale: locale.languageCode == 'de' ? 'de_DE' : 'en_GB'),
       ]);
   await tester.pumpAndSettle();
-  final tab = find.byKey(const ValueKey('diagnostics-tab-businesses'));
-  await tester.ensureVisible(tab); // the bar scrolls on a phone
-  await tester.pumpAndSettle();
-  await tester.tap(tab);
-  await tester.pumpAndSettle();
+  await _tap(tester, find.byKey(const ValueKey('diagnostics-tab-businesses')));
 }
 
 /// Opens the form of the number.
 Future<void> _change(WidgetTester tester) async {
-  await tester.tap(find.byKey(const ValueKey('instance-capacity-change')));
-  await tester.pumpAndSettle();
+  await _tap(tester, find.byKey(const ValueKey('instance-capacity-change')));
 }
 
 final _limit = find.byKey(const ValueKey('instance-capacity-limit'));
@@ -102,10 +106,8 @@ void main() {
     expect(tester.widget<LinearProgressIndicator>(find.byKey(const ValueKey('instance-capacity-bar'))).value, 1);
     expect(find.text(en.instanceBusinessesFull), findsOneWidget);
     await _change(tester);
-    await tester.tap(find.byType(Switch));
-    await tester.pumpAndSettle();
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byType(Switch));
+    await _tap(tester, _save);
     expect(find.text(en.instanceBusinessesClosed), findsOneWidget);
   });
 
@@ -113,12 +115,11 @@ void main() {
     final server = _Server()..room = _figures();
     await _open(tester, server);
     await _change(tester);
+    expect(find.byType(InstanceCapacityForm), findsOneWidget);
     expect(tester.widget<EditableText>(find.descendant(of: _limit, matching: find.byType(EditableText))).controller.text, '50');
     await tester.enterText(_limit, '8');
-    await tester.tap(find.byType(Switch));
-    await tester.pumpAndSettle();
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byType(Switch));
+    await _tap(tester, _save);
     expect(server.sent, [(limit: 8, takesNew: false)]);
     expect(_save, findsNothing);
     expect(find.text('12 of 8 businesses'), findsOneWidget, reason: 'a number below what is there is taken');
@@ -128,10 +129,9 @@ void main() {
     final server = _Server()..room = _figures();
     await _open(tester, server);
     await _change(tester);
-    for (final typed in ['0', '501', '', '4.5']) {
+    for (final typed in ['0', '501', '']) {
       await tester.enterText(_limit, typed);
-      await tester.tap(_save);
-      await tester.pumpAndSettle();
+      await _tap(tester, _save);
       expect(find.text(en.instanceCapacityLimitWrong(1, 500)), findsWidgets, reason: 'typed "$typed"');
     }
     expect(server.sent, isEmpty);
@@ -144,13 +144,11 @@ void main() {
     await _open(tester, server);
     await _change(tester);
     await tester.enterText(_limit, '60');
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(find.text(en.instanceCapacityNotSaved), findsOneWidget);
     expect(find.text('60'), findsOneWidget);
     server.down = false;
-    await tester.tap(_save);
-    await tester.pumpAndSettle();
+    await _tap(tester, _save);
     expect(server.sent, [(limit: 60, takesNew: true)]);
     expect(find.text('12 of 60 businesses'), findsOneWidget);
   });

@@ -9203,7 +9203,7 @@ routine public.workspaces_paper_in_country() -> trigger | function | definer | v
 routine public.workspaces_payment_details_checked() -> trigger | function | definer | volatile | exec:service_role | body:7533e57fdea9
 routine public.workspaces_permitting(p_perms text[]) -> SETOF uuid | function | definer | stable | exec:authenticated,service_role | body:ec6bb1c27b83
 routine public.workspaces_personal_data_admin_role() -> trigger | function | definer | volatile | exec:service_role | body:e730e8b4af0a
-routine public.workspaces_room_here() -> trigger | function | definer | volatile | exec:service_role | body:03b67cd93eae
+routine public.workspaces_room_here() -> trigger | function | definer | volatile | exec:service_role | body:769674e46836
 routine public.workspaces_sample_data_stays_test() -> trigger | function | definer | volatile | exec:service_role | body:d260749b5b84
 routine public.workspaces_stock_open() -> trigger | function | definer | volatile | exec:service_role | body:ec653daa2330
 routine public.workspaces_vat_regime_confirmation() -> trigger | function | invoker | volatile | exec:service_role | body:cacffc18dc82

@@ -21,7 +21,6 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../helpers/country_lookup.dart';
 import '../../helpers/mock_providers.dart';
 import '../../helpers/screens/onboarding_flow.dart';
 
@@ -182,12 +181,13 @@ void main() {
     expect(isServerFullRefusal(const PostgrestException(message: 'this server is full', code: DkCode.dkr01)), isFalse);
   });
 
-  test('the server answers in one word; one that does not know the question, and an unknown word, count as open', () async {
+  test('the server answers in one word; one that does not know the question, and an unknown word, keep nobody out', () async {
     Future<CreationRoom> ask(int status, String body) => SupabaseWorkspaceRepository(_client(status, body)).creationRoom();
     expect(await ask(200, '"full"'), CreationRoom.full);
     expect(await ask(200, '"closed"'), CreationRoom.closed);
     expect(await ask(200, '"open"'), CreationRoom.open);
-    expect(await ask(200, '"resting"'), CreationRoom.open);
-    expect(await ask(404, '{"code": "PGRST202", "message": "Could not find the function"}'), CreationRoom.open);
+    expect(await ask(200, '"resting"'), CreationRoom.unknown);
+    await expectLater(ask(404, '{"code": "PGRST202", "message": "Could not find the function"}'), throwsA(isA<PostgrestException>()));
+    expect([for (final room in CreationRoom.values) if (room.isShut) room], [CreationRoom.full, CreationRoom.closed]);
   });
 }

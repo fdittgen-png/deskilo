@@ -42098,7 +42098,7 @@ abstract class AppLocalizations {
   /// **'The server is full: nobody can create a business here.'**
   String get instanceBusinessesFull;
 
-  /// Diagnostics page: how many businesses are on the server, of how many it takes
+  /// Diagnostics page: how many businesses are on the server, of how many it takes [not a count: businesses] it stands before "of", the word follows the limit
   ///
   /// In en, this message translates to:
   /// **'{businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}'**
@@ -42176,7 +42176,7 @@ abstract class AppLocalizations {
   /// **'A number below what is there only stops new businesses. Nothing is deleted.'**
   String get instanceCapacityLimitHelper;
 
-  /// The form of the limit: the number is no whole number between the two
+  /// The form of the limit: the number is no whole number between the two [not a count: min, max] the two ends of a range
   ///
   /// In en, this message translates to:
   /// **'Enter a whole number from {min} to {max}.'**
@@ -43177,13 +43177,13 @@ abstract class AppLocalizations {
   /// **'{name} is waiting for your approval.'**
   String instanceNoticeClientWaiting(String name);
 
-  /// A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed
+  /// A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before "of", the word follows the limit
   ///
   /// In en, this message translates to:
   /// **'This server is full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Nobody can create a business until you change the limit under Diagnostics.'**
   String instanceNoticeFull(int businesses, int limit);
 
-  /// A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed
+  /// A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before "of", the word follows the limit
   ///
   /// In en, this message translates to:
   /// **'This server is nearly full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Change the limit under Diagnostics.'**
