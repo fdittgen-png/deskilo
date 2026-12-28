@@ -41,7 +41,9 @@ Answer two questions: do members pay you for the space, and do you want the lega
 **Good to know**
 
 - The app issues invoices for a workspace in a member state of the **European Union**, the **United Kingdom**, **Switzerland** or **Canada**. In Spain, Italy, Poland and Romania the national invoicing platform must be open for your business first. In any other country, use path 2: statements stay available, and you issue invoices outside the app.
-- The server refuses to issue, and the list **Complete these details before issuing** says why, when a detail is missing or when the treatment is one DesKilo does not handle: cross-border sales, reverse charge and export must be reviewed and issued outside the app with your accountant.
+- The server refuses to issue, and the list **Complete these details before issuing** says why, when a detail is missing or when the VAT case is one DesKilo does not handle.
+- **Customers in another country.** A desk, an office or a room carries your VAT wherever the customer lives, and the app issues the invoice. If your business is in the EU and charges VAT, a general service to a business in another EU country is invoiced without VAT: the customer owes it (reverse charge). For that, switch on the features **Place of supply per service** and **VAT number check (VIES)**, leave **Reverse charge for EU businesses** on, state the customer as **Business**, and have the VAT number found valid in VIES.
+- Issue these outside the app with your accountant: a general service to a business outside the EU, and every invoice to a customer whose VAT treatment you set to **Reverse charge**, **Outside the EU** or **Exempt buyer** yourself.
 - A small business that charges no VAT (franchise en base, Kleinunternehmer) issues its invoices here too: they print the wording of the law instead of VAT.
 - Switching a feature off stops new business of that kind; it deletes nothing.
 - You can stay on path 2 forever. Many associations do.

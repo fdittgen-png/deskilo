@@ -54,7 +54,7 @@ const Map<WorkspaceFeature, WhenOff> whenOffSpace = {
     'the choice on an invitation whether the person also reaches the live business',
   ),
   WorkspaceFeature.workspaceLibrary: Refuses(
-    ['grant_workspace_template', 'save_workspace_as_template', 'set_workspace_template_visibility'],
+    ['grant_workspace_template', 'grant_workspace_template_business', 'grant_workspace_template_organisation', 'save_workspace_as_template', 'set_workspace_template_visibility'],
     'the page that saves this space as a template and starts from what others offer',
   ),
   WorkspaceFeature.publicHolidays: KeepsApplying(

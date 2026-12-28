@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 499,
-            "columns": 8078,
+            "tables": 500,
+            "columns": 8092,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1389
+            "foreignKeys": 1392
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "db278621e4deb98569591cec821e4e71fcd16f3b4424d2a16df4f5e630963696",
+        "checksum": "0b14171763599b5e236bd35590a7583b8c4697477845fe1f5a6f4441556ebc5e",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1471,
+        "schemaMarker": 1478,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -20399,6 +20399,239 @@
         },
         {
             "kind": "table",
+            "name": "conversation_whatsapp_groups",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "conversation_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "group_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                }
+            ],
+            "comment": "The WhatsApp group a group conversation goes on in. Read through functions only: who the group is not meant for learns of no tie.",
+            "indexes": [
+                {
+                    "name": "conversation_whatsapp_groups_conversation_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX conversation_whatsapp_groups_conversation_id_key ON public.conversation_whatsapp_groups USING btree (conversation_id)"
+                },
+                {
+                    "name": "conversation_whatsapp_groups_group",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX conversation_whatsapp_groups_group ON public.conversation_whatsapp_groups USING btree (group_id)"
+                },
+                {
+                    "name": "conversation_whatsapp_groups_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX conversation_whatsapp_groups_pkey ON public.conversation_whatsapp_groups USING btree (id)"
+                },
+                {
+                    "name": "conversation_whatsapp_groups_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX conversation_whatsapp_groups_workspace_id_id_key ON public.conversation_whatsapp_groups USING btree (workspace_id, id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "conversation_whatsapp_groups_conversation_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "conversation_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (conversation_id)"
+                },
+                {
+                    "name": "conversation_whatsapp_groups_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "conversation_whatsapp_groups_workspace_id_conversation_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "conversation_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, conversation_id) REFERENCES conversations(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "conversations",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "conversation_whatsapp_groups_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "conversation_whatsapp_groups_workspace_id_group_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "group_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, group_id) REFERENCES workspace_whatsapp_groups(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspace_whatsapp_groups",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "conversation_whatsapp_groups_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "conversations",
             "schema": "public",
             "columns": [
@@ -20527,6 +20760,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX conversations_workspace ON public.conversations USING btree (workspace_id, last_message_at DESC)"
+                },
+                {
+                    "name": "conversations_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX conversations_workspace_id_id_key ON public.conversations USING btree (workspace_id, id)"
                 }
             ],
             "constraints": [
@@ -20645,6 +20885,18 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "conversations_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
                 },
                 {
                     "name": "system_columns_order",
@@ -140971,6 +141223,13 @@
                     "type": "jsonb",
                     "notNull": false,
                     "position": 20
+                },
+                {
+                    "name": "language",
+                    "type": "text",
+                    "comment": "The language its words were written in; null: it has only one.",
+                    "notNull": false,
+                    "position": 21
                 }
             ],
             "indexes": [
@@ -141403,6 +141662,22 @@
                     "type": "text",
                     "notNull": false,
                     "position": 23
+                },
+                {
+                    "name": "kinds",
+                    "type": "text[]",
+                    "comment": "The kinds of business it is meant for, the main one first; empty: it does not say.",
+                    "default": "'{}'::text[]",
+                    "notNull": true,
+                    "position": 24
+                },
+                {
+                    "name": "words",
+                    "type": "jsonb",
+                    "comment": "Its texts: the English one is the key, beside it the same text by language. Empty: it is in one language.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 25
                 }
             ],
             "indexes": [
@@ -141548,6 +141823,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((visibility = ANY (ARRAY['builtin'::text, 'private'::text, 'shared'::text, 'public'::text])))"
+                },
+                {
+                    "name": "workspace_templates_words_check",
+                    "type": "check",
+                    "columns": [
+                        "words"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(words) = 'object'::text))"
                 }
             ]
         },
@@ -142079,6 +142365,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 12
+                },
+                {
+                    "name": "left_at",
+                    "type": "timestamp with time zone",
+                    "comment": "When the person left the business; a mark of somebody who left is kept for 90 days, for the one who takes them out of the group.",
+                    "notNull": false,
+                    "position": 13
                 }
             ],
             "comment": "What a person said of a WhatsApp group for themselves: that they are in it, and that its link does not work.",

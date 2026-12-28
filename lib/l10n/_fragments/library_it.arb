@@ -128,5 +128,18 @@
   "templatePlanPictureLabel": "Pianta di {name}: {contents}",
   "onboardingShowAllPlans": "{count, plural, one{Mostrare tutte le piante (1)} other{Mostrare tutte le piante ({count})}}",
   "onboardingPlansLoading": "Caricamento delle piante…",
-  "templateResultCount": "{count, plural, =0{Nessun modello mostrato} one{1 modello mostrato} other{{count} modelli mostrati}}"
+  "templateResultCount": "{count, plural, =0{Nessun modello mostrato} one{1 modello mostrato} other{{count} modelli mostrati}}",
+  "libraryNewerVersion": "È disponibile la versione {version}, lei usa la versione {used}",
+  "libraryNewerVersionOpen": "Vedi le novità",
+  "libraryComesAgain": "Rinominato o rimosso qui: {names}. Se seleziona questa parte, arriva di nuovo, accanto a ciò che ha già.",
+  "libraryShareBusinesses": "Aziende collegate",
+  "libraryShareBusinessesHint": "Può leggerla chi configura l’altra azienda, finché esiste il collegamento.",
+  "libraryShareWithBusiness": "Condividi con questa azienda",
+  "libraryShareLinkEnded": "Il collegamento è terminato: non può più leggere questo",
+  "libraryShareOrganisation": "Tutte le sedi di {name}",
+  "libraryShareOrganisationHint": "Può leggerla chi configura una delle sedi, finché quella sede fa parte dell’organizzazione.",
+  "libraryShareOrganisationEnded": "Questa azienda ha lasciato l’organizzazione: le sue sedi non possono più leggere questo",
+  "librarySaveNextVersion": "Diventa la versione {version}, al posto della precedente. Chi può vederlo non cambia, a meno che lei lo modifichi qui sotto.",
+  "librarySharePrivate": "Per ora solo lei può leggerlo. Chi sceglie qui lo leggerà quando è impostato su « Le persone che invito ».",
+  "librarySharePrivateOpen": "Aprirlo alle persone che invito"
 }

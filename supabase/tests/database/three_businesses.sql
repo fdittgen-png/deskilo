@@ -18,7 +18,10 @@
 -- entered. The tables of the platform (sign-in, files, secrets) keep the real time as well; no figure is read from them.
 -- What the app answers differently is marked "todo": what goods cost a business that cannot deduct their VAT (June), and that goods which
 -- were refused and taken back cannot be sent again on their order (July). In July and August B enters the cost with the VAT itself.
+-- Money of a customer that is entered after the day it came is posted on the day of the entry (July, B).
 -- A step the server is there to refuse is tried and undone; its answer is asserted.
+-- After each month eight comparisons (line_1 to line_8, before July) read the same figure from different places of the app. A difference
+-- that is known stands in a short list with its reason. At the end one fault is put into the tables for each, and must be named.
 -- Not shown here: the VAT B owes itself on the invoice of C, and any return of B or C.
 -- Everything here is undone at the end; three_businesses_undone.sql proves it.
 -- utc-date-file: the word current_date is only looked for and replaced here; every day of the test is fixed or comes from the clock
@@ -164,7 +167,7 @@
 -- correction of July that is dated in August. 6 B opens July again for the 62.00 of Fay and closes it. 10 the bags to Ana, A19. 12 A17 and the
 -- roaster paid. 14 A18, 16 paid. 20 A15 paid. 23 B5. 31 C3, paid. 1 September G3. 3 to 5 September checks, return, August closed.
 begin;
-select plan(86);
+select plan(140);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -892,6 +895,362 @@ create function pg_temp.changed(p_month date) returns text language sql as $f$
   select coalesce(string_agg(format('%s %s: %s, now %s', c.business, c.question, c.answer, n.answer), E'\n' order by c.business, c.question), '')
     from as_closed c join pg_temp.answers(p_month) n on n.business = c.business and n.question = c.question where c.month = p_month and n.answer is distinct from c.answer
 $f$;
+
+-- ------------------------------------------------------------------------------------------------- eight comparisons after each month
+-- Each answers nothing when all agrees, else the business, what differs, and both figures. The sides come from different places of the
+-- app; what the app shows a person is read as the owner, signed in.
+-- the last day of a month
+create function pg_temp.ends(p_month date) returns date language sql immutable as $f$ select (p_month + interval '1 month - 1 day')::date $f$;
+-- a business by its letter
+create function pg_temp.letter(n int) returns text language sql immutable as $f$ select substr('ABC', n, 1) $f$;
+-- one difference as text, or nothing when both sides are the same
+create function pg_temp.differs(p_what text, p_side text, p_one numeric, p_other_side text, p_other numeric) returns text language sql immutable as $f$
+  select case when coalesce(p_one, 0) <> coalesce(p_other, 0) then format('%s: %s %s, %s %s; ', p_what, p_side, pg_temp.eur(coalesce(p_one, 0)), p_other_side, pg_temp.eur(coalesce(p_other, 0))) else '' end
+$f$;
+-- what a customer owes business n on a day, from the statement its owner opens
+create function pg_temp.on_statement(n int, p_member uuid, p_day date) returns bigint language sql as $f$
+  select coalesce(sum((c ->> 'still_due_cents')::bigint), 0) from jsonb_array_elements(pg_temp.reads(n, format('select public.customer_statement_v1(%L, %L, %L)', pg_temp.u(100 + n), p_member, p_day)) -> 'currencies') c
+$f$;
+-- what a business owes a supplier on a day, from the papers: approved bills, less credit notes and the money that left
+create function pg_temp.on_bills(p_supplier uuid, p_day date) returns bigint language sql stable as $f$
+  select coalesce((select sum(l.gross_cents * case d.kind when 'credit_note' then -1 else 1 end) from public.purchase_documents d join public.purchase_lines l on l.purchase_id = d.id
+      where d.supplier_id = p_supplier and d.state = 'approved' and d.original_date <= p_day), 0)
+    - coalesce((select sum(p.amount_cents) from public.outgoing_payments p where p.payee_supplier_id = p_supplier and coalesce(p.booking_date, p.reported_paid_on) <= p_day), 0)
+$f$;
+-- the lines of the journal of business n from the first of June to a day, as the app computes them for its owner
+create function pg_temp.journal(n int, p_from date, p_to date) returns table (kind text, document uuid, role text, qualifier text, cents bigint) language sql as $f$
+  select p ->> 'kind', (p ->> 'document_id')::uuid, l ->> 'role', l ->> 'qualifier', (l ->> 'debit_cents')::bigint - (l ->> 'credit_cents')::bigint
+    from jsonb_array_elements(pg_temp.reads(n, format('select public.compute_postings(%L, %L, %L, %L)', pg_temp.u(100 + n), pg_temp.site(n), p_from, p_to)) -> 'postings') p
+    cross join lateral jsonb_array_elements(p -> 'lines') l
+$f$;
+
+-- 1. The statement of each customer, its invoices less the money that came in, and the list of open invoices say the same, and so do the
+-- bills of each supplier less the money that left and the list of what is owed; the journal comes to the sum of both. A payment counts from
+-- the day it was entered, as it does on the statement.
+create function pg_temp.line_1(p_month date) returns text language plpgsql as $f$
+declare v text := ''; r record; n int; v_end date := pg_temp.ends(p_month); v_today date; v_day date; v_list jsonb; v_owed jsonb; v_in bigint; v_out bigint; v_one bigint;
+begin
+  for n in 1..3 loop
+    v_today := public.workspace_today(pg_temp.u(100 + n)); v_in := 0; v_out := 0;
+    v_list := pg_temp.reads(n, format('select public.business_receivables_page_v1(%L, ''EUR'')', pg_temp.u(100 + n))) -> 'rows';
+    v_owed := pg_temp.reads(n, format('select public.supplier_balances_v1(%L)', pg_temp.u(100 + n))) -> 'rows';
+    for r in select i.member_id as id, max(i.member_name) as name from public.invoices i where i.workspace_id = pg_temp.u(100 + n) group by 1 order by max(i.member_name) collate "C" loop
+      foreach v_day in array array[v_end, v_today] loop
+        v_one := pg_temp.on_statement(n, r.id, v_day);
+        v := v || pg_temp.differs(format('%s, %s on %s', pg_temp.letter(n), r.name, v_day), 'statement', v_one, 'invoices less payments',
+          (select coalesce(sum(i.total_cents), 0) from public.invoices i where i.member_id = r.id and (i.issued_at at time zone 'Europe/Paris')::date <= v_day)
+          - (select coalesce(sum(l.amount_cents), 0) from public.ledger_entries l where l.member_id = r.id and l.kind = 'credit' and l.category = 'payment' and (l.created_at at time zone 'Europe/Paris')::date <= v_day));
+        if v_day = v_end then v_in := v_in + v_one; end if;
+      end loop;
+      v := v || pg_temp.differs(format('%s, %s today', pg_temp.letter(n), r.name), 'statement', v_one, 'open invoices',
+        (select sum((x ->> 'still_due_cents')::bigint) from jsonb_array_elements(v_list) x where x ->> 'member_id' = r.id::text));
+    end loop;
+    for r in select s.id, s.name from public.suppliers s where s.workspace_id = pg_temp.u(100 + n) order by s.name collate "C" loop
+      v_out := v_out + pg_temp.on_bills(r.id, v_end);
+      v := v || pg_temp.differs(format('%s, supplier %s today', pg_temp.letter(n), r.name), 'list of what is owed',
+        (select sum((x ->> 'remaining_cents')::bigint) from jsonb_array_elements(v_owed) x where x ->> 'supplier_id' = r.id::text), 'bills less payments', pg_temp.on_bills(r.id, v_today));
+    end loop;
+    select sum(cents) filter (where role = 'customers') as customers, -sum(cents) filter (where role = 'suppliers') as suppliers into r from pg_temp.journal(n, '2027-06-01', v_end);
+    v := v || pg_temp.differs(format('%s, all customers on %s', pg_temp.letter(n), v_end), 'statements', v_in, 'journal', r.customers)
+           || pg_temp.differs(format('%s, all suppliers on %s', pg_temp.letter(n), v_end), 'bills less payments', v_out, 'journal', r.suppliers);
+  end loop;
+  return v;
+end $f$;
+
+-- what the documents of business n make due in a month, for each rate and kind of VAT: goods with their invoice, a service and a deposit
+-- with the money, each part of a payment as its share of the invoice. An invoice of goods stays one when a deposit is taken off in a line of its own
+create function pg_temp.due(n int, p_month date) returns table (percent numeric, category text, net bigint, vat bigint) language sql stable as $f$
+  select (t ->> 'percent')::numeric, t ->> 'category', sum(round((t ->> 'net_cents')::int * x.share))::bigint, sum(round((t ->> 'vat_cents')::int * x.share))::bigint
+    from public.invoices i cross join lateral (select coalesce(bool_or(l #>> '{commercial,supply}' = 'goods'), false) as goods from jsonb_array_elements(i.lines) l) g
+    cross join lateral (select case when g.goods then case when (i.issued_at at time zone 'Europe/Paris')::date between p_month and pg_temp.ends(p_month) then 1 else 0 end
+        else (select coalesce(sum(p.amount_cents), 0)::numeric / nullif(i.total_cents, 0) from public.invoice_match_payments p join public.ledger_entries l on l.id = p.payment_ledger_id
+          where p.invoice_id = i.id and (l.created_at at time zone 'Europe/Paris')::date between p_month and pg_temp.ends(p_month)) end as share) x
+    cross join lateral jsonb_array_elements(i.vat_totals) t
+   where i.workspace_id = pg_temp.u(100 + n) and x.share <> 0 group by 1, 2
+$f$;
+-- 2. For each rate the invoices of the month, the journal and the invoices handed to the accountant (each found by its id and its total) say the same turnover; the return says
+-- what the documents make due, the return that was filed says it too, and the journal owes and deducts the same VAT.
+create function pg_temp.line_2(p_month date) returns text language plpgsql as $f$
+declare v text := ''; r record; n int; v_end date := pg_temp.ends(p_month); k text;
+begin
+  for n in 1..3 loop
+    k := pg_temp.letter(n) || ' ' || to_char(p_month, 'YYYY-MM');
+    create temp table journal_now on commit drop as select * from pg_temp.journal(n, p_month, v_end);
+    for r in with papers as (select (t ->> 'percent')::numeric as percent, sum((t ->> 'net_cents')::int) as net, sum((t ->> 'vat_cents')::int) as vat from public.invoices i cross join lateral jsonb_array_elements(i.vat_totals) t
+          where i.workspace_id = pg_temp.u(100 + n) and (i.issued_at at time zone 'Europe/Paris')::date between p_month and v_end group by 1),
+        book as (select case qualifier when 'standard' then 20 when 'reduced' then 5.5 else 0 end as percent, -sum(cents) as net from journal_now where role = 'revenue' group by 1),
+        handed as (select (t ->> 'percent')::numeric as percent, sum((t ->> 'net_cents')::int) as net, sum((t ->> 'vat_cents')::int) as vat
+          from jsonb_array_elements(pg_temp.reads(n, format('select public.accounting_source_snapshot_v1(%L, %L, %L)', pg_temp.u(100 + n), p_month, v_end)) -> 'invoices') x
+          join public.invoices i on i.id::text = x ->> 'id' and i.total_cents = (x ->> 'total_cents')::int cross join lateral jsonb_array_elements(i.vat_totals) t group by 1)
+        select percent, p.net, p.vat, b.net as booked, h.net as handed, h.vat as handed_vat from papers p full join book b using (percent) full join handed h using (percent) order by percent desc loop
+      v := v || pg_temp.differs(format('%s, sales at %s %%', k, trim_scale(r.percent)), 'invoices', r.net, 'journal', r.booked) || pg_temp.differs(format('%s, sales at %s %%', k, trim_scale(r.percent)), 'invoices', r.net, 'export', r.handed)
+             || pg_temp.differs(format('%s, VAT at %s %%', k, trim_scale(r.percent)), 'invoices', r.vat, 'export', r.handed_vat);
+    end loop;
+    create temp table return_now on commit drop as select x ->> 'direction' as direction, (x ->> 'percent')::numeric as percent, x ->> 'category' as category, sum((x ->> 'net_cents')::bigint) as net, sum((x ->> 'vat_cents')::bigint) as vat
+      from jsonb_array_elements(pg_temp.reads(n, format('select coalesce(jsonb_agg(to_jsonb(x)), ''[]'') from public.compute_vat_return(%L, %L, %L) x', pg_temp.u(100 + n), p_month, v_end))) x group by 1, 2, 3;
+    for r in select percent, category, d.net, d.vat, t.net as return_net, t.vat as return_vat from pg_temp.due(n, p_month) d full join (select * from return_now where direction = 'output') t using (percent, category) order by 1 desc, 2 loop
+      v := v || pg_temp.differs(format('%s, due at %s %% %s', k, trim_scale(r.percent), r.category), 'documents', r.net, 'return', r.return_net)
+             || pg_temp.differs(format('%s, VAT due at %s %% %s', k, trim_scale(r.percent), r.category), 'documents', r.vat, 'return', r.return_vat);
+    end loop;
+    select -sum(cents) filter (where role = 'vat_output') as due, sum(cents) filter (where role = 'vat_input') as deducted, -sum(cents) filter (where role in ('vat_output', 'vat_pending') and kind in ('invoice', 'credit_note')) as charged
+      into r from journal_now;
+    v := v || pg_temp.differs(k || ', VAT due', 'journal', r.due, 'return', (select sum(vat) from return_now where direction = 'output'))
+           || pg_temp.differs(k || ', VAT deducted', 'journal', r.deducted, 'return', (select sum(vat) from return_now where direction = 'input'))
+           || pg_temp.differs(k || ', VAT charged', 'journal', r.charged, 'invoices', (select sum((t ->> 'vat_cents')::int) from public.invoices i cross join lateral jsonb_array_elements(i.vat_totals) t
+             where i.workspace_id = pg_temp.u(100 + n) and (i.issued_at at time zone 'Europe/Paris')::date between p_month and v_end));
+    if n = 1 then
+      v := v || pg_temp.differs(k || ', VAT of the return', 'filed', (select sum((x ->> 'vat_cents')::int * case x ->> 'direction' when 'input' then -1 else 1 end) from public.vat_declarations d cross
+        join lateral jsonb_array_elements(d.lines) x
+        where d.workspace_id = pg_temp.u(101) and d.period_start = p_month and d.status = 'filed'), 'computed today', (select sum(vat * case direction when 'input' then -1 else 1 end) from return_now));
+    end if;
+    drop table return_now, journal_now;
+  end loop;
+  return v;
+end $f$;
+
+-- 3. Lot by lot the movements, the stock the app values and what a lot cost say the same; the pieces are what came in less what was
+-- delivered, the two sides of each order between A and B are the same, and the lots cost what the suppliers' bills say.
+create function pg_temp.line_3(p_month date) returns text language plpgsql as $f$
+declare v text := ''; r record; n int; v_end date := pg_temp.ends(p_month); k text; v_value jsonb; v_pieces numeric; v_shown jsonb;
+begin
+  for n in 1..2 loop
+    k := pg_temp.letter(n) || ' ' || to_char(p_month, 'YYYY-MM'); v_pieces := 0;
+    v_value := pg_temp.reads(n, format('select public.stock_value_at_v1(%L, %L)', pg_temp.u(100 + n), (v_end + 1)::timestamp at time zone 'Europe/Paris')) -> 'items';
+    for r in select row_number() over (order by l.created_datetime) as nth, l.total_cost_minor / l.quantity_received as cost, coalesce(m.pieces, 0) as pieces, (x ->> 'quantity')::numeric as shown, (x ->> 'value_minor')::numeric as value
+        from public.stock_lots l left join lateral (select sum(case when t.kind = 'warehouse' then m.quantity else 0 end - case when f.kind = 'warehouse' then m.quantity else 0 end) as pieces from public.stock_movements m
+            join public.stock_locations f on f.id = m.from_location_id join public.stock_locations t on t.id = m.to_location_id
+            where m.lot_id = l.id and (m.created_datetime at time zone 'Europe/Paris')::date <= v_end) m on true
+          left join jsonb_array_elements(v_value) x on x ->> 'lot_id' = l.id::text where l.workspace_id = pg_temp.u(100 + n) order by 1 loop
+      v_pieces := v_pieces + r.pieces;
+      if r.pieces <> coalesce(r.shown, 0) then v := v || format('%s, lot %s: %s pieces by the movements, %s in the stock; ', k, r.nth, trim_scale(r.pieces), trim_scale(coalesce(r.shown, 0))); end if;
+      v := v || pg_temp.differs(format('%s, value of lot %s', k, r.nth), 'pieces at their cost', round(r.pieces * r.cost), 'stock', r.value);
+    end loop;
+    select coalesce((select sum(m.quantity) from public.stock_movements m join public.stock_locations f on f.id = m.from_location_id where m.workspace_id = pg_temp.u(100 + n) and f.kind = 'opening'), 0) as opening,
+        coalesce((select sum(l.quantity) from public.purchase_order_receipt_lines l join public.purchase_order_receipts p on p.id = l.receipt_id where p.workspace_id = pg_temp.u(100 + n) and p.received_on <= v_end), 0) as received,
+        coalesce((select sum(l.quantity) from public.goods_delivery_lines l join public.goods_deliveries d on d.id = l.delivery_id where d.workspace_id = pg_temp.u(100 + n) and d.delivered_on <= v_end), 0) as delivered,
+        coalesce((select sum(s.quantity) from public.stock_reversals s join public.stock_movements m on m.id = s.movement_id where s.workspace_id = pg_temp.u(100 + n)
+          and (m.created_datetime at time zone 'Europe/Paris')::date <= v_end), 0) as back into r;
+    if v_pieces <> r.opening + r.received - r.delivered + r.back then
+      v := v || format('%s: %s pieces by the movements, %s by what was received and delivered; ', k, trim_scale(v_pieces), trim_scale(r.opening + r.received - r.delivered + r.back));
+    end if;
+    -- what the goods that were received cost, on the shelf and on the bills of the suppliers they came from
+    v := v || pg_temp.differs(k || ', goods received', 'lots', (select sum(l.total_cost_minor) from public.stock_lots l where l.workspace_id = pg_temp.u(100 + n) and (l.created_datetime at time zone 'Europe/Paris')::date <= v_end
+        and exists (select 1 from public.stock_movements m where m.lot_id = l.id and m.receipt_line_id is not null)), 'bills',
+      (select sum((l.gross_cents - l.recoverable_tax_cents) * case d.kind when 'credit_note' then -1 else 1 end) from public.purchase_documents d join public.purchase_lines l on l.purchase_id = d.id
+        where d.workspace_id = pg_temp.u(100 + n) and d.state = 'approved' and d.original_date <= v_end and d.supplier_id in (select o.supplier_id from public.purchase_orders o where o.workspace_id = d.workspace_id)));
+  end loop;
+  -- the orders of B at A: sent by A less what came back, shown to B as sent, and taken in by B
+  v_shown := pg_temp.reads(2, format('select public.counterparts_v1(%L)', pg_temp.u(102)));
+  for r in select x.name, (select coalesce(sum(m.quantity - coalesce((select sum(s.quantity) from public.stock_reversals s where s.source_movement_id = m.id), 0)), 0) from public.goods_deliveries d
+    join public.goods_delivery_lines l on l.delivery_id = d.id
+          join public.goods_delivery_movements g on g.delivery_line_id = l.id join public.stock_movements m on m.id = g.movement_id where d.source_id::text = coalesce((select z.v::jsonb ->> 'document_id' from known z
+            where z.k = x.sold and z.v like '{%'), pg_temp.id(x.sold)) and d.delivered_on <= v_end) as sent,
+        (select coalesce(sum((e #>> '{shipment,lines,0,shipped}')::numeric), 0) from jsonb_array_elements(v_shown) e where e ->> 'id' = pg_temp.id(x.proposed)) as shown,
+        (select coalesce(sum(l.quantity), 0) from public.purchase_order_receipt_lines l join public.purchase_order_receipts p on p.id = l.receipt_id where p.order_id::text = pg_temp.id(x.ordered) and p.received_on <= v_end) as taken
+      from (values ('12 bags', 'order accepted', 'order proposed', 'order at A', '2027-06-14'::date), ('8 bags', '8 bags sold', '8 bags proposed', '8 bags at A', '2027-07-14'),
+        ('3 bags again', '3 bags again sold', '3 bags again proposed', '3 bags again at A', '2027-07-19')) x(name, sold, proposed, ordered, day) where x.day <= v_end loop
+    if r.sent <> r.taken or r.sent <> r.shown then
+      v := v || format('order of %s: A sent %s, B is shown %s and took in %s; ', r.name, trim_scale(r.sent), trim_scale(r.shown), trim_scale(r.taken));
+    end if;
+  end loop;
+  return v;
+end $f$;
+
+-- 4. What one of the three owes another is what the other has open: at the end of the month, today, and document by document.
+create function pg_temp.line_4(p_month date) returns text language plpgsql as $f$
+declare v text := ''; r record; d record; v_end date := pg_temp.ends(p_month); v_list jsonb;
+begin
+  for r in select x.*, pg_temp.id(x.customer)::uuid as c, pg_temp.id(x.supplier)::uuid as s, format('%s owes %s', pg_temp.letter(x.debtor), pg_temp.letter(x.creditor)) as k
+      from (values (1, 'B at A', 2, 'A at B'), (1, 'C at A', 3, 'A at C'), (3, 'B at C', 2, 'C at B')) x(creditor, customer, debtor, supplier) loop
+    v_list := pg_temp.reads(r.debtor, format('select public.supplier_balances_v1(%L)', pg_temp.u(100 + r.debtor))) -> 'rows';
+    v := v || pg_temp.differs(format('%s on %s', r.k, v_end), 'its bills', pg_temp.on_bills(r.s, v_end), 'the statement of the other', pg_temp.on_statement(r.creditor, r.c, v_end))
+           || pg_temp.differs(r.k || ' today', 'its list', (select sum((x ->> 'remaining_cents')::bigint) from jsonb_array_elements(v_list) x where x ->> 'supplier_id' = r.s::text),
+                'the statement of the other', pg_temp.on_statement(r.creditor, r.c, public.workspace_today(pg_temp.u(100 + r.creditor))));
+    for d in select coalesce(i.number, b.number) as number, i.cents, b.cents as billed
+        from (select number, total_cents as cents from public.invoices where member_id = r.c and (issued_at at time zone 'Europe/Paris')::date <= v_end) i
+        full join (select p.original_reference as number, sum(l.gross_cents * case p.kind when 'credit_note' then -1 else 1 end) as cents from public.purchase_documents p join public.purchase_lines l on l.purchase_id = p.id
+          where p.supplier_id = r.s and p.state = 'approved' and p.original_date <= v_end group by 1) b on b.number = i.number order by coalesce(i.number, b.number) collate "C" loop
+      v := v || pg_temp.differs(format('%s of %s to %s', d.number, pg_temp.letter(r.creditor), pg_temp.letter(r.debtor)), 'invoice', d.cents, 'bill', d.billed);
+    end loop;
+  end loop;
+  return v;
+end $f$;
+
+-- 5. No duty stands twice: what the fee statements of a teacher come to is what he is billed for, a class stands in one statement; a rent
+-- is charged and invoiced once; an order comes to its deposits and its invoice; a membership is invoiced once a month.
+create function pg_temp.line_5(p_month date) returns text language plpgsql as $f$
+declare v text := ''; r record; v_list jsonb;
+begin
+  v_list := pg_temp.reads(2, format('select public.session_fee_statements_v1(%L, %L)', pg_temp.u(102), p_month + 14)) -> 'statements';
+  for r in select s.name, (select sum((l ->> 'fee_minor')::int) from jsonb_array_elements(v_list) x cross join lateral jsonb_array_elements(x -> 'lines') l where x ->> 'id' = t.id::text) as shown,
+        (select sum(l.gross_cents) from public.purchase_lines l where l.purchase_id = t.document_id) as bill, public.session_fee_total(t.id) as fee
+      from public.session_fee_statements t join public.suppliers s on s.id = t.supplier_id where t.workspace_id = pg_temp.u(102) and t.period_start = p_month and t.state = 'confirmed' order by s.name collate "C" loop
+    v := v || pg_temp.differs(format('%s, fees of %s', to_char(p_month, 'YYYY-MM'), r.name), 'statement', r.shown, 'its bill', r.bill);
+  end loop;
+  for r in select s.name, (select sum(public.session_fee_total(t.id)) from public.session_fee_statements t where t.supplier_id = s.id and t.state = 'confirmed') as fees,
+        (select sum(l.gross_cents) from public.purchase_documents d join public.purchase_lines l on l.purchase_id = d.id where d.supplier_id = s.id and d.state = 'approved') as bills
+      from public.suppliers s where s.id::text in (pg_temp.id('C at B'), pg_temp.id('Gil at B')) order by s.name collate "C" loop
+    v := v || pg_temp.differs(format('all fees of %s', r.name), 'statements', r.fees, 'bills', r.bills);
+  end loop;
+  select string_agg(format('the class of %s stands in %s fee statements; ', day, count), '' order by day) into r from (select l.day, count(distinct l.statement_id) from public.session_fee_lines l where l.kind = 'session'
+    and l.corrects_line_id is null group by l.day, l.session_id having count(*) > 1) x;
+  v := v || coalesce(r.string_agg, '');
+  -- the rents by the hour: what each booking is charged, and where the invoices name that charge
+  for r in select c.day, c.amount_cents as charged, coalesce(sum(i.cents), 0) as invoiced, count(i.*) as times from (select c.id, c.amount_cents, (x.starts_at at time zone 'Europe/Paris')::date as day
+    from public.reservation_charges c join public.reservations x on x.id = c.reservation_id where c.workspace_id = pg_temp.u(101) and c.reversed_at is null) c
+      left join (select (l #>> '{commercial,reservation_charge_id}')::uuid as charge, (l ->> 'amount_cents')::int as cents from public.invoices i cross join lateral jsonb_array_elements(i.lines) l
+        where i.workspace_id = pg_temp.u(101)) i on i.charge = c.id group by c.id, c.day, c.amount_cents order by 1 loop
+    if r.times <> 1 or r.charged <> r.invoiced then v := v || format('the rent of %s: charged %s, invoiced %s in %s lines; ', r.day, pg_temp.eur(r.charged), pg_temp.eur(r.invoiced), r.times); end if;
+  end loop;
+  v := v || pg_temp.differs('all rents by the hour', 'charges', (select sum(amount_cents) from public.reservation_charges where workspace_id = pg_temp.u(101) and reversed_at is null), 'account of the customer',
+    (select sum(amount_cents) from public.ledger_entries where workspace_id = pg_temp.u(101) and kind = 'charge' and category = 'service'));
+  -- the orders of A that are invoiced: pieces at their price with the VAT, against the invoice and the deposits it takes off
+  for r in select o.reference, round(sum((l ->> 'quantity')::numeric * (l ->> 'unit_price')::numeric * 100 * case when l ->> 'basis' = 'gross' then 1 else 1 + case l ->> 'supply' when 'goods' then 0.055 else 0.2 end end)) as ordered,
+        i.total_cents + coalesce((select sum(d.total_cents) from public.invoices d where d.id::text in (select x #>> '{commercial,deposit,invoice_id}' from jsonb_array_elements(i.lines) x)), 0) as invoiced
+      from public.customer_orders o join public.customer_order_invoicings c on c.order_id = o.id join public.invoices i on i.id = c.invoice_id join public.customer_order_revisions e on e.id = c.revision_id
+      cross join lateral jsonb_array_elements(e.lines) l group by o.id, o.reference, i.id order by o.reference collate "C" loop
+    v := v || pg_temp.differs('order ' || r.reference, 'ordered', r.ordered, 'deposits and invoice', r.invoiced);
+  end loop;
+  select string_agg(format('%s has %s invoices for %s; ', name, count, period), '' order by name collate "C", period) into r from (select max(i.member_name) as name, i.period, count(*) from public.invoices i
+    where i.workspace_id = pg_temp.u(101) and exists (select 1 from jsonb_array_elements(i.lines) l where l ->> 'kind' = 'subscription') group by i.member_id, i.period having count(*) > 1) x;
+  return v || coalesce(r.string_agg, '');
+end $f$;
+
+-- 6. The two checks the app has of its own: what they report for each business, with their words.
+create function pg_temp.line_6(p_month date) returns text language plpgsql as $f$
+declare v text := ''; n int; v_check jsonb;
+begin
+  for n in 1..3 loop
+    v := v || coalesce((select string_agg(format('%s: %s, %s; ', pg_temp.letter(n), x ->> 'check', x ->> 'detail'), '' order by x ->> 'check', x ->> 'detail')
+      from jsonb_array_elements(pg_temp.reads(n, format('select jsonb_agg(to_jsonb(x)) from public.reconcile_workspace(%L) x', pg_temp.u(100 + n)))) x), '');
+    v_check := pg_temp.reads(n, format('select public.period_check_v1(%L, %L, %L, %L)', pg_temp.u(100 + n), pg_temp.site(n), p_month, pg_temp.ends(p_month)));
+    if v_check ->> 'state' is distinct from 'clean' then
+      v := v || format('%s %s: the check says %s in %s; ', pg_temp.letter(n), to_char(p_month, 'YYYY-MM'), v_check ->> 'state',
+        (select string_agg(e.key, ', ' order by e.key) from jsonb_each(v_check) e where jsonb_typeof(e.value) = 'object' and e.value ->> 'state' <> 'clean'));
+    end if;
+  end loop;
+  return v;
+end $f$;
+
+-- 7. What a closed month read when it was closed, longer than the answers above: the journal, the return as it is computed, the export
+-- and the statement of each customer, each as the app answers its owner.
+create function pg_temp.long_answers(p_month date) returns table (business int, question text, answer text) language plpgsql as $f$
+declare n int; w uuid; r record; v jsonb;
+begin
+  for n in 1..3 loop
+    w := pg_temp.u(100 + n); business := n;
+    question := 'journal'; answer := pg_temp.reads(n, format('select public.compute_postings(%L, %L, %L, %L) -> ''postings''', w, pg_temp.site(n), p_month, pg_temp.ends(p_month)))::text; return next;
+    question := 'return'; answer := pg_temp.reads(n, format('select jsonb_agg(to_jsonb(x)) from public.compute_vat_return(%L, %L, %L) x', w, p_month, pg_temp.ends(p_month)))::text; return next;
+    v := pg_temp.reads(n, format('select public.accounting_source_snapshot_v1(%L, %L, %L)', w, p_month, pg_temp.ends(p_month)));
+    question := 'export of invoices'; answer := (v -> 'invoices')::text; return next;
+    question := 'export of bills'; answer := (v -> 'purchases')::text; return next;
+    for r in select i.member_id, max(i.member_name) as name from public.invoices i where i.workspace_id = w group by 1 loop
+      question := 'statement of ' || r.name;
+      select string_agg(format('%s due %s', c ->> 'currency', pg_temp.eur((c ->> 'still_due_cents')::int)) || ' ' || coalesce((c -> 'invoices')::text, ''), ' ') into answer
+        from jsonb_array_elements(pg_temp.reads(n, format('select public.customer_statement_v1(%L, %L, %L)', w, r.member_id, pg_temp.ends(p_month))) -> 'currencies') c;
+      answer := coalesce(answer, 'nothing'); return next;
+    end loop;
+  end loop;
+end $f$;
+create temp table long_as_closed (month date, business int, question text, answer text);
+-- the closed month against what stood then: each answer above, and each long one, of which the end that differs is named
+create function pg_temp.line_7(p_month date) returns text language sql as $f$
+  select pg_temp.changed(p_month) || coalesce((select string_agg(format('%s, %s of %s: %s characters when it was closed, %s now; ', pg_temp.letter(n.business), n.question, to_char(p_month, 'YYYY-MM'), length(c.answer),
+    length(n.answer)), '' order by n.business, n.question collate "C")
+    from pg_temp.long_answers(p_month) n left join long_as_closed c on c.month = p_month and c.business = n.business and c.question = n.question
+    where coalesce(c.answer, 'nothing') is distinct from n.answer), '')
+$f$;
+
+-- 8. Nobody reads what belongs to another business: the owner of each of the three, the member of the staff of A who has no right to its
+-- finances, and a customer of A. Every table that carries a business is counted as that person; every reading function of the app that a
+-- business and days are enough for is asked for another of the three, and must refuse or answer as for a business that does not exist. Within A
+-- neither the staff nor the customer finds an invoice, a payment or a bill of somebody else in any table.
+create function pg_temp.line_8(p_month date) returns text language plpgsql as $f$
+declare v text := ''; p int; w int; r record; own uuid; other uuid; q text; a text; b text; c bigint; mine text; nowhere constant text := '00000000-0000-4000-8567-999999999999'; v_who text;
+  tabs text[] := '{}'; asks jsonb;
+begin
+  -- the tables that carry a business and hold a row at all
+  for r in select t.oid::regclass::text as tab from pg_class t join pg_attribute x on x.attrelid = t.oid and x.attname = 'workspace_id' and not x.attisdropped where t.relnamespace = 'public'::regnamespace
+      and t.relkind in ('r', 'p', 'v') and has_any_column_privilege('authenticated', t.oid, 'select') order by 1 loop
+    execute format('select count(*) from (select 1 from %s limit 1) x', r.tab) into c;
+    if c > 0 then tabs := tabs || r.tab; end if;
+  end loop;
+  -- the functions that only read, may be called by anybody signed in, and need no more than a business, days and a currency
+  select jsonb_agg(to_jsonb(z) order by z.proname) into asks from (select f.proname, f.proretset, string_agg(case x.i when 1 then '%1$L' else case when format_type(x.t,
+    null) = 'date' then quote_literal(case when x.name ~ '(to|end)$' then pg_temp.ends(p_month) else p_month end)
+      when x.name like '%currency%' then quote_literal('EUR') else quote_literal(p_month + time '12:00') end end, ', ' order by x.i) as args
+      from pg_proc f cross join lateral unnest(f.proargtypes::oid[], f.proargnames[1:f.pronargs]) with ordinality x(t, name, i)
+      where f.pronamespace = 'public'::regnamespace and f.prokind = 'f' and f.provolatile in ('s', 'i') and has_function_privilege('authenticated', f.oid, 'execute') and x.i <= f.pronargs - f.pronargdefaults
+      group by f.oid, f.proname, f.proretset having bool_and(case x.i when 1 then format_type(x.t, null) = 'uuid' and x.name like 'p\_workspace%' else format_type(x.t, null) in ('date', 'timestamp with time zone')
+        or x.name like '%currency%' end)) z;
+  foreach p in array array[1, 2, 3, 4, 6] loop
+    own := pg_temp.u(case p when 2 then 102 when 3 then 103 else 101 end);
+    v_who := case p when 4 then 'a customer of A' when 6 then 'the staff of A' else 'the owner of ' || pg_temp.letter(p) end;
+    -- in A, what is not this person's: invoices, entries of the account, payments and bills
+    select string_agg(x.id, '|') into mine from (select i.id::text from public.invoices i where i.workspace_id = own and i.member_id <> pg_temp.u(200 + p) union all
+      select l.id::text from public.ledger_entries l where l.workspace_id = own and l.member_id <> pg_temp.u(200 + p) union all select o.id::text from public.outgoing_payments o where o.workspace_id = own
+      union all select d.id::text from public.purchase_documents d where d.workspace_id = own) x(id);
+    perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(p), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+    for r in select t as tab from unnest(tabs) t loop
+      q := format('select count(*) from %s where workspace_id <> %L%s', r.tab, own, case when p > 3 and has_table_privilege('authenticated', r.tab, 'select') then format(' or %s::text ~ %L', split_part(r.tab, '.', -1), mine) else '' end);
+      c := 0;
+      set local role authenticated;
+      begin execute q into c; exception when insufficient_privilege then null; end;
+      reset role;
+      if c > 0 then v := v || format('%s reads %s rows of others in %s; ', v_who, c, r.tab); end if;
+    end loop;
+    for r in select * from jsonb_to_recordset(asks) x(proname text, proretset boolean, args text) loop
+      q := case when r.proretset then 'select jsonb_agg(x)::text from public.%2$I(' || r.args || ') x' else 'select public.%2$I(' || r.args || ')::text' end;
+      -- one of the other two businesses in one month, the other one in the next
+      foreach w in array (select array_agg(x) from (select x from unnest(array[101, 102, 103]) x where pg_temp.u(x) <> own order by x offset (extract(month from p_month)::int + p) % 2 limit 1) y) loop
+        other := pg_temp.u(w);
+        set local role authenticated;
+        begin execute format(q, other, r.proname) into a; exception when others then a := null; end;
+        if a is not null then begin execute format(q, nowhere, r.proname) into b; exception when others then b := null; end; end if;
+        reset role;
+        if a is not null and replace(a, other::text, nowhere) is distinct from b then v := v || format('%s is told of %s by %s; ', v_who, pg_temp.letter(w - 100), r.proname); end if;
+      end loop;
+    end loop;
+    perform set_config('request.jwt.claims', '', true);
+  end loop;
+  return v;
+end $f$;
+
+-- what a comparison names although nothing is wrong between the books, or although it is known and waits for its repair, with the reason
+create temp table named_differences (line int, month date, words text, reason text);
+insert into named_differences values
+  (3, '2027-06-01', 'B 2027-06, goods received: lots 76.20, bills 80.39; ', 'goods put away at the price of their order leave out the VAT B cannot deduct, the figure marked todo above'),
+  (3, '2027-07-01', 'B 2027-07, goods received: lots 129.79, bills 133.98; ', 'the same 4.19 of June; for its goods of July B entered the cost with the VAT'),
+  (3, '2027-08-01', 'B 2027-08, goods received: lots 129.79, bills 133.98; ', 'the same 4.19 of June');
+-- comparison n for a month
+create function pg_temp.line(p_line int, p_month date) returns text language plpgsql as $f$
+begin
+  return case p_line when 1 then pg_temp.line_1(p_month) when 2 then pg_temp.line_2(p_month) when 3 then pg_temp.line_3(p_month) when 4 then pg_temp.line_4(p_month)
+    when 5 then pg_temp.line_5(p_month) when 6 then pg_temp.line_6(p_month) when 7 then pg_temp.line_7(p_month) when 8 then pg_temp.line_8(p_month) end;
+end $f$;
+-- all eight for a month that was just closed: each must answer nothing, or its named difference word for word. After a correction and at
+-- the end the eighth, the longest, is left out: who may read what does not go by month
+create function pg_temp.agree(p_month date, p_when text) returns setof text language sql as $f$
+  select is(pg_temp.line(k, p_month), coalesce((select d.words from named_differences d where d.line = k and d.month = p_month), ''), format('%s, %s: %s', to_char(p_month, 'YYYY-MM'), p_when,
+      (array['what is open on statements, papers, lists and journal', 'sales and VAT on invoices, journal, return and export', 'goods in movements, stock, papers and on both sides of an order',
+        'what one owes is what the other has open', 'no duty stands twice', 'the two checks of the app report nothing', 'the closed month reads as when it was closed', 'nobody reads what is another business''s'])[k]))
+    from generate_series(1, case p_when when 'just closed' then 8 else 7 end) k order by k
+$f$;
+-- puts one fault into the tables, asks comparison n, and undoes the fault: what the comparison named
+create function pg_temp.with_fault(p_line int, p_month date, p_fault text) returns text language plpgsql as $f$
+declare v text;
+begin
+  begin
+    execute p_fault;
+    v := pg_temp.line(p_line, p_month);
+    raise exception 'only tried';
+  exception when others then if sqlerrm <> 'only tried' then raise; end if;
+  end;
+  return v;
+end $f$;
+insert into long_as_closed select '2027-06-01', * from pg_temp.long_answers('2027-06-01');
+select pg_temp.agree('2027-06-01', 'just closed');
+
 -- a customer order of A with these lines, saved and confirmed by its owner; known as p_key
 create function pg_temp.orders(p_key text, p_customer text, p_day date, p_lines jsonb) returns text language plpgsql as $f$
 declare v jsonb;
@@ -1214,6 +1573,8 @@ begin
 end $do$;
 select is(pg_temp.refused('2027-07-05 12:00+02'), '', 'every step up to 5 August is accepted');
 insert into as_closed select '2027-07-01', * from pg_temp.answers('2027-07-01');
+insert into long_as_closed select '2027-07-01', * from pg_temp.long_answers('2027-07-01');
+select pg_temp.agree('2027-07-01', 'just closed');
 select is((select string_agg(v, E'\n' order by k) from known where k ~ '^bags [1-5]$'), concat_ws(E'\n', 'A 8, B 8: 8 on the way, 0 accepted, 0 refused', 'A 8, B 8: 0 on the way, 5 accepted, 3 refused',
   'A 5, B 5: 0 on the way, 5 accepted, 3 refused', 'A 8, B 8: 3 on the way, 5 accepted, 3 refused', 'A 8, B 8: 0 on the way, 8 accepted, 3 refused'),
   'the coffee between A and B: sent, three bags refused, back, sent again, arrived; both sides show the same at each step');
@@ -1275,6 +1636,7 @@ select is((select string_agg(k || ' ' || (d ->> 'reason'), ', ' order by k colla
 select is(pg_temp.changed('2027-07-01'), '2 money: in 40.00, out 295.48, fees 0.00, now in 102.00, out 295.48, fees 0.00' || E'\n' || '2 open: customers: Fay VERT 62.00; suppliers: nothing, now customers: nothing; suppliers: nothing',
   'the corrections change two answers for July, the money of B and what Fay owed on the 31st: the statement of a day agrees with its journal');
 update as_closed set answer = 'in 102.00, out 295.48, fees 0.00' where month = '2027-07-01' and business = 2 and question = 'money';
+select pg_temp.agree('2027-07-01', 'after its correction');
 
 do $do$
 declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102);
@@ -1364,6 +1726,61 @@ select is((select string_agg(format('%s %s to %s', n, p.period_from, p.period_to
     from generate_series(1, 3) n, generate_series('2027-06-01'::timestamp, '2027-08-01', '1 month') m), 'the three months are closed in all three');
 select is(pg_temp.changed(m), case m when '2027-07-01' then '2 open: customers: Fay VERT 62.00; suppliers: nothing, now customers: nothing; suppliers: nothing' else '' end,
   format('every answer for %s reads as it did when the month was closed, but for what Fay owed at the end of July', to_char(m, 'YYYY-MM'))) from (values ('2027-06-01'::date), ('2027-07-01')) x(m);
+
+-- --------------------------------------------------------------------------- what the eight comparisons find, and the three months once more
+-- one fault for each, as a real error would leave it, written into the tables with their triggers off and undone; all eight are asked again
+-- below, so what a fault left behind would show there
+insert into as_closed select '2027-08-01', * from pg_temp.answers('2027-08-01');
+insert into long_as_closed select '2027-08-01', * from pg_temp.long_answers('2027-08-01');
+set constraints all immediate;
+-- only the guard that refuses to hand out more of a payment than it brought is switched off; the statement reads the matches by their history
+select is(pg_temp.with_fault(1, '2027-08-01', $q$insert into public.invoice_matches overriding system value select (jsonb_populate_record(x, jsonb_build_object('id', gen_random_uuid(), 'invoice_id', pg_temp.id('A19'),
+  'paid_cents', 1950, 'credit_ledger_id', null, 'event_id', null, 'matched_at', clock.now()))).* from public.invoice_matches x where x.invoice_id::text = pg_temp.id('A15');
+    do $x$ begin execute (select string_agg(format('alter table public.invoice_match_payments disable trigger %I', tgname), '; ') from pg_trigger where tgrelid = 'public.invoice_match_payments'::regclass
+      and tgfoid = 'public.guard_payment_allocation_sum()'::regprocedure); end $x$;
+    insert into public.invoice_match_payments overriding system value select (jsonb_populate_record(x, jsonb_build_object('id', gen_random_uuid(), 'invoice_id', pg_temp.id('A19'), 'amount_cents', 1950, 'matched_at',
+      clock.now()))).* from public.invoice_match_payments x where x.invoice_id::text = pg_temp.id('A15')$q$),
+  'A, Ana MARTIN on 2027-09-05: statement 0.00, invoices less payments 19.50; ', 'comparison 1 finds a payment matched twice');
+select is(pg_temp.with_fault(2, '2027-08-01', $q$alter table public.invoices disable trigger user;
+    update public.invoices set vat_totals = jsonb_set(vat_totals, '{0,percent}', '20') where id::text = pg_temp.id('A19')$q$),
+  'A 2027-08, due at 20 % S: documents 966.40, return 947.92; A 2027-08, VAT due at 20 % S: documents 190.60, return 189.58; A 2027-08, due at 5.5 % S: documents 0.00, return 18.48; '
+    || 'A 2027-08, VAT due at 5.5 % S: documents 0.00, return 1.02; ', 'comparison 2 finds an invoice whose VAT stands at another rate than it was posted');
+select is(pg_temp.with_fault(3, '2027-08-01', $q$alter table public.stock_movements disable trigger user;
+    insert into public.stock_movements overriding system value select (jsonb_populate_record(x, jsonb_build_object('id', gen_random_uuid(), 'request_id', gen_random_uuid(), 'quantity', 2))).* from public.stock_movements x
+      where x.id = (select g.movement_id from public.goods_delivery_movements g join public.goods_delivery_lines l on l.id = g.delivery_line_id join public.goods_deliveries d on d.id = l.delivery_id
+        where d.source_id::text = pg_temp.id('5 bags for Ana'))$q$),
+  'A 2027-08: 46 pieces by the movements, 48 by what was received and delivered; B 2027-08, goods received: lots 129.79, bills 133.98; ', 'comparison 3 finds a movement of goods without its delivery');
+select is(pg_temp.with_fault(4, '2027-08-01', $q$alter table public.purchase_lines disable trigger user;
+    alter table public.purchase_documents disable trigger user;
+    update public.purchase_lines set gross_cents = gross_cents - 1, net_cents = net_cents - 1 where purchase_id::text = pg_temp.id('A18 at C')$q$),
+  'C owes A on 2027-08-31: its bills -0.01, the statement of the other 0.00; INV-2027-0019 of A to C: invoice 627.90, bill 627.89; ', 'comparison 4 finds the bill of the buyer one cent off');
+-- the same class in two statements cannot be tried: the table itself refuses it
+select is(pg_temp.with_fault(5, '2027-07-01', $q$alter table public.purchase_documents disable trigger user;
+    alter table public.purchase_lines disable trigger user;
+    insert into public.purchase_documents overriding system value select (jsonb_populate_record(x, jsonb_build_object('id', pg_temp.u(999), 'original_reference', 'twice'))).* from public.purchase_documents x
+      where x.id::text = pg_temp.id('G2');
+    insert into public.purchase_lines overriding system value select (jsonb_populate_record(x, jsonb_build_object('id', gen_random_uuid(), 'purchase_id', pg_temp.u(999)))).* from public.purchase_lines x
+      where x.purchase_id::text = pg_temp.id('G2')$q$),
+  'all fees of Gil Serra: statements 173.35, bills 214.85; ', 'comparison 5 finds a second bill for the fees of one month');
+-- a payment matched without an entry cannot be tried either, its column must not be empty; money the provider took can lose its entry
+select is(pg_temp.with_fault(6, '2027-08-01', $q$alter table public.payment_intents disable trigger user;
+    update public.payment_intents set ledger_entry_id = null where workspace_id = pg_temp.u(101)$q$),
+  'A: captured_payment_uncredited, mollie intent PAY-2027-0001 captured 13000 for 2027-06, no ledger credit is associated with it; ', 'comparison 6 finds an online payment without its entry in the account');
+select matches(pg_temp.with_fault(7, '2027-06-01', $q$alter table public.invoices disable trigger user;
+    insert into public.invoices overriding system value select (jsonb_populate_record(x, jsonb_build_object('id', gen_random_uuid(), 'number', 'INV-2027-0099', 'issued_at', '2027-06-20 10:00+02'))).* from public.invoices x
+      where x.id::text = pg_temp.id('A17')$q$),
+  'now .*INV-2027-0099 Ana MARTIN: 14\.25 \+ 2\.85 = 17\.10', 'comparison 7 finds a document dated into the closed month afterwards');
+select is(pg_temp.with_fault(8, '2027-08-01', $q$create policy opened on public.invoices for select to authenticated using (true)$q$),
+  'the owner of A reads 8 rows of others in invoices; the owner of B reads 22 rows of others in invoices; the owner of C reads 24 rows of others in invoices; '
+    || 'a customer of A reads 17 rows of others in invoices; the staff of A reads 27 rows of others in invoices; ', 'comparison 8 finds a policy that opens the invoices to everybody signed in');
+
+select pg_temp.agree('2027-08-01', 'just closed');
+select pg_temp.agree('2027-06-01', 'read again later');
+select pg_temp.agree('2027-07-01', 'read again later');
+
+-- what the money of Fay shows: the closed month had to be opened for it, but the journal of July does not have it
+select todo('money of a customer that is entered later is posted, and its VAT is due, on the day it was entered and not on the day it came', 1);
+select is((select pg_temp.eur(coalesce(sum(cents), 0)) from pg_temp.journal(2, '2027-07-01', '2027-07-31') where role = 'bank' and kind = 'receipt'), '102.00', 'B: the journal of July has all the money that came in July');
 
 select * from finish();
 rollback;

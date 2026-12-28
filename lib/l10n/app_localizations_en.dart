@@ -33374,6 +33374,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryCarriesSettings => 'with its settings';
 
   @override
+  String libraryComesAgain(String names) {
+    return 'Renamed or removed here: $names. Tick this part and it arrives again, beside what you have.';
+  }
+
+  @override
   String libraryConfirmSensitive(String groups) {
     return 'This changes $groups. Apply?';
   }
@@ -33491,6 +33496,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryNeverSites => 'Sites and their addresses';
 
   @override
+  String libraryNewerVersion(String version, String used) {
+    return 'Version $version is there, you use version $used';
+  }
+
+  @override
+  String get libraryNewerVersionOpen => 'See what is new';
+
+  @override
   String get libraryNoFloorPlan => 'Without a floor plan';
 
   @override
@@ -33553,6 +33566,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get librarySaveName => 'Template name';
 
   @override
+  String librarySaveNextVersion(String version) {
+    return 'This becomes version $version, in place of the one before. Who may see it stays the same, unless you change it below.';
+  }
+
+  @override
   String get librarySaveTags => 'Tags, separated by commas';
 
   @override
@@ -33582,6 +33600,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get libraryShareAdd => 'Invite';
 
   @override
+  String get libraryShareBusinesses => 'Linked businesses';
+
+  @override
+  String get libraryShareBusinessesHint =>
+      'Whoever configures the other business can read it, for as long as the link stands.';
+
+  @override
   String get libraryShareEmail => 'E-mail address';
 
   @override
@@ -33589,12 +33614,39 @@ class AppLocalizationsEn extends AppLocalizations {
       'Invite by e-mail. The invitation works the moment that address signs in — nothing is revealed about whether it already has an account.';
 
   @override
+  String get libraryShareLinkEnded =>
+      'The link has ended: it can no longer read this';
+
+  @override
   String get libraryShareNobody => 'Nobody invited yet.';
+
+  @override
+  String libraryShareOrganisation(String name) {
+    return 'All houses of $name';
+  }
+
+  @override
+  String get libraryShareOrganisationEnded =>
+      'This business has left the organisation: its houses can no longer read this';
+
+  @override
+  String get libraryShareOrganisationHint =>
+      'Whoever configures one of the houses can read it, for as long as that house is in the organisation.';
+
+  @override
+  String get librarySharePrivate =>
+      'Only you can read it so far. Those you choose here read it once it is set to “People I invite”.';
+
+  @override
+  String get librarySharePrivateOpen => 'Open it to people I invite';
 
   @override
   String libraryShareTitle(String name) {
     return 'Share “$name”';
   }
+
+  @override
+  String get libraryShareWithBusiness => 'Share with this business';
 
   @override
   String get libraryStartFrom => 'Start from the library';

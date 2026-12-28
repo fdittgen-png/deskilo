@@ -128,5 +128,18 @@
   "templatePlanPictureLabel": "Plano de {name}: {contents}",
   "onboardingShowAllPlans": "{count, plural, one{Mostrar todos los planos (1)} other{Mostrar todos los planos ({count})}}",
   "onboardingPlansLoading": "Cargando los planos…",
-  "templateResultCount": "{count, plural, =0{Ninguna plantilla mostrada} one{1 plantilla mostrada} other{{count} plantillas mostradas}}"
+  "templateResultCount": "{count, plural, =0{Ninguna plantilla mostrada} one{1 plantilla mostrada} other{{count} plantillas mostradas}}",
+  "libraryNewerVersion": "Ya está la versión {version}; usted usa la versión {used}",
+  "libraryNewerVersionOpen": "Ver las novedades",
+  "libraryComesAgain": "Renombrado o quitado aquí: {names}. Si marca esta parte, llega de nuevo, junto a lo que ya tiene.",
+  "libraryShareBusinesses": "Empresas vinculadas",
+  "libraryShareBusinessesHint": "Pueden leerla quienes configuran la otra empresa, mientras exista el vínculo.",
+  "libraryShareWithBusiness": "Compartir con esta empresa",
+  "libraryShareLinkEnded": "El vínculo ha terminado: ya no puede leer esto",
+  "libraryShareOrganisation": "Todas las casas de {name}",
+  "libraryShareOrganisationHint": "Pueden leerla quienes configuran una de las casas, mientras esa casa esté en la organización.",
+  "libraryShareOrganisationEnded": "Esta empresa ha dejado la organización: sus casas ya no pueden leer esto",
+  "librarySaveNextVersion": "Será la versión {version}, en lugar de la anterior. Quién puede verla no cambia, salvo que lo modifique abajo.",
+  "librarySharePrivate": "Por ahora solo usted puede leerla. Quienes elija aquí la leerán cuando esté en « Personas que invito ».",
+  "librarySharePrivateOpen": "Abrirla a las personas que invito"
 }

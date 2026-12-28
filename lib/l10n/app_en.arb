@@ -44572,6 +44572,15 @@
   "@libraryCarriesSettings": {
     "description": "Appended to a template card's plan counts when the template also carries configuration (hours, prices, rules) (#1280)"
   },
+  "libraryComesAgain": "Renamed or removed here: {names}. Tick this part and it arrives again, beside what you have.",
+  "@libraryComesAgain": {
+    "description": "The library of configurations: ComesAgain",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "libraryConfirmSensitive": "This changes {groups}. Apply?",
   "@libraryConfirmSensitive": {
     "description": "Template apply preview (#1280): libraryConfirmSensitive",
@@ -44723,6 +44732,22 @@
   "@libraryNeverSites": {
     "description": "Template publish flow (#1280): libraryNeverSites"
   },
+  "libraryNewerVersion": "Version {version} is there, you use version {used}",
+  "@libraryNewerVersion": {
+    "description": "The library of configurations: NewerVersion",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "used": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryNewerVersionOpen": "See what is new",
+  "@libraryNewerVersionOpen": {
+    "description": "The library of configurations: NewerVersionOpen"
+  },
   "libraryNoFloorPlan": "Without a floor plan",
   "@libraryNoFloorPlan": {
     "description": "Shown in place of the floors, desks and seats of a template that holds no floor plan."
@@ -44811,6 +44836,15 @@
   "@librarySaveName": {
     "description": "Shown as the label of a field in save template sheet (workspace)."
   },
+  "librarySaveNextVersion": "This becomes version {version}, in place of the one before. Who may see it stays the same, unless you change it below.",
+  "@librarySaveNextVersion": {
+    "description": "The library of configurations: librarySaveNextVersion",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "librarySaveTags": "Tags, separated by commas",
   "@librarySaveTags": {
     "description": "Template publish flow (#1280): librarySaveTags"
@@ -44853,6 +44887,14 @@
   "@libraryShareAdd": {
     "description": "Shown as a text in template share sheet (workspace)."
   },
+  "libraryShareBusinesses": "Linked businesses",
+  "@libraryShareBusinesses": {
+    "description": "The library of configurations: ShareBusinesses"
+  },
+  "libraryShareBusinessesHint": "Whoever configures the other business can read it, for as long as the link stands.",
+  "@libraryShareBusinessesHint": {
+    "description": "The library of configurations: ShareBusinessesHint"
+  },
   "libraryShareEmail": "E-mail address",
   "@libraryShareEmail": {
     "description": "Shown as the label of a field in template share sheet (workspace)."
@@ -44861,9 +44903,38 @@
   "@libraryShareHint": {
     "description": "Shown as a text in template share sheet (workspace)."
   },
+  "libraryShareLinkEnded": "The link has ended: it can no longer read this",
+  "@libraryShareLinkEnded": {
+    "description": "The library of configurations: ShareLinkEnded"
+  },
   "libraryShareNobody": "Nobody invited yet.",
   "@libraryShareNobody": {
     "description": "Shown as a text in template share sheet (workspace)."
+  },
+  "libraryShareOrganisation": "All houses of {name}",
+  "@libraryShareOrganisation": {
+    "description": "The library of configurations: ShareOrganisation",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryShareOrganisationEnded": "This business has left the organisation: its houses can no longer read this",
+  "@libraryShareOrganisationEnded": {
+    "description": "The library of configurations: ShareOrganisationEnded"
+  },
+  "libraryShareOrganisationHint": "Whoever configures one of the houses can read it, for as long as that house is in the organisation.",
+  "@libraryShareOrganisationHint": {
+    "description": "The library of configurations: ShareOrganisationHint"
+  },
+  "librarySharePrivate": "Only you can read it so far. Those you choose here read it once it is set to “People I invite”.",
+  "@librarySharePrivate": {
+    "description": "The library of configurations: librarySharePrivate"
+  },
+  "librarySharePrivateOpen": "Open it to people I invite",
+  "@librarySharePrivateOpen": {
+    "description": "The library of configurations: librarySharePrivateOpen"
   },
   "libraryShareTitle": "Share “{name}”",
   "@libraryShareTitle": {
@@ -44873,6 +44944,10 @@
         "type": "String"
       }
     }
+  },
+  "libraryShareWithBusiness": "Share with this business",
+  "@libraryShareWithBusiness": {
+    "description": "The library of configurations: ShareWithBusiness"
   },
   "libraryStartFrom": "Start from the library",
   "@libraryStartFrom": {

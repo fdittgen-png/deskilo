@@ -7152,6 +7152,94 @@ Sie möchten eine exportierte Datei auf einen Space anwenden.
 
 **Siehe auch:** [Den Space exportieren (XML)](help:user.workspace.export.space-xml)
 
+### Raumbibliothek
+
+**Zielgruppe:** Inhaber · Mitinhaber · Administrator:in mit Berechtigung
+
+Sie möchten mit einer Konfiguration beginnen, die schon jemand vorbereitet hat, oder Ihre eigene unter einem Namen aufbewahren. Die Bibliothek zeigt beides, und Sie können in jede hineinsehen, bevor Sie etwas übernehmen.
+
+**Schritte**
+
+1. Schalten Sie **Raumbibliothek** unter [Funktionen](app:/features) ein.
+2. Öffnen Sie [Workspace](app:/workspace-settings?section=tools), gehen Sie zu **Vorlagen und Daten** und tippen Sie auf **Raumbibliothek**.
+3. Unter **Aus der Bibliothek beginnen** finden Sie, was die App mitbringt und was andere Ihnen anbieten. Unter **Ihre Vorlagen** finden Sie, was Sie gespeichert haben.
+4. Tippen Sie auf einer Karte auf **Inhalt ansehen**. Sie lesen, was die Konfiguration mitbringt, und **Alle Einstellungen** nennt jede einzelne.
+
+**Gut zu wissen**
+
+- Eine Karte sagt, wie viele Etagen, Tische und Plätze mitkommen, oder **Ohne Raumplan**. Darunter lesen Sie eine Beschreibung und wer sie sehen darf.
+- Das Ansehen ändert nichts in Ihrem Workspace.
+- Wer die Einstellungen des Workspace öffnen darf, sieht die Bibliothek. Nur ein Inhaber oder ein aktiver Mitinhaber speichert, übernimmt und teilt.
+
+**Siehe auch:** [Diesen Raum als Vorlage speichern](help:user.workspace.export.library-save) · [Eine Konfiguration aus der Bibliothek übernehmen](help:user.workspace.export.library-take) · [Eine Konfiguration teilen](help:user.workspace.export.library-share)
+
+### Diesen Raum als Vorlage speichern
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Sie möchten aufbewahren, wie Ihr Workspace eingerichtet ist, für ein zweites Haus oder für jemanden, der beginnt.
+
+**Schritte**
+
+1. Tippen Sie in der [Bibliothek](app:/library) auf **Als Vorlage sichern**.
+2. Füllen Sie **Name der Vorlage** aus.
+3. Nehmen Sie unter **Was mitreist** das Häkchen bei den Teilen weg, die bei Ihnen bleiben sollen.
+4. Lesen Sie, was unter **Nie veröffentlicht** steht, und die Namen, die mit dem Plan mitreisen.
+5. Wählen Sie unter **Wer sie sehen darf** und tippen Sie dann auf **Speichern**.
+
+**Gut zu wissen**
+
+- Ihre Preise reisen mit. Ein Workspace, der in einer anderen Währung rechnet, übernimmt sie nicht.
+- Personen reisen nie mit, auch nicht, was sie gebucht oder gekauft haben oder wer einen Kurs gibt. Ihre Adresse, Steuer- und Registernummern, Bankverbindung, Standorte, die Gestaltung Ihrer Dokumente und Links zu Ihren Dokumenten bleiben ebenfalls bei Ihnen. **Einladungstexte** reisen nur mit, wenn Sie sie ankreuzen.
+- Nennt ein Text eine Person oder enthält er eine Adresse, eine Nummer oder ein Konto, wird nichts gespeichert. Die App sagt, wo er steht: Nehmen Sie es dort heraus und speichern Sie noch einmal.
+- Speichern Sie noch einmal unter demselben Namen, entsteht die nächste Version anstelle der vorigen. Wer sie sehen darf, bleibt gleich, außer Sie ändern es unter **Wer sie sehen darf**.
+
+**Siehe auch:** [Eine Konfiguration teilen](help:user.workspace.export.library-share) · [Den Space exportieren (XML)](help:user.workspace.export.space-xml)
+
+### Eine Konfiguration aus der Bibliothek übernehmen
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Sie möchten eine vorbereitete Konfiguration nutzen, ohne zu verlieren, was Sie haben. Eine Vorschau zeigt zuerst jeden Teil, und Sie entscheiden.
+
+**Schritte**
+
+1. Tippen Sie in der [Bibliothek](app:/library) auf der Karte auf **Änderungen ansehen**.
+2. Lesen Sie den Stand jedes Teils: **Neu**, **Ändert Bestehendes**, **Schon gleich** oder **Braucht Aufmerksamkeit**.
+3. Kreuzen Sie an, was Sie möchten. Neues ist schon angekreuzt. Was Bestehendes ändern würde, ist es nicht, und auch kein Teil, den Sie hier geändert haben: Dort steht **Hier angepasst**.
+4. Tippen Sie auf die Schaltfläche, die Ihre Änderungen zählt. Bei Preisen und Rollen fragt die App noch einmal nach.
+
+**Gut zu wissen**
+
+- Was Sie selbst unter demselben Namen angelegt haben, bleibt, wie es ist, und die Vorschau nennt es.
+- Haben Sie etwas umbenannt oder entfernt, das eine frühere Version mitgebracht hat, nennt die Vorschau es unter „Hier umbenannt oder entfernt“. Kreuzen Sie diesen Teil an, kommt es noch einmal hinzu, neben dem, was Sie haben.
+- Was ohne Preis ankommt, bleibt ausgeschaltet, bis Sie einen festlegen. Danach nennt **Nicht übernommen**, was nicht angekommen ist, und **Hier noch zu tun**, was noch offen ist.
+- Ist eine neuere Version da, sagt es die Karte und nennt die Version, die Sie verwenden. **Neuerungen ansehen** öffnet dieselbe Vorschau: Nichts wird von selbst aktualisiert. Ein Platz, der in der neuen Version anders heißt, kommt neben dem alten hinzu.
+
+**Siehe auch:** [Raumbibliothek](help:user.workspace.export.library) · [Den Space importieren (XML)](help:user.workspace.export.space-import)
+
+### Eine Konfiguration teilen
+
+**Zielgruppe:** Inhaber · Mitinhaber
+
+Sie möchten, dass jemand anderes so arbeitet wie Sie: eine Person, ein Unternehmen, mit dem Sie verknüpft sind, oder alle Häuser Ihrer Organisation.
+
+**Schritte**
+
+1. Öffnen Sie in der [Bibliothek](app:/library) unter **Ihre Vorlagen** das Menü der Konfiguration und wählen Sie **Von mir eingeladene Personen**. Die App zeigt, was sie enthält, und bittet Sie um Bestätigung.
+2. Öffnen Sie das Menü noch einmal und tippen Sie auf **Teilen…**.
+3. Geben Sie eine **E-Mail-Adresse** ein und tippen Sie auf **Einladen**, tippen Sie unter **Verknüpfte Unternehmen** auf ein Unternehmen, oder schalten Sie „Alle Häuser von“ mit dem Namen Ihrer Organisation ein.
+4. Um sie zurückzunehmen, tippen Sie auf das Kreuz neben dem Namen oder schalten Sie die Häuser aus.
+
+**Gut zu wissen**
+
+- Mit **Nur ich** liest sie niemand sonst, auch wenn Namen in der Liste stehen. Das Blatt sagt es und bietet an, sie zu öffnen. Mit **Alle (die Bibliothek)** kann sie jeder lesen, der sich hier anmeldet.
+- Eine eingeladene Person liest sie, sobald sie sich mit dieser Adresse anmeldet. In einem verknüpften Unternehmen und in den Häusern liest sie, wer diese konfiguriert. Übernehmen kann sie dort ein Inhaber oder ein aktiver Mitinhaber.
+- Endet die Verknüpfung oder verlässt ein Haus die Organisation, endet der Zugriff sofort. Was vorher übernommen wurde, bleibt.
+- Was andere übernommen haben, gehört ihnen. Speichern Sie eine neue Version, erfahren sie es in ihrer Bibliothek und entscheiden selbst.
+
+**Siehe auch:** [Diesen Raum als Vorlage speichern](help:user.workspace.export.library-save) · [Organisation](help:user.workspace.settings.organisation)
+
 ### Die Konfiguration exportieren (PDF)
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
@@ -10925,9 +11013,10 @@ Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
 - Die sechs Konfigurationen für eine Art von Unternehmen werden in der Sprache geschrieben, in der Sie den Arbeitsbereich erstellen. Sie können danach alles umbenennen.
 - Sie enthalten keinen Preis und keine Person. Was keinen Preis hat, bleibt ausgeschaltet, bis Sie einen festlegen, und am Ende des Erstellens lesen Sie, was noch zu tun ist: Ihre Preise, und wer unterrichtet oder die Termine übernimmt.
-- Sie können eine auch später nehmen, in der Bibliothek Ihres Arbeitsbereichs. Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
+- Sie können eine auch später nehmen, in der [Bibliothek Ihres Arbeitsbereichs](help:user.workspace.export.library). Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
+- Ist eine neuere Version von dem da, was Sie genommen haben, sagt es die Bibliothek. Nichts wird von selbst aktualisiert.
 
-**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create)
+**Siehe auch:** [Arbeitsbereich erstellen](help:user.start.create) · [Raumbibliothek](help:user.workspace.export.library)
 
 ### Was Sie vorbereiten sollten
 
@@ -12120,7 +12209,9 @@ Beantworten Sie zwei Fragen: Zahlen Ihnen die Mitglieder etwas für den Space, u
 **Gut zu wissen**
 
 - Die App stellt Rechnungen für einen Workspace in einem Mitgliedstaat der **Europäischen Union**, im **Vereinigten Königreich**, in der **Schweiz** oder in **Kanada** aus. In Spanien, Italien, Polen und Rumänien muss zuerst die nationale Rechnungsplattform für Ihren Betrieb geöffnet sein. In jedem anderen Land nehmen Sie Weg 2: Die Kontoauszüge bleiben verfügbar, und Rechnungen stellen Sie außerhalb der App aus.
-- Der Server verweigert die Ausstellung, wenn eine Angabe fehlt oder wenn die Behandlung eine ist, die DesKilo nicht abdeckt; die Liste **Vor der Ausstellung bitte ergänzen** nennt den Grund. Grenzüberschreitende Umsätze, Reverse-Charge und Ausfuhren müssen Sie mit Ihrem Steuerberater prüfen und außerhalb der App ausstellen.
+- Der Server verweigert die Ausstellung, wenn eine Angabe fehlt oder wenn DesKilo den Umsatzsteuerfall nicht abdeckt; die Liste **Vor der Ausstellung bitte ergänzen** nennt den Grund.
+- **Kunden in einem anderen Land.** Ein Arbeitsplatz, ein Büro oder ein Raum trägt Ihre Umsatzsteuer, wo immer der Kunde lebt, und die App stellt die Rechnung aus. Sitzt Ihr Unternehmen in der EU und berechnet es Umsatzsteuer, wird eine allgemeine Dienstleistung an ein Unternehmen in einem anderen EU-Land ohne Umsatzsteuer berechnet: Der Kunde schuldet sie (Steuerschuldnerschaft des Empfängers). Schalten Sie dafür die Funktionen **Leistungsort je Leistung** und **USt-IdNr.-Prüfung (VIES)** ein, lassen Sie **Reverse-Charge für EU-Unternehmen** eingeschaltet, geben Sie den Kunden als **Unternehmer** an und lassen Sie seine Umsatzsteuer-ID in VIES als gültig bestätigen.
+- Außerhalb der App stellen Sie mit Ihrem Steuerberater aus: eine allgemeine Dienstleistung an ein Unternehmen außerhalb der EU und jede Rechnung an einen Kunden, dessen USt-Behandlung Sie selbst auf **Steuerschuldnerschaft des Empfängers**, **Außerhalb der EU** oder **Befreiter Käufer** gesetzt haben.
 - Auch ein Kleinunternehmen, das keine Umsatzsteuer berechnet (§ 19 UStG; in Frankreich „franchise en base“), stellt seine Rechnungen hier aus: Statt der Umsatzsteuer steht der gesetzliche Hinweis darauf.
 - Eine Funktion auszuschalten stoppt neue Vorgänge dieser Art; gelöscht wird nichts.
 - Sie können dauerhaft bei Weg 2 bleiben. Viele Vereine tun das.
@@ -12935,7 +13026,7 @@ Sie möchten wissen, auf welche Ihrer Fehler die App hinweist und wo sie es tut,
 | Die Zeile, die eine erste Buchung verhindert | Die Bereiche, die die Liste als **Nötig für eine erste Buchung** markiert: eine Zeitzone, eine Währung, einen Öffnungstag, einen Platz, Mitglieder mit **Buchen und Reservierungen nutzen** (ein neuer Space gewährt ihnen nichts) und, wenn eine Validierungsregel gleich welcher Art mehr Validierer verlangt, als es gibt, diese Validierer. Der Rest ist optional und lässt sich mit **Später** beiseitelegen. | **Bevor hier jemand buchen kann**, auf der Karte „Erste Schritte“ in [Reservieren](app:/reserve) |
 | Die Zeile, die eine erste Rechnung verhindert | Bei eingeschalteten **Rechnungen** die rechtliche Identität und die Adresse des Space. Ohne sie kann keine Rechnung ausgestellt werden, deshalb lässt sich der Bereich nicht beiseitelegen. | **Einrichtung dieses Workspace**: der Bereich **Rechtliche Identität und Adresse des Space**, markiert mit **Vor der Rechnungsstellung nötig**; solange er der nächste Schritt ist, lautet die Überschrift der Karte „Vor der Rechnungsstellung: …“ |
 | Was Ihre Funktionen lokal noch brauchen | Bankverbindung, ein Anbieter für Online-Zahlungen, ein E-Rechnungs-Konto, ein Standort. Die rechtliche Identität steht nicht hier: Bei eingeschalteten **Rechnungen** ist sie ein eigener Bereich (oben). | Dieselbe Karte, Bereich **Angaben, die Ihre Funktionen brauchen (Identität, Bank, Plattformen)**, mit **Einrichten** und **Empfohlen** |
-| Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land, für das die App Rechnungen ausstellt, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Grenzüberschreitende, Reverse-Charge-, Ausfuhr- und steuerfreie Rechnungen werden abgelehnt: Stellen Sie sie außerhalb der App aus. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
+| Der Rechnungsschutz | Eine Rechnung wird abgelehnt, bis sie vollständig ist: die Anschrift des Workspace, seine Umsatzsteuer-Identifikationsnummer, ein Land, für das die App Rechnungen ausstellt, eine Rechtsgrundlage für eine Befreiung, Name, Anschrift und Umsatzsteuer-Identifikationsnummer des Mitglieds bei Reverse-Charge, ein gültiger Steuersatz, eine Erklärung für jede mit 0 % abgerechnete Zeile. Eine allgemeine Dienstleistung an ein Unternehmen in einem anderen EU-Land wird mit Steuerschuldnerschaft des Empfängers ausgestellt, sobald die Umsatzsteuer-ID des Kunden in VIES als gültig bestätigt wurde. Abgelehnt und außerhalb der App auszustellen: eine allgemeine Dienstleistung an ein Unternehmen außerhalb der EU und ein Kunde, dessen USt-Behandlung von Hand auf **Steuerschuldnerschaft des Empfängers**, **Außerhalb der EU** oder **Befreiter Käufer** gesetzt wurde. | **Vor der Ausstellung bitte ergänzen**, mit den fehlenden Punkten |
 | Der Schutz bei Online-Zahlungen | Ist **Online-Zahlungen** aus, lehnt der Server eine neue Online-Zahlung ab. Eine bereits offene wird noch abgeschlossen. | Die Zahlungsbildschirme (die Funktionszeile trägt dazu keinen Hinweis) |
 | Der Validierungsschutz | **Erforderliche Validierungen** über der Zahl der verfügbaren Personen, bei jeder Art von Anfrage. | **Nicht genügend berechtigte Validierer.** im Regeleditor; „Eine Regel verlangt mehr Prüfer, als dieser Bereich hat“ in der Bereitschaftsliste, wo **Rollen und wer Anfragen bestätigt** dann erforderlich wird |
 | Die Sperre von Währung und Land | Sobald der Space ein Dokument ausgestellt oder Geld erfasst hat, lehnt der Server jede Änderung von **Währung** oder **Land** ab, ob aus dem Einstellungsformular, einem Import oder anderswo. Die Zeitzone ist nicht gesperrt. | „Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.“ beim Speichern in [Workspace](app:/workspace-settings?section=general) |

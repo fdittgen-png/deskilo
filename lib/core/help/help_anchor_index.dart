@@ -206,6 +206,8 @@ const helpAnchorIndex = <String>{
   HelpAnchor.workspaceDeskTransparency,
   HelpAnchor.exportSpaceXml,
   HelpAnchor.exportSpaceImport,
+  HelpAnchor.exportLibrary,
+  HelpAnchor.exportLibraryShare,
   HelpAnchor.exportConfigPdf,
   HelpAnchor.exportWorkspaceReport,
   HelpAnchor.exportSpaceQr,

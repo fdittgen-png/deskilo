@@ -200,6 +200,7 @@ void main() {
     expect(find.byKey(const ValueKey('library-template-our_loft')), findsOneWidget);
   });
 
+
   testWidgets('applying merges by name after a confirmation', (tester) async {
     final workspace = await _pumpLibrary(tester);
     await tester.tap(find.byKey(const ValueKey('library-apply-studio')));

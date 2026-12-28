@@ -130,7 +130,7 @@ void main() {
       );
       expect(shardOf('test/ux/desk_guard_more_pages_2_test.dart'), gate2Shard);
       expect(shardOf('test/ux/role_walk_new_test.dart'), moneyShard);
-      expect(shardOf('test/ux/demo_new_walk_test.dart'), money2Shard);
+      expect(shardOf('test/ux/demo_new_walk_test.dart'), gateShard);
       expect(shardOf('test/ux/nested_new_test.dart'), gateShard);
       expect(shardOf('test/ux/invoicing_new_test.dart'), gateShard);
       expect(shardOf('test/ux/billing_new_test.dart'), gateShard);
