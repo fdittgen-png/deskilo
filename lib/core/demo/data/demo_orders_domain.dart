@@ -7,5 +7,4 @@ export 'package:deskilo/features/money/domain/charge_code.dart' show ChargeCode;
 export 'package:deskilo/features/money/domain/counterpart.dart';
 export 'package:deskilo/features/money/domain/customer_order.dart';
 export 'package:deskilo/features/money/domain/line_numbering.dart';
-export 'package:deskilo/features/money/domain/order_payments_left_out.dart';
 export 'package:deskilo/features/money/domain/sales_contribution.dart';

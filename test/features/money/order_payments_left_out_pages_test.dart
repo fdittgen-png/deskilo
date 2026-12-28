@@ -14,7 +14,6 @@ import 'package:deskilo/features/money/presentation/widgets/period_check_panel.d
 import 'package:deskilo/features/money/presentation/widgets/vat_left_out_section.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
-import 'package:deskilo/features/money/providers/order_payments_left_out_providers.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
 import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/features/money/providers/vat_declaration_providers.dart';

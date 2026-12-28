@@ -48,6 +48,7 @@ export 'order_delivery.dart';
 export 'order_deposit.dart';
 export 'order_discount.dart';
 export 'order_line_origin.dart';
+export 'order_payments_left_out.dart';
 // what a save, a confirmation or a conversion answers
 export 'order_results.dart';
 // the line an order carries, for whoever reads an order (the Demo's orders among them)
