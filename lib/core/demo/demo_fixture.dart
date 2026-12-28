@@ -72,6 +72,7 @@ import 'seed/demo_commerce_seed.dart';
 import 'seed/demo_cycle_count_seed.dart';
 import 'seed/demo_decision_seed.dart';
 import 'seed/demo_french_reporting_seed.dart';
+import 'seed/demo_goods_abroad_seed.dart' show demoStartingViesChecks;
 import 'seed/demo_history_seed.dart';
 import 'seed/demo_logo.dart';
 import 'seed/demo_member_numbers_seed.dart';
@@ -395,6 +396,9 @@ class DemoFixture implements DemoSpaceParts {
 
   /// The instant this session believes it is.
   final DateTime seededAt;
+
+  /// The last check of the VAT number of each member and customer.
+  late final viesChecks = demoStartingViesChecks(seededAt);
 
   final DemoListings _listings;
   final DemoTwinSource _twinSource;

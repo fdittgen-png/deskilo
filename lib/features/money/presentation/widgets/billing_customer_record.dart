@@ -36,6 +36,7 @@ import 'billing_party_link_texts.dart';
 import 'customer_addresses_section.dart';
 import 'customer_contacts_section.dart';
 import 'customer_figures_section.dart';
+import 'customer_vat_numbers_section.dart';
 import 'held_classes_card.dart';
 import 'linked_business_details.dart';
 import 'linked_business_write.dart';
@@ -166,6 +167,9 @@ class BillingCustomerRecord extends ConsumerWidget {
             (l10n.billingCustomerLegalId, d.legalId),
           ],
         ),
+        // only a quote, an order or an invoice of its own is sold with one of them
+        if (showsVatNumbersOf(customer) && MoneyViewData.gates(ref).itemisedInvoicesOn)
+          CustomerVatNumbersSection(customer: (workspaceId: workspaceId, subjectId: id), canManage: mayChange),
         _Section(
           title: l10n.suppliersFieldContact,
           fields: [

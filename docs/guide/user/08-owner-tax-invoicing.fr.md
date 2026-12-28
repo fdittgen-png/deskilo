@@ -28,7 +28,9 @@ Vous voulez savoir, avant de vous y fier, quelles factures DesKilo émet lui-mê
 | Un poste, un bureau ou une salle, quel que soit le client, même à l'étranger | Émis avec votre TVA : le lieu de la prestation est le bâtiment | — |
 | Des travaux sur un bâtiment ou un terrain à l'étranger, pour une entreprise | Émis sans TVA, une fois que vous avez confirmé que le client la doit là-bas | Les clients particuliers et une immatriculation à la TVA à l'étranger, avec votre conseiller fiscal |
 | Un espace dans un autre pays | Réservations, relevés et paiements | Les factures, avec votre comptable |
-| Autoliquidation, export, acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
+| Marchandise vendue à un client à l’étranger, par une entreprise en France ou en Allemagne | Facturée sans TVA quand [toutes les conditions](help:user.money.goods-abroad) sont remplies | Les cas refusés, avec votre comptable |
+| Une prestation générale à une entreprise d'un autre pays de l'UE | Émise sans TVA (autoliquidation), une fois son numéro de TVA trouvé valide | La facture sans cette vérification, avec votre comptable |
+| Acheteur exonéré | Enregistré sur le membre | Les factures, avec votre comptable |
 | Facturation électronique | Le fichier EN 16931, déposé sur la plateforme que vous configurez | Le choix de la plateforme et ce que le dispositif national vous demande |
 | Comptabilité | Des exports reconstruits à partir des factures et des paiements | Le grand livre, la clôture et les comptes |
 | Déclaration de TVA | Les montants, calculés à partir des factures et des paiements | Son dépôt auprès de l'administration fiscale |
@@ -385,7 +387,7 @@ Avant d'autoliquider une prestation générale vendue à une entreprise d'un aut
 
 **Public:** Propriétaire
 
-Chaque mois où vous autoliquidez des services vendus à des entreprises d'autres pays de l'UE, l'administration attend leur liste : la DES en France, la Zusammenfassende Meldung en Allemagne, le modelo 349 en Espagne.
+Chaque mois où vous autoliquidez des services vendus à des entreprises d'autres pays de l'UE, ou leur vendez de la marchandise sans TVA, l'administration attend leur liste : en France la DES pour les services et un état à part pour la marchandise, la Zusammenfassende Meldung en Allemagne, le modelo 349 en Espagne.
 
 **Étapes**
 
@@ -395,9 +397,9 @@ Chaque mois où vous autoliquidez des services vendus à des entreprises d'autre
 
 **Bon à savoir**
 
-- La liste totalise, par mois et par numéro de TVA du client, ce que vos factures émises ont autoliquidé ; un poste facturé avec votre TVA n'y figure jamais.
+- La liste totalise, par mois et par numéro de TVA du client, ce que vos factures émises ont autoliquidé et, sur une ligne à part, la marchandise vendue sans TVA vers d'autres pays de l'UE ; un poste facturé avec votre TVA n'y figure jamais.
 - Tant qu'une déclaration est due, la **Facturation** affiche un avis : **Une déclaration européenne de services est due pour** le mois.
-- Le fichier a des colonnes fixes : période, pays, numéro de TVA, client, montant, documents.
+- Le fichier a des colonnes fixes : période, pays, numéro de TVA, client, montant, documents, marchandise ou services.
 - Il faut la fonctionnalité **Déclaration européenne de services**.
 
 **Voir aussi:** [Vérification du numéro de TVA (VIES)](#vérification-du-numéro-de-tva-vies) · [Autoliquidation pour les entreprises de l'UE](#autoliquidation-pour-les-entreprises-de-lue)
@@ -1174,7 +1176,7 @@ Vous facturez un membre pour un mois.
 - Un mois ne peut être facturé qu'une fois par membre, et un mois encore en cours vous avertit que les positions peuvent changer.
 - Vous pouvez choisir une personne partie pour les mois où elle était membre. Les mois suivants ne sont pas facturés ici : faites-lui une [facture de biens ou de services](help:user.money.invoices.standalone).
 - Si une information obligatoire manque, **Complétez ces informations avant d'émettre** la liste (adresse, numéro de TVA, fondement de l'exonération, taux de TVA ; aussi le pays de l'espace, qui doit être un État membre de l'Union européenne, le Royaume-Uni, la Suisse ou le Canada).
-- Dans cette version, l'émission dans l'app est disponible pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à l'export ou à un acheteur exonéré, et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
+- Dans cette version, l'émission dans l'app est disponible pour les espaces établis dans les États membres de l'Union européenne, au Royaume-Uni, en Suisse et au Canada, y compris pour des clients à l'étranger : un poste, un bureau ou une salle porte votre TVA où que vive le client. Les factures à un acheteur exonéré, celles de marchandise pour l'étranger qui ne remplit pas [toutes les conditions](help:user.money.goods-abroad), et une autoliquidation sans vérification VIES valide, sont émises hors de l'app avec votre comptable, et une prestation générale à un client à l'étranger demande d'abord sa qualité (professionnel ou consommateur).
 - Une facture émise est signée et immuable.
 
 **Voir aussi:** [Assistant de clôture](help:user.invoicing.wizard)

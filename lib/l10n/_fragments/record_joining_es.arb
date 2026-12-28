@@ -27,6 +27,7 @@
   "recordJoinKindContacts": "{n, plural, one{1 persona de contacto} other{{n} personas de contacto}}",
   "recordJoinKindAddresses": "{n, plural, one{1 dirección adicional} other{{n} direcciones adicionales}}",
   "recordJoinKindItemCodes": "{n, plural, one{1 código de artículo} other{{n} códigos de artículo}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{1 número de IVA} other{{n} números de IVA}}",
   "recordJoinKindOther": "{n, plural, one{1 elemento más} other{{n} elementos más}}",
   "recordJoinMoves": "{n, plural, one{Pasa a la ficha que se queda: {what}.} other{Pasan a la ficha que se queda: {what}.}}",
   "recordJoinMovesNothing": "No hay nada que pasar.",

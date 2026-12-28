@@ -25,6 +25,7 @@ import '../../helpers/building_abroad_documents.dart';
 import '../../helpers/credit_note_without_vat_documents.dart';
 import '../../helpers/deposit_einvoice_samples.dart';
 import '../../helpers/einvoice_samples.dart';
+import '../../helpers/goods_abroad_einvoice_samples.dart';
 /// A VAT-registered French space invoicing a French company: 20 % on a
 /// subscription and on two overage days, paid by transfer within 30 days.
 Invoice _invoice() => Invoice(
@@ -948,6 +949,7 @@ Future<Map<String, Uint8List>> _samples() async {
     'factur-x.pdf': await facturX(invoice, cii),
     _facturXCreditNote: await facturX(creditNote, buildInvoiceCii(creditNoteInput())),
     for (final MapEntry(:key, :value) in creditNoteWithoutVatSamples().entries) key: utf8.encode(value),
+    for (final MapEntry(:key, :value) in goodsAbroadSamples().entries) key: utf8.encode(value),
     _facturXNoVatCredit: await facturX(noVatCredit, buildInvoiceCii(noVatCreditInput)),
   };
   String xmlOf(String name) => utf8.decode(samples[name]!);
@@ -986,6 +988,7 @@ void main() {
           ..._associationSamples.keys,
           _facturXCreditNote,
           ...creditNoteWithoutVatSamples().keys,
+          ...goodsAbroadSamples().keys,
           _facturXNoVatCredit,
           ...refusedEInvoiceSamples.keys,
         },

@@ -87,16 +87,18 @@ class DemoQuoteBook {
     QuoteHeader stored, {
     required bool isNew,
   }) {
+    Never refuse(String fact) => throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: [fact]);
+    final wire = sent?.handover.toWire() ?? const <String, Object?>{};
     final merged = {
       ...stored.handover.toWire(),
       if (isNew) ...?handover?.defaults(),
-      ...demoHandoverSent(sent?.handover.toWire() ?? const {}),
+      ...demoHandoverSent(handover?.vatIdChecked(workspaceId, subjectId, wire, refuse: refuse) ?? wire),
     };
     final kept = handover?.stored(
       workspaceId,
       subjectId,
       merged,
-      refuse: (fact) => throw QuoteRefusal(QuoteRefusalKind.incomplete, missing: [fact]),
+      refuse: refuse,
     );
     return QuoteHeader(
       requestedOn: (sent ?? stored).requestedOn,
@@ -195,6 +197,8 @@ class DemoQuoteBook {
   /// Freezes the revision of [q] as the issuer does: each line at the Demo seller's one rate (demoFrozenLine) unless
   /// the buyer's category decides it (#4855), the total the sum of the lines.
   void freeze(String workspaceId, DemoQuote q, DemoQuoteRevision rev) {
+    final goods = abroad?.answer(workspaceId, goodsOf(q, rev));
+    String before(StandaloneLine l) => vatCategoryOf(workspaceId, q.subjectId, l.supply);
     rev
       ..sent = true
       ..frozen = [
@@ -203,7 +207,8 @@ class DemoQuoteBook {
             l,
             vatPercent: vatPercent,
             currency: currency,
-            category: vatCategoryOf(workspaceId, q.subjectId, l.supply),
+            // goods sent abroad count without VAT where every fact is there; a quote that lacks one is not sent
+            category: DemoGoodsAbroad.categoryOf(goods, l, rev.lines, before(l)) ?? '',
           ),
       ];
     rev.totalCents = demoFrozenTotal(rev.frozen);

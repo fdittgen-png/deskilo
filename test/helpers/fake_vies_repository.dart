@@ -14,7 +14,7 @@ class FakeViesRepository implements ViesRepository {
       checks[memberId] ?? ViesCheck.none;
 
   @override
-  Future<ViesCheck> checkVies(String workspaceId, String memberId) async =>
+  Future<ViesCheck> checkVies(String workspaceId, String memberId, {String? numberId}) async =>
       checks[memberId] = ViesCheck(
         vatId: checks[memberId]?.vatId ?? '',
         status: ViesStatus.unavailable,

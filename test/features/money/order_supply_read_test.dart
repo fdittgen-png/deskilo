@@ -200,7 +200,7 @@ void main() {
       await container.read(myMemberProvider.future);
       await container.pump();
       final repository = container.read(customerOrderRepositoryProvider);
-      final coffee = (await repository.orders(b.key.id)).orders.first;
+      final coffee = (await repository.orders(b.key.id)).orders.firstWhere((o) => o.subjectId == 'demo-customer-lumi');
       final line = (await repository.supply(b.key.id, coffee.id))!.lines.single;
       expect(_figures(line), '40 = 12.5 + 16 + 11.5');
       expect(line.offers!.single.quantity.text, '15');

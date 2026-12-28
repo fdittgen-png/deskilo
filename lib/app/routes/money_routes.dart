@@ -9,6 +9,7 @@ import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../features/money/application/arrived_accounting_sign_in.dart';
 import '../../features/money/domain/accounting_sign_in_return.dart';
 import '../../features/money/domain/invoicing_wizard.dart';
+import '../../features/money/presentation/invoicing/goods_proofs_waiting_screen.dart';
 import '../../features/money/presentation/invoicing/invoice_page.dart';
 import '../../features/money/presentation/invoicing/invoicing_customer_actions.dart';
 import '../../features/money/presentation/screens/accounting_sign_in_return_screen.dart';
@@ -82,6 +83,8 @@ GoRoute _invoicesRoute(RouteEnv env) => GoRoute(
         customerId: state.pathParameters[_idParam] ?? '',
       ),
     ),
+    // The invoices whose transport papers are not complete: a page of its own at every width.
+    GoRoute(path: 'goods-proofs', builder: (context, state) => const GoodsProofsWaitingScreen()),
     GoRoute(
       path: ':id',
       pageBuilder: (context, state) => recordPage(

@@ -139,6 +139,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/money/payment-term-profiles': {_P.workspaceSettings}, // #4522
   '/money/supplier-contact-roles': {_P.manageBilling}, // #4518
   '/invoices': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},
+  '/invoices/goods-proofs': {_P.viewFinances, _P.issueInvoices},
   '/invoices/:id': {_P.viewMyMoney, _P.viewFinances, _P.issueInvoices},
   // #3614 — a customer's page is for who reads the finances or issues.
   '/invoices/customer/:id': {_P.viewFinances, _P.issueInvoices},

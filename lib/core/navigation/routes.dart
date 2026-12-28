@@ -291,6 +291,9 @@ abstract final class Routes {
   /// The page of the purchase document [id]: a supplier's bill, a credit note or a receipt.
   static String purchase(String id) => '/money/purchases/doc/${Uri.encodeComponent(id)}';
 
+  /// The invoices for goods without VAT that lack transport papers.
+  static const goodsProofsWaiting = '/invoices/goods-proofs';
+
   /// The payments of [customerId] that wait for an invoice.
   static String paymentsToMatch(String customerId) => '/invoices/to-match/$customerId';
 

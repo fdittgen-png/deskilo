@@ -48,6 +48,7 @@ Map<String, Object?> _figures() => {
   'bankLines': {'count': 2},
   'vatReturns': {'count': 2, 'since': '2026-12-03T08:00:00Z'},
   'accountingConnections': {'count': 2},
+  'goodsProofs': {'count': 2},
   'rightsRequests': {'count': 2, 'since': '2026-12-04T08:00:00Z', 'due': '2026-12-31'},
   'linkRequests': {'count': 2, 'since': '2026-12-05T08:00:00Z'},
   'stockLow': {'count': 2, 'since': '2026-12-06T08:00:00Z'},

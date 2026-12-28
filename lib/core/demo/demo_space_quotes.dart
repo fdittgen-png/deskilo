@@ -13,6 +13,7 @@ import 'demo_space_ids.dart';
 import 'demo_spaces.dart';
 import 'seed/demo_customer_quote_seed.dart';
 import 'seed/demo_freelancer_seed.dart';
+import 'seed/demo_goods_abroad_seed.dart' show seedDemoGoodsAbroadQuote;
 import 'seed/demo_quote_deposit_seed.dart';
 
 /// Whether the space [key] starts with a quote that was sent. A sent quote never becomes a draft again, so this answers for
@@ -39,8 +40,8 @@ FakeCustomerQuoteRepository demoSpaceQuotes(
   final money = fixture.space(key).money;
   String draw(String journal) => demoDrawNumber(money, journal);
   return switch (key) {
-    // with one more, whose deposit is paid
-    DemoSpaceKey.home => seedDepositQuote(
+    // with one more, whose deposit is paid, and a draft for goods that go abroad
+    DemoSpaceKey.home => seedDemoGoodsAbroadQuote(seedDepositQuote(
       seedDemoCustomerQuotes(
         demoFirstSpaceId,
         now: fixture.seededAt,
@@ -50,7 +51,7 @@ FakeCustomerQuoteRepository demoSpaceQuotes(
       money,
       demoFirstSpaceId,
       fixture.seededAt,
-    ),
+    ), billing, fixture.seededAt),
     // #4168 — the freelancer's accepted quote; its conversion issues the real
     // invoice into the business's own money.
     DemoSpaceKey.freelancer => seedFreelancerQuotes(fixture.seededAt, commands, drawNumber: draw),

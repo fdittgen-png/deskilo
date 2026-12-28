@@ -4,8 +4,14 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 /// A line without VAT of [cents] in [category]: work on a building in [place] when one is named, else a service, or what
-/// [supply] says. A negative amount is a line of a credit note, naming the line it credits as the server always does.
-InvoiceLine abroadLine(int cents, {String category = 'AE', String? place, String? supply}) => invoiceLineFromSnapshot({
+/// [supply] says, with the frozen [taxFacts]. A negative amount is a line of a credit note, naming the line it credits as the server always does.
+InvoiceLine abroadLine(
+  int cents, {
+  String category = 'AE',
+  String? place,
+  String? supply,
+  Map<String, Object?> taxFacts = const {},
+}) => invoiceLineFromSnapshot({
   'kind': 'service',
   'quantity': 1,
   'label': 'Work',
@@ -27,7 +33,7 @@ InvoiceLine abroadLine(int cents, {String category = 'AE', String? place, String
       'base_quantity': '1',
     },
     'supply': supply ?? (place == null ? 'general' : 'property'),
-    'tax_facts': <String, Object?>{},
+    'tax_facts': taxFacts,
     'amounts': {'currency': 'EUR', 'net_minor': '$cents', 'tax_minor': '0', 'gross_minor': '$cents', 'rule': 'half_up_per_line'},
     'place_country': ?place,
   },

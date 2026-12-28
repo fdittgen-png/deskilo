@@ -184,6 +184,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/invoices/:id', ProtectedSurface.payment, record: RecordKind.invoice),
   RouteCoverage.excluded('/invoices/customer/:id', ProtectedSurface.payment, record: RecordKind.customer),
   RouteCoverage.excluded('/invoices/to-match/:id', ProtectedSurface.payment, record: RecordKind.customer),
+  RouteCoverage.excluded('/invoices/goods-proofs', ProtectedSurface.payment, title: 'goodsProofsWaitingTitle'),
   RouteCoverage.excluded('/invoice-register', ProtectedSurface.payment, title: 'invoiceRegisterTitle'),
   RouteCoverage.excluded('/einvoice-config', ProtectedSurface.payment, title: 'einvoiceConfigTitle'),
   RouteCoverage('/documents', CoverageStatus.planned, owner: '#1884', title: 'moneySectionDocuments'),

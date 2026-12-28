@@ -6,6 +6,7 @@ import 'commercial_deposit.dart';
 import 'e_invoice_totals.dart';
 import 'einvoice_format.dart';
 import 'einvoice_input.dart';
+import 'goods_free_of_vat.dart';
 import 'invoice.dart';
 import 'invoice_line_commercial.dart';
 import 'invoice_structured_line.dart';
@@ -138,6 +139,7 @@ class _UblWriter {
       party('AccountingSupplierParty', input.seller, isSeller: true);
       party('AccountingCustomerParty', input.buyer, isSeller: false);
       taxRepresentative();
+      ublDelivery(builder, input.invoice);
       payment();
       taxTotal();
       monetaryTotal();
@@ -366,8 +368,8 @@ class _UblWriter {
         // BR-O-05 forbids a rate at all.
         if (total.category != 'O') cbc('Percent', percentText(total.percent));
         if (total.category != 'S') {
-          if (totals.exemptionCode.isNotEmpty) {
-            cbc('TaxExemptionReasonCode', totals.exemptionCode);
+          if (totals.exemptionCodeOf(total) case final code when code.isNotEmpty) {
+            cbc('TaxExemptionReasonCode', code);
           }
           // #2440 — BT-120 per category: the rate's own reason first.
           final reason = total.exemptionReason.isNotEmpty

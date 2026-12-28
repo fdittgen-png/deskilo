@@ -172,6 +172,8 @@
   "user.money.quotes": "Presupuestos",
   "user.money.quotes.deposit": "Un anticipo sobre un presupuesto",
   "user.money.orders": "Pedidos de clientes",
+  "user.money.goods-abroad": "Mercancía para otro país, sin IVA",
+  "user.money.goods-proofs": "Los documentos que prueban el transporte",
   "user.money.delivery-charges": "Gastos de entrega",
   "user.money.customer-codes": "Códigos de los clientes",
   "user.money.orders.linked": "Pedidos con empresas vinculadas",

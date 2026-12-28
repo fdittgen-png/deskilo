@@ -120,7 +120,7 @@ class SageAccounts {
           // and `sage/tax_reverse_charge`.
           'AE' => _tax(euCustomer ? 'tax_eu_services' : 'tax_reverse_charge'),
           // A taxed rate no rate row names, or goods to another member
-          // state (K: the app sells none), have no Sage code.
+          // state (K: the tax reference names no code for them), have no Sage code.
           'S' || 'K' => null,
           _ => noTax,
         },

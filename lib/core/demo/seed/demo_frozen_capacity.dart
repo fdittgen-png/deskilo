@@ -9,6 +9,9 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../features/money/application/jurisdiction/installed_vat_filings.dart';
 
+/// The country of the reference business, which its own invoices name as the seller's.
+String get demoSellerCountry => eReportingCountry;
+
 /// The frozen legal facts a stated [capacity] (`business` or `consumer`)
 /// leaves on an invoice.
 Map<String, Object?> demoFrozenCapacity(String capacity, {String? country}) => {

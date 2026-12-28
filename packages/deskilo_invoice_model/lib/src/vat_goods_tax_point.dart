@@ -9,6 +9,7 @@ import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'commercial_deposit.dart';
 import 'commercial_line_snapshot.dart';
 import 'invoice.dart';
+import 'goods_free_of_vat.dart';
 import 'invoice_line_commercial.dart';
 
 /// The key of the legal snapshot that says when the tax on goods falls due, and its one value.
@@ -50,6 +51,7 @@ extension InvoiceLineGoodsTaxPoint on InvoiceLine {
   /// The day the line froze for its goods; null where it says none, on a line of a deposit, which copies the day of
   /// the deposit and not that of the goods, and on a charge, which has the day of its invoice.
   DateTime? get _deliveryDay {
+    if (goodsFreeOfVat?.day case final day?) return day;
     if (deposit?.role != null || chargeOfGoods) return null;
     final facts = switch (commercial) {
       final CommercialLineV1 v1 => v1.taxFacts,
@@ -70,9 +72,10 @@ extension InvoiceGoodsTaxPoint on Invoice {
   /// everything. A line without a day takes the last day of the goods beside it, and [issued] stands in when no goods
   /// have one. A credit note is due when it is issued. With [kindOf] the goods of a day and rate are told apart by what it says.
   List<GoodsDue> goodsDue(DateTime issued, {String Function(InvoiceLine line)? kindOf}) {
-    if (!datesGoodsApart) return const [];
     final due = <(DateTime, double, String), GoodsDue>{};
     for (final (:line, :on) in goodsDays(issued)) {
+      // goods sold inside the Union have the day their line froze under every rule
+      if (!datesGoodsApart && !line.sellsInsideUnion) continue;
       final kind = kindOf?.call(line) ?? '';
       final before = due[(on, line.vatPercent, kind)];
       due[(on, line.vatPercent, kind)] = (
@@ -97,7 +100,8 @@ extension InvoiceGoodsTaxPoint on Invoice {
     // materials of work abroad are part of that work, so they are dated with it
     final goods = _dueWithGoods.where((l) => !l.isWorkAbroad).toList();
     DateTime? last;
-    for (final line in goods) {
+    // the day of goods sold inside the Union is theirs alone
+    for (final line in goods.where((l) => !l.sellsInsideUnion)) {
       final day = line._deliveryDay;
       if (day != null && (last == null || day.isAfter(last))) last = day;
     }

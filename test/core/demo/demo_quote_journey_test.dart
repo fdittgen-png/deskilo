@@ -55,7 +55,8 @@ void main() {
     final id = (await container.read(currentWorkspaceProvider.future))!.id;
     final quotes = await container.read(customerQuotesProvider(id).future);
     final sent = quotes.singleWhere((q) => q.status == QuoteStatus.sent);
-    final draft = quotes.singleWhere((q) => q.status == QuoteStatus.draft);
+    // the other draft is for goods that go abroad, and asks who sends them
+    final draft = quotes.singleWhere((q) => q.status == QuoteStatus.draft && q.subjectId != _nordlicht);
     // #4996 -- numbered from the head's own quotation series, as its series page shows it
     expect(sent.reference, matches(RegExp(r'^QUO-\d{4}-\d{4}$')));
     // 1.5 h at 80.00 net with the Demo seller's 20 % VAT
