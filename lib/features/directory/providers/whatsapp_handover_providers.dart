@@ -34,7 +34,7 @@ final _sharesSources = FutureProvider.autoDispose<List<WhatsappSharesSource>>(
     (source: '', host: ''),
     for (final s in await ref.watch(connectedSourcesProvider.future)) (source: s.endpoint.url, host: s.endpoint.host),
   ],
-  name: 'whatsappSharesSourcesProvider',
+  name: '_sharesSources',
 );
 
 /// One share and the installation that holds it.
