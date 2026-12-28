@@ -78372,6 +78372,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatDeclInputVat => 'TVA déductible';
 
   @override
+  String get vatDeclKindReverseAtHome => 'autoliquidation dans le pays';
+
+  @override
+  String get vatDeclKindZeroAtHome => 'taxé à 0 %';
+
+  @override
   String get vatDeclLipeXml => 'XML LIPE (liquidation périodique de TVA)';
 
   @override

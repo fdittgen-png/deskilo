@@ -44,7 +44,7 @@ VatFormSpec resolveFormBoxes(
   country: form.country,
   name: form.name,
   validFrom: form.validFrom,
-  untaxedKindsApart: form.untaxedKindsApart,
+  untaxedKinds: form.untaxedKinds,
   boxes: [
     for (final box in form.boxes)
       if (box.formBox == null)

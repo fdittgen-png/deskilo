@@ -77930,6 +77930,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatDeclInputVat => 'IVA deducible';
 
   @override
+  String get vatDeclKindReverseAtHome =>
+      'inversión del sujeto pasivo en el país';
+
+  @override
+  String get vatDeclKindZeroAtHome => 'sujeto al 0 %';
+
+  @override
   String get vatDeclLipeXml => 'XML LIPE (liquidación periódica del IVA)';
 
   @override

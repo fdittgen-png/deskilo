@@ -27547,6 +27547,8 @@ const Set<String> uiLabelKeys = {
   'vatDeclGenerate',
   'vatDeclGstQstCsv',
   'vatDeclInputVat',
+  'vatDeclKindReverseAtHome',
+  'vatDeclKindZeroAtHome',
   'vatDeclLipeXml',
   'vatDeclMarkFiled',
   'vatDeclMarkFiledConfirm',

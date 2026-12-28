@@ -166,8 +166,8 @@ void main() {
     expect(sii, {'E2': boxes['60'], 'S2': boxes['122'], 'E5': 13500, 'N2': boxes['59']! - 13500 + boxes['120']!});
   });
 
-  test('the parts of the form of every other country are what they were, and so are its boxes', () {
-    for (final country in ['AT', 'BE', 'CA', 'CH', 'DE', 'FR', 'GB', 'IE', 'IT', 'LU', 'NL', 'PL', 'PT', 'RO', 'US']) {
+  test('the parts of a form that tells no kinds apart are what they were, and so are its boxes', () {
+    for (final country in ['AT', 'BE', 'CA', 'IE', 'LU', 'NL', 'PL', 'PT', 'RO', 'US']) {
       List<VatDeclarationLine> lines(String of) =>
           vatDeclarationLinesOf(_ledger(_documents.values, of), DateTime(2026), DateTime(2026, 12, 31));
       expect([for (final l in lines(country)) l.toJson()], [for (final l in lines('')) l.toJson()], reason: country);
