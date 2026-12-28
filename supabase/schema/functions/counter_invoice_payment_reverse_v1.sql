@@ -94,8 +94,9 @@ begin
   end if;
   -- the latest other payment, by its booking date (0101, as 0660 reads it), is what the match is restated from; the
   -- invoice's first payment goes last
-  select p.id into v_first from public.invoice_match_payments p where p.invoice_id = v_inv.id order by p.matched_at, p.id limit 1;
-  select p.id, case when p.id = v_first then p.matched_at else coalesce(e.decided_at, p.matched_at) end
+  select p.id into v_first from public.invoice_match_payments p where p.invoice_id = v_inv.id
+   order by coalesce(p.booked_at, p.matched_at), p.matched_at, p.id limit 1;
+  select p.id, case when p.id = v_first or p.booked_at is not null then p.matched_at else coalesce(e.decided_at, p.matched_at) end
     into v_rest_id, v_rest_at
     from public.invoice_match_payments p left join public.events e on e.id = p.event_id
    where p.invoice_id = v_inv.id and p.payment_ledger_id <> v_ledger.id
@@ -108,7 +109,7 @@ begin
   if public.book_period_closed(p_workspace_id, v_today)
      or public.book_period_closed(p_workspace_id, v_ledger.occurred_on)
      or public.book_period_closed(p_workspace_id, public.book_local_day(p_workspace_id, v_match.matched_at))
-     or (v_rest.invoice_id is not null and public.book_period_closed(p_workspace_id, public.book_local_day(p_workspace_id, v_rest_at))) then
+     or (v_rest.invoice_id is not null and v_rest.booked_at is null and public.book_period_closed(p_workspace_id, public.book_local_day(p_workspace_id, v_rest_at))) then
     raise exception 'this payment is dated inside a closed period of the books' using errcode = 'DKL23', detail = 'period_closed';
   end if;
 

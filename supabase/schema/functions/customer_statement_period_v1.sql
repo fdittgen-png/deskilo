@@ -55,6 +55,11 @@ begin
       select cm.created_datetime from public.ledger_credit_moves cm
        where cm.workspace_id = p_workspace_id and cm.from_member_id = any (public.member_records(p_member_id))
       union all
+      select p.matched_at from public.invoice_match_payments p
+       where p.workspace_id = p_workspace_id and p.booked_at is not null
+         and p.invoice_id in (select i.id from public.invoices i
+                               where i.workspace_id = p_workspace_id and i.member_id = any (public.member_records(p_member_id)))
+      union all
       select h.at from public.invoice_match_history h
        where h.workspace_id = p_workspace_id
          and h.invoice_id in (select i.id from public.invoices i

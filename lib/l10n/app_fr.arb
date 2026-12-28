@@ -25405,8 +25405,8 @@
   "recordWentIntoHint": "Vous y trouverez tout ce qui concerne les deux.",
   "recordWentIntoOpen": "Aller à cette fiche",
   "recordWentIntoOther": "Cette fiche a été réunie avec une autre",
-  "recordedPaymentsColMatched": "Rapproché le",
-  "recordedPaymentsEmpty": "Aucun paiement n'a été rapproché d'une facture sur cette période.",
+  "recordedPaymentsColMatched": "Compte à partir du",
+  "recordedPaymentsEmpty": "Aucun paiement d'une facture ne compte sur cette période.",
   "recordedPaymentsMore": "Afficher d'autres paiements",
   "recordedPaymentsOff": "La gestion de l'argent est désactivée dans cet espace.",
   "recordedPaymentsPeriod": "Période : {from} – {to}",
@@ -25582,7 +25582,7 @@
   "@refusalBankMatchBeyondLink": {
     "description": "#2380 Refusal DKB04: the match did more than link a payment."
   },
-  "refusalBankMatchClosedPeriod": "Ce paiement est daté dans une période comptable clôturée : son rapprochement ne peut pas être annulé. Rien n'a été modifié.",
+  "refusalBankMatchClosedPeriod": "Ce paiement est daté dans une période comptable clôturée : son rapprochement ne peut pas être annulé. Rien n'a été modifié. Rouvrez la période avec une raison, annulez le rapprochement, puis clôturez-la de nouveau.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },

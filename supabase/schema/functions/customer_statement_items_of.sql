@@ -25,14 +25,16 @@ begin
            coalesce((select le.amount_cents from public.ledger_entries le
                       where le.id = p.credit_ledger_id and le.kind = 'credit' and le.category = 'adjustment'
                         and le.created_at < p_cutoff), 0) as kept_cents,
-           p.event_id is not null
+           p.booked_at is not null as counted,
+           p.event_id is not null and p.booked_at is null
              and coalesce(public.invoice_match_event_status_at(p.event_id, p_cutoff) = 'pending', false) as waiting
-      from public.invoice_members_match_payments_at(p_workspace_id, p_member_ids, p_cutoff) p
+      from public.invoice_members_counted_payments_at(p_workspace_id, p_member_ids, p_cutoff) p
   ),
   paid as (
     select pt.invoice_id,
            coalesce(sum(pt.amount_cents) filter (where not pt.waiting), 0) as paid_cents,
            coalesce(sum(pt.kept_cents) filter (where not pt.waiting), 0) as kept_cents,
+           bool_or(pt.counted) as counted,
            jsonb_agg(jsonb_build_object(
                        'payment_id', pt.payment_ledger_id, 'on', pt.matched_at,
                        'amount_cents', pt.amount_cents, 'awaiting_approval', pt.waiting)
@@ -48,6 +50,9 @@ begin
            case when d.total_cents < 0 and not d.closed then public.credit_note_used_up_cents(d.id, p_cutoff) else 0 end
            + case
              when d.closed then 0
+             -- paid by money that came before this day and was entered or approved after it: the match did not say so yet
+             when d.total_cents > 0 and p.counted and (m.id is null or m.status = 'pending')
+               then greatest(d.total_cents - p.paid_cents + p.kept_cents, 0)
              when m.id is null then d.total_cents
              when m.status = 'pending' then d.total_cents
              when m.writeoff_at < p_cutoff then 0
@@ -60,6 +65,7 @@ begin
            end as still_due,
            case
              when d.total_cents < 0 then 'credit_note'
+             when p.counted and (m.id is null or m.status = 'pending') then 'partly_paid'
              when m.id is not null and m.status = 'pending'
                then 'awaiting_approval'
              when m.id is not null then 'partly_paid'

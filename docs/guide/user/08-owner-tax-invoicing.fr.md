@@ -1385,7 +1385,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 4. Utilisez l'action du bas : **Paiement reçu**, **Partager la relance** avec son niveau, **Confirmer le paiement**, **Rapprocher le paiement** ou **Rembourser**.
 5. Touchez **Plus** pour le PDF (**Voir le PDF**, **Télécharger le PDF**, **Partager le PDF**), **Suspendre les relances**, **Rapprocher un paiement** et les **Corrections** : **Corriger par une facture de remplacement**, **Annuler cette facture, émise par erreur**, **Passer le reste en perte**.
 
-**Enregistrer un paiement.** Le client paie au comptoir ou l'argent est sur votre compte : touchez **Paiement reçu** sur la facture. Le **Montant** est ce qui reste dû, le **Jour** est aujourd'hui ; modifiez l'un ou l'autre s'il était différent, mais le jour n'est jamais après aujourd'hui. Choisissez le **Mode de paiement** : **Espèces**, **Carte**, **Virement**, **Chèque** ou un autre ; celui convenu sur la facture, ou le dernier utilisé, est déjà choisi. **Ajouter une note** si besoin, puis touchez **Enregistrer**. La facture d'une commande se paie de la même façon, sur sa propre page.
+**Enregistrer un paiement.** Le client paie au comptoir ou l'argent est sur votre compte : touchez **Paiement reçu** sur la facture. Le **Montant** est ce qui reste dû, le **Jour** est aujourd'hui ; modifiez l'un ou l'autre s'il était différent, mais le jour n'est jamais après aujourd'hui. Le paiement compte ce jour-là, aussi dans la déclaration de TVA, tant que le mois est ouvert et que sa déclaration n'est pas déposée ; sinon il compte à partir d'aujourd'hui. Il ne compte jamais avant le jour de la facture. Choisissez le **Mode de paiement** : **Espèces**, **Carte**, **Virement**, **Chèque** ou un autre ; celui convenu sur la facture, ou le dernier utilisé, est déjà choisi. **Ajouter une note** si besoin, puis touchez **Enregistrer**. La facture d'une commande se paie de la même façon, sur sa propre page.
 
 **Une partie, ou plus que le montant dû.** Avant d'enregistrer, le formulaire dit à quoi mène le montant : **La facture est payée**, combien reste à payer, ou combien reste en crédit pour le client. Après une partie, **Paiement reçu** reste sur la page pour le reste. Un crédit paie une autre facture dès que vous l'en rapprochez.
 
@@ -1543,6 +1543,7 @@ Vous voulez tout sur un client : ce qu'il doit, ses factures et un relevé à lu
 - Un relevé est dans une seule devise ; s'il y en a plusieurs, vous choisissez laquelle.
 - S'il n'y a rien d'ouvert, il n'y a pas de relevé à ce jour à imprimer.
 - Dans un relevé sur une période, les soldes avant le premier jour enregistré sont reconstitués à partir des données d'aujourd'hui, et le relevé le dit.
+- Un paiement figure au jour où l'argent est arrivé. Le relevé d'un jour passé, imprimé à nouveau, peut donc montrer un paiement que vous avez saisi depuis.
 
 **Voir aussi:** [Rapprocher un paiement reçu](help:user.invoicing.payments)
 
@@ -1759,7 +1760,7 @@ Ce que vous vendez à la caisse n’est pas encore vérifié ici. À côté du r
 - **À clarifier** montre ce que quelqu'un doit choisir ou demander, comme un prestataire de paiement dont les frais n'ont pas encore de choix. Cela ne compte pas comme un écart.
 - **Non enregistré** à côté de **Envoyé au comptable** veut dire que les périodes comptables et les systèmes comptables sont désactivés. C'est un réglage, pas une erreur.
 - La vérification nomme aussi une facture quand une période clôturée contient un autre montant encaissé que les paiements de ces jours. C'est vous qui décidez : rouvrez la période avec un motif et exportez-la à nouveau, ou faites enregistrer l'écart par votre comptable dans une période ouverte. Trop dans la période clôturée : clients au débit, banque au crédit. Pas assez : l'inverse.
-- Un paiement que vous approuvez après la clôture de son mois est enregistré le jour de l'approbation. Son libellé dans les livres nomme le jour où l'argent est arrivé.
+- Un paiement compte le jour où l'argent est arrivé, même si vous le saisissez ou l'approuvez plus tard, tant que ce mois est ouvert et que sa déclaration de TVA n'est pas déposée. Sinon il est enregistré le jour de la saisie ou de l'approbation, et son libellé dans les livres nomme le jour où l'argent est arrivé.
 - La vérification montre seulement. Elle ne corrige rien et n'enregistre aucune écriture.
 - Avec plusieurs sites, les écritures et les exports ne concernent que le site choisi. Les autres parties concernent toute l'entreprise.
 

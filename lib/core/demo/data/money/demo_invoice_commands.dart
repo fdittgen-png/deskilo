@@ -16,6 +16,7 @@ import 'demo_credit_note_refund.dart';
 import 'demo_invoice_payment.dart';
 import 'demo_issuing.dart';
 import 'demo_payment_apply.dart';
+import 'demo_payment_day.dart';
 import 'demo_waiting_match.dart';
 
 /// #2591 — what a person does to an invoice, in the demo: answered from one
@@ -412,6 +413,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
     }
     _m.usePayment(paymentLedgerId, paidCents);
     final eventId = demoAskForMatch(_m, invoice, paidCents, resolution);
+    final counts = demoEnteredPaymentDay(_m, invoice, payment);
     final part = InvoiceMatch(
       invoiceId: invoiceId,
       paidCents: paidCents,
@@ -419,7 +421,7 @@ class DemoInvoiceCommands implements InvoiceCommands {
       note: trimmed,
       status: (_m.matchPolicyConfigured ? MatchStatus.pending : MatchStatus.confirmed).wire,
       paymentLedgerId: paymentLedgerId,
-      matchedAt: _m.clock(),
+      matchedAt: counts,
       byName: demoActorOf(_m),
       eventId: eventId,
     );
@@ -432,11 +434,11 @@ class DemoInvoiceCommands implements InvoiceCommands {
         resolution: resolution.wire,
         note: trimmed.isEmpty ? existing.note : trimmed,
         paymentLedgerId: paymentLedgerId,
-        matchedAt: _m.clock(),
+        matchedAt: demoLastPaymentDay(existing.matchedAt, counts),
         byName: demoActorOf(_m),
       );
       // The books and the tax return need each payment on its own day, not only their sum.
-      demoRecordMatchPayment(_m, invoiceId, existing);
+      demoRecordMatchPayment(_m, invoiceId, existing, day: counts);
       return;
     }
     _m.invoiceMatchesStore[invoiceId] = part;

@@ -9902,7 +9902,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 4. Use the action at the bottom: **Payment received**, **Share reminder** with its level, **Confirm payment**, **Match the payment** or **Pay back**.
 5. Tap **More** for the PDF (**View the PDF**, **Download the PDF**, **Share the PDF**), **Hold reminders**, **Match a payment** and the **Corrections**: **Correct with a replacement**, **Cancel this invoice, issued by mistake**, **Write off the rest**.
 
-**Record a payment.** The customer pays at the counter or the money is on your account: tap **Payment received** on the invoice. The **Amount** is what is still due, the **Day** is today; change either when it differs, but the day is never later than today. Choose **How it was paid**: **Cash**, **Card**, **Bank transfer**, **Cheque** or another way; the way agreed on the invoice, or the one used last, is already chosen. **Add a note** if you need one, then tap **Save**. The invoice of an order is paid in the same way, on its own page.
+**Record a payment.** The customer pays at the counter or the money is on your account: tap **Payment received** on the invoice. The **Amount** is what is still due, the **Day** is today; change either when it differs, but the day is never later than today. The payment counts on that day, also in the VAT return, as long as the month is open and its return is not filed; otherwise it counts from today. It never counts before the day of the invoice. Choose **How it was paid**: **Cash**, **Card**, **Bank transfer**, **Cheque** or another way; the way agreed on the invoice, or the one used last, is already chosen. **Add a note** if you need one, then tap **Save**. The invoice of an order is paid in the same way, on its own page.
 
 **A part of it, or more than is due.** Before you save, the form says what the amount leads to: **The invoice is paid**, how much stays due, or how much stays as a credit of the customer. After a part, **Payment received** stays on the page for the rest. A credit pays another invoice once you match it.
 
@@ -10060,6 +10060,7 @@ You want everything about one customer: what they owe, their invoices and a stat
 - A statement is in one currency; with several, you choose which.
 - With nothing open, there is no statement as of today to print.
 - In a statement for a period, balances before the first recorded day are reconstructed from today's records, and the statement says so.
+- A payment stands on the day the money came in. So the statement of an earlier day, printed again, can show a payment you have entered since.
 
 **See also:** [Match a payment received](#match-a-payment-received)
 
@@ -10276,7 +10277,7 @@ What you sell at the till is not part of the check yet. Beside the result, also 
 - **To be clarified** lists what somebody has to choose or to ask, such as a payment provider whose fees have no choice yet. It is not counted as a difference.
 - **Not recorded** beside **Sent to the accountant** means that accounting periods and accounting systems are both switched off. It is a setting, not an error.
 - The check also names an invoice when a closed period holds another amount received than the payments of those days. You decide: reopen the period with a reason and export it again, or have your accountant book the difference in an open period. Too much in the closed period: customers debit, bank credit. Too little: the other way round.
-- A payment you approve after its month was closed is booked on the day of the approval. Its text in the books names the day the money came in.
+- A payment counts on the day the money came in, also when you enter or approve it later, as long as that month is open and its VAT return is not filed. Otherwise it is booked on the day you enter or approve it, and its text in the books names the day the money came in.
 - The check only shows. It repairs nothing and books nothing.
 - With several sites, the entries and the exports cover the chosen site only. The other parts cover the whole business.
 

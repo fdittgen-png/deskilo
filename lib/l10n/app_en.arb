@@ -66990,11 +66990,11 @@
   "@recordWentIntoOther": {
     "description": "the same where the name of the other record is not known"
   },
-  "recordedPaymentsColMatched": "Matched on",
+  "recordedPaymentsColMatched": "Counts from",
   "@recordedPaymentsColMatched": {
-    "description": "#3627 payments table column: the day the payment was matched to its invoice"
+    "description": "Payments table column: the day from which the payment counts on its invoice, which is the day the money came as long as that day is open"
   },
-  "recordedPaymentsEmpty": "No payments were matched to an invoice in this period.",
+  "recordedPaymentsEmpty": "No payment on an invoice counts in this period.",
   "@recordedPaymentsEmpty": {
     "description": "Empty state of the payments list"
   },
@@ -67717,7 +67717,7 @@
   "@refusalBankMatchBeyondLink": {
     "description": "#2380 Refusal DKB04: the match did more than link a payment."
   },
-  "refusalBankMatchClosedPeriod": "This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed.",
+  "refusalBankMatchClosedPeriod": "This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed. Reopen the period with a reason, undo the match, then close the period again.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },

@@ -1,6 +1,6 @@
 {
   "@@locale": "de",
-  "recordedPaymentsColMatched": "Zugeordnet am",
+  "recordedPaymentsColMatched": "Zählt ab",
   "statementDeskColLine": "Posten",
   "usageColBilled": "Abgerechnet",
   "moneyReportsForMonth": "Berichte für {month}",

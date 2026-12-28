@@ -55,9 +55,9 @@ begin
   -- status only), an ADDITIONAL one when it was confirmed (the aggregate
   -- takes the decision's moment). The latest other payment by that date is
   -- what the match is restated from.
-  select id into v_first from public.invoice_match_payments
-   where invoice_id = v_invoice.id order by matched_at, id limit 1;
-  select p.id, case when p.id = v_first then p.matched_at else coalesce(e.decided_at, p.matched_at) end
+  select q.id into v_first from public.invoice_match_payments q
+   where q.invoice_id = v_invoice.id order by coalesce(q.booked_at, q.matched_at), q.matched_at, q.id limit 1;
+  select p.id, case when p.id = v_first or p.booked_at is not null then p.matched_at else coalesce(e.decided_at, p.matched_at) end
     into v_rest_id, v_rest_at
     from public.invoice_match_payments p left join public.events e on e.id = p.event_id
    where p.invoice_id = v_invoice.id and p.payment_ledger_id <> p_payment_ledger_id
@@ -66,7 +66,7 @@ begin
   -- Two payments submitted in one transaction can share their matched_at (old
   -- rows): which was first cannot be told, so nothing is restated by guesswork.
   if exists (select 1 from public.invoice_match_payments
-              where invoice_id = v_invoice.id and id <> v_first
+              where invoice_id = v_invoice.id and id <> v_first and booked_at is null
                 and matched_at = (select matched_at from public.invoice_match_payments where id = v_first)) then
     raise exception 'the order of the payments of this invoice cannot be told' using errcode = 'DKB05';
   end if;
@@ -79,10 +79,10 @@ begin
   -- of them may stand in a closed period of the books.
   if public.book_period_closed(p_ws, public.book_local_day(p_ws,
        coalesce(v_match.writeoff_at,
-                case when v_pay.id = v_first then v_pay.matched_at
+                case when v_pay.id = v_first or v_pay.booked_at is not null then v_pay.matched_at
                      else coalesce(v_event.decided_at, v_pay.matched_at) end)))
      or public.book_period_closed(p_ws, public.book_local_day(p_ws, coalesce(v_match.writeoff_at, v_match.matched_at)))
-     or (v_rest.invoice_id is not null and public.book_period_closed(p_ws,
+     or (v_rest.invoice_id is not null and v_rest.booked_at is null and public.book_period_closed(p_ws,
            public.book_local_day(p_ws, coalesce(v_match.writeoff_at, v_rest_at)))) then
     raise exception 'this payment is dated inside a closed period of the books' using errcode = 'DKB06';
   end if;
@@ -112,7 +112,7 @@ begin
   values
     (v_unmatch, p_ws, v_line.id, v_invoice.id, p_payment_ledger_id, v_pay.amount_cents,
      v_pay.resolution, case when v_named then v_line.matched_by_member_id else v_event.actor_member_id end,
-     case when v_named then v_line.matched_at else v_pay.matched_at end, v_pay.event_id, v_reversal,
+     case when v_named and v_pay.booked_at is null then v_line.matched_at else v_pay.matched_at end, v_pay.event_id, v_reversal,
      p_reason, p_request_id, p_me);
   delete from public.invoice_match_payments
    where invoice_id = v_invoice.id and payment_ledger_id = p_payment_ledger_id;
@@ -136,10 +136,10 @@ begin
   end if;
   -- The line names the latest invoice its own payment still pays, or none. Another part gone changes nothing there.
   if v_named then
-    select p.invoice_id, e.actor_member_id, p.matched_at into v_next, v_next_by, v_next_at
+    select p.invoice_id, e.actor_member_id, coalesce(p.booked_at, p.matched_at) into v_next, v_next_by, v_next_at
       from public.invoice_match_payments p left join public.events e on e.id = p.event_id
      where p.payment_ledger_id = p_payment_ledger_id
-     order by p.matched_at desc, p.id desc limit 1;
+     order by coalesce(p.booked_at, p.matched_at) desc, p.id desc limit 1;
     update public.bank_statement_lines
        set invoice_id = v_next, matched_by_member_id = v_next_by, matched_at = v_next_at
      where id = v_line.id
