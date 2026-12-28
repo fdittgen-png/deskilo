@@ -33,10 +33,32 @@ final _en = AppLocalizationsEn();
 /// The Demo's delivery of 54 mugs to the main store.
 const _delivery = 'demo-stock-movement-3';
 
+/// The Demo's returns, where the order names the pieces of every line.
+class _NamedPieces extends DemoStockReversals {
+  _NamedPieces(super.ledger);
+
+  @override
+  Future<Map<String, StockReversible>> reversible(String workspaceId, List<String> movementIds) async => {
+    for (final MapEntry(:key, value: r) in (await super.reversible(workspaceId, movementIds)).entries)
+      key: StockReversible(
+        movementId: r.movementId,
+        reason: r.reason,
+        quantity: r.quantity,
+        reversed: r.reversed,
+        remaining: r.remaining,
+        reversals: r.reversals,
+        mayGoAgain: r.mayGoAgain,
+        againWhole: true,
+        againMost: r.againMost,
+      ),
+  };
+}
+
 class _World {
-  _World() {
+  /// [namedPieces]: the order names the pieces of its lines, so that a line is sent again whole or not at all.
+  _World({bool namedPieces = false}) {
     ledger = DemoStockLedger('ws-1', config);
-    reversals = DemoStockReversals(ledger);
+    reversals = namedPieces ? _NamedPieces(ledger) : DemoStockReversals(ledger);
   }
 
   final config = DemoStockConfigCommands('ws-1');
@@ -244,6 +266,17 @@ void main() {
         await _tapOpen(tester);
         expect(find.text(_en.stockReversalAgainQuestion), findsNothing);
         expect(find.text(_en.stockReversalAgainAllAccepted), findsOneWidget);
+      });
+
+      testWidgets('a line with named pieces, accepted in part, is not said to be accepted in full', (tester) async {
+        final w = _World(namedPieces: true);
+        w.reversals.mayGoAgain = (_) => true;
+        w.reversals.againRoom = (_) => ExactQuantity.zero;
+        await _open(tester, w, size, movement: 'demo-stock-movement-9');
+        await _tapOpen(tester);
+        expect(find.text(_en.stockReversalAgainQuestion), findsNothing);
+        expect(find.text(_en.stockReversalAgainAllAccepted), findsNothing);
+        expect(find.text(_en.stockReversalAgainWholeAccepted), findsOneWidget);
       });
 
       testWidgets('an order closed meanwhile refuses in words, and the goods stay where they are', (tester) async {

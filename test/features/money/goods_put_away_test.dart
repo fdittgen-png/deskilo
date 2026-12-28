@@ -466,6 +466,7 @@ void main() {
         await _settle(tester);
         expect(find.text(_en.purchaseOrderReceiveAccepted('36 kg')), findsOneWidget, reason: 'arrived less rejected');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-reason-1')), 'Torn bags');
+        await _tap(tester, 'purchase-order-receive-again-no-1');
         await tester.enterText(find.byKey(const ValueKey('purchase-order-receive-line-2')), '');
         await _tap(tester, 'purchase-order-receive-confirm');
         for (final quantity in ['40 kg', '36 kg', '4 kg']) {
