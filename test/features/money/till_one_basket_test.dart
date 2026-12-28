@@ -187,7 +187,7 @@ void main() {
   }
 
   testWidgets(
-    'a layout whose category pages key no item says so, and where items and their keys are added',
+    'a layout whose category pages key no item gives way to the keys made from the items',
     (tester) async {
       TillGrid grid(List<TillCell> cells) =>
           TillGrid(cols: 4, rows: 8, cells: cells);
