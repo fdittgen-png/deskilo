@@ -60,52 +60,27 @@ class FrSupply {
 /// sorted, [onReceipts] whether the VAT of its services falls due with the money. Where it does not, the seller reports
 /// no money for services, so a deposit for a service stays the sale its invoice states.
 FrSupply frSupplyOf(Invoice invoice, FrBuyerKind kind, {required DateTime issued, required bool onReceipts}) {
-  final reasons = <FrUnresolvedReason>{};
-  final moneyReasons = <FrUnresolvedReason>{};
   // by identity: two lines may say the same
   final goodsOn = Map<InvoiceLine, DateTime>.identity()
     ..addEntries([for (final g in invoice.goodsDays(issued)) MapEntry(g.line, g.on)]);
-  var services = false;
-  var deposit = false;
-  final sums = <(String, double, DateTime), ({int net, int vat})>{};
-  for (final line in invoice.lines) {
-    final facts = line.exactFacts;
-    if (line.unsupportedFacts != null) {
-      reasons.add(FrUnresolvedReason.unsupportedCommercialLine);
-      continue;
-    }
-    if (facts == null && _moneyKinds.contains(line.kind)) continue;
-    final asked = line.asksDeposit && (onReceipts || line.sellsGoods);
-    final goodsDay = goodsOn[line];
-    deposit = deposit || asked;
-    services = services || (!asked && goodsDay == null);
-    if (goodsDay == null && facts != null) {
-      // The frozen tax of a service must be what the rate says, or the
-      // payment data (derived from the rate) would disagree with the invoice.
-      if (facts.amounts.taxMinor != vatSplit(line.amountCents, line.vatPercent).vatCents) {
-        moneyReasons.add(FrUnresolvedReason.amountRuleUnsupported);
-      }
-    } else if (goodsDay != null && line.vatPercent <= 0) {
-      // A zero rate alone proves neither an exemption nor an out-of-scope
-      // supply: no category is inferred.
-      reasons.add(FrUnresolvedReason.goodsZeroRateUnsupported);
-      continue;
-    }
-    // A private person's deposit is money received and no sale; to a business abroad it is an invoice like any other.
-    if (asked && kind == FrBuyerKind.b2c) continue;
-    final category = asked
-        ? ''
-        : goodsDay != null
-        ? _goodsCategory
-        : frServiceCategory(line.vatPercent);
-    final key = (category, line.vatPercent, goodsDay ?? issued);
-    final net = line.authoritativeNetCents;
-    final seen = sums[key];
-    sums[key] = (
-      net: (seen?.net ?? 0) + net,
-      vat: (seen?.vat ?? 0) + (facts?.amounts.taxMinor ?? line.amountCents - net),
-    );
-  }
+  final reasons = {
+    for (final line in invoice.lines) ?_refusalOf(line, goods: goodsOn.containsKey(line)),
+  };
+  final moneyReasons = {
+    for (final line in invoice.lines)
+      if (!goodsOn.containsKey(line) && _taxIsNotItsRate(line)) FrUnresolvedReason.amountRuleUnsupported,
+  };
+  bool asked(InvoiceLine line) => line.asksDeposit && (onReceipts || line.sellsGoods);
+  final read = [
+    for (final line in invoice.lines)
+      if (_isSupply(line)) line,
+  ];
+  final sums = _sumsOf([
+    for (final line in read)
+      // A private person's deposit is money received and no sale; to a business abroad it is an invoice like any other.
+      if (!asked(line) || kind != FrBuyerKind.b2c) (line: line, deposit: asked(line), goodsDay: goodsOn[line]),
+  ], issued: issued);
+  final services = read.any((line) => !asked(line) && !goodsOn.containsKey(line));
   if (goodsOn.isNotEmpty && kind == FrBuyerKind.b2bInternational) {
     // A delivery to a business abroad is an intra-EU or export treatment the
     // engine does not express.
@@ -119,7 +94,7 @@ FrSupply frSupplyOf(Invoice invoice, FrBuyerKind kind, {required DateTime issued
   final settled = invoice.lines.any((l) => l.takesBack);
   return FrSupply(
     hasGoods: goodsOn.isNotEmpty,
-    asksDeposit: deposit,
+    asksDeposit: read.any(asked),
     sales: [
       for (final MapEntry(key: (category, percent, on), value: sum) in sums.entries)
         // what the deposits have paid whole states nothing more
@@ -130,3 +105,46 @@ FrSupply frSupplyOf(Invoice invoice, FrBuyerKind kind, {required DateTime issued
     moneyReasons: moneyReasons.toList(),
   );
 }
+
+/// The frozen amounts of [lines] added up by category, rate and day: goods on their day, everything else on the day the
+/// invoice was [issued].
+Map<(String, double, DateTime), ({int net, int vat})> _sumsOf(
+  List<({InvoiceLine line, bool deposit, DateTime? goodsDay})> lines, {
+  required DateTime issued,
+}) {
+  final sums = <(String, double, DateTime), ({int net, int vat})>{};
+  for (final (:line, :deposit, :goodsDay) in lines) {
+    final category = switch (goodsDay) {
+      _ when deposit => '',
+      null => frServiceCategory(line.vatPercent),
+      _ => _goodsCategory,
+    };
+    final key = (category, line.vatPercent, goodsDay ?? issued);
+    final net = line.authoritativeNetCents;
+    final seen = sums[key];
+    sums[key] = (
+      net: (seen?.net ?? 0) + net,
+      vat: (seen?.vat ?? 0) + (line.exactFacts?.amounts.taxMinor ?? line.amountCents - net),
+    );
+  }
+  return sums;
+}
+
+/// Whether [line] states a supply this reader can count: not one of another version, and no money taken off a bill.
+bool _isSupply(InvoiceLine line) =>
+    line.unsupportedFacts == null && (line.exactFacts != null || !_moneyKinds.contains(line.kind));
+
+/// Why [line], which is [goods] or not, cannot be reported; null when it can.
+FrUnresolvedReason? _refusalOf(InvoiceLine line, {required bool goods}) {
+  if (line.unsupportedFacts != null) return FrUnresolvedReason.unsupportedCommercialLine;
+  // A zero rate alone proves neither an exemption nor an out-of-scope
+  // supply: no category is inferred.
+  return goods && line.vatPercent <= 0 ? FrUnresolvedReason.goodsZeroRateUnsupported : null;
+}
+
+/// Whether the frozen tax of [line] is not what its rate says: the payment data, derived from the rate, would disagree
+/// with the invoice.
+bool _taxIsNotItsRate(InvoiceLine line) => switch (line.exactFacts) {
+  null => false,
+  final facts => facts.amounts.taxMinor != vatSplit(line.amountCents, line.vatPercent).vatCents,
+};

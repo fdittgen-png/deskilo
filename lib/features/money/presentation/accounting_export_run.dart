@@ -72,6 +72,7 @@ class AccountingExportRun {
     this.invoices, {
     required this.label,
     this.asked,
+    this.reportMonth,
   }) : l10n = context.l10n,
        association = ref.read(sellerIsAssociationProvider),
        _business = ref.read(currentWorkspaceProvider).value;
@@ -83,6 +84,9 @@ class AccountingExportRun {
 
   /// The format chosen before the run; null asks with the sheet.
   final AccountingFormat? asked;
+
+  /// The month chosen for the French sales report; none is the latest that has something to report.
+  DateTime? reportMonth;
   final AppLocalizations l10n;
   late final ReportStrings words; // the business's language, waited for by [start]
   final bool association;
@@ -146,7 +150,7 @@ class AccountingExportRun {
   void askAgain() {
     if (!context.mounted) return;
     if (!stillTheSelectedSpace) return AppSnack.error(context, l10n.refusalChangedMeanwhile);
-    unawaited(exportAccountingFile(context, ref, invoices, label: label, format: format));
+    unawaited(exportAccountingFile(context, ref, invoices, label: label, format: format, reportMonth: reportMonth));
   }
 
   /// Gathers the books, asks which format and for its details, and
@@ -179,7 +183,7 @@ class AccountingExportRun {
     refusals: refusals,
     tillSales: (
       files: ExportTillSales(workspaceId: workspace.id, year: year, invoices: invoices),
-      salesReport: SalesReportTillSales(workspaceId: workspace.id, invoices: invoices),
+      salesReport: SalesReportMonth(workspaceId: workspace.id, invoices: invoices, onMonth: (month) => reportMonth = month),
     ),
     onFix: (fix) => unawaited(router?.push(fix.route!)),
     notices: [if (registeredSystemsFor(country, reference: taxReference) case final s when s.isNotEmpty) l10n.exportDenmarkRegisteredSystem(s.join(', ')),

@@ -44,7 +44,7 @@ typedef _OpenDocument = ({
 
 /// The events of the report over all time.
 class FrReportEvents {
-  const FrReportEvents._(this._buyers, this._sales, this._money, this._open);
+  const FrReportEvents._(this._documents, this._sales, this._money, this._open);
 
   /// Reads the events from the accounting view's [invoices], [matches] and [instalments], the arguments of
   /// [vatTaxPointLedger].
@@ -56,14 +56,21 @@ class FrReportEvents {
     Map<String, InvoiceMatch> matches = const {},
     Map<String, List<TaxPointPayment>> instalments = const {},
   }) {
-    final buyers = <String, FrBuyerKind>{};
+    final documents = <String, ({Invoice invoice, FrBuyerKind buyer})>{};
     final plainSales = <FrSaleEvent>[];
     final lineSales = <FrSaleEvent>[];
     final money = <VatTaxPointAmount>[];
     final open = <_OpenDocument>[];
-    for (final i in invoices) {
-      // neither is a sale: a voided document counts for nothing, a grouping for the invoices it groups
-      if (i.isVoided || i.kind == InvoiceKind.settlement) continue;
+    List<VatTaxPointAmount> receivedOn(Invoice invoice) => vatTaxPointLedger(
+      [_byOneRule(invoice)],
+      matches: matches,
+      instalments: instalments,
+      basis: VatTaxPointBasis.receipt,
+      reference: reference,
+      dayOf: dayOf,
+    );
+    // neither is a sale: a voided document counts for nothing, a grouping for the invoices it groups
+    for (final i in invoices.where((i) => !i.isVoided && i.kind != InvoiceKind.settlement)) {
       final FrBuyerClass(:kind, :reasons) = classifyFrBuyer(i, basis.homeCountry);
       if (kind == FrBuyerKind.b2bDomestic) continue;
       final issued = dayOf(i.issuedAt);
@@ -75,55 +82,41 @@ class FrReportEvents {
         onReceipts: basis.onReceipts || i.legalSnapshot?[_exigibilityKey] == 'payment',
       );
       final owed = basis.onReceipts || supply.asksDeposit
-          ? vatTaxPointLedger(
-              [_byOneRule(i)],
-              matches: matches,
-              instalments: instalments,
-              basis: VatTaxPointBasis.receipt,
-              reference: reference,
-              dayOf: dayOf,
-            )
+          ? receivedOn(i)
           : const <VatTaxPointAmount>[];
-      final always = kind == null ? reasons : supply.reasons;
-      final withMoney = kind == null ? const <FrUnresolvedReason>[] : supply.moneyReasons;
-      if (always.isNotEmpty || withMoney.isNotEmpty) {
-        open.add((
-          invoice: i,
-          always: always,
-          withMoney: withMoney,
-          saleDays: {issued, for (final s in supply.sales) s.on},
-          moneyDays: {for (final m in owed) m.on},
-        ));
-      }
+      final (:always, :withMoney) = kind == null
+          ? (always: reasons, withMoney: const <FrUnresolvedReason>[])
+          : (always: supply.reasons, withMoney: supply.moneyReasons);
+      open.add((
+        invoice: i,
+        always: always,
+        withMoney: withMoney,
+        saleDays: {issued, for (final s in supply.sales) s.on},
+        moneyDays: {for (final m in owed) m.on},
+      ));
       if (kind == null || always.isNotEmpty) continue;
-      buyers[i.id] = kind;
-      if (supply.hasGoods || supply.asksDeposit) {
-        for (final s in supply.sales) {
-          lineSales.add((
-            invoiceId: i.id, on: s.on, category: s.category, percent: s.percent, netCents: s.netCents, vatCents: s.vatCents,
-          ));
-        }
-      } else {
-        for (final a in vatTaxPointLedger([_onInvoiceDay(i)], reference: reference, dayOf: dayOf)) {
-          plainSales.add((
-            invoiceId: i.id, on: a.on, category: frServiceCategory(a.percent), percent: a.percent, netCents: a.netCents, vatCents: a.vatCents,
-          ));
-        }
-      }
+      documents[i.id] = (invoice: i, buyer: kind);
+      final fromLines = supply.hasGoods || supply.asksDeposit;
+      (fromLines ? lineSales : plainSales).addAll(
+        fromLines ? _salesOfLines(i, supply) : _salesOfInvoice(i, reference: reference, dayOf: dayOf),
+      );
       // goods fall due on delivery: their money is no payment data
       if (!supply.hasGoods) money.addAll(owed);
     }
-    return FrReportEvents._(buyers, [...plainSales, ...lineSales], money, open);
+    return FrReportEvents._(documents, [...plainSales, ...lineSales], money, [
+      for (final o in open)
+        if (o.always.isNotEmpty || o.withMoney.isNotEmpty) o,
+    ]);
   }
 
-  /// How the buyer of each invoice that is reported was sorted.
-  final Map<String, FrBuyerKind> _buyers;
+  /// Each invoice that is reported, with how its buyer was sorted.
+  final Map<String, ({Invoice invoice, FrBuyerKind buyer})> _documents;
   final List<FrSaleEvent> _sales;
   final List<VatTaxPointAmount> _money;
   final List<_OpenDocument> _open;
 
-  /// How the buyer of the reported invoice [id] was sorted.
-  FrBuyerKind buyerOf(String id) => _buyers[id]!;
+  /// The reported invoice [id], and how its buyer was sorted.
+  ({Invoice invoice, FrBuyerKind buyer}) documentOf(String id) => _documents[id]!;
 
   /// The first day of every month with a sale, a payment or a document that cannot be sorted, the latest first. The last
   /// ones count too: their month cannot be reported before they are put right, and a month that is not offered would
@@ -168,6 +161,34 @@ class FrReportEvents {
     );
   }
 }
+
+/// The sales the lines of [invoice] state, for one with goods or a deposit: each on its own day.
+Iterable<FrSaleEvent> _salesOfLines(Invoice invoice, FrSupply supply) => supply.sales.map(
+  (s) => (
+    invoiceId: invoice.id,
+    on: s.on,
+    category: s.category,
+    percent: s.percent,
+    netCents: s.netCents,
+    vatCents: s.vatCents,
+  ),
+);
+
+/// The sales of an [invoice] with nothing but services, from the ledger, on the day it was issued.
+Iterable<FrSaleEvent> _salesOfInvoice(
+  Invoice invoice, {
+  required TaxReferenceSet reference,
+  required DateTime Function(DateTime instant) dayOf,
+}) => vatTaxPointLedger([_onInvoiceDay(invoice)], reference: reference, dayOf: dayOf).map(
+  (a) => (
+    invoiceId: invoice.id,
+    on: a.on,
+    category: frServiceCategory(a.percent),
+    percent: a.percent,
+    netCents: a.netCents,
+    vatCents: a.vatCents,
+  ),
+);
 
 /// [invoice] without the day it froze for its goods. The report dates goods by
 /// the day on their line and asks the ledger about services and money only; with

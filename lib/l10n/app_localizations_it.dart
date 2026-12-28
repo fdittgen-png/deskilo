@@ -55858,6 +55858,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get salesReportMonth => 'Mese del rapporto';
+
+  @override
+  String get salesReportMonthHelp =>
+      'I mesi con una vendita o un pagamento da comunicare. È scelto l’ultimo.';
+
+  @override
+  String get salesReportMonthsReading => 'Ricerca dei mesi da comunicare…';
+
+  @override
   String salesRevisionInDraft(String revision) {
     return 'Revisione $revision in bozza';
   }

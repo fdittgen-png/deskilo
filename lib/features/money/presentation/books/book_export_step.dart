@@ -24,7 +24,7 @@ import '../invoice_actions.dart' show watchWorkspaceTaxReference;
 import '../widgets/accounting_export_sheet.dart';
 
 /// The formats of the business's country for the year of its latest document.
-class BookExportStep extends ConsumerWidget {
+class BookExportStep extends ConsumerStatefulWidget {
   const BookExportStep({super.key, required this.workspaceId, required this.country, required this.onFix});
 
   final String workspaceId;
@@ -36,7 +36,16 @@ class BookExportStep extends ConsumerWidget {
   final ValueChanged<BookStep> onFix;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BookExportStep> createState() => _BookExportStepState();
+}
+
+/// Keeps the month the person chose for the French sales report until they make the file.
+class _BookExportStepState extends ConsumerState<BookExportStep> {
+  DateTime? _reportMonth;
+
+  @override
+  Widget build(BuildContext context) {
+    final BookExportStep(:workspaceId, :country, :onFix) = widget;
     final l10n = context.l10n;
     // settled: a file of the books never holds the invoices of the business open before
     final standIn = readsStandIn(
@@ -67,14 +76,16 @@ class BookExportStep extends ConsumerWidget {
         for (final f in formats)
           AccountingFormatTile(
             format: f,
-            note: f.kind == ExportKind.frEReporting ? SalesReportTillSales(workspaceId: workspaceId, invoices: invoices) : null,
+            below: f.kind == ExportKind.frEReporting
+                ? SalesReportMonth(workspaceId: workspaceId, invoices: invoices, onMonth: (month) => _reportMonth = month)
+                : null,
             refusal: refusals[f.id],
             // a step of this page is chosen here; any other place is a page of its own
             onFix: (fix) => switch (fix.step) {
               final step? => onFix(step),
               null => unawaited(context.push(fix.route!)),
             },
-            onChosen: () => unawaited(exportAccountingFile(context, ref, invoices, label: '$year', format: f)),
+            onChosen: () => unawaited(exportAccountingFile(context, ref, invoices, label: '$year', format: f, reportMonth: _reportMonth)),
           ),
       ],
     );

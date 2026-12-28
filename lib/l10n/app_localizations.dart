@@ -84458,6 +84458,24 @@ abstract class AppLocalizations {
   /// **'Next step: “{step}”. Someone who may issue invoices can do it.'**
   String salesNextStepByOthers(String step);
 
+  /// Label of the choice of the month the French sales report (e-reporting file) is made for
+  ///
+  /// In en, this message translates to:
+  /// **'Month of the report'**
+  String get salesReportMonth;
+
+  /// Under the choice of the month of the French sales report: which months are offered, and that the latest one is preselected
+  ///
+  /// In en, this message translates to:
+  /// **'The months with a sale or a payment to report. The latest one is chosen.'**
+  String get salesReportMonthHelp;
+
+  /// Shown under the French sales report while the months with a sale or a payment are looked up
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the months to report…'**
+  String get salesReportMonthsReading;
+
   /// the state of a quote or an order in its list while its next revision is a draft
   ///
   /// In en, this message translates to:

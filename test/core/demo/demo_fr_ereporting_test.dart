@@ -7,7 +7,9 @@
 import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/jurisdiction/installed_vat_filings.dart';
+import 'package:deskilo/features/money/domain/accounting_view.dart';
 import 'package:deskilo/features/money/domain/fr_ereporting.dart';
+import 'package:deskilo/features/money/domain/fr_ereporting_events.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_journey.dart';
@@ -52,5 +54,24 @@ void main() {
     // Chiara's invoice (a business, no VAT id) is not in the B2C flow
     expect(report.b2cTransactions.fold(0, (s, t) => s + t.count) >= 2, isTrue);
     expect(report.internationalTransactions.any((t) => t.invoiceNumber == chiara.number), isFalse);
+  });
+
+  test('the French business of the Demo has several months to choose from, and the refused one says why', () async {
+    final journey = DemoJourney.start();
+    addTearDown(journey.dispose);
+    final money = journey.fixture.money;
+    final events = FrReportEvents.of(
+      accountingView(await money.invoiceQueries.fetchInvoices('ws-1'), money.invoiceMatchesStore).invoices,
+      matches: {...money.invoiceMatchesStore},
+      basis: EReportingBasis(homeCountry: eReportingCountry),
+      dayOf: WorkspaceTime.dateOf,
+      reference: ActiveTaxReference.current,
+    );
+    expect(events.months.length, greaterThan(1));
+    expect([
+      for (final m in events.months)
+        for (final u in events.within(m, DateTime(m.year, m.month + 1, 0)).unresolved)
+          '${u.number} ${u.reasons.map((r) => r.code).join(',')}',
+    ], [endsWith('missing_receipt_allocation')], reason: 'goods and a service in one invoice, paid in its month');
   });
 }

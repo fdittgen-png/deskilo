@@ -72,6 +72,23 @@ class FrTransaction {
   /// The type of the document of a deposit (386, or 381 for its credit note);
   /// empty for a sale, whose [category] says what it is.
   final String typeCode;
+
+  /// The elements of the line in the file, in the order of the flow, amounts in [currency].
+  Map<String, String> _leavesOf(String currency) => {
+    'Date': isoDay(on),
+    if (category.isNotEmpty) 'Category': category,
+    'VatRate': percentText(percent),
+    'TaxableAmount': minorToText(netCents, currency),
+    'TaxAmount': minorToText(vatCents, currency),
+    if (invoiceNumber.isEmpty)
+      'Count': '$count'
+    else ...{
+      'InvoiceNumber': invoiceNumber,
+      if (typeCode.isNotEmpty) 'InvoiceTypeCode': typeCode,
+      'BuyerCountry': buyerCountry,
+      'BuyerVatId': buyerVatId,
+    },
+  };
 }
 
 /// Money received on a service or a deposit, per day and rate.
@@ -167,21 +184,7 @@ class FrEReport {
               for (final t in list) {
                 builder.element(
                   'Transaction',
-                  nest: () {
-                    builder.element('Date', nest: isoDay(t.on));
-                    if (t.category.isNotEmpty) leaf('Category', t.category);
-                    leaf('VatRate', percentText(t.percent));
-                    leaf('TaxableAmount', amount(t.netCents));
-                    leaf('TaxAmount', amount(t.vatCents));
-                    if (t.invoiceNumber.isEmpty) {
-                      leaf('Count', '${t.count}');
-                    } else {
-                      leaf('InvoiceNumber', t.invoiceNumber);
-                      if (t.typeCode.isNotEmpty) leaf('InvoiceTypeCode', t.typeCode);
-                      leaf('BuyerCountry', t.buyerCountry);
-                      leaf('BuyerVatId', t.buyerVatId);
-                    }
-                  },
+                  nest: () => t._leavesOf(currency).forEach(leaf),
                 );
               }
             },
@@ -242,21 +245,26 @@ FrEReport frEReport(
   required EReportingBasis basis,
   String currency = 'EUR',
 }) {
-  final byId = {for (final i in invoices) i.id: i};
   final events = FrReportEvents.of(
-    byId.values,
+    invoices,
     matches: matches,
     instalments: instalments,
     basis: basis,
     reference: reference,
     dayOf: dayOf,
   );
+  return frEReportOf(events, start: start, end: end, currency: currency);
+}
+
+/// The report of [start]..[end] cut out of [events], for whoever has read them already to know the months.
+FrEReport frEReportOf(FrReportEvents events, {required DateTime start, required DateTime end, String currency = 'EUR'}) {
   final (:sales, :money, :unresolved) = events.within(start, end);
   final b2cSales = <(DateTime, String, double), FrTransaction>{};
   final intlSales = <FrTransaction>[];
   for (final a in sales) {
     final category = a.category;
-    if (events.buyerOf(a.invoiceId) == FrBuyerKind.b2c) {
+    final (:invoice, :buyer) = events.documentOf(a.invoiceId);
+    if (buyer == FrBuyerKind.b2c) {
       final key = (a.on, category, a.percent);
       final seen = b2cSales[key];
       b2cSales[key] = FrTransaction(
@@ -268,7 +276,6 @@ FrEReport frEReport(
         count: (seen?.count ?? 0) + 1,
       );
     } else {
-      final invoice = byId[a.invoiceId]!;
       intlSales.add(
         FrTransaction(
           on: a.on,
@@ -285,7 +292,7 @@ FrEReport frEReport(
     }
   }
 
-  final received = _receipts(byId, events.buyerOf, money);
+  final received = _receipts(events, money);
 
   return FrEReport(
     unresolved: unresolved,
@@ -319,14 +326,14 @@ int _byDayThenNumber(DateTime a, DateTime b, String numa, String numb) {
 /// private customers aggregated per day and rate, businesses abroad per
 /// invoice.
 ({List<FrPayment> b2c, List<FrPayment> international}) _receipts(
-  Map<String, Invoice> byId,
-  FrBuyerKind Function(String id) kindOf,
+  FrReportEvents events,
   Iterable<VatTaxPointAmount> receipts,
 ) {
   final b2c = <(DateTime, double), FrPayment>{};
   final international = <FrPayment>[];
   for (final a in receipts) {
-    if (kindOf(a.invoiceId) == FrBuyerKind.b2c) {
+    final (:invoice, :buyer) = events.documentOf(a.invoiceId);
+    if (buyer == FrBuyerKind.b2c) {
       final key = (a.on, a.percent);
       final seen = b2c[key];
       b2c[key] = FrPayment(
@@ -336,7 +343,6 @@ int _byDayThenNumber(DateTime a, DateTime b, String numa, String numb) {
         vatCents: (seen?.vatCents ?? 0) + a.vatCents,
       );
     } else {
-      final invoice = byId[a.invoiceId]!;
       international.add(
         FrPayment(
           on: a.on,

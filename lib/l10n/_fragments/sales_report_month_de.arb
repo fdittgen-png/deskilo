@@ -1,0 +1,6 @@
+{
+  "@@locale": "de",
+  "salesReportMonth": "Monat des Berichts",
+  "salesReportMonthHelp": "Die Monate mit einem Verkauf oder einer Zahlung, die zu melden sind. Der letzte ist ausgewählt.",
+  "salesReportMonthsReading": "Die Monate, die zu melden sind, werden gesucht …"
+}
