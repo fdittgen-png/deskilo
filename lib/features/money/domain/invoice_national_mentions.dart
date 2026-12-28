@@ -79,7 +79,7 @@ OperationCategory _operationCategoryOf(Invoice invoice) => switch (invoice.suppl
 
 /// Why credit note [invoice] was issued, as its document says it; empty for a
 /// document that credits no invoice or has no recorded reason.
-String creditReasonLine(ReportStrings strings, Invoice invoice) {
+String _creditReasonLine(ReportStrings strings, Invoice invoice) {
   final reason = invoice.correctionReason.trim();
   return invoice.creditOfInvoiceId == null || reason.isEmpty
       ? ''
@@ -90,7 +90,7 @@ String creditReasonLine(ReportStrings strings, Invoice invoice) {
 /// money that came in before its day, that day. Empty on every other document.
 String documentReasonLine(ReportStrings strings, Invoice invoice) => switch (invoice.depositReceivedOn) {
   final day? => strings.depositReceivedLine(DateFormat.yMMMd(strings.documentDateLocale).format(day)),
-  null => creditReasonLine(strings, invoice),
+  null => _creditReasonLine(strings, invoice),
 };
 
 /// The mentions of a document when it says more than the business's [own]:
