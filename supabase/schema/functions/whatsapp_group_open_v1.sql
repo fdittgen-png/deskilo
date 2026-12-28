@@ -11,7 +11,7 @@ declare
 begin
   select * into v_group from public.whatsapp_group_mine(p_workspace_id) g where g.id = p_group_id;
   if v_group.id is null then
-    raise exception 'there is no such group for you' using errcode = 'DKX02', detail = 'whatsapp_group_unknown';
+    raise exception 'there is no such group for you' using errcode = 'DKN01', detail = 'whatsapp_group_unknown';
   end if;
   return jsonb_build_object('id', v_group.id, 'name', v_group.name, 'purpose', v_group.purpose, 'link', v_group.link, 'link_version', v_group.link_version);
 end;

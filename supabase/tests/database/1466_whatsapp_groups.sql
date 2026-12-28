@@ -131,7 +131,7 @@ select is(pg_temp.mine(9), '', 'somebody who left sees none');
 select is(pg_temp.mine(10), '', 'somebody of another business sees none');
 select is(pg_temp.mine(12), '', 'a guest sees none');
 select is(pg_temp.mine(3, true), '', 'an assistant is given none');
-select is((select string_agg(pg_temp.open(p, g), ' ') from (values (5, 602), (3, 699), (10, 602), (8, 601)) v(p, g)), (select string_agg('ERR DKX02 whatsapp_group_unknown', ' ') from generate_series(1, 4)), 'not meant, unknown and of another business are one refusal');
+select is((select string_agg(pg_temp.open(p, g), ' ') from (values (5, 602), (3, 699), (10, 602), (8, 601)) v(p, g)), (select string_agg('ERR DKN01 whatsapp_group_unknown', ' ') from generate_series(1, 4)), 'not meant, unknown and of another business are one refusal');
 select is(pg_temp.open(3, 602), 'https://chat.whatsapp.com/YogaCode1', 'the present link of a group one is meant for');
 select is(pg_temp.run_as(1, 'select count(*)::text from public.workspace_whatsapp_groups'), 'ERR 42501 permission denied for table workspace_whatsapp_groups', 'nobody reads workspace_whatsapp_groups itself, also not an owner');
 select is(pg_temp.run_as(1, 'select count(*)::text from public.workspace_whatsapp_group_marks'), 'ERR 42501 permission denied for table workspace_whatsapp_group_marks', 'nobody reads workspace_whatsapp_group_marks itself, also not an owner');
@@ -165,7 +165,7 @@ select is(pg_temp.direct(1, '') || pg_temp.link(601) || pg_temp.mine(5), '', 'an
 select is(pg_temp.direct(1, 'https://chat.whatsapp.com/EveryCode4'), 'https://chat.whatsapp.com/EveryCode4', 'and enters it again');
 -- ── what people say of a link
 select is(pg_temp.mark(3, 601, 'joined', true) || pg_temp.mark(3, 601, 'joined', false), 'joined', 'that one is in the group is said and taken back');
-select is(pg_temp.mark(5, 602, 'joined', true), 'ERR DKX02 whatsapp_group_unknown', 'not for a group one is not meant for');
+select is(pg_temp.mark(5, 602, 'joined', true), 'ERR DKN01 whatsapp_group_unknown', 'not for a group one is not meant for');
 select is(pg_temp.mark(3, 601, 'broken', true) || pg_temp.mark(3, 601, 'broken', true) || pg_temp.mark(4, 601, 'broken', true) || pg_temp.notices(), 'brokenbrokenbroken0', 'two people, one of them twice: nobody is told yet');
 select is(pg_temp.mark(5, 601, 'broken', true) || pg_temp.mark(6, 601, 'broken', true) || pg_temp.mark(2, 601, 'broken', true) || pg_temp.notices(), 'brokenbrokenbroken1', 'the third person makes one notice, and more people make no second one');
 select is((select payload::text like '%whatsapp.com%' from public.events where type = 'whatsapp_link_broken'), false, 'the notice holds no link');
@@ -198,7 +198,7 @@ select is(pg_temp.direct(1, 'https://chat.whatsapp.com/Fresh0001'), 'https://cha
 select is((select name from public.workspace_whatsapp_groups where workspace_id = pg_temp.u(101) and older_apps), 'House A', 'under the name of the business');
 select is((select string_agg(p || ':' || pg_temp.reads(p), ' ' order by p) from unnest(array[3, 8, 9, 10, 12]) p), '3:1 8:1 9:0 10:0 12:0', 'the row of the business, read directly by a member, somebody whose membership waits, who left, of another business and a guest');
 update public.workspaces set feature_flags = feature_flags || '{"whatsappIntegration": false}' where id = pg_temp.u(101);
-select is(pg_temp.mine(4) || pg_temp.open(4, 602), 'ERR DKX02 whatsapp_group_unknown', 'with the function off nobody is given a group');
+select is(pg_temp.mine(4) || pg_temp.open(4, 602), 'ERR DKN01 whatsapp_group_unknown', 'with the function off nobody is given a group');
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, whatsapp_group) values
   (pg_temp.u(103), 'House C', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'https://chat.whatsapp.com/HouseC001');
 select is((select older_apps and audience = 'everybody' from public.workspace_whatsapp_groups where workspace_id = pg_temp.u(103)), true, 'a business created with a link has its marked group');

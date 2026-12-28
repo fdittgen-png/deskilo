@@ -15,13 +15,13 @@ declare
   v_owner uuid;
   v_counted boolean := true;
 begin
-  if p_on is null or coalesce(p_mark, '') not in ('joined', 'broken') or (p_mark = 'broken' and p_on and p_link_version is null) then
-    raise exception 'a mark says joined or broken, and of which link' using errcode = 'DKX02', detail = 'mark_malformed';
-  end if;
   -- the business before its group, as the saves do; the group is held so that the third report sees the two others
   perform 1 from public.workspaces w where w.id = p_workspace_id for key share;
   perform 1 from public.workspace_whatsapp_groups g where g.workspace_id = p_workspace_id and g.id = p_group_id for update;
   perform public.whatsapp_group_open_v1(p_workspace_id, p_group_id);
+  if p_on is null or coalesce(p_mark, '') not in ('joined', 'broken') or (p_mark = 'broken' and p_on and p_link_version is null) then
+    raise exception 'a mark says joined or broken, and of which link' using errcode = 'DKX02', detail = 'mark_malformed';
+  end if;
   select * into v_group from public.workspace_whatsapp_groups g where g.id = p_group_id;
   v_me := public.my_active_member(p_workspace_id);
   if p_mark = 'broken' and p_on and p_link_version <> v_group.link_version then
