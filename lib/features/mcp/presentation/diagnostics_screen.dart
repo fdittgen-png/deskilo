@@ -2,7 +2,7 @@
 //
 // #4731 T3 -- the installation's operator's Diagnostics page, reached from My spaces: the error reports the apps sent
 // (#4416), and where the forms' time goes (1127): every form opened in the window, the slowest first, how often and how
-// long it took to show; the longest tasks; and for one form, the parts it waited for and its longest waits. The server
+// long it took to show; the longest tasks; and for one form, the parts it waited for and its longest waits; and how full the server is. The server
 // refuses anyone else; what is shown is what the apps sent, cleaned twice.
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,6 +18,7 @@ import '../../../core/ui/kit/page_bar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/instance_trace_timings.dart';
 import '../../workspace/providers/instance_providers.dart';
+import 'widgets/instance_businesses.dart';
 import 'widgets/instance_error_reports.dart';
 
 /// The windows the operator reads, in hours: a day, a week, the two weeks the timings are kept by default.
@@ -30,7 +31,7 @@ class DiagnosticsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Scaffold(
         appBar: pageBar(
           context,
@@ -46,11 +47,12 @@ class DiagnosticsScreen extends StatelessWidget {
             tabs: [
               AppTab(l10n.diagnosticsErrorsTab, key: const ValueKey('diagnostics-tab-errors')),
               AppTab(l10n.diagnosticsPerformanceTab, key: const ValueKey('diagnostics-tab-performance')),
+              AppTab(l10n.instanceBusinessesTab, key: const ValueKey('diagnostics-tab-businesses')),
             ],
           ),
         ),
         body: const TabBarView(
-          children: [InstanceErrorReportsList(), _Performance()],
+          children: [InstanceErrorReportsList(), _Performance(), InstanceBusinessesTab()],
         ),
       ),
     );

@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/schema_version.dart';
 import '../../../core/trace/trace_logger.dart';
+import '../domain/instance_capacity.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';
@@ -95,6 +96,17 @@ class SupabaseInstanceRepository implements InstanceRepository {
     FormBreakdown.fromJson,
     FormBreakdown(route: route, parts: const [], longest: const []),
     params: {'p_from': since.toUtc().toIso8601String(), 'p_to': _until(), 'p_route': route},
+  );
+
+  @override
+  Future<InstanceCapacity?> capacity() => _call('instance_capacity_v1', InstanceCapacity.fromJson, null);
+
+  @override
+  Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew}) => _call(
+    'instance_capacity_set_v1',
+    InstanceCapacity.fromJson,
+    null,
+    params: {'p_limit': limit, 'p_new_businesses': takesNew ? 'open' : 'closed'},
   );
 
   // the window's end: far enough ahead that what arrives while the page is open is read too

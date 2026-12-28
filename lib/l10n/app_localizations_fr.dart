@@ -27733,6 +27733,36 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get instanceBusinessesClosed =>
+      'Le serveur est fermé : personne ne peut y créer une entreprise.';
+
+  @override
+  String get instanceBusinessesFull =>
+      'Le serveur est plein : personne ne peut y créer une entreprise.';
+
+  @override
+  String instanceBusinessesOf(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit entreprises',
+      one: '$limit entreprise',
+    );
+    return '$businesses sur $_temp0';
+  }
+
+  @override
+  String get instanceBusinessesOpen =>
+      'Le serveur accepte de nouvelles entreprises.';
+
+  @override
+  String get instanceBusinessesPairs =>
+      'Une entreprise et sa copie de test comptent pour une.';
+
+  @override
+  String get instanceBusinessesTab => 'Entreprises';
+
+  @override
   String get instanceCallerHeaderCloudflare => 'Derrière Cloudflare';
 
   @override
@@ -27751,6 +27781,36 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get instanceCallerHeaderUnknown =>
       'Ce serveur ne l\'indique pas encore.';
+
+  @override
+  String get instanceCapacityChange => 'Modifier la limite';
+
+  @override
+  String get instanceCapacityLimit => 'Entreprises acceptées par ce serveur';
+
+  @override
+  String get instanceCapacityLimitHelper =>
+      'Un nombre inférieur à l\'existant bloque seulement les nouvelles entreprises. Rien n\'est supprimé.';
+
+  @override
+  String instanceCapacityLimitWrong(int min, int max) {
+    return 'Saisissez un nombre entier de $min à $max.';
+  }
+
+  @override
+  String get instanceCapacityNotSaved =>
+      'La modification n\'a pas été enregistrée. Réessayez.';
+
+  @override
+  String get instanceCapacityOpen => 'Accepter de nouvelles entreprises';
+
+  @override
+  String get instanceCapacityOpenHint =>
+      'Désactivé : personne ne crée d\'entreprise ici. Celles qui existent continuent.';
+
+  @override
+  String get instanceCapacityUnknown =>
+      'Ce serveur n\'indique pas encore combien d\'entreprises il héberge. Mettez-le d\'abord à jour.';
 
   @override
   String get instanceCheckToken => 'Vérifier le jeton';
@@ -27804,6 +27864,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get instanceDatabasePassword =>
       'Mot de passe de la base, choisi pour vous — copiez-le en lieu sûr ; l\'app n\'en a plus jamais besoin.';
+
+  @override
+  String get instanceDatabaseSize => 'Taille de la base de données';
 
   @override
   String get instanceDelegateAdd => 'Déléguer le rôle';
@@ -28391,6 +28454,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Réglages valables pour tous les espaces de travail de cette installation. Seul l\'opérateur de l\'instance voit cette page ; chaque changement exige votre second facteur et est journalisé.';
 
   @override
+  String get instanceLargestTables => 'Tables les plus grandes';
+
+  @override
   String get instanceLoopbackHelp =>
       'Claude Code, Cursor, VS Code et les autres assistants qui tournent sur l\'ordinateur d\'une personne. Chacun approuve toujours sa propre connexion.';
 
@@ -28463,6 +28529,28 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String instanceNoticeFull(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit entreprises',
+      one: '$limit entreprise',
+    );
+    return 'Ce serveur est plein : $businesses sur $_temp0. Personne ne peut créer d\'entreprise tant que vous n\'avez pas modifié la limite sous Diagnostic.';
+  }
+
+  @override
+  String instanceNoticeNearlyFull(int businesses, int limit) {
+    String _temp0 = intl.Intl.pluralLogic(
+      limit,
+      locale: localeName,
+      other: '$limit entreprises',
+      one: '$limit entreprise',
+    );
+    return 'Ce serveur est presque plein : $businesses sur $_temp0. Modifiez la limite sous Diagnostic.';
+  }
+
+  @override
   String instanceNoticeOperatorGrant(String name) {
     return 'L\'opérateur a approuvé l\'accès aux assistants pour $name.';
   }
@@ -28504,6 +28592,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get instanceOwnerTitle => 'Propriétaire de l\'instance';
+
+  @override
+  String get instancePeople => 'Personnes ayant un compte';
 
   @override
   String get instanceProbeCheck => 'Vérifier le serveur';
@@ -28620,6 +28711,21 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get instanceSignInExplain =>
       'Réglages de connexion : confirmation par courriel activée (une inscription doit cliquer le lien reçu), et les liens de l\'app autorisés pour les réinitialisations de mot de passe et les liens magiques.';
+
+  @override
+  String instanceSizeGb(String size) {
+    return '$size Go';
+  }
+
+  @override
+  String instanceSizeKb(String size) {
+    return '$size ko';
+  }
+
+  @override
+  String instanceSizeMb(String size) {
+    return '$size Mo';
+  }
 
   @override
   String get instanceStepAccount => 'Compte';
@@ -51968,6 +52074,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette place est en cours de paiement en ligne. Attendez la fin de ce paiement.';
 
   @override
+  String get refusalServerTakesNoBusiness =>
+      'Ce serveur n\'accepte pas de nouvelle entreprise pour le moment. Demandez à son exploitant ou utilisez un autre serveur.';
+
+  @override
   String get refusalServiceCategory =>
       'Cette catégorie de services ne peut pas être utilisée : choisissez-en une que l’entreprise propose, ou demandez au propriétaire de la rétablir.';
 
@@ -60926,6 +61036,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get settingChoiceCounterSecondPersonAbove => 'Au-dessus de la limite';
 
   @override
+  String get settingChoiceInstanceClosed => 'Fermé';
+
+  @override
+  String get settingChoiceInstanceOpen =>
+      'Ouvert jusqu\'à ce que le serveur soit plein';
+
+  @override
   String get settingChoicePurchaseItemCostMethodAverage =>
       'La moyenne de ses achats';
 
@@ -61382,6 +61499,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingHintIdentityStatusReconcileSeconds =>
       'Secondes entre deux actualisations des statuts d\'identité que détient un serveur d\'espaces. Gardez-la sous la durée de validité.';
+
+  @override
+  String get settingHintInstanceMaxBusinesses =>
+      'Combien d\'entreprises ce serveur accepte. L\'exploitant du serveur le modifie sous Diagnostic.';
+
+  @override
+  String get settingHintInstanceNewBusinesses =>
+      'Si ce serveur accepte de nouvelles entreprises. L\'exploitant du serveur le modifie sous Diagnostic.';
 
   @override
   String get settingHintKpiCapacityRangeDays =>
@@ -62207,6 +62332,13 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get settingLabelIdentityStatusReconcileSeconds =>
       'Actualisation du statut d\'identité';
+
+  @override
+  String get settingLabelInstanceMaxBusinesses => 'Entreprises sur ce serveur';
+
+  @override
+  String get settingLabelInstanceNewBusinesses =>
+      'Nouvelles entreprises sur ce serveur';
 
   @override
   String get settingLabelKpiCapacityRangeDays =>

@@ -8,6 +8,7 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'instance_capacity.dart';
 import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
 
@@ -141,4 +142,11 @@ abstract interface class InstanceRepository {
 
   /// #4731 — where the time of the form [route] went since [since]; for the installation's operator only.
   Future<FormBreakdown> formBreakdown(String route, {required DateTime since});
+
+  /// How full the server is, for its operator only; null from a server that does not know it yet.
+  Future<InstanceCapacity?> capacity();
+
+  /// Lets the server take [limit] businesses, and new ones only when [takesNew]; the operator needs the second factor.
+  /// The figures as they are then.
+  Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew});
 }

@@ -42086,6 +42086,42 @@ abstract class AppLocalizations {
   /// **'Still missing: {blockers}'**
   String instanceBlockersList(String blockers);
 
+  /// Diagnostics page: the operator closed the server to new businesses
+  ///
+  /// In en, this message translates to:
+  /// **'The server is closed: nobody can create a business here.'**
+  String get instanceBusinessesClosed;
+
+  /// Diagnostics page: the server has as many businesses as it takes, or more
+  ///
+  /// In en, this message translates to:
+  /// **'The server is full: nobody can create a business here.'**
+  String get instanceBusinessesFull;
+
+  /// Diagnostics page: how many businesses are on the server, of how many it takes
+  ///
+  /// In en, this message translates to:
+  /// **'{businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}'**
+  String instanceBusinessesOf(int businesses, int limit);
+
+  /// Diagnostics page: the server takes new businesses
+  ///
+  /// In en, this message translates to:
+  /// **'The server takes new businesses.'**
+  String get instanceBusinessesOpen;
+
+  /// Diagnostics page: how the businesses are counted
+  ///
+  /// In en, this message translates to:
+  /// **'A business and its test copy count as one.'**
+  String get instanceBusinessesPairs;
+
+  /// Diagnostics page of the server's operator: the tab on how many businesses the server holds
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses'**
+  String get instanceBusinessesTab;
+
   /// #4788 installation console: the caller address header section
   ///
   /// In en, this message translates to:
@@ -42121,6 +42157,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This server does not state it yet.'**
   String get instanceCallerHeaderUnknown;
+
+  /// Diagnostics page: button and title of the form that changes how many businesses the server takes
+  ///
+  /// In en, this message translates to:
+  /// **'Change the limit'**
+  String get instanceCapacityChange;
+
+  /// The form of the limit: the field with the number of businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses this server takes'**
+  String get instanceCapacityLimit;
+
+  /// The form of the limit: what a low number does
+  ///
+  /// In en, this message translates to:
+  /// **'A number below what is there only stops new businesses. Nothing is deleted.'**
+  String get instanceCapacityLimitHelper;
+
+  /// The form of the limit: the number is no whole number between the two
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a whole number from {min} to {max}.'**
+  String instanceCapacityLimitWrong(int min, int max);
+
+  /// The form of the limit: the change did not reach the server
+  ///
+  /// In en, this message translates to:
+  /// **'The change was not saved. Try again.'**
+  String get instanceCapacityNotSaved;
+
+  /// The form of the limit: the switch that opens or closes the server to new businesses
+  ///
+  /// In en, this message translates to:
+  /// **'Take new businesses'**
+  String get instanceCapacityOpen;
+
+  /// The form of the limit: what the switch does when it is off
+  ///
+  /// In en, this message translates to:
+  /// **'Off: nobody creates a business here. The businesses that are there go on.'**
+  String get instanceCapacityOpenHint;
+
+  /// Diagnostics page: the server is older than this figure
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not say yet how many businesses it holds. Update it first.'**
+  String get instanceCapacityUnknown;
 
   /// #977 instance wizard: instanceCheckToken
   ///
@@ -42217,6 +42301,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Database password, chosen for you — copy it somewhere safe; the app never needs it again.'**
   String get instanceDatabasePassword;
+
+  /// Diagnostics page: name of the figure, the size of the database
+  ///
+  /// In en, this message translates to:
+  /// **'Size of the database'**
+  String get instanceDatabaseSize;
 
   /// #1829 instance owner
   ///
@@ -42967,6 +43057,12 @@ abstract class AppLocalizations {
   /// **'Switches for every workspace of this installation. Only the instance operator sees this page; every change needs your second factor and is recorded.'**
   String get instanceIntro;
 
+  /// Diagnostics page: heading over the ten largest tables of the database
+  ///
+  /// In en, this message translates to:
+  /// **'Largest tables'**
+  String get instanceLargestTables;
+
   /// #2145 assistant onboarding: instanceLoopbackHelp
   ///
   /// In en, this message translates to:
@@ -43081,6 +43177,18 @@ abstract class AppLocalizations {
   /// **'{name} is waiting for your approval.'**
   String instanceNoticeClientWaiting(String name);
 
+  /// A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed
+  ///
+  /// In en, this message translates to:
+  /// **'This server is full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Nobody can create a business until you change the limit under Diagnostics.'**
+  String instanceNoticeFull(int businesses, int limit);
+
+  /// A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed
+  ///
+  /// In en, this message translates to:
+  /// **'This server is nearly full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Change the limit under Diagnostics.'**
+  String instanceNoticeNearlyFull(int businesses, int limit);
+
   /// #2145 assistant onboarding: instanceNoticeOperatorGrant
   ///
   /// In en, this message translates to:
@@ -43152,6 +43260,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Instance owner'**
   String get instanceOwnerTitle;
+
+  /// Diagnostics page: name of the figure, how many people have an account on the server
+  ///
+  /// In en, this message translates to:
+  /// **'People with an account'**
+  String get instancePeople;
 
   /// #2145 assistant onboarding: instanceProbeCheck
   ///
@@ -43314,6 +43428,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign-in settings: e-mail confirmation on (a sign-up must click the link in its mail), and the app\'s links allowed for password resets and magic links.'**
   String get instanceSignInExplain;
+
+  /// A size in gigabytes, the number written as the reader writes it
+  ///
+  /// In en, this message translates to:
+  /// **'{size} GB'**
+  String instanceSizeGb(String size);
+
+  /// A size in kilobytes, the number written as the reader writes it
+  ///
+  /// In en, this message translates to:
+  /// **'{size} kB'**
+  String instanceSizeKb(String size);
+
+  /// A size in megabytes, the number written as the reader writes it
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String instanceSizeMb(String size);
 
   /// #977 instance wizard: instanceStepAccount
   ///
@@ -78503,6 +78635,12 @@ abstract class AppLocalizations {
   /// **'This place is being paid online. Wait until that payment ends.'**
   String get refusalRosterPurchaseRunning;
 
+  /// the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form
+  ///
+  /// In en, this message translates to:
+  /// **'This server takes no new businesses at the moment. Ask its operator, or use another server.'**
+  String get refusalServerTakesNoBusiness;
+
   /// #4529 service categories: refusalServiceCategory
   ///
   /// In en, this message translates to:
@@ -91820,6 +91958,18 @@ abstract class AppLocalizations {
   /// **'Above the limit'**
   String get settingChoiceCounterSecondPersonAbove;
 
+  /// Choice of instance.new_businesses: no new business
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get settingChoiceInstanceClosed;
+
+  /// Choice of instance.new_businesses: new businesses until the server is full
+  ///
+  /// In en, this message translates to:
+  /// **'Open until the server is full'**
+  String get settingChoiceInstanceOpen;
+
   /// a choice of the setting "The cost of an item in the margins is", in a list of settings and in its form; it goes on from the name of the setting
   ///
   /// In en, this message translates to:
@@ -92545,6 +92695,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Seconds between two refreshes of the identity statuses a workspace server holds. Keep it below the status lifetime.'**
   String get settingHintIdentityStatusReconcileSeconds;
+
+  /// Setting of the installation instance.max_businesses: what it decides and where it is changed
+  ///
+  /// In en, this message translates to:
+  /// **'How many businesses this server takes. The server\'s operator changes it under Diagnostics.'**
+  String get settingHintInstanceMaxBusinesses;
+
+  /// Setting of the installation instance.new_businesses: what it decides and where it is changed
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.'**
+  String get settingHintInstanceNewBusinesses;
 
   /// #2487 settings: Setting hint.
   ///
@@ -93829,6 +93991,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Identity status refresh'**
   String get settingLabelIdentityStatusReconcileSeconds;
+
+  /// Setting of the installation instance.max_businesses: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses on this server'**
+  String get settingLabelInstanceMaxBusinesses;
+
+  /// Setting of the installation instance.new_businesses: its name
+  ///
+  /// In en, this message translates to:
+  /// **'New businesses on this server'**
+  String get settingLabelInstanceNewBusinesses;
 
   /// #2487 settings: Setting label.
   ///

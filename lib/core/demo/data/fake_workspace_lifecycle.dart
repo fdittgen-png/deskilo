@@ -4,6 +4,7 @@
 // files; the state it reads is `FakeWorkspaceState`.
 import 'dart:async';
 
+import 'package:deskilo/features/workspace/domain/creation_room.dart';
 import 'package:deskilo/features/workspace/domain/feature_flags_write.dart';
 import 'package:deskilo/features/workspace/domain/membership_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -102,6 +103,16 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
     }
     ownerReads.add(workspaceId);
     return List.of(ownersByWorkspace[workspaceId] ?? const []);
+  }
+
+  /// Whether this server takes a new business, and how often it was asked.
+  CreationRoom room = CreationRoom.open;
+  int roomReads = 0;
+
+  @override
+  Future<CreationRoom> creationRoom() async {
+    roomReads++;
+    return room;
   }
 
   @override

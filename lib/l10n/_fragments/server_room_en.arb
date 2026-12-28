@@ -1,0 +1,165 @@
+{
+  "refusalServerTakesNoBusiness": "This server takes no new businesses at the moment. Ask its operator, or use another server.",
+  "@refusalServerTakesNoBusiness": {
+    "description": "the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form"
+  },
+  "instanceBusinessesTab": "Businesses",
+  "@instanceBusinessesTab": {
+    "description": "Diagnostics page of the server's operator: the tab on how many businesses the server holds"
+  },
+  "instanceBusinessesOf": "{businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}",
+  "@instanceBusinessesOf": {
+    "description": "Diagnostics page: how many businesses are on the server, of how many it takes",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceBusinessesPairs": "A business and its test copy count as one.",
+  "@instanceBusinessesPairs": {
+    "description": "Diagnostics page: how the businesses are counted"
+  },
+  "instanceBusinessesOpen": "The server takes new businesses.",
+  "@instanceBusinessesOpen": {
+    "description": "Diagnostics page: the server takes new businesses"
+  },
+  "instanceBusinessesFull": "The server is full: nobody can create a business here.",
+  "@instanceBusinessesFull": {
+    "description": "Diagnostics page: the server has as many businesses as it takes, or more"
+  },
+  "instanceBusinessesClosed": "The server is closed: nobody can create a business here.",
+  "@instanceBusinessesClosed": {
+    "description": "Diagnostics page: the operator closed the server to new businesses"
+  },
+  "instanceDatabaseSize": "Size of the database",
+  "@instanceDatabaseSize": {
+    "description": "Diagnostics page: name of the figure, the size of the database"
+  },
+  "instancePeople": "People with an account",
+  "@instancePeople": {
+    "description": "Diagnostics page: name of the figure, how many people have an account on the server"
+  },
+  "instanceLargestTables": "Largest tables",
+  "@instanceLargestTables": {
+    "description": "Diagnostics page: heading over the ten largest tables of the database"
+  },
+  "instanceSizeKb": "{size} kB",
+  "@instanceSizeKb": {
+    "description": "A size in kilobytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceSizeMb": "{size} MB",
+  "@instanceSizeMb": {
+    "description": "A size in megabytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceSizeGb": "{size} GB",
+  "@instanceSizeGb": {
+    "description": "A size in gigabytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceCapacityUnknown": "This server does not say yet how many businesses it holds. Update it first.",
+  "@instanceCapacityUnknown": {
+    "description": "Diagnostics page: the server is older than this figure"
+  },
+  "instanceCapacityChange": "Change the limit",
+  "@instanceCapacityChange": {
+    "description": "Diagnostics page: button and title of the form that changes how many businesses the server takes"
+  },
+  "instanceCapacityLimit": "Businesses this server takes",
+  "@instanceCapacityLimit": {
+    "description": "The form of the limit: the field with the number of businesses"
+  },
+  "instanceCapacityLimitHelper": "A number below what is there only stops new businesses. Nothing is deleted.",
+  "@instanceCapacityLimitHelper": {
+    "description": "The form of the limit: what a low number does"
+  },
+  "instanceCapacityLimitWrong": "Enter a whole number from {min} to {max}.",
+  "@instanceCapacityLimitWrong": {
+    "description": "The form of the limit: the number is no whole number between the two",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceCapacityOpen": "Take new businesses",
+  "@instanceCapacityOpen": {
+    "description": "The form of the limit: the switch that opens or closes the server to new businesses"
+  },
+  "instanceCapacityOpenHint": "Off: nobody creates a business here. The businesses that are there go on.",
+  "@instanceCapacityOpenHint": {
+    "description": "The form of the limit: what the switch does when it is off"
+  },
+  "instanceCapacityNotSaved": "The change was not saved. Try again.",
+  "@instanceCapacityNotSaved": {
+    "description": "The form of the limit: the change did not reach the server"
+  },
+  "instanceNoticeNearlyFull": "This server is nearly full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Change the limit under Diagnostics.",
+  "@instanceNoticeNearlyFull": {
+    "description": "A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceNoticeFull": "This server is full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Nobody can create a business until you change the limit under Diagnostics.",
+  "@instanceNoticeFull": {
+    "description": "A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "settingLabelInstanceMaxBusinesses": "Businesses on this server",
+  "@settingLabelInstanceMaxBusinesses": {
+    "description": "Setting of the installation instance.max_businesses: its name"
+  },
+  "settingHintInstanceMaxBusinesses": "How many businesses this server takes. The server's operator changes it under Diagnostics.",
+  "@settingHintInstanceMaxBusinesses": {
+    "description": "Setting of the installation instance.max_businesses: what it decides and where it is changed"
+  },
+  "settingLabelInstanceNewBusinesses": "New businesses on this server",
+  "@settingLabelInstanceNewBusinesses": {
+    "description": "Setting of the installation instance.new_businesses: its name"
+  },
+  "settingHintInstanceNewBusinesses": "Whether this server takes new businesses. The server's operator changes it under Diagnostics.",
+  "@settingHintInstanceNewBusinesses": {
+    "description": "Setting of the installation instance.new_businesses: what it decides and where it is changed"
+  },
+  "settingChoiceInstanceOpen": "Open until the server is full",
+  "@settingChoiceInstanceOpen": {
+    "description": "Choice of instance.new_businesses: new businesses until the server is full"
+  },
+  "settingChoiceInstanceClosed": "Closed",
+  "@settingChoiceInstanceClosed": {
+    "description": "Choice of instance.new_businesses: no new business"
+  }
+}

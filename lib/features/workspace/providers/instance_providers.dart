@@ -10,6 +10,7 @@ import '../application/instance_roles.dart';
 import '../data/supabase_installation_features_repository.dart';
 import '../data/supabase_instance_repository.dart';
 import '../domain/installation_features.dart';
+import '../domain/instance_capacity.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';
@@ -51,6 +52,20 @@ final instanceFormBreakdownProvider = FutureProvider.autoDispose.family<FormBrea
       .watch(instanceRepositoryProvider)
       .formBreakdown(q.route, since: ref.read(clockProvider).now().subtract(Duration(hours: q.hours))),
   name: 'instanceFormBreakdownProvider',
+);
+
+/// How full the server is, for its operator; null from a server that does not know it yet.
+final instanceCapacityProvider = FutureProvider.autoDispose<InstanceCapacity?>(
+  (ref) => ref.watch(instanceRepositoryProvider).capacity(),
+  name: 'instanceCapacityProvider',
+);
+
+/// The operator says how many businesses the server takes and whether it takes new ones; the figures are read again.
+final changeInstanceCapacityProvider = Provider<Future<void> Function({required int limit, required bool takesNew})>(
+  (ref) => ({required limit, required takesNew}) async {
+    await ref.read(instanceRepositoryProvider).setCapacity(limit: limit, takesNew: takesNew);
+    ref.invalidate(instanceCapacityProvider);
+  },
 );
 
 /// What the owner asks of the instance's roles (#1829).

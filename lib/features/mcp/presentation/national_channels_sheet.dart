@@ -101,19 +101,7 @@ class _IssuerTile extends ConsumerWidget {
 
   /// Asks for the second factor when this session has none, then opens the form.
   Future<void> _record(BuildContext context, WidgetRef ref) async {
-    final review = ref.read(eligibilityReviewProvider);
-    var verified = false;
-    await runGuarded(
-      context,
-      domain: 'instance',
-      message: 'second factor state read failed',
-      action: () async => verified = (await review.secondFactor()).aal2,
-    );
-    if (!context.mounted) return;
-    if (!verified) {
-      verified = await showTask<bool>(context, size: TaskSize.standard, builder: (_) => SecondFactorSheet(review: review)) ?? false;
-    }
-    if (!verified || !context.mounted) return;
+    if (!await askSecondFactor(context, ref) || !context.mounted) return;
     await showNationalChannelForm(
       context,
       issuer: issuer,
