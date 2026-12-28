@@ -47,7 +47,7 @@ typedef TillPlace = ({int page, bool all});
 
 /// The place on the layout, kept while the till is open: a window that is resized moves the basket beside or under the keys,
 /// and the cashier stays on the page chosen.
-class TillPlaceNotifier extends Notifier<TillPlace> {
+class _TillPlaceNotifier extends Notifier<TillPlace> {
   @override
   TillPlace build() => (page: 0, all: false);
 
@@ -55,8 +55,8 @@ class TillPlaceNotifier extends Notifier<TillPlace> {
   void go(int page, {bool all = false}) => state = (page: page, all: all);
 }
 
-/// The place on the till's layout ([TillPlaceNotifier]).
-final tillPlaceProvider = NotifierProvider.autoDispose<TillPlaceNotifier, TillPlace>(TillPlaceNotifier.new, name: 'tillPlaceProvider');
+/// The place on the till's layout ([_TillPlaceNotifier]).
+final tillPlaceProvider = NotifierProvider.autoDispose<_TillPlaceNotifier, TillPlace>(_TillPlaceNotifier.new, name: 'tillPlaceProvider');
 
 /// What the till's shown layout holds on every page at this window's size: its function keys ([TillFunction]) and its
 /// tools ([TillWidgetKind]). The basket beside it leaves out what the layout already shows: its Take cash or Take card

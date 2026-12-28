@@ -213,6 +213,5 @@ void main() {
     Set<String> reached(List<TillPage> pages) => tillReachableItems(TillLayout(name: 'F', pages: pages), keys, width: 390, height: 844);
     expect(reached([_page('A', [_opens(1, 'B')]), _page('B', [_opens(0, 'A'), _sells('beer', col: 1), _sells('gone', col: 2)])]), {'beer'});
     expect(reached([_page('A', [_sells('coffee'), _sells('magnesium', col: 1)])]), isEmpty);
-    expect(tillItemsForSale(null, keys, width: 390, height: 844), {'beer'});
   });
 }

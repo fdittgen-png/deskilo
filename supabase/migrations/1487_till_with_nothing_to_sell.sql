@@ -56,6 +56,7 @@ end
 $fn$;
 revoke execute on function public.till_board_reaches_item(uuid, jsonb) from public, anon, authenticated;
 
+-- restates 1096: whether the layout stands is asked of till_board_reaches_item, and an item with sizes is left out
 CREATE OR REPLACE FUNCTION public.counter_board_catalogue_v1(p_workspace_id uuid, p_till_id uuid, p_max integer)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -97,6 +98,8 @@ begin
                limit case when v_ids is null then v_max else 64 end) s), '[]'::jsonb));
 end;
 $function$;
+
+revoke execute on function public.counter_board_catalogue_v1(uuid, uuid, integer) from public, anon;
 
 -- the select that found no kind has emptied the row already; setting it to null takes its columns away, and the first call
 -- of a connection then fails where it reads one
