@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Goods sent abroad are said early and never guessed (1477): what can be said of a line by the customer's country, the way the
+-- Goods sent abroad are said early and never guessed (1479): what can be said of a line by the customer's country, the way the
 -- goods take and who sends them; an order of a customer at home that is delivered abroad waits for a person who says that the
 -- home VAT is right; a customer without a country is asked for one; the invoice keeps who said so. Rolled back.
 begin;
