@@ -7,7 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/counter_till.dart';
-import '../domain/till_layout.dart' show TillFunction, TillWidgetKind;
+import '../domain/till_pay_place.dart';
 
 class TillSelection extends ChangeNotifier {
   int? _index;
@@ -58,11 +58,11 @@ class _TillPlaceNotifier extends Notifier<TillPlace> {
 /// The place on the till's layout ([_TillPlaceNotifier]).
 final tillPlaceProvider = NotifierProvider.autoDispose<_TillPlaceNotifier, TillPlace>(_TillPlaceNotifier.new, name: 'tillPlaceProvider');
 
-/// What the till's shown layout holds on every page at this window's size: its function keys ([TillFunction]) and its
-/// tools ([TillWidgetKind]). The basket beside it leaves out what the layout already shows: its Take cash or Take card
-/// where the layout has that key (#4692), its total where the layout has a total cell (#4693). Empty for the generated keys.
-final tillLaidOutProvider = Provider<ValueNotifier<Set<Enum>>>((ref) {
-  final laid = ValueNotifier<Set<Enum>>(const {});
+/// What the till's layout has in sight at this window's size: its function keys, its tools, and whether the total and the
+/// pay keys stand among them or in the bar. The basket leaves out what the layout shows: its Take cash or Take card where
+/// the layout has that key, its total where the layout has a total cell. Nothing for the generated keys.
+final tillLaidOutProvider = Provider<ValueNotifier<TillInSight>>((ref) {
+  final laid = ValueNotifier<TillInSight>(const TillInSight());
   ref.onDispose(laid.dispose);
   return laid;
 });

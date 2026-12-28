@@ -14,6 +14,7 @@ import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_till.dart';
 import 'package:deskilo/core/demo/data/demo_till_drawer.dart';
 import 'package:deskilo/core/demo/data/demo_till_layouts.dart';
+import 'package:deskilo/features/money/domain/till_layout.dart' show TillWidgetKind;
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/money/providers/till_layout_providers.dart';
 import 'package:deskilo/features/money/providers/till_providers.dart';
@@ -24,6 +25,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import 'till_phone_harness.dart' show closeTillKeypad, openTillTool;
 
 final _en = AppLocalizationsEn();
 
@@ -119,14 +121,17 @@ void main() {
     await _payExactAndNext(tester, 'R-00001');
 
     // the second: 0.350 kg of beans typed on the layout's keypad, then the beans key
+    await openTillTool(tester, TillWidgetKind.keypad);
     for (final k in ['0', '.', '3', '5', '0']) {
       await _key(tester, 'till-keypad-$k');
     }
+    await closeTillKeypad(tester);
     await _tap(tester, _item('Coffee beans'));
     await _payExactAndNext(tester, 'R-00002');
 
     // the third: a syrup, then 1 + 1 on the calculator pushed onto its line as the quantity
     await _tap(tester, _item('Syrup'));
+    await openTillTool(tester, TillWidgetKind.calculator);
     for (final k in ['1', 'add', '1', 'equals']) {
       await _key(tester, 'till-calc-$k');
     }
