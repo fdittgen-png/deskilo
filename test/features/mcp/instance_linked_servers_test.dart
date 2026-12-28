@@ -3,9 +3,11 @@
 // The operator names the other servers whose businesses may connect with those of this one: the list, one more, one less,
 // each after the second factor; what the server refuses is said and nothing typed is lost. A server that does not know its
 // own address says where it is set, and an empty list says what it means.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
 import 'package:deskilo/features/mcp/presentation/diagnostics_screen.dart';
+import 'package:deskilo/features/mcp/presentation/widgets/instance_linked_servers.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/second_factor_sheet.dart';
 import 'package:deskilo/features/workspace/domain/linked_servers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -76,12 +78,32 @@ void main() {
     await _open(tester, server, aal2: false);
     await _tap(tester, 'linked-server-add');
     expect(find.byType(SecondFactorSheet), findsOneWidget);
-    expect(find.byKey(const ValueKey('linked-server-address')), findsNothing);
+    expect(find.byType(LinkedServerForm), findsNothing);
+  });
+
+  testWidgets('leaving the question keeps the server on the list', (tester) async {
+    final answers = <bool>[];
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: Builder(
+          builder: (context) => TextButton(
+            key: const ValueKey('ask'),
+            onPressed: () async => answers.add(await showRemoveLinkedServer(context, 'https://a.example')),
+            child: const Text('x'),
+          ),
+        ),
+      ),
+    );
+    await _tap(tester, 'ask');
+    expect(find.text(l10n.otherServersRemoveAsk('https://a.example')), findsOneWidget);
+    await _tap(tester, 'linked-server-remove-cancel');
+    expect(answers, [false]);
   });
 
   testWidgets('what the server refuses is said, and the address typed stays', (tester) async {
     final server = _Server()
-      ..refusal = const PostgrestException(message: 'no', code: 'DKS02', details: '{"reason": "own_server"}');
+      ..refusal = const PostgrestException(message: 'no', code: DkCode.dks02, details: '{"reason": "own_server"}');
     await _open(tester, server);
     await _tap(tester, 'linked-server-add');
     await tester.enterText(find.byKey(const ValueKey('linked-server-address')), 'https://demo.deskilo.example');

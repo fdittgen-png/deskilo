@@ -15,6 +15,7 @@ import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../../core/ui/open_modal.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/linked_servers.dart';
 import '../../../workspace/providers/instance_providers.dart';
 import 'second_factor_sheet.dart';
@@ -34,26 +35,9 @@ class LinkedServersSection extends ConsumerWidget {
 
   /// Says what taking [server] off the list means, and does it.
   Future<void> _remove(BuildContext context, WidgetRef ref, LinkedServers known, String server) async {
-    final l10n = context.l10n;
-    final sure = await showAppDialog<bool>(
-      context: context,
-      builder: (ask) => AlertDialog(
-        key: const ValueKey('linked-server-remove-ask'),
-        title: Text(l10n.otherServersRemove),
-        content: Text(l10n.otherServersRemoveAsk(server)),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(ask).pop(false), child: Text(l10n.commonCancel)),
-          FilledButton(
-            key: const ValueKey('linked-server-remove-confirm'),
-            onPressed: () => Navigator.of(ask).pop(true),
-            child: Text(l10n.otherServersRemove),
-          ),
-        ],
-      ),
-    );
-    if (sure != true || !context.mounted) return;
+    if (!await showRemoveLinkedServer(context, server) || !context.mounted) return;
     if (!await SecondFactorSheet.ask(context, ref) || !context.mounted) return;
-    final problem = await _store(context, ref, [for (final s in known.servers) if (s != server) s]);
+    final problem = await _store(ref, context.l10n, [for (final s in known.servers) if (s != server) s]);
     if (problem != null && context.mounted) AppSnack.error(context, problem);
   }
 
@@ -104,9 +88,35 @@ class LinkedServersSection extends ConsumerWidget {
   }
 }
 
-/// Stores [servers] as the whole list; the sentence of a refusal, or null when it was stored.
-Future<String?> _store(BuildContext context, WidgetRef ref, List<String> servers) {
+/// Says what taking [server] off the list means; true when the person wants it.
+@visibleForTesting
+Future<bool> showRemoveLinkedServer(BuildContext context, String server) async {
   final l10n = context.l10n;
+  final sure = await showAppDialog<bool>(
+    context: context,
+    builder: (ask) => AlertDialog(
+      key: const ValueKey('linked-server-remove-ask'),
+      title: Text(l10n.otherServersRemove),
+      content: Text(l10n.otherServersRemoveAsk(server)),
+      actions: [
+        TextButton(
+          key: const ValueKey('linked-server-remove-cancel'),
+          onPressed: () => Navigator.of(ask).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('linked-server-remove-confirm'),
+          onPressed: () => Navigator.of(ask).pop(true),
+          child: Text(l10n.otherServersRemove),
+        ),
+      ],
+    ),
+  );
+  return sure ?? false;
+}
+
+/// Stores [servers] as the whole list; the sentence of a refusal, or null when it was stored.
+Future<String?> _store(WidgetRef ref, AppLocalizations l10n, List<String> servers) {
   return guardSave(
     domain: 'instance',
     message: 'list of other servers not saved',
@@ -144,7 +154,7 @@ class _LinkedServerFormState extends ConsumerState<LinkedServerForm> {
       submitLabel: l10n.commonSave,
       submitKey: const ValueKey('linked-server-save'),
       validate: () => {if (_fields.text(_addressField).trim().isEmpty) _addressField: l10n.refusalLinkedServersAddress},
-      onSubmit: () => _store(context, ref, [...widget.known.servers, linkedServerTyped(_fields.text(_addressField))]),
+      onSubmit: () => _store(ref, context.l10n, [...widget.known.servers, linkedServerTyped(_fields.text(_addressField))]),
       builder: (context, _) => [
         AppTextField(
           key: const ValueKey('linked-server-address'),

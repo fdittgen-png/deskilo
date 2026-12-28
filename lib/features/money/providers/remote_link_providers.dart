@@ -8,6 +8,8 @@ import '../data/supabase_remote_link_repository.dart';
 import '../domain/remote_link.dart';
 import 'credit_providers.dart' show moneyClientProvider;
 
+export '../domain/remote_link.dart';
+
 /// The connections with businesses on other servers; the Demo answers from memory.
 final remoteLinkRepositoryProvider = Provider<RemoteLinkRepository>(
   (ref) => SupabaseRemoteLinkRepository(ref.watch(moneyClientProvider)),

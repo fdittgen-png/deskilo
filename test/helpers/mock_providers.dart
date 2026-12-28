@@ -164,7 +164,6 @@ import 'package:deskilo/features/money/providers/payment_term_profile_providers.
 import 'package:deskilo/features/money/providers/provider_fee_providers.dart';
 import 'package:deskilo/features/money/providers/recorded_payments_providers.dart'
     show recordedPaymentsRepositoryProvider;
-import 'package:deskilo/features/money/providers/remote_link_providers.dart';
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart';

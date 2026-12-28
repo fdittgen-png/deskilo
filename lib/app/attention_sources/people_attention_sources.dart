@@ -11,7 +11,6 @@ import '../../core/navigation/routes.dart';
 import '../../features/members/application/whatsapp_group_commands.dart';
 import '../../features/members/providers/whatsapp_group_providers.dart';
 import '../../features/money/domain/billing_party_link.dart';
-import '../../features/money/domain/remote_link.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/remote_link_providers.dart';
 import '../../features/profile/application/privacy_admin.dart';

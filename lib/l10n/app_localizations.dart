@@ -63830,12 +63830,6 @@ abstract class AppLocalizations {
   /// **'Invitation copied'**
   String get otherServerCopied;
 
-  /// the country of the other business
-  ///
-  /// In en, this message translates to:
-  /// **'Country'**
-  String get otherServerCountry;
-
   /// ends a connection
   ///
   /// In en, this message translates to:
@@ -63937,12 +63931,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This business has another server now.'**
   String get otherServerMoved;
-
-  /// the name of the other business
-  ///
-  /// In en, this message translates to:
-  /// **'Name'**
-  String get otherServerName;
 
   /// the new address, below the old one
   ///
@@ -64087,12 +64075,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan code'**
   String get otherServerScan;
-
-  /// the server of the other business
-  ///
-  /// In en, this message translates to:
-  /// **'Server'**
-  String get otherServerServer;
 
   /// shows the business behind an invitation
   ///

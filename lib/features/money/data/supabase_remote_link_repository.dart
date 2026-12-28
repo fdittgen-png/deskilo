@@ -56,15 +56,16 @@ class SupabaseRemoteLinkRepository implements RemoteLinkRepository {
   Future<Object?> _ask(Map<String, Object?> body) async {
     try {
       return (await _client.functions.invoke('business-outbox', body: body)).data;
-    } on FunctionException catch (e, st) {
+    } on Object catch (e, st) {
       Error.throwWithStackTrace(refusalOf(e), st);
     }
   }
 
   /// The refusal in the answer of the server function, as the database would say it; any other failure as it came.
   @visibleForTesting
-  static Object refusalOf(FunctionException e) => switch (e.details) {
-    {'code': final String code, 'error': final String said} when code.isNotEmpty => PostgrestException(message: said, code: code),
+  static Object refusalOf(Object e) => switch (e) {
+    FunctionException(details: {'code': final String code, 'error': final String said}) when code.isNotEmpty =>
+      PostgrestException(message: said, code: code),
     _ => e,
   };
 

@@ -2,15 +2,24 @@
 //
 // What a person does with a connection to a business on another server. Each command answers done, refused with the
 // server's code, or not reached. The text of an invitation is a secret for one use: no trace of these commands names it.
+import '../../../core/codes/dk_code.dart';
 import '../../../core/data/app_failure_from.dart';
+import '../../../core/data/server_error.dart';
 import '../../../core/failure/app_failure.dart';
 import '../domain/remote_link.dart';
+
+/// Whether the server refused because the other business says something else than what was shown.
+bool remoteCardChanged(Object refusal) => serverErrorCode(refusal) == DkCode.dkr14;
 
 /// Inviting, opening, agreeing, pausing, renewing and ending.
 class RemoteLinkCommands {
   const RemoteLinkCommands(this._repository);
 
   final RemoteLinkRepository _repository;
+
+  /// Every connection of [workspaceId] as the server has it now.
+  Future<CommandOutcome<RemoteLinks>> read(String workspaceId) =>
+      runCommand(() => _repository.of(workspaceId), what: 'connections with other servers not read');
 
   /// Makes an invitation for a supplier or a customer; the same [requestId] again makes no second one.
   Future<CommandOutcome<RemoteInvitation>> invite(String workspaceId, RemoteSide side, String partyId, String requestId) =>

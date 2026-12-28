@@ -3,17 +3,18 @@
 // The inviting side looks at the other business and agrees, to a new connection or to new keys. What is agreed to is what
 // stands on the page: its fingerprint goes along, and when the other business says something else by now, nothing is agreed,
 // the page shows the new card and names what is different.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../../core/codes/dk_code.dart';
-import '../../../../core/data/server_error.dart';
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../domain/remote_link.dart';
+import '../../application/remote_link_commands.dart' show remoteCardChanged;
 import '../../providers/remote_link_providers.dart';
 import 'remote_link_words.dart';
 
@@ -58,13 +59,13 @@ class _AgreeTaskState extends ConsumerState<_AgreeTask> {
     final outcome = await ref.read(remoteLinkCommandProvider).agree(_shown.id, _shown.toAgree.seen ?? '');
     if (!mounted) return;
     if (outcome is CommandDone<void>) {
-      ref.invalidate(remoteLinksProvider(widget.workspaceId));
+      unawaited(savedTo(ref, const ['remote_business_links']));
       TaskSession.maybeOf(context)?.completed();
       await Navigator.of(context).maybePop();
       return;
     }
     final problem = remoteLinkProblem(context.l10n, outcome);
-    if (outcome case CommandRefused(:final refusal) when serverErrorCode(refusal) == DkCode.dkr14) await _lookAgain();
+    if (outcome case CommandRefused(:final refusal) when remoteCardChanged(refusal)) await _lookAgain();
     if (!mounted) return;
     setState(() {
       _busy = false;
@@ -74,13 +75,11 @@ class _AgreeTaskState extends ConsumerState<_AgreeTask> {
 
   /// Reads the connection again and notes what the other business says differently now.
   Future<void> _lookAgain() async {
-    final RemoteLinks read;
-    try {
-      read = await ref.refresh(remoteLinksProvider(widget.workspaceId).future);
-    } on Object {
-      return; // handled: the refusal is said, and the person can press again
-    }
-    final now = read.links.where((l) => l.id == _shown.id).firstOrNull;
+    final outcome = await ref.read(remoteLinkCommandProvider).read(widget.workspaceId);
+    // not read: the refusal before it is said on the page, and the person can press again
+    if (outcome is! CommandDone<RemoteLinks> || !mounted) return;
+    unawaited(savedTo(ref, const ['remote_business_links']));
+    final now = outcome.value.links.where((l) => l.id == _shown.id).firstOrNull;
     if (now == null || !mounted) return;
     _changed = changedDetails(context.l10n, _shown.toAgree.business, now.toAgree.business);
     _shown = now;

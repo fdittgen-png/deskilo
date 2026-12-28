@@ -48,7 +48,6 @@ export 'package:deskilo/features/money/providers/provider_fee_providers.dart';
 export 'package:deskilo/features/money/providers/purchase_order_providers.dart';
 export 'package:deskilo/features/money/providers/purchase_providers.dart';
 export 'package:deskilo/features/money/providers/recorded_payments_providers.dart';
-export 'package:deskilo/features/money/providers/remote_link_providers.dart' show remoteLinkRepositoryProvider;
 export 'package:deskilo/features/money/providers/settlement_review_providers.dart';
 export 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 export 'package:deskilo/features/money/providers/supplier_providers.dart'

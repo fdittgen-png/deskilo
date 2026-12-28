@@ -3,6 +3,8 @@
 // An invitation of a business on another server, opened: pasted or scanned, then the card of that business, the supplier or
 // customer here that it is, and the agreement. Its text is a secret for one use and stays in the memory of this page: the
 // field is let go with it, and a scanned text is never shown. Somebody who is no admin sees the card and reads who can agree.
+import 'dart:async';
+
 import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier, SupplierStatus;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -11,17 +13,16 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/party_values.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/scan/qr_scan_widget.dart';
 import '../../../../core/scan/scan_camera_box.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
-import '../../../../core/ui/app_sheet.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/dropdown_field.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../../../core/ui/form_sheet.dart';
 import '../../domain/billing_customer.dart';
-import '../../domain/remote_link.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../../providers/remote_link_providers.dart';
@@ -41,6 +42,32 @@ Future<void> showOpenRemoteInvitation(BuildContext context, {required String wor
       size: TaskSize.standard,
       builder: (_) => _OpenInvitationTask(workspaceId: workspaceId, party: party),
     );
+
+/// Shows the camera until it reads an invitation, and gives its text; null when the person closed it. A code that is no
+/// invitation is passed over.
+@visibleForTesting
+Future<String?> scanRemoteInvitation(BuildContext context) => showTask<String>(
+  context,
+  size: TaskSize.short,
+  builder: (scan) => TaskChoice(
+    key: const ValueKey('remote-invitation-scan-task'),
+    title: scan.l10n.otherServerScan,
+    content: ScanCameraBox(
+      cameraKey: const ValueKey('remote-invitation-camera'),
+      defaultFront: false,
+      onCode: (code) {
+        if (isRemoteInvitation(code) && (ModalRoute.of(scan)?.isCurrent ?? false)) Navigator.of(scan).pop(code);
+      },
+    ),
+    actions: [
+      TextButton(
+        key: const ValueKey('remote-invitation-scan-close'),
+        onPressed: () => Navigator.of(scan).maybePop(),
+        child: Text(scan.l10n.commonCancel),
+      ),
+    ],
+  ),
+);
 
 class _OpenInvitationTask extends ConsumerStatefulWidget {
   const _OpenInvitationTask({required this.workspaceId, required this.party});
@@ -103,12 +130,10 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
   /// The record of the connection the invitation renews; null when it cannot be read, and then the person chooses.
   Future<String?> _linkedParty() async {
     final id = remoteInvitationLink(_text.text);
-    try {
-      final read = await ref.read(remoteLinksProvider(_workspaceId).future);
-      return read.links.where((l) => l.id == id).firstOrNull?.partyId;
-    } on Object {
-      return null; // handled: the person chooses the record
-    }
+    final outcome = await ref.read(remoteLinkCommandProvider).read(_workspaceId);
+    return outcome is CommandDone<RemoteLinks>
+        ? outcome.value.links.where((l) => l.id == id).firstOrNull?.partyId
+        : null;
   }
 
   /// Agrees for the record chosen.
@@ -120,7 +145,7 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
         .read(remoteLinkCommandProvider)
         .accept(_workspaceId, _text.text, opened.side, party, _requestId);
     if (!mounted) return null;
-    ref.invalidate(remoteLinksProvider(_workspaceId));
+    unawaited(savedTo(ref, const ['remote_business_links']));
     if (outcome is! CommandDone<void>) return remoteLinkProblem(l10n, outcome);
     _text.clear();
     TaskSession.maybeOf(context)?.completed();
@@ -131,27 +156,7 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
 
   /// Reads the code with the camera; a code that is no invitation is passed over.
   Future<void> _scan() async {
-    final l10n = context.l10n;
-    String? found;
-    await showAppSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      builder: (sheet) => SheetShell(
-        title: l10n.otherServerScan,
-        children: [
-          ScanCameraBox(
-            cameraKey: const ValueKey('remote-invitation-camera'),
-            defaultFront: false,
-            onCode: (code) {
-              if (found != null || !isRemoteInvitation(code)) return;
-              found = code;
-              Navigator.of(sheet).pop();
-            },
-          ),
-        ],
-      ),
-    );
-    final code = found;
+    final code = await scanRemoteInvitation(context);
     if (code == null || !mounted) return;
     _text.text = code;
     await _open();
@@ -172,10 +177,8 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
         contact: '',
       ));
     } else {
-      made = (await addBillingCustomer(
+      made = (await NewBillingCustomerFlow(ref, workspaceId: _workspaceId).add(
         context,
-        ref,
-        workspaceId: _workspaceId,
         start: BillingPartyDraft(company: values.name, vatId: values.tax, countryCode: values.country),
       ))?.subjectId;
     }
@@ -188,7 +191,7 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
     ref.watch(readyWorkspaceContextProvider);
     final l10n = context.l10n;
     final opened = _opened;
-    final mayAgree = ref.watch(remoteLinksProvider(_workspaceId)).value?.mayAgree ?? false;
+    final mayAgree = ref.watch(remoteLinksProvider(_workspaceId)).settled?.mayAgree ?? false;
     return TaskChoice(
       key: const ValueKey('remote-invitation-open-task'),
       title: l10n.otherServerOpen,
@@ -225,7 +228,7 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
   /// The business that is connected, and the text or the code of the invitation.
   List<Widget> _first(BuildContext context) {
     final l10n = context.l10n;
-    final mine = ref.watch(myWorkspacesProvider).value ?? const <Workspace>[]; // empty-ok: the business of the page stays
+    final mine = ref.watch(myWorkspacesProvider).settled ?? const <Workspace>[]; // empty-ok: the business of the page stays
     return [
       Text(l10n.otherServerOpenHint),
       const FormGap(),
@@ -278,9 +281,9 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
 
   /// The own suppliers or customers the business behind the invitation can be: id and name.
   List<(String, String)> _records(RemoteSide side) => side == RemoteSide.buyer
-      ? [for (final s in ref.watch(suppliersProvider(_workspaceId)).value ?? const <Supplier>[]) // empty-ok: a new one can be made
+      ? [for (final s in ref.watch(suppliersProvider(_workspaceId)).settledRead.value ?? const <Supplier>[]) // empty-ok: a new one can be made
           if (s.status == SupplierStatus.active) (s.id, s.name)]
-      : [for (final c in ref.watch(billingCustomersProvider(_workspaceId)).value ?? const <BillingParty>[]) // empty-ok: as above
+      : [for (final c in ref.watch(billingCustomersProvider(_workspaceId)).settledRead.value ?? const <BillingParty>[]) // empty-ok: as above
           if (!c.archived && !c.oneTime) (c.subjectId, c.displayName)];
 
   /// Which own supplier or customer the business is: one that is there, or a new one filled in from the card.

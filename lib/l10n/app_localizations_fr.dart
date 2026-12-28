@@ -42041,9 +42041,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get otherServerCopied => 'Invitation copiée';
 
   @override
-  String get otherServerCountry => 'Pays';
-
-  @override
   String get otherServerEnd => 'Terminer la connexion';
 
   @override
@@ -42104,9 +42101,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get otherServerMoved =>
       'Cette entreprise a maintenant un autre serveur.';
-
-  @override
-  String get otherServerName => 'Nom';
 
   @override
   String otherServerNewAddress(String server) {
@@ -42191,9 +42185,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get otherServerScan => 'Scanner le code';
-
-  @override
-  String get otherServerServer => 'Serveur';
 
   @override
   String get otherServerShow => 'Voir l’entreprise';
@@ -51022,7 +51013,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n invitations ouvertes à des entreprises sur d’autres serveurs',
-      one: 'l’invitation ouverte à une entreprise sur un autre serveur',
+      one: '$n invitation ouverte à une entreprise sur un autre serveur',
     );
     return '$_temp0';
   }
@@ -51033,7 +51024,7 @@ class AppLocalizationsFr extends AppLocalizations {
       n,
       locale: localeName,
       other: '$n connexions avec des entreprises sur d’autres serveurs',
-      one: 'la connexion avec une entreprise sur un autre serveur',
+      one: '$n connexion avec une entreprise sur un autre serveur',
     );
     return '$_temp0';
   }

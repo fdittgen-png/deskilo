@@ -3,6 +3,8 @@
 // A new invitation to a business on another server: its text and its code, shown this once. The text is a secret for one use.
 // It stands in the memory of this page alone: no trace, no address and no saved state holds it, and it reaches the clipboard
 // or another app only when the person presses the button.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -13,6 +15,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/share/text_sharer.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -20,7 +23,6 @@ import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../application/remote_link_commands.dart';
-import '../../domain/remote_link.dart';
 import '../../providers/remote_link_providers.dart';
 import 'remote_link_words.dart';
 
@@ -66,7 +68,7 @@ class _RemoteInvitationTaskState extends ConsumerState<_RemoteInvitationTask> {
     });
     final outcome = await widget.make(ref.read(remoteLinkCommandProvider), _requestId);
     if (!mounted) return;
-    ref.invalidate(remoteLinksProvider(widget.workspaceId));
+    unawaited(savedTo(ref, const ['remote_link_invitations']));
     setState(() {
       _busy = false;
       _problem = remoteLinkProblem(context.l10n, outcome);

@@ -3,23 +3,31 @@
 // The Demo's connections with businesses on another server. The reference business is connected with its coffee roaster there,
 // its cleaning company opened an invitation and waits for a yes, and an invitation to the customer Nordlicht is open. The other
 // server is the one the Demo's Diagnostics names. Nothing goes over a network: what the other side would do is not played.
-import '../../../features/money/domain/remote_link.dart';
+import 'package:meta/meta.dart';
+
 import '../data/fake_remote_links.dart';
 import '../demo_fixture.dart';
 import '../demo_space_ids.dart';
+import '../routing/demo_routing_features.dart';
 import 'demo_freelancer_seed.dart' show demoAdminOf;
 
 /// The supplier the Demo is connected with on another server.
+@visibleForTesting
 const demoConnectedSupplierId = 'demo-supplier-coffee';
 
 /// The supplier that waits for the yes of the Demo's reference business.
+@visibleForTesting
 const demoWaitingSupplierId = 'demo-supplier-cleaning';
 
 /// The customer an invitation is open for.
+@visibleForTesting
 const demoInvitedCustomerId = 'demo-customer-nordlicht';
 
 /// The other server, as the Demo's Diagnostics names it.
 const _server = 'https://werkhof.example';
+
+/// For how long the coffee roaster is connected, and for how long the open invitation can still be used.
+const _connectedDays = 12, _invitationDaysLeft = 2;
 
 final _linksOf = Expando<FakeRemoteLinks>();
 
@@ -34,8 +42,13 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
       side: RemoteSide.buyer,
       partyId: demoConnectedSupplierId,
       state: RemoteLinkState.active,
-      business: const OtherBusiness(server: _server, name: 'Torréfaction du Port', country: 'FR', taxNumber: 'FR40303265045'),
-      agreedAt: now().subtract(const Duration(days: 12)),
+      business: const OtherBusiness(
+        server: _server,
+        name: 'Torréfaction du Port',
+        country: 'FR',
+        taxNumber: 'FR40303265045',
+      ),
+      agreedAt: now().subtract(const Duration(days: _connectedDays)),
     ),
     const RemoteLink(
       id: 'demo-remote-cleaning',
@@ -51,7 +64,7 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
       linkId: 'demo-remote-nordlicht',
       side: RemoteSide.seller,
       partyId: demoInvitedCustomerId,
-      expiresAt: now().add(const Duration(days: 2)),
+      expiresAt: now().add(const Duration(days: _invitationDaysLeft)),
     ),
   ],
 );

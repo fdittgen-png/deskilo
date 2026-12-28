@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo/features/workspace/domain/linked_servers.dart';
 
 import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
@@ -87,7 +86,10 @@ class FakeInstanceRepository implements InstanceRepository {
   Future<InstanceCapacity?> capacity() async => room;
 
   /// The other servers this one names; null stands for a server that has no such list yet.
-  LinkedServers? linked = const LinkedServers(ownAddress: 'https://demo.deskilo.example', servers: ['https://werkhof.example']);
+  LinkedServers? linked = const LinkedServers(
+    ownAddress: 'https://demo.deskilo.example',
+    servers: ['https://werkhof.example'],
+  );
 
   @override
   Future<LinkedServers?> linkedServers() async => linked;

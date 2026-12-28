@@ -96,6 +96,9 @@ class RemoteRenewal {
   final String? seen;
 }
 
+/// Why a message to the other business did not arrive: its server does not answer, or it did not take the message.
+enum RemoteLinkTrouble { undelivered, refused }
+
 /// One connection with a business on another server.
 @immutable
 class RemoteLink {
@@ -129,7 +132,12 @@ class RemoteLink {
       agreedAt: r.dateTimeOrNull('agreed_at'),
       endedAt: r.dateTimeOrNull('ended_at'),
       endedByUs: r.isTrue('ended_by_us'),
-      attention: r.stringOrNull('attention'),
+      attention: switch (r.stringOrNull('attention')) {
+        null => null,
+        'undelivered' => RemoteLinkTrouble.undelivered,
+        // whatever the other server answered instead of taking the message
+        _ => RemoteLinkTrouble.refused,
+      },
       attentionAt: r.dateTimeOrNull('attention_at'),
     );
   }
@@ -150,7 +158,7 @@ class RemoteLink {
   final bool endedByUs;
 
   /// Why a message did not arrive; null when all did.
-  final String? attention;
+  final RemoteLinkTrouble? attention;
   final DateTime? attentionAt;
 
   bool get isLive => state != RemoteLinkState.ended;

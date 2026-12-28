@@ -9,11 +9,12 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'instance_capacity.dart';
-import 'linked_servers.dart';
 import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
+import 'linked_servers.dart';
 
 export 'instance_capacity.dart';
+export 'linked_servers.dart';
 
 /// What the signed-in person is for the installation.
 enum InstanceRole { owner, delegate }

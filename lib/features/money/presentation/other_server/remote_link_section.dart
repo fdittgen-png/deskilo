@@ -3,6 +3,8 @@
 // The connection with a business on another server, on the supplier or the customer it belongs to: where it stands in plain
 // words, a message that did not arrive, an open invitation, and what the person can do: agree, pause, go on, renew the keys,
 // end. Pausing and ending stay possible after the function was switched off.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -10,17 +12,47 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/trace/refusal_text.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/remote_link_commands.dart';
-import '../../domain/remote_link.dart';
 import '../../providers/remote_link_providers.dart';
 import 'agree_remote_link_task.dart';
 import 'connect_business.dart';
 import 'open_remote_invitation_task.dart' show InvitedParty;
 import 'remote_invitation_task.dart';
 import 'remote_link_words.dart';
+
+/// Asks once whether [link] ends and says what stops then; true when the person wants it.
+@visibleForTesting
+Future<bool> showEndRemoteLink(BuildContext context, RemoteLink link) async {
+  final l10n = context.l10n;
+  final sure = await showAppDialog<bool>(
+    context: context,
+    builder: (ask) => AlertDialog(
+      key: const ValueKey('remote-link-end-ask'),
+      title: Text(l10n.otherServerEnd),
+      content: Text(l10n.otherServerEndAsk(link.business.name ?? link.business.serverName)),
+      actions: [
+        TextButton(
+          key: const ValueKey('remote-link-end-cancel'),
+          onPressed: () => Navigator.of(ask).pop(false),
+          child: Text(l10n.commonCancel),
+        ),
+        FilledButton(
+          key: const ValueKey('remote-link-end-confirm'),
+          onPressed: () => Navigator.of(ask).pop(true),
+          child: Text(l10n.otherServerEnd),
+        ),
+      ],
+    ),
+  );
+  return sure ?? false;
+}
 
 /// What stands between this business and [party] on another server. Nothing when there is nothing.
 class RemoteLinkSection extends ConsumerStatefulWidget {
@@ -49,29 +81,12 @@ class _RemoteLinkSectionState extends ConsumerState<RemoteLinkSection> {
       _busy = false;
       _problem = remoteLinkProblem(context.l10n, outcome);
     });
-    ref.invalidate(remoteLinksProvider(widget.workspaceId));
+    unawaited(savedTo(ref, const ['remote_business_links']));
   }
 
   /// Asks once, says what stops, and ends [link].
   Future<void> _end(RemoteLink link) async {
-    final l10n = context.l10n;
-    final sure = await showAppDialog<bool>(
-      context: context,
-      builder: (ask) => AlertDialog(
-        key: const ValueKey('remote-link-end-ask'),
-        title: Text(l10n.otherServerEnd),
-        content: Text(l10n.otherServerEndAsk(link.business.name ?? link.business.serverName)),
-        actions: [
-          TextButton(onPressed: () => Navigator.of(ask).pop(false), child: Text(l10n.commonCancel)),
-          FilledButton(
-            key: const ValueKey('remote-link-end-confirm'),
-            onPressed: () => Navigator.of(ask).pop(true),
-            child: Text(l10n.otherServerEnd),
-          ),
-        ],
-      ),
-    );
-    if (sure == true && mounted) await _run((c) => c.set(link.id, RemoteLinkWish.ended));
+    if (await showEndRemoteLink(context, link) && mounted) await _run((c) => c.set(link.id, RemoteLinkWish.ended));
   }
 
   /// Opens a new invitation: for the keys of [link], or for the record itself.
@@ -89,18 +104,14 @@ class _RemoteLinkSectionState extends ConsumerState<RemoteLinkSection> {
     final l10n = context.l10n;
     final read = ref.watch(remoteLinksProvider(widget.workspaceId));
     final on = otherServersOn(ref);
-    final links = read.value;
+    final links = read.settled;
     if (links == null) {
       if (!on || !read.hasError) return const SizedBox.shrink();
-      return Row(
-        children: [
-          Expanded(child: Text(l10n.otherServerNotDone)),
-          TextButton(
-            key: const ValueKey('remote-link-retry'),
-            onPressed: () => ref.invalidate(remoteLinksProvider(widget.workspaceId)),
-            child: Text(l10n.commonRetry),
-          ),
-        ],
+      return ReadFailureBanner(
+        error: read.error!,
+        retryKey: const ValueKey('remote-link-retry'),
+        onRetry: () => ref.invalidate(remoteLinksProvider(widget.workspaceId)),
+        refusal: knownRefusalText(l10n, read.error!),
       );
     }
     final link = links.linkOf(widget.party.id);

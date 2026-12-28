@@ -38,7 +38,6 @@ import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/payment_intent.dart';
 import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
-import 'package:deskilo/features/money/domain/remote_link.dart';
 import 'package:deskilo/features/money/domain/rental_charges.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
 import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
@@ -675,7 +674,7 @@ final _fixtures = <String, _Fixture>{
             partyId: 'supplier-$i',
             state: RemoteLinkState.active,
             business: const OtherBusiness(server: 'https://werkhof.example'),
-            attention: 'undelivered',
+            attention: RemoteLinkTrouble.undelivered,
             attentionAt: _since(i),
           ),
       ]),

@@ -41580,9 +41580,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get otherServerCopied => 'Invitation copied';
 
   @override
-  String get otherServerCountry => 'Country';
-
-  @override
   String get otherServerEnd => 'End connection';
 
   @override
@@ -41642,9 +41639,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otherServerMoved => 'This business has another server now.';
-
-  @override
-  String get otherServerName => 'Name';
 
   @override
   String otherServerNewAddress(String server) {
@@ -41728,9 +41722,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otherServerScan => 'Scan code';
-
-  @override
-  String get otherServerServer => 'Server';
 
   @override
   String get otherServerShow => 'Show business';

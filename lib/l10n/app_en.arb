@@ -55645,10 +55645,6 @@
   "@otherServerCopied": {
     "description": "the text of the invitation is on the clipboard"
   },
-  "otherServerCountry": "Country",
-  "@otherServerCountry": {
-    "description": "the country of the other business"
-  },
   "otherServerEnd": "End connection",
   "@otherServerEnd": {
     "description": "ends a connection"
@@ -55736,10 +55732,6 @@
   "otherServerMoved": "This business has another server now.",
   "@otherServerMoved": {
     "description": "the other business has another server than before"
-  },
-  "otherServerName": "Name",
-  "@otherServerName": {
-    "description": "the name of the other business"
   },
   "otherServerNewAddress": "New: {server}",
   "@otherServerNewAddress": {
@@ -55846,10 +55838,6 @@
   "otherServerScan": "Scan code",
   "@otherServerScan": {
     "description": "scans the code of an invitation"
-  },
-  "otherServerServer": "Server",
-  "@otherServerServer": {
-    "description": "the server of the other business"
   },
   "otherServerShow": "Show business",
   "@otherServerShow": {

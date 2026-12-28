@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/labeled_rows.dart';
@@ -46,7 +47,7 @@ class ConnectBusinessButton extends ConsumerWidget {
     final where = await showTask<_Where>(
       context,
       size: TaskSize.question,
-      builder: (_) => _WhereQuestion(missing: missing),
+      builder: (_) => ConnectBusinessQuestion(missing: missing),
     );
     if (!context.mounted) return;
     switch (where) {
@@ -69,22 +70,29 @@ class ConnectBusinessButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    if (linkedHere) return TextButton(onPressed: onHere, child: Text(l10n.billingCustomerManage));
+    if (linkedHere) {
+      return TextButton(
+        key: ValueKey('connect-business-manage-${party.id}'),
+        onPressed: onHere,
+        child: Text(l10n.billingCustomerManage),
+      );
+    }
     final on = otherServersOn(ref);
-    final links = on ? ref.watch(remoteLinksProvider(workspaceId)).value : null;
+    final links = on ? ref.watch(remoteLinksProvider(workspaceId)).settled : null;
     // a connection with another server is there: its own part of the page has everything
     if (links?.linkOf(party.id)?.isLive ?? false) return const SizedBox.shrink();
     final String? missing;
-    if (!on || links == null || links.available || !(ref.watch(instanceResponsiblesProvider).value?.isOperator ?? false)) {
+    if (!on || links == null || links.available || !(ref.watch(instanceResponsiblesProvider).settled?.isOperator ?? false)) {
       missing = null;
     } else {
-      missing = switch (ref.watch(linkedServersProvider).value) {
+      missing = switch (ref.watch(linkedServersProvider).settled) {
         final known? when known.ownAddress == null => l10n.otherServerNoAddress,
         _ => l10n.otherServerNoList,
       };
     }
     final asks = missing != null || (links?.available ?? false);
     return TextButton(
+      key: ValueKey('connect-business-start-${party.id}'),
       onPressed: asks ? () => _ask(context, ref, missing) : onHere,
       child: Text(asks ? l10n.otherServerConnectAction : l10n.billingCustomerManage),
     );
@@ -92,8 +100,9 @@ class ConnectBusinessButton extends ConsumerWidget {
 }
 
 /// The question where the other business is.
-class _WhereQuestion extends StatelessWidget {
-  const _WhereQuestion({required this.missing});
+@visibleForTesting
+class ConnectBusinessQuestion extends StatelessWidget {
+  const ConnectBusinessQuestion({required this.missing});
 
   /// What an operator still has to set; null when another server can be chosen.
   final String? missing;
@@ -150,7 +159,7 @@ class OpenInvitationEntry extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     if (!otherServersOn(ref)) return const SizedBox.shrink();
     // empty-ok: a read that failed offers nothing here; the card of the supplier or the customer says it
-    if (!(ref.watch(remoteLinksProvider(workspaceId)).value?.available ?? false)) return const SizedBox.shrink();
+    if (!(ref.watch(remoteLinksProvider(workspaceId)).settled?.available ?? false)) return const SizedBox.shrink();
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

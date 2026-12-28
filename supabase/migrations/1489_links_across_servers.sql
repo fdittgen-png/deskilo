@@ -1461,7 +1461,7 @@ $fn$;
 revoke execute on function public.setup_level_catalogue() from public, anon, authenticated;
 
 -- a connection with a business on another server waits for this side, or a message did not arrive: one entry each
--- restates 1437
+-- restates 1437: 25 of 160 lines change
 create or replace function public.my_waiting_v1()
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -1622,6 +1622,9 @@ begin
       from b), '[]'::jsonb);
 end;
 $fn$;
+
+revoke execute on function public.my_waiting_v1() from public, anon;
+grant execute on function public.my_waiting_v1() to authenticated;
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1489);

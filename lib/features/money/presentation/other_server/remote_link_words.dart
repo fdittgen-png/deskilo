@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/failure/problem_report.dart' show causeUnknown;
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -29,21 +30,23 @@ String remoteLinkStateText(AppLocalizations l10n, RemoteLinkState state) => swit
 /// Why [outcome] did not happen; null when it did.
 String? remoteLinkProblem<T>(AppLocalizations l10n, CommandOutcome<T> outcome) => switch (outcome) {
   CommandDone() => null,
-  CommandRefused(:final refusal) => knownRefusalText(l10n, refusal) ?? l10n.otherServerNotDone,
+  CommandRefused(:final refusal) => knownRefusalText(l10n, refusal) ?? causeUnknown(l10n, l10n.otherServerNotDone),
   CommandUnreached(:final failure) => serverAnswerText(l10n, failure) ?? l10n.failureServerNoAnswer,
-  _ => l10n.otherServerNotDone,
+  _ => causeUnknown(l10n, l10n.otherServerNotDone),
 };
 
 /// What a person does about a message that did not arrive for the reason [attention].
-String remoteLinkAttentionText(AppLocalizations l10n, String attention) =>
-    attention == 'undelivered' ? l10n.otherServerNotArrivedSilent : l10n.otherServerNotArrivedRefused;
+String remoteLinkAttentionText(AppLocalizations l10n, RemoteLinkTrouble attention) => switch (attention) {
+  RemoteLinkTrouble.undelivered => l10n.otherServerNotArrivedSilent,
+  RemoteLinkTrouble.refused => l10n.otherServerNotArrivedRefused,
+};
 
 /// The labels of what differs between two readings of the same business.
 List<String> changedDetails(AppLocalizations l10n, OtherBusiness before, OtherBusiness now) => [
-  if (before.name != now.name) l10n.otherServerName,
-  if (before.country != now.country) l10n.otherServerCountry,
+  if (before.name != now.name) l10n.suppliersFieldName,
+  if (before.country != now.country) l10n.workspaceCountryLabel,
   if (before.taxNumber != now.taxNumber) l10n.otherServerTax,
-  if (before.server != now.server) l10n.otherServerServer,
+  if (before.server != now.server) l10n.backendServerTitle,
   if (before.isTest != now.isTest) l10n.otherServerKind,
 ];
 
@@ -65,10 +68,10 @@ class OtherBusinessCard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeading(l10n.otherServerFrom(business.serverName)),
-        LabeledRow(label: l10n.otherServerName, value: said(filmedName(ref, business.server, business.name ?? ''))),
-        LabeledRow(label: l10n.otherServerCountry, value: said(business.country)),
+        LabeledRow(label: l10n.suppliersFieldName, value: said(filmedName(ref, business.server, business.name ?? ''))),
+        LabeledRow(label: l10n.workspaceCountryLabel, value: said(business.country)),
         LabeledRow(label: l10n.otherServerTax, value: said(business.taxNumber)),
-        LabeledRow(label: l10n.otherServerServer, value: business.server),
+        LabeledRow(label: l10n.backendServerTitle, value: business.server),
         LabeledRow(label: l10n.otherServerKind, value: business.isTest ? l10n.otherServerTest : l10n.otherServerLive),
         if (oldServer case final old?) ...[
           const FormGap.small(),

@@ -3,19 +3,23 @@
 // A business on another server, on the supplier or the customer it is here: one button asks where the business is; an
 // invitation is shown once and copied only on request; an invitation received is opened, looked at and agreed to; the
 // inviting side agrees to what is shown and nothing else; the connection is paused, resumed, renewed and ended.
+import 'dart:async';
+
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/features/money/data/supabase_remote_link_repository.dart';
 import 'package:deskilo/features/money/domain/remote_link.dart';
+import 'package:deskilo/features/money/presentation/other_server/agree_remote_link_task.dart';
 import 'package:deskilo/features/money/presentation/other_server/connect_business.dart';
 import 'package:deskilo/features/money/presentation/other_server/open_remote_invitation_task.dart';
+import 'package:deskilo/features/money/presentation/other_server/remote_invitation_task.dart';
 import 'package:deskilo/features/money/presentation/other_server/remote_link_section.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/workspace/domain/instance_responsibles.dart';
-import 'package:deskilo/features/workspace/domain/linked_servers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -34,7 +38,7 @@ const _werkhof = OtherBusiness(server: 'https://werkhof.example', name: 'Werkhof
 final _text = 'deskilo://connect?server=werkhof.example&link=00000000-0000-4000-8000-000000000001#${'0a' * 32}';
 
 /// A connection of the supplier in [state].
-RemoteLink _link(RemoteLinkState state, {OtherBusiness business = _werkhof, String? seen, RemoteRenewal? renewal, String? attention}) =>
+RemoteLink _link(RemoteLinkState state, {OtherBusiness business = _werkhof, String? seen, RemoteRenewal? renewal, RemoteLinkTrouble? attention}) =>
     RemoteLink(id: 'link-1', side: _party.side, partyId: _party.id, state: state, business: business, seen: seen,
         renewal: renewal, attention: attention);
 
@@ -167,7 +171,7 @@ void main() {
     server.links[0] = _link(RemoteLinkState.waitingUs, business: renamed, seen: 'second');
     await _tap(tester, 'remote-link-agree');
     expect(find.text(_l10n.refusalOtherServerCardChanged), findsOneWidget);
-    expect(find.text(_l10n.otherServerChanged(_l10n.otherServerName)), findsOneWidget);
+    expect(find.text(_l10n.otherServerChanged(_l10n.suppliersFieldName)), findsOneWidget);
     expect(find.textContaining('Werkhof Neu', findRichText: true), findsWidgets);
     expect(server.links.single.state, RemoteLinkState.waitingUs);
     await _tap(tester, 'remote-link-agree');
@@ -188,13 +192,13 @@ void main() {
   });
 
   testWidgets('a connection is paused, resumed after a refusal, given new keys and ended', (tester) async {
-    final server = _server([_link(RemoteLinkState.active, attention: 'undelivered')]);
+    final server = _server([_link(RemoteLinkState.active, attention: RemoteLinkTrouble.undelivered)]);
     await _pump(tester, server);
     expect(find.text(_l10n.otherServerConnectAction), findsNothing);
     expect(find.text(_l10n.otherServerNotArrivedSilent), findsOneWidget);
     await _tap(tester, 'remote-link-pause');
     expect(find.text(_l10n.otherServerPausedUs), findsOneWidget);
-    server.refuseNext = FakeRemoteLinks.refusal('DKR12');
+    server.refuseNext = FakeRemoteLinks.refusal(DkCode.dkr12);
     await _tap(tester, 'remote-link-resume');
     expect(find.text(_l10n.refusalOtherServerLinkState), findsOneWidget);
     await _tap(tester, 'remote-link-resume');
@@ -257,8 +261,8 @@ void main() {
   });
 
   test('a refusal of the server function keeps its code, another failure stays what it was', () {
-    const refused = FunctionException(status: 409, details: {'error': 'invitation_used', 'code': 'DKR07'});
-    expect(SupabaseRemoteLinkRepository.refusalOf(refused), isA<PostgrestException>().having((e) => e.code, 'code', 'DKR07'));
+    const refused = FunctionException(status: 409, details: {'error': 'invitation_used', 'code': DkCode.dkr07});
+    expect(SupabaseRemoteLinkRepository.refusalOf(refused), isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkr07));
     const lost = FunctionException(status: 502, details: 'bad gateway');
     expect(SupabaseRemoteLinkRepository.refusalOf(lost), same(lost));
   });
@@ -292,6 +296,64 @@ void main() {
       expect(find.byKey(const ValueKey('customer-links-open-invitation')), findsNothing);
       await _pump(tester, _server(), on: false, page: entry);
       expect(find.byKey(const ValueKey('customer-links-open-invitation')), findsNothing);
+    });
+  });
+
+  group('the pages, each opened by itself', () {
+    /// A page with one button that does [act].
+    Widget button(void Function(BuildContext context) act) => Builder(
+      builder: (context) => TextButton(key: const ValueKey('go'), onPressed: () => act(context), child: const Text('x')),
+    );
+
+    testWidgets('the question where the other business is leads nowhere when it is left', (tester) async {
+      var here = 0;
+      await _pump(tester, _server(), onHere: () => here++);
+      await _tap(tester, 'connect');
+      expect(find.byType(ConnectBusinessQuestion), findsOneWidget);
+      await _tap(tester, 'connect-business-close');
+      expect((find.byType(ConnectBusinessQuestion).evaluate().length, here), (0, 0));
+    });
+
+    testWidgets('who is no admin sees the card and cannot agree', (tester) async {
+      final server = _server([_link(RemoteLinkState.waitingUs, seen: 'first')]);
+      await _pump(tester, server, page: button((context) => unawaited(
+        showAgreeRemoteLink(context, workspaceId: 'ws', link: server.links.single, mayAgree: false),
+      )));
+      await _tap(tester, 'go');
+      expect(find.byKey(const ValueKey('remote-link-only-admin')), findsOneWidget);
+      expect(find.byKey(const ValueKey('remote-link-agree')), findsNothing);
+    });
+
+    testWidgets('an invitation that is refused is not shown, and the next try makes one', (tester) async {
+      final server = _server()..refuseNext = FakeRemoteLinks.refusal(DkCode.dkr11);
+      await _pump(tester, server, page: button((context) => unawaited(
+        showRemoteInvitation(context, workspaceId: 'ws', hint: 'hint',
+            make: (commands, requestId) => commands.invite('ws', _party.side, _party.id, requestId)),
+      )));
+      await _tap(tester, 'go');
+      await _tap(tester, 'remote-invitation-make');
+      expect(find.byKey(const ValueKey('remote-invitation-problem')), findsOneWidget);
+      expect(find.byKey(const ValueKey('remote-invitation-text')), findsNothing);
+      await _tap(tester, 'remote-invitation-make');
+      expect(find.byKey(const ValueKey('remote-invitation-text')), findsOneWidget);
+    });
+
+    testWidgets('the camera page gives nothing when it is closed', (tester) async {
+      final read = <String?>[];
+      await _pump(tester, _server(), page: button((context) async => read.add(await scanRemoteInvitation(context))));
+      await _tap(tester, 'go');
+      await _tap(tester, 'remote-invitation-scan-close');
+      expect(read, [null]);
+    });
+
+    testWidgets('ending is asked first, and leaving the question ends nothing', (tester) async {
+      final sure = <bool>[];
+      await _pump(tester, _server(), page: button(
+        (context) async => sure.add(await showEndRemoteLink(context, _link(RemoteLinkState.active))),
+      ));
+      await _tap(tester, 'go');
+      await _tap(tester, 'remote-link-end-cancel');
+      expect(sure, [false]);
     });
   });
 }

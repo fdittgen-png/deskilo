@@ -190,21 +190,9 @@
       }
     }
   },
-  "otherServerName": "Name",
-  "@otherServerName": {
-    "description": "the name of the other business"
-  },
-  "otherServerCountry": "Country",
-  "@otherServerCountry": {
-    "description": "the country of the other business"
-  },
   "otherServerTax": "Tax number",
   "@otherServerTax": {
     "description": "the tax number of the other business"
-  },
-  "otherServerServer": "Server",
-  "@otherServerServer": {
-    "description": "the server of the other business"
   },
   "otherServerKind": "Kind",
   "@otherServerKind": {
