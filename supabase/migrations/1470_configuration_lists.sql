@@ -967,6 +967,7 @@ begin
   update public.workspace_template_applications set result = v_answer where id = v_applied;
   return v_answer;
 end $function$;
+revoke execute on function public.apply_workspace_template(uuid, uuid, text[]) from public, anon;
 
 -- ── what the inspection of a saved configuration knows ──────────────────────────────────────────────────────────
 -- BEGIN TEMPLATE FIELD ROWS (dart run tool/build_template_field_registry_sql.dart)
