@@ -4,7 +4,7 @@
 -- invoiced, one invoice and no credit note. Then what closes the matter, what a credit note, a void or a correction does to goods
 -- that are still to be sent again, and the buyer whose order is not linked. A desk costs the seller 2.50. Rolled back.
 begin;
-select plan(75);
+select plan(78);
 
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
@@ -301,25 +301,59 @@ do $do$ begin perform pg_temp.ordered('y5', '8'); perform pg_temp.ships('y5', '6
   perform pg_temp.must(pg_temp.as_user(2, (select format('select public.close_purchase_order_rest_v1(%L, %L, %s, ''Enough'', gen_random_uuid())::text', pg_temp.u(102), (o).id, (o).revision) from pg_temp.purchase('y5') o)));
   perform pg_temp.takes('y5', 1, '{6}', true); end $do$;
 select is(pg_temp.cancels(pg_temp.sales('y5')), 'ERR DKQ03 buyer_done', 'the same where the buyer closed its rest');
--- an order nobody else has a copy of
-do $do$
-declare q uuid; o jsonb;
+-- an order of 8 nobody else has a copy of, all of it sent; known as p_k
+create function pg_temp.alone(p_k text) returns void language plpgsql as $f$
+declare q uuid; o uuid;
 begin
   q := (pg_temp.must(pg_temp.as_user(1, format('select public.save_customer_quote_draft_v1(%L, null, null, %L, %L, %L, '''', '''', '''', %L)::text', pg_temp.u(101), pg_temp.u(301), pg_temp.today(), pg_temp.today() + 30,
     jsonb_build_array(pg_temp.line(11, 'Goods', '8', '100', 'piece', jsonb_build_object('supply', 'goods', 'item_id', pg_temp.u(421))))))) ->> 'quote_id')::uuid;
   perform pg_temp.must(pg_temp.as_user(1, format('select public.send_customer_quote_v1(%L, %L, 1, %s)::text', pg_temp.u(101), q, (select r.draft_version from public.customer_quote_revisions r where r.quote_id = q))));
   perform pg_temp.must(pg_temp.as_user(1, format('select public.record_customer_quote_decision_v1(%L, %L, 1, ''accepted'', %L, ''email'', ''mail'')::text', pg_temp.u(101), q, pg_temp.today())));
-  o := pg_temp.must(pg_temp.as_user(1, format('select public.create_order_from_quote_v1(%L, %L)::text', pg_temp.u(101), q)));
-  insert into t values ('alone', (o ->> 'order_id')::uuid);
+  o := (pg_temp.must(pg_temp.as_user(1, format('select public.create_order_from_quote_v1(%L, %L)::text', pg_temp.u(101), q))) ->> 'order_id')::uuid;
+  insert into t values (p_k, o);
   perform pg_temp.must((select pg_temp.as_user(1, format('select public.confirm_customer_order_v1(%L, %L, %s, %s)::text', pg_temp.u(101), r.order_id, r.revision, r.draft_version))
-    from public.customer_order_revisions r where r.order_id = (o ->> 'order_id')::uuid and r.status = 'draft'));
-  perform pg_temp.must(pg_temp.as_user(1, format('select public.deliver_goods_v1(%L, ''order'', %L, %L, gen_random_uuid())::text', pg_temp.u(101), o ->> 'order_id',
-    jsonb_build_array(jsonb_build_object('line_id', pg_temp.u(11), 'quantity', '8')))));
+    from public.customer_order_revisions r where r.order_id = o and r.status = 'draft'));
+  perform pg_temp.must(pg_temp.as_user(1, format('select public.deliver_goods_v1(%L, ''order'', %L, %L, gen_random_uuid())::text', pg_temp.u(101), o, jsonb_build_array(jsonb_build_object('line_id', pg_temp.u(11), 'quantity', '8')))));
+end $f$;
+-- the sales order called p_k, with a copy at the buyer or without
+create function pg_temp.order_of(p_k text) returns uuid language sql stable as $f$ select coalesce((select o.sales_order_id from public.interworkspace_orders o where o.id = t.id), t.id) from t where t.k = p_k $f$;
+-- this many of its first parcel come back, answered with p_again
+create function pg_temp.back(p_k text, p_qty text, p_again boolean) returns text language sql as $f$
+  select left(pg_temp.as_user(1, format('select public.stock_return_v1(%L, gen_random_uuid(), gen_random_uuid(), ''customer'', %L)::text', pg_temp.u(101), jsonb_build_array(jsonb_build_object(
+      'return_line_id', gen_random_uuid(), 'source_movement_id', gm.movement_id, 'location', pg_temp.main(), 'quantity', p_qty, 'again', p_again)))), 1)
+    from public.goods_deliveries d join public.goods_delivery_lines l on l.delivery_id = d.id join public.goods_delivery_movements gm on gm.delivery_line_id = l.id where d.source_id = pg_temp.order_of(p_k)
+$f$;
+do $do$ begin perform pg_temp.alone('alone'); end $do$;
+select is(pg_temp.cancels(pg_temp.order_of('alone')) || '; ' || pg_temp.back('alone', '8', true) || '; ' || pg_temp.cancels(pg_temp.order_of('alone')), 'ERR DKQ03; {; cancelled',
+  'an order of this business alone: refused while the 8 are out, cancelled once they are all back');
+
+-- ── a return corrected once its order takes no more goods ───────────────────────────────────────────────
+-- the return answered with p_again is taken back whole: ok or the refusal, and how many pieces that moved out of the main store
+create function pg_temp.undoes(p_k text, p_again boolean) returns text language plpgsql as $f$
+declare v text; b int := pg_temp.on_hand()::int;
+begin
+  select pg_temp.as_user(1, format('select public.stock_return_v1(%L, gen_random_uuid(), gen_random_uuid(), ''correction'', %L)::text', pg_temp.u(101),
+      jsonb_build_array(jsonb_build_object('return_line_id', gen_random_uuid(), 'source_movement_id', r.movement_id, 'quantity', trim_scale(r.quantity)::text)))) into strict v
+    from public.stock_reversals r join public.goods_delivery_movements gm on gm.movement_id = r.source_movement_id join public.goods_delivery_lines l on l.id = gm.delivery_line_id
+    join public.goods_deliveries d on d.id = l.delivery_id where d.source_id = pg_temp.order_of(p_k) and r.goods_again = p_again;
+  return case when v like 'ERR%' then v else 'ok' end || ', ' || (b - pg_temp.on_hand()::int);
+end $f$;
+create function pg_temp.closes(p_k text) returns text language sql as $f$
+  select left(pg_temp.as_user(1, format('select public.close_customer_order_rest_v1(%L, %L, %s, ''No good ones left'', gen_random_uuid())::text', pg_temp.u(101), r.order_id, r.revision)), 20)
+    from public.customer_order_revisions r where r.order_id = pg_temp.order_of(p_k) and r.status = 'confirmed' and r.superseded_at is null
+$f$;
+do $do$ begin
+  perform pg_temp.ordered('z1', '8'); perform pg_temp.ships('z1', '8'); perform pg_temp.alone('alone z1');
+  perform pg_temp.ordered('z2', '8'); perform pg_temp.ships('z2', '8'); perform pg_temp.alone('alone z2');
 end $do$;
-select is(pg_temp.cancels((select id from t where k = 'alone')) || '; ' || left(pg_temp.as_user(1, (select format('select public.stock_return_v1(%L, gen_random_uuid(), gen_random_uuid(), ''customer'', %L)::text', pg_temp.u(101),
-    jsonb_build_array(jsonb_build_object('return_line_id', gen_random_uuid(), 'source_movement_id', gm.movement_id, 'location', pg_temp.main(), 'quantity', '8', 'again', true)))
-    from public.goods_deliveries d join public.goods_delivery_lines l on l.delivery_id = d.id join public.goods_delivery_movements gm on gm.delivery_line_id = l.id where d.source_id = (select id from t where k = 'alone'))), 1)
-    || '; ' || pg_temp.cancels((select id from t where k = 'alone')), 'ERR DKQ03; {; cancelled', 'an order of this business alone: refused while the 8 are out, cancelled once they are all back');
+select is((select string_agg(pg_temp.back(k, '8', true) || ' ' || pg_temp.undoes(k, true), '; ' order by k) from unnest(array['alone z1', 'z1']) k), '{ ok, 8; { ok, 8', 'while the order takes goods such a return is corrected: all 8 are out again');
+do $do$ begin perform pg_temp.ordered('z3', '8'); perform pg_temp.ships('z3', '8'); perform pg_temp.alone('alone z3'); perform pg_temp.back('z3', '8', true); perform pg_temp.back('alone z3', '8', true);
+  perform pg_temp.cancels(pg_temp.order_of('z3')); perform pg_temp.cancels(pg_temp.order_of('alone z3')); end $do$;
+select is((select string_agg((select o.status from public.customer_orders o where o.id = pg_temp.order_of(k)) || ' ' || pg_temp.undoes(k, true), '; ' order by k) from unnest(array['alone z3', 'z3']) k),
+  'cancelled ERR DKQ16 cancelled, 0; cancelled ERR DKQ16 cancelled, 0', 'after the cancel it is refused, and nothing moves');
+do $do$ begin perform pg_temp.back(k, '2', false), pg_temp.back(k, '3', true), pg_temp.closes(k) from unnest(array['alone z2', 'z2']) k; end $do$;
+select is((select string_agg((select (o.closed_at is not null)::text from public.customer_orders o where o.id = pg_temp.order_of(k)) || ' ' || pg_temp.undoes(k, true) || ' ' || pg_temp.undoes(k, false), '; ' order by k) from unnest(array['alone z2', 'z2']) k),
+  'true ERR DKQ16 closed, 0 ok, 2; true ERR DKQ16 closed, 0 ok, 2', 'after the rest is closed too; a return answered with closed is corrected as before');
 
 -- ── before the buyer books ──────────────────────────────────────────────────────────────────────────────
 do $do$ begin perform pg_temp.ordered('b1', '8'); perform pg_temp.ships('b1', '8'); perform pg_temp.takes('b1', 1, '{8}', true); end $do$;

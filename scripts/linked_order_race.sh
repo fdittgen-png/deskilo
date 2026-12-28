@@ -328,6 +328,17 @@ back_again() { # ORDER
     from public.interworkspace_orders o join public.goods_deliveries d on d.source_id = o.sales_order_id join public.goods_delivery_lines l on l.delivery_id = d.id
     join public.goods_delivery_movements gm on gm.delivery_line_id = l.id join public.stock_movements m on m.id = gm.movement_id where o.id = '$1'"
 }
+# the seller corrects that return: the goods never came back
+corrects() { # ORDER
+  as_person "$owner" "select public.stock_return_v1('$seller', gen_random_uuid(), gen_random_uuid(), 'correction',
+      jsonb_build_array(jsonb_build_object('return_line_id', gen_random_uuid(), 'source_movement_id', r.movement_id, 'quantity', '1')))
+    from public.interworkspace_orders o join public.goods_deliveries d on d.source_id = o.sales_order_id join public.goods_delivery_lines l on l.delivery_id = d.id
+    join public.goods_delivery_movements gm on gm.delivery_line_id = l.id join public.stock_reversals r on r.source_movement_id = gm.movement_id where o.id = '$1'"
+}
+# the seller cancels its order
+cancels() { # ORDER
+  as_person "$owner" "select public.cancel_customer_order_v1('$seller', o.sales_order_id, 'No good ones left') from public.interworkspace_orders o where o.id = '$1'"
+}
 # the buyer enters what arrived
 arrives() { # ORDER ACCEPTED REFUSED
   as_person "$clerk" "select public.record_purchase_order_receipt_v1('$buyer', p.id, p.revision, public.workspace_today('$buyer'),
@@ -368,6 +379,16 @@ for ((i = 0; i < n / 2; i++)); do
   expect "(G) order $i, refused and back" "$(told "$order") / $(arrived "$order")" '1 1 none / partly_received 0 1 1'
   deliver "$order" >/dev/null
   expect "(G) order $i, accepted" "$(arrives "$order" 1 0) $(arrived "$order")" 'received received 1 1 1'
+
+  # the return was a mistake, says one; cancel the order, says another: one of the two happens
+  order=$(joined)
+  deliver "$order" >/dev/null
+  back_again "$order" >/dev/null
+  { corrects "$order" || true; } >"$scratch/undone.$i.back" 2>&1 & pids+=($!)
+  { cancels "$order" || true; } >"$scratch/undone.$i.cancelled" 2>&1 & pids+=($!)
+  all_ended
+  no_deadlock "$scratch/undone.$i".*
+  expect "(G) order $i, corrected or cancelled" "$(cat "$scratch/undone.$i".* | grep -c 'ERROR: .*\(nothing more is delivered on this document\|goods were delivered from this order\)' || true)" 1
 done
 
 # (A)

@@ -180,7 +180,7 @@ begin
          (x ->> 'quantity')::numeric, x ->> 'note',
          (select (l ->> 'again')::boolean from jsonb_array_elements(p_lines) l where (l ->> 'return_line_id')::uuid = (x ->> 'line')::uuid)
     from jsonb_array_elements(v_rows) x;
-  perform public.goods_again_check(p_workspace_id, array(select (l ->> 'source_movement_id')::uuid from jsonb_array_elements(p_lines) l where l -> 'again' = 'true'::jsonb));
+  perform public.goods_again_check(p_workspace_id, p_kind, p_lines);
   return public.purchase_request_end(p_workspace_id, p_request_id, 'stock_return', v_digest, v_result);
 end;
 $function$

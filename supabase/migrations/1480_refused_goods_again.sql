@@ -132,8 +132,21 @@ returns boolean language sql stable security definer set search_path = '' as $fn
 $fn$;
 revoke execute on function public.goods_may_go_again(uuid, uuid) from public, anon, authenticated;
 
+-- The sales whose goods the lines of a return open again on their order, or, corrected, close again: those a customer return answers
+-- with yes, and those behind a return that was answered with yes and is corrected now.
+create or replace function public.goods_again_movements(p_workspace_id uuid, p_kind text, p_lines jsonb)
+returns setof uuid language sql stable security definer set search_path = '' as $fn$
+  select distinct coalesce(r.source_movement_id, (e ->> 'source_movement_id')::uuid)
+    from jsonb_array_elements(p_lines) e
+    left join public.stock_reversals r on p_kind = 'correction' and r.workspace_id = p_workspace_id
+     and r.movement_id = (e ->> 'source_movement_id')::uuid and r.goods_again
+   where r.id is not null or p_kind = 'customer' and e -> 'again' = 'true'::jsonb;
+$fn$;
+revoke execute on function public.goods_again_movements(uuid, text, jsonb) from public, anon, authenticated;
+
 -- Reads what a return says of its goods, and holds the documents of those to be sent again: the invoices before the orders, each in
 -- the order of its id, as a delivery takes them, so that no rest is closed meanwhile. Only a customer return answers, with yes or no.
+-- The correction of such a return holds them too, so that it and a cancellation take turns.
 create or replace function public.goods_again_hold(p_workspace_id uuid, p_kind text, p_lines jsonb)
 returns void language plpgsql security definer set search_path = '' as $fn$
 declare
@@ -145,14 +158,13 @@ begin
             order by x.o limit 1 loop
     raise exception 'line %: only a customer return says whether the goods are sent again', r.o using errcode = 'DKG07', detail = 'again';
   end loop;
-  if not exists (select 1 from jsonb_array_elements(p_lines) e where e -> 'again' = 'true'::jsonb) then return; end if;
   select array_agg(distinct x.id) into v_ids
-    from jsonb_array_elements(p_lines) e
-    join public.goods_delivery_movements gm on gm.workspace_id = p_workspace_id and gm.movement_id = (e ->> 'source_movement_id')::uuid
+    from public.goods_again_movements(p_workspace_id, p_kind, p_lines) s (movement_id)
+    join public.goods_delivery_movements gm on gm.workspace_id = p_workspace_id and gm.movement_id = s.movement_id
     join public.goods_delivery_lines gl on gl.workspace_id = gm.workspace_id and gl.id = gm.delivery_line_id
     join public.goods_deliveries d on d.workspace_id = gl.workspace_id and d.id = gl.delivery_id
-   cross join lateral public.goods_again_documents(d.workspace_id, d.source_kind, d.source_id) x
-   where e -> 'again' = 'true'::jsonb;
+   cross join lateral public.goods_again_documents(d.workspace_id, d.source_kind, d.source_id) x;
+  if v_ids is null then return; end if;
   perform 1 from public.invoices i where i.workspace_id = p_workspace_id and i.id = any (v_ids) order by i.id for update;
   perform 1 from public.customer_orders o where o.workspace_id = p_workspace_id and o.id = any (v_ids) order by o.id for update;
 end;
@@ -160,15 +172,17 @@ $fn$;
 revoke execute on function public.goods_again_hold(uuid, text, jsonb) from public, anon, authenticated;
 
 -- Refuses goods that cannot be sent again: they left on no delivery, their document takes no more goods, or the document names the
--- pieces of the line and only some of them came back, for such a line leaves whole. Asked when the return is written.
-create or replace function public.goods_again_check(p_workspace_id uuid, p_movements uuid[])
+-- pieces of the line and only some of them came back, for such a line leaves whole. Refuses as well to correct a return whose goods
+-- were to be sent again once the document takes no more goods: they would be with the customer, and nobody would invoice them.
+-- Asked when the return is written.
+create or replace function public.goods_again_check(p_workspace_id uuid, p_kind text, p_lines jsonb)
 returns void language plpgsql stable security definer set search_path = '' as $fn$
 declare
   r record;
   v_why text;
 begin
   for r in select distinct on (gl.id) gl as part, gl.id, d.source_kind, d.source_id
-             from unnest(p_movements) s (movement_id)
+             from public.goods_again_movements(p_workspace_id, p_kind, p_lines) s (movement_id)
              left join public.goods_delivery_movements gm on gm.workspace_id = p_workspace_id and gm.movement_id = s.movement_id
              left join public.goods_delivery_lines gl on gl.workspace_id = gm.workspace_id and gl.id = gm.delivery_line_id
              left join public.goods_deliveries d on d.workspace_id = gl.workspace_id and d.id = gl.delivery_id
@@ -178,9 +192,9 @@ begin
     end if;
     v_why := public.goods_again_closed(p_workspace_id, r.source_kind, r.source_id);
     if v_why is not null then
-      raise exception 'nothing more is delivered on this document: its goods are not sent again' using errcode = 'DKQ16', detail = v_why;
+      raise exception 'nothing more is delivered on this document: its goods are not sent again, nor back with the customer' using errcode = 'DKQ16', detail = v_why;
     end if;
-    if public.goods_delivery_line_again(r.part) not in (0, (r.part).quantity)
+    if p_kind = 'customer' and public.goods_delivery_line_again(r.part) not in (0, (r.part).quantity)
        and exists (select 1 from jsonb_array_elements(public.goods_delivery_source_lines(p_workspace_id, r.source_kind, r.source_id)) x
                     where x #>> '{commercial,line_id}' = (r.part).line_id::text and jsonb_typeof(x #> '{stock,units}') = 'array') then
       raise exception 'a line whose pieces are named is delivered whole' using errcode = 'DKJ04', detail = (r.part).line_id::text;
@@ -188,7 +202,7 @@ begin
   end loop;
 end;
 $fn$;
-revoke execute on function public.goods_again_check(uuid, uuid[]) from public, anon, authenticated;
+revoke execute on function public.goods_again_check(uuid, text, jsonb) from public, anon, authenticated;
 
 -- Takes a credited line off the goods still to be sent again, before any goods move, and says what the return needs to know of the
 -- line, in the unit of the document: credited (taken off now), again (still counted as sent again), gone (all that ever left) and
@@ -761,7 +775,7 @@ end;$b$),
          (x ->> 'quantity')::numeric, x ->> 'note',
          (select (l ->> 'again')::boolean from jsonb_array_elements(p_lines) l where (l ->> 'return_line_id')::uuid = (x ->> 'line')::uuid)
     from jsonb_array_elements(v_rows) x;
-  perform public.goods_again_check(p_workspace_id, array(select (l ->> 'source_movement_id')::uuid from jsonb_array_elements(p_lines) l where l -> 'again' = 'true'::jsonb));$b$),
+  perform public.goods_again_check(p_workspace_id, p_kind, p_lines);$b$),
       -- whether whoever takes the goods back is asked, and what was answered
       (13, 'stock_reversible_v1(uuid,uuid[])', $a$      'reversals', coalesce(r.list,$a$, $b$      'may_go_again', m.quantity > coalesce(r.total, 0) and public.goods_may_go_again(p_workspace_id, m.id),
       'reversals', coalesce(r.list,$b$),

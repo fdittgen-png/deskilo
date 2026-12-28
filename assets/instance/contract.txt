@@ -6380,11 +6380,12 @@ routine public.generate_closure_days(p_workspace_id uuid, p_country text, p_year
 routine public.get_setup_journey(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2e0f71331bdd
 routine public.get_setup_step_draft(p_workspace_id uuid, p_step text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:25b8cb9ff27d
 routine public.give_lease_notice_v1(p_workspace_id uuid, p_lease_id uuid, p_revision integer, p_notice_given_on date, p_effective_end date, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:89afe0970c69
-routine public.goods_again_check(p_workspace_id uuid, p_movements uuid[]) -> void | function | definer | stable | exec:service_role | body:41d2f0a0cf3e
+routine public.goods_again_check(p_workspace_id uuid, p_kind text, p_lines jsonb) -> void | function | definer | stable | exec:service_role | body:e61cb7dee04d
 routine public.goods_again_closed(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> text | function | definer | stable | exec:service_role | body:83c83573a6f8
 routine public.goods_again_credit(p_workspace_id uuid, p_invoice_id uuid, p_credit_id uuid, p_line text, p_quantity numeric, p_credited numeric) -> jsonb | function | definer | volatile | exec:service_role | body:ae5f06728ca4
 routine public.goods_again_documents(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(kind text, id uuid) | function | definer | stable | exec:service_role | body:aa91e7d97c51
-routine public.goods_again_hold(p_workspace_id uuid, p_kind text, p_lines jsonb) -> void | function | definer | volatile | exec:service_role | body:a9b1604db6a8
+routine public.goods_again_hold(p_workspace_id uuid, p_kind text, p_lines jsonb) -> void | function | definer | volatile | exec:service_role | body:714f8f114f53
+routine public.goods_again_movements(p_workspace_id uuid, p_kind text, p_lines jsonb) -> SETOF uuid | function | definer | stable | exec:service_role | body:968f27ed7427
 routine public.goods_delivered(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(line_id uuid, delivered numeric) | function | definer | stable | exec:service_role | body:1d757d124464
 routine public.goods_delivery_by_piece(p_workspace_id uuid, p_item services) -> boolean | function | definer | stable | exec:service_role | body:d8252c2220a6
 routine public.goods_delivery_chain(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> TABLE(kind text, id uuid) | function | definer | stable | exec:service_role | body:edc541307196
@@ -8671,7 +8672,7 @@ routine public.stock_reorder_reader(p_workspace_id uuid) -> void | function | de
 routine public.stock_replenishment_v1(p_workspace_id uuid, p_site_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3c64784e56cd
 routine public.stock_resolve_code_v1(p_workspace_id uuid, p_code text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a8fbc1e311e3
 routine public.stock_resolve_codes_v1(p_workspace_id uuid, p_codes text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6815bbd1a0a1
-routine public.stock_return_v1(p_workspace_id uuid, p_request_id uuid, p_return_id uuid, p_kind text, p_lines jsonb, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:42f6bd60c41a
+routine public.stock_return_v1(p_workspace_id uuid, p_request_id uuid, p_return_id uuid, p_kind text, p_lines jsonb, p_occurred_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d78251d60982
 routine public.stock_returns_append_only() -> trigger | function | invoker | volatile | exec:service_role | body:20ba809ab789
 routine public.stock_reversible_v1(p_workspace_id uuid, p_movement_ids uuid[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:61939c583028
 routine public.stock_scope_moves(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_lot_id uuid, p_location_id uuid) -> integer | function | definer | stable | exec:service_role | body:77c0ced89c17
