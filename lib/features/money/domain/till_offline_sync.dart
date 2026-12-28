@@ -65,6 +65,11 @@ class OfflineLane {
   List<int> gaps = const [];
   DateTime? toldSince;
 
+  /// What waits now, to be sent: a sale added later is not in it.
+  OfflineLane toSend() => OfflineLane(sessionId)
+    ..since = since
+    ..pending.addAll(pending);
+
   bool get unread => told.isNotEmpty || gaps.isNotEmpty;
 
   OfflineSessionSync report({Object? failure}) => OfflineSessionSync(

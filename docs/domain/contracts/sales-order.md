@@ -458,7 +458,7 @@ Goods the customer refused can be sent again on the order they left on, without 
 | A closed or cancelled purchase order stays as it is, and so does one whose seller cancelled, until its buyer answers | `interworkspace_replaced_settle` |
 | The return holds the invoice and the order before it asks, as a delivery and closing the rest do | `goods_again_hold` |
 
-pgTAP 1484 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt, and its correction beside a cancellation.
+pgTAP 1486 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt, and its correction beside a cancellation.
 
 ## What is still needed
 

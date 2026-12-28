@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 500,
-            "columns": 8092,
+            "tables": 501,
+            "columns": 8102,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1392
+            "foreignKeys": 1395
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "0b14171763599b5e236bd35590a7583b8c4697477845fe1f5a6f4441556ebc5e",
+        "checksum": "1a0fdd0663c4d22832979e871e38f1fd1a56b3baea968448007043e6bf46eb8c",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1478,
+        "schemaMarker": 1479,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -141351,6 +141351,244 @@
                     },
                     "onDeleteColumns": [
                     ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "workspace_template_audiences",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "template_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "target_workspace_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 3
+                },
+                {
+                    "name": "organisation_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 4
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                }
+            ],
+            "comment": "Whom a configuration is shared with besides the addresses: a linked business, or every house of the own organisation. A row alone opens nothing: holds_template_audience asks for the link or the house at the moment of reading.",
+            "indexes": [
+                {
+                    "name": "workspace_template_audiences_organisation",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX workspace_template_audiences_organisation ON public.workspace_template_audiences USING btree (organisation_id)"
+                },
+                {
+                    "name": "workspace_template_audiences_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_template_audiences_pkey ON public.workspace_template_audiences USING btree (id)"
+                },
+                {
+                    "name": "workspace_template_audiences_target",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX workspace_template_audiences_target ON public.workspace_template_audiences USING btree (target_workspace_id)"
+                },
+                {
+                    "name": "workspace_template_audiences_template_id_organisation_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_template_audiences_template_id_organisation_id_key ON public.workspace_template_audiences USING btree (template_id, organisation_id)"
+                },
+                {
+                    "name": "workspace_template_audiences_template_id_target_workspace_i_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_template_audiences_template_id_target_workspace_i_key ON public.workspace_template_audiences USING btree (template_id, target_workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "workspace_template_audiences_check",
+                    "type": "check",
+                    "columns": [
+                        "target_workspace_id",
+                        "organisation_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((num_nonnulls(target_workspace_id, organisation_id) = 1))"
+                },
+                {
+                    "name": "workspace_template_audiences_organisation_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "organisation_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (organisation_id) REFERENCES organisations(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "organisations",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_template_audiences_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "workspace_template_audiences_target_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "target_workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (target_workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_template_audiences_template_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "template_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (template_id) REFERENCES workspace_templates(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspace_templates",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_template_audiences_template_id_organisation_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "template_id",
+                        "organisation_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (template_id, organisation_id)"
+                },
+                {
+                    "name": "workspace_template_audiences_template_id_target_workspace_i_key",
+                    "type": "unique",
+                    "columns": [
+                        "template_id",
+                        "target_workspace_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (template_id, target_workspace_id)"
                 }
             ]
         },

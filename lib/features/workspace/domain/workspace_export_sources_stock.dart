@@ -32,6 +32,8 @@ const List<ExportSource> workspaceStockExportSources = [
   ExportSource.everyColumn('item_group_history'),
   ExportSource.everyColumn('stock_locations'),
   ExportSource.everyColumn('stock_lots'),
+  // the VAT that cannot be deducted inside the cost of a lot, and the day each part counts from
+  ExportSource.everyColumn('stock_lot_vat_changes'),
   ExportSource.everyColumn('stock_movements'),
   ExportSource.everyColumn('stock_balances'),
   // what the items are made of: every revision with its components

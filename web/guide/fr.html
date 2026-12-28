@@ -2480,6 +2480,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. <strong>Dernier prix payé</strong> montre le prix de la dernière facture. Si vous changez le prix, <strong>Retenir pour ce fournisseur</strong> le garde pour la prochaine commande dès que celle-ci est envoyée. Une entreprise non assujettie à la TVA ne se voit demander aucun taux : le prix d’une ligne est ce qu’elle paie, taxe comprise.</li>
 <li>Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.</li>
 <li><strong>Mettre les marchandises en stock</strong> est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.</li>
+<li><strong>La TVA que vous ne pouvez pas déduire</strong> fait partie du coût de ces marchandises. Douze sachets à 6,35 font 76,20 hors TVA ; une fois approuvée la facture du fournisseur avec 4,19 de cette TVA, ils coûtent 80,39. La facture doit appartenir à la commande et nommer l’article. Un coût que vous avez saisi vous-même, et un prix qui comprend déjà la TVA, restent tels quels.</li>
 <li><strong>Emplacement pour toute la livraison</strong> envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.</li>
 <li>Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.</li>
 <li>Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez <strong>Vérifier</strong> : la commande est relue.</li>
@@ -3614,7 +3615,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Un paiement est un ticket à part et n'ajoute pas de chiffre d'affaires : la clôture du jour le compte dans le tiroir, pas dans les ventes.</li>
 <li>Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.</li>
 <li>Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.</li>
-<li>En France le paiement est journalisé comme paiement, hors des totaux des ventes. En Allemagne, sous l'obligation de caisse enregistreuse, la TSE le signe d'abord comme encaissement d'une créance, avec le montant par moyen de paiement et sans ventilation de TVA (la TVA figurait sur la facture) ; son ticket porte les valeurs de la TSE et le code QR, ou la panne. Une caisse allemande n'annule pas encore un tel paiement.</li>
+<li>En France le paiement est journalisé comme paiement, hors des totaux des ventes. En Allemagne, sous l'obligation de caisse enregistreuse, la TSE le signe d'abord comme encaissement d'une créance, avec le montant par moyen de paiement et sans ventilation de TVA (la TVA figurait sur la facture) ; son ticket porte les valeurs de la TSE et le code QR, ou la panne. Un paiement annulé est signé et journalisé de la même façon, sur un ticket à part qui cite le paiement et montre le montant en négatif.</li>
 <li>Pour défaire un paiement, ouvrez son ticket dans <strong>Tickets de caisse</strong> et touchez <strong>Annuler ce paiement</strong> : ses moyens de paiement sont rendus depuis le tiroir de la caisse ouverte et le montant est de nouveau dû sur la facture. Le paiement le plus récent d'une facture s'annule en premier ; rien n'est supprimé des comptes.</li>
 </ul>
 </div></article><article class="section no-media" id="user.money.till-printer" data-roles="admin owner"><header><h3>Imprimer le ticket et ouvrir le tiroir <a class="permalink" href="#user.money.till-printer" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrateur·rice</span><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous vendez au comptoir avec une imprimante de tickets sur votre réseau (80 ou 58 mm, ESC/POS), peut-être avec un tiroir-caisse branché dessus.</p>
@@ -3680,6 +3681,44 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <p>Activez <strong>Vendre hors ligne, en espèces seulement</strong> (elle suppose la fonction des sessions de caisse). Quand un appel au serveur reste sans réponse, la caisse indique <strong>Hors ligne — espèces uniquement. Les ventes sont conservées sur cet appareil et envoyées au retour de la connexion.</strong> et continue à vendre en espèces uniquement, aux prix qu'elle avait lors de sa dernière connexion ; un article dont l'appareil n'a pas le prix n'est pas vendu. Chaque vente est conservée sur l'appareil sous le numéro suivant de sa session de caisse ; le reçu porte <strong>Enregistrée hors ligne</strong> avec ce numéro et <strong>Non signé. Il est envoyé au serveur au retour de la connexion.</strong> : il n'a pas de numéro de reçu tant que le serveur ne l'a pas reçu.</p>
 <p>La caisse cherche d'elle-même sa connexion, et <strong>Chercher la connexion maintenant</strong> le fait aussitôt. Quand la connexion revient, les ventes sont envoyées dans l'ordre, chacune sous le numéro avec lequel elle a été faite : une vente déjà reçue n'est donc jamais comptée deux fois. La caisse indique alors combien ont été enregistrées et, pour chaque vente refusée par le serveur, pourquoi (par exemple le prix a changé au-delà de ce qui est permis, ou l'article n'est plus vendu) ; les espèces d'une vente refusée restent dans le comptage du tiroir. Si la session a été fermée entre-temps, la caisse dit : « La session a été fermée : ces ventes restent sur l'appareil pour un responsable. » Les ventes restent sur l'appareil jusqu'à ce qu'un responsable les ait traitées.</p>
 <p>Trois réglages de l'entreprise bornent ce qui est accepté : <strong>La caisse peut vendre sans connexion pendant</strong>, <strong>Ventes sans connexion par session de caisse, au plus</strong> et <strong>Le prix d'une vente sans connexion peut différer de</strong>. Si les données hors ligne de l'appareil sont illisibles, rien ne se vend hors ligne, et la caisse dit pourquoi. Des données écrites par une version plus récente de l'application attendent sa mise à jour : rien n'est supprimé. Si le stockage de l'appareil n'a pas répondu, <strong>Relire</strong> essaie à nouveau. Des données lisibles mais incohérentes sont réparées par un responsable avec <strong>Réparer les données hors ligne</strong> : chaque vente identifiable est gardée une fois et envoyée, et deux ventes différentes sous un même numéro sont retenues. Des données illisibles sont supprimées par un responsable avec <strong>Supprimer les données hors ligne</strong>, après un avertissement : leurs ventes ne sont pas envoyées. Avant une réparation ou une suppression, les données sont mises de côté sur l'appareil telles quelles, avec qui a décidé ; sans place pour cette copie, rien n'est supprimé. Seul qui peut configurer les caisses répare ou supprime ; un caissier apprend qu'un responsable décide.</p>
+<p><strong>Où les ventes sont gardées, et ce qui a été testé.</strong> Garder une vente, rouvrir l'application, deux fenêtres ouvertes et la réparation ont été essayés sur le stockage que l'application utilise vraiment :</p>
+<table>
+<thead>
+<tr>
+<th>Appareil</th>
+<th>Gardé dans</th>
+<th>Testé</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td>le stockage du navigateur, chiffré</td>
+<td>automatiquement, à chaque modification de l'application</td>
+</tr>
+<tr>
+<td>Edge sur un Mac</td>
+<td>le stockage du navigateur, chiffré</td>
+<td>à la main</td>
+</tr>
+<tr>
+<td>Safari et Firefox</td>
+<td>le stockage du navigateur, chiffré</td>
+<td>pas encore</td>
+</tr>
+<tr>
+<td>L'application sur Android, iPhone et iPad</td>
+<td>le trousseau de clés de l'appareil</td>
+<td>pas encore</td>
+</tr>
+<tr>
+<td>L'application sur un ordinateur Mac, Windows ou Linux</td>
+<td>le trousseau de clés de l'appareil</td>
+<td>pas encore</td>
+</tr>
+</tbody>
+</table>
+<p>Là où le tableau dit « pas encore », les mêmes règles s'appliquent, mais essayez une fois avec une petite vente avant de vous y fier.</p>
 </div></article><article class="section no-media" id="user.money.till.receipts" data-roles="admin owner"><header><h3>Tickets et réponses de carte à la caisse <a class="permalink" href="#user.money.till.receipts" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrateur·rice</span><span class="role role-owner">Propriétaire</span></div></header><div class="body"><p>Vous encaissez par carte au comptoir, ou une vente doit être corrigée après coup, et vous voulez voir ce que la caisse a fait et ce qui attend encore.</p>
 <p><strong>Encaisser par carte</strong> demande le total au terminal ; la réponse du terminal décide de la vente : <strong>Acceptée</strong> la conclut, <strong>Refusée</strong> laisse le panier à payer autrement, et <strong>Pas de réponse</strong> laisse la vente sous <strong>En attente d'une réponse de carte</strong> dans les <strong>Tickets de caisse</strong> (ouverts par <strong>Tickets</strong> depuis la caisse), où la carte n'est jamais redemandée. Qui peut voir les finances enregistre ce que le terminal a affiché, et la vente est conclue une seule fois.</p>
 <p>Les <strong>Tickets de caisse</strong> listent ce que la caisse a fait. <strong>Corriger cette vente</strong> émet une correction comme un nouveau ticket qui cite l'original, pour la quantité de chaque ligne indiquée (au plus ce qu'il reste à la ligne) avec un <strong>Motif</strong>. <strong>Rembourser</strong> rend le montant d'une correction (au plus ce qu'elle crédite) et les articles repris sont enregistrés contre elle ; rien n'est jamais rendu deux fois.</p>
@@ -4302,7 +4341,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <p><strong>Indépendant</strong> est pour une personne seule qui vend des services à des clients : il garde les lieux désactivés et active la facturation, les clients de facturation, les devis et les achats, jamais un prestataire, des messages ni une page publique.</p>
 </li>
 <li>
-<p><strong>Commerce</strong> est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le <strong>type de commerce</strong> — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez <strong>Les marchandises se vendent au poids</strong> dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (<strong>Tickets de caisse</strong>, <strong>Sessions de caisse et clôture de journée</strong>) est proposée à chaque commerce et activée en France, en Allemagne et en Espagne, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.</p>
+<p><strong>Commerce</strong> est pour une entreprise qui achète, tient en stock et vend des marchandises. Il garde les lieux désactivés et propose le stock (réception, sortie, lots par date, seuils de réapprovisionnement), les prestations comme catalogue, les achats et les commandes. Vous choisissez aussi le <strong>type de commerce</strong> — épicerie, boulangerie, boucherie, fleuriste, supérette, commerce de gros ou autre commerce : il change les mots et les exemples, jamais ce que fait l’application. Si vous vendez au poids, activez <strong>Les marchandises se vendent au poids</strong> dans les réglages du stock : un nouvel article est alors proposé en kilogrammes. La caisse (<strong>Tickets de caisse</strong>, <strong>Sessions de caisse et clôture de journée</strong>) est proposée à chaque commerce et activée en France, en Allemagne, en Espagne et au Royaume-Uni, les pays où l’application a une caisse ; les puces RFID sont offertes, jamais proposées.</p>
 </li>
 <li>
 <p><strong>Association</strong> est pour un club, une association ou une coopérative. Elle garde les lieux désactivés et propose une cotisation par membre, les factures, les achats, les messages, les documents et les événements. Une dépense ou un paiement attend une décision ; qui est seul décide seul.</p>

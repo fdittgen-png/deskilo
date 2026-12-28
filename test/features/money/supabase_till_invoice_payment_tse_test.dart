@@ -3,7 +3,8 @@
 // #5016 -- a till payment of an invoice in Germany that the TSE has not signed yet: the production adapter asks the
 // counter-tse-de function once for the payment's transfer (kind invoice_payment: its request, session, invoice, amount
 // and tenders) and sends the payment once more with the same request; still unsigned, the second refusal is the answer.
-// Any other refusal is passed on as it came, and nothing is asked of the TSE.
+// Any other refusal is passed on as it came, and nothing is asked of the TSE. The reversal of a payment goes the same way
+// (kind invoice_payment_reversal: its request, session, the receipt it takes back, and the second person's approval).
 import 'dart:convert';
 
 import 'package:deskilo/core/codes/dk_code.dart';
@@ -77,6 +78,23 @@ void main() {
         },
       },
     ]);
+  });
+
+  test('an unsigned reversal asks once for its own transfer, with the receipt and the approval, and is sent once more', () async {
+    const receipt = '00000000-0000-4000-8000-000000000801';
+    const approval = '00000000-0000-4000-8000-000000000905';
+    final s = _server([(body: _refusal(DkCode.dkl01, 'tse_unsigned'), status: 400), (body: _paid, status: 200)]);
+    await s.port.reverse(_ws, requestId: _request, sessionId: _session, receiptId: receipt, approvalId: approval);
+    expect(s.asked, [
+      {
+        'workspace_id': _ws,
+        'transfer': {
+          'request_id': _request,
+          'call': {'kind': 'invoice_payment_reversal', 'session_id': _session, 'receipt_id': receipt, 'approval_id': approval},
+        },
+      },
+    ]);
+    expect(s.calls.where((c) => c.endsWith('counter_invoice_payment_reverse_v1')), hasLength(2));
   });
 
   test('still unsigned after the TSE was asked, the second refusal is the answer: never a loop', () async {

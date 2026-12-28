@@ -316,3 +316,23 @@ Deno.test("a till payment of an invoice is asked with the payment, then signed a
   }]);
   assertEquals(recorded(db.rpcs), ["signed"]);
 });
+
+Deno.test("the reversal of a payment of an invoice is signed the same way, with the receipt it takes back", async () => {
+  const REVERSAL = {
+    request_id: "9c3d4e5f-6a7b-4c8d-8e9f-1a2b3c4d5e6f",
+    call: {
+      kind: "invoice_payment_reversal",
+      session_id: "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e",
+      receipt_id: "3d4e5f6a-7b8c-4d9e-8f1a-2b3c4d5e6f7a",
+    },
+  };
+  const f = fiskaly();
+  const db = database(begun("requested"));
+  const out = await (await handle(sign("cashier-token", { workspace_id: WS, transfer: REVERSAL }), db.deps(f.fetchImpl))).json();
+  assertEquals(out.state, "signed");
+  assertEquals(db.asked, [{
+    fn: "counter_tse_transfer_begin_v1",
+    args: { p_workspace_id: WS, p_request_id: REVERSAL.request_id, p_call: REVERSAL.call },
+  }]);
+  assertEquals(recorded(db.rpcs), ["signed"]);
+});

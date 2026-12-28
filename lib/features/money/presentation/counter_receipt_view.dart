@@ -48,6 +48,7 @@ List<String> _counterReceiptLines(AppLocalizations l10n, AppFormat format, Count
     if (doc.issuedAt != null) format.dateTime(doc.issuedAt!),
     if (seller.isNotEmpty) l10n.tillReceiptSeller(seller),
     if (corrects != null) l10n.tillReceiptCorrects(corrects.number),
+    ?counterReceiptPaymentText(l10n, doc),
     for (final l in doc.lines) ...[
       l10n.tillReceiptLine(l.returned ? l10n.tillReturnedLabel(l.label) : l.label, l.quantity, l.unit, money.formatMinor(l.grossMinor)),
       if (l.ageChecked != null) l10n.tillReceiptAgeChecked('${l.ageChecked}'),

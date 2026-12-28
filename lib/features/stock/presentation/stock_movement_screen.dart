@@ -125,7 +125,7 @@ class _Detail extends ConsumerWidget {
         row('cost', l10n.stockCostLabel, cost),
         _Reversals(movement: m),
         // #4173 — where it came from: the receipt, the order, the bills and their payments, as recorded.
-        StockTraceSection(workspaceId: m.workspaceId, movementId: m.id),
+        StockTraceSection(workspaceId: m.workspaceId, movementId: m.id, costCurrency: seesCost ? currency : null),
         StockChainSection(workspaceId: m.workspaceId, movementId: m.id),
       ],
     );

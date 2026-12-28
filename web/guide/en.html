@@ -2480,6 +2480,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. <strong>Last paid</strong> shows the price of the latest bill. When you change the price, <strong>Remember for this supplier</strong> keeps it for the next order once this one is sent. A business that is not registered for VAT is asked for no rate: the price of a line is what it pays, tax included.</li>
 <li>What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.</li>
 <li><strong>Put the goods into stock</strong> is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.</li>
+<li><strong>VAT you cannot deduct</strong> is part of what these goods cost. Twelve bags at 6.35 are 76.20 before VAT; once the supplier’s bill with 4.19 of such VAT is approved, they cost 80.39. The bill must belong to the order and name the item. A cost you entered yourself, and a price that includes the VAT already, stay as they are.</li>
 <li><strong>Place for the whole delivery</strong> sends every line to one place. With a single place it is not shown.</li>
 <li>An order in another currency has no known cost: enter the total in your own currency, or leave it.</li>
 <li>If the connection drops while you save, the form says that the delivery may be saved. Tap <strong>Check</strong>: it reads the order again.</li>
@@ -3614,7 +3615,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <li>A payment is a receipt of its own and adds no revenue: the day close counts it in the drawer, not in the sales.</li>
 <li>Each partial payment has its own receipt; the invoice is paid once they reach what was due.</li>
 <li>A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.</li>
-<li>In France the payment is journalled as a payment, outside the sales totals. In Germany, under the register obligation, the TSE signs it first as a receivable settled, with the amount per payment type and no VAT split (the VAT was on the invoice); its receipt carries the TSE values and the QR code, or the outage. A German till does not reverse such a payment yet.</li>
+<li>In France the payment is journalled as a payment, outside the sales totals. In Germany, under the register obligation, the TSE signs it first as a receivable settled, with the amount per payment type and no VAT split (the VAT was on the invoice); its receipt carries the TSE values and the QR code, or the outage. The payment given back is signed and journalled the same way, on a receipt of its own that names the payment and shows the amount below zero.</li>
 <li>To undo a payment, open its receipt in <strong>Counter receipts</strong> and press <strong>Reverse this payment</strong>: its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.</li>
 </ul>
 </div></article><article class="section no-media" id="user.money.till-printer" data-roles="admin owner"><header><h3>Print the receipt and open the drawer <a class="permalink" href="#user.money.till-printer" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>You sell at a counter with a receipt printer on your network (80 or 58 mm, ESC/POS), perhaps with a cash drawer plugged into it.</p>
@@ -3680,6 +3681,44 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p>Turn on <strong>Selling offline, cash only</strong> (it needs the till sessions feature). When a call to the server gets no answer, the till says <strong>Offline — cash only. Sales are kept on this device and sent when the connection returns.</strong> and goes on selling for cash only, at the prices it held when it was last online, and an item the till holds no price for is not sold. Each sale is kept on the device under the next number of its till session; the receipt reads <strong>Recorded offline</strong> with that number and <strong>Not signed. It is sent to the server when the connection returns.</strong> - it has no receipt number until the server has received it.</p>
 <p>The till looks for its connection again by itself, and <strong>Look for the connection now</strong> does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: &quot;The session was closed: these sales stay on the device for a manager.&quot; The sales stay on the device until a manager has dealt with them.</p>
 <p>Three settings of the business bound what is accepted: <strong>The till may sell without a connection for</strong>, <strong>Sales without a connection per till session at most</strong> and <strong>The price of a sale without a connection may differ by</strong>. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, <strong>Read again</strong> tries once more. Data that can be read but does not add up is repaired by a manager with <strong>Repair the offline data</strong>: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with <strong>Discard the offline data</strong>, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.</p>
+<p><strong>Where the sales are kept, and what was tested.</strong> Keeping a sale, opening the app again, two open copies and the repair were tried on the storage the app really uses:</p>
+<table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Kept in</th>
+<th>Tested</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td>the browser's storage, encrypted</td>
+<td>automatically, with every change of the app</td>
+</tr>
+<tr>
+<td>Edge on a Mac</td>
+<td>the browser's storage, encrypted</td>
+<td>by hand</td>
+</tr>
+<tr>
+<td>Safari and Firefox</td>
+<td>the browser's storage, encrypted</td>
+<td>not yet</td>
+</tr>
+<tr>
+<td>The app on Android, iPhone and iPad</td>
+<td>the device's key store</td>
+<td>not yet</td>
+</tr>
+<tr>
+<td>The app on a Mac, Windows or Linux computer</td>
+<td>the device's key store</td>
+<td>not yet</td>
+</tr>
+</tbody>
+</table>
+<p>Where the table says &quot;not yet&quot;, the same rules apply, but try it once with a small sale before you rely on it.</p>
 </div></article><article class="section no-media" id="user.money.till.receipts" data-roles="admin owner"><header><h3>Receipts and card answers at the till <a class="permalink" href="#user.money.till.receipts" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrator</span><span class="role role-owner">Owner</span></div></header><div class="body"><p>You take a card at the counter, or a sale needs to be corrected afterwards, and you want to see what the counter has made and what is still waiting.</p>
 <p><strong>Take card</strong> asks the terminal for the total; the terminal's answer decides the sale: <strong>Accepted</strong> makes it, <strong>Declined</strong> leaves the basket to be paid another way, and <strong>No answer</strong> leaves the sale under <strong>Waiting for a card answer</strong> in <strong>Counter receipts</strong> (opened with <strong>Receipts</strong> from the till), where it is never asked again. Someone who may see the finances records what the terminal showed, and the sale is completed once.</p>
 <p><strong>Counter receipts</strong> lists what the till made. <strong>Correct this sale</strong> issues a correction as a new receipt that cites the original, for the quantity of each line you name (at most what the line has left) with a <strong>Reason</strong>. <strong>Give money back</strong> gives back the amount of a correction (at most what it credits) and the goods taken back are recorded against it; nothing is ever given back twice.</p>
@@ -4302,7 +4341,7 @@ A seat booking also offers <strong>Change place</strong>: tap a free seat on the
 <p><strong>Freelancer</strong> is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.</p>
 </li>
 <li>
-<p><strong>Shop</strong> is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the <strong>type of shop</strong> — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on <strong>Goods are sold by weight</strong> in the stock settings and a new item is proposed in kilograms. The till (<strong>Counter receipts</strong>, <strong>Till sessions and day close</strong>) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.</p>
+<p><strong>Shop</strong> is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the <strong>type of shop</strong> — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on <strong>Goods are sold by weight</strong> in the stock settings and a new item is proposed in kilograms. The till (<strong>Counter receipts</strong>, <strong>Till sessions and day close</strong>) is proposed to every shop and switched on in France, Germany, Spain and the United Kingdom, the countries where the app has a till; RFID tags are offered, never proposed.</p>
 </li>
 <li>
 <p><strong>Association</strong> is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.</p>

@@ -154,13 +154,16 @@ tenders are all cash is confirmed at once; any other tender waits for the busine
   `cash_invoice_payments_minor` and in `expected_minor`.
 - **One receipt per payment.** Each partial payment is its own receipt with its own number; the same request id is a replay
   (`replayed: true`) that credits nothing twice.
-- **Country.** The operation `settle_invoice` follows `issue_receipt` where no fiscal chain applies. Germany and France refuse
-  it (DKL01) until the payment is signed (#5016) or journalled (#5017); a business with `counterIscaFr` refuses it too.
+- **Country.** The operation `settle_invoice` follows `issue_receipt` where no fiscal chain applies. In Germany the TSE
+  signs it first (#5016), in France the journal takes it as an entry of kind `payment` (#5017); without either it is refused
+  (DKL01). The till has to be commissioned for it, and an outage past its limit stops it, as for a sale (1485).
 - **Refusals**, before a number is drawn: DKL02 (shape), DKL12 (no open session), DKL01, DKL18–DKL22, DKL06 (tenders: cash or
   other, adding up to the amount exactly).
 - **Answer**: `{receipt_id, number, currency, invoice_id, paid_minor, due_after_minor, replayed}` (amounts as text).
 - **Frozen document**: `kind: "payment"`, `settles: {invoice_id, invoice_number, due_before_minor, paid_minor, due_after_minor,
   ledger_id, event_id}`, `totals: {total_minor, tax_minor}`.
 
-A reversal of a payment is its own item: it will post its own ledger entry (the credit is never deleted) and a receipt of
-kind `payment` that corrects the payment.
+A reversal of a payment (`counter_invoice_payment_reverse_v1`, #5031) posts its own ledger entry (the credit is never deleted)
+and a receipt of kind `payment` that corrects the payment: `reverses` instead of `settles`, `corrects` with the payment's
+number. Its amounts are stored above zero; the receipt view, the print and the DSFinV-K export take the minus once, when
+reading. Germany signs it first with the amounts below zero, France journals it as a `payment` (#4934).

@@ -152,7 +152,9 @@ once (`tool/factory/lane`; what each does: the wiki page CI and automation):
   three to five. Its merge run repeats everything, so it needs no
   preview, neither lint nor database (`db.py` answers while you write). When the machine's
   long test slot is taken, it sends the tests to CI instead of waiting and names the run;
-- every other item: `preview.sh`, one run in CI.
+- every other item: `preview.sh`, one run in CI;
+- only the migration's number changed after a green check: `number_only.py OLD_SHA NEW_SHA` says YES
+  when nothing else did. Then `db.py N` and `rules.py`, and the READY note names the green run.
 
 Run it once, on the committed work, before READY; not before every push of unfinished work.
 While working, run only the touched tests. Anywhere else, run by hand and see green:

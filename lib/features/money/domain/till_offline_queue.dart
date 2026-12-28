@@ -10,6 +10,7 @@
 // per device, and the device names itself in every sale), it never drops sales of one session because the till moved to another
 // (each session keeps its own sales and numbers until the server has answered them), and it never writes over a store it could not
 // read (the sales in it would be lost): it refuses to go on until someone decides.
+import 'dart:async' show FutureOr;
 import 'dart:convert';
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
@@ -208,10 +209,12 @@ class TillOfflineQueue {
   /// its state stands: it is read again and [apply] made on it, so neither instance's sales are written over and every number is
   /// taken from what is stored. A write that fails is read back: when the store holds the new state it stands; otherwise the state
   /// goes back to what was kept and [OfflineStoreWriteFailed] is thrown.
-  Future<void> _save(void Function() apply) {
-    // one change at a time in this instance: each is made on what the one before it kept
-    final turn = _turn.then((_) => _saveNow(apply));
-    _turn = turn.then<void>((_) {}, onError: (Object _, StackTrace _) {});   // a failed change does not stop the next
+  Future<void> _save(void Function() apply) => _inTurn(() => _saveNow(apply));
+
+  // one at a time in this instance: each change is made on what the one before it kept, and a failed one does not stop the next
+  Future<T> _inTurn<T>(FutureOr<T> Function() act) {
+    final turn = _turn.then((_) => act());
+    _turn = turn.then<void>((_) {}, onError: (Object _, StackTrace _) {});
     return turn;
   }
 
@@ -411,6 +414,8 @@ class TillOfflineQueue {
       changeMinor: cashGivenMinor - total,
       deviceId: _deviceId,
     );
+    // another tab may have sent everything and ended the offline time: it begins again, or the state would be unreadable
+    lane.since ??= sale.occurredAt;
     lane.nextSeq++;
     lane.pending.add(sale);
     return sale;
@@ -434,7 +439,7 @@ class TillOfflineQueue {
   Future<List<OfflineSessionSync>?> sync(TillOfflinePort port, {required String workspaceId, required int minorDigits}) async {
     await load();
     final sends = <String, OfflineLaneSend>{};
-    for (final lane in _lanes.values.where((l) => l.pending.isNotEmpty && l.since != null).toList()) {
+    for (final lane in await _keptToSend()) {
       sends[lane.sessionId] = await sendOfflineSession(
         port,
         workspaceId: workspaceId,
@@ -463,6 +468,12 @@ class TillOfflineQueue {
         if (sends.containsKey(lane.sessionId) || lane.unread) lane.report(failure: sends[lane.sessionId]?.failure),
     ];
   }
+
+  // What is stored and waits, taken between two changes: a sale still being written may yet be refused or take another number.
+  Future<List<OfflineLane>> _keptToSend() => _inTurn(() => [
+    for (final l in _lanes.values)
+      if (l.pending.isNotEmpty && l.since != null) l.toSend(),
+  ]);
 
   /// #4961 -- what this device sold offline in [sessionId] and has not sent: how many sales and their cash. Only this device's:
   /// another device of the session keeps its own.

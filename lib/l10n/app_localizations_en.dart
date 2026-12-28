@@ -12923,6 +12923,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterPaymentListed(String number) {
+    return 'Invoice payment $number';
+  }
+
+  @override
+  String counterPaymentListedBack(String number, String original) {
+    return 'Invoice payment $number, gives back $original';
+  }
+
+  @override
   String get counterPaymentReverse => 'Reverse this payment';
 
   @override
@@ -68990,6 +69000,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockTraceBillsUnavailable => 'The bills are not shown to you.';
 
   @override
+  String stockTraceCostWithVat(String amount, String vat) {
+    return 'The goods cost $amount now; $vat of it is VAT that cannot be deducted.';
+  }
+
+  @override
   String stockTraceLotCostKnown(String amount) {
     return 'Lot cost: $amount';
   }
@@ -69009,7 +69024,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Only what is recorded is shown: nothing is matched on a name, a date or an amount. Linking a bill never changes what the goods cost.';
+      'Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at an order price without VAT; a cost you entered stays as it is.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {
@@ -75814,6 +75829,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillReceiptPaidLine(String tender, String amount) {
     return '$tender: $amount';
+  }
+
+  @override
+  String tillReceiptPaymentBack(String number) {
+    return 'Payment of invoice $number given back';
+  }
+
+  @override
+  String tillReceiptPaysInvoice(String number) {
+    return 'Payment of invoice $number';
   }
 
   @override

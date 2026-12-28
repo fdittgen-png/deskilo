@@ -13052,6 +13052,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String counterPaymentListed(String number) {
+    return 'Rechnungszahlung $number';
+  }
+
+  @override
+  String counterPaymentListedBack(String number, String original) {
+    return 'Rechnungszahlung $number, bucht $original zurück';
+  }
+
+  @override
   String get counterPaymentReverse => 'Diese Zahlung zurückbuchen';
 
   @override
@@ -69334,7 +69344,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReversalAgainClosed =>
-      'Zu dieser Bestellung wird nichts mehr geliefert: Ihr Rest ist geschlossen, oder sie wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.';
+      'Zu diesem Auftrag wird nichts mehr geliefert: Sein Rest ist geschlossen, oder er wurde storniert. Wählen Sie „Die Sache ist abgeschlossen“.';
 
   @override
   String get stockReversalAgainEntryYes => 'Wird noch einmal geliefert';
@@ -69348,22 +69358,22 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReversalAgainNoDelivery =>
-      'Diese Ware ging nicht mit einer Lieferung zu einer Bestellung hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.';
+      'Diese Ware ging nicht mit einer Lieferung zu einem Auftrag hinaus und kann deshalb nicht noch einmal geliefert werden. Wählen Sie „Die Sache ist abgeschlossen“.';
 
   @override
   String get stockReversalAgainNoHint =>
-      'Die Ware ist in der Bestellung nicht wieder offen. Schreiben Sie sie gut, wenn sie berechnet wurde.';
+      'Die Ware ist im Auftrag nicht wieder offen. Schreiben Sie sie gut, wenn sie berechnet wurde.';
 
   @override
   String get stockReversalAgainNotCorrected =>
-      'Die Bestellung zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.';
+      'Der Auftrag zu dieser Ware ist geschlossen oder storniert. Diese Rückgabe kann deshalb nicht mehr korrigiert werden.';
 
   @override
   String get stockReversalAgainQuestion => 'Was geschieht mit dieser Ware?';
 
   @override
   String get stockReversalAgainWhole =>
-      'Die Bestellung nennt die Stücke dieser Zeile: Nur die ganze Zeile kann noch einmal geliefert werden, nicht ein Teil davon.';
+      'Der Auftrag nennt die Stücke dieser Zeile: Nur die ganze Zeile kann noch einmal geliefert werden, nicht ein Teil davon.';
 
   @override
   String get stockReversalAgainWholeAccepted =>
@@ -69374,7 +69384,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReversalAgainYesHint =>
-      'Die Menge ist in der Bestellung wieder offen. Eine Gutschrift ist nicht nötig.';
+      'Die Menge ist im Auftrag wieder offen. Eine Gutschrift ist nicht nötig.';
 
   @override
   String get stockReversalBackTo => 'Die Ware kommt zurück nach';
@@ -69709,6 +69719,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Rechnungen werden Ihnen nicht angezeigt.';
 
   @override
+  String stockTraceCostWithVat(String amount, String vat) {
+    return 'Die Ware kostet jetzt $amount; $vat davon sind Mehrwertsteuer, die nicht abgezogen werden kann.';
+  }
+
+  @override
   String stockTraceLotCostKnown(String amount) {
     return 'Chargenkosten: $amount';
   }
@@ -69729,7 +69744,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Eine Rechnung zu verknüpfen ändert nie, was die Ware kostet.';
+      'Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Die Rechnung einer Bestellung rechnet zu Ware, die zu einem Bestellpreis ohne Mehrwertsteuer eingelagert wurde, die Mehrwertsteuer hinzu, die nicht abgezogen werden kann; Kosten, die Sie eingegeben haben, bleiben, wie sie sind.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {
@@ -76616,6 +76631,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String tillReceiptPaidLine(String tender, String amount) {
     return '$tender: $amount';
+  }
+
+  @override
+  String tillReceiptPaymentBack(String number) {
+    return 'Zahlung der Rechnung $number zurückgebucht';
+  }
+
+  @override
+  String tillReceiptPaysInvoice(String number) {
+    return 'Zahlung der Rechnung $number';
   }
 
   @override

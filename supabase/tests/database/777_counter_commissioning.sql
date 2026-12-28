@@ -10,7 +10,7 @@
 -- a new sale is refused until the owner reopens selling with a reason.
 -- Rolled back.
 begin;
-select plan(58);
+select plan(61);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -96,6 +96,11 @@ create or replace function pg_temp.fin(p_ws int, p_req int, p_receipt text, p_ce
   select pg_temp.run_as(pg_temp.u(2), format('select public.counter_receipt_finalize_v1(%L, %L, %L, 1, %L::jsonb)::text', pg_temp.u(p_ws), pg_temp.u(p_req),
     p_receipt, format('[{"kind": "cash", "amount_minor": %s}]', p_cents)))
 $f$;
+-- a cash payment of 10.00 of an invoice, taken by the owner
+create or replace function pg_temp.pay(p_ws int, p_req int, p_session text, p_invoice int) returns text language sql as $f$
+  select pg_temp.run_as(pg_temp.u(1), format('select public.counter_invoice_payment_v1(%L, %L, %L, %L, 1000, %L::jsonb)::text', pg_temp.u(p_ws),
+    pg_temp.u(p_req), p_session, pg_temp.u(p_invoice), '[{"kind": "cash", "amount_minor": 1000}]'))
+$f$;
 create or replace function pg_temp.receipt_state(p_receipt text) returns text language sql as $f$
   select r.state || ':' || coalesce(r.number, '-') from public.counter_receipts r where r.id = p_receipt::uuid
 $f$;
@@ -110,7 +115,7 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
   (pg_temp.u(102), 'Caisse FR', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true}',
    '{"member": ["issueInvoices", "overrideTillPrice"]}'),
-  (pg_temp.u(103), 'Till GB', 'GB', 'GBP', 'Europe/London', pg_temp.u(1), 'vat_registered',
+  (pg_temp.u(103), 'Till IE', 'IE', 'EUR', 'Europe/Dublin', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(104), 'Caisse libre', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}'),
@@ -140,6 +145,10 @@ insert into public.services (id, workspace_id, name, price_cents, active) values
   (pg_temp.u(301), pg_temp.u(101), 'Brot', 238, true);
 insert into public.setting_values (scope, workspace_id, key, value) values
   ('workspace', pg_temp.u(104), 'counter.fiscal_obligation', '"none"'::jsonb);
+insert into public.invoices (id, workspace_id, member_id, issuer_member_id, number, title, lines, total_cents, currency, member_name,
+                             workspace_name, issuer_name, signature, voided_at)
+select pg_temp.u(i), pg_temp.u(w), pg_temp.u(m), pg_temp.u(o), 'R-' || i, 'Kurs', '[]', 1000, 'EUR', 'C', 'B', 'O', 'sig', null
+  from (values (401, 101, 202, 201), (402, 102, 212, 211), (406, 106, 219, 218)) v(i, w, m, o);
 do $d$ begin
   perform set_config('t.t1', pg_temp.till(101, 7001, 'Kasse 1'), false);
   perform set_config('t.t3', pg_temp.till(102, 7003, 'Caisse 1'), false);
@@ -213,6 +222,10 @@ end $d$;
 select is((select left(v, 9) || ' ' || (v like '%"not_commissioned"%')::text || ' ' || pg_temp.receipt_state(current_setting('t.r3'))
              from (select pg_temp.fin(102, 7106, current_setting('t.r3'), 1250) v) x),
   'ERR DKL01 true draft:-', 'the finalize checks again and refuses before anything is numbered');
+select is((select left(v, 9) || ' ' || (v like '%"not_commissioned"%')::text || ' ' || (v like '%"settle_invoice"%')::text || ' '
+                  || (select count(*) from public.counter_receipts r where r.workspace_id = pg_temp.u(102) and r.kind = 'payment')
+             from (select pg_temp.pay(102, 7107, current_setting('t.s3'), 402) v) x),
+  'ERR DKL01 true true 0', 'nor does that till take the payment of an invoice');
 
 -- ── the exemption: the owner's, with its basis and expiry ──
 insert into public.counter_exemptions (workspace_id, country_code, basis, expires_at, granted_by_member_id, granted_at)
@@ -291,6 +304,8 @@ end $d$;
 select is((select left(v, 9) || ' ' || (v like '%tse_outage_cutoff%')::text || ' ' || pg_temp.receipt_state(current_setting('t.r2'))
              from (select pg_temp.fin(101, 7304, current_setting('t.r2'), 238) v) x),
   'ERR DKL01 true draft:-', 'past the cutoff a new sale is refused before it is numbered');
+select is((select left(v, 9) || ' ' || (v like '%tse_outage_cutoff%')::text from (select pg_temp.pay(101, 7308, pg_temp.f(current_setting('t.s1'), 'session_id'), 401) v) x),
+  'ERR DKL01 true', 'nor is the payment of an invoice taken');
 select is((select (r ->> 'ready') || ' ' || (r #>> '{outages,0,blocked}') from (select pg_temp.ready(101, current_setting('t.t1')) r) x),
   'false true', 'and the till says selling stopped');
 select is(left(pg_temp.run_as(pg_temp.u(2), format('select public.counter_tse_outage_reopen_v1(%L, %L, %L)::text', pg_temp.u(101),
@@ -329,8 +344,9 @@ do $d$ begin
 end $d$;
 select is((select state || ' ' || uncommissioned::text from public.counter_receipts where id = current_setting('t.r6')::uuid), 'finalized true',
   'it sells, and the receipt records that it was made uncommissioned');
+select is(pg_temp.f(pg_temp.pay(106, 7608, pg_temp.f(current_setting('t.s6'), 'session_id'), 406), 'due_after_minor'), '0', 'it takes the payment of an invoice too');
 select is(left(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_close_v1(%L, %L, %L, %s, %L::jsonb, %L, %s)::text', pg_temp.u(106),
-            pg_temp.u(7604), pg_temp.f(current_setting('t.s6'), 'session_id'), 1250, null, null, 0)), 1),
+            pg_temp.u(7604), pg_temp.f(current_setting('t.s6'), 'session_id'), 2250, null, null, 0)), 1),
   '{', 'and it closes');
 select is(left(pg_temp.run_as(pg_temp.u(2), format('select public.counter_commissioning_mode_set_v1(%L, %L, %L)::text', pg_temp.u(106), 'enforce', '1.0.0')), 9),
   'ERR DKN01', 'a cashier does not switch the enforcement on');

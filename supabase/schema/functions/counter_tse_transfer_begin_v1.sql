@@ -15,7 +15,7 @@ declare
   v_text text;
 begin
   v_me := public.counter_actor(p_workspace_id);
-  if p_request_id is null or coalesce(v_kind, '') not in ('refund', 'paid_in', 'paid_out', 'invoice_payment') then
+  if p_request_id is null or coalesce(v_kind, '') not in ('refund', 'paid_in', 'paid_out', 'invoice_payment', 'invoice_payment_reversal') then
     perform public.refuse('DKL02', '{"reason": "tse_transfer"}'::jsonb, 'a transfer is signed with its request and its kind');
   end if;
   select * into v_conn from public.counter_tse_connections where workspace_id = p_workspace_id;
@@ -31,6 +31,9 @@ begin
       elsif v_kind = 'invoice_payment' then
         perform public.counter_invoice_payment_v1(p_workspace_id, p_request_id, nullif(p_call ->> 'session_id', '')::uuid,
           (p_call ->> 'invoice_id')::uuid, (p_call ->> 'amount_minor')::bigint, p_call -> 'tenders');
+      elsif v_kind = 'invoice_payment_reversal' then
+        perform public.counter_invoice_payment_reverse_v1(p_workspace_id, p_request_id, nullif(p_call ->> 'session_id', '')::uuid,
+          (p_call ->> 'receipt_id')::uuid, nullif(p_call ->> 'approval_id', '')::uuid);
       else
         perform public.counter_cash_entry_v1(p_workspace_id, p_request_id, (p_call ->> 'session_id')::uuid, v_kind,
           (p_call ->> 'amount_minor')::bigint, p_call ->> 'reason', nullif(p_call ->> 'purchase_document_id', '')::uuid);

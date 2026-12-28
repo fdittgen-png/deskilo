@@ -563,6 +563,7 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 - Une ligne d’une nouvelle commande commence avec l’unité, le prix et la TVA d’achat de l’article ; pour un fournisseur à l’étranger, vous choisissez la TVA. **Dernier prix payé** montre le prix de la dernière facture. Si vous changez le prix, **Retenir pour ce fournisseur** le garde pour la prochaine commande dès que celle-ci est envoyée. Une entreprise non assujettie à la TVA ne se voit demander aucun taux : le prix d’une ligne est ce qu’elle paie, taxe comprise.
 - Est accepté ce qui est arrivé, moins ce qui est refusé. Les marchandises refusées n’entrent jamais en stock.
 - **Mettre les marchandises en stock** est activé quand l’entreprise tient en stock un article de la commande. Les marchandises vont à l’emplacement habituel de chaque article, au prix de la commande. Désactivez-le pour n’enregistrer que la livraison.
+- **La TVA que vous ne pouvez pas déduire** fait partie du coût de ces marchandises. Douze sachets à 6,35 font 76,20 hors TVA ; une fois approuvée la facture du fournisseur avec 4,19 de cette TVA, ils coûtent 80,39. La facture doit appartenir à la commande et nommer l’article. Un coût que vous avez saisi vous-même, et un prix qui comprend déjà la TVA, restent tels quels.
 - **Emplacement pour toute la livraison** envoie chaque ligne au même emplacement. Avec un seul emplacement, le champ n’apparaît pas.
 - Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
 - Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
@@ -2234,7 +2235,7 @@ Un client paie à la caisse une facture déjà émise. Ce n'est pas une nouvelle
 - Un paiement est un ticket à part et n'ajoute pas de chiffre d'affaires : la clôture du jour le compte dans le tiroir, pas dans les ventes.
 - Chaque paiement partiel a son propre ticket ; la facture est payée quand ils atteignent ce qui était dû.
 - Un paiement en espèces est confirmé aussitôt ; un paiement autrement attend sa validation, comme tout paiement.
-- En France le paiement est journalisé comme paiement, hors des totaux des ventes. En Allemagne, sous l'obligation de caisse enregistreuse, la TSE le signe d'abord comme encaissement d'une créance, avec le montant par moyen de paiement et sans ventilation de TVA (la TVA figurait sur la facture) ; son ticket porte les valeurs de la TSE et le code QR, ou la panne. Une caisse allemande n'annule pas encore un tel paiement.
+- En France le paiement est journalisé comme paiement, hors des totaux des ventes. En Allemagne, sous l'obligation de caisse enregistreuse, la TSE le signe d'abord comme encaissement d'une créance, avec le montant par moyen de paiement et sans ventilation de TVA (la TVA figurait sur la facture) ; son ticket porte les valeurs de la TSE et le code QR, ou la panne. Un paiement annulé est signé et journalisé de la même façon, sur un ticket à part qui cite le paiement et montre le montant en négatif.
 - Pour défaire un paiement, ouvrez son ticket dans **Tickets de caisse** et touchez **Annuler ce paiement** : ses moyens de paiement sont rendus depuis le tiroir de la caisse ouverte et le montant est de nouveau dû sur la facture. Le paiement le plus récent d'une facture s'annule en premier ; rien n'est supprimé des comptes.
 
 <!-- anchor: user.money.till-printer -->
@@ -2401,6 +2402,18 @@ Activez **Vendre hors ligne, en espèces seulement** (elle suppose la fonction d
 La caisse cherche d'elle-même sa connexion, et **Chercher la connexion maintenant** le fait aussitôt. Quand la connexion revient, les ventes sont envoyées dans l'ordre, chacune sous le numéro avec lequel elle a été faite : une vente déjà reçue n'est donc jamais comptée deux fois. La caisse indique alors combien ont été enregistrées et, pour chaque vente refusée par le serveur, pourquoi (par exemple le prix a changé au-delà de ce qui est permis, ou l'article n'est plus vendu) ; les espèces d'une vente refusée restent dans le comptage du tiroir. Si la session a été fermée entre-temps, la caisse dit : « La session a été fermée : ces ventes restent sur l'appareil pour un responsable. » Les ventes restent sur l'appareil jusqu'à ce qu'un responsable les ait traitées.
 
 Trois réglages de l'entreprise bornent ce qui est accepté : **La caisse peut vendre sans connexion pendant**, **Ventes sans connexion par session de caisse, au plus** et **Le prix d'une vente sans connexion peut différer de**. Si les données hors ligne de l'appareil sont illisibles, rien ne se vend hors ligne, et la caisse dit pourquoi. Des données écrites par une version plus récente de l'application attendent sa mise à jour : rien n'est supprimé. Si le stockage de l'appareil n'a pas répondu, **Relire** essaie à nouveau. Des données lisibles mais incohérentes sont réparées par un responsable avec **Réparer les données hors ligne** : chaque vente identifiable est gardée une fois et envoyée, et deux ventes différentes sous un même numéro sont retenues. Des données illisibles sont supprimées par un responsable avec **Supprimer les données hors ligne**, après un avertissement : leurs ventes ne sont pas envoyées. Avant une réparation ou une suppression, les données sont mises de côté sur l'appareil telles quelles, avec qui a décidé ; sans place pour cette copie, rien n'est supprimé. Seul qui peut configurer les caisses répare ou supprime ; un caissier apprend qu'un responsable décide.
+
+**Où les ventes sont gardées, et ce qui a été testé.** Garder une vente, rouvrir l'application, deux fenêtres ouvertes et la réparation ont été essayés sur le stockage que l'application utilise vraiment :
+
+| Appareil | Gardé dans | Testé |
+| --- | --- | --- |
+| Chrome | le stockage du navigateur, chiffré | automatiquement, à chaque modification de l'application |
+| Edge sur un Mac | le stockage du navigateur, chiffré | à la main |
+| Safari et Firefox | le stockage du navigateur, chiffré | pas encore |
+| L'application sur Android, iPhone et iPad | le trousseau de clés de l'appareil | pas encore |
+| L'application sur un ordinateur Mac, Windows ou Linux | le trousseau de clés de l'appareil | pas encore |
+
+Là où le tableau dit « pas encore », les mêmes règles s'appliquent, mais essayez une fois avec une petite vente avant de vous y fier.
 
 <!-- anchor: user.money.till.receipts -->
 ### Tickets et réponses de carte à la caisse
