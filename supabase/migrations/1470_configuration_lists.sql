@@ -860,6 +860,7 @@ $do$;
 -- What is new: what names a place waits for the plan, and the answer is kept with the application, because a business
 -- created from a configuration is told only its id. Its four refusals say the same sentences, which released apps read,
 -- and carry their codes now.
+-- restates 0230: 4 of 107 lines change
 CREATE OR REPLACE FUNCTION public.apply_workspace_template(p_workspace_id uuid, p_template_id uuid, p_groups text[] DEFAULT NULL::text[])
  RETURNS jsonb
  LANGUAGE plpgsql
