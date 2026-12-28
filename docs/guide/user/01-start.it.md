@@ -223,6 +223,7 @@ Gestisce una piccola attività o dirige una comunità e vuole uno spazio tutto S
 - La coppia le dà due spazi con lo stesso nome, uno per provare e uno reale. Li possiede entrambi.
 - Se la risposta si perde lungo il percorso, l'app conserva i suoi dati e propone **Riprova com'era**, così non crea mai lo spazio due volte.
 - Il nuovo spazio si apre non appena esiste. La sua configurazione è trattata nei capitoli per i proprietari.
+- Un server può essere pieno o chiuso alle nuove aziende. Il primo passo allora lo dice: chieda al gestore del server o colleghi un altro server.
 
 **Vedi anche:** [Configurare un'attività con la configurazione guidata dell'app](help:user.start.questionnaire) · [L'ID dello spazio](help:user.workspace.code)
 
