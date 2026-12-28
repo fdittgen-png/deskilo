@@ -245,6 +245,7 @@ select pg_temp.patch('public.standalone_invoice_deposit_lines(public.standalone_
 
 -- Whether a refused final invoice is refused because the rate changed since the deposit. Where a deposit keeps its rate that is
 -- left only for a deposit invoice whose percentage was not in force on its own day: a new rate entered late, for a day before it.
+-- restates 1471
 create or replace function public.deposit_rate_changed(p_draft public.standalone_invoice_drafts, p_preview jsonb)
 returns boolean language sql stable security definer set search_path = public as $fn$
   with line as (
@@ -304,5 +305,9 @@ returns boolean language sql stable security definer set search_path = public as
              group by o.line #>> '{commercial,deposit,invoice_id}'
             having bool_or(o.line #>> '{commercial,deposit,role}' = 'rate_off') and min(b.quantity) <> max(b.quantity)))
 $fn$;
+
+revoke execute on function public.deposit_rate_changed(public.standalone_invoice_drafts, jsonb) from public, anon;
+revoke execute on function public.invoice_line_due_at_delivery(jsonb) from public, anon;
+revoke execute on function public.credit_note_lacks_deposit_line(public.invoices, jsonb) from public, anon;
 
 select public.set_deskilo_schema_version(1472);

@@ -3,6 +3,7 @@
 -- rate it was paid with, the rest takes the rate of the day. The sold lines stay whole; beside them stands a pair of lines
 -- for the part paid in advance. An order and a quote, several rates, rounding, goods, credit notes, and a country whose
 -- rule is not recorded, where the refusal stays. Rolled back.
+begin;
 select plan(33);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
