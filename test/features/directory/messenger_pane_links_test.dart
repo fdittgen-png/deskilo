@@ -32,6 +32,9 @@ import 'package:go_router/go_router.dart';
 import '../../helpers/mock_providers.dart';
 
 const _other = 'https://other.example';
+
+/// The ids of the two installations, the same on every device.
+const _otherId = '00000000-0000-4000-8000-0000000000b2', _homeId = '00000000-0000-4000-8000-0000000000a1';
 const _wide = Size(1200, 900);
 
 Finder _key(String key) => find.byKey(ValueKey(key));
@@ -123,6 +126,7 @@ Future<ProviderContainer> _pump(
   WidgetTester tester, {
   required _Messenger home,
   required _Workspaces workspace,
+  FakeMessengerRepository? connected,
   bool personalShell = true,
   String location = '/',
 }) async {
@@ -149,13 +153,14 @@ Future<ProviderContainer> _pump(
       overrides: [
         ...standardTestOverrides(
           messenger: home,
-          messengers: {_other: FakeMessengerRepository()},
+          signedInAt: _homeId,
+          messengers: {_other: connected ?? FakeMessengerRepository()},
           workspace: workspace,
           connectedSources: [
             const ConnectedInstallation(
               endpoint: BackendEndpoint(_other, 'key'),
               account: 'u-remote',
-              installationId: 'inst-2',
+              installationId: _otherId,
             ),
           ],
         ),
@@ -361,6 +366,30 @@ void main() {
     ));
   });
 
+  testWidgets('a conversation of two in a business has the way to WhatsApp in Me too, and asks for the own number', (tester) async {
+    home.whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: '+33612345678', asked: true);
+    await _pump(tester, home: home, workspace: workspace);
+    await tester.tap(_key('inbox-entry-conv-2'));
+    await _settle(tester);
+    expect(_key('whatsapp-handover'), findsOneWidget);
+    expect(_key('whatsapp-asked'), findsOneWidget);
+  });
+
+  testWidgets('a conversation between two people has the way to WhatsApp, and a group has none', (tester) async {
+    home
+      ..whatsappAnswer = const WhatsappHandover(WhatsappState.ready, number: '+33612345678', asked: true)
+      ..inboxRows.add(_row(MessageContextKind.accountGroup, 'g-1', 'Climbers'));
+    await _pump(tester, home: home, workspace: workspace);
+    await tester.tap(_key('inbox-entry-c-ana'));
+    await _settle(tester);
+    expect(_key('whatsapp-handover'), findsOneWidget);
+    expect(_key('whatsapp-asked'), findsOneWidget);
+    await tester.tap(_key('inbox-entry-g-1'));
+    await _settle(tester);
+    expect(_key('whatsapp-handover'), findsNothing);
+    expect(_key('whatsapp-asked'), findsNothing);
+  });
+
   group('outside the personal shell', () {
     testWidgets('a link its source lists opens the conversation on its page', (
       tester,
@@ -405,6 +434,36 @@ void main() {
       );
       expect(find.text(_en.conversationLinkRefused), findsOneWidget);
       expect(_key('context-thread'), findsNothing);
+      expect(home.reads, isEmpty);
+    });
+
+    /// The address of the link to [id] on [installation], as the other one of the conversation gets it.
+    String named(String installation, String id) =>
+        '/?${ConversationLink.parameter}=${Uri.encodeComponent('$installation|account|$id')}';
+
+    testWidgets('a link that names my own installation opens the conversation there', (tester) async {
+      await _pump(tester, home: home, workspace: workspace, personalShell: false, location: named(_homeId, 'c-ana'));
+      expect(_key('context-thread'), findsOneWidget);
+      expect(home.reads, ['c-ana']);
+    });
+
+    testWidgets('a link that names a connected installation opens the conversation there and not one of mine', (tester) async {
+      // The same id on both servers: only the installation says which conversation is meant.
+      final connected = FakeMessengerRepository()..inboxRows.add(_row(MessageContextKind.account, 'c-ana', 'Ana', peer: 'ana'));
+      await _pump(tester,
+          home: home, workspace: workspace, connected: connected, personalShell: false, location: named(_otherId, 'c-ana'));
+      expect(_key('context-thread'), findsOneWidget);
+      expect(connected.reads, ['c-ana']);
+      expect(home.reads, isEmpty);
+    });
+
+    testWidgets('a link to an installation the person does not use opens no conversation', (tester) async {
+      await _pump(tester,
+          home: home,
+          workspace: workspace,
+          personalShell: false,
+          location: named('00000000-0000-4000-8000-0000000000c3', 'c-ana'));
+      expect(find.text(_en.conversationLinkRefused), findsOneWidget);
       expect(home.reads, isEmpty);
     });
 

@@ -81,6 +81,12 @@ ConnectedInstallation _server(String host) => ConnectedInstallation(
 );
 
 void main() {
+  testWidgets('the own WhatsApp number has its row whatever the business in front switched off', (tester) async {
+    await _open(tester, features: const {'whatsappIntegration': false});
+    await tapIn(tester, _list, _key('account-settings-tiles-whatsapp-title-profile'));
+    expect(_key('whatsapp-dialog-save'), findsOneWidget);
+  });
+
   testWidgets('one line of chips names the parts in the order of the page; a chip leads to its part, and the part a '
       'person has come to marks its chip', (tester) async {
     await _open(tester, size: const Size(390, 844));

@@ -6,6 +6,8 @@
 import 'package:deskilo/features/workspace/domain/conversation.dart';
 import 'package:deskilo/features/workspace/domain/member_note.dart';
 
+import 'demo_feature_gate.dart';
+import 'demo_workspace_domain.dart' show WorkspaceFeature;
 import 'fake_conversations.dart';
 import 'messenger/demo_messenger_domain.dart' show MessageContextKind;
 
@@ -75,6 +77,20 @@ extension DemoConversationVisibility on FakeConversations {
     if (n.toMemberId == me) return true;
     return n.toMemberId == null && (myMember.isAdmin || myMember.isOwner);
   }
+
+  /// What the messenger asks this business before words go along to WhatsApp: those of one of its conversations, and whether
+  /// it lets messages be passed on.
+  ({Map<String, String> Function(String) words, bool Function() passesOn}) get wordsForWhatsapp => (
+    words: wordsToTakeAlong,
+    passesOn: () => demoFeatureRefusal(this, WorkspaceFeature.messageForwarding) == null,
+  );
+
+  /// The words of the messages in conversation [id] the signed-in member may take along to WhatsApp: those they may read whose
+  /// author did not keep them back.
+  Map<String, String> wordsToTakeAlong(String id) => {
+    for (final n in conversationMessages[id] ?? const <MemberNote>[])
+      if (n.notice == null && !n.noForward && mayReadNote(n)) n.id: n.body,
+  };
 
   /// #4839 — this space's conversations as `my_inbox` lists them for the
   /// signed-in member: one row per thread they are in, with its newest

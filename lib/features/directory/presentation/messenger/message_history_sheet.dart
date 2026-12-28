@@ -53,6 +53,7 @@ class _MessageHistorySheet extends ConsumerWidget {
       MessageEventKind.forwardedFrom => l10n.messengerEventForwardedFrom(actor, e.targetLabel),
       MessageEventKind.deleted => l10n.messengerEventDeleted(actor),
       MessageEventKind.captured => l10n.messengerEventCaptured(actor),
+      MessageEventKind.whatsappAsked => l10n.messengerEventWhatsappAsked(actor),
       MessageEventKind.unknown => l10n.messengerEventOther(e.event, actor),
     };
   }
@@ -63,6 +64,7 @@ class _MessageHistorySheet extends ConsumerWidget {
     MessageEventKind.forwarded || MessageEventKind.forwardedFrom => Icons.shortcut,
     MessageEventKind.deleted => Icons.delete_outline,
     MessageEventKind.captured => Icons.screenshot_monitor_outlined,
+    MessageEventKind.whatsappAsked => Icons.contact_phone_outlined,
     MessageEventKind.unknown => Icons.circle_outlined,
   };
 

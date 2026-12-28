@@ -45236,6 +45236,10 @@
       }
     }
   },
+  "linkNotOpened": "The link did not open. No app on this device took it.",
+  "@linkNotOpened": {
+    "description": "Snack: a link to a web page, an e-mail or a telephone number was not opened by the system"
+  },
   "linkedAccountsIntro": "Sign into this account with any linked identity. The available providers depend on your server.",
   "@linkedAccountsIntro": {
     "description": "Shown as the text in linked accounts screen (auth)."
@@ -50996,6 +51000,15 @@
   "messengerEventSent": "Sent by {actor}",
   "@messengerEventSent": {
     "description": "History line: the message was sent (#1824)",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      }
+    }
+  },
+  "messengerEventWhatsappAsked": "{actor} asked for a WhatsApp number",
+  "@messengerEventWhatsappAsked": {
+    "description": "History line of a message",
     "placeholders": {
       "actor": {
         "type": "String"
@@ -102125,9 +102138,189 @@
   "@whatYouCanDoTitle": {
     "description": "#2085 giving roles: whatYouCanDoTitle"
   },
+  "whatsappAskOnly": "Only ask",
+  "@whatsappAskOnly": {
+    "description": "Asks for the number without sharing the own one"
+  },
+  "whatsappAsked": "{name} asks for your WhatsApp number.",
+  "@whatsappAsked": {
+    "description": "Above the input field of a conversation",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "whatsappFieldLabel": "WhatsApp number",
   "@whatsappFieldLabel": {
     "description": "Label of the WhatsApp number input"
+  },
+  "whatsappHandoverAbout": "About our conversation in DesKilo",
+  "@whatsappHandoverAbout": {
+    "description": "Going on in WhatsApp from a conversation: About"
+  },
+  "whatsappHandoverAboutBusiness": "About our conversation at {business}",
+  "@whatsappHandoverAboutBusiness": {
+    "description": "Going on in WhatsApp from a conversation: AboutBusiness",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverAboutPlace": "About {business}",
+  "@whatsappHandoverAboutPlace": {
+    "description": "First line of a text to a member met in the directory, without a conversation",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverAgreed": "Write down what was agreed",
+  "@whatsappHandoverAgreed": {
+    "description": "Going on in WhatsApp from a conversation: Agreed"
+  },
+  "whatsappHandoverAgreedPrefix": "From WhatsApp: ",
+  "@whatsappHandoverAgreedPrefix": {
+    "description": "Going on in WhatsApp from a conversation: AgreedPrefix"
+  },
+  "whatsappHandoverAskBody": "DesKilo can show you no number for this conversation. You can ask with a message, once a week.",
+  "@whatsappHandoverAskBody": {
+    "description": "Going on in WhatsApp from a conversation: AskBody"
+  },
+  "whatsappHandoverAskMessage": "Shall we go on in WhatsApp? You can enter your number here and choose who sees it: {link}",
+  "@whatsappHandoverAskMessage": {
+    "description": "Going on in WhatsApp from a conversation: AskMessage",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverAskSend": "Send",
+  "@whatsappHandoverAskSend": {
+    "description": "Going on in WhatsApp from a conversation: AskSend"
+  },
+  "whatsappHandoverAskTitle": "No WhatsApp number to use",
+  "@whatsappHandoverAskTitle": {
+    "description": "Going on in WhatsApp from a conversation: AskTitle"
+  },
+  "whatsappHandoverAskedAlready": "The question was already asked in the last seven days.",
+  "@whatsappHandoverAskedAlready": {
+    "description": "Going on in WhatsApp from a conversation: AskedAlready"
+  },
+  "whatsappHandoverChanged": "Something changed in the meantime. Please look at the text once more.",
+  "@whatsappHandoverChanged": {
+    "description": "The number or a quoted message changed while the sheet was open"
+  },
+  "whatsappHandoverContext": "Take the conversation along",
+  "@whatsappHandoverContext": {
+    "description": "Switch: the reference, the quotation and the link go along, or only what the person wrote"
+  },
+  "whatsappHandoverCopyNumber": "Copy number",
+  "@whatsappHandoverCopyNumber": {
+    "description": "Going on in WhatsApp from a conversation: CopyNumber"
+  },
+  "whatsappHandoverCopyText": "Copy text",
+  "@whatsappHandoverCopyText": {
+    "description": "Going on in WhatsApp from a conversation: CopyText"
+  },
+  "whatsappHandoverCount": "{count, plural, =0{No message} one{Last message} other{Last {count} messages}}",
+  "@whatsappHandoverCount": {
+    "description": "Going on in WhatsApp from a conversation: Count",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappHandoverFilmed": "While the screen is being recorded, DesKilo does not go on to WhatsApp.",
+  "@whatsappHandoverFilmed": {
+    "description": "Shown in place of the sheet while the screen is recorded"
+  },
+  "whatsappHandoverGoOn": "Go on in WhatsApp",
+  "@whatsappHandoverGoOn": {
+    "description": "Going on in WhatsApp from a conversation: GoOn"
+  },
+  "whatsappHandoverGone": "There is no WhatsApp number to use here any more.",
+  "@whatsappHandoverGone": {
+    "description": "The number is not available any more at the tap"
+  },
+  "whatsappHandoverLeftOut": "{count, plural, one{{count} message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}",
+  "@whatsappHandoverLeftOut": {
+    "description": "Going on in WhatsApp from a conversation: LeftOut",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappHandoverNotAsked": "DesKilo could not check this just now. Nothing was opened or copied. Please try again.",
+  "@whatsappHandoverNotAsked": {
+    "description": "The server could not be asked at the tap"
+  },
+  "whatsappHandoverNotCopied": "Copying did not work. Please select the text and copy it yourself.",
+  "@whatsappHandoverNotCopied": {
+    "description": "The clipboard refused"
+  },
+  "whatsappHandoverNotOpened": "WhatsApp could not be opened here. Copy the text and the number instead.",
+  "@whatsappHandoverNotOpened": {
+    "description": "Going on in WhatsApp from a conversation: NotOpened"
+  },
+  "whatsappHandoverNotice": "{name} went on in WhatsApp",
+  "@whatsappHandoverNotice": {
+    "description": "Going on in WhatsApp from a conversation: Notice",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverOpen": "Open WhatsApp",
+  "@whatsappHandoverOpen": {
+    "description": "Going on in WhatsApp from a conversation: Open"
+  },
+  "whatsappHandoverPrivacy": "You send it yourself in WhatsApp. DesKilo does not learn what is written there.",
+  "@whatsappHandoverPrivacy": {
+    "description": "Going on in WhatsApp from a conversation: Privacy"
+  },
+  "whatsappHandoverQuoteMine": "Me: {text}",
+  "@whatsappHandoverQuoteMine": {
+    "description": "Going on in WhatsApp from a conversation: QuoteMine",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverQuoteTheirs": "{name}: {text}",
+  "@whatsappHandoverQuoteTheirs": {
+    "description": "Going on in WhatsApp from a conversation: QuoteTheirs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappHandoverReady": "Everything is checked. Tap once more to open WhatsApp.",
+  "@whatsappHandoverReady": {
+    "description": "In a browser: the server confirmed the text and the number, and a second tap opens WhatsApp"
+  },
+  "whatsappHandoverText": "Text",
+  "@whatsappHandoverText": {
+    "description": "Going on in WhatsApp from a conversation: Text"
+  },
+  "whatsappHandoverTitle": "This goes along to WhatsApp",
+  "@whatsappHandoverTitle": {
+    "description": "Going on in WhatsApp from a conversation: Title"
+  },
+  "whatsappHandoverUnsure": "If WhatsApp did not open, copy the text here.",
+  "@whatsappHandoverUnsure": {
+    "description": "A browser does not say whether WhatsApp opened"
   },
   "whatsappHelper": "Optional. Visible to members of your places so they can reach you on WhatsApp. Leave empty to stop sharing it.",
   "@whatsappHelper": {
@@ -102137,9 +102330,34 @@
   "@whatsappHint": {
     "description": "Example number in international format; localized to a plausible local example"
   },
+  "whatsappNotNow": "Not now",
+  "@whatsappNotNow": {
+    "description": "Puts the question for the number away"
+  },
   "whatsappNotShared": "Not shared",
   "@whatsappNotShared": {
     "description": "Settings tile subtitle when no WhatsApp number is shared"
+  },
+  "whatsappNumberElsewhere": "This conversation is on {host}. Your number is saved there.",
+  "@whatsappNumberElsewhere": {
+    "description": "Above the field for the own WhatsApp number, opened from a conversation that another installation holds: where the number is saved",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappNumberFirst": "Please enter your WhatsApp number first.",
+  "@whatsappNumberFirst": {
+    "description": "Refusal: nothing to share"
+  },
+  "whatsappReturnQuestion": "Did you go on in WhatsApp?",
+  "@whatsappReturnQuestion": {
+    "description": "Asked once when the person is back in DesKilo"
+  },
+  "whatsappReturnYes": "Yes, note it",
+  "@whatsappReturnYes": {
+    "description": "Leaves the line that the person went on in WhatsApp"
   },
   "whatsappSaveFailed": "Could not save the WhatsApp number",
   "@whatsappSaveFailed": {
@@ -102148,6 +102366,86 @@
   "whatsappSaved": "WhatsApp number saved",
   "@whatsappSaved": {
     "description": "Success snackbar after saving or clearing the WhatsApp number"
+  },
+  "whatsappSavedTapAgain": "Your number is saved. Please tap “{action}” again.",
+  "@whatsappSavedTapAgain": {
+    "description": "Snack: the own WhatsApp number was just saved, but the server did not answer with it, so WhatsApp was not opened; action is the text of whatsappHandoverGoOn",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShareAndAsk": "Share my number with {name} and ask for theirs",
+  "@whatsappShareAndAsk": {
+    "description": "Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShareAskBody": "You can share your own WhatsApp number with {name} at the same time. Only {name} sees it, and you can take it back at any time.",
+  "@whatsappShareAskBody": {
+    "description": "Explains sharing the own number with one person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShareAskMessage": "Shall we go on in WhatsApp? I have shared my number with you. You can enter yours here and choose who sees it: {link}",
+  "@whatsappShareAskMessage": {
+    "description": "The message that asks, when the own number was shared with it",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShareWith": "Share my number with {name}",
+  "@whatsappShareWith": {
+    "description": "Button in a conversation: shares the own WhatsApp number with this one person only",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappShared": "Your number is shared",
+  "@whatsappShared": {
+    "description": "In the head of a conversation whose other one sees the own number by a share"
+  },
+  "whatsappSharedBody": "{name} sees your WhatsApp number, whatever you chose under Who sees me. You can take it back at any time.",
+  "@whatsappSharedBody": {
+    "description": "Explains a share with one person",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappSharedWith": "{count, plural, =0{Shared with nobody} one{Shared with {count} person} other{Shared with {count} people}}",
+  "@whatsappSharedWith": {
+    "description": "Me, Who sees what: with how many people the WhatsApp number is shared one by one",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappSharesUnread": "With whom you share your number on {host} cannot be read now.",
+  "@whatsappSharesUnread": {
+    "description": "Me, Who sees me: another installation of the person did not answer, so its shares are not known",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappTakeBack": "Take back",
+  "@whatsappTakeBack": {
+    "description": "Ends the share of the own number"
   },
   "whatsappTitle": "WhatsApp",
   "@whatsappTitle": {

@@ -19,6 +19,8 @@ import 'messenger_kinds.dart';
 import 'messenger_wire.dart';
 
 export 'messenger_kinds.dart';
+export 'whatsapp_draft.dart';
+export 'whatsapp_handover.dart';
 
 /// One row of the unified inbox: a conversation on ONE server.
 class InboxEntry {
@@ -169,7 +171,7 @@ class ForwardOrigin {
 }
 
 /// What a system line in a conversation says happened.
-enum NoticeKind { forwarded, captured }
+enum NoticeKind { forwarded, captured, whatsapp }
 
 /// A system line: somebody forwarded a message of this conversation, or
 /// took a screenshot of it. Never offered actions — it is not a message
@@ -186,6 +188,7 @@ class MessageNotice {
     final kind = switch (value['kind']) {
       'forwarded' => NoticeKind.forwarded,
       'captured' => NoticeKind.captured,
+      'whatsapp' => NoticeKind.whatsapp,
       _ => null,
     };
     if (kind == null) return null;

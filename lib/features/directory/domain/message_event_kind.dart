@@ -14,6 +14,9 @@ enum MessageEventKind {
   deleted('deleted'),
   captured('captured'),
 
+  /// The message asked for a WhatsApp number.
+  whatsappAsked('whatsapp_asked'),
+
   /// An event this app does not word.
   unknown('');
 

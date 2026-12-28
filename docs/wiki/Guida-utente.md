@@ -1726,6 +1726,9 @@ Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o ser
 - Solo le persone di una conversazione possono aprirla; i proprietari e gli amministratori di un'attività non possono leggerla. I messaggi non sono cifrati end-to-end: chi gestisce il server su cui vive una conversazione può tecnicamente accedervi. Veda [I suoi dati, i suoi diritti](#i-suoi-dati-i-suoi-diritti).
 - Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta colorata una volta letto. Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
 - Dallo spazio di lavoro, **Apri i miei messaggi** (in Avvisi) porta qui.
+- In una conversazione a due, **Continua su WhatsApp** apre WhatsApp con il numero dell'altra persona, se le permette di vederlo. Prima legge e cambia il testo. DesKilo non sa che cosa vi scrive.
+- Tornando in DesKilo può annotare di aver continuato lì, o scrivere ciò che è stato concordato. Senza la sua risposta non viene scritto nulla.
+- Se non vede alcun numero, può chiederlo una volta alla settimana e condividere insieme il suo solo con quella persona. **Il Suo numero è condiviso**, nella conversazione, permette di ritirarlo.
 
 **Vedi anche:** [Scrivere a un membro](#scrivere-a-un-membro) · [Avviare una conversazione o un gruppo](#avviare-una-conversazione-o-un-gruppo)
 
@@ -2111,7 +2114,7 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 
 - Indica **Non condiviso** finché non lo imposta.
 - Chi vede il numero si decide sotto **Chi può vedere i miei recapiti?** in [Chi mi vede](#scegliere-chi-mi-vede).
-- La riga compare solo quando il suo spazio di lavoro usa WhatsApp.
+- Può anche condividere il numero con una sola persona, dalla conversazione con lei, qualunque sia quella scelta. **Condiviso con … persone** in [Chi mi vede](#scegliere-chi-mi-vede) le elenca, ognuna con **Ritira**.
 
 **Vedi anche:** [Chi mi vede](#scegliere-chi-mi-vede)
 

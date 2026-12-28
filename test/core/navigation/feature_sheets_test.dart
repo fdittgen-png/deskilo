@@ -10,6 +10,7 @@ import 'package:deskilo/core/navigation/feature_sheets.dart';
 import 'package:deskilo/features/calendar/presentation/widgets/access_sheet.dart';
 import 'package:deskilo/features/members/presentation/member_profile_link.dart'
     as members;
+import 'package:deskilo/features/profile/presentation/widgets/whatsapp_dialog.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/setting_edit_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -90,5 +91,6 @@ void main() {
       isTrue,
     );
     expect(container.read(settingEditOpenerProvider), SettingEditSheet.openKey);
+    expect(container.read(whatsappNumberOpenerProvider), WhatsappDialog.ask);
   });
 }

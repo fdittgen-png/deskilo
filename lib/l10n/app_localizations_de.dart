@@ -34122,6 +34122,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get linkNotOpened =>
+      'Der Link wurde nicht geöffnet. Keine App auf diesem Gerät hat ihn angenommen.';
+
+  @override
   String get linkedAccountsIntro =>
       'Melden Sie sich mit einer verknüpften Identität bei diesem Konto an. Die verfügbaren Anbieter hängen von Ihrem Server ab.';
 
@@ -38468,6 +38472,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String messengerEventSent(String actor) {
     return 'Gesendet von $actor';
+  }
+
+  @override
+  String messengerEventWhatsappAsked(String actor) {
+    return '$actor hat nach einer WhatsApp-Nummer gefragt';
   }
 
   @override
@@ -78895,7 +78904,149 @@ class AppLocalizationsDe extends AppLocalizations {
   String get whatYouCanDoTitle => 'Was Sie hier tun können';
 
   @override
+  String get whatsappAskOnly => 'Nur fragen';
+
+  @override
+  String whatsappAsked(String name) {
+    return '$name fragt nach Ihrer WhatsApp-Nummer.';
+  }
+
+  @override
   String get whatsappFieldLabel => 'WhatsApp-Nummer';
+
+  @override
+  String get whatsappHandoverAbout => 'Zu unserem Gespräch in DesKilo';
+
+  @override
+  String whatsappHandoverAboutBusiness(String business) {
+    return 'Zu unserem Gespräch bei $business';
+  }
+
+  @override
+  String whatsappHandoverAboutPlace(String business) {
+    return 'Zu $business';
+  }
+
+  @override
+  String get whatsappHandoverAgreed => 'Festhalten, was vereinbart wurde';
+
+  @override
+  String get whatsappHandoverAgreedPrefix => 'Aus WhatsApp: ';
+
+  @override
+  String get whatsappHandoverAskBody =>
+      'DesKilo kann Ihnen für dieses Gespräch keine Nummer zeigen. Sie können mit einer Nachricht danach fragen, einmal in der Woche.';
+
+  @override
+  String whatsappHandoverAskMessage(String link) {
+    return 'Wollen wir in WhatsApp weiterschreiben? Hier können Sie Ihre Nummer eintragen und wählen, wer sie sieht: $link';
+  }
+
+  @override
+  String get whatsappHandoverAskSend => 'Senden';
+
+  @override
+  String get whatsappHandoverAskTitle => 'Keine WhatsApp-Nummer verfügbar';
+
+  @override
+  String get whatsappHandoverAskedAlready =>
+      'Danach wurde in den letzten sieben Tagen schon gefragt.';
+
+  @override
+  String get whatsappHandoverChanged =>
+      'Inzwischen hat sich etwas geändert. Bitte sehen Sie den Text noch einmal an.';
+
+  @override
+  String get whatsappHandoverContext => 'Das Gespräch mitnehmen';
+
+  @override
+  String get whatsappHandoverCopyNumber => 'Nummer kopieren';
+
+  @override
+  String get whatsappHandoverCopyText => 'Text kopieren';
+
+  @override
+  String whatsappHandoverCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Letzte $count Nachrichten',
+      one: 'Letzte Nachricht',
+      zero: 'Keine Nachricht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappHandoverFilmed =>
+      'Solange der Bildschirm aufgezeichnet wird, geht es nicht zu WhatsApp weiter.';
+
+  @override
+  String get whatsappHandoverGoOn => 'In WhatsApp weiter';
+
+  @override
+  String get whatsappHandoverGone =>
+      'Hier steht keine WhatsApp-Nummer mehr zur Verfügung.';
+
+  @override
+  String whatsappHandoverLeftOut(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Nachrichten dürfen nicht weitergeleitet werden und bleiben hier.',
+      one: '$count Nachricht darf nicht weitergeleitet werden und bleibt hier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappHandoverNotAsked =>
+      'DesKilo konnte das gerade nicht prüfen. Es wurde nichts geöffnet und nichts kopiert. Bitte versuchen Sie es noch einmal.';
+
+  @override
+  String get whatsappHandoverNotCopied =>
+      'Das Kopieren hat nicht geklappt. Bitte markieren Sie den Text und kopieren Sie ihn selbst.';
+
+  @override
+  String get whatsappHandoverNotOpened =>
+      'WhatsApp ließ sich hier nicht öffnen. Kopieren Sie stattdessen den Text und die Nummer.';
+
+  @override
+  String whatsappHandoverNotice(String name) {
+    return '$name hat in WhatsApp weitergeschrieben';
+  }
+
+  @override
+  String get whatsappHandoverOpen => 'WhatsApp öffnen';
+
+  @override
+  String get whatsappHandoverPrivacy =>
+      'Sie senden es selbst in WhatsApp. DesKilo erfährt nicht, was dort geschrieben wird.';
+
+  @override
+  String whatsappHandoverQuoteMine(String text) {
+    return 'Ich: $text';
+  }
+
+  @override
+  String whatsappHandoverQuoteTheirs(String name, String text) {
+    return '$name: $text';
+  }
+
+  @override
+  String get whatsappHandoverReady =>
+      'Alles ist geprüft. Tippen Sie noch einmal, um WhatsApp zu öffnen.';
+
+  @override
+  String get whatsappHandoverText => 'Ihr Text';
+
+  @override
+  String get whatsappHandoverTitle => 'Das geht mit zu WhatsApp';
+
+  @override
+  String get whatsappHandoverUnsure =>
+      'Falls WhatsApp nicht aufgegangen ist, kopieren Sie den Text hier.';
 
   @override
   String get whatsappHelper =>
@@ -78905,7 +79056,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get whatsappHint => '+49 151 23456789';
 
   @override
+  String get whatsappNotNow => 'Jetzt nicht';
+
+  @override
   String get whatsappNotShared => 'Nicht geteilt';
+
+  @override
+  String whatsappNumberElsewhere(String host) {
+    return 'Diese Unterhaltung liegt auf $host. Ihre Nummer wird dort gespeichert.';
+  }
+
+  @override
+  String get whatsappNumberFirst =>
+      'Bitte tragen Sie zuerst Ihre WhatsApp-Nummer ein.';
+
+  @override
+  String get whatsappReturnQuestion =>
+      'Haben Sie in WhatsApp weitergeschrieben?';
+
+  @override
+  String get whatsappReturnYes => 'Ja, vermerken';
 
   @override
   String get whatsappSaveFailed =>
@@ -78913,6 +79083,59 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get whatsappSaved => 'WhatsApp-Nummer gespeichert';
+
+  @override
+  String whatsappSavedTapAgain(String action) {
+    return 'Ihre Nummer ist gespeichert. Bitte tippen Sie noch einmal auf „$action“.';
+  }
+
+  @override
+  String whatsappShareAndAsk(String name) {
+    return 'Meine Nummer mit $name teilen und nach der anderen fragen';
+  }
+
+  @override
+  String whatsappShareAskBody(String name) {
+    return 'Sie können dabei Ihre eigene WhatsApp-Nummer mit $name teilen. Nur $name sieht sie, und Sie können das jederzeit zurücknehmen.';
+  }
+
+  @override
+  String whatsappShareAskMessage(String link) {
+    return 'Wollen wir in WhatsApp weiterschreiben? Meine Nummer habe ich mit Ihnen geteilt. Hier können Sie Ihre eintragen und wählen, wer sie sieht: $link';
+  }
+
+  @override
+  String whatsappShareWith(String name) {
+    return 'Meine Nummer mit $name teilen';
+  }
+
+  @override
+  String get whatsappShared => 'Ihre Nummer ist geteilt';
+
+  @override
+  String whatsappSharedBody(String name) {
+    return '$name sieht Ihre WhatsApp-Nummer, unabhängig davon, was Sie unter „Wer mich sieht“ gewählt haben. Sie können das jederzeit zurücknehmen.';
+  }
+
+  @override
+  String whatsappSharedWith(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mit $count Personen geteilt',
+      one: 'Mit $count Person geteilt',
+      zero: 'Mit niemandem geteilt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String whatsappSharesUnread(String host) {
+    return 'Mit wem Sie Ihre Nummer auf $host teilen, lässt sich gerade nicht lesen.';
+  }
+
+  @override
+  String get whatsappTakeBack => 'Zurücknehmen';
 
   @override
   String get whatsappTitle => 'WhatsApp';

@@ -51716,6 +51716,12 @@ abstract class AppLocalizations {
   /// **'On since {date}, switched on by {person}.'**
   String linkAutoAcceptSinceBy(String date, String person);
 
+  /// Snack: a link to a web page, an e-mail or a telephone number was not opened by the system
+  ///
+  /// In en, this message translates to:
+  /// **'The link did not open. No app on this device took it.'**
+  String get linkNotOpened;
+
   /// Shown as the text in linked accounts screen (auth).
   ///
   /// In en, this message translates to:
@@ -58597,6 +58603,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent by {actor}'**
   String messengerEventSent(String actor);
+
+  /// History line of a message
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} asked for a WhatsApp number'**
+  String messengerEventWhatsappAsked(String actor);
 
   /// Action: forward a message into another conversation (#1824)
   ///
@@ -119089,11 +119101,209 @@ abstract class AppLocalizations {
   /// **'What you can do here'**
   String get whatYouCanDoTitle;
 
+  /// Asks for the number without sharing the own one
+  ///
+  /// In en, this message translates to:
+  /// **'Only ask'**
+  String get whatsappAskOnly;
+
+  /// Above the input field of a conversation
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asks for your WhatsApp number.'**
+  String whatsappAsked(String name);
+
   /// Label of the WhatsApp number input
   ///
   /// In en, this message translates to:
   /// **'WhatsApp number'**
   String get whatsappFieldLabel;
+
+  /// Going on in WhatsApp from a conversation: About
+  ///
+  /// In en, this message translates to:
+  /// **'About our conversation in DesKilo'**
+  String get whatsappHandoverAbout;
+
+  /// Going on in WhatsApp from a conversation: AboutBusiness
+  ///
+  /// In en, this message translates to:
+  /// **'About our conversation at {business}'**
+  String whatsappHandoverAboutBusiness(String business);
+
+  /// First line of a text to a member met in the directory, without a conversation
+  ///
+  /// In en, this message translates to:
+  /// **'About {business}'**
+  String whatsappHandoverAboutPlace(String business);
+
+  /// Going on in WhatsApp from a conversation: Agreed
+  ///
+  /// In en, this message translates to:
+  /// **'Write down what was agreed'**
+  String get whatsappHandoverAgreed;
+
+  /// Going on in WhatsApp from a conversation: AgreedPrefix
+  ///
+  /// In en, this message translates to:
+  /// **'From WhatsApp: '**
+  String get whatsappHandoverAgreedPrefix;
+
+  /// Going on in WhatsApp from a conversation: AskBody
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo can show you no number for this conversation. You can ask with a message, once a week.'**
+  String get whatsappHandoverAskBody;
+
+  /// Going on in WhatsApp from a conversation: AskMessage
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we go on in WhatsApp? You can enter your number here and choose who sees it: {link}'**
+  String whatsappHandoverAskMessage(String link);
+
+  /// Going on in WhatsApp from a conversation: AskSend
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get whatsappHandoverAskSend;
+
+  /// Going on in WhatsApp from a conversation: AskTitle
+  ///
+  /// In en, this message translates to:
+  /// **'No WhatsApp number to use'**
+  String get whatsappHandoverAskTitle;
+
+  /// Going on in WhatsApp from a conversation: AskedAlready
+  ///
+  /// In en, this message translates to:
+  /// **'The question was already asked in the last seven days.'**
+  String get whatsappHandoverAskedAlready;
+
+  /// The number or a quoted message changed while the sheet was open
+  ///
+  /// In en, this message translates to:
+  /// **'Something changed in the meantime. Please look at the text once more.'**
+  String get whatsappHandoverChanged;
+
+  /// Switch: the reference, the quotation and the link go along, or only what the person wrote
+  ///
+  /// In en, this message translates to:
+  /// **'Take the conversation along'**
+  String get whatsappHandoverContext;
+
+  /// Going on in WhatsApp from a conversation: CopyNumber
+  ///
+  /// In en, this message translates to:
+  /// **'Copy number'**
+  String get whatsappHandoverCopyNumber;
+
+  /// Going on in WhatsApp from a conversation: CopyText
+  ///
+  /// In en, this message translates to:
+  /// **'Copy text'**
+  String get whatsappHandoverCopyText;
+
+  /// Going on in WhatsApp from a conversation: Count
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No message} one{Last message} other{Last {count} messages}}'**
+  String whatsappHandoverCount(int count);
+
+  /// Shown in place of the sheet while the screen is recorded
+  ///
+  /// In en, this message translates to:
+  /// **'While the screen is being recorded, DesKilo does not go on to WhatsApp.'**
+  String get whatsappHandoverFilmed;
+
+  /// Going on in WhatsApp from a conversation: GoOn
+  ///
+  /// In en, this message translates to:
+  /// **'Go on in WhatsApp'**
+  String get whatsappHandoverGoOn;
+
+  /// The number is not available any more at the tap
+  ///
+  /// In en, this message translates to:
+  /// **'There is no WhatsApp number to use here any more.'**
+  String get whatsappHandoverGone;
+
+  /// Going on in WhatsApp from a conversation: LeftOut
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} message may not be forwarded and stays here.} other{{count} messages may not be forwarded and stay here.}}'**
+  String whatsappHandoverLeftOut(int count);
+
+  /// The server could not be asked at the tap
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo could not check this just now. Nothing was opened or copied. Please try again.'**
+  String get whatsappHandoverNotAsked;
+
+  /// The clipboard refused
+  ///
+  /// In en, this message translates to:
+  /// **'Copying did not work. Please select the text and copy it yourself.'**
+  String get whatsappHandoverNotCopied;
+
+  /// Going on in WhatsApp from a conversation: NotOpened
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp could not be opened here. Copy the text and the number instead.'**
+  String get whatsappHandoverNotOpened;
+
+  /// Going on in WhatsApp from a conversation: Notice
+  ///
+  /// In en, this message translates to:
+  /// **'{name} went on in WhatsApp'**
+  String whatsappHandoverNotice(String name);
+
+  /// Going on in WhatsApp from a conversation: Open
+  ///
+  /// In en, this message translates to:
+  /// **'Open WhatsApp'**
+  String get whatsappHandoverOpen;
+
+  /// Going on in WhatsApp from a conversation: Privacy
+  ///
+  /// In en, this message translates to:
+  /// **'You send it yourself in WhatsApp. DesKilo does not learn what is written there.'**
+  String get whatsappHandoverPrivacy;
+
+  /// Going on in WhatsApp from a conversation: QuoteMine
+  ///
+  /// In en, this message translates to:
+  /// **'Me: {text}'**
+  String whatsappHandoverQuoteMine(String text);
+
+  /// Going on in WhatsApp from a conversation: QuoteTheirs
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: {text}'**
+  String whatsappHandoverQuoteTheirs(String name, String text);
+
+  /// In a browser: the server confirmed the text and the number, and a second tap opens WhatsApp
+  ///
+  /// In en, this message translates to:
+  /// **'Everything is checked. Tap once more to open WhatsApp.'**
+  String get whatsappHandoverReady;
+
+  /// Going on in WhatsApp from a conversation: Text
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get whatsappHandoverText;
+
+  /// Going on in WhatsApp from a conversation: Title
+  ///
+  /// In en, this message translates to:
+  /// **'This goes along to WhatsApp'**
+  String get whatsappHandoverTitle;
+
+  /// A browser does not say whether WhatsApp opened
+  ///
+  /// In en, this message translates to:
+  /// **'If WhatsApp did not open, copy the text here.'**
+  String get whatsappHandoverUnsure;
 
   /// Helper text under the WhatsApp input explaining opt-in visibility and how to clear
   ///
@@ -119107,11 +119317,41 @@ abstract class AppLocalizations {
   /// **'+44 7912 345678'**
   String get whatsappHint;
 
+  /// Puts the question for the number away
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get whatsappNotNow;
+
   /// Settings tile subtitle when no WhatsApp number is shared
   ///
   /// In en, this message translates to:
   /// **'Not shared'**
   String get whatsappNotShared;
+
+  /// Above the field for the own WhatsApp number, opened from a conversation that another installation holds: where the number is saved
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is on {host}. Your number is saved there.'**
+  String whatsappNumberElsewhere(String host);
+
+  /// Refusal: nothing to share
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your WhatsApp number first.'**
+  String get whatsappNumberFirst;
+
+  /// Asked once when the person is back in DesKilo
+  ///
+  /// In en, this message translates to:
+  /// **'Did you go on in WhatsApp?'**
+  String get whatsappReturnQuestion;
+
+  /// Leaves the line that the person went on in WhatsApp
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, note it'**
+  String get whatsappReturnYes;
 
   /// Error snackbar when saving the WhatsApp number fails
   ///
@@ -119124,6 +119364,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'WhatsApp number saved'**
   String get whatsappSaved;
+
+  /// Snack: the own WhatsApp number was just saved, but the server did not answer with it, so WhatsApp was not opened; action is the text of whatsappHandoverGoOn
+  ///
+  /// In en, this message translates to:
+  /// **'Your number is saved. Please tap “{action}” again.'**
+  String whatsappSavedTapAgain(String action);
+
+  /// Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs
+  ///
+  /// In en, this message translates to:
+  /// **'Share my number with {name} and ask for theirs'**
+  String whatsappShareAndAsk(String name);
+
+  /// Explains sharing the own number with one person
+  ///
+  /// In en, this message translates to:
+  /// **'You can share your own WhatsApp number with {name} at the same time. Only {name} sees it, and you can take it back at any time.'**
+  String whatsappShareAskBody(String name);
+
+  /// The message that asks, when the own number was shared with it
+  ///
+  /// In en, this message translates to:
+  /// **'Shall we go on in WhatsApp? I have shared my number with you. You can enter yours here and choose who sees it: {link}'**
+  String whatsappShareAskMessage(String link);
+
+  /// Button in a conversation: shares the own WhatsApp number with this one person only
+  ///
+  /// In en, this message translates to:
+  /// **'Share my number with {name}'**
+  String whatsappShareWith(String name);
+
+  /// In the head of a conversation whose other one sees the own number by a share
+  ///
+  /// In en, this message translates to:
+  /// **'Your number is shared'**
+  String get whatsappShared;
+
+  /// Explains a share with one person
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sees your WhatsApp number, whatever you chose under Who sees me. You can take it back at any time.'**
+  String whatsappSharedBody(String name);
+
+  /// Me, Who sees what: with how many people the WhatsApp number is shared one by one
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Shared with nobody} one{Shared with {count} person} other{Shared with {count} people}}'**
+  String whatsappSharedWith(int count);
+
+  /// Me, Who sees me: another installation of the person did not answer, so its shares are not known
+  ///
+  /// In en, this message translates to:
+  /// **'With whom you share your number on {host} cannot be read now.'**
+  String whatsappSharesUnread(String host);
+
+  /// Ends the share of the own number
+  ///
+  /// In en, this message translates to:
+  /// **'Take back'**
+  String get whatsappTakeBack;
 
   /// Settings tile and dialog title of the opt-in WhatsApp number on my profile (#223)
   ///

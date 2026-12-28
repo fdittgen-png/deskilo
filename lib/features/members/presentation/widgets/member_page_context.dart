@@ -3,9 +3,7 @@
 // Split out of member_page (was a part file).
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../../../core/links/link_launcher.dart';
-import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_snack.dart';
+import '../../../../core/links/open_outside.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../workspace/domain/booking_policies.dart';
 import '../../../workspace/domain/member.dart';
@@ -30,7 +28,7 @@ class MemberPageContext {
     required this.pending,
     required this.canAdmin,
     required this.isOwner,
-    required this.whatsappUri,
+    required this.onWhatsapp,
     required this.canMessage,
     required this.servicesOn,
     required this.reportsOn,
@@ -56,7 +54,9 @@ class MemberPageContext {
   final bool pending;
   final bool canAdmin;
   final bool isOwner;
-  final Uri? whatsappUri;
+
+  /// Goes on in WhatsApp with the member; null without a number, or where the business switched WhatsApp off.
+  final VoidCallback? onWhatsapp;
   final bool canMessage;
   final bool servicesOn;
   final bool reportsOn;
@@ -66,20 +66,6 @@ class MemberPageContext {
   final bool rolesOn;
   final bool negotiationVisible;
 
-  /// Opens [uri] with the platform; a refusal is traced and told.
-  Future<void> launch(Uri uri) async {
-    try {
-      final handled = await ref.read(linkLauncherProvider)(uri);
-      if (!handled) throw StateError('no handler for $uri');
-    } on Object catch (e, st) {
-      TraceLogger.instance.error(
-        'members',
-        'link launch failed',
-        error: e,
-        stackTrace: st,
-      );
-      if (!context.mounted) return;
-      AppSnack.error(context, l10n.workspaceGenericError);
-    }
-  }
+  /// Opens [uri] with the platform; a refusal is traced without the address, and told.
+  Future<void> launch(Uri uri) => openOutside(context, ref, uri, domain: 'members');
 }

@@ -46,7 +46,9 @@ language sql immutable as $q$
     ('move_payment_credit_v1',
      'reads the receiving member''s name only for the moved credit''s ledger description; access is decided before, by bank_import_actor(issueInvoices), never by a profile column'),
     ('bank_statement_lines_v1',
-     'shows the customer''s name through profile_full_name beside a payment and, BK1 (#5213), a declared payment; access is decided before, by the statement''s workspace rights (viewFinances, issueInvoices, recordOutgoingPayments), never by a profile column');
+     'shows the customer''s name through profile_full_name beside a payment and, BK1 (#5213), a declared payment; access is decided before, by the statement''s workspace rights (viewFinances, issueInvoices, recordOutgoingPayments), never by a profile column'),
+    ('whatsapp_share_v1',
+     'asks whether the caller has a number of their own to share, and says so when there is none; whom it may be shared with is decided by the conversation, the block list and the feature, never by a profile column');
 $q$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 

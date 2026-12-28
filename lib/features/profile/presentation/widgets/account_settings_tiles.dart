@@ -249,9 +249,9 @@ List<Widget> accountSettingsTiles(
     // features say; a business's own screen stays behind its feature below.
     if (account) const RegionalFormatsSection(route: Routes.meFormats),
     if (identity) _identityTile(context, ref, myProfile),
-    // Opt-in WhatsApp number on my profile (#223), shared with members of
-    // my workspaces. Rides the whatsappIntegration feature.
-    if (profile && features.contains(WorkspaceFeature.whatsappIntegration))
+    // The own WhatsApp number belongs to the person: its row shows whatever
+    // the business in front switched off, and without a business too.
+    if (profile)
       HelpRow(
         key: ValueKey('account-settings-tiles-whatsapp-title-${only?.name}'),
         leading: const RowSign(Icons.chat_outlined),

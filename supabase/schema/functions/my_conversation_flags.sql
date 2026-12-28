@@ -22,7 +22,7 @@ begin
            coalesce(last.created_at, c.last_message_at) as last_at,
            (select count(*)::int from public.member_notes n
              where n.conversation_id = c.id and n.from_member_id <> me.id
-               and n.created_at > coalesce(mine.last_read_at, '-infinity')) as unread,
+               and n.notice ->> 'kind' is distinct from 'whatsapp' and n.created_at > coalesce(mine.last_read_at, '-infinity')) as unread,
            null::uuid as peer_id,
            (mine.pinned_at is not null) as pinned,
            mine.muted as muted,
