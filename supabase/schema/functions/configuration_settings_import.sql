@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.configuration_settings_import(p_workspace_id u
 AS $function$
 declare
   v_out jsonb := '[]'::jsonb; v_row jsonb; v_code text; v_kind text := nullif(p_ws->>'business_kind', '');
-  v_own text := public.setting_value(p_workspace_id, 'business.kind') #>> '{}'; d public.setting_definitions;
+  v_own text := public.setup_main_kind(p_workspace_id); d public.setting_definitions;
 begin
   if v_kind is not null then
     if not exists (select 1 from public.business_kinds k where k.code = v_kind and k.active) then v_code := 'unknown_here';

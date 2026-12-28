@@ -10,8 +10,10 @@
 //
 //   dart run tool/build_builtin_templates.dart          # rewrite the files
 //   dart run tool/build_builtin_templates.dart --check  # exit 1 on drift
+//   dart run tool/build_builtin_templates.dart --sql KEY...  # what a migration inserts
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' show min;
 
 import 'package:deskilo/features/workspace/domain/template_feature_profile.dart';
 
@@ -94,7 +96,55 @@ String templateReview(Map<String, dynamic> template) {
   return b.toString();
 }
 
+/// The statement a migration carries for the builtin [t]: the payload of its
+/// file, put in or brought up to date by its key.
+String templateInsert(Map<String, dynamic> t) {
+  String text(Object? v) => "'${'$v'.replaceAll("'", "''")}'";
+  String list(String key) => text('{${(t[key] as List? ?? const []).join(',')}}');
+  String body(String tag, Object? v) => '\$$tag\$${jsonEncode(v)}\$$tag\$::jsonb';
+  const columns = ['name', 'description', 'sort_order', 'visibility', 'schema_version', 'tags', 'kinds', 'entities',
+    'floor_plan', 'configuration', 'words'];
+  return 'insert into public.workspace_templates (key, ${columns.join(', ')})\n'
+      "values (${text(t['key'])}, ${text(t['name'])}, ${text(t['description'])}, ${t['sort_order']}, 'builtin', "
+      "${t['schema_version']}, ${list('tags')}, ${list('kinds')}, ${list('entities')},\n"
+      "  ${body('tpl', t['floor_plan'])},\n"
+      "  ${body('cfg', t['configuration'])},\n"
+      "  ${body('words', t['words'] ?? const <String, Object?>{})})\n"
+      'on conflict (key) where owner_workspace_id is null do update set ${[for (final c in columns) '$c = excluded.$c'].join(', ')};\n';
+}
+
+/// Where the Demo keeps the configurations it shows.
+const _demoFile = 'lib/core/demo/data/demo_ready_templates.g.dart';
+
+/// The Dart file with the ready-made configurations of the Demo, written from the same files the server gets.
+String demoTemplates() {
+  final out = StringBuffer('// SPDX-License-Identifier: AGPL-3.0-or-later\n'
+      '// Written by tool/build_builtin_templates.dart from supabase/templates: never edited by hand.\n\n'
+      '/// The ready-made configurations the Demo holds, as the files state them.\n'
+      'const demoReadyTemplates = <String>[\n');
+  for (final key in const ['ready_studio', 'ready_salon', 'ready_shop']) {
+    final json = jsonEncode(jsonDecode(File('$_builtinDir/$key.json').readAsStringSync()));
+    for (var from = 0; from < json.length;) {
+      var to = min(from + 105, json.length);
+      // a line that ends with an apostrophe would close its own string too early
+      while (to < json.length && json[to - 1] == "'") {
+        to++;
+      }
+      out.write("  r'''${json.substring(from, to)}'''${to == json.length ? ',' : ''}\n");
+      from = to;
+    }
+  }
+  return (out..write('];\n')).toString();
+}
+
 void main(List<String> args) {
+  if (args.contains('--sql')) {
+    for (final key in args.where((a) => a != '--sql')) {
+      stdout.write(templateInsert(
+          Map<String, dynamic>.from(jsonDecode(File('$_builtinDir/$key.json').readAsStringSync()) as Map)));
+    }
+    return;
+  }
   final check = args.contains('--check');
   var drift = false;
   void write(File file, String out) {
@@ -135,5 +185,6 @@ void main(List<String> args) {
       }
     }
   }
+  write(File(_demoFile), demoTemplates());
   if (check && drift) exit(1);
 }

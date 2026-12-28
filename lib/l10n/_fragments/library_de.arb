@@ -24,7 +24,7 @@
   "librarySearchHint": "Vorlagen durchsuchen",
   "libraryCarriesSettings": "mit ihren Einstellungen",
   "libraryPreviewChanges": "Änderungen ansehen",
-  "libraryPreviewTitle": "Was « {name} » ändern würde",
+  "libraryPreviewTitle": "Was „{name}“ ändern würde",
   "libraryGroupSpace": "Raum und Plan",
   "libraryGroupHoursBooking": "Zeiten und Buchung",
   "libraryGroupPricingCredits": "Preise und Guthaben",
@@ -68,7 +68,7 @@
   "libraryVisibilityPublic": "Alle (die Bibliothek)",
   "libraryVisibilityBuiltin": "Eingebaut",
   "libraryShare": "Teilen…",
-  "libraryShareTitle": "« {name} » teilen",
+  "libraryShareTitle": "„{name}“ teilen",
   "@libraryShareTitle": {
     "placeholders": {
       "name": {
@@ -81,7 +81,7 @@
   "libraryShareAdd": "Einladen",
   "libraryShareNobody": "Noch niemand eingeladen.",
   "libraryDelete": "Vorlage löschen",
-  "libraryDeleteConfirm": "« {name} » löschen? Personen, mit denen Sie sie geteilt haben, verlieren den Zugang.",
+  "libraryDeleteConfirm": "„{name}“ löschen? Personen, mit denen Sie sie geteilt haben, verlieren den Zugang.",
   "@libraryDeleteConfirm": {
     "placeholders": {
       "name": {

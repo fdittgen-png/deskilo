@@ -12571,6 +12571,58 @@ class AppLocalizationsFr extends AppLocalizations {
   String get composerMention => 'Mentionner quelqu’un';
 
   @override
+  String configurationBringsDays(Object from, Object to) {
+    return 'du $from au $to';
+  }
+
+  @override
+  String configurationBringsFunctions(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fonctionnalités s\'ajoutent',
+      one: '$count fonctionnalité s\'ajoute',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsHolidays(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Jours fériés de votre pays, pour $count ans',
+      one: 'Jours fériés de votre pays, pour $count an',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get configurationBringsOwnPrices => 'Vous fixez les prix vous-même.';
+
+  @override
+  String configurationBringsPlaces(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count places',
+      one: '$count place',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsSettings(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count réglages',
+      one: '$count réglage',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get configurationFieldCovers => 'Ce qu\'il couvre';
 
   @override
@@ -33852,6 +33904,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get librarySave => 'Enregistrer cet espace comme modèle';
 
   @override
+  String get librarySaveAction => 'Créer un modèle';
+
+  @override
   String get librarySaveDescription => 'Description (facultatif)';
 
   @override
@@ -34733,10 +34788,20 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String localSlotPricesToSet(String names) {
+    return 'Vos prix : $names';
+  }
+
+  @override
   String get localSlotRecommended => 'Recommandé';
 
   @override
   String get localSlotSite => 'Au moins un site';
+
+  @override
+  String localSlotWhoTreats(String names) {
+    return 'Qui assure les rendez-vous : $names';
+  }
 
   @override
   String get mailAddressEnterAction => 'Saisir l\'adresse e-mail';
@@ -40156,6 +40221,24 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String onboardingShowAllStarts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Tout afficher ($count)',
+      one: 'Tout afficher ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartBlank => 'Commencer à vide';
+
+  @override
+  String get onboardingStartBlankDesc =>
+      'Vous saisissez tout vous-même, maintenant ou plus tard.';
+
+  @override
   String get onboardingStartEmpty => 'Plan vide';
 
   @override
@@ -40179,6 +40262,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get onboardingStepPlan => 'Votre plan';
+
+  @override
+  String get onboardingStepStart => 'Votre point de départ';
 
   @override
   String get onboardingStepWhere => 'Où';
@@ -73972,6 +74058,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get templateClearFilters => 'Effacer la recherche';
 
   @override
+  String get templateDetailEmpty =>
+      'Cette configuration ne contient aucun réglage à afficher.';
+
+  @override
   String get templateDetailNone => 'Aucun réglage ne correspond.';
 
   @override
@@ -73988,6 +74078,72 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String templateExportTooMany(String max) {
     return 'Au plus $max modèles par classeur. Affinez d’abord la recherche.';
+  }
+
+  @override
+  String templateHoldsAppointments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rendez-vous',
+      one: '$count rendez-vous',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsArticles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles',
+      one: '$count article',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cours',
+      one: '$count cours',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stages',
+      one: '$count stage',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsPasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cartes',
+      one: '$count carte',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prestations',
+      one: '$count prestation',
+    );
+    return '$_temp0';
   }
 
   @override

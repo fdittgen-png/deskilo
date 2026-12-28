@@ -10896,22 +10896,31 @@ Vous voulez essayer sans conséquence, puis faire tourner l’espace réel. Un e
 
 **Public:** Propriétaire
 
-Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu’un d’autre. Là où l’on réserve des places, l’écran **Votre plan** montre chaque plan en image. **Plan vide** vient en premier et c’est lui qui est choisi : gardez-le pour dessiner vos propres salles, ou touchez un plan prêt à l’emploi comme *Un petit espace*. Une entreprise sans places n’a pas de plan à choisir.
+Vous voulez prendre de l’avance sans être enfermé dans les choix de quelqu’un d’autre. Là où l’on réserve des places, l’écran **Votre plan** montre chaque plan en image. **Plan vide** vient en premier et c’est lui qui est choisi : gardez-le pour dessiner vos propres salles, ou touchez un plan prêt à l’emploi comme *Un petit espace*. Une entreprise sans places trouve à la place, sur l’écran **Votre point de départ**, la configuration faite pour son activité : un studio de yoga, par exemple, trouve *Studio de yoga et de mouvement*. **Commencer à vide** y vient en premier et c’est lui qui est choisi. **Voir le contenu** montre tout ce qu’une configuration apporte avant que vous la preniez, et **Tout afficher** montre celles des autres activités.
 
 ![](assets/help/images/setup-before-template.fr.b03cfc0ae.jpg)
 
-*Les deux modèles fournis*
+*Les modèles fournis*
 
 | Modèle | Ce qu’il met en place |
 |---|---|
 | Un petit espace | Deux niveaux, quatre bureaux, huit places, rien d’autre : de quoi réserver, scanner et parcourir dès la première minute. |
 | Association de coworking (France) | Demi-journées 7 h 00–13 h 00 et 13 h 00–19 h 00, du lundi au vendredi, jours fériés, adhésions à 50 % et à 100 %, deux carnets prépayés de demi-journées (10 et 20), rôles de bureau (trésorier, secrétaire, responsable de salle), un calendrier pour les validations et deux étages prêts à réserver. Il règle aussi la langue de l’espace sur le français et le régime de TVA sur *non assujetti à la TVA* ; seuls trois mots sont renommés (Place, Étage, Réservations). Le nom du modèle est français dans toutes les langues de l’application. |
+| Studio de yoga et de mouvement | Une salle, trois cours, un stage pour débuter, des cours particuliers, un cours d’essai et une carte de dix cours. |
+| Cabinet sur rendez-vous | Une salle de soins, un premier rendez-vous et un suivi, un rendez-vous plus long, un en vidéo et une série de six soins. |
+| Salon de coiffure | Deux fauteuils et cinq rendez-vous, de la coupe à la couleur, ouvert du mardi au samedi. |
+| Petite boutique | Trois familles d’articles, cinq articles, un carton de douze pour les achats, ouvert du lundi au samedi. |
+| Entreprise de services | Première visite, déplacement, heures de travail et entretien régulier, avec devis et factures. |
+| Indépendant | Premier entretien, heures, journées, atelier et travail au forfait, avec devis et factures. |
 
 **Bon à savoir**
 
 - Un modèle ne contient jamais votre identité légale, vos coordonnées bancaires, vos sites, vos invitations ni vos liens de documents : ils vous appartiennent, et la liste de préparation les nomme (l’identité légale, quand **Factures** est activé, comme un domaine à part).
 - Un espace créé depuis un modèle peut avoir la facturation activée et rien pour émettre tant que vous n’avez pas ajouté l’identité.
 - Appliquer un modèle à un espace qui a déjà des tarifs remplace ses tranches de tarification : utilisez-le sur un nouvel espace.
+- Les six configurations faites pour une activité sont écrites dans la langue dans laquelle vous créez l’espace. Vous pouvez tout renommer ensuite.
+- Elles ne contiennent ni prix ni personne. Ce qui n’a pas de prix reste désactivé jusqu’à ce que vous en fixiez un, et à la fin de la création vous lisez ce qu’il reste à faire : vos prix, et qui donne les cours ou assure les rendez-vous.
+- Vous pouvez aussi en prendre une plus tard, dans la bibliothèque de votre espace. Ce que vous avez déjà sous le même nom reste tel quel, avec son prix.
 
 **Voir aussi :** [Créer un espace](help:user.start.create)
 

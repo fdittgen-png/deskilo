@@ -14,7 +14,7 @@ begin
   if not public.workspace_template_readable(p_template_id) then
     raise exception 'unknown template';
   end if;
-  select * into v_tpl from public.workspace_templates where id = p_template_id;
+  select * into v_tpl from public.workspace_template_read(p_template_id);
   v_flags := coalesce(v_tpl.configuration->'workspace'->'feature_flags', '{}'::jsonb);
   return coalesce((select jsonb_agg(n.need) from (
            -- a class arrives without its teacher, and an amount never changes its currency: each is named, with what it is about
@@ -28,7 +28,7 @@ begin
              from (values ('services', '/services', 'tables.services[].price_cents'),
                           ('session_entitlement_products', '/sessions/products', 'tables.session_entitlement_products[].price_minor')) p(source, route, field),
                   jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->p.source, '[]'::jsonb)) e
-            where e->>'currency' is not null group by p.route, p.field, e->>'currency') n), '[]'::jsonb)
+            where e->>'currency' is not null or coalesce(e->>'price_cents', e->>'price_minor') is null group by p.route, p.field, e->>'currency') n), '[]'::jsonb)
       || coalesce((select jsonb_agg(s order by ord)
                      from jsonb_array_elements(public.template_local_slot_catalogue()) with ordinality c(s, ord)
                     where coalesce((v_flags->>(s->>'feature'))::boolean, false)), '[]'::jsonb)

@@ -18532,6 +18532,42 @@ abstract class AppLocalizations {
   /// **'Mention someone'**
   String get composerMention;
 
+  /// Opening days in a row, by the first and the last: "Monday to Saturday"; {from} and {to} are names of days in lower case where the language has it
+  ///
+  /// In en, this message translates to:
+  /// **'{from} to {to}'**
+  String configurationBringsDays(Object from, Object to);
+
+  /// How many functions a configuration switches on that a new business does not have by itself
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} feature is added} other{{count} features are added}}'**
+  String configurationBringsFunctions(num count);
+
+  /// Closing days a configuration brings: the public holidays of the country, {count} is the number of years
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Public holidays of your country, for {count} year} other{Public holidays of your country, for {count} years}}'**
+  String configurationBringsHolidays(num count);
+
+  /// Said once on the page of a configuration: it states no price
+  ///
+  /// In en, this message translates to:
+  /// **'You set the prices yourself.'**
+  String get configurationBringsOwnPrices;
+
+  /// The places of a class or a room on the page of what a configuration brings: "12 places"
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} place} other{{count} places}}'**
+  String configurationBringsPlaces(num count);
+
+  /// The line that opens the list of all settings of a configuration, {count} is their number
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} setting} other{{count} settings}}'**
+  String configurationBringsSettings(num count);
+
   /// Name of a field: what a pass covers
   ///
   /// In en, this message translates to:
@@ -51023,7 +51059,7 @@ abstract class AppLocalizations {
   /// Shown as the body of a dialog in workspace library screen (workspace). Placeholders: {name} (String).
   ///
   /// In en, this message translates to:
-  /// **'Delete « {name} »? People you shared it with lose access.'**
+  /// **'Delete “{name}”? People you shared it with lose access.'**
   String libraryDeleteConfirm(String name);
 
   /// Shown as a title in template gallery (workspace).
@@ -51203,7 +51239,7 @@ abstract class AppLocalizations {
   /// Template apply preview (#1280): libraryPreviewTitle
   ///
   /// In en, this message translates to:
-  /// **'What « {name} » would change'**
+  /// **'What “{name}” would change'**
   String libraryPreviewTitle(String name);
 
   /// Template apply preview (#1330): a feature the group switches off, under its process
@@ -51247,6 +51283,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save this space as a template'**
   String get librarySave;
+
+  /// The ready-made configurations: librarySaveAction, short for the bar of the library
+  ///
+  /// In en, this message translates to:
+  /// **'Save as template'**
+  String get librarySaveAction;
 
   /// Shown as the label of a field in save template sheet (workspace).
   ///
@@ -51329,7 +51371,7 @@ abstract class AppLocalizations {
   /// Shown as a text in template share sheet (workspace). Placeholders: {name} (String).
   ///
   /// In en, this message translates to:
-  /// **'Share « {name} »'**
+  /// **'Share “{name}”'**
   String libraryShareTitle(String name);
 
   /// Shown as a title in workspace library screen (workspace).
@@ -52586,6 +52628,12 @@ abstract class AppLocalizations {
   /// **'Your prices, if you do not count in {currency}: {names}'**
   String localSlotPrices(String currency, String names);
 
+  /// The ready-made configurations: localSlotPricesToSet
+  ///
+  /// In en, this message translates to:
+  /// **'Your prices: {names}'**
+  String localSlotPricesToSet(String names);
+
   /// #1656 local_setup
   ///
   /// In en, this message translates to:
@@ -52597,6 +52645,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At least one site'**
   String get localSlotSite;
+
+  /// The ready-made configurations: localSlotWhoTreats
+  ///
+  /// In en, this message translates to:
+  /// **'Who takes the appointments: {names}'**
+  String localSlotWhoTreats(String names);
 
   /// Invoice page: opens the customer's record, where the missing e-mail address is entered
   ///
@@ -61214,6 +61268,24 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Show all plans (1)} other{Show all plans ({count})}}'**
   String onboardingShowAllPlans(int count);
 
+  /// The ready-made configurations: onboardingShowAllStarts
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show all ({count})} other{Show all ({count})}}'**
+  String onboardingShowAllStarts(int count);
+
+  /// The ready-made configurations: onboardingStartBlank
+  ///
+  /// In en, this message translates to:
+  /// **'Start empty'**
+  String get onboardingStartBlank;
+
+  /// The ready-made configurations: onboardingStartBlankDesc
+  ///
+  /// In en, this message translates to:
+  /// **'You enter everything yourself, now or later.'**
+  String get onboardingStartBlankDesc;
+
   /// Shown as a title in onboarding screen (workspace), and 1 other place.
   ///
   /// In en, this message translates to:
@@ -61261,6 +61333,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your plan'**
   String get onboardingStepPlan;
+
+  /// The ready-made configurations: onboardingStepStart
+  ///
+  /// In en, this message translates to:
+  /// **'What you start with'**
+  String get onboardingStepStart;
 
   /// #1303 staged onboarding: onboardingStepWhere
   ///
@@ -111319,6 +111397,12 @@ abstract class AppLocalizations {
   /// **'Clear the search'**
   String get templateClearFilters;
 
+  /// The ready-made configurations: templateDetailEmpty
+  ///
+  /// In en, this message translates to:
+  /// **'This configuration has no settings to show.'**
+  String get templateDetailEmpty;
+
   /// #1660 template_why_match
   ///
   /// In en, this message translates to:
@@ -111348,6 +111432,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'At most {max} templates per workbook. Narrow the search first.'**
   String templateExportTooMany(String max);
+
+  /// The ready-made configurations: templateHoldsAppointments
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} appointment} other{{count} appointments}}'**
+  String templateHoldsAppointments(int count);
+
+  /// The ready-made configurations: templateHoldsArticles
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} article} other{{count} articles}}'**
+  String templateHoldsArticles(int count);
+
+  /// The ready-made configurations: templateHoldsClasses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} class} other{{count} classes}}'**
+  String templateHoldsClasses(int count);
+
+  /// The ready-made configurations: templateHoldsCourses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} course} other{{count} courses}}'**
+  String templateHoldsCourses(int count);
+
+  /// The ready-made configurations: templateHoldsPasses
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} pass} other{{count} passes}}'**
+  String templateHoldsPasses(int count);
+
+  /// The ready-made configurations: templateHoldsServices
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} service} other{{count} services}}'**
+  String templateHoldsServices(int count);
 
   /// #1660 template_why_match
   ///

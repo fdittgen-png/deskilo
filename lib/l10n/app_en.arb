@@ -16458,6 +16458,30 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationBringsDays": "{from} to {to}",
+  "@configurationBringsDays": {
+    "description": "Opening days in a row, by the first and the last: \"Monday to Saturday\"; {from} and {to} are names of days in lower case where the language has it"
+  },
+  "configurationBringsFunctions": "{count, plural, one{{count} feature is added} other{{count} features are added}}",
+  "@configurationBringsFunctions": {
+    "description": "How many functions a configuration switches on that a new business does not have by itself"
+  },
+  "configurationBringsHolidays": "{count, plural, one{Public holidays of your country, for {count} year} other{Public holidays of your country, for {count} years}}",
+  "@configurationBringsHolidays": {
+    "description": "Closing days a configuration brings: the public holidays of the country, {count} is the number of years"
+  },
+  "configurationBringsOwnPrices": "You set the prices yourself.",
+  "@configurationBringsOwnPrices": {
+    "description": "Said once on the page of a configuration: it states no price"
+  },
+  "configurationBringsPlaces": "{count, plural, one{{count} place} other{{count} places}}",
+  "@configurationBringsPlaces": {
+    "description": "The places of a class or a room on the page of what a configuration brings: \"12 places\""
+  },
+  "configurationBringsSettings": "{count, plural, one{{count} setting} other{{count} settings}}",
+  "@configurationBringsSettings": {
+    "description": "The line that opens the list of all settings of a configuration, {count} is their number"
+  },
   "configurationFieldCovers": "What it covers",
   "@configurationFieldCovers": {
     "description": "Name of a field: what a pass covers"
@@ -44580,7 +44604,7 @@
   "@libraryDelete": {
     "description": "Shown as a text in workspace library screen (workspace), and 1 other place."
   },
-  "libraryDeleteConfirm": "Delete « {name} »? People you shared it with lose access.",
+  "libraryDeleteConfirm": "Delete “{name}”? People you shared it with lose access.",
   "@libraryDeleteConfirm": {
     "description": "Shown as the body of a dialog in workspace library screen (workspace). Placeholders: {name} (String).",
     "placeholders": {
@@ -44728,7 +44752,7 @@
   "@libraryPreviewChanges": {
     "description": "Template apply preview (#1280): libraryPreviewChanges"
   },
-  "libraryPreviewTitle": "What « {name} » would change",
+  "libraryPreviewTitle": "What “{name}” would change",
   "@libraryPreviewTitle": {
     "description": "Template apply preview (#1280): libraryPreviewTitle",
     "placeholders": {
@@ -44774,6 +44798,10 @@
   "librarySave": "Save this space as a template",
   "@librarySave": {
     "description": "Shown as the line under a title in workspace settings screen (workspace), and 2 other places."
+  },
+  "librarySaveAction": "Save as template",
+  "@librarySaveAction": {
+    "description": "The ready-made configurations: librarySaveAction, short for the bar of the library"
   },
   "librarySaveDescription": "Description (optional)",
   "@librarySaveDescription": {
@@ -44837,7 +44865,7 @@
   "@libraryShareNobody": {
     "description": "Shown as a text in template share sheet (workspace)."
   },
-  "libraryShareTitle": "Share « {name} »",
+  "libraryShareTitle": "Share “{name}”",
   "@libraryShareTitle": {
     "description": "Shown as a text in template share sheet (workspace). Placeholders: {name} (String).",
     "placeholders": {
@@ -46053,6 +46081,15 @@
       }
     }
   },
+  "localSlotPricesToSet": "Your prices: {names}",
+  "@localSlotPricesToSet": {
+    "description": "The ready-made configurations: localSlotPricesToSet",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "localSlotRecommended": "Recommended",
   "@localSlotRecommended": {
     "description": "#1656 local_setup"
@@ -46060,6 +46097,15 @@
   "localSlotSite": "At least one site",
   "@localSlotSite": {
     "description": "#1656 local_setup"
+  },
+  "localSlotWhoTreats": "Who takes the appointments: {names}",
+  "@localSlotWhoTreats": {
+    "description": "The ready-made configurations: localSlotWhoTreats",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "mailAddressEnterAction": "Enter the e-mail address",
   "@mailAddressEnterAction": {
@@ -53115,6 +53161,23 @@
       }
     }
   },
+  "onboardingShowAllStarts": "{count, plural, one{Show all ({count})} other{Show all ({count})}}",
+  "@onboardingShowAllStarts": {
+    "description": "The ready-made configurations: onboardingShowAllStarts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStartBlank": "Start empty",
+  "@onboardingStartBlank": {
+    "description": "The ready-made configurations: onboardingStartBlank"
+  },
+  "onboardingStartBlankDesc": "You enter everything yourself, now or later.",
+  "@onboardingStartBlankDesc": {
+    "description": "The ready-made configurations: onboardingStartBlankDesc"
+  },
   "onboardingStartEmpty": "Empty plan",
   "@onboardingStartEmpty": {
     "description": "Shown as a title in onboarding screen (workspace), and 1 other place."
@@ -53146,6 +53209,10 @@
   "onboardingStepPlan": "Your plan",
   "@onboardingStepPlan": {
     "description": "The screen of the floor plans in the creation"
+  },
+  "onboardingStepStart": "What you start with",
+  "@onboardingStepStart": {
+    "description": "The ready-made configurations: onboardingStepStart"
   },
   "onboardingStepWhere": "Where",
   "@onboardingStepWhere": {
@@ -95501,6 +95568,10 @@
   "@templateClearFilters": {
     "description": "#1660 template_why_match"
   },
+  "templateDetailEmpty": "This configuration has no settings to show.",
+  "@templateDetailEmpty": {
+    "description": "The ready-made configurations: templateDetailEmpty"
+  },
   "templateDetailNone": "No setting matches.",
   "@templateDetailNone": {
     "description": "#1660 template_why_match"
@@ -95528,6 +95599,60 @@
     "placeholders": {
       "max": {
         "type": "String"
+      }
+    }
+  },
+  "templateHoldsAppointments": "{count, plural, one{{count} appointment} other{{count} appointments}}",
+  "@templateHoldsAppointments": {
+    "description": "The ready-made configurations: templateHoldsAppointments",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsArticles": "{count, plural, one{{count} article} other{{count} articles}}",
+  "@templateHoldsArticles": {
+    "description": "The ready-made configurations: templateHoldsArticles",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsClasses": "{count, plural, one{{count} class} other{{count} classes}}",
+  "@templateHoldsClasses": {
+    "description": "The ready-made configurations: templateHoldsClasses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsCourses": "{count, plural, one{{count} course} other{{count} courses}}",
+  "@templateHoldsCourses": {
+    "description": "The ready-made configurations: templateHoldsCourses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsPasses": "{count, plural, one{{count} pass} other{{count} passes}}",
+  "@templateHoldsPasses": {
+    "description": "The ready-made configurations: templateHoldsPasses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsServices": "{count, plural, one{{count} service} other{{count} services}}",
+  "@templateHoldsServices": {
+    "description": "The ready-made configurations: templateHoldsServices",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },

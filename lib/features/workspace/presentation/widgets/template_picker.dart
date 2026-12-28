@@ -11,6 +11,8 @@ import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/kit/skeleton.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/known_business_kind.dart';
+import '../../domain/ready_made.dart';
 import '../../domain/workspace_template.dart';
 import '../../providers/workspace_providers.dart';
 import '../screens/template_detail_screen.dart';
@@ -24,11 +26,17 @@ import 'start_plan_card.dart';
 ///
 /// No feature flag: at creation there is no workspace yet to hold one. The server decides which plans are readable.
 class TemplatePicker extends ConsumerStatefulWidget {
-  const TemplatePicker({super.key, required this.selectedId, required this.onChanged});
+  const TemplatePicker({super.key, required this.selectedId, required this.onChanged, this.kind, this.places = true});
 
   /// The chosen template, null for the empty plan.
   final String? selectedId;
   final ValueChanged<String?> onChanged;
+
+  /// What the business is: the ready-made configurations for it stand first, the rest behind "all".
+  final KnownBusinessKind? kind;
+
+  /// Whether the business books places, so that starting empty means an empty plan.
+  final bool places;
 
   /// How many plans show before the person asks for all.
   static const firstPlans = 9;
@@ -59,9 +67,12 @@ class _TemplatePickerState extends ConsumerState<TemplatePicker> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final read = ref.watch(workspaceTemplatesProvider);
-    final plans = TemplatePicker.ordered(l10n, read.value ?? const []);
+    final every = TemplatePicker.ordered(l10n, read.value ?? const []);
+    final suited = readyMadeFor(every, widget.kind);
+    final plans = [...suited, for (final t in every) if (!suited.contains(t)) t];
+    final first = suited.isEmpty ? TemplatePicker.firstPlans : suited.length;
     // A plan chosen among the later ones stays in sight when the person comes back to this step.
-    final all = _all || plans.indexWhere((t) => t.id == widget.selectedId) >= TemplatePicker.firstPlans;
+    final all = _all || plans.indexWhere((t) => t.id == widget.selectedId) >= first;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -74,11 +85,12 @@ class _TemplatePickerState extends ConsumerState<TemplatePicker> {
           label: l10n.onboardingStartFrom,
           child: _PlanGrid([
             StartPlanCard(
+              places: widget.places,
               selected: widget.selectedId == null,
               autofocus: widget.selectedId == null,
               onChosen: () => widget.onChanged(null),
             ),
-            for (final plan in all ? plans : plans.take(TemplatePicker.firstPlans)) _card(plan),
+            for (final plan in all ? plans : plans.take(first)) _card(plan),
           ]),
         ),
         if (read.hasError && !read.hasValue) ...[
@@ -92,14 +104,14 @@ class _TemplatePickerState extends ConsumerState<TemplatePicker> {
           const SizedBox(height: AppSpacing.md),
           const _PlansLoading(key: ValueKey('template-picker-loading')),
         ],
-        if (!all && plans.length > TemplatePicker.firstPlans) ...[
+        if (!all && plans.length > first) ...[
           const SizedBox(height: AppSpacing.md),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: OutlinedButton(
               key: const ValueKey('template-picker-show-all'),
               onPressed: () => setState(() => _all = true),
-              child: Text(l10n.onboardingShowAllPlans(plans.length)),
+              child: Text(widget.places ? l10n.onboardingShowAllPlans(plans.length) : l10n.onboardingShowAllStarts(plans.length)),
             ),
           ),
         ],

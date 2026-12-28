@@ -1101,15 +1101,15 @@ jobs:
         id: tests
         if: steps.scope.outputs.run == 'true'
         continue-on-error: true
-        # Three processes, in fifteen bundles. A process grows with every file
-        # of its bundle: with nine bundles of 72 files two of them stood at
-        # 4 GB at once, and the runner had 1,081 MB left at its lowest in
-        # batch 296 (1,538 two batches before); with twelve it had 1,088 and
-        # 937 MB on 27 Dec 2026, when one process grew to 4.7 GB. One that
-        # runs out of memory is reported as a shutdown that names no test.
+        # Two processes, in sixteen bundles (two times eight). A process grows
+        # with every file of its bundle: with three, the runner had 1,081 MB
+        # left at its lowest with nine bundles, 937 MB with twelve and 769 MB
+        # and 984 MB with fifteen (28 Dec 2026), when two processes stood at
+        # 4 GB while the next bundle was compiled. A runner that runs out of memory is
+        # reported as a shutdown that names no test.
         env:
-          TEST_CONCURRENCY: 3
-          TEST_BUNDLES_PER_CORE: 5
+          TEST_CONCURRENCY: 2
+          TEST_BUNDLES_PER_CORE: 8
         run: bash scripts/test_shard_run.sh money2
 
       - name: Shard envelope

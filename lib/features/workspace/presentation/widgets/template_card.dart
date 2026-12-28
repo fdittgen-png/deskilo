@@ -60,25 +60,27 @@ class TemplateCard extends ConsumerWidget {
       TemplateVisibility.unknown => '',
     };
     final description = templateDescription(l10n, template);
-    final picture = WindowClass.of(context).atLeast(WindowClass.medium)
-        ? templatePlanPicture(context, ref, template)
-        : null;
+    // On a phone the words have the whole width and the action stands below them.
+    final wide = WindowClass.of(context).atLeast(WindowClass.medium);
+    final picture = wide ? templatePlanPicture(context, ref, template) : null;
     final lines = [
       gives,
       if (description.isNotEmpty) description,
       [
-        if (template.tags.isNotEmpty) template.tags.join(', '),
+        if (template.tags.isNotEmpty) [for (final tag in template.tags) templateTagName(l10n, tag)].join(', '),
         if (visibility.isNotEmpty) visibility,
       ].join(' · '),
     ];
+    final words = lines.where((l) => l.isNotEmpty).join('\n');
+    final action = wide ? trailing : null;
     final tile = ListTile(
       key: const ValueKey('template-card-compare-remove'),
-      leading: picture != null ? null : const Icon(Icons.grid_view_outlined),
+      leading: picture != null || !wide ? null : const Icon(Icons.grid_view_outlined),
       title: Text(templateName(l10n, template)),
-      subtitle: Text(lines.where((l) => l.isNotEmpty).join('\n')),
-      isThreeLine: lines.where((l) => l.isNotEmpty).length > 2,
+      subtitle: wide ? Text(words) : null,
+      isThreeLine: wide && lines.where((l) => l.isNotEmpty).length > 2,
       trailing: shortlisted == null
-          ? trailing
+          ? action
           : Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -92,7 +94,7 @@ class TemplateCard extends ConsumerWidget {
                   selectedIcon: const Icon(Icons.bar_chart),
                   onPressed: onShortlist,
                 ),
-                ?trailing,
+                ?action,
               ],
             ),
     );
@@ -100,6 +102,7 @@ class TemplateCard extends ConsumerWidget {
       key: ValueKey('library-template-${template.key}'),
       child: Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (picture != null)
             Row(
@@ -113,6 +116,17 @@ class TemplateCard extends ConsumerWidget {
             )
           else
             tile,
+          if (!wide) ...[
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              child: Text(words, style: Theme.of(context).textTheme.bodyMedium),
+            ),
+            if (trailing case final below?)
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: below),
+              ),
+          ],
           if (evidence case final e? when e.isNotEmpty)
             TemplateWhyMatch(templateKey: template.key, evidence: e),
           if (onDetails != null)
