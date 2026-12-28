@@ -4,6 +4,7 @@
 // request that is sent, and the server's refusals as the failures the list shows.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/stock/data/supabase_items_on_sale.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -57,9 +58,9 @@ void main() {
   });
 
   test('an item changed in the meantime and a missing price are told apart', () async {
-    final stale = _with(400, {'code': 'DKG10', 'message': 'refused'});
+    final stale = _with(400, {'code': DkCode.dkg10, 'message': 'refused'});
     await expectLater(stale.port.save(_ws, const [_change], 'r'), throwsA(isA<StockConfigStale>()));
-    final free = _with(400, {'code': 'DKG33', 'message': 'refused', 'details': '{"field": "price", "reason": "price_missing"}'});
+    final free = _with(400, {'code': DkCode.dkg33, 'message': 'refused', 'details': '{"field": "price", "reason": "price_missing"}'});
     await expectLater(free.port.save(_ws, const [_change], 'r'), throwsA(isA<StockConfigRefused>().having((e) => e.reason, 'reason', StockRefusal.priceMissing)));
   });
 }
