@@ -6,7 +6,6 @@ import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../helpers/installed_reference_shims.dart';
 import 'goods_due_fixture.dart';
 
 /// An invoice of 300.00 with 20 % VAT, issued by a business in [country] on 5 December 2026; a deposit unless [asked] is off.

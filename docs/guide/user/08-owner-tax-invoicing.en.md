@@ -724,7 +724,7 @@ You want every approved supplier bill to count in the VAT return. DesKilo leaves
 - **A bill of a period already filed** stays on the list of later returns until its VAT is stated. The next return you prepare then carries it as a correction.
 - A business that charges no VAT deducts none: its bills ask for nothing.
 - **Payments on orders without a document** stand in a list of their own, on the page of the return and in the check of a period: confirmed money on a sales order that has neither its invoice nor a deposit invoice, with the order, the customer, the day and the amount. The list does not change the figures of the return. A business without VAT has none. Each payment says why it is there:
-  - The app makes no deposit invoice in your country (it does so in France and the United Kingdom today): ask a tax adviser how the VAT on it is stated.
+  - The app makes no deposit invoice in your country (it does so in France, the United Kingdom, Germany, Austria and Spain today): ask a tax adviser how the VAT on it is stated.
   - Standalone invoices are switched off: switch on **Standalone invoices**, and the deposit invoice can be made.
   - Something is missing for the invoice: the list names it. Complete it on the page of the order, then choose **Make the deposit invoice**.
   - No deposit invoice has been made for it, for example because the money came in before the app made them: choose **Make the deposit invoice**. The payment leaves the list, and the check and the return are read again.
