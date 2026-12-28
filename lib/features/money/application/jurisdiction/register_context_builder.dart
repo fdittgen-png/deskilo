@@ -14,9 +14,23 @@ import 'package:meta/meta.dart';
 import '../../domain/supply_nature.dart';
 import '../../domain/vat_filing_files.dart' show VatFilingParty;
 
-/// The register's view of [invoice].
+/// The day the return states each deposit invoice of [invoices] on, by its id, read from the return's own amounts [taxPoints]:
+/// so a deposit whose month was closed before its invoice was made stands in the open period in the registers too.
+Map<String, DateTime> _depositDays(Iterable<Invoice> invoices, Iterable<VatTaxPointAmount> taxPoints) {
+  final deposits = {for (final i in invoices) if (i.isDepositInvoice) i.id};
+  final days = <String, DateTime>{};
+  for (final a in taxPoints) {
+    if (!deposits.contains(a.invoiceId)) continue;
+    final known = days[a.invoiceId];
+    if (known == null || a.on.isBefore(known)) days[a.invoiceId] = DateTime(a.on.year, a.on.month, a.on.day);
+  }
+  return days;
+}
+
+/// The register's view of [invoice]. [depositDay] is the day the return states a deposit on; without it the day its money
+/// came in, as the document names it, stands for it.
 @visibleForTesting
-RegisterDocument registerDocumentOf(Invoice invoice) {
+RegisterDocument registerDocumentOf(Invoice invoice, {DateTime? depositDay}) {
   final buyer = invoice.buyerParty;
   return RegisterDocument(
     number: invoice.number,
@@ -29,6 +43,7 @@ RegisterDocument registerDocumentOf(Invoice invoice) {
     correctionReason: invoice.correctionReason,
     voided: invoice.isVoided,
     operationOn: invoice.depositReceivedOn,
+    taxDueOn: depositDay ?? invoice.depositReceivedOn,
     vatTotals: [
       for (final (:total, :nature) in vatTotalsByNature(invoice.vatTotals, invoice.lines))
         RegisterVatLine(
@@ -56,6 +71,7 @@ RegisterDocument registerDocumentOf(Invoice invoice) {
 /// The context of a register of the space [party] keeps, for `[from, to)`.
 /// [thresholdKey] names the `threshold` row of the party's country to read,
 /// in force on the last day of the period; null for a kind with no line.
+/// [taxPoints] are the return's amounts of these invoices, for the day of a deposit.
 RegisterContext registerContextOf(
   Iterable<Invoice> invoices, {
   required TaxReferenceSet reference,
@@ -66,7 +82,9 @@ RegisterContext registerContextOf(
   String activity = '',
   bool monthly = false,
   bool immediateSupply = false,
+  Iterable<VatTaxPointAmount> taxPoints = const [],
 }) {
+  final depositDays = _depositDays(invoices, taxPoints);
   RegisterThreshold? threshold;
   if (thresholdKey != null) {
     final last = DateTime(to.year, to.month, to.day - 1);
@@ -82,7 +100,7 @@ RegisterContext registerContextOf(
     }
   }
   return RegisterContext(
-    documents: [for (final i in invoices) registerDocumentOf(i)],
+    documents: [for (final i in invoices) registerDocumentOf(i, depositDay: depositDays[i.id])],
     from: from,
     to: to,
     sellerVatId: party.vatId,
