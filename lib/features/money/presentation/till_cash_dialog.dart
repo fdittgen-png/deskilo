@@ -60,6 +60,8 @@ class _CashDialogState extends State<_CashDialog> {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(widget.currency);
     return AlertDialog(
+      // over an open keyboard a phone has no room for all of it at once
+      scrollable: true,
       title: Row(
         children: [
           Expanded(child: Text(l10n.tillPayCash)),

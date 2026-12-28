@@ -42,8 +42,8 @@ class TillTotalTool extends StatelessWidget {
       final money = totals == null
           ? null
           : appFormatOf(context).moneyIn(totals.currency);
-      return _panel(
-        Column(
+      // whole in its cell: a long amount gets smaller, it is never scrolled away
+      final said = Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
@@ -62,6 +62,18 @@ class TillTotalTool extends StatelessWidget {
                 textAlign: TextAlign.center,
               ),
           ],
+      );
+      return Card(
+        child: Padding(
+          padding: AppSpacing.xsAll,
+          child: LayoutBuilder(
+            builder: (context, box) => Center(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: ConstrainedBox(constraints: BoxConstraints(maxWidth: box.maxWidth), child: said),
+              ),
+            ),
+          ),
         ),
       );
     },
@@ -114,6 +126,17 @@ class TillBasketTool extends StatelessWidget {
   );
 }
 
+/// The notes a customer may hand over for the sale [s], smallest first; none while there is nothing to pay.
+List<int> tillNotesFor(TillState s) {
+  final totals = s.sold != null || s.busy ? null : s.draft?.totals;
+  if (totals == null) return const [];
+  return tillCashSuggestions(
+    totals.grossMinor,
+    minorDigits: Currencies.minorDigits(totals.currency),
+    notes: cashNotesOf(totals.currency),
+  );
+}
+
 /// The notes a customer may hand over for the sale's total: a tap pays the sale in cash with that note, and the till
 /// says the change. Nothing to pay yet, or the sale made: the notes wait.
 class TillCashNotesTool extends StatelessWidget {
@@ -133,7 +156,8 @@ class TillCashNotesTool extends StatelessWidget {
     valueListenable: state,
     builder: (context, s, _) {
       final draft = s.draft;
-      if (draft == null || s.sold != null || s.busy) {
+      final notes = tillNotesFor(s);
+      if (draft == null || notes.isEmpty) {
         return _panel(
           Text(
             context.l10n.tillLayoutKindCashNotes,
@@ -141,14 +165,7 @@ class TillCashNotesTool extends StatelessWidget {
           ),
         );
       }
-      final total = draft.totals.grossMinor;
-      final currency = draft.totals.currency;
-      final money = appFormatOf(context).moneyIn(currency);
-      final notes = tillCashSuggestions(
-        total,
-        minorDigits: Currencies.minorDigits(currency),
-        notes: cashNotesOf(currency),
-      );
+      final money = appFormatOf(context).moneyIn(draft.totals.currency);
       return _panel(
         Wrap(
           alignment: WrapAlignment.center,

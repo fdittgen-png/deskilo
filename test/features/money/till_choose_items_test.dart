@@ -91,7 +91,7 @@ class _Stock extends DemoStockQueries {
 }
 
 /// Opens the till of [shop]; with [pages] over that published layout, and with [manages] for a person who may change items.
-Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390, 844), List<TillPage>? pages, bool manages = true, NewGoodsForm? newItem}) async {
+Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390, 844), List<TillPage>? pages, bool manages = true, double? text, NewGoodsForm? newItem}) async {
   final store = DemoTillLayouts(items: {for (final i in shop.goods) i.id});
   if (pages != null) {
     final v = await store.save('ws-1', requestId: 'r1', tillId: _till.id, layout: TillLayout(name: 'Front', pages: pages), expectedVersion: 0);
@@ -105,7 +105,7 @@ Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390,
         ? const TillRoute()
         // the app's own form is wired already; the page reads this one in its place
         : ProviderScope(overrides: [newGoodsFormProvider.overrideWithValue(newItem)], child: const TillRoute()),
-    size: size,
+    size: size, textScale: text,
     overrides: [
       ...standardTestOverrides(),
       enabledFeaturesSyncProvider.overrideWithValue(WorkspaceFeature.values.toSet()),
@@ -304,6 +304,17 @@ void main() {
     expect(saved, isFalse);
     expect(find.byKey(_save), findsNothing);
     expect(find.byType(SnackBar), findsOneWidget);
+  });
+
+  testWidgets('on a phone with large words both buttons of an empty category are in sight, and the payment under them', (tester) async {
+    await _open(tester, _Shop([_item('beer', 'Beer', sold: true)]), text: 1.6, pages: [
+      _page('Drinks', [TillCell(kindWire: TillWidgetKind.itemKey.wire, col: 0, row: 0, params: tillItemKeyParams('beer', 'Beer'))]),
+      _page('Food'),
+    ]);
+    await _tap(tester, 'till-layout-tab-1');
+    for (final key in ['till-choose-items', 'till-page-all-items', 'till-pay']) {
+      expect(find.byKey(ValueKey(key)).hitTestable(), findsOneWidget, reason: key);
+    }
   });
 
   testWidgets('a till that is resized keeps what it says and its buttons, with nothing in the basket', (tester) async {

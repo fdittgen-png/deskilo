@@ -22,6 +22,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import 'till_phone_harness.dart' show openTillTool;
 
 final _en = AppLocalizationsEn();
 const _till = 'till-1';
@@ -205,6 +206,7 @@ void main() {
           final notes = find.byWidgetPredicate(
             (w) => w is ActionChip && '${w.key}'.contains('till-layout-note-'),
           );
+          await openTillTool(tester, TillWidgetKind.cashNotes);
           expect(notes, findsWidgets);
           final note = tester.widget<ActionChip>(notes.last);
           final given = int.parse(
@@ -257,6 +259,7 @@ void main() {
           // #4583 -- the note cell: its action opens the note, saved it goes with the sale's draft
           await tester.tap(find.text('Oat milk'));
           await _settle(tester);
+          await openTillTool(tester, TillWidgetKind.customerNote);
           final edit = find.byKey(const ValueKey('till-note-edit'));
           expect(edit, findsOneWidget);
           await tester.ensureVisible(edit);

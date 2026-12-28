@@ -13,14 +13,13 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/scan/scan_scope.dart';
 import '../../../core/time/clock.dart';
 import '../../../core/trace/trace_logger.dart';
-import '../../../core/ui/adaptive/window_class.dart';
 import '../../../core/ui/open_modal.dart';
 import '../domain/counter_till.dart';
 import '../domain/till_drawer.dart';
-import '../domain/till_layout.dart' show TillWidgetKind;
 import '../domain/till_quantity.dart';
 import '../providers/till_providers.dart';
 import 'counter_receipt_view.dart';
+import 'till_arrangement.dart';
 import 'till_basket.dart';
 import 'till_cash_dialog.dart';
 import 'till_layout/till_layout_keys.dart';
@@ -30,7 +29,6 @@ import 'till_offline_panel.dart';
 import 'till_offline_report.dart';
 import 'till_prompts.dart';
 import 'till_scan.dart';
-import 'till_selection.dart' show tillLaidOutProvider;
 import 'till_session.dart';
 import 'till_weigh_dialog.dart';
 
@@ -333,58 +331,34 @@ class _TillCounterState extends ConsumerState<TillCounter> {
           child: child!,
         ),
       ),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final basket = _basket();
-          // #4872 -- a layout with a basket cell shows the till's basket there and takes the whole room: one basket, and
-          // its total and pay keys where the layout placed them
-          final keys = TillKeysOrLayout(
-            key: const ValueKey('till-keys-area'),
-            tillId: widget.till?.id,
-            items: widget.keys,
-            session: _session,
-            onTap: (i, typed) => unawaited(_ring(i, typed: typed)),
-            onPayCash: ([note]) => unawaited(_pay(_session.state.value, note)),
-            scan: widget.scan == null
-                ? null
-                : TillScanField(onScan: _scanned, state: _session.state),
-            basket: basket,
-          ); // above the keys, or in a layout's scan cell
-          return ValueListenableBuilder<Set<Enum>>(
-            valueListenable: ref.read(tillLaidOutProvider),
-            builder: (context, laid, _) {
-              if (laid.contains(TillWidgetKind.basket)) return keys;
-              if (WindowClass.ofWidth(box.maxWidth).atLeast(WindowClass.medium)) {
-                return Row(
-                  children: [
-                    Expanded(flex: 3, child: keys),
-                    const VerticalDivider(width: 1),
-                    Expanded(flex: 2, child: basket),
-                  ],
-                );
-              }
-              return Column(
-                children: [
-                  Expanded(flex: 2, child: keys),
-                  const Divider(height: 1),
-                  Expanded(flex: 3, child: basket),
-                ],
-              );
-            },
-          );
-        },
+      // a layout with a basket cell shows the till's basket there: one basket
+      child: TillArrangement(
+        basket: _basket,
+        keys: (room, basket) => TillKeysOrLayout(
+          key: const ValueKey('till-keys-area'),
+          tillId: widget.till?.id,
+          items: widget.keys,
+          session: _session,
+          onTap: (i, typed) => unawaited(_ring(i, typed: typed)),
+          onPayCash: ([note]) => unawaited(_pay(_session.state.value, note)),
+          // above the keys, or in a layout's scan cell
+          scan: widget.scan == null ? null : TillScanField(onScan: _scanned, state: _session.state),
+          basket: basket,
+          room: room,
+        ),
       ),
     );
   }
 
-  /// The till's basket: its lines, the payment, the sale sold and the card's answer.
-  Widget _basket() => ValueListenableBuilder<TillState>(
+  /// A part of the till's basket: its lines, or the payment, the sale sold and the card's answer, or all of it.
+  Widget _basket(TillBasketPart part) => ValueListenableBuilder<TillState>(
             valueListenable: _session.state,
             builder: (context, state, _) =>
                 ValueListenableBuilder<TillOfflineStatus>(
                   valueListenable: _session.offline,
                   builder: (context, offline, _) => TillBasket(
-                    key: const ValueKey('till-basket'),
+                    key: ValueKey(part == TillBasketPart.payment ? 'till-pay-bar' : 'till-basket'),
+                    part: part,
                     state: state,
                     onQuantity: _setQuantity,
                     onRemove: (i) => unawaited(_session.remove(i)),
