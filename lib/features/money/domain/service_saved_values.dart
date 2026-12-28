@@ -7,9 +7,8 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show SupplyCla
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
-import '../../../core/failure/app_failure.dart';
 import '../../../core/failure/item_column.dart';
-import '../../../core/failure/moved_value.dart';
+import '../../../core/failure/saved_as_seen.dart';
 import 'item_promotion_row.dart';
 import 'service_item.dart';
 
@@ -114,20 +113,12 @@ ServiceItem serviceWithValues(ServiceItem service, Map<String, Object?> values) 
 }
 
 /// Somebody else changed a value of the item since the form showed it; nothing was saved.
-class ServiceChangedMeanwhile implements TypedRefusal {
-  const ServiceChangedMeanwhile(this.values);
+class ServiceChangedMeanwhile extends ValuesChangedMeanwhile {
+  const ServiceChangedMeanwhile(super.values);
 
   /// The refusal in the [detail] of the server's answer to a save that named [seen]; null when it says something else.
   static ServiceChangedMeanwhile? fromDetail(Object? detail, {required Map<String, Object?> seen}) {
-    if (detail case {'reason': 'changed_meanwhile', 'fields': final List<Object?> fields}) {
-      return ServiceChangedMeanwhile([for (final field in fields) ?MovedValue.fromJson(field, seen: seen)]);
-    }
-    return null;
+    final values = ValuesChangedMeanwhile.valuesOf(detail, seen: seen);
+    return values == null ? null : ServiceChangedMeanwhile(values);
   }
-
-  /// The values that moved, in the order of the form.
-  final List<MovedValue> values;
-
-  @override
-  String toString() => 'ServiceChangedMeanwhile(${values.map((v) => v.column).join(', ')})';
 }

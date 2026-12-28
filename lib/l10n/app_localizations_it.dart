@@ -70124,6 +70124,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Lasciare vuoto per il prossimo numero libero.';
 
   @override
+  String suppliersGroupNumber(String number) {
+    return '$number (gruppo IVA)';
+  }
+
+  @override
   String suppliersHeld(String amount) {
     return 'In sospeso: $amount';
   }

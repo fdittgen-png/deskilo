@@ -558,8 +558,10 @@ defined,public.ledger_entries,event_id,public.events,id,ledger_entries_event_id_
 defined,public.ledger_entries,member_id,public.members,id,ledger_entries_member_id_fkey,RESTRICT,NO ACTION,true
 defined,public.ledger_entries,workspace_id,public.workspaces,id,ledger_entries_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.ledger_entries,workspace_id member_id,public.members,workspace_id id,ledger_entries_member_id_same_workspace,RESTRICT,NO ACTION,true
-defined,public.levels,site_id,public.sites,id,levels_site_id_fkey,SET NULL,NO ACTION,true
+defined,public.level_sites,workspace_id,public.workspaces,id,level_sites_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.level_sites,workspace_id floor_id,public.levels,workspace_id id,level_sites_workspace_id_floor_id_fkey,CASCADE,NO ACTION,true
 defined,public.levels,workspace_id,public.workspaces,id,levels_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.levels,workspace_id site_id,public.sites,workspace_id id,levels_site_id_fkey,SET NULL (site_id),NO ACTION,true
 defined,public.managed_identities,member_id,public.members,id,managed_identities_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.managed_identities,workspace_id,public.workspaces,id,managed_identities_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.managed_identities,workspace_id member_id,public.members,workspace_id id,managed_identities_member_id_same_workspace,CASCADE,NO ACTION,true

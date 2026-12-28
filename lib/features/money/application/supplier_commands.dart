@@ -11,6 +11,7 @@ import '../../../core/trace/refusal_text.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/linked_details.dart';
 import '../domain/supplier_party_link.dart';
+import '../domain/supplier_saved_values.dart';
 
 /// Why the details of a linked business were not taken over in a supplier.
 enum TakeDetailsRefusalKind {
@@ -33,14 +34,17 @@ class SupplierCommands {
 
   final SupplierRepository _repository;
 
-  /// Saves [draft]; null when it has no name (nothing is sent).
+  /// Saves [draft]; null when it has no name (nothing is sent). One that changes nothing its form showed is saved already. Refused
+  /// (ValuesChangedMeanwhile) when somebody else changed one of its values since the form showed it.
   Future<String?> save(String workspaceId, SupplierDraft draft) async {
     if (draft.name.trim().isEmpty) return null;
+    if (draft.id case final id? when supplierChanges(draft).isEmpty) return id;
     return _repository.save(workspaceId, draft);
   }
 
-  /// Saves the differences [taken] from the linked business in [seen], through the normal save. A supplier has no
-  /// revision, so [readAgain] reads the suppliers first: one that changed since [seen] was shown is refused, never overwritten.
+  /// Saves the differences [taken] from the linked business in [seen], through the normal save. [readAgain] reads the suppliers
+  /// first: one that changed since [seen] was shown is refused. A detail somebody changes after that reading is refused by the
+  /// save itself (ValuesChangedMeanwhile); what they change besides stands next to the details taken over.
   Future<CommandOutcome<void>> takeTheirs(
     String workspaceId,
     Supplier seen,

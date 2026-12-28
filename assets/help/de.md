@@ -3699,6 +3699,7 @@ Ein Lieferant hat Kontakte mit je einer Rolle, einer davon ist sein bevorzugter 
 
 - Der bevorzugte Einkaufskontakt hat eine E-Mail-Adresse. Eine neue Bestellung an den Lieferanten beginnt mit dieser Adresse als Empfänger und mit der Lieferzeit als erwartetem Tag; was Sie darüber tippen, bleibt.
 - Ein stillgelegter Kontakt ist nicht mehr bevorzugt und kann wieder aktiviert werden. Ein Kontakt wird nie gelöscht.
+- Hat jemand anderes einen Wert des Lieferanten, seiner Konditionen oder eines Kontakts geändert, während Ihr Formular offen war, wird nichts überschrieben: Das Formular bleibt mit Ihren Angaben offen und zeigt den jetzt gespeicherten Wert, wer ihn geändert hat und wann. Tippen Sie auf **… übernehmen** oder **Meine Angabe behalten** und speichern Sie. Änderungen an verschiedenen Werten bleiben beide bestehen.
 - Der alte Kontakttext eines Lieferanten kann mit **Aus dem alten Kontakttext einen Kontakt machen** sein erster Kontakt werden.
 - Die Rollen sind Bestellungen, Rechnungen und Zahlungen, Lieferung, Buchhaltung und Sonstiges, bis Sie eine eigene Liste führen.
 - Eine neue Rechnung des Lieferanten schlägt ihr Fälligkeitsdatum vor: das Rechnungsdatum (oder heute) plus die Tage bis zur Fälligkeit. Die Bestellung und ihre E-Mail nennen den bevorzugten Einkaufskontakt.

@@ -875,6 +875,7 @@ public,charge_codes,table,14,company_id,uuid,false,,,,false,,
 public,charge_codes,table,15,site_id,uuid,false,,,,false,,
 public,charge_codes,table,16,created_by_user,uuid,false,,,,false,,
 public,charge_codes,table,17,modified_by_user,uuid,false,,,,false,,
+public,charge_codes,table,18,vat_with,text,true,'goods'::text,,,false,,"Whether a charge with a rate of its own belongs to the goods it goes with (goods) or is a service of its own (service), whose VAT waits for the payment where services do."
 public,charging_stations,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,charging_stations,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,charging_stations,table,3,seat_id,uuid,true,,,,false,public.seats.id,
@@ -3282,8 +3283,22 @@ public,ledger_entries,table,18,modified_by_user,uuid,false,,,,false,,
 public,ledger_entries,table,19,supply_class,text,true,'property'::text,,,false,,#2354 — frozen by ledger_entry_supply_class when the charge is booked.
 public,ledger_entries,table,20,text_facts,jsonb,false,,,,false,,
 public,ledger_entries,table,21,allocation_mode,text,true,'legacy'::text,,,false,,#4165 -- legacy: a credit the monthly derivation may deduct from its period's bill; explicit: a credit spent only by its allocations (invoice_match_payments)
+public,level_sites,table,1,id,uuid,true,gen_random_uuid(),,,true,,
+public,level_sites,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id; public.levels.workspace_id,
+public,level_sites,table,3,floor_id,uuid,true,,,,false,public.levels.id,
+public,level_sites,table,4,starts_on,date,false,,,,false,,"The first day of the floor at this site; empty for the first row, which holds since always."
+public,level_sites,table,5,belongs_to,uuid,false,,,,false,,"The site, also when the floor names none and the default site counts. No reference: the past of a deleted site stays its own. Empty only while the business has no site at all."
+public,level_sites,table,6,named,boolean,true,,,,false,,Whether the floor names the site itself; otherwise it was the default site.
+public,level_sites,table,7,site_name,text,false,,,,false,,The name the site had when it was deleted; empty while the site exists.
+public,level_sites,table,8,taken_over,boolean,true,false,,,false,,The row was made from the plan as it stood on the day it was recorded; the site before that day is not known.
+public,level_sites,table,9,created_datetime,timestamp with time zone,true,now(),,,false,,
+public,level_sites,table,10,modified_datetime,timestamp with time zone,true,now(),,,false,,
+public,level_sites,table,11,company_id,uuid,false,,,,false,,
+public,level_sites,table,12,site_id,uuid,false,,,,false,,
+public,level_sites,table,13,created_by_user,uuid,false,,,,false,,
+public,level_sites,table,14,modified_by_user,uuid,false,,,,false,,
 public,levels,table,1,id,uuid,true,gen_random_uuid(),,,true,,
-public,levels,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
+public,levels,table,2,workspace_id,uuid,true,,,,false,public.sites.workspace_id; public.workspaces.id,
 public,levels,table,3,name,text,true,,,,false,,
 public,levels,table,4,sort_order,integer,true,0,,,false,,
 public,levels,table,5,created_at,timestamp with time zone,true,now(),,,false,,
@@ -5095,6 +5110,7 @@ public,record_joinings,table,12,company_id,uuid,false,,,,false,,
 public,record_joinings,table,13,site_id,uuid,false,,,,false,,
 public,record_joinings,table,14,created_by_user,uuid,false,,,,false,,
 public,record_joinings,table,15,modified_by_user,uuid,false,,,,false,,
+public,record_joinings,table,16,taken,jsonb,true,'{}'::jsonb,,,false,,"Which numbers the record that stays took from the other, by field, and where they were written: party or identity. The numbers themselves stand in the two records only."
 public,reminder_attempts,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,reminder_attempts,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,reminder_attempts,table,3,intent_id,uuid,true,,,,false,public.reminder_intents.id,

@@ -3,9 +3,12 @@
 // #4518 -- what a person who manages suppliers does to their contacts, the roles of those contacts and the terms agreed with them. The
 // server decides; what it refused is told by one of a few reasons, never by its sentence.
 import '../../../core/data/server_error.dart';
+import '../../../core/failure/moved_value.dart';
+import '../../../core/failure/saved_as_seen.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/guarded.dart';
 import '../domain/supplier_contact.dart';
+import '../domain/supplier_saved_values.dart';
 
 /// Why a change was not made.
 enum SupplierContactProblem {
@@ -24,6 +27,9 @@ enum SupplierContactProblem {
   /// The currency or a term is out of range.
   termsInvalid,
 
+  /// Somebody else changed one of the values since the form showed it.
+  changedMeanwhile,
+
   /// Anything else: no right, no connection, a role or a supplier that is not the business's.
   failed,
 }
@@ -36,6 +42,9 @@ const _email = 'email_invalid';
 const _needsEmail = 'preferred_needs_email';
 const _currency = 'currency_invalid';
 const _term = 'term_invalid';
+
+/// Hears the values somebody else changed since a form showed them.
+typedef OnMoved = void Function(List<MovedValue> values);
 
 class SupplierContactCommands {
   const SupplierContactCommands(this._repository);
@@ -70,33 +79,56 @@ class SupplierContactCommands {
     },
   );
 
-  Future<SupplierContactProblem?> saveContact(String workspaceId, SupplierContactDraft draft) => _do(
-    'save supplier contact failed',
-    () => _repository.saveContact(workspaceId, draft, requestId: newRequestId()),
-  );
+  /// Saves [draft]; one that changes nothing its form showed is saved already. [onMoved] hears the values somebody else changed
+  /// since; nothing is saved then.
+  Future<SupplierContactProblem?> saveContact(String workspaceId, SupplierContactDraft draft, {OnMoved? onMoved}) async {
+    if (supplierContactChanges(draft).isEmpty) return null;
+    return _do(
+      'save supplier contact failed',
+      () => _repository.saveContact(workspaceId, draft, requestId: newRequestId()),
+      onMoved: onMoved,
+    );
+  }
 
   Future<SupplierContactProblem?> setContactRetired(String workspaceId, String id, {required bool retired}) => _do(
     'retire supplier contact failed',
     () => _repository.setContactRetired(workspaceId, id, retired: retired, requestId: newRequestId()),
   );
 
-  Future<SupplierContactProblem?> saveTerms(String workspaceId, String supplierId, SupplierTerms terms) => _do(
-    'save supplier terms failed',
-    () => _repository.saveTerms(workspaceId, supplierId, terms, requestId: newRequestId()),
-  );
+  /// Saves [terms], of which the form showed [seen]; the same as [saveContact] otherwise.
+  Future<SupplierContactProblem?> saveTerms(
+    String workspaceId,
+    String supplierId,
+    SupplierTerms terms, {
+    Map<String, Object?>? seen,
+    OnMoved? onMoved,
+  }) async {
+    if (seen != null && SeenChanges.between(seen, supplierTermValues(terms)).isEmpty) return null;
+    return _do(
+      'save supplier terms failed',
+      () => _repository.saveTerms(workspaceId, supplierId, terms, seen: seen, requestId: newRequestId()),
+      onMoved: onMoved,
+    );
+  }
 
-  Future<SupplierContactProblem?> _do(String message, Future<void> Function() action) async {
+  Future<SupplierContactProblem?> _do(String message, Future<void> Function() action, {OnMoved? onMoved}) async {
     final problem = await guardSave(
       domain: 'money',
       message: message,
       action: action,
-      problem: (e) => switch (serverErrorDetails(e)) {
+      problem: (e) {
+        if (e case ValuesChangedMeanwhile(:final values) when values.isNotEmpty) {
+          onMoved?.call(values);
+          return SupplierContactProblem.changedMeanwhile.name;
+        }
+        return switch (serverErrorDetails(e)) {
         _taken => SupplierContactProblem.nameTaken.name,
         _required || _contactName => SupplierContactProblem.nameRequired.name,
         _email => SupplierContactProblem.emailInvalid.name,
         _needsEmail => SupplierContactProblem.preferredNeedsEmail.name,
         _currency || _term => SupplierContactProblem.termsInvalid.name,
         _ => SupplierContactProblem.failed.name,
+        };
       },
     );
     return problem == null ? null : SupplierContactProblem.values.byName(problem);
