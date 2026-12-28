@@ -112196,6 +112196,12 @@ abstract class AppLocalizations {
   /// **'Yes, {age} or over'**
   String tillAgeYes(String age);
 
+  /// The choice beside the pages of a till layout, and the button of a page without an item: every item the business sells.
+  ///
+  /// In en, this message translates to:
+  /// **'All items'**
+  String get tillAllItems;
+
   /// #4574 a weighed item sold by price
   ///
   /// In en, this message translates to:
@@ -113922,6 +113928,12 @@ abstract class AppLocalizations {
   /// **'{amount} per {unit}'**
   String tillKeyPrice(String amount, String unit);
 
+  /// On the key of an item with sizes or colours, which the till cannot sell, and said when the key is touched.
+  ///
+  /// In en, this message translates to:
+  /// **'Sizes and colours are sold with an invoice'**
+  String get tillKeyVariants;
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -114167,12 +114179,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new layout is published for this till.'**
   String get tillLayoutNewPublished;
-
-  /// #4820 above the till's keys: its published layout keys no item the business sells (its category pages hold none)
-  ///
-  /// In en, this message translates to:
-  /// **'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.'**
-  String get tillLayoutNoItemKey;
 
   /// #4448 the till layout editor
   ///
@@ -114845,6 +114851,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Selling reopened by the owner until {until}.'**
   String tillOutageReopened(String until);
+
+  /// On a page of the till that has no item. {page}: the name of the page.
+  ///
+  /// In en, this message translates to:
+  /// **'No item in {page} yet'**
+  String tillPageNoItem(String page);
+
+  /// On a page of the till whose items are placed for another screen size only. {page}: the name of the page.
+  ///
+  /// In en, this message translates to:
+  /// **'{page} has no item at this screen size'**
+  String tillPageOtherSize(String page);
 
   /// #4366 the till
   ///

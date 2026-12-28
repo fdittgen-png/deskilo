@@ -73701,6 +73701,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillAllItems => 'All items';
+
+  @override
   String tillAskedGives(String weight) {
     return 'Weight: $weight';
   }
@@ -74819,6 +74822,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get tillKeyVariants => 'Sizes and colours are sold with an invoice';
+
+  @override
   String get tillKeysEmpty =>
       'There is nothing to sell yet. Add items in the stock first.';
 
@@ -74975,10 +74981,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'A new layout is published for this till.';
-
-  @override
-  String get tillLayoutNoItemKey =>
-      'No key of this till\'s layout sells an item. Add item keys to the layout (Till, then Layout), or add items in the stock.';
 
   @override
   String get tillLayoutNoRoom =>
@@ -75400,6 +75402,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillOutageReopened(String until) {
     return 'Selling reopened by the owner until $until.';
+  }
+
+  @override
+  String tillPageNoItem(String page) {
+    return 'No item in $page yet';
+  }
+
+  @override
+  String tillPageOtherSize(String page) {
+    return '$page has no item at this screen size';
   }
 
   @override

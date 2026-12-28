@@ -11,7 +11,9 @@ import 'package:flutter/material.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/ui/adaptive/window_class.dart';
 import '../../domain/till_quantity.dart';
+import '../../domain/till_reach.dart';
 import '../till_note_dialog.dart';
 import '../till_session.dart';
 
@@ -168,14 +170,35 @@ class TillCashNotesTool extends StatelessWidget {
   );
 }
 
-/// #4820 -- above a layout that keys no item the business sells: says so, and where items and their keys are added.
-class TillLayoutNothingToSell extends StatelessWidget {
-  const TillLayoutNothingToSell({super.key});
+/// Above a page of the layout that has no item to ring up: says so in words, and offers all the items. On a narrow window its
+/// button takes the whole width; on a wider one it stands in the middle.
+class TillEmptyPageNotice extends StatelessWidget {
+  const TillEmptyPageNotice({super.key, required this.kind, required this.page, required this.onAllItems});
+
+  final TillEmptyPage kind;
+
+  /// The page's name.
+  final String page;
+
+  /// Shows every item the business sells.
+  final VoidCallback onAllItems;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    key: const ValueKey('till-layout-nothing-to-sell'),
-    padding: const EdgeInsets.all(AppSpacing.md),
-    child: Text(context.l10n.tillLayoutNoItemKey, textAlign: TextAlign.center),
-  );
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final narrow = !WindowClass.of(context).atLeast(WindowClass.medium);
+    final button = FilledButton(key: const ValueKey('till-page-all-items'), onPressed: onAllItems, child: Text(l10n.tillAllItems));
+    return Padding(
+      key: const ValueKey('till-page-empty'),
+      padding: const EdgeInsets.all(AppSpacing.md),
+      child: Column(
+        crossAxisAlignment: narrow ? CrossAxisAlignment.stretch : CrossAxisAlignment.center,
+        children: [
+          Text(kind == TillEmptyPage.otherSize ? l10n.tillPageOtherSize(page) : l10n.tillPageNoItem(page), textAlign: TextAlign.center),
+          const SizedBox(height: AppSpacing.md),
+          button,
+        ],
+      ),
+    );
+  }
 }

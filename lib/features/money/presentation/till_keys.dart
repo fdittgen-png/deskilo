@@ -130,7 +130,7 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
   final parsed = stock == null ? null : ExactQuantity.tryParse(stock).value;
   final price = item.grossMinor;
   final priced = price != null && item.currency.isNotEmpty;
-  if (parsed == null && !priced && !item.weighed) return name;
+  if (parsed == null && !priced && !item.weighed && !item.hasVariants) return name;
   final amount = priced ? appFormatOf(context).moneyIn(item.currency).formatMinor(price) : '';
   // a key keeps its height: its lines get smaller rather than spill out of it
   return LayoutBuilder(builder: (context, box) => FittedBox(
@@ -152,6 +152,8 @@ Widget tillKeyLabel(BuildContext context, TillKey item) {
           overflow: TextOverflow.ellipsis,
           textAlign: TextAlign.center,
         ),
+      if (item.hasVariants)
+        Text(l10n.tillKeyVariants, key: ValueKey('till-key-variants-${item.id}'), style: small, textAlign: TextAlign.center),
       if (item.weighed)
         Text(l10n.tillWeighByWeight, key: ValueKey('till-key-weighed-${item.id}'), style: small, textAlign: TextAlign.center),
       if (parsed != null)

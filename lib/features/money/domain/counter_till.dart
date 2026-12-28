@@ -406,6 +406,7 @@ class TillKey {
     this.inStock,
     this.vatPercent,
     this.currency = '',
+    this.hasVariants = false,
   });
 
   final String id;
@@ -418,6 +419,13 @@ class TillKey {
   /// #4373 -- the item's price, gross, minor units of one unit, when the route knows it: what the till falls back on when it sells
   /// offline. The server prices every online sale; this is never used for one.
   final int? grossMinor;
+
+  /// Whether it is sold in sizes or colours, which the till cannot ring up: its key says so.
+  final bool hasVariants;
+
+  /// Whether a tap can sell it: no sizes or colours, and not known to be without a price. A price that was not read (a till
+  /// without a connection) hides nothing.
+  bool get canBeSold => !hasVariants && grossMinor != 0;
 
   /// The group of keys it sits under (the name of the item's till category); null for the keys without one.
   final String? category;

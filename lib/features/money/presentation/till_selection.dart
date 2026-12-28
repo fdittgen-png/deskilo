@@ -42,6 +42,22 @@ final tillSelectionProvider = Provider<TillSelection>((ref) {
   return selection;
 });
 
+/// Where the cashier is on a till's layout: a page of it (from 0), or all the items the business sells.
+typedef TillPlace = ({int page, bool all});
+
+/// The place on the layout, kept while the till is open: a window that is resized moves the basket beside or under the keys,
+/// and the cashier stays on the page chosen.
+class TillPlaceNotifier extends Notifier<TillPlace> {
+  @override
+  TillPlace build() => (page: 0, all: false);
+
+  /// Goes to page [page], or with [all] to every item.
+  void go(int page, {bool all = false}) => state = (page: page, all: all);
+}
+
+/// The place on the till's layout ([TillPlaceNotifier]).
+final tillPlaceProvider = NotifierProvider.autoDispose<TillPlaceNotifier, TillPlace>(TillPlaceNotifier.new, name: 'tillPlaceProvider');
+
 /// What the till's shown layout holds on every page at this window's size: its function keys ([TillFunction]) and its
 /// tools ([TillWidgetKind]). The basket beside it leaves out what the layout already shows: its Take cash or Take card
 /// where the layout has that key (#4692), its total where the layout has a total cell (#4693). Empty for the generated keys.

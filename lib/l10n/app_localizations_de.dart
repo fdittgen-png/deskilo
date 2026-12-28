@@ -74482,6 +74482,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillAllItems => 'Alle Artikel';
+
+  @override
   String tillAskedGives(String weight) {
     return 'Gewicht: $weight';
   }
@@ -75611,6 +75614,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get tillKeyVariants =>
+      'Größen und Farben werden mit einer Rechnung verkauft';
+
+  @override
   String get tillKeysEmpty =>
       'Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.';
 
@@ -75767,10 +75774,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'Für diese Kasse ist ein neues Layout veröffentlicht.';
-
-  @override
-  String get tillLayoutNoItemKey =>
-      'Keine Taste im Layout dieser Kasse verkauft einen Artikel. Fügen Sie dem Layout Artikeltasten hinzu (Kasse, dann Layout) oder legen Sie Artikel im Lager an.';
 
   @override
   String get tillLayoutNoRoom =>
@@ -76198,6 +76201,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String tillOutageReopened(String until) {
     return 'Verkauf vom Inhaber wieder geöffnet bis $until.';
+  }
+
+  @override
+  String tillPageNoItem(String page) {
+    return 'Noch kein Artikel in $page';
+  }
+
+  @override
+  String tillPageOtherSize(String page) {
+    return '$page hat bei dieser Bildschirmgröße keinen Artikel';
   }
 
   @override

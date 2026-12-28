@@ -37465,6 +37465,7 @@
       }
     }
   },
+  "tillAllItems": "Alle Artikel",
   "tillAskedGives": "Gewicht: {weight}",
   "tillAskedHint": "Der Betrag, den die Kundschaft möchte, zum Beispiel 5,00: die Kasse berechnet das genaue Gewicht.",
   "tillAskedInvalid": "Geben Sie einen Betrag über null ein, den der Preis dieses Artikels ergeben kann.",
@@ -37946,6 +37947,7 @@
   },
   "tillKeyInStock": "{quantity} auf Lager",
   "tillKeyPrice": "{amount} pro {unit}",
+  "tillKeyVariants": "Größen und Farben werden mit einer Rechnung verkauft",
   "tillKeysEmpty": "Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.",
   "tillKeysTitle": "Schnelltasten",
   "@tillKeysTitle": {
@@ -38021,7 +38023,6 @@
   "tillLayoutKindUnknown": "Ein Element, das diese App nicht kennt",
   "tillLayoutLoadNew": "Neues Layout laden",
   "tillLayoutNewPublished": "Für diese Kasse ist ein neues Layout veröffentlicht.",
-  "tillLayoutNoItemKey": "Keine Taste im Layout dieser Kasse verkauft einen Artikel. Fügen Sie dem Layout Artikeltasten hinzu (Kasse, dann Layout) oder legen Sie Artikel im Lager an.",
   "tillLayoutNoRoom": "Auf diesem Raster ist kein freier Platz für dieses Element.",
   "tillLayoutNotPublished": "Das Layout wurde nicht veröffentlicht.",
   "tillLayoutNotSaved": "Das Layout wurde nicht gespeichert.",
@@ -38280,6 +38281,8 @@
   "tillOutageReopenReason": "Begründung",
   "tillOutageReopenReasonMissing": "Geben Sie an, warum weiter verkauft wird.",
   "tillOutageReopened": "Verkauf vom Inhaber wieder geöffnet bis {until}.",
+  "tillPageNoItem": "Noch kein Artikel in {page}",
+  "tillPageOtherSize": "{page} hat bei dieser Bildschirmgröße keinen Artikel",
   "tillPayCash": "Bar kassieren",
   "tillPayInvoiceAboveDue": "Das ist mehr als der offene Betrag ({due}).",
   "tillPayInvoiceAmountBad": "Geben Sie den gezahlten Betrag ein.",

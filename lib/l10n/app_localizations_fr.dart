@@ -74652,6 +74652,9 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillAllItems => 'Tous les articles';
+
+  @override
   String tillAskedGives(String weight) {
     return 'Poids : $weight';
   }
@@ -75784,6 +75787,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get tillKeyVariants =>
+      'Les tailles et les couleurs se vendent avec une facture';
+
+  @override
   String get tillKeysEmpty =>
       'Il n\'y a encore rien à vendre. Ajoutez d\'abord des articles dans le stock.';
 
@@ -75941,10 +75948,6 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get tillLayoutNewPublished =>
       'Une nouvelle disposition est publiée pour cette caisse.';
-
-  @override
-  String get tillLayoutNoItemKey =>
-      'Aucune touche de la disposition de cette caisse ne vend d\'article. Ajoutez des touches d\'article à la disposition (Caisse, puis Disposition), ou des articles dans le stock.';
 
   @override
   String get tillLayoutNoRoom =>
@@ -76376,6 +76379,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String tillOutageReopened(String until) {
     return 'Ventes rouvertes par le propriétaire jusqu\'à $until.';
+  }
+
+  @override
+  String tillPageNoItem(String page) {
+    return 'Pas encore d’article dans $page';
+  }
+
+  @override
+  String tillPageOtherSize(String page) {
+    return '$page n’a pas d’article à cette taille d’écran';
   }
 
   @override
