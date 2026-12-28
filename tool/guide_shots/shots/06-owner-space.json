@@ -338,7 +338,7 @@
    "parts": [
     {
      "id": "whatsapp-group",
-     "from": "@workspaceWhatsappGroupTitle",
+     "from": "@whatsappGroupsTitle",
      "to": "@invitationTemplateTitle"
     },
     {

@@ -7,6 +7,7 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import '../../../core/navigation/routes.dart';
 import 'setup_journey.dart';
 import 'setup_levels.dart';
 import 'setup_status.dart';
@@ -27,6 +28,9 @@ enum LocalSlotKind {
 
   /// The prices a configuration states in a currency this business may not count in.
   prices,
+
+  /// The one piece that keeps the first goal of the business from being done: [LocalSlot.piece].
+  goalPiece,
   unknown,
 }
 
@@ -39,7 +43,38 @@ class LocalSlot {
     this.eventType,
     this.names = const [],
     this.currency = '',
+    this.appointments = false,
+    this.piece,
   });
+
+  /// The [piece] that is missing before the first goal, repaired on [route].
+  const LocalSlot.goalPiece(SetupGoalPiece this.piece, {required this.route})
+    : kind = LocalSlotKind.goalPiece,
+      required = true,
+      filled = false,
+      eventType = null,
+      names = const [],
+      currency = '',
+      appointments = false;
+
+  /// The same choice of a person for services that are all appointments: who gives them is entered with the
+  /// practitioners, not in the timetable.
+  LocalSlot forAppointments() => LocalSlot(
+    kind: kind,
+    required: required,
+    route: Routes.sessionPractitioners,
+    filled: filled,
+    eventType: eventType,
+    names: names,
+    currency: currency,
+    appointments: true,
+  );
+
+  /// For [LocalSlotKind.classTeacher]: whether the services are appointments and no classes.
+  final bool appointments;
+
+  /// What is missing, for [LocalSlotKind.goalPiece].
+  final SetupGoalPiece? piece;
 
   /// The rows it is about, for [LocalSlotKind.classTeacher] and [LocalSlotKind.prices].
   final List<String> names;

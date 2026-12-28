@@ -1606,20 +1606,26 @@ Vuole il suo indirizzo postale sulla carta che lo spazio invia.
 
 **Destinatari:** Proprietario · Amministratore con il permesso
 
-Vuole che i membri trovino il gruppo WhatsApp della sua comunità.
+Ha uno o più gruppi WhatsApp, e ogni persona deve trovare quelli destinati a lei.
 
 <p><img src="images/user-workspace-settings-community--whatsapp-group.it.jpg" width="280"></p>
 
 **Passaggi**
 
 1. In [Spazio di lavoro](app:/workspace-settings?section=community), apra **Comunità e inviti**.
-2. Incolli il link d'invito del gruppo in **Link del gruppo WhatsApp**.
-3. Tocchi **Salva**.
+2. Tocchi **Aggiungi un gruppo** e inserisca il nome, a cosa serve il gruppo e il **Link di invito**. Per averlo, apra il gruppo in WhatsApp, tocchi il nome e scelga «Invita tramite link».
+3. In **Per chi** scelga tutti, determinati ruoli o le persone di un'attività, di una lezione, di un corso o di una sede.
+4. Tocchi **Salva**. La riga di un gruppo riapre il suo modulo; il suo menu lo sposta, mostra il **Codice QR da appendere** e lo elimina.
 
 **Da sapere**
 
-- Il link deve essere un link d'invito chat.whatsapp.com, altrimenti il campo lo segnala.
-- Lo lasci vuoto per non mostrare nulla.
+- Ogni gruppo sta sopra l'elenco dei membri, e solo per le persone a cui è destinato. Nessun altro ne conosce il nome o il link.
+- Il codice QR porta a una pagina di DesKilo, che controlla ogni volta se il gruppo è destinato alla persona. Una stampa resta valida quando sostituisce il link.
+- La scheda di una lezione alla prenotazione e la sua voce nell'**Orario** mostrano il gruppo destinato alla persona. Chi può cambiare la lezione vi trova **Inviare a WhatsApp**: un testo con la lezione, il giorno, l'ora e la sala, **Come previsto**, **Modificato** o **Annullato**. Non nomina nessun partecipante. Lo copi, apra WhatsApp e lo incolli.
+- Quando qualcuno che ha detto **Ci sono già** se ne va, perde il ruolo o da 14 giorni non ha più un posto nella lezione, **Cosa la aspetta** le dice di toglierlo dal gruppo in WhatsApp. DesKilo non sa chi è nel gruppo e non toglie nessuno. Poi tocchi **Fatto**.
+- Se reimposta il link in WhatsApp, quello vecchio non funziona più: inserisca qui quello nuovo. Lo faccia anche quando un gruppo per tutti diventa solo per alcuni.
+- La riga di un gruppo dice quante persone segnalano che il suo link non funziona.
+- Le **Versioni precedenti dell'app** conoscono un solo gruppo. Mostrano il link del gruppo scelto lì anche a chi ha l'iscrizione ancora in attesa o sospesa. Con **Nessuno** non mostrano alcun link.
 
 **Vedi anche:** [Messaggio d'invito](help:user.workspace.settings.invitation-message)
 

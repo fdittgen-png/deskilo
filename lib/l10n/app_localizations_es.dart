@@ -12512,6 +12512,58 @@ class AppLocalizationsEs extends AppLocalizations {
   String get composerMention => 'Mencionar a alguien';
 
   @override
+  String configurationBringsDays(Object from, Object to) {
+    return 'de $from a $to';
+  }
+
+  @override
+  String configurationBringsFunctions(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se añaden $count funciones',
+      one: 'Se añade $count función',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsHolidays(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Días festivos de su país, para $count años',
+      one: 'Días festivos de su país, para $count año',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get configurationBringsOwnPrices => 'Usted mismo fija los precios.';
+
+  @override
+  String configurationBringsPlaces(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plazas',
+      one: '$count plaza',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String configurationBringsSettings(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ajustes',
+      one: '$count ajuste',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get configurationFieldCovers => 'Lo que cubre';
 
   @override
@@ -25983,6 +26035,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'supplier': 'Abra el proveedor deseado.',
       'till': 'Abra la caja deseada.',
       'vatReturn': 'Abra la declaración de IVA deseada.',
+      'whatsappGroup': 'Abra el grupo de WhatsApp deseado.',
       'other': 'Abra el elemento deseado.',
     });
     return '$_temp0';
@@ -26115,6 +26168,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'supplier': 'Proveedor',
       'till': 'Caja',
       'vatReturn': 'Declaración de IVA',
+      'whatsappGroup': 'Grupo de WhatsApp',
       'other': 'Elemento',
     });
     return '$_temp0';
@@ -33910,6 +33964,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get librarySave => 'Guardar este espacio como plantilla';
 
   @override
+  String get librarySaveAction => 'Crear plantilla';
+
+  @override
   String get librarySaveDescription => 'Descripción (opcional)';
 
   @override
@@ -34790,10 +34847,20 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String localSlotPricesToSet(String names) {
+    return 'Sus precios: $names';
+  }
+
+  @override
   String get localSlotRecommended => 'Recomendado';
 
   @override
   String get localSlotSite => 'Al menos una sede';
+
+  @override
+  String localSlotWhoTreats(String names) {
+    return 'Quién atiende las citas: $names';
+  }
 
   @override
   String get mailAddressEnterAction => 'Introducir la dirección de correo';
@@ -40180,6 +40247,24 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String onboardingShowAllStarts(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar todo ($count)',
+      one: 'Mostrar todo ($count)',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get onboardingStartBlank => 'Empezar vacío';
+
+  @override
+  String get onboardingStartBlankDesc =>
+      'Usted introduce todo, ahora o más tarde.';
+
+  @override
   String get onboardingStartEmpty => 'Plano vacío';
 
   @override
@@ -40203,6 +40288,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get onboardingStepPlan => 'Su plano';
+
+  @override
+  String get onboardingStepStart => 'Su punto de partida';
 
   @override
   String get onboardingStepWhere => 'Dónde';
@@ -51365,6 +51453,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'En su país la aplicación solo emite una factura de anticipo por el dinero ya recibido. Registre el pago en el pedido confirmado y la aplicación emitirá la factura de anticipo correspondiente. O facture el total.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Otra empresa de esta instalación ya está conectada con esta cuenta. Una cuenta sirve a una sola empresa: desconéctela primero allí o introduzca la cuenta propia de esta empresa.';
 
@@ -56628,6 +56720,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get searchWordsSettingTakeOnMaxRows =>
       'importar, csv, excel, hoja de cálculo, tamaño del archivo, traspaso, migración, cambiar de programa';
+
+  @override
+  String get searchWordsWhatsappGroups =>
+      'chat, enlace del grupo, enlace de invitación, código QR, cartel, clase, enviar mensaje, quitar miembro';
 
   @override
   String get seatDayAhead => 'Por venir';
@@ -73752,6 +73848,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get templateClearFilters => 'Borrar la búsqueda';
 
   @override
+  String get templateDetailEmpty =>
+      'Esta configuración no tiene ajustes que mostrar.';
+
+  @override
   String get templateDetailNone => 'Ningún ajuste coincide.';
 
   @override
@@ -73768,6 +73868,72 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String templateExportTooMany(String max) {
     return 'Como máximo $max plantillas por libro. Acote primero la búsqueda.';
+  }
+
+  @override
+  String templateHoldsAppointments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count citas',
+      one: '$count cita',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsArticles(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count artículos',
+      one: '$count artículo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsClasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count clases',
+      one: '$count clase',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsCourses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count cursos',
+      one: '$count curso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsPasses(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bonos',
+      one: '$count bono',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String templateHoldsServices(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count servicios',
+      one: '$count servicio',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -77972,6 +78138,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vatDeclInputVat => 'IVA deducible';
 
   @override
+  String get vatDeclKindReverseAtHome =>
+      'inversión del sujeto pasivo en el país';
+
+  @override
+  String get vatDeclKindZeroAtHome => 'sujeto al 0 %';
+
+  @override
   String get vatDeclLipeXml => 'XML LIPE (liquidación periódica del IVA)';
 
   @override
@@ -78942,7 +79115,228 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get whatsappClassCancelled => 'Cancelado';
+
+  @override
+  String whatsappClassCancelledText(String what) {
+    return 'Cancelado: $what';
+  }
+
+  @override
+  String get whatsappClassChanged => 'Cambiado';
+
+  @override
+  String whatsappClassChangedText(String what) {
+    return 'Cambiado: $what';
+  }
+
+  @override
+  String get whatsappClassPlanned => 'Según lo previsto';
+
+  @override
   String get whatsappFieldLabel => 'Número de WhatsApp';
+
+  @override
+  String get whatsappFirstStep => 'Unirse al grupo de WhatsApp';
+
+  @override
+  String get whatsappForActivity => 'Las personas de una actividad';
+
+  @override
+  String get whatsappForClass => 'Las personas de una clase';
+
+  @override
+  String get whatsappForCourse => 'Las personas de un curso de varias fechas';
+
+  @override
+  String get whatsappForEverybody => 'Todos';
+
+  @override
+  String get whatsappForGone => 'ya no existe';
+
+  @override
+  String get whatsappForRoles => 'Ciertos roles';
+
+  @override
+  String get whatsappForSite => 'Las personas de una sede';
+
+  @override
+  String get whatsappForUnknown =>
+      'Definido en una versión más reciente de la aplicación';
+
+  @override
+  String get whatsappForWhich => 'Cuál';
+
+  @override
+  String get whatsappGroupAdd => 'Añadir un grupo';
+
+  @override
+  String get whatsappGroupBrokenReplaced =>
+      'Este enlace se ha sustituido entretanto. Pruebe el nuevo.';
+
+  @override
+  String get whatsappGroupBrokenThanks => 'Gracias, queda anotado.';
+
+  @override
+  String whatsappGroupDeleteAsk(String name) {
+    return '¿Eliminar el grupo «$name»?';
+  }
+
+  @override
+  String get whatsappGroupDeleteWhat =>
+      'Su enlace desaparece con él, y también lo que la gente ha dicho de él. Un código QR impreso ya no lleva a ninguna parte. El grupo en WhatsApp queda como está.';
+
+  @override
+  String get whatsappGroupEdit => 'Cambiar el grupo';
+
+  @override
+  String get whatsappGroupFailed =>
+      'No ha funcionado. No se ha cambiado nada. Inténtelo de nuevo.';
+
+  @override
+  String get whatsappGroupFor => 'Para quién';
+
+  @override
+  String get whatsappGroupForInvalid => 'Elija para quién es el grupo.';
+
+  @override
+  String get whatsappGroupGone =>
+      'Este grupo ya no existe. Cierre el formulario y mire la lista de nuevo.';
+
+  @override
+  String get whatsappGroupHowCopy =>
+      'Copie allí el enlace e introdúzcalo aquí.';
+
+  @override
+  String get whatsappGroupHowFind =>
+      'En WhatsApp, abra el grupo, toque su nombre y elija «Invitar con un enlace».';
+
+  @override
+  String get whatsappGroupHowReset =>
+      'Si restablece el enlace en WhatsApp, el antiguo deja de funcionar: introduzca entonces aquí el nuevo.';
+
+  @override
+  String get whatsappGroupInUse => 'En uso';
+
+  @override
+  String get whatsappGroupInUseHelp =>
+      'Desactivado, el grupo no se muestra a nadie.';
+
+  @override
+  String get whatsappGroupJoinedMark => 'Ha dicho que ya está dentro';
+
+  @override
+  String get whatsappGroupLink => 'Enlace de invitación';
+
+  @override
+  String get whatsappGroupLinkIncomplete =>
+      'El enlace no es una invitación completa';
+
+  @override
+  String get whatsappGroupLinkInvalid =>
+      'Introduzca el enlace de invitación completo, tal como lo da WhatsApp: https://chat.whatsapp.com/…';
+
+  @override
+  String get whatsappGroupListChanged =>
+      'Alguien ha cambiado los grupos entretanto. Esta es la lista actual.';
+
+  @override
+  String get whatsappGroupMenuBroken => 'El enlace no funciona';
+
+  @override
+  String get whatsappGroupMenuBrokenBack => 'El enlace sí funciona';
+
+  @override
+  String get whatsappGroupMenuJoined => 'Ya estoy dentro';
+
+  @override
+  String get whatsappGroupMenuNotJoined => 'Ya no estoy dentro';
+
+  @override
+  String get whatsappGroupName => 'Nombre';
+
+  @override
+  String get whatsappGroupNameInvalid =>
+      'Introduzca un nombre de 80 caracteres como máximo.';
+
+  @override
+  String get whatsappGroupNotAllowed =>
+      'No puede cambiar los grupos de WhatsApp aquí.';
+
+  @override
+  String get whatsappGroupNotForYou =>
+      'Este grupo no está abierto para usted aquí. Pregunte a quienes llevan el lugar.';
+
+  @override
+  String get whatsappGroupNumberSeen =>
+      'En WhatsApp, las personas del grupo pueden ver su número de teléfono.';
+
+  @override
+  String get whatsappGroupOff => 'Desactivado';
+
+  @override
+  String get whatsappGroupOlderMark =>
+      'Visible en versiones anteriores de la aplicación';
+
+  @override
+  String get whatsappGroupOpen => 'Abrir en WhatsApp';
+
+  @override
+  String get whatsappGroupPageTitle => 'Grupo de WhatsApp';
+
+  @override
+  String get whatsappGroupPurpose => 'Para qué es el grupo';
+
+  @override
+  String get whatsappGroupPurposeInvalid =>
+      'Introduzca 300 caracteres como máximo.';
+
+  @override
+  String get whatsappGroupQr => 'Código QR para la pared';
+
+  @override
+  String get whatsappGroupQrFailed => 'No se pudo compartir el código QR.';
+
+  @override
+  String get whatsappGroupQrHelp =>
+      'El código lleva a una página de DesKilo, que comprueba cada vez si el grupo es para la persona. Sigue valiendo cuando sustituye el enlace.';
+
+  @override
+  String whatsappGroupQrLabel(String name) {
+    return 'Código QR a la página del grupo $name';
+  }
+
+  @override
+  String get whatsappGroupQrShare => 'Compartir la imagen';
+
+  @override
+  String whatsappGroupReports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas dicen que el enlace no funciona',
+      one: '1 persona dice que el enlace no funciona',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappGroupRestrictedAdvice =>
+      'Hasta ahora todos podían ver el enlace de este grupo y algunos quizá lo hayan guardado. Restablézcalo en WhatsApp e introduzca aquí el nuevo.';
+
+  @override
+  String get whatsappGroupRestrictedTitle =>
+      'Restablezca el enlace en WhatsApp';
+
+  @override
+  String get whatsappGroupsIntro =>
+      'Cada grupo se muestra solo a las personas para las que es, encima de la lista de miembros.';
+
+  @override
+  String get whatsappGroupsNone => 'Todavía no hay ningún grupo.';
+
+  @override
+  String get whatsappGroupsTitle => 'Grupos de WhatsApp';
 
   @override
   String get whatsappHandoverAbout => 'Sobre nuestra conversación en DesKilo';
@@ -79085,6 +79479,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get whatsappHint => '+34 612 34 56 78';
 
   @override
+  String get whatsappJoinedAsk => '¿Indicar que usted está en el grupo?';
+
+  @override
+  String get whatsappJoinedWho =>
+      'Cuando el grupo ya no sea para usted, quien gestiona los grupos recibe un recordatorio con su nombre para sacarle del grupo. Puede retirarlo en cualquier momento.';
+
+  @override
   String get whatsappNotNow => 'Ahora no';
 
   @override
@@ -79099,10 +79500,23 @@ class AppLocalizationsEs extends AppLocalizations {
   String get whatsappNumberFirst => 'Escriba primero su número de WhatsApp.';
 
   @override
+  String get whatsappOlderHelp =>
+      'Las versiones anteriores de la aplicación solo conocen un grupo. También muestran el enlace del grupo elegido aquí a personas cuya afiliación aún está pendiente o en pausa. Con «Ninguno» no muestran ningún enlace.';
+
+  @override
+  String get whatsappOlderNone => 'Ninguno';
+
+  @override
+  String get whatsappOlderTitle => 'Versiones anteriores de la aplicación';
+
+  @override
   String get whatsappReturnQuestion => '¿Ha seguido en WhatsApp?';
 
   @override
   String get whatsappReturnYes => 'Sí, anotarlo';
+
+  @override
+  String get whatsappRoleMember => 'Miembros sin otro rol';
 
   @override
   String get whatsappSaveFailed => 'No se pudo guardar el número de WhatsApp';
@@ -79114,6 +79528,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String whatsappSavedTapAgain(String action) {
     return 'Su número está guardado. Toque de nuevo «$action».';
   }
+
+  @override
+  String get whatsappSendCopied => 'Copiado. Péguelo en el grupo.';
+
+  @override
+  String get whatsappSendMessages => 'Llevar los últimos mensajes';
+
+  @override
+  String get whatsappSendRestricted =>
+      'Solo algunas personas pueden abrir la página del enlace.';
+
+  @override
+  String get whatsappSendTitle => 'Llevar un texto al grupo de WhatsApp';
+
+  @override
+  String whatsappSendTo(String name) {
+    return 'Al grupo $name';
+  }
+
+  @override
+  String get whatsappSendWord => 'Enviar a WhatsApp';
 
   @override
   String whatsappShareAndAsk(String name) {
@@ -79162,6 +79597,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get whatsappTakeBack => 'Retirar';
+
+  @override
+  String whatsappTakeOut(String name, String group) {
+    return 'Sacar a $name del grupo $group';
+  }
+
+  @override
+  String get whatsappTakeOutDone => 'Hecho';
+
+  @override
+  String get whatsappTakeOutHint =>
+      'DesKilo no sabe quién está en el grupo de WhatsApp.';
+
+  @override
+  String whatsappTakeOutPlace(String name, String place, String group) {
+    return '$name ya no tiene plaza en $place. ¿Debe seguir $name en el grupo $group?';
+  }
+
+  @override
+  String get whatsappTakeOutSomebody => 'Alguien';
+
+  @override
+  String get whatsappTieHint =>
+      'Solo las personas a las que está destinado el grupo ven el camino.';
+
+  @override
+  String get whatsappTieLabel => 'Grupo de WhatsApp';
+
+  @override
+  String get whatsappTieMoved =>
+      'Otra persona lo ha cambiado mientras tanto. Mírelo otra vez.';
+
+  @override
+  String get whatsappTieNone => 'Ningún grupo';
+
+  @override
+  String get whatsappTieOff =>
+      'Este grupo está desactivado, así que nadie ve el camino.';
 
   @override
   String get whatsappTitle => 'WhatsApp';
@@ -80068,24 +80541,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get workspaceTimezoneUnknown => 'Elija una zona horaria de la lista';
-
-  @override
-  String get workspaceWhatsappGroupHelper =>
-      'Se muestra a los miembros para que puedan unirse al grupo de WhatsApp de la comunidad. Pegue el enlace de invitación del grupo (https://chat.whatsapp.com/…). Déjelo vacío para no mostrar nada.';
-
-  @override
-  String get workspaceWhatsappGroupInvalid =>
-      'Debe ser un enlace de invitación de chat.whatsapp.com';
-
-  @override
-  String get workspaceWhatsappGroupLabel => 'Enlace del grupo de WhatsApp';
-
-  @override
-  String get workspaceWhatsappGroupNotShown =>
-      'No se guardó nada. El grupo del campo «Enlace del grupo de WhatsApp» está desactivado o es solo para algunas personas, por eso su enlace no se cambia aquí. Vacíe el campo para guardar el resto.';
-
-  @override
-  String get workspaceWhatsappGroupTitle => 'Grupo de WhatsApp';
 
   @override
   String get workspaceXmlErrorInvalidPlan =>

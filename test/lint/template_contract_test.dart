@@ -17,12 +17,28 @@ import 'dart:io';
 import 'package:deskilo/features/workspace/domain/template_feature_profile.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/lint/ready_made_contract.dart';
 import '../helpers/lint/template_contract.dart' show TemplateContractRules, checkTemplate;
 import 'lint_sources.dart';
 
 
+/// The builtins from before the ready-made ones of each kind: made for one
+/// space or one country, in one language.
+const _oneLanguage = {'tiny', 'association_fr'};
 
-
+/// What each kind of business starts with, as the latest migration that
+/// states the profiles says it.
+Map<String, Map<String, bool>> _kindProfiles() {
+  const begin = '-- BEGIN BUSINESS KIND PROFILES';
+  final text = sqlFiles('supabase/migrations')
+      .map((f) => f.readAsStringSync())
+      .lastWhere((t) => t.contains(begin));
+  final block = text.substring(text.indexOf(begin), text.indexOf('-- END BUSINESS KIND PROFILES'));
+  return {
+    for (final m in RegExp(r"\('([a-z_]+)', '(\{[^']*\})'::jsonb\)").allMatches(block))
+      m.group(1)!: Map<String, bool>.from(jsonDecode(m.group(2)!) as Map),
+  };
+}
 
 List<Map<String, dynamic>> _builtins() => [
       for (final f in filesWithExtension('supabase/templates', '.json'))
@@ -85,6 +101,52 @@ void main() {
                 'different configurations');
       }
     }
+  });
+
+  test('the words and the kinds of a builtin are those its migration carries', () {
+    final migrations = [for (final f in sqlFiles('supabase/migrations')) f.readAsStringSync()];
+    String last(RegExp r, String what) =>
+        r.firstMatch(migrations.lastWhere(r.hasMatch, orElse: () => fail('no migration carries $what')))!.group(1)!;
+    for (final b in _builtins()) {
+      final key = b['key'];
+      final kinds = (b['kinds'] as List?)?.join(',') ?? '';
+      if (_oneLanguage.contains(key)) {
+        expect(last(RegExp("update public\\.workspace_templates set kinds = '\\{([a-z_,]*)\\}' where key = '$key'"), 'the kinds of $key'), kinds);
+        continue;
+      }
+      final insert = "insert into public\\.workspace_templates[^;]*?'$key'";
+      expect(last(RegExp("$insert[^;]*?1, '\\{[a-z_,]*\\}', '\\{([a-z_,]*)\\}'", dotAll: true), 'the kinds of $key'), kinds);
+      expect(jsonDecode(last(RegExp('$insert[^;]*?\\\$words\\\$(.*?)\\\$words\\\$', dotAll: true), 'the words of $key')), b['words'],
+          reason: '$key: write its statement with dart run tool/build_builtin_templates.dart --sql $key');
+    }
+  });
+
+  group('the ready-made configuration of a kind', () {
+    final kinds = _kindProfiles();
+    final ready = [for (final b in _builtins()) if (!_oneLanguage.contains(b['key'])) b];
+
+    test('holds its words in five languages, its kind, and no price, rate or person', () {
+      final problems = [for (final b in ready) ...checkReadyMade(b, kinds)];
+      expect(problems, isEmpty, reason: problems.join('\n'));
+    });
+
+    test('is there for every kind of business', () {
+      expect({for (final b in _builtins()) ...[for (final k in b['kinds'] as List? ?? const []) '$k']}, kinds.keys.toSet());
+    });
+
+    test('fails without a language, with a price and with a key twice', () {
+      final t = jsonDecode(jsonEncode(ready.first)) as Map<String, dynamic>;
+      final name = '${t['name']}';
+      ((t['words'] as Map)[name] as Map).remove('it');
+      final services = ((t['configuration'] as Map)['tables'] as Map)['services'] as List;
+      (services.first as Map)['price_cents'] = 100;
+      (services[1] as Map)['row_key'] = (services.first as Map)['row_key'];
+      expect(checkReadyMade(t, kinds), [
+        '${t['key']}: "$name" is missing in it',
+        '${t['key']}: services states "price_cents"',
+        '${t['key']}: services: "${(services.first as Map)['row_key']}" is not a key of its own',
+      ]);
+    });
   });
 
   test('a feature profile and the flags it expands to agree', () {

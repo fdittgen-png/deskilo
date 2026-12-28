@@ -164,6 +164,9 @@ void main() {
     await tester.tap(details);
     await tester.pumpAndSettle();
     expect(find.byType(TemplateDetailScreen), findsOneWidget);
+    await tester.ensureVisible(find.byKey(const ValueKey('template-detail-all')));
+    await tester.tap(find.byKey(const ValueKey('template-detail-all')));
+    await tester.pump();
     expect(
       find.byKey(
         const ValueKey('template-detail-section-features'),

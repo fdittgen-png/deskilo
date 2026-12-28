@@ -31,7 +31,8 @@ Vous voulez voir qui fait partie de votre espace, qui est là aujourd'hui et qui
 
 - Seuls les membres actifs sont listés, par ordre alphabétique.
 - La liste ne montre aucune adresse e-mail. Les administrateurs et les propriétaires trouvent une personne par son adresse et la lisent sur la page de cette personne. Les membres ne voient aucune adresse : entre membres, le contact reste facultatif.
-- Si votre propriétaire a configuré un groupe WhatsApp, une ligne **Ouvrir le groupe WhatsApp** se trouve au-dessus de la liste.
+- Les groupes WhatsApp qui vous sont destinés se trouvent au-dessus de la liste. Un appui ouvre le groupe dans WhatsApp ; le menu de la ligne contient **J'en fais partie** et **Le lien ne fonctionne pas**.
+- Si vous dites **J'en fais partie**, votre nom est donné plus tard à celles et ceux qui gèrent les groupes quand le groupe ne vous est plus destiné. DesKilo demande avant de le noter.
 
 **Voir aussi:** [La page d'un membre](help:user.collaborate.member-page) · [Écrire à un membre](help:user.collaborate.contact)
 
@@ -370,6 +371,7 @@ Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'ent
 - Un message que vous avez écrit affiche une coche lorsqu'il est remis et une double coche en couleur une fois lu. Une conversation archivée garde son historique. Une conversation en sourdine reste silencieuse mais est toujours comptée.
 - Depuis l'espace, **Ouvrir ma messagerie** (dans Alertes) mène ici.
 - Dans une conversation à deux, **Continuer sur WhatsApp** ouvre WhatsApp avec le numéro de l'autre personne, si elle vous le laisse voir. Vous lisez et modifiez le texte avant. DesKilo ne sait pas ce que vous y écrivez.
+- Une conversation de groupe liée à un groupe WhatsApp montre **Continuer sur WhatsApp** aux personnes à qui ce groupe s'adresse. Vous modifiez le texte, le copiez et le collez dans le groupe. Les derniers messages ne partent avec lui que si vous activez **Emporter les derniers messages**. Qui administre la conversation choisit le groupe dans ses détails, sous **Groupe WhatsApp**.
 - De retour dans DesKilo, vous pouvez noter que vous avez continué là-bas, ou écrire ce qui a été convenu. Sans votre réponse, rien n'est écrit.
 - Si vous ne voyez pas de numéro, vous pouvez le demander une fois par semaine et partager en même temps le vôtre avec cette seule personne. **Votre numéro est partagé**, dans la conversation, permet de le reprendre.
 

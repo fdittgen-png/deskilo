@@ -31,7 +31,8 @@ Vuole vedere chi c'è nel suo spazio di lavoro, chi è presente oggi e chi sta p
 
 - Sono elencati solo i membri attivi, in ordine alfabetico.
 - L'elenco non mostra alcun indirizzo e-mail. Gli amministratori e i proprietari trovano una persona con il suo indirizzo e lo leggono nella pagina di quella persona. I membri non vedono alcun indirizzo: tra membri, il contatto resta su scelta.
-- Se il suo proprietario ha configurato un gruppo WhatsApp, una riga **Apri il gruppo WhatsApp** compare sopra l'elenco.
+- I gruppi WhatsApp destinati a lei stanno sopra l'elenco. Un tocco apre il gruppo in WhatsApp; nel menu della riga ci sono **Ci sono già** e **Il link non funziona**.
+- Se dice **Ci sono già**, il suo nome viene dato più avanti a chi gestisce i gruppi quando il gruppo non è più destinato a lei. DesKilo lo chiede prima di annotarlo.
 
 **Vedi anche:** [La pagina di un membro](help:user.collaborate.member-page) · [Scrivere a un membro](help:user.collaborate.contact)
 
@@ -370,6 +371,7 @@ Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o ser
 - Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta colorata una volta letto. Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
 - Dallo spazio di lavoro, **Apri i miei messaggi** (in Avvisi) porta qui.
 - In una conversazione a due, **Continua su WhatsApp** apre WhatsApp con il numero dell'altra persona, se le permette di vederlo. Prima legge e cambia il testo. DesKilo non sa che cosa vi scrive.
+- Una conversazione di gruppo legata a un gruppo WhatsApp mostra **Continua su WhatsApp** alle persone a cui quel gruppo è destinato. Lei cambia il testo, lo copia e lo incolla nel gruppo. Gli ultimi messaggi vanno con il testo solo se attiva **Portare gli ultimi messaggi**. Chi amministra la conversazione sceglie il gruppo nei dettagli, in **Gruppo WhatsApp**.
 - Tornando in DesKilo può annotare di aver continuato lì, o scrivere ciò che è stato concordato. Senza la sua risposta non viene scritto nulla.
 - Se non vede alcun numero, può chiederlo una volta alla settimana e condividere insieme il suo solo con quella persona. **Il Suo numero è condiviso**, nella conversazione, permette di ritirarlo.
 

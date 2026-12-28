@@ -86,7 +86,7 @@ Decide quali di questi canali esistono nel Suo spazio e a chi viene chiesto di d
 1. Apra [Funzionalità](help:user.features.switch) e controlli gli interruttori delle notifiche: **Notifiche push**, **Notifiche tra membri**, **Scheda Eventi**, **Raggruppamento delle notifiche**, **Solleciti di pagamento**, **Solleciti di pagamento automatici** e **Integrazione WhatsApp**.
 2. Imposti le [regole di convalida](help:user.validation.overview): per ogni tipo di richiesta, quante convalide servono e chi può darle. Questo decide a chi viene chiesto, e quindi chi vede una decisione in attesa.
 3. Decida se la richiesta di un amministratore o di un proprietario si risolve da sé; vedi [Convalida automatica della richiesta di un amministratore](help:user.validation.auto-validate-admin) e [Convalida automatica della richiesta di un proprietario](help:user.validation.auto-validate-owner). Una richiesta già risolta non avvisa mai nessuno.
-4. Scriva il messaggio di invito che i membri ricevono e incolli il link del gruppo della comunità; vedi [Messaggio di invito](help:user.workspace.settings.invitation-message) e [Gruppo WhatsApp](help:user.workspace.settings.whatsapp-group).
+4. Scriva il messaggio di invito che i membri ricevono e aggiunga i suoi gruppi WhatsApp; vedi [Messaggio di invito](help:user.workspace.settings.invitation-message) e [Gruppo WhatsApp](help:user.workspace.settings.whatsapp-group). Un gruppo può essere per tutti, per determinati ruoli o per le persone di una lezione; le notizie di una lezione vanno allora al suo gruppo dall'**Orario**.
 5. Attivi **Richieste di eliminazione prenotazioni** se i membri possono chiedere di eliminare una prenotazione passata o con check-in effettuato: qualcuno dovrà allora rispondere.
 
 **Da sapere**

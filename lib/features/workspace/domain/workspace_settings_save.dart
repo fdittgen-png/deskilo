@@ -7,7 +7,6 @@
 // transaction (`save_workspace_settings`, 0241) against the version the
 // form was opened on.
 import '../../../core/codes/dk_code.dart';
-import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import 'new_member_defaults.dart';
 
 /// Everything the Workspace settings form saves at once.
@@ -17,7 +16,6 @@ class WorkspaceSettingsSave {
     required this.countryCode,
     required this.currencyCode,
     required this.timezone,
-    required this.whatsappGroup,
     required this.address,
     required this.defaultLocale,
     required this.deskOpacity,
@@ -32,7 +30,6 @@ class WorkspaceSettingsSave {
   final String countryCode;
   final String currencyCode;
   final String timezone;
-  final String whatsappGroup;
   final String address;
   final String defaultLocale;
   final int deskOpacity;
@@ -58,7 +55,6 @@ class WorkspaceSettingsSave {
         'country_code': countryCode.toUpperCase(),
         'currency_code': currencyCode.toUpperCase(),
         'timezone': timezone,
-        'whatsapp_group': whatsappGroup,
         'address': address,
         'default_locale': defaultLocale,
         'desk_opacity': deskOpacity,
@@ -67,17 +63,6 @@ class WorkspaceSettingsSave {
         if (newMemberDefaults case final defaults?)
           newMemberDefaultsKey: defaults.toValue(),
       };
-}
-
-/// A link was entered for the WhatsApp group while that group is switched off or not for everybody; nothing was written.
-class WhatsappGroupNotShown implements TypedRefusal {
-  const WhatsappGroupNotShown();
-
-  /// The SQLSTATE and the detail the server refuses with.
-  static const String sqlState = DkCode.dkx02, reason = 'whatsapp_group_not_shown';
-
-  @override
-  String toString() => 'WhatsappGroupNotShown: the WhatsApp group of the settings is not one everybody sees';
 }
 
 /// The settings changed on the server since the form was opened; nothing

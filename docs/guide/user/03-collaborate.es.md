@@ -31,7 +31,8 @@ Usted quiere ver quién está en su espacio, quién está hoy y quién está a p
 
 - Solo se enumeran los miembros activos, por orden alfabético.
 - La lista no muestra ninguna dirección de correo. Los administradores y los propietarios encuentran a una persona por su dirección y la leen en la página de esa persona. Los miembros no ven ninguna dirección: entre miembros, el contacto sigue siendo voluntario.
-- Si su propietario ha creado un grupo de WhatsApp, una línea **Abrir el grupo de WhatsApp** aparece sobre la lista.
+- Los grupos de WhatsApp que son para usted aparecen sobre la lista. Un toque abre el grupo en WhatsApp; en el menú de la línea están **Ya estoy dentro** y **El enlace no funciona**.
+- Si dice **Ya estoy dentro**, más adelante se da su nombre a quienes gestionan los grupos cuando el grupo ya no es para usted. DesKilo pregunta antes de anotarlo.
 
 **Véase también:** [La página de un miembro](help:user.collaborate.member-page) · [Escribir a un miembro](help:user.collaborate.contact)
 
@@ -370,6 +371,7 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
 - En una conversación de dos, **Seguir en WhatsApp** abre WhatsApp con el número de la otra persona, si le deja verlo. Antes usted lee y cambia el texto. DesKilo no sabe lo que escribe allí.
+- Una conversación de grupo unida a un grupo de WhatsApp muestra **Seguir en WhatsApp** a las personas para las que es ese grupo. Usted cambia el texto, lo copia y lo pega en el grupo. Los últimos mensajes solo van con él si activa **Llevar los últimos mensajes**. Quien administra la conversación elige el grupo en sus detalles, en **Grupo de WhatsApp**.
 - De vuelta en DesKilo puede anotar que siguió allí o escribir lo que se acordó. Sin su respuesta no se escribe nada.
 - Si no ve ningún número, puede pedirlo una vez por semana y compartir a la vez el suyo solo con esa persona. **Su número está compartido**, en la conversación, permite retirarlo.
 

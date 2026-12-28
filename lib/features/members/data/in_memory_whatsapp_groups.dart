@@ -1,13 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The WhatsApp groups in memory, for the Demo and the tests: the server's rules over a list, and nothing that opens outside.
+import '../../../core/failure/saved_as_seen.dart';
 import '../domain/whatsapp_group.dart';
-import 'whatsapp_group_rows.dart';
+import '../domain/whatsapp_group_draft.dart';
+import '../domain/whatsapp_group_refusal.dart';
 
 /// Keeps the groups of one business in memory.
 class InMemoryWhatsappGroups implements WhatsappGroupRepository {
-  InMemoryWhatsappGroups(List<ManagedWhatsappGroup> groups, {required this.me, required this.isMeant, required this.manages, this.ready, this.onOlderLink})
-    : _groups = [...groups];
+  InMemoryWhatsappGroups(List<ManagedWhatsappGroup> groups, {required this.me, required this.isMeant, required this.manages, this.ready, this.onOlderLink,
+    bool Function(String conversationId)? administers, this.words, List<WhatsappLeaver> leavers = const [], Map<String, String> tied = const {}})
+    : administers = administers ?? ((_) => true), _groups = [...groups], _leavers = [...leavers], _tied = {...tied};
 
   /// The caller's membership while it is active.
   final String? Function() me;
@@ -24,7 +27,17 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
   /// Told what older apps see after a change: the link of the marked group, or nothing.
   final Future<void> Function(String workspaceId, String link)? onOlderLink;
 
+  /// Whether the caller administers a conversation.
+  final bool Function(String conversationId) administers;
+
+  /// The words of the messages of a conversation that may go along, by their id.
+  final Future<Map<String, String>> Function(String conversationId, List<String> messageIds)? words;
+
   final List<ManagedWhatsappGroup> _groups;
+  final List<WhatsappLeaver> _leavers;
+
+  /// The group each tied conversation goes on in.
+  final Map<String, String> _tied;
   final Set<(String, String)> _joined = {};
   final Set<(String, String, int)> _broken = {};
   final Map<String, WhatsappGroupSaved> _done = {};
@@ -46,6 +59,7 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
         link: group.link,
         linkVersion: group.linkVersion,
         openToEverybody: group.audience.kind == WhatsappAudienceKind.everybody,
+        audience: group.audience.id == null ? null : group.audience,
         joined: _joined.contains((group.id, me()!)),
         broken: _broken.contains((group.id, me()!, group.linkVersion)),
       ),
@@ -54,12 +68,15 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
   /// The group [groupId] when it is meant for the caller; one refusal for every other case.
   Future<ManagedWhatsappGroup> _meant(String groupId) async {
     final group = (await _mine()).where((group) => group.id == groupId).firstOrNull;
-    if (group == null) throw StateError('there is no such group for you');
+    if (group == null) throw const WhatsappGroupRefused(WhatsappGroupProblem.unknownGroup);
     return group;
   }
 
   @override
-  Future<String> open(String workspaceId, String groupId) async => (await _meant(groupId)).link;
+  Future<OpenedWhatsappGroup> open(String workspaceId, String groupId) async {
+    final group = await _meant(groupId);
+    return (id: group.id, name: group.name, purpose: group.purpose, link: group.link, linkVersion: group.linkVersion);
+  }
 
   @override
   Future<void> markJoined(String workspaceId, String groupId, {required String requestId, required bool joined}) async {
@@ -79,7 +96,7 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
   /// Refuses whoever does not manage the groups.
   Future<void> _guard() async {
     await ready?.call();
-    if (!manages()) throw StateError('not allowed to manage the WhatsApp groups');
+    if (!manages()) throw const WhatsappGroupRefused(WhatsappGroupProblem.notAllowed);
   }
 
   @override
@@ -102,8 +119,11 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
     await _guard();
     if (_done[requestId] case final done?) return done;
     final at = _groups.indexWhere((group) => group.id == groupId);
-    if (groupId != null && at < 0) throw StateError('there is no such group');
+    if (groupId != null && at < 0) throw const WhatsappGroupRefused(WhatsappGroupProblem.unknownGroup);
     final was = at < 0 ? ManagedWhatsappGroup(id: 'whatsapp-group-${_done.length + 1}-${_groups.length + 1}', name: '', link: '') : _groups[at];
+    if (at >= 0) {
+      SeenChanges(seen: seen, changed: changes).refuseMoved(WhatsappGroupDraft.of(was).toColumns(), compared: whatsappColumnText);
+    }
     final link = changes['link'] as String? ?? was.link;
     final now = ManagedWhatsappGroup(
       id: was.id,
@@ -125,10 +145,10 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
   }
 
   @override
-  Future<void> order(String workspaceId, List<String> groupIds) async {
+  Future<void> arrange(String workspaceId, List<String> groupIds) async {
     await _guard();
     if (groupIds.length != _groups.length || !groupIds.toSet().containsAll(_groups.map((group) => group.id))) {
-      throw StateError('the WhatsApp groups changed meanwhile');
+      throw const WhatsappGroupRefused(WhatsappGroupProblem.listChanged);
     }
     _groups.sort((a, b) => groupIds.indexOf(a.id).compareTo(groupIds.indexOf(b.id)));
   }
@@ -168,4 +188,48 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
     linkOk: group.linkOk,
     reports: reports ?? group.reports,
   );
+
+  @override
+  Future<ConversationWhatsapp> ofConversation(String conversationId) async {
+    final mine = {for (final group in await _mine()) group.id};
+    final tied = _groups.where((group) => group.id == _tied[conversationId]).firstOrNull;
+    final choices = [
+      if (me() != null && administers(conversationId))
+        for (final group in _groups)
+          if (group.inUse && group.link.isNotEmpty && (manages() || mine.contains(group.id))) (id: group.id, name: group.name),
+    ];
+    final mayTie = choices.isNotEmpty && (tied == null || manages() || mine.contains(tied.id));
+    return ConversationWhatsapp(
+      group: tied != null && mine.contains(tied.id) ? (id: tied.id, name: tied.name) : null,
+      mayTie: mayTie,
+      tied: mayTie && tied != null ? (id: tied.id, name: tied.name, inUse: tied.inUse) : null,
+      choices: mayTie ? choices : const [],
+    );
+  }
+
+  @override
+  Future<void> tieConversation(String conversationId, {required String? groupId, required String? seen}) async {
+    final now = await ofConversation(conversationId);
+    if (!now.mayTie || (groupId != null && !now.choices.any((choice) => choice.id == groupId))) {
+      throw const WhatsappGroupRefused(WhatsappGroupProblem.unknownGroup);
+    }
+    if (now.tied?.id != seen) throw const WhatsappGroupRefused(WhatsappGroupProblem.listChanged);
+    groupId == null ? _tied.remove(conversationId) : _tied[conversationId] = groupId;
+  }
+
+  @override
+  Future<Map<String, String>> wordsAlong(String conversationId, List<String> messageIds) async => await words?.call(conversationId, messageIds) ?? const {};
+
+  @override
+  Future<List<WhatsappLeaver>> toTakeOut(String workspaceId) async {
+    await ready?.call();
+    if (!manages()) throw const WhatsappGroupRefused(WhatsappGroupProblem.notAllowed);
+    return [..._leavers];
+  }
+
+  @override
+  Future<void> takenOut(String workspaceId, String leaverId) async {
+    if (!manages()) throw const WhatsappGroupRefused(WhatsappGroupProblem.notAllowed);
+    _leavers.removeWhere((leaver) => leaver.id == leaverId);
+  }
 }

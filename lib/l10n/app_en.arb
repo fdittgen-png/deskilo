@@ -16458,6 +16458,30 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationBringsDays": "{from} to {to}",
+  "@configurationBringsDays": {
+    "description": "Opening days in a row, by the first and the last: \"Monday to Saturday\"; {from} and {to} are names of days in lower case where the language has it"
+  },
+  "configurationBringsFunctions": "{count, plural, one{{count} feature is added} other{{count} features are added}}",
+  "@configurationBringsFunctions": {
+    "description": "How many functions a configuration switches on that a new business does not have by itself"
+  },
+  "configurationBringsHolidays": "{count, plural, one{Public holidays of your country, for {count} year} other{Public holidays of your country, for {count} years}}",
+  "@configurationBringsHolidays": {
+    "description": "Closing days a configuration brings: the public holidays of the country, {count} is the number of years"
+  },
+  "configurationBringsOwnPrices": "You set the prices yourself.",
+  "@configurationBringsOwnPrices": {
+    "description": "Said once on the page of a configuration: it states no price"
+  },
+  "configurationBringsPlaces": "{count, plural, one{{count} place} other{{count} places}}",
+  "@configurationBringsPlaces": {
+    "description": "The places of a class or a room on the page of what a configuration brings: \"12 places\""
+  },
+  "configurationBringsSettings": "{count, plural, one{{count} setting} other{{count} settings}}",
+  "@configurationBringsSettings": {
+    "description": "The line that opens the list of all settings of a configuration, {count} is their number"
+  },
   "configurationFieldCovers": "What it covers",
   "@configurationFieldCovers": {
     "description": "Name of a field: what a pass covers"
@@ -34629,7 +34653,7 @@
       }
     }
   },
-  "guideHostOpenRecord": "Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} file{file} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} other{one}} you mean.",
+  "guideHostOpenRecord": "Open the {kind, select, absence{absence} bill{bill} booking{booking} conversation{conversation} count{stock count} customer{customer} engagement{engagement} file{file} invoice{invoice} item{item} level{level} member{member} movement{movement} order{order} organisation{organisation} place{place} plan{plan} project{project} purchaseOrder{purchase order} quote{quote} recurringCost{recurring cost} report{report} request{request} session{session} step{step} supplier{supplier} till{till} vatReturn{VAT return} whatsappGroup{WhatsApp group} other{one}} you mean.",
   "@guideHostOpenRecord": {
     "description": "A guide step on the page of one record, while none is open; the kind comes from the page.",
     "placeholders": {
@@ -34780,7 +34804,7 @@
   "@guidePageUnnamed": {
     "description": "Said of a page whose own title is not known to a guide, as in: Open: another page"
   },
-  "guideRecordKind": "{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} file{File} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} other{Record}}",
+  "guideRecordKind": "{kind, select, absence{Absence} bill{Bill} booking{Booking} conversation{Conversation} count{Count} customer{Customer} engagement{Engagement} file{File} invoice{Invoice} item{Item} level{Level} member{Member} movement{Movement} order{Order} organisation{Organisation} place{Place} plan{Plan} project{Project} purchaseOrder{Purchase order} quote{Quote} recurringCost{Recurring cost} report{Report} request{Request} session{Session} step{Step} supplier{Supplier} till{Till} vatReturn{VAT return} whatsappGroup{WhatsApp group} other{Record}}",
   "@guideRecordKind": {
     "description": "The page of one record, named after the kind of record it shows.",
     "placeholders": {
@@ -44838,7 +44862,7 @@
   "@libraryDelete": {
     "description": "Shown as a text in workspace library screen (workspace), and 1 other place."
   },
-  "libraryDeleteConfirm": "Delete « {name} »? People you shared it with lose access.",
+  "libraryDeleteConfirm": "Delete “{name}”? People you shared it with lose access.",
   "@libraryDeleteConfirm": {
     "description": "Shown as the body of a dialog in workspace library screen (workspace). Placeholders: {name} (String).",
     "placeholders": {
@@ -44986,7 +45010,7 @@
   "@libraryPreviewChanges": {
     "description": "Template apply preview (#1280): libraryPreviewChanges"
   },
-  "libraryPreviewTitle": "What « {name} » would change",
+  "libraryPreviewTitle": "What “{name}” would change",
   "@libraryPreviewTitle": {
     "description": "Template apply preview (#1280): libraryPreviewTitle",
     "placeholders": {
@@ -45032,6 +45056,10 @@
   "librarySave": "Save this space as a template",
   "@librarySave": {
     "description": "Shown as the line under a title in workspace settings screen (workspace), and 2 other places."
+  },
+  "librarySaveAction": "Save as template",
+  "@librarySaveAction": {
+    "description": "The ready-made configurations: librarySaveAction, short for the bar of the library"
   },
   "librarySaveDescription": "Description (optional)",
   "@librarySaveDescription": {
@@ -45095,7 +45123,7 @@
   "@libraryShareNobody": {
     "description": "Shown as a text in template share sheet (workspace)."
   },
-  "libraryShareTitle": "Share « {name} »",
+  "libraryShareTitle": "Share “{name}”",
   "@libraryShareTitle": {
     "description": "Shown as a text in template share sheet (workspace). Placeholders: {name} (String).",
     "placeholders": {
@@ -46311,6 +46339,15 @@
       }
     }
   },
+  "localSlotPricesToSet": "Your prices: {names}",
+  "@localSlotPricesToSet": {
+    "description": "The ready-made configurations: localSlotPricesToSet",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
   "localSlotRecommended": "Recommended",
   "@localSlotRecommended": {
     "description": "#1656 local_setup"
@@ -46318,6 +46355,15 @@
   "localSlotSite": "At least one site",
   "@localSlotSite": {
     "description": "#1656 local_setup"
+  },
+  "localSlotWhoTreats": "Who takes the appointments: {names}",
+  "@localSlotWhoTreats": {
+    "description": "The ready-made configurations: localSlotWhoTreats",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
   },
   "mailAddressEnterAction": "Enter the e-mail address",
   "@mailAddressEnterAction": {
@@ -53373,6 +53419,23 @@
       }
     }
   },
+  "onboardingShowAllStarts": "{count, plural, one{Show all ({count})} other{Show all ({count})}}",
+  "@onboardingShowAllStarts": {
+    "description": "The ready-made configurations: onboardingShowAllStarts",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "onboardingStartBlank": "Start empty",
+  "@onboardingStartBlank": {
+    "description": "The ready-made configurations: onboardingStartBlank"
+  },
+  "onboardingStartBlankDesc": "You enter everything yourself, now or later.",
+  "@onboardingStartBlankDesc": {
+    "description": "The ready-made configurations: onboardingStartBlankDesc"
+  },
   "onboardingStartEmpty": "Empty plan",
   "@onboardingStartEmpty": {
     "description": "Shown as a title in onboarding screen (workspace), and 1 other place."
@@ -53404,6 +53467,10 @@
   "onboardingStepPlan": "Your plan",
   "@onboardingStepPlan": {
     "description": "The screen of the floor plans in the creation"
+  },
+  "onboardingStepStart": "What you start with",
+  "@onboardingStepStart": {
+    "description": "The ready-made configurations: onboardingStepStart"
   },
   "onboardingStepWhere": "Where",
   "@onboardingStepWhere": {
@@ -67911,6 +67978,10 @@
       }
     }
   },
+  "refusalDepositReceivedOnly": "The app makes a deposit invoice in your country only for money that has come in. Record the payment on the confirmed order, and the app makes the deposit invoice for it. Or invoice the whole.",
+  "@refusalDepositReceivedOnly": {
+    "description": "Refusal DKQ18 with the reason received_only: a deposit was asked on a quote or an order before the money came in, in a country where the app makes a deposit invoice only for money received on an order"
+  },
   "refusalEinvoiceAccountTaken": "Another business on this installation is already connected with this account. An account serves one business: disconnect it there first, or enter this business's own account.",
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
@@ -74388,6 +74459,10 @@
   "searchWordsSettingTakeOnMaxRows": "import, csv, excel, spreadsheet, file size, move, migration, switch software",
   "@searchWordsSettingTakeOnMaxRows": {
     "description": "other words the setting for the lines of a file is found by, comma separated"
+  },
+  "searchWordsWhatsappGroups": "chat, group link, invitation link, QR code, poster, class, send message, remove member",
+  "@searchWordsWhatsappGroups": {
+    "description": "Other words people search for when they mean the WhatsApp groups in the settings."
   },
   "seatDayAhead": "Ahead",
   "@seatDayAhead": {
@@ -95751,6 +95826,10 @@
   "@templateClearFilters": {
     "description": "#1660 template_why_match"
   },
+  "templateDetailEmpty": "This configuration has no settings to show.",
+  "@templateDetailEmpty": {
+    "description": "The ready-made configurations: templateDetailEmpty"
+  },
   "templateDetailNone": "No setting matches.",
   "@templateDetailNone": {
     "description": "#1660 template_why_match"
@@ -95778,6 +95857,60 @@
     "placeholders": {
       "max": {
         "type": "String"
+      }
+    }
+  },
+  "templateHoldsAppointments": "{count, plural, one{{count} appointment} other{{count} appointments}}",
+  "@templateHoldsAppointments": {
+    "description": "The ready-made configurations: templateHoldsAppointments",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsArticles": "{count, plural, one{{count} article} other{{count} articles}}",
+  "@templateHoldsArticles": {
+    "description": "The ready-made configurations: templateHoldsArticles",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsClasses": "{count, plural, one{{count} class} other{{count} classes}}",
+  "@templateHoldsClasses": {
+    "description": "The ready-made configurations: templateHoldsClasses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsCourses": "{count, plural, one{{count} course} other{{count} courses}}",
+  "@templateHoldsCourses": {
+    "description": "The ready-made configurations: templateHoldsCourses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsPasses": "{count, plural, one{{count} pass} other{{count} passes}}",
+  "@templateHoldsPasses": {
+    "description": "The ready-made configurations: templateHoldsPasses",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "templateHoldsServices": "{count, plural, one{{count} service} other{{count} services}}",
+  "@templateHoldsServices": {
+    "description": "The ready-made configurations: templateHoldsServices",
+    "placeholders": {
+      "count": {
+        "type": "int"
       }
     }
   },
@@ -101233,6 +101366,14 @@
   "@vatDeclInputVat": {
     "description": "#2357 input VAT: vatDeclInputVat"
   },
+  "vatDeclKindReverseAtHome": "reverse charge at home",
+  "@vatDeclKindReverseAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT."
+  },
+  "vatDeclKindZeroAtHome": "taxed at 0 %",
+  "@vatDeclKindZeroAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one."
+  },
   "vatDeclLipeXml": "LIPE XML (periodic VAT settlement)",
   "@vatDeclLipeXml": {
     "description": "#2363 VAT filing files (ES, IT): vatDeclLipeXml"
@@ -102504,9 +102645,278 @@
       }
     }
   },
+  "whatsappClassCancelled": "Cancelled",
+  "@whatsappClassCancelled": {
+    "description": "One of three ways to begin the text about a class: it does not take place."
+  },
+  "whatsappClassCancelledText": "Cancelled: {what}",
+  "@whatsappClassCancelledText": {
+    "description": "The text about a class that does not take place; what is the class with its day, time and room.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappClassChanged": "Changed",
+  "@whatsappClassChanged": {
+    "description": "One of three ways to begin the text about a class: it was changed."
+  },
+  "whatsappClassChangedText": "Changed: {what}",
+  "@whatsappClassChangedText": {
+    "description": "The text about a class that was changed; what is the class with its day, time and room.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappClassPlanned": "As planned",
+  "@whatsappClassPlanned": {
+    "description": "One of three ways to begin the text about a class: nothing changed."
+  },
   "whatsappFieldLabel": "WhatsApp number",
   "@whatsappFieldLabel": {
     "description": "Label of the WhatsApp number input"
+  },
+  "whatsappFirstStep": "Join the WhatsApp group",
+  "@whatsappFirstStep": {
+    "description": "A line among the first steps of a new member: it opens the page of the WhatsApp group meant for them."
+  },
+  "whatsappForActivity": "The people of an activity",
+  "@whatsappForActivity": {
+    "description": "For whom a group is."
+  },
+  "whatsappForClass": "The people of a class",
+  "@whatsappForClass": {
+    "description": "For whom a group is."
+  },
+  "whatsappForCourse": "The people of a course over several dates",
+  "@whatsappForCourse": {
+    "description": "For whom a group is: a course that is booked as a whole."
+  },
+  "whatsappForEverybody": "Everybody",
+  "@whatsappForEverybody": {
+    "description": "For whom a group is."
+  },
+  "whatsappForGone": "no longer there",
+  "@whatsappForGone": {
+    "description": "In place of the name of a class, course, activity or site that was deleted or is over."
+  },
+  "whatsappForRoles": "Certain roles",
+  "@whatsappForRoles": {
+    "description": "For whom a group is."
+  },
+  "whatsappForSite": "The people of a site",
+  "@whatsappForSite": {
+    "description": "For whom a group is."
+  },
+  "whatsappForUnknown": "Set in a newer version of the app",
+  "@whatsappForUnknown": {
+    "description": "For whom a group is, when this app does not know the kind."
+  },
+  "whatsappForWhich": "Which one",
+  "@whatsappForWhich": {
+    "description": "Field of the form: which activity, class, course or site."
+  },
+  "whatsappGroupAdd": "Add a group",
+  "@whatsappGroupAdd": {
+    "description": "Button in the settings, and the title of the form of a new group."
+  },
+  "whatsappGroupBrokenReplaced": "This link was replaced in the meantime. Try the new one.",
+  "@whatsappGroupBrokenReplaced": {
+    "description": "After a report about a link that has been replaced already."
+  },
+  "whatsappGroupBrokenThanks": "Thank you, noted.",
+  "@whatsappGroupBrokenThanks": {
+    "description": "After a person reported that a link does not work; it promises nothing."
+  },
+  "whatsappGroupDeleteAsk": "Delete the group “{name}”?",
+  "@whatsappGroupDeleteAsk": {
+    "description": "Title of the question before a group is deleted.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappGroupDeleteWhat": "Its link goes with it, and so does what people said about it. A printed QR code then leads nowhere. The group in WhatsApp stays as it is.",
+  "@whatsappGroupDeleteWhat": {
+    "description": "What goes with a deleted group."
+  },
+  "whatsappGroupEdit": "Change the group",
+  "@whatsappGroupEdit": {
+    "description": "Title of the form of a group."
+  },
+  "whatsappGroupFailed": "That did not work. Nothing was changed. Try again.",
+  "@whatsappGroupFailed": {
+    "description": "A change or an opening of a WhatsApp group failed for a technical reason."
+  },
+  "whatsappGroupFor": "For whom",
+  "@whatsappGroupFor": {
+    "description": "Field of the form of a group: for whom it is."
+  },
+  "whatsappGroupForInvalid": "Choose for whom the group is.",
+  "@whatsappGroupForInvalid": {
+    "description": "Under the field “For whom”."
+  },
+  "whatsappGroupGone": "This group is no longer there. Close the form and look at the list again.",
+  "@whatsappGroupGone": {
+    "description": "A save of a group that was deleted meanwhile."
+  },
+  "whatsappGroupHowCopy": "Copy the link there and enter it here.",
+  "@whatsappGroupHowCopy": {
+    "description": "Second of three sentences on the invitation link."
+  },
+  "whatsappGroupHowFind": "In WhatsApp, open the group, tap its name and choose “Invite via link”.",
+  "@whatsappGroupHowFind": {
+    "description": "First of three sentences on the invitation link. WhatsApp's own words."
+  },
+  "whatsappGroupHowReset": "If you reset the link in WhatsApp, the old one stops working: then enter the new one here.",
+  "@whatsappGroupHowReset": {
+    "description": "Third of three sentences on the invitation link."
+  },
+  "whatsappGroupInUse": "In use",
+  "@whatsappGroupInUse": {
+    "description": "Switch of the form of a group."
+  },
+  "whatsappGroupInUseHelp": "Switched off, nobody is shown the group.",
+  "@whatsappGroupInUseHelp": {
+    "description": "Under the switch “In use”."
+  },
+  "whatsappGroupJoinedMark": "You said that you are in this group",
+  "@whatsappGroupJoinedMark": {
+    "description": "Under the name of a group the person said they are in."
+  },
+  "whatsappGroupLink": "Invitation link",
+  "@whatsappGroupLink": {
+    "description": "Field of the form of a group."
+  },
+  "whatsappGroupLinkIncomplete": "The link is not a whole invitation",
+  "@whatsappGroupLinkIncomplete": {
+    "description": "In the line of a group whose stored link is incomplete."
+  },
+  "whatsappGroupLinkInvalid": "Enter the whole invitation link, as WhatsApp gives it: https://chat.whatsapp.com/…",
+  "@whatsappGroupLinkInvalid": {
+    "description": "Under the link field."
+  },
+  "whatsappGroupListChanged": "Somebody changed the groups in the meantime. This is the list as it is now.",
+  "@whatsappGroupListChanged": {
+    "description": "After moving a group in a list that changed meanwhile."
+  },
+  "whatsappGroupMenuBroken": "The link does not work",
+  "@whatsappGroupMenuBroken": {
+    "description": "Menu entry and button: the person reports that the invitation link does not work."
+  },
+  "whatsappGroupMenuBrokenBack": "The link works after all",
+  "@whatsappGroupMenuBrokenBack": {
+    "description": "Menu entry: takes back the report that the link does not work."
+  },
+  "whatsappGroupMenuJoined": "I am in",
+  "@whatsappGroupMenuJoined": {
+    "description": "Menu entry: the person says that they are in this WhatsApp group."
+  },
+  "whatsappGroupMenuNotJoined": "I am not in any more",
+  "@whatsappGroupMenuNotJoined": {
+    "description": "Menu entry: takes back that the person is in this WhatsApp group."
+  },
+  "whatsappGroupName": "Name",
+  "@whatsappGroupName": {
+    "description": "Field of the form of a group."
+  },
+  "whatsappGroupNameInvalid": "Enter a name of at most 80 characters.",
+  "@whatsappGroupNameInvalid": {
+    "description": "Under the name field."
+  },
+  "whatsappGroupNotAllowed": "You may not change the WhatsApp groups here.",
+  "@whatsappGroupNotAllowed": {
+    "description": "A save by somebody without the right to it."
+  },
+  "whatsappGroupNotForYou": "This group is not open to you here. Ask the people who run the place.",
+  "@whatsappGroupNotForYou": {
+    "description": "One and the same sentence for a WhatsApp group that is off, gone or not meant for the person."
+  },
+  "whatsappGroupNumberSeen": "In WhatsApp the people of the group can see your telephone number.",
+  "@whatsappGroupNumberSeen": {
+    "description": "A note under the button that opens the group."
+  },
+  "whatsappGroupOff": "Switched off",
+  "@whatsappGroupOff": {
+    "description": "In the line of a group that is not in use."
+  },
+  "whatsappGroupOlderMark": "Shown in older versions of the app",
+  "@whatsappGroupOlderMark": {
+    "description": "In the line of the group older versions of the app show."
+  },
+  "whatsappGroupOpen": "Open in WhatsApp",
+  "@whatsappGroupOpen": {
+    "description": "Button that opens the invitation into the group."
+  },
+  "whatsappGroupPageTitle": "WhatsApp group",
+  "@whatsappGroupPageTitle": {
+    "description": "Title of the page behind the printed QR code."
+  },
+  "whatsappGroupPurpose": "What the group is for",
+  "@whatsappGroupPurpose": {
+    "description": "Field of the form of a group."
+  },
+  "whatsappGroupPurposeInvalid": "Enter at most 300 characters.",
+  "@whatsappGroupPurposeInvalid": {
+    "description": "Under the field that says what the group is for."
+  },
+  "whatsappGroupQr": "QR code for the wall",
+  "@whatsappGroupQr": {
+    "description": "Menu entry and title: the printable QR code of a group."
+  },
+  "whatsappGroupQrFailed": "The QR code could not be handed on.",
+  "@whatsappGroupQrFailed": {
+    "description": "Shown when the image of the QR code of a WhatsApp group could not be shared or saved."
+  },
+  "whatsappGroupQrHelp": "The code leads to a page of DesKilo, which looks each time whether the group is meant for the person. It stays right when you replace the link.",
+  "@whatsappGroupQrHelp": {
+    "description": "Under the QR code."
+  },
+  "whatsappGroupQrLabel": "QR code to the page of the group {name}",
+  "@whatsappGroupQrLabel": {
+    "description": "Read out in place of the QR code.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappGroupQrShare": "Share the image",
+  "@whatsappGroupQrShare": {
+    "description": "Button: hands the QR code on as an image, to print it."
+  },
+  "whatsappGroupReports": "{count, plural, one{1 person says that the link does not work} other{{count} people say that the link does not work}}",
+  "@whatsappGroupReports": {
+    "description": "In the line of a group whose link was reported.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whatsappGroupRestrictedAdvice": "Until now everybody could see the link of this group, and some may have kept it. Reset it in WhatsApp and enter the new one here.",
+  "@whatsappGroupRestrictedAdvice": {
+    "description": "The advice after a group for everybody became one for some."
+  },
+  "whatsappGroupRestrictedTitle": "Reset the link in WhatsApp",
+  "@whatsappGroupRestrictedTitle": {
+    "description": "Title of the advice after a group for everybody became one for some."
+  },
+  "whatsappGroupsIntro": "Each group is shown only to the people it is for, above the list of members.",
+  "@whatsappGroupsIntro": {
+    "description": "Under the heading of the list of groups in the settings."
+  },
+  "whatsappGroupsNone": "No group yet.",
+  "@whatsappGroupsNone": {
+    "description": "The list of groups in the settings is empty."
+  },
+  "whatsappGroupsTitle": "WhatsApp groups",
+  "@whatsappGroupsTitle": {
+    "description": "Heading of the list of groups in the settings."
   },
   "whatsappHandoverAbout": "About our conversation in DesKilo",
   "@whatsappHandoverAbout": {
@@ -102683,6 +103093,14 @@
   "@whatsappHint": {
     "description": "Example number in international format; localized to a plausible local example"
   },
+  "whatsappJoinedAsk": "Say that you are in the group?",
+  "@whatsappJoinedAsk": {
+    "description": "The question before somebody marks themselves as being in a WhatsApp group."
+  },
+  "whatsappJoinedWho": "When the group is no longer meant for you, whoever manages the groups is reminded with your name to take you out. You can take this back at any time.",
+  "@whatsappJoinedWho": {
+    "description": "Says who is reminded, and with what, once the group is no longer for the person."
+  },
   "whatsappNotNow": "Not now",
   "@whatsappNotNow": {
     "description": "Puts the question for the number away"
@@ -102704,6 +103122,18 @@
   "@whatsappNumberFirst": {
     "description": "Refusal: nothing to share"
   },
+  "whatsappOlderHelp": "Older versions of the app know one group only. The link of the group chosen here is also shown by them to people whose membership still waits or is paused. “None” shows them no link.",
+  "@whatsappOlderHelp": {
+    "description": "What the choice does, in neutral words. “None” is whatsappOlderNone."
+  },
+  "whatsappOlderNone": "None",
+  "@whatsappOlderNone": {
+    "description": "No group is shown by older versions of the app."
+  },
+  "whatsappOlderTitle": "Older versions of the app",
+  "@whatsappOlderTitle": {
+    "description": "Heading and field: which group older versions of the app show."
+  },
   "whatsappReturnQuestion": "Did you go on in WhatsApp?",
   "@whatsappReturnQuestion": {
     "description": "Asked once when the person is back in DesKilo"
@@ -102711,6 +103141,10 @@
   "whatsappReturnYes": "Yes, note it",
   "@whatsappReturnYes": {
     "description": "Leaves the line that the person went on in WhatsApp"
+  },
+  "whatsappRoleMember": "Members without another role",
+  "@whatsappRoleMember": {
+    "description": "One of the roles a group can be for."
   },
   "whatsappSaveFailed": "Could not save the WhatsApp number",
   "@whatsappSaveFailed": {
@@ -102728,6 +103162,35 @@
         "type": "String"
       }
     }
+  },
+  "whatsappSendCopied": "Copied. Paste it in the group.",
+  "@whatsappSendCopied": {
+    "description": "Said after the text was copied, because WhatsApp takes no text with an invitation."
+  },
+  "whatsappSendMessages": "Take the last messages along",
+  "@whatsappSendMessages": {
+    "description": "The switch, off at the start, that adds the last messages of the conversation to the text."
+  },
+  "whatsappSendRestricted": "Only some people may open the page behind the link.",
+  "@whatsappSendRestricted": {
+    "description": "Stands beside a link to a page not everybody of the group may open."
+  },
+  "whatsappSendTitle": "Take a text to the WhatsApp group",
+  "@whatsappSendTitle": {
+    "description": "The title of the sheet that takes a text to a WhatsApp group."
+  },
+  "whatsappSendTo": "To the group {name}",
+  "@whatsappSendTo": {
+    "description": "Names the only WhatsApp group the text can go to.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappSendWord": "Send to WhatsApp",
+  "@whatsappSendWord": {
+    "description": "The button on the page of a class that prepares a text about it for a WhatsApp group."
   },
   "whatsappShareAndAsk": "Share my number with {name} and ask for theirs",
   "@whatsappShareAndAsk": {
@@ -102799,6 +103262,65 @@
   "whatsappTakeBack": "Take back",
   "@whatsappTakeBack": {
     "description": "Ends the share of the own number"
+  },
+  "whatsappTakeOut": "Take {name} out of the group {group}",
+  "@whatsappTakeOut": {
+    "description": "A line of What needs you: somebody is no longer meant for a WhatsApp group.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappTakeOutDone": "Done",
+  "@whatsappTakeOutDone": {
+    "description": "The button that says somebody was taken out of the WhatsApp group."
+  },
+  "whatsappTakeOutHint": "DesKilo does not know who is in the WhatsApp group.",
+  "@whatsappTakeOutHint": {
+    "description": "Under the line that asks to take somebody out of a WhatsApp group."
+  },
+  "whatsappTakeOutPlace": "{name} has no place in {place} any more. Is {name} still to be in the group {group}?",
+  "@whatsappTakeOutPlace": {
+    "description": "A line of What needs you, softer: somebody had no place in a class, a course or an activity for 14 days.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappTakeOutSomebody": "Somebody",
+  "@whatsappTakeOutSomebody": {
+    "description": "Stands for the name in the line about a WhatsApp group when the name of the person is not known."
+  },
+  "whatsappTieHint": "Only the people the group is meant for see the way into it.",
+  "@whatsappTieHint": {
+    "description": "Under the choice of the WhatsApp group of a conversation."
+  },
+  "whatsappTieLabel": "WhatsApp group",
+  "@whatsappTieLabel": {
+    "description": "The choice of the WhatsApp group a conversation goes on in."
+  },
+  "whatsappTieMoved": "Somebody else changed this in the meantime. Please look at it once more.",
+  "@whatsappTieMoved": {
+    "description": "Said when two administrators change the WhatsApp group of a conversation at once."
+  },
+  "whatsappTieNone": "No group",
+  "@whatsappTieNone": {
+    "description": "The choice that ties a conversation to no WhatsApp group."
+  },
+  "whatsappTieOff": "This group is switched off, so nobody sees the way into it.",
+  "@whatsappTieOff": {
+    "description": "Under the choice when the chosen WhatsApp group is switched off."
   },
   "whatsappTitle": "WhatsApp",
   "@whatsappTitle": {
@@ -103980,26 +104502,6 @@
   "workspaceTimezoneUnknown": "Pick a time zone from the list",
   "@workspaceTimezoneUnknown": {
     "description": "#711 - globalization"
-  },
-  "workspaceWhatsappGroupHelper": "Shown to members so they can join the community's WhatsApp group. Paste the group's invite link (https://chat.whatsapp.com/…). Leave empty to show nothing.",
-  "@workspaceWhatsappGroupHelper": {
-    "description": "Helper under the WhatsApp-group section of the workspace settings screen (#231); the chat.whatsapp.com URL is a fixed technical shape."
-  },
-  "workspaceWhatsappGroupInvalid": "Must be a chat.whatsapp.com invite link",
-  "@workspaceWhatsappGroupInvalid": {
-    "description": "Validation error when the entered group link does not start with https://chat.whatsapp.com/ (#231)."
-  },
-  "workspaceWhatsappGroupLabel": "WhatsApp group link",
-  "@workspaceWhatsappGroupLabel": {
-    "description": "Label of the WhatsApp-group invite-link field in the workspace settings (#231)."
-  },
-  "workspaceWhatsappGroupNotShown": "Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.",
-  "@workspaceWhatsappGroupNotShown": {
-    "description": "Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel."
-  },
-  "workspaceWhatsappGroupTitle": "WhatsApp group",
-  "@workspaceWhatsappGroupTitle": {
-    "description": "Section title of the WhatsApp-group block on the workspace settings screen (#231). WhatsApp is a brand name."
   },
   "workspaceXmlErrorInvalidPlan": "The floor plan in the file is invalid: rooms, desks or seats overlap or extend outside their parent.",
   "@workspaceXmlErrorInvalidPlan": {

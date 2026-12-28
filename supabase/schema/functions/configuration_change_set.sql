@@ -42,7 +42,7 @@ begin
       end if;
       -- what the business said it is stays: the import keeps it, so the preview says so
       if v_k like 'business\_%' and (coalesce(v_src_ws->>'business_kind', '') = ''
-           or p_mode = 'merge' and coalesce(v_dst->'workspace'->>'business_kind', '') <> '') then
+           or p_mode = 'merge' and coalesce(public.setup_main_kind(p_to), '') <> '') then
         if v_k = 'business_kind' and coalesce(v_after #>> '{}', '') not in ('', v_dst->'workspace'->>'business_kind') then
           v_items := v_items || jsonb_build_object('scope', 'workspace', 'op', 'change', 'key', v_k,
             'before', v_dst->'workspace'->v_k, 'after', v_dst->'workspace'->v_k, 'attention', true, 'reason', 'kept_here');

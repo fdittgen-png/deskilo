@@ -34,6 +34,8 @@ const Map<String, String> _structural = {
   '/plan': 'alias of /reserve',
   '/pending': 'the waiting room exists before a membership, so no flag is read',
   '/workspace-code': 'joining by invitation is infrastructure (#917, #1652)',
+  '/whatsapp-group/:workspaceId/:groupId':
+      'the printed code can name another business than the open one: the server asks that one for the function, and the page says so',
   '/business-privacy': 'Privacy & data from the sidebar, in the shell (#4057)',
   '/features': 'the switch that turns everything back on (#1327)',
   '/workspace-settings': 'the identity every money and date rule reads',

@@ -23,7 +23,7 @@ Future<bool> runOnboardingAction({required BuildContext context,
     WizardNavigationController? navigation,
     // #2869 — a screen opened over the start page when no task was asked
     // for: the creator meets the setup guide, someone joining only that page.
-    String? over}) async {
+    String Function()? over}) async {
   var current = true;
   var accepted = false;
   final subscriptions = [
@@ -134,10 +134,10 @@ Future<void> _settleOnHost(WidgetRef ref) async {
 
 /// Goes to [destination], else to the start page of the business with [over]
 /// opened on top of it, so its back arrow returns to that page.
-void _enter(BuildContext context, String? destination, {String? over}) {
+void _enter(BuildContext context, String? destination, {String Function()? over}) {
   final router = GoRouter.of(context)..go(destination ?? kHomeAddress);
   if (destination != null || over == null) return;
   WidgetsBinding.instance.addPostFrameCallback((_) {
-    unawaited(router.push<void>(over));
+    unawaited(router.push<void>(over()));
   });
 }

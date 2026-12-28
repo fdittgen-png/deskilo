@@ -20,6 +20,7 @@ import '../../../directory/providers/messenger_providers.dart';
 import '../../domain/conversation.dart';
 import '../../domain/member.dart';
 import '../../providers/conversation_providers.dart';
+import '../../providers/conversation_whatsapp_places.dart';
 import '../../providers/workspace_providers.dart';
 import 'conversation_avatar.dart';
 
@@ -135,8 +136,7 @@ class _GroupInfoSheet extends ConsumerWidget {
               ),
               onTap: iAmAdmin ? () => _editDescription(context, ref, details) : null,
             ),
-          if (iAmAdmin)
-            _announceOnly(context, ref, details),
+          if (iAmAdmin) ...[_announceOnly(context, ref, details), ref.watch(conversationWhatsappPlacesProvider).choice(conversation.id)],
           if (iAmAdmin)
             ListTile(
               key: const ValueKey('group-add-people'),

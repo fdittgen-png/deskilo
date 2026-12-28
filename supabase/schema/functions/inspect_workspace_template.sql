@@ -44,7 +44,7 @@ begin
   if not public.workspace_template_readable(p_template_id) then
     raise exception 'unknown template';
   end if;
-  select * into v_tpl from public.workspace_templates where id = p_template_id;
+  select * into v_tpl from public.workspace_template_read(p_template_id);
   v_declared := v_tpl.entities;
   select array_agg(k) into v_publishable from jsonb_each(v_rules) r(k, v) where (v->>'allowed')::boolean;
   v_compat := public.template_compatibility(v_tpl, null);

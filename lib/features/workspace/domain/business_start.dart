@@ -42,7 +42,7 @@ class BusinessStartTax {
 /// What a business is created with, beside its name and its place.
 @immutable
 class BusinessStart {
-  const BusinessStart({required this.kind, required this.flags, this.shopType, this.setup, this.tax});
+  const BusinessStart({required this.kind, required this.flags, this.shopType, this.setup, this.tax, this.language});
 
   /// The kind, the further kinds, and the version and digest of the profile the owner read.
   final ReviewedKind kind;
@@ -59,7 +59,14 @@ class BusinessStart {
   /// The answer about VAT; null when it was not asked.
   final BusinessStartTax? tax;
 
-  /// The kind and its functions as the server takes them.
+  /// The language the creation was filled in: the words of a configuration are written in it. Null when nobody knows.
+  final String? language;
+
+  /// The same start, filled in in [language].
+  BusinessStart inLanguage(String? language) =>
+      BusinessStart(kind: kind, flags: flags, shopType: shopType, setup: setup, tax: tax, language: language);
+
+  /// The kind and its functions as the server takes them. An older server reads past the language.
   Map<String, Object?> kindJson() => {
     'kind': kind.kind,
     'more_kinds': kind.moreKinds.join(','),
@@ -67,6 +74,7 @@ class BusinessStart {
     'profile_version': kind.version,
     'profile_digest': kind.digest,
     'flags': flags,
+    'language': ?language,
   };
 
   /// The answers as the server takes them, or null.

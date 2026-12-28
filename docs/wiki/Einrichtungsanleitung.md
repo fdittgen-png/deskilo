@@ -292,22 +292,31 @@ Sie möchten Dinge ohne Folgen ausprobieren und danach den echten Space betreibe
 
 **Zielgruppe:** Inhaber
 
-Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Raum*. Ein Unternehmen ohne Plätze wird nicht nach einem Plan gefragt.
+Sie möchten einen Vorsprung, ohne an fremde Entscheidungen gebunden zu sein. Wo Plätze gebucht werden, zeigt der Bildschirm **Ihr Raumplan** jeden Plan als Bild. **Leerer Plan** kommt zuerst und ist gewählt: Behalten Sie ihn, um Ihre Räume selbst zu zeichnen, oder tippen Sie auf einen fertigen Plan wie *Ein kleiner Raum*. Ein Unternehmen ohne Plätze findet stattdessen auf dem Bildschirm **Womit Sie beginnen** die Konfiguration für seine Art, ein Yogastudio zum Beispiel *Yoga- und Bewegungsstudio*. **Leer beginnen** kommt dort zuerst und ist gewählt. **Inhalt ansehen** zeigt alles, was eine Konfiguration mitbringt, bevor Sie sie nehmen, und **Alle zeigen** zeigt die für andere Arten.
 
 <p><img src="images/setup-before-template.de.b03cfc0ae.jpg" width="280"></p>
 
-*Die zwei eingebauten Vorlagen*
+*Die eingebauten Vorlagen*
 
 | Vorlage | Was sie einrichtet |
 |---|---|
 | Ein kleiner Raum | Zwei Etagen, vier Tische, acht Plätze, sonst nichts: genug, um vom ersten Moment an zu buchen, zu scannen und zu stöbern. |
 | Association de coworking (France) | Halbe Tage 7:00–13:00 und 13:00–19:00 Uhr, Montag bis Freitag, Feiertage, Mitgliedschaften zu 50 % und 100 %, zwei Vorauszahlungsblöcke mit halben Tagen (10 und 20), Vorstandsrollen (Schatzmeister, Schriftführer, Raumwart), ein Kalender für Bestätigungen und zwei buchungsbereite Etagen. Sie stellt außerdem die Sprache des Arbeitsbereichs auf Französisch und die Umsatzsteuerregelung auf *nicht umsatzsteuerpflichtig*; nur drei Wörter werden umbenannt (Place, Étage, Réservations). Der Name der Vorlage ist in jeder App-Sprache französisch. |
+| Yoga- und Bewegungsstudio | Ein Raum, drei Unterrichtsstunden, ein Anfängerkurs, Einzelstunden, eine Probestunde und eine Zehnerkarte. |
+| Praxis mit Terminen | Ein Behandlungsraum, Ersttermin und Folgetermin, ein längerer Termin, einer per Video und eine Serie von sechs Behandlungen. |
+| Friseursalon | Zwei Plätze und fünf Termine vom Haarschnitt bis zur Farbe, geöffnet von Dienstag bis Samstag. |
+| Kleiner Laden | Drei Warengruppen, fünf Artikel, ein Zwölferkarton für den Einkauf, geöffnet von Montag bis Samstag. |
+| Dienstleistungsbetrieb | Erstbesuch, Anfahrt, Arbeitsstunden und regelmäßige Wartung, mit Angeboten und Rechnungen. |
+| Freiberuflich tätig | Erstgespräch, Stunden, Tage, ein Workshop und Arbeit zum Festpreis, mit Angeboten und Rechnungen. |
 
 **Gut zu wissen**
 
 - Eine Vorlage bringt nie Ihre rechtliche Identität, Bankdaten, Standorte, Einladungen oder Dokumentenlinks mit: Die gehören Ihnen, und die Bereitschaftsliste nennt sie (die rechtliche Identität, bei eingeschalteten **Rechnungen**, als eigenen Bereich).
 - In einem aus einer Vorlage erstellten Space können Rechnungen eingeschaltet sein, ohne dass Sie etwas ausstellen können, solange die Identität fehlt.
 - Wenden Sie eine Vorlage auf einen Space an, der schon Tarife hat, ersetzt sie dessen Gebührenstufen: Nutzen Sie sie für einen neuen Space.
+- Die sechs Konfigurationen für eine Art von Unternehmen werden in der Sprache geschrieben, in der Sie den Arbeitsbereich erstellen. Sie können danach alles umbenennen.
+- Sie enthalten keinen Preis und keine Person. Was keinen Preis hat, bleibt ausgeschaltet, bis Sie einen festlegen, und am Ende des Erstellens lesen Sie, was noch zu tun ist: Ihre Preise, und wer unterrichtet oder die Termine übernimmt.
+- Sie können eine auch später nehmen, in der Bibliothek Ihres Arbeitsbereichs. Was Sie unter demselben Namen schon haben, bleibt, wie es ist, mit seinem Preis.
 
 **Siehe auch:** [Arbeitsbereich erstellen](Benutzerhandbuch#arbeitsbereich-erstellen)
 
@@ -2001,7 +2010,7 @@ Sie entscheiden, welche dieser Kanäle in Ihrem Space existieren und wer worübe
 1. Öffnen Sie [Funktionen](Benutzerhandbuch#ein-funktionsschalter) und prüfen Sie die Schalter für Benachrichtigungen: **Push-Benachrichtigungen**, **Mitglieder-Benachrichtigungen**, **Ereignis-Tab**, **Gruppierung der Benachrichtigungen**, **Mahnwesen**, **Automatische Zahlungserinnerungen** und **WhatsApp-Integration**.
 2. Legen Sie die [Validierungsregeln](Benutzerhandbuch#validierungsregeln-bereich-für-bereich) fest: für jede Art von Anfrage, wie viele Validierungen nötig sind und wer sie geben darf. Das bestimmt, wer gefragt wird und damit, wer eine wartende Entscheidung sieht.
 3. Entscheiden Sie, ob die eigene Anfrage eines Administrators oder Inhabers sich selbst erledigt; siehe [Eigene Anfrage eines Administrators automatisch validieren](Benutzerhandbuch#die-eigene-anfrage-eines-administrators-automatisch-validieren) und [Eigene Anfrage eines Inhabers automatisch validieren](Benutzerhandbuch#die-eigene-anfrage-eines-inhabers-automatisch-validieren). Eine bereits erledigte Anfrage meldet sich bei niemandem.
-4. Schreiben Sie die Einladungsnachricht, die Mitglieder erhalten, und fügen Sie den Link zur Community-Gruppe ein; siehe [Einladungsnachricht](Benutzerhandbuch#einladungstext) und [WhatsApp-Gruppe](Benutzerhandbuch#whatsapp-gruppe).
+4. Schreiben Sie die Einladungsnachricht, die Mitglieder erhalten, und fügen Sie Ihre WhatsApp-Gruppen hinzu; siehe [Einladungsnachricht](Benutzerhandbuch#einladungstext) und [WhatsApp-Gruppe](Benutzerhandbuch#whatsapp-gruppe). Eine Gruppe kann für alle, für bestimmte Rollen oder für die Leute eines Kurses sein; Nachrichten zu einem Kurs gehen dann aus dem **Stundenplan** in dessen Gruppe.
 5. Schalten Sie **Lösch-Anträge für Buchungen** ein, wenn Mitglieder beantragen dürfen, eine vergangene oder eingecheckte Buchung zu löschen: Dann muss jemand antworten.
 
 **Gut zu wissen**

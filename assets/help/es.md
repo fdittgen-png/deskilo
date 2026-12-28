@@ -1330,7 +1330,8 @@ Usted quiere ver quién está en su espacio, quién está hoy y quién está a p
 
 - Solo se enumeran los miembros activos, por orden alfabético.
 - La lista no muestra ninguna dirección de correo. Los administradores y los propietarios encuentran a una persona por su dirección y la leen en la página de esa persona. Los miembros no ven ninguna dirección: entre miembros, el contacto sigue siendo voluntario.
-- Si su propietario ha creado un grupo de WhatsApp, una línea **Abrir el grupo de WhatsApp** aparece sobre la lista.
+- Los grupos de WhatsApp que son para usted aparecen sobre la lista. Un toque abre el grupo en WhatsApp; en el menú de la línea están **Ya estoy dentro** y **El enlace no funciona**.
+- Si dice **Ya estoy dentro**, más adelante se da su nombre a quienes gestionan los grupos cuando el grupo ya no es para usted. DesKilo pregunta antes de anotarlo.
 
 **Véase también:** [La página de un miembro](help:user.collaborate.member-page) · [Escribir a un miembro](help:user.collaborate.contact)
 
@@ -1655,6 +1656,7 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
 - En una conversación de dos, **Seguir en WhatsApp** abre WhatsApp con el número de la otra persona, si le deja verlo. Antes usted lee y cambia el texto. DesKilo no sabe lo que escribe allí.
+- Una conversación de grupo unida a un grupo de WhatsApp muestra **Seguir en WhatsApp** a las personas para las que es ese grupo. Usted cambia el texto, lo copia y lo pega en el grupo. Los últimos mensajes solo van con él si activa **Llevar los últimos mensajes**. Quien administra la conversación elige el grupo en sus detalles, en **Grupo de WhatsApp**.
 - De vuelta en DesKilo puede anotar que siguió allí o escribir lo que se acordó. Sin su respuesta no se escribe nada.
 - Si no ve ningún número, puede pedirlo una vez por semana y compartir a la vez el suyo solo con esa persona. **Su número está compartido**, en la conversación, permite retirarlo.
 
@@ -4015,7 +4017,7 @@ La declaración del IVA recoge cada parte a su propio tipo. Una factura rectific
 - Un presupuesto tiene un solo anticipo a la vez, superior a cero e inferior a su total. Cuando se ha abonado por completo, puede pedir otro. Un pedido puede tener varios, uno tras otro: el siguiente cuando el anterior está pagado, y juntos nunca por encima de su total.
 - Si el pedido quedó por debajo de su anticipo, el resto no se puede facturar: anule la factura de anticipo y facture el conjunto.
 - No se puede emitir la factura final cuando la parte pagada no puede conservar su tipo: en Francia cuando se pagó después del cambio, y cuando un tipo nuevo se introdujo tarde, después de un anticipo que ya debía llevarlo. En Austria vale después de cualquier cambio. La comprobación lo dice; un asesor fiscal puede decirle cómo se factura esta venta.
-- El anticipo sobre un presupuesto es posible donde el país de su empresa lo factura: hoy Francia, el Reino Unido, Alemania y Austria. En España la aplicación todavía no emite facturas de anticipo; la comprobación lo dice, como en cualquier otro país, y usted factura el presupuesto completo.
+- El anticipo sobre un presupuesto es posible donde el país de su empresa lo factura: hoy Francia, el Reino Unido, Alemania y Austria. En España la aplicación solo emite una factura de anticipo por el dinero ya recibido en un pedido; pedida sobre un presupuesto se rechaza, como en cualquier otro país, y usted factura el presupuesto completo.
 - Necesita el derecho a emitir facturas y, para un anticipo sobre un presupuesto, tener activados los **Presupuestos de clientes**. Si están desactivados, el pedido sigue mostrando un anticipo ya pedido, y el resto se factura desde ahí.
 
 **Véase también:** [Seguir una factura](help:user.invoicing.open) · [Facturas rectificativas](help:user.money.invoices.credit-note) · [Devolver el importe de una rectificativa](help:user.money.invoices.pay-back)
@@ -4060,7 +4062,7 @@ Un pedido confirmado nunca cambia. En **Correcciones**, **Modificar** abre otra 
 
 **Pagado por adelantado.** Cuando llega dinero antes de la factura, abra el pedido confirmado y elija **Registrar un pago**: el cliente es el del pedido, la forma de pago la acordada en él y el importe lo que queda de su total; cambie lo que sea distinto. Los pagos de un pedido nunca superan su total. Como todo pago que registra para otra persona, espera su confirmación, y hasta entonces el pedido dice que el importe la espera. Un cliente sin cuenta no puede confirmarlo, lo hacen sus validadores: alguien que no sea usted, o usted como propietario si la regla de validación de los pagos dice **La propiedad puede validar lo propio**. Después el pedido dice cuánto se recibió por adelantado, y el dinero es un saldo a favor en la cuenta del cliente. Donde el país de su empresa factura los anticipos, el pago recibe su propia factura: vea más abajo **Una factura de anticipo por el dinero recibido**. En los demás, el formulario dice antes de registrarlo que el IVA de este dinero puede devengarse en cuanto se recibe y que la aplicación no emite ningún documento para ello en su país; el pago figura entonces en una lista junto a la declaración de IVA, consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out). Una empresa sin IVA no lee esa frase. Una vez facturado, el pedido propone **Asignar … a esta factura**, que abre el pago con las facturas abiertas del cliente; nada se asigna solo. Si cancela el pedido, el saldo sigue en la cuenta del cliente. Una vez facturado el pedido, un pago se registra en su factura, como en cualquier otra: ábrala y pulse **Pago recibido**; la misma forma de pago y lo que queda pendiente ya están rellenados, véase [Seguir una factura](help:user.invoicing.open).
 
-**Una factura de anticipo por el dinero recibido.** Hoy en Francia, el Reino Unido, Alemania y Austria, con **Facturas independientes** activado, un pago que registra en un pedido confirmado recibe una factura de anticipo por su importe exacto en cuanto se confirma, haya o no un presupuesto detrás del pedido. En España la aplicación todavía no emite facturas de anticipo: el formulario lo dice antes de que registre el pago, y el dinero queda como saldo a favor. Antes de registrarlo, el formulario dice el importe y el IVA de esa factura. Si el dinero llegó antes del día de esa factura, el documento dice qué día. El pedido enumera sus facturas de anticipo en **Anticipos**, cada una con su importe, su IVA y cómo está pagada, y la factura final las descuenta todas. Si falta algo para la factura, por ejemplo una dirección, el pago se registra igualmente y queda como saldo a favor: el pedido dice qué falta, ofrece **Completar el cliente** o **Completar los datos de la empresa**, y después **Emitir la factura de anticipo**. Para pedir dinero que aún no ha llegado, elija **Pedir un anticipo**: vea [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit). Mientras ese anticipo no está pagado, **Registrar un pago** registra el dinero en su factura. Un pago con fecha en un periodo contable cerrado no se registra; elija un día de uno abierto. Si un pago se retira, la factura de anticipo hecha a partir de él se abona; si la factura final ya la descontó, o se abonó una parte, lo que queda de ella vuelve a estar sin pagar. Si cancela el pedido, sus facturas de anticipo siguen vigentes: cuando devuelva el dinero, anúlelas con una factura rectificativa. En Alemania y Austria, la declaración del IVA recoge una factura de anticipo el día en que entró su dinero: nada mientras no está pagada, y una parte el día de esa parte. La factura final descuenta el anticipo en su propio período.
+**Una factura de anticipo por el dinero recibido.** Hoy en Francia, el Reino Unido, Alemania, Austria y España, con **Facturas independientes** activado, un pago que registra en un pedido confirmado recibe una factura de anticipo por su importe exacto en cuanto se confirma, haya o no un presupuesto detrás del pedido. En España solo hay factura de anticipo por el dinero recibido en un pedido, una por cada pago, y ninguna que pida el dinero antes de que llegue; haga que su asesor fiscal revise la primera que emita. Si la abona, la declaración del IVA y los libros registro de facturas expedidas la descuentan en el mes en que usted devolvió el dinero. Antes de registrarlo, el formulario dice el importe y el IVA de esa factura. Si el dinero llegó antes del día de esa factura, el documento dice qué día. El pedido enumera sus facturas de anticipo en **Anticipos**, cada una con su importe, su IVA y cómo está pagada, y la factura final las descuenta todas. Si falta algo para la factura, por ejemplo una dirección, el pago se registra igualmente y queda como saldo a favor: el pedido dice qué falta, ofrece **Completar el cliente** o **Completar los datos de la empresa**, y después **Emitir la factura de anticipo**. Para pedir dinero que aún no ha llegado, elija **Pedir un anticipo**: vea [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit). Mientras ese anticipo no está pagado, **Registrar un pago** registra el dinero en su factura. Un pago con fecha en un periodo contable cerrado no se registra; elija un día de uno abierto. Si un pago se retira, la factura de anticipo hecha a partir de él se abona; si la factura final ya la descontó, o se abonó una parte, lo que queda de ella vuelve a estar sin pagar. Si cancela el pedido, sus facturas de anticipo siguen vigentes: cuando devuelva el dinero, anúlelas con una factura rectificativa. En Alemania y Austria, la declaración del IVA recoge una factura de anticipo el día en que entró su dinero: nada mientras no está pagada, y una parte el día de esa parte. La factura final descuenta el anticipo en su propio período.
 
 **Cuando el tipo de IVA cambia entretanto.** Lo que figura entonces en la factura final depende del país de su empresa, y en Austria la aplicación no la emite: véase [Un anticipo sobre un presupuesto](help:user.money.quotes.deposit). **Comprobar la factura** lo dice antes de que se emita nada.
 
@@ -6657,20 +6659,26 @@ Usted quiere su dirección postal en el papel que envía el espacio.
 
 **Público:** Propietario · Administrador/a con el permiso
 
-Usted quiere que los miembros encuentren el grupo de WhatsApp de su comunidad.
+Tiene uno o varios grupos de WhatsApp, y cada persona debe encontrar los que son para ella.
 
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.es.b254ff59b.jpg)
 
 **Pasos**
 
 1. En [Espacio](app:/workspace-settings?section=community), abra **Comunidad e invitaciones**.
-2. Pegue el enlace de invitación del grupo en **Enlace del grupo de WhatsApp**.
-3. Toque **Guardar**.
+2. Toque **Añadir un grupo** e introduzca el nombre, para qué es el grupo y el **Enlace de invitación**. Para obtenerlo, abra el grupo en WhatsApp, toque su nombre y elija «Invitar con un enlace».
+3. En **Para quién**, elija todos, ciertos roles o las personas de una actividad, una clase, un curso o una sede.
+4. Toque **Guardar**. La línea de un grupo vuelve a abrir su formulario; su menú lo mueve, muestra su **Código QR para la pared** y lo elimina.
 
 **Conviene saber**
 
-- El enlace debe ser un enlace de invitación de chat.whatsapp.com; de lo contrario, el campo lo indica.
-- Déjelo vacío para no mostrar nada.
+- Cada grupo aparece encima de la lista de miembros, y solo para las personas para las que es. Nadie más conoce su nombre ni su enlace.
+- El código QR lleva a una página de DesKilo, que comprueba cada vez si el grupo es para la persona. Un cartel impreso sigue valiendo cuando sustituye el enlace.
+- La ficha de una clase al reservar y su entrada en el **Horario** muestran el grupo que es para la persona. Quien puede cambiar la clase encuentra allí **Enviar a WhatsApp**: un texto con la clase, el día, la hora y la sala, **Según lo previsto**, **Cambiado** o **Cancelado**. No nombra a ningún participante. Cópielo, abra WhatsApp y péguelo.
+- Cuando alguien que dijo **Ya estoy dentro** se va, pierde el rol o lleva 14 días sin plaza en la clase, **Lo que le espera** le dice que saque a esa persona del grupo en WhatsApp. DesKilo no sabe quién está en el grupo y no saca a nadie. Después toque **Hecho**.
+- Si restablece el enlace en WhatsApp, el antiguo deja de funcionar: introduzca aquí el nuevo. Hágalo también cuando un grupo para todos pase a ser solo para algunos.
+- La línea de un grupo dice cuántas personas indican que su enlace no funciona.
+- Las **Versiones anteriores de la aplicación** solo conocen un grupo. También muestran el enlace del grupo elegido ahí a personas cuya afiliación aún está pendiente o en pausa. Con **Ninguno** no muestran ningún enlace.
 
 **Véase también:** [Mensaje de invitación](help:user.workspace.settings.invitation-message)
 
@@ -8676,7 +8684,8 @@ Lo que usted vende en caja todavía no está en las cifras de la declaración. L
 - **En una declaración pueden faltar facturas.** La declaración nombra cada una, y antes de presentar la aplicación le pregunta: consulte [Facturas que faltan en la declaración de IVA](help:user.money.vat.left-out).
 - Solo existe con el régimen de sujeto a IVA. La nota de arriba indica cuándo se devenga el IVA del periodo.
 - El servidor calcula los importes a partir de las facturas, de los cobros registrados uno a uno y del devengo de cada factura. Cada tipo se desglosa por categoría: tipo general, inversión del sujeto pasivo, exenta y tipo cero quedan separadas. Las facturas de agrupación se excluyen; su cobro cuenta para las facturas que agrupan.
-- **Los trabajos en inmuebles en el extranjero** figuran en una línea aparte, con su importe sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de la declaración. Indique el importe donde su oficina tributaria lo pida; en caso de duda, pregunte a su gestor.
+- **Las ventas sin IVA** figuran separadas por su clase en las declaraciones de Alemania, Francia, Suiza y España: bienes vendidos al extranjero, servicios para clientes en el extranjero, trabajos en inmuebles en el extranjero, ventas en las que el cliente debe el IVA y ventas exentas. Las declaraciones del Reino Unido e Italia cuentan los trabajos en inmuebles en el extranjero en el total de las ventas. Una declaración ya presentada conserva sus casillas. Si una declaración está preparada pero no presentada, prepárela de nuevo.
+- En los demás países, **los trabajos en inmuebles en el extranjero** figuran en una línea aparte, con su importe sin IVA. Tributan donde está el inmueble y no figuran en ninguna casilla de la declaración. Indique el importe donde su oficina tributaria lo pida; en caso de duda, pregunte a su gestor.
 - Una declaración pasa de **Borrador** a **Preparada** y luego a **Presentada**. Prepararla de nuevo sustituye los importes; una vez presentada, nada la modifica. Si una factura o un cobro del periodo ha cambiado desde la preparación, la aplicación se niega a marcarla como presentada hasta que la prepare de nuevo.
 - La lista **Periodo** solo ofrece periodos de la duración elegida en **Periodo de declaración del IVA** en [Identidad legal y facturación electrónica](app:/legal-identity) — mensual, trimestral o anual; trimestral mientras usted no elija. Un periodo que se solapa con una declaración presentada no puede prepararse.
 - **PDF** y **Exportar XML** listan las casillas del formulario de su país — el Modelo 303 español, la CA3 francesa, la UStVA alemana, la declaración británica, la declaración suiza del IVA, la declaración GST/HST canadiense, la liquidación periódica italiana — con cada importe redondeado como lo pide ese formulario: euros enteros en la CA3, euros sin céntimos en las bases de la UStVA, libras enteras en las casillas 6 a 9 británicas. Las ventas se desglosan por categoría (exportaciones, servicios intracomunitarios, exentas), el IVA deducible de bienes de inversión aparte del resto. Los demás países reciben una casilla por tipo.
@@ -8713,7 +8722,7 @@ Quiere que cada factura de proveedor aprobada cuente en la declaración de IVA. 
 - **Una factura de un periodo ya presentado** sigue en la lista de las declaraciones posteriores hasta que se indique su IVA. La siguiente declaración que prepare la recoge entonces como corrección.
 - Una empresa que no cobra IVA no lo deduce: sus facturas no piden nada.
 - **Los pagos de pedidos sin documento** tienen su propia lista, en la página de la declaración y en la comprobación de un periodo: dinero confirmado de un pedido que no tiene ni su factura ni una factura de anticipo, con el pedido, el cliente, el día y el importe. La lista no cambia las cifras de la declaración. Una empresa sin IVA no tiene ninguno. Cada pago dice por qué está ahí:
-  - La aplicación no emite facturas de anticipo en su país (hoy lo hace en Francia, el Reino Unido, Alemania y Austria, en España todavía no): pregunte a un asesor fiscal cómo se declara el IVA de ese pago.
+  - La aplicación no emite facturas de anticipo en su país (hoy lo hace en Francia, el Reino Unido, Alemania, Austria y España): pregunte a un asesor fiscal cómo se declara el IVA de ese pago.
   - Las facturas independientes están desactivadas: active **Facturas independientes** y se podrá emitir la factura de anticipo.
   - Falta algo para la factura: la lista lo nombra. Complételo en la página del pedido y elija después **Emitir la factura de anticipo**.
   - No se ha emitido ninguna factura de anticipo, por ejemplo porque el dinero se recibió antes de que la aplicación las emitiera: elija **Emitir la factura de anticipo**. El pago sale de la lista, y la comprobación y la declaración se leen de nuevo.
@@ -10900,22 +10909,31 @@ Usted quiere probar sin consecuencias y después llevar el espacio real. Un espa
 
 **Público:** Propietario
 
-Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio*. A un negocio sin plazas no se le pide ningún plano.
+Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Donde se reservan plazas, la pantalla **Su plano** muestra cada plano como una imagen. **Plano vacío** va primero y es el que está elegido: consérvelo para dibujar sus propias salas, o toque un plano ya preparado como *Un pequeño espacio*. Un negocio sin plazas encuentra en su lugar, en la pantalla **Su punto de partida**, la configuración hecha para su actividad: un estudio de yoga, por ejemplo, encuentra *Estudio de yoga y movimiento*. **Empezar vacío** va primero y es lo que está elegido. **Ver el contenido** muestra todo lo que trae una configuración antes de que la tome, y **Mostrar todo** muestra las de otras actividades.
 
 ![](assets/help/images/setup-before-template.es.b03cfc0ae.jpg)
 
-*Las dos plantillas incluidas*
+*Las plantillas incluidas*
 
 | Plantilla | Qué configura |
 |---|---|
 | Un pequeño espacio | Dos plantas, cuatro mesas, ocho asientos y nada más: lo justo para reservar, escanear y explorar desde el primer minuto. |
 | Association de coworking (France) | Medias jornadas de 7:00 a 13:00 y de 13:00 a 19:00, de lunes a viernes, días festivos, membresías al 50 % y al 100 %, dos bonos prepago de medias jornadas (10 y 20), roles de junta (tesorero, secretario, responsable de sala), un calendario para las validaciones y dos plantas listas para reservar. También fija el idioma del espacio en francés y el régimen de IVA en *no sujeto al IVA*; solo se renombran tres palabras (Place, Étage, Réservations). El nombre de la plantilla es francés en todos los idiomas de la aplicación. |
+| Estudio de yoga y movimiento | Una sala, tres clases, un curso para principiantes, clases particulares, una clase de prueba y un bono de diez clases. |
+| Consulta con cita previa | Una sala de tratamiento, primera cita y cita de seguimiento, una cita más larga, una por vídeo y una serie de seis tratamientos. |
+| Peluquería | Dos sillones y cinco citas, del corte al color, abierta de martes a sábado. |
+| Tienda pequeña | Tres grupos de artículos, cinco artículos, una caja de doce para las compras, abierta de lunes a sábado. |
+| Empresa de servicios | Primera visita, desplazamiento, horas de trabajo y mantenimiento regular, con presupuestos y facturas. |
+| Profesional autónomo | Primera reunión, horas, jornadas, un taller y trabajo a precio cerrado, con presupuestos y facturas. |
 
 **Conviene saber**
 
 - Una plantilla nunca incluye su identidad legal, sus datos bancarios, sus sedes, sus invitaciones ni los enlaces a documentos: eso es cosa suya, y la lista de preparación lo nombra (la identidad legal, con **Facturas** activada, como un ámbito propio).
 - Un espacio creado con una plantilla puede tener la facturación activada y nada con lo que emitir hasta que añada la identidad.
 - Aplicar una plantilla a un espacio que ya tiene tarifas sustituye sus tramos de cuota: úsela en un espacio nuevo.
+- Las seis configuraciones hechas para una actividad se escriben en el idioma en el que usted crea el espacio. Después puede cambiar todos los nombres.
+- No contienen ningún precio ni ninguna persona. Lo que no tiene precio queda desactivado hasta que fije uno, y al final de la creación usted lee lo que queda por hacer: sus precios, y quién da las clases o atiende las citas.
+- También puede tomar una más tarde, en la biblioteca de su espacio. Lo que ya tiene con el mismo nombre queda como está, con su precio.
 
 **Véase también:** [Crear un espacio](help:user.start.create)
 
@@ -12554,7 +12572,7 @@ Usted decide qué canales existen en su espacio y a quién se le pide decidir qu
 1. Abra [Funciones](help:user.features.switch) y revise los interruptores de notificación: **Notificaciones push**, **Notificaciones entre miembros**, **Pestaña Eventos**, **Agrupación de notificaciones**, **Recordatorios de pago**, **Recordatorios de pago automáticos** e **Integración con WhatsApp**.
 2. Fije las [reglas de validación](help:user.validation.overview): para cada tipo de solicitud, cuántas validaciones se exigen y quién puede darlas. Esto decide a quién se le pregunta, y por tanto quién ve una decisión pendiente.
 3. Decida si la solicitud de un administrador o de un propietario se resuelve por sí sola; véase [Autovalidar la solicitud de un administrador](help:user.validation.auto-validate-admin) y [Autovalidar la solicitud de un propietario](help:user.validation.auto-validate-owner). Una solicitud ya resuelta nunca avisa a nadie.
-4. Escriba el mensaje de invitación que reciben los miembros y pegue el enlace del grupo de la comunidad; véase [Mensaje de invitación](help:user.workspace.settings.invitation-message) y [Grupo de WhatsApp](help:user.workspace.settings.whatsapp-group).
+4. Escriba el mensaje de invitación que reciben los miembros y añada sus grupos de WhatsApp; véase [Mensaje de invitación](help:user.workspace.settings.invitation-message) y [Grupo de WhatsApp](help:user.workspace.settings.whatsapp-group). Un grupo puede ser para todos, para ciertos roles o para las personas de una clase; las noticias de una clase van entonces a su grupo desde el **Horario**.
 5. Active **Solicitudes de eliminación de reservas** si los miembros pueden pedir que se borre una reserva pasada o con registro de entrada: alguien tendrá entonces que responder.
 
 **Conviene saber**

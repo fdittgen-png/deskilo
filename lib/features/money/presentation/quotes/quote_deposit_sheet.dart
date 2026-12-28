@@ -167,6 +167,7 @@ Future<bool> _showAsk(
 /// Why a deposit may not be asked, in words.
 String _depositRefusalText(AppLocalizations l10n, QuoteDepositRefusal refusal, AppFormat format) => switch (refusal.kind) {
   QuoteDepositRefusalKind.country => l10n.refusalQuoteDepositCountry,
+  QuoteDepositRefusalKind.receivedOnly => l10n.refusalDepositReceivedOnly,
   QuoteDepositRefusalKind.share => l10n.quoteDepositShareRefused,
   QuoteDepositRefusalKind.amount => switch (refusal.belowCents) {
     final below? => l10n.quoteDepositAmountBelow(format.money(below)),

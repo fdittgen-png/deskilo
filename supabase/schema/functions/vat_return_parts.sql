@@ -65,6 +65,8 @@ declare
   v_kind_prev_n bigint[];
   v_wide int;
   j int;
+  v_goods_day date; -- the day of goods that name none
+  v_credit boolean; -- whether the document is a credit note, whose goods are due when it is issued
 begin
   select coalesce(nullif(w.timezone, ''), 'UTC'),
          upper(btrim(coalesce(w.country_code, ''))),
@@ -162,13 +164,13 @@ begin
         case when v_rates[k] > 0 then 'S' else v_zero end) end);
     end loop;
     -- The kinds of what is sold without VAT. They are cut out of a group after the money is spread over the groups, so a
-    -- group comes to the same amount with them and without them. A document with the goods of another country's rule keeps its groups.
+    -- group comes to the same amount with them and without them.
     v_kinds := '{}';
-    if v_apart and coalesce(inv.legal_snapshot ->> 'vat_exigibility_goods', '') <> 'delivery' then
+    if v_apart then
       select coalesce(array_agg(x.c order by x.g, x.c collate "C"), '{}'), array_agg(x.g order by x.g, x.c collate "C"),
              array_agg(x.gross order by x.g, x.c collate "C"), array_agg(x.net order by x.g, x.c collate "C")
         into v_kinds, v_kind_at, v_kind_gross, v_kind_net
-        from (select r.g, coalesce(nullif(public.vat_return_untaxed_category(l, inv.buyer_country), ''), v_cats[r.g]) as c,
+        from (select r.g, coalesce(nullif(public.vat_return_untaxed_category(l, inv.buyer_country, v_country), ''), v_cats[r.g]) as c,
                      sum((l ->> 'amount_cents')::numeric::bigint)::bigint as gross, sum(public.invoice_line_net_cents(l))::bigint as net
                 from generate_subscripts(v_rates, 1) r(g)
                 join lateral jsonb_array_elements(inv.lines) l
@@ -186,21 +188,36 @@ begin
     v_rest := v_total;
     -- goods fall due whole on their day; what is left of each rate is dated below
     if inv.legal_snapshot ->> 'vat_exigibility_goods' = 'delivery' then
+      v_credit := inv.total_cents < 0 or inv.credit_of_invoice_id is not null;
+      -- Asked with no day of the invoice, the last day the goods name themselves is what comes back latest; goods without a day take it.
+      select coalesce(nullif(max(g.due_on), '-infinity'), v_issued) into v_goods_day
+        from public.vat_goods_due((select jsonb_agg(l) from jsonb_array_elements(inv.lines) l where not public.invoice_line_abroad(l)), '-infinity', false) g;
       for due in
-        select g.due_on as d, g.percent as pct, g.gross_cents as gross, g.net_cents as net
-          -- materials of work abroad are part of that work, so they are dated with it
-          from public.vat_goods_due((select jsonb_agg(l order by o) from jsonb_array_elements(inv.lines) with ordinality t(l, o)
-                                      where not public.invoice_line_abroad(l)), v_issued, inv.total_cents < 0 or inv.credit_of_invoice_id is not null) g
+        -- line by line, so that goods without VAT are told apart by their kind
+        select g.due_on as d, g.percent as pct, x.c, sum(g.gross_cents)::bigint as gross, sum(g.net_cents)::bigint as net
+          from (select l, case when v_apart and coalesce((l ->> 'vat_percent')::numeric, 0) = 0
+                               then coalesce(nullif(public.vat_return_untaxed_category(l, inv.buyer_country, v_country), ''), v_cats[array_position(v_rates, 0::numeric)]) end as c
+                  from jsonb_array_elements(inv.lines) l
+                 -- materials of work abroad are part of that work, so they are dated with it
+                 where not public.invoice_line_abroad(l)) x
+         cross join lateral public.vat_goods_due(jsonb_build_array(x.l), case when v_credit then v_issued else v_goods_day end, v_credit) g
+         group by 1, 2, 3 order by 1, 2 desc, x.c collate "C"
       loop
         k := array_position(v_rates, due.pct);
         v_gross[k] := v_gross[k] - due.gross;
         v_net[k] := v_net[k] - due.net;
         v_rest := v_rest - due.gross;
+        -- what is left of the kind waits for the money
+        for j in 1 .. cardinality(v_kinds) loop
+          continue when due.c is null or v_kind_at[j] <> k or v_kinds[j] <> due.c;
+          v_kind_gross[j] := v_kind_gross[j] - due.gross;
+          v_kind_net[j] := v_kind_net[j] - due.net;
+        end loop;
         continue when due.d < p_start or due.d > p_end or (due.gross = 0 and due.net = 0);
         invoice_id := inv.id;
         tax_point := due.d;
         percent := trim_scale(due.pct);
-        category := v_cats[k];
+        category := coalesce(due.c, v_cats[k]);
         credit_note := inv.total_cents < 0;
         gross_cents := due.gross;
         net_cents := due.net;

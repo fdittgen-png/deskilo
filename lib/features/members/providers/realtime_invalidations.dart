@@ -8,6 +8,7 @@ import 'client_record_hold_providers.dart';
 import 'client_record_providers.dart';
 import 'directory_providers.dart';
 import 'employment_providers.dart';
+import 'whatsapp_group_providers.dart';
 
 final membersInvalidations = [
   InvalidationContribution(
@@ -24,6 +25,8 @@ final membersInvalidations = [
     const ['client_record_holds'],
     [clientRecordDisposalPreviewProvider, clientRecordHoldsProvider],
   ),
+  // a group changed, or somebody said something of it; the page of one group asks for itself
+  InvalidationContribution(const [whatsappGroupsTable], [myWhatsappGroupsProvider, managedWhatsappGroupsProvider, conversationWhatsappProvider, whatsappLeaversProvider]),
   InvalidationContribution(
     const ['employment_terms', 'employee_bank_revisions'],
     [employmentOfProvider, employeesProvider],

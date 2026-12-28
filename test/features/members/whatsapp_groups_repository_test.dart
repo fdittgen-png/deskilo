@@ -6,6 +6,7 @@ import 'package:deskilo/app/desk_members/demo_whatsapp_groups.dart';
 import 'package:deskilo/features/members/data/in_memory_whatsapp_groups.dart';
 import 'package:deskilo/features/members/data/whatsapp_group_rows.dart';
 import 'package:deskilo/features/members/domain/whatsapp_group.dart';
+import 'package:deskilo/features/members/domain/whatsapp_group_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const _link = 'https://chat.whatsapp.com/EveryCode1';
@@ -42,17 +43,17 @@ void main() {
 
   test('a group for one class is unknown to everybody else', () async {
     expect(await names(), ['Everyone']);
-    await expectLater(groups.open('ws', 'yoga'), throwsStateError);
+    await expectLater(groups.open('ws', 'yoga'), throwsA(isA<WhatsappGroupRefused>()));
     inClass = true;
     expect(await names(), ['Everyone', 'Yoga']);
-    expect(await groups.open('ws', 'yoga'), endsWith('YogaCode1'));
+    expect((await groups.open('ws', 'yoga')).link, endsWith('YogaCode1'));
     me = null;
     expect(await names(), isEmpty);
   });
 
   test('older apps see the marked group only while it is in use and for everybody', () async {
     me = 'owner';
-    await groups.order('ws', ['yoga', 'all']);
+    await groups.arrange('ws', ['yoga', 'all']);
     await groups.save('ws', groupId: 'all', requestId: 'r1', seen: {'in_use': true}, changes: {'in_use': false});
     expect(older, isEmpty);
     await groups.save('ws', groupId: 'all', requestId: 'r2', seen: {'in_use': false}, changes: {'in_use': true});
@@ -84,7 +85,7 @@ void main() {
     expect((await groups.mine('ws')).single.joined, isTrue);
     await groups.markJoined('ws', 'all', requestId: 'mark', joined: false);
     expect((await groups.mine('ws')).single.joined, isFalse);
-    await expectLater(groups.all('ws'), throwsStateError);
+    await expectLater(groups.all('ws'), throwsA(isA<WhatsappGroupRefused>()));
   });
 
   test('the Demo has three groups, one of which older apps see, with invented links of their own', () {
@@ -96,5 +97,13 @@ void main() {
 
   test('an audience this app does not know is for nobody it can name, never for everybody', () {
     expect(whatsappAudienceOf(const {'kind': 'planet'}).kind, WhatsappAudienceKind.unknown);
+  });
+
+  test('for whom a group is, as the server says it; an answer without it is read as well', () {
+    const answer = {'id': 'g', 'name': 'Yoga', 'purpose': '', 'link': _link, 'link_version': 1, 'open_to_everybody': false, 'joined': false, 'broken': false};
+    final (now, before) = (myWhatsappGroupOf({...answer, 'for': const {'kind': 'class', 'id': 'c1'}}), myWhatsappGroupOf(answer));
+    expect((now.audience?.kind, now.audience?.id), (WhatsappAudienceKind.classOf, 'c1'));
+    expect((before.name, before.audience), ('Yoga', null));
+    expect(myWhatsappGroupOf({...answer, 'for': null}).audience, isNull, reason: 'a group for roles says nothing about them');
   });
 }

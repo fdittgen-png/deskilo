@@ -31,7 +31,8 @@ You want to see who is in your workspace, who is here today and who is about to 
 
 - Only active members are listed, in alphabetical order.
 - No e-mail address stands in the list. Administrators and owners find a person by their address and read it on the person's own page. Members see no address: between members, contact stays opt-in.
-- If your owner set up a WhatsApp group, a **Open WhatsApp group** line sits above the list.
+- The WhatsApp groups meant for you stand above the list. A tap opens the group in WhatsApp; the menu of the line holds **I am in** and **The link does not work**.
+- Who says **I am in** is later named to those who manage the groups when the group is no longer meant for them. DesKilo asks before it notes that.
 
 **See also:** [A member's page](help:user.collaborate.member-page) · [Writing to a member](help:user.collaborate.contact)
 
@@ -370,6 +371,7 @@ You want all your conversations in one list, whichever business or server they b
 - A message you wrote shows a tick when delivered and a coloured double tick once read. An archived conversation keeps its history. A muted one stays silent but is still counted.
 - From the workspace, **Open my messenger** (in Alerts) leads here.
 - In a conversation of two, **Go on in WhatsApp** opens WhatsApp with the other person's number, when they let you see it. You read and change the text first. DesKilo does not learn what you write there.
+- A group conversation tied to a WhatsApp group shows **Go on in WhatsApp** to those the group is meant for. You change the text, copy it and paste it in the group. The last messages go along only when you switch on **Take the last messages along**. An administrator of the conversation chooses the group in its details, under **WhatsApp group**.
 - Back in DesKilo you can note that you went on there, or write down what was agreed. Without your answer nothing is written.
 - If you see no number, you can ask for it once a week, and share your own with this one person at the same time. **Your number is shared** in the conversation takes it back.
 

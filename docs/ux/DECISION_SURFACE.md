@@ -113,6 +113,7 @@ read stands above everything.
 | S4 | `stockTransfers` | Receive n transfers on their way | work | `stockManagement` | `manageStock` | `/stock/transfers` |
 | P1 | `rightsRequests` | Answer n personal data requests | person | `memberDataExport` | `managePrivacy`, `manageMembers` | `/members/privacy` |
 | P3 | `linkRequests` | Confirm or refuse n links other businesses asked for | person | — | `manageMembers` | `/settings/customer-links` |
+| P3 | `whatsappLeavers` | Take one person out of a WhatsApp group no longer meant for them; done with one tap on the line | person | `whatsappIntegration` | `workspaceSettings` | `/workspace-settings` |
 | I3 | `assistantAccess` | Your assistant access ends soon | yours | `mcpAccess` | — | `/assistants/connect` |
 | Y1 | `placeOffers` | Take n class places offered to you (due when the first offer ends; the classes page's own bookings, offers still open) | yours | `sessions` | `makeReservations` | `/sessions/book` |
 | Y2 | `lostBookings` | Check n bookings of yours still without an answer (this device's) | yours | `placeBooking` | `makeReservations` | `/reserve`, whose banner opens the recovery sheet |

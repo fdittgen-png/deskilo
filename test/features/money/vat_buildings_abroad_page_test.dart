@@ -80,6 +80,43 @@ void main() {
     });
   }
 
+  testWidgets('a line names the kinds only a return knows in words', (tester) async {
+    final prepared = VatDeclaration(
+      id: 'sep',
+      workspaceId: 'ws',
+      periodStart: DateTime(2026, 9),
+      periodEnd: DateTime(2026, 9, 30),
+      status: 'prepared',
+      lines: const [
+        VatDeclarationLine(percent: 0, category: vatDomesticReverseCategory, grossCents: 5000, netCents: 5000, vatCents: 0, invoiceCount: 1),
+        VatDeclarationLine(percent: 0, category: vatDomesticZeroCategory, grossCents: 700, netCents: 700, vatCents: 0, invoiceCount: 1),
+      ],
+      totalNetCents: 5700,
+      totalVatCents: 0,
+      currency: 'EUR',
+      invoiceCount: 2,
+      createdAt: DateTime.utc(2026, 10),
+    );
+    await tester.pumpWidget(MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: const Locale('en'),
+      home: Scaffold(
+        body: SingleChildScrollView(
+          child: VatDeclarationCard(
+            row: VatDeclarationRow(prepared),
+            statusLabel: 'Prepared',
+            lineNote: (_) => '',
+            actions: const SizedBox.shrink(),
+          ),
+        ),
+      ),
+    ));
+    expect(find.textContaining('reverse charge at home'), findsOneWidget);
+    expect(find.textContaining('taxed at 0 %'), findsOneWidget);
+    expect(find.textContaining('domestic_'), findsNothing);
+  });
+
   for (final width in [390.0, 1440.0]) {
     testWidgets('the return says the work abroad on one line at ${width.toInt()}', (tester) async {
       tester.view

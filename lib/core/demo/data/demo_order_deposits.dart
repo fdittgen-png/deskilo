@@ -118,7 +118,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
       : NoDepositReason.switchedOff;
 
   bool _supported(String workspaceId) =>
-      demoTaxReference().quoteDepositSupported(_commands.deposits.countryOf(workspaceId));
+      demoTaxReference().receivedDepositSupported(_commands.deposits.countryOf(workspaceId));
 
   bool _invoices(String workspaceId) =>
       _past || (_money.functions?.isOn(WorkspaceFeature.standaloneInvoicing, workspaceId) ?? true);
@@ -470,7 +470,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
   DemoOrderRow _askable(String workspaceId, String orderId) {
     if (!_invoices(workspaceId)) throw const QuoteRefusal(QuoteRefusalKind.featureOff);
     final o = _orders.find(workspaceId, orderId);
-    if (!_supported(workspaceId)) throw const QuoteDepositRefusal(QuoteDepositRefusalKind.country);
+    refuseDepositBeforeMoney(_commands.deposits.countryOf(workspaceId));
     if (!_applies(workspaceId, o)) throw const QuoteRefusal(QuoteRefusalKind.state);
     _refuseUnpaid(o);
     return o;

@@ -29,10 +29,12 @@ import '../desk_members/stuck_decisions_notice.dart';
 import '../desk_members/unchosen_plans_notice.dart';
 import '../route_access.dart';
 import '../route_env.dart';
+import 'whatsapp_group_route.dart';
 
 /// Routes of the members feature.
 List<RouteBase> membersRoutes(RouteEnv env) {
   return [
+    whatsappGroupRoute(env),
     // #825 — one page per member.
     GoRoute(
       path: '/member/:memberId',

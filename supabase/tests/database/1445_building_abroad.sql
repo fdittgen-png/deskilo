@@ -229,21 +229,21 @@ create function pg_temp.returned() returns text language sql volatile as $f$
     from (select v.category, v.percent, sum(v.net_cents) as net
             from public.compute_vat_return(pg_temp.u(101), public.workspace_today(pg_temp.u(101)) - 40, public.workspace_today(pg_temp.u(101))) v group by 1, 2) r
 $f$;
--- what the lines themselves say, the work abroad apart
+-- what the lines themselves say, the work abroad as the French return names it
 create function pg_temp.invoiced() returns text language sql stable as $f$
   select string_agg(concat_ws(' ', r.category, r.percent, r.net), ', ' order by r.category)
-    from (select case when l #>> '{commercial,place_country}' is not null and l ->> 'vat_category' in ('AE', 'G') then 'abroad' else l ->> 'vat_category' end as category,
+    from (select case when l #>> '{commercial,place_country}' is not null and l ->> 'vat_category' in ('AE', 'G') then 'O' else l ->> 'vat_category' end as category,
                  trim_scale((l ->> 'vat_percent')::numeric) as percent, sum((l #>> '{commercial,amounts,net_minor}')::bigint) as net
             from public.invoices i, jsonb_array_elements(i.lines) l where i.workspace_id = pg_temp.u(101) group by 1, 2) r
 $f$;
-select is(pg_temp.returned(), pg_temp.invoiced(), 'the return keeps the work abroad apart, the credit note taken off');
-select ok(pg_temp.returned() ~ 'abroad 0 [1-9]\d+', 'and it is there');
+select is(pg_temp.returned(), pg_temp.invoiced(), 'the return names the work abroad O, the credit note taken off');
+select ok(pg_temp.returned() ~ 'O 0 [1-9]\d+', 'and it is there');
 select is((select string_agg(x ->> 'category', ',' order by x ->> 'category') from public.vat_return_summary(pg_temp.u(101), public.workspace_today(pg_temp.u(101)) - 40, public.workspace_today(pg_temp.u(101))) s, jsonb_array_elements(s.lines) x where x ->> 'category' in ('AE', 'G')),
   (select string_agg(distinct l ->> 'vat_category', ',') from public.invoices i, jsonb_array_elements(i.lines) l where i.workspace_id = pg_temp.u(101) and l ->> 'vat_category' in ('AE', 'G') and l #>> '{commercial,place_country}' is null),
   'no row of the return says AE or G for it');
 select is((select s.total_net_cents::bigint from public.vat_return_summary(pg_temp.u(101), public.workspace_today(pg_temp.u(101)) - 40, public.workspace_today(pg_temp.u(101))) s),
   (select sum((l #>> '{commercial,amounts,net_minor}')::bigint)::bigint from public.invoices i, jsonb_array_elements(i.lines) l
-    where i.workspace_id = pg_temp.u(101) and not public.invoice_line_abroad(l)), 'the total of the return leaves it out');
+    where i.workspace_id = pg_temp.u(101)), 'the total of the return counts it');
 select ok(not has_function_privilege('authenticated', 'public.invoice_line_abroad(jsonb)', 'execute'), 'nobody calls the test of a line from outside');
 
 select ok(not has_function_privilege('authenticated', 'public.building_vat_category(text,text,text,text,boolean,boolean,text)', 'execute'), 'nobody calls the rule from outside');

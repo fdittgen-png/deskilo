@@ -27,7 +27,6 @@ import 'whatsapp_share.dart';
 
 /// The address that opens the conversation [place] again, also for the other one: it names the [installation] that holds it
 /// and not the way this device reaches it. None where the installation has no name.
-@visibleForTesting
 String whatsappBackLink(WhatsappPlace place, String? installation) {
   if (installation == null || installation.isEmpty) return '';
   final key = ConversationLink(source: installation, kind: place.kind, contextId: place.id).key;

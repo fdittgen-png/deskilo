@@ -13,6 +13,28 @@ the migration that inserts or updates the builtin carries the same payload.
   labels that exist, lexicon overrides that keep their placeholders, entities
   that exist, and nothing from the publication deny-list.
 
+## The ready-made ones of each kind (`ready_*.json`)
+
+One for a studio, a practice, a salon, a shop, a service business and a
+freelancer: what a small business of that kind has on its first day. Beside
+the shape below each one has:
+
+- `kinds`: the kinds of business it is meant for, the main one first. The two
+  older builtins name theirs too.
+- `words`: every name and label of the file, and its own name and description,
+  once in English as the key and beside it in `de`, `fr`, `es` and `it`. The
+  configuration itself holds the English text, so whoever does not know
+  `words` reads English. `workspace_template_read` is the one place on the
+  server that puts the words in; a business stores plain text. A second
+  application uses the language of the first one, so nothing is renamed.
+- `row_key` on every row: `r` and 32 hexadecimal digits, never changed once
+  shipped. A row is known by it, not by its name.
+- no price, no tax rate, no person. The server leaves an offer without a price
+  switched off and `template_local_needs` names it.
+
+`test/helpers/lint/ready_made_contract.dart` holds them to this. The statement
+for the migration: `dart run tool/build_builtin_templates.dart --sql KEY...`.
+
 ## Owner-private variants (`variants/`)
 
 A variant is a template prepared for ONE space. It is not a builtin: no

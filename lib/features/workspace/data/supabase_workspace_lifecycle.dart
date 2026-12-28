@@ -255,9 +255,6 @@ mixin SupabaseWorkspaceLifecycle on SupabaseWorkspaceRows
       if (e.code == WorkspaceSettingsConflict.sqlState) {
         Error.throwWithStackTrace(const WorkspaceSettingsConflict(), st);
       }
-      if (e.code == WhatsappGroupNotShown.sqlState && e.details == WhatsappGroupNotShown.reason) {
-        Error.throwWithStackTrace(const WhatsappGroupNotShown(), st);
-      }
       rethrow;
     }
   }
