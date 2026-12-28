@@ -376,6 +376,12 @@ abstract final class HelpAnchor {
   /// Applying that file here, and what an existing booking refuses.
   static const exportSpaceImport = 'user.workspace.export.space-import';
 
+  /// The library: what comes with the app, what others offer and what was saved here.
+  static const exportLibrary = 'user.workspace.export.library';
+
+  /// Whom a configuration is shared with, who reads it there, and taking it back.
+  static const exportLibraryShare = 'user.workspace.export.library-share';
+
   /// Every parameter as a readable document.
   static const exportConfigPdf = 'user.workspace.export.config-pdf';
 

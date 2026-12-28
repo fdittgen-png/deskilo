@@ -242,6 +242,7 @@ abstract class FakeWorkspaceState {
     const WorkspaceTemplate(
       id: 'tpl-tiny',
       key: 'tiny',
+      templateVersion: 2,
       name: 'A tiny space',
       description: 'Two levels, four desks, eight seats.',
       visibility: TemplateVisibility.builtin,

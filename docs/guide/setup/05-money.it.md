@@ -41,7 +41,9 @@ Risponda a due domande: i membri Le pagano lo spazio e vuole che le fatture lega
 **Da sapere**
 
 - L'app emette fatture per uno spazio in uno Stato membro dell'**Unione europea**, nel **Regno Unito**, in **Svizzera** o in **Canada**. In Spagna, Italia, Polonia e Romania la piattaforma nazionale di fatturazione deve prima essere aperta per la Sua impresa. In qualsiasi altro paese usi il percorso 2: gli estratti conto restano disponibili e Lei emette le fatture fuori dall'app.
-- Il server rifiuta di emettere, e l'elenco **Completi questi dati prima dell'emissione** ne spiega il motivo, quando manca un dato o quando il trattamento non è gestito da DesKilo: vendite transfrontaliere, inversione contabile ed esportazioni vanno verificate ed emesse fuori dall'app con il Suo commercialista.
+- Il server rifiuta di emettere, e l'elenco **Completi questi dati prima dell'emissione** ne spiega il motivo, quando manca un dato o quando DesKilo non gestisce quel caso IVA.
+- **Clienti di un altro Paese.** Una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente, e l'app emette la fattura. Se la Sua impresa è nell'UE e applica l'IVA, un servizio generico a un'impresa di un altro Paese UE si fattura senza IVA: la deve il cliente (inversione contabile). Per questo attivi le funzioni **Luogo della prestazione per servizio** e **Verifica della partita IVA (VIES)**, lasci attiva **Inversione contabile per imprese UE**, indichi il cliente come **Professionista** e faccia verificare che la sua partita IVA sia valida in VIES.
+- Si emettono fuori dall'app, con il Suo commercialista: un servizio generico a un'impresa fuori dall'UE, e ogni fattura a un cliente per cui ha impostato Lei stesso il trattamento IVA su **Inversione contabile**, **Fuori UE** o **Acquirente esente**.
 - Anche una piccola impresa che non addebita l'IVA (franchise en base, Kleinunternehmer) emette qui le sue fatture: al posto dell'IVA riportano la dicitura prevista dalla legge.
 - Spegnere una funzione ferma le nuove operazioni di quel tipo; non cancella nulla.
 - Può restare sul percorso 2 per sempre. Molte associazioni lo fanno.

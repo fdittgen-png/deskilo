@@ -80,6 +80,9 @@ const Map<String, String> _notExported = {
   'workspace_whatsapp_group_marks': 'what one person said of a WhatsApp group, for themselves: that they are in it, or that its link does not work. Those who manage the groups '
       'are told how many said so and never who; a person\'s own export carries their rows',
   'workspace_whatsapp_links_replaced': 'the codes of links that were replaced: it only keeps a page opened earlier from bringing one back, and none of them is the link of a group',
+  'workspace_template_audiences':
+      'whom a configuration is shared with: a permission, naming another business or the organisation, that holds only while the link or the '
+          'house stands here; taken elsewhere it would open nothing',
   'configuration_row_origins':
       'which row a saved configuration became here: keys and copies of values whose rows are exported themselves; it only keeps a second application from doubling them',
   'take_on_row_remarks':
