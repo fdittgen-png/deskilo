@@ -8,6 +8,7 @@ import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,6 +36,7 @@ void main() {
     expect(invoice.id, deposit.invoiceId);
     final match = money.invoiceMatchesStore[invoice.id]!;
     final credit = money.ledger.where((e) => e.memberId == paid.subjectId && e.amountCents == invoice.totalCents).single;
+    expect(invoice.title, isoDay(credit.occurredOn!), reason: 'it states the day the money came in');
     expect(credit.id, match.paymentLedgerId);
     expect(money.usedPaymentCents[match.paymentLedgerId], invoice.totalCents);
     expect(match.matchedAt.isBefore(invoice.issuedAt), isTrue, reason: 'its VAT falls on the day the money came in');

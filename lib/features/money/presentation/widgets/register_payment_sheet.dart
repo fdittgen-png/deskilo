@@ -37,11 +37,11 @@ typedef PaymentEntry = ({int amountMinor, PaymentMethod method, DateTime paidOn,
 
 /// What the caller says under the amount before the payment is recorded, and whether it may be recorded now.
 abstract class PaymentAnswer extends ChangeNotifier {
-  /// The amount is now [minor]; null while the field holds none.
-  void amountChanged(int? minor);
+  /// The amount is now [minor] and the day the money came in [paidOn]; each is null while its field holds none.
+  void entryChanged(int? minor, DateTime? paidOn);
 
-  /// Whether [minor] may be recorded: what is said now belongs to it.
-  bool readyFor(int? minor);
+  /// Whether [minor] paid on [paidOn] may be recorded: what is said now belongs to both.
+  bool readyFor(int? minor, DateTime? paidOn);
 
   /// The words under the amount.
   Widget view(BuildContext context);
@@ -155,10 +155,13 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     // heard only after the first amount was told, which must not rebuild while the sheet is being built
-    widget.target?.answer?.amountChanged(_cents);
+    _tellAnswer();
     if (!_listening) widget.target?.answer?.addListener(_changed);
     _listening = true;
   }
+
+  /// Tells what is said under the amount which payment the form holds now.
+  void _tellAnswer() => widget.target?.answer?.entryChanged(_cents, _paidOn.date);
 
   /// The amount or what is said under it changed, and with it whether the payment may be recorded.
   void _changed() => setState(() {});
@@ -364,7 +367,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     currency: currency,
                     allowNegative: false,
                     onChanged: (_) {
-                      target?.answer?.amountChanged(_cents);
+                      _tellAnswer();
                       _changed();
                     },
                   ),
@@ -385,7 +388,10 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                     first: DateTime(_today.year - 1),
                     last: addCalendarDays(_today, 1),
                     isRequired: true,
-                    onChanged: (read) => setState(() => _paidOn = read),
+                    onChanged: (read) {
+                      setState(() => _paidOn = read);
+                      _tellAnswer();
+                    },
                   ),
                   AppTextField(
                     key: const ValueKey('register-payment-note'),
@@ -418,7 +424,7 @@ class _RegisterPaymentSheetState extends ConsumerState<_RegisterPaymentSheet> {
                                 _memberId == null ||
                                 _cents == null ||
                                 _paidOn.date == null ||
-                                !(target?.answer?.readyFor(_cents) ?? true)
+                                !(target?.answer?.readyFor(_cents, _paidOn.date) ?? true)
                             ? null
                             : _submit,
                     child: Text(l10n.registerPaymentSubmit),

@@ -180,22 +180,25 @@ class DemoOrderDeposits implements QuoteDepositPort {
   }
 
   /// Works out the deposit invoice of [amount] on [o] with the real issuer's checks: its draft, its VAT and what is
-  /// missing for it. Whoever only asks takes the draft away again.
+  /// missing for it. It states the day [paidOn] the money came in, never one after today. Whoever only asks takes the draft
+  /// away again.
   Future<({String draftId, int revision, int vat, List<String> missing})> _draft(
     String workspaceId,
     DemoOrderRow o,
     int amount,
+    DateTime paidOn,
   ) async {
     if (amount > _inForce(o).totalCents - standingMinor(o)) {
       return (draftId: '', revision: 0, vat: 0, missing: const ['deposit_exceeds']);
     }
     final made = _made(workspaceId, o, amount);
+    final today = _commands.today;
     final saved = await _commands.saveDraft(
       workspaceId: workspaceId,
       draft: StandaloneDraft(
         subjectMemberId: o.subjectId,
-        serviceDate: _commands.today,
-        dueOn: _commands.today,
+        serviceDate: paidOn.isAfter(today) ? today : paidOn,
+        dueOn: today,
         buyerReference: _inForce(o).buyerReference,
         lines: made.lines,
       ),
@@ -217,21 +220,22 @@ class DemoOrderDeposits implements QuoteDepositPort {
     _commands.deposits.askedFor.remove(id);
   }
 
-  Future<PaymentDeposit> _worked(String workspaceId, DemoOrderRow o, int amount) async {
+  /// What [amount] that came in on [paidOn] makes on [o], as the page is told and the recording checks.
+  Future<PaymentDeposit> _worked(String workspaceId, DemoOrderRow o, int amount, DateTime paidOn) async {
     if (!_applies(workspaceId, o)) return const PaymentDeposit(PaymentDepositState.none);
-    final draft = await _draft(workspaceId, o, amount);
+    final draft = await _draft(workspaceId, o, amount, paidOn);
     _drop(draft.draftId);
     return draft.missing.isEmpty
         ? PaymentDeposit(PaymentDepositState.made, vatMinor: draft.vat)
         : PaymentDeposit(PaymentDepositState.missing, missing: draft.missing);
   }
 
-  /// What a payment of [amount] on the order [orderId] would make; nothing is recorded.
-  Future<PaymentDeposit> paymentDeposit(String workspaceId, String orderId, int amount) async {
+  /// What a payment of [amount] on the order [orderId] that came in on [paidOn] would make; nothing is recorded.
+  Future<PaymentDeposit> paymentDeposit(String workspaceId, String orderId, int amount, DateTime paidOn) async {
     final o = _orders.find(workspaceId, orderId);
     if (amount <= 0) throw const OrderRefusal(OrderRefusalKind.incomplete, missing: ['amount']);
     _refusePayment(o, amount);
-    return _worked(workspaceId, o, amount);
+    return _worked(workspaceId, o, amount, paidOn);
   }
 
   /// Makes the deposit invoice that the payment [paymentId] of the order [orderId] is still missing, once.
@@ -254,7 +258,7 @@ class DemoOrderDeposits implements QuoteDepositPort {
     }
     _refusePayment(o, input.amountMinor);
     if (input.depositVatMinor case final shown?) {
-      final now = await _worked(workspaceId, o, input.amountMinor);
+      final now = await _worked(workspaceId, o, input.amountMinor, input.paidOn);
       if (now.state != PaymentDepositState.made || now.vatMinor != shown) {
         throw const OrderRefusal(OrderRefusalKind.depositVatChanged);
       }
@@ -331,7 +335,7 @@ class DemoOrderDeposits implements QuoteDepositPort {
       return PaymentDeposit(PaymentDepositState.made, vatMinor: book.vatOf(had.lines));
     }
     if (!_applies(workspaceId, o) || _left(a) != a.amountMinor) return const PaymentDeposit(PaymentDepositState.none);
-    final draft = await _draft(workspaceId, o, a.amountMinor);
+    final draft = await _draft(workspaceId, o, a.amountMinor, a.input.paidOn);
     if (draft.missing.isNotEmpty) {
       _drop(draft.draftId);
       a.depositMissing = draft.missing;

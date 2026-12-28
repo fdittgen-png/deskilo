@@ -99,6 +99,10 @@ void main() {
     requestId: requestId ?? 'request-${++request}',
   );
 
+  /// What the page is told of [cents] on the order [id], paid today unless on [paidOn].
+  Future<PaymentDeposit> told(String id, int cents, {DateTime? paidOn}) =>
+      orders.paymentDeposit(home, id, amountMinor: cents, paidOn: paidOn ?? money.standaloneInvoiceCommands.today);
+
   Future<void> decide(String event, {bool accept = true}) => money.eventRepository!.respond(event, accept: accept);
 
   /// Records [cents] on the order [id] and confirms it.
@@ -118,7 +122,7 @@ void main() {
 
   test('a payment waits in the requests; confirmed it is in the ledger and makes a paid deposit invoice', () async {
     final id = await order();
-    final shown = await orders.paymentDeposit(home, id, amountMinor: 4000);
+    final shown = await told(id, 4000);
     expect((shown.state, shown.vatMinor), (PaymentDepositState.made, 667));
     final event = await record(id, 4000, vat: 667);
     expect(money.eventRepository!.events.firstWhere((e) => e.id == event).status, EventStatus.pending);
@@ -133,6 +137,18 @@ void main() {
     expect((made.amountMinor, made.vatMinor, made.dueMinor, made.fromPayment), (4000, 667, 0, true));
     final payment = (await read(id)).payment;
     expect((payment.advanceMinor, payment.advancePendingMinor), (0, 0));
+  });
+
+  test('the deposit invoice states the day the money came in, and never a day after today', () async {
+    final id = await order();
+    final today = money.standaloneInvoiceCommands.today;
+    final before = DateTime(today.year, today.month, today.day - 40);
+    expect((await told(id, 4000, paidOn: before)).vatMinor, 667);
+    await decide(await record(id, 4000, vat: 667, paidOn: before));
+    await decide(await record(id, 1000, paidOn: DateTime(today.year, today.month, today.day + 1)));
+    final made = (await deposits(id)).standing.map((d) => invoiceOf(d.invoiceId)).toList();
+    expect(made.map((i) => i.title), unorderedEquals([isoDay(before), isoDay(today)]));
+    expect(made.map((i) => (i.dueOn, isoDay(i.issuedAt))).toSet(), {(today, isoDay(today))}, reason: 'issued and due today');
   });
 
   test('a refused payment makes nothing and gives its amount free', () async {
@@ -210,7 +226,7 @@ void main() {
   test('what is missing for the invoice is named, and the payment gets it later, once', () async {
     final id = await order();
     money.invoiceMissing = ['seller_address'];
-    expect((await orders.paymentDeposit(home, id, amountMinor: 4000)).missing, ['seller_address']);
+    expect((await told(id, 4000)).missing, ['seller_address']);
     await pay(id, 4000);
     final gap = (await deposits(id)).missing.single;
     expect(gap.amountMinor, 4000);
@@ -320,14 +336,14 @@ void main() {
     expect(money.ledger.any((e) => e.id == credit), isFalse);
     final payment = (await read(id)).payment;
     expect((payment.advanceMinor, payment.advancePendingMinor), (0, 0));
-    expect((await orders.paymentDeposit(home, id, amountMinor: 10000)).state, PaymentDepositState.made);
+    expect((await told(id, 10000)).state, PaymentDepositState.made);
   });
 
   test('a line whose price holds its VAT keeps that price on a confirmed order and in its deposit', () async {
     final id = await order('', [line('100').copyWith(grossPrice: true)]);
     final totals = (await read(id)).current!.totals!;
     expect((totals.totalCents, totals.netCents, totals.vatTotals.single.vatCents), (10000, 8333, 1667));
-    expect((await orders.paymentDeposit(home, id, amountMinor: 10000)).vatMinor, 1667);
+    expect((await told(id, 10000)).vatMinor, 1667);
     await pay(id, 10000);
     expect((await finalInvoice(id)).totalCents, 0);
   });

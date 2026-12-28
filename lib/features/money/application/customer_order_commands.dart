@@ -98,12 +98,17 @@ class CustomerOrderCommands {
     what: 'order payment not recorded',
   );
 
-  /// What a payment of [amountMinor] would make: its deposit invoice, what is missing for it, or none.
-  Future<CommandOutcome<PaymentDeposit>> paymentDeposit(String workspaceId, String orderId, {required int amountMinor}) =>
-      runCommand(
-        () => _repository.paymentDeposit(workspaceId, orderId, amountMinor: amountMinor),
-        what: 'deposit of an order payment not read',
-      );
+  /// What a payment of [amountMinor] that came in on [paidOn] would make: its deposit invoice, what is missing for it, or
+  /// none.
+  Future<CommandOutcome<PaymentDeposit>> paymentDeposit(
+    String workspaceId,
+    String orderId, {
+    required int amountMinor,
+    required DateTime paidOn,
+  }) => runCommand(
+    () => _repository.paymentDeposit(workspaceId, orderId, amountMinor: amountMinor, paidOn: paidOn),
+    what: 'deposit of an order payment not read',
+  );
 
   /// Makes the deposit invoice the payment [paymentId] is still missing; asked twice, it is made once.
   Future<CommandOutcome<PaymentDeposit>> makeDeposit(String workspaceId, String orderId, {required String paymentId}) =>

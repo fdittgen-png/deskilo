@@ -47,6 +47,9 @@ Map<String, Object?> _payment({bool deposits = true}) => {
 
 OrderPayment _read(Map<String, Object?> json) => OrderPayment.fromJson(JsonReader.of(json, context: 'payment'));
 
+/// The day the money of the payment came in.
+final _day = DateTime(2026, 11, 18);
+
 /// Shows what [answer] says, as the form does under its amount.
 Future<void> _show(WidgetTester tester, OrderPaymentDepositAnswer answer) => tester.pumpWidget(
   ProviderScope(
@@ -102,66 +105,95 @@ void main() {
 
   testWidgets('the form asks once the amount rests, and an old answer never stands beside a new amount', (tester) async {
     final asked = <int, Completer<CommandOutcome<PaymentDeposit>>>{};
-    final answer = OrderPaymentDepositAnswer(customer: _customer, ask: (minor) => (asked[minor] = Completer()).future);
+    final answer = OrderPaymentDepositAnswer(customer: _customer, ask: (minor, _) => (asked[minor] = Completer()).future);
     addTearDown(answer.dispose);
     await _show(tester, answer);
-    answer.amountChanged(30000);
+    answer.entryChanged(30000, _day);
     await tester.pump(const Duration(milliseconds: 1));
     expect(asked.keys, [30000]);
-    expect(answer.readyFor(30000), isFalse, reason: 'the button waits for the answer');
+    expect(answer.readyFor(30000, _day), isFalse, reason: 'the button waits for the answer');
     asked[30000]!.complete(const CommandDone(PaymentDeposit(PaymentDepositState.made, vatMinor: 5000)));
     await tester.pump();
     await tester.pump();
     expect(find.byKey(const ValueKey('order-payment-deposit-made')), findsOneWidget);
-    expect((answer.readyFor(30000), answer.shownVatMinor), (true, 5000));
+    expect((answer.readyFor(30000, _day), answer.shownVatMinor), (true, 5000));
     answer
-      ..amountChanged(3000)
-      ..amountChanged(300);
+      ..entryChanged(3000, _day)
+      ..entryChanged(300, _day);
     await tester.pump();
     expect(find.byKey(const ValueKey('order-payment-deposit-made')), findsNothing);
-    expect((answer.readyFor(300), answer.shownVatMinor), (false, null));
+    expect((answer.readyFor(300, _day), answer.shownVatMinor), (false, null));
     await tester.pump(const Duration(milliseconds: 600));
     expect(asked.keys, [30000, 300], reason: 'the amount passed on the way is not asked about');
-    answer.amountChanged(400);
+    answer.entryChanged(400, _day);
     asked[300]!.complete(const CommandDone(PaymentDeposit(PaymentDepositState.made, vatMinor: 50)));
     await tester.pump();
     expect(find.byKey(const ValueKey('order-payment-deposit-made')), findsNothing, reason: 'a late answer is dropped');
     await tester.pump(const Duration(milliseconds: 600));
   });
 
-  testWidgets('what is missing is named with its way, and the payment can be recorded', (tester) async {
+  testWidgets('another day asks again, and the VAT of the day before is not sent', (tester) async {
+    final asked = <DateTime>[];
     final answer = OrderPaymentDepositAnswer(
       customer: _customer,
-      ask: (_) async => const CommandDone(PaymentDeposit(PaymentDepositState.missing, missing: ['buyer_address'])),
+      ask: (_, paidOn) async {
+        asked.add(paidOn);
+        return CommandDone(PaymentDeposit(PaymentDepositState.made, vatMinor: paidOn == _day ? 1000 : 1179));
+      },
     );
     addTearDown(answer.dispose);
     await _show(tester, answer);
-    answer.amountChanged(100);
+    final later = DateTime(2026, 12, 20);
+    answer.entryChanged(11000, _day);
+    await tester.pump(const Duration(milliseconds: 1));
+    await tester.pump();
+    expect((answer.readyFor(11000, _day), answer.shownVatMinor), (true, 1000));
+    expect(answer.readyFor(11000, later), isFalse, reason: 'what is said belongs to the other day');
+    answer.entryChanged(11000, later);
+    expect((answer.readyFor(11000, later), answer.shownVatMinor), (false, null));
+    await tester.pump(const Duration(milliseconds: 600));
+    await tester.pump();
+    expect((answer.readyFor(11000, later), answer.shownVatMinor), (true, 1179));
+    expect(asked, [_day, later]);
+    answer.entryChanged(11000, null);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.byKey(const ValueKey('order-payment-deposit-made')), findsNothing, reason: 'without a day nothing is said');
+    expect((answer.readyFor(11000, null), asked.length), (false, 2));
+  });
+
+  testWidgets('what is missing is named with its way, and the payment can be recorded', (tester) async {
+    final answer = OrderPaymentDepositAnswer(
+      customer: _customer,
+      ask: (_, _) async => const CommandDone(PaymentDeposit(PaymentDepositState.missing, missing: ['buyer_address'])),
+    );
+    addTearDown(answer.dispose);
+    await _show(tester, answer);
+    answer.entryChanged(100, _day);
     await tester.pump(const Duration(milliseconds: 1));
     await tester.pump();
     expect(find.byKey(const ValueKey('order-payment-deposit-missing')), findsOneWidget);
     expect(find.byKey(const ValueKey('order-deposit-complete-customer')), findsOneWidget);
-    expect((answer.readyFor(100), answer.shownVatMinor), (true, null));
+    expect((answer.readyFor(100, _day), answer.shownVatMinor), (true, null));
   });
 
   testWidgets('an unread answer holds the payment up until it is read; a changed VAT is said beside the new one', (tester) async {
     var reads = 0;
     final answer = OrderPaymentDepositAnswer(
       customer: _customer,
-      ask: (_) async => ++reads == 1
+      ask: (_, _) async => ++reads == 1
           ? CommandUnreached(appFailureFrom(TimeoutException('no answer')))
           : CommandDone(PaymentDeposit(PaymentDepositState.made, vatMinor: reads)),
     );
     addTearDown(answer.dispose);
     await _show(tester, answer);
-    answer.amountChanged(100);
+    answer.entryChanged(100, _day);
     await tester.pump(const Duration(milliseconds: 1));
     await tester.pump();
-    expect(answer.readyFor(100), isFalse);
+    expect(answer.readyFor(100, _day), isFalse);
     await tester.tap(find.byKey(const ValueKey('order-payment-deposit-again')));
     await tester.pump();
     await tester.pump();
-    expect((answer.readyFor(100), answer.shownVatMinor), (true, 2));
+    expect((answer.readyFor(100, _day), answer.shownVatMinor), (true, 2));
     answer.askAgain(vatChanged: true);
     await tester.pump();
     await tester.pump();

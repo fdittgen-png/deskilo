@@ -65,13 +65,13 @@ void main() {
     server.answers
       ..['order_payment_deposit_v1'] = ((_) => (200, {'state': 'made', 'vat_minor': 5000}))
       ..['make_order_deposit_v1'] = ((_) => (200, {'state': 'missing', 'missing': ['buyer_address']}));
-    final asked = await orders.paymentDeposit('w', 'o-1', amountMinor: 30000);
+    final asked = await orders.paymentDeposit('w', 'o-1', amountMinor: 30000, paidOn: DateTime(2026, 11, 18));
     expect((asked.state, asked.vatMinor), (PaymentDepositState.made, 5000));
     final made = await orders.makeDeposit('w', 'o-1', paymentId: 'p-1');
     expect(made.state, PaymentDepositState.missing);
     expect(made.missing, ['buyer_address']);
     const order = {'p_workspace_id': 'w', 'p_order_id': 'o-1'};
-    expect(server.sent('order_payment_deposit_v1').single, {...order, 'p_amount_minor': 30000});
+    expect(server.sent('order_payment_deposit_v1').single, {...order, 'p_amount_minor': 30000, 'p_paid_on': '2026-11-18'});
     expect(server.sent('make_order_deposit_v1').single, {...order, 'p_payment_id': 'p-1'});
   });
 

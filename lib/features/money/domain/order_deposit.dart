@@ -129,8 +129,14 @@ class PaymentDeposit {
 
 /// Asks what a payment on an order makes, and makes the deposit invoice a payment is still missing.
 abstract interface class OrderDepositWork {
-  /// What a payment of [amountMinor] on [orderId] would make; nothing is recorded.
-  Future<PaymentDeposit> paymentDeposit(String workspaceId, String orderId, {required int amountMinor});
+  /// What a payment of [amountMinor] on [orderId] that came in on [paidOn] would make; nothing is recorded. The deposit
+  /// invoice states that day and takes its VAT rate.
+  Future<PaymentDeposit> paymentDeposit(
+    String workspaceId,
+    String orderId, {
+    required int amountMinor,
+    required DateTime paidOn,
+  });
 
   /// Makes the deposit invoice of the recorded payment [paymentId], once.
   Future<PaymentDeposit> makeDeposit(String workspaceId, String orderId, {required String paymentId});

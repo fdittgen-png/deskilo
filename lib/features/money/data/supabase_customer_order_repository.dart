@@ -266,11 +266,21 @@ class SupabaseCustomerOrderRepository implements CustomerOrderRepository {
           as String;
 
   @override
-  Future<PaymentDeposit> paymentDeposit(String workspaceId, String orderId, {required int amountMinor}) async =>
+  Future<PaymentDeposit> paymentDeposit(
+    String workspaceId,
+    String orderId, {
+    required int amountMinor,
+    required DateTime paidOn,
+  }) async =>
       PaymentDeposit.fromJson(JsonReader.of(await _asRefusal(
         () => _client.rpc<Object?>(
           'order_payment_deposit_v1',
-          params: {'p_workspace_id': workspaceId, 'p_order_id': orderId, 'p_amount_minor': amountMinor},
+          params: {
+            'p_workspace_id': workspaceId,
+            'p_order_id': orderId,
+            'p_amount_minor': amountMinor,
+            'p_paid_on': isoDay(paidOn),
+          },
         ),
       ), context: 'order_payment_deposit_v1'));
 

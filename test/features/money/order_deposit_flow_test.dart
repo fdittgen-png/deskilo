@@ -165,6 +165,24 @@ void main() {
       expect(_key('register-payment-submit'), findsNothing, reason: 'the form is done');
     });
 
+    testWidgets('asks again for the day typed, shows its VAT and records that day with it', (tester) async {
+      server.answers['order_payment_deposit_v1'] = (body) =>
+          (200, {'state': 'made', 'vat_minor': body['p_paid_on'] == '2026-05-04' ? 1000 : 1179});
+      await _open(tester, server);
+      await _openForm(tester);
+      await _type(tester, '110');
+      expect(find.text(_en.orderDepositWillBeMade('€110.00', '€11.79')), findsOneWidget);
+      await tester.enterText(find.descendant(of: _key('register-payment-date'), matching: find.byType(EditableText)), '5/4/2026');
+      await tester.pump();
+      expect(_key('order-payment-deposit-made'), findsNothing, reason: 'the VAT of the other day is gone at once');
+      await _settle(tester);
+      expect(find.text(_en.orderDepositWillBeMade('€110.00', '€10.00')), findsOneWidget);
+      expect(server.sent('order_payment_deposit_v1').last['p_paid_on'], '2026-05-04');
+      await _tap(tester, 'register-payment-submit');
+      final sent = server.sent('record_order_payment_v1').single;
+      expect((sent['p_paid_on'], sent['p_deposit_vat_minor']), ('2026-05-04', 1000));
+    });
+
     testWidgets('names the method of the payment in words', (tester) async {
       await _open(tester, server);
       await _openForm(tester);

@@ -952,11 +952,17 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     return version;
   }
 
-  /// What a payment of [amountMinor] on the order would make, refused as the payment itself would be.
+  /// What a payment of [amountMinor] on the order that came in on [paidOn] would make, refused as the payment itself
+  /// would be.
   @override
-  Future<PaymentDeposit> paymentDeposit(String workspaceId, String orderId, {required int amountMinor}) async {
+  Future<PaymentDeposit> paymentDeposit(
+    String workspaceId,
+    String orderId, {
+    required int amountMinor,
+    required DateTime paidOn,
+  }) async {
     _check('paymentDeposit', write: true);
-    return await deposits?.paymentDeposit(workspaceId, orderId, amountMinor) ??
+    return await deposits?.paymentDeposit(workspaceId, orderId, amountMinor, paidOn) ??
         const PaymentDeposit(PaymentDepositState.none);
   }
 

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 // What the form of an order's payment says under the amount: the deposit invoice the payment makes, what is missing for
-// it, or why the payment is refused. The server answers for each amount; an old answer never stands beside a new one.
+// it, or why the payment is refused. The server answers for each amount and day; an old answer never stands beside a new one.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -27,23 +27,24 @@ import 'order_text.dart';
 /// The customer of an order whose details a deposit invoice needs, in the business [workspaceId].
 typedef OrderDepositCustomer = ({String workspaceId, String id, String name});
 
-/// Asks the server about each amount of one opened form and says its answer.
+/// Asks the server about each amount and day of one opened form and says its answer.
 class OrderPaymentDepositAnswer extends PaymentAnswer {
   OrderPaymentDepositAnswer({required this.ask, required this.customer});
 
-  /// Asks what a payment of this amount makes.
-  final Future<CommandOutcome<PaymentDeposit>> Function(int amountMinor) ask;
+  /// Asks what a payment of this amount that came in on this day makes.
+  final Future<CommandOutcome<PaymentDeposit>> Function(int amountMinor, DateTime paidOn) ask;
 
   /// Whose details complete the invoice.
   final OrderDepositCustomer customer;
 
-  int? _amount;
+  /// The payment the form holds; null while its amount or its day is missing.
+  ({int minor, DateTime paidOn})? _entry;
   CommandOutcome<PaymentDeposit>? _said;
   Timer? _resting;
   bool _vatChanged = false;
   bool _gone = false;
 
-  /// The answer for the amount in the field; null while it is awaited, refused or unread.
+  /// The answer for the payment the form holds; null while it is awaited, refused or unread.
   PaymentDeposit? get _deposit => switch (_said) {
     CommandDone(:final value) => value,
     _ => null,
@@ -53,18 +54,22 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
   int? get shownVatMinor => _deposit?.state == PaymentDepositState.made ? _deposit?.vatMinor : null;
 
   @override
-  void amountChanged(int? minor) {
-    if (minor == _amount) return;
-    final first = _amount == null && _said == null && _resting == null;
-    _amount = minor;
+  void entryChanged(int? minor, DateTime? paidOn) {
+    final entry = _entryOf(minor, paidOn);
+    if (entry == _entry) return;
+    final first = _entry == null && _said == null && _resting == null;
+    _entry = entry;
     _said = null;
     _vatChanged = false;
     _resting?.cancel();
-    if (minor != null) _resting = Timer(first ? Duration.zero : AppDurations.searchDebounce, () => unawaited(_read()));
+    if (entry != null) _resting = Timer(first ? Duration.zero : AppDurations.searchDebounce, () => unawaited(_read()));
     notifyListeners();
   }
 
-  /// Asks again for the amount that stands: the answer could not be read, or its VAT changed since it was shown.
+  static ({int minor, DateTime paidOn})? _entryOf(int? minor, DateTime? paidOn) =>
+      minor == null || paidOn == null ? null : (minor: minor, paidOn: paidOn);
+
+  /// Asks again for the payment that stands: the answer could not be read, or its VAT changed since it was shown.
   void askAgain({bool vatChanged = false}) {
     _said = null;
     _vatChanged = vatChanged;
@@ -73,17 +78,17 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
   }
 
   Future<void> _read() async {
-    final amount = _amount;
-    if (amount == null || _gone) return;
-    final said = await ask(amount);
-    // the amount changed or the form closed while the server worked: this answer belongs to nothing any more
-    if (_gone || amount != _amount) return;
+    final entry = _entry;
+    if (entry == null || _gone) return;
+    final said = await ask(entry.minor, entry.paidOn);
+    // the amount or the day changed or the form closed while the server worked: this answer belongs to nothing any more
+    if (_gone || entry != _entry) return;
     _said = said;
     notifyListeners();
   }
 
   @override
-  bool readyFor(int? minor) => minor == _amount && _deposit != null;
+  bool readyFor(int? minor, DateTime? paidOn) => _deposit != null && _entryOf(minor, paidOn) == _entry;
 
   @override
   void dispose() {
@@ -104,7 +109,8 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
 
   @override
   Widget view(BuildContext context) {
-    if (_amount == null) return const SizedBox.shrink();
+    final minor = _entry?.minor;
+    if (minor == null) return const SizedBox.shrink();
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final error = TextStyle(color: Theme.of(context).colorScheme.error);
@@ -114,8 +120,8 @@ class OrderPaymentDepositAnswer extends PaymentAnswer {
       CommandDone(value: PaymentDeposit(state: PaymentDepositState.made, :final vatMinor)) => [
         Text(
           vatMinor == 0
-              ? l10n.orderDepositWillBeMadeNoVat(format.money(_amount!))
-              : l10n.orderDepositWillBeMade(format.money(_amount!), format.money(vatMinor)),
+              ? l10n.orderDepositWillBeMadeNoVat(format.money(minor))
+              : l10n.orderDepositWillBeMade(format.money(minor), format.money(vatMinor)),
           key: const ValueKey('order-payment-deposit-made'),
         ),
       ],

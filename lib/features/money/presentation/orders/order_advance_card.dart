@@ -88,7 +88,8 @@ class OrderAdvanceCard extends ConsumerWidget {
         ? null
         : OrderPaymentDepositAnswer(
             customer: (workspaceId: workspaceId, id: order.subjectId, name: customer),
-            ask: (amountMinor) => commands.paymentDeposit(workspaceId, order.id, amountMinor: amountMinor),
+            ask: (amountMinor, paidOn) =>
+                commands.paymentDeposit(workspaceId, order.id, amountMinor: amountMinor, paidOn: paidOn),
           );
     // the form's own record: the shared one forgets a request whose refusal the form words itself
     final sent = SentRequests();
