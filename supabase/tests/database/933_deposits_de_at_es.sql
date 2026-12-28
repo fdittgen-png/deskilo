@@ -2,7 +2,7 @@
 -- Deposit invoices in Germany, Austria and Spain (1473): which document a payment in advance gets, on which day its VAT is
 -- stated in the return, and what the final invoice takes off. Rolled back.
 begin;
-select plan(18);
+select plan(36);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00570020' || lpad(n::text, 4, '0'))::uuid;
@@ -40,7 +40,7 @@ select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'a
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, environment, feature_flags,
                                vat_regime, vat_id, legal_id, street, city, postal_code, address, role_permissions)
 select pg_temp.u(w.id), w.name, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(w.owner), 'prod',
-       '{"invoicing": true, "bankImport": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true, "customerQuotes": true, "invoiceCreditNotes": true}'::jsonb,
+       '{"invoicing": true, "bankImport": true, "standaloneInvoicing": true, "billingCustomers": true, "salesOrders": true, "invoiceCreditNotes": true, "accountingBook": true, "vatManagement": true, "vatDeclarations": true, "customerQuotes": true}'::jsonb,
        'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
        '4 avenue de Castelnau, 34120 Pézenas', '{"admin": ["viewFinances"], "member": ["makeReservations"]}'::jsonb
   from (values (101, 'Deposits by country', 1), (102, 'Another business', 4)) w(id, name, owner);
@@ -189,6 +189,44 @@ create function pg_temp.money(p_i text, p_cents int, p_ago int, p_r int) returns
   select pg_temp.must(1, format('select public.take_invoice_payment_v1(%L, %L, %s, ''bank_transfer'', %L, '''', %L)::text', pg_temp.u(101), p_i, p_cents,
     pg_temp.today() - p_ago, pg_temp.u(p_r)))
 $$;
+-- the accounts of the business, so that its documents can be posted
+insert into public.sites (id, workspace_id, name, legal_id, country_code, is_default)
+select pg_temp.u(21), pg_temp.u(101), 'Main', '30326504500014', 'FR', true
+ where not exists (select 1 from public.sites s where s.workspace_id = pg_temp.u(101) and s.is_default);
+do $map$
+declare r record;
+begin
+  for r in select * from (values ('customers', '411', 'asset'), ('bank', '512', 'asset'), ('revenue', '706', 'income'), ('revenue_goods', '707', 'income'),
+                                 ('vat_output', '44571', 'liability'), ('vat_pending', '44574', 'liability')) x(role, code, kind) loop
+    perform pg_temp.must(1, format('select public.save_book_mapping(%1$L, %2$L, %3$L, (public.save_book_account(%1$L, %2$L, null, %4$L, %4$L, %5$L, true, ''manual'', 0) ->> ''id'')::uuid, ''2020-01-01'', 0)::text',
+      pg_temp.u(101), s.id, r.role, r.code, r.kind)) from public.sites s where s.workspace_id = pg_temp.u(101) and s.is_default;
+  end loop;
+end $map$;
+-- the VAT the entries of the business put on its account of output VAT: the day counted from today and the amount
+create function pg_temp.booked() returns text language sql as $$
+  select coalesce(string_agg(d.day || ': ' || d.vat, ', ' order by d.day), 'nothing') from (
+    select (p ->> 'date')::date - pg_temp.today() as day, sum((l ->> 'credit_cents')::bigint - (l ->> 'debit_cents')::bigint) as vat
+      from jsonb_array_elements(pg_temp.must(1, format('select public.compute_postings(%L, %L, %L, %L)::text', pg_temp.u(101),
+             (select s.id from public.sites s where s.workspace_id = pg_temp.u(101) and s.is_default), pg_temp.today() - 120, pg_temp.today() + 1))::jsonb -> 'postings') p,
+           jsonb_array_elements(p -> 'lines') l
+     where l ->> 'role' = 'vat_output' group by 1 having sum((l ->> 'credit_cents')::bigint - (l ->> 'debit_cents')::bigint) <> 0) d
+$$;
+-- the VAT of the return over all documents of the business, day by day, as [booked] writes it
+create function pg_temp.returned() returns text language sql as $$
+  select coalesce(string_agg(d.day || ': ' || d.vat, ', ' order by d.day), 'nothing') from (
+    select p.tax_point - pg_temp.today() as day, sum(p.gross_cents - p.net_cents) as vat
+      from public.vat_return_parts(pg_temp.u(101), '2000-01-01', '2100-01-01') p group by 1 having sum(p.gross_cents - p.net_cents) <> 0) d
+$$;
+-- [booked], or both where the books and the return differ
+create function pg_temp.both() returns text language sql as $$
+  select case when pg_temp.booked() = pg_temp.returned() then pg_temp.booked() else 'books ' || pg_temp.booked() || ' but return ' || pg_temp.returned() end
+$$;
+-- the whole of invoice [p_i] given back with a credit note; answers it
+create function pg_temp.credited(p_i text, p_r int) returns text language sql as $$
+  select pg_temp.must(1, format('select public.issue_invoice_credit_note_v1(%L, %L, %L, %L::jsonb)::text', pg_temp.u(101), i.id, pg_temp.u(p_r),
+    (select jsonb_agg(jsonb_build_object('line_id', l #>> '{commercial,line_id}', 'quantity', l #>> '{commercial,quantity}')) from jsonb_array_elements(i.lines) l)))::jsonb ->> 'invoice_id'
+    from public.invoices i where i.id::text = p_i
+$$;
 -- the reduced rate of 10 % becomes [p_percent] today
 create function pg_temp.rate_becomes(p_percent int) returns void language plpgsql as $f$
 begin
@@ -221,6 +259,27 @@ begin
         perform pg_temp.money(v_f, 90000, 0, 514);
         v_said := v_said || ' | paid ' || pg_temp.stated(array[v_f]);
       end if;
+    elsif p_what = 'books' then
+      v_o := pg_temp.accepted_quote(jsonb_build_array(pg_temp.line('1200')));
+      v_d := pg_temp.asked('quote', v_o, 25, 531);
+      v_said := 'asked ' || pg_temp.both();
+      perform pg_temp.money(v_d, 12000, 9, 532);
+      v_said := v_said || ' | part ' || pg_temp.both();
+      perform pg_temp.money(v_d, 18000, 4, 533);
+      v_said := v_said || ' | full ' || pg_temp.both();
+    elsif p_what = 'credit paid' then
+      v_o := pg_temp.accepted_quote(jsonb_build_array(pg_temp.line('1200')));
+      v_d := pg_temp.asked('quote', v_o, 25, 561);
+      perform pg_temp.money(v_d, 30000, 9, 562);
+      v_f := pg_temp.credited(v_d, 563);
+      v_said := 'credited ' || pg_temp.both();
+      perform pg_temp.must(1, format('select public.request_refund_v1(%L, %L, ''back'')::text', v_f, pg_temp.u(564)));
+      v_said := v_said || ' | money back ' || pg_temp.both();
+    elsif p_what = 'credit unpaid' then
+      v_o := pg_temp.accepted_quote(jsonb_build_array(pg_temp.line('1200')));
+      v_d := pg_temp.asked('quote', v_o, 25, 571);
+      v_f := pg_temp.credited(v_d, 572);
+      v_said := pg_temp.both();
     elsif p_what like 'rate %' then
       v_o := pg_temp.new_order(jsonb_build_array(pg_temp.line('1000', 302) || '{"basis": "net"}'));
       v_d := pg_temp.asked('order', v_o, split_part(p_what, ' ', 3)::int, 521);
@@ -257,5 +316,82 @@ select is(pg_temp.walk('rate 12 99', 'DE', 'DE136695976'), '3100 | 0: 12% 112000
 select is(pg_temp.walk('rate 5 99', 'DE', 'DE136695976'), 'missing ["deposit_exceeds"]', 'Germany: a deposit above the whole sale stays refused');
 select is(pg_temp.walk('rate 12 10', 'AT', 'ATU13585627'), 'missing ["deposit_exceeds"]', 'Austria: no rule is recorded, so the final invoice is refused');
 select is(pg_temp.walk('rate 12 10', 'ES', 'ESB12345674'), 'missing ["deposit_exceeds"]', 'Spain: the same');
+select is(pg_temp.walk('books', 'DE', 'DE136695976'), 'asked nothing | part -9: 2000 | full -9: 2000, -4: 3000', 'Germany: the books carry the VAT of a deposit on the day the return does');
+select is(pg_temp.walk('credit paid', 'DE', 'DE136695976'), 'credited -9: 5000 | money back -9: 5000, 0: -5000', 'Germany: the credit note of a paid deposit counts when the money went back');
+select is(pg_temp.walk('credit unpaid', 'DE', 'DE136695976'), 'nothing', 'Germany: the credit note of an unpaid deposit counts nowhere');
+select is(pg_temp.walk('books', 'AT', 'ATU13585627'), 'asked nothing | part -9: 2000 | full -9: 2000, -4: 3000', 'Austria: the books carry the VAT of a deposit on the day the return does');
+select is(pg_temp.walk('credit paid', 'AT', 'ATU13585627'), 'credited -9: 5000 | money back -9: 5000, 0: -5000', 'Austria: the credit note of a paid deposit counts when the money went back');
+select is(pg_temp.walk('credit unpaid', 'AT', 'ATU13585627'), 'nothing', 'Austria: the credit note of an unpaid deposit counts nowhere');
+select is(pg_temp.walk('books', 'ES', 'ESB12345674'), 'asked nothing | part -9: 2000 | full -9: 2000, -4: 3000', 'Spain: the books carry the VAT of a deposit on the day the return does');
+select is(pg_temp.walk('credit paid', 'ES', 'ESB12345674'), 'credited -9: 5000 | money back -9: 5000, 0: -5000', 'Spain: the credit note of a paid deposit counts when the money went back');
+select is(pg_temp.walk('credit unpaid', 'ES', 'ESB12345674'), 'nothing', 'Spain: the credit note of an unpaid deposit counts nowhere');
+
+-- Money recorded on an order makes its deposit invoice inside a trigger, and the engine that runs this file on a developer's
+-- machine has a small stack: these walks stand flat, each undone by its savepoint, and not in [walk].
+-- the days the deposit invoices of the business say their money came in on, in the order of their numbers
+create function pg_temp.said_days() returns text language sql as $$
+  select string_agg(coalesce(((l #>> '{commercial,deposit,received_on}')::date - pg_temp.today())::text, 'no day'), ', ' order by i.number)
+    from public.invoices i cross join lateral jsonb_array_elements(i.lines) l
+   where i.workspace_id = pg_temp.u(101) and l #>> '{commercial,deposit,role}' = 'asked'
+$$;
+-- the address of the business there or missing
+create function pg_temp.address(p_there boolean) returns void language sql as $$
+  update public.workspaces set address = case when p_there then 'Weg 1, 1010 Ort' else '' end, street = case when p_there then 'Weg 1' else '' end,
+         city = case when p_there then 'Ort' else '' end, postal_code = case when p_there then '1010' else '' end where id = pg_temp.u(101)
+$$;
+-- what is recorded next came in [p_ago] days before today
+create function pg_temp.paid_ago(p_ago int) returns void language sql as $$ select set_config('lo.paid_on', (pg_temp.today() - p_ago)::text, true) $$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+
+savepoint walk;
+do $$ begin perform pg_temp.move_to('DE', 'DE136695976'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); perform pg_temp.paid_ago(75); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 12000, 541); perform pg_temp.paid_ago(40); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 24000, 542); perform pg_temp.paid_ago(0); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 6000, 543); end $$;
+select is(pg_temp.both() || ' | said ' || pg_temp.said_days(), '-75: 2000, -40: 4000, 0: 1000 | said -75, -40, no day', 'Germany: money of three months stands in three, and each deposit invoice says its day');
+do $$ begin perform set_config('dc.f', pg_temp.final_invoice(current_setting('dc.o'), 544), true); end $$;
+select is(pg_temp.stated(array[current_setting('dc.f')]) || ' | ' || pg_temp.both(), '0: 20% 78000/13000 | -75: 2000, -40: 4000, 0: 14000', 'Germany: its final invoice takes all three off, in its own period');
+rollback to savepoint walk;
+-- the money is confirmed while the address of the business is missing; its invoice is made after the books of that day close
+do $$ begin perform pg_temp.move_to('DE', 'DE136695976'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); perform pg_temp.address(false); perform pg_temp.paid_ago(75); end $$;
+do $$ begin perform set_config('dc.l', pg_temp.paid(current_setting('dc.o'), 30000, 551)::text, true); end $$;
+do $$ begin perform pg_temp.address(true); insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.u(101), pg_temp.today() - 80, pg_temp.today() - 70, 'owner'); end $$;
+do $$ begin perform pg_temp.must(1, format('select public.make_order_deposit_v1(%L, %L, %L)::text', pg_temp.u(101), current_setting('dc.o'), current_setting('dc.l'))); end $$;
+select is(pg_temp.both() || ' | said ' || pg_temp.said_days(), '0: 5000 | said -75', 'Germany: money of a day in closed books stands once, in the open period');
+rollback to savepoint walk;
+
+savepoint walk;
+do $$ begin perform pg_temp.move_to('AT', 'ATU13585627'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); perform pg_temp.paid_ago(75); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 12000, 541); perform pg_temp.paid_ago(40); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 24000, 542); perform pg_temp.paid_ago(0); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 6000, 543); end $$;
+select is(pg_temp.both() || ' | said ' || pg_temp.said_days(), '-75: 2000, -40: 4000, 0: 1000 | said -75, -40, no day', 'Austria: money of three months stands in three, and each deposit invoice says its day');
+do $$ begin perform set_config('dc.f', pg_temp.final_invoice(current_setting('dc.o'), 544), true); end $$;
+select is(pg_temp.stated(array[current_setting('dc.f')]) || ' | ' || pg_temp.both(), '0: 20% 78000/13000 | -75: 2000, -40: 4000, 0: 14000', 'Austria: its final invoice takes all three off, in its own period');
+rollback to savepoint walk;
+-- the money is confirmed while the address of the business is missing; its invoice is made after the books of that day close
+do $$ begin perform pg_temp.move_to('AT', 'ATU13585627'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); perform pg_temp.address(false); perform pg_temp.paid_ago(75); end $$;
+do $$ begin perform set_config('dc.l', pg_temp.paid(current_setting('dc.o'), 30000, 551)::text, true); end $$;
+do $$ begin perform pg_temp.address(true); insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.u(101), pg_temp.today() - 80, pg_temp.today() - 70, 'owner'); end $$;
+do $$ begin perform pg_temp.must(1, format('select public.make_order_deposit_v1(%L, %L, %L)::text', pg_temp.u(101), current_setting('dc.o'), current_setting('dc.l'))); end $$;
+select is(pg_temp.both() || ' | said ' || pg_temp.said_days(), '0: 5000 | said -75', 'Austria: money of a day in closed books stands once, in the open period');
+rollback to savepoint walk;
+
+savepoint walk;
+do $$ begin perform pg_temp.move_to('ES', 'ESB12345674'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); perform pg_temp.paid_ago(75); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 12000, 541); perform pg_temp.paid_ago(40); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 24000, 542); perform pg_temp.paid_ago(0); end $$;
+do $$ begin perform pg_temp.paid(current_setting('dc.o'), 6000, 543); end $$;
+select is(pg_temp.both() || ' | said ' || pg_temp.said_days(), '-75: 2000, -40: 4000, 0: 1000 | said -75, -40, no day', 'Spain: money of three months stands in three, and each deposit invoice says its day');
+do $$ begin perform set_config('dc.f', pg_temp.final_invoice(current_setting('dc.o'), 544), true); end $$;
+select is(pg_temp.stated(array[current_setting('dc.f')]) || ' | ' || pg_temp.both(), '0: 20% 78000/13000 | -75: 2000, -40: 4000, 0: 14000', 'Spain: its final invoice takes all three off, in its own period');
+rollback to savepoint walk;
+-- the money is confirmed while the address of the business is missing; its invoice is made after the books of that day close
+do $$ begin perform pg_temp.move_to('ES', 'ESB12345674'); perform set_config('dc.o', pg_temp.new_order(jsonb_build_array(pg_temp.line('1200'))), true); perform pg_temp.address(false); perform pg_temp.paid_ago(75); end $$;
+do $$ begin perform set_config('dc.l', pg_temp.paid(current_setting('dc.o'), 30000, 551)::text, true); end $$;
+do $$ begin perform pg_temp.address(true); insert into public.book_periods (workspace_id, period_from, period_to, reason) values (pg_temp.u(101), pg_temp.today() - 80, pg_temp.today() - 70, 'owner'); end $$;
+do $$ begin perform pg_temp.must(1, format('select public.make_order_deposit_v1(%L, %L, %L)::text', pg_temp.u(101), current_setting('dc.o'), current_setting('dc.l'))); end $$;
+select is(pg_temp.both() || ' | said ' || pg_temp.said_days(), '0: 5000 | said -75', 'Spain: money of a day in closed books stands once, in the open period');
+rollback to savepoint walk;
 select * from finish();
 rollback;
