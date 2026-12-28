@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
--- apps: compatible
+-- apps: additive
 --
 -- The buyer of a linked order books a delivery and refuses goods, and at the same moment the seller takes them back to send others.
 -- Whichever of the two is written first, the buyer's order is open again for those goods. Before, a return that came while the receipt
