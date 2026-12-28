@@ -7,6 +7,7 @@ import 'package:deskilo/core/demo/data/money/standalone/demo_goods_proofs.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/money/domain/goods_proof.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page.dart';
+import 'package:deskilo/features/money/presentation/widgets/goods_proof_sheets.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart' show goodsProofsRepositoryProvider;
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
@@ -251,6 +252,47 @@ void main() {
       expect(find.text('Nord Fracht'), findsOneWidget);
     });
   }
+
+  /// Opens a sheet alone with [open], over [proofs].
+  Future<void> sheet(WidgetTester tester, _Proofs proofs, Future<bool> Function(BuildContext) open) async {
+    await pumpApp(
+      tester,
+      Scaffold(body: Builder(builder: (context) => TextButton(onPressed: () => open(context), child: const Text('open')))),
+      overrides: [goodsProofsRepositoryProvider.overrideWithValue(proofs)],
+    );
+    await tester.tap(find.text('open'));
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('nothing is sent before the country, the kind and the day are said', (tester) async {
+    final invoice = _invoice([('union', 'DE', 'business'), ('export', 'CH', 'business')]);
+    final proofs = _Proofs(invoice);
+    final ways = (await proofs.ofInvoice(_ws, 'F-1')).ways;
+    await sheet(tester, proofs, (context) =>
+        showGoodsProofSheet(context, (workspaceId: _ws, invoiceId: 'F-1'), ways, today: DateTime(2026, 3, 2)));
+    await _press(tester, 'goods-proof-save');
+    expect(find.text('Choose the country the goods went to.'), findsOneWidget);
+    await _choose(tester, 'goods-proof-country', 'Germany');
+    await _press(tester, 'goods-proof-save');
+    expect(find.text('Choose the kind of paper.'), findsOneWidget);
+    await _choose(tester, 'goods-proof-kind', 'Transport document');
+    await _press(tester, 'goods-proof-save');
+    expect(find.textContaining('Give the day of the paper.'), findsOneWidget);
+    // a transport document proves no export: the kind is asked again
+    await _choose(tester, 'goods-proof-country', 'Switzerland');
+    await _press(tester, 'goods-proof-save');
+    expect(find.text('Choose the kind of paper.'), findsOneWidget);
+    expect((await proofs.ofInvoice(_ws, 'F-1')).records, isEmpty);
+  });
+
+  testWidgets('a paper that is gone cannot be withdrawn, and the reason stays', (tester) async {
+    final proofs = _Proofs(_invoice([('union', 'DE', 'business')]));
+    await sheet(tester, proofs, (context) => showGoodsProofWithdrawal(context, _ws, 'gone'));
+    await _type(tester, 'goods-proof-reason', 'A wrong number');
+    await _press(tester, 'goods-proof-withdraw-save');
+    expect(find.text('This paper is no longer recorded here.'), findsOneWidget);
+    expect(find.text('A wrong number'), findsOneWidget);
+  });
 
   testWidgets('a failed read is said with a way to try again', (tester) async {
     final invoice = _invoice([('union', 'DE', 'business')]);

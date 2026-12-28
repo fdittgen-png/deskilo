@@ -35,112 +35,151 @@ Future<String?> _send(
   }
 }
 
-/// Asks for a paper of the [invoice] whose goods went the [ways], and keeps it; [today] is the last day it can have. The
-/// country is asked only when the goods went to several.
-Future<bool> showGoodsProofSheet(BuildContext context, InvoiceKey invoice, List<GoodsProofWay> ways, {required DateTime today}) {
-  final l10n = context.l10n;
+/// What the form for a paper holds while it is open.
+class _Draft {
+  /// A form for goods that went the [ways]; a single one is chosen beforehand.
+  _Draft(this.ways) : way = ways.length == 1 ? ways.single : null;
+
+  final List<GoodsProofWay> ways;
   final issuer = TextEditingController(), reference = TextEditingController(), note = TextEditingController();
-  var way = ways.length == 1 ? ways.single : null;
+  GoodsProofWay? way;
   GoodsProofKind? kind;
   DateTime? day;
+
+  /// Whether the paper is a letter of the customer, which has no number.
+  bool get isLetter => kind?.fromCustomer ?? false;
+
+  /// Chooses the country; a kind that does not prove goods sent there is asked again.
+  void choose(GoodsProofWay? chosen) {
+    way = chosen;
+    if (!(chosen?.kinds.contains(kind) ?? false)) kind = null;
+  }
+
+  /// What a person still has to choose, in words; null when the paper can be sent.
+  String? missing(AppLocalizations l10n) => way == null
+      ? l10n.goodsProofProblemCountry
+      : kind == null
+      ? l10n.goodsProofProblemNoKind
+      : day == null
+      ? l10n.goodsProofProblemDay
+      : null;
+
+  /// The paper as it is sent. A number typed before the kind became a letter is left out, since its field is gone.
+  GoodsProofEntry get entry => (
+    to: way!.to,
+    kind: kind!,
+    issuer: issuer.text.trim(),
+    reference: isLetter ? '' : reference.text.trim(),
+    paperOn: day!,
+    note: note.text.trim(),
+  );
+
+  /// Lets the text fields go with the sheet.
+  void dispose() {
+    issuer.dispose();
+    reference.dispose();
+    note.dispose();
+  }
+}
+
+/// The country, where the goods went to several, and the kind of paper with what it means to choose it.
+List<Widget> _choices(AppLocalizations l10n, _Draft draft, VoidCallback refresh) => [
+  if (draft.ways.length > 1) ...[
+    AppDropdownField<GoodsProofWay>(
+      key: const ValueKey('goods-proof-country'),
+      label: l10n.goodsProofCountry,
+      value: draft.way,
+      items: [for (final w in draft.ways) (w, localizedCountryName(l10n, w.to))],
+      onChanged: (w) {
+        draft.choose(w);
+        refresh();
+      },
+    ),
+    const FormGap(),
+  ],
+  if (draft.way case final way?) ...[
+    AppDropdownField<GoodsProofKind>(
+      key: const ValueKey('goods-proof-kind'),
+      label: l10n.goodsProofKind,
+      value: draft.kind,
+      items: [for (final k in way.kinds) (k, goodsProofKindLabel(l10n, k))],
+      onChanged: (k) {
+        draft.kind = k;
+        refresh();
+      },
+    ),
+    const FormGap.small(),
+    if (draft.kind == GoodsProofKind.otherAccepted)
+      Text(l10n.goodsProofOther, key: const ValueKey('goods-proof-other'))
+    else if (!way.isExport && !draft.isLetter)
+      Text(l10n.goodsProofTwo, key: const ValueKey('goods-proof-two')),
+    const FormGap(),
+  ],
+];
+
+/// What the paper says: who issued it, its number, its day no later than [today], and a note.
+List<Widget> _paperFields(AppLocalizations l10n, _Draft draft, DateTime today) => [
+  AppTextField(
+    key: const ValueKey('goods-proof-issuer'),
+    controller: draft.issuer,
+    label: l10n.goodsProofIssuer,
+    helper: l10n.goodsProofCompanyHint,
+    maxLength: GoodsProofLimits.issuer,
+    counter: false,
+  ),
+  const FormGap(),
+  if (!draft.isLetter) ...[
+    AppTextField(
+      key: const ValueKey('goods-proof-reference'),
+      controller: draft.reference,
+      label: l10n.goodsProofReference,
+      maxLength: GoodsProofLimits.reference,
+      counter: false,
+    ),
+    const FormGap(),
+  ],
+  AppDateField(
+    key: const ValueKey('goods-proof-day'),
+    label: l10n.goodsProofDay,
+    value: draft.day,
+    last: today,
+    isRequired: true,
+    onChanged: (read) => draft.day = read.date,
+  ),
+  const FormGap(),
+  AppTextField(
+    key: const ValueKey('goods-proof-note'),
+    controller: draft.note,
+    label: l10n.goodsProofNote,
+    helper: l10n.goodsProofCompanyHint,
+    maxLines: 3,
+    maxLength: GoodsProofLimits.text,
+  ),
+];
+
+/// Asks for a paper of the [invoice] whose goods went the [ways], and keeps it; [today] is the last day it can have.
+Future<bool> showGoodsProofSheet(BuildContext context, InvoiceKey invoice, List<GoodsProofWay> ways, {required DateTime today}) {
+  final l10n = context.l10n;
+  final draft = _Draft(ways);
   return showScopedFormSheet(
     context,
     (ref) => AppFormSheet(
       title: l10n.goodsProofAdd,
       submitLabel: l10n.commonSave,
       submitKey: const ValueKey('goods-proof-save'),
-      onDispose: () {
-        for (final c in [issuer, reference, note]) {
-          c.dispose();
-        }
-      },
-      onSubmit: () async {
-        final (to, chosen, on) = (way?.to, kind, day);
-        if (to == null) return l10n.goodsProofProblemCountry;
-        if (chosen == null) return l10n.goodsProofProblemNoKind;
-        if (on == null) return l10n.goodsProofProblemDay;
-        return _send(ref, l10n, (ref) => ref.read(goodsProofCommandsProvider).record(invoice.workspaceId, invoice.invoiceId, (
-          to: to,
-          kind: chosen,
-          issuer: issuer.text.trim(),
-          // the field is gone for a letter of the customer; a number typed before the kind was changed is not sent
-          reference: chosen.fromCustomer ? '' : reference.text.trim(),
-          paperOn: on,
-          note: note.text.trim(),
-        )));
-      },
+      onDispose: draft.dispose,
+      onSubmit: () async =>
+          draft.missing(l10n) ??
+          await _send(
+            ref,
+            l10n,
+            (ref) => ref.read(goodsProofCommandsProvider).record(invoice.workspaceId, invoice.invoiceId, draft.entry),
+          ),
       builder: (context, refresh) => [
         Text(l10n.goodsProofKeep, key: const ValueKey('goods-proof-keep')),
         const FormGap(),
-        if (ways.length > 1) ...[
-          AppDropdownField<GoodsProofWay>(
-            key: const ValueKey('goods-proof-country'),
-            label: l10n.goodsProofCountry,
-            value: way,
-            items: [for (final w in ways) (w, localizedCountryName(l10n, w.to))],
-            onChanged: (w) {
-              way = w;
-              // the goods of another country may be proved by other papers
-              if (!(w?.kinds.contains(kind) ?? false)) kind = null;
-              refresh();
-            },
-          ),
-          const FormGap(),
-        ],
-        if (way case final chosen?) ...[
-          AppDropdownField<GoodsProofKind>(
-            key: const ValueKey('goods-proof-kind'),
-            label: l10n.goodsProofKind,
-            value: kind,
-            items: [for (final k in chosen.kinds) (k, goodsProofKindLabel(l10n, k))],
-            onChanged: (k) {
-              kind = k;
-              refresh();
-            },
-          ),
-          const FormGap.small(),
-          if (kind == GoodsProofKind.otherAccepted)
-            Text(l10n.goodsProofOther, key: const ValueKey('goods-proof-other'))
-          else if (!chosen.isExport && !(kind?.fromCustomer ?? false))
-            Text(l10n.goodsProofTwo, key: const ValueKey('goods-proof-two')),
-          const FormGap(),
-        ],
-        AppTextField(
-          key: const ValueKey('goods-proof-issuer'),
-          controller: issuer,
-          label: l10n.goodsProofIssuer,
-          helper: l10n.goodsProofCompanyHint,
-          maxLength: 200,
-          counter: false,
-        ),
-        const FormGap(),
-        if (!(kind?.fromCustomer ?? false)) ...[
-          AppTextField(
-            key: const ValueKey('goods-proof-reference'),
-            controller: reference,
-            label: l10n.goodsProofReference,
-            maxLength: 100,
-            counter: false,
-          ),
-          const FormGap(),
-        ],
-        AppDateField(
-          key: const ValueKey('goods-proof-day'),
-          label: l10n.goodsProofDay,
-          value: day,
-          last: today,
-          isRequired: true,
-          onChanged: (read) => day = read.date,
-        ),
-        const FormGap(),
-        AppTextField(
-          key: const ValueKey('goods-proof-note'),
-          controller: note,
-          label: l10n.goodsProofNote,
-          helper: l10n.goodsProofCompanyHint,
-          maxLines: 3,
-          maxLength: 500,
-        ),
+        ..._choices(l10n, draft, refresh),
+        ..._paperFields(l10n, draft, today),
       ],
     ),
   );
@@ -170,7 +209,7 @@ Future<bool> showGoodsProofWithdrawal(BuildContext context, String workspaceId, 
           controller: reason,
           label: l10n.goodsProofReason,
           maxLines: 3,
-          maxLength: 500,
+          maxLength: GoodsProofLimits.text,
         ),
       ],
     ),

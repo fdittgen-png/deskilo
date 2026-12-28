@@ -208,6 +208,13 @@ typedef InvoiceProofsWaiting = ({String invoiceId, String number, String custome
 /// A paper as a person writes it down; [to] is null while the goods of the invoice went to one country only.
 typedef GoodsProofEntry = ({String? to, GoodsProofKind kind, String issuer, String reference, DateTime paperOn, String note});
 
+/// How many characters the server keeps of a paper: of its issuer, of its number, and of a note or a reason.
+abstract final class GoodsProofLimits {
+  static const issuer = 200;
+  static const reference = 100;
+  static const text = 500;
+}
+
 /// Reads, records and withdraws the proofs of invoices.
 abstract interface class GoodsProofsRepository {
   /// The proofs of the invoice [invoiceId].
