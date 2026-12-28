@@ -10,7 +10,7 @@
 -- till, a payment of the deposit invoice in cash in an open session confirms the appointment at once, even where
 -- invoice payments wait for a validator; another tender waits and confirms nothing until it is accepted. Rolled back.
 begin;
-select plan(23);
+select plan(26);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00053390' || lpad(n::text, 4, '0'))::uuid;
@@ -206,6 +206,19 @@ select is(pg_temp.run_as(1, format($q$select public.respond_to_event(%L, true)::
 select is(pg_temp.states('09:00', 5, 1) || ' ' || (select m.status from public.invoice_matches m
                                                     where m.invoice_id = (pg_temp.dep('09:00', 5, 1)).invoice_id),
           'paid scheduled booked confirmed', 'accepted within the hold, the payment confirms his appointment');
+
+-- ── the same till, in a British business: its own declaration opens it ───────────────────────────────────────────────
+-- a business with invoices cannot change its country: the guard steps aside here, so that the same bookings serve twice
+alter table public.workspaces disable trigger workspaces_money_locale_guard;
+update public.workspaces set country_code = 'GB', currency_code = 'GBP', vat_id = 'GB123456789' where id = pg_temp.u(101);
+update public.profiles set street = '1 High Street', postal_code = 'NW1 8AA', city = 'London', country_code = 'GB' where id = pg_temp.u(2);
+alter table public.workspaces enable trigger workspaces_money_locale_guard;
+delete from public.setting_values where workspace_id = pg_temp.u(101) and key = 'counter.fiscal_obligation';
+select is(pg_temp.f(pg_temp.book(2, 908, 301, '10:30', 1), 'state'), 'held', 'Bruno holds the 10:30 massage the next day');
+select is(left(pg_temp.till_pay(909, '10:30', 2, 'cash', 1), 9), 'ERR DKL01', 'nothing declared: the till takes no deposit');
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.fiscal_obligation', '"none"'::jsonb);
+select is(pg_temp.f(pg_temp.till_pay(920, '10:30', 2, 'cash', 1), 'due_after_minor') || ' ' || pg_temp.states('10:30', 2, 1), '0 paid scheduled booked',
+  'declared without a fiscal register, the deposit is taken and his appointment is confirmed');
 
 select * from finish();
 rollback;

@@ -37,6 +37,9 @@ typedef DemoTillRow = ({
   String from,
   bool supported,
   String note,
+
+  /// What the evidence of a receipt adds in this country; empty without a limit.
+  String limit,
 });
 
 const _supportedOps = ['issue_receipt', 'correct_receipt', 'reconcile_tender'];
@@ -56,6 +59,7 @@ const _registry = <String, DemoTillRow>{
     version: '2026-11',
     from: '2013-01-01',
     supported: true,
+    limit: '',
     note: '',
   ),
   'de.invoice_mentions': (
@@ -63,6 +67,7 @@ const _registry = <String, DemoTillRow>{
     version: '2026-11',
     from: '2017-01-01',
     supported: true,
+    limit: '',
     note: '',
   ),
   'es.invoice_mentions': (
@@ -70,6 +75,15 @@ const _registry = <String, DemoTillRow>{
     version: '2026-11',
     from: '2013-01-01',
     supported: true,
+    limit: '',
+    note: '',
+  ),
+  'gb.invoice_mentions': (
+    specification: 'The Value Added Tax Regulations 1995, regulation 16A (simplified invoices)',
+    version: 'SI 2012/2951',
+    from: '2013-01-01',
+    supported: true,
+    limit: '; for a supply above 250 pounds the buyer gets a full invoice',
     note: '',
   ),
   'it.invoice_mentions': (
@@ -77,6 +91,7 @@ const _registry = <String, DemoTillRow>{
     version: 'D.Lgs. 127/2015',
     from: '2020-01-01',
     supported: false,
+    limit: '',
     note:
         "The retail sale in Italy is recorded through the telematic transmission of the day's takings; "
         "a receipt of this kind is not that, and no adapter transmits it.",
@@ -139,7 +154,7 @@ TillReadiness demoTillReadiness(String country, {required bool ready, String dec
           effectiveFrom: row.from,
           adapter: row.supported ? 'counter_receipt_v1' : '',
           evidence: row.supported
-              ? _evidence[op]!
+              ? '${_evidence[op]!}${op == 'issue_receipt' ? row.limit : ''}'
               : 'tests: pgTAP 519 (the registry says unavailable)',
         ),
     ],
