@@ -259,11 +259,7 @@ async function startReadyMade(starter, t) {
   await signIn(starter, t);
   await createBusiness(starter, t, 'Studio Horizon', {
     country: 'countryNameFR', kind: 'businessKindDescStudio', plan: { name: 'Yoga and movement studio' },
-  });
-  // The configuration states no price, so a notice names what still needs one; it lies over the menu until it is read.
-  await starter.step('reads what is left to do after the configuration', async (app) => {
-    await app.see(t('configurationStillToDo'));
-    await app.tap(t('commonOk'), { exact: true });
+    notice: 'configurationStillToDo', // it states no price
   });
   await starter.step('finds the Pilates class that came with the configuration', async (app) => {
     await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));

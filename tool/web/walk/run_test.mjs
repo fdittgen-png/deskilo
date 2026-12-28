@@ -186,6 +186,9 @@ await test('the creation goes through its screens as far as it is told, each tex
   const unplanned = page();
   await createBusiness({ step: (what, run) => run(unplanned) }, t, 'Atelier', { country: 'land', kind: 'shop' });
   assert.deepEqual(unplanned.did.slice(-6), ['wizardNext', 'shop', 'wizardNext', 'wizardNext', 'wizardNext', 'onboardingCreateButton']);
+  const planned = page();
+  await createBusiness({ step: (what, run) => run(planned) }, t, 'Atelier', { ...says, notice: 'ready' });
+  assert.deepEqual(planned.did.slice(-3), ['wizardNext', 'onboardingCreateButton', 'commonOk']);
   const readyMade = page();
   await describeBusiness(readyMade, t, 'Atelier', { ...says, plan: { name: 'Studio' } });
   assert.equal(readyMade.did.at(-1), 'Studio');

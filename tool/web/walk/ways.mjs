@@ -106,14 +106,25 @@ export async function checkBusiness(app, t) {
   await app.see(t('onboardingConfirmIntro'));
 }
 
-/** Creates [business]; the options, each by the key of its text: describeBusiness. The [answers] are the unusual ones. */
-export async function createBusiness(person, t, business, { country, kind, answers = {}, plan = null }) {
+/**
+ * Creates [business]; the options, each by the key of its text: describeBusiness. The [answers] are the unusual ones.
+ * A business that starts from a plan or a configuration opens with a notice, which lies over the menu until it is read:
+ * [notice] is what it has to say, such as what is still to be done.
+ */
+export async function createBusiness(person, t, business, { country, kind, answers = {}, plan = null, notice }) {
   await person.step('creates a business', async (app) => {
     await describeBusiness(app, t, business, { country, kind, answers, plan });
     await checkBusiness(app, t);
     await app.tap(t('onboardingCreateButton'));
     await app.see(business, { timeout: 40000 });
   });
+  if (notice) {
+    await person.step('reads the notice of the new business', async (app) => {
+      await app.see(t(notice), { timeout: 40000 });
+      await app.tap(t('commonOk'), { exact: true });
+      await app.idle();
+    });
+  }
   person.place = 'business';
 }
 

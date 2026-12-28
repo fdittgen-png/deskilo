@@ -149,6 +149,7 @@ export default {
     await signIn(owner, t);
     await createBusiness(owner, t, 'Atelier Nord', {
       country: 'countryNameFR', kind: 'businessKindDescCoworking', plan: 'templateTinyName',
+      notice: 'setupGoalReady', // the plan has places to book
     });
     // With the coworking space came customers, their invoices and VAT.
     await switchOn(owner, t, ['featureSpaceRentalTitle']);

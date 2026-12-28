@@ -34,7 +34,7 @@ export default {
     await signIn(owner, t);
     const studio = {
       country: 'countryNameFR', kind: 'businessKindDescStudio', answers: { 'setupQuestionBooksPlaces': true },
-      plan: 'templateTinyName',
+      plan: 'templateTinyName', notice: 'configurationStillToDo', // a class is still missing
     };
     const { country, kind, answers } = studio;
     for (const [screen, says] of [
