@@ -61,7 +61,7 @@ class RegisterDocument {
     this.voided = false,
     this.buyerParty,
     this.operationOn,
-    this.taxDueOn,
+    this.vatFallsDueOn,
   }) : vatTotals = List.unmodifiable(vatTotals);
 
   final String number;
@@ -80,10 +80,10 @@ class RegisterDocument {
   final DateTime? operationOn;
 
   /// The day the return states the tax of a deposit on, where it is not the day of the document; null for every other document.
-  final DateTime? taxDueOn;
+  final DateTime? vatFallsDueOn;
 
   /// The day that decides which period of a register the document stands in.
-  DateTime get periodDay => taxDueOn ?? issuedAt;
+  DateTime get periodDay => vatFallsDueOn ?? issuedAt;
 
   /// A negative total is a credit note.
   bool get isCreditNote => totalCents < 0;

@@ -244,7 +244,7 @@ grant execute on all functions in schema pg_temp to authenticated, anon;
 
 -- the days the deposit invoices of the business say their money came in on, in the order of their numbers
 create function pg_temp.said_days() returns text language sql as $$
-  select string_agg(coalesce(((l #>> '{commercial,deposit,received_on}')::date - pg_temp.today())::text, 'no day'), ', ' order by i.number)
+  select string_agg(coalesce(((l #>> '{commercial,deposit,received_on}')::date - pg_temp.today())::text, 'no day'), ', ' order by i.number collate "C")
     from public.invoices i cross join lateral jsonb_array_elements(i.lines) l
    where i.workspace_id = pg_temp.u(101) and l #>> '{commercial,deposit,role}' = 'asked'
 $$;
@@ -282,7 +282,7 @@ do $$ begin perform pg_temp.move_to('ES', 'ESB12345674'); end $$;
 select is((select string_agg(key || ' ' || confirmed, ', ' order by key collate "C") from public.tax_reference
             where domain = 'issuing_gate' and country = 'ES' and key in ('quote_deposit', 'order_deposit_received')),
   'order_deposit_received false', 'the reference allows the deposit for money received, not confirmed by a professional, and not the one that is asked');
-select is((select string_agg(distinct country, ',') from public.tax_reference where key = 'order_deposit_received'), 'ES', 'no other country is touched');
+select is((select string_agg(distinct country collate "C", ',' order by country collate "C") from public.tax_reference where key = 'order_deposit_received'), 'ES', 'no other country is touched');
 
 -- ── before the money ──
 savepoint walk;

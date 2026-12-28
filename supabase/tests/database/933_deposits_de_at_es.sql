@@ -353,7 +353,7 @@ select is(pg_temp.walk('credit unpaid', 'ES', 'ESB12345674'), 'nothing', 'Spain:
 -- machine has a small stack: these walks stand flat, each undone by its savepoint, and not in [walk].
 -- the days the deposit invoices of the business say their money came in on, in the order of their numbers
 create function pg_temp.said_days() returns text language sql as $$
-  select string_agg(coalesce(((l #>> '{commercial,deposit,received_on}')::date - pg_temp.today())::text, 'no day'), ', ' order by i.number)
+  select string_agg(coalesce(((l #>> '{commercial,deposit,received_on}')::date - pg_temp.today())::text, 'no day'), ', ' order by i.number collate "C")
     from public.invoices i cross join lateral jsonb_array_elements(i.lines) l
    where i.workspace_id = pg_temp.u(101) and l #>> '{commercial,deposit,role}' = 'asked'
 $$;

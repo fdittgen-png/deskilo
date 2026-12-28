@@ -43,7 +43,7 @@ RegisterDocument registerDocumentOf(Invoice invoice, {DateTime? depositDay}) {
     correctionReason: invoice.correctionReason,
     voided: invoice.isVoided,
     operationOn: invoice.depositReceivedOn,
-    taxDueOn: depositDay ?? invoice.depositReceivedOn,
+    vatFallsDueOn: depositDay ?? invoice.depositReceivedOn,
     vatTotals: [
       for (final (:total, :nature) in vatTotalsByNature(invoice.vatTotals, invoice.lines))
         RegisterVatLine(
