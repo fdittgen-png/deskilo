@@ -58,7 +58,7 @@ configuration.
 | payment_instructions | `workspaces.payment_instructions` jsonb | B | yes | replace | #1010 | `deployment_test` |
 | dunning_rules | `workspaces.dunning_rules` jsonb | B | yes | replace | — | — |
 | invoice_pdf_template | `workspaces.invoice_pdf_template` jsonb | B | yes | replace | #548 | `report_designer_test` |
-| invoice_legal, vat_regime, vat_id, legal_id, tax_exemption_reason, vat_account | `workspaces.*` | A | **no** — legal identity is the space's own | replace | — | `vat_regime_test` |
+| invoice_legal, vat_regime, vat_id, legal_id, tax_exemption_reason, vat_account | `workspaces.*` | A | **no** — legal identity is the space's own | replace | — | `vat_regime_test`, `italian_flat_rate_choice_test` (the flat-rate regime of an Italian business, `invoice_legal.flat_rate_regime`) |
 | address, street, city, postal_code | `workspaces.*` | A | no — identity | replace | — | — |
 | accounting_journals | `workspaces.accounting_journals` jsonb | A | **no** — the codes of the business's own accountant, like the VAT account | replace | #3470 | `business_journals_test` |
 | default_locale | `workspaces.default_locale` | B | yes | replace | — | `workspace_language_test` |

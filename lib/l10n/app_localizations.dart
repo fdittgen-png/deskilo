@@ -37623,6 +37623,30 @@ abstract class AppLocalizations {
   /// **'The person starts with this plan. You can change it later.'**
   String get firstPlanHelper;
 
+  /// The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociations
+  ///
+  /// In en, this message translates to:
+  /// **'The one for associations (art. 86 of Legislative Decree 117/2017)'**
+  String get flatRateAssociations;
+
+  /// The flat-rate regime of a business without VAT, asked in Italy: flatRateAssociationsHint
+  ///
+  /// In en, this message translates to:
+  /// **'Art. 86 is for registered voluntary organisations and associations of social promotion that have chosen it. Decide this with your adviser: the app does not check it.'**
+  String get flatRateAssociationsHint;
+
+  /// The flat-rate regime of a business without VAT, asked in Italy: flatRateOrdinary
+  ///
+  /// In en, this message translates to:
+  /// **'The ordinary one, or none'**
+  String get flatRateOrdinary;
+
+  /// The flat-rate regime of a business without VAT, asked in Italy: flatRateQuestion
+  ///
+  /// In en, this message translates to:
+  /// **'Which flat-rate regime are you under?'**
+  String get flatRateQuestion;
+
   /// a site a floor had, with its first and last day
   ///
   /// In en, this message translates to:

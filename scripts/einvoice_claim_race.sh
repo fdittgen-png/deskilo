@@ -8,6 +8,8 @@
 #      already claimed.
 #   2. Eight claims fired together on one prepared record: exactly one wins,
 #      and the record is at generation 1.
+#   3. The network refused that record; eight requests with a changed file
+#      together prepare one new transmission, and the refused one stays.
 set -euo pipefail
 url=${1:?usage: einvoice_claim_race.sh DATABASE_URL}
 # fresh ids per run: invoices cannot be deleted (invoices_no_mutation, 0183),
@@ -99,4 +101,21 @@ if [[ "$winners" != 1 ]]; then
 fi
 gen=$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 -c "select generation from public.invoice_transmissions where id = '$t2'")
 [[ "$gen" == 1 ]] || { echo "::error::generation $gen after one winner" >&2; exit 1; }
-echo "e-invoice claim race: one owner per record"
+# 3. eight changed files at once after a refusal: one new transmission beside the refused one
+psql "$url" -X -q -v ON_ERROR_STOP=1 -c "update public.invoice_transmissions set phase = 'rejected' where id = '$t2'"
+pids=()
+for n in 1 2 3 4 5 6 7 8; do
+  psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/p$n" 2>&1 <<SQL &
+select (public.prepare_einvoice_v1('$ws', i.id, 'generic', 'customer', 'prod', '$owner', 'T', 'facturX', 'h2', 'f.pdf', 'application/pdf', '', '', '\x01'::bytea))->>'id'
+  from public.invoices i where i.workspace_id = '$ws';
+SQL
+  pids+=($!)
+done
+for p in "${pids[@]}"; do wait "$p"; done
+told=$(sort -u "$scratch"/p? | grep -c . || true)
+kept=$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 -c "select string_agg(phase, ',' order by phase) from public.invoice_transmissions where workspace_id = '$ws' and destination = 'customer'")
+if [[ "$told" != 1 || "$kept" != "prepared,rejected" ]]; then
+  echo "::error::a changed file after a refusal was prepared as $told transmissions ($kept)" >&2
+  exit 1
+fi
+echo "e-invoice claim race: one owner per record, one new transmission after a refusal"

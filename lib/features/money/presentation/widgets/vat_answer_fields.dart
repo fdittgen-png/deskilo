@@ -26,7 +26,8 @@ String vatAnswerLabel(AppLocalizations l10n, VatRegime regime) => switch (regime
   VatRegime.notSubject => l10n.vatAnswerOutside,
 };
 
-/// The three answers about VAT, and under the chosen one the legal text an invoice without VAT prints.
+/// The three answers about VAT, under an answer without VAT the flat-rate regime where the country has more than one, and
+/// the legal text an invoice without VAT prints.
 class VatAnswerFields extends ConsumerStatefulWidget {
   const VatAnswerFields({
     super.key,
@@ -35,6 +36,8 @@ class VatAnswerFields extends ConsumerStatefulWidget {
     required this.onChanged,
     required this.country,
     required this.reference,
+    required this.flatRate,
+    required this.onFlatRate,
     this.reason,
     this.reasonHelper,
   });
@@ -49,6 +52,10 @@ class VatAnswerFields extends ConsumerStatefulWidget {
 
   /// The tax rows that hold the legal texts; null while they are read.
   final TaxReferenceSet? reference;
+
+  /// The flat-rate regime the business says it is under; empty for the ordinary one. Asked only where its country has another.
+  final String flatRate;
+  final ValueChanged<String> onFlatRate;
 
   /// The person's own text instead of the legal one; null where it cannot be changed.
   final TextEditingController? reason;
@@ -76,13 +83,23 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
     widget.onChanged(picked);
   }
 
+  /// Today in the time zone of the business: the day whose law the form speaks of.
+  String get _today => isoDay(businessDayOf(ref.read(businessCalendarProvider), ref.read(clockProvider).now()));
+
+  /// Whether the flat-rate regime is asked under the answer given.
+  bool get _asksFlatRate => switch (widget.reference) {
+    final reference? => offersAssociationsFlatRate(widget.country, widget.value, asOf: _today, reference: reference),
+    null => false,
+  };
+
   /// The text the law gives this answer in the business's country on the business's day, as an invoice of today prints it;
   /// empty while the rows are read.
   String get _legalText => switch ((widget.reference, widget.value)) {
     (final reference?, final value?) => defaultExemptionMention(
       widget.country,
       value,
-      asOf: isoDay(businessDayOf(ref.read(businessCalendarProvider), ref.read(clockProvider).now())),
+      flatRate: widget.flatRate,
+      asOf: _today,
       reference: reference,
     ),
     _ => '',
@@ -120,6 +137,15 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
         ),
         const FieldProblem(fieldKey: _fieldKey),
         if (widget.value case final value? when value != VatRegime.vatRegistered) ...[
+          if (_asksFlatRate) ...[
+            const FormGap(),
+            _FlatRateChoice(
+              key: ValueKey('${widget.keyPrefix}-flat-rate-choice'),
+              keyPrefix: widget.keyPrefix,
+              value: widget.flatRate,
+              onChanged: widget.onFlatRate,
+            ),
+          ],
           const FormGap.small(),
           if (!own && _legalText.isNotEmpty)
             Text(l10n.vatAnswerPrints(_legalText), key: ValueKey('${widget.keyPrefix}-legal-text')),
@@ -142,6 +168,53 @@ class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
               ),
             ),
         ],
+      ],
+    );
+  }
+}
+
+/// Which flat-rate regime a business without VAT is under. Nothing is guessed from what the business is: the sentence below
+/// says whom the second answer is for, and the ordinary one stands until a person chooses.
+class _FlatRateChoice extends StatelessWidget {
+  const _FlatRateChoice({super.key, required this.keyPrefix, required this.value, required this.onChanged});
+
+  final String keyPrefix;
+  final String value;
+  final ValueChanged<String> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Expanded(child: Text(l10n.flatRateQuestion, style: Theme.of(context).textTheme.titleSmall)),
+            HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatFlatRate),
+          ],
+        ),
+        RadioGroup<String>(
+          key: ValueKey('$keyPrefix-flat-rate'),
+          groupValue: value,
+          onChanged: (picked) => onChanged(picked ?? value),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              RadioRow<String>(
+                key: ValueKey('$keyPrefix-flat-rate-ordinary'),
+                value: '',
+                title: Text(l10n.flatRateOrdinary),
+              ),
+              RadioRow<String>(
+                key: ValueKey('$keyPrefix-flat-rate-associations'),
+                value: associationsFlatRate,
+                title: Text(l10n.flatRateAssociations),
+              ),
+            ],
+          ),
+        ),
+        Text(l10n.flatRateAssociationsHint, style: Theme.of(context).textTheme.bodySmall),
       ],
     );
   }

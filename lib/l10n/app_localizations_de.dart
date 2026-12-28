@@ -24573,6 +24573,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Person startet mit diesem Tarif. Sie können ihn später ändern.';
 
   @override
+  String get flatRateAssociations =>
+      'Die für Vereine (Art. 86 des Gesetzesdekrets 117/2017)';
+
+  @override
+  String get flatRateAssociationsHint =>
+      'Art. 86 gilt für eingetragene Freiwilligenorganisationen und Vereine zur sozialen Förderung, die ihn gewählt haben. Entscheiden Sie das mit Ihrer Beratung: Die App prüft es nicht.';
+
+  @override
+  String get flatRateOrdinary => 'Die gewöhnliche oder keine';
+
+  @override
+  String get flatRateQuestion => 'Welche Pauschalregelung gilt für Sie?';
+
+  @override
   String floorSiteBetween(String site, String from, String to) {
     return '$site, $from bis $to';
   }

@@ -12769,6 +12769,10 @@
   "@firstPlanHelper": {
     "description": "under the choice of plan of a person the desk adds"
   },
+  "flatRateAssociations": "El de las asociaciones (art. 86 del Decreto Legislativo 117/2017)",
+  "flatRateAssociationsHint": "El art. 86 es para las organizaciones de voluntariado y las asociaciones de promoción social inscritas que lo han elegido. Decídalo con su asesor: la aplicación no lo comprueba.",
+  "flatRateOrdinary": "El ordinario, o ninguno",
+  "flatRateQuestion": "¿Qué régimen a tanto alzado tiene?",
   "floorSiteBetween": "{site}, del {from} al {to}",
   "floorSiteDayAhead": "Una planta cambia de sede hoy o en un día pasado. Elija un día anterior.",
   "floorSiteDayClosed": "Los libros están cerrados para ese día. El primer día abierto es el {day}.",

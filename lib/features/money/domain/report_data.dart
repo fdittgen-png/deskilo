@@ -126,7 +126,7 @@ Map<String, Object?> legalMentionData(
       reverseCharged: reverseCharged,
       counterpartyCategory: counterpartyCategory,
       rateExemptionReasons: rateExemptionReasons,
-      frozen: frozen,
+      frozen: frozen, flatRate: documentFlatRateOf(frozen, legal, legacy: legacy),
     )),
     // #886 — the client as the postal standard prints them: the full
     // name on its own line, the block (company · street · POSTAL CITY ·
@@ -164,7 +164,7 @@ Map<String, Object?> letterMentionData(
 }) => {
   ...legalMentionData(strings, workspace, reference: reference, memberTerms: memberTerms),
   ...statutoryMentionData((workspace: workspace, seller: null, buyer: null, reverseCharged: false, counterpartyCategory: '',
-    rateExemptionReasons: const [], frozen: null), reference: reference, asOf: on == null ? null : isoDay(on), strings: strings),
+    flatRate: InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}).flatRateRegime, rateExemptionReasons: const [], frozen: null), reference: reference, asOf: on == null ? null : isoDay(on), strings: strings),
 };
 
 /// [legalMentionData] of an invoice: its frozen parties and clauses, and the
@@ -196,6 +196,7 @@ Map<String, Object?> _invoiceLegalMentionData(
     counterpartyCategory: invoice.counterpartyCategory,
     rateExemptionReasons: rateReasons,
     frozen: invoice.legalClauses,
+    flatRate: documentFlatRateOf(invoice.legalClauses, InvoiceLegal.fromJson(workspace?.invoiceLegal ?? const {}), legacy: isLegacyInvoice(invoice)),
   ), lines: isLegacyInvoice(invoice) ? const [] : invoice.lines, asOf: notesDayOf(invoice), strings: strings, sold: suppliesOutsideUnion(invoice));
   // The stamp duty is due because no VAT is: it is said under the reason.
   final stamp = stampDutyMention(invoice);
@@ -422,7 +423,7 @@ String usageSitesOf(Invoice invoice) {
 // charged (BT-120) and WHEN it falls due. The texts are reference data
 // (`exemption_text` rows); [asOf] is the day of the document.
 /// What decides the mentions: the live workspace, overridden by the frozen
-/// parties and snapshot of an issued document.
+/// parties and snapshot of an issued document. `flatRate` is the flat-rate regime the document names ([documentFlatRateOf]).
 @visibleForTesting
 typedef StatutoryMentionInput = ({
   Workspace? workspace,
@@ -432,6 +433,7 @@ typedef StatutoryMentionInput = ({
   String counterpartyCategory,
   List<String> rateExemptionReasons,
   LegalClauseSnapshot? frozen,
+  String flatRate,
 });
 
 /// `vat_exigibility_mention` and `exemption_reason` of a document. Its
@@ -472,6 +474,7 @@ Map<String, Object?> statutoryMentionData(
                           country,
                           regime,
                           vatId: c.seller?.vatId ?? c.workspace?.vatId ?? '',
+                          flatRate: c.flatRate,
                           asOf: asOf,
                           reference: reference,
                         );

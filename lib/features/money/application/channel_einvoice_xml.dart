@@ -29,6 +29,9 @@ String buildChannelEInvoiceXml(
 
   /// The issue date of the invoice a correction corrects (KSeF states it).
   DateTime? correctedIssuedAt,
+
+  /// The day the file is made (ISO), in the business's time zone: a code that is new in a format waits for its day.
+  String madeOn = '',
 }) => switch (format) {
   EInvoiceFormat.facturX => throw ArgumentError.value(
     format,
@@ -45,6 +48,7 @@ String buildChannelEInvoiceXml(
     format,
     input,
     profiles ?? installedInvoiceProfiles,
+    madeOn: madeOn,
   ),
   EInvoiceFormat.ksefFa3 => _viaProfile(
     format,
@@ -69,6 +73,7 @@ String _viaProfile(
   EInvoiceFormat format,
   EInvoiceInput input,
   List<InvoiceProfileContribution> installed, {
+  String madeOn = '',
   DateTime? correctedIssuedAt,
 }) {
   final resolution = resolveInvoiceProfile(format.name, installed);
@@ -79,7 +84,7 @@ String _viaProfile(
     ),
   };
   final checked = profile.validate(
-    invoiceDocumentContextOf(input, correctedIssuedAt: correctedIssuedAt),
+    invoiceDocumentContextOf(input, madeOn: madeOn, correctedIssuedAt: correctedIssuedAt),
   );
   final document = checked.document;
   if (document == null) {

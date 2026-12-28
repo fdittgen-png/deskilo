@@ -335,6 +335,34 @@ final _paidSamples = {
     for (final name in names) '$format-$name.xml',
 };
 
+/// The invoice of an Italian association under art. 86, by file: the day it is made on. The schema of 11 January 2027 is the
+/// first that knows the code of its regime.
+const _associationSamples = {
+  'fatturapa-associations-before.xml': '2027-01-10',
+  'fatturapa-associations.xml': '2027-01-11',
+};
+
+/// The electronic invoice of a business under art. 86 when it is made on [day].
+String _associationSample(String day) => buildChannelEInvoiceXml(
+  EInvoiceFormat.fatturaPa,
+  EInvoiceInput(
+    paymentReferenceRules: installedPaymentReferenceRules,
+    nationalRules: installedNationalInvoiceRules,
+    invoice: _nationalInvoice(currency: 'EUR', percent: 0, gross: 24400, net: 24400).copyWith(
+      lines: const [InvoiceLine(kind: 'subscription', label: '50', amountCents: 24400, vatCategory: 'E')],
+      vatTotals: const [InvoiceVatTotal(percent: 0, category: 'E', grossCents: 24400, netCents: 24400, vatCents: 0)],
+      legalSnapshot: const {'schema': 1, 'seller_country': 'IT', 'vat_exigibility': 'invoice', 'flat_rate_regime': 'associations'},
+    ),
+    seller: _sellerIt.copyWith(name: 'Circolo Prova APS', vatRegime: 'exempt'),
+    buyer: _buyerIt,
+    lineText: _line,
+    iban: 'IT60X0542811101000000123456',
+    dueDate: DateTime(2027, 1, 30),
+    reference: ActiveTaxReference.current,
+  ),
+  madeOn: day,
+);
+
 /// #4162 — the measured-line samples, validated beside the format ones.
 final _measuredSamples = {
   for (final name in ['deposit', 'deposit-final', 'deposit-credit-note', 'deposit-credit-note-zero']) ...['en16931-ubl-$name.xml', 'en16931-cii-$name.xml'],
@@ -342,6 +370,7 @@ final _measuredSamples = {
   'en16931-cii-measured.xml',
   'en16931-ubl-credit-note.xml',
   'en16931-cii-credit-note.xml',
+  'fatturapa-when-paid.xml',
   'fatturapa-measured.xml',
   'ksef-fa3-measured.xml',
   'fatturapa-credit-note.xml',
@@ -583,12 +612,13 @@ Future<Map<String, Uint8List>> _samples() async {
     baseFont: _ttf('assets/fonts/Roboto-Regular.ttf'),
     boldFont: _ttf('assets/fonts/Roboto-Bold.ttf')));
   // each national sample, for an order paid by the method the server calls [word] ('' : none known)
-  String fatturaPa([String word = '']) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _nationalInvoice(
+  // [frozen]: what the invoice froze when it was issued
+  String fatturaPa([String word = '', Map<String, Object?>? frozen]) => buildChannelEInvoiceXml(EInvoiceFormat.fatturaPa, EInvoiceInput(paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules, invoice: _nationalInvoice(
       currency: 'EUR',
       percent: 22,
       gross: 24400,
       net: 20000,
-    ).copyWith(paymentMethod: word),
+    ).copyWith(paymentMethod: word, legalSnapshot: frozen),
     seller: _sellerIt,
     buyer: _buyerIt,
     lineText: _line,
@@ -883,6 +913,8 @@ Future<Map<String, Uint8List>> _samples() async {
         _sellerRo, _buyerRo, 'RO49AAAA1B31007593840000')),
     },
     'fatturapa.xml': utf8.encode(fatturaPa()),
+    'fatturapa-when-paid.xml': utf8.encode(fatturaPa('', const {'schema': 1, 'seller_country': 'IT', 'vat_exigibility': 'payment'})),
+    for (final MapEntry(:key, :value) in _associationSamples.entries) key: utf8.encode(_associationSample(value)),
     'ksef-fa3.xml': utf8.encode(ksef()),
     for (final name in _paidNationally['fatturapa']!)
       'fatturapa-$name.xml': utf8.encode(fatturaPa(_paidBy[name]!)),
@@ -936,6 +968,7 @@ void main() {
           ..._measuredSamples,
           ..._paidSamples,
           ..._abroadSamples.keys,
+          ..._associationSamples.keys,
           _facturXCreditNote,
           ...creditNoteWithoutVatSamples().keys,
           _facturXNoVatCredit,

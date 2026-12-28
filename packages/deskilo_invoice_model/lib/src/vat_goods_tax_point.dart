@@ -107,6 +107,11 @@ extension InvoiceGoodsTaxPoint on Invoice {
   int deliveryVatOf(double percent, String category) => _dueWithGoods
       .where((l) => l.vatPercent == percent && _sold(l.vatCategory) == _sold(category))
       .fold(0, (s, l) => s + l.amountCents - l.authoritativeNetCents);
+
+  /// The taxable amount [deliveryVatOf] is the tax on.
+  int deliveryNetOf(double percent, String category) => _dueWithGoods
+      .where((l) => l.vatPercent == percent && _sold(l.vatCategory) == _sold(category))
+      .fold(0, (s, l) => s + l.authoritativeNetCents);
 }
 
 /// The category of a sale; one issued before categories were frozen is a standard sale.
