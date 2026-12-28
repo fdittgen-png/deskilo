@@ -27,6 +27,7 @@ import '../../profile/domain/profile.dart';
 import '../../profile/providers/profile_providers.dart';
 import '../../workspace/domain/workspace.dart';
 import '../../workspace/providers/workspace_providers.dart';
+import '../application/first_group.dart';
 import '../application/personal_commitments.dart';
 import '../application/personal_overview.dart';
 import '../domain/getting_started.dart';
@@ -203,25 +204,41 @@ class _Step extends StatelessWidget {
 }
 
 /// While first steps remain, one line at the end of Today: how many are left and which comes next ("One step left · Add
-/// your name and photo"), one tap to it. All of them stand on the first visit's page.
-class FirstStepsRow extends StatelessWidget {
+/// your name and photo"), one tap to it. All of them stand on the first visit's page. Below it the WhatsApp group of the
+/// business, when it has one for the person and they are in none yet.
+class FirstStepsRow extends ConsumerWidget {
   const FirstStepsRow({super.key, required this.facts});
 
   final Map<StartedStep, bool?> facts;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n, rows = startedRows(facts);
+    final group = groupMayStand(facts) ? ref.watch(firstGroupProvider) : null;
     final left = rows.where((r) => r.state != StartedState.done).length;
     final next = rows.firstWhere((r) => r.state == StartedState.next).step;
     return KeyedSubtree(
       key: const ValueKey('me-first-steps-row'),
-      child: MeEntry(
-        key: const ValueKey('me-first-steps-open'),
-        title: l10n.meStartedLeft(left, _stepLabel(l10n, next)),
-        face: MeFace.sign(_stepIcon(next)),
-        corner: Icon(Icons.chevron_right_rounded, color: MeTokens.of(context).secondaryText),
-        onTap: _openStep(context, next),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          MeEntry(
+            key: const ValueKey('me-first-steps-open'),
+            title: l10n.meStartedLeft(left, _stepLabel(l10n, next)),
+            face: MeFace.sign(_stepIcon(next)),
+            corner: Icon(Icons.chevron_right_rounded, color: MeTokens.of(context).secondaryText),
+            onTap: _openStep(context, next),
+          ),
+          if (group != null)
+            MeEntry(
+              key: const ValueKey('me-first-steps-group'),
+              title: l10n.whatsappFirstStep,
+              face: const MeFace.sign(Icons.groups_outlined),
+              lines: [Text(group.name)],
+              corner: Icon(Icons.chevron_right_rounded, color: MeTokens.of(context).secondaryText),
+              onTap: () => context.push(group.address),
+            ),
+        ],
       ),
     );
   }

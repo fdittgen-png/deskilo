@@ -58,6 +58,12 @@ void main() {
     }
   });
 
+  testWidgets('the page of a WhatsApp group opens for the business its code names, whatever the open business has on', (tester) async {
+    final app = await bootRouter(tester, featureFlags: _off(WorkspaceFeature.whatsappIntegration));
+    const path = '/whatsapp-group/another-business/a-group';
+    expect(await resolveRoute(app, path), path);
+  });
+
   test('the account routes drawn in workspace chrome are account routes', () {
     for (final path in workspaceChromeAccountRoutes) {
       expect(

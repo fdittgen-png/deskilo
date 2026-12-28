@@ -247,6 +247,7 @@ signed-out on  /validation -> /auth
 signed-out on  /vat -> /auth
 signed-out on  /vat-declarations -> /auth
 signed-out on  /vat-declarations/:id -> /auth
+signed-out on  /whatsapp-group/:workspaceId/:groupId -> /auth
 signed-out on  /workspace-code -> /auth
 signed-out on  /workspace-overview -> /auth
 signed-out on  /workspace-settings -> /auth
@@ -499,6 +500,7 @@ signed-out off /validation -> /auth
 signed-out off /vat -> /auth
 signed-out off /vat-declarations -> /auth
 signed-out off /vat-declarations/:id -> /auth
+signed-out off /whatsapp-group/:workspaceId/:groupId -> /auth
 signed-out off /workspace-code -> /auth
 signed-out off /workspace-overview -> /auth
 signed-out off /workspace-settings -> /auth
@@ -751,6 +753,7 @@ no-space on  /validation -> /me
 no-space on  /vat -> /me
 no-space on  /vat-declarations -> /me
 no-space on  /vat-declarations/:id -> /me
+no-space on  /whatsapp-group/:workspaceId/:groupId -> /me
 no-space on  /workspace-code -> /me
 no-space on  /workspace-overview -> /me
 no-space on  /workspace-settings -> /me
@@ -1003,6 +1006,7 @@ no-space off /validation -> /me
 no-space off /vat -> /me
 no-space off /vat-declarations -> /me
 no-space off /vat-declarations/:id -> /me
+no-space off /whatsapp-group/:workspaceId/:groupId -> /me
 no-space off /workspace-code -> /me
 no-space off /workspace-overview -> /me
 no-space off /workspace-settings -> /me
@@ -1255,6 +1259,7 @@ member on  /validation -> /reserve
 member on  /vat -> /reserve
 member on  /vat-declarations -> /reserve
 member on  /vat-declarations/:id -> /reserve
+member on  /whatsapp-group/:workspaceId/:groupId -> (open)
 member on  /workspace-code -> /reserve
 member on  /workspace-overview -> /reserve
 member on  /workspace-settings -> /reserve
@@ -1507,6 +1512,7 @@ member off /validation -> /messages
 member off /vat -> /messages
 member off /vat-declarations -> /messages
 member off /vat-declarations/:id -> /messages
+member off /whatsapp-group/:workspaceId/:groupId -> (open)
 member off /workspace-code -> /messages
 member off /workspace-overview -> /messages
 member off /workspace-settings -> /messages
@@ -1759,6 +1765,7 @@ admin on  /validation -> /calendar
 admin on  /vat -> /calendar
 admin on  /vat-declarations -> (open)
 admin on  /vat-declarations/:id -> (open)
+admin on  /whatsapp-group/:workspaceId/:groupId -> (open)
 admin on  /workspace-code -> /calendar
 admin on  /workspace-overview -> /calendar
 admin on  /workspace-settings -> /calendar
@@ -2012,6 +2019,7 @@ admin off /validation -> /messages
 admin off /vat -> /messages
 admin off /vat-declarations -> /messages
 admin off /vat-declarations/:id -> /messages
+admin off /whatsapp-group/:workspaceId/:groupId -> (open)
 admin off /workspace-code -> /messages
 admin off /workspace-overview -> /messages
 admin off /workspace-settings -> /messages
@@ -2264,6 +2272,7 @@ owner on  /validation -> (open)
 owner on  /vat -> (open)
 owner on  /vat-declarations -> (open)
 owner on  /vat-declarations/:id -> (open)
+owner on  /whatsapp-group/:workspaceId/:groupId -> (open)
 owner on  /workspace-code -> (open)
 owner on  /workspace-overview -> /calendar
 owner on  /workspace-settings -> (open)
@@ -2517,6 +2526,7 @@ owner off /validation -> (open)
 owner off /vat -> /messages
 owner off /vat-declarations -> /messages
 owner off /vat-declarations/:id -> /messages
+owner off /whatsapp-group/:workspaceId/:groupId -> (open)
 owner off /workspace-code -> (open)
 owner off /workspace-overview -> /messages
 owner off /workspace-settings -> (open)

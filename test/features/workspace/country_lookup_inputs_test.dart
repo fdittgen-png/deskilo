@@ -87,7 +87,7 @@ Future<void> _saveSettings(WidgetTester tester) async {
 Future<void> _changeAnotherField(WidgetTester tester) async {
   await openWorkspaceSettingsGroups(tester, ids: const ['community']);
   await tester.enterText(
-    find.byKey(const Key('workspaceSettingsWhatsappGroup')),
+    find.byKey(const Key('workspaceSettingsInvitationTemplate')),
     'https://chat.whatsapp.com/AbcdEfgh1234',
   );
 }

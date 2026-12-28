@@ -86,7 +86,7 @@ Sie entscheiden, welche dieser Kanäle in Ihrem Space existieren und wer worübe
 1. Öffnen Sie [Funktionen](help:user.features.switch) und prüfen Sie die Schalter für Benachrichtigungen: **Push-Benachrichtigungen**, **Mitglieder-Benachrichtigungen**, **Ereignis-Tab**, **Gruppierung der Benachrichtigungen**, **Mahnwesen**, **Automatische Zahlungserinnerungen** und **WhatsApp-Integration**.
 2. Legen Sie die [Validierungsregeln](help:user.validation.overview) fest: für jede Art von Anfrage, wie viele Validierungen nötig sind und wer sie geben darf. Das bestimmt, wer gefragt wird und damit, wer eine wartende Entscheidung sieht.
 3. Entscheiden Sie, ob die eigene Anfrage eines Administrators oder Inhabers sich selbst erledigt; siehe [Eigene Anfrage eines Administrators automatisch validieren](help:user.validation.auto-validate-admin) und [Eigene Anfrage eines Inhabers automatisch validieren](help:user.validation.auto-validate-owner). Eine bereits erledigte Anfrage meldet sich bei niemandem.
-4. Schreiben Sie die Einladungsnachricht, die Mitglieder erhalten, und fügen Sie den Link zur Community-Gruppe ein; siehe [Einladungsnachricht](help:user.workspace.settings.invitation-message) und [WhatsApp-Gruppe](help:user.workspace.settings.whatsapp-group).
+4. Schreiben Sie die Einladungsnachricht, die Mitglieder erhalten, und fügen Sie Ihre WhatsApp-Gruppen hinzu; siehe [Einladungsnachricht](help:user.workspace.settings.invitation-message) und [WhatsApp-Gruppe](help:user.workspace.settings.whatsapp-group).
 5. Schalten Sie **Lösch-Anträge für Buchungen** ein, wenn Mitglieder beantragen dürfen, eine vergangene oder eingecheckte Buchung zu löschen: Dann muss jemand antworten.
 
 **Gut zu wissen**

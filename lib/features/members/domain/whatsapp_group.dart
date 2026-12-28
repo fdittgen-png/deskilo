@@ -2,6 +2,7 @@
 //
 // The WhatsApp groups of a business: what a person is given of those meant for them, what those who manage them see, and where both are
 // read and written. WhatsApp keeps the groups; DesKilo keeps the invitation and for whom it is.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 /// Whom a group can be for.
 enum WhatsappAudienceKind {
@@ -47,6 +48,22 @@ class WhatsappAudience {
   };
 }
 
+/// For whom a group is; the id is absent once the class, course, activity or site was deleted.
+WhatsappAudience whatsappAudienceOf(Object? raw) {
+  final json = JsonReader.of(raw, context: 'whatsapp audience');
+  return WhatsappAudience(
+    WhatsappAudienceKind.fromDb(json.string('kind')),
+    id: json.stringOrNull('id'),
+    roles: [for (final role in json.list('roles')) '$role'],
+  );
+}
+
+/// One thing a group can be for, by its id.
+typedef WhatsappAudienceChoice = ({String id, String name});
+
+/// What a business has that a group can be for: under each kind what can be chosen. Under the roles only its own ones stand.
+typedef WhatsappAudienceChoices = Map<WhatsappAudienceKind, List<WhatsappAudienceChoice>>;
+
 /// One group meant for the person, with what they said of it themselves.
 class MyWhatsappGroup {
   const MyWhatsappGroup({
@@ -77,6 +94,9 @@ class MyWhatsappGroup {
   /// The person said that this link does not work.
   final bool broken;
 }
+
+/// One group as the server gives it at the moment somebody opens it.
+typedef OpenedWhatsappGroup = ({String id, String name, String purpose, String link, int linkVersion});
 
 /// One group as those who manage the groups see it.
 class ManagedWhatsappGroup {
@@ -120,8 +140,8 @@ abstract interface class WhatsappGroupRepository {
   /// The groups in use that are meant for the caller now.
   Future<List<MyWhatsappGroup>> mine(String workspaceId);
 
-  /// The present link of one group, checked again at this moment; refused when it is not meant for the caller.
-  Future<String> open(String workspaceId, String groupId);
+  /// One group with its present link, checked again at this moment; refused when it is not meant for the caller.
+  Future<OpenedWhatsappGroup> open(String workspaceId, String groupId);
 
   /// Says or takes back that the caller is in the group.
   Future<void> markJoined(String workspaceId, String groupId, {required String requestId, required bool joined});
@@ -142,7 +162,7 @@ abstract interface class WhatsappGroupRepository {
   });
 
   /// Puts all groups in the order of [groupIds].
-  Future<void> order(String workspaceId, List<String> groupIds);
+  Future<void> arrange(String workspaceId, List<String> groupIds);
 
   /// Chooses the group older apps show; none with null.
   Future<void> chooseForOlderApps(String workspaceId, String? groupId);

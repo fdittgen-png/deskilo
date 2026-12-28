@@ -5,6 +5,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/whatsapp_group.dart';
 
+/// The table of the groups, for whoever has written one.
+const whatsappGroupsTable = 'whatsapp_groups';
+
 /// Where the groups are read and written: the app puts the server of the selected business here, the Demo its own memory.
 final whatsappGroupRepositoryProvider = Provider<WhatsappGroupRepository>(
   (ref) => throw UnimplementedError('the WhatsApp groups are wired by the app'),
@@ -15,6 +18,21 @@ final whatsappGroupRepositoryProvider = Provider<WhatsappGroupRepository>(
 final myWhatsappGroupsProvider = FutureProvider.autoDispose.family<List<MyWhatsappGroup>, String>(
   (ref, workspaceId) => ref.watch(whatsappGroupRepositoryProvider).mine(workspaceId),
   name: 'myWhatsappGroupsProvider',
+);
+
+/// One group as the server gives it now: asked again each time its page is opened, and never kept after it.
+final openedWhatsappGroupProvider = FutureProvider.autoDispose.family<OpenedWhatsappGroup, ({String workspaceId, String groupId})>(
+  (ref, key) => ref.watch(whatsappGroupRepositoryProvider).open(key.workspaceId, key.groupId),
+  name: 'openedWhatsappGroupProvider',
+);
+
+/// The business whose choices are asked for, and the language its roles are named in.
+typedef WhatsappChoicesOf = ({String workspaceId, String language});
+
+/// What a group can be for in a business; the app reads it from the roles, activities, classes, courses and sites there are.
+final whatsappAudienceChoicesProvider = FutureProvider.autoDispose.family<WhatsappAudienceChoices, WhatsappChoicesOf>(
+  (ref, of) => throw UnimplementedError('what a WhatsApp group can be for is wired by the app'),
+  name: 'whatsappAudienceChoicesProvider',
 );
 
 /// All groups of a business, for those who manage them.

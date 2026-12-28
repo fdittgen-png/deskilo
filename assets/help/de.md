@@ -1330,7 +1330,7 @@ Sie möchten sehen, wer in Ihrem Workspace ist, wer heute da ist und wer gleich 
 
 - Es werden nur aktive Mitglieder aufgelistet, in alphabetischer Reihenfolge.
 - In der Liste steht keine E-Mail-Adresse. Administratoren und Inhaber finden eine Person über ihre Adresse und lesen sie auf der Seite der Person. Mitglieder sehen keine Adresse: Zwischen Mitgliedern bleibt der Kontakt freiwillig.
-- Hat Ihr Inhaber eine WhatsApp-Gruppe eingerichtet, steht über der Liste eine Zeile **WhatsApp-Gruppe öffnen**.
+- Die WhatsApp-Gruppen, die für Sie gedacht sind, stehen über der Liste. Ein Tipp öffnet die Gruppe in WhatsApp; im Menü der Zeile stehen **Ich bin dabei** und **Der Link funktioniert nicht**.
 
 **Siehe auch:** [Die Seite eines Mitglieds](help:user.collaborate.member-page) · [Einem Mitglied schreiben](help:user.collaborate.contact)
 
@@ -6648,20 +6648,24 @@ Sie möchten Ihre Postadresse auf dem Papier, das der Space verschickt.
 
 **Zielgruppe:** Inhaber · Administrator:in mit Berechtigung
 
-Sie möchten, dass Mitglieder die WhatsApp-Gruppe Ihrer Gemeinschaft finden.
+Sie haben eine oder mehrere WhatsApp-Gruppen, und jede Person soll die finden, die für sie gedacht sind.
 
 ![](assets/help/images/user-workspace-settings-community--whatsapp-group.de.b254ff59b.jpg)
 
 **Schritte**
 
 1. Öffnen Sie in [Workspace](app:/workspace-settings?section=community) **Gemeinschaft und Einladungen**.
-2. Fügen Sie den Einladungslink der Gruppe bei **Link zur WhatsApp-Gruppe** ein.
-3. Tippen Sie auf **Speichern**.
+2. Tippen Sie auf **Gruppe hinzufügen** und geben Sie den Namen, wofür die Gruppe ist und den **Einladungslink** ein. Öffnen Sie dafür in WhatsApp die Gruppe, tippen Sie auf ihren Namen und wählen Sie „Per Link einladen“.
+3. Wählen Sie bei **Für wen** alle, bestimmte Rollen oder die Leute einer Aktivität, eines Kurses, einer Kursreihe oder eines Standorts.
+4. Tippen Sie auf **Speichern**. Die Zeile einer Gruppe öffnet ihr Formular wieder; ihr Menü verschiebt sie, zeigt den **QR-Code zum Aushängen** und löscht sie.
 
 **Gut zu wissen**
 
-- Der Link muss ein Einladungslink von chat.whatsapp.com sein, sonst sagt das Feld es.
-- Lassen Sie es leer, um nichts anzuzeigen.
+- Jede Gruppe steht über der Liste der Mitglieder, und nur für die Leute, für die sie ist. Niemand sonst erfährt ihren Namen oder ihren Link.
+- Der QR-Code führt auf eine Seite von DesKilo, die jedes Mal prüft, ob die Gruppe für die Person gedacht ist. Ein Aushang bleibt gültig, wenn Sie den Link ersetzen.
+- Wenn Sie den Link in WhatsApp zurücksetzen, gilt der alte nicht mehr: Tragen Sie hier den neuen ein. Tun Sie das auch, wenn eine Gruppe für alle nur noch für einige ist.
+- Die Zeile einer Gruppe sagt, wie viele Personen melden, dass ihr Link nicht funktioniert.
+- **Ältere Versionen der App** kennen nur eine Gruppe. Sie zeigen den Link der dort gewählten Gruppe auch Leuten, deren Mitgliedschaft noch wartet oder ruht. Bei **Keine** zeigen sie keinen Link.
 
 **Siehe auch:** [Einladungstext](help:user.workspace.settings.invitation-message)
 
@@ -12546,7 +12550,7 @@ Sie entscheiden, welche dieser Kanäle in Ihrem Space existieren und wer worübe
 1. Öffnen Sie [Funktionen](help:user.features.switch) und prüfen Sie die Schalter für Benachrichtigungen: **Push-Benachrichtigungen**, **Mitglieder-Benachrichtigungen**, **Ereignis-Tab**, **Gruppierung der Benachrichtigungen**, **Mahnwesen**, **Automatische Zahlungserinnerungen** und **WhatsApp-Integration**.
 2. Legen Sie die [Validierungsregeln](help:user.validation.overview) fest: für jede Art von Anfrage, wie viele Validierungen nötig sind und wer sie geben darf. Das bestimmt, wer gefragt wird und damit, wer eine wartende Entscheidung sieht.
 3. Entscheiden Sie, ob die eigene Anfrage eines Administrators oder Inhabers sich selbst erledigt; siehe [Eigene Anfrage eines Administrators automatisch validieren](help:user.validation.auto-validate-admin) und [Eigene Anfrage eines Inhabers automatisch validieren](help:user.validation.auto-validate-owner). Eine bereits erledigte Anfrage meldet sich bei niemandem.
-4. Schreiben Sie die Einladungsnachricht, die Mitglieder erhalten, und fügen Sie den Link zur Community-Gruppe ein; siehe [Einladungsnachricht](help:user.workspace.settings.invitation-message) und [WhatsApp-Gruppe](help:user.workspace.settings.whatsapp-group).
+4. Schreiben Sie die Einladungsnachricht, die Mitglieder erhalten, und fügen Sie Ihre WhatsApp-Gruppen hinzu; siehe [Einladungsnachricht](help:user.workspace.settings.invitation-message) und [WhatsApp-Gruppe](help:user.workspace.settings.whatsapp-group).
 5. Schalten Sie **Lösch-Anträge für Buchungen** ein, wenn Mitglieder beantragen dürfen, eine vergangene oder eingecheckte Buchung zu löschen: Dann muss jemand antworten.
 
 **Gut zu wissen**

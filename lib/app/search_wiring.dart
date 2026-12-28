@@ -202,6 +202,22 @@ List<SearchOffer> _pages(BuildContext context, WidgetRef ref, GoRouter router) {
       ),
     );
   }
+  // a list inside the settings of the business, found by its own name
+  if (ref.watch(enabledFeaturesSyncProvider).contains(_F.whatsappIntegration) && ref.watch(myPermissionsProvider).contains(_P.workspaceSettings)) {
+    fixed.add(
+      SearchOffer(
+        SearchResult(
+          id: 'page:whatsapp-groups',
+          kind: SearchKind.page,
+          source: 'pages',
+          title: l10n.whatsappGroupsTitle,
+          where: '${l10n.searchKindPage} · ${l10n.workspaceSettingsTitle}',
+        ),
+        () => unawaited(router.push('${Routes.workspaceSettings}?section=community')),
+        words: l10n.searchWordsWhatsappGroups,
+      ),
+    );
+  }
   // a page under Master data, with no entry of its own in the menu
   if (ref.watch(takeOnKindsProvider).isNotEmpty) {
     fixed.add(

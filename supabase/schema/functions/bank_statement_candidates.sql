@@ -104,10 +104,14 @@ AS $function$
      where a.pairable and a.state = 'open' and a.amount_cents > 0
      group by a.id
   )
-  select a.id, d.list, f.list, p.list, b.list
-    from asking a
-    left join declared d on d.id = a.id
-    left join refunds f on f.id = a.id
-    left join pairs p on p.id = a.id
-    left join returns b on b.id = a.id;
+  -- Each movement takes its lists out of all of them in one grouping. Joined to the movements one kind after another, a
+  -- database without statistics expects one movement and builds every list again for each of them.
+  select k.id, (array_agg(k.list) filter (where k.kind = 'declared'))[1], (array_agg(k.list) filter (where k.kind = 'refunds'))[1],
+         (array_agg(k.list) filter (where k.kind = 'pairs'))[1], (array_agg(k.list) filter (where k.kind = 'returns'))[1]
+    from (select a.id, 'movement' as kind, null::jsonb as list from asking a
+          union all select d.id, 'declared', d.list from declared d
+          union all select f.id, 'refunds', f.list from refunds f
+          union all select p.id, 'pairs', p.list from pairs p
+          union all select b.id, 'returns', b.list from returns b) k
+   group by k.id;
 $function$

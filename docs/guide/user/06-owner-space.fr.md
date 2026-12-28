@@ -1606,20 +1606,24 @@ Vous voulez votre adresse postale sur le papier que l'espace envoie.
 
 **Public:** Propriétaire · Administrateur·rice avec l'autorisation
 
-Vous voulez que les membres trouvent le groupe WhatsApp de votre communauté.
+Vous avez un ou plusieurs groupes WhatsApp, et chaque personne doit trouver ceux qui lui sont destinés.
 
 <p><img src="images/user-workspace-settings-community--whatsapp-group.fr.jpg" width="280"></p>
 
 **Étapes**
 
 1. Dans [Espace](app:/workspace-settings?section=community), ouvrez **Communauté et invitations**.
-2. Collez le lien d'invitation du groupe dans **Lien du groupe WhatsApp**.
-3. Touchez **Enregistrer**.
+2. Touchez **Ajouter un groupe** et saisissez le nom, l'usage du groupe et le **Lien d'invitation**. Pour l'obtenir, ouvrez le groupe dans WhatsApp, touchez son nom et choisissez « Inviter via un lien ».
+3. Sous **Pour qui**, choisissez tout le monde, certains rôles, ou les personnes d'une activité, d'un cours, d'un cycle ou d'un site.
+4. Touchez **Enregistrer**. La ligne d'un groupe rouvre son formulaire ; son menu le déplace, montre son **Code QR à afficher** et le supprime.
 
 **Bon à savoir**
 
-- Le lien doit être un lien d'invitation chat.whatsapp.com, sinon le champ le signale.
-- Laissez-le vide pour ne rien afficher.
+- Chaque groupe se trouve au-dessus de la liste des membres, et seulement pour les personnes à qui il s'adresse. Personne d'autre n'apprend son nom ni son lien.
+- Le code QR mène à une page de DesKilo, qui vérifie chaque fois si le groupe s'adresse à la personne. Une affiche reste valable quand vous remplacez le lien.
+- Si vous réinitialisez le lien dans WhatsApp, l'ancien ne fonctionne plus : saisissez le nouveau ici. Faites-le aussi quand un groupe ouvert à tous ne l'est plus que pour certains.
+- La ligne d'un groupe dit combien de personnes signalent que son lien ne fonctionne pas.
+- Les **Anciennes versions de l'application** ne connaissent qu'un seul groupe. Elles montrent aussi le lien du groupe choisi là aux personnes dont l'adhésion est en attente ou suspendue. Avec **Aucun**, elles ne montrent aucun lien.
 
 **Voir aussi:** [Message d'invitation](help:user.workspace.settings.invitation-message)
 

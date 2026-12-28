@@ -21,7 +21,7 @@ enum CoverageStatus { recorded, recorder, excluded, planned }
 /// they mean.
 enum RecordKind {
   absence, bill, booking, conversation, count, customer, engagement, file, invoice, item, level, member, movement, order, organisation,
-  place, plan, project, purchaseOrder, quote, recurringCost, report, request, session, step, supplier, till, vatReturn,
+  place, plan, project, purchaseOrder, quote, recurringCost, report, request, session, step, supplier, till, vatReturn, whatsappGroup,
 }
 
 class RouteCoverage {
@@ -172,6 +172,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/space/:kind/:id', CoverageStatus.planned, owner: '#1881 A', record: RecordKind.place, list: '/discover'),
   RouteCoverage('/place/:kind/:id', CoverageStatus.planned, owner: '#1881 A', record: RecordKind.place, list: '/reserve'),
   RouteCoverage('/library', CoverageStatus.planned, owner: '#1884', title: 'libraryTitle'),
+  RouteCoverage('/whatsapp-group/:workspaceId/:groupId', CoverageStatus.planned, owner: '#1884', record: RecordKind.whatsappGroup, list: '/directory'),
   RouteCoverage('/workspace-code', CoverageStatus.planned, owner: '#1884', title: 'workspaceCodeTitle'),
   RouteCoverage.excluded('/nfc-config', ProtectedSurface.secrets, title: 'nfcConfigTitle'),
   // #3675 — a device credential is answered on this page: never recorded.

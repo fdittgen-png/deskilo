@@ -59,6 +59,7 @@ const List<DeskWalkPage> deskWalkPages = [
   ('/res/res-1', PageKind.document, 'booking', 'reservation-open'),
   ('/space/seat/seat-4', PageKind.document, 'booking', 'space-open'),
   ('/place/level/level-1', PageKind.document, 'booking', 'place-open'),
+  ('/whatsapp-group/ws-1/whatsapp-everybody', PageKind.document, 'members', 'whatsapp-group'),
   ('/bi/report/view-1', PageKind.dashboard, 'reports', 'report-open'),
   // #3949 — the pages of #3946 and #3947, with both causes on master.
   ('/billing', PageKind.document, 'money', 'billing'),

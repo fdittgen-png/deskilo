@@ -25679,6 +25679,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'supplier': 'supplier',
       'till': 'till',
       'vatReturn': 'VAT return',
+      'whatsappGroup': 'WhatsApp group',
       'other': 'one',
     });
     return 'Open the $_temp0 you mean.';
@@ -25811,6 +25812,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'supplier': 'Supplier',
       'till': 'Till',
       'vatReturn': 'VAT return',
+      'whatsappGroup': 'WhatsApp group',
       'other': 'Record',
     });
     return '$_temp0';
@@ -56045,6 +56047,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'import, csv, excel, spreadsheet, file size, move, migration, switch software';
 
   @override
+  String get searchWordsWhatsappGroups =>
+      'chat, group link, invitation link, QR code, poster';
+
+  @override
   String get seatDayAhead => 'Ahead';
 
   @override
@@ -78170,6 +78176,203 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappFieldLabel => 'WhatsApp number';
 
   @override
+  String get whatsappFirstStep => 'Join the WhatsApp group';
+
+  @override
+  String get whatsappForActivity => 'The people of an activity';
+
+  @override
+  String get whatsappForClass => 'The people of a class';
+
+  @override
+  String get whatsappForCourse => 'The people of a course over several dates';
+
+  @override
+  String get whatsappForEverybody => 'Everybody';
+
+  @override
+  String get whatsappForGone => 'no longer there';
+
+  @override
+  String get whatsappForRoles => 'Certain roles';
+
+  @override
+  String get whatsappForSite => 'The people of a site';
+
+  @override
+  String get whatsappForUnknown => 'Set in a newer version of the app';
+
+  @override
+  String get whatsappForWhich => 'Which one';
+
+  @override
+  String get whatsappGroupAdd => 'Add a group';
+
+  @override
+  String get whatsappGroupBrokenReplaced =>
+      'This link was replaced in the meantime. Try the new one.';
+
+  @override
+  String get whatsappGroupBrokenThanks => 'Thank you, noted.';
+
+  @override
+  String whatsappGroupDeleteAsk(String name) {
+    return 'Delete the group “$name”?';
+  }
+
+  @override
+  String get whatsappGroupDeleteWhat =>
+      'Its link goes with it, and so does what people said about it. A printed QR code then leads nowhere. The group in WhatsApp stays as it is.';
+
+  @override
+  String get whatsappGroupEdit => 'Change the group';
+
+  @override
+  String get whatsappGroupFailed =>
+      'That did not work. Nothing was changed. Try again.';
+
+  @override
+  String get whatsappGroupFor => 'For whom';
+
+  @override
+  String get whatsappGroupForInvalid => 'Choose for whom the group is.';
+
+  @override
+  String get whatsappGroupGone =>
+      'This group is no longer there. Close the form and look at the list again.';
+
+  @override
+  String get whatsappGroupHowCopy => 'Copy the link there and enter it here.';
+
+  @override
+  String get whatsappGroupHowFind =>
+      'In WhatsApp, open the group, tap its name and choose “Invite via link”.';
+
+  @override
+  String get whatsappGroupHowReset =>
+      'If you reset the link in WhatsApp, the old one stops working: then enter the new one here.';
+
+  @override
+  String get whatsappGroupInUse => 'In use';
+
+  @override
+  String get whatsappGroupInUseHelp =>
+      'Switched off, nobody is shown the group.';
+
+  @override
+  String get whatsappGroupJoinedMark => 'You said that you are in this group';
+
+  @override
+  String get whatsappGroupLink => 'Invitation link';
+
+  @override
+  String get whatsappGroupLinkIncomplete =>
+      'The link is not a whole invitation';
+
+  @override
+  String get whatsappGroupLinkInvalid =>
+      'Enter the whole invitation link, as WhatsApp gives it: https://chat.whatsapp.com/…';
+
+  @override
+  String get whatsappGroupListChanged =>
+      'Somebody changed the groups in the meantime. This is the list as it is now.';
+
+  @override
+  String get whatsappGroupMenuBroken => 'The link does not work';
+
+  @override
+  String get whatsappGroupMenuBrokenBack => 'The link works after all';
+
+  @override
+  String get whatsappGroupMenuJoined => 'I am in';
+
+  @override
+  String get whatsappGroupMenuNotJoined => 'I am not in any more';
+
+  @override
+  String get whatsappGroupName => 'Name';
+
+  @override
+  String get whatsappGroupNameInvalid =>
+      'Enter a name of at most 80 characters.';
+
+  @override
+  String get whatsappGroupNotAllowed =>
+      'You may not change the WhatsApp groups here.';
+
+  @override
+  String get whatsappGroupNotForYou =>
+      'This group is not open to you here. Ask the people who run the place.';
+
+  @override
+  String get whatsappGroupNumberSeen =>
+      'In WhatsApp the people of the group can see your telephone number.';
+
+  @override
+  String get whatsappGroupOff => 'Switched off';
+
+  @override
+  String get whatsappGroupOlderMark => 'Shown in older versions of the app';
+
+  @override
+  String get whatsappGroupOpen => 'Open in WhatsApp';
+
+  @override
+  String get whatsappGroupPageTitle => 'WhatsApp group';
+
+  @override
+  String get whatsappGroupPurpose => 'What the group is for';
+
+  @override
+  String get whatsappGroupPurposeInvalid => 'Enter at most 300 characters.';
+
+  @override
+  String get whatsappGroupQr => 'QR code for the wall';
+
+  @override
+  String get whatsappGroupQrFailed => 'The QR code could not be handed on.';
+
+  @override
+  String get whatsappGroupQrHelp =>
+      'The code leads to a page of DesKilo, which looks each time whether the group is meant for the person. It stays right when you replace the link.';
+
+  @override
+  String whatsappGroupQrLabel(String name) {
+    return 'QR code to the page of the group $name';
+  }
+
+  @override
+  String get whatsappGroupQrShare => 'Share the image';
+
+  @override
+  String whatsappGroupReports(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people say that the link does not work',
+      one: '1 person says that the link does not work',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whatsappGroupRestrictedAdvice =>
+      'Until now everybody could see the link of this group, and some may have kept it. Reset it in WhatsApp and enter the new one here.';
+
+  @override
+  String get whatsappGroupRestrictedTitle => 'Reset the link in WhatsApp';
+
+  @override
+  String get whatsappGroupsIntro =>
+      'Each group is shown only to the people it is for, above the list of members.';
+
+  @override
+  String get whatsappGroupsNone => 'No group yet.';
+
+  @override
+  String get whatsappGroupsTitle => 'WhatsApp groups';
+
+  @override
   String get whatsappHandoverAbout => 'About our conversation in DesKilo';
 
   @override
@@ -78324,10 +78527,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatsappNumberFirst => 'Please enter your WhatsApp number first.';
 
   @override
+  String get whatsappOlderHelp =>
+      'Older versions of the app know one group only. The link of the group chosen here is also shown by them to people whose membership still waits or is paused. “None” shows them no link.';
+
+  @override
+  String get whatsappOlderNone => 'None';
+
+  @override
+  String get whatsappOlderTitle => 'Older versions of the app';
+
+  @override
   String get whatsappReturnQuestion => 'Did you go on in WhatsApp?';
 
   @override
   String get whatsappReturnYes => 'Yes, note it';
+
+  @override
+  String get whatsappRoleMember => 'Members without another role';
 
   @override
   String get whatsappSaveFailed => 'Could not save the WhatsApp number';
@@ -79291,24 +79507,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceTimezoneUnknown => 'Pick a time zone from the list';
-
-  @override
-  String get workspaceWhatsappGroupHelper =>
-      'Shown to members so they can join the community\'s WhatsApp group. Paste the group\'s invite link (https://chat.whatsapp.com/…). Leave empty to show nothing.';
-
-  @override
-  String get workspaceWhatsappGroupInvalid =>
-      'Must be a chat.whatsapp.com invite link';
-
-  @override
-  String get workspaceWhatsappGroupLabel => 'WhatsApp group link';
-
-  @override
-  String get workspaceWhatsappGroupNotShown =>
-      'Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.';
-
-  @override
-  String get workspaceWhatsappGroupTitle => 'WhatsApp group';
 
   @override
   String get workspaceXmlErrorInvalidPlan =>

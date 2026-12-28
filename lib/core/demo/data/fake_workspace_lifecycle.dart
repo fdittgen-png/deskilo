@@ -286,7 +286,6 @@ mixin FakeWorkspaceLifecycle on FakeWorkspaceState
       currencyCode: save.currencyCode,
       timezone: save.timezone,
     );
-    await setWhatsappGroup(workspaceId, save.whatsappGroup.trim());
     await setWorkspaceAddress(workspaceId, save.address.trim());
     await setInvitationTemplates(workspaceId, save.invitationTemplates);
     await setInvitationTemplate(workspaceId, '');
