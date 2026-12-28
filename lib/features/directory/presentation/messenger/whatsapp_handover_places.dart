@@ -46,8 +46,8 @@ WhatsappPlace _businessPlace(WidgetRef ref, String conversationId) {
   );
 }
 
-/// The way to WhatsApp in a conversation of two in a business, in every frame it is shown in. [write] sends what the person
-/// wrote down.
+/// The way to WhatsApp in a conversation of two in a business, in every frame it is shown in. [newest] is its newest page,
+/// which a business reads with the oldest message first. [write] sends what the person wrote down.
 Widget businessWhatsappStrip(
   String conversationId, {
   required String who,
@@ -61,7 +61,7 @@ Widget businessWhatsappStrip(
         who: who,
         business: ref.watch(currentWorkspaceProvider).value?.name ?? '',
         messages: [
-          for (final n in newest)
+          for (final n in newest.reversed)
             if (n.notice == null) (id: n.id, text: n.body, mine: n.fromMemberId == me, locked: n.noForward),
         ],
         onWrite: write,
