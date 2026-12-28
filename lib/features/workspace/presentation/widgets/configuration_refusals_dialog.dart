@@ -46,11 +46,12 @@ class _ConfigurationResultDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final nothingRefused = refused.every((r) => r.isToDo);
     final done = refused.isEmpty && needs.isEmpty ? ready : null;
     return AlertDialog(
       key: const Key('configurationRefusals'),
       scrollable: true,
-      title: Text(done != null ? l10n.setupGoalReady : refused.isEmpty ? l10n.configurationStillToDo : l10n.configurationRefusedTitle),
+      title: Text(done != null ? l10n.setupGoalReady : nothingRefused ? l10n.configurationStillToDo : l10n.configurationRefusedTitle),
       content: done != null
           ? Text(setupGoalAnswerWords(l10n, done, const SetupGoalCan()))
           : ConfigurationLeftList(
