@@ -87,8 +87,9 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
 
   /// Whether the document of [deliveryId] names the pieces of its line [lineId].
   bool namesPieces(String deliveryId, String lineId) => switch (_documentOf(deliveryId)) {
-    final d? => _orderSpace != null && orderLines(_orderSpace!, d.order).any((l) => l.lineId == lineId && l.pieceTags.isNotEmpty),
-    null => false,
+    final d? when _orderSpace != null => orderLines(_orderSpace!, d.order)
+        .any((l) => l.lineId == lineId && l.pieceTags.isNotEmpty),
+    _ => false,
   };
 
   /// The business whose orders deliver here, as the last delivery named it.
@@ -101,14 +102,16 @@ class DemoGoodsDelivery implements GoodsDeliveryPort {
   };
 
   /// How much of the line [lineId] left on [deliveryId].
-  ExactQuantity quantityOf(String deliveryId, String lineId) => _made.byId(deliveryId)?.delivery.lines[lineId] ?? ExactQuantity.zero;
+  ExactQuantity quantityOf(String deliveryId, String lineId) =>
+      _made.byId(deliveryId)?.delivery.lines[lineId] ?? ExactQuantity.zero;
 
   /// How much of the line [lineId] is back to go again on the other deliveries of the document of [deliveryId].
   ExactQuantity againBeside(String deliveryId, String lineId) {
     final order = _documentOf(deliveryId)?.order;
     return [
       for (final m in _made)
-        if (m.delivery.id != deliveryId && _documentOf(m.delivery.id)?.order == order) _againOf(m)[lineId] ?? ExactQuantity.zero,
+        if (m.delivery.id != deliveryId && _documentOf(m.delivery.id)?.order == order)
+          _againOf(m)[lineId] ?? ExactQuantity.zero,
     ].fold(ExactQuantity.zero, (a, b) => a + b);
   }
 

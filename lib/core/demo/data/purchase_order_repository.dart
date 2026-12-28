@@ -505,7 +505,9 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   /// Refuses what the buyer says of [orderId] when its supplier says it itself.
   Future<void> _refuseLinked(String orderId) async {
     if (!await (supplierSays?.call(orderId) ?? Future.value(false))) return;
-    throw demoRefused(DkCode.dkg32, 'the supplier says itself which refused goods it sends again', {'reason': 'linked'});
+    throw demoRefused(DkCode.dkg32, 'the supplier says itself which refused goods it sends again', {
+      'reason': 'linked',
+    });
   }
 
   /// The linked seller sends the quantities [again], by line, for what was refused on [orderId]: they are open on the order.

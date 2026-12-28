@@ -41,7 +41,9 @@ class DemoDeliveryStore {
   ({String deliveryId, String lineId, DemoSoldGoods goods})? saleOf(String movementId) {
     for (final MapEntry(key: delivery, value: lines) in _gone.entries) {
       for (final MapEntry(key: line, value: goods) in lines.entries) {
-        if (goods.movements.any((m) => m.movementId == movementId)) return (deliveryId: delivery, lineId: line, goods: goods);
+        if (goods.movements.any((m) => m.movementId == movementId)) {
+          return (deliveryId: delivery, lineId: line, goods: goods);
+        }
       }
     }
     return null;
