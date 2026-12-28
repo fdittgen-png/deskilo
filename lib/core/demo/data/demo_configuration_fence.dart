@@ -11,6 +11,7 @@ import 'package:deskilo/features/workspace/domain/configuration_field.dart';
 import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/workspace_import.dart';
 import 'package:deskilo/features/workspace/domain/workspace_xml.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 /// The priced entities (those that require `vat` in `deployable_entities`)
 /// and what each carries: its tables and its business-level keys.
@@ -68,6 +69,7 @@ bool _keyed(Object? rows) =>
 /// [configuration] as a business counting in [currency] in [country]
 /// takes it, and what it left out. A configuration that states neither
 /// is taken whole.
+@visibleForTesting
 ({Map<String, Object?> configuration, List<ConfigurationRefusal> refused})
 fenceDemoConfiguration(
   Map<String, Object?> configuration, {
@@ -171,6 +173,7 @@ String _nameOf(Map<Object?, Object?> row) => '${row['name'] ?? row['label'] ?? r
 
 /// [configuration] without the rows whose name another row has already, in the file or in [here], which stays; and
 /// one refusal for each, as the server names them. A row is told by its key, so the same row again is no clash.
+@visibleForTesting
 ({Map<String, Object?> configuration, List<ConfigurationRefusal> refused}) withoutDemoClashes(
   Map<String, Object?> configuration,
   Map<String, Object?> here,
