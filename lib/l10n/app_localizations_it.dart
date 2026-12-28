@@ -15765,6 +15765,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get deployEntityBookingRules => 'Regole di prenotazione';
 
   @override
+  String get deployEntityChargeCodes => 'Spese aggiuntive';
+
+  @override
   String get deployEntityCreditProducts => 'I carnet prepagati in vendita';
 
   @override
@@ -15790,7 +15793,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get deployEntityInvitations => 'Modelli di invito';
 
   @override
+  String get deployEntityItemVariants => 'Varianti degli articoli';
+
+  @override
   String get deployEntityPaymentInstructions => 'Istruzioni di pagamento';
+
+  @override
+  String get deployEntityPriceRules => 'Prezzi per luogo e quantità';
 
   @override
   String get deployEntityReminders => 'Regole di sollecito';
@@ -15802,8 +15811,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get deployEntityServices => 'Servizi';
 
   @override
+  String get deployEntitySessionSettings =>
+      'Con quanto anticipo si prepara l’orario';
+
+  @override
   String get deployEntitySetupAnswers =>
       'Risposte della configurazione iniziale';
+
+  @override
+  String get deployEntitySpaceRental =>
+      'Prezzi per l’affitto di una sala intera';
 
   @override
   String get deployEntityTariffs => 'Tariffe';

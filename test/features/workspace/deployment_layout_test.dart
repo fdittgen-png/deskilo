@@ -32,7 +32,7 @@ class _FlakyDeployments extends FakeDeploymentRepository {
   }
 
   @override
-  Future<String> deploy(String fromWorkspaceId, String toWorkspaceId, List<String> entities) async {
+  Future<DeploymentOutcome> deploy(String fromWorkspaceId, String toWorkspaceId, List<String> entities) async {
     if (failDeploys > 0) {
       failDeploys--;
       throw StateError('the deployment was refused');

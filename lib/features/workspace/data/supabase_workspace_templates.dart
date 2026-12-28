@@ -77,6 +77,17 @@ mixin SupabaseWorkspaceTemplates {
         Map<String, dynamic>.from(json as Map? ?? const <String, dynamic>{}));
   }
 
+  /// Read from the application the server kept, under its own policy.
+  Future<TemplateApplyResult> leftOutOf(String workspaceId) async {
+    final rows = await client
+        .from('workspace_template_applications')
+        .select('result')
+        .eq('workspace_id', workspaceId)
+        .order('applied_at', ascending: false)
+        .limit(1);
+    return TemplateApplyResult.fromResult(rows.firstOrNull?['result']);
+  }
+
   Future<String> saveWorkspaceAsTemplate(
     String workspaceId, {
     required String key,

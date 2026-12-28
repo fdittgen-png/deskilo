@@ -123,6 +123,7 @@ Ha dejado lista la configuración en una cara y quiere que la otra la tenga.
 **Conviene saber**
 
 - Un despliegue entra siempre en la cara en la que usted está. No se puede empujar nada a la otra cara por error.
+- La vista previa nombra cada fila que no llega, con el motivo; después del despliegue lo lee otra vez.
 - Cada despliegue queda en el **Diario**. **Deshacer** en el último devuelve lo que la cara tenía antes.
 - Los planos se fusionan: lo que solo tiene esta cara se conserva, porque un puesto puede tener una reserva. Las etiquetas de credencial nunca viajan.
 - Los miembros, las reservas, las facturas, los pagos, los eventos y las credenciales nunca viajan.

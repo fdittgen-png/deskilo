@@ -14,9 +14,11 @@ import '../../../../core/ui/kit/search_field.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/template_compare.dart';
+import '../../domain/configuration_path.dart';
 import '../../domain/template_capabilities.dart';
 import '../../domain/template_inspection.dart';
 import '../../domain/workspace_template.dart';
+import '../configuration_path_words.dart';
 import '../template_words.dart';
 import '../widgets/workbook_export_dialog.dart';
 import '../workbook_labels.dart';
@@ -105,7 +107,7 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
               for (final r in rows)
                 if ((!_differencesOnly ||
                         r.difference != ComparisonDifference.same) &&
-                    (_filter.isEmpty || foldForSearch(r.path).contains(_filter)))
+                    (_filter.isEmpty || _matches(l10n, r.path)))
                   r,
             ];
             return Column(
@@ -200,6 +202,12 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
     );
   }
 
+  /// Whether the value at [path] is searched for, by its words or by its technical name.
+  bool _matches(AppLocalizations l10n, String path) {
+    final words = configurationPathWords(l10n, ConfigurationPath.of(path));
+    return foldForSearch('${words.part} ${words.row} ${words.field} $path').contains(_filter);
+  }
+
   Widget _picker({
     required String key,
     required int value,
@@ -240,6 +248,7 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
     List<int> columns,
   ) {
     final theme = Theme.of(context);
+    final words = configurationPathWords(l10n, ConfigurationPath.of(r.path));
     return Padding(
       key: ValueKey('compare-row-${r.path}'),
       padding: const EdgeInsets.symmetric(
@@ -254,7 +263,11 @@ class _TemplateCompareScreenState extends ConsumerState<TemplateCompareScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(r.path, style: theme.textTheme.bodyMedium),
+                Text(
+                  [words.part, if (words.row.isNotEmpty) words.row].join(' · '),
+                  style: theme.textTheme.bodySmall,
+                ),
+                Text(words.field, style: theme.textTheme.bodyMedium),
                 if (r.difference == ComparisonDifference.notComparable)
                   Text(
                     l10n.compareCurrencies,

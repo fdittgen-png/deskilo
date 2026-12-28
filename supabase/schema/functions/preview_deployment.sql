@@ -34,7 +34,9 @@ begin
       end loop;
     end if;
     v_out := v_out || jsonb_build_object('key', v_e->>'key', 'kind', v_e->>'kind',
-      'added', v_added, 'changed', v_changed, 'removed', v_removed, 'details', to_jsonb(v_keys));
+      'added', v_added, 'changed', v_changed, 'removed', v_removed, 'details', to_jsonb(v_keys),
+      -- each row with why it needs a look and in which fields; what stands on either side is not repeated here
+      'items', coalesce((select jsonb_agg(i.value - 'before' - 'after' order by i.ordinality) from jsonb_array_elements(v_e->'items') with ordinality i), '[]'::jsonb));
   end loop;
   return jsonb_build_object('direction', public.deployment_direction(p_from, p_to), 'entities', v_out);
 end;

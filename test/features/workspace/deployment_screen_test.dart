@@ -24,6 +24,7 @@ Future<(FakeWorkspaceRepository, FakeDeploymentRepository)> _pump(
   Map<String, dynamic> flags = const {},
   List<Deployment> journal = const [],
   String? targetCountry,
+  Map<String, List<Map<String, Object?>>> left = const {},
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace(featureFlags: flags);
   final base = workspace.workspaces[0];
@@ -45,6 +46,7 @@ Future<(FakeWorkspaceRepository, FakeDeploymentRepository)> _pump(
   final deployment = FakeDeploymentRepository()
     ..environments = {dev.id: 'dev', 'ws-prod': 'prod'}
     ..diffs = {'services': (1, 0, 0), 'vat': (0, 0, 0), 'document_design': (0, 1, 0)}
+    ..left = left
     ..journalRows.addAll(journal);
   await tester.binding.setSurfaceSize(const Size(900, 2200));
   addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -58,6 +60,18 @@ Future<(FakeWorkspaceRepository, FakeDeploymentRepository)> _pump(
   unawaited(GoRouter.of(context).push('/deployment'));
   await tester.pumpAndSettle();
   return (workspace, deployment);
+}
+
+/// Scrolls the list of the page to [key]: the parts are more than fit on it.
+Future<void> _reach(WidgetTester tester, Key key) async {
+  final list = find
+      .descendant(of: find.byKey(const ValueKey('deploy-list')), matching: find.byType(Scrollable))
+      .first;
+  tester.state<ScrollableState>(list).position.jumpTo(0);
+  await tester.pump();
+  await tester.scrollUntilVisible(find.byKey(key), 200, scrollable: list);
+  await tester.ensureVisible(find.byKey(key));
+  await tester.pumpAndSettle();
 }
 
 void main() {
@@ -84,6 +98,7 @@ void main() {
     expect(find.text('Deploy to Real…'), findsNothing);
 
     // Ticking services ticks VAT along.
+    await _reach(tester, const ValueKey('deploy-entity-services'));
     await tester.tap(find.byKey(const ValueKey('deploy-entity-services')));
     await tester.pumpAndSettle();
     expect(
@@ -93,7 +108,7 @@ void main() {
             .value,
         isTrue);
 
-    await tester.ensureVisible(find.byKey(const ValueKey('deploy-preview')));
+    await _reach(tester, const ValueKey('deploy-preview'));
     await tester.tap(find.byKey(const ValueKey('deploy-preview')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('deploy-preview-services')), findsOneWidget);
@@ -107,6 +122,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(deployment.deployed, isEmpty);
 
+    await _reach(tester, const ValueKey('deploy-preview'));
     await tester.tap(find.byKey(const ValueKey('deploy-preview')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('deploy-confirm')));
@@ -120,10 +136,33 @@ void main() {
     expect(deployment.deployed.single.entities, ['services', 'vat']);
     expect(find.byKey(const ValueKey('deploy-journal-dep-1')), findsOneWidget);
 
+    await _reach(tester, const ValueKey('deploy-rollback-dep-1'));
     await tester.tap(find.byKey(const ValueKey('deploy-rollback-dep-1')));
     await tester.pumpAndSettle();
     expect(deployment.rolledBack, ['dep-1']);
     expect(find.byKey(const ValueKey('deploy-rollback-dep-1')), findsNothing);
+  });
+
+  testWidgets('a row that stays out is named with its reason before the deployment and after it', (tester) async {
+    await _pump(tester, onDev: false, left: const {
+      'document_design': [
+        {'op': 'add', 'key': 'Studio', 'reason': 'unlinked', 'fields': ['place']},
+      ],
+    });
+    await _reach(tester, const ValueKey('deploy-entity-document_design'));
+    await tester.tap(find.byKey(const ValueKey('deploy-entity-document_design')));
+    await tester.pumpAndSettle();
+    await _reach(tester, const ValueKey('deploy-preview'));
+    await tester.tap(find.byKey(const ValueKey('deploy-preview')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('deploy-preview-left')), findsOneWidget);
+    expect(find.textContaining('Studio'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('deploy-confirm')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('deploy-final-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('configurationRefusals')), findsOneWidget);
+    expect(find.textContaining('Studio'), findsOneWidget);
   });
 
   testWidgets('a feature the target country does not offer is named in the '
@@ -135,11 +174,12 @@ void main() {
       flags: {WorkspaceFeature.recapitulativeStatement.name: true},
     );
     Future<void> preview() async {
-      await tester.ensureVisible(find.byKey(const ValueKey('deploy-preview')));
+      await _reach(tester, const ValueKey('deploy-preview'));
       await tester.tap(find.byKey(const ValueKey('deploy-preview')));
       await tester.pumpAndSettle();
     }
 
+    await _reach(tester, const ValueKey('deploy-entity-services'));
     await tester.tap(find.byKey(const ValueKey('deploy-entity-services')));
     await tester.pumpAndSettle();
     await preview();
@@ -150,6 +190,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('deployment-cancel')));
     await tester.pumpAndSettle();
 
+    await _reach(tester, const ValueKey('deploy-entity-features'));
     await tester.tap(find.byKey(const ValueKey('deploy-entity-features')));
     await tester.pumpAndSettle();
     await preview();
@@ -175,9 +216,10 @@ void main() {
     expect(find.byKey(const ValueKey('deploy-section-master_data')), findsOneWidget);
     expect(find.byKey(const ValueKey('deploy-section-reports')), findsOneWidget);
     expect(find.text('Pull from Test…'), findsOneWidget);
+    await _reach(tester, const ValueKey('deploy-entity-document_design'));
     await tester.tap(find.byKey(const ValueKey('deploy-entity-document_design')));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byKey(const ValueKey('deploy-preview')));
+    await _reach(tester, const ValueKey('deploy-preview'));
     await tester.tap(find.byKey(const ValueKey('deploy-preview')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('deploy-confirm')));
@@ -210,6 +252,7 @@ void main() {
       'and the confirm stays on screen', (tester) async {
     final (_, deployment) = await _pump(tester, onDev: false);
     for (final key in ['floor_plan', 'tariffs', 'roles', 'features', 'document_design']) {
+      await _reach(tester, ValueKey('deploy-entity-$key'));
       await tester.tap(find.byKey(ValueKey('deploy-entity-$key')));
       await tester.pumpAndSettle();
     }
@@ -221,6 +264,7 @@ void main() {
     await tester.scrollUntilVisible(
         find.byKey(const ValueKey('deploy-preview')), 200,
         scrollable: list.first);
+    await _reach(tester, const ValueKey('deploy-preview'));
     await tester.tap(find.byKey(const ValueKey('deploy-preview')));
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('deploy-preview-list')), findsOneWidget);

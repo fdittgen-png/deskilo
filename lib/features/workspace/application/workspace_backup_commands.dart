@@ -9,6 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/configuration_refusal.dart';
+import '../domain/place_lists_from_json.dart';
 import '../domain/workspace_import.dart';
 import '../domain/workspace_xml.dart';
 import '../providers/workspace_import_providers.dart';
@@ -20,12 +21,31 @@ Future<Map<String, Object?>> exportWorkspaceConfiguration(
     ref.read(workspaceImportRepositoryProvider).exportConfiguration(workspaceId);
 
 /// Applies an imported configuration tree; never refused over
-/// reservations. Answers what it left out (#4028).
+/// reservations. Answers what it left out (#4028). What names a place
+/// waits for [importPlaceLists], because the plan is replaced after it.
 Future<List<ConfigurationRefusal>> importWorkspaceConfiguration(WidgetRef ref, String workspaceId,
         Map<String, Object?> configuration) =>
     ref
         .read(workspaceImportRepositoryProvider)
-        .importConfiguration(workspaceId, configuration);
+        .importConfiguration(workspaceId, configurationBeforeThePlan(configuration));
+
+/// What [importWorkspaceConfiguration] would leave out, without changing
+/// anything.
+Future<List<ConfigurationRefusal>> previewWorkspaceConfiguration(WidgetRef ref, String workspaceId,
+        Map<String, Object?> configuration) =>
+    ref
+        .read(workspaceImportRepositoryProvider)
+        .previewConfiguration(workspaceId, configurationBeforeThePlan(configuration));
+
+/// The prices and fees of places from [configuration], once the plan
+/// stands; with the currency and country they are stated in. Answers what
+/// it left out.
+Future<List<ConfigurationRefusal>> importPlaceLists(WidgetRef ref, String workspaceId,
+    Map<String, Object?> configuration) async {
+  final lists = configurationAfterThePlan(configuration);
+  if (lists == null) return const [];
+  return ref.read(workspaceImportRepositoryProvider).importConfiguration(workspaceId, lists);
+}
 
 /// Replaces the floor plan with the imported one. The server refuses it
 /// while the space has reservations; with [keepOnReservations] (a

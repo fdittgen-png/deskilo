@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
@@ -21,12 +22,14 @@ import '../../../../core/ui/kit/sectioned_page.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../core/ui/open_modal.dart';
 import '../../application/deploy_configuration.dart';
+import '../../domain/configuration_refusal.dart';
 import '../../domain/deployment.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../../domain/workspace_permission.dart';
 import '../../providers/deployment_providers.dart';
 import '../../providers/workspace_providers.dart';
+import '../widgets/configuration_refusals_dialog.dart';
 import '../widgets/deployment_preview_task.dart';
 
 /// #990 — the deployment between the two sides of a pair.
@@ -172,12 +175,13 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
     );
     if (sure != true || !mounted) return;
     setState(() => _busy = true);
+    var refused = const <ConfigurationRefusal>[];
     final deployed = await runGuarded(
       context,
       domain: 'workspace',
       message: 'deployment failed',
       errorText: l10n.workspaceGenericError,
-      action: () => deployments.apply(previewed!),
+      action: () async => refused = (await deployments.apply(previewed!)).refused,
     );
     if (!mounted) return;
     setState(() => _busy = false);
@@ -186,6 +190,10 @@ class _DeploymentScreenState extends ConsumerState<DeploymentScreen> {
         context, l10n.deploymentDone);
     ref.invalidate(myWorkspacesProvider);
     await _load(from);
+    if (!mounted) return;
+    // What stayed out, with the way to its page: the side that was written is the business the person stands in.
+    final route = await showConfigurationRefusals(context, refused, ConfigurationOrigin.template);
+    if (route != null && mounted) unawaited(context.push<void>(route));
   }
 
   Future<void> _rollback(Workspace from, Deployment deployment) async {

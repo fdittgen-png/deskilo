@@ -14,6 +14,7 @@ AS $function$
     when 'number_sequences' then p_row->>'journal'
     when 'workspace_field_definitions' then p_row->>'key'
     when 'business_settings' then p_row->>'key'
+    when 'session_settings' then 'generate_weeks_ahead'
     when 'workspace_setup_journeys' then 'setup_answers'
     when 'workspace_roles' then p_row->>'key'
     else p_row->>'name' end;

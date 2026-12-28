@@ -23648,6 +23648,12 @@ abstract class AppLocalizations {
   /// **'Booking rules'**
   String get deployEntityBookingRules;
 
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Extra charges'**
+  String get deployEntityChargeCodes;
+
   /// #1271 T1: deployEntityCreditProducts
   ///
   /// In en, this message translates to:
@@ -23696,11 +23702,23 @@ abstract class AppLocalizations {
   /// **'Invitation templates'**
   String get deployEntityInvitations;
 
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Variants of goods'**
+  String get deployEntityItemVariants;
+
   /// #1010 deploy entity: payment instructions
   ///
   /// In en, this message translates to:
   /// **'Payment instructions'**
   String get deployEntityPaymentInstructions;
+
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices by place and quantity'**
+  String get deployEntityPriceRules;
 
   /// #988/#990 deployments: deployEntityReminders
   ///
@@ -23720,11 +23738,23 @@ abstract class AppLocalizations {
   /// **'Services'**
   String get deployEntityServices;
 
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'How far ahead the timetable is made'**
+  String get deployEntitySessionSettings;
+
   /// Part of a configuration: what was answered in the setup
   ///
   /// In en, this message translates to:
   /// **'Answers of the setup'**
   String get deployEntitySetupAnswers;
+
+  /// The name of a part of a saved configuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices for hiring a whole room'**
+  String get deployEntitySpaceRental;
 
   /// #988/#990 deployments: deployEntityTariffs
   ///

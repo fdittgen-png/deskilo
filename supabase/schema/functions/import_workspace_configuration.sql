@@ -347,6 +347,10 @@ begin
     end loop;
   end if;
 
+  -- what names a place waits for the plan when the plan comes after this
+  if p_configuration->>'plan_follows' is distinct from 'true' then
+    v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.configuration_lists_import(p_workspace_id, v_t, p_mode, true));
+  end if;
   return public.export_workspace_configuration(p_workspace_id)
     || case when jsonb_array_length(v_fence->'refused') > 0
          then jsonb_build_object('refused', v_fence->'refused') else '{}'::jsonb end;

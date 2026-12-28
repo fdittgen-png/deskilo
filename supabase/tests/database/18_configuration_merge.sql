@@ -157,12 +157,10 @@ select is(
   (select string_agg(e->>'key', ',' order by e->>'key')
      from jsonb_array_elements(public.deployable_entities()) e
     where e->'workspace_keys' @> '["whatsapp_group"]'::jsonb),
-  'identity',
-  'whatsapp_group belongs to identity and to nothing else: it is a link '
-  'to ONE space''s group chat, so it travels with a space''s own '
-  'particulars between its twins — never with the wording a template '
-  'carries, which is how a second space got pointed at the first one''s '
-  'WhatsApp group (#1360)');
+  null,
+  'whatsapp_group belongs to no part: it is a link to ONE space''s group chat, so it '
+  'travels neither with a configuration nor between a space''s own twins, which is how '
+  'a second space got pointed at the first one''s WhatsApp group (#1360)');
 
 -- The rule rather than the instance, so the NEXT class-A key cannot
 -- repeat it. `default_locale` is deliberately absent: it sits in

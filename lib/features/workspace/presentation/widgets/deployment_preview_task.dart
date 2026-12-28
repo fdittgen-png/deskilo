@@ -10,6 +10,7 @@ import '../../domain/deployment.dart';
 import '../../domain/workspace.dart';
 import '../../domain/workspace_feature.dart';
 import '../feature_names.dart';
+import 'configuration_left_list.dart';
 
 /// #4795 -- the preview of a deployment as a short task: what each entity would add, change and remove, the
 /// features the target's country does not offer, and Deploy (off when nothing would change).
@@ -58,6 +59,12 @@ class DeploymentPreviewTask extends StatelessWidget {
                 target.countryCode,
                 notApplicable.map((f) => featureName(l10n, f)).join(', '),
               ),
+            ),
+          if (preview.left.isNotEmpty)
+            ConfigurationLeftList(
+              key: const ValueKey('deploy-preview-left'),
+              refused: preview.left,
+              origin: ConfigurationOrigin.template,
             ),
           if (preview.isNoop) ...[
             const FormGap.small(),
@@ -118,5 +125,15 @@ String deploymentEntityName(AppLocalizations l10n, String key) =>
       DeploymentEntity.classRooms => l10n.setupStepTitleSessionRooms,
       DeploymentEntity.activities => l10n.deployEntityActivities,
       DeploymentEntity.passes => l10n.useCataloguePasses,
+      DeploymentEntity.itemGroups => l10n.itemGroupsTitle,
+      DeploymentEntity.itemVariants => l10n.deployEntityItemVariants,
+      DeploymentEntity.expenseCategories => l10n.expenseCategoriesTitle,
+      DeploymentEntity.customerGroups => l10n.customerGroupsTitle,
+      DeploymentEntity.paymentTerms => l10n.documentTermsLabel,
+      DeploymentEntity.chargeCodes => l10n.deployEntityChargeCodes,
+      DeploymentEntity.guestPasses => l10n.guestPassesTitle,
+      DeploymentEntity.sessionSettings => l10n.deployEntitySessionSettings,
+      DeploymentEntity.priceRules => l10n.deployEntityPriceRules,
+      DeploymentEntity.spaceRental => l10n.deployEntitySpaceRental,
       DeploymentEntity.unknown => key,
     };

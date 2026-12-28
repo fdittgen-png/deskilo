@@ -7433,6 +7433,7 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 
 - Contiene los ajustes y el plano. Nunca incluye miembros, reservas ni datos de dinero, ni el código de invitación ni las credenciales de pago.
 - Con **Configuración en el archivo del espacio** activada, el archivo incluye también tarifas, tipos de IVA, reglas, roles, sus propias unidades, sus actividades, servicios y bonos, y las salas de clases. Un profesor, un cliente, un bono vendido y un contador no viajan nunca, y un precio conserva su moneda: un espacio que cuenta en otra pone los suyos.
+- También viajan las listas que usted prepara: grupos y variantes de artículos, categorías de gastos, grupos de clientes, condiciones de pago, cargos, pases de invitado y los precios de los puestos. Los códigos de artículos, las recetas, los informes y todo lo de la caja se quedan, igual que un precio acordado con un profesor.
 - El archivo se guarda en su dispositivo.
 
 **Véase también:** [Importar el espacio (XML)](#importar-el-espacio-xml)
@@ -7453,7 +7454,7 @@ Usted quiere aplicar a un espacio un archivo exportado.
 **Conviene saber**
 
 - Sustituye el plano actual y sobrescribe los ajustes. No se puede deshacer.
-- Lo que este espacio tiene con el mismo nombre queda como está, igual que lo que se cambió aquí. Después, **No aplicado** nombra cada fila que no llegó y por qué, con **Configurar** junto a lo que usted completa aquí. Una plantilla aplicada a un espacio responde igual y cita en **Aún por hacer aquí** las clases a las que aún les falta un profesor.
+- Lo que este espacio tiene con el mismo nombre queda como está, igual que lo que se cambió aquí. La vista previa nombra cada fila que no llega y por qué, y después **No aplicado** las nombra otra vez, con **Configurar** junto a lo que usted completa aquí. Una plantilla aplicada a un espacio responde igual y cita en **Aún por hacer aquí** las clases a las que aún les falta un profesor.
 - Cuando un espacio ya tiene reservas, solo se aplica la configuración. El plano se conserva, y la app lo dice.
 - Un archivo ilegible, o que no es de DesKilo, se rechaza con un mensaje claro.
 - Cuando el archivo incluye una configuración y **Configuración en el archivo del espacio** está desactivada en este espacio, la app pregunta antes: **Activar y aplicar** la aplica, **Importar sin la configuración** importa el resto, y la vista previa indica entonces «Configuración: no aplicada.» Solo a quien puede cambiar la configuración se le ofrece activarla.
@@ -10482,6 +10483,7 @@ Ha dejado lista la configuración en una cara y quiere que la otra la tenga.
 **Conviene saber**
 
 - Un despliegue entra siempre en la cara en la que usted está. No se puede empujar nada a la otra cara por error.
+- La vista previa nombra cada fila que no llega, con el motivo; después del despliegue lo lee otra vez.
 - Cada despliegue queda en el **Diario**. **Deshacer** en el último devuelve lo que la cara tenía antes.
 - Los planos se fusionan: lo que solo tiene esta cara se conserva, porque un puesto puede tener una reserva. Las etiquetas de credencial nunca viajan.
 - Los miembros, las reservas, las facturas, los pagos, los eventos y las credenciales nunca viajan.

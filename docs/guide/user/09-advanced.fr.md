@@ -123,6 +123,7 @@ Vous avez stabilisé la configuration d'un côté et vous voulez que l'autre l'a
 **Bon à savoir**
 
 - Un déploiement va toujours dans le côté où vous vous trouvez. Rien ne peut être poussé par erreur sur l'autre côté.
+- L'aperçu nomme chaque ligne qui n'arrive pas, avec la raison ; après le déploiement, vous lisez la même chose.
 - Chaque déploiement est consigné dans le **Journal**. **Revenir en arrière** sur le dernier remet ce que le côté contenait avant.
 - Les plans sont fusionnés : ce que seul ce côté possède est conservé, car une place peut porter une réservation. Les étiquettes de badge ne voyagent jamais.
 - Les membres, les réservations, les factures, les paiements, les événements et les identifiants ne voyagent jamais.

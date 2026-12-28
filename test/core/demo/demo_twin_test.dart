@@ -20,6 +20,7 @@ import 'package:deskilo/features/money/providers/supplier_providers.dart';
 import 'package:deskilo/features/plan/domain/half_day_windows.dart';
 import 'package:deskilo/features/plan/providers/floor_plan_providers.dart';
 import 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+import 'package:deskilo/features/workspace/domain/configuration_refusal.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/deployment_providers.dart';
 import 'package:deskilo/features/workspace/providers/local_setup_providers.dart';
@@ -47,6 +48,20 @@ void main() {
     container.listen(myPermissionsProvider, (_, _) {});
     await container.read(myMemberProvider.future);
   }
+
+  test('what stays out of a deployment and of a configuration of the library is said before and after alike', () async {
+    final preview = await fixture.deployments.preview(demoTwinSpaceId, 'ws-1', ['price_rules']);
+    final done = await fixture.deployments.deploy(demoTwinSpaceId, 'ws-1', ['price_rules']);
+    expect(preview.left.single.code, ConfigurationRefusalCode.unlinked);
+    expect(done.refused.single.name, preview.left.single.name);
+
+    final id = fixture.workspaces.templates.first.id;
+    final library = await fixture.workspaces.previewWorkspaceTemplate('ws-1', id);
+    final applied = await fixture.workspaces.applyWorkspaceTemplate('ws-1', id, groups: ['pricing_credits']);
+    expect([for (final g in library.groups) for (final n in g.notes) n.reason.wire], ['clash', 'changed_here', 'kept_here']);
+    expect([for (final r in applied.refused) r.code.wire], ['clash', 'changed_here', 'kept_here']);
+    expect((await fixture.workspaces.applyWorkspaceTemplate('ws-1', id, groups: ['space'])).refused, isEmpty);
+  });
 
   test('Me lists the twin as one of the persona\'s spaces, with the '
       'persona as its member', () async {

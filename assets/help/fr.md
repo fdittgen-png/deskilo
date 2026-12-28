@@ -7095,6 +7095,7 @@ Vous voulez un fichier contenant le plan et les réglages, pour le garder en sau
 
 - Il contient les réglages et le plan. Il ne contient jamais de membres, de réservations ni de données financières, ni le code d'invitation ou les identifiants de paiement.
 - Avec **Configuration dans le fichier de l'espace** activée, le fichier contient aussi les tarifs, les taux de TVA, les règles, les rôles, vos propres unités, vos activités, services et carnets, et les salles des cours. Un professeur, un client, un carnet vendu et un compteur ne voyagent jamais, et un prix garde sa devise : un espace qui compte dans une autre indique les siens.
+- Les listes que vous préparez voyagent aussi : groupes et variantes d'articles, catégories de dépenses, groupes de clients, conditions de paiement, frais, pass invités et prix des places. Les codes d'articles, les recettes, les rapports et tout ce qui touche à la caisse restent, comme un prix convenu avec un professeur.
 - Le fichier est enregistré sur votre appareil.
 
 **Voir aussi:** [Importer l'espace (XML)](help:user.workspace.export.space-import)
@@ -7114,7 +7115,7 @@ Vous voulez appliquer un fichier exporté à un espace.
 **Bon à savoir**
 
 - Cela remplace le plan actuel et écrase les réglages. Impossible de revenir en arrière.
-- Ce que cet espace a sous le même nom reste tel quel, comme ce qui a été modifié ici. Ensuite, **Non appliqué** nomme chaque ligne qui n'est pas arrivée et pourquoi, avec **Configurer** à côté de ce que vous complétez ici. Un modèle appliqué à un espace répond de la même façon et cite sous **Encore à faire ici** les cours qui attendent encore un professeur.
+- Ce que cet espace a sous le même nom reste tel quel, comme ce qui a été modifié ici. L'aperçu nomme chaque ligne qui n'arrive pas et pourquoi, et ensuite **Non appliqué** les nomme de nouveau, avec **Configurer** à côté de ce que vous complétez ici. Un modèle appliqué à un espace répond de la même façon et cite sous **Encore à faire ici** les cours qui attendent encore un professeur.
 - Dès qu'un espace a des réservations, seule la configuration est appliquée. Le plan est conservé, et l'application le dit.
 - Un fichier illisible, ou qui ne vient pas de DesKilo, est refusé avec un message clair.
 - Quand le fichier contient une configuration et que **Configuration dans le fichier de l'espace** est désactivée dans cet espace, l'application demande d'abord : **Activer et appliquer** l'applique, **Importer sans la configuration** importe le reste, et l'aperçu indique alors « Configuration : non appliquée. » Seule une personne qui peut modifier la configuration se voit proposer de l'activer.
@@ -9955,6 +9956,7 @@ Vous avez stabilisé la configuration d'un côté et vous voulez que l'autre l'a
 **Bon à savoir**
 
 - Un déploiement va toujours dans le côté où vous vous trouvez. Rien ne peut être poussé par erreur sur l'autre côté.
+- L'aperçu nomme chaque ligne qui n'arrive pas, avec la raison ; après le déploiement, vous lisez la même chose.
 - Chaque déploiement est consigné dans le **Journal**. **Revenir en arrière** sur le dernier remet ce que le côté contenait avant.
 - Les plans sont fusionnés : ce que seul ce côté possède est conservé, car une place peut porter une réservation. Les étiquettes de badge ne voyagent jamais.
 - Les membres, les réservations, les factures, les paiements, les événements et les identifiants ne voyagent jamais.

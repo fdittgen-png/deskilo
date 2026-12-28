@@ -21125,6 +21125,10 @@
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
   },
+  "deployEntityChargeCodes": "Extra charges",
+  "@deployEntityChargeCodes": {
+    "description": "The name of a part of a saved configuration."
+  },
   "deployEntityCreditProducts": "Prepaid carnets on sale",
   "@deployEntityCreditProducts": {
     "description": "#1271 T1: deployEntityCreditProducts"
@@ -21157,9 +21161,17 @@
   "@deployEntityInvitations": {
     "description": "#988/#990 deployments: deployEntityInvitations"
   },
+  "deployEntityItemVariants": "Variants of goods",
+  "@deployEntityItemVariants": {
+    "description": "The name of a part of a saved configuration."
+  },
   "deployEntityPaymentInstructions": "Payment instructions",
   "@deployEntityPaymentInstructions": {
     "description": "#1010 deploy entity: payment instructions"
+  },
+  "deployEntityPriceRules": "Prices by place and quantity",
+  "@deployEntityPriceRules": {
+    "description": "The name of a part of a saved configuration."
   },
   "deployEntityReminders": "Reminder rules",
   "@deployEntityReminders": {
@@ -21173,9 +21185,17 @@
   "@deployEntityServices": {
     "description": "#988/#990 deployments: deployEntityServices"
   },
+  "deployEntitySessionSettings": "How far ahead the timetable is made",
+  "@deployEntitySessionSettings": {
+    "description": "The name of a part of a saved configuration."
+  },
   "deployEntitySetupAnswers": "Answers of the setup",
   "@deployEntitySetupAnswers": {
     "description": "Part of a configuration: what was answered in the setup"
+  },
+  "deployEntitySpaceRental": "Prices for hiring a whole room",
+  "@deployEntitySpaceRental": {
+    "description": "The name of a part of a saved configuration."
   },
   "deployEntityTariffs": "Tariffs",
   "@deployEntityTariffs": {

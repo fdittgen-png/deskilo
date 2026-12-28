@@ -21,6 +21,8 @@
 // everything that never travels, a binding on every reference, enum
 // values equal to the Dart enums the client writes.
 
+import 'dart:convert';
+
 import 'package:deskilo/core/l10n/lexicon.dart';
 import 'package:deskilo/core/time/work_hours.dart';
 import 'package:deskilo/features/money/domain/billing_rules.dart';
@@ -115,6 +117,21 @@ Set<String> _listedColumns(String table) {
   final out = RegExp(
       r'function public\.configuration_row_out\(.*?as\s+\$function\$(.*?)\$function\$', dotAll: true);
   final keys = <String>{};
+  // a list says beside its columns what else its rows carry: references, tax rates, a place, amounts and rates
+  for (final sql in _sql()) {
+    for (final json in RegExp(r'\$json\$(\[.*?\])\$json\$', dotAll: true).allMatches(sql)) {
+      if (!json.group(1)!.contains('"list"')) continue;
+      for (final row in (jsonDecode(json.group(1)!) as List).cast<Map<String, dynamic>>()) {
+        if (row['table'] != table || row['list'] != true) continue;
+        keys.addAll({
+          'row_key', ...(row['columns'] as List).cast<String>(),
+          ...?(row['refs'] as Map?)?.keys.cast<String>(), ...?(row['vat'] as Map?)?.keys.cast<String>(),
+          if (row['place'] == true) 'place', if (row['money'] != null) 'currency', if (row['rates'] != null) 'country',
+          if (row['coded'] == true) ...['code', 'built_in'], if (table == 'item_units') 'base',
+        });
+      }
+    }
+  }
   for (final sql in _sql()) {
     for (final m in listed.allMatches(sql)) {
       keys.add('row_key');

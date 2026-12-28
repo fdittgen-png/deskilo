@@ -22,6 +22,7 @@
 // generator): enum wire values and lexicon terms are literals here, held
 // equal to the compiled sources by `template_coverage_test`, both ways.
 import 'package:meta/meta.dart';
+import 'template_field_registry_lists.dart';
 import 'workspace_feature.dart';
 import 'workspace_process.dart';
 
@@ -99,6 +100,10 @@ const Map<String, String> entityProcesses = {
   'invitations': 'workspaceAccess', 'lexicon': 'operations', 'branding': 'operations',
   'business_kinds': 'operations', 'setup_answers': 'operations', 'business_settings': 'operations', 'units': 'operations',
   'class_rooms': 'spaceManagement', 'activities': 'membershipCommerce', 'passes': 'membershipCommerce',
+  'item_groups': 'operations', 'item_variants': 'operations', 'expense_categories': 'billingPayments',
+  'customer_groups': 'membershipCommerce', 'payment_terms': 'billingPayments', 'charge_codes': 'billingPayments',
+  'guest_passes': 'membershipCommerce', 'session_settings': 'operations', 'price_rules': 'membershipCommerce',
+  'space_rental': 'membershipCommerce',
   'field_definitions': 'workspaceAccess', 'workspace': 'operations', 'template': 'operations',
 };
 
@@ -277,6 +282,19 @@ const Map<String, TemplateFieldType> _sessionRules = {
   'session_max_places': _int, 'session_waiting_list': _bool, 'session_promote_until_minutes': _int,
 };
 
+/// The types a list names its columns by.
+const _typeOf = <String, TemplateFieldType>{
+  'text': _text, 'integer': _int, 'cents': _cents, 'boolean': _bool,
+  'list': TemplateFieldType.list, 'map': TemplateFieldType.map,
+};
+
+/// The fields of one list of a business.
+List<TemplateFieldSpec> _list(TemplateListFields list) => _row(list.table, list.entity, list.key, {
+      if (list.keyed) 'row_key': _text,
+      for (final MapEntry(key: type, value: names) in list.columns.entries)
+        for (final name in names) name: _typeOf[type]!,
+    }, refs: list.refs);
+
 List<TemplateFieldSpec> _row(String table, String entity, String key,
         Map<String, TemplateFieldType> columns,
         {Map<String, TemplatePortability> portability = const {},
@@ -314,14 +332,15 @@ List<TemplateFieldSpec> _tables() => [
           c: 'retired: a business\'s tariffs are its fee bands (#4042)',
       }),
       ..._row('services', 'services', 'name', {
-        for (final c in ['row_key', 'name', 'currency', 'supply_class', 'description', 'vat_rate', 'activity', 'offered_as',
+        for (final c in ['row_key', 'name', 'currency', 'supply_class', 'description', 'vat_rate', 'activity', 'group', 'inventory_unit', 'offered_as',
           'level', 'room_kind', 'delivery', 'session_join', 'offer_unit', 'offer_resource', 'offer_eligibility']) c: _text,
         for (final c in ['price_cents', 'offer_fees_cents']) c: _cents,
         for (final c in ['active', 'stockable', 'purchasable', 'sellable']) c: _bool,
         for (final c in ['stock', 'duration_minutes', 'sort_order', 'min_age', 'usual_capacity', 'session_buffer_before_minutes',
           'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent', 'offer_party_size']) c: _int,
         ..._sessionRules,
-      }, refs: {'vat_rate': 'vat_rates.label', 'activity': 'service_categories.row_key'}),
+      }, refs: {'vat_rate': 'vat_rates.label', 'activity': 'service_categories.row_key', 'group': 'item_groups.row_key'}),
+      for (final list in templateLists) ..._list(list),
       ..._row('business_settings', 'business_settings', 'key', {'key': _text, 'value': _text}),
       ..._row('workspace_units', 'units', 'code', {
         for (final c in ['row_key', 'code', 'label', 'dimension', 'un_ece_code']) c: _text,

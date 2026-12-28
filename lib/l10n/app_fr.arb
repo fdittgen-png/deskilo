@@ -7938,6 +7938,7 @@
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
   },
+  "deployEntityChargeCodes": "Frais supplémentaires",
   "deployEntityCreditProducts": "Les carnets prépayés en vente",
   "@deployEntityCreditProducts": {
     "description": "#1271 T1: deployEntityCreditProducts"
@@ -7970,10 +7971,12 @@
   "@deployEntityInvitations": {
     "description": "#988/#990 deployments: deployEntityInvitations"
   },
+  "deployEntityItemVariants": "Variantes des articles",
   "deployEntityPaymentInstructions": "Instructions de paiement",
   "@deployEntityPaymentInstructions": {
     "description": "#1010 deploy entity: payment instructions"
   },
+  "deployEntityPriceRules": "Prix par lieu et par quantité",
   "deployEntityReminders": "Règles de relance",
   "@deployEntityReminders": {
     "description": "#988/#990 deployments: deployEntityReminders"
@@ -7986,7 +7989,9 @@
   "@deployEntityServices": {
     "description": "#988/#990 deployments: deployEntityServices"
   },
+  "deployEntitySessionSettings": "Jusqu’où le planning est préparé à l’avance",
   "deployEntitySetupAnswers": "Réponses de la mise en place",
+  "deployEntitySpaceRental": "Prix de location d’une salle entière",
   "deployEntityTariffs": "Tarifs",
   "@deployEntityTariffs": {
     "description": "#988/#990 deployments: deployEntityTariffs"
