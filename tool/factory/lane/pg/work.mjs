@@ -7,7 +7,8 @@
 //                                                             for each moment (UTC, comma separated) it believes in
 import { readFileSync, writeFileSync } from 'node:fs';
 import { open, statements } from './db.mjs';
-const PATH = 'set search_path = "$user", public, extensions;';
+// PGlite starts with sequential scans switched off, which no server does: a plan or a time measured so says nothing about one.
+const PATH = 'set enable_seqscan = on; set search_path = "$user", public, extensions;';
 const [, , job, dir, ...rest] = process.argv;
 const db = await open(dir);
 const lineAt = (text, position) => text.slice(0, Number(position) - 1).split('\n').length;
