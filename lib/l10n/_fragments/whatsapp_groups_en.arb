@@ -15,5 +15,9 @@
   "eventWhatsappLinkBrokenEnded": "Replaced",
   "@eventWhatsappLinkBrokenEnded": {
     "description": "Suffix of the notice once the group has a new link."
+  },
+  "workspaceWhatsappGroupNotShown": "Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.",
+  "@workspaceWhatsappGroupNotShown": {
+    "description": "Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel."
   }
 }

@@ -40587,6 +40587,7 @@
   "workspaceWhatsappGroupHelper": "Affiché aux membres pour qu'ils puissent rejoindre le groupe WhatsApp de la communauté. Collez le lien d'invitation du groupe (https://chat.whatsapp.com/…). Laisser vide pour ne rien afficher.",
   "workspaceWhatsappGroupInvalid": "Doit être un lien d'invitation chat.whatsapp.com",
   "workspaceWhatsappGroupLabel": "Lien du groupe WhatsApp",
+  "workspaceWhatsappGroupNotShown": "Rien n'a été enregistré. Le groupe du champ « Lien du groupe WhatsApp » est désactivé ou réservé à certaines personnes : son lien ne se change pas ici. Videz le champ pour enregistrer le reste.",
   "workspaceWhatsappGroupTitle": "Groupe WhatsApp",
   "workspaceXmlErrorInvalidPlan": "Le plan des locaux du fichier est invalide : des salles, bureaux ou places se chevauchent ou dépassent de leur zone.",
   "workspaceXmlErrorInvalidValue": "Le fichier contient une valeur invalide et ne peut pas être importé.",

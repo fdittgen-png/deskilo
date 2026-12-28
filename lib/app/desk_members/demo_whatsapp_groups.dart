@@ -30,22 +30,28 @@ const demoWhatsappGroups = [
     name: 'Yoga',
     purpose: 'Changes of the hour and what to bring',
     link: '${WhatsappGroupRules.linkPrefix}DemoYogaInvite1',
-    audience: WhatsappAudience(WhatsappAudienceKind.classOf, id: 'demo-yoga'),
+    audience: WhatsappAudience(WhatsappAudienceKind.classOf, id: 'demo-service-yoga-flow'),
   ),
 ];
 
 /// In place of whatsappGroupsFromApp: three groups in memory, for as long as the Demo is open.
 final Override whatsappGroupsFromDemo = whatsappGroupRepositoryProvider.overrideWith((ref) {
-  ref.keepAlive();
+  ref
+    ..keepAlive()
+    // listened to, not watched: another person changes who is given what and leaves the groups as they are
+    ..listen(myPermissionsProvider, (_, _) {});
   Member? me() => ref.read(myMemberProvider).value;
   return InMemoryWhatsappGroups(
     demoWhatsappGroups,
+    // what somebody may do follows from their membership and the open business
+    ready: () => (ref.read(myMemberProvider.future), ref.read(currentWorkspaceProvider.future)).wait,
     me: () => me()?.status == MemberStatus.active ? me()?.id : null,
     isMeant: (audience) => switch (audience.kind) {
       WhatsappAudienceKind.everybody => true,
       WhatsappAudienceKind.roles => (me()?.actsAsOwner ?? false) || (me()?.isAdmin ?? false),
-      // the member of the cast takes part in the class; nobody of it belongs to anything else a group can be for
-      WhatsappAudienceKind.classOf => me()?.id == DemoPersona.member.memberId,
+      // the member of the cast takes part in the class and the administrator teaches it; nobody of it belongs to anything else a
+      // group can be for
+      WhatsappAudienceKind.classOf => const [DemoPersona.member, DemoPersona.admin].any((persona) => persona.memberId == me()?.id),
       WhatsappAudienceKind.activity || WhatsappAudienceKind.course || WhatsappAudienceKind.site || WhatsappAudienceKind.unknown => false,
     },
     manages: () => ref.read(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings),

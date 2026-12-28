@@ -78886,6 +78886,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get workspaceWhatsappGroupLabel => 'WhatsApp group link';
 
   @override
+  String get workspaceWhatsappGroupNotShown =>
+      'Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.';
+
+  @override
   String get workspaceWhatsappGroupTitle => 'WhatsApp group';
 
   @override

@@ -103160,6 +103160,10 @@
   "@workspaceWhatsappGroupLabel": {
     "description": "Label of the WhatsApp-group invite-link field in the workspace settings (#231)."
   },
+  "workspaceWhatsappGroupNotShown": "Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.",
+  "@workspaceWhatsappGroupNotShown": {
+    "description": "Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel."
+  },
   "workspaceWhatsappGroupTitle": "WhatsApp group",
   "@workspaceWhatsappGroupTitle": {
     "description": "Section title of the WhatsApp-group block on the workspace settings screen (#231). WhatsApp is a brand name."

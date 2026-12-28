@@ -15049,6 +15049,7 @@ Map<String, _Getter> _part21() => {
   'workspaceInviteCodeInvalid': (l) => l.workspaceInviteCodeInvalid,
   'workspaceLanguageUnset': (l) => l.workspaceLanguageUnset,
   'workspacePaperA4': (l) => l.workspacePaperA4,
+  'workspaceWhatsappGroupNotShown': (l) => l.workspaceWhatsappGroupNotShown,
   'workspaceXmlImportConfigurationSwitchOn': (l) => l.workspaceXmlImportConfigurationSwitchOn,
 };
 

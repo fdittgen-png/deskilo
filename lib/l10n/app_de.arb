@@ -40587,6 +40587,7 @@
   "workspaceWhatsappGroupHelper": "Wird Mitgliedern angezeigt, damit sie der WhatsApp-Gruppe der Community beitreten können. Einladungslink der Gruppe einfügen (https://chat.whatsapp.com/…). Leer lassen, um nichts anzuzeigen.",
   "workspaceWhatsappGroupInvalid": "Muss ein chat.whatsapp.com-Einladungslink sein",
   "workspaceWhatsappGroupLabel": "Link zur WhatsApp-Gruppe",
+  "workspaceWhatsappGroupNotShown": "Es wurde nichts gespeichert. Die Gruppe des Feldes „Link zur WhatsApp-Gruppe“ ist ausgeschaltet oder nur für einige Personen bestimmt, ihr Link wird hier nicht geändert. Leeren Sie das Feld, um den Rest zu speichern.",
   "workspaceWhatsappGroupTitle": "WhatsApp-Gruppe",
   "workspaceXmlErrorInvalidPlan": "Der Raumplan in der Datei ist ungültig: Räume, Tische oder Plätze überlappen sich oder liegen außerhalb ihres Bereichs.",
   "workspaceXmlErrorInvalidValue": "Die Datei enthält einen ungültigen Wert und kann nicht importiert werden.",

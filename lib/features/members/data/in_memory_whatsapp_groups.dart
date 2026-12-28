@@ -6,7 +6,7 @@ import 'whatsapp_group_rows.dart';
 
 /// Keeps the groups of one business in memory.
 class InMemoryWhatsappGroups implements WhatsappGroupRepository {
-  InMemoryWhatsappGroups(List<ManagedWhatsappGroup> groups, {required this.me, required this.isMeant, required this.manages, this.onOlderLink})
+  InMemoryWhatsappGroups(List<ManagedWhatsappGroup> groups, {required this.me, required this.isMeant, required this.manages, this.ready, this.onOlderLink})
     : _groups = [...groups];
 
   /// The caller's membership while it is active.
@@ -18,6 +18,9 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
   /// Whether the caller manages the groups.
   final bool Function() manages;
 
+  /// Ends when it is known who the caller is; [me], [isMeant] and [manages] are asked after it.
+  final Future<void> Function()? ready;
+
   /// Told what older apps see after a change: the link of the marked group, or nothing.
   final Future<void> Function(String workspaceId, String link)? onOlderLink;
 
@@ -27,12 +30,15 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
   final Map<String, WhatsappGroupSaved> _done = {};
 
   /// The groups the caller may see and open.
-  Iterable<ManagedWhatsappGroup> get _mine =>
-      me() == null ? const [] : _groups.where((group) => group.inUse && group.link.isNotEmpty && isMeant(group.audience));
+  Future<List<ManagedWhatsappGroup>> _mine() async {
+    await ready?.call();
+    if (me() == null) return const [];
+    return [for (final group in _groups) if (group.inUse && group.link.isNotEmpty && isMeant(group.audience)) group];
+  }
 
   @override
   Future<List<MyWhatsappGroup>> mine(String workspaceId) async => [
-    for (final group in _mine)
+    for (final group in await _mine())
       MyWhatsappGroup(
         id: group.id,
         name: group.name,
@@ -46,37 +52,39 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
   ];
 
   /// The group [groupId] when it is meant for the caller; one refusal for every other case.
-  ManagedWhatsappGroup _meant(String groupId) {
-    final group = _mine.where((group) => group.id == groupId).firstOrNull;
+  Future<ManagedWhatsappGroup> _meant(String groupId) async {
+    final group = (await _mine()).where((group) => group.id == groupId).firstOrNull;
     if (group == null) throw StateError('there is no such group for you');
     return group;
   }
 
   @override
-  Future<String> open(String workspaceId, String groupId) async => _meant(groupId).link;
+  Future<String> open(String workspaceId, String groupId) async => (await _meant(groupId)).link;
 
   @override
   Future<void> markJoined(String workspaceId, String groupId, {required String requestId, required bool joined}) async {
-    final mark = (_meant(groupId).id, me()!);
+    final mark = ((await _meant(groupId)).id, me()!);
     joined ? _joined.add(mark) : _joined.remove(mark);
   }
 
   @override
   Future<bool> markBroken(String workspaceId, String groupId, {required String requestId, required bool broken, required int linkVersion}) async {
-    if (broken && _meant(groupId).linkVersion != linkVersion) return false;
-    final mark = (_meant(groupId).id, me()!, linkVersion);
+    final group = await _meant(groupId);
+    if (broken && group.linkVersion != linkVersion) return false;
+    final mark = (group.id, me()!, linkVersion);
     broken ? _broken.add(mark) : _broken.remove(mark);
     return true;
   }
 
   /// Refuses whoever does not manage the groups.
-  void _guard() {
+  Future<void> _guard() async {
+    await ready?.call();
     if (!manages()) throw StateError('not allowed to manage the WhatsApp groups');
   }
 
   @override
   Future<List<ManagedWhatsappGroup>> all(String workspaceId) async {
-    _guard();
+    await _guard();
     return [
       for (final group in _groups)
         _with(group, reports: _broken.where((mark) => mark.$1 == group.id && mark.$3 == group.linkVersion).length),
@@ -91,7 +99,7 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
     required Map<String, Object?> seen,
     required Map<String, Object?> changes,
   }) async {
-    _guard();
+    await _guard();
     if (_done[requestId] case final done?) return done;
     final at = _groups.indexWhere((group) => group.id == groupId);
     if (groupId != null && at < 0) throw StateError('there is no such group');
@@ -118,7 +126,7 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
 
   @override
   Future<void> order(String workspaceId, List<String> groupIds) async {
-    _guard();
+    await _guard();
     if (groupIds.length != _groups.length || !groupIds.toSet().containsAll(_groups.map((group) => group.id))) {
       throw StateError('the WhatsApp groups changed meanwhile');
     }
@@ -127,7 +135,7 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
 
   @override
   Future<void> chooseForOlderApps(String workspaceId, String? groupId) async {
-    _guard();
+    await _guard();
     for (final (i, group) in _groups.indexed) {
       _groups[i] = _with(group, olderApps: group.id == groupId);
     }
@@ -136,7 +144,7 @@ class InMemoryWhatsappGroups implements WhatsappGroupRepository {
 
   @override
   Future<void> delete(String workspaceId, String groupId) async {
-    _guard();
+    await _guard();
     _groups.removeWhere((group) => group.id == groupId);
     await _tellOlderApps(workspaceId);
   }

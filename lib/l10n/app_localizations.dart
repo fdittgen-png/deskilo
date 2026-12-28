@@ -120403,6 +120403,12 @@ abstract class AppLocalizations {
   /// **'WhatsApp group link'**
   String get workspaceWhatsappGroupLabel;
 
+  /// Answer to a Save of the workspace settings that enters a link while the group of that field is switched off or not for everybody. The field's name is workspaceWhatsappGroupLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.'**
+  String get workspaceWhatsappGroupNotShown;
+
   /// Section title of the WhatsApp-group block on the workspace settings screen (#231). WhatsApp is a brand name.
   ///
   /// In en, this message translates to:

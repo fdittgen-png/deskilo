@@ -79458,6 +79458,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get workspaceWhatsappGroupLabel => 'Enlace del grupo de WhatsApp';
 
   @override
+  String get workspaceWhatsappGroupNotShown =>
+      'No se guardó nada. El grupo del campo «Enlace del grupo de WhatsApp» está desactivado o es solo para algunas personas, por eso su enlace no se cambia aquí. Vacíe el campo para guardar el resto.';
+
+  @override
   String get workspaceWhatsappGroupTitle => 'Grupo de WhatsApp';
 
   @override

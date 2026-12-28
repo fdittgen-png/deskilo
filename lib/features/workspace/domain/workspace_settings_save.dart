@@ -68,6 +68,17 @@ class WorkspaceSettingsSave {
       };
 }
 
+/// A link was entered for the WhatsApp group while that group is switched off or not for everybody; nothing was written.
+class WhatsappGroupNotShown implements Exception {
+  const WhatsappGroupNotShown();
+
+  /// The SQLSTATE and the detail the server refuses with.
+  static const String sqlState = DkCode.dkx02, reason = 'whatsapp_group_not_shown';
+
+  @override
+  String toString() => 'WhatsappGroupNotShown: the WhatsApp group of the settings is not one everybody sees';
+}
+
 /// The settings changed on the server since the form was opened; nothing
 /// was written. The form keeps what was typed.
 class WorkspaceSettingsConflict implements Exception {

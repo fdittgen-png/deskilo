@@ -40587,6 +40587,7 @@
   "workspaceWhatsappGroupHelper": "Se muestra a los miembros para que puedan unirse al grupo de WhatsApp de la comunidad. Pegue el enlace de invitación del grupo (https://chat.whatsapp.com/…). Déjelo vacío para no mostrar nada.",
   "workspaceWhatsappGroupInvalid": "Debe ser un enlace de invitación de chat.whatsapp.com",
   "workspaceWhatsappGroupLabel": "Enlace del grupo de WhatsApp",
+  "workspaceWhatsappGroupNotShown": "No se guardó nada. El grupo del campo «Enlace del grupo de WhatsApp» está desactivado o es solo para algunas personas, por eso su enlace no se cambia aquí. Vacíe el campo para guardar el resto.",
   "workspaceWhatsappGroupTitle": "Grupo de WhatsApp",
   "workspaceXmlErrorInvalidPlan": "El plano del archivo no es válido: hay salas, mesas o puestos que se superponen o quedan fuera de su zona.",
   "workspaceXmlErrorInvalidValue": "El archivo contiene un valor no válido y no se puede importar.",

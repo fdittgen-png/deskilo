@@ -20,6 +20,13 @@ class WorkspaceSettingsForm {
   final timezone = TextEditingController();
   // #231 — the community's WhatsApp group invite link (directory, #232).
   final whatsappGroup = TextEditingController();
+
+  /// The link the form was opened with: it is not judged again, so an earlier one that is no whole invitation keeps no other
+  /// setting from being saved.
+  String storedWhatsappGroup = '';
+
+  /// Whether what stands in the field of the WhatsApp group may be sent.
+  bool acceptsWhatsappGroup(String link) => link == storedWhatsappGroup || WhatsappGroupRules.isValid(link);
   final workspaceAddress = TextEditingController();
   final invitationTemplate = TextEditingController();
   // 0040 — desk fill opacity percentage (20..100); rides the Save button.
@@ -79,7 +86,7 @@ class WorkspaceSettingsForm {
     defaultLocale = workspace.defaultLocale;
     paper.value = Paper.fromWire(workspace.paper);
     templateLang = languages.containsKey(defaultLocale) ? defaultLocale : 'en';
-    whatsappGroup.text = workspace.whatsappGroup;
+    whatsappGroup.text = storedWhatsappGroup = workspace.whatsappGroup;
     workspaceAddress.text = workspace.address;
     invitationTemplate.text = templateDrafts[templateLang] ?? '';
     deskOpacity = workspace.deskOpacity;
