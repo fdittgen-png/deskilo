@@ -150,7 +150,7 @@ create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new 
 $fn$;
 -- Restates the function [p_function] with each text of [p_pairs] replaced by the one after it; an anchor that is not there exactly
 -- once stops the file.
-create or replace function pg_temp.patch(p_function text, variadic p_pairs text[]) returns void language plpgsql as $fn$
+create or replace function pg_temp.patch(p_function text, p_pairs text[]) returns void language plpgsql as $fn$
 declare
   v text := pg_get_functiondef(p_function::regprocedure);
 begin
@@ -164,7 +164,7 @@ $fn$;
 
 -- the payments of an invoice: a dated one stands on its day, in the turn in which it was entered, so the ones before it keep their
 -- number and their share of a grouping
-select pg_temp.patch('public.invoice_standing_payments(uuid)',
+select pg_temp.patch('public.invoice_standing_payments(uuid)', array[
   $old$p.amount_cents::bigint as amount, p.matched_at,
 $old$,
   $new$p.amount_cents::bigint as amount, p.matched_at, p.booked_at,
@@ -193,16 +193,16 @@ $new$,
   $new$-- booked on another day than the money came: that day was closed, or lay before the invoice. Under the former rule, because
          -- it waited for its approval.
          case when s.rank = 1 and case when s.dated then l.category = 'payment' and l.occurred_on <> public.book_local_day(p_workspace_id, s.moment)
-                                       else public.book_local_day(p_workspace_id, s.moment) <> public.book_local_day(p_workspace_id, s.matched_at) end$new$);
+                                       else public.book_local_day(p_workspace_id, s.moment) <> public.book_local_day(p_workspace_id, s.matched_at) end$new$]);
 
 -- what the books knew when a period was closed: a dated payment was known from its entry, not from its day
-select pg_temp.patch('public.invoice_receipts(uuid, date, date)',
+select pg_temp.patch('public.invoice_receipts(uuid, date, date)', array[
   $old$join standing s on s.paid_at <= m.closed_at$old$,
   $new$join standing s on coalesce((select p.booked_at from public.invoice_match_payments p
-                                                 where p.invoice_id = s.invoice_id and p.payment_ledger_id = s.payment_ledger_id), s.paid_at) <= m.closed_at$new$);
+                                                 where p.invoice_id = s.invoice_id and p.payment_ledger_id = s.payment_ledger_id), s.paid_at) <= m.closed_at$new$]);
 
 -- the period check: a dated part pays the invoice from its day; the money leaves the account no earlier than it was put there
-select pg_temp.patch('public.period_check_moves(uuid, timestamp with time zone, timestamp with time zone)',
+select pg_temp.patch('public.period_check_moves(uuid, timestamp with time zone, timestamp with time zone)', array[
   $old$p.matched_at as taken_at,$old$,
   $new$case when p.booked_at is not null then greatest(p.matched_at, (select y.created_at from money y where y.id = p.payment_ledger_id))
                 else p.matched_at end as taken_at,$new$,
@@ -211,10 +211,10 @@ select pg_temp.patch('public.period_check_moves(uuid, timestamp with time zone, 
   $old$case when u.pays_at is not null then greatest(k.created_at, u.pays_at) end as kept_at$old$,
   $new$case when exists (select 1 from public.invoice_match_payments q
                                            where q.invoice_id = u.invoice_id and q.payment_ledger_id = u.money_id and q.booked_at is not null) then u.pays_at
-                             when u.pays_at is not null then greatest(k.created_at, u.pays_at) end as kept_at$new$);
+                             when u.pays_at is not null then greatest(k.created_at, u.pays_at) end as kept_at$new$]);
 
 -- the statement of a day
-select pg_temp.patch('public.customer_statement_items_of(uuid, uuid[], timestamp with time zone)',
+select pg_temp.patch('public.customer_statement_items_of(uuid, uuid[], timestamp with time zone)', array[
   $old$from public.invoice_members_match_payments_at(p_workspace_id, p_member_ids, p_cutoff) p$old$,
   $new$from public.invoice_members_counted_payments_at(p_workspace_id, p_member_ids, p_cutoff) p$new$,
   $old$p.event_id is not null
@@ -236,11 +236,11 @@ $new$,
 $old$,
   $new$             when d.total_cents < 0 then 'credit_note'
              when p.counted and (m.id is null or m.status = 'pending') then 'partly_paid'
-$new$);
-select pg_temp.patch('public.customer_statement_moves(uuid, uuid, jsonb, jsonb, timestamp with time zone, text)',
+$new$]);
+select pg_temp.patch('public.customer_statement_moves(uuid, uuid, jsonb, jsonb, timestamp with time zone, text)', array[
   $old$from public.invoice_members_match_payments_at($old$,
-  $new$from public.invoice_members_counted_payments_at($new$);
-select pg_temp.patch('public.customer_statement_period_v1(uuid, uuid, date, date)',
+  $new$from public.invoice_members_counted_payments_at($new$]);
+select pg_temp.patch('public.customer_statement_period_v1(uuid, uuid, date, date)', array[
   $old$      select h.at from public.invoice_match_history h
 $old$,
   $new$      select p.matched_at from public.invoice_match_payments p
@@ -249,10 +249,10 @@ $old$,
                                where i.workspace_id = p_workspace_id and i.member_id = any (public.member_records(p_member_id)))
       union all
       select h.at from public.invoice_match_history h
-$new$);
+$new$]);
 
 -- undoing a part: the order is the one of the entries, the day is the one it counts on
-select pg_temp.patch('public.bank_line_unmatch_part(uuid, uuid, bank_statement_lines, uuid, uuid, text, uuid)',
+select pg_temp.patch('public.bank_line_unmatch_part(uuid, uuid, bank_statement_lines, uuid, uuid, text, uuid)', array[
   $old$  select id into v_first from public.invoice_match_payments
    where invoice_id = v_invoice.id order by matched_at, id limit 1;$old$,
   $new$  select q.id into v_first from public.invoice_match_payments q
@@ -270,26 +270,26 @@ $new$,
   $old$select p.invoice_id, e.actor_member_id, p.matched_at into v_next,$old$,
   $new$select p.invoice_id, e.actor_member_id, coalesce(p.booked_at, p.matched_at) into v_next,$new$,
   $old$     order by p.matched_at desc, p.id desc limit 1;$old$,
-  $new$     order by coalesce(p.booked_at, p.matched_at) desc, p.id desc limit 1;$new$);
-select pg_temp.patch('public.counter_invoice_payment_reverse_v1(uuid, uuid, uuid, uuid, uuid)',
+  $new$     order by coalesce(p.booked_at, p.matched_at) desc, p.id desc limit 1;$new$]);
+select pg_temp.patch('public.counter_invoice_payment_reverse_v1(uuid, uuid, uuid, uuid, uuid)', array[
   $old$where p.invoice_id = v_inv.id order by p.matched_at, p.id limit 1;$old$,
   $new$where p.invoice_id = v_inv.id
    order by coalesce(p.booked_at, p.matched_at), p.matched_at, p.id limit 1;$new$,
   $old$case when p.id = v_first then p.matched_at$old$,
-  $new$case when p.id = v_first or p.booked_at is not null then p.matched_at$new$);
-select pg_temp.patch('public.unallocate_bank_line_v1(uuid, uuid, text, uuid)',
+  $new$case when p.id = v_first or p.booked_at is not null then p.matched_at$new$]);
+select pg_temp.patch('public.unallocate_bank_line_v1(uuid, uuid, text, uuid)', array[
   $old$     order by p.matched_at desc, p.id desc
 $old$,
   $new$     order by coalesce(p.booked_at, p.matched_at) desc, p.id desc
-$new$);
-select pg_temp.patch('public.bank_line_take_back(uuid, uuid, uuid, uuid, text, uuid)',
+$new$]);
+select pg_temp.patch('public.bank_line_take_back(uuid, uuid, uuid, uuid, text, uuid)', array[
   $old$select p.invoice_id, e.actor_member_id, p.matched_at into v_invoice,$old$,
   $new$select p.invoice_id, e.actor_member_id, coalesce(p.booked_at, p.matched_at) into v_invoice,$new$,
   $old$order by p.matched_at desc, p.id desc limit 1;$old$,
-  $new$order by coalesce(p.booked_at, p.matched_at) desc, p.id desc limit 1;$new$);
+  $new$order by coalesce(p.booked_at, p.matched_at) desc, p.id desc limit 1;$new$]);
 
 -- the deposit of an order: its day comes from the rule above, not from a second copy of it
-select pg_temp.patch('public.order_deposit_make(uuid)',
+select pg_temp.patch('public.order_deposit_make(uuid)', array[
   $old$  -- the VAT falls due on the day the money came in, which the return reads from the assignment; where the books of that day
   -- are closed it stays in the open period, as any payment that is assigned late
   select (v_ledger.occurred_on + time '12:00') at time zone w.timezone into v_at from public.workspaces w
@@ -303,6 +303,6 @@ $old$,
   $new$$new$,
   $old$  v_at timestamptz;
 $old$,
-  $new$$new$);
+  $new$$new$]);
 
 select public.set_deskilo_schema_version(1480);

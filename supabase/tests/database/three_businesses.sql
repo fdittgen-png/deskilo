@@ -1269,9 +1269,11 @@ end $do$;
 select matches(pg_temp.id('asked: money of 30 July'), '^ERR DKB08 ', 'a payment dated in the closed July is refused');
 select is((select string_agg(case when p.reopened_at is null then 'closed' else 'opened again: ' || p.reopen_reason end, '; ' order by p.closed_at) from public.book_periods p
   where p.workspace_id = pg_temp.u(102) and p.period_from = '2027-07-01'), 'opened again: Virement de Fay Vert du 30 juillet oublié; closed', 'B: July was opened again with its reason, and is closed');
-select is(pg_temp.id('check after the correction')::jsonb ->> 'state', 'clean', 'B: the check finds no difference after the correction');
-select is(pg_temp.changed('2027-07-01'), '2 money: in 40.00, out 295.48, fees 0.00, now in 102.00, out 295.48, fees 0.00',
-  'the corrections change one answer for July, the money of B; the statement of 31 July still reads as on that day, when Fay was open');
+select is((select string_agg(k || ' ' || (d ->> 'reason'), ', ' order by k collate "C") from jsonb_each(pg_temp.id('check after the correction')::jsonb) e(k, v)
+  cross join lateral jsonb_array_elements(case when jsonb_typeof(v) = 'object' and jsonb_typeof(v -> 'differences') = 'array' then v -> 'differences' else '[]' end) d),
+  'exports changed_after_export', 'B: after the correction the check says one thing: the books of July changed after their export, so they are exported again');
+select is(pg_temp.changed('2027-07-01'), '2 money: in 40.00, out 295.48, fees 0.00, now in 102.00, out 295.48, fees 0.00' || E'\n' || '2 open: customers: Fay VERT 62.00; suppliers: nothing, now customers: nothing; suppliers: nothing',
+  'the corrections change two answers for July, the money of B and what Fay owed on the 31st: the statement of a day agrees with its journal');
 update as_closed set answer = 'in 102.00, out 295.48, fees 0.00' where month = '2027-07-01' and business = 2 and question = 'money';
 
 do $do$
@@ -1360,7 +1362,8 @@ select is((select string_agg(k || ' ' || (v::jsonb ->> 'state'), ', ' order by k
 select is((select string_agg(format('%s %s to %s', n, p.period_from, p.period_to), '; ' order by n, p.period_from) from generate_series(1, 3) n
   join public.book_periods p on p.workspace_id = pg_temp.u(100 + n) and p.reopened_at is null), (select string_agg(format('%s %s to %s', n, m::date, (m + interval '1 month - 1 day')::date), '; ' order by n, m)
     from generate_series(1, 3) n, generate_series('2027-06-01'::timestamp, '2027-08-01', '1 month') m), 'the three months are closed in all three');
-select is(pg_temp.changed(m), '', format('every answer for %s reads as it did when the month was closed', to_char(m, 'YYYY-MM'))) from (values ('2027-06-01'::date), ('2027-07-01')) x(m);
+select is(pg_temp.changed(m), case m when '2027-07-01' then '2 open: customers: Fay VERT 62.00; suppliers: nothing, now customers: nothing; suppliers: nothing' else '' end,
+  format('every answer for %s reads as it did when the month was closed, but for what Fay owed at the end of July', to_char(m, 'YYYY-MM'))) from (values ('2027-06-01'::date), ('2027-07-01')) x(m);
 
 select * from finish();
 rollback;
