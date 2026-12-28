@@ -8688,6 +8688,29 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 
 **Siehe auch:** [Umsatzsteuer-ID](#umsatzsteuer-id) · [Registernummer](#registernummer)
 
+<!-- anchor: user.money.vat.flat-rate -->
+### Pauschalregelung in Italien
+
+**Zielgruppe:** Inhaber
+
+Ein italienischer Betrieb, der keine Umsatzsteuer berechnet, gibt an, welche Pauschalregelung für ihn gilt. Die Antwort bestimmt den Hinweis auf seinen Rechnungen und den Code der Regelung in seinen E-Rechnungen.
+
+**Schritte**
+
+1. Öffnen Sie [Rechtliche Identität & E-Rechnung](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+2. Wählen Sie unter **Berechnen Sie Umsatzsteuer?** eine der beiden Antworten ohne Umsatzsteuer.
+3. Lassen Sie unter **Welche Pauschalregelung gilt für Sie?** **Die gewöhnliche oder keine** stehen, oder wählen Sie **Die für Vereine (Art. 86 des Gesetzesdekrets 117/2017)**.
+4. Tippen Sie auf **Speichern**.
+
+**Gut zu wissen**
+
+- Die Frage erscheint nur bei einem Betrieb in Italien, der keine Umsatzsteuer berechnet. Ohne Ihre Wahl gilt die gewöhnliche Regelung.
+- Art. 86 gilt für eingetragene Freiwilligenorganisationen und Vereine zur sozialen Förderung, die ihn gewählt haben. Die App prüft es nicht: Entscheiden Sie das mit Ihrer Beratung.
+- Mit Art. 86 druckt die Rechnung den Verweis auf diesen Artikel. Eine E-Rechnung, die ab dem 11. Januar 2027 geschrieben wird, nennt den Code RF21; eine frühere nennt RF19, weil das Format bis dahin keinen anderen kennt.
+- Eine Rechnung behält die Regelung, mit der sie ausgestellt wurde, und ihre Gutschrift nennt dieselbe, gleich was Sie später wählen.
+
+**Siehe auch:** [Grund der Steuerbefreiung](#grund-der-steuerbefreiung) · [Steuerregime](#steuerregime)
+
 <!-- anchor: user.money.vat.reverse-charge -->
 ### Reverse-Charge für EU-Unternehmen
 
@@ -8777,6 +8800,7 @@ Die Umsatzsteuer jeder Rechnung entsteht an dem Tag, den das Gesetz Ihres Landes
 - Die Wahl wird auf jeder Rechnung gedruckt und bestimmt gleichermaßen die [Umsatzsteuererklärung](#die-umsatzsteuer-voranmeldung-vorbereiten), den Umsatzsteuerbericht und die FEC- und DATEV-Exporte; DATEV erhält das Datum der Steuerperiode in Feld 116.
 - Welche Option für Sie gilt, ist eine steuerliche Frage für Ihre Buchhaltung.
 - Eine Rechnung behält die Regel, die sie aufgedruckt hat: auf Zahlungseingänge ausgestellt, wartet sie auf das Geld; mit der Option für die Sollbesteuerung entsteht die Steuer bei Ausstellung, gleich was der Bereich später wählt.
+- In Italien steht es auch in der E-Rechnung, wenn Sie die Umsatzsteuer erst bei Zahlung abführen: die Regelung RF17 und eine Steuer, die später fällig wird. Sie folgt der Regel, mit der die Rechnung ausgestellt wurde, wie der gedruckte Satz.
 
 **Siehe auch:** [Die Umsatzsteuer-Voranmeldung vorbereiten](#die-umsatzsteuer-voranmeldung-vorbereiten) · [Waren und Dienstleistungen in Frankreich](#waren-und-dienstleistungen-in-frankreich)
 
@@ -8871,6 +8895,7 @@ Wenn keine Umsatzsteuer berechnet wird, verlangt das Gesetz meist, dass der Grun
 
 - Die App schlägt den üblichen Satz vor. Ihre Steuerberatung bestätigt, dass er für Sie gilt.
 - Der Satz steht auf jeder Rechnung ohne Umsatzsteuer, auch auf denen eines kleinen Unternehmens. Die App stellt diese Rechnungen selbst aus.
+- In Italien nennen die Sätze zur Pauschalregelung und zur Umsatzsteuer bei Zahlung ab dem 1. Januar 2027 das neue Gesetz. Ein bis zum 31. Dezember 2026 ausgestelltes Dokument behält seinen Satz, auch auf einer Kopie und auf einer späteren Gutschrift.
 
 **Siehe auch:** [Steuerregime](#steuerregime)
 
@@ -9269,6 +9294,7 @@ Sie möchten eine ausgestellte Rechnung in ihrer maschinenlesbaren Form übergeb
 - Eine Rechnung, die signiert wurde, bevor Sie Ihre Identität vervollständigt haben, behält, womit sie ausgestellt wurde. Markieren Sie sie als fehlerhaft und stellen Sie eine Ersatzrechnung aus, wenn es darauf ankommt.
 - Welchen Weg ein Kunde nutzen muss, hängt von Ihrem Land und vom Kunden ab. Klären Sie das mit Ihrer Buchhaltung.
 - Geht die Antwort der Plattform verloren, nachdem das Dokument möglicherweise gesendet wurde, zeigt die Rechnung **Ergebnis unbekannt** und **Senden** wird nicht mehr angeboten. Prüfen Sie den Eintrag der Plattform, tippen Sie dann auf **Festhalten, was passiert ist** und geben Sie an, was Sie gefunden haben, woher Sie sicher sind und was Sie geprüft haben. Wer Rechnungen ausstellen darf, kann das einmal tun; dabei wird nichts gesendet.
+- Eine Rechnung, die gesendet wurde, wird nicht neu geschrieben: Senden Sie sie erneut, gilt die Datei, die hinausging, auch wenn sich die Regeln seither geändert haben. Hat die Plattform sie abgelehnt, berichtigen Sie den Fehler und senden Sie erneut: Eine neue Datei geht hinaus, und die abgelehnte bleibt aufbewahrt.
 
 **Siehe auch:** [Die E-Rechnungs-Plattform](#die-e-rechnungs-plattform) · [Der Bildschirm Rechnungsstellung](#der-bildschirm-rechnungsstellung)
 

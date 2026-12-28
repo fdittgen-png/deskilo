@@ -191,7 +191,7 @@ class _FlatRateChoice extends StatelessWidget {
         Row(
           children: [
             Expanded(child: Text(l10n.flatRateQuestion, style: Theme.of(context).textTheme.titleSmall)),
-            HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatRegime),
+            HelpDot(l10n.helpTopicVat, anchor: MoneyHelpAnchor.moneyVatFlatRate),
           ],
         ),
         RadioGroup<String>(

@@ -188,6 +188,9 @@ abstract final class MoneyHelpAnchor {
   /// The statutory sentence a seller who charges no VAT prints.
   static const moneyVatExemptionReason = 'user.money.vat.exemption-reason';
 
+  /// Which flat-rate regime an Italian business without VAT is under.
+  static const moneyVatFlatRate = 'user.money.vat.flat-rate';
+
   /// The work list of a project: its filters, what the totals cover, the file, the sheet and the way to an invoice.
   static const invoicingProjectReport = 'user.invoicing.project-report';
 }

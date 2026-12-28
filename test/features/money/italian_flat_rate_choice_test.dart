@@ -2,6 +2,8 @@
 //
 // An Italian association without VAT that is under art. 86 says so on paper and in its electronic invoice. Both read what the
 // invoice froze; the file has the code of that regime only from the day the exchange system takes it.
+import 'package:deskilo/core/help/help_anchors.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
 import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
@@ -199,6 +201,11 @@ void main() {
 
     testWidgets('starts at the ordinary regime, and art. 86 shows its note', (tester) async {
       await show(tester, 'IT', VatRegime.exempt);
+      expect(
+        find.byWidgetPredicate((w) => w is HelpDot && w.anchor == MoneyHelpAnchor.moneyVatFlatRate),
+        findsOneWidget,
+        reason: 'the symbol of the question opens the section about it',
+      );
       expect(tester.widget<RadioGroup<String>>(question).groupValue, '');
       expect(tester.widget<Text>(note).data, isNot(contains('art. 86')));
       await tester.tap(find.byKey(const ValueKey('test-flat-rate-associations')));

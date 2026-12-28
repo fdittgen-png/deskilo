@@ -288,6 +288,7 @@ _none — all ids are new_
 - `user.money.vat.number` (VAT number)
 - `user.money.vat.account` (VAT account)
 - `user.money.vat.exemption-reason` (Reason no VAT is charged)
+- `user.money.vat.flat-rate` (Flat-rate regime in Italy)
 - `user.money.legal.legal-id` (Company registration number)
 - `user.money.legal.address` (Structured address)
 - `user.money.einvoice.overview` (The e-invoicing platform)
