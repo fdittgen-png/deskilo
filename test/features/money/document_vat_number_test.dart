@@ -216,6 +216,12 @@ void main() {
     expect(_key('goods-abroad'), findsNothing);
   });
 
+  test('a Greek number is the same one whether it begins with EL or with GR', () {
+    const numbers = [(vatId: _first, country: 'FR'), (vatId: 'EL123456789', country: 'GR')];
+    expect(vatIdAmong(numbers, 'GR 123 456 789')?.vatId, 'EL123456789');
+    expect(vatIdAmong(numbers, 'GR 123 456 780'), isNull);
+  });
+
   test('another customer on the form takes the chosen number of the one before away', () {
     final order = OrderEditorForm(null), quote = QuoteEditorForm(null);
     order

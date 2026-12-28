@@ -74,8 +74,10 @@ abstract interface class CustomerVatNumberRepository {
   Future<CustomerVatNumbers> remove(String workspaceId, String subjectId, String numberId);
 }
 
-/// [vatId] in capitals without spaces and signs, to compare two of them.
-String bareVatId(String vatId) => vatId.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '');
+/// [vatId] in capitals without spaces and signs, to compare two of them. A Greek number begins with EL, and with GR when it was
+/// written with the country's code: both are one number, as the server reads them.
+String bareVatId(String vatId) =>
+    vatId.toUpperCase().replaceAll(RegExp('[^A-Z0-9]'), '').replaceFirst(RegExp('^GR(?=[0-9])'), 'EL');
 
 /// The two letters [vatId] begins with; '' for a number that names no country.
 String vatIdPrefix(String vatId) => RegExp('^[A-Z]{2}').stringMatch(bareVatId(vatId)) ?? '';
