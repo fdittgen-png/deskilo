@@ -4,7 +4,10 @@
 // invoice never changes.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/money/standalone/demo_goods_proofs.dart';
+import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/features/money/domain/goods_proof.dart';
+import 'package:deskilo/features/workspace/domain/member.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -92,5 +95,29 @@ void main() {
     invoices.add(_invoice('F-6', [('export', 'CH', 'business', '2026-01-31')], voided: true));
     expect((await proofs.ofInvoice(_ws, 'F-6')).asks, isFalse);
     await expectLater(proofs.record(_ws, 'F-6', _paper(GoodsProofKind.exitCertificate, 'Zoll')), _refused('closed'));
+  });
+
+  test('who sees the finances reads the papers, and only who issues invoices records one', () async {
+    /// The proofs as a member with [rights] meets them.
+    DemoGoodsProofs as(List<String> rights) {
+      final business = FakeWorkspaceRepository(
+        workspaces: [
+          Workspace(id: _ws, name: 'Atelier', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'GOODCODE22',
+              rolePermissions: {'member': rights}),
+        ],
+      )..myMember = const Member(id: 'm-2', workspaceId: _ws, userId: 'u-2', isAdmin: false, isOwner: false, status: MemberStatus.active);
+      return DemoGoodsProofs(() => business, () => DateTime(2026, 3, 2, 10), () => invoices);
+    }
+
+    final refused = throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dkn01));
+    final reader = as(const ['viewFinances']);
+    expect((await reader.ofInvoice(_ws, 'F-1')).may, isFalse);
+    expect(await reader.missing(_ws), hasLength(4));
+    await expectLater(reader.record(_ws, 'F-1', _paper(GoodsProofKind.transport, 'Nord Fracht')), refused);
+    await expectLater(reader.withdraw(_ws, 'proof-1', 'A wrong number'), refused);
+    await expectLater(as(const []).ofInvoice(_ws, 'F-1'), refused);
+    final issuer = as(const ['issueInvoices']);
+    expect((await issuer.ofInvoice(_ws, 'F-1')).may, isTrue);
+    expect((await issuer.record(_ws, 'F-1', _paper(GoodsProofKind.transport, 'Nord Fracht'))).records, hasLength(1));
   });
 }

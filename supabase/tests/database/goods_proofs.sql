@@ -2,7 +2,7 @@
 -- The proofs of goods invoiced without VAT (1487): which papers are enough, who records and withdraws one, what stays as it was,
 -- and what stands in "What needs you". Rolled back.
 begin;
-select plan(62);
+select plan(67);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b5' || lpad(n::text, 4, '0'))::uuid;
@@ -172,5 +172,25 @@ select is(pg_temp.paper(1, 304, 'transport', 'Nord Fracht', p_to => 'DE'), 'ERR 
 do $$ begin perform public.member_records_erase(pg_temp.u(101), pg_temp.u(210)); end $$;
 select is((select count(*)::int from public.goods_proof_records r where r.invoice_id = pg_temp.u(301)), 2, 'erasing the customer keeps the proofs of its invoices');
 select is((select decision from public.member_column_decisions where table_name = 'goods_proof_records' and column_name = 'recorded_by_member_id'), 'stays', 'a joined record keeps who recorded');
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"billingCustomers": true}' where id = pg_temp.u(101);
+-- a record without an account recorded a paper, and is joined to another one
+insert into public.members (id, workspace_id, is_owner, is_admin, status, joined_at) values (pg_temp.u(211), pg_temp.u(101), false, false, 'exited', '2026-01-01');
+insert into public.goods_proof_records (workspace_id, invoice_id, country_to, kind, issuer, reference, paper_on, note, recorded_by_member_id, recorded_on)
+values (pg_temp.u(101), pg_temp.u(301), 'DE', 'insurance', 'Assur', 'J-1', '2026-02-01', '', pg_temp.u(211), '2026-02-02');
+create temp table joined as select pg_temp.run_as(1, format('select public.records_join_v1(%L, %L, %L, %L, %L)::text', pg_temp.u(101), pg_temp.u(203), pg_temp.u(211),
+  pg_temp.run_as(1, format('select public.records_join_preview_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.u(203), pg_temp.u(211)))::jsonb -> 'one_stays' ->> 'revision', pg_temp.u(901))) said;
+select is((select joined_into from public.members where id = pg_temp.u(211)), pg_temp.u(203), 'two records of a person are joined: ' || (select left(said, 120) from joined));
+select is((select recorded_by_member_id from public.goods_proof_records where reference = 'J-1'), pg_temp.u(211), 'and the paper still says which record recorded it');
+
+-- ── an invoice or a business that goes takes its papers along ──
+select isnt((select count(*)::int from public.goods_proof_records r where r.invoice_id = pg_temp.u(304)), 0, 'an invoice with papers');
+-- an issued invoice has a guard of its own that keeps it; it is set aside here to look at the one of the papers
+alter table public.invoices disable trigger user;
+delete from public.invoices where id = pg_temp.u(304);
+select is((select count(*)::int from public.goods_proof_records r where r.invoice_id = pg_temp.u(304)), 0, 'takes them along when it is deleted');
+-- the business goes with its last owner
+alter table public.members disable trigger members_protect_last_owner;
+delete from public.workspaces where id = pg_temp.u(101);
+select is((select count(*)::int from public.goods_proof_records r where r.workspace_id = pg_temp.u(101)), 0, 'and so does a business');
 select * from finish();
 rollback;
