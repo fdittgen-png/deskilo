@@ -39,7 +39,7 @@ begin
   perform public.order_payment_refused(v_o, p_amount_cents);
 
   if p_deposit_vat_minor is not null then
-    v_shown := public.order_deposit_worked(v_o, p_amount_cents, v_actor);
+    v_shown := public.order_deposit_worked(v_o, p_amount_cents, v_actor, p_paid_on);
     if v_shown ->> 'state' <> 'made' or (v_shown ->> 'vat_minor')::bigint <> p_deposit_vat_minor then
       perform public.refuse('DKQ02', jsonb_build_object('vat_minor', v_shown -> 'vat_minor'), 'the VAT of the deposit invoice changed since it was shown');
     end if;

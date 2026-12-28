@@ -7167,14 +7167,14 @@ routine public.order_delivery_policy_check(p_order_id uuid, p_lines jsonb) -> vo
 routine public.order_deposit_applies(p_order customer_orders) -> boolean | function | definer | stable | exec:service_role | body:80ce32c7d188
 routine public.order_deposit_asked_refused(p_order customer_orders, p_amount bigint) -> void | function | definer | stable | exec:service_role | body:f73aef9f0879
 routine public.order_deposit_draft_lines(p_order customer_orders, p_draft_id uuid, p_percent numeric, p_amount bigint) -> jsonb | function | definer | stable | exec:service_role | body:5e552870ae7e
-routine public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:422c833af255
-routine public.order_deposit_make(p_ledger_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:d693a5fd3973
+routine public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid, p_day date) -> uuid | function | definer | volatile | exec:service_role | body:f82542909e04
+routine public.order_deposit_make(p_ledger_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3e438364e377
 routine public.order_deposit_on_credit() -> trigger | function | definer | volatile | exec:service_role | body:2affc0e4c770
 routine public.order_deposit_on_reversal() -> trigger | function | definer | volatile | exec:service_role | body:418e65b190db
 routine public.order_deposit_order(p_workspace_id uuid, p_order_id uuid) -> customer_orders | function | definer | volatile | exec:service_role | body:5ec4ae314245
 routine public.order_deposit_payment_back(p_ledger_id uuid) -> void | function | definer | volatile | exec:service_role | body:27add6bd9559
 routine public.order_deposit_unpaid_refused(p_order customer_orders) -> void | function | definer | stable | exec:service_role | body:4faf8cd0d8d9
-routine public.order_deposit_worked(p_order customer_orders, p_amount bigint, p_actor_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:b8e52b79e9ca
+routine public.order_deposit_worked(p_order customer_orders, p_amount bigint, p_actor_id uuid, p_day date) -> jsonb | function | definer | volatile | exec:service_role | body:776fa995e122
 routine public.order_deposits_json(p_order customer_orders) -> jsonb | function | definer | stable | exec:service_role | body:fa52c9be7d82
 routine public.order_deposits_standing(p_order_id uuid, p_quote_id uuid) -> SETOF customer_quote_deposits | function | definer | stable | exec:service_role | body:6fde57d3dd56
 routine public.order_deposits_standing_minor(p_order customer_orders) -> bigint | function | definer | stable | exec:service_role | body:c0b8680db0d2
@@ -7183,7 +7183,7 @@ routine public.order_draft_guard() -> trigger | function | invoker | volatile | 
 routine public.order_goods_left(p_order_id uuid) -> TABLE(line_id text, item_id uuid, unit text, quantity_left numeric) | function | definer | stable | exec:service_role | body:f5e7183aeb98
 routine public.order_line_price(p_workspace_id uuid, p_member_id uuid, p_item_id uuid, p_variant_id uuid, p_unit text, p_on date, p_currency text, p_discount numeric) -> jsonb | function | definer | stable | exec:service_role | body:f42e670f9741
 routine public.order_line_price_v1(p_workspace_id uuid, p_member_id uuid, p_item_id uuid, p_variant_id uuid, p_unit text, p_quantity numeric, p_on_date date, p_currency text, p_discount_percent numeric) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0c9ccb6c69c1
-routine public.order_payment_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_amount_minor bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:17007ae6557e
+routine public.order_payment_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_amount_minor bigint, p_paid_on date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4f543abd35a
 routine public.order_payment_hold(p_ledger_id uuid) -> void | function | definer | volatile | exec:service_role | body:5d2715a21a2e
 routine public.order_payment_refused(p_order customer_orders, p_amount bigint) -> void | function | definer | stable | exec:service_role | body:1d5fefcd3f31
 routine public.order_revision_confirmed(p_order_id uuid) -> customer_order_revisions | function | definer | stable | exec:service_role | body:1a136e1d0ec3
@@ -7543,7 +7543,7 @@ routine public.record_member_reimbursement_v1(p_workspace_id uuid, p_obligation_
 routine public.record_national_channel_acceptance_v1(p_workspace_id uuid, p_country text, p_channel text, p_environment text, p_receipt jsonb, p_accepted_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:service_role | body:6148c5f781af
 routine public.record_numbers_return(p_stays uuid, p_goes uuid, p_taken jsonb) -> void | function | definer | volatile | exec:service_role | body:94dd6cbc7718
 routine public.record_numbers_take(p_workspace uuid, p_stays uuid, p_goes uuid, p_keys jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:6df846ba1e16
-routine public.record_order_payment_v1(p_workspace_id uuid, p_order_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid, p_deposit_vat_minor bigint) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:a49715acdea4
+routine public.record_order_payment_v1(p_workspace_id uuid, p_order_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid, p_deposit_vat_minor bigint) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:817604f88b71
 routine public.record_payment(p_workspace_id uuid, p_member_id uuid, p_amount_cents integer, p_note text, p_method text, p_paid_on date, p_period text, p_invoice_ids uuid[], p_request_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:8b80dab17257
 routine public.record_places_fit(p_member uuid, p_ids uuid[]) -> boolean | function | definer | volatile | exec:service_role | body:c1c5f29477fb
 routine public.record_privacy_incident(p_workspace_id uuid, p_kind text, p_note text) -> integer | function | definer | volatile | exec:authenticated,service_role | body:9601cdaa88e2

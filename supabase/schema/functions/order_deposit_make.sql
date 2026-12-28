@@ -32,7 +32,7 @@ begin
   select m.* into v_actor from public.members m join public.customer_order_advances(v_o) a on a.actor_member_id = m.id
    where a.event_id = v_link.event_id;
   begin
-    v_invoice := public.order_deposit_issue(v_o, v_actor, v_ledger.amount_cents, p_ledger_id);
+    v_invoice := public.order_deposit_issue(v_o, v_actor, v_ledger.amount_cents, p_ledger_id, v_ledger.occurred_on);
   exception when sqlstate 'DKI01' then
     get stacked diagnostics v_message = message_text, v_detail = pg_exception_detail;
     if v_message <> 'invoice_essentials_missing' then raise; end if;

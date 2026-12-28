@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.order_payment_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_amount_minor bigint)
+CREATE OR REPLACE FUNCTION public.order_payment_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_amount_minor bigint, p_paid_on date DEFAULT NULL::date)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -16,6 +16,6 @@ begin
     perform public.refuse('DKQ06', jsonb_build_object('field', 'amount'), 'a payment is above zero');
   end if;
   perform public.order_payment_refused(v_o, p_amount_minor);
-  return public.order_deposit_worked(v_o, p_amount_minor, v_actor.id);
+  return public.order_deposit_worked(v_o, p_amount_minor, v_actor.id, p_paid_on);
 end
 $function$

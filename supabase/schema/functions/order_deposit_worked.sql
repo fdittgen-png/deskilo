@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.order_deposit_worked(p_order customer_orders, p_amount bigint, p_actor_id uuid)
+CREATE OR REPLACE FUNCTION public.order_deposit_worked(p_order customer_orders, p_amount bigint, p_actor_id uuid, p_day date)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -19,7 +19,7 @@ begin
   end if;
   select * into v_actor from public.members m where m.id = p_actor_id;
   begin
-    v_invoice := public.order_deposit_issue(p_order, v_actor, p_amount, null);
+    v_invoice := public.order_deposit_issue(p_order, v_actor, p_amount, null, p_day);
     select i.total_cents - (select sum(public.invoice_line_net_cents(l)) from jsonb_array_elements(i.lines) l), i.currency into v_vat, v_currency from public.invoices i where i.id = v_invoice;
     raise exception using message = 'order deposit dry run', errcode = 'DKI02';
   exception

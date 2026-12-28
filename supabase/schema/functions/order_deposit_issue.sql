@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid)
+CREATE OR REPLACE FUNCTION public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid, p_day date)
  RETURNS uuid
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -15,7 +15,7 @@ declare
 begin
   insert into public.standalone_invoice_drafts
     (id, workspace_id, subject_member_id, service_date, due_on, purchase_order, lines, deposit_order_id)
-  values (v_id, p_order.workspace_id, p_order.subject_member_id, v_today, v_today, v_rev.buyer_reference,
+  values (v_id, p_order.workspace_id, p_order.subject_member_id, least(v_today, p_day), v_today, v_rev.buyer_reference,
           public.order_deposit_draft_lines(p_order, v_id, null, p_amount) -> 'lines', p_order.id)
   returning * into v_draft;
   perform pg_advisory_xact_lock(hashtext(p_order.workspace_id::text));

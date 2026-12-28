@@ -5,7 +5,7 @@
 -- is not known, nothing changes. What the issuer misses is kept on the payment, and a command makes the deposit later, once.
 -- A payment taken back credits its deposit in full. Rolled back.
 begin;
-select plan(60);
+select plan(66);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00568110' || lpad(n::text, 4, '0'))::uuid;
@@ -193,6 +193,8 @@ select is((select i.issuer_member_id = pg_temp.u(201) from public.invoices i joi
             where d.order_id = current_setting('dep.a')::uuid), true, 'in the name of who recorded the payment');
 select is((select (p.matched_at at time zone 'Europe/Paris')::date from public.invoice_match_payments p where p.payment_ledger_id = current_setting('dep.l1')::uuid),
   pg_temp.today() - 40, 'its VAT falls due on the day the money came in');
+select is((select coalesce(i.service_date::text, 'none') || '|' || coalesce(i.period, 'none') || '|' || coalesce(i.title, 'none') || '|' || coalesce(i.lines #>> '{0,commercial,tax_facts,tax_point}', 'none') from public.invoices i join public.customer_quote_deposits d on d.invoice_id = i.id
+            where d.order_id = current_setting('dep.a')::uuid), (pg_temp.today() - 40) || '|none|' || (pg_temp.today() - 40) || '|' || (pg_temp.today() - 40), 'its deposit invoice states the day the money came in');
 select is(pg_temp.payment(current_setting('dep.a')) ->> 'advance_minor', '0', 'the payment has nothing left');
 select is((select jsonb_agg(x - 'invoice_id' - 'number' - 'asked_on') from jsonb_array_elements(pg_temp.payment(current_setting('dep.a')) -> 'deposits') x),
   jsonb_build_array(jsonb_build_object('from_payment', true, 'amount_minor', 30000, 'vat_minor', 5000, 'due_minor', 0)), 'the order names its deposit');
@@ -447,6 +449,54 @@ do $$ declare v_o text; v_line jsonb := current_setting('dep.lamp')::jsonb || '{
   perform set_config('dep.rest', pg_temp.run_as(1, format('select public.close_customer_order_rest_v1(%L, %L, 1, ''no more'', %L)::text', pg_temp.u(101), v_o, pg_temp.u(782))), false);
 end $$;
 select is(current_setting('dep.rest'), 'ERR DKQ16 advance,1000', 'the rest is not closed below what a payment and its deposit hold');
+
+-- ── the VAT rate changes between the day of the money and today ──
+do $$ begin
+  perform set_config('dep.paid_on', (pg_temp.today() - 40)::text, false);
+  -- the reduced rate is 12 % since ten days
+  update public.vat_rates set valid_to = pg_temp.today() - 10 where id = pg_temp.u(302);
+  insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from, supersedes_id)
+  values (pg_temp.u(309), pg_temp.u(101), 'Réduit 12 %', 12, 'S', false, true, pg_temp.today() - 10, pg_temp.u(302));
+  perform set_config('dep.r', pg_temp.new_order(jsonb_build_array(pg_temp.line('110', 302))), false);
+end $$;
+create function pg_temp.told_vat(p_o text, p_cents int, p_day text) returns text language sql as $$
+  select pg_temp.run_as(1, format('select public.order_payment_deposit_v1(%L, %L, %s%s) ->> ''vat_minor''', pg_temp.u(101), p_o, p_cents, p_day))
+$$;
+-- records [p_cents] of order [p_o] with the VAT [p_vat] the page showed
+create function pg_temp.pay_shown(p_o text, p_cents int, p_vat int, p_r int) returns text language sql as $$
+  select pg_temp.run_as(1, format('select public.record_order_payment_v1(%L, %L, %s, ''bank_transfer'', %L::date, ''Deposit'', %L, %s)::text',
+    pg_temp.u(101), p_o, p_cents, current_setting('dep.paid_on'), pg_temp.u(p_r), p_vat))
+$$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+select is(pg_temp.told_vat(current_setting('dep.r'), 11000, format(', %L', pg_temp.today() - 40)) || '|' || pg_temp.told_vat(current_setting('dep.r'), 11000, ''), '1000|1179',
+  'the page reads the VAT of the day the money came in, and that of today where no day is named');
+select is(pg_temp.pay_shown(current_setting('dep.r'), 11000, 1179, 791), 'ERR DKQ02 {"vat_minor": 1000}', 'the recording checks the VAT of that same day');
+do $$ begin perform set_config('dep.l16', pg_temp.confirmed(pg_temp.pay_shown(current_setting('dep.r'), 11000, 1000, 791))::text, false); end $$;
+select is(pg_temp.deposit_of(current_setting('dep.l16')::uuid), '11000|1000|0|false', 'and the deposit invoice has the VAT that was shown');
+
+-- ── the books of the day of the money are closed before its invoice is made ──
+do $$ begin
+  update public.workspaces set feature_flags = feature_flags || '{"accountingBook": true, "accountingPeriods": true}' where id = pg_temp.u(101);
+  perform set_config('dep.s', pg_temp.new_order(jsonb_build_array(pg_temp.line('200'))), false);
+  -- confirmed while the issuer misses the details of the business; a second payment still waits for its confirmation
+  update public.workspaces set legal_id = '', vat_id = '', address = '', street = '', city = '', postal_code = '' where id = pg_temp.u(101);
+  perform set_config('dep.l17', pg_temp.paid(current_setting('dep.s'), 12000, 795)::text, false);
+  perform set_config('dep.e18', pg_temp.must(1, pg_temp.pay_sql(current_setting('dep.s'), 1000, 796)), false);
+  perform pg_temp.must(1, format('select public.close_book_period_v1(%L, %L, %L)::text', pg_temp.u(101), pg_temp.today() - 41, pg_temp.today() - 39));
+  update public.workspaces set legal_id = '30326504500014', vat_id = 'FR40303265045', address = '4 avenue de Castelnau, 34120 Pézenas',
+         street = '4 avenue de Castelnau', city = 'Pézenas', postal_code = '34120' where id = pg_temp.u(101);
+end $$;
+select is(left(pg_temp.pay(current_setting('dep.s'), 1000, 797), 9) || '|' || left(pg_temp.run_as(2, pg_temp.accept_sql(current_setting('dep.e18'))), 9) || '|' || pg_temp.deposits(current_setting('dep.s')),
+  'ERR DKB08|ERR DKB08|0', 'a payment of a day in closed books is neither recorded nor confirmed, and makes no invoice');
+do $$ begin
+  perform pg_temp.must(1, format('select public.make_order_deposit_v1(%L, %L, %L)::text', pg_temp.u(101), current_setting('dep.s'), current_setting('dep.l17')));
+end $$;
+select is((select pg_temp.deposit_of(current_setting('dep.l17')::uuid) || '|' || i.service_date || '|' || (i.issued_at at time zone 'Europe/Paris')::date || '|' || (p.matched_at at time zone 'Europe/Paris')::date
+             from public.customer_quote_deposits d join public.invoices i on i.id = d.invoice_id join public.invoice_match_payments p on p.invoice_id = i.id
+            where d.payment_ledger_id = current_setting('dep.l17')::uuid),
+  '12000|2000|0|false|' || (pg_temp.today() - 40) || '|' || pg_temp.today() || '|' || pg_temp.today(),
+  'one confirmed before gets its invoice today with the day of the money, and its VAT stays in the open period');
+select set_config('dep.paid_on', '', false);
 
 -- ── a country without a known deposit invoice ──
 delete from public.tax_reference where domain = 'issuing_gate' and key = 'quote_deposit' and country = 'FR';

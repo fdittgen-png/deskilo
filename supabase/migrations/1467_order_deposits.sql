@@ -339,7 +339,8 @@ comment on function public.order_deposit_draft_lines(public.customer_orders, uui
 revoke execute on function public.order_deposit_draft_lines(public.customer_orders, uuid, numeric, bigint) from public, anon, authenticated;
 
 -- Issues the deposit invoice over one amount received for an order, today and in the name of the person who recorded the payment.
-create or replace function public.order_deposit_issue(p_order public.customer_orders, p_actor public.members, p_amount bigint, p_ledger_id uuid) returns uuid
+-- It states the day [p_day] the money came in, whose VAT rate it takes: never a day after today, and today where none is given.
+create or replace function public.order_deposit_issue(p_order public.customer_orders, p_actor public.members, p_amount bigint, p_ledger_id uuid, p_day date) returns uuid
 language plpgsql security definer set search_path to 'public' as $fn$
 declare
   v_draft public.standalone_invoice_drafts;
@@ -350,7 +351,7 @@ declare
 begin
   insert into public.standalone_invoice_drafts
     (id, workspace_id, subject_member_id, service_date, due_on, purchase_order, lines, deposit_order_id)
-  values (v_id, p_order.workspace_id, p_order.subject_member_id, v_today, v_today, v_rev.buyer_reference,
+  values (v_id, p_order.workspace_id, p_order.subject_member_id, least(v_today, p_day), v_today, v_rev.buyer_reference,
           public.order_deposit_draft_lines(p_order, v_id, null, p_amount) -> 'lines', p_order.id)
   returning * into v_draft;
   perform pg_advisory_xact_lock(hashtext(p_order.workspace_id::text));
@@ -362,8 +363,8 @@ begin
   return v_invoice;
 end
 $fn$;
-comment on function public.order_deposit_issue(public.customer_orders, public.members, bigint, uuid) is 'Issues the deposit invoice over one amount received for an order, today and in the name of the person who recorded the payment.';
-revoke execute on function public.order_deposit_issue(public.customer_orders, public.members, bigint, uuid) from public, anon, authenticated;
+comment on function public.order_deposit_issue(public.customer_orders, public.members, bigint, uuid, date) is 'Issues the deposit invoice over one amount received for an order, today and in the name of the person who recorded the payment. It states the day the money came in and takes the VAT rate of that day.';
+revoke execute on function public.order_deposit_issue(public.customer_orders, public.members, bigint, uuid, date) from public, anon, authenticated;
 
 -- Whether a payment on this order gets a deposit invoice: a confirmed sale without a final invoice, where the country knows one.
 create or replace function public.order_deposit_applies(p_order public.customer_orders) returns boolean
@@ -376,8 +377,8 @@ $fn$;
 comment on function public.order_deposit_applies(public.customer_orders) is 'Whether a payment on this order gets a deposit invoice: a confirmed sale without a final invoice, where the country knows one.';
 revoke execute on function public.order_deposit_applies(public.customer_orders) from public, anon, authenticated;
 
--- What a payment of this amount makes: the deposit invoice with its VAT, what the issuer misses for it, or nothing. It runs the real issuer and rolls it back.
-create or replace function public.order_deposit_worked(p_order public.customer_orders, p_amount bigint, p_actor_id uuid) returns jsonb
+-- What a payment of this amount that came in on [p_day] makes: the deposit invoice with its VAT, what the issuer misses for it, or nothing. It runs the real issuer and rolls it back.
+create or replace function public.order_deposit_worked(p_order public.customer_orders, p_amount bigint, p_actor_id uuid, p_day date) returns jsonb
 language plpgsql security definer set search_path to 'public' as $fn$
 declare
   v_actor public.members;
@@ -392,7 +393,7 @@ begin
   end if;
   select * into v_actor from public.members m where m.id = p_actor_id;
   begin
-    v_invoice := public.order_deposit_issue(p_order, v_actor, p_amount, null);
+    v_invoice := public.order_deposit_issue(p_order, v_actor, p_amount, null, p_day);
     select i.total_cents - (select sum(public.invoice_line_net_cents(l)) from jsonb_array_elements(i.lines) l), i.currency into v_vat, v_currency from public.invoices i where i.id = v_invoice;
     raise exception using message = 'order deposit dry run', errcode = 'DKI02';
   exception
@@ -408,8 +409,8 @@ begin
   return jsonb_build_object('state', 'made', 'amount_minor', p_amount, 'vat_minor', v_vat, 'currency', v_currency, 'missing', '[]'::jsonb);
 end
 $fn$;
-comment on function public.order_deposit_worked(public.customer_orders, bigint, uuid) is 'What a payment of this amount makes: the deposit invoice with its VAT, what the issuer misses for it, or nothing. It runs the real issuer and rolls it back.';
-revoke execute on function public.order_deposit_worked(public.customer_orders, bigint, uuid) from public, anon, authenticated;
+comment on function public.order_deposit_worked(public.customer_orders, bigint, uuid, date) is 'What a payment of this amount that came in on this day makes: the deposit invoice with its VAT, what the issuer misses for it, or nothing. It runs the real issuer and rolls it back.';
+revoke execute on function public.order_deposit_worked(public.customer_orders, bigint, uuid, date) from public, anon, authenticated;
 
 -- Makes the deposit invoice of one confirmed payment of an order and pays it with that payment, once. What the issuer misses is kept on the payment, which stays a credit.
 create or replace function public.order_deposit_make(p_ledger_id uuid) returns jsonb
@@ -440,7 +441,7 @@ begin
   select m.* into v_actor from public.members m join public.customer_order_advances(v_o) a on a.actor_member_id = m.id
    where a.event_id = v_link.event_id;
   begin
-    v_invoice := public.order_deposit_issue(v_o, v_actor, v_ledger.amount_cents, p_ledger_id);
+    v_invoice := public.order_deposit_issue(v_o, v_actor, v_ledger.amount_cents, p_ledger_id, v_ledger.occurred_on);
   exception when sqlstate 'DKI01' then
     get stacked diagnostics v_message = message_text, v_detail = pg_exception_detail;
     if v_message <> 'invoice_essentials_missing' then raise; end if;
@@ -581,7 +582,8 @@ comment on function public.order_payment_refused(public.customer_orders, bigint)
 revoke execute on function public.order_payment_refused(public.customer_orders, bigint) from public, anon, authenticated;
 
 -- What the page says before a payment of an order is recorded: the deposit invoice it makes and its VAT, what is missing for it, or that none is made.
-create or replace function public.order_payment_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_amount_minor bigint) returns jsonb
+-- [p_paid_on] is the day the money came in, as the command that records the payment gets it; null for today.
+create or replace function public.order_payment_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_amount_minor bigint, p_paid_on date default null) returns jsonb
 language plpgsql security definer set search_path to 'public' as $fn$
 declare
   v_actor public.members := public.customer_order_actor(p_workspace_id);
@@ -593,12 +595,12 @@ begin
     perform public.refuse('DKQ06', jsonb_build_object('field', 'amount'), 'a payment is above zero');
   end if;
   perform public.order_payment_refused(v_o, p_amount_minor);
-  return public.order_deposit_worked(v_o, p_amount_minor, v_actor.id);
+  return public.order_deposit_worked(v_o, p_amount_minor, v_actor.id, p_paid_on);
 end
 $fn$;
-comment on function public.order_payment_deposit_v1(uuid, uuid, bigint) is 'What the page says before a payment of an order is recorded: the deposit invoice it makes and its VAT, what is missing for it, or that none is made.';
-revoke execute on function public.order_payment_deposit_v1(uuid, uuid, bigint) from public, anon;
-grant execute on function public.order_payment_deposit_v1(uuid, uuid, bigint) to authenticated;
+comment on function public.order_payment_deposit_v1(uuid, uuid, bigint, date) is 'What the page says before a payment of an order is recorded: the deposit invoice it makes and its VAT on the day the money came in, what is missing for it, or that none is made.';
+revoke execute on function public.order_payment_deposit_v1(uuid, uuid, bigint, date) from public, anon;
+grant execute on function public.order_payment_deposit_v1(uuid, uuid, bigint, date) to authenticated;
 
 -- Makes the deposit invoice of a payment of an order that has none yet, once what was missing is there. A second call answers the same invoice.
 create or replace function public.make_order_deposit_v1(p_workspace_id uuid, p_order_id uuid, p_payment_id uuid) returns jsonb
@@ -804,7 +806,7 @@ begin
   perform public.order_payment_refused(v_o, p_amount_cents);
 
   if p_deposit_vat_minor is not null then
-    v_shown := public.order_deposit_worked(v_o, p_amount_cents, v_actor);
+    v_shown := public.order_deposit_worked(v_o, p_amount_cents, v_actor, p_paid_on);
     if v_shown ->> 'state' <> 'made' or (v_shown ->> 'vat_minor')::bigint <> p_deposit_vat_minor then
       perform public.refuse('DKQ02', jsonb_build_object('vat_minor', v_shown -> 'vat_minor'), 'the VAT of the deposit invoice changed since it was shown');
     end if;
