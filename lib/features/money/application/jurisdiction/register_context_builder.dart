@@ -28,6 +28,7 @@ RegisterDocument registerDocumentOf(Invoice invoice) {
     replacesNumber: invoice.replacesNumber,
     correctionReason: invoice.correctionReason,
     voided: invoice.isVoided,
+    operationOn: invoice.depositReceivedOn,
     vatTotals: [
       for (final (:total, :nature) in vatTotalsByNature(invoice.vatTotals, invoice.lines))
         RegisterVatLine(

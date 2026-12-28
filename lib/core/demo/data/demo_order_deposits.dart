@@ -254,6 +254,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
       ),
     );
     _commands.deposits.askedFor[saved.draftId] = made.kinds;
+    if (isoDay(paidOn).compareTo(isoDay(today)) < 0) _commands.deposits.receivedOn[saved.draftId] = paidOn;
     final built = _commands.build(workspaceId, saved.draftId);
     final lines = (built.preview?['lines'] as List?)?.cast<Map<String, Object?>>() ?? const [];
     return (
@@ -268,6 +269,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
   void _drop(String id) {
     _commands.drafts.remove(id);
     _commands.deposits.askedFor.remove(id);
+    _commands.deposits.receivedOn.remove(id);
   }
 
   /// What [amount] that came in on [paidOn] makes on [o], as the page is told and the recording checks.

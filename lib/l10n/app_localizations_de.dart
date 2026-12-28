@@ -30180,6 +30180,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String invoicePdfDepositReceived(String date) {
+    return 'Zahlung erhalten am $date';
+  }
+
+  @override
   String get invoicePdfDescription => 'Beschreibung';
 
   @override
@@ -30187,6 +30192,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get invoicePdfExemptCertificate => 'Befreiungsbescheinigung';
+
+  @override
+  String get invoicePdfFinal => 'Schlussrechnung';
+
+  @override
+  String invoicePdfFinalNumber(String number) {
+    return 'Schlussrechnung $number';
+  }
 
   @override
   String get invoicePdfIssuedBy => 'Ausgestellt von';
@@ -53547,6 +53560,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportFieldMeaningExemptionReason =>
       'Der Hinweis auf die MwSt.-Befreiung';
+
+  @override
+  String get reportFieldMeaningFinalInvoice =>
+      'Wahr auf einer Rechnung, die eine Anzahlungsrechnung abzieht';
 
   @override
   String get reportFieldMeaningHasVat => 'Wahr, wenn MwSt. anfällt';

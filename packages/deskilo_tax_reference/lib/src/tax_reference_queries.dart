@@ -20,6 +20,12 @@ const _quoteDepositGateKey = 'quote_deposit';
 /// The gate that says the part paid in advance keeps the rate it was paid with.
 const _depositRateKeptGateKey = 'quote_deposit_rate_kept';
 
+/// The issuing gate of a country where the VAT of a deposit invoice falls due with its money.
+const _depositVatOnReceiptGateKey = 'quote_deposit_vat_on_receipt';
+
+/// The issuing gate of a country where a new VAT rate applies to the whole sale, also to what was paid in advance.
+const _depositNewRateWholeGateKey = 'quote_deposit_new_rate_whole';
+
 /// The key of the issuing gate that says an appointment's deposit is arrhes in a country: named Arrhes on the document,
 /// lost by the person who cancels, returned with as much again by the business that cancels.
 const _arrhesGateKey = 'appointment_deposit_arrhes';
@@ -220,6 +226,16 @@ extension TaxReferenceQueries on TaxReferenceSet {
   /// own issuing gate keyed `quote_deposit_rate_kept` says so; elsewhere the final invoice is refused.
   bool depositRateKept(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
       .any((r) => r.key == _depositRateKeptGateKey && (r.value as IssuingGateValue).supported);
+
+  /// Whether the VAT of a deposit invoice falls due in [country] on the day of its money and not with the invoice: its own
+  /// issuing gate keyed `quote_deposit_vat_on_receipt` says so.
+  bool depositVatOnReceipt(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
+      .any((r) => r.key == _depositVatOnReceiptGateKey && (r.value as IssuingGateValue).supported);
+
+  /// Whether the rate of the supply applies in [country] to the whole sale once it changed, also to what was paid in
+  /// advance: its own issuing gate keyed `quote_deposit_new_rate_whole` says so. The opposite of [depositRateKept].
+  bool depositNewRateWhole(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
+      .any((r) => r.key == _depositNewRateWholeGateKey && (r.value as IssuingGateValue).supported);
 
   /// Whether an appointment's deposit is arrhes in [country]: its own issuing gate keyed `appointment_deposit_arrhes`
   /// says so (France). The deposit line then reads "Arrhes", and the business that cancels is offered a compensation

@@ -15717,6 +15717,7 @@
   },
   "invoicePdfDeposit": "Anzahlungsrechnung",
   "invoicePdfDepositNumber": "Anzahlungsrechnung {number}",
+  "invoicePdfDepositReceived": "Zahlung erhalten am {date}",
   "invoicePdfDescription": "Beschreibung",
   "invoicePdfDueOn": "Fällig am",
   "@invoicePdfDueOn": {
@@ -15726,6 +15727,8 @@
   "@invoicePdfExemptCertificate": {
     "description": "#2362 sales tax: invoicePdfExemptCertificate"
   },
+  "invoicePdfFinal": "Schlussrechnung",
+  "invoicePdfFinalNumber": "Schlussrechnung {number}",
   "invoicePdfIssuedBy": "Ausgestellt von",
   "invoicePdfIssuedByName": "Ausgestellt von {name}",
   "invoicePdfIssuedOn": "Ausgestellt am",
@@ -26873,6 +26876,10 @@
   "reportFieldMeaningExemptionReason": "Der Hinweis auf die MwSt.-Befreiung",
   "@reportFieldMeaningExemptionReason": {
     "description": "#966 report guide: meaning of exemption_reason"
+  },
+  "reportFieldMeaningFinalInvoice": "Wahr auf einer Rechnung, die eine Anzahlungsrechnung abzieht",
+  "@reportFieldMeaningFinalInvoice": {
+    "description": "report guide: meaning of final_invoice"
   },
   "reportFieldMeaningHasVat": "Wahr, wenn MwSt. anfällt",
   "@reportFieldMeaningHasVat": {

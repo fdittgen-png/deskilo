@@ -6101,13 +6101,16 @@ routine public.deposit_invoice_supported(p_workspace_id uuid) -> boolean | funct
 routine public.deposit_is_arrhes(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:cfafab0fc384
 routine public.deposit_kept_treatment(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:172329036890
 routine public.deposit_line_label(p_service text, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:7c845ba3ffee
+routine public.deposit_new_rate_whole(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:318c7880b44f
 routine public.deposit_paid_at_another_rate(p_invoice_id uuid, p_rate_id uuid, p_day date, p_percent numeric) -> boolean | function | definer | stable | exec:service_role | body:ad5421e58c29
+routine public.deposit_payment_day() -> trigger | function | definer | volatile | exec:service_role | body:3dac0bb99d39
 routine public.deposit_rate_changed(p_draft standalone_invoice_drafts, p_preview jsonb) -> boolean | function | definer | stable | exec:service_role | body:5b3ae6269833
 routine public.deposit_rate_kept(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:70375884e263
 routine public.deposit_rate_label(p_role text, p_day date, p_percent numeric, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:e307bb399031
-routine public.deposit_rate_pairs(p_draft standalone_invoice_drafts, p_lines jsonb, p_deducted jsonb, p_currency text) -> jsonb | function | definer | stable | exec:service_role | body:fd2d493c1796
+routine public.deposit_rate_pairs(p_draft standalone_invoice_drafts, p_lines jsonb, p_deducted jsonb, p_currency text) -> jsonb | function | definer | stable | exec:service_role | body:c5695f8ba72f
 routine public.deposit_shares(p_workspace_id uuid, p_day date, p_parts jsonb, p_deposits jsonb) -> jsonb | function | definer | stable | exec:service_role | body:00762c83f6a7
 routine public.deposit_split(p_workspace_id uuid, p_frozen_lines jsonb, p_draft_lines jsonb, p_amount bigint, p_taken jsonb) -> jsonb | function | definer | stable | exec:service_role | body:e3ecb4497a6d
+routine public.deposit_vat_on_receipt(p_country text) -> boolean | function | definer | stable | exec:service_role | body:77278b617f99
 routine public.desk_room_visible(p_desk uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:b85f418fd5db
 routine public.deskilo_app_floor() -> integer | function | invoker | immutable | exec:anon,authenticated,service_role | body:8b86dbfb3d17
 routine public.deskilo_schema_version() -> integer | function | invoker | stable | exec:anon,authenticated,service_role | body:f2f88751992a
@@ -7242,7 +7245,7 @@ routine public.order_delivery_policy_check(p_order_id uuid, p_lines jsonb) -> vo
 routine public.order_deposit_applies(p_order customer_orders) -> boolean | function | definer | stable | exec:service_role | body:80ce32c7d188
 routine public.order_deposit_asked_refused(p_order customer_orders, p_amount bigint) -> void | function | definer | stable | exec:service_role | body:f73aef9f0879
 routine public.order_deposit_draft_lines(p_order customer_orders, p_draft_id uuid, p_percent numeric, p_amount bigint) -> jsonb | function | definer | stable | exec:service_role | body:84eb52b325a1
-routine public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid, p_day date) -> uuid | function | definer | volatile | exec:service_role | body:f82542909e04
+routine public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid, p_day date) -> uuid | function | definer | volatile | exec:service_role | body:11627eb54060
 routine public.order_deposit_make(p_ledger_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3e438364e377
 routine public.order_deposit_none_reason(p_workspace_id uuid, p_day date) -> text | function | definer | stable | exec:service_role | body:8955acabcb52
 routine public.order_deposit_on_credit() -> trigger | function | definer | volatile | exec:service_role | body:2affc0e4c770
@@ -8496,11 +8499,11 @@ routine public.space_rental_series_windows(p_workspace_id uuid, p_kind text, p_s
 routine public.stage_asset_valuations_v1(p_workspace_id uuid, p_request_id uuid, p_metadata jsonb, p_rows jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:aafe660685fe
 routine public.stamp_accessory_supplements_since() -> trigger | function | invoker | volatile | exec:service_role | body:3f79931d6627
 routine public.standalone_invoice_buyer(p_workspace_id uuid, p_subject uuid) -> jsonb | function | definer | stable | exec:service_role | body:4870e75b74e7
-routine public.standalone_invoice_deposit_lines(p_draft standalone_invoice_drafts, p_lines jsonb, p_currency text) -> jsonb | function | definer | volatile | exec:service_role | body:010ce098c6a5
+routine public.standalone_invoice_deposit_lines(p_draft standalone_invoice_drafts, p_lines jsonb, p_currency text) -> jsonb | function | definer | volatile | exec:service_role | body:fc4d0d0975b4
 routine public.standalone_invoice_goods_input(p_workspace_id uuid, p_line jsonb, p_index integer, p_seller_country text, p_buyer_country text, p_treatment text) -> jsonb | function | definer | stable | exec:service_role | body:201563b4ea29
 routine public.standalone_invoice_goods_mark(p_line jsonb, p_input jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:81687464ee8e
 routine public.standalone_invoice_goods_post(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid) -> integer | function | definer | volatile | exec:service_role | body:32ab028b5e42
-routine public.standalone_invoice_issue_core(p_workspace_id uuid, p_actor members, p_draft standalone_invoice_drafts) -> uuid | function | definer | volatile | exec:service_role | body:77e4087fb506
+routine public.standalone_invoice_issue_core(p_workspace_id uuid, p_actor members, p_draft standalone_invoice_drafts) -> uuid | function | definer | volatile | exec:service_role | body:718b03ece2e6
 routine public.standalone_invoice_line_v1(p_line jsonb, p_index integer, p_currency text, p_percent numeric, p_category text, p_tax_point date) -> jsonb | function | invoker | stable | exec:service_role | body:501934aa8541
 routine public.standalone_invoice_subject(p_workspace_id uuid, p_subject uuid) -> members | function | definer | stable | exec:service_role | body:03bed41502dd
 routine public.start_space_inquiry(p_workspace uuid, p_body text) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:24335253d564
@@ -8952,7 +8955,7 @@ routine public.vat_return_amounts(p_workspace_id uuid, p_start date, p_end date)
 routine public.vat_return_entries_guard() -> trigger | function | invoker | volatile | exec:service_role | body:809594bfdd22
 routine public.vat_return_filer(p_workspace_id uuid, p_period_end date) -> jsonb | function | invoker | stable | exec:service_role | body:ec905acd430e
 routine public.vat_return_lines(p_workspace_id uuid, p_start date, p_end date) -> TABLE(direction text, invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, correction boolean, corrects uuid, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:c82496bdd503
-routine public.vat_return_parts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint, at_delivery boolean) | function | definer | stable | exec:service_role | body:ee0182caac97
+routine public.vat_return_parts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint, at_delivery boolean) | function | definer | stable | exec:service_role | body:464ebb088bb9
 routine public.vat_return_states_apart(p_country text) -> boolean | function | invoker | immutable | exec:service_role | body:c868e09ebb7f
 routine public.vat_return_summary(p_workspace_id uuid, p_start date, p_end date) -> TABLE(lines jsonb, total_net_cents integer, total_vat_cents integer, invoice_count integer) | function | definer | stable | exec:service_role | body:bc37de6a5d74
 routine public.vat_return_untaxed_category(p_line jsonb, p_buyer_country text) -> text | function | invoker | immutable | exec:service_role | body:4463b1ec2bad
@@ -9474,6 +9477,7 @@ trigger invoice_match_history.invoice_match_history_append_only CREATE TRIGGER i
 trigger invoice_match_history.posted_rows_no_truncate CREATE TRIGGER posted_rows_no_truncate BEFORE TRUNCATE ON public.invoice_match_history FOR EACH STATEMENT EXECUTE FUNCTION posted_rows_no_truncate()
 trigger invoice_match_history.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_match_history FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invoice_match_payments.invoice_match_payments_allocation_sum CREATE TRIGGER invoice_match_payments_allocation_sum BEFORE INSERT OR UPDATE OF amount_cents, payment_ledger_id ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION guard_payment_allocation_sum()
+trigger invoice_match_payments.invoice_match_payments_deposit_day CREATE TRIGGER invoice_match_payments_deposit_day BEFORE INSERT ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION deposit_payment_day()
 trigger invoice_match_payments.invoice_match_payments_history CREATE TRIGGER invoice_match_payments_history AFTER INSERT OR DELETE OR UPDATE ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION invoice_match_history_rows()
 trigger invoice_match_payments.invoice_match_payments_refuse_moved CREATE TRIGGER invoice_match_payments_refuse_moved BEFORE INSERT OR UPDATE OF payment_ledger_id, credit_ledger_id ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION refuse_match_of_moved_credit()
 trigger invoice_match_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.invoice_match_payments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()

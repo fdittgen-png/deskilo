@@ -12,11 +12,13 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/documents/deposit_wording.dart';
+import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/providers/customer_quote_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -91,6 +93,22 @@ void main() {
     final deposit = [for (final l in invoice.lines) if (l.deposit != null) l.commercialLineId!];
     await expectLater(credit(ids.where((id) => id != deposit.first), 'without-one'), throwsA(isA<Exception>()));
     await credit(ids, 'whole');
+  });
+
+  test('where the new rate applies to the whole sale the deposit goes off with its own VAT, without a pair', () async {
+    // the rule of Germany, here for the country of the Demo's business
+    final installed = ActiveTaxReference.current;
+    addTearDown(() => ActiveTaxReference.install(installed));
+    final rows = (jsonDecode(File('assets/instance/tax_reference.json').readAsStringSync()) as List).cast<Map<String, Object?>>();
+    ActiveTaxReference.install(TaxReferenceSet.parse([
+      for (final r in rows)
+        if (r['country'] == 'FR' && r['key'] == 'quote_deposit_rate_kept') {...r, 'key': 'quote_deposit_new_rate_whole'} else r,
+    ]));
+    await _edit(money, _home, 20, 22);
+    final rest = await check();
+    expect(rest.missing, isEmpty);
+    expect(_said(rest.lines.where((l) => l.deposit != null)), [(DepositRole.deducted, 20.0, -93420, -112104)]);
+    expect([for (final v in rest.vatTotals) (v.percent, v.netCents)], [(22.0, 311400), (20.0, -93420)]);
   });
 
   test('a deposit paid after the rate was edited: France refuses the invoice and says that the rate is why', () async {

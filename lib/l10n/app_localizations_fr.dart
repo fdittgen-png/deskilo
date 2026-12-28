@@ -30197,6 +30197,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String invoicePdfDepositReceived(String date) {
+    return 'Paiement reçu le $date';
+  }
+
+  @override
   String get invoicePdfDescription => 'Description';
 
   @override
@@ -30204,6 +30209,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoicePdfExemptCertificate => 'Certificat d\'exonération';
+
+  @override
+  String get invoicePdfFinal => 'Facture finale';
+
+  @override
+  String invoicePdfFinalNumber(String number) {
+    return 'Facture finale $number';
+  }
 
   @override
   String get invoicePdfIssuedBy => 'Émise par';
@@ -53598,6 +53611,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportFieldMeaningExemptionReason =>
       'La mention d\'exonération de TVA';
+
+  @override
+  String get reportFieldMeaningFinalInvoice =>
+      'Vrai sur une facture qui déduit une facture d\'acompte';
 
   @override
   String get reportFieldMeaningHasVat => 'Vrai quand la TVA s\'applique';

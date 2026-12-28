@@ -225,6 +225,14 @@ begin
       v_backstop := 'none';
     end if;
 
+    -- a deposit that was asked is dated by its money alone, its credit note by the refund: a cash rule's last day is counted
+    -- from a supply, and there was none yet
+    if exists (select 1 from jsonb_array_elements(inv.lines) l where l #>> '{commercial,deposit,role}' = 'asked')
+       and public.deposit_vat_on_receipt(coalesce(nullif(inv.legal_snapshot ->> 'seller_country', ''), v_country)) then
+      v_rule := 'receipt';
+      v_backstop := 'none';
+    end if;
+
     -- paymentsOf: the instalments recorded one by one, capped at the
     -- confirmed aggregate; the aggregate alone when there are none.
     v_pay_on := '{}';

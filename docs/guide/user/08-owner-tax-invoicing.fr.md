@@ -659,7 +659,7 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 - L'ancien taux se clôt à cette date et un nouveau s'ouvre, avec l'étoile déplacée s'il était le taux par défaut.
 - Rien de ce qui a déjà été émis n'est modifié.
-- Ce qu'un client a payé d'avance garde le taux auquel il l'a payé, en France et au Royaume-Uni : voir [Un acompte sur un devis](help:user.money.quotes.deposit).
+- Après un changement de taux, ce qu'un client a payé d'avance garde le taux auquel il l'a payé en France et au Royaume-Uni ; en Allemagne, le nouveau taux s'applique à toute la vente : voir [Un acompte sur un devis](help:user.money.quotes.deposit).
 
 **Voir aussi:** [Définir les taux](help:user.money.vat.rates)
 
@@ -724,7 +724,7 @@ Vous voulez que chaque facture fournisseur approuvée compte dans la déclaratio
 - **Une facture d'une période déjà déposée** reste dans la liste des déclarations suivantes jusqu'à ce que sa TVA soit indiquée. La prochaine déclaration que vous préparez la reprend alors comme correction.
 - Une entreprise qui ne facture pas de TVA n'en déduit pas : ses factures ne demandent rien.
 - **Les paiements sur commandes sans document** ont leur propre liste, sur la page de la déclaration et dans la vérification d'une période : l'argent confirmé sur une commande qui n'a ni sa facture ni une facture d'acompte, avec la commande, le client, le jour et le montant. La liste ne change pas les chiffres de la déclaration. Une entreprise sans TVA n'en a pas. Chaque paiement dit pourquoi il y figure :
-  - L'application n'établit pas de facture d'acompte dans votre pays (elle le fait aujourd'hui en France et au Royaume-Uni) : demandez à un conseiller fiscal comment déclarer la TVA correspondante.
+  - L'application n'établit pas de facture d'acompte dans votre pays (elle le fait aujourd'hui en France, au Royaume-Uni, en Allemagne et en Autriche, pas encore en Espagne) : demandez à un conseiller fiscal comment déclarer la TVA correspondante.
   - Les factures ponctuelles sont désactivées : activez **Factures ponctuelles**, et la facture d'acompte peut être établie.
   - Il manque quelque chose pour la facture : la liste le nomme. Complétez-le sur la page de la commande, puis choisissez **Établir la facture d'acompte**.
   - Aucune facture d'acompte n'a été établie, par exemple parce que l'argent a été reçu avant que l'application n'en établisse : choisissez **Établir la facture d'acompte**. Le paiement quitte la liste, et la vérification et la déclaration sont relues.

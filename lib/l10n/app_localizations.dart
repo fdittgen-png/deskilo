@@ -45696,6 +45696,12 @@ abstract class AppLocalizations {
   /// **'Deposit invoice {number}'**
   String invoicePdfDepositNumber(String number);
 
+  /// Line on a deposit invoice made from money that came in before its day; the date is written in full
+  ///
+  /// In en, this message translates to:
+  /// **'Payment received on {date}'**
+  String invoicePdfDepositReceived(String date);
+
   /// PDF positions table column header
   ///
   /// In en, this message translates to:
@@ -45713,6 +45719,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exemption certificate'**
   String get invoicePdfExemptCertificate;
+
+  /// Title of the invoice that takes a paid deposit invoice off
+  ///
+  /// In en, this message translates to:
+  /// **'Final invoice'**
+  String get invoicePdfFinal;
+
+  /// Title line of the plain final invoice; the number is the invoice reference, as text
+  ///
+  /// In en, this message translates to:
+  /// **'Final invoice {number}'**
+  String invoicePdfFinalNumber(String number);
 
   /// PDF: label before the issuer name
   ///
@@ -80887,6 +80905,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The VAT exemption mention'**
   String get reportFieldMeaningExemptionReason;
+
+  /// report guide: meaning of final_invoice
+  ///
+  /// In en, this message translates to:
+  /// **'True on an invoice that takes a deposit invoice off'**
+  String get reportFieldMeaningFinalInvoice;
 
   /// #966 report guide: meaning of has_vat
   ///

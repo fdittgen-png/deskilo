@@ -104,6 +104,6 @@ void main() {
     final l = lookupAppLocalizations(const Locale('en'));
     final plain = _printed(l, _note(''));
     expect(_printed(l, _note('R1', creditOf: null)), plain);
-    expect(creditReasonLine(const ReportStrings(), _note('')), isEmpty);
+    expect(documentReasonLine(const ReportStrings(), _note('')), isEmpty);
   });
 }

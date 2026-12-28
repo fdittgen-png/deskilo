@@ -60,6 +60,7 @@ class RegisterDocument {
     this.correctionReason = '',
     this.voided = false,
     this.buyerParty,
+    this.operationOn,
   }) : vatTotals = List.unmodifiable(vatTotals);
 
   final String number;
@@ -73,6 +74,9 @@ class RegisterDocument {
   final String correctionReason;
   final bool voided;
   final RegisterParty? buyerParty;
+
+  /// The day the money of a deposit came in, where it is known and is not the day of the document; else null.
+  final DateTime? operationOn;
 
   /// A negative total is a credit note.
   bool get isCreditNote => totalCents < 0;

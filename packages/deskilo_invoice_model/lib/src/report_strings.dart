@@ -27,6 +27,7 @@ class ReportStrings {
     this.dateLocale,
     this.formatLocale,
     this.correctionReasonLine = _correctionReason,
+    this.depositReceivedLine = _depositReceived,
     this.paymentTermsDefault = 'Payment on receipt.',
     this.latePenaltyDefault =
         'Late-payment penalty: three times the statutory interest rate.',
@@ -110,6 +111,9 @@ class ReportStrings {
   /// The line a credit note says its recorded reason with: a reason of the
   /// app's list in the words of the document's language, own words as written.
   final String Function(String reason) correctionReasonLine;
+
+  /// The line a deposit invoice says the day its money came in with.
+  final String Function(String date) depositReceivedLine;
 
   /// The l10n bundle's locale — `en`, `fr` — for the month NAMES; null
   /// (no bundle) renders with intl's default, as the builders always did.
@@ -287,6 +291,7 @@ class ReportStrings {
       '$rule, ${from.isEmpty ? 'first version' : 'version from $from'}, read on $on'
       '${ofCorrected ? ', the tax point of the corrected invoice' : ''}';
 
+  static String _depositReceived(String date) => 'Payment received on $date';
   static String _correctionReason(String reason) => 'Reason for the credit note: $reason';
   static String _termsDiscount(String pct, int days) =>
       'Discount of $pct for payment within $days ${days == 1 ? 'day' : 'days'}.';

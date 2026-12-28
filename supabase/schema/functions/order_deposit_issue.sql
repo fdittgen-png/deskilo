@@ -16,7 +16,8 @@ begin
   insert into public.standalone_invoice_drafts
     (id, workspace_id, subject_member_id, service_date, due_on, purchase_order, lines, deposit_order_id)
   values (v_id, p_order.workspace_id, p_order.subject_member_id, least(v_today, p_day), v_today, v_rev.buyer_reference,
-          public.order_deposit_draft_lines(p_order, v_id, null, p_amount) -> 'lines', p_order.id)
+          (select jsonb_agg(case when p_day < v_today then jsonb_set(l, '{deposit,received_on}', to_jsonb(p_day)) else l end order by o)
+             from jsonb_array_elements(public.order_deposit_draft_lines(p_order, v_id, null, p_amount) -> 'lines') with ordinality x (l, o)), p_order.id)
   returning * into v_draft;
   perform pg_advisory_xact_lock(hashtext(p_order.workspace_id::text));
   perform set_config('deskilo.quote_conversion', v_id::text, true);

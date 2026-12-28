@@ -52,6 +52,10 @@ final class CommercialDeposit {
 
   /// The id of the deposit invoice a line takes off; '' on every other line.
   String get invoiceId => _text('invoice_id');
+
+  /// The day the money of a deposit came in, on the line of a deposit invoice made after it; null where the deposit was
+  /// asked first or the money came in on the day of the invoice.
+  DateTime? get receivedOn => DateTime.tryParse(_text('received_on'));
 }
 
 /// What a line of an invoice has to do with a deposit.
@@ -86,6 +90,13 @@ extension InvoiceLineDeposit on InvoiceLine {
 extension InvoiceDeposit on Invoice {
   /// Whether the document is a deposit invoice. The credit note of one is a credit note.
   bool get isDepositInvoice => !isCreditNote && lines.any((line) => line.asksDeposit);
+
+  /// The day the money of this deposit invoice came in, where it is known and is not the day of the invoice; else null.
+  DateTime? get depositReceivedOn =>
+      isDepositInvoice ? lines.map((line) => line.deposit?.receivedOn).whereType<DateTime>().firstOrNull : null;
+
+  /// Whether the document is a final invoice: it takes a deposit invoice off.
+  bool get isFinalInvoice => deductedInvoiceIds.isNotEmpty;
 
   /// The ids of the deposit invoices this document takes off, each once; none on a credit note, which names the invoice
   /// it credits instead.

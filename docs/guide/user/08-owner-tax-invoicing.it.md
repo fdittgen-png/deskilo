@@ -659,7 +659,7 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 - La vecchia aliquota si chiude a quella data e se ne apre una nuova, con la stella spostata se era quella predefinita.
 - Nulla di già emesso viene riassegnato.
-- Ciò che un cliente ha pagato in anticipo conserva l'aliquota con cui è stato pagato, in Francia e nel Regno Unito: veda [Un acconto su un preventivo](help:user.money.quotes.deposit).
+- Dopo un cambio dell'aliquota, ciò che un cliente ha pagato in anticipo conserva l'aliquota con cui è stato pagato in Francia e nel Regno Unito; in Germania l'aliquota nuova vale per tutta la vendita: veda [Un acconto su un preventivo](help:user.money.quotes.deposit).
 
 **Vedi anche:** [Impostare le aliquote](help:user.money.vat.rates)
 
@@ -724,7 +724,7 @@ Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKil
 - **Una fattura di un periodo già presentato** resta nell'elenco delle dichiarazioni successive finché non se ne indica l'IVA. La prossima dichiarazione che prepara la riporta allora come correzione.
 - Un'attività che non applica l'IVA non la detrae: le sue fatture non chiedono nulla.
 - **I pagamenti di ordini senza documento** hanno un elenco proprio, nella pagina della dichiarazione e nella verifica di un periodo: denaro confermato su un ordine che non ha né la sua fattura né una fattura di acconto, con l'ordine, il cliente, il giorno e l'importo. L'elenco non cambia i dati della dichiarazione. Un'azienda senza IVA non ne ha. Ogni pagamento dice perché è lì:
-  - L'app non emette fatture di acconto nel Suo paese (oggi lo fa in Francia e nel Regno Unito): chieda a un consulente fiscale come si dichiara la relativa IVA.
+  - L'app non emette fatture di acconto nel Suo paese (oggi lo fa in Francia, nel Regno Unito, in Germania e in Austria, non ancora in Spagna): chieda a un consulente fiscale come si dichiara la relativa IVA.
   - Le fatture singole sono disattivate: attivi **Fatture singole** e la fattura di acconto si potrà emettere.
   - Manca qualcosa per la fattura: l'elenco lo nomina. Lo completi nella pagina dell'ordine, poi scelga **Emetti la fattura di acconto**.
   - Non è stata emessa alcuna fattura di acconto, per esempio perché il denaro è arrivato prima che l'app le emettesse: scelga **Emetti la fattura di acconto**. Il pagamento esce dall'elenco, e la verifica e la dichiarazione vengono lette di nuovo.

@@ -29864,6 +29864,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String invoicePdfDepositReceived(String date) {
+    return 'Payment received on $date';
+  }
+
+  @override
   String get invoicePdfDescription => 'Description';
 
   @override
@@ -29871,6 +29876,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invoicePdfExemptCertificate => 'Exemption certificate';
+
+  @override
+  String get invoicePdfFinal => 'Final invoice';
+
+  @override
+  String invoicePdfFinalNumber(String number) {
+    return 'Final invoice $number';
+  }
 
   @override
   String get invoicePdfIssuedBy => 'Issued by';
@@ -53032,6 +53045,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reportFieldMeaningExemptionReason => 'The VAT exemption mention';
+
+  @override
+  String get reportFieldMeaningFinalInvoice =>
+      'True on an invoice that takes a deposit invoice off';
 
   @override
   String get reportFieldMeaningHasVat => 'True when VAT applies';

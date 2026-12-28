@@ -10,6 +10,7 @@ import 'package:deskilo_jurisdiction_api/deskilo_jurisdiction_api.dart' show Reg
 import 'package:flutter_test/flutter_test.dart';
 import 'package:xml/xml.dart';
 
+import '../../../packages/deskilo_invoice_model/test/support/deposit_documents.dart';
 import './es_register_support.dart';
 
 const _seller = InvoiceParty(
@@ -191,6 +192,48 @@ void main() {
     expect(r.type, 'R1');
     expect(r.taxTotal, '-21.00');
     expect(r.grandTotal, '-121.00');
+  });
+
+  group('a deposit invoice and its final invoice', () {
+    const deposit = [(rate: 21, net: 25000, tax: 5250)];
+    const goods = [(rate: 21, net: 100000, tax: 21000)];
+    // The record of [invoice] as the file the AEAT reads, each element by its name.
+    ({VerifactuRecord record, String Function(String) said, XmlDocument xml}) recorded(Invoice invoice, {InvoiceParty buyer = _buyer}) {
+      final record = verifactuRecordFor(invoice: invoice, seller: _seller, buyer: buyer, previousHuella: '', generatedAt: _at);
+      final xml = XmlDocument.parse(verifactuRecordXml(record, issuerName: 'Espacio Test SL'));
+      return (record: record, said: (name) => xml.findAllElements('sum1:$name').map((e) => e.innerText).join('|'), xml: xml);
+    }
+
+    test('the deposit is an F1 with the day its money came in, before the description as the schema orders it', () {
+      final r = recorded(depositInvoice(deposit, receivedOn: '2026-11-27'));
+      expect(['TipoFactura', 'FechaOperacion', 'BaseImponibleOimporteNoSujeto', 'TipoImpositivo', 'CuotaRepercutida', 'CuotaTotal', 'ImporteTotal'].map(r.said),
+          ['F1', '27-11-2026', '250.00', '21.00', '52.50', '52.50', '302.50']);
+      final names = [for (final e in r.xml.rootElement.childElements) e.name.local];
+      expect(names.indexOf('FechaOperacion'), names.indexOf('DescripcionOperacion') - 1);
+      expect(names.indexOf('FechaOperacion'), names.indexOf('TipoFactura') + 1);
+      expect(r.record.withTotals().operationDate, '27-11-2026');
+    });
+
+    test('without a tax number of the customer it is an F2, and one asked before the money names no day', () {
+      final r = recorded(depositInvoice(deposit), buyer: const InvoiceParty(name: 'Ana', country: 'ES'));
+      expect(['TipoFactura', 'FechaOperacion', 'Destinatarios', 'ImporteTotal'].map(r.said), ['F2', '', '', '302.50']);
+    });
+
+    test('the final invoice is an F1 over what is left: its breakdown holds the deposit already taken off', () {
+      final r = recorded(finalInvoice(goods, deposit));
+      expect(['TipoFactura', 'FechaOperacion', 'BaseImponibleOimporteNoSujeto', 'CuotaRepercutida', 'CuotaTotal', 'ImporteTotal'].map(r.said),
+          ['F1', '', '750.00', '157.50', '157.50', '907.50']);
+    });
+
+    test('a final invoice whose deposits paid it whole is a record of zero', () {
+      final r = recorded(finalInvoice(goods, goods));
+      expect(['TipoFactura', 'BaseImponibleOimporteNoSujeto', 'CuotaRepercutida', 'ImporteTotal'].map(r.said), ['F1', '0.00', '0.00', '0.00']);
+    });
+
+    test('a credit note of the deposit is an R1 below zero', () {
+      final r = recorded(creditNoteOf(depositInvoice(deposit, receivedOn: '2026-11-27')));
+      expect(['TipoFactura', 'TipoRectificativa', 'FechaOperacion', 'CuotaTotal', 'ImporteTotal'].map(r.said), ['R1', 'I', '', '-52.50', '-302.50']);
+    });
   });
 
   test('a buyer without any tax id makes it a simplified F2', () {

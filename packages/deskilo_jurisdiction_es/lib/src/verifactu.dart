@@ -51,6 +51,7 @@ class VerifactuRecord {
     this.buyerCountry = '',
     this.rectifiedNumber = '',
     this.rectifiedIssueDate = '',
+    this.operationDate = '',
   });
 
   /// IDEmisorFactura — the seller's NIF, without the 'ES' prefix.
@@ -100,6 +101,10 @@ class VerifactuRecord {
   final String rectifiedNumber;
   final String rectifiedIssueDate;
 
+  /// FechaOperacion, dd-MM-yyyy: the day the money of a deposit came in, where it is not the day of issue (RD 1619/2012
+  /// art. 6 (1) i); '' on every other record. Not a field the huella covers.
+  final String operationDate;
+
   bool get isFirst => previousHuella.isEmpty;
 
   /// The same R1 record naming the invoice it rectifies, [number] issued on
@@ -133,6 +138,7 @@ class VerifactuRecord {
       breakdown: breakdown,
       rectifiedNumber: number,
       rectifiedIssueDate: _verifactuDate(issuedAt),
+      operationDate: operationDate,
     );
   }
 
@@ -157,6 +163,7 @@ class VerifactuRecord {
         buyerCountry: buyerCountry,
         rectifiedNumber: rectifiedNumber,
         rectifiedIssueDate: rectifiedIssueDate,
+        operationDate: operationDate,
       );
 }
 
@@ -210,6 +217,9 @@ String _two(int n) => n.toString().padLeft(2, '0');
 /// dd-MM-yyyy, the date spelling every Verifactu field uses.
 String _verifactuDate(DateTime d) =>
     '${_two(d.day)}-${_two(d.month)}-${d.year.toString().padLeft(4, '0')}';
+
+/// [d] as [_verifactuDate] spells it, '' without a day.
+String _dateOrNone(DateTime? d) => d == null ? '' : _verifactuDate(d);
 
 /// ISO 8601 with the offset of [d] ('2026-10-11T19:20:30+02:00'). The
 /// offset is part of the hashed text, so a UTC instant and its local
@@ -276,8 +286,7 @@ VerifactuRecord verifactuRecordFor({
   final taxTotal = verifactuAmount(tax, invoice.currency);
   final grandTotal = verifactuAmount(sign * gross, invoice.currency);
   final stamp = verifactuTimestamp(generatedAt);
-  final spanishBuyer =
-      buyer.country.toUpperCase() == 'ES' && buyerId.isNotEmpty;
+  final spanishBuyer = buyer.country.toUpperCase() == 'ES' && buyerId.isNotEmpty;
   return VerifactuRecord(
     issuerNif: issuerNif,
     number: invoice.number,
@@ -303,6 +312,7 @@ VerifactuRecord verifactuRecordFor({
     buyerNif: spanishBuyer ? _nif(buyerId) : '',
     breakdown: invoice.vatTotals,
     buyerCountry: buyer.country,
+    operationDate: _dateOrNone(invoice.operationOn),
   );
 }
 
