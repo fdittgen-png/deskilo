@@ -23,7 +23,7 @@ import 'member_money_card.dart';
 Future<void> showMemberProfileSheet(
   BuildContext context, {
   required DirectoryCard card,
-  required void Function(Uri uri) onWhatsapp,
+  required VoidCallback onWhatsapp,
   required void Function(Reservation reservation) onOpenReservation,
   // Member notes (#456): null hides the affordance (feature off, self).
   VoidCallback? onNotify,
@@ -51,7 +51,7 @@ class _MemberProfileSheet extends StatelessWidget {
   });
 
   final DirectoryCard card;
-  final void Function(Uri uri) onWhatsapp;
+  final VoidCallback onWhatsapp;
   final void Function(Reservation reservation) onOpenReservation;
   final VoidCallback? onNotify;
 
@@ -178,7 +178,6 @@ class _MemberProfileSheet extends StatelessWidget {
 
   List<Widget> _actions(BuildContext context, AppLocalizations l10n) {
     final notify = onNotify;
-    final whatsappUri = card.whatsappUri;
     final id = card.member.id;
     return [
       if (notify != null) ...[
@@ -193,14 +192,14 @@ class _MemberProfileSheet extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.sm),
       ],
-      if (whatsappUri != null) ...[
+      if (card.whatsappUri != null) ...[
         FilledButton.icon(
           key: ValueKey('directory-sheet-wa-$id'),
           icon: const Icon(Icons.chat_outlined),
           label: Text(l10n.directoryWhatsapp),
           onPressed: () {
             Navigator.of(context).pop();
-            onWhatsapp(whatsappUri);
+            onWhatsapp();
           },
         ),
         const SizedBox(height: AppSpacing.sm),

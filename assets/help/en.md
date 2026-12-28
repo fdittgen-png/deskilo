@@ -1654,6 +1654,9 @@ You want all your conversations in one list, whichever business or server they b
 - Only the people in a conversation can open it; a business's owners and administrators cannot read it. Messages are not end-to-end encrypted: whoever runs the server a conversation lives on can technically reach it. See [Your data, your rights](help:user.privacy.consent).
 - A message you wrote shows a tick when delivered and a coloured double tick once read. An archived conversation keeps its history. A muted one stays silent but is still counted.
 - From the workspace, **Open my messenger** (in Alerts) leads here.
+- In a conversation of two, **Go on in WhatsApp** opens WhatsApp with the other person's number, when they let you see it. You read and change the text first. DesKilo does not learn what you write there.
+- Back in DesKilo you can note that you went on there, or write down what was agreed. Without your answer nothing is written.
+- If you see no number, you can ask for it once a week, and share your own with this one person at the same time. **Your number is shared** in the conversation takes it back.
 
 **See also:** [Writing to a member](help:user.collaborate.contact) · [Start a conversation or a group](help:user.collaborate.messages-new)
 
@@ -2023,7 +2026,7 @@ You want colleagues to reach you on WhatsApp, or to stop sharing the number.
 
 - It reads **Not shared** until you set it.
 - Who sees the number is under **Who can see my contact details?** in [Who sees me](help:user.privacy.audiences).
-- The row only appears when your workspace uses WhatsApp.
+- You can also share the number with one person, from your conversation with them, whatever you chose there. **Shared with … people** in [Who sees me](help:user.privacy.audiences) lists them, each with **Take back**.
 
 **See also:** [Who sees me](help:user.privacy.audiences)
 
@@ -3699,6 +3702,7 @@ A supplier has contacts, each with a role, and one of them is its preferred purc
 
 - The preferred purchasing contact has an e-mail address. A new purchase order to the supplier starts with that address as its recipient and with the lead time as its expected day; what you type over them stays.
 - A retired contact is no longer preferred and can be brought back. A contact is never deleted.
+- When somebody else changed a value of the supplier, its terms or a contact while your form was open, nothing is overwritten: the form stays open with what you typed and shows the value stored now, who changed it and when. Tap **Take** to use theirs or **Keep mine**, then save. Changes of different values both stand.
 - A supplier's old contact text can be made its first contact with **Make a contact of the old contact text**.
 - The roles are Orders, Invoices and payments, Delivery, Accounting and Other until you keep a list of your own.
 - A new bill from the supplier proposes its due date: the bill's date (or today) plus the days a bill is due. The purchase order and its e-mail name the preferred purchasing contact.

@@ -13,9 +13,10 @@ import '../domain/messenger.dart';
 import '../domain/messenger_repository.dart';
 import 'message_send.dart';
 import 'supabase_inbox_pages.dart';
+import 'supabase_whatsapp_handover.dart';
 
 /// #1824 — the messenger RPCs on one server, through its own session ([ConnectedInstallations.use]); '' is this one.
-class SupabaseMessengerRepository with SupabaseInboxPages implements MessengerRepository {
+class SupabaseMessengerRepository with SupabaseInboxPages, SupabaseWhatsappHandover implements MessengerRepository {
   const SupabaseMessengerRepository(this.connections, this.source);
   @override final ConnectedInstallations connections;
   @override final String source;

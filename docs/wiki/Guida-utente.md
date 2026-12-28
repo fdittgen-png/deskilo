@@ -1726,6 +1726,9 @@ Vuole tutte le sue conversazioni in un unico elenco, a qualunque attività o ser
 - Solo le persone di una conversazione possono aprirla; i proprietari e gli amministratori di un'attività non possono leggerla. I messaggi non sono cifrati end-to-end: chi gestisce il server su cui vive una conversazione può tecnicamente accedervi. Veda [I suoi dati, i suoi diritti](#i-suoi-dati-i-suoi-diritti).
 - Un messaggio che ha scritto mostra una spunta quando è consegnato e una doppia spunta colorata una volta letto. Una conversazione archiviata conserva la sua cronologia. Una silenziata resta muta ma viene comunque conteggiata.
 - Dallo spazio di lavoro, **Apri i miei messaggi** (in Avvisi) porta qui.
+- In una conversazione a due, **Continua su WhatsApp** apre WhatsApp con il numero dell'altra persona, se le permette di vederlo. Prima legge e cambia il testo. DesKilo non sa che cosa vi scrive.
+- Tornando in DesKilo può annotare di aver continuato lì, o scrivere ciò che è stato concordato. Senza la sua risposta non viene scritto nulla.
+- Se non vede alcun numero, può chiederlo una volta alla settimana e condividere insieme il suo solo con quella persona. **Il Suo numero è condiviso**, nella conversazione, permette di ritirarlo.
 
 **Vedi anche:** [Scrivere a un membro](#scrivere-a-un-membro) · [Avviare una conversazione o un gruppo](#avviare-una-conversazione-o-un-gruppo)
 
@@ -2111,7 +2114,7 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 
 - Indica **Non condiviso** finché non lo imposta.
 - Chi vede il numero si decide sotto **Chi può vedere i miei recapiti?** in [Chi mi vede](#scegliere-chi-mi-vede).
-- La riga compare solo quando il suo spazio di lavoro usa WhatsApp.
+- Può anche condividere il numero con una sola persona, dalla conversazione con lei, qualunque sia quella scelta. **Condiviso con … persone** in [Chi mi vede](#scegliere-chi-mi-vede) le elenca, ognuna con **Ritira**.
 
 **Vedi anche:** [Chi mi vede](#scegliere-chi-mi-vede)
 
@@ -3864,6 +3867,7 @@ Un fornitore ha contatti, ciascuno con un ruolo, e uno di essi è il suo contatt
 
 - Il contatto di acquisto preferito ha un indirizzo e-mail. Un nuovo ordine al fornitore parte con quell’indirizzo come destinatario e con il tempo di consegna come giorno atteso; ciò che si scrive sopra resta.
 - Un contatto ritirato non è più preferito e si può ripristinare. Un contatto non viene mai eliminato.
+- Se qualcun altro ha cambiato un valore del fornitore, delle sue condizioni o di un contatto mentre il modulo era aperto, nulla viene sovrascritto: il modulo resta aperto con ciò che ha scritto e mostra il valore salvato ora, chi l’ha cambiato e quando. Tocchi **Prendi** o **Tieni il mio**, poi salvi. Le modifiche di valori diversi restano tutte.
 - Il vecchio testo di contatto di un fornitore può diventare il suo primo contatto con **Fare un contatto dal vecchio testo di contatto**.
 - I ruoli sono Ordini, Fatture e pagamenti, Consegna, Contabilità e Altro finché non si tiene un elenco proprio.
 - Una nuova fattura del fornitore propone la sua scadenza: la data della fattura (o oggi) più i giorni di scadenza. L’ordine e la sua e-mail nominano il contatto di acquisto preferito.

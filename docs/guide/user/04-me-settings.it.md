@@ -193,7 +193,7 @@ Vuole che i colleghi possano raggiungerla su WhatsApp, oppure smettere di condiv
 
 - Indica **Non condiviso** finché non lo imposta.
 - Chi vede il numero si decide sotto **Chi può vedere i miei recapiti?** in [Chi mi vede](help:user.privacy.audiences).
-- La riga compare solo quando il suo spazio di lavoro usa WhatsApp.
+- Può anche condividere il numero con una sola persona, dalla conversazione con lei, qualunque sia quella scelta. **Condiviso con … persone** in [Chi mi vede](help:user.privacy.audiences) le elenca, ognuna con **Ritira**.
 
 **Vedi anche:** [Chi mi vede](help:user.privacy.audiences)
 

@@ -1654,6 +1654,9 @@ Usted quiere todas sus conversaciones en una sola lista, sea cual sea el negocio
 - Solo las personas de una conversación pueden abrirla; los propietarios y administradores de un negocio no pueden leerla. Los mensajes no están cifrados de extremo a extremo: quien gestiona el servidor donde vive una conversación puede acceder a ella técnicamente. Vea [Sus datos, sus derechos](help:user.privacy.consent).
 - Un mensaje que ha escrito muestra una marca cuando se entrega y una doble marca de color cuando se lee. Una conversación archivada conserva su historial. Una silenciada permanece callada, pero se sigue contando.
 - Desde el espacio, **Abrir mi mensajería** (en Avisos) conduce hasta aquí.
+- En una conversación de dos, **Seguir en WhatsApp** abre WhatsApp con el número de la otra persona, si le deja verlo. Antes usted lee y cambia el texto. DesKilo no sabe lo que escribe allí.
+- De vuelta en DesKilo puede anotar que siguió allí o escribir lo que se acordó. Sin su respuesta no se escribe nada.
+- Si no ve ningún número, puede pedirlo una vez por semana y compartir a la vez el suyo solo con esa persona. **Su número está compartido**, en la conversación, permite retirarlo.
 
 **Véase también:** [Escribir a un miembro](help:user.collaborate.contact) · [Iniciar una conversación o un grupo](help:user.collaborate.messages-new)
 
@@ -2023,7 +2026,7 @@ Usted quiere que sus compañeros puedan localizarle por WhatsApp, o dejar de com
 
 - Dice **No compartido** hasta que lo fije.
 - Quién ve el número se decide en **¿Quién puede ver mis datos de contacto?**, dentro de [Quién me ve](help:user.privacy.audiences).
-- La fila solo aparece cuando su espacio usa WhatsApp.
+- También puede compartir el número con una sola persona, desde su conversación con ella, sea cual sea esa elección. **Compartido con … personas** en [Quién me ve](help:user.privacy.audiences) las enumera, cada una con **Retirar**.
 
 **Véase también:** [Quién me ve](help:user.privacy.audiences)
 
@@ -3699,6 +3702,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 - El contacto de compras preferido tiene correo electrónico. Un pedido nuevo al proveedor empieza con esa dirección como destinatario y con el plazo como día esperado; lo que escriba encima se mantiene.
 - Un contacto retirado deja de ser preferido y se puede recuperar. Un contacto nunca se elimina.
+- Si otra persona cambió un valor del proveedor, de sus condiciones o de un contacto mientras su formulario estaba abierto, no se sobrescribe nada: el formulario sigue abierto con lo que escribió y muestra el valor guardado ahora, quién lo cambió y cuándo. Toque **Tomar** o **Conservar lo mío** y guarde. Los cambios de valores distintos se conservan todos.
 - El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
 - Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.

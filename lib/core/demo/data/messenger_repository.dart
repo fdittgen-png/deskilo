@@ -20,9 +20,10 @@ import 'messenger/demo_messenger_groups.dart';
 import 'messenger/demo_messenger_inbox.dart';
 import 'messenger/demo_messenger_inquiries.dart';
 import 'messenger/demo_messenger_rules.dart';
+import 'messenger/demo_whatsapp.dart';
 
 class FakeMessengerRepository extends DemoMessengerBook
-    with DemoInboxPages, DemoAccountBlocks
+    with DemoInboxPages, DemoAccountBlocks, DemoWhatsapp
     implements MessengerRepository {
   FakeMessengerRepository({super.now, super.me, super.actingName});
 

@@ -1726,6 +1726,9 @@ Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'ent
 - Seules les personnes d'une conversation peuvent l'ouvrir ; les propriétaires et les administrateurs d'une entreprise ne peuvent pas la lire. Les messages ne sont pas chiffrés de bout en bout : la personne qui fait tourner le serveur où vit une conversation peut techniquement y accéder. Voir [Vos données, vos droits](#vos-données-vos-droits).
 - Un message que vous avez écrit affiche une coche lorsqu'il est remis et une double coche en couleur une fois lu. Une conversation archivée garde son historique. Une conversation en sourdine reste silencieuse mais est toujours comptée.
 - Depuis l'espace, **Ouvrir ma messagerie** (dans Alertes) mène ici.
+- Dans une conversation à deux, **Continuer sur WhatsApp** ouvre WhatsApp avec le numéro de l'autre personne, si elle vous le laisse voir. Vous lisez et modifiez le texte avant. DesKilo ne sait pas ce que vous y écrivez.
+- De retour dans DesKilo, vous pouvez noter que vous avez continué là-bas, ou écrire ce qui a été convenu. Sans votre réponse, rien n'est écrit.
+- Si vous ne voyez pas de numéro, vous pouvez le demander une fois par semaine et partager en même temps le vôtre avec cette seule personne. **Votre numéro est partagé**, dans la conversation, permet de le reprendre.
 
 **Voir aussi:** [Écrire à un membre](#écrire-à-un-membre) · [Démarrer une conversation ou un groupe](#démarrer-une-conversation-ou-un-groupe)
 
@@ -2111,7 +2114,7 @@ Vous voulez que vos collègues puissent vous joindre sur WhatsApp, ou cesser de 
 
 - La ligne indique **Non partagé** tant que vous ne l'avez pas renseigné.
 - Qui voit le numéro se règle sous **Qui peut voir mes coordonnées ?** dans [Qui me voit](#choisir-qui-me-voit).
-- La ligne n'apparaît que si votre espace utilise WhatsApp.
+- Vous pouvez aussi partager le numéro avec une seule personne, depuis votre conversation avec elle, quel que soit ce choix. **Partagé avec … personnes** dans [Qui me voit](#choisir-qui-me-voit) les énumère, chacune avec **Reprendre**.
 
 **Voir aussi:** [Qui me voit](#choisir-qui-me-voit)
 
@@ -3864,6 +3867,7 @@ Un fournisseur a des contacts, chacun avec un rôle, et l’un d’eux est son c
 
 - Le contact d’achat préféré a une adresse e-mail. Une nouvelle commande au fournisseur démarre avec cette adresse comme destinataire et avec le délai comme jour attendu ; ce que vous saisissez par-dessus reste.
 - Un contact retiré n’est plus préféré et peut être rétabli. Un contact n’est jamais supprimé.
+- Si quelqu’un d’autre a modifié une valeur du fournisseur, de ses conditions ou d’un contact pendant que votre formulaire était ouvert, rien n’est écrasé : le formulaire reste ouvert avec votre saisie et montre la valeur enregistrée maintenant, qui l’a modifiée et quand. Touchez **Prendre** ou **Garder ma saisie**, puis enregistrez. Les modifications de valeurs différentes sont toutes conservées.
 - L’ancien texte de contact d’un fournisseur peut devenir son premier contact avec **Faire un contact de l’ancien texte de contact**.
 - Les rôles sont Commandes, Factures et paiements, Livraison, Comptabilité et Autre jusqu’à ce que vous teniez votre propre liste.
 - Une nouvelle facture du fournisseur propose son échéance : la date de la facture (ou aujourd’hui) plus les jours d’échéance. Le bon de commande et son e-mail nomment le contact d’achat préféré.

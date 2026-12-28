@@ -93,6 +93,8 @@
 # review {"path":"test/features/workspace/deployment_screen_test.dart","before":23,"after":28,"invariant":"the longer list of parts is scrolled to a part before it is ticked, and one journey reads a row that stays out before the deployment and after it","cost":"five settles of a page without a running animation, under one second"}
 # review {"path":"test/features/workspace/template_results_export_test.dart","before":10,"after":11,"invariant":"a value is found by its technical name as well as by its words","cost":"one settle after typing"}
 # review {"path":"test/features/workspace/workspace_xml_import_screen_test.dart","before":15,"after":16,"invariant":"the preview of a file is read and then left without a change","cost":"one settle after closing a dialog"}
+# review {"path":"test/features/members/directory_screen_test.dart","before":12,"after":13,"invariant":"WhatsApp from a row of the directory shows the sheet first; the opened sheet settles once before its text is read","cost":"one settle in one test, under 1 s locally"}
+# review {"path":"test/features/members/member_page_test.dart","before":22,"after":28,"invariant":"WhatsApp from the page of a member and from the short profile shows the sheet first, asks the server for the number and says so where there is none; with the function off the short profile has no such button; each opened or closed page or sheet settles once before it is read","cost":"three tests, about 1 s locally"}
 19 test/app/desk_members/members_desk_test.dart
 11 test/app/entry_intents_flow_test.dart
 27 test/app/shell/desk_routes_test.dart
@@ -140,9 +142,9 @@
 12 test/features/me/my_places_houses_test.dart
 18 test/features/me/space_groups_test.dart
 12 test/features/me/visibility_card_test.dart
-12 test/features/members/directory_screen_test.dart
+13 test/features/members/directory_screen_test.dart
 24 test/features/members/managed_profile_test.dart
-22 test/features/members/member_page_test.dart
+28 test/features/members/member_page_test.dart
 59 test/features/members/members_screen_test.dart
 10 test/features/money/account_activity_test.dart
 13 test/features/money/accountant_handoff_flow_test.dart

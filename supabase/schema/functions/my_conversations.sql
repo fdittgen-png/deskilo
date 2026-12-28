@@ -23,7 +23,7 @@ begin
          (select count(*)::int from public.member_notes n
            where n.conversation_id = c.id
              and n.from_member_id <> v_me.id
-             and n.created_at > coalesce(mine.last_read_at, '-infinity'))
+             and n.notice ->> 'kind' is distinct from 'whatsapp' and n.created_at > coalesce(mine.last_read_at, '-infinity'))
            as unread,
          (select count(*)::int from public.conversation_participants p3
            where p3.conversation_id = c.id and p3.left_at is null)

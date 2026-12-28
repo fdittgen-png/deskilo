@@ -26,9 +26,19 @@ class ConversationLink {
     return ConversationLink(source: parts[0], kind: kind, contextId: parts[2]);
   }
 
+  /// The server that holds the conversation as this device names it, or, in a link for somebody else, the id of the
+  /// installation ([namesInstallation]): how a device reaches a server is its own affair.
   final String source;
   final MessageContextKind kind;
   final String contextId;
+
+  /// Whether [source] is the id of an installation, which each device finds among its own servers.
+  bool get namesInstallation => _installation.hasMatch(source);
+
+  static final _installation = RegExp(r'^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$', caseSensitive: false);
+
+  /// The same conversation, held by [source] as this device names it.
+  ConversationLink at(String source) => ConversationLink(source: source, kind: kind, contextId: contextId);
 
   String get key => '$source|${kind.wire}|$contextId';
 }

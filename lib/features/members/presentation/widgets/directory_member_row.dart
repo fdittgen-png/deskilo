@@ -32,7 +32,7 @@ class DirectoryMemberRow extends StatelessWidget {
 
   /// #825 — set when the member page is on: the tap goes there.
   final VoidCallback? onOpenPage;
-  final void Function(Uri uri) onWhatsapp;
+  final VoidCallback onWhatsapp;
   final void Function(Reservation reservation) onOpenReservation;
 
   /// Member notes (#456): null hides the affordance.
@@ -70,7 +70,7 @@ class DirectoryMemberRow extends StatelessWidget {
               key: ValueKey('directory-wa-${card.member.id}'),
               icon: const Icon(Icons.chat_outlined),
               tooltip: l10n.directoryWhatsapp,
-              onPressed: () => onWhatsapp(whatsappUri),
+              onPressed: onWhatsapp,
             ),
       // #825 — the member page when its flag is on; the sheet otherwise.
       onTap: () => onOpenPage != null
@@ -85,7 +85,7 @@ class DirectoryMemberRow extends StatelessWidget {
     );
     final framed = _card(theme, tile);
     if (whatsappUri == null) return framed;
-    return _swipeToChat(theme, l10n, whatsappUri, framed);
+    return _swipeToChat(theme, l10n, framed);
   }
 
   Widget _avatar(ThemeData theme) {
@@ -181,15 +181,14 @@ class DirectoryMemberRow extends StatelessWidget {
   /// Swipe right to chat (#232). `confirmDismiss` always resolves false:
   /// the launch is a side effect and the row snaps back — Dismissible
   /// never actually removes it from the list.
-  Widget _swipeToChat(ThemeData theme, AppLocalizations l10n,
-      Uri whatsappUri, Widget child) {
+  Widget _swipeToChat(ThemeData theme, AppLocalizations l10n, Widget child) {
     final brightness = theme.brightness;
     // parity: directory-wa-
     return Dismissible(
       key: ValueKey('directory-swipe-${card.member.id}'),
       direction: DismissDirection.startToEnd,
       confirmDismiss: (_) async {
-        onWhatsapp(whatsappUri);
+        onWhatsapp();
         return false;
       },
       background: Container(

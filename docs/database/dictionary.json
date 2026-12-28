@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 490,
-            "columns": 7955,
+            "tables": 493,
+            "columns": 7998,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1366
+            "foreignKeys": 1371
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "3738b47ab9d0b81aa6e2c0e9f3a4f399acc12eb05fe4beff475ee2b6899b029d",
+        "checksum": "8820eaa18e3aa2caea3ffb3899c521aa8b4d2e5c6e1b87e725529fd91a2a3ccc",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1455,
+        "schemaMarker": 1461,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -14248,6 +14248,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 19
+                },
+                {
+                    "name": "fee_vat_always",
+                    "type": "boolean",
+                    "comment": "Handed out while the fee of a payment provider was always posted with VAT owed and deducted: its days keep that posting.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 20
                 }
             ],
             "indexes": [
@@ -14820,6 +14828,14 @@
                     "default": "false",
                     "notNull": true,
                     "position": 19
+                },
+                {
+                    "name": "fee_vat_always",
+                    "type": "boolean",
+                    "comment": "Closed while the fee of a payment provider was always posted with VAT owed and deducted: its days keep that posting.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 20
                 }
             ],
             "indexes": [
@@ -15959,6 +15975,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 17
+                },
+                {
+                    "name": "vat_with",
+                    "type": "text",
+                    "comment": "Whether a charge with a rate of its own belongs to the goods it goes with (goods) or is a service of its own (service), whose VAT waits for the payment where services do.",
+                    "default": "'goods'::text",
+                    "notNull": true,
+                    "position": 18
                 }
             ],
             "comment": "The charges a business adds to its quotes and orders: freight, packing, handling.",
@@ -16113,6 +16137,18 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "charge_codes_vat_with_known",
+                    "type": "check",
+                    "columns": [
+                        "vat_with",
+                        "vat_mode"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((vat_with = 'goods'::text) OR ((vat_with = 'service'::text) AND (vat_mode = 'own_rate'::text))))"
                 },
                 {
                     "name": "charge_codes_workspace_id_fkey",
@@ -58043,6 +58079,233 @@
         },
         {
             "kind": "table",
+            "name": "level_sites",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "floor_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "starts_on",
+                    "type": "date",
+                    "comment": "The first day of the floor at this site; empty for the first row, which holds since always.",
+                    "notNull": false,
+                    "position": 4
+                },
+                {
+                    "name": "belongs_to",
+                    "type": "uuid",
+                    "comment": "The site, also when the floor names none and the default site counts. No reference: the past of a deleted site stays its own. Empty only while the business has no site at all.",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "named",
+                    "type": "boolean",
+                    "comment": "Whether the floor names the site itself; otherwise it was the default site.",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "site_name",
+                    "type": "text",
+                    "comment": "The name the site had when it was deleted; empty while the site exists.",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "taken_over",
+                    "type": "boolean",
+                    "comment": "The row was made from the plan as it stood on the day it was recorded; the site before that day is not known.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                }
+            ],
+            "comment": "The site each floor belongs to from a day on; who recorded it and when stands in the system columns.",
+            "indexes": [
+                {
+                    "name": "level_sites_floor_id_starts_on_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX level_sites_floor_id_starts_on_key ON public.level_sites USING btree (floor_id, starts_on) NULLS NOT DISTINCT"
+                },
+                {
+                    "name": "level_sites_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX level_sites_pkey ON public.level_sites USING btree (id)"
+                },
+                {
+                    "name": "level_sites_site",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX level_sites_site ON public.level_sites USING btree (belongs_to)"
+                },
+                {
+                    "name": "level_sites_workspace",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX level_sites_workspace ON public.level_sites USING btree (workspace_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "level_sites_floor_id_starts_on_key",
+                    "type": "unique",
+                    "columns": [
+                        "floor_id",
+                        "starts_on"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE NULLS NOT DISTINCT (floor_id, starts_on)"
+                },
+                {
+                    "name": "level_sites_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "level_sites_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "level_sites_workspace_id_floor_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "floor_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, floor_id) REFERENCES levels(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "levels",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "levels",
             "schema": "public",
             "columns": [
@@ -58161,6 +58424,13 @@
                     "definition": "CREATE UNIQUE INDEX levels_pkey ON public.levels USING btree (id)"
                 },
                 {
+                    "name": "levels_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX levels_workspace_id_id_key ON public.levels USING btree (workspace_id, id)"
+                },
+                {
                     "name": "levels_workspace_idx",
                     "valid": true,
                     "unique": false,
@@ -58218,6 +58488,7 @@
                     "type": "foreign key",
                     "match": "SIMPLE",
                     "columns": [
+                        "workspace_id",
                         "site_id"
                     ],
                     "onDelete": "SET NULL",
@@ -58225,15 +58496,17 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "FOREIGN KEY (site_id) REFERENCES sites(id) ON DELETE SET NULL",
+                    "definition": "FOREIGN KEY (workspace_id, site_id) REFERENCES sites(workspace_id, id) ON DELETE SET NULL (site_id)",
                     "references": {
                         "table": "sites",
                         "schema": "public",
                         "columns": [
+                            "workspace_id",
                             "id"
                         ]
                     },
                     "onDeleteColumns": [
+                        "site_id"
                     ]
                 },
                 {
@@ -58258,6 +58531,18 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "levels_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
                 },
                 {
                     "name": "system_columns_order",
@@ -70921,6 +71206,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 24
+                },
+                {
+                    "name": "hours_shared_from",
+                    "type": "date",
+                    "comment": "The first day whose hours the host shares, in its own calendar; empty on a share made before a day could be named, which counts from the day the link was confirmed.",
+                    "notNull": false,
+                    "position": 25
                 }
             ],
             "indexes": [
@@ -71041,6 +71333,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((((state = 'requested'::text) = ((decided_at IS NULL) AND (revoked_at IS NULL))) OR (state = 'revoked'::text)))"
+                },
+                {
+                    "name": "party_links_hours_from_shared",
+                    "type": "check",
+                    "columns": [
+                        "hours_shared_from",
+                        "hours_shared_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((hours_shared_from IS NULL) OR (hours_shared_at IS NOT NULL)))"
                 },
                 {
                     "name": "party_links_hours_shared_by_fk",
@@ -79835,6 +80139,187 @@
         },
         {
             "kind": "table",
+            "name": "provider_fee_kinds",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "provider",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "effective_from",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "chosen_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                }
+            ],
+            "comment": "How the fee of a payment provider is taxed, as the business said it, from a day on. Written by set_provider_fee_kind_v1 only.",
+            "indexes": [
+                {
+                    "name": "provider_fee_kinds_by_day",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX provider_fee_kinds_by_day ON public.provider_fee_kinds USING btree (workspace_id, provider, effective_from DESC, chosen_at DESC)"
+                },
+                {
+                    "name": "provider_fee_kinds_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX provider_fee_kinds_pkey ON public.provider_fee_kinds USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "provider_fee_kinds_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['reverse_charge'::text, 'vat_on_invoice'::text, 'vat_free'::text])))"
+                },
+                {
+                    "name": "provider_fee_kinds_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "provider_fee_kinds_provider_check",
+                    "type": "check",
+                    "columns": [
+                        "provider"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((provider = ANY (ARRAY['paypal'::text, 'stripe'::text, 'mollie'::text, 'wero'::text])))"
+                },
+                {
+                    "name": "provider_fee_kinds_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "provider_payouts",
             "schema": "public",
             "columns": [
@@ -82023,6 +82508,12 @@
                     "comment": "The last line number its purchase order had when this bill was handed in: the bill charges those lines, and none added later. Null for a bill of before.",
                     "notNull": false,
                     "position": 38
+                },
+                {
+                    "name": "gives_way_to",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 39
                 }
             ],
             "indexes": [
@@ -82032,6 +82523,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX purchase_documents_bill_reference ON public.purchase_documents USING btree (workspace_id, supplier_id, lower(btrim(original_reference))) WHERE (kind = 'bill'::text)"
+                },
+                {
+                    "name": "purchase_documents_one_withdrawal",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX purchase_documents_one_withdrawal ON public.purchase_documents USING btree (original_document_id) WHERE (gives_way_to IS NOT NULL)"
                 },
                 {
                     "name": "purchase_documents_order",
@@ -82259,6 +82757,44 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((char_length(decision_reason) <= 300))"
+                },
+                {
+                    "name": "purchase_documents_gives_way_check",
+                    "type": "check",
+                    "columns": [
+                        "gives_way_to",
+                        "kind",
+                        "original_document_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((gives_way_to IS NULL) OR ((kind = 'credit_note'::text) AND (original_document_id IS NOT NULL))))"
+                },
+                {
+                    "name": "purchase_documents_gives_way_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "gives_way_to"
+                    ],
+                    "onDelete": "NO ACTION",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, gives_way_to) REFERENCES purchase_documents(workspace_id, id)",
+                    "references": {
+                        "table": "purchase_documents",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 },
                 {
                     "name": "purchase_documents_kind_check",
@@ -88174,6 +88710,14 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "taken",
+                    "type": "jsonb",
+                    "comment": "Which numbers the record that stays took from the other, by field, and where they were written: party or identity. The numbers themselves stand in the two records only.",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 16
                 }
             ],
             "comment": "Two records of one person or company that were joined: which stays, who did it, when, and the rows that moved.",
@@ -88326,6 +88870,17 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "record_joinings_taken_check",
+                    "type": "check",
+                    "columns": [
+                        "taken"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(taken) = 'object'::text))"
                 },
                 {
                     "name": "record_joinings_workspace_id_fkey",
@@ -128398,6 +128953,12 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 27
+                },
+                {
+                    "name": "fee_on_confirm",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 28
                 }
             ],
             "indexes": [
@@ -128518,6 +129079,17 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "suppliers_fee_on_confirm_check",
+                    "type": "check",
+                    "columns": [
+                        "fee_on_confirm"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((fee_on_confirm = ANY (ARRAY['generate'::text, 'await'::text])))"
                 },
                 {
                     "name": "suppliers_name_check",
@@ -140739,6 +141311,164 @@
                     },
                     "onDeleteColumns": [
                     ]
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "workspace_vat_statuses",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "vat_regime",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "valid_from",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                }
+            ],
+            "comment": "The VAT status of a business with the day it began, written when workspaces.vat_regime changes; the first row stands for all days before the first change.",
+            "indexes": [
+                {
+                    "name": "workspace_vat_statuses_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX workspace_vat_statuses_pkey ON public.workspace_vat_statuses USING btree (id)"
+                },
+                {
+                    "name": "workspace_vat_statuses_workspace_id_valid_from_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX workspace_vat_statuses_workspace_id_valid_from_key ON public.workspace_vat_statuses USING btree (workspace_id, valid_from)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "workspace_vat_statuses_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "workspace_vat_statuses_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "workspace_vat_statuses_workspace_id_valid_from_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "valid_from"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, valid_from)"
                 }
             ]
         },

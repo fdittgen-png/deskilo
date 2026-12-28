@@ -193,7 +193,7 @@ Sie möchten, dass Kolleginnen und Kollegen Sie auf WhatsApp erreichen, oder die
 
 - Es steht auf **Nicht geteilt**, bis Sie es festlegen.
 - Wer die Nummer sieht, legen Sie unter **Wer kann meine Kontaktdaten sehen?** in [Wer mich sieht](help:user.privacy.audiences) fest.
-- Die Zeile erscheint nur, wenn Ihr Workspace WhatsApp nutzt.
+- Sie können die Nummer auch mit einer einzelnen Person teilen, aus dem Gespräch mit ihr und unabhängig von dieser Wahl. **Mit … Personen geteilt** in [Wer mich sieht](help:user.privacy.audiences) nennt sie, jede mit **Zurücknehmen**.
 
 **Siehe auch:** [Wer mich sieht](help:user.privacy.audiences)
 

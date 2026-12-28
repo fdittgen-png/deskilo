@@ -5,14 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../../core/links/link_launcher.dart';
+import '../../../../core/links/open_outside.dart';
 import '../../../../core/presence/presence_rules.dart';
 import '../../../../core/settings/directory_windows.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/clock.dart';
-import '../../../../core/trace/trace_logger.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/empty_state.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -171,7 +169,7 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
               physics: const AlwaysScrollableScrollPhysics(),
               children: [
                 if (groupUri != null)
-                  DirectoryGroupTile(onOpen: () => _openLink(context, ref, groupUri)),
+                  DirectoryGroupTile(onOpen: () => openOutside(context, ref, groupUri, domain: 'members')),
                 ..._searchAndNoOne(
                   l10n,
                   anyone: everyone.isNotEmpty,
@@ -215,7 +213,8 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
                         targetNames: targets,
                         now: now,
                       ),
-                      onWhatsapp: (uri) => _openLink(context, ref, uri),
+                      onWhatsapp: () => unawaited(
+                          WhatsappChat(profiles[member.userId]?.id, names[member.id] ?? '').open(context, ref)),
                       onOpenReservation: (reservation) =>
                           _openReservation(context, reservation),
                       // #825 — the member page when its flag is on.
@@ -317,26 +316,5 @@ class _DirectoryScreenState extends ConsumerState<DirectoryScreen> {
   /// the popped target and the button silently did nothing here).
   void _openReservation(BuildContext context, Reservation reservation) {
     unawaited(showReservationDetail(context, ref, reservation));
-  }
-
-  Future<void> _openLink(BuildContext context, WidgetRef ref, Uri uri) async {
-    final l10n = context.l10n;
-    try {
-      final handled = await ref.read(linkLauncherProvider)(uri);
-      if (!handled) throw StateError('no handler for $uri');
-    } on Object catch (e, st) {
-      debugPrint('whatsapp launch failed: $e\n$st');
-      TraceLogger.instance.error(
-        'members',
-        'whatsapp launch failed',
-        error: e,
-        stackTrace: st,
-      );
-      if (!context.mounted) return;
-      AppSnack.error(
-        context,
-        l10n.workspaceGenericError,
-      );
-    }
   }
 }

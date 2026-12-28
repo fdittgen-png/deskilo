@@ -14,7 +14,6 @@ fontSize lib/features/money/presentation/widgets/report_visual_editor_actions.da
 fontSize lib/features/money/presentation/widgets/report_visual_line.dart // #2494 the report line styles moved whole from report_visual_editor_part3.dart
 fontWeight lib/features/members/presentation/widgets/directory_member_row.dart // #2494 the directory row moved whole from directory_screen_part3.dart; the weight goes with the name it styles
 genericError lib/features/members/presentation/widgets/member_admin_tiles.dart // #2494 moved unchanged from member_page_cards.dart (one library became several); the same refusals and sizes as before the split
-genericError lib/features/members/presentation/widgets/member_page_context.dart // #2494 moved unchanged from member_page_cards.dart (one library became several); the same refusals and sizes as before the split
 genericError lib/features/money/presentation/invoice_einvoice_actions.dart // #2494 moved unchanged from invoice_actions_part1/2.dart (one library became several); the same refusals and sizes as before the split
 genericError lib/features/money/presentation/invoice_followup_actions.dart // #2494 moved unchanged from invoice_actions_part1/2.dart (one library became several); the same refusals and sizes as before the split
 genericError lib/features/money/presentation/invoice_pdf_actions.dart // #2494 moved unchanged from invoice_actions_part1.dart (one library became several); the same refusals and sizes as before the split
