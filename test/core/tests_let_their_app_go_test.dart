@@ -3,8 +3,6 @@
 // What a test builds is let go once the test has ended. One process runs hundreds of tests, one after another, and an app that
 // stays takes its memory from all that follow. flutter_test_config.dart, answerForTheDevice and the Demo's
 // FakeAuthRepository see to it. This file notices when something holds an app again, for example after an upgrade of Riverpod.
-import 'dart:developer' show reachabilityBarrier;
-
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
@@ -14,24 +12,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../helpers/demo_journey.dart';
+import '../helpers/let_go.dart';
 import '../helpers/screens/demo_journeys.dart' show pumpDemo;
 
 final _number = Provider<int>((ref) => 1, name: 'number');
 
 /// What the tests of this file built, by what it was, and held so that it can go.
 final _built = <String, WeakReference<Object>>{};
-
-/// Uses up memory until the process has thrown away what nobody holds, [times] times over.
-Future<void> _tidy(int times) async {
-  final goal = reachabilityBarrier + times;
-  final filler = <List<int>>[];
-  while (reachabilityBarrier < goal) {
-    // the clean-up needs a pause to finish
-    await Future<void>.delayed(Duration.zero);
-    filler.add(List.generate(30000, (n) => n));
-    if (filler.length > 100) filler.clear();
-  }
-}
 
 void main() {
   test('a test reads a provider and ends', () {
@@ -93,7 +80,7 @@ void main() {
   start('last');
 
   test('afterwards nobody holds any of them', () async {
-    await _tidy(3);
+    await throwAwayWhatNobodyHolds();
     expect([for (final MapEntry(:key, :value) in _built.entries) if (value.target != null) key], isEmpty,
         reason: 'the memory of every test before stays in use until its process ends; what holds an object says the '
             'getRetainingPath of the VM service');
