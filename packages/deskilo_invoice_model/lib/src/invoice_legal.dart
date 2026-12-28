@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
+import 'flat_rate_regime.dart';
 import 'vat_declaration_period.dart';
 import 'vat_tax_point.dart';
 
@@ -41,6 +42,7 @@ class InvoiceLegal {
     this.facilitiesPackage = false,
     this.lettingKind = '',
     this.quickMethod = false,
+    this.flatRateRegime = '',
   });
 
   /// '' (company/business, the default) or 'association' (#484) — a
@@ -171,6 +173,10 @@ class InvoiceLegal {
   /// rate is the CRA's, not computed here.
   final bool quickMethod;
 
+  /// The flat-rate regime a business without VAT says it is under: [associationsFlatRate], or empty for the ordinary one.
+  /// It counts only where the business's country has that regime and while it charges no VAT; see [offersAssociationsFlatRate].
+  final String flatRateRegime;
+
   /// The same identity with the legal form replaced: the composed mention, the code of the form picked from the
   /// country's list ('' for a free text) and its share capital.
   InvoiceLegal withLegalForm({
@@ -206,6 +212,7 @@ class InvoiceLegal {
     facilitiesPackage: facilitiesPackage,
     lettingKind: lettingKind,
     quickMethod: quickMethod,
+    flatRateRegime: flatRateRegime,
   );
 
   /// The same identity with the UK land-taxation choice replaced.
@@ -244,6 +251,7 @@ class InvoiceLegal {
     facilitiesPackage: facilitiesPackage,
     lettingKind: lettingKind,
     quickMethod: quickMethod,
+    flatRateRegime: flatRateRegime,
   );
 
   /// The same identity with the e-invoicing address fields replaced.
@@ -281,6 +289,7 @@ class InvoiceLegal {
     facilitiesPackage: facilitiesPackage,
     lettingKind: lettingKind,
     quickMethod: quickMethod,
+    flatRateRegime: flatRateRegime,
   );
 
   /// Client-side cap per field — these are printed lines, not essays.
@@ -327,6 +336,7 @@ class InvoiceLegal {
       facilitiesPackage: r.boolOr('facilities_package', fallback: false),
       lettingKind: r.stringOr('letting_kind'),
       quickMethod: r.boolOr('quick_method', fallback: false),
+      flatRateRegime: r.stringOr(flatRateRegimeKey),
     );
   }
 
@@ -364,6 +374,7 @@ class InvoiceLegal {
           'letting_kind': lettingKind,
         },
         if (quickMethod) 'quick_method': true,
+        if (flatRateRegime.isNotEmpty) flatRateRegimeKey: flatRateRegime,
       };
 
   /// Every field, in one order: what equality compares and the hash covers.
@@ -373,7 +384,7 @@ class InvoiceLegal {
         recoveryIndemnity, escompte, insurance, specialMentions,
         einvoiceEndpointId, einvoiceEndpointScheme, subdivision, contactEmail,
         contactPhone, optionToTax, optionToTaxDate, optionToTaxReference,
-        facilitiesPackage, lettingKind, quickMethod,
+        facilitiesPackage, lettingKind, quickMethod, flatRateRegime,
       ];
 
   @override
@@ -418,6 +429,14 @@ Map<String, Object?> withSellerLines(
       if (lines.containsKey(k)) k: lines[k],
   };
 }
+
+/// [stored] (`workspaces.invoice_legal`) with the flat-rate regime [regime], empty for the ordinary one, and every other key
+/// kept as it is.
+Map<String, Object?> withFlatRateRegime(Map<String, Object?> stored, String regime) => {
+  for (final e in stored.entries)
+    if (e.key != flatRateRegimeKey) e.key: e.value,
+  if (regime.isNotEmpty) flatRateRegimeKey: regime,
+};
 
 const _pickedFormKeys = {'legal_form_code', 'share_capital_cents', 'share_capital_currency'};
 

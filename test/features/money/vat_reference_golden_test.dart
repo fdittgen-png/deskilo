@@ -170,7 +170,7 @@ void main() {
             buyer: null,
             reverseCharged: false,
             counterpartyCategory: '',
-            rateExemptionReasons: const <String>[],
+            flatRate: '', rateExemptionReasons: const <String>[],
             frozen: null,
           );
       expect(statutoryMentionData(input(), asOf: '2026-12-31', reference: ActiveTaxReference.current)['exemption_reason'], before);

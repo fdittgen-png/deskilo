@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The dated tax rules as a design of the invoice reads them.
+// The dated tax rules as a design of the invoice reads them, and the flat-rate regime its notes name.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:intl/intl.dart';
 
@@ -20,3 +20,8 @@ Map<String, Object?> invoiceTaxRuleData(ReportStrings strings, Invoice invoice) 
       ],
   };
 }
+
+/// The flat-rate regime a document names: the one it froze, none for an issued invoice that froze nothing ([legacy]), and
+/// what the business answers [today] while nothing is issued, because the invoice will freeze that.
+String documentFlatRateOf(LegalClauseSnapshot? frozen, InvoiceLegal today, {required bool legacy}) =>
+    frozen?.flatRateRegime ?? (legacy ? '' : today.flatRateRegime);

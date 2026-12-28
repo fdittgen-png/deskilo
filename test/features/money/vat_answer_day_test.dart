@@ -21,6 +21,8 @@ void main() {
           keyPrefix: 'test',
           value: VatRegime.exempt,
           onChanged: (_) {},
+          flatRate: '',
+          onFlatRate: (_) {},
           country: 'IT',
           reference: ActiveTaxReference.current,
         ),

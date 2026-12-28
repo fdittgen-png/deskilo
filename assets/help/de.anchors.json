@@ -397,6 +397,7 @@
   "user.money.legal.insurance": "Berufshaftpflicht",
   "user.money.legal.special-mentions": "Besondere Angaben",
   "user.money.vat.regime": "Steuerregime",
+  "user.money.vat.flat-rate": "Pauschalregelung in Italien",
   "user.money.vat.reverse-charge": "Reverse-Charge für EU-Unternehmen",
   "user.money.vat.vies": "USt-IdNr.-Prüfung (VIES)",
   "user.money.vat.recap": "Zusammenfassende Meldung",
