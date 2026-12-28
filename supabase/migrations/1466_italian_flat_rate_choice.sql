@@ -325,4 +325,4 @@ $function$;
 revoke execute on function public.prepare_einvoice_v1(uuid, uuid, text, text, text, uuid, text, text, text, text, text, text, text, bytea, jsonb) from public, anon, authenticated;
 grant execute on function public.prepare_einvoice_v1(uuid, uuid, text, text, text, uuid, text, text, text, text, text, text, text, bytea, jsonb) to service_role;
 
-select public.set_deskilo_schema_version(1467);
+select public.set_deskilo_schema_version(1466);
