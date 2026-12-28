@@ -9,9 +9,11 @@ import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/navigation/routes.dart' show Routes, customerQuery, newQuoteId;
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/customer_quote.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_editor_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_quote_editor_screen.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_quote_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/goods_abroad_notice.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter/material.dart';
@@ -203,6 +205,22 @@ void main() {
     expect(_asked(tester), isEmpty);
   });
 
+  testWidgets('a quote without a checked number names exactly that, and with it says that the goods are without VAT', (tester) async {
+    final bench = _Bench();
+    final saved = await bench.fixture.stores.home.customerQuotes.saveDraft(_ws, input: QuoteDraftInput(
+      subjectId: _customer, lines: const [_mugs],
+      header: QuoteHeader(handover: DocumentHandover.of(const {
+        'delivery_mode': 'delivered', 'addresses': {'delivery': {'source': 'customer'}}, 'goods_way': {'sender': 'business'},
+      })),
+    ));
+    await bench.open(tester, CustomerQuoteScreen(quoteId: saved.quoteId));
+    expect(_asked(tester), ['vat_check']);
+    expect(find.textContaining('Without VAT:'), findsNothing);
+    await _press(tester, 'goods-abroad-do-check');
+    expect(_asked(tester), isEmpty);
+    expect(find.text('Without VAT: goods for a business in Germany.'), findsOneWidget);
+  });
+
   testWidgets('an order without a checked number names exactly that, and the check done from there frees it', (tester) async {
     final bench = _Bench();
     final id = await bench.order();
@@ -248,6 +266,9 @@ void main() {
     await _press(tester, 'goods-way-sender-carrierBusiness');
     expect(_asked(tester), isEmpty);
     expect(_key('goods-abroad-when-saved'), findsOneWidget);
+    await _press(tester, 'order-save-draft');
+    final saved = await bench.orders.orderById(_ws, id);
+    expect(saved.draftHeader.toWire()['goods_way'], {'sender': 'carrier_business'});
   });
 
   testWidgets('a term with one sender fills it in and says so; one that does not fit is said at once', (tester) async {
