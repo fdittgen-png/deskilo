@@ -15121,6 +15121,40 @@ class AppLocalizationsFr extends AppLocalizations {
   String get customerSupplierSuggested => 'Même nom que le client';
 
   @override
+  String get customerVatNumberAdd => 'Nouveau numéro de TVA';
+
+  @override
+  String get customerVatNumberHint =>
+      'Il commence par les deux lettres de son pays, par exemple DE123456789. Il remplace le numéro que ce client a déjà dans ce pays.';
+
+  @override
+  String get customerVatNumberRemove => 'Retirer';
+
+  @override
+  String get customerVatNumberRemoveFailed =>
+      'Le numéro de TVA n’a pas été retiré. Réessayez.';
+
+  @override
+  String get customerVatNumberRemoveText =>
+      'Les factures déjà émises gardent ce numéro. Les devis et commandes en cours prennent un autre numéro du client.';
+
+  @override
+  String customerVatNumberRemoveTitle(String number) {
+    return 'Retirer $number ?';
+  }
+
+  @override
+  String get customerVatNumberSaveFailed =>
+      'Le numéro de TVA n’a pas été enregistré. Réessayez.';
+
+  @override
+  String get customerVatNumbersNone =>
+      'Pas encore de numéro de TVA d’un autre pays.';
+
+  @override
+  String get customerVatNumbersTitle => 'Numéros de TVA dans d’autres pays';
+
+  @override
   String get customerWithoutName => 'Client sans nom';
 
   @override
@@ -17484,6 +17518,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get documentNoVatExport => 'le client est hors de l\'UE';
 
   @override
+  String get documentNoVatGoodsLeave => 'les marchandises quittent l\'UE';
+
+  @override
   String documentNoVatLine(String reason) {
     return 'Sans TVA : $reason';
   }
@@ -17494,6 +17531,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get documentNoVatReverseCharge => 'autoliquidation par le client';
+
+  @override
+  String get documentNoVatUnionGoods =>
+      'les marchandises vont à une entreprise d\'un autre pays de l\'UE';
 
   @override
   String get documentNoVatZeroRate => 'le taux est de 0 %';
@@ -17507,6 +17548,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get documentTermsLabel => 'Conditions de paiement';
+
+  @override
+  String documentVatIdByItself(String number) {
+    return 'Automatique : $number';
+  }
+
+  @override
+  String get documentVatIdField => 'Numéro de TVA du client';
+
+  @override
+  String documentVatIdGone(String number) {
+    return 'Le client n’a plus le numéro de TVA $number. Choisissez-en un autre.';
+  }
+
+  @override
+  String get documentVatIdHelper =>
+      'En automatique, c’est le numéro du pays où vont les marchandises, sinon le premier du client.';
 
   @override
   String documentVatRateLine(String rate, String amount) {
@@ -25108,13 +25166,72 @@ class AppLocalizationsFr extends AppLocalizations {
       'L’adresse de livraison n’a pas de pays.';
 
   @override
+  String get goodsAbroadAskBuyerCapacity =>
+      'La fiche du client ne dit pas s’il est une entreprise.';
+
+  @override
+  String get goodsAbroadAskBuyerVatId => 'Le numéro de TVA du client manque.';
+
+  @override
   String get goodsAbroadAskCustomerCountry =>
       'Le client n’a pas de pays. Il détermine la TVA de la marchandise.';
+
+  @override
+  String get goodsAbroadAskFromPostalCode =>
+      'Le code postal du lieu de départ des biens manque ou est incomplet.';
 
   @override
   String goodsAbroadAskHomeVat(String from, String to) {
     return 'La marchandise va de $from à $to. Quelqu’un doit dire que la TVA du pays est la bonne.';
   }
+
+  @override
+  String get goodsAbroadAskPostalCode =>
+      'Le code postal du lieu où vont les biens manque ou est incomplet.';
+
+  @override
+  String get goodsAbroadAskSender =>
+      'Il n’est pas dit qui envoie les biens, ou cela ne correspond pas à la condition de livraison.';
+
+  @override
+  String get goodsAbroadAskVatCheck =>
+      'Le numéro de TVA du client doit être vérifié. Pour une facture, cela se fait le jour même.';
+
+  @override
+  String get goodsAbroadAskVatCheckNoAnswer =>
+      'Le service de vérification de l’UE n’a pas répondu. La facture attend sa réponse.';
+
+  @override
+  String get goodsAbroadAskVatIdCountry =>
+      'Le numéro de TVA du client n’est pas d’un pays de l’UE.';
+
+  @override
+  String get goodsAbroadAskVatIdHome =>
+      'Le numéro de TVA du client est de votre propre pays. Il doit être d’un autre pays de l’UE.';
+
+  @override
+  String get goodsAbroadAskVatIdInvalid =>
+      'Le service de vérification de l’UE ne connaît pas le numéro de TVA du client.';
+
+  @override
+  String get goodsAbroadByIssuer =>
+      'Une personne autorisée à émettre des factures peut le faire.';
+
+  @override
+  String get goodsAbroadByManager =>
+      'Une personne autorisée à gérer les clients peut le faire.';
+
+  @override
+  String get goodsAbroadByOwner =>
+      'Une personne autorisée à modifier les données de l’entreprise peut le faire.';
+
+  @override
+  String get goodsAbroadByPerson =>
+      'Cette personne gère ses propres données et peut l’ajouter dans son profil.';
+
+  @override
+  String get goodsAbroadCheckOff =>
+      'La vérification des numéros de TVA est désactivée. Une personne qui gère les fonctions de l’entreprise peut l’activer.';
 
   @override
   String goodsAbroadConfirming(String from, String to) {
@@ -25123,7 +25240,32 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get goodsAbroadCustomerAbroad =>
-      'Le client est dans un autre pays ou n’est pas imposé comme un client du pays. DesKilo ne facture pour l’instant de la marchandise qu’aux clients du pays.';
+      'Le client est dans un autre pays ou n’est pas taxé comme un client du pays, et DesKilo n’a pas encore de règle pour cette vente. Ces biens ne peuvent pas être facturés ici.';
+
+  @override
+  String get goodsAbroadDoBusiness => 'Ouvrir les données de votre entreprise';
+
+  @override
+  String get goodsAbroadDoCheck => 'Vérifier le numéro de TVA';
+
+  @override
+  String get goodsAbroadDoCheckAgain => 'Vérifier à nouveau';
+
+  @override
+  String get goodsAbroadDoCustomer => 'Ouvrir la fiche du client';
+
+  @override
+  String get goodsAbroadDoSender => 'Choisir qui envoie les biens';
+
+  @override
+  String get goodsAbroadFactBuyerCapacity => 'si le client est une entreprise';
+
+  @override
+  String get goodsAbroadFactBuyerVatId => 'le numéro de TVA du client';
+
+  @override
+  String get goodsAbroadFactCharge =>
+      'les frais de livraison accompagnent des biens dont la TVA diffère ; facturez ces biens séparément';
 
   @override
   String get goodsAbroadFactCustomerCountry => 'le pays du client';
@@ -25133,8 +25275,74 @@ class AppLocalizationsFr extends AppLocalizations {
       'le pays de l’adresse de livraison';
 
   @override
+  String get goodsAbroadFactDeposit =>
+      'un acompte ne peut pas être facturé pour des biens qui partent dans un autre pays';
+
+  @override
+  String get goodsAbroadFactFromPostalCode =>
+      'le code postal du lieu de départ des biens';
+
+  @override
   String get goodsAbroadFactHomeVat =>
       'la marchandise part à l’étranger ou en vient, et personne n’a encore confirmé la TVA du pays';
+
+  @override
+  String get goodsAbroadFactPostalCode =>
+      'le code postal du lieu où vont les biens';
+
+  @override
+  String get goodsAbroadFactPrivate =>
+      'le client est un particulier dans un autre pays de l’UE';
+
+  @override
+  String get goodsAbroadFactSender => 'qui envoie les biens';
+
+  @override
+  String get goodsAbroadFactSenderCustomer =>
+      'le client vient chercher des biens qui quittent l’Union européenne ; seuls ceux que vous envoyez sont sans TVA';
+
+  @override
+  String get goodsAbroadFactTerritory =>
+      'les biens partent d’un lieu ou vont vers un lieu qui a ses propres règles de TVA, que DesKilo ne connaît pas';
+
+  @override
+  String get goodsAbroadFactThirdCountry =>
+      'les biens vont dans un autre pays que celui du client';
+
+  @override
+  String get goodsAbroadFactVatCheck =>
+      'la vérification du numéro de TVA du client aujourd’hui';
+
+  @override
+  String get goodsAbroadFactVatCheckNoAnswer =>
+      'la vérification du numéro de TVA du client ; le service de l’UE n’a pas répondu, la facture attend donc';
+
+  @override
+  String get goodsAbroadFactVatIdCountry =>
+      'un numéro de TVA du client d’un pays de l’UE';
+
+  @override
+  String get goodsAbroadFactVatIdHome =>
+      'un numéro de TVA du client d’un autre pays de l’UE ; celui indiqué est de votre propre pays';
+
+  @override
+  String get goodsAbroadFactVatIdInvalid =>
+      'un numéro de TVA valable du client ; le service de l’UE ne connaît pas celui indiqué';
+
+  @override
+  String goodsAbroadFreeExport(String country) {
+    return 'Sans TVA : vous envoyez les biens hors de l’Union européenne, pays : $country.';
+  }
+
+  @override
+  String goodsAbroadFreeNumber(String number) {
+    return 'Le numéro de TVA $number du client a été vérifié et il est valable.';
+  }
+
+  @override
+  String goodsAbroadFreeUnion(String country) {
+    return 'Sans TVA : biens pour une entreprise, pays : $country.';
+  }
 
   @override
   String get goodsAbroadGiveCountry => 'Ajouter le pays';
@@ -25142,6 +25350,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get goodsAbroadManagerAdds =>
       'Une personne qui peut gérer les clients peut ajouter le pays.';
+
+  @override
+  String get goodsAbroadOrderCan =>
+      'Une facture écrite librement ne sait pas où vont les biens. Créez une commande pour ce client : des biens pour un autre pays peuvent être facturés à partir d’elle.';
 
   @override
   String get goodsAbroadPersonAdds =>
@@ -25220,6 +25432,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String goodsAbroadSoldWith(String number) {
+    return 'Vendu avec le numéro de TVA $number du client.';
+  }
+
+  @override
   String get goodsAbroadTitleOk => 'Cette marchandise peut être facturée';
 
   @override
@@ -25233,6 +25450,48 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get goodsAbroadUnread =>
       'DesKilo n’a pas pu vérifier si cette marchandise peut être facturée.';
+
+  @override
+  String goodsAbroadWayFromTerm(String term) {
+    return 'Repris de la condition de livraison $term.';
+  }
+
+  @override
+  String goodsAbroadWayNotTerm(String term) {
+    return 'Cela ne correspond pas à la condition de livraison $term. Choisissez un autre expéditeur ou une autre condition.';
+  }
+
+  @override
+  String get goodsAbroadWayTo => 'Où vont les biens ?';
+
+  @override
+  String goodsAbroadWayToHint(String country) {
+    return 'Le client vient les chercher. Sans pays, ils sont réputés rester ici : $country.';
+  }
+
+  @override
+  String get goodsAbroadWhenSaved =>
+      'Enregistrez le brouillon. Il est ensuite indiqué ici si ces biens sont sans TVA et ce qui manque.';
+
+  @override
+  String get goodsAbroadWhyDeposit =>
+      'Un acompte pour des biens qui partent dans un autre pays ne peut pas encore être facturé. Facturez les biens en entier une fois livrés.';
+
+  @override
+  String get goodsAbroadWhyPrivate =>
+      'Le client est un particulier dans un autre pays de l’UE. DesKilo ne peut pas encore facturer des biens envoyés là-bas. Si le client est une entreprise, indiquez-le dans sa fiche.';
+
+  @override
+  String get goodsAbroadWhySenderCustomer =>
+      'Les biens qui quittent l’Union européenne sont sans TVA seulement si vous les envoyez vous-même ou commandez le transport. Si c’est le cas, choisissez-le comme expéditeur.';
+
+  @override
+  String get goodsAbroadWhyTerritory =>
+      'Les biens partent d’un lieu ou vont vers un lieu qui a ses propres règles de TVA, par exemple une île ou Monaco. DesKilo ne les connaît pas. Demandez à votre comptable comment facturer cette vente.';
+
+  @override
+  String get goodsAbroadWhyThirdCountry =>
+      'Les biens vont dans un autre pays que celui du client. DesKilo ne peut pas encore facturer cela. Faites-les livrer dans le pays du client ou demandez à votre comptable.';
 
   @override
   String get goodsBackAction => 'Reprendre des marchandises';
@@ -29351,7 +29610,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get invoiceGapMissingBuyerVatId =>
-      'Le numéro de TVA du client manque — une facture en autoliquidation doit le porter.';
+      'Le numéro de TVA du client manque — sans lui, cette facture ne peut pas être sans TVA.';
 
   @override
   String get invoiceGapMissingExemptionReason =>
@@ -29371,6 +29630,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get invoiceGapMissingSellerPostalCode =>
       'le code postal de l\'adresse de l\'espace';
+
+  @override
+  String get invoiceGapMissingUnionDelivery =>
+      'Le jour de la livraison ou le pays où sont allées les marchandises manque — une vente sans TVA à une entreprise d’un autre pays de l’UE doit indiquer les deux.';
 
   @override
   String get invoiceGapMissingVatId =>
@@ -50626,6 +50889,17 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindVatNumbers(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n numéros de TVA',
+      one: '$n numéro de TVA',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinMore(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -52893,6 +53167,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalTillOutageCutoff =>
       'La TSE ne répond plus depuis avant le délai : les nouvelles ventes l\'attendent, ou attendent la décision du propriétaire de rouvrir les ventes.';
+
+  @override
+  String get refusalVatNumberCountry =>
+      'Un numéro de TVA commence par les deux lettres de son pays, par exemple DE123456789.';
+
+  @override
+  String get refusalVatNumberFirst =>
+      'Le premier numéro de TVA du client est déjà de ce pays. Modifiez plutôt celui-là.';
 
   @override
   String get refusalVatRateVersioned =>
