@@ -322,6 +322,8 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     String? formatLocale, String? paper, @Default(false) bool keepsOriginal,
     /// How it will be paid, a word of the server's payment methods written at issue, outside the signed content; '' when none is known.
     @Default('') String paymentMethod,
+    /// The delivery term of the quote or order it was made from, code and place as entered; '' when it named none.
+    @Default('') String deliveryTerm,
     /// #992 — the server's stamp on this row.
     @Default(SystemColumns.none) SystemColumns system,
   }) = _Invoice;
@@ -444,6 +446,10 @@ sealed class Invoice with _$Invoice implements SystemStamped {
     },
     correctionReason:
         (row['parties'] as Map?)?['correction_reason'] as String? ?? '',
+    deliveryTerm: switch ((row['parties'] as Map?)?['delivery_term']) {
+      {'code': final String code, 'place': final String place} => '$code $place',
+      _ => '',
+    },
     attendance: [
       for (final entry
           in ((row['details'] as Map?)?['attendance'] as List? ?? const []))

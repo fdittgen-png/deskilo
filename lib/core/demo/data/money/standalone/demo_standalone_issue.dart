@@ -73,6 +73,7 @@ class DemoStandaloneIssue {
         took: took,
         totalCents: p['total_cents']! as int,
         frozen: frozen,
+        term: _b.abroad.termOfInvoice(workspaceId, draftId, d.draft.subjectMemberId, d.draft.lines),
       )),
     );
     _b.drafts[draftId] = (draft: d.draft, revision: d.revision, invoiceId: id);
@@ -87,7 +88,7 @@ class DemoStandaloneIssue {
     StandaloneDraft draft,
     _Settled settled,
   ) {
-    final (:id, :number, :lines, :took, :totalCents, :frozen) = settled;
+    final (:id, :number, :lines, :took, :totalCents, :frozen, :term) = settled;
     final buyer =
         _m.invoiceQueries.buyers.of?.call(draft.subjectMemberId) ??
         (name: draft.subjectMemberId, address: '');
@@ -123,6 +124,7 @@ class DemoStandaloneIssue {
       maturityBasis: 'document_term',
       legalSnapshot: frozen,
       paymentMethod: draft.paymentMethod,
+      deliveryTerm: term,
       documentLanguage: locale?.language,
       formatLocale: locale?.formatLocale,
     );
@@ -130,7 +132,7 @@ class DemoStandaloneIssue {
 }
 
 /// What an issue settled before its invoice is written: the id and number, the frozen lines with the track IDs each
-/// took, the total and the frozen terms.
+/// took, the total, the frozen terms and the delivery term (empty for none).
 typedef _Settled = ({
   String id,
   String number,
@@ -138,4 +140,5 @@ typedef _Settled = ({
   Map<int, List<LineTrack>> took,
   int totalCents,
   Map<String, Object?>? frozen,
+  String term,
 });

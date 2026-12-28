@@ -261,6 +261,11 @@ class InvoicePage extends ConsumerWidget {
             const SizedBox(height: AppSpacing.md),
           ],
           InvoiceLinesCard(invoice: invoice),
+          if (invoice.deliveryTerm.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: AppSpacing.sm),
+              child: Text(context.l10n.handoverTermLine(invoice.deliveryTerm), key: const ValueKey('invoice-delivery-term')),
+            ),
           InvoiceHomeVatLines(invoice: invoice),
           const SizedBox(height: AppSpacing.md),
           InvoicePdfCard(invoice: invoice),

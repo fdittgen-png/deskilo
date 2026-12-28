@@ -163,9 +163,22 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
           : answers.every((a) => a == GoodsAbroadAnswer.ok.word)
           ? 'ok'
           : 'open',
-      'term': ?DocumentHandover.of(document.header).term?.toWire(),
+      'term': ?_term(workspaceId, document.header)?.toWire(),
     };
   }
+
+  /// The delivery term [header] names, while the business [workspaceId] delivers goods: as on the server, a term kept from
+  /// before that is switched off says nothing.
+  DeliveryTerm? _term(String workspaceId, Map<String, Object?> header) => switch (_business()) {
+    final b? when demoFeatureRefusal(b, WorkspaceFeature.goodsDelivery, workspaceId: workspaceId) == null =>
+      DocumentHandover.of(header).term,
+    _ => null,
+  };
+
+  /// The copy of the delivery term the invoice of the draft [draftId] keeps, as entered; empty when what it is made from
+  /// names none.
+  String termOfInvoice(String workspaceId, String draftId, String subjectId, List<StandaloneLine> lines) =>
+      DeliveryTerm.of(ofDraft(workspaceId, draftId, subjectId, lines)?['term'])?.text ?? '';
 
   /// Line [n] of an answer: its way and what can be said of it.
   Map<String, Object?> _line(
