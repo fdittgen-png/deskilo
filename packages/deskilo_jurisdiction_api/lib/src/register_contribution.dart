@@ -149,6 +149,21 @@ class RegisterContext {
   final Set<String> euMemberStates;
   final Map<String, String> euCodeAliases;
 
+  /// The same register over [documents].
+  RegisterContext withDocuments(List<RegisterDocument> documents) => RegisterContext(
+    documents: documents,
+    from: from,
+    to: to,
+    sellerVatId: sellerVatId,
+    sellerName: sellerName,
+    activity: activity,
+    monthly: monthly,
+    immediateSupply: immediateSupply,
+    threshold: threshold,
+    euMemberStates: euMemberStates,
+    euCodeAliases: euCodeAliases,
+  );
+
   /// Whether [code] (trimmed, upper-cased, an alias resolved) is a member.
   bool isEu(String code) {
     final c = code.trim().toUpperCase();

@@ -10132,6 +10132,7 @@ Map<String, _Getter> _part14() => {
   'refusalBankFeeNeeded': (l) => l.refusalBankFeeNeeded,
   'refusalCounterCashEntry': (l) => l.refusalCounterCashEntry,
   'refusalCounterOfflineConflict': (l) => l.refusalCounterOfflineConflict,
+  'refusalDepositReceivedOnly': (l) => l.refusalDepositReceivedOnly,
   'refusalSessionAppointmentNotTimetabled': (l) => l.refusalSessionAppointmentNotTimetabled,
   'refusalSessionEngagementRooms': (l) => l.refusalSessionEngagementRooms,
   'refusalSessionFeeCorrectedElsewhere': (l) => l.refusalSessionFeeCorrectedElsewhere,

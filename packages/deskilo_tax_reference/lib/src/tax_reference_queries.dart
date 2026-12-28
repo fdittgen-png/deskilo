@@ -20,6 +20,9 @@ const _quoteDepositGateKey = 'quote_deposit';
 /// The gate that says the part paid in advance keeps the rate it was paid with.
 const _depositRateKeptGateKey = 'quote_deposit_rate_kept';
 
+/// The key of the issuing gate of a country that has a deposit invoice only for money received on an order.
+const _receivedDepositGateKey = 'order_deposit_received';
+
 /// The issuing gate of a country where the VAT of a deposit invoice falls due with its money.
 const _depositVatOnReceiptGateKey = 'quote_deposit_vat_on_receipt';
 
@@ -221,6 +224,17 @@ extension TaxReferenceQueries on TaxReferenceSet {
   /// elsewhere the server refuses one.
   bool quoteDepositSupported(String country, {String? asOf}) => ownRows(TaxDomain.issuingGate, country, asOf: asOf)
       .any((r) => r.key == _quoteDepositGateKey && (r.value as IssuingGateValue).supported);
+
+  /// Whether money received on an order gets a deposit invoice in [country]: where a deposit may be asked, and where the
+  /// issuing gate keyed `order_deposit_received` allows that one alone. The server's rule is `received_deposit_supported`.
+  bool receivedDepositSupported(String country, {String? asOf}) =>
+      quoteDepositSupported(country, asOf: asOf) ||
+      ownRows(TaxDomain.issuingGate, country, asOf: asOf)
+          .any((r) => r.key == _receivedDepositGateKey && (r.value as IssuingGateValue).supported);
+
+  /// Whether [country] has a deposit invoice for money received and none that asks for the money.
+  bool depositOnlyReceived(String country, {String? asOf}) =>
+      !quoteDepositSupported(country, asOf: asOf) && receivedDepositSupported(country, asOf: asOf);
 
   /// Whether what was paid in advance keeps the rate of VAT it was paid with in [country] once the rate has changed: its
   /// own issuing gate keyed `quote_deposit_rate_kept` says so; elsewhere the final invoice is refused.

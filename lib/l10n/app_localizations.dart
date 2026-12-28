@@ -77692,6 +77692,12 @@ abstract class AppLocalizations {
   /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
   String refusalDecideOwnWho(String who);
 
+  /// Refusal DKQ18 with the reason received_only: a deposit was asked on a quote or an order before the money came in, in a country where the app makes a deposit invoice only for money received on an order
+  ///
+  /// In en, this message translates to:
+  /// **'The app makes a deposit invoice in your country only for money that has come in. Record the payment on the confirmed order, and the app makes the deposit invoice for it. Or invoice the whole.'**
+  String get refusalDepositReceivedOnly;
+
   /// Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one
   ///
   /// In en, this message translates to:

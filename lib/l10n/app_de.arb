@@ -25600,6 +25600,7 @@
   },
   "refusalDecideOwn": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt.",
   "refusalDecideOwnWho": "Das muss eine andere Person tun: Der Beleg oder die Erstattung ist Ihre eigene, oder Sie haben sie selbst genehmigt. Wer es kann: {who}.",
+  "refusalDepositReceivedOnly": "In Ihrem Land erstellt die App eine Anzahlungsrechnung nur für Geld, das schon eingegangen ist. Erfassen Sie die Zahlung im bestätigten Auftrag, dann erstellt die App die Anzahlungsrechnung dafür. Oder stellen Sie das Ganze in Rechnung.",
   "refusalEinvoiceAccountTaken": "Ein anderes Unternehmen auf dieser Installation ist bereits mit diesem Konto verbunden. Ein Konto gehört zu einem Unternehmen: Trennen Sie es zuerst dort, oder geben Sie das eigene Konto dieses Unternehmens ein.",
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"

@@ -29,6 +29,7 @@
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"
   },
+  "refusalDepositReceivedOnly": "Nel suo paese l'app emette una fattura di acconto solo per il denaro già incassato. Registri il pagamento sull'ordine confermato e l'app emetterà la fattura di acconto corrispondente. Oppure fatturi il totale.",
   "refusalQuoteDepositCountry": "La fattura di acconto su un preventivo non è disponibile nel paese della sua azienda. Fatturi il preventivo per intero.",
   "@refusalQuoteDepositCountry": {
     "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"

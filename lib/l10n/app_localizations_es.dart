@@ -51163,6 +51163,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'En su país la aplicación solo emite una factura de anticipo por el dinero ya recibido. Registre el pago en el pedido confirmado y la aplicación emitirá la factura de anticipo correspondiente. O facture el total.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Otra empresa de esta instalación ya está conectada con esta cuenta. Una cuenta sirve a una sola empresa: desconéctela primero allí o introduzca la cuenta propia de esta empresa.';
 

@@ -21958,6 +21958,7 @@ const Set<String> uiLabelKeys = {
   'refusalCreditAwaitsApproval',
   'refusalCurrencyWithdrawn',
   'refusalDecideOwn',
+  'refusalDepositReceivedOnly',
   'refusalEinvoiceAccountTaken',
   'refusalExpenseCategory',
   'refusalExpenseVat',

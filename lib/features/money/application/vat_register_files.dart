@@ -105,8 +105,9 @@ class VatRegisterFiles {
     final party = _party;
     final add = registersOf(party.countryCode);
     if (add == null || !add.kinds.contains(kind)) return null;
+    final issued = await invoices();
     final context = registerContextOf(
-      await invoices(),
+      issued,
       reference: data,
       party: party,
       from: start,
@@ -115,8 +116,7 @@ class VatRegisterFiles {
       activity: activity,
       monthly: monthly,
       immediateSupply: immediateSupply,
-      taxPoints: await taxPoints?.call() ?? const [],
-    );
+    ).withDocuments(registerDocumentsOf(issued, await taxPoints?.call() ?? const []));
     try {
       final file = add.generate(kind, context);
       return file == null ? null : (fileName: file.fileName, bytes: file.bytes);

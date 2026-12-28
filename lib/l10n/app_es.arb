@@ -25600,6 +25600,7 @@
   },
   "refusalDecideOwn": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó.",
   "refusalDecideOwnWho": "Tiene que hacerlo otra persona: el documento o el reembolso es suyo, o usted mismo lo aprobó. Quién puede: {who}.",
+  "refusalDepositReceivedOnly": "En su país la aplicación solo emite una factura de anticipo por el dinero ya recibido. Registre el pago en el pedido confirmado y la aplicación emitirá la factura de anticipo correspondiente. O facture el total.",
   "refusalEinvoiceAccountTaken": "Otra empresa de esta instalación ya está conectada con esta cuenta. Una cuenta sirve a una sola empresa: desconéctela primero allí o introduzca la cuenta propia de esta empresa.",
   "@refusalEinvoiceAccountTaken": {
     "description": "Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one"

@@ -51334,6 +51334,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'In Ihrem Land erstellt die App eine Anzahlungsrechnung nur für Geld, das schon eingegangen ist. Erfassen Sie die Zahlung im bestätigten Auftrag, dann erstellt die App die Anzahlungsrechnung dafür. Oder stellen Sie das Ganze in Rechnung.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Ein anderes Unternehmen auf dieser Installation ist bereits mit diesem Konto verbunden. Ein Konto gehört zu einem Unternehmen: Trennen Sie es zuerst dort, oder geben Sie das eigene Konto dieses Unternehmens ein.';
 

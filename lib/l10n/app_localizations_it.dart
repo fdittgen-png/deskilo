@@ -51255,6 +51255,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get refusalDepositReceivedOnly =>
+      'Nel suo paese l\'app emette una fattura di acconto solo per il denaro già incassato. Registri il pagamento sull\'ordine confermato e l\'app emetterà la fattura di acconto corrispondente. Oppure fatturi il totale.';
+
+  @override
   String get refusalEinvoiceAccountTaken =>
       'Un\'altra azienda di questa installazione è già collegata a questo account. Un account serve una sola azienda: lo scolleghi prima lì, oppure inserisca l\'account di questa azienda.';
 

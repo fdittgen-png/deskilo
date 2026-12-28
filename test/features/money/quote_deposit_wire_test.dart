@@ -237,6 +237,8 @@ void main() {
   test('the refusals: the country, what may not be asked, and those of the quote', () async {
     final country = _depositRefusal(await _ask(_refusing(DkCode.dkq18, '{"reason": "country", "country": "DE"}')));
     expect(country.kind, QuoteDepositRefusalKind.country);
+    final spain = _depositRefusal(await _ask(_refusing(DkCode.dkq18, '{"reason": "received_only", "country": "ES"}')));
+    expect(spain.kind, QuoteDepositRefusalKind.receivedOnly);
     final amount = _depositRefusal(await _ask(_refusing(DkCode.dkq06, '{"field": "amount", "below": 373680}')));
     expect((amount.kind, amount.belowCents), (QuoteDepositRefusalKind.amount, 373680));
     final share = _depositRefusal(await _ask(_refusing(DkCode.dkq06, '{"field": "percent"}')));

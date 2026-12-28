@@ -68,10 +68,15 @@ RegisterDocument registerDocumentOf(Invoice invoice, {DateTime? depositDay}) {
   );
 }
 
+/// The register's view of [invoices], each deposit on the day the return states it on in its own amounts [taxPoints].
+List<RegisterDocument> registerDocumentsOf(Iterable<Invoice> invoices, Iterable<VatTaxPointAmount> taxPoints) {
+  final days = _depositDays(invoices, taxPoints);
+  return [for (final i in invoices) registerDocumentOf(i, depositDay: days[i.id])];
+}
+
 /// The context of a register of the space [party] keeps, for `[from, to)`.
 /// [thresholdKey] names the `threshold` row of the party's country to read,
 /// in force on the last day of the period; null for a kind with no line.
-/// [taxPoints] are the return's amounts of these invoices, for the day of a deposit.
 RegisterContext registerContextOf(
   Iterable<Invoice> invoices, {
   required TaxReferenceSet reference,
@@ -82,9 +87,7 @@ RegisterContext registerContextOf(
   String activity = '',
   bool monthly = false,
   bool immediateSupply = false,
-  Iterable<VatTaxPointAmount> taxPoints = const [],
 }) {
-  final depositDays = _depositDays(invoices, taxPoints);
   RegisterThreshold? threshold;
   if (thresholdKey != null) {
     final last = DateTime(to.year, to.month, to.day - 1);
@@ -100,7 +103,7 @@ RegisterContext registerContextOf(
     }
   }
   return RegisterContext(
-    documents: [for (final i in invoices) registerDocumentOf(i, depositDay: depositDays[i.id])],
+    documents: [for (final i in invoices) registerDocumentOf(i)],
     from: from,
     to: to,
     sellerVatId: party.vatId,
