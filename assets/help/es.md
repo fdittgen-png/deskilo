@@ -9724,6 +9724,12 @@ Lo que usted vende en caja todavía no está en estos archivos. Antes de que eli
 - Un archivo queda bloqueado hasta que se corrigen los problemas del origen. El mensaje indica lo que falta y su botón abre la página donde usted lo introduce. Si no hay botón, el mensaje dice por qué, por ejemplo que la página está cerrada para usted.
 - Algunos formatos señalan que DesKilo no es un programa certificado en su país.
 - Los documentos del archivo del ejercicio se imprimen con su propia plantilla de factura. Si la plantilla no se puede leer, no se guarda ningún archivo, y **Reintentar** empieza de nuevo.
+- **E-reporting Francia (B2C, internacional, pagos)** se hace para un mes. Si hay varios, elíjalo en **Mes del informe**: muestra los meses con una venta o un pago que declarar, y el último ya está elegido. DesKilo escribe el archivo y no envía nada.
+  - Los bienes figuran en el mes de su entrega y los servicios en el mes de su factura, también cuando una factura contiene ambos. El dinero de los servicios figura en el mes en que entró, así que un mes con solo un pago también tiene informe.
+  - Si entró dinero de una factura con bienes y servicios, el mes de ese dinero aún no tiene informe: el mensaje indica la factura.
+  - El anticipo de un particular figura entre los pagos del mes en que entró, y la venta posterior indica solo el resto. El anticipo de una empresa extranjera figura entre las ventas, el día de su factura.
+  - Si eligió **Con la factura (criterio general)**, el informe no recoge dinero de servicios, y un anticipo cuenta el día de su factura.
+  - El informe de un mes anterior, hecho de nuevo, muestra ahora también servicios que antes faltaban. Compárelo con el archivo que entregó.
 
 **Véase también:** [Cuenta de IVA](help:user.money.vat.account) · [El registro de facturas](help:user.invoicing.register)
 
