@@ -3,7 +3,7 @@
 -- goods take and who sends them; an order of a customer at home that is delivered abroad waits for a person who says that the
 -- home VAT is right; a customer without a country is asked for one; the invoice keeps who said so. Rolled back.
 begin;
-select plan(98);
+select plan(99);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b0' || lpad(n::text, 4, '0'))::uuid;
@@ -430,6 +430,19 @@ do $$ begin
 end $$;
 select is((select (i.parties ? 'delivery_term')::text || ' ' || (i.parties ? 'seller')::text from public.invoices i where i.credit_of_invoice_id = current_setting('i.dap')::uuid), 'false true',
   'a credit note names no term');
+-- a quote that is invoiced without an order
+select set_config('q.direct', pg_temp.quote(null, pg_temp.term('{"code": "DDP", "place": "Berlin"}')), false);
+do $$ begin
+  perform pg_temp.said('quote', current_setting('q.direct'), 'DE', 'business', 'Our own lorry brings them');
+  perform pg_temp.send(current_setting('q.direct'));
+  perform pg_temp.must(1, format('select public.record_customer_quote_decision_v1(%L, %L, 1, ''accepted'', pg_temp.today(), ''verbal'', '''')::text', pg_temp.u(101), current_setting('q.direct')));
+  perform set_config('i.direct', pg_temp.must(1, format('select public.convert_customer_quote_v1(%L, %L, %s, %L)::text', pg_temp.u(101), current_setting('q.direct'),
+    pg_temp.must(1, format('select public.prepare_quote_conversion_v1(%L, %L, pg_temp.today(), pg_temp.today() + 30)::text',
+      pg_temp.u(101), current_setting('q.direct')))::jsonb ->> 'draft_revision', gen_random_uuid()))::jsonb ->> 'invoice_id', false);
+end $$;
+select is((select i.parties ->> 'delivery_term' from public.invoices i where i.id = current_setting('i.direct')::uuid)
+          || (select count(*) from public.customer_orders o where o.origin_quote_id = current_setting('q.direct')::uuid),
+  '{"code": "DDP", "place": "Berlin"}0', 'an invoice made from the quote itself, without an order, keeps its term');
 
 -- where the business does not deliver goods the term counts for nothing, as the way of handing over
 update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}' where id = pg_temp.u(101);
