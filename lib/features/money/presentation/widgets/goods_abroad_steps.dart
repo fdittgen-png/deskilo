@@ -16,9 +16,10 @@ import '../../../../core/trace/guarded.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/goods_abroad.dart';
 import '../../providers/billing_customer_providers.dart';
-import '../../providers/vies_providers.dart';
+import '../../providers/customer_vat_number_providers.dart';
 import '../screens/money_view_data.dart' show MoneyViewData;
 import 'billing_customer_opener.dart';
+import 'customer_vat_numbers_section.dart' show shownVatId, showsVatNumbersOf;
 
 /// The place where a missing fact is filled in.
 enum _Way { sender, business, customer, check }
@@ -49,12 +50,13 @@ String? _refusedText(AppLocalizations l10n, GoodsAbroadAnswer answer) => switch 
   _ => null,
 };
 
-/// What the answer [a] says of goods that are without VAT: for whom, and the number they are free with.
-List<String> goodsFreeTexts(AppLocalizations l10n, GoodsAbroad a) => [
+/// What the answer [a] says of goods that are without VAT: for whom, and the number they are free with, an invented one while
+/// [recording].
+List<String> goodsFreeTexts(AppLocalizations l10n, GoodsAbroad a, {required bool recording}) => [
   for (final to in a.freeTo(GoodsAbroadAnswer.freeUnion)) l10n.goodsAbroadFreeUnion(localizedCountryName(l10n, to)),
   if (a.sale case (:final vatId, check: 'valid', sender: _)
       when vatId.isNotEmpty && a.freeTo(GoodsAbroadAnswer.freeUnion).isNotEmpty)
-    l10n.goodsAbroadFreeNumber(vatId),
+    l10n.goodsAbroadFreeNumber(shownVatId(vatId, recording: recording)),
   for (final to in a.freeTo(GoodsAbroadAnswer.freeExport)) l10n.goodsAbroadFreeExport(localizedCountryName(l10n, to)),
 ];
 
@@ -83,27 +85,33 @@ class GoodsAbroadSteps extends ConsumerWidget {
     // a page that was covered wakes in the next frame: what is refreshed before that would change it while it is built
     await WidgetsBinding.instance.endOfFrame;
     if (!context.mounted) return;
-    await savedTo(ref, const ['customer_quotes', 'customer_orders', 'billing_customers', 'members']);
+    await savedTo(ref, const ['customer_quotes', 'customer_orders', 'billing_customers', 'customer_vat_numbers', 'members']);
     onAnswered?.call();
   }
 
-  /// Opens the record of the customer.
-  Future<void> _customer(WidgetRef ref, BuildContext context) async {
+  /// Opens the record of the customer: its form, or with [numbers] its page, where the VAT numbers of other countries stand.
+  Future<void> _customer(WidgetRef ref, BuildContext context, {required bool numbers}) async {
     final id = document.workspaceId;
     final all = await ref.read(billingCustomersWithOneTimeProvider(id).future);
     final record = all.where((c) => c.subjectId == document.subjectId).firstOrNull;
     if (record == null || !context.mounted) return;
+    if (numbers && showsVatNumbersOf(record)) {
+      await context.push<void>(Routes.moneyCustomer(document.subjectId));
+      return;
+    }
     await BillingCustomerFlow(ref, workspaceId: id).edit(context, existing: record);
   }
 
-  /// Has the customer's VAT number checked. A service that does not answer is an answer too: the notice then says it.
+  /// Has the VAT number the goods are sold with checked, whichever of the customer's it is. A service that does not answer is an answer too: the notice then says it.
   Future<void> _check(WidgetRef ref, BuildContext context) async {
     await runGuarded(
       context,
       domain: 'money',
       message: 'vies check failed',
       errorText: context.l10n.viesCheckFailed,
-      action: () => ref.read(checkViesProvider)(document.workspaceId, document.subjectId),
+      action: () => ref
+          .read(customerVatNumberCommandsProvider)
+          .check(document.workspaceId, document.subjectId, answer.sale?.vatId ?? ''),
     );
   }
 
@@ -122,16 +130,22 @@ class GoodsAbroadSteps extends ConsumerWidget {
   /// Says who can fill in what the reader cannot, by the key [name].
   Widget _other(String name, String text) => Text(text, key: ValueKey('goods-abroad-other-$name'));
 
-  /// The way to the customer's record: its form, or with [addresses] its page where the document goes to a saved address, which
-  /// only the page lists.
-  Widget _toCustomer(BuildContext context, WidgetRef ref, String name, {bool addresses = false}) {
+  /// The way to the customer's record: its form, or its page where the form does not hold what is missing: with [addresses] a
+  /// saved address the document goes to, with [numbers] a VAT number of another country.
+  Widget _toCustomer(
+    BuildContext context,
+    WidgetRef ref,
+    String name, {
+    bool addresses = false,
+    bool numbers = false,
+  }) {
     final l10n = context.l10n;
     if (answer.byPerson) return _other(name, l10n.goodsAbroadByPerson);
     if (!answer.addressMay) return _other(name, l10n.goodsAbroadByManager);
     final page = addresses && answer.lines.any((l) => l.addressId != null);
     return _button(
       context, ref, name, l10n.goodsAbroadDoCustomer, //
-      () => page ? context.push<void>(Routes.moneyCustomer(document.subjectId)) : _customer(ref, context),
+      () => page ? context.push<void>(Routes.moneyCustomer(document.subjectId)) : _customer(ref, context, numbers: numbers),
     );
   }
 
@@ -164,7 +178,13 @@ class GoodsAbroadSteps extends ConsumerWidget {
   Widget _fillIn(BuildContext context, WidgetRef ref, GoodsAbroadAnswer fact, _Way way) => switch (way) {
     _Way.sender => _toSender(context, ref),
     _Way.business => _toBusiness(context, ref),
-    _Way.customer => _toCustomer(context, ref, fact.word, addresses: fact == GoodsAbroadAnswer.postalCode),
+    _Way.customer => _toCustomer(
+      context,
+      ref,
+      fact.word,
+      addresses: fact == GoodsAbroadAnswer.postalCode,
+      numbers: fact == GoodsAbroadAnswer.vatIdHome || fact == GoodsAbroadAnswer.vatIdCountry,
+    ),
     _Way.check => _toCheck(context, ref, again: fact == GoodsAbroadAnswer.vatCheckNoAnswer),
   };
 

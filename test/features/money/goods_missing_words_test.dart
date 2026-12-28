@@ -40,6 +40,11 @@ void main() {
         expect(salesDocumentMissingList(l10n, [fact]), isNot(contains('goods_')), reason: fact);
       }
     });
+    test('$locale: a VAT number the customer does not have', () {
+      final clean = File('supabase/schema/functions/document_vat_id_clean.sql').readAsStringSync();
+      final fact = RegExp(r"detail = '(\w+)'").firstMatch(clean)![1]!;
+      expect(salesDocumentMissingList(l10n, [fact]), l10n.documentVatIdField);
+    });
     for (final word in {...words, 'charge'}) {
       test('$locale: $word', () {
         if (word != 'charge') expect(GoodsAbroadAnswer.of(word), isNot(GoodsAbroadAnswer.unknown));

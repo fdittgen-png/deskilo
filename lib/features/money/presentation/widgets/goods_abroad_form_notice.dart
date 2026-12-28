@@ -13,6 +13,7 @@ import '../../../../core/settings/active_settings.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../domain/customer_vat_number.dart' show vatIdSoldWith;
 import '../../domain/document_handover.dart';
 import '../../domain/goods_abroad.dart';
 import '../../domain/goods_going.dart';
@@ -25,11 +26,12 @@ import '../../providers/customer_quote_providers.dart';
 import '../../providers/goods_abroad_providers.dart';
 import '../../providers/vat_declaration_providers.dart' show BusinessReadAgain;
 import '../screens/money_view_data.dart';
+import 'document_vat_id_field.dart';
 import 'goods_abroad_notice.dart';
 import 'goods_way_field.dart';
 
-/// The notice of the document being written; nothing before it has a customer and a goods line, and while its answer is on
-/// the way. It stops no save: a draft may lack all it names.
+/// The notice of the document being written, with who sends the goods and the VAT number it is sold with; nothing before it has a
+/// customer and a goods line or a number that was chosen, and while its answer is on the way. It stops no save: a draft may lack all it names.
 class GoodsAbroadFormNotice extends ConsumerWidget {
   const GoodsAbroadFormNotice({
     super.key,
@@ -109,6 +111,7 @@ class GoodsAbroadFormNotice extends ConsumerWidget {
     handover.term?.toWire(),
     handover.chosenSender?.wire,
     handover.collectedTo,
+    handover.chosenVatId,
     for (final l in lines)
       if (l.suppliesGoods) [l.lineId, l.deliveryAddress?.addressId, l.deliveryAddress?.place],
   ]);
@@ -116,7 +119,9 @@ class GoodsAbroadFormNotice extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final subject = subjectId;
-    if (subject == null || !lines.any((l) => l.suppliesGoods)) return const SizedBox.shrink();
+    final goods = lines.any((l) => l.suppliesGoods);
+    // a chosen number stays with the document when its goods go, and it can be taken back only where it is seen
+    if (subject == null || (!goods && handover.chosenVatId == null)) return const SizedBox.shrink();
     final mode = _mode(ref);
     final customer = (workspaceId: workspaceId, subjectId: subject);
     // asked by the customer and the way of the handover: an answer for an earlier choice has nobody left to read it
@@ -139,7 +144,7 @@ class GoodsAbroadFormNotice extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           // what is not known comes first, then why the read failed
           children: [
-            Text(context.l10n.goodsAbroadUnread, key: const ValueKey('goods-abroad-unread')),
+            if (goods) Text(context.l10n.goodsAbroadUnread, key: const ValueKey('goods-abroad-unread')),
             failed,
           ],
         ),
@@ -153,14 +158,21 @@ class GoodsAbroadFormNotice extends ConsumerWidget {
       codeOf: (code) => euCountryCode(code, reference: known.taxes),
       abroad: (taxes: known.taxes, regime: known.regime, sale: null),
     );
-    // asked where the sender counts: the customer is abroad, or the goods go to another country
-    final crosses =
-        (answer.customerCountry.isNotEmpty && answer.customerCountry != answer.sellerCountry) ||
-        answer.lines.any((l) => l.to.isNotEmpty && l.to != l.from);
+    final customerAbroad = answer.customerCountry.isNotEmpty && answer.customerCountry != answer.sellerCountry;
+    final leaves = answer.lines.any((l) => l.to.isNotEmpty && l.to != l.from);
+    final numbers = known.facts.vatIds;
+    // the number of the document as it stands in the form, for [chosen] or by itself
+    String soldWith(String? chosen) => vatIdSoldWith(
+      numbers,
+      chosen: chosen,
+      seller: known.facts.sellerCountry,
+      to: answer.lines.map((l) => l.to),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (crosses)
+        // asked where the sender counts: the customer is abroad, or the goods go to another country
+        if (goods && (customerAbroad || leaves))
           GoodsWayField(
             handover: handover,
             collected: mode != DeliveryMode.delivered,
@@ -168,13 +180,23 @@ class GoodsAbroadFormNotice extends ConsumerWidget {
             // recorder-key-exempt: hands the callback on; the fields inside carry their keys
             onChanged: onHandover,
           ),
-        GoodsAbroadNotice(
-          document: (workspaceId: workspaceId, subjectId: subject, isOrder: isOrder, id: ''),
-          answer: answer,
-          inForm: true,
-          // the customers and the facts are read again with the answer; the saved addresses are this form's to refresh
-          onAnswered: () => ref.invalidate(customerAddressesProvider(customer)),
-        ),
+        if (handover.chosenVatId != null || (customerAbroad && leaves && numbers.length > 1))
+          DocumentVatIdField(
+            handover: handover,
+            numbers: numbers,
+            byItself: soldWith(null),
+            // recorder-key-exempt: hands the callback on; the field inside carries its key
+            onChanged: onHandover,
+          ),
+        if (goods)
+          GoodsAbroadNotice(
+            document: (workspaceId: workspaceId, subjectId: subject, isOrder: isOrder, id: ''),
+            answer: answer,
+            soldWith: customerAbroad && leaves ? soldWith(handover.chosenVatId) : '',
+            inForm: true,
+            // the customers and the facts are read again with the answer; the saved addresses are this form's to refresh
+            onAnswered: () => ref.invalidate(customerAddressesProvider(customer)),
+          ),
         if (answer.has(GoodsAbroadAnswer.unknown))
           Text(context.l10n.goodsAbroadAddressGone, key: const ValueKey('goods-abroad-address-gone')),
       ],

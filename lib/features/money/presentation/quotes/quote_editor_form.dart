@@ -17,7 +17,12 @@ import '../standalone/numbered_lines.dart';
 /// version it edits (null until the first save of a new quote) and where the
 /// save stands. A change tells its listeners; the screen rebuilds from it.
 class QuoteEditorForm extends ChangeNotifier {
-  QuoteEditorForm(this.quoteId);
+  QuoteEditorForm(this.quoteId) {
+    // a VAT number is chosen among those of one customer
+    doc.onOtherCustomer = () {
+      if (handover.chosenVatId != null) handover = handover.withVatId(null);
+    };
+  }
 
   final doc = CommercialDocumentDraft();
 

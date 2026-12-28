@@ -108,7 +108,7 @@ void main() {
     final day = bench.fixture.seededAt;
     // the check is lost: the invoice waits for one of its own day
     final check = bench.fixture.viesChecks.of(_customer, 'DE100000017');
-    bench.fixture.viesChecks.keep(_customer, const ViesCheck(vatId: 'DE100000017', status: ViesStatus.none));
+    bench.fixture.viesChecks.keep(_customer, const ViesCheck(vatId: 'DE100000017'));
     final waits = await bench.orders.prepareInvoice(_ws, saved.orderId, serviceDate: day, dueOn: day);
     expect(waits.missing, ['line_1_goods_vat_check']);
     bench.fixture.viesChecks.keep(_customer, check);

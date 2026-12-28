@@ -151,6 +151,7 @@ String salesDocumentMissingList(AppLocalizations l, List<String> keys) => [
       (SalesDocumentFact.deliveryTermPlace, _) => l.handoverTermPlaceField,
       (SalesDocumentFact.goodsWay || SalesDocumentFact.goodsWaySender, _) => l.goodsAbroadSenderField,
       (SalesDocumentFact.goodsWayTo, _) => l.goodsAbroadWayTo,
+      (SalesDocumentFact.buyerVatId, _) => l.documentVatIdField,
       (_, final line?) => l.documentLineIncomplete(line),
       _ => switch (stoppedCharge(k)) {
         final charge? => _chargeText(l, charge),

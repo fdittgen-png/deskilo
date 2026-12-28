@@ -7,11 +7,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/country_names.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/goods_abroad.dart';
 import '../quotes/quote_text.dart' show quoteDate;
 import '../screens/money_view_data.dart' show MoneyViewData;
+import 'customer_vat_numbers_section.dart' show shownVatId;
 import 'goods_abroad_sheets.dart';
 import 'goods_abroad_steps.dart';
 
@@ -39,7 +41,7 @@ String goodsHomeVatSaidText(BuildContext context, GoodsHomeVatSaid said) {
 
 /// The notice of one document; nothing while every line is at home and nobody said anything.
 class GoodsAbroadNotice extends ConsumerWidget {
-  const GoodsAbroadNotice({super.key, required this.document, required this.answer, this.onAnswered, this.inForm = false, this.orderCan = false});
+  const GoodsAbroadNotice({super.key, required this.document, required this.answer, this.onAnswered, this.inForm = false, this.orderCan = false, this.soldWith = ''});
 
   /// Whether this is an invoice written free, which knows no way of its goods, and an order can invoice what it cannot.
   final bool orderCan;
@@ -61,13 +63,25 @@ class GoodsAbroadNotice extends ConsumerWidget {
   /// What the server answers; null for a document without goods.
   final GoodsAbroad? answer;
 
+  /// The customer's VAT number the form leads to, while no server answered with one; '' for none.
+  final String soldWith;
+
+  /// The VAT number the goods of [a] are sold with; null without one, where the sentence of its valid check names it already, and
+  /// for goods that are not sold at all.
+  String? _unnamedVatId(GoodsAbroad a) {
+    final vatId = a.sale?.vatId ?? soldWith;
+    final named = a.sale?.check == 'valid' && a.freeTo(GoodsAbroadAnswer.freeUnion).isNotEmpty;
+    return vatId.isEmpty || a.refused || named ? null : vatId;
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final a = answer;
     if (a == null || (a.ok && a.said.isEmpty && !a.lines.any((l) => l.answer != GoodsAbroadAnswer.ok))) return const SizedBox.shrink();
     final l10n = context.l10n;
     final mayIssue = MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices');
-    final free = goodsFreeTexts(l10n, a);
+    final recording = ref.watch(recordingPrivacyProvider);
+    final free = goodsFreeTexts(l10n, a, recording: recording);
     // while the form alone speaks nothing is known to be missing: what stands at the top is that saving tells
     final later = a.lines.every((l) => l.answer == GoodsAbroadAnswer.afterSaving);
     return Padding(
@@ -96,6 +110,11 @@ class GoodsAbroadNotice extends ConsumerWidget {
             ],
           ),
           for (final text in free) Text(text, key: ValueKey('goods-abroad-free-$text')),
+          if (_unnamedVatId(a) case final vatId?)
+            Text(
+              l10n.goodsAbroadSoldWith(shownVatId(vatId, recording: recording)),
+              key: const ValueKey('goods-abroad-sold-with'),
+            ),
           if (a.has(GoodsAbroadAnswer.afterSaving) && !later)
             Text(l10n.goodsAbroadWhenSaved, key: const ValueKey('goods-abroad-when-saved')),
           GoodsAbroadSteps(document: document, answer: a, inForm: inForm, onAnswered: onAnswered),

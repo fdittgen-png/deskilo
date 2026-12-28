@@ -28,9 +28,10 @@ import 'customer_vat_number_sheet.dart';
 import 'member_billing_tiles.dart' show ViesCheckTile;
 
 /// Whether the record of [customer] shows its VAT numbers in other countries: a business with a billing record, or a record that
-/// does not say what it is and names a company or a VAT number.
+/// does not say what it is and names a company or a VAT number. A customer met once has its one order only.
 bool showsVatNumbersOf(BillingParty customer) =>
     customer.keepsRecord &&
+    !customer.oneTime &&
     switch (customer.capacity) {
       'business' => true,
       null => customer.draft.company.isNotEmpty || customer.draft.vatId.isNotEmpty,

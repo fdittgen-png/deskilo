@@ -6,6 +6,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show euCountry
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 
+import 'customer_vat_number.dart' show CustomerVatId;
 import 'delivery_term.dart';
 import 'goods_abroad_answer.dart';
 
@@ -191,6 +192,7 @@ class GoodsAbroadFacts {
     required this.treatment,
     required this.sellerCountry,
     required this.fromCountry,
+    required this.vatIds,
   });
 
   /// Reads the answer of `goods_abroad_facts_v1`; null for a server that answers none.
@@ -203,6 +205,7 @@ class GoodsAbroadFacts {
       treatment: r.stringOrNull('treatment') ?? 'auto',
       sellerCountry: r.stringOr('seller_country'),
       fromCountry: r.stringOr('from_country'),
+      vatIds: r.objects('vat_ids', (n) => (vatId: n.stringOr('vat_id'), country: n.stringOr('country'))),
     );
   }
 
@@ -214,6 +217,9 @@ class GoodsAbroadFacts {
 
   /// The country the business sells from, and the one its goods leave.
   final String sellerCountry, fromCountry;
+
+  /// Every VAT number a document of the customer can be sold with, the first one of the record first.
+  final List<CustomerVatId> vatIds;
 
   /// What can be said of goods on an invoice written free. It knows no delivery address, so only the customer is asked
   /// about.

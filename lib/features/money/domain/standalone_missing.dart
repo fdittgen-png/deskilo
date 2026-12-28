@@ -208,6 +208,9 @@ enum SalesDocumentFact {
   goodsWay('goods_way'),
   goodsWaySender('goods_way_sender'),
   goodsWayTo('goods_way_to'),
+
+  /// The VAT number chosen for the document, which the customer does not have.
+  buyerVatId('buyer_vat_id'),
   unknown('');
 
   const SalesDocumentFact(this.wire);
