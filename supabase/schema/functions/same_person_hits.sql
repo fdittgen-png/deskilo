@@ -5,6 +5,7 @@ CREATE OR REPLACE FUNCTION public.same_person_hits(p_workspace uuid, p_facts jso
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
+ SET enable_seqscan TO 'off'
 AS $function$
 declare
   -- Asked as text so that no index of the workspace answers it: right after a file was loaded a table has no statistics, and the
@@ -107,7 +108,7 @@ begin
            array(select distinct k from found f, unnest(f.keys) k
                   where f.member_id = m.id and k = any (v_given) and f.reads = 'all') as keys
       from (select distinct f.member_id from found f where f.reads is not null) d
-      join public.members m on m.id = d.member_id
+      join public.members m on m.id = d.member_id and m.id = any (array(select f.member_id from found f))
       left join public.billing_parties b on b.member_id = m.id and v_customers
       left join public.managed_identities i on i.member_id = m.id
       -- a member is a person whose invoices may name a company; a customer with a company name is that company
