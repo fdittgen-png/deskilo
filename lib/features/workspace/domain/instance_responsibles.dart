@@ -9,6 +9,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import 'instance_capacity.dart';
+import 'linked_servers.dart';
 import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
 
@@ -151,4 +152,10 @@ abstract interface class InstanceRepository {
   /// Lets the server take [limit] businesses, and new ones only when [takesNew]; the operator needs the second factor.
   /// The figures as they are then.
   Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew});
+
+  /// The other servers this one names, and its own address; null from a server that has no such list yet.
+  Future<LinkedServers?> linkedServers();
+
+  /// Stores [servers] as the whole list; only the operator with the second factor may.
+  Future<LinkedServers?> setLinkedServers(List<String> servers);
 }

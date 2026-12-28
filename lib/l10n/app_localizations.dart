@@ -3772,6 +3772,18 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Match 1 invoice to its payment} other{Match {count} invoices to their payments}}'**
   String attentionMatchPayments(int count);
 
+  /// a connection with a business on another server waits for this side
+  ///
+  /// In en, this message translates to:
+  /// **'{business}: agree to the connection'**
+  String attentionOtherServerAgree(String business);
+
+  /// a message to a business on another server did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'{business}: a message did not arrive'**
+  String attentionOtherServerMessage(String business);
+
   /// What needs you: the line for the person's own documents of this business still to pay
   ///
   /// In en, this message translates to:
@@ -33403,7 +33415,7 @@ abstract class AppLocalizations {
   /// what the feature switch businessesOnOtherServers does, on the features page
   ///
   /// In en, this message translates to:
-  /// **'Connect a supplier or a customer with their business on another DesKilo server.'**
+  /// **'Connect a supplier or a customer with their business on another DesKilo server. This is being tried out.'**
   String get featureBusinessesOnOtherServersDesc;
 
   /// the name of the feature switch businessesOnOtherServers
@@ -63769,6 +63781,426 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You: {role}'**
   String organisationYourRole(String role);
+
+  /// this side agreed to an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Agreed. The other business agrees next.'**
+  String get otherServerAccepted;
+
+  /// a connection both agreed to
+  ///
+  /// In en, this message translates to:
+  /// **'Connected'**
+  String get otherServerActive;
+
+  /// the button that agrees to a connection
+  ///
+  /// In en, this message translates to:
+  /// **'Agree'**
+  String get otherServerAgree;
+
+  /// names what differs since it was shown
+  ///
+  /// In en, this message translates to:
+  /// **'Different now: {fields}'**
+  String otherServerChanged(String fields);
+
+  /// asks the person to check the other business
+  ///
+  /// In en, this message translates to:
+  /// **'Check this with the business over a contact you know, for example by phone, before you agree.'**
+  String get otherServerCheck;
+
+  /// what a screen reader says of the code to scan
+  ///
+  /// In en, this message translates to:
+  /// **'Code to scan with the invitation'**
+  String get otherServerCode;
+
+  /// the button on a supplier or a customer that begins a connection with their business
+  ///
+  /// In en, this message translates to:
+  /// **'Connect business'**
+  String get otherServerConnectAction;
+
+  /// the text of the invitation is on the clipboard
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation copied'**
+  String get otherServerCopied;
+
+  /// the country of the other business
+  ///
+  /// In en, this message translates to:
+  /// **'Country'**
+  String get otherServerCountry;
+
+  /// ends a connection
+  ///
+  /// In en, this message translates to:
+  /// **'End connection'**
+  String get otherServerEnd;
+
+  /// asked before a connection ends
+  ///
+  /// In en, this message translates to:
+  /// **'No order and no answer goes between you and {business} after that. A new connection needs a new invitation.'**
+  String otherServerEndAsk(String business);
+
+  /// a connection that ended
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get otherServerEnded;
+
+  /// heads what the other server says of the other business
+  ///
+  /// In en, this message translates to:
+  /// **'Received from {server}'**
+  String otherServerFrom(String server);
+
+  /// choice: the other business is on this server
+  ///
+  /// In en, this message translates to:
+  /// **'On this server'**
+  String get otherServerHere;
+
+  /// what the choice of this server means
+  ///
+  /// In en, this message translates to:
+  /// **'The other business gives you its code.'**
+  String get otherServerHereHint;
+
+  /// title of a page about an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Invitation'**
+  String get otherServerInvitation;
+
+  /// makes another invitation; the open one stops working
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new one'**
+  String get otherServerInvitationNew;
+
+  /// stands with the text of a new invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Give this only to the business you mean. It works once, until {date}, and is shown only now.'**
+  String otherServerInvitationOnce(String date);
+
+  /// an invitation nobody used yet
+  ///
+  /// In en, this message translates to:
+  /// **'An invitation is open until {date}'**
+  String otherServerInvitationOpen(String date);
+
+  /// the same invitation was made before and is not shown again
+  ///
+  /// In en, this message translates to:
+  /// **'This invitation was shown already. Make a new one if you no longer have it.'**
+  String get otherServerInvitationShown;
+
+  /// the choice and button that make an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Make an invitation'**
+  String get otherServerInvite;
+
+  /// what making an invitation does
+  ///
+  /// In en, this message translates to:
+  /// **'The other business opens it in its own app and agrees. Then you agree too.'**
+  String get otherServerInviteHint;
+
+  /// whether the other business is live or for tests
+  ///
+  /// In en, this message translates to:
+  /// **'Kind'**
+  String get otherServerKind;
+
+  /// the other business is a real one
+  ///
+  /// In en, this message translates to:
+  /// **'Live business'**
+  String get otherServerLive;
+
+  /// opens what the other business says of itself, to agree or not
+  ///
+  /// In en, this message translates to:
+  /// **'Look and agree'**
+  String get otherServerLook;
+
+  /// the other business has another server than before
+  ///
+  /// In en, this message translates to:
+  /// **'This business has another server now.'**
+  String get otherServerMoved;
+
+  /// the name of the other business
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get otherServerName;
+
+  /// the new address, below the old one
+  ///
+  /// In en, this message translates to:
+  /// **'New: {server}'**
+  String otherServerNewAddress(String server);
+
+  /// an operator reads where the address of this server is set
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not know its own address. The setup of the server writes it with the address of its functions (push setup); run that step again.'**
+  String get otherServerNoAddress;
+
+  /// an operator reads why no other server can be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'No other server is named yet. Name it in Diagnostics, under Businesses.'**
+  String get otherServerNoList;
+
+  /// a message to the other server did not arrive
+  ///
+  /// In en, this message translates to:
+  /// **'A message did not arrive'**
+  String get otherServerNotArrived;
+
+  /// what to do when the other server refused a message
+  ///
+  /// In en, this message translates to:
+  /// **'The other server did not take it. Ask the business to look at it with its operator; new keys often help.'**
+  String get otherServerNotArrivedRefused;
+
+  /// what to do when the other server is silent
+  ///
+  /// In en, this message translates to:
+  /// **'The other server has not answered for days. The message is sent again by itself. Ask the business whether its server is running.'**
+  String get otherServerNotArrivedSilent;
+
+  /// a step with a connection failed for an unknown reason
+  ///
+  /// In en, this message translates to:
+  /// **'This was not done. Try again.'**
+  String get otherServerNotDone;
+
+  /// a detail the other business did not give
+  ///
+  /// In en, this message translates to:
+  /// **'not given'**
+  String get otherServerNotSaid;
+
+  /// the address until now, above the new one
+  ///
+  /// In en, this message translates to:
+  /// **'Until now: {server}'**
+  String otherServerOldAddress(String server);
+
+  /// a person who is no admin reads who can agree
+  ///
+  /// In en, this message translates to:
+  /// **'Only an admin of your business can agree. Ask one of them.'**
+  String get otherServerOnlyAdmin;
+
+  /// the choice and button that open an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Open an invitation'**
+  String get otherServerOpen;
+
+  /// what opening an invitation does
+  ///
+  /// In en, this message translates to:
+  /// **'You paste the text you received, or scan its code.'**
+  String get otherServerOpenHint;
+
+  /// pauses a connection
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get otherServerPause;
+
+  /// a connection the other business paused
+  ///
+  /// In en, this message translates to:
+  /// **'Paused by the other business'**
+  String get otherServerPausedThem;
+
+  /// a connection this business paused
+  ///
+  /// In en, this message translates to:
+  /// **'Paused by you'**
+  String get otherServerPausedUs;
+
+  /// which own customer the other business is
+  ///
+  /// In en, this message translates to:
+  /// **'Which customer is this?'**
+  String get otherServerPickCustomer;
+
+  /// nothing was chosen for the other business
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one, or make a new one.'**
+  String get otherServerPickMissing;
+
+  /// which own supplier the other business is
+  ///
+  /// In en, this message translates to:
+  /// **'Which supplier is this?'**
+  String get otherServerPickSupplier;
+
+  /// makes an invitation that gives a connection new keys
+  ///
+  /// In en, this message translates to:
+  /// **'Renew keys'**
+  String get otherServerRenew;
+
+  /// says why keys are renewed
+  ///
+  /// In en, this message translates to:
+  /// **'For a business with a new server, or when somebody may have seen the keys. Open orders go on.'**
+  String get otherServerRenewHint;
+
+  /// new keys wait for the other business
+  ///
+  /// In en, this message translates to:
+  /// **'New keys wait for the other business'**
+  String get otherServerRenewThem;
+
+  /// new keys wait for this business
+  ///
+  /// In en, this message translates to:
+  /// **'New keys wait for you to agree'**
+  String get otherServerRenewUs;
+
+  /// resumes a paused connection
+  ///
+  /// In en, this message translates to:
+  /// **'Go on'**
+  String get otherServerResume;
+
+  /// scans the code of an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Scan code'**
+  String get otherServerScan;
+
+  /// the server of the other business
+  ///
+  /// In en, this message translates to:
+  /// **'Server'**
+  String get otherServerServer;
+
+  /// shows the business behind an invitation
+  ///
+  /// In en, this message translates to:
+  /// **'Show business'**
+  String get otherServerShow;
+
+  /// the tax number of the other business
+  ///
+  /// In en, this message translates to:
+  /// **'Tax number'**
+  String get otherServerTax;
+
+  /// the other business is for tests
+  ///
+  /// In en, this message translates to:
+  /// **'Test business'**
+  String get otherServerTest;
+
+  /// choice: the other business is on another server
+  ///
+  /// In en, this message translates to:
+  /// **'On another server'**
+  String get otherServerThere;
+
+  /// what the choice of another server means
+  ///
+  /// In en, this message translates to:
+  /// **'You send an invitation or open one you received. This is being tried out.'**
+  String get otherServerThereHint;
+
+  /// a connection waits for the other business
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the other business'**
+  String get otherServerWaitingThem;
+
+  /// a connection waits for this business
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for you to agree'**
+  String get otherServerWaitingUs;
+
+  /// the invitation was opened at a supplier, but the other business buys
+  ///
+  /// In en, this message translates to:
+  /// **'This business wants to be your customer. Open the invitation at a customer.'**
+  String get otherServerWantsCustomer;
+
+  /// the invitation was opened at a customer, but the other business sells
+  ///
+  /// In en, this message translates to:
+  /// **'This business wants to be your supplier. Open the invitation at a supplier.'**
+  String get otherServerWantsSupplier;
+
+  /// the question where the other business is
+  ///
+  /// In en, this message translates to:
+  /// **'Where is the other business?'**
+  String get otherServerWhere;
+
+  /// which own business is connected
+  ///
+  /// In en, this message translates to:
+  /// **'Your business'**
+  String get otherServerWhich;
+
+  /// takes an open invitation back
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw invitation'**
+  String get otherServerWithdraw;
+
+  /// the button that adds a server
+  ///
+  /// In en, this message translates to:
+  /// **'Add server'**
+  String get otherServersAdd;
+
+  /// the field of the address of a server
+  ///
+  /// In en, this message translates to:
+  /// **'Address of the server'**
+  String get otherServersAddress;
+
+  /// the list of other servers is empty
+  ///
+  /// In en, this message translates to:
+  /// **'No other server is named. Businesses here connect only with businesses on this server.'**
+  String get otherServersEmpty;
+
+  /// the list of servers was not stored
+  ///
+  /// In en, this message translates to:
+  /// **'The list was not saved. Try again.'**
+  String get otherServersNotSaved;
+
+  /// the button that takes a server off the list
+  ///
+  /// In en, this message translates to:
+  /// **'Remove server'**
+  String get otherServersRemove;
+
+  /// asked before a server is taken off the list
+  ///
+  /// In en, this message translates to:
+  /// **'Messages to {server} then wait until you add it again. No connection ends.'**
+  String otherServersRemoveAsk(String server);
 
   /// Over-consumption option: the member cannot book past their monthly days
   ///

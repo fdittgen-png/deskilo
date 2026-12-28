@@ -6,6 +6,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';
+import '../domain/linked_servers.dart';
 
 /// #1829 — the instance owner and their delegates (0314). A server older
 /// than 0314 answers "nobody is named" and refuses every change, never an
@@ -107,6 +108,13 @@ class SupabaseInstanceRepository implements InstanceRepository {
     null,
     params: {'p_limit': limit, 'p_new_businesses': takesNew ? 'open' : 'closed'},
   );
+
+  @override
+  Future<LinkedServers?> linkedServers() => _call('instance_linked_servers_v1', LinkedServers.fromJson, null);
+
+  @override
+  Future<LinkedServers?> setLinkedServers(List<String> servers) =>
+      _call('instance_linked_servers_set_v1', LinkedServers.fromJson, null, params: {'p_origins': servers});
 
   // the window's end: far enough ahead that what arrives while the page is open is read too
   static String _until() => DateTime.utc(9999).toIso8601String();

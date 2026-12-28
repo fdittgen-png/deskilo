@@ -13,6 +13,7 @@ import '../domain/installation_features.dart';
 import '../domain/instance_responsibles.dart';
 import '../domain/instance_trace_report.dart';
 import '../domain/instance_trace_timings.dart';
+import '../domain/linked_servers.dart';
 import '../domain/workspace_feature.dart';
 
 part 'instance_providers.g.dart';
@@ -64,6 +65,21 @@ final changeInstanceCapacityProvider = Provider<Future<void> Function({required 
   (ref) => ({required limit, required takesNew}) async {
     await ref.read(instanceRepositoryProvider).setCapacity(limit: limit, takesNew: takesNew);
     ref.invalidate(instanceCapacityProvider);
+  },
+);
+
+/// The other servers this one names, for its operator; null from a server that has no such list yet.
+final linkedServersProvider = FutureProvider.autoDispose<LinkedServers?>(
+  (ref) => ref.watch(instanceRepositoryProvider).linkedServers(),
+  retry: (_, _) => null,
+  name: 'linkedServersProvider',
+);
+
+/// The operator stores the whole list of other servers; it is read again.
+final changeLinkedServersProvider = Provider<Future<void> Function(List<String> servers)>(
+  (ref) => (servers) async {
+    await ref.read(instanceRepositoryProvider).setLinkedServers(servers);
+    ref.invalidate(linkedServersProvider);
   },
 );
 

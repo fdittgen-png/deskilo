@@ -2484,6 +2484,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String attentionOtherServerAgree(String business) {
+    return '$business : donner votre accord à la connexion';
+  }
+
+  @override
+  String attentionOtherServerMessage(String business) {
+    return '$business : un message n’est pas arrivé';
+  }
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -21906,7 +21916,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureBusinessesOnOtherServersDesc =>
-      'Connectez un fournisseur ou un client à son entreprise sur un autre serveur DesKilo.';
+      'Connectez un fournisseur ou un client à son entreprise sur un autre serveur DesKilo. C’est à l’essai.';
 
   @override
   String get featureBusinessesOnOtherServersTitle =>
@@ -42002,6 +42012,250 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String organisationYourRole(String role) {
     return 'Vous : $role';
+  }
+
+  @override
+  String get otherServerAccepted =>
+      'Accord donné. L’autre entreprise donne ensuite le sien.';
+
+  @override
+  String get otherServerActive => 'Connectée';
+
+  @override
+  String get otherServerAgree => 'Donner mon accord';
+
+  @override
+  String otherServerChanged(String fields) {
+    return 'Différent maintenant : $fields';
+  }
+
+  @override
+  String get otherServerCheck =>
+      'Vérifiez cela avec l’entreprise par un contact que vous connaissez, par exemple au téléphone, avant de donner votre accord.';
+
+  @override
+  String get otherServerCode => 'Code à scanner avec l’invitation';
+
+  @override
+  String get otherServerConnectAction => 'Connecter l’entreprise';
+
+  @override
+  String get otherServerCopied => 'Invitation copiée';
+
+  @override
+  String get otherServerCountry => 'Pays';
+
+  @override
+  String get otherServerEnd => 'Terminer la connexion';
+
+  @override
+  String otherServerEndAsk(String business) {
+    return 'Ensuite, plus aucune commande ni réponse ne passe entre vous et $business. Une nouvelle connexion demande une nouvelle invitation.';
+  }
+
+  @override
+  String get otherServerEnded => 'Terminée';
+
+  @override
+  String otherServerFrom(String server) {
+    return 'Reçu de $server';
+  }
+
+  @override
+  String get otherServerHere => 'Sur ce serveur';
+
+  @override
+  String get otherServerHereHint => 'L’autre entreprise vous donne son code.';
+
+  @override
+  String get otherServerInvitation => 'Invitation';
+
+  @override
+  String get otherServerInvitationNew => 'En créer une autre';
+
+  @override
+  String otherServerInvitationOnce(String date) {
+    return 'Ne donnez ceci qu’à l’entreprise concernée. Cela sert une fois, jusqu’au $date, et n’est montré que maintenant.';
+  }
+
+  @override
+  String otherServerInvitationOpen(String date) {
+    return 'Une invitation est ouverte jusqu’au $date';
+  }
+
+  @override
+  String get otherServerInvitationShown =>
+      'Cette invitation a déjà été montrée. Créez-en une autre si vous ne l’avez plus.';
+
+  @override
+  String get otherServerInvite => 'Créer une invitation';
+
+  @override
+  String get otherServerInviteHint =>
+      'L’autre entreprise l’ouvre dans son app et donne son accord. Vous donnez ensuite le vôtre.';
+
+  @override
+  String get otherServerKind => 'Type';
+
+  @override
+  String get otherServerLive => 'Entreprise réelle';
+
+  @override
+  String get otherServerLook => 'Voir et donner mon accord';
+
+  @override
+  String get otherServerMoved =>
+      'Cette entreprise a maintenant un autre serveur.';
+
+  @override
+  String get otherServerName => 'Nom';
+
+  @override
+  String otherServerNewAddress(String server) {
+    return 'Nouvelle : $server';
+  }
+
+  @override
+  String get otherServerNoAddress =>
+      'Ce serveur ne connaît pas sa propre adresse. L’installation du serveur l’écrit avec l’adresse de ses fonctions (étape des notifications push) ; refaites cette étape.';
+
+  @override
+  String get otherServerNoList =>
+      'Aucun autre serveur n’est encore indiqué. Indiquez-le dans Diagnostic, sous Entreprises.';
+
+  @override
+  String get otherServerNotArrived => 'Un message n’est pas arrivé';
+
+  @override
+  String get otherServerNotArrivedRefused =>
+      'L’autre serveur ne l’a pas accepté. Demandez à l’entreprise de voir cela avec son exploitant ; de nouvelles clés aident souvent.';
+
+  @override
+  String get otherServerNotArrivedSilent =>
+      'L’autre serveur ne répond pas depuis des jours. Le message est renvoyé tout seul. Demandez à l’entreprise si son serveur fonctionne.';
+
+  @override
+  String get otherServerNotDone => 'Cela n’a pas été fait. Réessayez.';
+
+  @override
+  String get otherServerNotSaid => 'non indiqué';
+
+  @override
+  String otherServerOldAddress(String server) {
+    return 'Jusqu’ici : $server';
+  }
+
+  @override
+  String get otherServerOnlyAdmin =>
+      'Seul un admin de votre entreprise peut donner son accord. Demandez à l’un d’eux.';
+
+  @override
+  String get otherServerOpen => 'Ouvrir une invitation';
+
+  @override
+  String get otherServerOpenHint =>
+      'Vous collez le texte reçu ou scannez son code.';
+
+  @override
+  String get otherServerPause => 'Suspendre';
+
+  @override
+  String get otherServerPausedThem => 'Suspendue par l’autre entreprise';
+
+  @override
+  String get otherServerPausedUs => 'Suspendue par vous';
+
+  @override
+  String get otherServerPickCustomer => 'Quel est ce client ?';
+
+  @override
+  String get otherServerPickMissing => 'Choisissez-en un ou créez-en un.';
+
+  @override
+  String get otherServerPickSupplier => 'Quel est ce fournisseur ?';
+
+  @override
+  String get otherServerRenew => 'Renouveler les clés';
+
+  @override
+  String get otherServerRenewHint =>
+      'Pour une entreprise qui a un nouveau serveur, ou si quelqu’un a pu voir les clés. Les commandes en cours continuent.';
+
+  @override
+  String get otherServerRenewThem =>
+      'De nouvelles clés attendent l’autre entreprise';
+
+  @override
+  String get otherServerRenewUs => 'De nouvelles clés attendent votre accord';
+
+  @override
+  String get otherServerResume => 'Reprendre';
+
+  @override
+  String get otherServerScan => 'Scanner le code';
+
+  @override
+  String get otherServerServer => 'Serveur';
+
+  @override
+  String get otherServerShow => 'Voir l’entreprise';
+
+  @override
+  String get otherServerTax => 'Numéro fiscal';
+
+  @override
+  String get otherServerTest => 'Entreprise de test';
+
+  @override
+  String get otherServerThere => 'Sur un autre serveur';
+
+  @override
+  String get otherServerThereHint =>
+      'Vous envoyez une invitation ou ouvrez celle que vous avez reçue. C’est à l’essai.';
+
+  @override
+  String get otherServerWaitingThem => 'En attente de l’autre entreprise';
+
+  @override
+  String get otherServerWaitingUs => 'En attente de votre accord';
+
+  @override
+  String get otherServerWantsCustomer =>
+      'Cette entreprise veut être votre client. Ouvrez l’invitation chez un client.';
+
+  @override
+  String get otherServerWantsSupplier =>
+      'Cette entreprise veut être votre fournisseur. Ouvrez l’invitation chez un fournisseur.';
+
+  @override
+  String get otherServerWhere => 'Où se trouve l’autre entreprise ?';
+
+  @override
+  String get otherServerWhich => 'Votre entreprise';
+
+  @override
+  String get otherServerWithdraw => 'Retirer l’invitation';
+
+  @override
+  String get otherServersAdd => 'Ajouter un serveur';
+
+  @override
+  String get otherServersAddress => 'Adresse du serveur';
+
+  @override
+  String get otherServersEmpty =>
+      'Aucun autre serveur n’est indiqué. Les entreprises d’ici se connectent seulement entre elles.';
+
+  @override
+  String get otherServersNotSaved =>
+      'La liste n’a pas été enregistrée. Réessayez.';
+
+  @override
+  String get otherServersRemove => 'Retirer le serveur';
+
+  @override
+  String otherServersRemoveAsk(String server) {
+    return 'Les messages vers $server attendent alors que vous l’ajoutiez à nouveau. Aucune connexion ne prend fin.';
   }
 
   @override

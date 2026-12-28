@@ -20,6 +20,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../workspace/domain/instance_capacity.dart';
 import '../../../workspace/providers/instance_providers.dart';
+import 'instance_linked_servers.dart';
 import 'second_factor_sheet.dart';
 
 /// The form's number of businesses, by its key.
@@ -33,12 +34,18 @@ class InstanceBusinessesTab extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => SingleChildScrollView(
     padding: AppSpacing.lgAll,
     child: FormColumn(
-      child: AsyncReadBody<InstanceCapacity?>.part(
-        value: ref.watch(instanceCapacityProvider),
-        onRetry: () => ref.invalidate(instanceCapacityProvider),
-        data: (capacity) => capacity == null
-            ? Text(context.l10n.instanceCapacityUnknown, key: const ValueKey('instance-capacity-unknown'))
-            : _Figures(capacity: capacity),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AsyncReadBody<InstanceCapacity?>.part(
+            value: ref.watch(instanceCapacityProvider),
+            onRetry: () => ref.invalidate(instanceCapacityProvider),
+            data: (capacity) => capacity == null
+                ? Text(context.l10n.instanceCapacityUnknown, key: const ValueKey('instance-capacity-unknown'))
+                : _Figures(capacity: capacity),
+          ),
+          const LinkedServersSection(),
+        ],
       ),
     ),
   );
