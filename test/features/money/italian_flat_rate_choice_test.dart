@@ -119,6 +119,26 @@ void main() {
     expect(_printed(_invoice(null), today: 'associations'), _ordinaryNote);
   });
 
+  test('the preview of a month says what the invoice will say: the regime chosen today, and none for a seller with VAT', () {
+    // nothing is issued yet: no number and nothing frozen
+    String preview(String choice, [String regime = 'exempt']) => '${invoiceReportData(
+      const ReportStrings(),
+      _invoice(null, regime: regime).copyWith(number: '', sellerParty: null),
+      reference: ActiveTaxReference.current,
+      workspace: _business(choice).copyWith(vatRegime: regime),
+      proforma: true,
+      copy: false,
+    )['exemption_reason']}'.split('\n').first;
+    expect(preview('associations'), _art86);
+    expect(preview(''), _ordinaryNote);
+    expect(preview('associations', 'vat_registered'), isNot(contains('art. 86')));
+  });
+
+  test('an offer names the regime chosen today', () {
+    final note = legalMentionData(const ReportStrings(), _business('associations'), reference: ActiveTaxReference.current);
+    expect(note['exemption_reason'], _art86);
+  });
+
   test('a letter without an invoice names the regime chosen today', () {
     String note(String choice) => '${letterMentionData(
       const ReportStrings(),

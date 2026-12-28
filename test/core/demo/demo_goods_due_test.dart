@@ -9,10 +9,16 @@ import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/demo/seed/demo_practice_seed.dart';
+import 'package:deskilo/core/jurisdiction/installed_invoice_rules.dart';
+import 'package:deskilo/core/jurisdiction/installed_payment_slips.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/application/channel_einvoice_xml.dart';
 import 'package:deskilo/features/money/domain/report_data.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
+import 'package:deskilo/features/money/presentation/e_invoice_identity.dart' show workspaceParty;
+import 'package:deskilo/features/money/presentation/invoice_documents.dart' show precedingInvoiceForSend;
 import 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
+import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -28,6 +34,7 @@ const _goods = StandaloneLine(
   supply: 'goods', itemId: 'demo-item-cable',
 );
 const _service = StandaloneLine(description: 'Installation', quantity: '1', unitCode: 'piece', unitLabel: 'pc', unitPrice: '50');
+const _hour = StandaloneLine(description: 'Corso', quantity: '1', unitCode: 'hour', unEceCode: 'HUR', unitLabel: 'h', unitPrice: '50');
 
 /// What an invoice froze about the day of its tax.
 ({Object? all, Object? goods}) _frozen(Invoice i) =>
@@ -124,6 +131,63 @@ void main() {
     )['exemption_reason'];
     expect(printed(note), contains('L. 190/2014'));
     expect(printed(sold), contains('D.Lgs. 117/2026'), reason: 'an invoice of January has the new words');
+  });
+
+  /// The home business of [fixture] as an Italian one that stands towards VAT as [regime] and answered [legal].
+  Workspace italian(DemoFixture fixture, String regime, Map<String, Object?> legal) {
+    final businesses = fixture.workspaces.workspaces;
+    final at = businesses.indexWhere((w) => w.id == demoFirstSpaceId);
+    return businesses[at] = businesses[at].copyWith(
+      countryCode: 'IT', vatRegime: regime, taxExemptionReason: '', vatId: 'IT01234567897', invoiceLegal: legal,
+    );
+  }
+
+  /// The electronic invoice of [invoice], made in Italy on [day].
+  Future<String> filed(DemoStandaloneInvoiceCommands commands, Invoice invoice, Workspace business, String day) async => buildChannelEInvoiceXml(
+    EInvoiceFormat.fatturaPa,
+    EInvoiceInput(
+      paymentReferenceRules: installedPaymentReferenceRules, nationalRules: installedNationalInvoiceRules,
+      invoice: invoice, seller: workspaceParty(business), buyer: workspaceParty(business), lineText: (line) => line.label,
+      reference: ActiveTaxReference.current,
+      preceding: await precedingInvoiceForSend(invoice, () async => commands.money.invoices),
+      creditedLineNote: const ReportStrings().creditedLine,
+    ),
+    madeOn: day,
+  );
+
+  test('an Italian association under art. 86 issues, prints and files so; its credit note does although it chose otherwise since', () async {
+    final (:fixture, :commands) = await visit(now: _after);
+    var business = italian(fixture, 'exempt', const {'flat_rate_regime': 'associations'});
+    final sold = await issue(commands, const [_hour], DateTime(2026, 12, 28));
+    expect(sold.legalSnapshot?['flat_rate_regime'], 'associations');
+    business = italian(fixture, 'exempt', const {});
+    final note = await credit(commands, sold);
+    for (final document in [sold, note]) {
+      final paper = invoiceReportData(
+        const ReportStrings(), document,
+        proforma: false, copy: false, reference: ActiveTaxReference.current, workspace: business,
+      );
+      expect(paper['exemption_reason'], contains('art. 86, D.Lgs. 117/2017'));
+      expect(await filed(commands, document, business, '2027-01-10'), contains('<RegimeFiscale>RF19</RegimeFiscale>'));
+      expect(await filed(commands, document, business, '2027-01-11'), contains('<RegimeFiscale>RF21</RegimeFiscale>'));
+    }
+    final later = await issue(commands, const [_hour], DateTime(2026, 12, 28));
+    expect(later.legalSnapshot, isNot(contains('flat_rate_regime')), reason: 'the ordinary regime is said by nothing');
+    italian(fixture, 'vat_registered', const {'flat_rate_regime': 'associations'});
+    final registered = await issue(commands, const [_hour], DateTime(2026, 12, 28));
+    expect(registered.legalSnapshot, isNot(contains('flat_rate_regime')), reason: 'a seller with VAT is under no flat rate');
+  });
+
+  test('an Italian business that settles VAT when it is paid files RF17 and D, and its credit note too', () async {
+    final (:fixture, :commands) = await visit(now: _after);
+    italian(fixture, 'vat_registered', const {'vat_tax_point': 'cash', 'vat_exigibility': 'payment'});
+    final sold = await issue(commands, const [_hour], DateTime(2026, 12, 28));
+    final business = italian(fixture, 'vat_registered', const {});
+    for (final document in [sold, await credit(commands, sold)]) {
+      final file = await filed(commands, document, business, '2027-01-12');
+      expect(file, contains('<RegimeFiscale>RF17</RegimeFiscale>'));
+      expect(file, contains('<EsigibilitaIVA>D</EsigibilitaIVA>'));
+    }
   });
 
   test('a business of the Demo in Germany freezes nothing it did not freeze', () async {
