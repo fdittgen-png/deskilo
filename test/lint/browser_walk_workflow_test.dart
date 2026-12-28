@@ -48,6 +48,14 @@ void main() {
     expect(workflow, contains(r'browser-walk-traces-${{ env.ATTEMPT }}-${{ matrix.journey }}'));
   });
 
+  test('after each walk the records are looked at, also when a step was red, and the summary gets the answer', () {
+    final walk = workflow.indexOf('- name: Walk the journey');
+    final look = workflow.indexOf(r'python3 -B scripts/links_of_a_business.py "$DB_URL" --out "build/walk/$JOURNEY.links.json"');
+    expect(look, greaterThan(walk));
+    expect(workflow.substring(walk, look), contains("!cancelled() && steps.stack.outcome == 'success'"));
+    expect(workflow.indexOf(r'build/walk/${{ matrix.journey }}.links.json'), greaterThan(look));
+  });
+
   test('the journeys are those of the folder, and the summary is the verdict', () {
     expect(workflow, contains('cd tool/web/walk/journeys'));
     expect(RegExp('continue-on-error: true').allMatches(workflow), hasLength(2), reason: 'only the two attempts');
