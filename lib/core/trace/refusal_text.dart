@@ -300,8 +300,6 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
       KnownRefusal.vatRateVersioned =>
         l10n.refusalVatRateVersioned,
       KnownRefusal.recordsJoin => _recordsJoinText(l10n, error),
-      KnownRefusal.vatNumberCountry =>
-        serverErrorDetails(error) == 'first' ? l10n.refusalVatNumberFirst : l10n.refusalVatNumberCountry,
       KnownRefusal.retentionKept =>
         l10n.retentionResetRefused(l10n.retentionKeptReview),
       KnownRefusal.privacySelfServiceOff => l10n.privacySelfServiceOff,
@@ -358,8 +356,14 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.choiceInUse => l10n.refusalChoiceInUse,
       KnownRefusal.calendarRange => l10n.refusalCalendarRange,
       KnownRefusal.requestOfAnother => l10n.refusalRequestOfAnother,
-      _ => _tillInvoiceRefusalText(l10n, refusal),
+      _ => _tillInvoiceRefusalText(l10n, refusal) ?? _vatNumberText(l10n, refusal, error),
     };
+
+/// Why a further VAT number of a customer is not kept: it names no country, or the country of the first number. Null for any
+/// other [refusal].
+String? _vatNumberText(AppLocalizations l10n, KnownRefusal refusal, Object error) => refusal != KnownRefusal.vatNumberCountry
+    ? null
+    : serverErrorDetails(error) == 'first' ? l10n.refusalVatNumberFirst : l10n.refusalVatNumberCountry;
 
 /// Why two records are not joined or separated. Where somebody else can do it, it says who: for the person's own record, and
 /// for details they are not shown.
