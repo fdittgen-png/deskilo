@@ -7,6 +7,7 @@
 // transaction (`save_workspace_settings`, 0241) against the version the
 // form was opened on.
 import '../../../core/codes/dk_code.dart';
+import '../../../core/failure/app_failure.dart' show TypedRefusal;
 import 'new_member_defaults.dart';
 
 /// Everything the Workspace settings form saves at once.
@@ -69,7 +70,7 @@ class WorkspaceSettingsSave {
 }
 
 /// A link was entered for the WhatsApp group while that group is switched off or not for everybody; nothing was written.
-class WhatsappGroupNotShown implements Exception {
+class WhatsappGroupNotShown implements TypedRefusal {
   const WhatsappGroupNotShown();
 
   /// The SQLSTATE and the detail the server refuses with.

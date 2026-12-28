@@ -4,6 +4,7 @@
 // there before stays as it is, and a refusal of the server is told with everything typed still there.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/features/workspace/data/supabase_workspace_repository.dart';
 import 'package:deskilo/features/workspace/domain/workspace_settings_save.dart';
 import 'package:flutter/material.dart';
@@ -28,14 +29,14 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// Saves the settings on a server that refuses them with DKX02 and [detail].
+  /// Saves the settings on a server that refuses them with [detail], under the code all values it does not take share.
   Future<void> refusedWith(String detail) => SupabaseWorkspaceRepository(
     SupabaseClient(
       'http://localhost',
       'anon',
       httpClient: MockClient(
         (request) async => http.Response(
-          jsonEncode({'code': 'DKX02', 'message': 'refused', 'details': detail, 'hint': null}),
+          jsonEncode({'code': DkCode.dkx02, 'message': 'refused', 'details': detail, 'hint': null}),
           400,
           headers: {'content-type': 'application/json'},
           request: request,
