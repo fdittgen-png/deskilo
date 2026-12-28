@@ -6106,7 +6106,7 @@ routine public.deposit_paid_at_another_rate(p_invoice_id uuid, p_rate_id uuid, p
 routine public.deposit_payment_day() -> trigger | function | definer | volatile | exec:service_role | body:3dac0bb99d39
 routine public.deposit_rate_changed(p_draft standalone_invoice_drafts, p_preview jsonb) -> boolean | function | definer | stable | exec:service_role | body:5b3ae6269833
 routine public.deposit_rate_kept(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:70375884e263
-routine public.deposit_rate_label(p_role text, p_day date, p_percent numeric, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:9aa104503356
+routine public.deposit_rate_label(p_role text, p_day date, p_percent numeric, p_lang text) -> text | function | invoker | immutable | exec:service_role | body:e307bb399031
 routine public.deposit_rate_pairs(p_draft standalone_invoice_drafts, p_lines jsonb, p_deducted jsonb, p_currency text) -> jsonb | function | definer | stable | exec:service_role | body:c5695f8ba72f
 routine public.deposit_shares(p_workspace_id uuid, p_day date, p_parts jsonb, p_deposits jsonb) -> jsonb | function | definer | stable | exec:service_role | body:00762c83f6a7
 routine public.deposit_split(p_workspace_id uuid, p_frozen_lines jsonb, p_draft_lines jsonb, p_amount bigint, p_taken jsonb) -> jsonb | function | definer | stable | exec:service_role | body:e3ecb4497a6d

@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.deposit_rate_label(p_role text, p_day date, p_
 AS $function$
   select replace(replace(coalesce(w.words -> lower(left(coalesce(btrim(p_lang), 'en'), 2)), w.words -> 'en') ->> p_role,
            '{day}', to_char(p_day, case when lower(left(coalesce(btrim(p_lang), 'en'), 2)) = 'de' then 'DD.MM.YYYY' else 'DD/MM/YYYY' end)),
-           '{percent}', case when lower(left(coalesce(btrim(p_lang), 'en'), 2)) in ('de', 'es', 'fr', 'it')
+           '{percent}', case when lower(left(coalesce(btrim(p_lang), 'en'), 2)) <> 'en' and w.words ? lower(left(coalesce(btrim(p_lang), 'en'), 2))
                              then replace(trim_scale(p_percent)::text, '.', ',') else trim_scale(p_percent)::text end)
     from (select '{"en": {"rate_off": "Part paid in advance on {day}, at today''s rate", "rate_paid": "Part paid in advance on {day}, at {percent}% VAT"},
                    "de": {"rate_off": "Am {day} vorausbezahlter Teil, zum heutigen Steuersatz", "rate_paid": "Am {day} vorausbezahlter Teil, mit {percent} % USt."},
