@@ -137,14 +137,27 @@ class TillAtPrices extends DemoTill {
     final amounts = [for (final l in lines) (cents[l.itemId]! * double.parse(l.quantity)).round()];
     final gross = amounts.fold(0, (a, b) => a + b);
     final tax = (gross / 6).round();
+    _asked = TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency);
     return TillDraft(
       receiptId: receiptId ?? 'receipt-1',
       revision: (expectedRevision ?? 0) + 1,
-      totals: TillTotals(netMinor: gross - tax, taxMinor: tax, grossMinor: gross, currency: currency),
+      totals: _asked,
       lines: [for (var i = 0; i < lines.length; i++) TillPricedLine(label: lines[i].name, grossMinor: amounts[i], quantity: lines[i].quantity)],
       issueReceipt: 'supported',
     );
   }
+
+  /// The totals of the last draft: what the sale is made at.
+  late TillTotals _asked;
+
+  @override
+  Future<TillSold> finalize(
+    String workspaceId, {
+    required String requestId,
+    required String receiptId,
+    required int expectedRevision,
+    required List<TillTender> tenders,
+  }) async => TillSold(receiptId: receiptId, number: 'R-00001', totals: _asked);
 }
 
 /// The items of the shop as the till reads them.

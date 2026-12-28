@@ -97,8 +97,15 @@ class _TillArrangementState extends ConsumerState<TillArrangement> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: phone && laid.paysInBar
-                // the payment first takes what it needs, the keys and the lines share the rest
-                ? [Expanded(child: keys), const Divider(height: 1), Expanded(child: widget.basket(TillBasketPart.lines)), const Divider(height: 1), bar]
+                // the payment first takes what it needs, the keys and the lines share the rest; a page that explains why it
+                // has no key gets the larger part, so that both its buttons are in sight
+                ? [
+                    Expanded(flex: laid.emptyPage ? 3 : 1, child: keys),
+                    const Divider(height: 1),
+                    Expanded(flex: laid.emptyPage ? 2 : 1, child: widget.basket(TillBasketPart.lines)),
+                    const Divider(height: 1),
+                    bar,
+                  ]
                 : [
                     Expanded(flex: _keysPart, child: keys),
                     const Divider(height: 1),

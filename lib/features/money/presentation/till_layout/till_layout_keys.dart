@@ -133,8 +133,19 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
     final layout = _sellingLayout(shown.layout);
     final paysInBar = layout != null && _paysInBar(layout, window);
     // all the items stand in the place of the pages: the layout's tools, its basket too, are not on the screen then
-    final all = layout != null && ref.watch(tillPlaceProvider).all;
-    _announce(layout == null || all ? const TillInSight() : TillInSight.of(layout, width: window.width, height: window.height, paysInBar: paysInBar));
+    final place = ref.watch(tillPlaceProvider);
+    final all = layout != null && place.all;
+    _announce(
+      layout == null || all
+          ? const TillInSight()
+          : TillInSight.of(
+              layout,
+              width: window.width,
+              height: window.height,
+              paysInBar: paysInBar,
+              emptyPage: tillEmptyPage(layout, place.page < layout.pages.length ? place.page : 0, widget.items.value ?? const [], width: window.width, height: window.height) != null, // empty-ok: a layout is drawn only once the items are read
+            ),
+    );
     return _framed(
       layout == null ? generated : (header) => _laidOut(layout, paysInBar: paysInBar, header: header),
       phone: phone,

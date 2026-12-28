@@ -295,13 +295,25 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
         final window = MediaQuery.sizeOf(context);
         final reached = tillReachableItems(widget.layout, widget.items, width: window.width, height: window.height);
         final tabs = _tabs(page, all: place.all, missing: widget.items.any((k) => k.canBeSold && !reached.contains(k.id)));
+        // where the scan field scrolls, the pages stand under it and scroll too
+        final header = widget.header;
+        final turned = tabs == null ? null : Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: tabs);
+        final scrolled = header == null ? null : Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [header, ?turned]);
         if (place.all) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: tabs),
-              Expanded(child: TillKeys(key: const ValueKey('till-layout-all-items'), items: AsyncValue.data(widget.items), onTap: _item, scrollsWhole: widget.header != null, header: widget.header,
-                  nothing: TillNothingToSell(workspaceId: widget.session.workspaceId, tillId: widget.session.tillId))),
+              if (scrolled == null) ?turned,
+              Expanded(
+                child: TillKeys(
+                  key: const ValueKey('till-layout-all-items'),
+                  items: AsyncValue.data(widget.items),
+                  onTap: _item,
+                  scrollsWhole: scrolled != null,
+                  header: scrolled,
+                  nothing: TillNothingToSell(workspaceId: widget.session.workspaceId, tillId: widget.session.tillId),
+                ),
+              ),
             ],
           );
         }
@@ -321,8 +333,8 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (tabs != null) Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: tabs),
-              Expanded(child: Center(child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [?widget.header, notice])))),
+              if (scrolled == null) ?turned,
+              Expanded(child: Center(child: SingleChildScrollView(child: Column(mainAxisSize: MainAxisSize.min, children: [?scrolled, notice])))),
             ],
           );
         }
@@ -336,7 +348,7 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              ?widget.header,
+              ?header,
               ?tabs,
               ?notice,
               SizedBox(

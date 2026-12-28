@@ -133,6 +133,33 @@ void main() {
     }
   });
 
+  for (final layout in const [TillTestLayout.none, TillTestLayout.tools, TillTestLayout.basket]) {
+    testWidgets('a sale made is said in the bar with the next customer in sight, and the till starts anew: ${layout.name}', (tester) async {
+      for (final size in tillPhones) {
+        for (final text in const [1.0, 1.6]) {
+          final at = '$size text $text';
+          await tester.pumpWidget(const SizedBox());
+          await openTillOnAPhone(tester, size: size, text: text, layout: layout, lines: 1);
+          if (tillPart('till-pay').evaluate().isEmpty) continue; // the layout keeps its own payment
+          await tester.tap(tillPart('till-pay'));
+          await tillSettle(tester);
+          await tester.ensureVisible(tillPart('till-cash-exact'));
+          await tillSettle(tester);
+          await tester.tap(tillPart('till-cash-exact'));
+          await tillSettle(tester);
+          expect(tillSessionOf(tester).state.value.sold, isNotNull, reason: at);
+          expect(tester.takeException(), isNull, reason: at);
+          final next = tillPart('till-next');
+          expect(next.hitTestable(), findsOneWidget, reason: at);
+          expect(tillInSight(tester).contains(tester.getRect(next).bottomRight - const Offset(1, 1)), isTrue, reason: at);
+          await tester.tap(next);
+          await tillSettle(tester);
+          _expectPaymentInSight(tester, at, empty: true);
+        }
+      }
+    });
+  }
+
   testWidgets('the place of the payment does not change when the keyboard opens or a line is added', (tester) async {
     for (final layout in TillTestLayout.values) {
       await tester.pumpWidget(const SizedBox());

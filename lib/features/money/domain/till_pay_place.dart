@@ -50,16 +50,17 @@ bool tillPaysInBar(
 }
 
 /// What a till shows of a layout: the functions and tools of every page ([shown]), and whether the total and the pay keys
-/// stand in the bar ([paysInBar]) and not among them.
+/// stand in the bar ([paysInBar]) and not among them. On an [emptyPage] nothing can be rung up: the till explains it there.
 class TillInSight {
-  const TillInSight({this.shown = const {}, this.paysInBar = true});
+  const TillInSight({this.shown = const {}, this.paysInBar = true, this.emptyPage = false});
 
   /// What [layout] really has in sight on a window of [width] x [height]: with the payment in the bar the layout shows
   /// neither the total nor a pay key, and its Next customer may be scrolled away.
-  factory TillInSight.of(TillLayout layout, {required double width, required double height, required bool paysInBar}) {
+  factory TillInSight.of(TillLayout layout, {required double width, required double height, required bool paysInBar, bool emptyPage = false}) {
     final shown = tillShownOnEveryPage(layout, width: width, height: height);
     return TillInSight(
       paysInBar: paysInBar,
+      emptyPage: emptyPage,
       shown: paysInBar
           ? shown.difference(const {TillWidgetKind.totalDisplay, TillFunction.payCash, TillFunction.payCard, TillFunction.nextCustomer})
           : shown,
@@ -68,16 +69,17 @@ class TillInSight {
 
   final Set<Enum> shown;
   final bool paysInBar;
+  final bool emptyPage;
 
   /// Whether the layout shows [part] on every page.
   bool has(Enum part) => shown.contains(part);
 
   @override
   bool operator ==(Object other) =>
-      other is TillInSight && other.paysInBar == paysInBar && other.shown.length == shown.length && other.shown.containsAll(shown);
+      other is TillInSight && other.paysInBar == paysInBar && other.emptyPage == emptyPage && other.shown.length == shown.length && other.shown.containsAll(shown);
 
   @override
-  int get hashCode => Object.hash(paysInBar, Object.hashAllUnordered(shown));
+  int get hashCode => Object.hash(paysInBar, emptyPage, Object.hashAllUnordered(shown));
 }
 
 /// A cell to draw, with its place [index] in the layout, which names its key whatever is left out before it.
