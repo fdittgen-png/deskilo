@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- The Spanish return states sales without VAT by their kind: exported goods (Z), what is not subject by the rules of location (G, O),
 -- sales inside the Union (AE) and the reverse charge to a customer in Spain (domestic_reverse). A country whose form tells no kinds apart
--- gets the rows it got; the others have a test of their own (1475).
+-- gets the rows it got; the others have a test of their own (1476).
 -- test/features/money/es_return_boxes_test.dart reads the documents and the parts below and expects the same of the app. Rolled back.
 begin;
 select plan(26);

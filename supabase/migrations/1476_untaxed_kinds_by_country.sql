@@ -530,4 +530,4 @@ end;
 $function$;
 revoke execute on function public.vat_return_parts(uuid, date, date) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1475);
+select public.set_deskilo_schema_version(1476);
