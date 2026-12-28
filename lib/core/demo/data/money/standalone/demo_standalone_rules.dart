@@ -56,6 +56,21 @@ List<String> _lineMissing(
 /// building abroad, empty for none.
 typedef DemoLineVat = ({String category, String place});
 
+/// What [l] comes to in minor units of [currency] at [percent] VAT, before and with it: quantity times price over the base
+/// quantity, half away from zero, and the VAT taken out of a price that includes it. Null where a number cannot be read.
+({int net, int gross})? demoLineAmounts(StandaloneLine l, num percent, {required String currency}) {
+  final q = parseCommercialDecimal(l.quantity, positive: false).value?.value;
+  final price = parseCommercialDecimal(l.unitPrice, positive: false).value?.value;
+  final base = parseCommercialDecimal(l.baseQuantity).value?.value;
+  if (q == null || price == null || base == null) return null;
+  final num = q.units * price.units * BigInt.from(10).pow(Currencies.minorDigits(currency)) * base.denominator;
+  final den = q.denominator * price.denominator * base.units;
+  final half = num.isNegative ? -den : den;
+  final amount = ((num * BigInt.two + half) ~/ (den * BigInt.two)).toInt();
+  if (!l.grossPrice) return (net: amount, gross: amount + (amount * percent / 100).round());
+  return (net: (amount * 100.0 / (100 + percent)).round(), gross: amount);
+}
+
 /// Line [n] frozen at [rate] in [currency], or the facts it lacks; a category in [vat] the buyer decides (#4855: reverse
 /// charge, export, exempt) freezes it at no tax, as the issuer does.
 ({Map<String, Object?>? line, List<String> missing}) demoStandaloneLine(
@@ -77,18 +92,7 @@ typedef DemoLineVat = ({String category, String place});
     base: base.value != null,
   ));
   if (missing.isNotEmpty) return (line: null, missing: missing);
-  final exp = Currencies.minorDigits(currency);
-  // quantity x price / base, in minor units, half away from zero
-  final q = qty.value!.value;
-  final pr = price.value!.value;
-  final b = base.value!.value;
-  final num = q.units * pr.units * BigInt.from(10).pow(exp) * b.denominator;
-  final den = q.denominator * pr.denominator * b.units;
-  final amount = ((num * BigInt.two + den) ~/ (den * BigInt.two)).toInt();
-  final net = l.grossPrice
-      ? (amount * 100.0 / (100 + percent)).round()
-      : amount;
-  final gross = l.grossPrice ? amount : amount + (net * percent / 100).round();
+  final (:net, :gross) = demoLineAmounts(l, percent, currency: currency)!;
   final sells = l.supply == 'goods';
   return (
     missing: const [],

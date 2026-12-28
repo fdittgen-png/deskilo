@@ -168,7 +168,7 @@ begin
         v_out := jsonb_set(v_out, '{line,commercial,place_country}', to_jsonb(v_place));
       end if;
       v_out := jsonb_set(v_out, '{line,commercial}', (v_out #> '{line,commercial}') || public.invoice_charge_fact(v_in, p_draft.lines));
-      if p_draft.deposit_quote_id is not null then
+      if p_draft.deposit_quote_id is not null or p_draft.deposit_order_id is not null then
         v_out := jsonb_set(v_out, '{line,commercial,deposit}', jsonb_strip_nulls(jsonb_build_object('role', 'asked',
                              'for', v_in #>> '{deposit,for}', 'charges', v_in #>> '{deposit,charges}')));
       end if;
@@ -182,7 +182,7 @@ begin
   v_lines := public.invoice_charges_settled(v_lines, v_out -> 'lines') || (v_out -> 'lines');
   v_total := v_total + coalesce((select sum((l ->> 'amount_cents')::bigint) from jsonb_array_elements(v_out -> 'lines') l), 0)::bigint;
   if v_total > 2000000000 then v_missing := v_missing || 'total_amount'::text; end if;
-  if v_total <= 0 and cardinality(v_missing) = 0 then v_missing := v_missing || 'total_not_positive'::text; end if;
+  if (v_total < 0 or (v_total = 0 and jsonb_array_length(v_out -> 'lines') = 0)) and cardinality(v_missing) = 0 then v_missing := v_missing || 'total_not_positive'::text; end if;
   if cardinality(v_missing) > 0 then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = array_to_string(v_missing, ',');
   end if;

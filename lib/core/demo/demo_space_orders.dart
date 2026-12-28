@@ -32,6 +32,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_customer_code_seed.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
 import 'seed/demo_freelancer_seed.dart' show seedFreelancerOrder;
+import 'seed/demo_order_deposit_seed.dart';
 import 'seed/demo_shared_order_seed.dart' show seedDemoSharedDelivery;
 
 final _made = Expando<Map<DemoSpaceKey, FakeCustomerOrderRepository>>('demo sales orders');
@@ -101,8 +102,9 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       final today = DateTime(now.year, now.month, now.day);
       // Monday of this week: the day the telephone order came in.
       _seedTelephoneOrders(orders, key.id, handover, monday: _mondayOf(now), today: today);
-      return orders
-        ..seedConfirmedFromQuote(key.id, quotes.seededId(key.id, demoQuoteWithOrder), on: addCalendarDays(today, -7))
+      final accepted = quotes.seededId(key.id, demoQuoteWithOrder);
+      orders.seedConfirmedFromQuote(key.id, accepted, on: addCalendarDays(today, -7));
+      return seedPaidDeposit(orders, key.id, now)
         ..seedConfirmed(
           key.id,
           subjectId: 'demo-customer-lumi',

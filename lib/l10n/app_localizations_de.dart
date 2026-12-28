@@ -40198,6 +40198,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String orderBelowDeposits(String amount) {
+    return 'Die neue Summe liegt $amount unter den Anzahlungsrechnungen dieses Auftrags. Stornieren Sie zuerst eine davon mit einer Gutschrift und bestätigen Sie dann die Änderung.';
+  }
+
+  @override
   String get orderCancelAction => 'Auftrag stornieren';
 
   @override
@@ -40299,6 +40304,83 @@ class AppLocalizationsDe extends AppLocalizations {
   String orderDeliveryUnknown(String word) {
     return 'Unbekannter Lieferstatus: $word';
   }
+
+  @override
+  String orderDepositCannotBeMade(String missing) {
+    return 'Die Anzahlungsrechnung kann noch nicht erstellt werden. Es fehlt: $missing. Die Zahlung lässt sich trotzdem erfassen, die Rechnung später erstellen.';
+  }
+
+  @override
+  String get orderDepositCompleteBusiness =>
+      'Angaben des Unternehmens ergänzen';
+
+  @override
+  String get orderDepositCompleteCustomer => 'Kundendaten ergänzen';
+
+  @override
+  String orderDepositLine(String amount, String vat) {
+    return '$amount, darin $vat USt.';
+  }
+
+  @override
+  String get orderDepositMake => 'Anzahlungsrechnung erstellen';
+
+  @override
+  String orderDepositMissingFor(String amount, String missing) {
+    return '$amount erhalten. Die Anzahlungsrechnung ist noch nicht erstellt, weil Folgendes fehlt: $missing.';
+  }
+
+  @override
+  String get orderDepositNotMade =>
+      'Die Anzahlungsrechnung wurde nicht erstellt.';
+
+  @override
+  String orderDepositOpen(String amount) {
+    return '$amount offen';
+  }
+
+  @override
+  String get orderDepositPaymentHint =>
+      'Sobald die Zahlung bestätigt ist, erhält sie eine eigene Anzahlungsrechnung. Die Schlussrechnung zieht sie ab.';
+
+  @override
+  String orderDepositPaymentWaits(String number) {
+    return 'Eine Zahlung auf die Anzahlungsrechnung $number dieses Auftrags wartet auf ihre Bestätigung. Bis dahin wird nichts weiter erfasst.';
+  }
+
+  @override
+  String orderDepositUnpaidNamed(String number, String amount) {
+    return 'Die Anzahlungsrechnung $number dieses Auftrags ist nicht bezahlt: $amount sind offen. Die Zahlung wird bei dieser Rechnung erfasst.';
+  }
+
+  @override
+  String get orderDepositUnread =>
+      'Ob diese Zahlung eine Anzahlungsrechnung ergibt, konnte nicht gelesen werden. Es ist noch nichts erfasst.';
+
+  @override
+  String get orderDepositVatChanged =>
+      'Die USt. der Anzahlungsrechnung hat sich seit der Anzeige geändert. Es ist noch nichts erfasst: Prüfen Sie den neuen Betrag und erfassen Sie die Zahlung erneut.';
+
+  @override
+  String get orderDepositWhenConfirmed =>
+      'Die Anzahlungsrechnung entsteht, sobald die Zahlung bestätigt ist.';
+
+  @override
+  String orderDepositWillBeMade(String amount, String vat) {
+    return 'Es entsteht eine Anzahlungsrechnung über $amount, darin $vat USt.';
+  }
+
+  @override
+  String orderDepositWillBeMadeNoVat(String amount) {
+    return 'Es entsteht eine Anzahlungsrechnung über $amount, ohne USt.';
+  }
+
+  @override
+  String get orderDepositsStand =>
+      'Der Auftrag ist storniert, diese Anzahlungsrechnungen bestehen weiter. Wird das Geld zurückgezahlt, stornieren Sie sie mit einer Gutschrift.';
+
+  @override
+  String get orderDepositsTitle => 'Anzahlungen';
 
   @override
   String orderDiscountAboveMost(String percent) {
@@ -40489,6 +40571,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'Die Antwort auf die zuerst gesendete Zahlung ging verloren, sie kann schon erfasst sein. Jetzt wurde nichts weiter erfasst. Gehen Sie zum Auftrag zurück und sehen Sie seine Zahlungen an, bevor Sie eine weitere erfassen.';
+
+  @override
+  String get orderPaymentBack => 'Zurück zum Auftrag';
+
+  @override
   String get orderPaymentMethodFact =>
       'die Zahlungsart, die eine der Zahlungsarten der Liste ist';
 
@@ -40508,9 +40597,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderPaymentMethodNone => 'Keine';
 
   @override
+  String get orderPaymentNotRecorded => 'Die Zahlung wurde nicht erfasst.';
+
+  @override
   String orderPaymentUnpaid(String amount) {
     return 'Unbezahlt · $amount offen';
   }
+
+  @override
+  String get orderPaymentUnreached =>
+      'Die Antwort kam nicht zurück, daher ist unklar, ob die Zahlung erfasst wurde. Drücken Sie noch einmal auf die Schaltfläche, ohne etwas zu ändern: Dieselbe Zahlung wird nie zweimal erfasst. Oder gehen Sie zum Auftrag zurück, um seinen Stand zu sehen.';
 
   @override
   String get orderPaymentVoid => 'Rechnung storniert';
@@ -51187,6 +51283,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Lager öffnen';
+
+  @override
+  String get refusalOrderDepositUnpaid =>
+      'Eine Anzahlungsrechnung zu diesem Auftrag ist noch offen. Erfassen Sie die Zahlung bei dieser Rechnung.';
 
   @override
   String get refusalPayableHeld =>

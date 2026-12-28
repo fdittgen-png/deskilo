@@ -32,5 +32,9 @@
   "refusalQuoteDepositCountry": "Eine Anzahlungsrechnung zu einem Angebot ist im Land Ihres Unternehmens nicht verfügbar. Stellen Sie das Angebot im Ganzen in Rechnung.",
   "@refusalQuoteDepositCountry": {
     "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
+  "refusalOrderDepositUnpaid": "Eine Anzahlungsrechnung zu diesem Auftrag ist noch offen. Erfassen Sie die Zahlung bei dieser Rechnung.",
+  "@refusalOrderDepositUnpaid": {
+    "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   }
 }

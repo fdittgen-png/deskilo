@@ -51,8 +51,8 @@ void main() {
       final business = await DepositBusiness.open(tester);
       final orderId = await business.orderOfQuote(tester);
       await business.show(tester, CustomerOrderScreen(orderId: orderId), width);
-      expect(inDeposit('order-deposit', '1,121.04'), findsOneWidget);
-      expect(inDeposit('order-deposit', 'Paid on'), findsOneWidget);
+      expect(inDeposit('order-deposits', '1,121.04'), findsOneWidget);
+      expect(inDeposit('order-deposits', 'Paid on'), findsOneWidget);
       expect(find.text('Invoice the rest'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });

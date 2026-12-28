@@ -61310,6 +61310,12 @@ abstract class AppLocalizations {
   /// **'Assign {amount} to this invoice'**
   String orderAssignAdvance(String amount);
 
+  /// A changed order is not confirmed: its new total is below the deposit invoices that stand, by this amount; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The new total is {amount} below the deposit invoices of this order. Cancel one of them with a credit note first, then confirm the change.'**
+  String orderBelowDeposits(String amount);
+
   /// sales orders: the orders list, editor and page (#4623)
   ///
   /// In en, this message translates to:
@@ -61471,6 +61477,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unknown delivery state: {word}'**
   String orderDeliveryUnknown(String word);
+
+  /// Under the amount of an order payment, and after a try to make the invoice: what the deposit invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice cannot be made yet. Missing: {missing}. The payment can be recorded all the same, and the invoice made later.'**
+  String orderDepositCannotBeMade(String missing);
+
+  /// Button: opens the legal details of the business to add what the deposit invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the business\'s details'**
+  String get orderDepositCompleteBusiness;
+
+  /// Button: opens the customer to add what the deposit invoice is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the customer'**
+  String get orderDepositCompleteCustomer;
+
+  /// One deposit invoice of an order: its amount and the VAT in it; the amounts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}, of which {vat} VAT'**
+  String orderDepositLine(String amount, String vat);
+
+  /// Button: makes the deposit invoice a recorded payment is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Make the deposit invoice'**
+  String get orderDepositMake;
+
+  /// A payment of the order whose deposit invoice could not be made; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} received. The deposit invoice is not made yet, because this is missing: {missing}.'**
+  String orderDepositMissingFor(String amount, String missing);
+
+  /// What did not happen, before the sentence that the cause is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice was not made.'**
+  String get orderDepositNotMade;
+
+  /// What is still open on a deposit invoice; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} open'**
+  String orderDepositOpen(String amount);
+
+  /// Above the form of an order payment that makes a deposit invoice
+  ///
+  /// In en, this message translates to:
+  /// **'Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.'**
+  String get orderDepositPaymentHint;
+
+  /// On the page of an order: the money of its unpaid deposit invoice was recorded and is not confirmed yet; the number is a reference
+  ///
+  /// In en, this message translates to:
+  /// **'A payment on the deposit invoice {number} of this order waits for its confirmation. Nothing more is recorded until then.'**
+  String orderDepositPaymentWaits(String number);
+
+  /// An unpaid deposit invoice of the order: its money is recorded there; the number is a reference, the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'The deposit invoice {number} of this order is not paid: {amount} is open. The payment is recorded on that invoice.'**
+  String orderDepositUnpaidNamed(String number, String amount);
+
+  /// Under the amount of an order payment: the server did not answer what the payment makes
+  ///
+  /// In en, this message translates to:
+  /// **'Whether this payment makes a deposit invoice could not be read. Nothing is recorded yet.'**
+  String get orderDepositUnread;
+
+  /// In the form of an order payment: the VAT differs from what was shown, nothing was recorded
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT of the deposit invoice changed since it was shown. Nothing is recorded yet: check the new amount and record the payment again.'**
+  String get orderDepositVatChanged;
+
+  /// Below a payment of the order that waits for its confirmation
+  ///
+  /// In en, this message translates to:
+  /// **'Its deposit invoice is made when the payment is confirmed.'**
+  String get orderDepositWhenConfirmed;
+
+  /// Under the amount of an order payment: the deposit invoice it makes and its VAT; the amounts arrive formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice over {amount} is made, with {vat} VAT.'**
+  String orderDepositWillBeMade(String amount, String vat);
+
+  /// The same without VAT; the amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice over {amount} is made, without VAT.'**
+  String orderDepositWillBeMadeNoVat(String amount);
+
+  /// On a cancelled order whose deposit invoices were not credited
+  ///
+  /// In en, this message translates to:
+  /// **'The order is cancelled, and these deposit invoices still stand. If the money is given back, cancel them with a credit note.'**
+  String get orderDepositsStand;
+
+  /// Heading of the list of deposit invoices on the page of an order
+  ///
+  /// In en, this message translates to:
+  /// **'Deposits'**
+  String get orderDepositsTitle;
 
   /// under the order discount field: the percentage typed is above the largest one the business allows
   ///
@@ -61760,6 +61874,18 @@ abstract class AppLocalizations {
   /// **'Order {number}'**
   String orderPageTitle(String number);
 
+  /// In the form of an order payment: an earlier payment sent from this form may be recorded, this changed one was not
+  ///
+  /// In en, this message translates to:
+  /// **'The answer to the payment sent first was lost, and it may already be recorded. Nothing more was recorded now. Go back to the order and look at its payments before you record another one.'**
+  String get orderPaymentAlreadySent;
+
+  /// Button in the form of an order payment: closes it and shows the order again
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the order'**
+  String get orderPaymentBack;
+
   /// what an order refused for its payment method lacks, inside the sentence that says the order is not complete
   ///
   /// In en, this message translates to:
@@ -61790,11 +61916,23 @@ abstract class AppLocalizations {
   /// **'None'**
   String get orderPaymentMethodNone;
 
+  /// What did not happen, before the sentence that the cause is not known
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not recorded.'**
+  String get orderPaymentNotRecorded;
+
   /// the chip of an invoiced order whose invoice nothing was paid on yet, with the amount still open, such as Unpaid · €345.60 open; the amount arrives formatted, in the order's currency
   ///
   /// In en, this message translates to:
   /// **'Unpaid · {amount} open'**
   String orderPaymentUnpaid(String amount);
+
+  /// In the form of an order payment: no answer came, the same press sends the same payment
+  ///
+  /// In en, this message translates to:
+  /// **'The answer did not come back, so it is not known whether the payment was recorded. Press the button again without changing anything: the same payment is never recorded twice. Or go back to the order to see where it stands.'**
+  String get orderPaymentUnreached;
 
   /// the chip of an invoiced order whose invoice was cancelled: it counts for nothing and nothing is owed on it
   ///
@@ -77499,6 +77637,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the stock'**
   String get refusalOpenStock;
+
+  /// Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid
+  ///
+  /// In en, this message translates to:
+  /// **'A deposit invoice of this order is still unpaid. Record the payment on that invoice.'**
+  String get refusalOrderDepositUnpaid;
 
   /// #4968 purchase controls
   ///

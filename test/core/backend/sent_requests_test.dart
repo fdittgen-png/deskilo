@@ -56,7 +56,7 @@ void main() {
   });
 
   test('a refusal that the id already holds another request leaves it unknown', () {
-    for (final code in const [DkCode.dkg30, DkCode.dkg31]) {
+    for (final code in const [DkCode.dkg30, DkCode.dkg31, DkCode.dkc15]) {
       sent.read(code, CommandRefused<int>(Refusal(code: code)));
       expect(_nothingDone(sent.read(code, _stopped)), isFalse, reason: code);
     }

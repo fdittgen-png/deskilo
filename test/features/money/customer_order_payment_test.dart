@@ -318,10 +318,10 @@ void main() {
     expect(find.byKey(const ValueKey('register-payment-customer')), findsOneWidget);
     expect(find.byKey(const ValueKey('register-payment-member')), findsNothing, reason: 'the order knows its customer');
     final method = find.byKey(const ValueKey('register-payment-method'));
-    expect(find.descendant(of: method, matching: find.text(PaymentMethod.card.name)), findsOneWidget);
+    expect(find.descendant(of: method, matching: find.text(_en.paymentMethodCard)), findsOneWidget);
     await tester.tap(method);
     await _settle(tester);
-    await tester.tap(find.text(PaymentMethod.cash.name).last);
+    await tester.tap(find.text(_en.paymentMethodCash).last);
     await _settle(tester);
     // more than the order comes to: refused, with what can still be recorded, and the sheet stays
     final amount = find.byKey(const ValueKey('register-payment-amount'));

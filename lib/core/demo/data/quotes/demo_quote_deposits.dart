@@ -2,8 +2,9 @@
 //
 // The deposit of an accepted quote in the Demo: the same split over the rates, the same order of refusals and the same
 // words as prepare_quote_deposit_v1 and issue_quote_deposit_v1, issued through the space's own money.
+import 'dart:math';
+
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
-import 'package:meta/meta.dart';
 
 import '../../../documents/deposit_wording.dart';
 import '../../demo_workspace_context.dart';
@@ -37,9 +38,14 @@ String? _saidOf(Map<Object?, Object?> facts) => switch (facts['supply']) {
 
 /// [amount] shared over the frozen lines [frozen], one part per rate, category and kind, in proportion to their gross.
 /// Whole cents: each part is rounded down, and the cents left over go one by one to the largest remainders, a tie to
-/// the part whose line comes first. [typed] are the same lines as they were typed: they name the rate.
-@visibleForTesting
-List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<StandaloneLine> typed, int amount) {
+/// the part whose line comes first. [typed] are the same lines as they were typed: they name the rate. [taken] is what the
+/// deposits that stand took of each part: only what a part still has takes a share.
+List<DemoDepositPart> demoDepositSplit(
+  List<Map<String, Object?>> frozen,
+  List<StandaloneLine> typed,
+  int amount, {
+  Map<(num, String, String), int> taken = const {},
+}) {
   final parts = <
     (num, String, String),
     ({int gross, bool property, bool answered, Set<String?> said, String? rateId})
@@ -59,15 +65,16 @@ List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<S
       rateId: before?.rateId ?? typed.where((t) => t.lineId == facts['line_id']).firstOrNull?.vatRateId,
     );
   }
-  final whole = parts.values.fold(0, (sum, p) => sum + p.gross);
-  if (whole <= 0) return const [];
   final entries = parts.entries.toList();
+  final has = [for (final e in entries) max(0, e.value.gross - (taken[e.key] ?? 0))];
+  final whole = has.fold(0, (sum, gross) => sum + gross);
+  if (whole <= 0) return const [];
   final byRemainder = [for (var i = 0; i < entries.length; i++) i]
     ..sort((a, b) {
-      final order = (amount * entries[b].value.gross % whole).compareTo(amount * entries[a].value.gross % whole);
+      final order = (amount * has[b] % whole).compareTo(amount * has[a] % whole);
       return order == 0 ? a.compareTo(b) : order;
     });
-  final cents = [for (final e in entries) amount * e.value.gross ~/ whole];
+  final cents = [for (final gross in has) amount * gross ~/ whole];
   final left = amount - cents.fold<int>(0, (sum, c) => sum + c);
   for (final i in byRemainder.take(left)) {
     cents[i]++;
@@ -86,6 +93,42 @@ List<DemoDepositPart> demoDepositSplit(List<Map<String, Object?>> frozen, List<S
         ),
   ];
 }
+
+/// [percent] of [total] in whole cents, half up; a share that may not be is refused. Two decimals at most.
+int demoDepositShare(int total, num percent) {
+  final hundredths = (percent * 100).round();
+  if (percent <= 0 || percent >= 100 || (percent * 100 - hundredths).abs() > 1e-6) {
+    throw const QuoteDepositRefusal(QuoteDepositRefusalKind.share);
+  }
+  return (total * hundredths + 5000) ~/ 10000;
+}
+
+/// The lines of the deposit invoice over [parts], each saying [label] and named by [id] and its place.
+List<StandaloneLine> demoDepositLines(
+  List<DemoDepositPart> parts,
+  String label,
+  String id, {
+  required String currency,
+}) => [
+  for (final (i, p) in parts.indexed)
+    StandaloneLine(
+      lineId: '$id-${i + 1}',
+      description: label,
+      quantity: '1',
+      unitCode: 'piece',
+      unitLabel: 'pc',
+      unEceCode: 'H87',
+      unitPrice: demoAmountText(p.cents, currency: currency),
+      grossPrice: true,
+      supply: p.property ? 'property' : 'general',
+      sells: p.property ? null : p.sells,
+      vatRateId: p.rateId,
+    ),
+];
+
+/// What a deposit's draft says, to see whether it still matches what is in force.
+String demoDepositSaying(List<StandaloneLine> lines) =>
+    lines.map((l) => [l.description, l.unitPrice, l.supply, l.vatRateId].join('|')).join('\n');
 
 /// The draft a deposit was prepared with.
 typedef _Prepared = ({String draftId, int revision, DepositAsk ask, String said, String digest});
@@ -156,11 +199,14 @@ class DemoQuoteDeposits implements QuoteDepositPort {
     final base = _b.inForceOfQuote(workspaceId, q.id) ?? (lines: accepted.lines, frozen: accepted.frozen);
     final total = base.frozen.fold(0, (sum, l) => sum + (l['amount_cents']! as int));
     final amount = switch (ask) {
-      DepositShare(:final percent) => _shareOf(total, percent),
+      DepositShare(:final percent) => demoDepositShare(total, percent),
       DepositAmount(:final cents) => cents,
     };
-    if (amount <= 0 || amount >= total) {
-      throw QuoteDepositRefusal(QuoteDepositRefusalKind.amount, belowCents: total);
+    // what the payments of its order already took is not asked again
+    final taken = _commands.deposits.takenOf(_b.orderOf(workspaceId, q.id)?.id, q.id);
+    final below = min(total, total + 1 - taken.values.fold<int>(0, (sum, cents) => sum + cents));
+    if (amount <= 0 || amount >= below) {
+      throw QuoteDepositRefusal(QuoteDepositRefusalKind.amount, belowCents: below);
     }
     final deposits = _commands.deposits;
     final language = deposits.languageOf(workspaceId);
@@ -172,41 +218,13 @@ class DemoQuoteDeposits implements QuoteDepositPort {
       language: language,
       arrhes: deposits.isArrhes(workspaceId, q.subjectId),
     );
-    final parts = demoDepositSplit(base.frozen, base.lines, amount);
+    final parts = demoDepositSplit(base.frozen, base.lines, amount, taken: taken);
     return (
       amount: amount,
       parts: parts,
-      lines: [
-        for (final (i, p) in parts.indexed)
-          StandaloneLine(
-            lineId: 'deposit-${q.id}-${deposits.asked.length + 1}-${i + 1}',
-            description: label,
-            quantity: '1',
-            unitCode: 'piece',
-            unitLabel: 'pc',
-            unEceCode: 'H87',
-            unitPrice: demoAmountText(p.cents, currency: _b.currency),
-            grossPrice: true,
-            supply: p.property ? 'property' : 'general',
-            sells: p.property ? null : p.sells,
-            vatRateId: p.rateId,
-          ),
-      ],
+      lines: demoDepositLines(parts, label, 'deposit-${q.id}-${deposits.asked.length + 1}', currency: _b.currency),
     );
   }
-
-  /// [percent] of [total] in whole cents, half up; a share that may not be is refused. Two decimals at most.
-  int _shareOf(int total, num percent) {
-    final hundredths = (percent * 100).round();
-    if (percent <= 0 || percent >= 100 || (percent * 100 - hundredths).abs() > 1e-6) {
-      throw const QuoteDepositRefusal(QuoteDepositRefusalKind.share);
-    }
-    return (total * hundredths + 5000) ~/ 10000;
-  }
-
-  /// What a deposit's draft says, to see whether it still matches what is in force.
-  String _saying(List<StandaloneLine> lines) =>
-      lines.map((l) => [l.description, l.unitPrice, l.supply, l.vatRateId].join('|')).join('\n');
 
   @override
   Future<QuoteConversionPrep> prepare(
@@ -241,7 +259,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
       draftId: prepared.draftId,
       revision: prepared.prep.draftRevision,
       ask: ask,
-      said: _saying(made.lines),
+      said: demoDepositSaying(made.lines),
       digest: prepared.digest,
     );
     return prepared.prep;
@@ -268,7 +286,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
     if (open.revision != draftRevision) throw const QuoteRefusal(QuoteRefusalKind.stale);
     final made = _made(workspaceId, q, open.ask);
     // an order amended since the preview makes another deposit
-    if (_saying(made.lines) != open.said) throw const QuoteRefusal(QuoteRefusalKind.stale);
+    if (demoDepositSaying(made.lines) != open.said) throw const QuoteRefusal(QuoteRefusalKind.stale);
     if (open.digest.isNotEmpty && reviewedDigest != open.digest) {
       throw QuoteRefusal(QuoteRefusalKind.needsReview, detail: open.digest);
     }
@@ -281,6 +299,8 @@ class DemoQuoteDeposits implements QuoteDepositPort {
     );
     deposits.asked.add((
       quoteId: quoteId,
+      orderId: null,
+      paymentId: null,
       invoiceId: issued.invoiceId,
       percent: switch (open.ask) {
         DepositShare(:final percent) => percent,

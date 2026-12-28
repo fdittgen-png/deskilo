@@ -2,20 +2,26 @@
 //
 // The deposit of an accepted quote over the server's two commands. A refusal only a deposit has becomes a
 // [QuoteDepositRefusal], every other one is typed as a quote's; a transport failure passes through untouched.
-import 'dart:convert';
-
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/codes/dk_code.dart';
-import '../../../core/trace/trace_logger.dart';
 import '../domain/customer_quote.dart';
+import 'order_refusals.dart';
 import 'quote_refusals.dart';
+import 'refusal_facts.dart';
 
 class SupabaseQuoteDeposits implements QuoteDepositPort {
-  const SupabaseQuoteDeposits(this._client);
+  const SupabaseQuoteDeposits(this._client) : _ofOrder = false;
+
+  /// The same two commands of a confirmed order, with or without a quote behind it.
+  const SupabaseQuoteDeposits.ofOrder(this._client) : _ofOrder = true;
 
   final SupabaseClient _client;
+  final bool _ofOrder;
+
+  /// The parameter that names the document.
+  String get _document => _ofOrder ? 'p_order_id' : 'p_quote_id';
 
   @override
   Future<QuoteConversionPrep> prepare(
@@ -26,10 +32,10 @@ class SupabaseQuoteDeposits implements QuoteDepositPort {
   }) async => QuoteConversionPrep.fromDepositJson(
     await _asRefusal(
       () => _client.rpc<Object?>(
-        'prepare_quote_deposit_v1',
+        _ofOrder ? 'prepare_order_deposit_v1' : 'prepare_quote_deposit_v1',
         params: {
           'p_workspace_id': workspaceId,
-          'p_quote_id': quoteId,
+          _document: quoteId,
           // exactly one of the two: the other stays null
           'p_percent': switch (ask) {
             DepositShare(:final percent) => percent,
@@ -55,10 +61,10 @@ class SupabaseQuoteDeposits implements QuoteDepositPort {
   }) async => QuoteConverted.fromJson(
     await _asRefusal(
       () => _client.rpc<Object?>(
-        'issue_quote_deposit_v1',
+        _ofOrder ? 'issue_order_deposit_v1' : 'issue_quote_deposit_v1',
         params: {
           'p_workspace_id': workspaceId,
-          'p_quote_id': quoteId,
+          _document: quoteId,
           'p_draft_revision': draftRevision,
           'p_request_id': requestId,
           'p_reviewed_digest': reviewedDigest,
@@ -74,28 +80,18 @@ class SupabaseQuoteDeposits implements QuoteDepositPort {
     own: (code, details) => switch (code) {
       DkCode.dkq18 => const QuoteDepositRefusal(QuoteDepositRefusalKind.country),
       DkCode.dkq06 => _refusedAmount(details),
+      DkCode.dkq23 => unpaidDepositRefusal(refusalFacts(details)),
       _ => null,
     },
   );
 
   /// The share or the amount that DKQ06 names in [details]; null when it names something else.
   static QuoteDepositRefusal? _refusedAmount(Object? details) {
-    final said = _factsOf(details);
+    final said = refusalFacts(details);
     return switch (said?.stringOrNull('field')) {
       'percent' => const QuoteDepositRefusal(QuoteDepositRefusalKind.share),
       'amount' => QuoteDepositRefusal(QuoteDepositRefusalKind.amount, belowCents: said?.numOrNull('below')?.toInt()),
       _ => null,
     };
-  }
-
-  /// The facts of a refusal; null when [details] are no JSON object, and the refusal is then the quote's own.
-  static JsonReader? _factsOf(Object? details) {
-    if (details is! String) return details is Map ? JsonReader.of(details, context: 'quote deposit refusal') : null;
-    try {
-      return JsonReader.of(jsonDecode(details), context: 'quote deposit refusal');
-    } on FormatException catch (e, st) {
-      TraceLogger.instance.warn('money', 'the facts of a refused deposit are no JSON', error: e, stackTrace: st);
-      return null;
-    }
   }
 }
