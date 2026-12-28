@@ -74,6 +74,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
   String _sellerKind = '';
   String _customerCapacity = '';
   VatRegime _regime = VatRegime.notSubject;
+  String _flatRate = '';
   // #895 — intra-EU B2B supplies are reverse-charged unless a workspace
   // that never invoices businesses abroad turns it off.
   bool _reverseCharge = true;
@@ -138,6 +139,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           reverseChargeOptIn: _reverseCharge,
           vatTaxPoint: _taxPoint,
           declarationPeriod: _declarationPeriod,
+          flatRateRegime: _flatRate,
         ), workspace.currencyCode))).toJson(),
         addressWindow: window,
       );
@@ -231,6 +233,7 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
           : vatTaxPointPolicy(workspace.countryCode, reference: reference)
               .effective(legal.vatTaxPoint);
       _declarationPeriod = legal.declarationPeriod;
+      _flatRate = legal.flatRateRegime;
       _mentions.load(legal);
       _einvoice.load(legal);
       _landTax.load(legal);
@@ -272,6 +275,8 @@ class _LegalIdentityScreenState extends ConsumerState<LegalIdentityScreen> {
               keyPrefix: 'legal-identity',
               value: _regime,
               onChanged: (value) => setState(() => _regime = value),
+              flatRate: _flatRate,
+              onFlatRate: (value) => setState(() => _flatRate = value),
               country: countryCode,
               reference: watchWorkspaceTaxReference(ref),
               reason: _reason,

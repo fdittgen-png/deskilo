@@ -24367,6 +24367,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'La persona empieza con este plan. Puede cambiarlo más tarde.';
 
   @override
+  String get flatRateAssociations =>
+      'El de las asociaciones (art. 86 del Decreto Legislativo 117/2017)';
+
+  @override
+  String get flatRateAssociationsHint =>
+      'El art. 86 es para las organizaciones de voluntariado y las asociaciones de promoción social inscritas que lo han elegido. Decídalo con su asesor: la aplicación no lo comprueba.';
+
+  @override
+  String get flatRateOrdinary => 'El ordinario, o ninguno';
+
+  @override
+  String get flatRateQuestion => '¿Qué régimen a tanto alzado tiene?';
+
+  @override
   String floorSiteBetween(String site, String from, String to) {
     return '$site, del $from al $to';
   }

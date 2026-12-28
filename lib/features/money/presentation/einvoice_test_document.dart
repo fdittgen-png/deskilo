@@ -9,6 +9,7 @@
 import 'dart:convert' show utf8;
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meta/meta.dart';
 
@@ -16,6 +17,7 @@ import '../../../core/files/file_names.dart';
 import '../../../core/jurisdiction/installed_invoice_rules.dart';
 import '../../../core/jurisdiction/installed_payment_slips.dart';
 import '../../../core/jurisdiction/installed_registers.dart';
+import '../../../core/time/business_calendar.dart';
 import '../../../core/time/clock.dart';
 import '../application/channel_einvoice_xml.dart';
 import '../application/jurisdiction/register_context_builder.dart';
@@ -76,6 +78,7 @@ Future<({List<int> bytes, String fileName})?> _buildEInvoiceTestDocument(
   }
   final association = ref.read(sellerIsAssociationProvider);
   final reference = requireWorkspaceTaxReference(ref);
+  final madeOn = isoDay(businessDayOf(ref.read(businessCalendarProvider), ref.read(clockProvider).now()));
   final words = await documentStringsOf(invoiceDocumentLocale(ref, invoice));
   final xml = buildChannelEInvoiceXml(
     format,
@@ -94,6 +97,7 @@ Future<({List<int> bytes, String fileName})?> _buildEInvoiceTestDocument(
       ),
       reference: reference,
     ),
+    madeOn: madeOn,
   );
   return (
     bytes: utf8.encode(xml),

@@ -43,11 +43,12 @@ DocumentPaymentMeans? _paymentMeans(String method) => switch (PaymentMeans.ofMet
 };
 
 /// The context of [input]; [transmitterId] and [progressive] are the sender's
-/// own routing facts for the channels that want them.
+/// own routing facts for the channels that want them, [madeOn] the day the file is made (ISO, the business's own).
 InvoiceDocumentContext invoiceDocumentContextOf(
   EInvoiceInput input, {
   String transmitterId = '',
   String progressive = '',
+  String madeOn = '',
   DateTime? correctedIssuedAt,
 }) {
   final invoice = input.invoice;
@@ -93,6 +94,8 @@ InvoiceDocumentContext invoiceDocumentContextOf(
     payableMinor: invoice.totalCents,
     sellerVatRegistered: totals.regime == VatRegime.vatRegistered,
     sellerCashAccounting: issuedOnCashAccounting(invoice, totals.regime),
+    sellerFlatRate: invoice.legalClauses?.flatRateRegime ?? '',
+    madeOn: madeOn,
     category: totals.category,
     exemptionText: totals.exemptionText,
     dueDate: input.dueDate,

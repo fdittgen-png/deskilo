@@ -159,6 +159,8 @@ class InvoiceDocumentContext {
     this.replacesNumber = '',
     this.sellerVatRegistered = true,
     this.sellerCashAccounting = false,
+    this.sellerFlatRate = '',
+    this.madeOn = '',
     this.category = '',
     this.exemptionText = '',
     this.dueDate,
@@ -205,6 +207,13 @@ class InvoiceDocumentContext {
   /// Whether the seller settled its VAT when it is paid, as the document froze it when it was issued: the fact its printed
   /// sentence reads too.
   final bool sellerCashAccounting;
+
+  /// The flat-rate regime the seller was under when the document was issued (`associations`), empty for the ordinary one.
+  final String sellerFlatRate;
+
+  /// The day the file is made, in the time zone of the business (ISO); empty where nobody said. A format reads it where a
+  /// code is only accepted from a certain day.
+  final String madeOn;
 
   /// The document's tax category when it has one for the whole ('' else).
   final String category;

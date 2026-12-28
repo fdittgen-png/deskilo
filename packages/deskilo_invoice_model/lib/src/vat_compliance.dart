@@ -10,6 +10,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
+import 'flat_rate_regime.dart';
 import 'invoice.dart';
 import 'national_invoice_rules.dart';
 import 'place_of_supply.dart' show uncl5305ReverseCharge;
@@ -52,10 +53,13 @@ String notesDayOf(Invoice invoice) => switch (invoice.legalClauses?.notesOn) {
 /// member state (Directive 2020/285, since 2025) prints the identification
 /// number with the `EX` suffix that state gave it, and says which scheme
 /// (the `exempt_ex` text, whose `{vat_id}` is the number).
+///
+/// [flatRate] is the flat-rate regime the seller says it is under; where its country has that one, its note is printed.
 String defaultExemptionMention(
   String countryCode,
   VatRegime regime, {
   String vatId = '',
+  String flatRate = '',
   String? asOf,
   required TaxReferenceSet reference,
 }) {
@@ -64,6 +68,8 @@ String defaultExemptionMention(
     return (set.mentionFor('exempt_ex', countryCode, asOf: asOf) ?? '')
         .replaceAll('{vat_id}', vatId.trim());
   }
+  final chosen = flatRateNote(flatRate, countryCode, asOf: asOf, reference: set);
+  if (chosen != null && regime != VatRegime.vatRegistered) return chosen;
   return switch (regime) {
     VatRegime.vatRegistered => '',
     VatRegime.exempt => set.mentionFor('exempt', countryCode, asOf: asOf) ?? '',

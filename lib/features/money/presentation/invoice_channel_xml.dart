@@ -5,11 +5,14 @@ import 'dart:async';
 import 'dart:convert' show utf8;
 
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/files/file_names.dart';
 import '../../../core/jurisdiction/installed_invoice_rules.dart';
 import '../../../core/jurisdiction/installed_payment_slips.dart';
+import '../../../core/time/business_calendar.dart';
+import '../../../core/time/clock.dart';
 import '../application/channel_einvoice_xml.dart';
 import '../domain/invoice_line_text.dart';
 import '../providers/money_providers.dart';
@@ -38,6 +41,7 @@ Future<({List<int> bytes, String fileName})> channelXmlFile(
       memberTermsFor(ref, invoice.memberId)?.paymentTerms ??
       '';
   final reference = requireWorkspaceTaxReference(ref);
+  final madeOn = isoDay(businessDayOf(ref.read(businessCalendarProvider), ref.read(clockProvider).now()));
   final words = await said;
   final input = EInvoiceInput(
     paymentReferenceRules: installedPaymentReferenceRules,
@@ -58,6 +62,7 @@ Future<({List<int> bytes, String fileName})> channelXmlFile(
   final xml = buildChannelEInvoiceXml(
     format,
     input,
+    madeOn: madeOn,
     correctedIssuedAt: await correctedIssuedAtForSend(
       format,
       invoice,

@@ -73,13 +73,14 @@ void main() {
     List<String> missing, {
     FakeWorkspaceRepository? repo,
     Map<String, Object?> legal = const {'payment_terms': '14 days'},
+    String country = 'FR',
     DateTime? answeredAt,
     Set<WorkspacePermission>? permissions,
     Size size = const Size(390, 1400),
   }) async {
     final workspaces = repo ?? FakeWorkspaceRepository.withWorkspace();
     workspaces.workspaces[0] = workspaces.workspaces[0].copyWith(
-      countryCode: 'FR',
+      countryCode: country,
       vatRegimeConfirmedAt: answeredAt,
       vatAccount: '445710',
       invoiceLegal: Map<String, dynamic>.from(legal),
@@ -171,6 +172,18 @@ void main() {
     for (final percent in ['20', '10', '5.5', '2.1']) {
       expect(find.textContaining('$percent%'), findsWidgets, reason: percent);
     }
+  });
+
+  testWidgets('an Italian association says it is under art. 86, and its other terms stay', (tester) async {
+    final workspaces = await pump(tester, const ['seller_regime_unconfirmed'], country: 'IT');
+    await open(tester);
+    await tester.tap(_key('seller-facts-regime-not_subject'));
+    await tester.pumpAndSettle();
+    await tester.tap(_key('seller-facts-flat-rate-associations'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('art. 86, D.Lgs. 117/2017'), findsOneWidget);
+    await save(tester);
+    expect(workspaces.workspaces.first.invoiceLegal, {'payment_terms': '14 days', 'flat_rate_regime': 'associations'});
   });
 
   testWidgets('a small French business reads art. 293 B and gives its SIREN', (tester) async {

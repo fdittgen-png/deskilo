@@ -382,7 +382,7 @@ void main() {
       buyer: null,
       reverseCharged: false,
       counterpartyCategory: '',
-      rateExemptionReasons: const [],
+      flatRate: '', rateExemptionReasons: const [],
       frozen: LegalClauseSnapshot.fromJson(legal),
     ), lines: lines, reference: ActiveTaxReference.current)['vat_exigibility_mention'];
     final goods = dueLine('goods', 60000, 20, '2026-12-05');
