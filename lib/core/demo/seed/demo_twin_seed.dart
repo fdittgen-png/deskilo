@@ -9,6 +9,7 @@ import '../../../features/workspace/domain/deployment.dart';
 import '../data/deployment_repository.dart';
 import '../data/workspace_repository.dart';
 import '../demo_clock.dart';
+import 'demo_left_out_seed.dart';
 
 /// The pair both sides share, and the development side's id.
 const _demoPairId = 'demo-pair';
@@ -47,7 +48,9 @@ void seedDemoTwin(
       'tariffs': (1, 1, 0),
       'booking_rules': (0, 1, 0),
       'document_design': (0, 1, 0),
+      'price_rules': (1, 0, 0),
     };
+  seedDemoLeftOut(workspaces, deployments);
 
   final today = demoDateOf(now);
   DateTime at(int daysAgo, int hour) {

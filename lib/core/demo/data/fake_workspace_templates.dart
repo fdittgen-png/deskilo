@@ -39,8 +39,21 @@ mixin FakeWorkspaceTemplates on FakeWorkspaceState
       templateId: templateId,
       groups: groups,
     ));
-    return templateApplyResult;
+    final stays = _staysOf(templateId, groups);
+    return stays.isEmpty || templateApplyResult.refused.isNotEmpty
+        ? templateApplyResult
+        : TemplateApplyResult(refused: stays);
   }
+
+  /// What the preview of [templateId] said of the rows that stay as they are here, in the [groups] that are applied: the
+  /// answer after applying says the same.
+  List<ConfigurationRefusal> _staysOf(String templateId, List<String>? groups) => [
+        for (final group in templatePreviews[templateId]?.groups ?? const <TemplateGroupPreview>[])
+          if (groups == null || groups.contains(group.wire))
+            for (final n in group.notes)
+              ...ConfigurationRefusal.ofItem(
+                  n.entity, {'key': n.name, 'reason': n.reason.wire, 'fields': n.fields}),
+      ];
 
   @override
   Future<List<ConfigurationRefusal>> leftOutOf(String workspaceId) async =>
