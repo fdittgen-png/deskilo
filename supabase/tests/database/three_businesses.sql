@@ -78,7 +78,7 @@
 -- takes the invoice over, 16 pays a part. 15 and 22 C has the room, 24 A4, 25 paid. 15 and 17 the classes. 30 fee statements, G1, C1, both
 -- paid. 3 to 5 October: checks, A's return, the three months closed.
 begin;
-select plan(9);
+select plan(10);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -194,14 +194,182 @@ select is(clock.real_day(), 'check clock_planted_rows clock_planted_check; check
 drop table public.clock_planted_rows;
 drop function public.clock_planted(), public.clock_planted_day(date);
 
--- ---------------------------------------------------------------------------------------------------------------- the people
+-- ---------------------------------------------------------------------------------------------------- how a person does something
 -- person or business n
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$ select format('00000000-0000-4000-8567-%s', lpad((n + 567100000)::text, 12, '0'))::uuid $f$;
-insert into auth.users (id, email) values (pg_temp.u(1), 'halle@three.test');
-insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by)
-values (pg_temp.u(101), 'Halle aux Bureaux', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1));
+-- what was done, by whom and when on the clock, and what the server answered; and the things made on the way, by a name of the test's own
+create temp table done (n serial, at timestamptz, who int, what text, answer text);
+create temp table known (k text primary key, v text);
+create function pg_temp.id(p_key text) returns text language plpgsql stable as $f$
+begin
+  return (select coalesce(v, 'nothing') from known where k = p_key);
+end $f$;
+-- a statement as person n, signed in, one minute after the last one: its answer, or ERR with the code and the reason
+create function pg_temp.says(n int, p_what text, p_sql text) returns text language plpgsql as $f$
+declare v text; d text;
+begin
+  perform clock.tick();
+  perform set_config('request.jwt.claims', jsonb_build_object('sub', pg_temp.u(n), 'role', 'authenticated', 'aal', 'aal2')::text, true);
+  set local role authenticated;
+  begin
+    execute p_sql into v;
+  exception when others then
+    get stacked diagnostics d = pg_exception_detail;
+    v := btrim('ERR ' || sqlstate || ' ' || sqlerrm || ' ' || coalesce(d, ''));
+  end;
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+  insert into done (at, who, what, answer) select t, n, p_what, v from clock.at;
+  return v;
+end $f$;
+-- person n calls a function of the app with these arguments; what it answers, or one field of it, is known from then on as p_key
+create function pg_temp.does(n int, p_key text, p_function text, p_args jsonb, p_field text default null) returns text language plpgsql as $f$
+declare v text;
+begin
+  v := pg_temp.says(n, p_function || ' ' || p_key, format('select (public.%I(%s))::text', p_function,
+    (select string_agg(format('%I => %L', key, value), ', ') from jsonb_each_text(p_args))));
+  if p_field is not null and v like '{%' then v := v::jsonb #>> string_to_array(p_field, '.'); end if;
+  insert into known values (p_key, v) on conflict (k) do update set v = excluded.v;
+  return v;
+end $f$;
+-- person n enters a row in a table that the app writes without a function of its own; its id is known from then on as p_key
+create function pg_temp.enters(n int, p_key text, p_table text, p_row jsonb) returns text language plpgsql as $f$
+declare v text;
+begin
+  v := pg_temp.says(n, p_table || ' ' || p_key, format('insert into public.%I (%s) values (%s) returning id::text', p_table,
+    (select string_agg(format('%I', key), ', ') from jsonb_each_text(p_row)), (select string_agg(format('%L', value), ', ') from jsonb_each_text(p_row))));
+  insert into known values (p_key, v) on conflict (k) do update set v = excluded.v;
+  return v;
+end $f$;
+-- a request id of its own for every step that is done once
+create function pg_temp.req() returns uuid language sql volatile as $f$ select gen_random_uuid() $f$;
+-- the steps the server refused, one line of text
+create function pg_temp.refused() returns text language sql stable as $f$
+  select coalesce(string_agg(to_char(at, 'DD.MM HH24:MI') || ' person ' || who || ' ' || what || ': ' || answer, E'\n' order by n), '') from done where answer like 'ERR %'
+$f$;
+
+-- ---------------------------------------------------------------------------------------------------------------- the people
+-- 1 owns A, 2 owns B, 3 is C; 4 Ana and 5 Ben are members of A, 6 runs the desk of A without a right to its finances
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at)
+select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'three-' || n || '@deskilo.test', '', clock.now()
+  from generate_series(1, 6) n;
+update public.profiles p set display_name = x.name, first_name = split_part(x.name, ' ', 1), last_name = split_part(x.name, ' ', 2),
+       street = '3 rue Conti', postal_code = '34120', city = 'Pézenas', country_code = 'FR'
+  from (values (1, 'Hélène Aux'), (2, 'Béa Souffle'), (3, 'Jonas Kern'), (4, 'Ana Martin'), (5, 'Ben Roux'), (6, 'Max Accueil')) x(n, name) where p.id = pg_temp.u(x.n);
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, vat_regime, vat_id, legal_id, street, city, postal_code, address,
+                               vat_regime_confirmed_at, role_permissions, feature_flags)
+select pg_temp.u(w), t, c, 'EUR', z, pg_temp.u(w - 100), regime, vat, legal, street, city, zip, street || ', ' || zip || ' ' || city, clock.now(), '{"admin": ["viewStock"], "member": []}',
+       '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "customerQuotes": true, "salesOrders": true, "purchases": true, "supplyExpenses": true,
+         "purchaseOrders": true, "stockManagement": true, "interWorkspaceOrders": true, "goodsDelivery": true, "invoiceCreditNotes": true, "moneyTab": true,
+         "onlinePayments": true, "accountingBook": true, "accountingPeriods": true, "vatManagement": true, "vatDeclarations": true, "placeBooking": true,
+         "spaceRental": true, "services": true, "sessions": true, "sessionPasses": true, "sessionFreelanceFees": true, "einvoiceReceiving": true}'
+  from (values (101, 'Halle aux Bureaux', 'FR', 'Europe/Paris', 'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120'),
+               (102, 'Atelier Souffle', 'FR', 'Europe/Paris', 'exempt', 'FR83404833048', '40483304800022', '9 rue des Potiers', 'Pézenas', '34120'),
+               (103, 'Jonas Kern Bewegung', 'DE', 'Europe/Berlin', 'vat_registered', 'DE136695976', 'DE136695976', 'Wiesentalstraße 5', 'Freiburg', '79115'))
+    x(w, t, c, z, regime, vat, legal, street, city, zip);
+update public.workspaces set vat_regime_confirmed_at = clock.now() where id in (pg_temp.u(101), pg_temp.u(102), pg_temp.u(103));
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at, subscription_pct, customer_capacity) values
+  (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active', '2026-09-01', 0, null), (pg_temp.u(202), pg_temp.u(102), pg_temp.u(2), true, true, 'active', '2026-09-01', 0, null),
+  (pg_temp.u(203), pg_temp.u(103), pg_temp.u(3), true, true, 'active', '2026-09-01', 0, null), (pg_temp.u(204), pg_temp.u(101), pg_temp.u(4), false, false, 'active', '2026-09-01', 100, 'consumer'),
+  (pg_temp.u(205), pg_temp.u(101), pg_temp.u(5), false, false, 'active', '2026-09-01', 50, 'consumer'), (pg_temp.u(206), pg_temp.u(101), pg_temp.u(6), false, true, 'active', '2026-09-01', 0, null);
 select is((select format('%s %s', public.workspace_today(id), to_char(created_at at time zone timezone, 'YYYY-MM-DD HH24:MI')) from public.workspaces where id = pg_temp.u(101)),
   '2026-09-01 2026-09-01 08:00', 'the business was made on the first of September, and that is its today');
+
+-- ---------------------------------------------------------------------------------------------------------- the start, 1 September
+do $do$
+declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102); c uuid := pg_temp.u(103); r jsonb;
+begin
+  -- the rates each business charges
+  perform pg_temp.does(1, 'rates A', 'set_vat_rates', jsonb_build_object('p_workspace_id', a, 'p_rates',
+    '[{"label": "Normal", "percent": 20, "is_default": true}, {"label": "Alimentation", "percent": 5.5}]'::jsonb));
+  perform pg_temp.does(3, 'rates C', 'set_vat_rates', jsonb_build_object('p_workspace_id', c, 'p_rates', '[{"label": "Regelsatz", "percent": 19, "is_default": true}]'::jsonb));
+  -- memberships of A, the room and its price by the hour
+  perform pg_temp.does(1, 'bands', 'replace_fee_bands', jsonb_build_object('p_workspace_id', a, 'p_bands',
+    '[{"from_pct": 0, "to_pct": 50, "fee_cents": 13000, "overage_fee_cents": 0}, {"from_pct": 50, "to_pct": 100, "fee_cents": 24000, "overage_fee_cents": 0}]'::jsonb));
+  perform pg_temp.enters(1, 'level A', 'levels', jsonb_build_object('workspace_id', a, 'name', 'Rez-de-chaussée'));
+  perform pg_temp.enters(1, 'room', 'offices', jsonb_build_object('workspace_id', a, 'level_id', pg_temp.id('level A'), 'name', 'Grande salle', 'x', 0, 'y', 0, 'w', 10, 'h', 10));
+  perform pg_temp.does(1, 'room price', 'set_space_rental_fees_v1', jsonb_build_object('p_workspace_id', a, 'p_office_id', pg_temp.id('room'), 'p_level_id', null,
+    'p_fees', '[{"unit": "hour", "fee_cents": 3300}]'::jsonb));
+  -- the coffee: an item each, and the ten bags A begins with
+  perform pg_temp.does(1, 'coffee A', 'create_stock_item_v1', jsonb_build_object('p_workspace_id', a, 'p_request_id', pg_temp.req(), 'p_item',
+    jsonb_build_object('name', 'Café en grains 250 g', 'inventory_unit', 'piece', 'price_cents', 790,
+      'vat_rate_id', (select id from public.vat_rates where workspace_id = a and percent = 5.5))), 'item_id');
+  perform pg_temp.does(2, 'coffee B', 'create_stock_item_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_item',
+    jsonb_build_object('name', 'Café de la Halle', 'inventory_unit', 'piece', 'price_cents', 950)), 'item_id');
+  -- customers
+  perform pg_temp.does(1, 'B at A', 'billing_customer_create_v1', jsonb_build_object('p_workspace', a, 'p_capacity', 'business', 'p_party',
+    '{"company": "Atelier Souffle", "street": "9 rue des Potiers", "postal_code": "34120", "city": "Pézenas", "country_code": "FR", "vat_id": "FR83404833048"}'::jsonb));
+  perform pg_temp.does(1, 'C at A', 'billing_customer_create_v1', jsonb_build_object('p_workspace', a, 'p_capacity', 'business', 'p_party',
+    '{"company": "Jonas Kern Bewegung", "street": "Wiesentalstraße 5", "postal_code": "79115", "city": "Freiburg", "country_code": "DE", "vat_id": "DE136695976"}'::jsonb));
+  perform pg_temp.does(3, 'B at C', 'billing_customer_create_v1', jsonb_build_object('p_workspace', c, 'p_capacity', 'business', 'p_party',
+    '{"company": "Atelier Souffle", "street": "9 rue des Potiers", "postal_code": "34120", "city": "Pézenas", "country_code": "FR", "vat_id": "FR83404833048"}'::jsonb));
+  for r in select jsonb_build_object('k', k, 'n', n) from (values ('Dora', 'Dora Blanc'), ('Emil', 'Emil Noir'), ('Fay', 'Fay Vert')) x(k, n) loop
+    perform pg_temp.does(2, r ->> 'k', 'billing_customer_create_v1', jsonb_build_object('p_workspace', b, 'p_capacity', 'consumer', 'p_party',
+      jsonb_build_object('first_name', split_part(r ->> 'n', ' ', 1), 'last_name', split_part(r ->> 'n', ' ', 2), 'street', '1 rue Haute', 'postal_code', '34120', 'city', 'Pézenas', 'country_code', 'FR')));
+  end loop;
+  -- suppliers
+  for r in select jsonb_build_object('n', n, 'w', w, 'k', k, 's', s) from (values (1, a, 'roaster', 'Torréfaction du Port'), (2, b, 'A at B', 'Halle aux Bureaux'),
+      (2, b, 'C at B', 'Jonas Kern Bewegung'), (2, b, 'Gil at B', 'Gil Serra'), (3, c, 'A at C', 'Halle aux Bureaux')) x(n, w, k, s) loop
+    perform pg_temp.does((r ->> 'n')::int, r ->> 'k', 'save_supplier_v2', jsonb_build_object('p_workspace_id', r ->> 'w', 'p_supplier_id', null, 'p_request_id', pg_temp.req(),
+      'p_seen', '{}'::jsonb, 'p_changes', jsonb_build_object('name', r ->> 's')), 'id');
+  end loop;
+end $do$;
+
+-- the place of a business where goods stand, or a place that stands for the outside
+create function pg_temp.place(p_business int, p_kind text) returns uuid language sql stable as $f$
+  select id from public.stock_locations where workspace_id = pg_temp.u(p_business) and kind = p_kind order by created_datetime limit 1
+$f$;
+-- person n of the business that is billed gives a code, and the person of the other side links the customer or the supplier with it
+create function pg_temp.links(p_from int, p_kind text, p_record text, p_to int) returns void language plpgsql as $f$
+declare k text := p_kind || ' ' || p_record;
+begin
+  perform pg_temp.does(p_to, 'code ' || k, 'make_billing_party_link_code_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + p_to), 'p_request_id', pg_temp.req()), 'code');
+  if p_kind = 'customer' then
+    perform pg_temp.does(p_from, 'link ' || k, 'request_billing_party_link_by_code_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + p_from),
+      'p_member_id', pg_temp.id(p_record), 'p_code', pg_temp.id('code ' || k), 'p_request_id', pg_temp.req()), 'link_id');
+    perform pg_temp.does(p_to, 'linked ' || k, 'decide_billing_party_link_v1', jsonb_build_object('p_link_id', pg_temp.id('link ' || k), 'p_accept', true));
+  else
+    perform pg_temp.does(p_from, 'link ' || k, 'request_party_link_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + p_from), 'p_kind', p_kind,
+      'p_subject_id', pg_temp.id(p_record), 'p_code', pg_temp.id('code ' || k), 'p_request_id', pg_temp.req()), 'link_id');
+    perform pg_temp.does(p_to, 'linked ' || k, 'decide_party_link_v1', jsonb_build_object('p_link_id', pg_temp.id('link ' || k), 'p_accept', true));
+  end if;
+end $f$;
+do $do$
+declare a uuid := pg_temp.u(101); b uuid := pg_temp.u(102); r record;
+begin
+  perform pg_temp.does(1, 'opening', 'stock_move_v1', jsonb_build_object('p_workspace_id', a, 'p_request_id', pg_temp.req(), 'p_reason', 'opening', 'p_lines',
+    jsonb_build_array(jsonb_build_object('item_id', pg_temp.id('coffee A'), 'quantity', '10', 'from', pg_temp.place(101, 'opening'), 'to', pg_temp.place(101, 'warehouse'),
+      'new_lot', jsonb_build_object('total_cost_minor', 4100)))));
+  -- the partners know each other: whom one bills, and whom the other buys from
+  perform pg_temp.links(1, 'customer', 'B at A', 2);
+  perform pg_temp.links(2, 'supplier', 'A at B', 1);
+  perform pg_temp.links(1, 'customer', 'C at A', 3);
+  perform pg_temp.links(3, 'supplier', 'A at C', 1);
+  perform pg_temp.links(3, 'customer', 'B at C', 2);
+  perform pg_temp.links(2, 'supplier', 'C at B', 3);
+  -- the studio: its class and its room, the passes and the single place, the two teachers and what each gets for a class
+  perform pg_temp.does(2, 'class', 'create_service_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_service',
+    '{"name": "Souffle et mouvement", "price_cents": 1800, "duration_minutes": 60, "supply_class": "general"}'::jsonb), 'id');
+  perform pg_temp.does(2, 'class is taught', 'save_service_v1', jsonb_build_object('p_workspace_id', b, 'p_service_id', pg_temp.id('class'), 'p_request_id', pg_temp.req(),
+    'p_seen', '{"offered_as": null, "usual_capacity": null}'::jsonb, 'p_changes', '{"offered_as": "class", "usual_capacity": 12}'::jsonb));
+  perform pg_temp.enters(2, 'studio', 'session_rooms', jsonb_build_object('workspace_id', b, 'name', 'Studio', 'capacity', 12));
+  for r in select * from (values ('pass 4', 'session_pass', 'Carte de 4', 4, 6200), ('pass 10', 'session_pass', 'Carte de 10', 10, 14000), ('one place', 'single_session', 'Une séance', 1, 1800)) x(k, kind, name, n, price) loop
+    perform pg_temp.enters(2, r.k, 'session_entitlement_products', jsonb_build_object('workspace_id', b, 'kind', r.kind, 'name', r.name, 'sessions', r.n, 'validity_days', 180,
+      'price_minor', r.price, 'currency', 'EUR'));
+  end loop;
+  for r in select * from (values ('Jonas', 'C at B', 8500, '2026-09-15'::date), ('Gil', 'Gil at B', 4150, '2026-09-17')) x(k, supplier, fee, day) loop
+    perform pg_temp.does(2, r.k, 'session_practitioner_save_v1', jsonb_build_object('p_workspace_id', b, 'p_id', null, 'p_display_name', r.k, 'p_public_lines', '',
+      'p_service_ids', '{' || pg_temp.id('class') || '}', 'p_hours', '[]'::jsonb,
+      'p_engagements', jsonb_build_array(jsonb_build_object('kind', 'contractor', 'valid_from', '2026-09-01', 'supplier_id', pg_temp.id(r.supplier)))));
+    perform pg_temp.does(2, 'fee of ' || r.k, 'session_fee_rule_save_v1', jsonb_build_object('p_workspace_id', b, 'p_request_id', pg_temp.req(), 'p_rule',
+      jsonb_build_object('engagement_id', (select e.id from public.session_practitioner_engagements e where e.practitioner_id::text = pg_temp.id(r.k)),
+        'basis', 'session', 'amount_minor', r.fee, 'valid_from', '2026-09-01')));
+    perform pg_temp.does(2, 'timetable of ' || r.k, 'session_entry_save', jsonb_build_object('p_workspace_id', b, 'p_entry_id', null, 'p_expected_revision', null, 'p_entry',
+      jsonb_build_object('service_id', pg_temp.id('class'), 'practitioner_id', pg_temp.id(r.k), 'room_id', pg_temp.id('studio'), 'weekday', extract(isodow from r.day),
+        'starts_local', '18:30', 'duration_minutes', 60, 'capacity', 12, 'valid_from', r.day, 'valid_until', r.day)));
+  end loop;
+end $do$;
+select is(pg_temp.refused(), '', 'every step of the start is accepted');
 select clock.move('2026-09-01 23:30+02');
 select clock.move('2026-09-02 00:30+02');
 select is((select public.workspace_today(id)::text from public.workspaces where id = pg_temp.u(101)), '2026-09-02',
