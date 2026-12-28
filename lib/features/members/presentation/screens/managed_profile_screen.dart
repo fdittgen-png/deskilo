@@ -32,6 +32,8 @@ import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../widgets/managed_access_editor.dart';
 
+/// The page that adds a member without an account or edits one: at a desk the fields with the preview and the plan beside
+/// them, on a phone all of it in one column.
 class ManagedProfileScreen extends ConsumerStatefulWidget {
   const ManagedProfileScreen({
     super.key,
@@ -90,6 +92,8 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
   }
 
   Future<void> _save(PersonalInfo info) async {
+    // a second press before the button is drawn disabled would send the form twice
+    if (_saving) return;
     // #1514 — this form was prefilled from the recording seam.
     if (refusedWhileRecording(context, ref)) return;
     final l10n = context.l10n;
@@ -171,6 +175,7 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
         workspaceCountry: workspaceCountry,
         saving: _saving,
         intro: l10n.managedProfileIntro,
+        layout: PersonalInfoLayout.beside,
         extraSection: widget.memberId == null
             ? widget.planField?.call(
                 _share,
@@ -183,6 +188,16 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
         },
         onSave: _save,
       );
+
+  /// [children] one under the other in the width the form takes of the room this page is given.
+  Widget _measured(List<Widget> children) => LayoutBuilder(
+    builder: (context, box) => Center(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(maxWidth: PersonalInfoLayout.widthIn(box.maxWidth)),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: children),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -223,19 +238,20 @@ class _ManagedProfileScreenState extends ConsumerState<ManagedProfileScreen> {
       ),
       body: SingleChildScrollView(
         padding: AppSpacing.gutterAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            slot,
-            // #914 — who may administer this one, once the profile
-            // exists to be administered.
-            if (existing != null &&
-                ref
-                    .watch(enabledFeaturesSyncProvider)
-                    .contains(WorkspaceFeature.managedProfileAccess))
-              ManagedAccessEditor(member: existing),
+        child: _measured([
+          slot,
+          // #914 — who may administer this one, once the profile
+          // exists to be administered.
+          if (existing != null &&
+              ref
+                  .watch(enabledFeaturesSyncProvider)
+                  .contains(WorkspaceFeature.managedProfileAccess)) ...[
+            const SizedBox(height: AppSpacing.md),
+            // each of its choices is saved by itself, not by the form's Save above the line
+            const Divider(),
+            ManagedAccessEditor(member: existing),
           ],
-        ),
+        ]),
       ),
     );
   }

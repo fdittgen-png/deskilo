@@ -19,6 +19,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/time/business_calendar.dart';
 import '../../../../core/time/clock.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_choice_controls.dart';
@@ -219,6 +220,7 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
     _requestId = newRequestId();
   });
 
+  /// The sale of one pass: the guest in the identity form, the pass in its extra section.
   Widget _sale(
     AppLocalizations l10n,
     Workspace workspace,
@@ -233,13 +235,14 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
     );
     if (placesStandIn != null) return placesStandIn;
     final places = placesRead.requireValue;
-    return PersonalInfoForm(
+    final form = PersonalInfoForm(
       key: ValueKey('guest-pass-form-$_requestId'),
       managed: true,
       initial: PersonalInfo.empty,
       workspaceCountry: workspace.countryCode,
       saving: _saving,
       intro: l10n.guestPassSaleIntro,
+      layout: PersonalInfoLayout.paired,
       extraSection: GuestPassSaleSection(
         key: const ValueKey('guest-pass-section'),
         draft: draft,
@@ -250,8 +253,11 @@ class _GuestPassesScreenState extends ConsumerState<GuestPassesScreen> {
       ),
       onSave: (info) => _sell(workspace, info, currency, (offers: offers, places: places)),
     );
+    // the page is as wide as the passes sold need; the form in it keeps the column of a form, and scrolls
+    return SingleChildScrollView(padding: AppSpacing.gutterAll, child: FormColumn(child: form));
   }
 
+  /// Sells the pass of the draft to the guest in [info], checked against what was read when the form opened.
   Future<void> _sell(
     Workspace workspace,
     PersonalInfo info,
