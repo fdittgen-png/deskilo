@@ -293,6 +293,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 28 December 2026 | With two processes the tests of money n to z, me and auth kept more than 4 GB, but took 21 and 22 minutes, the longest of all groups | The demo walks (`test/ux/demo_*`, 504 test-seconds in 40 files) run with the gates, which took 12 minutes and kept more than 4 GB |
 | 28 December 2026 | The run of the night starts every test file alone, and that night was slow: the tests of money n to z were cut off at 60 minutes (58 and 55 in the nights before), those of the workspace at 40 (29 and 31), and those of the other features took 57 of 60. No test was red | At night the limit is 90 minutes for money n to z and for the other features, and 60 for the workspace. Every other run keeps its limits |
 | 28 December 2026 | With the demo walks the gates had 1,516 MB of free memory at the lowest, and 687 MB a batch later: 577 files ran in eight bundles, and one test process grew to 5.7 GB | Twelve bundles for this group; four processes as before |
+| 28 December 2026 | The tests let the Demo go when they end, and the gates kept more than 4,096 MB of memory free, against 1,603 MB in the batch before; with the same 12 bundles they took 12.7 to 23.9 minutes, by the speed of the runner | Eight bundles again for this group; twelve return if less than 2,500 MB stay free |
 
 ### The merged commit
 
