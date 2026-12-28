@@ -225,4 +225,4 @@ jobs:
           done
       - name: Browser startup regression
         if: ${{ !cancelled() && steps.scope.outputs.startup == 'true' }}
-        run: flutter test --platform chrome test/browser/deployment_base_web_test.dart
+        run: flutter test --platform chrome test/browser/deployment_base_web_test.dart test/browser/till_offline_store_web_test.dart

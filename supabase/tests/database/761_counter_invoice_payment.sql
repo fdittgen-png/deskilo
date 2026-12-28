@@ -7,7 +7,7 @@
 -- operation unavailable, as it states its receipts. The payments add nothing to the day's revenue and the drawer counts
 -- them. Rolled back.
 begin;
-select plan(28);
+select plan(30);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -71,7 +71,9 @@ insert into public.workspaces (id, name, country_code, currency_code, timezone, 
   (pg_temp.u(107), 'Till DE', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(1), 'vat_registered',
    '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}'),
   (pg_temp.u(108), 'Till FR journalled', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(1), 'vat_registered',
-   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true}', '{}');
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true, "counterTillSessions": true, "counterIscaFr": true}', '{}'),
+  (pg_temp.u(109), 'Till GB', 'GB', 'GBP', 'Europe/London', pg_temp.u(1), 'vat_registered',
+   '{"services": true, "invoicing": true, "standaloneInvoicing": true, "counterReceipts": true}', '{}');
 insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status) values
   (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(202), pg_temp.u(101), pg_temp.u(2), false, false, 'active'),
@@ -79,7 +81,8 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
   (pg_temp.u(205), pg_temp.u(105), pg_temp.u(4), true, true, 'active'),
   (pg_temp.u(206), pg_temp.u(106), pg_temp.u(1), true, true, 'active'),
   (pg_temp.u(207), pg_temp.u(107), pg_temp.u(1), true, true, 'active'),
-  (pg_temp.u(208), pg_temp.u(108), pg_temp.u(1), true, true, 'active');
+  (pg_temp.u(208), pg_temp.u(108), pg_temp.u(1), true, true, 'active'),
+  (pg_temp.u(209), pg_temp.u(109), pg_temp.u(1), true, true, 'active');
 insert into public.setting_values (scope, workspace_id, key, value)
 select 'workspace', pg_temp.u(w), 'counter.fiscal_obligation', '"none"'::jsonb from unnest(array[101, 105, 106, 107, 108]) w;
 -- invoices of member 203: one of 100.00, one cancelled, one in another currency; one of member 205 in the other business
@@ -94,7 +97,8 @@ insert into public.invoices (id, workspace_id, member_id, issuer_member_id, numb
   (pg_temp.u(307), pg_temp.u(107), pg_temp.u(207), pg_temp.u(207), 'DE-1', 'DE', '[]', 3000, 'EUR', 'O', 'DE', 'O', 'sig', null),
   (pg_temp.u(308), pg_temp.u(108), pg_temp.u(208), pg_temp.u(208), 'J-1', 'J', '[]', 3000, 'EUR', 'O', 'J', 'O', 'sig', null),
   (pg_temp.u(309), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-5', 'Course', '[]', 2000, 'EUR', 'C', 'Till ES', 'O', 'sig', null),
-  (pg_temp.u(310), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-6', 'Course', '[]', 2000, 'EUR', 'C', 'Till ES', 'O', 'sig', null);
+  (pg_temp.u(310), pg_temp.u(101), pg_temp.u(203), pg_temp.u(201), 'F-6', 'Course', '[]', 2000, 'EUR', 'C', 'Till ES', 'O', 'sig', null),
+  (pg_temp.u(311), pg_temp.u(109), pg_temp.u(209), pg_temp.u(209), 'GB-1', 'GB', '[]', 3000, 'GBP', 'O', 'GB', 'O', 'sig', null);
 -- a validation policy for invoice payments: a till payment is confirmed at once all the same
 insert into public.validation_policies (workspace_id, event_type, required_count) values (pg_temp.u(101), 'invoice_payment', 1);
 select set_config('t.till', pg_temp.till(9001, 'Till 1'), false);
@@ -139,6 +143,9 @@ select is(left(pg_temp.pay(1, 106, 9208, null, pg_temp.u(306), 1000), 1), '{', '
 select is(left(pg_temp.pay(1, 107, 9209, null, pg_temp.u(307), 1000), 1), '{', 'Germany takes it as it issues its receipts: here without a register obligation (signed under one)');
 select is((select outcome from public.counter_country_operations where country_code = 'IT' and operation = 'settle_invoice' and regime = 'none'),
           'unavailable', 'Italy states it unavailable, as it states its receipts');
+select is(left(pg_temp.pay(1, 109, 9211, null, pg_temp.u(311), 1000), 9), 'ERR DKL01', 'a British business that has declared nothing is refused, as everywhere');
+insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(109), 'counter.fiscal_obligation', '"none"'::jsonb);
+select is(pg_temp.f(pg_temp.pay(1, 109, 9212, null, pg_temp.u(311), 1000), 'due_after_minor'), '2000', 'the United Kingdom takes it once the business declares that it needs no fiscal register');
 -- a journalled till journals a payment outside the sales totals (1187, pgTAP 786); like every till with sessions, it takes
 -- one only in an open session
 select is(left(pg_temp.pay(1, 108, 9210, null, pg_temp.u(308), 1000), 9), 'ERR DKL12',

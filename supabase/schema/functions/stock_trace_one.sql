@@ -31,6 +31,8 @@ begin
         when not v_cost then jsonb_build_object('state', 'unavailable')
         when l.cost_state = 'unknown' then jsonb_build_object('state', 'unknown')
         else jsonb_build_object('state', 'known', 'total_cost_minor', l.total_cost_minor,
+               -- how much of it is VAT the business cannot deduct
+               'vat_minor', (select coalesce(sum(c.amount_minor), 0) from public.stock_lot_vat_changes c where c.lot_id = l.id),
                'source_currency', l.source_currency, 'source_rate', l.source_rate::text) end) end,
     'purchase', public.stock_trace_purchase(p_workspace_id, m.id, m.receipt_line_id));
 end;

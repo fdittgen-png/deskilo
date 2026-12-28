@@ -1,6 +1,6 @@
 {
   "stockTraceTitle": "Woher es kam",
-  "stockTraceNote": "Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Eine Rechnung zu verknüpfen ändert nie, was die Ware kostet.",
+  "stockTraceNote": "Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Die Rechnung einer Bestellung rechnet zu Ware, die zu einem Bestellpreis ohne Mehrwertsteuer eingelagert wurde, die Mehrwertsteuer hinzu, die nicht abgezogen werden kann; Kosten, die Sie eingegeben haben, bleiben, wie sie sind.",
   "stockTracePurchaseUnavailable": "Die Einkaufsseite wird Ihnen nicht angezeigt.",
   "stockTraceNoPurchase": "Für diese Bewegung ist kein Einkauf erfasst.",
   "stockTraceReceived": "Eingegangen am {date}",
@@ -14,6 +14,7 @@
   "stockTracePaid": "{amount} bezahlt am {date}",
   "stockTraceReversed": "{amount} storniert am {date}",
   "stockTraceMore": "Es gibt mehr, als hier aufgelistet sind.",
+  "stockTraceCostWithVat": "Die Ware kostet jetzt {amount}; {vat} davon sind Mehrwertsteuer, die nicht abgezogen werden kann.",
   "stockTraceLotCostKnown": "Chargenkosten: {amount}",
   "stockValueTitle": "Lagerwert",
   "stockValueBasis": "Ein operativer Wert aus den erfassten Bewegungen zu den erfassten Chargenkosten. Er ist kein gebuchter Lagerbuchsaldo und nennt keinen Wareneinsatz.",

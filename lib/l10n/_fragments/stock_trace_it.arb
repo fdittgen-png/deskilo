@@ -1,6 +1,6 @@
 {
   "stockTraceTitle": "Da dove viene",
-  "stockTraceNote": "Si mostra solo ciò che è registrato: nulla viene abbinato per nome, data o importo. Collegare una fattura non cambia mai quanto costa la merce.",
+  "stockTraceNote": "Si mostra solo ciò che è registrato: nulla viene abbinato per nome, data o importo. La fattura di un ordine aggiunge l’IVA che non si può detrarre alla merce collocata a un prezzo d’ordine senza IVA; un costo che Lei ha inserito resta com’è.",
   "stockTracePurchaseUnavailable": "Il lato acquisti non le viene mostrato.",
   "stockTraceNoPurchase": "Nessun acquisto è registrato per questo movimento.",
   "stockTraceReceived": "Ricevuto il {date}",
@@ -14,6 +14,7 @@
   "stockTracePaid": "{amount} pagati il {date}",
   "stockTraceReversed": "{amount} stornati il {date}",
   "stockTraceMore": "Ne esistono più di quelli elencati qui.",
+  "stockTraceCostWithVat": "La merce costa ora {amount}, di cui {vat} di IVA che non si può detrarre.",
   "stockTraceLotCostKnown": "Costo del lotto: {amount}",
   "stockValueTitle": "Valore del magazzino",
   "stockValueBasis": "Un valore operativo dei movimenti registrati al costo di lotto registrato. Non è un saldo contabilizzato del magazzino e non indica un costo del venduto.",

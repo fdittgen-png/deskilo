@@ -1,6 +1,6 @@
 {
   "stockTraceTitle": "De dónde viene",
-  "stockTraceNote": "Solo se muestra lo registrado: nada se empareja por un nombre, una fecha o un importe. Vincular una factura nunca cambia lo que cuesta la mercancía.",
+  "stockTraceNote": "Solo se muestra lo registrado: nada se empareja por un nombre, una fecha o un importe. La factura de un pedido añade el IVA que no se puede deducir a la mercancía colocada a un precio de pedido sin IVA; un coste que usted ha introducido se queda como está.",
   "stockTracePurchaseUnavailable": "No se le muestra el lado de compras.",
   "stockTraceNoPurchase": "No hay ninguna compra registrada para este movimiento.",
   "stockTraceReceived": "Recibido el {date}",
@@ -14,6 +14,7 @@
   "stockTracePaid": "{amount} pagados el {date}",
   "stockTraceReversed": "{amount} revertidos el {date}",
   "stockTraceMore": "Existen más de los que se listan aquí.",
+  "stockTraceCostWithVat": "La mercancía cuesta ahora {amount}; {vat} son IVA que no se puede deducir.",
   "stockTraceLotCostKnown": "Coste del lote: {amount}",
   "stockValueTitle": "Valor de las existencias",
   "stockValueBasis": "Un valor operativo de los movimientos registrados a su coste de lote registrado. No es un saldo contabilizado de existencias ni indica coste de ventas.",

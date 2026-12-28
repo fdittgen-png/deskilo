@@ -351,7 +351,7 @@ jobs:
         run: |
           mkdir -p shard
           browser() {
-            timeout --kill-after=10 180 flutter test --platform chrome --file-reporter json:shard/browser-startup.jsonl test/browser/deployment_base_web_test.dart
+            timeout --kill-after=10 180 flutter test --platform chrome --file-reporter json:shard/browser-startup.jsonl test/browser/deployment_base_web_test.dart test/browser/till_offline_store_web_test.dart
           }
           code=0; browser || code=$?
           if [ "$code" = 124 ] || [ "$code" = 137 ]; then
@@ -856,7 +856,8 @@ jobs:
     # and 22.7 min (other); after it 809-1157 s per job over three green
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # #4746 — run 48358988855 (9 Dec 2026): 28:08 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
-    timeout-minutes: 40
+    # 60 when every file runs alone: 29 and 31 minutes in two nights, cut off at 40 in the third (28 December 2026).
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 60 || 40 }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
@@ -956,7 +957,8 @@ jobs:
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # #4746 — run 48358988855 (9 Dec 2026): 27:03 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
     # 60 when every file runs alone: on a slow day (25 December 2026) it came close to the limit.
-    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 60 || 40 }}
+    # 90 since 28 December 2026: 44 minutes in one night, 57 in the next.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 90 || 40 }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:
@@ -1059,7 +1061,8 @@ jobs:
     # runs (largest 19.3 min). 30 minutes leaves 55 % headroom.
     # #4746 — run 48358988855 (9 Dec 2026): 27:00 of 30 min. 40 stops the cuts at no runner cost; past 35, split it.
     # 60 when every file runs alone: on a slow day (25 December 2026) the limit cut it off before its last files.
-    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 60 || 40 }}
+    # 90 since 28 December 2026: 58 and 55 minutes in two nights, cut off at 60 in the third with every test green.
+    timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 90 || 40 }}
     env:
       QUALITY_SCOPE: ${{ needs.scope.outputs.scope || 'full' }}
     steps:

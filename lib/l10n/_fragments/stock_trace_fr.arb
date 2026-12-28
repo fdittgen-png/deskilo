@@ -1,6 +1,6 @@
 {
   "stockTraceTitle": "D’où cela vient",
-  "stockTraceNote": "Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. Lier une facture ne change jamais le coût de la marchandise.",
+  "stockTraceNote": "Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée à un prix de commande hors TVA ; un coût que vous avez saisi reste tel quel.",
   "stockTracePurchaseUnavailable": "Le côté achats ne vous est pas montré.",
   "stockTraceNoPurchase": "Aucun achat n’est enregistré pour ce mouvement.",
   "stockTraceReceived": "Reçu le {date}",
@@ -14,6 +14,7 @@
   "stockTracePaid": "{amount} payés le {date}",
   "stockTraceReversed": "{amount} annulés le {date}",
   "stockTraceMore": "Il en existe plus que ce qui est listé ici.",
+  "stockTraceCostWithVat": "La marchandise coûte maintenant {amount}, dont {vat} de TVA qui ne peut pas être déduite.",
   "stockTraceLotCostKnown": "Coût du lot : {amount}",
   "stockValueTitle": "Valeur du stock",
   "stockValueBasis": "Une valeur opérationnelle des mouvements enregistrés à leur coût de lot enregistré. Ce n’est pas un solde comptabilisé du stock et elle n’indique aucun coût des marchandises.",

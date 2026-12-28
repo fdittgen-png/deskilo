@@ -563,6 +563,7 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía. A una empresa no registrada a efectos del IVA no se le pide ningún tipo: el precio de una línea es lo que paga, impuestos incluidos.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
+- **El IVA que no puede deducir** forma parte de lo que cuesta esta mercancía. Doce bolsas a 6,35 son 76,20 sin IVA; cuando se aprueba la factura del proveedor con 4,19 de ese IVA, cuestan 80,39. La factura debe pertenecer al pedido y nombrar el artículo. Un coste que usted mismo ha introducido, y un precio que ya incluye el IVA, se quedan como están.
 - **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
 - Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
 - Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
@@ -2387,6 +2388,18 @@ Active **Vender sin conexión, solo en efectivo** (requiere la función de sesio
 La caja vuelve a buscar la conexión sola, y **Buscar la conexión ahora** lo hace al instante. Cuando vuelve la conexión, las ventas se envían en orden, cada una con el número con que se hizo, de modo que una venta ya recibida nunca se cuenta dos veces. Entonces la caja dice cuántas se registraron y, de cada venta que el servidor rechazó, por qué (por ejemplo, el precio cambió más de lo permitido o el artículo ya no se vende); el efectivo de una venta rechazada permanece en el recuento del cajón. Si la sesión se cerró entretanto, la caja dice: «La sesión se cerró: estas ventas permanecen en el dispositivo para un responsable.» Las ventas permanecen en el dispositivo hasta que un responsable las haya tratado.
 
 Tres ajustes del negocio acotan lo que se acepta: **La caja puede vender sin conexión durante**, **Ventas sin conexión por sesión de caja, como máximo** y **El precio de una venta sin conexión puede variar en**. Si los datos sin conexión del dispositivo no se pueden leer, no se vende nada sin conexión y la caja dice por qué. Los datos escritos por una versión más reciente de la aplicación esperan a que se actualice: no se descarta nada. Si el almacenamiento del dispositivo no respondió, **Volver a leer** lo intenta de nuevo. Los datos legibles que no cuadran los repara un responsable con **Reparar los datos sin conexión**: cada venta que se puede distinguir se conserva una vez y se envía, y dos ventas distintas con un mismo número se retienen. Los datos que no se pueden leer en absoluto los descarta un responsable con **Descartar los datos sin conexión**, tras una advertencia: sus ventas no se envían. Antes de una reparación o un descarte, los datos se guardan aparte en el dispositivo tal como estaban, con quién decidió; si no hay espacio para esa copia, no se descarta nada. Solo quien puede configurar las cajas repara o descarta; a un cajero se le indica que decide un responsable.
+
+**Dónde se guardan las ventas y qué se ha probado.** Guardar una venta, volver a abrir la aplicación, dos ventanas abiertas y la reparación se han probado en el almacenamiento que la aplicación usa de verdad:
+
+| Dispositivo | Guardado en | Probado |
+| --- | --- | --- |
+| Chrome | el almacenamiento del navegador, cifrado | automáticamente, con cada cambio de la aplicación |
+| Edge en un Mac | el almacenamiento del navegador, cifrado | a mano |
+| Safari y Firefox | el almacenamiento del navegador, cifrado | todavía no |
+| La aplicación en Android, iPhone y iPad | el almacén de claves del dispositivo | todavía no |
+| La aplicación en un ordenador Mac, Windows o Linux | el almacén de claves del dispositivo | todavía no |
+
+Donde la tabla dice «todavía no», valen las mismas reglas, pero pruébelo una vez con una venta pequeña antes de confiar en ello.
 
 <!-- anchor: user.money.till.receipts -->
 ### Tickets y respuestas de tarjeta en la caja

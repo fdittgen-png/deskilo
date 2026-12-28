@@ -3252,6 +3252,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato. A un’azienda non registrata ai fini IVA non viene chiesta alcuna aliquota: il prezzo di una riga è quanto paga, imposte incluse.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
+- **L’IVA che non può detrarre** fa parte del costo di questa merce. Dodici sacchetti a 6,35 sono 76,20 senza IVA; una volta approvata la fattura del fornitore con 4,19 di questa IVA, costano 80,39. La fattura deve appartenere all’ordine e nominare l’articolo. Un costo che ha inserito Lei, e un prezzo che comprende già l’IVA, restano come sono.
 - **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
 - Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
 - Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
@@ -5077,6 +5078,18 @@ La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa s
 
 Tre impostazioni dell'attività limitano ciò che viene accettato: **La cassa può vendere senza connessione per**, **Vendite senza connessione per sessione di cassa, al massimo** e **Il prezzo di una vendita senza connessione può variare di**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
 
+**Dove sono conservate le vendite e che cosa è stato provato.** Conservare una vendita, riaprire l'app, due finestre aperte e la riparazione sono stati provati sull'archivio che l'app usa davvero:
+
+| Dispositivo | Conservato in | Provato |
+| --- | --- | --- |
+| Chrome | l'archivio del browser, cifrato | automaticamente, a ogni modifica dell'app |
+| Edge su un Mac | l'archivio del browser, cifrato | a mano |
+| Safari e Firefox | l'archivio del browser, cifrato | non ancora |
+| L'app su Android, iPhone e iPad | il portachiavi del dispositivo | non ancora |
+| L'app su un computer Mac, Windows o Linux | il portachiavi del dispositivo | non ancora |
+
+Dove la tabella dice «non ancora» valgono le stesse regole, ma provate una volta con una piccola vendita prima di farci affidamento.
+
 <!-- anchor: user.money.till.receipts -->
 ### Scontrini e risposte della carta alla cassa
 
@@ -5952,7 +5965,7 @@ Gestisce uno studio, un ambulatorio o un salone invece di uno spazio di coworkin
 - Il coworking propone i suoi posti, e disattivare i posti non cancella nulla: li riattivi e planimetria e prenotazioni tornano.
 
 - **Libero professionista** è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.
-- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
+- **Negozio** è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il **tipo di negozio** — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi **La merce si vende a peso** nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (**Scontrini di cassa**, **Sessioni di cassa e chiusura della giornata**) è proposta a ogni negozio e attivata in Francia, Germania, Spagna e Regno Unito, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.
 - **Associazione** è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.
 - Me indica il tipo che ciascuna delle sue attività ha scelto, accanto al paese e alla valuta.
 - La stessa sezione ha la riga **Icona dell’azienda**, un’immagine o lettere che accompagnano il suo nome: veda [Icona dell’azienda](#icona-dellazienda).

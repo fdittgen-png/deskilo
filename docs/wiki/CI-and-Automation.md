@@ -89,7 +89,7 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | Shard ID | Job name | Selection | Job timeout |
 | --- | --- | --- | --- |
 | `secrets` (not a test shard) | `quality · secret scan` | The files and, on a pull request, every commit of its range, read by the pinned scanner; beside the static gates since 26 December 2026, because the range of a batch holds thousands of commits; the aggregate waits for it | 30 min |
-| `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
+| `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser proof (#3475): the start of the app, and the till's offline sales on the browser's own storage (#4967); the aggregate waits for it | 30 min |
 | `packages` (not a test shard) | `quality · packages` | Every package of `packages/` that has tests: resolved, analyzed and tested on its own; the aggregate waits for it | 20 min |
 | `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, the demo files from `demo_h` to `demo_l` and from `demo_s` up to `demo_studio`, and `test/ux/demo_*`, `nested_*`, `invoic*` and `billing_*` | 30 min |
 | `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the files of `test/ux/` that another shard names | 30 min |
@@ -291,6 +291,7 @@ No change may drop a test. A new layout is proven by a full run on its own branc
 | 27 December 2026 | The tests of money n to z, me and auth had 1,088 and 937 MB of free memory at the lowest, with twelve bundles; one test process grew to 4.7 GB | Fifteen bundles for this group; three processes as before |
 | 28 December 2026 | The tests of money n to z, me and auth had 1,579, 1,686, 769 and 984 MB of free memory at the lowest, with fifteen bundles: two test processes stood at 4 GB at once while the next bundle was compiled | Two processes instead of three for this group, in sixteen bundles. The job takes some minutes longer; the tests of the other features take longer still |
 | 28 December 2026 | With two processes the tests of money n to z, me and auth kept more than 4 GB, but took 21 and 22 minutes, the longest of all groups | The demo walks (`test/ux/demo_*`, 504 test-seconds in 40 files) run with the gates, which took 12 minutes and kept more than 4 GB |
+| 28 December 2026 | The run of the night starts every test file alone, and that night was slow: the tests of money n to z were cut off at 60 minutes (58 and 55 in the nights before), those of the workspace at 40 (29 and 31), and those of the other features took 57 of 60. No test was red | At night the limit is 90 minutes for money n to z and for the other features, and 60 for the workspace. Every other run keeps its limits |
 
 ### The merged commit
 

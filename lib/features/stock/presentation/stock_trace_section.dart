@@ -20,10 +20,13 @@ import 'stock_read_failed.dart';
 
 /// The trace of the movement [movementId] of [workspaceId], as a block of the movement's page.
 class StockTraceSection extends ConsumerWidget {
-  const StockTraceSection({required this.workspaceId, required this.movementId, super.key});
+  const StockTraceSection({required this.workspaceId, required this.movementId, this.costCurrency, super.key});
 
   final String workspaceId;
   final String movementId;
+
+  /// The currency of the business for a reader who may see what goods cost; null: nothing about their cost is shown.
+  final String? costCurrency;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -34,7 +37,13 @@ class StockTraceSection extends ConsumerWidget {
       AsyncError(:final error) => StockReadFailed(keyName: 'stock-trace', error: error, onRetry: () => ref.invalidate(provider)),
       AsyncData(:final value) => value.traces.isEmpty
           ? Text(l10n.stockTraceNoPurchase, key: const ValueKey('stock-trace-none'))
-          : _Purchase(purchase: value.traces.first.purchase),
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (costCurrency case final currency?) _VatInCost(cost: value.traces.first.cost, currency: currency),
+                _Purchase(purchase: value.traces.first.purchase),
+              ],
+            ),
     };
     return Padding(
       padding: const EdgeInsets.only(top: AppSpacing.md),
@@ -56,6 +65,29 @@ class StockTraceSection extends ConsumerWidget {
 String _day(BuildContext context, String? iso) {
   final at = iso == null ? null : DateTime.tryParse(iso);
   return at == null ? (iso ?? '') : appFormatOf(context).dates(DateShape.date).format(at);
+}
+
+/// What the goods cost now and how much of it is VAT that cannot be deducted; nothing when there is none.
+class _VatInCost extends StatelessWidget {
+  const _VatInCost({required this.cost, required this.currency});
+
+  final TraceCost? cost;
+  final String currency;
+
+  @override
+  Widget build(BuildContext context) {
+    final total = cost?.totalCostMinor;
+    final vat = cost?.vatMinor ?? 0;
+    if (total == null || vat <= 0) return const SizedBox.shrink();
+    final money = appFormatOf(context).moneyIn(currency);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+      child: Text(
+        context.l10n.stockTraceCostWithVat(money.formatMinor(total), money.formatMinor(vat)),
+        key: const ValueKey('stock-trace-cost-with-vat'),
+      ),
+    );
+  }
 }
 
 class _Purchase extends StatelessWidget {

@@ -35,7 +35,10 @@ begin
            'value_minor', case when l.cost_state = 'known' then round(q.quantity * l.total_cost_minor / l.quantity_received) end)
            order by q.item_id, q.lot_id), '[]'::jsonb)
     into v_rows
-    from q left join public.stock_lots l on l.id = q.lot_id
+    from q left join lateral (
+      -- without the VAT that counts only from later
+      select s.cost_state, s.quantity_received, s.total_cost_minor - public.stock_lot_vat_after(s.id, coalesce(p_at, now())) as total_cost_minor
+        from public.stock_lots s where s.id = q.lot_id) l on true
    where q.quantity <> 0;
   return jsonb_build_object(
     'at', coalesce(p_at, now()),

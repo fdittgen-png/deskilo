@@ -2480,6 +2480,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <li>Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. <strong>Ultimo prezzo pagato</strong> mostra il prezzo dell’ultima fattura. Se cambi il prezzo, <strong>Ricorda per questo fornitore</strong> lo conserva per il prossimo ordine, appena questo è inviato. A un’azienda non registrata ai fini IVA non viene chiesta alcuna aliquota: il prezzo di una riga è quanto paga, imposte incluse.</li>
 <li>È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.</li>
 <li><strong>Metti la merce a magazzino</strong> è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.</li>
+<li><strong>L’IVA che non può detrarre</strong> fa parte del costo di questa merce. Dodici sacchetti a 6,35 sono 76,20 senza IVA; una volta approvata la fattura del fornitore con 4,19 di questa IVA, costano 80,39. La fattura deve appartenere all’ordine e nominare l’articolo. Un costo che ha inserito Lei, e un prezzo che comprende già l’IVA, restano come sono.</li>
 <li><strong>Posto per tutta la consegna</strong> manda ogni riga in un solo posto. Con un solo posto il campo non compare.</li>
 <li>Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.</li>
 <li>Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca <strong>Controlla</strong>: l’ordine viene riletto.</li>
@@ -3666,6 +3667,44 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p>Attivi <strong>Vendere offline, solo in contanti</strong> (richiede la funzione delle sessioni di cassa). Quando una chiamata al server non riceve risposta, la cassa indica <strong>Offline: solo contanti. Le vendite restano su questo dispositivo e vengono inviate quando la connessione torna.</strong> e continua a vendere solo in contanti, ai prezzi che aveva all'ultimo collegamento; un articolo di cui il dispositivo non ha il prezzo non viene venduto. Ogni vendita resta sul dispositivo con il numero successivo della sua sessione di cassa; lo scontrino riporta <strong>Registrata offline</strong> con quel numero e <strong>Non firmato. Viene inviato al server quando la connessione torna.</strong>: non ha un numero di scontrino finché il server non l'ha ricevuto.</p>
 <p>La cassa cerca da sola la connessione, e <strong>Cerca subito la connessione</strong> lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.</p>
 <p>Tre impostazioni dell'attività limitano ciò che viene accettato: <strong>La cassa può vendere senza connessione per</strong>, <strong>Vendite senza connessione per sessione di cassa, al massimo</strong> e <strong>Il prezzo di una vendita senza connessione può variare di</strong>. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, <strong>Rileggi</strong> riprova. I dati leggibili ma non coerenti li ripara un responsabile con <strong>Ripara i dati offline</strong>: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con <strong>Elimina i dati offline</strong>, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.</p>
+<p><strong>Dove sono conservate le vendite e che cosa è stato provato.</strong> Conservare una vendita, riaprire l'app, due finestre aperte e la riparazione sono stati provati sull'archivio che l'app usa davvero:</p>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Conservato in</th>
+<th>Provato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td>l'archivio del browser, cifrato</td>
+<td>automaticamente, a ogni modifica dell'app</td>
+</tr>
+<tr>
+<td>Edge su un Mac</td>
+<td>l'archivio del browser, cifrato</td>
+<td>a mano</td>
+</tr>
+<tr>
+<td>Safari e Firefox</td>
+<td>l'archivio del browser, cifrato</td>
+<td>non ancora</td>
+</tr>
+<tr>
+<td>L'app su Android, iPhone e iPad</td>
+<td>il portachiavi del dispositivo</td>
+<td>non ancora</td>
+</tr>
+<tr>
+<td>L'app su un computer Mac, Windows o Linux</td>
+<td>il portachiavi del dispositivo</td>
+<td>non ancora</td>
+</tr>
+</tbody>
+</table>
+<p>Dove la tabella dice «non ancora» valgono le stesse regole, ma provate una volta con una piccola vendita prima di farci affidamento.</p>
 </div></article><article class="section no-media" id="user.money.till.receipts" data-roles="admin owner"><header><h3>Scontrini e risposte della carta alla cassa <a class="permalink" href="#user.money.till.receipts" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Amministratore</span><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Incassa con carta al banco, oppure una vendita va rettificata dopo, e vuole vedere cosa ha fatto la cassa e cosa è ancora in attesa.</p>
 <p><strong>Incassare con carta</strong> chiede il totale al terminale; la risposta del terminale decide la vendita: <strong>Accettata</strong> la conclude, <strong>Rifiutata</strong> lascia il carrello da pagare in altro modo e <strong>Nessuna risposta</strong> lascia la vendita sotto <strong>In attesa della risposta della carta</strong> negli <strong>Scontrini di cassa</strong> (si aprono con <strong>Scontrini</strong> dalla cassa), dove la carta non viene mai richiesta di nuovo. Chi può vedere le finanze registra ciò che il terminale ha mostrato e la vendita viene conclusa una sola volta.</p>
 <p>Gli <strong>Scontrini di cassa</strong> elencano ciò che la cassa ha fatto. <strong>Rettificare questa vendita</strong> emette una rettifica come nuovo scontrino che cita l'originale, per la quantità di ogni riga indicata (al massimo quanto resta alla riga) con un <strong>Motivo</strong>. <strong>Restituire denaro</strong> restituisce l'importo di una rettifica (al massimo quanto accredita) e la merce ripresa viene registrata su di essa; nulla viene mai restituito due volte.</p>
@@ -4287,7 +4326,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p><strong>Libero professionista</strong> è per una persona che vende servizi ai clienti: tiene disattivati i luoghi e attiva la fatturazione, i clienti di fatturazione, i preventivi e gli acquisti, mai un fornitore, i messaggi o una pagina pubblica.</p>
 </li>
 <li>
-<p><strong>Negozio</strong> è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il <strong>tipo di negozio</strong> — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi <strong>La merce si vende a peso</strong> nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (<strong>Scontrini di cassa</strong>, <strong>Sessioni di cassa e chiusura della giornata</strong>) è proposta a ogni negozio e attivata in Francia, Germania e Spagna, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.</p>
+<p><strong>Negozio</strong> è per un’attività che acquista, tiene a magazzino e vende merce. Tiene disattivati i luoghi e propone il magazzino (ricezione, prelievo, lotti per data, punti di riordino), i servizi come catalogo, gli acquisti e gli ordini. Sceglie anche il <strong>tipo di negozio</strong> — alimentari, panificio, macelleria, fiorista, negozio di quartiere, ingrosso o altro negozio: cambia le parole e gli esempi, mai ciò che fa l’app. Se vende a peso, attivi <strong>La merce si vende a peso</strong> nelle impostazioni del magazzino: un nuovo articolo viene allora proposto in chilogrammi. La cassa (<strong>Scontrini di cassa</strong>, <strong>Sessioni di cassa e chiusura della giornata</strong>) è proposta a ogni negozio e attivata in Francia, Germania, Spagna e Regno Unito, i paesi in cui l’app ha una cassa; i tag RFID sono offerti, mai proposti.</p>
 </li>
 <li>
 <p><strong>Associazione</strong> è per un club, un’associazione o una cooperativa. Tiene disattivati i luoghi e propone una quota per membro, le fatture, gli acquisti, i messaggi, i documenti e gli eventi. Una spesa o un pagamento attende una decisione; chi è solo decide da solo.</p>

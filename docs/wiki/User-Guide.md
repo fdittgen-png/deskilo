@@ -3252,6 +3252,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 - A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent. A business that is not registered for VAT is asked for no rate: the price of a line is what it pays, tax included.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **VAT you cannot deduct** is part of what these goods cost. Twelve bags at 6.35 are 76.20 before VAT; once the supplier’s bill with 4.19 of such VAT is approved, they cost 80.39. The bill must belong to the order and name the item. A cost you entered yourself, and a price that includes the VAT already, stay as they are.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
@@ -5077,6 +5078,18 @@ The till looks for its connection again by itself, and **Look for the connection
 
 Three settings of the business bound what is accepted: **The till may sell without a connection for**, **Sales without a connection per till session at most** and **The price of a sale without a connection may differ by**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
 
+**Where the sales are kept, and what was tested.** Keeping a sale, opening the app again, two open copies and the repair were tried on the storage the app really uses:
+
+| Device | Kept in | Tested |
+| --- | --- | --- |
+| Chrome | the browser's storage, encrypted | automatically, with every change of the app |
+| Edge on a Mac | the browser's storage, encrypted | by hand |
+| Safari and Firefox | the browser's storage, encrypted | not yet |
+| The app on Android, iPhone and iPad | the device's key store | not yet |
+| The app on a Mac, Windows or Linux computer | the device's key store | not yet |
+
+Where the table says "not yet", the same rules apply, but try it once with a small sale before you rely on it.
+
 <!-- anchor: user.money.till.receipts -->
 ### Receipts and card answers at the till
 
@@ -5952,7 +5965,7 @@ You run a studio, a practice or a salon rather than a coworking space, and want 
 - Coworking proposes its places, and switching places off deletes nothing: switch them on again and the floor plan and bookings are back.
 
 - **Freelancer** is for one person who sells services to customers: it keeps places off and switches on invoicing, billing customers, quotes and purchases, and never a provider, messages or a public page.
-- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany and Spain, the countries where the app has a till; RFID tags are offered, never proposed.
+- **Shop** is for a business that buys, keeps in stock and sells goods. It keeps places off and proposes the stock (receiving, take-out, lots by date, reorder points), services as the catalogue, purchases and purchase orders. You also choose the **type of shop** — grocery, bakery, butcher, florist, corner shop, wholesale or another shop: it changes words and examples, never what the app does. If you sell by weight, switch on **Goods are sold by weight** in the stock settings and a new item is proposed in kilograms. The till (**Counter receipts**, **Till sessions and day close**) is proposed to every shop and switched on in France, Germany, Spain and the United Kingdom, the countries where the app has a till; RFID tags are offered, never proposed.
 - **Association** is for a club, an association or a cooperative. It keeps places off and proposes a fee for each member, invoices, purchases, messages, documents and events. An expense or a payment waits for a decision; whoever is alone decides alone.
 - Me names the kind each of your businesses set, beside its country and currency.
 - The same section has the line **Icon of the business**, a picture or letters that stand beside its name: see [Icon of the business](#icon-of-the-business).

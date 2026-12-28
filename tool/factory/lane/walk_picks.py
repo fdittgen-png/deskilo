@@ -86,7 +86,15 @@ def changed_keys(base, head, wanted):
 base, head = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'HEAD'
 all_journeys = journeys(head)
 gone = changed_keys(base, head, set().union(*all_journeys.values()))
+# Every journey creates a business first. A new step or another order there stops them all and takes no word away, so a
+# change of those files names the two journeys that go through every screen of the creation, whatever its texts are.
+CREATION = re.compile(r'^lib/features/workspace/(domain/(business_start\w*|ready_made)|data/\w*business_start\w*|'
+                      r'presentation/(.*/)?(onboarding\w*|start_plan_card|template_picker)|'
+                      r'presentation/screens/onboarding/\w+)\.dart$')
+creation = sorted(p.rsplit('/', 1)[-1] for p in git('diff', '--name-only', '-M', base, head).split('\n') if CREATION.match(p))
 for name, used in sorted(all_journeys.items()):
-    hit = sorted(k for k in gone if k in used)
+    hit = [k + '(' + ','.join(sorted(p.rsplit('/', 1)[-1] for p in gone[k])) + ')' for k in sorted(gone) if k in used]
+    if creation and name in ('start', 'approve'):
+        hit.append('creation(' + ','.join(creation) + ')')
     if hit:
-        print(name + '\t' + ' '.join(k + '(' + ','.join(sorted(p.rsplit('/', 1)[-1] for p in gone[k])) + ')' for k in hit))
+        print(name + '\t' + ' '.join(hit))

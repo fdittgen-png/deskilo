@@ -2480,6 +2480,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <li>Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. <strong>Último pago</strong> muestra el precio de la última factura. Si cambia el precio, <strong>Recordar para este proveedor</strong> lo guarda para el próximo pedido en cuanto este se envía. A una empresa no registrada a efectos del IVA no se le pide ningún tipo: el precio de una línea es lo que paga, impuestos incluidos.</li>
 <li>Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.</li>
 <li><strong>Poner la mercancía en existencias</strong> está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.</li>
+<li><strong>El IVA que no puede deducir</strong> forma parte de lo que cuesta esta mercancía. Doce bolsas a 6,35 son 76,20 sin IVA; cuando se aprueba la factura del proveedor con 4,19 de ese IVA, cuestan 80,39. La factura debe pertenecer al pedido y nombrar el artículo. Un coste que usted mismo ha introducido, y un precio que ya incluye el IVA, se quedan como están.</li>
 <li><strong>Lugar para toda la entrega</strong> envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.</li>
 <li>Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.</li>
 <li>Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque <strong>Comprobar</strong>: el pedido se lee de nuevo.</li>
@@ -3666,6 +3667,44 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p>Active <strong>Vender sin conexión, solo en efectivo</strong> (requiere la función de sesiones de caja). Cuando una llamada al servidor no recibe respuesta, la caja indica <strong>Sin conexión: solo efectivo. Las ventas se guardan en este dispositivo y se envían cuando vuelve la conexión.</strong> y sigue vendiendo solo en efectivo, a los precios que tenía la última vez que estuvo conectada; un artículo sin precio en el dispositivo no se vende. Cada venta se guarda en el dispositivo con el número siguiente de su sesión de caja; el recibo dice <strong>Registrada sin conexión</strong> con ese número y <strong>Sin firmar. Se envía al servidor cuando vuelve la conexión.</strong>: no tiene número de recibo hasta que el servidor lo recibe.</p>
 <p>La caja vuelve a buscar la conexión sola, y <strong>Buscar la conexión ahora</strong> lo hace al instante. Cuando vuelve la conexión, las ventas se envían en orden, cada una con el número con que se hizo, de modo que una venta ya recibida nunca se cuenta dos veces. Entonces la caja dice cuántas se registraron y, de cada venta que el servidor rechazó, por qué (por ejemplo, el precio cambió más de lo permitido o el artículo ya no se vende); el efectivo de una venta rechazada permanece en el recuento del cajón. Si la sesión se cerró entretanto, la caja dice: «La sesión se cerró: estas ventas permanecen en el dispositivo para un responsable.» Las ventas permanecen en el dispositivo hasta que un responsable las haya tratado.</p>
 <p>Tres ajustes del negocio acotan lo que se acepta: <strong>La caja puede vender sin conexión durante</strong>, <strong>Ventas sin conexión por sesión de caja, como máximo</strong> y <strong>El precio de una venta sin conexión puede variar en</strong>. Si los datos sin conexión del dispositivo no se pueden leer, no se vende nada sin conexión y la caja dice por qué. Los datos escritos por una versión más reciente de la aplicación esperan a que se actualice: no se descarta nada. Si el almacenamiento del dispositivo no respondió, <strong>Volver a leer</strong> lo intenta de nuevo. Los datos legibles que no cuadran los repara un responsable con <strong>Reparar los datos sin conexión</strong>: cada venta que se puede distinguir se conserva una vez y se envía, y dos ventas distintas con un mismo número se retienen. Los datos que no se pueden leer en absoluto los descarta un responsable con <strong>Descartar los datos sin conexión</strong>, tras una advertencia: sus ventas no se envían. Antes de una reparación o un descarte, los datos se guardan aparte en el dispositivo tal como estaban, con quién decidió; si no hay espacio para esa copia, no se descarta nada. Solo quien puede configurar las cajas repara o descarta; a un cajero se le indica que decide un responsable.</p>
+<p><strong>Dónde se guardan las ventas y qué se ha probado.</strong> Guardar una venta, volver a abrir la aplicación, dos ventanas abiertas y la reparación se han probado en el almacenamiento que la aplicación usa de verdad:</p>
+<table>
+<thead>
+<tr>
+<th>Dispositivo</th>
+<th>Guardado en</th>
+<th>Probado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chrome</td>
+<td>el almacenamiento del navegador, cifrado</td>
+<td>automáticamente, con cada cambio de la aplicación</td>
+</tr>
+<tr>
+<td>Edge en un Mac</td>
+<td>el almacenamiento del navegador, cifrado</td>
+<td>a mano</td>
+</tr>
+<tr>
+<td>Safari y Firefox</td>
+<td>el almacenamiento del navegador, cifrado</td>
+<td>todavía no</td>
+</tr>
+<tr>
+<td>La aplicación en Android, iPhone y iPad</td>
+<td>el almacén de claves del dispositivo</td>
+<td>todavía no</td>
+</tr>
+<tr>
+<td>La aplicación en un ordenador Mac, Windows o Linux</td>
+<td>el almacén de claves del dispositivo</td>
+<td>todavía no</td>
+</tr>
+</tbody>
+</table>
+<p>Donde la tabla dice «todavía no», valen las mismas reglas, pero pruébelo una vez con una venta pequeña antes de confiar en ello.</p>
 </div></article><article class="section no-media" id="user.money.till.receipts" data-roles="admin owner"><header><h3>Tickets y respuestas de tarjeta en la caja <a class="permalink" href="#user.money.till.receipts" aria-label="link">#</a></h3><div class="roles"><span class="role role-admin">Administrador/a</span><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Cobra con tarjeta en el mostrador, o una venta debe corregirse después, y quiere ver lo que ha hecho la caja y lo que sigue pendiente.</p>
 <p><strong>Cobrar con tarjeta</strong> pide el total al terminal; la respuesta del terminal decide la venta: <strong>Aceptada</strong> la completa, <strong>Rechazada</strong> deja la cesta para pagarla de otro modo y <strong>Sin respuesta</strong> deja la venta en <strong>A la espera de una respuesta de tarjeta</strong> dentro de <strong>Tickets de caja</strong> (se abre con <strong>Tickets</strong> desde la caja), donde la tarjeta no se vuelve a pedir. Quien puede ver las finanzas registra lo que mostró el terminal y la venta se completa una sola vez.</p>
 <p><strong>Tickets de caja</strong> lista lo que hizo la caja. <strong>Corregir esta venta</strong> emite una corrección como un ticket nuevo que cita el original, por la cantidad de cada línea indicada (como máximo lo que le queda a la línea) con un <strong>Motivo</strong>. <strong>Devolver dinero</strong> devuelve el importe de una corrección (como máximo lo que abona) y los artículos devueltos se registran contra ella; nada se devuelve dos veces.</p>
@@ -4287,7 +4326,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p><strong>Autónomo</strong> es para una persona que vende servicios a clientes: mantiene los lugares desactivados y activa la facturación, los clientes de facturación, los presupuestos y las compras, nunca un proveedor, mensajes ni una página pública.</p>
 </li>
 <li>
-<p><strong>Tienda</strong> es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el <strong>tipo de tienda</strong> — comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active <strong>Las mercancías se venden al peso</strong> en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (<strong>Tickets de caja</strong>, <strong>Sesiones de caja y cierre del día</strong>) se propone a cada tienda y se activa en Francia, Alemania y España, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.</p>
+<p><strong>Tienda</strong> es para un negocio que compra, guarda en stock y vende mercancías. Mantiene los lugares desactivados y propone el stock (recepción, salida, lotes por fecha, puntos de reposición), los servicios como catálogo, las compras y los pedidos. También elige el <strong>tipo de tienda</strong> — comestibles, panadería, carnicería, floristería, tienda de barrio, venta al por mayor u otra tienda: cambia las palabras y los ejemplos, nunca lo que hace la aplicación. Si vende al peso, active <strong>Las mercancías se venden al peso</strong> en los ajustes del stock: un artículo nuevo se propone entonces en kilogramos. La caja (<strong>Tickets de caja</strong>, <strong>Sesiones de caja y cierre del día</strong>) se propone a cada tienda y se activa en Francia, Alemania, España y el Reino Unido, los países donde la aplicación tiene una caja; las etiquetas RFID se ofrecen, nunca se proponen.</p>
 </li>
 <li>
 <p><strong>Asociación</strong> es para un club, una asociación o una cooperativa. Mantiene los lugares desactivados y propone una cuota por socio, las facturas, las compras, los mensajes, los documentos y los eventos. Un gasto o un pago espera una decisión; quien está solo decide solo.</p>
