@@ -3110,11 +3110,47 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <p><strong>Che cosa dice il preventivo.</strong> Il preventivo mostra <strong>Acconto</strong> con il suo importo e la sua fattura, che si apre da lì. L'ordine lo elenca sotto <strong>Acconti</strong>, con la sua IVA. Sotto si legge come è pagato: non ancora pagato e il giorno di scadenza, pagato in parte e ciò che resta da pagare, <strong>Un pagamento è in attesa di approvazione.</strong> oppure il giorno del pagamento.</p>
 <p><strong>Se non è pagato.</strong> Il resto si può fatturare solo quando l'acconto è pagato per intero. Fino ad allora <strong>Controllare la fattura</strong> dice che cosa manca e offre due vie: <strong>Registra un pagamento</strong>, oppure <strong>Annulla la fattura di acconto</strong> con una nota di credito. Poi fattura il tutto o chiede un altro acconto. Se un pagamento è in attesa di approvazione, prima va approvato.</p>
 <p><strong>Restituirlo.</strong> Finché il resto non è fatturato, emetta una nota di credito sulla fattura di acconto e rimborsi il denaro. Dopo si accredita prima la fattura finale: tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l'acconto. Poi si può accreditare la fattura di acconto.</p>
+<p><strong>Quando l'aliquota IVA cambia dopo l'acconto.</strong> In Francia e nel Regno Unito la parte pagata in anticipo conserva l'aliquota con cui è stata pagata. Sotto ciò che è venduto, la fattura finale mostra quella parte due volte: tolta all'aliquota di oggi, poi all'aliquota con cui è stata pagata. Dopo detrae l'acconto. Un esempio, con un acconto di 110,00 al 10 % e un'aliquota che ora è del 12 %:</p>
+<table>
+<thead>
+<tr>
+<th>Riga</th>
+<th>IVA inclusa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Venduto: 1.000,00 senza IVA, al 12 %</td>
+<td>1.120,00</td>
+</tr>
+<tr>
+<td>Parte pagata in anticipo, all'aliquota di oggi</td>
+<td>−112,00</td>
+</tr>
+<tr>
+<td>Parte pagata in anticipo, con IVA al 10 %</td>
+<td>110,00</td>
+</tr>
+<tr>
+<td>Meno la fattura di acconto</td>
+<td>−110,00</td>
+</tr>
+<tr>
+<td><strong>Da pagare</strong></td>
+<td><strong>1.008,00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La dichiarazione IVA riporta ogni parte alla sua aliquota. Una nota di credito prende insieme le righe di questo acconto, nella stessa quantità.</p>
+<ul>
+<li><strong>Francia:</strong> conta il giorno in cui è arrivato il denaro. Se il cliente paga l'acconto dopo il cambio, la fattura finale non si può emettere. Se quindi un acconto non è ancora pagato quando l'aliquota cambia, annulli la sua fattura con una nota di credito e chieda di nuovo l'acconto. Se la Sua azienda ha scelto di dovere l'IVA alla fattura, conta invece il giorno della fattura di acconto.</li>
+<li><strong>Regno Unito:</strong> conta il giorno della fattura di acconto, anche se il denaro arriva più tardi. L'app non offre la scelta della nuova aliquota per la parte già pagata.</li>
+</ul>
 <h4 class="lbl lbl-know">Da sapere</h4>
 <ul>
 <li>Un preventivo ha un solo acconto alla volta, superiore a zero e inferiore al suo totale. Quando è stato accreditato per intero, può chiederne un altro. Un ordine può averne più di uno, uno dopo l'altro: il successivo quando il precedente è pagato, e insieme mai oltre il suo totale.</li>
 <li>Se l'ordine è diventato più piccolo del suo acconto, il resto non si può fatturare: annulli la fattura di acconto e fatturi il tutto.</li>
-<li>Se l'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, la fattura finale non si può emettere. La verifica lo dice; un consulente fiscale può dirLe come si fattura questa vendita.</li>
+<li>La fattura finale non si può emettere quando la parte pagata non può conservare la sua aliquota: in Francia quando è stata pagata dopo il cambio, e quando una nuova aliquota è stata inserita in ritardo, dopo un acconto che avrebbe già dovuto averla. La verifica lo dice; un consulente fiscale può dirLe come si fattura questa vendita.</li>
 <li>L'acconto su un preventivo è possibile dove il paese della sua azienda lo fattura: oggi la Francia e il Regno Unito. Altrove il controllo lo dice, e Lei fattura il preventivo per intero.</li>
 <li>Le serve il diritto di emettere fatture e, per un acconto su un preventivo, i <strong>Preventivi ai clienti</strong> attivati. Se sono disattivati, l'ordine mostra ancora un acconto già chiesto, e il resto si fattura da lì.</li>
 </ul>
@@ -6406,6 +6442,7 @@ Una prenotazione di un posto offre anche <strong>Cambia posto</strong>: tocchi u
 <ul>
 <li>La vecchia aliquota si chiude a quella data e se ne apre una nuova, con la stella spostata se era quella predefinita.</li>
 <li>Nulla di già emesso viene riassegnato.</li>
+<li>Ciò che un cliente ha pagato in anticipo conserva l'aliquota con cui è stato pagato, in Francia e nel Regno Unito: veda <a href="#user.money.quotes.deposit">Un acconto su un preventivo</a>.</li>
 </ul>
 <p class="see-also"><strong>Vedi anche:</strong> <a href="#user.money.vat.rates">Impostare le aliquote</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-vat-change-by-law.it.b8fa17aa9.jpg" alt="Modificare un'aliquota per legge"></div><button class="zoom" type="button" aria-label="Ingrandisci lo screenshot: Modificare un'aliquota per legge">⤢</button></figure></div></article><article class="section" id="user.money.vat.declaration" data-roles="owner"><header><h3>Preparare la dichiarazione IVA <a class="permalink" href="#user.money.vat.declaration" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Proprietario</span></div></header><div class="body"><p>Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.</p>

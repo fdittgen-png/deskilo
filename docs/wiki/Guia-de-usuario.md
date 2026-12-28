@@ -4164,11 +4164,26 @@ Su cliente aceptó un presupuesto y paga una parte antes de que usted empiece. E
 
 **Devolverlo.** Mientras el resto no esté facturado, emita una factura rectificativa de la factura de anticipo y devuelva el dinero. Después se abona primero la factura final: todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Entonces se puede abonar la factura de anticipo.
 
+**Cuando el tipo de IVA cambia después del anticipo.** En Francia y en el Reino Unido, la parte pagada por anticipado conserva el tipo con el que se pagó. Debajo de lo vendido, la factura final muestra esa parte dos veces: retirada al tipo de hoy y después al tipo con el que se pagó. Luego descuenta el anticipo. Un ejemplo, con un anticipo de 110,00 al 10 % y un tipo que ahora es del 12 %:
+
+| Línea | IVA incluido |
+|---|---|
+| Vendido: 1.000,00 sin IVA, al 12 % | 1.120,00 |
+| Parte pagada por anticipado, al tipo de hoy | −112,00 |
+| Parte pagada por anticipado, con el 10 % de IVA | 110,00 |
+| Menos la factura de anticipo | −110,00 |
+| **A pagar** | **1.008,00** |
+
+La declaración del IVA recoge cada parte a su propio tipo. Una factura rectificativa toma juntas las líneas de este anticipo, en la misma cantidad.
+
+- **Francia:** cuenta el día en que entró el dinero. Si el cliente paga el anticipo después del cambio, no se puede emitir la factura final. Por eso, si un anticipo sigue sin pagar cuando cambia el tipo, anule su factura con una rectificativa y pida el anticipo de nuevo. Si su empresa eligió deber el IVA al facturar, cuenta el día de la factura de anticipo.
+- **Reino Unido:** cuenta el día de la factura de anticipo, aunque el dinero entre más tarde. La aplicación no ofrece la opción de aplicar el tipo nuevo a la parte ya pagada.
+
 **Conviene saber**
 
 - Un presupuesto tiene un solo anticipo a la vez, superior a cero e inferior a su total. Cuando se ha abonado por completo, puede pedir otro. Un pedido puede tener varios, uno tras otro: el siguiente cuando el anterior está pagado, y juntos nunca por encima de su total.
 - Si el pedido quedó por debajo de su anticipo, el resto no se puede facturar: anule la factura de anticipo y facture el conjunto.
-- Si el tipo de IVA ha cambiado desde que se emitió la factura de anticipo, no se puede emitir la factura final. La comprobación lo dice; un asesor fiscal puede decirle cómo se factura esta venta.
+- No se puede emitir la factura final cuando la parte pagada no puede conservar su tipo: en Francia cuando se pagó después del cambio, y cuando un tipo nuevo se introdujo tarde, después de un anticipo que ya debía llevarlo. La comprobación lo dice; un asesor fiscal puede decirle cómo se factura esta venta.
 - El anticipo sobre un presupuesto es posible donde el país de su empresa lo factura: hoy Francia y el Reino Unido. En los demás, la comprobación lo dice y usted factura el presupuesto completo.
 - Necesita el derecho a emitir facturas y, para un anticipo sobre un presupuesto, tener activados los **Presupuestos de clientes**. Si están desactivados, el pedido sigue mostrando un anticipo ya pedido, y el resto se factura desde ahí.
 
@@ -9042,6 +9057,7 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 - El tipo antiguo se cierra en esa fecha y se abre uno nuevo, con la estrella trasladada si era el tipo por defecto.
 - Nada de lo ya emitido se reasigna.
+- Lo que un cliente pagó por anticipado conserva el tipo con el que se pagó, en Francia y en el Reino Unido: véase [Un anticipo sobre un presupuesto](#un-anticipo-sobre-un-presupuesto).
 
 **Véase también:** [Fijar los tipos](#fijar-los-tipos)
 

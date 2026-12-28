@@ -15852,7 +15852,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.';
+      'The VAT rate of this sale has changed, and the deposit invoice has the earlier rate, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {

@@ -5,7 +5,7 @@
   "depositHoldAwaiting": "Un pagamento della fattura di acconto {number} attende l’approvazione. Il resto si può fatturare appena è approvato.",
   "depositHoldCheckAgain": "La fattura di acconto {number} deve essere pagata prima di fatturare il resto. Controlli di nuovo la fattura per vedere se lo è.",
   "depositHoldExceeds": "La fattura di acconto {number} detrae più di quanto c’è da fatturare: il resto sarebbe sotto zero. Annulli la fattura di acconto con una nota di credito, poi fatturi il totale.",
-  "depositHoldRateChanged": "L'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, quindi l'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.",
+  "depositHoldRateChanged": "L'aliquota IVA di questa vendita è cambiata e la fattura di acconto riporta l'aliquota precedente, quindi l'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.",
   "depositHoldCancel": "Annulla la fattura di acconto",
   "standaloneFactDepositUnpaid": "la fattura di acconto non è pagata per intero",
   "standaloneFactDepositExceeds": "l’acconto supera quanto c’è da fatturare",

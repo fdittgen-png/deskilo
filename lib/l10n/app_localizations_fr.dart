@@ -16011,7 +16011,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'Le taux de TVA a changé depuis l\'émission de la facture d\'acompte : l\'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.';
+      'Le taux de TVA de cette vente a changé et la facture d\'acompte porte l\'ancien taux : l\'application ne peut donc pas établir la facture finale. Un conseiller fiscal peut dire comment facturer cette vente.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {

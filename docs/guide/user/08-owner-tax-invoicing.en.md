@@ -659,6 +659,7 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 - The old rate closes on that date and a new one opens, with the star moved along if it was the default.
 - Nothing already issued is re-pointed.
+- A part a customer paid in advance keeps the rate it was paid with, in France and the United Kingdom: see [A deposit on a quote](help:user.money.quotes.deposit).
 
 **See also:** [Setting the rates](help:user.money.vat.rates)
 

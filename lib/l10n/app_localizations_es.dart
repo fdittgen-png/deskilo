@@ -15938,7 +15938,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'El tipo de IVA ha cambiado desde que se emitió la factura de anticipo, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.';
+      'El tipo de IVA de esta venta ha cambiado y la factura de anticipo lleva el tipo anterior, por lo que la aplicación no puede emitir la factura final. Un asesor fiscal puede decirle cómo se factura esta venta.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {

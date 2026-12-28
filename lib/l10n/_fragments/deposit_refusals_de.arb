@@ -5,7 +5,7 @@
   "depositHoldAwaiting": "Eine Zahlung der Anzahlungsrechnung {number} wartet auf Freigabe. Der Rest kann abgerechnet werden, sobald sie freigegeben ist.",
   "depositHoldCheckAgain": "Die Anzahlungsrechnung {number} muss bezahlt sein, bevor der Rest abgerechnet wird. Prüfen Sie die Rechnung noch einmal, um zu sehen, ob sie es ist.",
   "depositHoldExceeds": "Die Anzahlungsrechnung {number} zieht mehr ab, als abzurechnen ist: Der Rest läge unter null. Stornieren Sie die Anzahlungsrechnung mit einer Gutschrift und rechnen Sie dann das Ganze ab.",
-  "depositHoldRateChanged": "Der Umsatzsteuersatz hat sich geändert, seit die Anzahlungsrechnung ausgestellt wurde. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.",
+  "depositHoldRateChanged": "Der Umsatzsteuersatz dieses Verkaufs hat sich geändert, und die Anzahlungsrechnung hat noch den früheren Satz. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.",
   "depositHoldCancel": "Anzahlungsrechnung stornieren",
   "standaloneFactDepositUnpaid": "die Anzahlungsrechnung ist nicht ganz bezahlt",
   "standaloneFactDepositExceeds": "die Anzahlung ist höher als das, was abzurechnen ist",

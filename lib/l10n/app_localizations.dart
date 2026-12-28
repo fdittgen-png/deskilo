@@ -24005,7 +24005,7 @@ abstract class AppLocalizations {
   /// in place of depositHoldExceeds: the final invoice is refused because the VAT rate of the sale changed after its deposit invoice
   ///
   /// In en, this message translates to:
-  /// **'The VAT rate has changed since the deposit invoice was issued, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.'**
+  /// **'The VAT rate of this sale has changed, and the deposit invoice has the earlier rate, so the app cannot make the final invoice. A tax adviser can say how this sale is invoiced.'**
   String get depositHoldRateChanged;
 
   /// the rest of a quote is not invoiced yet; number is the deposit invoice, amount is what is due and arrives formatted

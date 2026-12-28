@@ -3987,11 +3987,26 @@ Ihr Kunde hat ein Angebot angenommen und zahlt einen Teil, bevor Sie beginnen. D
 
 **Sie zurückgeben.** Solange der Rest nicht berechnet ist, stellen Sie eine Gutschrift zur Anzahlungsrechnung aus und zahlen das Geld zurück. Danach wird zuerst die Schlussrechnung gutgeschrieben: alles, was zurückkam, in einer Gutschrift, zusammen mit der Zeile, die die Anzahlung abzieht. Dann lässt sich die Anzahlungsrechnung gutschreiben.
 
+**Wenn sich der Umsatzsteuersatz nach der Anzahlung ändert.** In Frankreich und im Vereinigten Königreich behält der vorausbezahlte Teil den Satz, zu dem er bezahlt wurde. Unter dem Verkauften zeigt die Schlussrechnung diesen Teil zweimal: zum heutigen Satz herausgenommen, dann zu dem Satz, zu dem er bezahlt wurde. Danach zieht sie die Anzahlung ab. Ein Beispiel mit einer Anzahlung von 110,00 zu 10 % und einem Satz, der jetzt 12 % beträgt:
+
+| Zeile | Mit USt. |
+|---|---|
+| Verkauft: 1.000,00 ohne USt., zu 12 % | 1.120,00 |
+| Vorausbezahlter Teil, zum heutigen Steuersatz | −112,00 |
+| Vorausbezahlter Teil, mit 10 % USt. | 110,00 |
+| Abzüglich der Anzahlungsrechnung | −110,00 |
+| **Zu zahlen** | **1.008,00** |
+
+Die Umsatzsteuer-Voranmeldung führt jeden Teil zu seinem eigenen Satz auf. Eine Gutschrift nimmt die Zeilen dieser Anzahlung zusammen auf, in derselben Menge.
+
+- **Frankreich:** Es zählt der Tag, an dem das Geld einging. Bezahlt der Kunde die Anzahlung nach der Änderung, kann die Schlussrechnung nicht erstellt werden. Ist eine Anzahlung bei der Änderung noch nicht bezahlt, stornieren Sie deshalb ihre Rechnung mit einer Gutschrift und verlangen Sie die Anzahlung neu. Schuldet Ihr Unternehmen die Umsatzsteuer nach eigener Wahl schon mit der Rechnung, zählt stattdessen der Tag der Anzahlungsrechnung.
+- **Vereinigtes Königreich:** Es zählt der Tag der Anzahlungsrechnung, auch wenn das Geld später eingeht. Die Wahl des neuen Satzes für den schon bezahlten Teil bietet die App nicht an.
+
 **Gut zu wissen**
 
 - Ein Angebot hat eine Anzahlung zugleich, über null und unter seinem Gesamtbetrag. Ist sie ganz gutgeschrieben, können Sie eine neue verlangen. Ein Auftrag kann mehrere haben, eine nach der anderen: die nächste, sobald die vorige bezahlt ist, und zusammen nie über seiner Summe.
 - Ist der Auftrag kleiner geworden als seine Anzahlung, lässt sich der Rest nicht berechnen: Stornieren Sie die Anzahlungsrechnung und berechnen Sie das Ganze.
-- Hat sich der Umsatzsteuersatz geändert, seit die Anzahlungsrechnung ausgestellt wurde, kann die Schlussrechnung nicht erstellt werden. Die Prüfung sagt es; eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.
+- Die Schlussrechnung kann nicht erstellt werden, wenn der bezahlte Teil seinen Satz nicht behalten kann: in Frankreich, wenn er nach der Änderung bezahlt wurde, und wenn ein neuer Satz verspätet eingetragen wurde, nach einer Anzahlung, die ihn schon hätte haben müssen. Die Prüfung sagt es; eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.
 - Eine Anzahlung auf ein Angebot gibt es dort, wo das Land Ihres Unternehmens sie berechnet: heute Frankreich und das Vereinigte Königreich. Anderswo sagt es die Prüfung, und Sie berechnen das Angebot im Ganzen.
 - Sie brauchen das Recht, Rechnungen auszustellen, und für eine Anzahlung auf ein Angebot muss **Kundenangebote** eingeschaltet sein. Ist es aus, zeigt der Auftrag eine schon verlangte Anzahlung weiter, und der Rest wird von dort berechnet.
 
@@ -8618,6 +8633,7 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 - Der alte Satz endet an diesem Datum und ein neuer beginnt; der Stern wandert mit, wenn es der Standard war.
 - Bereits Ausgestelltes wird nicht umgehängt.
+- Was ein Kunde vorausbezahlt hat, behält in Frankreich und im Vereinigten Königreich den Satz, zu dem es bezahlt wurde: siehe [Eine Anzahlung auf ein Angebot](help:user.money.quotes.deposit).
 
 **Siehe auch:** [Die Sätze festlegen](help:user.money.vat.rates)
 

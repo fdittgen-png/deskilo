@@ -3110,11 +3110,47 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <p><strong>Qué dice el presupuesto.</strong> El presupuesto muestra <strong>Anticipo</strong> con su importe y su factura, que se abre desde ahí. El pedido lo enumera en <strong>Anticipos</strong>, con su IVA. Debajo se lee cómo está pagado: aún sin pagar y el día en que vence, pagado en parte y lo que queda por pagar, <strong>Hay un pago a la espera de aprobación.</strong> o el día en que se pagó.</p>
 <p><strong>Si no está pagado.</strong> El resto solo se puede facturar cuando el anticipo está pagado por completo. Hasta entonces <strong>Comprobar la factura</strong> dice lo que falta y ofrece dos caminos: <strong>Registrar un pago</strong>, o <strong>Anular la factura de anticipo</strong> con una factura rectificativa. Después factura el conjunto o pide otro anticipo. Si un pago espera aprobación, primero hay que aprobarlo.</p>
 <p><strong>Devolverlo.</strong> Mientras el resto no esté facturado, emita una factura rectificativa de la factura de anticipo y devuelva el dinero. Después se abona primero la factura final: todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Entonces se puede abonar la factura de anticipo.</p>
+<p><strong>Cuando el tipo de IVA cambia después del anticipo.</strong> En Francia y en el Reino Unido, la parte pagada por anticipado conserva el tipo con el que se pagó. Debajo de lo vendido, la factura final muestra esa parte dos veces: retirada al tipo de hoy y después al tipo con el que se pagó. Luego descuenta el anticipo. Un ejemplo, con un anticipo de 110,00 al 10 % y un tipo que ahora es del 12 %:</p>
+<table>
+<thead>
+<tr>
+<th>Línea</th>
+<th>IVA incluido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vendido: 1.000,00 sin IVA, al 12 %</td>
+<td>1.120,00</td>
+</tr>
+<tr>
+<td>Parte pagada por anticipado, al tipo de hoy</td>
+<td>−112,00</td>
+</tr>
+<tr>
+<td>Parte pagada por anticipado, con el 10 % de IVA</td>
+<td>110,00</td>
+</tr>
+<tr>
+<td>Menos la factura de anticipo</td>
+<td>−110,00</td>
+</tr>
+<tr>
+<td><strong>A pagar</strong></td>
+<td><strong>1.008,00</strong></td>
+</tr>
+</tbody>
+</table>
+<p>La declaración del IVA recoge cada parte a su propio tipo. Una factura rectificativa toma juntas las líneas de este anticipo, en la misma cantidad.</p>
+<ul>
+<li><strong>Francia:</strong> cuenta el día en que entró el dinero. Si el cliente paga el anticipo después del cambio, no se puede emitir la factura final. Por eso, si un anticipo sigue sin pagar cuando cambia el tipo, anule su factura con una rectificativa y pida el anticipo de nuevo. Si su empresa eligió deber el IVA al facturar, cuenta el día de la factura de anticipo.</li>
+<li><strong>Reino Unido:</strong> cuenta el día de la factura de anticipo, aunque el dinero entre más tarde. La aplicación no ofrece la opción de aplicar el tipo nuevo a la parte ya pagada.</li>
+</ul>
 <h4 class="lbl lbl-know">Conviene saber</h4>
 <ul>
 <li>Un presupuesto tiene un solo anticipo a la vez, superior a cero e inferior a su total. Cuando se ha abonado por completo, puede pedir otro. Un pedido puede tener varios, uno tras otro: el siguiente cuando el anterior está pagado, y juntos nunca por encima de su total.</li>
 <li>Si el pedido quedó por debajo de su anticipo, el resto no se puede facturar: anule la factura de anticipo y facture el conjunto.</li>
-<li>Si el tipo de IVA ha cambiado desde que se emitió la factura de anticipo, no se puede emitir la factura final. La comprobación lo dice; un asesor fiscal puede decirle cómo se factura esta venta.</li>
+<li>No se puede emitir la factura final cuando la parte pagada no puede conservar su tipo: en Francia cuando se pagó después del cambio, y cuando un tipo nuevo se introdujo tarde, después de un anticipo que ya debía llevarlo. La comprobación lo dice; un asesor fiscal puede decirle cómo se factura esta venta.</li>
 <li>El anticipo sobre un presupuesto es posible donde el país de su empresa lo factura: hoy Francia y el Reino Unido. En los demás, la comprobación lo dice y usted factura el presupuesto completo.</li>
 <li>Necesita el derecho a emitir facturas y, para un anticipo sobre un presupuesto, tener activados los <strong>Presupuestos de clientes</strong>. Si están desactivados, el pedido sigue mostrando un anticipo ya pedido, y el resto se factura desde ahí.</li>
 </ul>
@@ -6406,6 +6442,7 @@ Una reserva de asiento ofrece también <strong>Cambiar de lugar</strong>: toque 
 <ul>
 <li>El tipo antiguo se cierra en esa fecha y se abre uno nuevo, con la estrella trasladada si era el tipo por defecto.</li>
 <li>Nada de lo ya emitido se reasigna.</li>
+<li>Lo que un cliente pagó por anticipado conserva el tipo con el que se pagó, en Francia y en el Reino Unido: véase <a href="#user.money.quotes.deposit">Un anticipo sobre un presupuesto</a>.</li>
 </ul>
 <p class="see-also"><strong>Véase también:</strong> <a href="#user.money.vat.rates">Fijar los tipos</a></p>
 </div><div class="media"><figure class="shot"><div class="screen" tabindex="0"><img loading="lazy" src="../assets/assets/help/images/user-money-vat-change-by-law.es.b8fa17aa9.jpg" alt="Cambiar un tipo por ley"></div><button class="zoom" type="button" aria-label="Ampliar la captura: Cambiar un tipo por ley">⤢</button></figure></div></article><article class="section" id="user.money.vat.declaration" data-roles="owner"><header><h3>Preparar la declaración del IVA <a class="permalink" href="#user.money.vat.declaration" aria-label="link">#</a></h3><div class="roles"><span class="role role-owner">Propietario</span></div></header><div class="body"><p>Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo para presentarlo ante la administración tributaria o entregarlo a su gestor. Quien lee las finanzas abre la página, lee las declaraciones y exporta sus archivos; solo el propietario prepara y presenta una declaración.</p>

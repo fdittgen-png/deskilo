@@ -15968,7 +15968,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'L\'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, quindi l\'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.';
+      'L\'aliquota IVA di questa vendita è cambiata e la fattura di acconto riporta l\'aliquota precedente, quindi l\'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {

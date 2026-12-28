@@ -8161,7 +8161,7 @@
   "depositHoldCheckAgain": "La fattura di acconto {number} deve essere pagata prima di fatturare il resto. Controlli di nuovo la fattura per vedere se lo è.",
   "depositHoldExceeds": "La fattura di acconto {number} detrae più di quanto c’è da fatturare: il resto sarebbe sotto zero. Annulli la fattura di acconto con una nota di credito, poi fatturi il totale.",
   "depositHoldPartly": "La fattura di acconto {number} è pagata solo in parte: restano da pagare {amount}. Il resto si può fatturare appena è pagata per intero, o annullata con una nota di credito.",
-  "depositHoldRateChanged": "L'aliquota IVA è cambiata da quando è stata emessa la fattura di acconto, quindi l'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.",
+  "depositHoldRateChanged": "L'aliquota IVA di questa vendita è cambiata e la fattura di acconto riporta l'aliquota precedente, quindi l'app non può emettere la fattura finale. Un consulente fiscale può dirle come si fattura questa vendita.",
   "depositHoldUnpaid": "La fattura di acconto {number} non è ancora pagata: restano da pagare {amount}. Il resto si può fatturare appena è pagata, o annullata con una nota di credito.",
   "deskCustomerBookingCancelled": "Annullata",
   "deskCustomerBookingCancelledLate": "Annullata in ritardo",

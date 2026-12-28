@@ -16001,7 +16001,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get depositHoldRateChanged =>
-      'Der Umsatzsteuersatz hat sich geändert, seit die Anzahlungsrechnung ausgestellt wurde. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.';
+      'Der Umsatzsteuersatz dieses Verkaufs hat sich geändert, und die Anzahlungsrechnung hat noch den früheren Satz. Die App kann die Schlussrechnung deshalb nicht erstellen. Eine Steuerberatung kann sagen, wie dieser Verkauf abgerechnet wird.';
 
   @override
   String depositHoldUnpaid(String number, String amount) {

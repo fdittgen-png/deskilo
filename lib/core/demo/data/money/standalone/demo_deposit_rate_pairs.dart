@@ -75,6 +75,24 @@ class _Sold {
     gross += line.gross;
     _gross += line.gross;
   }
+
+  /// Takes out of these lines, at their rate of today, what [paid] says was paid for them at [then] percent.
+  ({int net, int gross}) take(({int net, int gross}) paid, num then) {
+    final ({int net, int gross}) off;
+    if ((left * worth(then)).round() <= 0) {
+      // paid whole: exactly what is left goes, so nothing remains of a cent
+      off = (net: net, gross: gross);
+    } else if (basis == 'gross' || percent == then) {
+      final whole = min(paid.gross, gross);
+      off = (net: min((whole * 100 / (100 + percent)).round(), net), gross: whole);
+    } else {
+      final before = min(paid.net, net);
+      off = (net: before, gross: min(before + _percentOf(before, percent), gross));
+    }
+    net -= off.net;
+    gross -= off.gross;
+    return off;
+  }
 }
 
 /// The sold lines [sold], together where they share rate, kind and basis; a line without VAT because of who buys or
@@ -170,53 +188,22 @@ List<_Sold> _together(List<DemoRatedLine> sold) {
     );
     final (:net, :gross) = _amounts(d.line);
     final percent = d.line['vat_percent']! as num;
-    final kind = ((d.line['commercial']! as Map)['deposit']! as Map)['for']! as String;
-    final (:shares, :rest) = _share(fits, -gross, percent, kind);
+    final (:shares, :rest) = _share(fits, -gross, percent, _kindOf(d));
     if (late || rest > 0) return (lines: const [], exceeds: true, late: late);
     var shared = 0;
     var netBefore = 0;
     for (final MapEntry(key: part, value: cents) in shares.entries) {
-      if (cents == 0) continue;
       // the net of the deposit over its shares, so that together they are the deposit's own
       shared += cents;
-      final paidNet = (2 * -net * shared - gross) ~/ (2 * -gross) - netBefore;
-      netBefore += paidNet;
-      final ({int net, int gross}) off;
-      if ((part.left * part.worth(percent)).round() <= 0) {
-        // paid whole: exactly what is left goes, so nothing remains of a cent
-        off = (net: part.net, gross: part.gross);
-      } else if (part.basis == 'gross' || !changed(part, d)) {
-        final gross = min(cents, part.gross);
-        off = (net: min((gross * 100 / (100 + part.percent)).round(), part.net), gross: gross);
-      } else {
-        final net = min(paidNet, part.net);
-        off = (net: net, gross: min(net + _percentOf(net, part.percent), part.gross));
-      }
-      part
-        ..net -= off.net
-        ..gross -= off.gross;
+      final paid = (net: (2 * -net * shared - gross) ~/ (2 * -gross) - netBefore, gross: cents);
+      netBefore += paid.net;
+      final off = part.take(paid, percent);
       // a rate that did not change needs no pair: the deposit is taken off beside its line
-      if (!changed(part, d)) continue;
-      final at = pairs.length;
-      for (final (role, percent, lineNet, lineGross, lineKind) in [
-        (DepositRole.rateOff, part.percent, -off.net, -off.gross, part.kind),
-        (DepositRole.ratePaid, percent, paidNet, cents, kind),
-      ]) {
-        pairs.add(
-          _line(
-            d,
-            role,
-            id: '$at',
-            label: depositRateLabel(role, d.paidOn, percent, language: language),
-            percent: percent,
-            kind: lineKind,
-            basis: part.basis,
-            net: lineNet,
-            gross: lineGross,
-            currency: currency,
-          ),
-        );
-      }
+      if (cents == 0 || !changed(part, d)) continue;
+      final said = (id: '${pairs.length}', basis: part.basis, language: language, currency: currency);
+      pairs
+        ..add(_line(d, (DepositRole.rateOff, part.percent, part.kind), (net: -off.net, gross: -off.gross), said))
+        ..add(_line(d, (DepositRole.ratePaid, percent, _kindOf(d)), paid, said));
     }
   }
   return (lines: pairs, exceeds: false, late: false);
@@ -231,32 +218,32 @@ bool demoDepositRateEdited(List<DemoRatedLine> sold, List<DemoDeducted> deducted
           former.any((f) => f.percent == percent && sold.any((s) => s.rateId == f.rateId));
     });
 
-/// One line of the pair of [d], written like the line that takes the deposit off.
+/// What the deposit of [d] was for, goods or a service.
+String _kindOf(DemoDeducted d) => ((d.line['commercial']! as Map)['deposit']! as Map)['for']! as String;
+
+/// One line of the pair of [d], written like the line that takes the deposit off: its role with its rate and its kind,
+/// its amounts, and how the pair it belongs to is named and written.
 Map<String, Object?> _line(
   DemoDeducted d,
-  DepositRole role, {
-  required String id,
-  required String label,
-  required num percent,
-  required String kind,
-  required String basis,
-  required int net,
-  required int gross,
-  required String currency,
-}) {
+  (DepositRole, num, String) part,
+  ({int net, int gross}) amounts,
+  ({String id, String basis, String language, String currency}) said,
+) {
   final facts = (d.line['commercial']! as Map).cast<String, Object?>();
+  final (role, percent, kind) = part;
+  final (:net, :gross) = amounts;
   return {
     ...d.line,
-    'label': label,
+    'label': depositRateLabel(role, d.paidOn, percent, language: said.language),
     'amount_cents': gross,
     'vat_percent': percent,
     'commercial': {
       ...facts,
-      'line_id': '${role.wire}-$id-${facts['line_id']}',
+      'line_id': '${role.wire}-${said.id}-${facts['line_id']}',
       'unit_price': {
         ...(facts['unit_price']! as Map).cast<String, Object?>(),
-        'basis': basis,
-        'amount': demoAmountText(basis == 'gross' ? gross : net, currency: currency),
+        'basis': said.basis,
+        'amount': demoAmountText(said.basis == 'gross' ? gross : net, currency: said.currency),
       },
       'amounts': {
         ...(facts['amounts']! as Map).cast<String, Object?>(),
