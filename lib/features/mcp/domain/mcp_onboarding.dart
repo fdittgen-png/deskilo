@@ -236,7 +236,11 @@ class EndpointProbe {
 enum InstanceNoticeKind {
   clientWaiting('mcp_client_waiting'),
   selfGrant('mcp_self_grant'),
-  operatorGrant('mcp_operator_grant');
+  operatorGrant('mcp_operator_grant'),
+
+  /// The server has reached 80 percent of the businesses it takes, or holds as many as it takes.
+  businessesNearlyFull('instance_businesses_nearly_full'),
+  businessesFull('instance_businesses_full');
 
   const InstanceNoticeKind(this.wire);
 

@@ -6503,6 +6503,9 @@ routine public.inspect_workspace_template(p_template_id uuid) -> jsonb | functio
 routine public.installation_feature_keys() -> text[] | function | invoker | immutable | exec:service_role | body:56bab7139df5
 routine public.installation_features_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:948df317872b
 routine public.installation_id() -> uuid | function | definer | stable | exec:service_role | body:018086b07da5
+routine public.instance_business_count() -> integer | function | definer | stable | exec:service_role | body:08fa1587f805
+routine public.instance_capacity_set_v1(p_limit integer, p_new_businesses text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:40c24fbea1ec
+routine public.instance_capacity_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0545dc52c87e
 routine public.instance_grant_database_admin(p_target uuid, p_can_provision boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4421fcc6f12a
 routine public.instance_grant_mcp_eligibility(p_subject uuid, p_reason text, p_days integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0f7183059de9
 routine public.instance_mcp_endpoint_check() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8cc1713a1844
@@ -9135,6 +9138,7 @@ routine public.workspace_asset_json(a workspace_assets) -> jsonb | function | de
 routine public.workspace_assets_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1068f97ee2bc
 routine public.workspace_charges_vat(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:02505152fd8a
 routine public.workspace_charges_vat_on(p_workspace_id uuid, p_day date) -> boolean | function | definer | stable | exec:service_role | body:9419733b7942
+routine public.workspace_creation_open_v1() -> text | function | definer | stable | exec:authenticated,service_role | body:61190e60a85a
 routine public.workspace_default_vat_percent(p_workspace_id uuid) -> numeric | function | definer | stable | exec:service_role | body:f288039d295f
 routine public.workspace_default_vat_percent(p_workspace_id uuid, p_date date) -> numeric | function | definer | stable | exec:service_role | body:f8f0dfd76674
 routine public.workspace_default_vat_rate_id(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:c5b128b6036a
@@ -9202,6 +9206,7 @@ routine public.workspaces_paper_in_country() -> trigger | function | definer | v
 routine public.workspaces_payment_details_checked() -> trigger | function | definer | volatile | exec:service_role | body:7533e57fdea9
 routine public.workspaces_permitting(p_perms text[]) -> SETOF uuid | function | definer | stable | exec:authenticated,service_role | body:ec6bb1c27b83
 routine public.workspaces_personal_data_admin_role() -> trigger | function | definer | volatile | exec:service_role | body:e730e8b4af0a
+routine public.workspaces_room_here() -> trigger | function | definer | volatile | exec:service_role | body:769674e46836
 routine public.workspaces_sample_data_stays_test() -> trigger | function | definer | volatile | exec:service_role | body:d260749b5b84
 routine public.workspaces_stock_open() -> trigger | function | definer | volatile | exec:service_role | body:ec653daa2330
 routine public.workspaces_vat_regime_confirmation() -> trigger | function | invoker | volatile | exec:service_role | body:cacffc18dc82
@@ -10380,6 +10385,7 @@ trigger workspaces.workspaces_paper_in_country CREATE TRIGGER workspaces_paper_i
 trigger workspaces.workspaces_payment_details_checked_insert CREATE TRIGGER workspaces_payment_details_checked_insert BEFORE INSERT ON public.workspaces FOR EACH ROW WHEN ((new.payment_instructions IS NOT NULL)) EXECUTE FUNCTION workspaces_payment_details_checked()
 trigger workspaces.workspaces_payment_details_checked_update CREATE TRIGGER workspaces_payment_details_checked_update BEFORE UPDATE OF payment_instructions ON public.workspaces FOR EACH ROW WHEN ((old.payment_instructions IS DISTINCT FROM new.payment_instructions)) EXECUTE FUNCTION workspaces_payment_details_checked()
 trigger workspaces.workspaces_personal_data_admin_role CREATE TRIGGER workspaces_personal_data_admin_role AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_personal_data_admin_role()
+trigger workspaces.workspaces_room_here CREATE TRIGGER workspaces_room_here BEFORE INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_room_here()
 trigger workspaces.workspaces_sample_data_stays_test CREATE TRIGGER workspaces_sample_data_stays_test BEFORE UPDATE OF environment ON public.workspaces FOR EACH ROW EXECUTE FUNCTION workspaces_sample_data_stays_test()
 trigger workspaces.workspaces_seed_expense_categories CREATE TRIGGER workspaces_seed_expense_categories AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION expense_categories_seed_trigger()
 trigger workspaces.workspaces_seed_plans CREATE TRIGGER workspaces_seed_plans AFTER INSERT ON public.workspaces FOR EACH ROW EXECUTE FUNCTION seed_default_plans()

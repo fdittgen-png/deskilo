@@ -223,6 +223,7 @@ You run a small business or community and want a workspace of your own. You beco
 - The pair gives you two spaces with the same name, one to try things in and one that is real. You own both.
 - If the answer is lost on the way, the app keeps your entries and offers **Retry as sent**, so you never create the space twice.
 - The new space opens as soon as it exists. Setting it up is covered in the owner chapters.
+- A server can be full or closed to new businesses. The first step then says so: ask the server's operator, or connect another server.
 
 **See also:** [Configure a business with the in-app setup guide](help:user.start.questionnaire) · [The workspace ID](help:user.workspace.code)
 

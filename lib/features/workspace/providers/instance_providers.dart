@@ -53,6 +53,20 @@ final instanceFormBreakdownProvider = FutureProvider.autoDispose.family<FormBrea
   name: 'instanceFormBreakdownProvider',
 );
 
+/// How full the server is, for its operator; null from a server that does not know it yet.
+final instanceCapacityProvider = FutureProvider.autoDispose<InstanceCapacity?>(
+  (ref) => ref.watch(instanceRepositoryProvider).capacity(),
+  name: 'instanceCapacityProvider',
+);
+
+/// The operator says how many businesses the server takes and whether it takes new ones; the figures are read again.
+final changeInstanceCapacityProvider = Provider<Future<void> Function({required int limit, required bool takesNew})>(
+  (ref) => ({required limit, required takesNew}) async {
+    await ref.read(instanceRepositoryProvider).setCapacity(limit: limit, takesNew: takesNew);
+    ref.invalidate(instanceCapacityProvider);
+  },
+);
+
 /// What the owner asks of the instance's roles (#1829).
 @Riverpod(keepAlive: true)
 InstanceRoles instanceRoles(Ref ref) =>

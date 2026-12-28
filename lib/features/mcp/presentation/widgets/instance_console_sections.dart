@@ -61,6 +61,12 @@ String? instanceRefusalText(AppLocalizations l10n, Object error) =>
       null => null,
     };
 
+/// The notice [n] about how full the server is, in [words] with its two figures; without them, the server's own line.
+String _roomNotice(InstanceNotice n, String Function(int businesses, int limit) words) => switch (n.payload) {
+  {'businesses': final int businesses, 'limit': final int limit} => words(businesses, limit),
+  _ => n.subject,
+};
+
 class InstanceNoticesBanner extends StatelessWidget {
   const InstanceNoticesBanner({
     super.key,
@@ -83,6 +89,8 @@ class InstanceNoticesBanner extends StatelessWidget {
         l10n.instanceNoticeSelfGrant(n.subject),
       InstanceNoticeKind.operatorGrant =>
         l10n.instanceNoticeOperatorGrant(n.subject),
+      InstanceNoticeKind.businessesNearlyFull => _roomNotice(n, l10n.instanceNoticeNearlyFull),
+      InstanceNoticeKind.businessesFull => _roomNotice(n, l10n.instanceNoticeFull),
       null => n.subject,
     };
     return Padding(

@@ -36677,6 +36677,38 @@
       }
     }
   },
+  "instanceBusinessesClosed": "The server is closed: nobody can create a business here.",
+  "@instanceBusinessesClosed": {
+    "description": "Diagnostics page: the operator closed the server to new businesses"
+  },
+  "instanceBusinessesFull": "The server is full: nobody can create a business here.",
+  "@instanceBusinessesFull": {
+    "description": "Diagnostics page: the server has as many businesses as it takes, or more"
+  },
+  "instanceBusinessesOf": "{businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}",
+  "@instanceBusinessesOf": {
+    "description": "Diagnostics page: how many businesses are on the server, of how many it takes [not a count: businesses] it stands before \"of\", the word follows the limit",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceBusinessesOpen": "The server takes new businesses.",
+  "@instanceBusinessesOpen": {
+    "description": "Diagnostics page: the server takes new businesses"
+  },
+  "instanceBusinessesPairs": "A business and its test copy count as one.",
+  "@instanceBusinessesPairs": {
+    "description": "Diagnostics page: how the businesses are counted"
+  },
+  "instanceBusinessesTab": "Businesses",
+  "@instanceBusinessesTab": {
+    "description": "Diagnostics page of the server's operator: the tab on how many businesses the server holds"
+  },
   "instanceCallerHeaderCloudflare": "Behind Cloudflare",
   "@instanceCallerHeaderCloudflare": {
     "description": "#4788 installation console: the caller address header section"
@@ -36700,6 +36732,46 @@
   "instanceCallerHeaderUnknown": "This server does not state it yet.",
   "@instanceCallerHeaderUnknown": {
     "description": "#4788 installation console: the caller address header section"
+  },
+  "instanceCapacityChange": "Change the limit",
+  "@instanceCapacityChange": {
+    "description": "Diagnostics page: button and title of the form that changes how many businesses the server takes"
+  },
+  "instanceCapacityLimit": "Businesses this server takes",
+  "@instanceCapacityLimit": {
+    "description": "The form of the limit: the field with the number of businesses"
+  },
+  "instanceCapacityLimitHelper": "A number below what is there only stops new businesses. Nothing is deleted.",
+  "@instanceCapacityLimitHelper": {
+    "description": "The form of the limit: what a low number does"
+  },
+  "instanceCapacityLimitWrong": "Enter a whole number from {min} to {max}.",
+  "@instanceCapacityLimitWrong": {
+    "description": "The form of the limit: the number is no whole number between the two [not a count: min, max] the two ends of a range",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceCapacityNotSaved": "The change was not saved. Try again.",
+  "@instanceCapacityNotSaved": {
+    "description": "The form of the limit: the change did not reach the server"
+  },
+  "instanceCapacityOpen": "Take new businesses",
+  "@instanceCapacityOpen": {
+    "description": "The form of the limit: the switch that opens or closes the server to new businesses"
+  },
+  "instanceCapacityOpenHint": "Off: nobody creates a business here. The businesses that are there go on.",
+  "@instanceCapacityOpenHint": {
+    "description": "The form of the limit: what the switch does when it is off"
+  },
+  "instanceCapacityUnknown": "This server does not say yet how many businesses it holds. Update it first.",
+  "@instanceCapacityUnknown": {
+    "description": "Diagnostics page: the server is older than this figure"
   },
   "instanceCheckToken": "Check the token",
   "@instanceCheckToken": {
@@ -36764,6 +36836,10 @@
   "instanceDatabasePassword": "Database password, chosen for you — copy it somewhere safe; the app never needs it again.",
   "@instanceDatabasePassword": {
     "description": "#977 instance wizard: instanceDatabasePassword"
+  },
+  "instanceDatabaseSize": "Size of the database",
+  "@instanceDatabaseSize": {
+    "description": "Diagnostics page: name of the figure, the size of the database"
   },
   "instanceDelegateAdd": "Delegate the role",
   "@instanceDelegateAdd": {
@@ -37468,6 +37544,10 @@
   "@instanceIntro": {
     "description": "#1827 B — instance operator console for the installation's assistants"
   },
+  "instanceLargestTables": "Largest tables",
+  "@instanceLargestTables": {
+    "description": "Diagnostics page: heading over the ten largest tables of the database"
+  },
   "instanceLoopbackHelp": "Claude Code, Cursor, VS Code and other assistants that run on a person's own computer. Each person still approves their own connection.",
   "@instanceLoopbackHelp": {
     "description": "#2145 assistant onboarding: instanceLoopbackHelp"
@@ -37549,6 +37629,30 @@
       }
     }
   },
+  "instanceNoticeFull": "This server is full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Nobody can create a business until you change the limit under Diagnostics.",
+  "@instanceNoticeFull": {
+    "description": "A notice to the server's operators: the server has as many businesses as it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before \"of\", the word follows the limit",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceNoticeNearlyFull": "This server is nearly full: {businesses} of {limit, plural, one{{limit} business} other{{limit} businesses}}. Change the limit under Diagnostics.",
+  "@instanceNoticeNearlyFull": {
+    "description": "A notice to the server's operators: the server has reached 80 percent of the businesses it takes. Diagnostics is the page where the limit is changed [not a count: businesses] it stands before \"of\", the word follows the limit",
+    "placeholders": {
+      "businesses": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
   "instanceNoticeOperatorGrant": "The operator approved assistant access for {name}.",
   "@instanceNoticeOperatorGrant": {
     "description": "#2145 assistant onboarding: instanceNoticeOperatorGrant",
@@ -37606,6 +37710,10 @@
   "instanceOwnerTitle": "Instance owner",
   "@instanceOwnerTitle": {
     "description": "#1829 instance owner"
+  },
+  "instancePeople": "People with an account",
+  "@instancePeople": {
+    "description": "Diagnostics page: name of the figure, how many people have an account on the server"
   },
   "instanceProbeCheck": "Check the server",
   "@instanceProbeCheck": {
@@ -37753,6 +37861,33 @@
   "instanceSignInExplain": "Sign-in settings: e-mail confirmation on (a sign-up must click the link in its mail), and the app's links allowed for password resets and magic links.",
   "@instanceSignInExplain": {
     "description": "#977 instance wizard: instanceSignInExplain"
+  },
+  "instanceSizeGb": "{size} GB",
+  "@instanceSizeGb": {
+    "description": "A size in gigabytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceSizeKb": "{size} kB",
+  "@instanceSizeKb": {
+    "description": "A size in kilobytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceSizeMb": "{size} MB",
+  "@instanceSizeMb": {
+    "description": "A size in megabytes, the number written as the reader writes it",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
   },
   "instanceStepAccount": "Account",
   "@instanceStepAccount": {
@@ -68430,6 +68565,10 @@
   "@refusalRosterPurchaseRunning": {
     "description": "refusal DKO14 purchase_running"
   },
+  "refusalServerTakesNoBusiness": "This server takes no new businesses at the moment. Ask its operator, or use another server.",
+  "@refusalServerTakesNoBusiness": {
+    "description": "the server refused a new business because it is full or its operator closed it; also the sentence the first step of creating a business shows instead of its form"
+  },
   "refusalServiceCategory": "This service category cannot be used: pick one the business has on offer, or ask the owner to bring it back.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -74613,6 +74752,10 @@
   "@searchWordsSettingDunningFirstAfterDays": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Days to pay before the first reminder\"; words a person would type, not a translation"
   },
+  "searchWordsSettingInstanceBusinesses": "server full, capacity, limit, how many, new business, close server, tenants",
+  "@searchWordsSettingInstanceBusinesses": {
+    "description": "The words somebody may search for to find the settings of how many businesses the server takes"
+  },
   "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
   "@searchWordsSettingLocaleDefaultCurrency": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default currency\"; words a person would type, not a translation"
@@ -79799,6 +79942,14 @@
   "@settingChoiceCounterSecondPersonAbove": {
     "description": "a choice of the settings of the second person at the till"
   },
+  "settingChoiceInstanceClosed": "Closed",
+  "@settingChoiceInstanceClosed": {
+    "description": "Choice of instance.new_businesses: no new business"
+  },
+  "settingChoiceInstanceOpen": "Open until the server is full",
+  "@settingChoiceInstanceOpen": {
+    "description": "Choice of instance.new_businesses: new businesses until the server is full"
+  },
   "settingChoicePurchaseItemCostMethodAverage": "The average of its purchases",
   "@settingChoicePurchaseItemCostMethodAverage": {
     "description": "a choice of the setting \"The cost of an item in the margins is\", in a list of settings and in its form; it goes on from the name of the setting"
@@ -80295,6 +80446,14 @@
   "settingHintIdentityStatusReconcileSeconds": "Seconds between two refreshes of the identity statuses a workspace server holds. Keep it below the status lifetime.",
   "@settingHintIdentityStatusReconcileSeconds": {
     "description": "#2562 C2a enrolment: settingHintIdentityStatusReconcileSeconds"
+  },
+  "settingHintInstanceMaxBusinesses": "How many businesses this server takes. The server's operator changes it under Diagnostics.",
+  "@settingHintInstanceMaxBusinesses": {
+    "description": "Setting of the installation instance.max_businesses: what it decides and where it is changed"
+  },
+  "settingHintInstanceNewBusinesses": "Whether this server takes new businesses. The server's operator changes it under Diagnostics.",
+  "@settingHintInstanceNewBusinesses": {
+    "description": "Setting of the installation instance.new_businesses: what it decides and where it is changed"
   },
   "settingHintKpiCapacityRangeDays": "Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.",
   "@settingHintKpiCapacityRangeDays": {
@@ -81151,6 +81310,14 @@
   "settingLabelIdentityStatusReconcileSeconds": "Identity status refresh",
   "@settingLabelIdentityStatusReconcileSeconds": {
     "description": "#2562 C2a enrolment: settingLabelIdentityStatusReconcileSeconds"
+  },
+  "settingLabelInstanceMaxBusinesses": "Businesses on this server",
+  "@settingLabelInstanceMaxBusinesses": {
+    "description": "Setting of the installation instance.max_businesses: its name"
+  },
+  "settingLabelInstanceNewBusinesses": "New businesses on this server",
+  "@settingLabelInstanceNewBusinesses": {
+    "description": "Setting of the installation instance.new_businesses: its name"
   },
   "settingLabelKpiCapacityRangeDays": "Capacity figure range",
   "@settingLabelKpiCapacityRangeDays": {

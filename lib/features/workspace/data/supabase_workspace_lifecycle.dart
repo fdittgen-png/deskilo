@@ -53,6 +53,10 @@ mixin SupabaseWorkspaceLifecycle on SupabaseWorkspaceRows
   }
 
   @override
+  Future<CreationRoom> creationRoom() async =>
+      CreationRoom.fromWire(await client.rpc<Object?>('workspace_creation_open_v1'));
+
+  @override
   Future<String> createWorkspace(NewWorkspace creation) async {
     final NewWorkspace(:name, :countryCode, :currencyCode, :timezone, :environment) = creation;
     final NewWorkspace(:withTwin, :requestId, :templateId, :start) = creation;

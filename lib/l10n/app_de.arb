@@ -14154,12 +14154,26 @@
   "instanceBlock": "Sperren",
   "instanceBlockerNoAdmin": "ein Datenbankadministrator",
   "instanceBlockersList": "Es fehlt noch: {blockers}",
+  "instanceBusinessesClosed": "Der Server ist geschlossen: Niemand kann hier einen Betrieb anlegen.",
+  "instanceBusinessesFull": "Der Server ist voll: Niemand kann hier einen Betrieb anlegen.",
+  "instanceBusinessesOf": "{businesses} von {limit, plural, one{{limit} Betrieb} other{{limit} Betrieben}}",
+  "instanceBusinessesOpen": "Der Server nimmt neue Betriebe auf.",
+  "instanceBusinessesPairs": "Ein Betrieb und seine Testkopie zählen als einer.",
+  "instanceBusinessesTab": "Betriebe",
   "instanceCallerHeaderCloudflare": "Hinter Cloudflare",
   "instanceCallerHeaderExplain": "Welcher Anfrage-Header die Adresse eines Besuchers nennt, für das Limit pro Besucher der Verfügbarkeitssuche. Wählen Sie den, den Ihr Hosting setzt und überschreibt; mit Keiner gilt nur die Obergrenze jedes Unternehmens.",
   "instanceCallerHeaderNone": "Keiner",
   "instanceCallerHeaderOwnProxy": "Eigener Proxy",
   "instanceCallerHeaderTitle": "Adresse des Aufrufers",
   "instanceCallerHeaderUnknown": "Dieser Server gibt ihn noch nicht an.",
+  "instanceCapacityChange": "Grenze ändern",
+  "instanceCapacityLimit": "Betriebe, die dieser Server aufnimmt",
+  "instanceCapacityLimitHelper": "Eine kleinere Zahl als die vorhandene hält nur neue Betriebe ab. Nichts wird gelöscht.",
+  "instanceCapacityLimitWrong": "Geben Sie eine ganze Zahl von {min} bis {max} ein.",
+  "instanceCapacityNotSaved": "Die Änderung wurde nicht gespeichert. Versuchen Sie es noch einmal.",
+  "instanceCapacityOpen": "Neue Betriebe aufnehmen",
+  "instanceCapacityOpenHint": "Aus: Niemand legt hier einen Betrieb an. Die vorhandenen Betriebe laufen weiter.",
+  "instanceCapacityUnknown": "Dieser Server sagt noch nicht, wie viele Betriebe er hat. Aktualisieren Sie ihn zuerst.",
   "instanceCheckToken": "Token prüfen",
   "@instanceCheckToken": {
     "description": "#977 instance wizard: instanceCheckToken"
@@ -14188,6 +14202,7 @@
   "@instanceDatabasePassword": {
     "description": "#977 instance wizard: instanceDatabasePassword"
   },
+  "instanceDatabaseSize": "Größe der Datenbank",
   "instanceDelegateAdd": "Rolle delegieren",
   "instanceDelegateAlreadyOwner": "Der Eigentümer braucht keine Delegation.",
   "instanceDelegateFieldLabel": "E-Mail-Adresse eines Kontos",
@@ -14331,6 +14346,7 @@
     }
   },
   "instanceIntro": "Einstellungen für alle Arbeitsbereiche dieser Installation. Nur der Instanzbetreiber sieht diese Seite; jede Änderung erfordert Ihren zweiten Faktor und wird protokolliert.",
+  "instanceLargestTables": "Größte Tabellen",
   "instanceLoopbackHelp": "Claude Code, Cursor, VS Code und andere Assistenten, die auf dem eigenen Computer einer Person laufen. Jede Person gibt ihre eigene Verbindung weiterhin selbst frei.",
   "instanceLoopbackTitle": "Desktop- und Kommandozeilen-Assistenten erlauben",
   "instanceMakeAdmin": "Zum Administrator machen",
@@ -14350,6 +14366,8 @@
   "instanceNoCandidates": "Noch niemand sonst hat seine Identität bestätigt.",
   "instanceNotOperator": "Nur der Instanzbetreiber verwaltet die Assistenten der Installation.",
   "instanceNoticeClientWaiting": "{name} wartet auf Ihre Freigabe.",
+  "instanceNoticeFull": "Dieser Server ist voll: {businesses} von {limit, plural, one{{limit} Betrieb} other{{limit} Betrieben}}. Niemand kann einen Betrieb anlegen, bis Sie die Grenze unter Diagnose ändern.",
+  "instanceNoticeNearlyFull": "Dieser Server ist fast voll: {businesses} von {limit, plural, one{{limit} Betrieb} other{{limit} Betrieben}}. Sie ändern die Grenze unter Diagnose.",
   "instanceNoticeOperatorGrant": "Der Betreiber hat den Assistenten-Zugang für {name} freigegeben.",
   "instanceNoticeSelfGrant": "{name} hat den eigenen Assistenten-Zugang freigegeben.",
   "instanceNoticesMarkRead": "Als gelesen markieren",
@@ -14365,6 +14383,7 @@
   "instanceOwnerHelp": "Diese Installation wird von allen ihren Betrieben gemeinsam genutzt. Der Instanzeigentümer ist dafür verantwortlich: Wenden Sie sich an ihn bei allem, was die ganze Installation betrifft, etwa Assistenten.",
   "instanceOwnerNone": "Es ist noch kein Instanzeigentümer festgelegt.",
   "instanceOwnerTitle": "Instanzeigentümer",
+  "instancePeople": "Personen mit einem Konto",
   "instanceProbeCheck": "Server prüfen",
   "instanceProbeDeployed": "Der Assistenten-Endpunkt antwortet wie erwartet.",
   "instanceProbeMismatch": "Der Endpunkt antwortet mit einer anderen Adresse als der, die Assistenten erhalten.",
@@ -14434,6 +14453,9 @@
   "@instanceSignInExplain": {
     "description": "#977 instance wizard: instanceSignInExplain"
   },
+  "instanceSizeGb": "{size} GB",
+  "instanceSizeKb": "{size} kB",
+  "instanceSizeMb": "{size} MB",
   "instanceStepAccount": "Konto",
   "@instanceStepAccount": {
     "description": "#977 instance wizard: instanceStepAccount"
@@ -25801,6 +25823,7 @@
   "refusalRosterNothingOpen": "Für diesen Platz ist nichts offen.",
   "refusalRosterPlaceSettled": "Dieser Platz wurde inzwischen anders bezahlt. Es wurde nichts berechnet.",
   "refusalRosterPurchaseRunning": "Dieser Platz wird gerade online bezahlt. Warten Sie, bis diese Zahlung beendet ist.",
+  "refusalServerTakesNoBusiness": "Dieser Server nimmt im Moment keine neuen Betriebe auf. Fragen Sie den Betreiber oder nutzen Sie einen anderen Server.",
   "refusalServiceCategory": "Diese Leistungskategorie kann nicht verwendet werden: Wählen Sie eine, die das Unternehmen anbietet, oder bitten Sie den Inhaber, sie wieder zu aktivieren.",
   "@refusalServiceCategory": {
     "description": "#4529 service categories: refusalServiceCategory"
@@ -29053,6 +29076,7 @@
   "searchWordsSettingCounterPaidOutLimitMinor": "portokasse, bargeld entnehmen, geld aus der kasse, barauszahlung",
   "searchWordsSettingCounterRefundSecondPerson": "vier augen, vorgesetzte, pin, geld zurück",
   "searchWordsSettingDunningFirstAfterDays": "überfällig, unbezahlt, zahlungsverzug, mahnen",
+  "searchWordsSettingInstanceBusinesses": "server voll, kapazität, grenze, wie viele, neuer betrieb, server schließen, mandanten",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franken, pfund, dollar",
   "searchWordsSettingMenuMemberFirstActivity": "startseite, hauptseite, erste seite",
   "searchWordsSettingMenuStaffFirstActivity": "startseite, hauptseite, erste seite",
@@ -30750,6 +30774,8 @@
   "settingChoiceCounterFiscalObligationNone": "Keine Pflicht zu einer Fiskalkasse",
   "settingChoiceCounterFiscalObligationRegister": "Fiskalkasse vorgeschrieben",
   "settingChoiceCounterSecondPersonAbove": "Über der Grenze",
+  "settingChoiceInstanceClosed": "Geschlossen",
+  "settingChoiceInstanceOpen": "Offen, bis der Server voll ist",
   "settingChoicePurchaseItemCostMethodAverage": "Der Durchschnitt seiner Einkäufe",
   "settingChoicePurchaseItemCostMethodLast": "Die seines letzten Einkaufs",
   "settingChoiceSessionsCostCredit": "Die genutzte Sitzung",
@@ -30992,6 +31018,8 @@
   "settingHintIdentityClockSkewSeconds": "Sekunden Uhrabweichung zwischen persönlichem Zuhause und Workspace-Server, die noch akzeptiert werden, 0 bis 30.",
   "settingHintIdentityStatusAssertionLifetimeSeconds": "Sekunden, die sich ein Workspace-Server auf einen vom persönlichen Zuhause signierten Identitätsstatus verlassen darf. Höchstens 900: Ein gesperrtes Konto wird innerhalb dieser Zeit plus Uhrabweichung für neue Anfragen abgewiesen.",
   "settingHintIdentityStatusReconcileSeconds": "Sekunden zwischen zwei Aktualisierungen der Identitätsstatus, die ein Workspace-Server hält. Unter der Gültigkeit halten.",
+  "settingHintInstanceMaxBusinesses": "Wie viele Betriebe dieser Server aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.",
+  "settingHintInstanceNewBusinesses": "Ob dieser Server neue Betriebe aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.",
   "settingHintKpiCapacityRangeDays": "Von der Plattform festgelegt: der längste Zeitraum, den eine Kapazitätskennzahl abdecken darf. Er begrenzt die Abfrage.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -31401,6 +31429,8 @@
   "settingLabelIdentityClockSkewSeconds": "Erlaubte Uhrabweichung",
   "settingLabelIdentityStatusAssertionLifetimeSeconds": "Gültigkeit des Identitätsstatus",
   "settingLabelIdentityStatusReconcileSeconds": "Aktualisierung des Identitätsstatus",
+  "settingLabelInstanceMaxBusinesses": "Betriebe auf diesem Server",
+  "settingLabelInstanceNewBusinesses": "Neue Betriebe auf diesem Server",
   "settingLabelKpiCapacityRangeDays": "Zeitraum der Kapazitätskennzahl",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."

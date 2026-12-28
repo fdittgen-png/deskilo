@@ -22,6 +22,7 @@ String? settingWords(AppLocalizations l10n, String key) => switch (key) {
   'counter.refund_second_person' || 'counter.refund_second_person_limit_minor' => l10n.searchWordsSettingCounterRefundSecondPerson,
   'counter.paid_out_limit_minor' => l10n.searchWordsSettingCounterPaidOutLimitMinor,
   'dunning.first_after_days' => l10n.searchWordsSettingDunningFirstAfterDays,
+  'instance.max_businesses' || 'instance.new_businesses' => l10n.searchWordsSettingInstanceBusinesses,
   'locale.default_currency' => l10n.searchWordsSettingLocaleDefaultCurrency,
   'menu.member_first_activity' => l10n.searchWordsSettingMenuMemberFirstActivity,
   'menu.staff_first_activity' => l10n.searchWordsSettingMenuStaffFirstActivity,

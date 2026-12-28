@@ -19,6 +19,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import '../../../core/backend/backend_settings.dart';
 import '../../../core/i18n/time_zones.dart';
 import '../domain/business_start.dart';
+import '../domain/creation_room.dart';
 import '../domain/invitation_answer.dart';
 import '../domain/invite_uri.dart';
 import '../domain/new_workspace.dart';
@@ -120,6 +121,9 @@ class WorkspaceStart {
       groups: const [],
     );
   }
+
+  /// Whether the server the business would be created on takes one now.
+  Future<CreationRoom> room() => _workspaces.creationRoom();
 
   /// Creates the workspace, and says which outcome it was.
   ///
