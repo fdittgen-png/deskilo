@@ -90,7 +90,8 @@ jobs:
       # digest: what was loaded once is used while its server is silent. A cache of
       # GitHub never changes under its key, so each run that loaded something saves
       # under a key of its own and the next one restores the newest. The key does
-      # not name the script: a change of it keeps every file whose pin stayed.
+      # not name the script: a change of it keeps every file whose pin stayed. Each
+      # file is checked against its pinned digest again, wherever it came from.
       - name: Restore the pinned validator downloads
         uses: actions/cache/restore@v6
         with:
