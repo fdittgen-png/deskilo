@@ -16,10 +16,11 @@
 -- What keeps the REAL day: policies, views, checks, the conditions of indexes and of triggers are bound to the time itself. The test
 -- lists them; today that is one check, that nobody is born after today. For the months it means that nobody here has a birthday
 -- entered. The tables of the platform (sign-in, files, secrets) keep the real time as well; no figure is read from them.
--- What the app answers differently is marked "todo": what goods cost a business that cannot deduct their VAT (June), and that goods which
--- were refused and taken back cannot be sent again on their order (July). In July and August B enters the cost with the VAT itself.
+-- What the app answers differently is marked "todo": what goods cost a business that cannot deduct their VAT (June). In July and August B
+-- enters the cost with the VAT itself.
 -- Money of a customer that is entered after the day it came is posted on the day of the entry (July, B).
--- A step the server is there to refuse is tried and undone; its answer is asserted.
+-- A step the server is there to refuse is tried and undone; its answer is asserted. So is the other way three refused bags can go in July:
+-- sent again on their own order, without a credit note. The story goes on with the credit note, and its figures are worked out for that.
 -- After each month eight comparisons (line_1 to line_8, before July) read the same figure from different places of the app. A difference
 -- that is known stands in a short list with its reason. At the end one fault is put into the tables for each, and must be named.
 -- Not shown here: the VAT B owes itself on the invoice of C, and any return of B or C.
@@ -167,7 +168,7 @@
 -- correction of July that is dated in August. 6 B opens July again for the 62.00 of Fay and closes it. 10 the bags to Ana, A19. 12 A17 and the
 -- roaster paid. 14 A18, 16 paid. 20 A15 paid. 23 B5. 31 C3, paid. 1 September G3. 3 to 5 September checks, return, August closed.
 begin;
-select plan(140);
+select plan(141);
 
 -- ---------------------------------------------------------------------------------------------------------------- the clock
 create schema clock;
@@ -1361,6 +1362,29 @@ create function pg_temp.takes_in(p_name text, p_order text, p_day date, p_accept
     'p_lines', jsonb_build_array(jsonb_build_object('line_no', 1, 'quantity', p_accepted, 'rejected_quantity', p_refused, 'rejection_reason', case when p_refused > 0 then 'Sachets percés' else '' end)),
     'p_note', '', 'p_request_id', pg_temp.req()), 'receipt_id') from public.purchase_orders o where o.id::text = pg_temp.id(p_order)
 $f$;
+-- the three refused bags on their own order: A takes them back to send them again, sends three good ones, and B accepts them. Known as p_key:
+-- how both sides stand after each step, what A counts as delivered, its invoices over the coffee, and what the third comparison finds,
+-- which is the 4.19 of June and nothing else
+create function pg_temp.sent_again(p_key text) returns void language plpgsql as $f$
+declare a uuid := pg_temp.u(101); o uuid := pg_temp.id('8 bags sold')::uuid; m record;
+begin
+  select x.* into m from public.goods_deliveries d join public.goods_delivery_lines l on l.delivery_id = d.id join public.goods_delivery_movements g on g.delivery_line_id = l.id
+    join public.stock_movements x on x.id = g.movement_id where d.source_id = o;
+  -- A has goods returns switched off in the story; they are on for this step only
+  update public.workspaces set feature_flags = feature_flags || '{"stockReturns": true}' where id = a;
+  perform pg_temp.does(1, '3 bags back', 'stock_return_v1', jsonb_build_object('p_workspace_id', a, 'p_request_id', pg_temp.req(), 'p_return_id', pg_temp.req(), 'p_kind', 'customer',
+    'p_lines', jsonb_build_array(jsonb_build_object('return_line_id', pg_temp.req(), 'source_movement_id', m.id, 'location', m.from_location_id, 'quantity', '3', 'again', true))));
+  perform pg_temp.both_sides('again 1');
+  perform pg_temp.sends('3 bags again', '8 bags sold', '2027-07-16', 3, 2);
+  perform pg_temp.both_sides('again 2');
+  perform pg_temp.takes_in('3 bags in again', '8 bags at A', '2027-07-16', 3, 0);
+  perform pg_temp.shelves(2, '3 bags in again', 3, 'HALLE-4', 2010);
+  perform pg_temp.both_sides('again 3');
+  insert into known select p_key, concat_ws(E'\n', string_agg(k.v, E'\n' order by k.k), (select format('delivered %s, left %s', trim_scale(sum(g.delivered)), (select trim_scale(sum(x.quantity_left)) from public.order_goods_left(o) x))
+      from public.goods_delivered(a, 'order', o) g), (select format('%s invoice over %s, %s credit notes', count(*) filter (where i.id::text = pg_temp.id('A9')),
+      min(i.lines #>> '{0,commercial,quantity}') filter (where i.id::text = pg_temp.id('A9')), count(*) filter (where i.credit_of_invoice_id::text = pg_temp.id('A9'))) from public.invoices i where i.workspace_id = a),
+      'compared: ' || pg_temp.line_3('2027-07-01')) from known k where k.k ~ '^again [1-3]$';
+end $f$;
 -- person n puts what a receipt brought on the shelf as a lot of its own; what it cost in all is entered by hand
 create function pg_temp.shelves(n int, p_receipt text, p_pieces int, p_code text, p_cost int) returns text language sql as $f$
   select pg_temp.does(n, p_receipt || ' on the shelf', 'put_away_receipt_v1', jsonb_build_object('p_workspace_id', pg_temp.u(100 + n), 'p_receipt_id', pg_temp.id(p_receipt), 'p_request_id', pg_temp.req(),
@@ -1430,6 +1454,7 @@ begin
   -- 16: the three bags are back at A, which credits them; B sets the credit note against the bill. A invoices the last month of Ben and
   -- orders coffee, which comes with its freight
   perform clock.move('2027-07-16 09:00+02');
+  perform pg_temp.asked('asked: the three bags sent again on their order', $q$select pg_temp.sent_again('asked: the three bags sent again on their order')$q$);
   perform pg_temp.credits('A10', 'A9', 3, 'Sachets percés');
   perform pg_temp.does(1, 'A10 sent', 'deliver_linked_invoice_v1', jsonb_build_object('p_invoice_id', pg_temp.id('A10'), 'p_request_id', pg_temp.req()), 'state');
   perform pg_temp.does(2, 'A10 at B', 'take_over_einvoice_v1', jsonb_build_object('p_workspace_id', b, 'p_inbox_id', (select id from public.einvoice_inbox where workspace_id = b
@@ -1443,8 +1468,8 @@ begin
     jsonb_build_object('supplier_id', pg_temp.id('roaster'), 'currency', 'EUR', 'lines', jsonb_build_array(jsonb_build_object('description', 'Café en grains 250 g',
       'service_id', pg_temp.id('coffee A'), 'quantity', 24, 'unit_price_cents', 435)))), 'id');
   perform pg_temp.does(1, 'order with freight sent', 'mark_purchase_order_sent_v1', jsonb_build_object('p_workspace_id', a, 'p_order_id', pg_temp.id('order with freight'), 'p_revision', 1, 'p_request_id', pg_temp.req()));
-  -- 19: three good bags are to leave A. On the same order the app lets A send nothing more and B take nothing more in, and an order at no
-  -- price cannot be confirmed: so B orders the three again, and A sends and invoices them. Ana pays the bag she kept
+  -- 19: three good bags are to leave A. The first three were credited, so on their order A sends nothing more and B takes nothing more in:
+  -- B orders the three again, and A sends and invoices them. Ana pays the bag she kept
   perform clock.move('2027-07-19 09:00+02');
   perform pg_temp.asked('asked: 3 bags on the same order', $q$select pg_temp.sends('asked: 3 bags on the same order', '8 bags sold', '2027-07-19', 3, 2)$q$);
   perform pg_temp.asked('asked: 3 bags in on the same order', $q$select pg_temp.takes_in('asked: 3 bags in on the same order', '8 bags at A', '2027-07-19', 3, 0)$q$);
@@ -1579,9 +1604,10 @@ select is((select string_agg(v, E'\n' order by k) from known where k ~ '^bags [1
   'A 5, B 5: 0 on the way, 5 accepted, 3 refused', 'A 8, B 8: 3 on the way, 5 accepted, 3 refused', 'A 8, B 8: 0 on the way, 8 accepted, 3 refused'),
   'the coffee between A and B: sent, three bags refused, back, sent again, arrived; both sides show the same at each step');
 select matches(pg_temp.id('asked: an invoice to Ben for August'), '^ERR DKN04 ', 'who left in July is not invoiced for August');
-select todo('goods the buyer refused and the supplier took back cannot be sent again on their order: it takes a second one', 1);
-select ok(not pg_temp.id('asked: 3 bags on the same order') ~ '^ERR ' and not pg_temp.id('asked: 3 bags in on the same order') ~ '^ERR ',
-  'the three bags are sent again on the order they came back from, and taken in there');
+select is(pg_temp.id('asked: the three bags sent again on their order'), concat_ws(E'\n', 'A 5, B 5: 0 on the way, 5 accepted, 3 refused', 'A 8, B 8: 3 on the way, 5 accepted, 3 refused',
+  'A 8, B 8: 0 on the way, 8 accepted, 3 refused', 'delivered 8, left 0', '1 invoice over 8, 0 credit notes', 'compared: B 2027-07, goods received: lots 129.79, bills 133.98; '),
+  'the three bags are sent again on the order they came back from, and taken in there: 8 delivered, 8 accepted, 8 invoiced');
+select matches(pg_temp.id('asked: 3 bags on the same order') || ' | ' || pg_temp.id('asked: 3 bags in on the same order'), '^ERR DKJ03 .* \| ERR DKG32 ', 'once they are credited they are not open again on either side');
 select is(pg_temp.documents(1, '2027-07-01'), 'INV-2027-0006 Ana MARTIN: 200.00 + 40.00 = 240.00; INV-2027-0007 Jonas Kern Bewegung: 224.25 + 44.85 = 269.10; INV-2027-0008 Ana MARTIN: -7.49 + -0.41 = -7.90; '
   || 'INV-2027-0009 Atelier Souffle: 50.80 + 2.79 = 53.59; INV-2027-0010 Atelier Souffle: -19.05 + -1.05 = -20.10; INV-2027-0011 Ben ROUX: 108.33 + 21.67 = 130.00; '
   || 'INV-2027-0012 Atelier Souffle: 19.05 + 1.05 = 20.10; INV-2027-0013 Ana MARTIN: 18.96 + 1.04 = 20.00; INV-2027-0014 Ana MARTIN: 18.75 + 3.75 = 22.50',

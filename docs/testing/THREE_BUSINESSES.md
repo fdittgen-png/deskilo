@@ -14,7 +14,7 @@ file, worked out by hand before the first run.
 | June 2027: month end | the check without a difference, A's VAT return filed, the month closed, a payment dated in it refused | 2026-12-28 | 07aad6a2b7 |
 | July 2027: selling | the last month of a member who leaves, a deposit, money paid ahead that makes its invoice by itself, a credit note for part of a June invoice | 2026-12-28 | 184370f4e2 |
 | July 2027: buying | goods that come with their freight, which is part of what each piece cost; the bill stays open into August | 2026-12-28 | 184370f4e2 |
-| July 2027: between businesses | goods sent, partly refused, taken back and credited, sent again on a second order; both sides show the same quantities at each step; one transfer pays three invoices | 2026-12-28 | 184370f4e2 |
+| July 2027: between businesses | goods sent, partly refused, taken back and credited, sent again on a second order; the same three bags sent again on their own order without a credit note, tried and undone; both sides show the same quantities at each step; one transfer pays three invoices | 2026-12-28 | 184370f4e2 |
 | July 2027: classes and teachers | a pass of June used up, another used on, a third bought; a rest of June paid a month late; two fee statements | 2026-12-28 | 184370f4e2 |
 | July 2027: month end | the check without a difference, A's return, which differs from its turnover and deducts the VAT of what it bought, the month closed | 2026-12-28 | 184370f4e2 |
 | July 2027: after its close | a payment dated in July refused, the month opened again with its reason, the payment entered, the month closed again; one answer changes | 2026-12-28 | 184370f4e2 |
@@ -32,10 +32,9 @@ file, worked out by hand before the first run.
 | 7 A closed month stays | every answer of the month, and its journal, return, export and customer statements word for word, after the next months. Fault: a document dated into closed June | 2026-12-28 | 6d97746c92 |
 | 8 Each reads only its own | three owners, a member of the staff without finances and a customer: every table that carries a business, and the reading functions that need no more than a business and days. Fault: a policy that opens the invoices | 2026-12-28 | 6d97746c92 |
 
-Three points are marked `todo` in the file, because the app answers something else than is asked for: the cost of goods whose VAT cannot be
-deducted (June), goods the buyer refused and the supplier took back, which cannot be sent again on their order (July), and money of a
-customer that is entered days after it came, which the journal posts on the day of the entry (July). The first of them is the one difference
-the comparisons name: the lots of B cost 4.19 less than the bills say.
+Two points are marked `todo` in the file, because the app answers something else than is asked for: the cost of goods whose VAT cannot be
+deducted (June), and money of a customer that is entered days after it came, which the journal posts on the day of the entry (July). The
+first of them is the one difference the comparisons name: the lots of B cost 4.19 less than the bills say.
 
 ## What people still have to show
 
