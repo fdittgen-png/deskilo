@@ -2389,6 +2389,18 @@ La caja vuelve a buscar la conexión sola, y **Buscar la conexión ahora** lo ha
 
 Tres ajustes del negocio acotan lo que se acepta: **La caja puede vender sin conexión durante**, **Ventas sin conexión por sesión de caja, como máximo** y **El precio de una venta sin conexión puede variar en**. Si los datos sin conexión del dispositivo no se pueden leer, no se vende nada sin conexión y la caja dice por qué. Los datos escritos por una versión más reciente de la aplicación esperan a que se actualice: no se descarta nada. Si el almacenamiento del dispositivo no respondió, **Volver a leer** lo intenta de nuevo. Los datos legibles que no cuadran los repara un responsable con **Reparar los datos sin conexión**: cada venta que se puede distinguir se conserva una vez y se envía, y dos ventas distintas con un mismo número se retienen. Los datos que no se pueden leer en absoluto los descarta un responsable con **Descartar los datos sin conexión**, tras una advertencia: sus ventas no se envían. Antes de una reparación o un descarte, los datos se guardan aparte en el dispositivo tal como estaban, con quién decidió; si no hay espacio para esa copia, no se descarta nada. Solo quien puede configurar las cajas repara o descarta; a un cajero se le indica que decide un responsable.
 
+**Dónde se guardan las ventas y qué se ha probado.** Guardar una venta, volver a abrir la aplicación, dos ventanas abiertas y la reparación se han probado en el almacenamiento que la aplicación usa de verdad:
+
+| Dispositivo | Guardado en | Probado |
+| --- | --- | --- |
+| Chrome | el almacenamiento del navegador, cifrado | automáticamente, con cada cambio de la aplicación |
+| Edge en un Mac | el almacenamiento del navegador, cifrado | a mano |
+| Safari y Firefox | el almacenamiento del navegador, cifrado | todavía no |
+| La aplicación en Android, iPhone y iPad | el almacén de claves del dispositivo | todavía no |
+| La aplicación en un ordenador Mac, Windows o Linux | el almacén de claves del dispositivo | todavía no |
+
+Donde la tabla dice «todavía no», valen las mismas reglas, pero pruébelo una vez con una venta pequeña antes de confiar en ello.
+
 <!-- anchor: user.money.till.receipts -->
 ### Tickets y respuestas de tarjeta en la caja
 

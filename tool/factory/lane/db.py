@@ -30,7 +30,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 WORK = HERE + '/pg/work.mjs'
 CACHE = os.environ.get('DB_CACHE', os.path.expanduser('~/.claude/cache/pg'))
 KEEP = 4
-# One file that takes four minutes here and reads code, not data: CI runs it.
+# One file that takes three minutes here and reads code, not data. It runs here when a new migration names the table it is about
+# (28 Dec: it was left to CI always, and a red there cost an item a whole round), else in CI.
 SLOW = {'264_authorization_reads_no_mutable_profile.sql'}
 
 
@@ -259,6 +260,8 @@ def main():
     red = 0
     # What the platform's own role may not do, and codes refuse() does not take: here a superuser runs, and a refusal nobody tests.
     touched = [p for p in (git('diff', '--name-only', '--diff-filter=AM', fork, '--', 'supabase') + git('ls-files', '-o', '--exclude-standard', 'supabase')).split() if p.endswith('.sql')]
+    if files and not asked and any('/migrations/' in p and re.search(r'\bprofiles\b', open(p, errors='replace').read()) for p in touched):
+        files += [f for f in suite if os.path.basename(f) in SLOW]
     for p in touched:
         if '/schema/' in p: continue
         for i, l in enumerate(open(p, errors='replace'), 1):

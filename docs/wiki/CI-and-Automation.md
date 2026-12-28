@@ -89,7 +89,7 @@ The assignment comes from [`tool/quality_rows/shard_of.dart`](https://github.com
 | Shard ID | Job name | Selection | Job timeout |
 | --- | --- | --- | --- |
 | `secrets` (not a test shard) | `quality · secret scan` | The files and, on a pull request, every commit of its range, read by the pinned scanner; beside the static gates since 26 December 2026, because the range of a batch holds thousands of commits; the aggregate waits for it | 30 min |
-| `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser startup proof (#3475); the aggregate waits for it | 30 min |
+| `static` (not a test shard) | `quality · static gates` | The preconditions that used to run before the gate shard's tests: the l10n and codegen drift gates, `dart analyze --fatal-infos` and the browser proof (#3475): the start of the app, and the till's offline sales on the browser's own storage (#4967); the aggregate waits for it | 30 min |
 | `packages` (not a test shard) | `quality · packages` | Every package of `packages/` that has tests: resolved, analyzed and tested on its own; the aggregate waits for it | 20 min |
 | `gate` | `quality · test · gates` | All `test/**/*_test.dart` outside `test/features/`, except `test/core/`, `test/app/`, `test/a11y/` and `test/ux/`; includes lint, tool, i18n and perf tests, the demo files from `demo_h` to `demo_l` and from `demo_s` up to `demo_studio`, and `test/ux/demo_*`, `nested_*`, `invoic*` and `billing_*` | 30 min |
 | `gate2` | `quality · test · UX` | `test/ux/` and `test/app/desk_measures_test.dart`, except the files of `test/ux/` that another shard names | 30 min |
