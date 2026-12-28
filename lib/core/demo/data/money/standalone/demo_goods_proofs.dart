@@ -25,6 +25,9 @@ class DemoGoodsProofs implements GoodsProofsRepository {
   /// The recorded papers with the invoice each belongs to, the oldest first.
   final _kept = DemoTable<({String invoiceId, GoodsProofRecord paper})>((k) => k.paper.id);
 
+  /// Lays down the [paper] of the invoice [invoiceId], as it was recorded before the visit.
+  void seed(String invoiceId, GoodsProofRecord paper) => _kept.add((invoiceId: invoiceId, paper: paper));
+
   Never _refuse(String detail) =>
       throw PostgrestException(message: 'goods proof: $detail', code: DkCode.dkq25, details: detail);
 

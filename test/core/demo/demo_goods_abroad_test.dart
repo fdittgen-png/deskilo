@@ -402,7 +402,7 @@ void main() {
     expect((await orders.orderById(_ws, order.id)).status, OrderStatus.confirmed);
   });
 
-  test('no quote and no order the Demo starts with is stopped', () async {
+  test('of all quotes and orders the Demo starts with only its example of a missing fact is stopped', () async {
     final fixture = DemoFixture.build();
     final stopped = <String>[];
     var goods = 0;
@@ -426,6 +426,6 @@ void main() {
       }
     }
     expect(goods, greaterThan(2));
-    expect(stopped, isEmpty);
+    expect(stopped.single, allOf(startsWith('home quote '), endsWith('demo-customer-nordlicht {FR-DE sender}')));
   });
 }

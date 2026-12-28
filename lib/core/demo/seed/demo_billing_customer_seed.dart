@@ -54,7 +54,8 @@ const _customers = <BillingParty>[
       postalCode: '20457',
       city: 'Hamburg',
       countryCode: 'DE',
-      vatId: 'DE123456789',
+      // the Demo's check of VAT numbers takes this one as valid
+      vatId: 'DE100000017',
     ),
   ),
   BillingParty(
@@ -71,6 +72,9 @@ const _customers = <BillingParty>[
     ),
   ),
 ];
+
+/// The company in Germany the reference organisation sells goods to without VAT.
+BillingParty get demoAbroadCustomer => _customers.singleWhere((c) => c.subjectId == 'demo-customer-nordlicht');
 
 /// The ids of the customers the reference organisation starts with.
 Set<String> get demoBillingCustomerIds => {for (final c in [..._customers, ...demoTwiceRecords]) c.subjectId};
@@ -102,5 +106,7 @@ FakeBillingCustomerRepository seedDemoBillingCustomers(String workspaceId) {
   }
   repo.groups.seed(workspaceId, _resellers, members: const ['demo-customer-lumi']);
   repo.addresses.seed(workspaceId, _lumiWarehouse);
+  // it buys from a second country too, with the number that one gave it
+  repo.vatNumbers.seed(workspaceId, demoAbroadCustomer.subjectId, country: 'PL', vatId: 'PL1000000064');
   return repo;
 }

@@ -63,11 +63,13 @@ class DemoQuoteSeeds {
     required DateTime issuedOn,
     required DateTime validUntil,
     String? termsProfileId,
+    QuoteHeader header = const QuoteHeader(),
   }) {
     final q = _b.newQuote(subjectId);
     q.revisions.add(
       DemoQuoteRevision(1, issuedOn, validUntil, _b.withIds(lines))
-        ..termsProfileId = termsProfileId,
+        ..termsProfileId = termsProfileId
+        ..header = header,
     );
     _b.of(workspaceId).add(q);
   }

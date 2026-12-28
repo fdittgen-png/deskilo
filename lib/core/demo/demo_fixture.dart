@@ -38,7 +38,6 @@ import 'data/guest_participation_repository.dart';
 import 'data/invoice_group_repository.dart';
 import 'data/messenger_repository.dart';
 import 'data/money/demo_member_statement.dart';
-import 'data/money/demo_vies_repository.dart' show DemoViesChecks;
 import 'data/notification_service.dart';
 import 'data/plan_resource_repository.dart';
 import 'data/profile_repository.dart';
@@ -73,6 +72,7 @@ import 'seed/demo_commerce_seed.dart';
 import 'seed/demo_cycle_count_seed.dart';
 import 'seed/demo_decision_seed.dart';
 import 'seed/demo_french_reporting_seed.dart';
+import 'seed/demo_goods_abroad_seed.dart' show demoStartingViesChecks, seedDemoGoodsAbroadInvoice;
 import 'seed/demo_history_seed.dart';
 import 'seed/demo_logo.dart';
 import 'seed/demo_member_numbers_seed.dart';
@@ -245,6 +245,8 @@ class DemoFixture implements DemoSpaceParts {
     seedDemoNewcomers(workspaces, money, reservations, floorPlan, today); // #3674
     seedDemoYearOfResources(reservations, workspaces, today);
     finishDemoMoney(money, today);
+    // after the VAT of the other invoices: this one has none, and says why
+    seedDemoGoodsAbroadInvoice(money, today);
     seedDemoUseCases(workspaces: workspaces, floorPlan: floorPlan, money: money, now: today); // #3958
     seedDemoSites(workspaces, floorPlan);
     _seedDemoFeed(events, money, today);
@@ -398,7 +400,7 @@ class DemoFixture implements DemoSpaceParts {
   final DateTime seededAt;
 
   /// The last check of the VAT number of each member and customer.
-  final viesChecks = DemoViesChecks();
+  late final viesChecks = demoStartingViesChecks(seededAt);
 
   final DemoListings _listings;
   final DemoTwinSource _twinSource;
