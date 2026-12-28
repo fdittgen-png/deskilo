@@ -5,6 +5,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import '../../workspace/domain/member_note_refs.dart';
 import 'messenger_kinds.dart';
 
+/// The function of the server that judges what may go on in WhatsApp from a conversation.
+const whatsappHandoverRpc = 'whatsapp_handover_v1';
+
 /// What the server says about going on in WhatsApp from a conversation. A number that is missing, hidden or of somebody who
 /// blocked is one answer, [theirsMissing].
 enum WhatsappState {
@@ -45,9 +48,9 @@ class WhatsappHandover {
     this.messages = const {},
   });
 
-  /// The answer [raw] of `whatsapp_handover_v1`; what is missing in it or unknown offers nothing.
+  /// The answer [raw] of [whatsappHandoverRpc]; what is missing in it or unknown offers nothing.
   factory WhatsappHandover.fromJson(Map<String, Object?> json) {
-    final r = JsonReader(json, context: 'whatsapp_handover_v1');
+    final r = JsonReader(json, context: whatsappHandoverRpc);
     return WhatsappHandover(
       WhatsappState.fromWire(r.raw('state')),
       number: r.textOrAbsent('number') ?? '',

@@ -60,6 +60,13 @@ void main() {
     bool small() => tester.widget<ListTile>(find.byKey(const ValueKey('whatsapp-group-all'))).dense ?? false;
     expect(small(), isFalse);
     await choose('I am in');
+    expect(find.textContaining('reminded with your name'), findsOneWidget, reason: 'who is reminded later is said before');
+    await tester.tap(find.byKey(const ValueKey('whatsapp-group-joined-no')));
+    await tester.pumpAndSettle();
+    expect(small(), isFalse);
+    await choose('I am in');
+    await tester.tap(find.byKey(const ValueKey('whatsapp-group-joined-yes')));
+    await tester.pumpAndSettle();
     expect(small(), isTrue);
     await choose('I am not in any more');
     expect(small(), isFalse);

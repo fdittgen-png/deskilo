@@ -56515,7 +56515,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsWhatsappGroups =>
-      'chat, enlace del grupo, enlace de invitación, código QR, cartel';
+      'chat, enlace del grupo, enlace de invitación, código QR, cartel, clase, enviar mensaje, quitar miembro';
 
   @override
   String get seatDayAhead => 'Por venir';
@@ -78900,6 +78900,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get whatsappClassCancelled => 'Cancelado';
+
+  @override
+  String whatsappClassCancelledText(String what) {
+    return 'Cancelado: $what';
+  }
+
+  @override
+  String get whatsappClassChanged => 'Cambiado';
+
+  @override
+  String whatsappClassChangedText(String what) {
+    return 'Cambiado: $what';
+  }
+
+  @override
+  String get whatsappClassPlanned => 'Según lo previsto';
+
+  @override
   String get whatsappFieldLabel => 'Número de WhatsApp';
 
   @override
@@ -79245,6 +79264,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get whatsappHint => '+34 612 34 56 78';
 
   @override
+  String get whatsappJoinedAsk => '¿Indicar que usted está en el grupo?';
+
+  @override
+  String get whatsappJoinedWho =>
+      'Cuando el grupo ya no sea para usted, quien gestiona los grupos recibe un recordatorio con su nombre para sacarle del grupo. Puede retirarlo en cualquier momento.';
+
+  @override
   String get whatsappNotNow => 'Ahora no';
 
   @override
@@ -79287,6 +79313,27 @@ class AppLocalizationsEs extends AppLocalizations {
   String whatsappSavedTapAgain(String action) {
     return 'Su número está guardado. Toque de nuevo «$action».';
   }
+
+  @override
+  String get whatsappSendCopied => 'Copiado. Péguelo en el grupo.';
+
+  @override
+  String get whatsappSendMessages => 'Llevar los últimos mensajes';
+
+  @override
+  String get whatsappSendRestricted =>
+      'Solo algunas personas pueden abrir la página del enlace.';
+
+  @override
+  String get whatsappSendTitle => 'Llevar un texto al grupo de WhatsApp';
+
+  @override
+  String whatsappSendTo(String name) {
+    return 'Al grupo $name';
+  }
+
+  @override
+  String get whatsappSendWord => 'Enviar a WhatsApp';
 
   @override
   String whatsappShareAndAsk(String name) {
@@ -79335,6 +79382,44 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get whatsappTakeBack => 'Retirar';
+
+  @override
+  String whatsappTakeOut(String name, String group) {
+    return 'Sacar a $name del grupo $group';
+  }
+
+  @override
+  String get whatsappTakeOutDone => 'Hecho';
+
+  @override
+  String get whatsappTakeOutHint =>
+      'DesKilo no sabe quién está en el grupo de WhatsApp.';
+
+  @override
+  String whatsappTakeOutPlace(String name, String place, String group) {
+    return '$name ya no tiene plaza en $place. ¿Debe seguir $name en el grupo $group?';
+  }
+
+  @override
+  String get whatsappTakeOutSomebody => 'Alguien';
+
+  @override
+  String get whatsappTieHint =>
+      'Solo las personas a las que está destinado el grupo ven el camino.';
+
+  @override
+  String get whatsappTieLabel => 'Grupo de WhatsApp';
+
+  @override
+  String get whatsappTieMoved =>
+      'Otra persona lo ha cambiado mientras tanto. Mírelo otra vez.';
+
+  @override
+  String get whatsappTieNone => 'Ningún grupo';
+
+  @override
+  String get whatsappTieOff =>
+      'Este grupo está desactivado, así que nadie ve el camino.';
 
   @override
   String get whatsappTitle => 'WhatsApp';

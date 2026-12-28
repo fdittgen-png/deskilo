@@ -32,6 +32,7 @@ Sie möchten sehen, wer in Ihrem Workspace ist, wer heute da ist und wer gleich 
 - Es werden nur aktive Mitglieder aufgelistet, in alphabetischer Reihenfolge.
 - In der Liste steht keine E-Mail-Adresse. Administratoren und Inhaber finden eine Person über ihre Adresse und lesen sie auf der Seite der Person. Mitglieder sehen keine Adresse: Zwischen Mitgliedern bleibt der Kontakt freiwillig.
 - Die WhatsApp-Gruppen, die für Sie gedacht sind, stehen über der Liste. Ein Tipp öffnet die Gruppe in WhatsApp; im Menü der Zeile stehen **Ich bin dabei** und **Der Link funktioniert nicht**.
+- Wer **Ich bin dabei** sagt, wird später denen genannt, die die Gruppen verwalten, wenn die Gruppe nicht mehr für die Person gedacht ist. DesKilo fragt, bevor es das vermerkt.
 
 **Siehe auch:** [Die Seite eines Mitglieds](help:user.collaborate.member-page) · [Einem Mitglied schreiben](help:user.collaborate.contact)
 
@@ -370,6 +371,7 @@ Sie möchten alle Ihre Unterhaltungen in einer Liste, gleich zu welchem Betrieb 
 - Eine Nachricht, die Sie geschrieben haben, zeigt einen Haken, wenn sie zugestellt ist, und einen farbigen Doppelhaken, sobald sie gelesen wurde. Eine archivierte Unterhaltung behält ihren Verlauf. Eine stummgeschaltete bleibt still, wird aber weiter mitgezählt.
 - Aus dem Workspace führt **Meine Nachrichten öffnen** (in den Hinweisen) hierher.
 - In einem Gespräch zu zweit öffnet **In WhatsApp weiter** WhatsApp mit der Nummer der anderen Person, wenn Sie sie sehen dürfen. Den Text lesen und ändern Sie vorher. DesKilo erfährt nicht, was Sie dort schreiben.
+- Ein Gruppengespräch, das mit einer WhatsApp-Gruppe verbunden ist, zeigt **In WhatsApp weiter** denen, für die die Gruppe gedacht ist. Sie ändern den Text, kopieren ihn und fügen ihn in der Gruppe ein. Die letzten Nachrichten gehen nur mit, wenn Sie **Die letzten Nachrichten mitnehmen** einschalten. Wer das Gespräch verwaltet, wählt die Gruppe in dessen Details unter **WhatsApp-Gruppe**.
 - Zurück in DesKilo können Sie vermerken, dass es dort weiterging, oder aufschreiben, was vereinbart wurde. Ohne Ihre Antwort wird nichts eingetragen.
 - Sehen Sie keine Nummer, können Sie einmal in der Woche danach fragen und dabei Ihre eigene mit dieser einen Person teilen. **Ihre Nummer ist geteilt** im Gespräch nimmt das zurück.
 

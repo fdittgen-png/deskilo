@@ -74198,7 +74198,7 @@
   "@searchWordsSettingTakeOnMaxRows": {
     "description": "other words the setting for the lines of a file is found by, comma separated"
   },
-  "searchWordsWhatsappGroups": "chat, group link, invitation link, QR code, poster",
+  "searchWordsWhatsappGroups": "chat, group link, invitation link, QR code, poster, class, send message, remove member",
   "@searchWordsWhatsappGroups": {
     "description": "Other words people search for when they mean the WhatsApp groups in the settings."
   },
@@ -102375,6 +102375,36 @@
       }
     }
   },
+  "whatsappClassCancelled": "Cancelled",
+  "@whatsappClassCancelled": {
+    "description": "One of three ways to begin the text about a class: it does not take place."
+  },
+  "whatsappClassCancelledText": "Cancelled: {what}",
+  "@whatsappClassCancelledText": {
+    "description": "The text about a class that does not take place; what is the class with its day, time and room.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappClassChanged": "Changed",
+  "@whatsappClassChanged": {
+    "description": "One of three ways to begin the text about a class: it was changed."
+  },
+  "whatsappClassChangedText": "Changed: {what}",
+  "@whatsappClassChangedText": {
+    "description": "The text about a class that was changed; what is the class with its day, time and room.",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappClassPlanned": "As planned",
+  "@whatsappClassPlanned": {
+    "description": "One of three ways to begin the text about a class: nothing changed."
+  },
   "whatsappFieldLabel": "WhatsApp number",
   "@whatsappFieldLabel": {
     "description": "Label of the WhatsApp number input"
@@ -102793,6 +102823,14 @@
   "@whatsappHint": {
     "description": "Example number in international format; localized to a plausible local example"
   },
+  "whatsappJoinedAsk": "Say that you are in the group?",
+  "@whatsappJoinedAsk": {
+    "description": "The question before somebody marks themselves as being in a WhatsApp group."
+  },
+  "whatsappJoinedWho": "When the group is no longer meant for you, whoever manages the groups is reminded with your name to take you out. You can take this back at any time.",
+  "@whatsappJoinedWho": {
+    "description": "Says who is reminded, and with what, once the group is no longer for the person."
+  },
   "whatsappNotNow": "Not now",
   "@whatsappNotNow": {
     "description": "Puts the question for the number away"
@@ -102854,6 +102892,35 @@
         "type": "String"
       }
     }
+  },
+  "whatsappSendCopied": "Copied. Paste it in the group.",
+  "@whatsappSendCopied": {
+    "description": "Said after the text was copied, because WhatsApp takes no text with an invitation."
+  },
+  "whatsappSendMessages": "Take the last messages along",
+  "@whatsappSendMessages": {
+    "description": "The switch, off at the start, that adds the last messages of the conversation to the text."
+  },
+  "whatsappSendRestricted": "Only some people may open the page behind the link.",
+  "@whatsappSendRestricted": {
+    "description": "Stands beside a link to a page not everybody of the group may open."
+  },
+  "whatsappSendTitle": "Take a text to the WhatsApp group",
+  "@whatsappSendTitle": {
+    "description": "The title of the sheet that takes a text to a WhatsApp group."
+  },
+  "whatsappSendTo": "To the group {name}",
+  "@whatsappSendTo": {
+    "description": "Names the only WhatsApp group the text can go to.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappSendWord": "Send to WhatsApp",
+  "@whatsappSendWord": {
+    "description": "The button on the page of a class that prepares a text about it for a WhatsApp group."
   },
   "whatsappShareAndAsk": "Share my number with {name} and ask for theirs",
   "@whatsappShareAndAsk": {
@@ -102925,6 +102992,65 @@
   "whatsappTakeBack": "Take back",
   "@whatsappTakeBack": {
     "description": "Ends the share of the own number"
+  },
+  "whatsappTakeOut": "Take {name} out of the group {group}",
+  "@whatsappTakeOut": {
+    "description": "A line of What needs you: somebody is no longer meant for a WhatsApp group.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappTakeOutDone": "Done",
+  "@whatsappTakeOutDone": {
+    "description": "The button that says somebody was taken out of the WhatsApp group."
+  },
+  "whatsappTakeOutHint": "DesKilo does not know who is in the WhatsApp group.",
+  "@whatsappTakeOutHint": {
+    "description": "Under the line that asks to take somebody out of a WhatsApp group."
+  },
+  "whatsappTakeOutPlace": "{name} has no place in {place} any more. Is {name} still to be in the group {group}?",
+  "@whatsappTakeOutPlace": {
+    "description": "A line of What needs you, softer: somebody had no place in a class, a course or an activity for 14 days.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      },
+      "group": {
+        "type": "String"
+      }
+    }
+  },
+  "whatsappTakeOutSomebody": "Somebody",
+  "@whatsappTakeOutSomebody": {
+    "description": "Stands for the name in the line about a WhatsApp group when the name of the person is not known."
+  },
+  "whatsappTieHint": "Only the people the group is meant for see the way into it.",
+  "@whatsappTieHint": {
+    "description": "Under the choice of the WhatsApp group of a conversation."
+  },
+  "whatsappTieLabel": "WhatsApp group",
+  "@whatsappTieLabel": {
+    "description": "The choice of the WhatsApp group a conversation goes on in."
+  },
+  "whatsappTieMoved": "Somebody else changed this in the meantime. Please look at it once more.",
+  "@whatsappTieMoved": {
+    "description": "Said when two administrators change the WhatsApp group of a conversation at once."
+  },
+  "whatsappTieNone": "No group",
+  "@whatsappTieNone": {
+    "description": "The choice that ties a conversation to no WhatsApp group."
+  },
+  "whatsappTieOff": "This group is switched off, so nobody sees the way into it.",
+  "@whatsappTieOff": {
+    "description": "Under the choice when the chosen WhatsApp group is switched off."
   },
   "whatsappTitle": "WhatsApp",
   "@whatsappTitle": {

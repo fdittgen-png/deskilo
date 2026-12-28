@@ -24,6 +24,7 @@ import '../../domain/workspace_readiness.dart';
 import '../../providers/attention_providers.dart';
 import '../../providers/workspace_providers.dart';
 import '../feature_names.dart';
+import 'attention_leaver_row.dart';
 import 'local_setup_views.dart' show eventTypeWord;
 import 'workspace_readiness_card.dart' show readinessAreaLabel;
 
@@ -199,6 +200,7 @@ class AttentionRow extends ConsumerWidget {
     final theme = Theme.of(context);
     // English only where no localization is installed (a bare test app).
     final l10n = context.l10n;
+    if (item.leaver != null) return AttentionLeaverRow(item: item, onOpen: () => AttentionRow.open(context, ref, item));
     return ListTile(
       key: const ValueKey('attention-chevron-right'),
       contentPadding: EdgeInsets.zero,
@@ -323,6 +325,7 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
         l10n.attentionAnswerRightsRequests(item.count),
       AttentionAction.answerLinkRequests =>
         l10n.attentionAnswerLinkRequests(item.count),
+      AttentionAction.takeOutOfGroup => leaverSentence(l10n, item.leaver, ''),
       AttentionAction.renewAssistantAccess =>
         l10n.attentionRenewAssistantAccess,
       AttentionAction.takeOfferedPlaces =>
@@ -471,6 +474,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.receiveTransfers => '/stock/transfers',
       AttentionAction.answerRightsRequests => '/members/privacy',
       AttentionAction.answerLinkRequests => '/settings/customer-links',
+      AttentionAction.takeOutOfGroup => '/workspace-settings',
       AttentionAction.renewAssistantAccess => '/assistants/connect',
       AttentionAction.takeOfferedPlaces => Routes.sessionBooking,
       AttentionAction.checkLostBookings => Routes.reserve,

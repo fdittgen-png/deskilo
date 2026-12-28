@@ -1389,6 +1389,7 @@ You want to see who is in your workspace, who is here today and who is about to 
 - Only active members are listed, in alphabetical order.
 - No e-mail address stands in the list. Administrators and owners find a person by their address and read it on the person's own page. Members see no address: between members, contact stays opt-in.
 - The WhatsApp groups meant for you stand above the list. A tap opens the group in WhatsApp; the menu of the line holds **I am in** and **The link does not work**.
+- Who says **I am in** is later named to those who manage the groups when the group is no longer meant for them. DesKilo asks before it notes that.
 
 **See also:** [A member's page](#a-members-page) · [Writing to a member](#writing-to-a-member)
 
@@ -1727,6 +1728,7 @@ You want all your conversations in one list, whichever business or server they b
 - A message you wrote shows a tick when delivered and a coloured double tick once read. An archived conversation keeps its history. A muted one stays silent but is still counted.
 - From the workspace, **Open my messenger** (in Alerts) leads here.
 - In a conversation of two, **Go on in WhatsApp** opens WhatsApp with the other person's number, when they let you see it. You read and change the text first. DesKilo does not learn what you write there.
+- A group conversation tied to a WhatsApp group shows **Go on in WhatsApp** to those the group is meant for. You change the text, copy it and paste it in the group. The last messages go along only when you switch on **Take the last messages along**. An administrator of the conversation chooses the group in its details, under **WhatsApp group**.
 - Back in DesKilo you can note that you went on there, or write down what was agreed. Without your answer nothing is written.
 - If you see no number, you can ask for it once a week, and share your own with this one person at the same time. **Your number is shared** in the conversation takes it back.
 
@@ -6979,6 +6981,8 @@ You have one or more WhatsApp groups, and each person should find the ones meant
 
 - Each group is shown above the list of members, and only to the people it is for. Nobody else learns its name or its link.
 - The QR code leads to a page of DesKilo, which looks each time whether the group is meant for the person. A print stays right when you replace the link.
+- The sheet of a class in the shop and its entry in the **Timetable** show the group meant for the person. Whoever may change the class finds **Send to WhatsApp** there: a text with the class, the day, the time and the room, **As planned**, **Changed** or **Cancelled**. It names nobody who takes part. Copy it, open WhatsApp and paste it.
+- When somebody who said **I am in** leaves, loses the role or has had no place in the class for 14 days, **What needs you** tells you to take them out of the group in WhatsApp. DesKilo does not know who is in the group and takes nobody out. Tap **Done** afterwards.
 - If you reset the link in WhatsApp, the old one stops working: enter the new one here. Do that too when a group for everybody becomes one for some.
 - The line of a group says how many people report that its link does not work.
 - **Older versions of the app** know one group only. The link of the group you choose there is also shown by them to people whose membership still waits or is paused. **None** shows them no link.

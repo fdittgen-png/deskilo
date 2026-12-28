@@ -1331,6 +1331,7 @@ Vous voulez voir qui fait partie de votre espace, qui est là aujourd'hui et qui
 - Seuls les membres actifs sont listés, par ordre alphabétique.
 - La liste ne montre aucune adresse e-mail. Les administrateurs et les propriétaires trouvent une personne par son adresse et la lisent sur la page de cette personne. Les membres ne voient aucune adresse : entre membres, le contact reste facultatif.
 - Les groupes WhatsApp qui vous sont destinés se trouvent au-dessus de la liste. Un appui ouvre le groupe dans WhatsApp ; le menu de la ligne contient **J'en fais partie** et **Le lien ne fonctionne pas**.
+- Si vous dites **J'en fais partie**, votre nom est donné plus tard à celles et ceux qui gèrent les groupes quand le groupe ne vous est plus destiné. DesKilo demande avant de le noter.
 
 **Voir aussi:** [La page d'un membre](help:user.collaborate.member-page) · [Écrire à un membre](help:user.collaborate.contact)
 
@@ -1655,6 +1656,7 @@ Vous voulez toutes vos conversations dans une seule liste, quelle que soit l'ent
 - Un message que vous avez écrit affiche une coche lorsqu'il est remis et une double coche en couleur une fois lu. Une conversation archivée garde son historique. Une conversation en sourdine reste silencieuse mais est toujours comptée.
 - Depuis l'espace, **Ouvrir ma messagerie** (dans Alertes) mène ici.
 - Dans une conversation à deux, **Continuer sur WhatsApp** ouvre WhatsApp avec le numéro de l'autre personne, si elle vous le laisse voir. Vous lisez et modifiez le texte avant. DesKilo ne sait pas ce que vous y écrivez.
+- Une conversation de groupe liée à un groupe WhatsApp montre **Continuer sur WhatsApp** aux personnes à qui ce groupe s'adresse. Vous modifiez le texte, le copiez et le collez dans le groupe. Les derniers messages ne partent avec lui que si vous activez **Emporter les derniers messages**. Qui administre la conversation choisit le groupe dans ses détails, sous **Groupe WhatsApp**.
 - De retour dans DesKilo, vous pouvez noter que vous avez continué là-bas, ou écrire ce qui a été convenu. Sans votre réponse, rien n'est écrit.
 - Si vous ne voyez pas de numéro, vous pouvez le demander une fois par semaine et partager en même temps le vôtre avec cette seule personne. **Votre numéro est partagé**, dans la conversation, permet de le reprendre.
 
@@ -6663,6 +6665,8 @@ Vous avez un ou plusieurs groupes WhatsApp, et chaque personne doit trouver ceux
 
 - Chaque groupe se trouve au-dessus de la liste des membres, et seulement pour les personnes à qui il s'adresse. Personne d'autre n'apprend son nom ni son lien.
 - Le code QR mène à une page de DesKilo, qui vérifie chaque fois si le groupe s'adresse à la personne. Une affiche reste valable quand vous remplacez le lien.
+- La fiche d'un cours à la réservation et son entrée dans l'**Emploi du temps** montrent le groupe destiné à la personne. Qui peut modifier le cours y trouve **Envoyer dans WhatsApp** : un texte avec le cours, le jour, l'heure et la salle, **Comme prévu**, **Modifié** ou **Annulé**. Il ne nomme aucun participant. Copiez-le, ouvrez WhatsApp et collez-le.
+- Quand une personne qui a dit **J'en fais partie** s'en va, perd son rôle ou n'a plus de place dans le cours depuis 14 jours, **Ce qui vous attend** vous dit de la retirer du groupe dans WhatsApp. DesKilo ne sait pas qui est dans le groupe et ne retire personne. Touchez ensuite **Fait**.
 - Si vous réinitialisez le lien dans WhatsApp, l'ancien ne fonctionne plus : saisissez le nouveau ici. Faites-le aussi quand un groupe ouvert à tous ne l'est plus que pour certains.
 - La ligne d'un groupe dit combien de personnes signalent que son lien ne fonctionne pas.
 - Les **Anciennes versions de l'application** ne connaissent qu'un seul groupe. Elles montrent aussi le lien du groupe choisi là aux personnes dont l'adhésion est en attente ou suspendue. Avec **Aucun**, elles ne montrent aucun lien.
@@ -12558,7 +12562,7 @@ Vous décidez lesquels de ces canaux existent dans votre espace, et à qui l'on 
 1. Ouvrez [Fonctionnalités](help:user.features.switch) et vérifiez les interrupteurs de notification : **Notifications push**, **Notifications entre membres**, **Onglet Événements**, **Regroupement des notifications**, **Relances de paiement**, **Relances de paiement automatiques** et **Intégration WhatsApp**.
 2. Réglez les [règles de validation](help:user.validation.overview) : pour chaque type de demande, combien de validations sont requises et qui peut les donner. Cela décide qui est sollicité, et donc qui voit une décision en attente.
 3. Décidez si la demande d'un administrateur ou d'un propriétaire se règle d'elle-même ; voir [Valider automatiquement la demande d'un administrateur](help:user.validation.auto-validate-admin) et [Valider automatiquement la demande d'un propriétaire](help:user.validation.auto-validate-owner). Une demande déjà réglée ne prévient personne.
-4. Rédigez le message d'invitation que reçoivent les membres, et ajoutez vos groupes WhatsApp ; voir [Message d'invitation](help:user.workspace.settings.invitation-message) et [Groupe WhatsApp](help:user.workspace.settings.whatsapp-group).
+4. Rédigez le message d'invitation que reçoivent les membres, et ajoutez vos groupes WhatsApp ; voir [Message d'invitation](help:user.workspace.settings.invitation-message) et [Groupe WhatsApp](help:user.workspace.settings.whatsapp-group). Un groupe peut être pour tout le monde, pour certains rôles ou pour les personnes d'un cours ; les nouvelles d'un cours partent alors vers son groupe depuis l'**Emploi du temps**.
 5. Activez **Demandes de suppression de réservation** si les membres peuvent demander à supprimer une réservation passée ou déjà enregistrée : quelqu'un devra alors répondre.
 
 **Bon à savoir**

@@ -44,3 +44,22 @@ Future<void> showWhatsappLinkAdvice(BuildContext context) {
     ),
   );
 }
+
+/// Says who is reminded once the group is no longer for the person, and asks whether they want to say that they are in it.
+Future<bool> askWhatsappGroupJoined(BuildContext context) async {
+  final l10n = context.l10n;
+  final sure = await showAppDialog<bool>(
+    context: context,
+    builder: (context) => AlertDialog(
+      key: const ValueKey('whatsapp-group-joined-ask'),
+      scrollable: true,
+      title: Text(l10n.whatsappJoinedAsk),
+      content: Text(l10n.whatsappJoinedWho),
+      actions: [
+        TextButton(key: const ValueKey('whatsapp-group-joined-no'), onPressed: () => Navigator.of(context).pop(false), child: Text(l10n.commonCancel)),
+        FilledButton(key: const ValueKey('whatsapp-group-joined-yes'), onPressed: () => Navigator.of(context).pop(true), child: Text(l10n.whatsappGroupMenuJoined)),
+      ],
+    ),
+  );
+  return sure ?? false;
+}
