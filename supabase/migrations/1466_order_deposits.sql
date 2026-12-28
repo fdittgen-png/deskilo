@@ -292,6 +292,7 @@ declare
   v_amount bigint;
   v_digits int;
   v_lang text;
+  v_word text;
   v_subject text;
   v_label text;
   v_split jsonb;
@@ -313,10 +314,11 @@ begin
   end if;
   select public.currency_minor_digits(w.currency_code), nullif(w.default_locale, '') into v_digits, v_lang
     from public.workspaces w where w.id = p_order.workspace_id;
-  v_subject := coalesce('{"fr": "commande ", "de": "Auftrag ", "es": "pedido ", "it": "ordine "}'::jsonb ->> lower(left(coalesce(v_lang, 'en'), 2)), 'order ')
-               || p_order.reference;
+  -- null for the words in English, whose share is written with a point
+  v_word := '{"fr": "commande ", "de": "Auftrag ", "es": "pedido ", "it": "ordine "}'::jsonb ->> lower(left(coalesce(v_lang, 'en'), 2));
+  v_subject := coalesce(v_word, 'order ') || p_order.reference;
   if p_percent is not null then
-    v_subject := v_subject || ' (' || case when lower(left(coalesce(v_lang, 'en'), 2)) in ('fr', 'de', 'es', 'it')
+    v_subject := v_subject || ' (' || case when v_word is not null
       then replace(trim_scale(p_percent)::text, '.', ',') else trim_scale(p_percent)::text end || ' %)';
   end if;
   v_label := public.deposit_document_label(v_subject, v_lang, public.quote_deposit_is_arrhes(p_order.workspace_id, p_order.subject_member_id));
