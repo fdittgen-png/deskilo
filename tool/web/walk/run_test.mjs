@@ -446,8 +446,9 @@ await test('a control that the edge of its list cuts is not measured there, howe
 /**
  * A form the runner can measure without a browser. [lost] empties it on the way, [reached] says where its button is. Its
  * list is 400 high, holds 1000 and stands scrolled down at first; "Pick" is [pick] high at 700 and cut by the list's end.
+ * With [stale] there is "All" too: the list's end cuts it to 6, and it still says 6 once it is scrolled into view.
  */
-function form({ lost = false, reached = () => true, pick = 48 } = {}) {
+function form({ lost = false, reached = () => true, pick = 48, stale = false } = {}) {
   const at = { width: 1440, height: 900 };
   const asked = { sizes: [], looks: 0 };
   let name = 'Atelier Nord';
@@ -463,7 +464,8 @@ function form({ lost = false, reached = () => true, pick = 48 } = {}) {
         return to > from ? [node(text, from + 100, { height: to - from, areas, pane: list, ...more })] : [];
       };
       return { ...at, document: at.width, strips: [], panes: [{ id: 'list', holds: 1000, top, ...list }],
-        nodes: [...inView('Name', 0, 56, { role: 'field', value: name }), ...inView('Pick', 700, pick), node('Save', 600, { height: 48 })] };
+        nodes: [...inView('Name', 0, 56, { role: 'field', value: name }), ...inView('Pick', 700, pick), node('Save', 600, { height: 48 }),
+          ...(stale && top < 400 ? [node('All', 494 - top, { height: 6, areas, pane: list })] : [])] };
     },
     scroll: async (id, step) => { const from = top; top = Math.min(600, Math.max(0, top + step)); return top !== from; },
     resize: async ({ width, height }) => { asked.sizes.push(width); Object.assign(at, { width, height }); if (lost && width === 390) name = ''; },
@@ -477,6 +479,8 @@ await test('a form is looked at from its top to its end at the three sizes, and 
   const met = await measureForm(page, { form: 'Customer', button: 'Save' });
   assert.deepEqual([met.faults, met.cut, met.names], [[], [], ['Name', 'Save', 'Pick']]);
   assert.deepEqual(page.asked.sizes, [390, 768, 1440, 1440]);
+  const moved = await measureForm(form({ stale: true }), { form: 'Customer' });
+  assert.deepEqual([moved.faults, moved.cut], [[], ['390 All', '768 All', '1440 All']]);
   assert.deepEqual((await measureForm(form({ pick: 32 }), { form: 'Customer' })).faults.map((f) => f.size + ' ' + f.says), ['390x844 "Pick" is 100 by 32']);
 });
 
