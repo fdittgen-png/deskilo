@@ -6,12 +6,15 @@
 import 'dart:developer' show reachabilityBarrier;
 
 import 'package:deskilo/app/app.dart';
-import 'package:flutter/material.dart' show Scaffold;
+import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/demo/presentation/demo_workspace.dart';
+import 'package:flutter/material.dart' show EditableText, Scaffold, ScaffoldMessenger, Size, SnackBar;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../helpers/demo_journey.dart';
+import '../helpers/screens/demo_journeys.dart' show pumpDemo;
 
 final _number = Provider<int>((ref) => 1, name: 'number');
 
@@ -38,23 +41,56 @@ void main() {
     _built['the container'] = WeakReference(container);
   });
 
-  // Twice, because the app that was started last may stay: a few places of the app remember the router of now.
-  for (final time in ['first', 'last']) {
-    testWidgets('a test starts the whole app and ends, the $time time', (tester) async {
-      final journey = DemoJourney.start();
-      addTearDown(journey.dispose);
-      await tester.pumpWidget(UncontrolledProviderScope(container: journey.root, child: const DeskiloRoot()));
-      for (var i = 0; i < 10; i++) {
-        await tester.pump(const Duration(milliseconds: 100));
-      }
-      expect(find.byType(DeskiloApp), findsOneWidget);
-      _built['the $time app'] = WeakReference(journey.root);
-      if (time == 'first') {
-        _built['its router'] = WeakReference(GoRouter.of(tester.element(find.byType(Scaffold).first)));
-        _built['the data of its Demo'] = WeakReference(journey.fixture);
-      }
-    });
-  }
+  /// The bare start of the app, the [time] time in this file; the parts of the first one are followed as well.
+  void start(String time) => testWidgets('a test starts the whole app and ends, the $time time', (tester) async {
+    // a wide window, whose first page has no bar at its end
+    tester.view.physicalSize = const Size(1440, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final journey = DemoJourney.start();
+    addTearDown(journey.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: journey.root, child: const DeskiloRoot()));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.byType(DeskiloApp), findsOneWidget);
+    _built['the $time app'] = WeakReference(journey.root);
+    if (time == 'first') {
+      _built['its router'] = WeakReference(GoRouter.of(tester.element(find.byType(Scaffold).first)));
+      _built['the data of its Demo'] = WeakReference(journey.fixture);
+    }
+  });
+
+  start('first');
+
+  // A field for text asks the device for the actions it offers on a text.
+  testWidgets('a test opens a page with a field to search in and ends', (tester) async {
+    final journey = await pumpDemo(tester, openHub: false, size: const Size(1440, 1000));
+    ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider).go('/money/purchase-orders');
+    for (var i = 0; i < 15; i++) {
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+    expect(find.byType(EditableText), findsWidgets);
+    _built['the app with a field'] = WeakReference(journey.root);
+    _built['the data of its Demo with a field'] = WeakReference(journey.fixture);
+  });
+
+  // The Demo starts anew with a notice on the screen, and the screen of the notice is gone before the notice has closed. No
+  // page with a bar at its end comes after it: such a bar tidies the notices up as well.
+  testWidgets('a test ends while a notice stands on the screen', (tester) async {
+    final journey = await pumpDemo(tester);
+    await tester.tap(find.byKey(DemoControls.resetKey));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(DemoControls.resetConfirmKey));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(find.byType(SnackBar), findsOneWidget);
+    _built['the app with a notice'] = WeakReference(journey.root);
+    _built['the screen of the notice'] = WeakReference(ScaffoldMessenger.of(tester.element(find.byType(SnackBar))));
+  });
+
+  // The app that was started last may stay: a few places of the app remember the router of now.
+  start('last');
 
   test('afterwards nobody holds any of them', () async {
     await _tidy(3);
