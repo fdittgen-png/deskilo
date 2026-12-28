@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // Writing what is missing before goods that cross a border can be invoiced.
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../application/goods_abroad_commands.dart';
@@ -11,6 +12,7 @@ import 'billing_customer_providers.dart' show billingCustomersWithOneTimeProvide
 import 'credit_providers.dart' show moneyClientProvider;
 import 'customer_address_providers.dart' show customerAddressesProvider;
 import 'customer_contact_providers.dart' show CustomerKey;
+import 'vat_declaration_providers.dart' show businessTaxesProvider;
 
 /// Where a confirmed home VAT and a missing country are written.
 final goodsAbroadRepositoryProvider = Provider<GoodsAbroadRepository>(
@@ -24,8 +26,9 @@ final goodsAbroadFactsProvider = FutureProvider.autoDispose.family<GoodsAbroadFa
   retry: (_, _) => null,
 );
 
-/// What the form of a quote or an order reads of a customer: the facts and, where goods are delivered, the saved addresses.
-typedef GoodsFormReads = ({GoodsAbroadFacts facts, List<CustomerAddress> addresses});
+/// What the form of a quote or an order reads of a customer: the facts and, where goods are delivered, the saved addresses;
+/// with the business's own tax reference, which knows a country under both of its codes.
+typedef GoodsFormReads = ({GoodsAbroadFacts facts, List<CustomerAddress> addresses, TaxReferenceSet taxes});
 
 /// The reads of a form for one customer, together, so that neither is shown without the other. Null where nothing is known.
 final goodsFormReadsProvider = FutureProvider.autoDispose
@@ -34,13 +37,15 @@ final goodsFormReadsProvider = FutureProvider.autoDispose
       (ref, key) async {
         final (:workspaceId, :subjectId) = key.customer;
         final facts = await ref.watch(goodsAbroadFactsProvider(key.customer).future);
-        if (facts == null) return null;
+        final taxes = await ref.watch(businessTaxesProvider.future);
+        if (facts == null || taxes == null) return null;
         const none = <CustomerAddress>[];
-        if (!key.delivered) return (facts: facts, addresses: none);
+        if (!key.delivered) return (facts: facts, addresses: none, taxes: taxes);
         final customers = await ref.watch(billingCustomersWithOneTimeProvider(workspaceId).future);
         // a member of the business is no billing customer and has no saved addresses to read
-        if (!customers.any((c) => c.subjectId == subjectId)) return (facts: facts, addresses: none);
-        return (facts: facts, addresses: await ref.watch(customerAddressesProvider(key.customer).future));
+        if (!customers.any((c) => c.subjectId == subjectId)) return (facts: facts, addresses: none, taxes: taxes);
+        final addresses = await ref.watch(customerAddressesProvider(key.customer).future);
+        return (facts: facts, addresses: addresses, taxes: taxes);
       },
       retry: (_, _) => null,
     );

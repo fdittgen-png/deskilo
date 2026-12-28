@@ -31,10 +31,8 @@ import '../../domain/billing_customer.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/line_numbering.dart';
 import '../../domain/order_project_choice.dart';
-import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/customer_order_providers.dart';
-import '../../providers/goods_abroad_providers.dart' show goodsAbroadFactsProvider;
 import '../../providers/line_price_provider.dart';
 import '../../providers/money_providers.dart' show invoicingBusinessProvider;
 import '../../providers/payment_term_profile_providers.dart' show paymentTermProfilesOnProvider;
@@ -174,7 +172,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
         _form.goodsSaid = read?.draft?.goodsAbroad?.said ?? _form.goodsSaid;
         // a one-time customer is the order's from its first save: later saves name it
         _form.doc.subject ??= read?.subjectId;
-        if (input.oneTimeParty != null) ref..invalidate(billingCustomersProvider(workspaceId))..invalidate(goodsAbroadFactsProvider);
+        if (input.oneTimeParty != null) unawaited(savedTo(ref, const ['billing_customers']));
         // the page's close now leads to the order it made
         if (mounted) setState(() {});
         ref.invalidate(customerOrdersProvider(workspaceId));

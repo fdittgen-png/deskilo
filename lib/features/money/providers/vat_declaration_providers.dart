@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -29,6 +30,13 @@ Future<List<VatDeclaration>> vatDeclarations(Ref ref) async {
   if (workspaceId == null) return const [];
   return repository.fetchVatDeclarations(workspaceId);
 }
+
+/// The tax reference of the open business, waited for: null while no business is open.
+final businessTaxesProvider = FutureProvider.autoDispose<TaxReferenceSet?>(
+  name: 'businessTaxesProvider',
+  (ref) async => (await ref.watch(workspaceContextProvider.future))?.taxReference.set,
+  retry: (_, _) => null, // the context it reads is asked again by itself
+);
 
 /// #2357 — saving the filing file of a return, for the space as it is.
 @riverpod

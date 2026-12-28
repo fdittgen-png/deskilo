@@ -182,7 +182,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
         // whether orders may be delivered in parts, as the space's settings say
         ..policies.business = (() => partialDeliveryOfBusiness(_whileOpen(ref, () => ref.read(activeSettingsProvider))))
         // whether they bear delivery charges
-        ..policies.businessCharges = (() => deliveryChargesOfBusiness(_whileOpen(ref, () => ref.read(activeSettingsProvider))))
+        ..policies.businessCharges =
+            (() => deliveryChargesOfBusiness(_whileOpen(ref, () => ref.read(activeSettingsProvider))))
         // and how the goods of a new quote or order change hands
         ..handoverMode = (() => defaultDeliveryModeOf(_whileOpen(ref, () => ref.read(activeSettingsProvider)))),
     ),
