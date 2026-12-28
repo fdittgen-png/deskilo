@@ -43,6 +43,9 @@ class DemoOrderRow {
   /// What the deposit that stands on its quote says, read anew at each view; null without one.
   Map<String, Object?>? deposit;
 
+  /// What the space's money says of the payments and deposits of this order, read anew at each view; null without a money.
+  Map<String, Object?>? prepaid;
+
   /// #4880 -- the invoice draft prepared in the space's money, and the digest a changed total is reviewed against.
   String? draft;
 
@@ -69,7 +72,7 @@ class DemoOrderRow {
   /// The payment of the order's invoice, as the server answers it: none without an invoice; with one, what was paid
   /// ([paidMinor], never above what is owed) and what is still open of the total of the revision in force, less its
   /// credit notes. A cancelled invoice counts for nothing. The advances are said beside it.
-  Map<String, Object?> get paymentJson => {..._invoicePaymentJson, ..._advancesJson};
+  Map<String, Object?> get paymentJson => {..._invoicePaymentJson, ..._advancesJson, ...?prepaid};
 
   /// What the confirmed payments recorded before the invoice still hold, and what awaits its confirmation.
   Map<String, Object?> get _advancesJson {
@@ -106,7 +109,8 @@ class DemoOrderRow {
 }
 
 /// One payment recorded from a Demo order before its invoice, under the request that recorded it. It waits for its
-/// confirmation, as on the server; only a seed confirms one.
+/// confirmation, as on the server, where the space's money knows it as the credit [creditId]; only a seed lays one down
+/// confirmed.
 class DemoOrderAdvance {
   DemoOrderAdvance({required this.paymentId, required this.requestId, required this.input, this.confirmed = false});
 
@@ -114,6 +118,12 @@ class DemoOrderAdvance {
   final String requestId;
   final OrderPaymentInput input;
   final bool confirmed;
+
+  /// The credit in the ledger it became with its confirmation; null while it waits.
+  String? creditId;
+
+  /// What its deposit invoice could not be made for, by the issuer's keys; null when nothing was missing.
+  List<String>? depositMissing;
 
   int get amountMinor => input.amountMinor;
 

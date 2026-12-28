@@ -39827,6 +39827,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String orderBelowDeposits(String amount) {
+    return 'The new total is $amount below the deposit invoices of this order. Cancel one of them with a credit note first, then confirm the change.';
+  }
+
+  @override
   String get orderCancelAction => 'Cancel the order';
 
   @override
@@ -39928,6 +39933,81 @@ class AppLocalizationsEn extends AppLocalizations {
   String orderDeliveryUnknown(String word) {
     return 'Unknown delivery state: $word';
   }
+
+  @override
+  String orderDepositCannotBeMade(String missing) {
+    return 'The deposit invoice cannot be made yet. Missing: $missing. The payment can be recorded all the same, and the invoice made later.';
+  }
+
+  @override
+  String get orderDepositCompleteBusiness => 'Complete the business\'s details';
+
+  @override
+  String get orderDepositCompleteCustomer => 'Complete the customer';
+
+  @override
+  String orderDepositLine(String amount, String vat) {
+    return '$amount, of which $vat VAT';
+  }
+
+  @override
+  String get orderDepositMake => 'Make the deposit invoice';
+
+  @override
+  String orderDepositMissingFor(String amount, String missing) {
+    return '$amount received. The deposit invoice is not made yet, because this is missing: $missing.';
+  }
+
+  @override
+  String get orderDepositNotMade => 'The deposit invoice was not made.';
+
+  @override
+  String orderDepositOpen(String amount) {
+    return '$amount open';
+  }
+
+  @override
+  String get orderDepositPaymentHint =>
+      'Once the payment is confirmed, it gets a deposit invoice of its own. The final invoice takes it off.';
+
+  @override
+  String orderDepositPaymentWaits(String number) {
+    return 'A payment on the deposit invoice $number of this order waits for its confirmation. Nothing more is recorded until then.';
+  }
+
+  @override
+  String orderDepositUnpaidNamed(String number, String amount) {
+    return 'The deposit invoice $number of this order is not paid: $amount is open. The payment is recorded on that invoice.';
+  }
+
+  @override
+  String get orderDepositUnread =>
+      'Whether this payment makes a deposit invoice could not be read. Nothing is recorded yet.';
+
+  @override
+  String get orderDepositVatChanged =>
+      'The VAT of the deposit invoice changed since it was shown. Nothing is recorded yet: check the new amount and record the payment again.';
+
+  @override
+  String get orderDepositWhenConfirmed =>
+      'Its deposit invoice is made when the payment is confirmed.';
+
+  @override
+  String orderDepositWillBeMade(String amount, String vat) {
+    return 'A deposit invoice over $amount is made, with $vat VAT.';
+  }
+
+  @override
+  String orderDepositWillBeMadeNoVat(String amount) {
+    return 'A deposit invoice over $amount is made, without VAT.';
+  }
+
+  @override
+  String get orderDepositsStand =>
+      'The order is cancelled, and these deposit invoices still stand. If the money is given back, cancel them with a credit note.';
+
+  @override
+  String get orderDepositsTitle => 'Deposits';
 
   @override
   String orderDiscountAboveMost(String percent) {
@@ -40117,6 +40197,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'The answer to the payment sent first was lost, and it may already be recorded. Nothing more was recorded now. Go back to the order and look at its payments before you record another one.';
+
+  @override
+  String get orderPaymentBack => 'Back to the order';
+
+  @override
   String get orderPaymentMethodFact =>
       'the payment method, which is one of the methods of the list';
 
@@ -40136,9 +40223,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPaymentMethodNone => 'None';
 
   @override
+  String get orderPaymentNotRecorded => 'The payment was not recorded.';
+
+  @override
   String orderPaymentUnpaid(String amount) {
     return 'Unpaid · $amount open';
   }
+
+  @override
+  String get orderPaymentUnreached =>
+      'The answer did not come back, so it is not known whether the payment was recorded. Press the button again without changing anything: the same payment is never recorded twice. Or go back to the order to see where it stands.';
 
   @override
   String get orderPaymentVoid => 'Invoice cancelled';
@@ -50718,6 +50812,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Open the stock';
+
+  @override
+  String get refusalOrderDepositUnpaid =>
+      'A deposit invoice of this order is still unpaid. Record the payment on that invoice.';
 
   @override
   String get refusalPayableHeld =>

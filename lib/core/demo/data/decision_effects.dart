@@ -107,6 +107,7 @@ void wireDecisionEffects(
 
   events
     ..beforeRejecting = ((e) => demoRefuseTakenCredit(money, e))
+    ..beforeConfirming = ((e) => demoRefuseClosedPayment(money, e))
     ..onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
     _refundDecided(money, e, accepted: accepted);
@@ -133,6 +134,7 @@ void wireDecisionEffects(
         final credit = ledger(e, LedgerKind.credit, LedgerCategory.payment, intOf(e.payload['amount_cents']),
             note, occurredOn: DateTime.tryParse(e.payload['paid_on'] as String? ?? ''));
         await _applyDeclared(money, e, credit, note, intOf(e.payload['amount_cents']));
+        await money.onPaymentCredited?.call(e.id, credit);
       case EventType.expense:
         ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']), _expenseNote(e));
       case EventType.quota:

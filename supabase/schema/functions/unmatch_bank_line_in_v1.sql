@@ -25,6 +25,7 @@ begin
     raise exception 'a request id is required' using errcode = 'DKB02';
   end if;
   -- The order of the locks is fixed: the line, the invoice, its links.
+  perform public.order_payment_hold((select l.payment_ledger_id from public.bank_statement_lines l where l.id = p_line_id));
   select * into v_line from public.bank_statement_lines where id = p_line_id for update;
   -- The same request again answers what it answered and changes nothing.
   select * into v_done from public.bank_line_unmatches

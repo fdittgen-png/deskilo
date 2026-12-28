@@ -20,10 +20,13 @@ import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/page_more_menu.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../application/quote_deposit_commands.dart';
 import '../../domain/customer_order.dart';
 import '../../domain/customer_quote.dart';
 import '../../domain/previewed_document.dart';
+import '../../providers/customer_order_providers.dart' show orderDepositCommandProvider;
 import '../../providers/customer_quote_providers.dart';
+import '../orders/order_text.dart' show orderRefusalText;
 import '../screens/money_view_data.dart';
 import '../standalone/invoice_from_document_sheet.dart';
 import 'quote_text.dart';
@@ -35,30 +38,37 @@ const _usualShare = '30';
 bool _quoteTakesDeposit(CustomerQuote quote) =>
     quote.status == QuoteStatus.accepted && quote.draft == null && quote.invoiceId == null && quote.deposit == null;
 
-/// Whether a deposit may be asked from [order]: confirmed, made from a quote, not invoiced, and none stands.
-bool _orderTakesDeposit(CustomerOrder order) =>
-    order.originQuoteId != null &&
-    order.status == OrderStatus.confirmed &&
-    order.draft == null &&
-    order.invoice == null &&
-    order.deposit == null &&
-    order.movesGoods;
+/// Whether a deposit may be asked from [order]: confirmed and not invoiced, with something left to ask and no deposit
+/// unpaid. A server that knows no deposits of orders asks it of the quote behind the order, once.
+bool _orderTakesDeposit(CustomerOrder order) {
+  if (order.status != OrderStatus.confirmed || order.draft != null || order.invoice != null || !order.movesGoods) return false;
+  final payment = order.payment;
+  return switch (payment.deposits) {
+    null => order.originQuoteId != null && order.deposit == null,
+    final deposits =>
+      deposits.applies && deposits.unpaid == null && (order.current?.totals?.totalCents ?? 0) > payment.prepaidMinor,
+  };
+}
 
 /// What More offers on [quote] about its deposit: to ask for one, where one can be asked.
 List<PageMoreEntry> quoteDepositEntries(BuildContext context, WidgetRef ref, String workspaceId, CustomerQuote quote) =>
     _quoteTakesDeposit(quote)
-    ? _askEntry(context, ref, 'quote', () => showAskDeposit(context, workspaceId: workspaceId, quoteId: quote.id, subjectId: quote.subjectId))
+    ? _askEntry(context, _depositsOn(ref), 'quote', () => _showAskDepositOfQuote(context, workspaceId: workspaceId, quoteId: quote.id, subjectId: quote.subjectId))
     : const [];
 
 /// What More offers on [order] about the deposit of its quote: to ask for one, where one can be asked.
 List<PageMoreEntry> orderDepositEntries(BuildContext context, WidgetRef ref, String workspaceId, CustomerOrder order) =>
     _orderTakesDeposit(order)
-    ? _askEntry(context, ref, 'order', () => showAskDeposit(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId))
+    ? _askEntry(context, _orderDepositsOn(ref, order), 'order', () => showAskDepositOfOrder(context, workspaceId: workspaceId, order: order))
     : const [];
 
-/// Whether a person who may issue invoices can ask a deposit from [order] now: its quote takes one, and the functions
-/// it needs are on.
-bool orderOffersDeposit(WidgetRef ref, CustomerOrder order) => _orderTakesDeposit(order) && _depositsOn(ref);
+/// Whether a person who may issue invoices can ask a deposit from [order] now: it takes one, and the functions it
+/// needs are on.
+bool orderOffersDeposit(WidgetRef ref, CustomerOrder order) => _orderTakesDeposit(order) && _orderDepositsOn(ref, order);
+
+/// Whether the business asks deposits on [order]: itemised invoices are enough, unless its server asks the quote.
+bool _orderDepositsOn(WidgetRef ref, CustomerOrder order) =>
+    order.payment.deposits == null ? _depositsOn(ref) : MoneyViewData.gates(ref).itemisedInvoicesOn;
 
 /// Whether the business asks deposits: it writes quotes and the invoices they become. An order stays open while quotes
 /// are off, so both are asked.
@@ -67,10 +77,10 @@ bool _depositsOn(WidgetRef ref) {
   return gates.customerQuotesOn && gates.itemisedInvoicesOn;
 }
 
-/// The entry that asks for a deposit; none where quotes or standalone invoices are off. A country without a deposit invoice is
+/// The entry that asks for a deposit; none where it is not [on]. A country without a deposit invoice is
 /// told by the server when the deposit is checked.
-List<PageMoreEntry> _askEntry(BuildContext context, WidgetRef ref, String page, Future<bool> Function() ask) => [
-  if (_depositsOn(ref))
+List<PageMoreEntry> _askEntry(BuildContext context, bool on, String page, Future<bool> Function() ask) => [
+  if (on)
     PageMoreEntry(
       key: ValueKey('$page-ask-deposit'),
       label: context.l10n.quoteDepositAsk,
@@ -80,11 +90,33 @@ List<PageMoreEntry> _askEntry(BuildContext context, WidgetRef ref, String page, 
 
 /// Opens the sheet that asks a deposit on the quote [quoteId] of the customer [subjectId]; true when its invoice was
 /// issued and opened from here.
-Future<bool> showAskDeposit(
+Future<bool> _showAskDepositOfQuote(
   BuildContext context, {
   required String workspaceId,
   required String quoteId,
   required String subjectId,
+}) => _showAsk(context, workspaceId: workspaceId, documentId: quoteId, subjectId: subjectId, commands: quoteDepositCommandProvider);
+
+/// Opens the same sheet for [order]. The money is asked of the order, also where a quote stands behind it; only a server
+/// that knows no deposits of orders is asked for the quote's.
+Future<bool> showAskDepositOfOrder(BuildContext context, {required String workspaceId, required CustomerOrder order}) =>
+    order.payment.deposits == null
+    ? _showAskDepositOfQuote(context, workspaceId: workspaceId, quoteId: order.originQuoteId!, subjectId: order.subjectId)
+    : _showAsk(
+        context,
+        workspaceId: workspaceId,
+        documentId: order.id,
+        subjectId: order.subjectId,
+        commands: orderDepositCommandProvider,
+      );
+
+/// The sheet over one document, a quote or an order, whose [commands] prepare and issue its deposit.
+Future<bool> _showAsk(
+  BuildContext context, {
+  required String workspaceId,
+  required String documentId,
+  required String subjectId,
+  required Provider<QuoteDepositCommands> commands,
 }) {
   final format = appFormatOf(context);
   final front = _DepositFront(format);
@@ -92,7 +124,7 @@ Future<bool> showAskDeposit(
     context,
     InvoiceFromDocument(
       keys: 'quote-deposit',
-      documentId: quoteId,
+      documentId: documentId,
       // a deposit has no payment terms of its own: it falls due as an invoice of this customer does
       terms: (workspaceId: workspaceId, profileId: null, memberId: subjectId),
       front: front,
@@ -105,22 +137,23 @@ Future<bool> showAskDeposit(
         unreached: l10n.quoteUnreached,
       ),
       prepare: (ref, _, dueOn) => ref
-          .read(quoteDepositCommandProvider)
-          .prepare(workspaceId, quoteId, ask: front.ask!, dueOn: dueOn),
+          .read(commands)
+          .prepare(workspaceId, documentId, ask: front.ask!, dueOn: dueOn),
       issue: (ref, prep, requestId) => ref
-          .read(quoteDepositCommandProvider)
+          .read(commands)
           .issue(
             workspaceId,
-            quoteId,
+            documentId,
             draftRevision: prep.draftRevision,
             requestId: requestId,
             reviewedDigest: prep.contextChanged ? prep.reviewDigest : null,
           ),
-      look: (ref, unknown) => ref.read(quoteDepositCommandProvider).lookAsked(workspaceId, quoteId, unknown),
+      look: (ref, unknown) => ref.read(commands).lookAsked(workspaceId, documentId, unknown),
       documentOf: (prep) => prep.documentOfLines(prep.lines),
       refusalText: (l10n, cause) => switch (cause) {
         final QuoteDepositRefusal refusal => _depositRefusalText(l10n, refusal, format),
         final QuoteRefusal refusal => quoteRefusalText(l10n, refusal, format: format),
+        final OrderRefusal refusal => orderRefusalText(l10n, refusal, format: format),
         _ => null,
       },
       settled: (ref) => unawaited(savedTo(ref, const ['customer_quote_deposits', 'customer_quotes', 'customer_orders', 'invoices'])),

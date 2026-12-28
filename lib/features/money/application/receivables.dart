@@ -219,6 +219,10 @@ class Receivable {
   bool get paymentPending =>
       paymentDeclared || paymentToMatch || awaitingSecondApproval;
 
+  /// A recorded payment waits for the customer, the business or a second approval: another one would be the same money
+  /// twice. A payment to match waits for nobody.
+  bool get paymentWaits => paymentDeclared || awaitingSecondApproval || awaitingCustomerConfirmation;
+
   /// Days from [today] to the due day: positive before, 0 on it, negative
   /// after. Null without a due day.
   int? daysToDue(DateTime today) =>
@@ -430,11 +434,9 @@ List<InvoiceAction> pageActionsOf(
     InvoiceAction.issue || InvoiceAction.open || InvoiceAction.shareReminder => null,
     final action => action,
   };
-  // A payment to match does not wait for anybody: another one may come in.
-  final waits = r.paymentDeclared || r.awaitingSecondApproval || r.awaitingCustomerConfirmation;
   return [
     ?first,
-    if (mayIssue && r.isOutstanding && r.openMinor > 0 && !waits) InvoiceAction.receivePayment,
+    if (mayIssue && r.isOutstanding && r.openMinor > 0 && !r.paymentWaits) InvoiceAction.receivePayment,
     if (first == null && reminderToShare(r, mode) && r.isLateOn(today)) InvoiceAction.shareReminder,
   ];
 }

@@ -6,6 +6,8 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:meta/meta.dart';
 
+import 'order_deposit.dart';
+
 import 'payment_method.dart';
 
 /// Where the payment of an order stands, by the server's word.
@@ -57,7 +59,13 @@ class OrderAdvance {
 /// What an issuer records from an order as received before its invoice.
 @immutable
 class OrderPaymentInput {
-  const OrderPaymentInput({required this.amountMinor, required this.method, required this.paidOn, this.note = ''});
+  const OrderPaymentInput({
+    required this.amountMinor,
+    required this.method,
+    required this.paidOn,
+    this.note = '',
+    this.depositVatMinor,
+  });
 
   final int amountMinor;
   final PaymentMethod method;
@@ -65,6 +73,9 @@ class OrderPaymentInput {
   /// The day the money came in.
   final DateTime paidOn;
   final String note;
+
+  /// The VAT of the deposit invoice as it was shown; the server refuses when it changed. Null when none was shown.
+  final int? depositVatMinor;
 }
 
 /// Records money received before an order is invoiced.
@@ -93,6 +104,7 @@ class OrderPayment {
     this.advanceMinor = 0,
     this.advancePendingMinor = 0,
     this.advances = const [],
+    this.deposits,
   });
 
   /// Reads the `payment` of an order; none (a server before the payment state) is [OrderPayment.none].
@@ -107,6 +119,7 @@ class OrderPayment {
       advanceMinor: r.intOrNull('advance_minor') ?? 0,
       advancePendingMinor: r.intOrNull('advance_pending_minor') ?? 0,
       advances: [for (final a in r.list('advances')) OrderAdvance.fromJson(JsonReader.of(a, context: 'advances'))],
+      deposits: OrderDeposits.maybeFromJson(r),
     );
   }
 
@@ -132,4 +145,10 @@ class OrderPayment {
 
   /// Those advances, the one recorded first first.
   final List<OrderAdvance> advances;
+
+  /// The deposit invoices of the order; null from a server that does not know them.
+  final OrderDeposits? deposits;
+
+  /// What was paid or asked in advance, each amount once: the deposits that stand and the payments without one.
+  int get prepaidMinor => (deposits?.totalMinor ?? 0) + advanceMinor + advancePendingMinor;
 }

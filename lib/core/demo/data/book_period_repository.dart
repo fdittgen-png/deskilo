@@ -21,6 +21,12 @@ class FakeBookPeriodRepository implements BookPeriodRepository {
   final List<BookExport> exports;
   var _next = 1;
 
+  /// Whether the books of [day] are closed, as the server's book_period_closed answers.
+  bool closedOn(DateTime day) {
+    final date = DateTime(day.year, day.month, day.day);
+    return periods.any((p) => p.closed && !date.isBefore(p.from) && !date.isAfter(p.to));
+  }
+
   @override
   Future<BookPeriodsOverview> fetch(String workspaceId) async =>
       BookPeriodsOverview(periods: [...periods], exports: [...exports]);

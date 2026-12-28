@@ -40260,6 +40260,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String orderBelowDeposits(String amount) {
+    return 'Le nouveau total est inférieur de $amount aux factures d\'acompte de cette commande. Annulez d\'abord l\'une d\'elles par un avoir, puis confirmez la modification.';
+  }
+
+  @override
   String get orderCancelAction => 'Annuler la commande';
 
   @override
@@ -40361,6 +40366,83 @@ class AppLocalizationsFr extends AppLocalizations {
   String orderDeliveryUnknown(String word) {
     return 'État de livraison inconnu : $word';
   }
+
+  @override
+  String orderDepositCannotBeMade(String missing) {
+    return 'La facture d\'acompte ne peut pas encore être établie. Il manque : $missing. Le paiement peut être enregistré quand même, et la facture établie plus tard.';
+  }
+
+  @override
+  String get orderDepositCompleteBusiness =>
+      'Compléter les informations de l\'entreprise';
+
+  @override
+  String get orderDepositCompleteCustomer => 'Compléter le client';
+
+  @override
+  String orderDepositLine(String amount, String vat) {
+    return '$amount, dont $vat de TVA';
+  }
+
+  @override
+  String get orderDepositMake => 'Établir la facture d\'acompte';
+
+  @override
+  String orderDepositMissingFor(String amount, String missing) {
+    return '$amount reçus. La facture d\'acompte n\'est pas encore établie, car il manque : $missing.';
+  }
+
+  @override
+  String get orderDepositNotMade =>
+      'La facture d\'acompte n\'a pas été établie.';
+
+  @override
+  String orderDepositOpen(String amount) {
+    return '$amount restant dû';
+  }
+
+  @override
+  String get orderDepositPaymentHint =>
+      'Une fois confirmé, le paiement reçoit sa propre facture d\'acompte. La facture finale la déduit.';
+
+  @override
+  String orderDepositPaymentWaits(String number) {
+    return 'Un paiement de la facture d\'acompte $number de cette commande attend sa confirmation. Rien d\'autre n\'est enregistré d\'ici là.';
+  }
+
+  @override
+  String orderDepositUnpaidNamed(String number, String amount) {
+    return 'La facture d\'acompte $number de cette commande n\'est pas payée : $amount restent dus. Le paiement s\'enregistre sur cette facture.';
+  }
+
+  @override
+  String get orderDepositUnread =>
+      'Impossible de savoir si ce paiement donne lieu à une facture d\'acompte. Rien n\'est encore enregistré.';
+
+  @override
+  String get orderDepositVatChanged =>
+      'La TVA de la facture d\'acompte a changé depuis son affichage. Rien n\'est encore enregistré : vérifiez le nouveau montant et enregistrez à nouveau le paiement.';
+
+  @override
+  String get orderDepositWhenConfirmed =>
+      'Sa facture d\'acompte est établie quand le paiement est confirmé.';
+
+  @override
+  String orderDepositWillBeMade(String amount, String vat) {
+    return 'Une facture d\'acompte de $amount est établie, dont $vat de TVA.';
+  }
+
+  @override
+  String orderDepositWillBeMadeNoVat(String amount) {
+    return 'Une facture d\'acompte de $amount est établie, sans TVA.';
+  }
+
+  @override
+  String get orderDepositsStand =>
+      'La commande est annulée, mais ces factures d\'acompte restent valables. Si l\'argent est rendu, annulez-les par un avoir.';
+
+  @override
+  String get orderDepositsTitle => 'Acomptes';
 
   @override
   String orderDiscountAboveMost(String percent) {
@@ -40552,6 +40634,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get orderPaymentAlreadySent =>
+      'La réponse au premier paiement envoyé s\'est perdue, et il est peut-être déjà enregistré. Rien de plus n\'a été enregistré maintenant. Revenez à la commande et regardez ses paiements avant d\'en enregistrer un autre.';
+
+  @override
+  String get orderPaymentBack => 'Revenir à la commande';
+
+  @override
   String get orderPaymentMethodFact =>
       'le moyen de paiement, qui est l\'un des moyens de la liste';
 
@@ -40571,9 +40660,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderPaymentMethodNone => 'Aucun';
 
   @override
+  String get orderPaymentNotRecorded => 'Le paiement n\'a pas été enregistré.';
+
+  @override
   String orderPaymentUnpaid(String amount) {
     return 'Non payée · $amount restant';
   }
+
+  @override
+  String get orderPaymentUnreached =>
+      'La réponse n\'est pas revenue : on ne sait pas si le paiement a été enregistré. Appuyez de nouveau sur le bouton sans rien changer : le même paiement n\'est jamais enregistré deux fois. Ou revenez à la commande pour voir où elle en est.';
 
   @override
   String get orderPaymentVoid => 'Facture annulée';
@@ -51265,6 +51361,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalOpenStock => 'Ouvrir le stock';
+
+  @override
+  String get refusalOrderDepositUnpaid =>
+      'Une facture d\'acompte de cette commande n\'est pas encore payée. Enregistrez le paiement sur cette facture.';
 
   @override
   String get refusalPayableHeld =>

@@ -113,7 +113,7 @@ void main() {
     expect(rest.missing, ['deposit_unpaid']);
   });
 
-  test('an order amended below its paid deposit is not invoiced', () async {
+  test('an order is not amended below its paid deposit', () async {
     final demo = await _Demo.open();
     final orders = demo.orders;
     final made = await orders.fromQuote(_home, demo.quoteId);
@@ -143,9 +143,14 @@ void main() {
         ],
       ),
     );
-    await confirm();
-    final rest = await orders.prepareInvoice(_home, made.orderId, serviceDate: _day, dueOn: _day);
-    expect(rest.missing, ['deposit_exceeds']);
+    await expectLater(
+      confirm(),
+      throwsA(
+        isA<OrderRefusal>()
+            .having((r) => r.kind, 'kind', OrderRefusalKind.belowDeposits)
+            .having((r) => r.missing, 'missing', ['52104']),
+      ),
+    );
   });
 
   for (final off in [WorkspaceFeature.standaloneInvoicing, WorkspaceFeature.customerQuotes]) {

@@ -44,7 +44,7 @@ class SentRequests {
   Object answer(String requestId, Object error) {
     final said = afterUnknown(error, earlier: _open.contains(requestId));
     switch (appFailureFrom(said)) {
-      case Refusal(code: DkCode.dkg30 || DkCode.dkg31):
+      case Refusal(code: DkCode.dkg30 || DkCode.dkg31 || DkCode.dkc15):
         _open.add(requestId); // the id holds another request, which arrived and may have acted
       case Refusal(cause: StateError()):
         break; // raised by the app before anything was sent

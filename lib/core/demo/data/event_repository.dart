@@ -80,6 +80,10 @@ class FakeEventRepository implements EventRepository {
   /// what the request holds cannot be undone, and the request keeps waiting.
   void Function(WorkspaceEvent request)? beforeRejecting;
 
+  /// Asked before the decision that confirms a request is recorded: it throws the server's refusal when what it asks for
+  /// can no longer be done, and the request keeps waiting.
+  void Function(WorkspaceEvent request)? beforeConfirming;
+
   /// What the space's other stores drop when a request is taken back.
   void Function(WorkspaceEvent withdrawn)? onWithdrawn;
   final policies = <ValidationPolicy>[];
@@ -239,7 +243,13 @@ class FakeEventRepository implements EventRepository {
         code: PgCode.insufficientPrivilege,
       );
     }
+    final required = policyFor(event.type.dbName, policies).requiredCount;
+    // where the owner decides alone on the test side, their yes is all their own request needs
+    final confirms =
+        accept &&
+        (decisions.where((d) => d.eventId == eventId && d.accept).length + 1 >= required || (alone && practises()));
     if (!accept) beforeRejecting?.call(event);
+    if (confirms) beforeConfirming?.call(event);
     _addDecision(eventId, respondingMemberId, accept: accept);
     if (alone) _recordAlone(event, accept: accept);
     if (!accept) {
@@ -247,11 +257,7 @@ class FakeEventRepository implements EventRepository {
       await onDecided?.call(events[i], accepted: false);
       return;
     }
-    final required = policyFor(event.type.dbName, policies).requiredCount;
-    final accepts =
-        decisions.where((d) => d.eventId == eventId && d.accept).length;
-    // where the owner decides alone on the test side, their yes is all their own request needs
-    if (accepts >= required || (alone && practises())) {
+    if (confirms) {
       events[i] = _decidedAs(event, EventStatus.confirmed);
       await onDecided?.call(events[i], accepted: true);
     }
@@ -386,7 +392,7 @@ class FakeEventRepository implements EventRepository {
       .where((p) => p.member.id == respondingMemberId && p.member.status == MemberStatus.active)
       .firstOrNull;
 
-  /// The payment the signed-in person records on an invoice of [customerId], not filed yet.
+  /// The payment the signed-in person records on an invoice or an order of [customerId], not filed yet.
   WorkspaceEvent invoicePayment({
     required String id,
     required String customerId,

@@ -63,12 +63,6 @@ const _kept = <({String file, String branch, String text, String why})>[
     why: 'the branch of an answer that did not come: the sentence says that it is not known whether it was done',
   ),
   (
-    file: 'lib/features/money/presentation/orders/order_advance_card.dart',
-    branch: 'CommandRefused _',
-    text: 'orderUnreached',
-    why: 'the branch of an answer that did not come: the sentence says that it is not known whether it was done',
-  ),
-  (
     file: 'lib/features/money/presentation/orders/order_dates_parts.dart',
     branch: 'CommandRefused _',
     text: 'orderUnreached',

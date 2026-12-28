@@ -51,6 +51,7 @@ import '../orders/counterpart_reason_shown.dart';
 import '../orders/order_advance_card.dart';
 import '../orders/order_dates_parts.dart';
 import '../orders/order_delivery_sheet.dart';
+import '../orders/order_deposits_card.dart';
 import '../orders/order_history_card.dart';
 import '../orders/order_invoice_sheet.dart';
 import '../orders/order_one_time_customer.dart';
@@ -427,7 +428,14 @@ class _Content extends ConsumerWidget {
             mayKeep: MoneyViewData.mayManageBillingCustomers(ref),
           ),
           if (shown != null) ...[const SizedBox(height: AppSpacing.md), OrderLinesCard(shown: shown), OrderSupplyCard(order: order, shown: shown, workspaceId: workspaceId)],
-          if (order.deposit case final deposit?) ...[const SizedBox(height: AppSpacing.md), QuoteDepositCard(deposit: deposit, keys: 'order')],
+          // the list of a server that names every deposit; before it, the one of the quote
+          OrderDepositsCard(
+            order: order,
+            workspaceId: workspaceId,
+            customer: names[order.subjectId] ?? '',
+            canIssue: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
+          ),
+          if (order.deposit case final deposit? when order.payment.deposits == null) ...[const SizedBox(height: AppSpacing.md), QuoteDepositCard(deposit: deposit, keys: 'order')],
           if (order.movesGoods && order.status != OrderStatus.cancelled && (shown?.lines.any((l) => l.suppliesGoods) ?? false))
             SalesContributionSection(workspaceId: workspaceId, source: SalesContributionSource.order, id: order.id),
           // the days the seller promised to ship, set without a revision while the order is not cancelled

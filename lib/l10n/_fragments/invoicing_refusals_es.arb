@@ -32,5 +32,9 @@
   "refusalQuoteDepositCountry": "La factura de anticipo sobre un presupuesto no está disponible en el país de su empresa. Facture el presupuesto completo.",
   "@refusalQuoteDepositCountry": {
     "description": "Refusal DKQ18: a deposit was asked on an accepted quote, and no deposit invoice on a quote is known for the country of the business"
+  },
+  "refusalOrderDepositUnpaid": "Una factura de anticipo de este pedido sigue pendiente de pago. Registre el pago en esa factura.",
+  "@refusalOrderDepositUnpaid": {
+    "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   }
 }

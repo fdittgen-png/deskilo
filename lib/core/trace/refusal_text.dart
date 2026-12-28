@@ -73,6 +73,9 @@ enum KnownRefusal {
   /// DKQ18: no deposit invoice on a quote is known for the country of the business.
   quoteDepositCountry,
 
+  /// DKQ23: a deposit asked on the order is unpaid, so its money is recorded on that invoice; the details name it.
+  orderDepositUnpaid,
+
   /// #5287 (1218) -- DKR04: a new workspace in a currency already withdrawn on its own day; nothing was created.
   currencyWithdrawn,
 
@@ -174,6 +177,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dki13: KnownRefusal.creditAlreadyUsed,
   DkCode.dki15: KnownRefusal.einvoiceAccountTaken,
   DkCode.dkq18: KnownRefusal.quoteDepositCountry,
+  DkCode.dkq23: KnownRefusal.orderDepositUnpaid,
   // #4674 (1087) — a request id that holds another request: the action changed since it was first sent.
   DkCode.dkg30: KnownRefusal.changedMeanwhile,
   // #4674 (1087) — what was read changed since (0241's conflict, raised now by the billing rules too).
@@ -301,14 +305,20 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       KnownRefusal.creditAwaitsApproval => l10n.refusalCreditAwaitsApproval,
       KnownRefusal.einvoiceAccountTaken => l10n.refusalEinvoiceAccountTaken,
-      KnownRefusal.quoteDepositCountry => l10n.refusalQuoteDepositCountry,
       // Without the number there is nothing to undo by name: the caller keeps its own words.
       KnownRefusal.creditAlreadyUsed => switch (_invoiceNumberIn(error)) {
         final number? => l10n.refusalCreditAlreadyUsed(number),
         null => null,
       },
-      final KnownRefusal other => _counterRefusalText(l10n, other),
+      final KnownRefusal other => _depositRefusalText(l10n, other) ?? _counterRefusalText(l10n, other),
       null => null,
+    };
+
+/// The sentence of a refused deposit invoice on a quote or an order, or null for any other refusal.
+String? _depositRefusalText(AppLocalizations l10n, KnownRefusal refusal) => switch (refusal) {
+      KnownRefusal.quoteDepositCountry => l10n.refusalQuoteDepositCountry,
+      KnownRefusal.orderDepositUnpaid => l10n.refusalOrderDepositUnpaid,
+      _ => null,
     };
 
 /// The sentence of a server that was too slow, or null. Failed reads are worded
