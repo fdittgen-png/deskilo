@@ -6,6 +6,7 @@ final gbVat100Spec = VatFormSpec(
   country: 'GB',
   name: 'VAT100 (MTD)',
   validFrom: DateTime(2024),
+  untaxedKindsApart: true,
   boxes: [
     VatBoxSpec(
       'Box 1',
@@ -46,6 +47,8 @@ final gbVat100Spec = VatFormSpec(
       absolute: true,
       always: true,
     ),
+    // sales outside the scope of the VAT there count too, work on buildings abroad with them (VAT Notice 700/12, 3.7,
+    // https://www.gov.uk/guidance/how-to-fill-in-and-submit-your-vat-return-vat-notice-70012, read 28 Dec 2026)
     VatBoxSpec(
       'Box 6',
       'Total value of sales and all other outputs excluding VAT',

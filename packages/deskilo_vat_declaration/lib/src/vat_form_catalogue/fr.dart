@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import '../vat_declaration.dart';
 import '../vat_form_terms.dart';
 import '../vat_forms.dart';
 
@@ -10,10 +11,17 @@ List<VatTerm> _frRate() => [
   vatSales(correction: true, vatSign: 1),
 ];
 
+/// The CA3. The sales without VAT, by its notice, frame A
+/// (https://www.impots.gouv.fr/sites/default/files/formulaires/3310-ca3-sd/2026/3310-ca3-sd_5426.pdf, read 28 Dec 2026):
+///   * E1 goods sold out of the Union, F2 goods to a taxable person in another member state.
+///   * E2 the other sales: work on buildings for which the customer owes the tax, exempt sales, and services to a customer established
+///     abroad, also when they are taxed there.
+/// A credit note stands in the box of its sale. The code of F2 is that of the form of 2026.
 final frCa3Spec = VatFormSpec(
   country: 'FR',
   name: 'CA3 (3310-CA3-SD)',
   validFrom: DateTime(2024),
+  untaxedKindsApart: true,
   boxes: [
     VatBoxSpec(
       'A1',
@@ -35,9 +43,18 @@ final frCa3Spec = VatFormSpec(
       'E2',
       'Autres opérations non imposables',
       base: [
-        vatSales(categories: {'AE', 'E', 'Z', 'O'}),
+        vatSales(categories: {'AE', 'E', 'Z', 'O', vatDomesticReverseCategory}),
       ],
       baseKey: '0033',
+      baseRounding: vatWhole,
+    ),
+    VatBoxSpec(
+      'F2',
+      'Livraisons intracommunautaires à destination d\'une personne assujettie',
+      base: [
+        vatSales(categories: {vatUnionGoodsCategory}),
+      ],
+      baseKey: '0034',
       baseRounding: vatWhole,
     ),
     VatBoxSpec(

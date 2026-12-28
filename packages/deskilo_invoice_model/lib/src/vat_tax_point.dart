@@ -130,7 +130,8 @@ List<VatTaxPointAmount> _taxPointPartsOf(
   // half of the services, whatever else the invoice holds.
   final delivered = <VatTaxPointAmount>[];
   var rest = total;
-  for (final due in invoice.goodsDue(issued)) {
+  final goods = invoice.goodsDue(issued, kindOf: VatUntaxedKinds.categoryOf(invoice, basis.returnCountry));
+  for (final due in goods) {
     final group = (percent: due.percent, abroad: false);
     gross[group] = gross[group]! - due.grossCents;
     net[group] = net[group]! - due.netCents;
@@ -145,6 +146,7 @@ List<VatTaxPointAmount> _taxPointPartsOf(
         netCents: due.netCents,
         vatCents: due.grossCents - due.netCents,
         atDelivery: true,
+        category: due.kind,
       ),
     );
   }
@@ -154,7 +156,7 @@ List<VatTaxPointAmount> _taxPointPartsOf(
       : _portions(invoice, payments, declared, issued, total.abs(), dayOf);
   return [
     ...delivered,
-    ..._slices(invoice, portions, gross, net, rest: rest, returnCountry: basis.returnCountry),
+    ..._slices(invoice, portions, gross, net, rest: rest, goods: goods, returnCountry: basis.returnCountry),
   ];
 }
 
@@ -307,7 +309,7 @@ Map<_Group, int> _spread(
 /// declaration matches the issued document to the cent, however many
 /// instalments paid it. The rounding remainder of each step goes to the
 /// widest rate. [rest] is what [gross] adds up to, which differs from the whole
-/// document by its goods. What is sold without VAT is then cut into the kinds
+/// document by its [goods]. What is sold without VAT is then cut into the kinds
 /// the return of [returnCountry] asks for.
 List<VatTaxPointAmount> _slices(
   Invoice invoice,
@@ -315,6 +317,7 @@ List<VatTaxPointAmount> _slices(
   Map<_Group, int> gross,
   Map<_Group, int> net, {
   required int rest,
+  required List<GoodsDue> goods,
   required String returnCountry,
 }) {
   // the whole document the portions are parts of
@@ -328,7 +331,7 @@ List<VatTaxPointAmount> _slices(
   final prevGross = {for (final r in rates) r: 0};
   final prevNet = {for (final r in rates) r: 0};
   final kinds = {
-    for (final r in rates) r: VatUntaxedKinds.of(invoice, returnCountry, percent: r.percent, abroad: r.abroad),
+    for (final r in rates) r: VatUntaxedKinds.of(invoice, returnCountry, percent: r.percent, abroad: r.abroad, delivered: goods),
   };
   final out = <VatTaxPointAmount>[];
   var received = 0;

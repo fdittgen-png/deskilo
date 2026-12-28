@@ -11,6 +11,11 @@ import '../vat_forms.dart';
 // tax (art. 22), as each sales line states it; 383 the acquisition tax
 // (art. 45) on the services an expense says were bought from abroad, its
 // deductible share on 400/405 like any input tax.
+// 220 exported goods, 221 every sale whose place is abroad, work on buildings
+// there with it, 230 the exempt ones; 200 is the turnover worldwide
+// (MWST-Info 15, 1.3, https://www.gate.estv.admin.ch/mwst-webpublikationen/public/pages/displayDocs/cipherPrinterFriendly.xhtml?componentId=1028053&publicationId=1013189&language=de,
+// and MWST-Info 06 part II, 3, read 28 Dec 2026). The seller's side of a
+// reverse charge at home is not settled there and stays in 221.
 // Not mapped, on purpose: 225 (transfer by notification), 235
 // (reductions of consideration: a credit note nets in 200), 280
 // (miscellaneous), 382 (the acquisition tax at the rates before 2024), 410
@@ -24,6 +29,7 @@ final chMwstSpec = VatFormSpec(
   country: 'CH',
   name: 'MWST-Abrechnung (effektive Methode)',
   validFrom: DateTime(2024),
+  untaxedKindsApart: true,
   boxes: [
     VatBoxSpec(
       '200',

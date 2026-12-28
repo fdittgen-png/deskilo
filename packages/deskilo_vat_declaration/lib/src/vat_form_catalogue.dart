@@ -6,14 +6,16 @@
 // filing file uses for each cell.
 //
 //  * FR — CA3 (3310-CA3-SD), whole euros, half up. Sales by rate on lines
-//    08/09/9B/11/14 and by category on E1 (exports, ex-line 04) and E2
-//    (other non-taxable: intra-EU services, exempt, ex-line 05);
+//    08/09/9B/11/14 and by category on E1 (exports, ex-line 04), F2 (goods
+//    inside the EU) and E2 (other non-taxable: services and work abroad,
+//    exempt, ex-line 05);
 //    deductible VAT on 19 (fixed assets) and 20 (other goods and
 //    services). A correction in the Treasury's favour adds to its rate
 //    line (output) or to line 15 (input VAT to pay back); one in the
 //    declarant's favour goes to line 21. Lines 16, 23, 25 and 28 total.
 //  * DE — UStVA, bases in whole euros cut in the declarant's favour, tax
-//    in cents. Kz 81/86 by rate, Kz 35/36 other rates; Kz 21 (B2B services
+//    in cents. Kz 81/86/87 by rate, Kz 35/36 other rates; Kz 41 (goods to
+//    another member state), Kz 60 (reverse charge at home), Kz 21 (B2B services
 //    taxed in another member state), Kz 45 (other supplies not taxable
 //    here), Kz 43 (tax-free with input-tax deduction), Kz 48 (tax-free
 //    without), Kz 66 input tax, Kz 83 the advance payment. A correction

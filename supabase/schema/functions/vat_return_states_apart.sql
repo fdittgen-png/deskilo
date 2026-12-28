@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.vat_return_states_apart(p_country text)
  IMMUTABLE
  SET search_path TO 'public'
 AS $function$
-  select upper(btrim(coalesce(p_country, ''))) = 'ES'
+  select upper(btrim(coalesce(p_country, ''))) in ('CH', 'DE', 'ES', 'FR', 'GB', 'IT')
 $function$
