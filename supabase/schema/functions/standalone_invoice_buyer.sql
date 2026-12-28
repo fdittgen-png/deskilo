@@ -38,5 +38,7 @@ begin
     'country', coalesce(nullif(v_country, ''), v_ws.country_code),
     'vat_id', v_vat,
     'vat_treatment', coalesce(v_subject.vat_treatment, 'auto'),
-    'tax_exemption_reason', coalesce(v_subject.vat_exemption_reason, ''));
+    'tax_exemption_reason', coalesce(v_subject.vat_exemption_reason, ''))
+    -- the country above is the business's own when the record says none, and this says so
+    || case when v_country = '' then '{"country_missing": true}'::jsonb else '{}'::jsonb end;
 end $function$

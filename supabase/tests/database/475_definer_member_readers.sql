@@ -70,6 +70,8 @@ insert into listed (sig, reason) values
    'puts one customer of the business in a group, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('customer_addresses_v1(uuid,uuid)',
    'the addresses of one customer of the business, read under manageBillingCustomers or a finance right (billing_customers_readable): members are read only to know the subject is a customer of the business'),
+  ('supply_customer_country_v1(uuid,uuid,text,uuid)',
+   'writes the country a customer''s record lacks, under issueInvoices (issuing_member): answers only the countries the goods of its documents are judged by'),
   ('save_customer_address_v1(uuid,uuid,uuid,jsonb)',
    'writes an address of one customer of the business, under manageBillingCustomers (billing_manage_guard): a customer-only subject is its purpose'),
   ('archive_customer_address_v1(uuid,uuid,uuid,boolean,integer)',
@@ -331,7 +333,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 115, 'the list holds 115 reasoned exceptions');
+select ok((select count(*) from listed) = 116, 'the list holds 116 reasoned exceptions');
 
 select * from finish();
 rollback;

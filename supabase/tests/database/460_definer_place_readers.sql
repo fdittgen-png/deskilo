@@ -56,6 +56,8 @@ insert into listed (sig, tables, reason) values
    'callable by the service role only'),
   ('ensure_usage_records(uuid,text)', 'reservations',
    'callable by the service role only'),
+  ('goods_sale_country(uuid)', 'desks,levels,offices,seats',
+   'callable by the service role only: the country of the site the sale place stands on'),
   ('configuration_places(uuid)', 'desks,levels,offices,seats',
    'callable by the service role only: the paths of the plan a configuration names a place by'),
   ('export_floor_plan(uuid)', 'desks,levels,offices,seats',
@@ -257,7 +259,7 @@ select is((select coalesce(string_agg(l.sig, ', ' order by l.sig), '') from list
             where l.reason like 'callable by the service role only%'
               and has_function_privilege('authenticated', l.sig::regprocedure, 'execute')), '',
   'every entry listed as callable by the service role only is not executable by a signed-in client');
-select ok((select count(*) from listed) = 99, 'the list holds 99 reasoned exceptions');
+select ok((select count(*) from listed) = 100, 'the list holds 100 reasoned exceptions');
 
 select * from finish();
 rollback;

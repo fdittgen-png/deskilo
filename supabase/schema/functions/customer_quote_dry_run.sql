@@ -18,6 +18,7 @@ begin
     'due_on', greatest(p_on, public.workspace_today(p_workspace)) + 30, 'buyer_reference', '', 'purchase_order', '',
     'lines', p_lines));
   begin
+    perform set_config('deskilo.goods_abroad_apart', '1', true);
     v_id := public.standalone_invoice_issue_core(p_workspace, p_actor, v_draft);
     select * into v_inv from public.invoices where id = v_id;
     raise exception using message = 'dry run', errcode = 'DKI02', detail = jsonb_build_object(
