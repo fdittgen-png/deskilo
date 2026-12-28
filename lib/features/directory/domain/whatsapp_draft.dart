@@ -71,7 +71,7 @@ class WhatsappDraft {
     final lines = text.split('\n');
     final whole = lines.any((line) => !line.startsWith(_mark) && line.contains(said));
     final words = whole ? said : said.replaceFirst(_between, '');
-    return [for (final line in lines) line.startsWith(_mark) ? line : line.replaceAll(words, '')].join('\n').trim();
+    return [for (final line in lines) if (line.startsWith(_mark)) line else line.replaceAll(words, '')].join('\n').trim();
   }
 
   /// [text] without the whole context: what the person wrote besides. Every quotation goes, also one the person changed;
