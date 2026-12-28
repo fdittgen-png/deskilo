@@ -5,12 +5,13 @@
 // business confirms or refuses (1108). While a link is asked or confirmed the task says where it stands and can end it,
 // after a question that names the teacher or supplier. One request id per intention: pressing Ask again after a lost
 // answer asks once. A typed code is work of the task: leaving with it asks first. The link reads and grants nothing.
-import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier;
+import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.dart' show Supplier, SupplierDraft;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart';
+import '../../../../core/failure/saved_as_seen.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
@@ -27,6 +28,7 @@ import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../domain/counterpart.dart' show CounterpartSide;
 import '../../domain/linked_details.dart';
 import '../../domain/party_link.dart';
+import '../../domain/supplier_saved_values.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/supplier_providers.dart';
 import 'billing_party_link_texts.dart';
@@ -34,6 +36,7 @@ import 'link_auto_accept_row.dart';
 import 'linked_business_details.dart';
 import 'linked_business_write.dart';
 import 'shared_hours_row.dart';
+import 'supplier_moved_words.dart';
 
 /// Where [live] stands, in words; the business has an invented name while the app is being filmed.
 String _liveText(BuildContext context, WidgetRef ref, PartyLink live) => liveLinkText(
@@ -78,6 +81,12 @@ class PartyLinkCard extends ConsumerWidget {
         TakeDetailsRefusalKind.changed => l10n.linkedDetailsChanged,
         TakeDetailsRefusalKind.taxIdTaken => l10n.linkedDetailsTaxTaken,
       },
+      // the comparison is made again with what is stored now, so the next press decides over these values
+      CommandRefused(refusal: Refusal(cause: ValuesChangedMeanwhile(:final values))) when context.mounted => [
+        l10n.linkedDetailsNotSaved,
+        for (final value in values)
+          supplierMovedWords(context, value, seen: supplierSavedValues(SupplierDraft.of(seen))).sentence,
+      ].join(' '),
       CommandUnreached(:final failure) => serverAnswerText(l10n, failure) ?? l10n.failureServerNoAnswer,
       _ => causeUnknown(l10n, l10n.linkedDetailsNotSaved),
     };

@@ -6,11 +6,13 @@
 import 'package:deskilo/core/demo/data/fake_billing_customers.dart';
 import 'package:deskilo/core/demo/data/fake_billing_party_links.dart';
 import 'package:deskilo/core/demo/data/fake_party_links.dart';
+import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
+import 'package:deskilo/features/money/domain/supplier_saved_values.dart';
 import 'package:deskilo/features/money/presentation/screens/customer_links_screen.dart';
 import 'package:deskilo/features/money/presentation/widgets/billing_customer_record.dart';
 import 'package:deskilo/features/money/presentation/widgets/billing_party_link_texts.dart';
@@ -116,6 +118,26 @@ class _Party extends FakePartyLinkRepository {
   Future<MirrorOutcome> decide(String linkId, {required bool accept, MirrorChoice mirror = const MirrorChoice.none()}) async {
     sent.add('$linkId:${mirror.wire}');
     return answer;
+  }
+}
+
+/// The suppliers of the Demo, where a colleague changes [_plume] by [between] once the takeover has read it and before it saves.
+class _ColleagueBetween extends FakeSupplierRepository {
+  _ColleagueBetween(this.between) {
+    suppliers.upsert(_plume);
+  }
+
+  final Map<String, Object?> between;
+  var _changed = false;
+
+  @override
+  Future<String> save(String workspaceId, SupplierDraft entered) async {
+    if (!_changed) {
+      _changed = true;
+      await super.save(workspaceId, supplierDraftWith(SupplierDraft.of(_plume), between));
+      notes['s-plume'] = {for (final column in between.keys) column: (at: _day, by: 'Ada')};
+    }
+    return super.save(workspaceId, entered);
   }
 }
 
@@ -416,7 +438,7 @@ void main() {
     late _Cards cards;
 
     /// The card on the supplier as the list has it now.
-    Future<void> card(WidgetTester tester, {List<Override> more = const []}) async {
+    Future<void> card(WidgetTester tester, {SupplierRepository? store, List<Override> more = const []}) async {
       await pumpApp(
         tester,
         Scaffold(
@@ -435,7 +457,7 @@ void main() {
         size: const Size(390, 1200),
         overrides: [
           ...standardTestOverrides(partyLinks: _Party(links: [_confirmed('s-plume')])),
-          supplierRepositoryProvider.overrideWithValue(suppliers),
+          supplierRepositoryProvider.overrideWithValue(store ?? suppliers),
           businessLinkRepositoryProvider.overrideWithValue(cards),
           ...more,
         ],
@@ -471,6 +493,30 @@ void main() {
       expect(suppliers.saved, isEmpty);
       expect(find.text(_en.linkedDetailsChanged), findsOneWidget);
       expect(find.text('Plume et fils'), findsOneWidget, reason: 'the comparison is made again');
+    });
+
+    testWidgets('what a colleague saves between the check and the takeover is said, and stands until one takes over again', (tester) async {
+      final demo = _ColleagueBetween({SupplierColumn.city: 'Paris', SupplierColumn.contact: 'Jo'});
+      await card(tester, store: demo);
+      await _tap(tester, 'linked-details-use');
+      expect((demo.suppliers.first.name, demo.suppliers.first.city), ('Plume SARL', 'Paris'), reason: 'nothing is overwritten');
+      final said = tester.widget<Text>(_key('linked-details-problem')).data!;
+      expect(said, allOf(contains('Paris'), contains('Lyon'), contains('Ada'), contains(_en.linkedDetailsNotSaved)));
+      expect(find.descendant(of: _key('linked-details-line-city'), matching: find.textContaining('Paris')), findsOneWidget,
+          reason: 'the comparison is made again');
+
+      await _tap(tester, 'linked-details-use');
+      final now = demo.suppliers.first;
+      expect((now.name, now.city, now.contact), ('Atelier Plume', 'Montpellier', 'Jo'));
+    });
+
+    testWidgets('what a colleague saves of another value in between stands beside the takeover', (tester) async {
+      final demo = _ColleagueBetween({SupplierColumn.contact: 'Jo'});
+      await card(tester, store: demo);
+      await _tap(tester, 'linked-details-use');
+      expect(_key('linked-details-saved'), findsOneWidget);
+      final now = demo.suppliers.first;
+      expect((now.name, now.city, now.contact), ('Atelier Plume', 'Montpellier', 'Jo'));
     });
 
     testWidgets('details that cannot be read are no "no difference" and can be tried again', (tester) async {
