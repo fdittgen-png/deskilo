@@ -54,12 +54,15 @@ select public.take_on_stage_v1('$ws', gen_random_uuid(), '$1', '$1.csv', repeat(
 SQL
 }
 
-# calls STEP KIND BATCH LINES: calls check, apply or undo as often as so many lines need, 200 a call. Answers what the last
+# calls STEP KIND BATCH LINES: calls check, apply or undo as often as so many lines need: a check looks at 100 lines a call,
+# because it also asks for each who is here already; the other two take 200. Answers what the last
 # call says: the state, and how many lines are to check, to write, standing and known; for undo also how many are in use.
 calls() {
+  local lines=200
+  [ "$1" != check ] || lines=100
   as_owner "$1 $2" <<SQL | tail -1
 select format('select concat_ws('' '', a ->> ''state'', a ->> ''left'', a ->> ''to_write'', a ->> ''written'', a #>> ''{counts,known}'', a ->> ''in_use_count'')
-  from public.%I(%L, %L) a', 'take_on_$1_v1', '$ws', '$3') from generate_series(1, ($4 + 199) / 200) \gexec
+  from public.%I(%L, %L) a', 'take_on_$1_v1', '$ws', '$3') from generate_series(1, ($4 + $lines - 1) / $lines) \gexec
 SQL
 }
 

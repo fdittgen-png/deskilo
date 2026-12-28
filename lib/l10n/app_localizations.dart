@@ -76949,16 +76949,16 @@ abstract class AppLocalizations {
   /// **'This record was joined with another one'**
   String get recordWentIntoOther;
 
-  /// #3627 payments table column: the day the payment was matched to its invoice
+  /// Payments table column: the day from which the payment counts on its invoice, which is the day the money came as long as that day is open
   ///
   /// In en, this message translates to:
-  /// **'Matched on'**
+  /// **'Counts from'**
   String get recordedPaymentsColMatched;
 
   /// Empty state of the payments list
   ///
   /// In en, this message translates to:
-  /// **'No payments were matched to an invoice in this period.'**
+  /// **'No payment on an invoice counts in this period.'**
   String get recordedPaymentsEmpty;
 
   /// Button: shows the next page of payments
@@ -77804,7 +77804,7 @@ abstract class AppLocalizations {
   /// #2380 Refusal DKB06: the payment is dated inside a closed period.
   ///
   /// In en, this message translates to:
-  /// **'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed.'**
+  /// **'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed. Reopen the period with a reason, undo the match, then close the period again.'**
   String get refusalBankMatchClosedPeriod;
 
   /// #2380 (0657, 0660) Refusal DKB05: the payments of the invoice cannot be restated without guessing.
@@ -84794,6 +84794,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next step: “{step}”. Someone who may issue invoices can do it.'**
   String salesNextStepByOthers(String step);
+
+  /// Label of the choice of the month the French sales report (e-reporting file) is made for
+  ///
+  /// In en, this message translates to:
+  /// **'Month of the report'**
+  String get salesReportMonth;
+
+  /// Under the choice of the month of the French sales report: which months are offered, and that the latest one is preselected
+  ///
+  /// In en, this message translates to:
+  /// **'The months with a sale or a payment to report. The latest one is chosen.'**
+  String get salesReportMonthHelp;
+
+  /// Shown under the French sales report while the months with a sale or a payment are looked up
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the months to report…'**
+  String get salesReportMonthsReading;
 
   /// the state of a quote or an order in its list while its next revision is a draft
   ///

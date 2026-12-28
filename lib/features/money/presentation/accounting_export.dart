@@ -24,19 +24,20 @@ import 'sent_invoice.dart';
 /// ships claiming more than it can support.
 ///
 /// The files go to Downloads: they are destined for someone else's
-/// software.
+/// software. [reportMonth] is the month chosen for the French sales report.
 Future<void> exportAccountingFile(
   BuildContext context,
   WidgetRef ref,
   List<Invoice> shown, {
   required String label,
   AccountingFormat? format,
+  DateTime? reportMonth,
 }) async {
   // an export is a file, not a page: it carries the true customers while the app is being filmed too
   final invoices = await SentInvoice(context, ref).all(shown);
   if (invoices == null || !context.mounted) return;
   // each try is a run of its own: a run keeps what it read, and reads it once
   return printOrRetry(context, 'accounting export',
-      () => AccountingExportRun(context, ref, invoices, label: label, asked: format).start(),
+      () => AccountingExportRun(context, ref, invoices, label: label, asked: format, reportMonth: reportMonth).start(),
       refresh: () => AccountingExportRun.refreshSources(ref));
 }

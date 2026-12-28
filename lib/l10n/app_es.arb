@@ -25417,8 +25417,8 @@
   "recordWentIntoHint": "Allí encontrará todo lo de ambas.",
   "recordWentIntoOpen": "Ir a esa ficha",
   "recordWentIntoOther": "Esta ficha se unió con otra",
-  "recordedPaymentsColMatched": "Conciliado el",
-  "recordedPaymentsEmpty": "Ningún pago se asignó a una factura en este periodo.",
+  "recordedPaymentsColMatched": "Cuenta desde",
+  "recordedPaymentsEmpty": "Ningún pago de una factura cuenta en este periodo.",
   "recordedPaymentsMore": "Mostrar más pagos",
   "recordedPaymentsOff": "El dinero está desactivado en este espacio.",
   "recordedPaymentsPeriod": "Periodo: {from} – {to}",
@@ -25594,7 +25594,7 @@
   "@refusalBankMatchBeyondLink": {
     "description": "#2380 Refusal DKB04: the match did more than link a payment."
   },
-  "refusalBankMatchClosedPeriod": "Este pago tiene fecha dentro de un periodo contable cerrado, por lo que su conciliación no se puede deshacer. No se cambió nada.",
+  "refusalBankMatchClosedPeriod": "Este pago tiene fecha dentro de un periodo contable cerrado, por lo que su conciliación no se puede deshacer. No se cambió nada. Reabra el periodo con un motivo, deshaga la conciliación y vuelva a cerrar el periodo.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },
@@ -28747,6 +28747,9 @@
   "salesGoOnEditing": "Seguir editando",
   "salesLinesStillToDeliver": "{left} de {ordered} líneas aún por entregar",
   "salesNextStepByOthers": "Siguiente paso: «{step}». Puede hacerlo quien esté autorizado a emitir facturas.",
+  "salesReportMonth": "Mes del informe",
+  "salesReportMonthHelp": "Los meses con una venta o un pago que declarar. Está elegido el último.",
+  "salesReportMonthsReading": "Buscando los meses que declarar…",
   "salesRevisionInDraft": "Revisión {revision} en borrador",
   "salesRevisionTotal": "Revisión {revision}: {total} IVA incluido",
   "salesRevisionTotalPlain": "Revisión {revision}: {total}",

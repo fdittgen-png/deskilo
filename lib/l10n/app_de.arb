@@ -25417,8 +25417,8 @@
   "recordWentIntoHint": "Dort finden Sie alles zu beiden.",
   "recordWentIntoOpen": "Zu diesem Eintrag",
   "recordWentIntoOther": "Dieser Eintrag ist in einem anderen aufgegangen",
-  "recordedPaymentsColMatched": "Zugeordnet am",
-  "recordedPaymentsEmpty": "In diesem Zeitraum wurde keine Zahlung einer Rechnung zugeordnet.",
+  "recordedPaymentsColMatched": "Zählt ab",
+  "recordedPaymentsEmpty": "In diesem Zeitraum zählt keine Zahlung auf eine Rechnung.",
   "recordedPaymentsMore": "Weitere Zahlungen anzeigen",
   "recordedPaymentsOff": "Geld ist in diesem Bereich ausgeschaltet.",
   "recordedPaymentsPeriod": "Zeitraum: {from} – {to}",
@@ -25594,7 +25594,7 @@
   "@refusalBankMatchBeyondLink": {
     "description": "#2380 Refusal DKB04: the match did more than link a payment."
   },
-  "refusalBankMatchClosedPeriod": "Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert.",
+  "refusalBankMatchClosedPeriod": "Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert. Öffnen Sie die Periode mit einem Grund wieder, machen Sie die Zuordnung rückgängig und schließen Sie die Periode erneut ab.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },
@@ -28747,6 +28747,9 @@
   "salesGoOnEditing": "Weiter bearbeiten",
   "salesLinesStillToDeliver": "{left} von {ordered} Positionen noch zu liefern",
   "salesNextStepByOthers": "Nächster Schritt: „{step}“. Das kann, wer Rechnungen ausstellen darf.",
+  "salesReportMonth": "Monat des Berichts",
+  "salesReportMonthHelp": "Die Monate mit einem Verkauf oder einer Zahlung, die zu melden sind. Der letzte ist ausgewählt.",
+  "salesReportMonthsReading": "Die Monate, die zu melden sind, werden gesucht …",
   "salesRevisionInDraft": "Revision {revision} im Entwurf",
   "salesRevisionTotal": "Revision {revision}: {total} inkl. MwSt.",
   "salesRevisionTotalPlain": "Revision {revision}: {total}",

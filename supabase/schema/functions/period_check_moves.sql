@@ -19,8 +19,9 @@ AS $function$
     -- one use of a payment: taken from it at taken_at, paying the invoice from pays_at (null while it waits for approval,
     -- or was refused), given back at back_at
     select p.invoice_id, p.payment_ledger_id as money_id, p.amount_cents::bigint as amount, p.credit_ledger_id as kept_id, p.resolution,
-           p.matched_at as taken_at,
-           case when e.status = 'pending' then null else coalesce(e.decided_at, p.matched_at) end as pays_at, null::timestamptz as back_at
+           case when p.booked_at is not null then greatest(p.matched_at, (select y.created_at from money y where y.id = p.payment_ledger_id))
+                else p.matched_at end as taken_at,
+           case when e.status = 'pending' then null when p.booked_at is not null then p.matched_at else coalesce(e.decided_at, p.matched_at) end as pays_at, null::timestamptz as back_at
       from public.invoice_match_payments p left join public.events e on e.id = p.event_id
      where p.workspace_id = p_workspace_id
     union all
@@ -48,7 +49,9 @@ AS $function$
        and not exists (select 1 from public.invoice_match_payments p where p.event_id = e.id)
   ), backed as materialized (
     -- what is kept of a payment as a new credit does not pay the invoice
-    select u.*, k.amount as kept, case when u.pays_at is not null then greatest(k.created_at, u.pays_at) end as kept_at
+    select u.*, k.amount as kept, case when exists (select 1 from public.invoice_match_payments q
+                                           where q.invoice_id = u.invoice_id and q.payment_ledger_id = u.money_id and q.booked_at is not null) then u.pays_at
+                             when u.pays_at is not null then greatest(k.created_at, u.pays_at) end as kept_at
       from used u join money m on m.id = u.money_id left join money k on k.id = u.kept_id
   ), matches as (
     select m.invoice_id, d.total, m.paid_cents::bigint as paid, m.writeoff_at, m.resolution,

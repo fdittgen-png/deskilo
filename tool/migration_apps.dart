@@ -7,8 +7,11 @@
 
 /// One function a migration creates: its name and its parameters in order.
 class FunctionDef {
-  FunctionDef(this.name, this.params);
+  FunctionDef(this.name, this.params, {this.isTrigger = false});
   final String name;
+
+  /// Whether it returns `trigger`: Postgres runs it from a trigger only and refuses every other call, so no app can use it.
+  final bool isTrigger;
 
   /// parameter name -> has a default
   final Map<String, bool> params;
@@ -34,6 +37,9 @@ final _createFunction = RegExp(
   r'create\s+(?:or\s+replace\s+)?function\s+(?:public\.)?"?(\w+)"?\s*\(',
   caseSensitive: false,
 );
+
+/// What follows the parameters of a trigger function.
+final _returnsTrigger = RegExp(r'\s*returns\s+trigger\b', caseSensitive: false);
 
 /// The SQL without line comments (a `--` inside a string is rare enough).
 String stripSqlComments(String sql) => sql
@@ -95,7 +101,13 @@ List<FunctionDef> functionDefs(String sql) {
       ).hasMatch(t);
       params[words[n].replaceAll('"', '')] = hasDefault;
     }
-    out.add(FunctionDef(m.group(1)!.toLowerCase(), params));
+    out.add(
+      FunctionDef(
+        m.group(1)!.toLowerCase(),
+        params,
+        isTrigger: _returnsTrigger.matchAsPrefix(text, i) != null,
+      ),
+    );
   }
   return out;
 }
@@ -110,11 +122,14 @@ String? appsLine(List<String> lines) {
 }
 
 /// The findings for one migration. [earlier] holds the function definitions
-/// of the migrations before it (name -> every parameter list seen).
+/// of the migrations before it (name -> every parameter list seen), [triggers]
+/// the names among them that were never anything but trigger functions: one of
+/// those may be dropped, because no app can have called it.
 List<String> appsFindings(
   String fileName,
   String sql, {
   Map<String, List<Map<String, bool>>> earlier = const {},
+  Set<String> triggers = const {},
 }) {
   final lines = sql.split('\n');
   final line = appsLine(lines);
@@ -129,7 +144,9 @@ List<String> appsFindings(
     // every call ambiguous); its new parameter list is judged below.
     final hit = body.split('\n').where(_dropsOrRenames.hasMatch).where((l) {
       final m = _dropFunction.firstMatch(l);
-      return m == null || !recreated.contains(m.group(1)!.toLowerCase());
+      if (m == null) return true;
+      final name = m.group(1)!.toLowerCase();
+      return !recreated.contains(name) && !triggers.contains(name);
     }).toList();
     if (hit.isNotEmpty) {
       found.add(
@@ -190,12 +207,19 @@ List<String> appsFindings(
   return found;
 }
 
-/// Folds the functions of one migration into [earlier].
+/// Folds the functions of one migration into [earlier], and the names that
+/// only ever were trigger functions into [triggers].
 void rememberFunctions(
   Map<String, List<Map<String, bool>>> earlier,
-  String sql,
-) {
+  String sql, {
+  Set<String>? triggers,
+}) {
   for (final d in functionDefs(sql)) {
+    if (!d.isTrigger) {
+      triggers?.remove(d.name);
+    } else if (!earlier.containsKey(d.name)) {
+      triggers?.add(d.name);
+    }
     final list = earlier.putIfAbsent(d.name, () => []);
     if (!list.any((p) => p.keys.join(',') == d.params.keys.join(','))) {
       list.add(d.params);

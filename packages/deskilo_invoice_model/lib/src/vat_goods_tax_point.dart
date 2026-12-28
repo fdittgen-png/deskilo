@@ -72,19 +72,10 @@ extension InvoiceGoodsTaxPoint on Invoice {
   /// everything. A line without a day takes the last day of the goods beside it, and [issued] stands in when no goods
   /// have one. A credit note is due when it is issued. With [kindOf] the goods of a day and rate are told apart by what it says.
   List<GoodsDue> goodsDue(DateTime issued, {String Function(InvoiceLine line)? kindOf}) {
-    // materials of work abroad are part of that work, so they are dated with it
-    // goods sold inside the Union have the day their line froze under every rule
-    final goods = _dueWithGoods.where((l) => !l.isWorkAbroad && (datesGoodsApart || l.sellsInsideUnion)).toList();
-    if (goods.isEmpty) return const [];
-    DateTime? last;
-    for (final line in goods.where((l) => !l.sellsInsideUnion)) {
-      final day = line._deliveryDay;
-      if (day != null && (last == null || day.isAfter(last))) last = day;
-    }
-    final credit = totalCents < 0 || creditOfInvoiceId != null;
     final due = <(DateTime, double, String), GoodsDue>{};
-    for (final line in goods) {
-      final on = credit ? issued : line._deliveryDay ?? last ?? issued;
+    for (final (:line, :on) in goodsDays(issued)) {
+      // goods sold inside the Union have the day their line froze under every rule
+      if (!datesGoodsApart && !line.sellsInsideUnion) continue;
       final kind = kindOf?.call(line) ?? '';
       final before = due[(on, line.vatPercent, kind)];
       due[(on, line.vatPercent, kind)] = (
@@ -101,6 +92,21 @@ extension InvoiceGoodsTaxPoint on Invoice {
       final byRate = b.percent.compareTo(a.percent);
       return byRate != 0 ? byRate : a.kind.compareTo(b.kind);
     });
+  }
+
+  /// Each line that is reported as goods, with the day of its goods, also where the invoice froze one rule for everything:
+  /// a report of deliveries asks for that day whenever the tax falls due. The days are found as [goodsDue] says.
+  List<({InvoiceLine line, DateTime on})> goodsDays(DateTime issued) {
+    // materials of work abroad are part of that work, so they are dated with it
+    final goods = _dueWithGoods.where((l) => !l.isWorkAbroad).toList();
+    DateTime? last;
+    // the day of goods sold inside the Union is theirs alone
+    for (final line in goods.where((l) => !l.sellsInsideUnion)) {
+      final day = line._deliveryDay;
+      if (day != null && (last == null || day.isAfter(last))) last = day;
+    }
+    final credit = totalCents < 0 || creditOfInvoiceId != null;
+    return [for (final line in goods) (line: line, on: credit ? issued : line._deliveryDay ?? last ?? issued)];
   }
 
   /// The lines that fall due with the delivery of goods; a charge only where the invoice has goods it can go with.

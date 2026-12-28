@@ -50869,11 +50869,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get recordWentIntoOther => 'Cette fiche a été réunie avec une autre';
 
   @override
-  String get recordedPaymentsColMatched => 'Rapproché le';
+  String get recordedPaymentsColMatched => 'Compte à partir du';
 
   @override
   String get recordedPaymentsEmpty =>
-      'Aucun paiement n\'a été rapproché d\'une facture sur cette période.';
+      'Aucun paiement d\'une facture ne compte sur cette période.';
 
   @override
   String get recordedPaymentsMore => 'Afficher d\'autres paiements';
@@ -51459,7 +51459,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Ce paiement est daté dans une période comptable clôturée : son rapprochement ne peut pas être annulé. Rien n\'a été modifié.';
+      'Ce paiement est daté dans une période comptable clôturée : son rapprochement ne peut pas être annulé. Rien n\'a été modifié. Rouvrez la période avec une raison, annulez le rapprochement, puis clôturez-la de nouveau.';
 
   @override
   String get refusalBankMatchSeveralPayments =>
@@ -56220,6 +56220,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String salesNextStepByOthers(String step) {
     return 'Étape suivante : « $step ». Une personne autorisée à émettre des factures peut le faire.';
   }
+
+  @override
+  String get salesReportMonth => 'Mois du rapport';
+
+  @override
+  String get salesReportMonthHelp =>
+      'Les mois avec une vente ou un paiement à déclarer. Le dernier est choisi.';
+
+  @override
+  String get salesReportMonthsReading => 'Recherche des mois à déclarer…';
 
   @override
   String salesRevisionInDraft(String revision) {

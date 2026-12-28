@@ -9427,7 +9427,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 4. Nutzen Sie die Aktion unten: **Zahlung erhalten**, die Mahnung mit ihrer Stufe teilen, **Zahlung bestätigen**, **Zahlung zuordnen** oder **Zurückzahlen**.
 5. Tippen Sie auf **Mehr** für das PDF (**PDF ansehen**, **PDF herunterladen**, **PDF teilen**), **Mahnungen anhalten**, **Eine Zahlung zuordnen** und die **Korrekturen**: **Mit einer Ersatzrechnung korrigieren**, **Diese Rechnung stornieren, irrtümlich ausgestellt**, **Den Rest abschreiben**.
 
-**Eine Zahlung erfassen.** Der Kunde zahlt an der Theke, oder das Geld ist auf Ihrem Konto: Tippen Sie auf der Rechnung auf **Zahlung erhalten**. Der **Betrag** ist das, was noch offen ist, der **Tag** ist heute; ändern Sie beides, wenn es anders war, der Tag liegt aber nie nach heute. Wählen Sie die **Zahlungsart**: **Bar**, **Karte**, **Überweisung**, **Scheck** oder eine andere; die auf der Rechnung vereinbarte oder die zuletzt benutzte ist schon gewählt. Bei Bedarf **Notiz hinzufügen**, dann auf **Speichern** tippen. Die Rechnung eines Auftrags wird genauso bezahlt, auf ihrer eigenen Seite.
+**Eine Zahlung erfassen.** Der Kunde zahlt an der Theke, oder das Geld ist auf Ihrem Konto: Tippen Sie auf der Rechnung auf **Zahlung erhalten**. Der **Betrag** ist das, was noch offen ist, der **Tag** ist heute; ändern Sie beides, wenn es anders war, der Tag liegt aber nie nach heute. Die Zahlung zählt an diesem Tag, auch in der Umsatzsteuererklärung, solange der Monat offen und seine Erklärung nicht abgegeben ist; sonst zählt sie ab heute. Vor dem Tag der Rechnung zählt sie nie. Wählen Sie die **Zahlungsart**: **Bar**, **Karte**, **Überweisung**, **Scheck** oder eine andere; die auf der Rechnung vereinbarte oder die zuletzt benutzte ist schon gewählt. Bei Bedarf **Notiz hinzufügen**, dann auf **Speichern** tippen. Die Rechnung eines Auftrags wird genauso bezahlt, auf ihrer eigenen Seite.
 
 **Ein Teil davon oder mehr als offen ist.** Vor dem Speichern sagt das Formular, wozu der Betrag führt: **Die Rechnung ist bezahlt**, wie viel offen bleibt oder wie viel als Guthaben des Kunden bleibt. Nach einem Teil bleibt **Zahlung erhalten** für den Rest auf der Seite. Ein Guthaben bezahlt eine andere Rechnung, sobald Sie es ihr zuordnen.
 
@@ -9553,6 +9553,7 @@ Sie möchten alles zu einem Kunden: was er schuldet, seine Rechnungen und einen 
 - Ein Kontoauszug ist in einer Währung; gibt es mehrere, wählen Sie eine.
 - Ist nichts offen, gibt es keine Kontoübersicht zum heutigen Tag zu drucken.
 - In einem Kontoauszug für einen Zeitraum werden Salden vor dem ersten erfassten Tag aus den heutigen Daten rekonstruiert, und der Auszug sagt es.
+- Eine Zahlung steht an dem Tag, an dem das Geld eingegangen ist. Der Auszug eines früheren Tages kann deshalb, neu gedruckt, eine Zahlung zeigen, die Sie seither erfasst haben.
 
 **Siehe auch:** [Eine eingegangene Zahlung zuordnen](help:user.invoicing.payments)
 
@@ -9735,6 +9736,12 @@ Was Sie an der Kasse verkaufen, steht noch nicht in diesen Dateien. Bevor Sie ei
 - Eine Datei ist gesperrt, bis Probleme in der Quelle behoben sind. Die Meldung nennt, was fehlt, und ihre Schaltfläche öffnet die Seite, auf der Sie es eingeben. Gibt es keine Schaltfläche, sagt die Meldung, warum, zum Beispiel, dass die Seite für Sie geschlossen ist.
 - Bei einigen Formaten steht der Hinweis, dass DesKilo in Ihrem Land keine zertifizierte Software ist.
 - Die Dokumente im Jahresarchiv werden mit Ihrer eigenen Rechnungsvorlage gedruckt. Lässt sich die Vorlage nicht lesen, wird kein Archiv gespeichert, und **Erneut versuchen** beginnt noch einmal.
+- **E-Reporting Frankreich (B2C, International, Zahlungen)** entsteht für einen Monat. Gibt es mehrere, wählen Sie ihn unter **Monat des Berichts**: Dort stehen die Monate mit einem Verkauf oder einer Zahlung, die zu melden sind, und der letzte ist schon gewählt. DesKilo schreibt die Datei und sendet nichts.
+  - Waren stehen im Monat ihrer Lieferung und Dienstleistungen im Monat ihrer Rechnung, auch wenn eine Rechnung beides enthält. Geld für Dienstleistungen steht in dem Monat, in dem es einging; auch ein Monat mit nur einer Zahlung hat also einen Bericht.
+  - Ging Geld für eine Rechnung mit Waren und Dienstleistungen ein, gibt es für den Monat dieses Geldes noch keinen Bericht: Die Meldung nennt die Rechnung.
+  - Die Anzahlung einer Privatperson steht bei den Zahlungen des Monats, in dem sie einging, und der spätere Verkauf nennt nur noch den Rest. Die Anzahlung eines Unternehmens im Ausland steht bei den Verkäufen, am Tag ihrer Rechnung.
+  - Haben Sie **Nach vereinbarten Entgelten (Soll)** gewählt, führt der Bericht kein Geld für Dienstleistungen auf, und eine Anzahlung zählt am Tag ihrer Rechnung.
+  - Der Bericht eines früheren Monats zeigt, neu erstellt, jetzt auch Dienstleistungen, die vorher fehlten. Vergleichen Sie ihn mit der Datei, die Sie weitergegeben haben.
 
 **Siehe auch:** [Steuerkonto](help:user.money.vat.account) · [Das Rechnungsregister](help:user.invoicing.register)
 
@@ -9760,7 +9767,7 @@ Was Sie an der Kasse verkaufen, wird hier noch nicht mitgeprüft. Neben dem Erge
 - **Zu klären** zeigt, was jemand wählen oder erfragen muss, etwa einen Zahlungsanbieter, für dessen Gebühren noch nichts gewählt ist. Es zählt nicht als Abweichung.
 - **Nicht festgehalten** neben **An die Buchhaltung gesendet** heißt, dass Buchungszeiträume und Buchhaltungssysteme ausgeschaltet sind. Das ist eine Einstellung, kein Fehler.
 - Die Prüfung nennt auch eine Rechnung, wenn in einem abgeschlossenen Zeitraum ein anderer Zahlungseingang steht, als die Zahlungen dieser Tage ergeben. Sie entscheiden: Öffnen Sie den Zeitraum mit einem Grund wieder und exportieren Sie ihn erneut, oder lassen Sie die Abweichung von Ihrer Buchhaltung in einem offenen Zeitraum buchen. Zu viel im abgeschlossenen Zeitraum: Kunden im Soll, Bank im Haben. Zu wenig: umgekehrt.
-- Eine Zahlung, die Sie erst nach dem Abschluss ihres Monats genehmigen, wird am Tag der Genehmigung gebucht. Ihr Text in den Büchern nennt den Tag, an dem das Geld eingegangen ist.
+- Eine Zahlung zählt an dem Tag, an dem das Geld eingegangen ist, auch wenn Sie sie später erfassen oder genehmigen, solange dieser Monat offen und seine Umsatzsteuererklärung nicht abgegeben ist. Sonst wird sie am Tag der Erfassung oder Genehmigung gebucht, und ihr Text in den Büchern nennt den Tag, an dem das Geld eingegangen ist.
 - Die Prüfung zeigt nur. Sie berichtigt nichts und bucht nichts.
 - Bei mehreren Standorten betreffen die Buchungen und die Exporte nur den gewählten Standort. Die übrigen Teile betreffen den ganzen Betrieb.
 

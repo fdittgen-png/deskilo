@@ -50815,11 +50815,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Eintrag ist in einem anderen aufgegangen';
 
   @override
-  String get recordedPaymentsColMatched => 'Zugeordnet am';
+  String get recordedPaymentsColMatched => 'Zählt ab';
 
   @override
   String get recordedPaymentsEmpty =>
-      'In diesem Zeitraum wurde keine Zahlung einer Rechnung zugeordnet.';
+      'In diesem Zeitraum zählt keine Zahlung auf eine Rechnung.';
 
   @override
   String get recordedPaymentsMore => 'Weitere Zahlungen anzeigen';
@@ -51405,7 +51405,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert.';
+      'Diese Zahlung liegt in einem abgeschlossenen Buchungszeitraum; ihre Zuordnung kann nicht rückgängig gemacht werden. Nichts wurde geändert. Öffnen Sie die Periode mit einem Grund wieder, machen Sie die Zuordnung rückgängig und schließen Sie die Periode erneut ab.';
 
   @override
   String get refusalBankMatchSeveralPayments =>
@@ -56163,6 +56163,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String salesNextStepByOthers(String step) {
     return 'Nächster Schritt: „$step“. Das kann, wer Rechnungen ausstellen darf.';
   }
+
+  @override
+  String get salesReportMonth => 'Monat des Berichts';
+
+  @override
+  String get salesReportMonthHelp =>
+      'Die Monate mit einem Verkauf oder einer Zahlung, die zu melden sind. Der letzte ist ausgewählt.';
+
+  @override
+  String get salesReportMonthsReading =>
+      'Die Monate, die zu melden sind, werden gesucht …';
 
   @override
   String salesRevisionInDraft(String revision) {

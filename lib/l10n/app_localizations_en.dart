@@ -50320,11 +50320,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get recordWentIntoOther => 'This record was joined with another one';
 
   @override
-  String get recordedPaymentsColMatched => 'Matched on';
+  String get recordedPaymentsColMatched => 'Counts from';
 
   @override
   String get recordedPaymentsEmpty =>
-      'No payments were matched to an invoice in this period.';
+      'No payment on an invoice counts in this period.';
 
   @override
   String get recordedPaymentsMore => 'Show more payments';
@@ -50906,7 +50906,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed.';
+      'This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed. Reopen the period with a reason, undo the match, then close the period again.';
 
   @override
   String get refusalBankMatchSeveralPayments =>
@@ -55619,6 +55619,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String salesNextStepByOthers(String step) {
     return 'Next step: “$step”. Someone who may issue invoices can do it.';
   }
+
+  @override
+  String get salesReportMonth => 'Month of the report';
+
+  @override
+  String get salesReportMonthHelp =>
+      'The months with a sale or a payment to report. The latest one is chosen.';
+
+  @override
+  String get salesReportMonthsReading => 'Looking for the months to report…';
 
   @override
   String salesRevisionInDraft(String revision) {

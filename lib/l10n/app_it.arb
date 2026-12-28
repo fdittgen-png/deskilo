@@ -25417,8 +25417,8 @@
   "recordWentIntoHint": "Lì trova tutto ciò che riguarda entrambe.",
   "recordWentIntoOpen": "Andare a quella scheda",
   "recordWentIntoOther": "Questa scheda è stata unita a un’altra",
-  "recordedPaymentsColMatched": "Abbinato il",
-  "recordedPaymentsEmpty": "Nessun pagamento è stato abbinato a una fattura in questo periodo.",
+  "recordedPaymentsColMatched": "Conta dal",
+  "recordedPaymentsEmpty": "Nessun pagamento di una fattura conta in questo periodo.",
   "recordedPaymentsMore": "Mostra altri pagamenti",
   "recordedPaymentsOff": "Il denaro è disattivato in questo spazio.",
   "recordedPaymentsPeriod": "Periodo: {from} – {to}",
@@ -25594,7 +25594,7 @@
   "@refusalBankMatchBeyondLink": {
     "description": "#2380 Refusal DKB04: the match did more than link a payment."
   },
-  "refusalBankMatchClosedPeriod": "Questo pagamento ha una data compresa in un periodo contabile chiuso: il suo abbinamento non può essere annullato. Nulla è stato modificato.",
+  "refusalBankMatchClosedPeriod": "Questo pagamento ha una data compresa in un periodo contabile chiuso: il suo abbinamento non può essere annullato. Nulla è stato modificato. Riapra il periodo con un motivo, annulli l'abbinamento, poi chiuda di nuovo il periodo.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },
@@ -28747,6 +28747,9 @@
   "salesGoOnEditing": "Continua a modificare",
   "salesLinesStillToDeliver": "{left} righe su {ordered} ancora da consegnare",
   "salesNextStepByOthers": "Prossimo passo: «{step}». Può farlo chi è autorizzato a emettere fatture.",
+  "salesReportMonth": "Mese del rapporto",
+  "salesReportMonthHelp": "I mesi con una vendita o un pagamento da comunicare. È scelto l’ultimo.",
+  "salesReportMonthsReading": "Ricerca dei mesi da comunicare…",
   "salesRevisionInDraft": "Revisione {revision} in bozza",
   "salesRevisionTotal": "Revisione {revision}: {total} IVA inclusa",
   "salesRevisionTotalPlain": "Revisione {revision}: {total}",

@@ -50645,11 +50645,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get recordWentIntoOther => 'Esta ficha se unió con otra';
 
   @override
-  String get recordedPaymentsColMatched => 'Conciliado el';
+  String get recordedPaymentsColMatched => 'Cuenta desde';
 
   @override
   String get recordedPaymentsEmpty =>
-      'Ningún pago se asignó a una factura en este periodo.';
+      'Ningún pago de una factura cuenta en este periodo.';
 
   @override
   String get recordedPaymentsMore => 'Mostrar más pagos';
@@ -51232,7 +51232,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Este pago tiene fecha dentro de un periodo contable cerrado, por lo que su conciliación no se puede deshacer. No se cambió nada.';
+      'Este pago tiene fecha dentro de un periodo contable cerrado, por lo que su conciliación no se puede deshacer. No se cambió nada. Reabra el periodo con un motivo, deshaga la conciliación y vuelva a cerrar el periodo.';
 
   @override
   String get refusalBankMatchSeveralPayments =>
@@ -55973,6 +55973,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String salesNextStepByOthers(String step) {
     return 'Siguiente paso: «$step». Puede hacerlo quien esté autorizado a emitir facturas.';
   }
+
+  @override
+  String get salesReportMonth => 'Mes del informe';
+
+  @override
+  String get salesReportMonthHelp =>
+      'Los meses con una venta o un pago que declarar. Está elegido el último.';
+
+  @override
+  String get salesReportMonthsReading => 'Buscando los meses que declarar…';
 
   @override
   String salesRevisionInDraft(String revision) {

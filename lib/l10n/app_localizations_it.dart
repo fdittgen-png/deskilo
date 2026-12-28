@@ -50736,11 +50736,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get recordWentIntoOther => 'Questa scheda è stata unita a un’altra';
 
   @override
-  String get recordedPaymentsColMatched => 'Abbinato il';
+  String get recordedPaymentsColMatched => 'Conta dal';
 
   @override
   String get recordedPaymentsEmpty =>
-      'Nessun pagamento è stato abbinato a una fattura in questo periodo.';
+      'Nessun pagamento di una fattura conta in questo periodo.';
 
   @override
   String get recordedPaymentsMore => 'Mostra altri pagamenti';
@@ -51323,7 +51323,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get refusalBankMatchClosedPeriod =>
-      'Questo pagamento ha una data compresa in un periodo contabile chiuso: il suo abbinamento non può essere annullato. Nulla è stato modificato.';
+      'Questo pagamento ha una data compresa in un periodo contabile chiuso: il suo abbinamento non può essere annullato. Nulla è stato modificato. Riapra il periodo con un motivo, annulli l\'abbinamento, poi chiuda di nuovo il periodo.';
 
   @override
   String get refusalBankMatchSeveralPayments =>
@@ -56074,6 +56074,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String salesNextStepByOthers(String step) {
     return 'Prossimo passo: «$step». Può farlo chi è autorizzato a emettere fatture.';
   }
+
+  @override
+  String get salesReportMonth => 'Mese del rapporto';
+
+  @override
+  String get salesReportMonthHelp =>
+      'I mesi con una vendita o un pagamento da comunicare. È scelto l’ultimo.';
+
+  @override
+  String get salesReportMonthsReading => 'Ricerca dei mesi da comunicare…';
 
   @override
   String salesRevisionInDraft(String revision) {

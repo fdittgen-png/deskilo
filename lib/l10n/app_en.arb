@@ -67002,11 +67002,11 @@
   "@recordWentIntoOther": {
     "description": "the same where the name of the other record is not known"
   },
-  "recordedPaymentsColMatched": "Matched on",
+  "recordedPaymentsColMatched": "Counts from",
   "@recordedPaymentsColMatched": {
-    "description": "#3627 payments table column: the day the payment was matched to its invoice"
+    "description": "Payments table column: the day from which the payment counts on its invoice, which is the day the money came as long as that day is open"
   },
-  "recordedPaymentsEmpty": "No payments were matched to an invoice in this period.",
+  "recordedPaymentsEmpty": "No payment on an invoice counts in this period.",
   "@recordedPaymentsEmpty": {
     "description": "Empty state of the payments list"
   },
@@ -67729,7 +67729,7 @@
   "@refusalBankMatchBeyondLink": {
     "description": "#2380 Refusal DKB04: the match did more than link a payment."
   },
-  "refusalBankMatchClosedPeriod": "This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed.",
+  "refusalBankMatchClosedPeriod": "This payment is dated inside a closed period of the books, so its match cannot be undone. Nothing was changed. Reopen the period with a reason, undo the match, then close the period again.",
   "@refusalBankMatchClosedPeriod": {
     "description": "#2380 Refusal DKB06: the payment is dated inside a closed period."
   },
@@ -73597,6 +73597,18 @@
         "type": "String"
       }
     }
+  },
+  "salesReportMonth": "Month of the report",
+  "@salesReportMonth": {
+    "description": "Label of the choice of the month the French sales report (e-reporting file) is made for"
+  },
+  "salesReportMonthHelp": "The months with a sale or a payment to report. The latest one is chosen.",
+  "@salesReportMonthHelp": {
+    "description": "Under the choice of the month of the French sales report: which months are offered, and that the latest one is preselected"
+  },
+  "salesReportMonthsReading": "Looking for the months to report…",
+  "@salesReportMonthsReading": {
+    "description": "Shown under the French sales report while the months with a sale or a payment are looked up"
   },
   "salesRevisionInDraft": "Revision {revision} in draft",
   "@salesRevisionInDraft": {
