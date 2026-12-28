@@ -6,7 +6,7 @@ begin;
 select plan(32);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8000-00001476%s', lpad(n::text, 4, '0'))::uuid
+  select format('00000000-0000-4000-8000-00001475%s', lpad(n::text, 4, '0'))::uuid
 $f$;
 -- the workspace of the business in p_country
 create function pg_temp.w(p_country text) returns uuid language sql immutable as $f$

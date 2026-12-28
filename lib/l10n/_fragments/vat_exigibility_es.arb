@@ -64,5 +64,13 @@
   "vatDeclarationBasisPaymentGoodsApart": "Base: servicios con el cobro (IVA sobre los pagos recibidos durante el periodo), bienes con la entrega.",
   "@vatDeclarationBasisPaymentGoodsApart": {
     "description": "One sentence under a VAT declaration and in the VAT report of a French seller: which payments and deliveries the period holds."
+  },
+  "vatDeclKindReverseAtHome": "inversión del sujeto pasivo en el país",
+  "@vatDeclKindReverseAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale for which a customer in the seller's own country owes the VAT."
+  },
+  "vatDeclKindZeroAtHome": "sujeto al 0 %",
+  "@vatDeclKindZeroAtHome": {
+    "description": "One line of a VAT return, after its rate: a sale at home that is taxable at the rate of zero, unlike an exempt one."
   }
 }

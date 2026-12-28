@@ -2,7 +2,7 @@
 //
 // Each kind of sale without VAT stands in the box its form names: Germany, France and Switzerland, and work on buildings abroad in the
 // United Kingdom and Italy. The documents, their payments and the parts the server makes of them are those of
-// supabase/tests/database/1476_untaxed_kinds_by_country.sql, read from that file.
+// supabase/tests/database/1475_untaxed_kinds_by_country.sql, read from that file.
 import 'dart:io';
 
 import 'package:deskilo/core/vat/tax_reference_active.dart';
@@ -16,7 +16,7 @@ import 'package:xml/xml.dart';
 import '../../helpers/building_abroad_documents.dart';
 import 'support/filing_product.dart';
 
-final _server = File('supabase/tests/database/1476_untaxed_kinds_by_country.sql').readAsStringSync();
+final _server = File('supabase/tests/database/1475_untaxed_kinds_by_country.sql').readAsStringSync();
 
 /// A line as the server's test writes it: category, what is sold, cents before VAT, rate, country of the building, day of the goods.
 InvoiceLine _line(String words) {

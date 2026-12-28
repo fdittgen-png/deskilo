@@ -49,6 +49,13 @@ String vatTaxPointBasisNote(AppLocalizations l10n, VatTaxPointBasis basis, {bool
   };
 }
 
+/// What a line of a return is called after its rate: words for the kinds only a return knows, else the category of the document.
+String vatLineCategory(AppLocalizations l10n, String category) => switch (category) {
+  vatDomesticReverseCategory => l10n.vatDeclKindReverseAtHome,
+  vatDomesticZeroCategory => l10n.vatDeclKindZeroAtHome,
+  _ => category,
+};
+
 /// What a return says of the work on buildings abroad, on its pages and in its print: the amount, that it is taxed where the building
 /// stands and that it is in no box; empty where there is none.
 String vatAbroadNote(AppLocalizations l10n, AppFormat format, VatDeclaration declaration) => declaration.abroadNetCents == 0
