@@ -6,19 +6,32 @@ import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_unit_conversions.dart';
 import 'package:deskilo/core/demo/data/money/demo_vies_repository.dart';
+import 'package:deskilo/core/demo/data/money/standalone/demo_goods_abroad.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
+import 'package:deskilo/core/demo/demo_scope.dart';
 import 'package:deskilo/core/demo/demo_space_goods_abroad.dart';
 import 'package:deskilo/core/demo/demo_space_orders.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/features/money/domain/billing_customer.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
+import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/vies_check.dart';
+import 'package:deskilo/features/money/presentation/screens/customer_order_screen.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../helpers/pump_app.dart';
 
 const _ws = 'ws-1', _customer = 'c-berlin';
 
 const _mugs = StandaloneLine(
   description: 'Mugs', quantity: '2', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '9.50',
   supply: 'goods', itemId: 'demo-item-mugs',
+);
+
+const _cable = StandaloneLine(
+  description: 'Cable', quantity: '2', unitCode: 'm', unitLabel: 'm', unEceCode: 'MTR', unitPrice: '1.35',
+  supply: 'goods', itemId: 'demo-item-cable',
 );
 
 /// The Demo in France with a business in Germany as a customer.
@@ -45,10 +58,10 @@ class _Bench {
   ).checkVies(_ws, _customer);
 
   /// Saves the order of mugs that the business sends to the customer.
-  Future<OrderSaved> order() => orders.saveDraft(_ws, input: const OrderDraftInput(
+  Future<OrderSaved> order({StandaloneLine line = _mugs}) => orders.saveDraft(_ws, input: OrderDraftInput(
     subjectId: _customer,
-    lines: [_mugs],
-    header: CustomerOrderHeader({
+    lines: [line],
+    header: const CustomerOrderHeader({
       'delivery_mode': 'delivered',
       'addresses': {'delivery': {'source': 'customer'}},
       'goods_way': {'sender': 'business'},
@@ -102,5 +115,68 @@ void main() {
     expect(invoice.lines.single.vatCategory, 'K');
     expect(invoice.lines.single.vatPercent, 0);
     expect(invoice.totalCents, 1900);
+  });
+
+  testWidgets('the sheet that makes the invoice asks for the check of the day, though the order was confirmed with an older one', (tester) async {
+    final bench = _Bench();
+    await bench.check();
+    // no mugs: the Demo delivers a part of every confirmed order of those
+    final saved = await bench.order(line: _cable);
+    await bench.orders.confirm(_ws, saved.orderId, revision: saved.revision, version: saved.version);
+    final checked = bench.fixture.viesChecks[_customer]!;
+    bench.fixture.viesChecks[_customer] = ViesCheck(
+      vatId: checked.vatId, status: checked.status, checkedAt: checked.checkedAt!.subtract(const Duration(days: 2)),
+    );
+    await tester.binding.setSurfaceSize(const Size(900, 2400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await pumpApp(tester, CustomerOrderScreen(orderId: saved.orderId), overrides: demoOverrides(bench.fixture));
+    await tester.pumpAndSettle();
+    Finder key(String k) => find.byKey(ValueKey(k));
+    Future<void> press(String k) async {
+      await tester.ensureVisible(key(k).last);
+      await tester.tap(key(k).last);
+      await tester.pumpAndSettle();
+    }
+
+    if (key('order-invoice').evaluate().isEmpty) await press('order-more');
+    await press('order-invoice');
+    await press('order-invoice-check');
+    expect(key('goods-abroad-ask-vat_check'), findsOneWidget);
+    await press('goods-abroad-do-check');
+    expect(key('goods-abroad-ask-vat_check'), findsNothing);
+    expect(find.text('Without VAT: goods for a business in Germany.'), findsWidgets);
+    expect(key('order-invoice-missing'), findsNothing);
+  });
+
+  test('what was said on a quote about the sender holds for its order, and the quote counts no VAT', () async {
+    final bench = _Bench();
+    await bench.check();
+    final quotes = bench.fixture.stores.home.customerQuotes;
+    final saved = await quotes.saveDraft(_ws, input: QuoteDraftInput(
+      subjectId: _customer, lines: const [_mugs],
+      header: QuoteHeader(handover: DocumentHandover.of(const {
+        'delivery_mode': 'delivered', 'addresses': {'delivery': {'source': 'customer'}}, 'goods_way': {'sender': 'business'},
+      })),
+    ));
+    await quotes.send(_ws, saved.quoteId, revision: saved.revision, version: saved.version);
+    await quotes.recordDecision(_ws, saved.quoteId, QuoteDecisionInput(
+      accepted: true, revision: saved.revision, decidedOn: DateUtils.dateOnly(bench.fixture.seededAt), source: 'verbal',
+    ));
+    final order = await bench.orders.orderById(_ws, (await bench.orders.fromQuote(_ws, saved.quoteId)).orderId);
+    expect(order.draftHeader.toWire()['goods_way'], {'sender': 'business'});
+    expect(order.draft!.goodsAbroad!.lines.single.answer.word, 'free_union');
+  });
+
+  test('a delivery charge follows its goods, and has no VAT of its own to take beside goods that differ', () {
+    const charge = StandaloneLine(
+      description: 'Delivery', quantity: '1', unitCode: 'piece', unitLabel: 'pc', unEceCode: 'C62', unitPrice: '5.00',
+      charge: DocumentCharge(code: 'delivery', auto: false, group: 'delivery'),
+    );
+    String? category(List<String> answers) => DemoGoodsAbroad.categoryOf({
+      'customer_country': 'DE', 'seller_country': 'FR',
+      'lines': [for (final a in answers) {'line_id': a, 'answer': a}],
+    }, charge, const [_mugs, _cable, charge], 'S');
+    expect(category(['free_union', 'free_union']), 'K');
+    expect(category(['free_union', 'home_vat']), isNull);
   });
 }

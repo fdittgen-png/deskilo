@@ -137,6 +137,37 @@ class GoodsAbroad {
       if (l.missing.contains(GoodsAbroadAnswer.postalCode) || l.answer == GoodsAbroadAnswer.postalCode) l.addressId,
   };
 
+  /// This answer as the invoice made from the document gives it, whose check named [missing]. An invoice asks more than the
+  /// document it comes from, a check of the number made on its own day say, so a line that was free here waits for that too.
+  /// The lines of an invoice are numbered anew, so what it lacks counts for every free line.
+  GoodsAbroad forInvoice(Iterable<String> missing) {
+    final open = {
+      for (final key in missing)
+        if (_goodsWord.firstMatch(key)?.group(1) case final word?)
+          if (GoodsAbroadAnswer.of(word) case final fact when fact != GoodsAbroadAnswer.unknown) fact,
+    }.toList();
+    if (open.isEmpty) return this;
+    return GoodsAbroad._(
+      byPerson: byPerson,
+      countryMay: countryMay,
+      addressMay: addressMay,
+      lines: [
+        for (final l in lines)
+          if (l.answer == GoodsAbroadAnswer.freeUnion || l.answer == GoodsAbroadAnswer.freeExport)
+            (no: l.no, from: l.from, to: l.to, addressId: l.addressId, answer: open.first, missing: open)
+          else
+            l,
+      ],
+      said: said,
+      term: term,
+      sale: sale,
+      customerCountry: customerCountry,
+      sellerCountry: sellerCountry,
+    );
+  }
+
+  static final _goodsWord = RegExp(r'^line_\d+_goods_(\w+)$');
+
   /// Every line can be invoiced.
   bool get ok => lines.every((l) => l.answer.invoiced);
 
