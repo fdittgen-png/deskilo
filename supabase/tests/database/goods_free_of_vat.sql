@@ -3,7 +3,7 @@
 -- official text beside each, then an order to Germany and one to Switzerland from the page to the invoice, the return and the
 -- credit note. Rolled back.
 begin;
-select plan(84);
+select plan(85);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-0000a1b4' || lpad(n::text, 4, '0'))::uuid;
@@ -225,6 +225,13 @@ create function pg_temp.sent(p_address text, p_way jsonb) returns jsonb language
   select jsonb_build_object('delivery_mode', 'delivered', 'goods_way', p_way, 'addresses',
     jsonb_build_object('delivery', jsonb_build_object('source', 'saved', 'address_id', current_setting(p_address))))
 $$;
+-- a copy in a document says no usable postal code, and the record it was taken from has one since
+select is((select string_agg((public.document_goods_abroad(pg_temp.u(101), current_setting('c.de')::uuid,
+    jsonb_build_object('delivery_mode', 'delivered', 'goods_way', '{"sender": "business"}'::jsonb, 'addresses', jsonb_build_object('delivery',
+      jsonb_build_object('source', x.source, 'address_id', x.id, 'street', 'Hafenweg 4', 'city', 'Berlin', 'country_code', 'DE', 'postal_code', x.code))),
+    '[{"line_id": "l-1", "supply": "goods"}]', null, null) -> 'needs' ? 'postal_code')::text, ' ' order by x.i)
+    from (values (1, 'saved', current_setting('a.de'), ''), (2, 'saved', current_setting('a.de'), '1011'), (3, 'customer', null, ''), (4, 'saved', pg_temp.u(999)::text, '')) x (i, source, id, code)),
+  'false false false true', 'a postal code that was filled in in the record is read again, and one that is nowhere is still asked for');
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
 select set_config('o.de', pg_temp.order_of('c.de', pg_temp.sent('a.de', null)), false);

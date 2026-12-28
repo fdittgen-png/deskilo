@@ -40,8 +40,14 @@ begin
             from jsonb_array_elements(p_lines) with ordinality t (e, i)
             cross join lateral (select public.document_line_destination(p_header, t.e) d) x
            where t.e ->> 'supply' = 'goods') w
-   cross join lateral (select v_sale || jsonb_build_object('to_postal', case when w.d is not null then w.d ->> 'postal_code'
-                                when w.goes = v_facts ->> 'customer_country' then v_customer_postal end) sale) s
+   -- a postal code that was filled in is read again where the copy in the document says none that can be used
+   cross join lateral (select v_sale || jsonb_build_object('to_postal', case
+                                when w.d is not null and public.goods_place_state(w.goes, w.d ->> 'postal_code', null) <> 'asked' then w.d ->> 'postal_code'
+                                when w.d ->> 'source' = 'saved' then
+                                  (select a.postal_code from public.customer_addresses a
+                                    where a.workspace_id = p_workspace_id and a.id::text = w.d ->> 'address_id' and public.eu_country_code(a.country_code) = w.goes)
+                                when w.goes = v_facts ->> 'customer_country' then v_customer_postal
+                                else w.d ->> 'postal_code' end) sale) s
    cross join lateral (select s.sale, public.goods_abroad_answer(v_facts ->> 'customer_country', v_facts ->> 'treatment', v_facts ->> 'seller_country',
                          v_facts ->> 'from_country', w.goes,
                          v_said @> jsonb_build_array(jsonb_build_object('from', v_facts ->> 'from_country', 'to', w.goes)), s.sale) answer) a;
