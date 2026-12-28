@@ -697,6 +697,13 @@ Vuole che ogni fattura fornitore approvata conti nella dichiarazione IVA. DesKil
 - **Prima della presentazione l'app chiede conferma.** Finché manca una fattura, o se l'elenco non è stato letto, **Segna come presentata**, il file di presentazione e **Inviare tramite MTD** chiedono prima. **Annulla** non presenta nulla. **Presentare comunque** prosegue senza le fatture mancanti.
 - **Una fattura di un periodo già presentato** resta nell'elenco delle dichiarazioni successive finché non se ne indica l'IVA. La prossima dichiarazione che prepara la riporta allora come correzione.
 - Un'attività che non applica l'IVA non la detrae: le sue fatture non chiedono nulla.
+- **I pagamenti di ordini senza documento** hanno un elenco proprio, nella pagina della dichiarazione e nella verifica di un periodo: denaro confermato su un ordine che non ha né la sua fattura né una fattura di acconto, con l'ordine, il cliente, il giorno e l'importo. L'elenco non cambia i dati della dichiarazione. Un'azienda senza IVA non ne ha. Ogni pagamento dice perché è lì:
+  - L'app non emette fatture di acconto nel Suo paese (oggi lo fa in Francia e nel Regno Unito): chieda a un consulente fiscale come si dichiara la relativa IVA.
+  - Le fatture singole sono disattivate: attivi **Fatture singole** e la fattura di acconto si potrà emettere.
+  - Manca qualcosa per la fattura: l'elenco lo nomina. Lo completi nella pagina dell'ordine, poi scelga **Emetti la fattura di acconto**.
+  - Non è stata emessa alcuna fattura di acconto, per esempio perché il denaro è arrivato prima che l'app le emettesse: scelga **Emetti la fattura di acconto**. Il pagamento esce dall'elenco, e la verifica e la dichiarazione vengono lette di nuovo.
+  - Una parte è andata a un'altra fattura: per il resto non si può emettere una fattura di acconto. Fatturi l'ordine e il pagamento esce dall'elenco.
+- **Il denaro di un periodo precedente** resta in quell'elenco finché non ha un documento, e l'elenco lo dice: potrebbe già figurare in una dichiarazione precedente. Guardi lì prima di emettere la fattura di acconto. Il pulsante richiede il diritto di emettere fatture; chi può solo leggere le finanze vede i pagamenti e **Aprire l'ordine**. Prima della presentazione l'app chiede conferma anche per questi pagamenti.
 
 **Vedi anche:** [Preparare la dichiarazione IVA](help:user.money.vat.declaration) · [Compilare una fattura fornitore](help:user.money.purchases.bill-form)
 

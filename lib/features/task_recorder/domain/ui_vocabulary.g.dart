@@ -2162,6 +2162,7 @@ const Set<String> uiKeys = {
   'deploy-preview-not-applicable',
   'deploy-read-failed',
   'deployment-cancel',
+  'deposit-rate-changed',
   'design-fallback-open',
   'desk-booking-page',
   'desk-booking-pane-close',
