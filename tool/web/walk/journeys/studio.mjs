@@ -252,17 +252,22 @@ async function cancelLate(owner, t, laterDay) {
 }
 
 /**
- * [starter] creates a studio from the ready-made configuration and finds one of its classes on the page of the services.
- * Its names are in the language of the business, so it is looked for by the word that is the same in all of them.
+ * [starter] creates a studio from the ready-made configuration, reads what is left to do and finds one of its classes on
+ * the page of the services.
  */
 async function startReadyMade(starter, t) {
   await signIn(starter, t);
   await createBusiness(starter, t, 'Studio Horizon', {
     country: 'countryNameFR', kind: 'businessKindDescStudio', plan: { name: 'Yoga and movement studio' },
   });
+  // The configuration states no price, so a notice names what still needs one; it lies over the menu until it is read.
+  await starter.step('reads what is left to do after the configuration', async (app) => {
+    await app.see(t('configurationStillToDo'));
+    await app.tap(t('commonOk'), { exact: true });
+  });
   await starter.step('finds the Pilates class that came with the configuration', async (app) => {
     await open(app, [t('uxNavSales'), t('navLevelSetup')], t('servicesTitle'));
-    await app.see('Pilates');
+    await app.see('Pilates class');
   });
 }
 
