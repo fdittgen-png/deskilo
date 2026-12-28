@@ -26,6 +26,7 @@ class QuoteConversionPrep {
     this.vatTotals = const [],
     this.deducted = const [],
     this.deposit,
+    this.depositRateChanged = false,
   });
 
   factory QuoteConversionPrep.fromJson(Object? json) {
@@ -47,6 +48,7 @@ class QuoteConversionPrep {
       vatTotals: vatTotalsOfPreview(inner),
       deducted: _linesOf(inner, only: _takesDepositOff),
       deposit: QuoteDeposit.maybeFromJson(r.objectOrNull('deposit')),
+      depositRateChanged: r.isTrue('deposit_rate_changed'),
     );
   }
 
@@ -96,6 +98,10 @@ class QuoteConversionPrep {
 
   /// The deposit that stands on the quote; null without one.
   final QuoteDeposit? deposit;
+
+  /// Whether the deposit takes off more than there is because the VAT rate of the sale changed after its invoice; false too
+  /// from a server that does not say it.
+  final bool depositRateChanged;
 
   bool get issuable => missing.isEmpty;
 

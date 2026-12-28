@@ -30,11 +30,13 @@ Future<void> _check(WidgetTester tester, DepositBusiness business, {double width
 }
 
 /// Opens the sheet over a server that names [missing] on the check, or answers the issue with [refusal]; [deposit] stands
-/// on the quote, by default the one the Demo has.
+/// on the quote, by default the one the Demo has; not [named], the check says none, as for an order without a quote.
 Future<void> _showSheet(
   WidgetTester tester,
   DepositBusiness business, {
   List<String> missing = const [],
+  bool rateChanged = false,
+  bool named = true,
   QuoteRefusal? refusal,
   QuoteDeposit? deposit,
 }) async {
@@ -47,7 +49,8 @@ Future<void> _showSheet(
     currency: 'EUR',
     contextChanged: false,
     reviewDigest: '',
-    deposit: deposit ?? (missing.isEmpty ? null : quote.deposit),
+    deposit: named ? deposit ?? (missing.isEmpty ? null : quote.deposit) : null,
+    depositRateChanged: rateChanged,
   );
   await business.show(
     tester,
@@ -150,6 +153,20 @@ void main() {
     expect(inDeposit(_hold, business.quote.deposit!.number), findsOneWidget);
     expect(find.byKey(const ValueKey(_record)), findsNothing);
     expect(find.byKey(const ValueKey(_credit)), findsOneWidget);
+  });
+
+  testWidgets('a VAT rate that changed since the deposit is said without advice to credit it, for a quote and for an order', (tester) async {
+    final business = await DepositBusiness.open(tester);
+    for (final named in const [true, false]) {
+      await _showSheet(tester, business, missing: ['deposit_exceeds'], rateChanged: true, named: named);
+      await tapDeposit(tester, 'quote-convert-check');
+      expect(find.textContaining('The VAT rate has changed since the deposit invoice was issued'), findsOneWidget);
+      expect(find.textContaining('below zero'), findsNothing);
+      expect(find.textContaining('higher than what there is to invoice'), findsNothing);
+      expect(find.byKey(const ValueKey(_hold)), findsNothing);
+      expect(find.byKey(const ValueKey(_credit)), findsNothing);
+      expect(tester.widget<FilledButton>(find.byKey(const ValueKey('quote-convert-issue'))).onPressed, isNull);
+    }
   });
 
   testWidgets('an issue refused because the payment was taken back says the deposit as it stands now', (tester) async {
