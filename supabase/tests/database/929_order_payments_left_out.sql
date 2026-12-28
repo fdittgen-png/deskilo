@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Payments on orders that have no document (order_payments_left_out_v1, 1470): what the form is told before the money is
+-- Payments on orders that have no document (order_payments_left_out_v1, 1471): what the form is told before the money is
 -- recorded, what the check before a VAT return lists and why, and who reads it. Also: a final invoice that is refused
 -- because the rate of the VAT changed since the deposit says so. Rolled back.
 begin;

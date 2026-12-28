@@ -101,4 +101,4 @@ select pg_temp.patch('public.prepare_order_invoice_v1(uuid,uuid,date,date)', $a$
 select pg_temp.patch('public.prepare_quote_conversion_v1(uuid,uuid,date,date)', $a$'preview', v_preview, 'deposit',$a$,
   $a$'preview', v_preview, 'deposit_rate_changed', public.deposit_rate_changed(v_draft, v_preview), 'deposit',$a$);
 
-select public.set_deskilo_schema_version(1470);
+select public.set_deskilo_schema_version(1471);
