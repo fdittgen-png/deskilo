@@ -86,7 +86,7 @@ String sellerTaxRegistrationOf(InvoiceParty seller) =>
     : '';
 
 /// Whether [line] takes money off without taking a deposit off.
-bool _isCredit(InvoiceLine line) => line.amountCents < 0 && !line.deductsDeposit;
+bool _isCredit(InvoiceLine line) => line.amountCents < 0 && !line.takesBack;
 
 /// The figures of [invoice] as every structured document states them, from its lines and its issued VAT breakdown.
 EInvoiceTotals eInvoiceTotalsOf({
@@ -104,7 +104,7 @@ EInvoiceTotals eInvoiceTotalsOf({
   final (:supplies, :money) = invoice.statedLines;
   final charges = credit
       ? supplies
-      : invoice.lines.where((l) => l.amountCents > 0 || l.deductsDeposit).toList(growable: false);
+      : invoice.lines.where((l) => l.amountCents > 0 || l.takesBack).toList(growable: false);
   final supplyBreakdown = invoice.vatTotals.isNotEmpty
       ? invoice.vatTotals
       : vatTotalsOf([

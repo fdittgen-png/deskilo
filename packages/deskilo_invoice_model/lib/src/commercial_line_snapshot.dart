@@ -217,8 +217,8 @@ CommercialLine? commercialLineFromSnapshot(Object? member) {
     final Object member => CommercialDeposit(member),
     null => null,
   };
-  // the line that takes a deposit off keeps the quantity of the deposit's line and has the price below zero
-  final price = _priceOf(raw['unit_price'], correction || deposit?.role == DepositRole.deducted);
+  // a line that takes something back for a deposit keeps the quantity of the deposit's line and has the price below zero
+  final price = _priceOf(raw['unit_price'], correction || deposit?.role == DepositRole.deducted || deposit?.role == DepositRole.rateOff);
   if (price == null) return bad('unit_price');
   final amounts = _amountsOf(raw['amounts']);
   if (amounts == null) return bad('amounts');

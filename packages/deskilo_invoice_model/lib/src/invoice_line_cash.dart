@@ -41,7 +41,7 @@ extension InvoiceStatedLines on Invoice {
     final givenBack = isCreditNote && _breakdownHoldsGivenBack;
     bool supplies(InvoiceLine line) =>
         line.amountCents > 0 ||
-        line.deductsDeposit ||
+        line.takesBack ||
         line.amountCents < 0 && (line.vatPercent > 0 || givenBack && !line.isMoneyOnCreditNote);
     return (
       supplies: [
@@ -61,7 +61,7 @@ extension InvoiceStatedLines on Invoice {
     if (vatTotals.isEmpty) return true;
     final issued = vatTotals.where((t) => t.percent == 0).fold(0, (sum, t) => sum + t.grossCents);
     final stated = lines
-        .where((l) => l.vatPercent == 0 && (l.amountCents > 0 || l.deductsDeposit || !l.isMoneyOnCreditNote))
+        .where((l) => l.vatPercent == 0 && (l.amountCents > 0 || l.takesBack || !l.isMoneyOnCreditNote))
         .fold(0, (sum, l) => sum + l.amountCents);
     return issued == stated;
   }

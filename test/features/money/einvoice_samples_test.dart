@@ -365,7 +365,7 @@ String _associationSample(String day) => buildChannelEInvoiceXml(
 
 /// #4162 — the measured-line samples, validated beside the format ones.
 final _measuredSamples = {
-  for (final name in ['deposit', 'deposit-final', 'deposit-credit-note', 'deposit-credit-note-zero']) ...['en16931-ubl-$name.xml', 'en16931-cii-$name.xml'],
+  for (final name in ['deposit', 'deposit-final', 'deposit-credit-note', 'deposit-credit-note-zero', 'deposit-rate-change', 'deposit-rate-change-credit-note']) ...['en16931-ubl-$name.xml', 'en16931-cii-$name.xml'],
   'en16931-ubl-measured.xml',
   'en16931-cii-measured.xml',
   'en16931-ubl-credit-note.xml',

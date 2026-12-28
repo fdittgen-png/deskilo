@@ -152,10 +152,27 @@ The stored words never change; the app says `draft` as "Open". A confirmed order
 | An order asks for a deposit with or without a quote behind it; one unpaid at a time, and no more than what neither a deposit nor a payment holds of the total (DKQ06 `below`). While any deposit of the order is unpaid, asked or left without its payment, a payment on the order is refused and names that invoice (DKQ23) | `prepare_order_deposit_v1`, `issue_order_deposit_v1`, `order_deposit_asked_refused`, `order_deposit_unpaid_refused` |
 | What counts as paid in advance is every deposit that stands, paid or not, and of the payments what no deposit took. The rest is not closed below it, and an amendment is not confirmed below the deposits that stand; a payment without a deposit invoice does not stop an amendment | `customer_order_prepaid_minor`, `close_customer_order_rest_v1`, `confirm_customer_order_v1` (DKQ16 `advance,<over>`) |
 | Every deposit takes what each VAT rate of the order in force still has. The final invoice takes off every deposit that stands; net and tax may pass a rate by one cent for each deposit, the gross never | `quote_deposit_split_left`, `standalone_invoice_deposit_lines` |
+| In France and the United Kingdom what was paid in advance keeps the VAT rate it was paid with after a change of the rate, and the rest of the sale takes the rate of the final invoice's day; the deposit is not corrected. The sold lines stay whole at the rate of the day. Beside them stands, for each part paid in advance at another rate, a pair: `rate_off` below zero takes the part out of today's rate, `rate_paid` states it at the rate it was paid with, net for a net price and gross for a gross one. Then the deposit is taken off at its own rate. It is shared over the lines whose own rate had its percentage on its day, never more than they have | `deposit_rate_pairs` through `standalone_invoice_deposit_lines`, `vat_rate_had` |
+| Whether a country keeps the rate is a row of the tax reference (`quote_deposit_rate_kept`), read on the day of the final invoice. Without the row the invoice is refused, and the check says that the rate changed; with it, the refusal is left for a deposit whose rate was not in force on its own day because the new one was entered late | `deposit_rate_kept`, `deposit_rate_changed` (DKI01 `deposit_exceeds`) |
+| A credit note gives the pair and the deduction of one deposit back together or not at all; what is left of a deposit is compared with its deduction alone | `credit_note_lacks_deposit_line` (DKI01 `deposit_line`), `credit_note_kept_by` |
 | A payment that is taken back credits the deposit made from it in full in the same step. Where a live final invoice took it off, or a part of it was credited before, what is left of it is unpaid again instead: taking back is never refused for it. A cancelled order leaves its deposits standing and names them in `deposits` | `order_deposit_payment_back`, `bank_line_take_back`, `move_payment_credit_v1`, `order_deposits_json` |
 | Nothing assigns an advance to the invoice by itself; what an invoice took is no longer in `advance_minor` | `apply_payment_to_invoices`, `payment_used_cents` |
 | The order confirmation says the discount on the order when it is above 0 | the order's print |
 | The order confirmation says the list price, and the percentage, only of a price below it | the order's print |
+
+### The VAT rate of a deposit after a change of the rate
+
+Read on 28 December 2026.
+
+| Country | Rule | Source |
+|---|---|---|
+| European Union | VAT on a payment on account falls due when it is received, on the amount received; the rate is the one in force then. A member state may adjust it to the rate of the day of the supply | Directive 2006/112/EC, art. 65, 93 and 95, https://eur-lex.europa.eu/eli/dir/2006/112/oj/eng (the original text; the consolidated text of 14 April 2025 was not read) |
+| France | The advance keeps the old rate, the rest takes the new one, and the final invoice shows the split between the two. For goods too the VAT falls due on the advance, for money received from 1 January 2023 | BOI-TVA-LIQ-50, version of 21 July 2014, 80 (an example for services; the comments were withdrawn on 23 August 2023 because the change of 2014 was over, and no text replaced them); ACTU-2022-00148, https://bofip.impots.gouv.fr/bofip/13758-PGP.html/ACTU-2022-00148. No general French text that uses art. 95 was found |
+| United Kingdom | A payment or an invoice before the supply is a supply of its own, to its extent, on that day. The seller may choose the rate of the day of the supply instead, with a credit note within 45 days after the change; the app does not offer that choice | VAT Act 1994, s. 6(4), https://www.legislation.gov.uk/ukpga/1994/23/section/6, and s. 88(2), https://www.legislation.gov.uk/ukpga/1994/23/section/88; VAT Regulations 1995, reg. 15, https://www.legislation.gov.uk/uksi/1995/2518/regulation/15 |
+| Germany | The new rate applies to the whole sale, also to the part paid in advance, and the tax on the advance is corrected in the period of the supply. The app does not do this: the final invoice stays refused | UStG, section 27 (1), https://www.gesetze-im-internet.de/ustg_1980/__27.html |
+
+Not found in an official text: what a final invoice in the United Kingdom has to state about the two rates. It states them as in
+France. Every other country has no row and keeps the refusal.
 
 ## Processing
 

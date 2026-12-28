@@ -16,6 +16,16 @@ void main() {
     expect((line.asksDeposit, line.deductsDeposit), (true, false));
   });
 
+  test('the pair of a part paid in advance at another rate: one line takes back, the other is stated', () {
+    final [sold, off, paid, deducted] = finalInvoiceAfterRateChange().lines;
+    expect([for (final l in [sold, off, paid, deducted]) (l.takesBack, l.restatesPaidPart, l.deductsDeposit)],
+        [(false, false, false), (true, true, false), (false, true, false), (true, false, true)]);
+    expect((off.exactFacts?.unitPrice.amount.text, off.deposit?.invoiceId), ('-120', depositInvoiceId));
+    expect([for (final l in [off, paid, deducted]) l.dueAtDelivery], everyElement(isTrue), reason: 'the deposit was for goods');
+    final stated = finalInvoiceAfterRateChange().statedLines;
+    expect((stated.supplies.length, stated.money.length), (4, 0), reason: 'no line of the pair is money');
+  });
+
   test('a line that takes a deposit off names its invoice and may have a price below zero', () {
     final line = finalInvoice(oneRateGoods, oneRateDeposit).lines.last;
     expect(line.exactFacts?.unitPrice.amount.text, '-1121.04');
