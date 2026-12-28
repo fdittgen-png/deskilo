@@ -112,7 +112,7 @@ class GoodsAbroad {
             answer: GoodsAbroadAnswer.of(l.stringOrNull('answer')),
           ),
       ],
-      said: saidOf(raw['said']),
+      said: saidOf(r.raw('said')),
     );
   }
 
