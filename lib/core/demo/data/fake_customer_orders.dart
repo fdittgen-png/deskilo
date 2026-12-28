@@ -138,6 +138,21 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   /// What the space's seed still delivers: a read of the orders waits for it. Unset, nothing.
   Future<void>? deliveriesSeeded;
 
+  /// What the space's orders start with that takes a moment (a payment and its deposit invoice); unset, nothing.
+  Future<void> Function()? onFirstRead;
+  Future<void>? _starting;
+
+  /// Waits until what the orders start with is there. It runs once, at the first read; reads that come meanwhile wait for
+  /// the same start, and nothing is kept of it afterwards.
+  Future<void> _started() async {
+    if (deliveriesSeeded case final seeded?) await seeded;
+    final start = onFirstRead;
+    if (start == null) return;
+    await (_starting ??= start());
+    onFirstRead = null;
+    _starting = null;
+  }
+
   /// Whether a customer may be delivered in parts, as the space's customers read it; unset, the default holds.
   PartialDelivery Function(String workspaceId, String subjectId) partialDeliveryOf = (_, _) => PartialDelivery.standard;
 
@@ -226,7 +241,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   @override
   Future<OrderSupply?> supply(String workspaceId, String orderId) async {
     _check('supply');
-    if (deliveriesSeeded case final seeded?) await seeded;
+    await _started();
     // an order of another business is refused as the server refuses it
     final o = _of(workspaceId).byId(orderId) ?? (throw const OrderRefusal(OrderRefusalKind.notAllowed));
     final needs = _needsOf(o);
@@ -265,7 +280,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   @override
   Future<List<OrderBacklogLine>> backlog(String workspaceId) async {
     _check('backlog');
-    if (deliveriesSeeded case final seeded?) await seeded;
+    await _started();
     return demoOrderBacklog([for (final o in _of(workspaceId)) (order: o, delivery: _delivery(o))]);
   }
 
@@ -542,6 +557,12 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     for (final a in _find(workspaceId, orderId).advances) a.input,
   ];
 
+  /// The last order of [workspaceId], seeded, and what it comes to.
+  ({String id, int totalCents}) lastSeeded(String workspaceId) {
+    final o = _of(workspaceId).last;
+    return (id: o.id, totalCents: o.revisions.last.totalCents);
+  }
+
   /// The last order of [workspaceId], seeded, with [input] received in advance: a credit of its customer when
   /// [confirmed], else awaiting its confirmation.
   void seedAdvanceLast(String workspaceId, OrderPaymentInput input, {bool confirmed = true}) {
@@ -617,7 +638,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
     bool late = false,
   }) async {
     _check('orders');
-    if (deliveriesSeeded case final seeded?) await seeded;
+    await _started();
     typesAsked.add(type);
     final all = _of(workspaceId).reversed.where((o) => type == null || o.kind.type == type);
     final shown = [for (final o in all) if (status == null || o.status == status) _view(o)];
@@ -641,7 +662,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   @override
   Future<CustomerOrder> orderById(String workspaceId, String orderId) async {
     _check('order');
-    if (deliveriesSeeded case final seeded?) await seeded;
+    await _started();
     return _view(_find(workspaceId, orderId));
   }
 

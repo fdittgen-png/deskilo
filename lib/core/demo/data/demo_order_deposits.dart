@@ -48,6 +48,9 @@ class DemoOrderDeposits implements QuoteDepositPort {
   final DemoStandaloneInvoiceCommands _commands;
   final Map<String, _Asked> _open = {};
 
+  /// Whether what is recorded now happened before the visitor came: it asks no function of the business.
+  bool _past = false;
+
   DemoMoney get _money => _commands.money;
 
   /// The revision of [o] in force, also while an amendment is open: money came in for what was confirmed.
@@ -105,7 +108,7 @@ class DemoOrderDeposits implements QuoteDepositPort {
       demoTaxReference().quoteDepositSupported(_commands.deposits.countryOf(workspaceId));
 
   bool _invoices(String workspaceId) =>
-      _money.functions?.isOn(WorkspaceFeature.standaloneInvoicing, workspaceId) ?? true;
+      _past || (_money.functions?.isOn(WorkspaceFeature.standaloneInvoicing, workspaceId) ?? true);
 
   /// What the order's payment says of its payments and deposits, by the server's names.
   Map<String, Object?> json(String workspaceId, DemoOrderRow o) {
@@ -277,6 +280,34 @@ class DemoOrderDeposits implements QuoteDepositPort {
       );
     }
     return id;
+  }
+
+  /// Records [input] on the order [orderId] as paid and confirmed before the visitor came: one credit in the ledger, and
+  /// the deposit invoice it pays.
+  Future<void> paidBeforeTheVisit(String workspaceId, String orderId, OrderPaymentInput input) async {
+    final o = _orders.find(workspaceId, orderId);
+    final id = 'pay-order-$orderId-${o.advances.length + 1}';
+    _money.ledger.add(
+      LedgerEntry(
+        id: id,
+        memberId: o.subjectId,
+        kind: LedgerKind.credit,
+        category: LedgerCategory.payment,
+        amountCents: input.amountMinor,
+        description: input.note,
+        period: yearMonth(input.paidOn.year, input.paidOn.month),
+        createdAt: input.paidOn,
+        occurredOn: input.paidOn,
+      ),
+    );
+    final a = DemoOrderAdvance(paymentId: id, requestId: id, input: input, confirmed: true);
+    o.advances.add(a);
+    _past = true;
+    try {
+      await _make(workspaceId, o, a);
+    } finally {
+      _past = false;
+    }
   }
 
   /// The payment asked for by the event [eventId] was confirmed as the credit [creditId]: when it is one of an order, its
