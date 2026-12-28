@@ -145,7 +145,7 @@ void main() {
     expect(find.byKey(const ValueKey(_record)), findsOneWidget);
   });
 
-  testWidgets('a deposit above what is left is said with what to do', (tester) async {
+  testWidgets('a deposit above what is left is said with what to do, and a changed VAT rate without advice to credit it', (tester) async {
     final business = await DepositBusiness.open(tester);
     await _showSheet(tester, business, missing: ['deposit_exceeds']);
     await tapDeposit(tester, 'quote-convert-check');
@@ -153,10 +153,8 @@ void main() {
     expect(inDeposit(_hold, business.quote.deposit!.number), findsOneWidget);
     expect(find.byKey(const ValueKey(_record)), findsNothing);
     expect(find.byKey(const ValueKey(_credit)), findsOneWidget);
-  });
 
-  testWidgets('a VAT rate that changed since the deposit is said without advice to credit it, for a quote and for an order', (tester) async {
-    final business = await DepositBusiness.open(tester);
+    // the same refusal after a change of the VAT rate: for a quote, and for an order without one, whose deposit is not named
     for (final named in const [true, false]) {
       await _showSheet(tester, business, missing: ['deposit_exceeds'], rateChanged: true, named: named);
       await tapDeposit(tester, 'quote-convert-check');
