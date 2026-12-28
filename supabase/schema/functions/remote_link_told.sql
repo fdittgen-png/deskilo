@@ -9,10 +9,13 @@ AS $function$
 declare
   l public.remote_business_links;
   v_kind text := p_body ->> 'kind';
-  v_sequence bigint := case when jsonb_typeof(p_body -> 'sequence') = 'number' then (p_body ->> 'sequence')::numeric::bigint end;
+  v_sequence bigint := case when p_body ->> 'sequence' ~ '^[0-9]{1,15}$' then (p_body ->> 'sequence')::bigint end;
 begin
   select * into l from public.remote_business_links where link_id = p_link_id;
-  if v_kind = 'link.ended' then
+  if l.ended_at is null and l.we_paused_at >= l.keys_since then
+    -- paused here with these keys: perhaps because somebody else has them, so nothing they open is applied until it goes on
+    return '{"outcome": "link_paused"}';
+  elsif v_kind = 'link.ended' then
     if l.state <> 'ended' then
       perform public.remote_link_end(p_link_id, false);
     end if;
@@ -25,13 +28,20 @@ begin
     return '{"outcome": "malformed"}';
   elsif v_kind not in ('link.agreed', 'link.paused', 'link.resumed') then
     return jsonb_build_object('outcome', case when l.state = 'active' then 'unknown_kind' else 'link_paused' end);
+  elsif v_kind = 'link.agreed' then
+    -- it goes before older messages that still wait, so it does not pass over them
+    if l.inviting then
+      return '{"outcome": "malformed"}';
+    end if;
+    update public.remote_business_links set active_at = coalesce(active_at, now()), sequence_in = least(sequence_in, v_sequence - 1)
+     where link_id = p_link_id;
+    return '{"outcome": "applied"}';
+  elsif l.active_at is null then
+    return '{"outcome": "link_paused"}';
   elsif v_sequence <= l.sequence_in then
     return '{"outcome": "superseded"}';
-  elsif l.inviting and v_kind = 'link.agreed' or (l.active_at is null and v_kind <> 'link.agreed') then
-    return '{"outcome": "link_paused"}';
   end if;
   update public.remote_business_links set sequence_in = v_sequence,
-         active_at = coalesce(active_at, now()),
          they_paused_at = case v_kind when 'link.paused' then now() when 'link.resumed' then null else they_paused_at end
    where link_id = p_link_id;
   return '{"outcome": "applied"}';

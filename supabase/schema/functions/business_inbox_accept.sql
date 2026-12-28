@@ -35,11 +35,18 @@ begin
     v_body := null;
   end;
   if jsonb_typeof(v_body) is distinct from 'object' or v_body ->> 'link_id' is distinct from v_link::text
-     or v_body ->> 'generation' is distinct from '1' or v_body ->> 'kind' is null then
+     or v_body ->> 'kind' is null then
     return '{"outcome": "malformed"}';
+  elsif not coalesce(v_body ->> 'method' = any (public.business_message_methods()), false) then
+    return '{"outcome": "unknown_method"}';
   end if;
   perform pg_advisory_xact_lock(hashtextextended('remote_link:' || v_link, 0));
   perform 1 from public.remote_business_links where link_id = v_link for update;
+  -- the wait for the lock may have been for new keys: what the old ones opened is checked again
+  v := public.business_message_verify(p_method, p_path, p_headers, v_raw);
+  if v ->> 'outcome' <> 'verified' then
+    return v;
+  end if;
   select * into r from public.business_inbox where link_id = v_link and event_id = v_event;
   if r.event_id is not null then
     if r.digest = v ->> 'digest' then
@@ -49,6 +56,9 @@ begin
      where link_id = v_link and event_id = v_event and conflict_at is null;
     perform public.remote_link_attention(v_link, 'event_conflict');
     return '{"outcome": "event_conflict"}';
+  end if;
+  if v ->> 'by' = 'next' then
+    perform public.remote_link_adopt(v_link);
   end if;
   if v ->> 'by' = 'claim' then
     v_answer := public.remote_link_claimed(v_link, (v ->> 'source')::uuid, v_body);

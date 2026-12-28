@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.remote_link_card_problem(p_workspace_id uuid, 
 AS $function$
 begin
   if jsonb_typeof(p_card) is distinct from 'object' or coalesce(length(p_card ->> 'name'), 0) not between 1 and 300
-     or length(p_card ->> 'country') > 2 or length(p_card ->> 'tax_number') > 60
+     or not public.country_code_ok(coalesce(p_card ->> 'country', ''), true) or length(p_card ->> 'tax_number') > 60
      or coalesce(p_card ->> 'environment', '') not in ('live', 'test') or not public.server_origin_valid(p_card ->> 'origin')
      or not pg_input_is_valid(coalesce(p_card ->> 'installation_id', ''), 'uuid')
      or (p_claims and not pg_input_is_valid(coalesce(p_card ->> 'trade_business_id', ''), 'uuid')) then

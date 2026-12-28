@@ -19,6 +19,7 @@ declare
   v_key text;
   v_nonce bytea := extensions.gen_random_bytes(32);
   v_claim boolean := v_key_id like 'claim:%';
+  v_next boolean := false;
 begin
   begin
     v_source := (h ->> 'x-deskilo-source')::uuid;
@@ -37,15 +38,22 @@ begin
   end if;
   if v_claim then
     select coalesce(
-      (select public.remote_link_key(s.decrypted_secret, 'deskilo-claim-v1|' || i.id)
-         from public.remote_link_invitations i join vault.decrypted_secrets s on s.id = i.ticket_secret_id where i.id = v_link),
-      (select s.decrypted_secret from public.remote_business_links l join vault.decrypted_secrets s on s.id = l.claim_secret_id
-        where l.link_id = v_link and l.inviting))
+      (select public.remote_link_key(s.decrypted_secret, 'deskilo-claim-v1|' || i.link_id)
+         from public.remote_link_invitations i join vault.decrypted_secrets s on s.id = i.ticket_secret_id where i.link_id = v_link),
+      (select s.decrypted_secret from public.remote_link_handshakes k join vault.decrypted_secrets s on s.id = k.claim_secret_id
+        where k.link_id = v_link and k.inviting))
       into v_key;
   elsif v_target = public.installation_id() then
     select s.decrypted_secret into v_key
       from public.remote_business_links l join vault.decrypted_secrets s on s.id = l.in_secret_id
      where l.link_id = v_link and l.in_key_id = v_key_id and l.peer_installation_id = v_source;
+    if v_key is null then
+      -- the next keys of the link: only the side that claimed waits for them, and their use says that the inviting side agreed
+      select s.decrypted_secret into v_key
+        from public.remote_link_handshakes k join vault.decrypted_secrets s on s.id = k.in_secret_id
+       where k.link_id = v_link and k.in_key_id = v_key_id and not k.inviting and (k.peer_card ->> 'installation_id')::uuid = v_source;
+      v_next := v_key is not null;
+    end if;
   end if;
   -- without a key the same work is done with a random one, so the time tells nothing either
   if extensions.hmac(extensions.hmac(convert_to(public.federation_signing_input(p_method, p_path, 'business_link', v_source, v_target,
@@ -59,7 +67,7 @@ begin
   if abs(v_ts - extract(epoch from now())) > public.business_clock_tolerance() then
     return jsonb_build_object('outcome', 'clock_differs');
   end if;
-  return jsonb_build_object('outcome', 'verified', 'by', case when v_claim then 'claim' else 'link' end, 'link_id', v_link,
+  return jsonb_build_object('outcome', 'verified', 'by', case when v_claim then 'claim' when v_next then 'next' else 'link' end, 'link_id', v_link,
                             'source', v_source, 'event', v_event, 'digest', v_digest);
 end;
 $function$

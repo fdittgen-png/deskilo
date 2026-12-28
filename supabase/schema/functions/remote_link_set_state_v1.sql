@@ -20,7 +20,7 @@ begin
   elsif l.state = 'ended' or l.active_at is null then
     perform public.refuse('DKR12', jsonb_build_object('state', l.state), 'this link is not active');
   else
-    update public.remote_business_links set we_paused_at = case p_state when 'paused' then now() end where link_id = p_link_id;
+    update public.remote_business_links set we_paused_at = case p_state when 'paused' then clock_timestamp() end where link_id = p_link_id;
     perform public.business_outbox_put(p_link_id, case p_state when 'paused' then 'link.paused' else 'link.resumed' end);
   end if;
   perform public.business_outbox_tick();

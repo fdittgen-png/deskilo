@@ -7,6 +7,8 @@ CREATE OR REPLACE FUNCTION public.remote_link_secrets_purge()
  SET search_path TO ''
 AS $function$
   update public.remote_link_invitations set ticket_secret_id = null where ticket_secret_id is not null and expires_at < now();
-  update public.remote_business_links set ticket_secret_id = null, claim_secret_id = null, out_secret_id = null, in_secret_id = null
-   where ended_at < now() - interval '30 days' and coalesce(ticket_secret_id, claim_secret_id, out_secret_id, in_secret_id) is not null;
+  delete from public.remote_link_handshakes h using public.remote_business_links l
+   where l.link_id = h.link_id and l.ended_at < now() - interval '30 days';
+  update public.remote_business_links set out_secret_id = null, in_secret_id = null
+   where ended_at < now() - interval '30 days' and coalesce(out_secret_id, in_secret_id) is not null;
 $function$

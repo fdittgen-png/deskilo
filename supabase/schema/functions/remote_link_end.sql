@@ -10,13 +10,18 @@ declare
   l public.remote_business_links;
 begin
   update public.business_outbox set state = 'cancelled', settled_at = now(), lease_token = null
-   where link_id = p_link_id and state in ('pending', 'sending') and not (p_by_us and kind = 'link.claim' and attempts > 0);
+   where link_id = p_link_id and state in ('pending', 'sending') 
+     and not (p_by_us and kind = 'link.claim' and attempts > 0
+              and exists (select 1 from public.remote_business_links k where k.link_id = p_link_id and k.out_secret_id is null));
+  update public.remote_link_invitations set revoked_at = now(), ticket_secret_id = null
+   where link_id = p_link_id and used_at is null and revoked_at is null;
   update public.remote_business_links set ended_at = now(), ended_by_us = p_by_us where link_id = p_link_id returning * into l;
   if p_by_us and (l.out_secret_id is not null
                   or exists (select 1 from public.business_outbox o where o.link_id = p_link_id and o.state in ('pending', 'sending'))) then
     perform public.business_outbox_put(p_link_id, 'link.ended');
   else
-    update public.remote_business_links set ticket_secret_id = null, out_secret_id = null where link_id = p_link_id;
+    delete from public.remote_link_handshakes where link_id = p_link_id and not inviting;
+    update public.remote_business_links set out_secret_id = null where link_id = p_link_id;
   end if;
 end;
 $function$
