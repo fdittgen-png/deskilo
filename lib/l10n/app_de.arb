@@ -6244,11 +6244,34 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationFieldCovers": "Was er abdeckt",
+  "configurationFieldOther": "eine weitere Angabe",
+  "configurationLeftChangedHere": "Hier und in der Konfiguration geändert; was hier steht, bleibt:",
+  "configurationLeftClash": "Dieses Unternehmen hat etwas Eigenes mit diesem Namen, und es bleibt:",
+  "configurationLeftCurrency": "In einer anderen Währung bepreist; geben Sie hier einen Preis an:",
+  "configurationLeftFeature": "Dieses Unternehmen nutzt nicht, wozu das gehört, deshalb ist es nicht angekommen:",
+  "configurationLeftKeptHere": "Das hat dieses Unternehmen selbst angegeben, und es behält es:",
+  "configurationLeftNotCarried": "Eine Konfiguration trägt das nicht, deshalb bleibt es, wie es ist:",
+  "configurationLeftOther": "Das ist nicht angekommen.",
+  "configurationLeftPermission": "Das dürfen Sie nicht ändern, deshalb bleibt es, wie es ist:",
+  "configurationLeftPrice": "Die Konfiguration nennt keinen Preis; geben Sie hier einen an:",
+  "configurationLeftUnknownHere": "Hier nicht bekannt, deshalb nicht angekommen:",
+  "configurationLeftUnlinked": "Worauf es sich bezieht, ist nicht angekommen; wählen Sie es hier:",
+  "configurationLeftValue": "Der Wert ist hier nicht erlaubt, deshalb bleibt es, wie es ist:",
+  "configurationLeftVatRate": "Dieses Unternehmen hat diesen Steuersatz nicht; wählen Sie hier einen:",
+  "configurationNamesAPerson": "{part}, {field}: Ein Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es dort heraus und speichern Sie dann noch einmal.",
+  "configurationNamesAPersonHere": "{field}: Dieser Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es oben heraus und speichern Sie dann noch einmal.",
+  "configurationPreviewStays": "Was dieses Unternehmen unter demselben Namen hat, bleibt, wie es ist. Danach lesen Sie, was nicht angekommen ist.",
   "configurationRefusedPricesFile": "Preise wurden nicht übernommen: Diese Datei ist in {source}, dieses Unternehmen rechnet in {target}.",
   "configurationRefusedPricesTemplate": "Preise wurden nicht übernommen: Diese Vorlage ist in {source}, dieses Unternehmen rechnet in {target}.",
   "configurationRefusedTaxFile": "Steuersätze wurden nicht übernommen: Land dieser Datei: {source}, Land dieses Unternehmens: {target}.",
   "configurationRefusedTaxTemplate": "Steuersätze wurden nicht übernommen: Land dieser Vorlage: {source}, Land dieses Unternehmens: {target}.",
   "configurationRefusedTitle": "Nicht übernommen",
+  "configurationRowChangedHere": "{part}: „{name}“ wurde hier geändert. Das bleibt, wie es ist: {fields}.",
+  "configurationRowClash": "{part}: „{name}“ bleibt, wie es ist. Dieses Unternehmen hat etwas Eigenes mit diesem Namen.",
+  "configurationRowKeptHere": "{part}: Was dieses Unternehmen selbst angegeben hat, bleibt, wie es ist.",
+  "configurationRowOther": "{part}: „{name}“ bitte ansehen.",
+  "configurationStillToDo": "Hier noch zu tun",
   "configureWorkspaceTitle": "Bereich konfigurieren",
   "connectionCancelled": "Das Konto hat sich inzwischen geändert; diese Antwort wurde verworfen.",
   "connectionChangedIdentity": "Dieser Server ist nicht mehr der, den Sie verbunden haben. Seine Aktionen sind angehalten, bis Sie ihn erneut bestätigen.",
@@ -7910,6 +7933,7 @@
   "demoTakeOnCustomers": "1001;Tischlerei Ahrens;;;Lindenweg 4;21335;Lüneburg;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE\n1003;;Marlene;Voss;Obstgarten 7;18055;Rostock;DE\n1004;;;;Mühlenstraße 22;21335;Lüneburg;DE\n1005;Buchhandlung Federkiel;;;Schlosstreppe 3;19053;Schwerin;DE\n1006;;Tobias;Renner;Seeblick 51;23966;Wismar;DE\n1007;Atelier Kiesel und Kiefer;;;Kapellenweg 9;18439;Stralsund;DE\n1002;Bäckerei Hafengasse;;;Hafengasse 18;23552;Lübeck;DE",
   "demoTakeOnItems": "2001;Klappstuhl;45;STUHL-01;MAIN\n2002;Schreibtischlampe;39.90;LAMPE-01;MAIN\n2003;Notizbuch A5;6.50;HEFT-01;MAIN\n2004;Wasserkrug;18;KRUG-01;MAIN\n2005;Garderobenständer;72;GARD-01;DACHBODEN",
   "demoTakeOnSuppliers": "501;Papierhaus Weidenbach;Ines Hartwig;Steinbruch 12;21335;Lüneburg;DE\n502;Kaffeerösterei Fennmoor;Piet Fennmoor;Am Kai 5;23552;Lübeck;DE\n503;;Lena Marsch;Feldrain 40;18055;Rostock;DE\n504;Büromöbel Eichhorst;Karl Eichhorst;Bahnhofshof 27;19053;Schwerin;DE\n505;Reinigung Hellbrunn;Rosa Hellbrunn;Klostergang 8;23966;Wismar;DE",
+  "deployEntityActivities": "Aktivitäten",
   "deployEntityBookingRules": "Buchungsregeln",
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
@@ -7962,6 +7986,7 @@
   "@deployEntityServices": {
     "description": "#988/#990 deployments: deployEntityServices"
   },
+  "deployEntitySetupAnswers": "Antworten der Einrichtung",
   "deployEntityTariffs": "Tarife",
   "@deployEntityTariffs": {
     "description": "#988/#990 deployments: deployEntityTariffs"
@@ -18457,12 +18482,14 @@
   "listWholeReservable": "Als Ganzes reservierbar",
   "localGapsTitle": "Um diesen Arbeitsbereich fertig einzurichten",
   "localNeedsTitle": "Diese fügen Sie selbst hinzu; eine Vorlage überträgt sie nie:",
+  "localSlotClassTeacher": "Wer unterrichtet: {names}",
   "localSlotEinvoicePlatform": "Ihr Konto bei der E-Rechnungsplattform",
   "localSlotLegalIdentity": "Ihre rechtliche Identität und Adresse (für Rechnungen)",
   "localSlotNamedValidators": "Wer freigibt: {type}",
   "localSlotOpen": "Einrichten",
   "localSlotPaymentDetails": "Wie Mitglieder Sie bezahlen (Bankverbindung)",
   "localSlotPaymentProvider": "Ein Online-Zahlungsanbieter",
+  "localSlotPrices": "Ihre Preise, wenn Sie nicht in {currency} rechnen: {names}",
   "localSlotRecommended": "Empfohlen",
   "localSlotSite": "Mindestens ein Standort",
   "mailAddressEnterAction": "E-Mail-Adresse eintragen",
@@ -35844,6 +35871,7 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
+  "suppliersGroupNumber": "{number} (Umsatzsteuer-Gruppe)",
   "suppliersHeld": "Zurückgestellt: {amount}",
   "@suppliersHeld": {
     "description": "#3070 portion of the supplier balance on hold",

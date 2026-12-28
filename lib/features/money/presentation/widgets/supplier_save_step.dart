@@ -9,6 +9,8 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
 
+import '../../../../core/failure/moved_value.dart';
+import '../../../../core/failure/saved_as_seen.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/country_field.dart' show CountryList, isKnownOrEmptyCountry;
@@ -106,12 +108,14 @@ class SupplierSaveStep extends ValueNotifier<SupplierSaveState> {
   }
 
   /// One attempt. Returns the saved id, or null when the form stays open;
-  /// [announce] hears every sentence the step shows. A second call while
+  /// [announce] hears every sentence the step shows, [onMoved] the values
+  /// somebody else changed since the form showed them. A second call while
   /// one runs does nothing.
   Future<String?> submit(
     SupplierDraft draft,
     AppLocalizations l10n, {
     required void Function(String text) announce,
+    void Function(List<MovedValue> values)? onMoved,
   }) async {
     if (value.busy) return null;
     final similar = value.similar;
@@ -154,6 +158,11 @@ class SupplierSaveStep extends ValueNotifier<SupplierSaveState> {
       final id = await onSave(draft);
       if (id == null) show();
       return id;
+    } on ValuesChangedMeanwhile catch (e, st) {
+      TraceLogger.instance.warn('money', 'supplier changed meanwhile', error: e, stackTrace: st);
+      show(problem: onMoved == null || e.values.isEmpty ? l10n.suppliersRefused : null);
+      onMoved?.call(e.values);
+      return null;
     } on Object catch (e, st) {
       TraceLogger.instance.warn(
         'money',

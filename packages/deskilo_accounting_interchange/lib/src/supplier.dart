@@ -108,6 +108,7 @@ class SupplierDraft {
     this.countryCode = '',
     this.subdivision = '',
     this.contact = '',
+    this.seen,
   });
 
   factory SupplierDraft.of(Supplier s) => SupplierDraft(
@@ -137,6 +138,9 @@ class SupplierDraft {
   /// #3649 -- the region of the address, as its code.
   final String subdivision;
   final String contact;
+
+  /// What the form showed of the supplier it changes, under the names of the columns; null where nothing was shown.
+  final Map<String, Object?>? seen;
 }
 
 /// Why a source record was not linked on its own.

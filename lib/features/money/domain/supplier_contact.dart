@@ -61,6 +61,7 @@ class SupplierContactDraft {
     this.phone = '',
     this.note = '',
     this.preferred = false,
+    this.seen,
   });
 
   final String? id;
@@ -71,6 +72,9 @@ class SupplierContactDraft {
   final String phone;
   final String note;
   final bool preferred;
+
+  /// What the form showed of the contact it changes, under the names of the columns; null for a new one.
+  final Map<String, Object?>? seen;
 }
 
 /// One contact of one supplier.
@@ -163,5 +167,7 @@ abstract interface class SupplierContactRepository {
   Future<void> setContactRetired(String workspaceId, String id, {required bool retired, required String requestId});
 
   /// The terms of [supplierId]: each given or null (none stated).
-  Future<void> saveTerms(String workspaceId, String supplierId, SupplierTerms terms, {required String requestId});
+  /// Saves [terms]; with [seen], what the form showed, only the ones that differ, and none over one somebody else changed since
+  /// (ValuesChangedMeanwhile).
+  Future<void> saveTerms(String workspaceId, String supplierId, SupplierTerms terms, {Map<String, Object?>? seen, required String requestId});
 }

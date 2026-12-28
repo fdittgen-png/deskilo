@@ -6,7 +6,9 @@
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../core/codes/dk_code.dart';
+import '../../../core/failure/saved_as_seen.dart';
 import '../domain/supplier_contact.dart';
+import '../domain/supplier_saved_values.dart';
 
 class InMemorySupplierContacts implements SupplierContactRepository {
   InMemorySupplierContacts();
@@ -14,6 +16,9 @@ class InMemorySupplierContacts implements SupplierContactRepository {
   final Map<String, List<SupplierContactRole>> _roles = {};
   final Map<String, List<SupplierContact>> _contacts = {};
   final Map<String, SupplierTerms> _terms = {};
+
+  /// Who changed which value of a contact, by its id, or of the terms of a supplier, by the supplier's.
+  final Map<String, ChangeNotes> notes = {};
   int _next = 0;
 
   static final _email = RegExp(r'^[^\s@<>",;()\[\]\\]+@[^\s@<>",;()\[\]\\]+\.[^\s@<>",;()\[\]\\]+$');
@@ -73,7 +78,8 @@ class InMemorySupplierContacts implements SupplierContactRepository {
   }
 
   @override
-  Future<void> saveContact(String workspaceId, SupplierContactDraft draft, {required String requestId}) async {
+  Future<void> saveContact(String workspaceId, SupplierContactDraft contact, {required String requestId}) async {
+    final draft = await _seenContact(workspaceId, contact);
     final (:id, :supplierId, :name, :roleId, :email, :phone, :note, :preferred) = (
       id: draft.id, supplierId: draft.supplierId, name: draft.name, roleId: draft.roleId, email: draft.email, phone: draft.phone, note: draft.note, preferred: draft.preferred,
     );
@@ -116,6 +122,22 @@ class InMemorySupplierContacts implements SupplierContactRepository {
     }
   }
 
+  /// [draft] with what it changes over what is stored now; refused where one of its values moved since the form showed it.
+  Future<SupplierContactDraft> _seenContact(String workspaceId, SupplierContactDraft draft) async {
+    final held = _contacts['$workspaceId|${draft.supplierId}']?.where((c) => c.id == draft.id).firstOrNull;
+    if (held == null || draft.seen == null) return draft;
+    final changes = supplierContactChanges(draft);
+    final now = supplierContactDraftOf(held);
+    final role = _rolesOf(workspaceId).where((r) => r.id == held.roleId).firstOrNull;
+    changes.refuseMoved(
+      supplierContactValues(now),
+      compared: supplierValueCompared,
+      notes: notes[held.id] ?? const {},
+      labels: {SupplierColumn.role: role == null || role.label.isNotEmpty ? role?.label : role.code},
+    );
+    return supplierContactWith(now, changes.changed);
+  }
+
   @override
   Future<void> setContactRetired(String workspaceId, String id, {required bool retired, required String requestId}) async {
     for (final list in _contacts.entries.where((e) => e.key.startsWith('$workspaceId|')).map((e) => e.value)) {
@@ -140,7 +162,14 @@ class InMemorySupplierContacts implements SupplierContactRepository {
   }
 
   @override
-  Future<void> saveTerms(String workspaceId, String supplierId, SupplierTerms terms, {required String requestId}) async {
+  Future<void> saveTerms(String workspaceId, String supplierId, SupplierTerms entered, {Map<String, Object?>? seen, required String requestId}) async {
+    var terms = entered;
+    if (seen != null) {
+      final changes = SeenChanges.between(seen, supplierTermValues(entered));
+      final held = supplierTermValues(_terms['$workspaceId|$supplierId'] ?? SupplierTerms.none);
+      changes.refuseMoved(held, compared: supplierValueCompared, notes: notes[supplierId] ?? const {});
+      terms = supplierTermsWith({...held, ...changes.changed});
+    }
     final c = terms.orderCurrency;
     if (c != null && !RegExp(r'^[A-Z]{3}$').hasMatch(c)) throw _refused('currency_invalid');
     for (final d in [terms.paymentTermDays, terms.orderLeadDays]) {

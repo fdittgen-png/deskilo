@@ -3864,6 +3864,7 @@ Un proveedor tiene contactos, cada uno con un rol, y uno de ellos es su contacto
 
 - El contacto de compras preferido tiene correo electrónico. Un pedido nuevo al proveedor empieza con esa dirección como destinatario y con el plazo como día esperado; lo que escriba encima se mantiene.
 - Un contacto retirado deja de ser preferido y se puede recuperar. Un contacto nunca se elimina.
+- Si otra persona cambió un valor del proveedor, de sus condiciones o de un contacto mientras su formulario estaba abierto, no se sobrescribe nada: el formulario sigue abierto con lo que escribió y muestra el valor guardado ahora, quién lo cambió y cuándo. Toque **Tomar** o **Conservar lo mío** y guarde. Los cambios de valores distintos se conservan todos.
 - El texto de contacto antiguo de un proveedor puede ser su primer contacto con **Hacer un contacto del texto de contacto antiguo**.
 - Los roles son Pedidos, Facturas y pagos, Entrega, Contabilidad y Otro hasta que lleve una lista propia.
 - Una factura nueva del proveedor propone su vencimiento: la fecha de la factura (o hoy) más los días de vencimiento. El pedido y su correo nombran al contacto de compras preferido.
@@ -7426,7 +7427,7 @@ Usted quiere un archivo con el plano y los ajustes, para guardarlo como copia de
 **Conviene saber**
 
 - Contiene los ajustes y el plano. Nunca incluye miembros, reservas ni datos de dinero, ni el código de invitación ni las credenciales de pago.
-- Con **Configuración en el archivo del espacio** activada, el archivo incluye también tarifas, tipos de IVA, reglas, roles y más.
+- Con **Configuración en el archivo del espacio** activada, el archivo incluye también tarifas, tipos de IVA, reglas, roles, sus propias unidades, sus actividades, servicios y bonos, y las salas de clases. Un profesor, un cliente, un bono vendido y un contador no viajan nunca, y un precio conserva su moneda: un espacio que cuenta en otra pone los suyos.
 - El archivo se guarda en su dispositivo.
 
 **Véase también:** [Importar el espacio (XML)](#importar-el-espacio-xml)
@@ -7447,6 +7448,7 @@ Usted quiere aplicar a un espacio un archivo exportado.
 **Conviene saber**
 
 - Sustituye el plano actual y sobrescribe los ajustes. No se puede deshacer.
+- Lo que este espacio tiene con el mismo nombre queda como está, igual que lo que se cambió aquí. Después, **No aplicado** nombra cada fila que no llegó y por qué, con **Configurar** junto a lo que usted completa aquí. Una plantilla aplicada a un espacio responde igual y cita en **Aún por hacer aquí** las clases a las que aún les falta un profesor.
 - Cuando un espacio ya tiene reservas, solo se aplica la configuración. El plano se conserva, y la app lo dice.
 - Un archivo ilegible, o que no es de DesKilo, se rechaza con un mensaje claro.
 - Cuando el archivo incluye una configuración y **Configuración en el archivo del espacio** está desactivada en este espacio, la app pregunta antes: **Activar y aplicar** la aplica, **Importar sin la configuración** importa el resto, y la vista previa indica entonces «Configuración: no aplicada.» Solo a quien puede cambiar la configuración se le ofrece activarla.

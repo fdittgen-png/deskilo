@@ -90,7 +90,7 @@ class PartyFields {
   ];
 
   /// One text field of the part.
-  Widget _text(String widgetKey, String key, String label, FieldExtras extras, [List<String>? autofill]) => AppTextField(
+  Widget _text(String widgetKey, String key, String label, FieldExtras extras, [List<String>? autofill]) => extras.place(key, AppTextField(
     key: ValueKey(widgetKey),
     controller: fields[key],
     fieldKey: key,
@@ -100,5 +100,5 @@ class PartyFields {
     enabled: extras.enabled,
     maxLength: extras.limits[key],
     autofillHints: autofill,
-  );
+  ));
 }

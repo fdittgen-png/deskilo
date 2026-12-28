@@ -6244,11 +6244,34 @@
   "@composerMention": {
     "description": "workspace groups: rename, description, admins, info"
   },
+  "configurationFieldCovers": "Ce qu'il couvre",
+  "configurationFieldOther": "un autre détail",
+  "configurationLeftChangedHere": "Modifié ici et dans la configuration ; ce qui est ici reste :",
+  "configurationLeftClash": "Cette entreprise a le sien sous ce nom, et il reste :",
+  "configurationLeftCurrency": "Tarifé dans une autre devise ; indiquez un prix ici :",
+  "configurationLeftFeature": "Cette entreprise n'utilise pas la fonction concernée, donc ce n'est pas arrivé :",
+  "configurationLeftKeptHere": "Cette entreprise l'a indiqué elle-même, et le garde :",
+  "configurationLeftNotCarried": "Une configuration ne transporte pas ceci, donc cela reste tel quel :",
+  "configurationLeftOther": "Ceci n'est pas arrivé.",
+  "configurationLeftPermission": "Vous ne pouvez pas modifier ceci, donc cela reste tel quel :",
+  "configurationLeftPrice": "La configuration n'indique pas de prix ; donnez-en un ici :",
+  "configurationLeftUnknownHere": "Inconnu ici, donc pas arrivé :",
+  "configurationLeftUnlinked": "Ce à quoi il se rapporte n'est pas arrivé ; choisissez-le ici :",
+  "configurationLeftValue": "La valeur n'est pas admise ici, donc cela reste tel quel :",
+  "configurationLeftVatRate": "Cette entreprise n'a pas ce taux de taxe ; choisissez-en un ici :",
+  "configurationNamesAPerson": "{part}, {field} : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.",
+  "configurationNamesAPersonHere": "{field} : ce texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le ci-dessus, puis enregistrez à nouveau.",
+  "configurationPreviewStays": "Ce que cette entreprise a sous le même nom reste tel quel. Vous lisez ensuite ce qui n'est pas arrivé.",
   "configurationRefusedPricesFile": "Les prix n'ont pas été appliqués : ce fichier est en {source} et cette entreprise compte en {target}.",
   "configurationRefusedPricesTemplate": "Les prix n'ont pas été appliqués : ce modèle est en {source} et cette entreprise compte en {target}.",
   "configurationRefusedTaxFile": "Les taux de TVA n'ont pas été appliqués : pays de ce fichier : {source} ; pays de cette entreprise : {target}.",
   "configurationRefusedTaxTemplate": "Les taux de TVA n'ont pas été appliqués : pays de ce modèle : {source} ; pays de cette entreprise : {target}.",
   "configurationRefusedTitle": "Non appliqué",
+  "configurationRowChangedHere": "{part} : « {name} » a été modifié ici. Ceci reste tel quel : {fields}.",
+  "configurationRowClash": "{part} : « {name} » reste tel quel. Cette entreprise a le sien sous ce nom.",
+  "configurationRowKeptHere": "{part} : ce que cette entreprise a indiqué elle-même reste tel quel.",
+  "configurationRowOther": "{part} : « {name} » est à vérifier.",
+  "configurationStillToDo": "Encore à faire ici",
   "configureWorkspaceTitle": "Configurer l’espace",
   "connectionCancelled": "Le compte a changé entre-temps ; cette réponse a été ignorée.",
   "connectionChangedIdentity": "Ce serveur n’est plus celui que vous avez connecté. Ses actions sont suspendues jusqu’à une nouvelle vérification.",
@@ -7910,6 +7933,7 @@
   "demoTakeOnCustomers": "1001;Menuiserie Ormeval;;;4 chemin des Tilleuls;34120;Pézenas;FR\n1002;Boulangerie du Vieux Quai;;;18 rue du Vieux Quai;34300;Agde;FR\n1003;;Marlène;Vossier;7 impasse du Verger;34500;Béziers;FR\n1004;;;;22 route du Moulin;34120;Pézenas;FR\n1005;Librairie Plumefine;;;3 montée du Château;34700;Lodève;FR\n1006;;Tobie;Renardet;51 allée des Embruns;34200;Sète;FR\n1007;Atelier Galet et Pin;;;9 rue de la Chapelle;34800;Clermont-l’Hérault;FR\n1002;Boulangerie du Vieux Quai;;;18 rue du Vieux Quai;34300;Agde;FR",
   "demoTakeOnItems": "2001;Chaise pliante;45;CHAISE-01;MAIN\n2002;Lampe de bureau;39.90;LAMPE-01;MAIN\n2003;Carnet A5;6.50;CARNET-01;MAIN\n2004;Carafe à eau;18;CARAFE-01;MAIN\n2005;Portemanteau;72;PORTE-01;GRENIER",
   "demoTakeOnSuppliers": "501;Papeterie Saulebrune;Inès Hartel;12 chemin de la Carrière;34120;Pézenas;FR\n502;Torréfaction Fenouillard;Pierre Fenouillard;5 quai des Barques;34200;Sète;FR\n503;;Léna Maresque;40 rue des Champs;34500;Béziers;FR\n504;Mobilier Chênevert;Karl Chênevert;27 cour de la Gare;34700;Lodève;FR\n505;Nettoyage Clairefont;Rosa Clairefont;8 rue du Prieuré;34300;Agde;FR",
+  "deployEntityActivities": "Activités",
   "deployEntityBookingRules": "Règles de réservation",
   "@deployEntityBookingRules": {
     "description": "#988/#990 deployments: deployEntityBookingRules"
@@ -7962,6 +7986,7 @@
   "@deployEntityServices": {
     "description": "#988/#990 deployments: deployEntityServices"
   },
+  "deployEntitySetupAnswers": "Réponses de la mise en place",
   "deployEntityTariffs": "Tarifs",
   "@deployEntityTariffs": {
     "description": "#988/#990 deployments: deployEntityTariffs"
@@ -18457,12 +18482,14 @@
   "listWholeReservable": "Réservable en entier",
   "localGapsTitle": "Pour terminer la configuration de cet espace",
   "localNeedsTitle": "Vous les ajouterez vous-même ; un modèle ne les transporte jamais :",
+  "localSlotClassTeacher": "Qui enseigne : {names}",
   "localSlotEinvoicePlatform": "Votre compte sur la plateforme de facturation électronique",
   "localSlotLegalIdentity": "Votre identité légale et votre adresse (pour les factures)",
   "localSlotNamedValidators": "Qui valide : {type}",
   "localSlotOpen": "Configurer",
   "localSlotPaymentDetails": "Comment les membres vous paient (coordonnées bancaires)",
   "localSlotPaymentProvider": "Un prestataire de paiement en ligne",
+  "localSlotPrices": "Vos prix, si vous ne comptez pas en {currency} : {names}",
   "localSlotRecommended": "Recommandé",
   "localSlotSite": "Au moins un site",
   "mailAddressEnterAction": "Saisir l'adresse e-mail",
@@ -35844,6 +35871,7 @@
   "@suppliersFieldNumberHelp": {
     "description": "#2567 suppliers"
   },
+  "suppliersGroupNumber": "{number} (groupe TVA)",
   "suppliersHeld": "En attente : {amount}",
   "@suppliersHeld": {
     "description": "#3070 portion of the supplier balance on hold",
