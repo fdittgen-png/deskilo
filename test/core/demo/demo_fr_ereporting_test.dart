@@ -8,11 +8,11 @@ import 'package:deskilo/core/time/workspace_time.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
 import 'package:deskilo/features/money/application/jurisdiction/installed_vat_filings.dart';
 import 'package:deskilo/features/money/domain/accounting_view.dart';
-import 'package:deskilo/features/money/domain/fr_ereporting.dart';
 import 'package:deskilo/features/money/domain/fr_ereporting_events.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/demo_journey.dart';
+import '../../helpers/fr_ereport.dart';
 
 void main() {
   setUp(() => WorkspaceTime.install('Europe/Paris'));

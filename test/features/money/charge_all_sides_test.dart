@@ -10,6 +10,7 @@ import 'package:deskilo/features/money/domain/posting_rules.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../helpers/fr_ereport.dart';
 import 'goods_due_fixture.dart';
 
 /// What the server freezes for a French seller and a person in France.

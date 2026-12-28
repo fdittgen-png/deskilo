@@ -11,17 +11,14 @@ import 'book_profile_providers.dart';
 import 'money_providers.dart';
 import 'money_workspace_seam.dart';
 
-/// The business's tax reference and calendar are not there yet, so no day of the report can be told.
-class FrReportNotReady implements Exception {
-  /// Says that the business is still being opened.
-  const FrReportNotReady();
-}
-
 /// Reads the events of the report now; null when the books no longer agree with the documents on the device.
 final frReportEventsReaderProvider = Provider<Future<FrReportEvents?> Function(String workspaceId)>((ref) => (workspaceId) async {
   final context = ref.read(readyWorkspaceContextProvider);
   final workspace = ref.read(currentWorkspaceProvider).value;
-  if (context == null || workspace == null || workspace.id != workspaceId) throw const FrReportNotReady();
+  if (context == null || workspace == null || workspace.id != workspaceId) {
+    // without the business's tax reference and calendar no day of the report can be told
+    throw StateError('the business is still being opened');
+  }
   final source = ref.read(accountingExportSourceProvider);
   final invoices = await ref.read(invoicesProvider.future);
   final books = await source.readAllYears(workspaceId: workspaceId, invoices: invoices);

@@ -31,7 +31,6 @@
 // round-trip waits on a PA sandbox.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
 import 'package:xml/xml.dart';
 
 import 'fr_ereporting_capacity.dart';
@@ -224,36 +223,6 @@ class FrEReport {
     );
     return builder.buildDocument().toXmlString(pretty: true);
   }
-}
-
-/// The e-reporting of [start]..[end] (both inclusive days) for a French
-/// seller, from the accounting view's [invoices], [matches] and
-/// [instalments] — the arguments of [vatTaxPointLedger].
-///
-/// [basis].onReceipts is whether the seller's VAT on services falls due on
-/// receipt (the French default; false after the option for the débits),
-/// which is what makes the payment data of services owed; that of a deposit
-/// always is. What stands on which day is said in `fr_ereporting_events.dart`.
-FrEReport frEReport(
-  Iterable<Invoice> invoices, {
-  required DateTime start,
-  required DateTime end,
-  required TaxReferenceSet reference,
-  required DateTime Function(DateTime instant) dayOf,
-  Map<String, InvoiceMatch> matches = const {},
-  Map<String, List<TaxPointPayment>> instalments = const {},
-  required EReportingBasis basis,
-  String currency = 'EUR',
-}) {
-  final events = FrReportEvents.of(
-    invoices,
-    matches: matches,
-    instalments: instalments,
-    basis: basis,
-    reference: reference,
-    dayOf: dayOf,
-  );
-  return frEReportOf(events, start: start, end: end, currency: currency);
 }
 
 /// The report of [start]..[end] cut out of [events], for whoever has read them already to know the months.

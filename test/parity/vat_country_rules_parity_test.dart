@@ -29,6 +29,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/fr_ereport.dart';
 import 'parity_golden.dart';
 
 const _dir = 'test/parity/golden/vat_country_rules';
