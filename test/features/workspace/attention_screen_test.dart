@@ -443,6 +443,7 @@ void main() {
       AttentionAction.checkLostBookings: '/reserve',
       AttentionAction.payMyDocuments: '/account-activity',
       AttentionAction.answerMessageRequests: '/me?tab=messages',
+      AttentionAction.takeOutOfGroup: '/workspace-settings',
     };
     expect(
       {...opens.keys, AttentionAction.retryRead},
@@ -476,6 +477,7 @@ void main() {
           subject: a == AttentionAction.unblock ? 'invoicing' : a.name,
           action: a,
           waitingSince: _now,
+          leaver: a == AttentionAction.takeOutOfGroup ? (memberId: 'm-ana', group: 'Team', place: null) : null,
         );
     final lines = rankAttention([
       for (final a in opens.keys) line(a),

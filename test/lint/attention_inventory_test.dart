@@ -79,6 +79,8 @@ final Map<String, _Row> _inventory = {
     'not inquiries without an answer',
   ),
   'P3': _in('linkRequests'),
+  // Somebody a WhatsApp group is no longer meant for.
+  'P3-whatsapp': _in('whatsappLeavers'),
   // A pending late check-in is a decision on its event.
   'P4': _in('events'),
   // The sessions nobody gives while the person who leads them is away.

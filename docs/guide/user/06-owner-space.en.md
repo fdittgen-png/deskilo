@@ -1621,6 +1621,8 @@ You have one or more WhatsApp groups, and each person should find the ones meant
 
 - Each group is shown above the list of members, and only to the people it is for. Nobody else learns its name or its link.
 - The QR code leads to a page of DesKilo, which looks each time whether the group is meant for the person. A print stays right when you replace the link.
+- The sheet of a class in the shop and its entry in the **Timetable** show the group meant for the person. Whoever may change the class finds **Send to WhatsApp** there: a text with the class, the day, the time and the room, **As planned**, **Changed** or **Cancelled**. It names nobody who takes part. Copy it, open WhatsApp and paste it.
+- When somebody who said **I am in** leaves, loses the role or has had no place in the class for 14 days, **What needs you** tells you to take them out of the group in WhatsApp. DesKilo does not know who is in the group and takes nobody out. Tap **Done** afterwards.
 - If you reset the link in WhatsApp, the old one stops working: enter the new one here. Do that too when a group for everybody becomes one for some.
 - The line of a group says how many people report that its link does not work.
 - **Older versions of the app** know one group only. The link of the group you choose there is also shown by them to people whose membership still waits or is paused. **None** shows them no link.

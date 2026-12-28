@@ -146,6 +146,9 @@ enum AttentionAction {
   /// Confirm or refuse what other businesses asked to link.
   answerLinkRequests,
 
+  /// Take somebody out of a WhatsApp group that is no longer meant for them; [Attention.leaver] says whom and out of which.
+  takeOutOfGroup,
+
   /// Renew my assistant access before it ends.
   renewAssistantAccess,
 
@@ -195,6 +198,8 @@ class Attention {
     this.waits = const {},
     this.owed,
     this.document,
+    this.leaver,
+    this.done,
   });
 
   /// A row saying that the source [sourceId] could not be read, with a
@@ -250,6 +255,12 @@ class Attention {
 
   /// The one invoice or credit note the line is about, so that it names it; null for every other line.
   final AttentionDocument? document;
+
+  /// The one person who is to be taken out of a group; null for every other line.
+  final AttentionLeaver? leaver;
+
+  /// Says that the work of the line is done, for a line the person ends here with one tap; null for a line that ends elsewhere.
+  final Future<void> Function()? done;
 
   /// The stable identity of this line: its row key, and what tells two
   /// copies of it apart from two different lines.
@@ -394,3 +405,7 @@ int _knownFirst(DateTime? a, DateTime? b) => switch ((a, b)) {
   (null, _?) => 1,
   (null, null) => 0,
 };
+
+/// Somebody who said that they are in the WhatsApp group [group] that is no longer meant for them; [place] is the class, course or
+/// activity they have no place in any more, where that is why.
+typedef AttentionLeaver = ({String memberId, String group, String? place});

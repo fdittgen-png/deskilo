@@ -16,7 +16,7 @@ begin
    where id = p_quote_id and workspace_id = p_workspace_id for update;
   if v_q.id is null then perform public.refuse('DKQ01', null, 'unknown quote'); end if;
   if not public.quote_deposit_supported(p_workspace_id) then
-    perform public.refuse('DKQ18', jsonb_build_object('reason', 'country', 'country',
+    perform public.refuse('DKQ18', jsonb_build_object('reason', case when public.received_deposit_supported(p_workspace_id) then 'received_only' else 'country' end, 'country',
       (select upper(btrim(coalesce(w.country_code, ''))) from public.workspaces w where w.id = p_workspace_id)),
       'a deposit invoice on a quote is not known in the country of this business');
   end if;

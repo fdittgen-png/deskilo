@@ -73,6 +73,7 @@ class MyWhatsappGroup {
     required this.link,
     required this.linkVersion,
     required this.openToEverybody,
+    this.audience,
     this.joined = false,
     this.broken = false,
   });
@@ -81,6 +82,9 @@ class MyWhatsappGroup {
   final String name;
   final String purpose;
   final String link;
+
+  /// The one activity, class, course or site the group is for; null for every other group, and from a server that does not say it.
+  final WhatsappAudience? audience;
 
   /// Which of the group's links [link] is: a report that it does not work names it.
   final int linkVersion;
@@ -135,6 +139,37 @@ class ManagedWhatsappGroup {
 /// reset in WhatsApp, because copies of it are about.
 typedef WhatsappGroupSaved = ({String id, bool becameRestricted});
 
+/// The WhatsApp group a group conversation goes on in, as the person may know of it.
+class ConversationWhatsapp {
+  const ConversationWhatsapp({this.group, this.mayTie = false, this.tied, this.choices = const []});
+
+  /// The group the conversation goes on in, when it is meant for the person now.
+  final WhatsappAudienceChoice? group;
+
+  /// Whether the person chooses the group of this conversation.
+  final bool mayTie;
+
+  /// The group that is chosen, for whoever may choose; it may be switched off.
+  final ({String id, String name, bool inUse})? tied;
+
+  /// The groups in use to choose from.
+  final List<WhatsappAudienceChoice> choices;
+}
+
+/// Somebody who said that they are in a group which is no longer meant for them.
+class WhatsappLeaver {
+  const WhatsappLeaver({required this.id, required this.memberId, required this.group, this.place});
+
+  final String id;
+  final String memberId;
+
+  /// The name of the group.
+  final String group;
+
+  /// The class, course or activity the person has no place in any more; null when they left, lost a role or the group is for others.
+  final String? place;
+}
+
 /// Where the WhatsApp groups are read and written.
 abstract interface class WhatsappGroupRepository {
   /// The groups in use that are meant for the caller now.
@@ -169,4 +204,19 @@ abstract interface class WhatsappGroupRepository {
 
   /// Deletes a group with what people said of it.
   Future<void> delete(String workspaceId, String groupId);
+
+  /// The group the conversation [conversationId] goes on in.
+  Future<ConversationWhatsapp> ofConversation(String conversationId);
+
+  /// Ties the conversation to [groupId], or to none; refused when it is no longer tied to [seen].
+  Future<void> tieConversation(String conversationId, {required String? groupId, required String? seen});
+
+  /// The words of those of [messageIds] that may go along to WhatsApp, by their id.
+  Future<Map<String, String>> wordsAlong(String conversationId, List<String> messageIds);
+
+  /// Who is to be taken out of a group, for those who manage the groups.
+  Future<List<WhatsappLeaver>> toTakeOut(String workspaceId);
+
+  /// Says that the entry [leaverId] is done.
+  Future<void> takenOut(String workspaceId, String leaverId);
 }

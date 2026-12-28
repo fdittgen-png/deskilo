@@ -50,10 +50,12 @@ base class _Builds extends ProviderObserver {
 }
 
 /// How many requests the first opening of the Overview takes: What needs you is one of them for sixteen of its sources.
-const _requests = 56;
+///
+/// The plans of all floors are four of them, whatever the number of floors.
+const _requests = 52;
 
 /// The same where the server gives no figures of What needs you: each of the sixteen reads its own list.
-const _requestsByList = 71;
+const _requestsByList = 67;
 
 /// Asked twice for two different things: on which installation the person's own documents are at home, and on which one those of
 /// the open business are.
@@ -91,7 +93,7 @@ Future<({List<String> asked, Map<String, int> builds})> _open(WidgetTester teste
           'installation_identity' => {'installation_id': 'inst-1'},
           'workspace_waiting_v1' => {'figures': <String, Object?>{}, 'failed': <String>[]},
           'levels' => [
-            for (final i in [1, 2]) {'id': 'level-$i', 'workspace_id': 'ws-1', 'name': 'Level $i', 'sort_order': i},
+            for (final i in [1, 2, 3, 4, 5]) {'id': 'level-$i', 'workspace_id': 'ws-1', 'name': 'Level $i', 'sort_order': i},
           ],
           'kpi_finance_summary' => {
             ..._figure,
@@ -179,8 +181,9 @@ void main() {
       }, isEmpty);
       expect(asked, hasLength(figures ? _requests : _requestsByList));
       expect(asked.where((r) => r.contains('workspace_waiting_v1')), hasLength(figures ? 1 : 0));
-      // two levels, and the five figures of the page
-      expect(builds.keys.where((k) => k.startsWith('floorPlanProvider')), hasLength(2));
+      // five levels, and the five figures of the page
+      expect(builds.keys.where((k) => k.startsWith('floorPlanProvider')), hasLength(5));
+      expect(asked.where((r) => r.contains('/plan_images?')), hasLength(1));
       expect(builds.keys.where((k) => k.startsWith('biModuleResultProvider')), hasLength(5));
       expect(builds.values.toSet(), {1}, reason: 'none is read again while the page fills: $builds');
     });

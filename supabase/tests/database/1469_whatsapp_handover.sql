@@ -138,8 +138,9 @@ reset role;
 select is((select count(*)::int from public.member_notes where conversation_id = pg_temp.id('e1')),1,'one line in the business');
 select is((select n.notice->>'kind' || ' ' || (n.notice->>'actor_name') from public.member_notes n where n.conversation_id = pg_temp.id('e1')),'whatsapp Person a1','it says who, as a line of the app');
 select is((select m.notice->>'kind' from public.account_messages m where m.conversation_id = pg_temp.id('e5')),'whatsapp','the same between two people');
-select is((select count(*)::int from public.member_notes n where n.conversation_id = pg_temp.id('e1') and (n.notice::text || n.body) ~ '336')
-  + (select count(*)::int from public.account_messages m where m.conversation_id = pg_temp.id('e5') and (m.notice::text || m.body) ~ '336'),0,'no number in the line');
+-- The whole numbers, not their first digits: a line holds the time of now(), and 336 can stand in its microseconds.
+select is((select count(*)::int from public.member_notes n where n.conversation_id = pg_temp.id('e1') and (n.notice::text || n.body) ~ '33611111111|33622222222')
+  + (select count(*)::int from public.account_messages m where m.conversation_id = pg_temp.id('e5') and (m.notice::text || m.body) ~ '33611111111|33622222222'),0,'no number in the line');
 set local role authenticated;
 select pg_temp.actor('b1');
 select is((select unread from public.my_conversations(pg_temp.id('f1'),true) where id = pg_temp.id('e1')),0,'the line is nothing unread for the other one');
@@ -166,7 +167,7 @@ select throws_ok($$select public.whatsapp_ask_v1('account_conversation',pg_temp.
 reset role;
 select is((select count(*)::int from public.member_notes where conversation_id = pg_temp.id('e1') and body = 'Your number?' and notice is null),1,'one ordinary message stands there');
 select is((select count(*)::int from public.message_events where event = 'whatsapp_asked' and actor_user_id = pg_temp.id('a1')
-  and detail::text !~ '336' and position(pg_temp.id('b1')::text in detail::text) = 0),1,'the record of it names neither a number nor the other person');
+  and detail::text !~ '33611111111|33622222222' and position(pg_temp.id('b1')::text in detail::text) = 0),1,'the record of it names neither a number nor the other person');
 update public.message_events set created_at = now() - interval '8 days' where event = 'whatsapp_asked';
 set local role authenticated;
 select pg_temp.actor('a1');

@@ -4,6 +4,7 @@
 // it is in use and for everybody, and what people say of a link counts for that link.
 import 'package:deskilo/app/desk_members/demo_whatsapp_groups.dart';
 import 'package:deskilo/features/members/data/in_memory_whatsapp_groups.dart';
+import 'package:deskilo/features/members/data/whatsapp_group_rows.dart';
 import 'package:deskilo/features/members/domain/whatsapp_group.dart';
 import 'package:deskilo/features/members/domain/whatsapp_group_refusal.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -96,5 +97,13 @@ void main() {
 
   test('an audience this app does not know is for nobody it can name, never for everybody', () {
     expect(whatsappAudienceOf(const {'kind': 'planet'}).kind, WhatsappAudienceKind.unknown);
+  });
+
+  test('for whom a group is, as the server says it; an answer without it is read as well', () {
+    const answer = {'id': 'g', 'name': 'Yoga', 'purpose': '', 'link': _link, 'link_version': 1, 'open_to_everybody': false, 'joined': false, 'broken': false};
+    final (now, before) = (myWhatsappGroupOf({...answer, 'for': const {'kind': 'class', 'id': 'c1'}}), myWhatsappGroupOf(answer));
+    expect((now.audience?.kind, now.audience?.id), (WhatsappAudienceKind.classOf, 'c1'));
+    expect((before.name, before.audience), ('Yoga', null));
+    expect(myWhatsappGroupOf({...answer, 'for': null}).audience, isNull, reason: 'a group for roles says nothing about them');
   });
 }

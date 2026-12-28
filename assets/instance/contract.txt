@@ -743,6 +743,14 @@ constraint conversation_participants.conversation_participants_conversation_id_f
 constraint conversation_participants.conversation_participants_member_id_fkey FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
 constraint conversation_participants.conversation_participants_pkey PRIMARY KEY (conversation_id, member_id)
 constraint conversation_participants.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint conversation_whatsapp_groups.conversation_whatsapp_groups_conversation_id_key UNIQUE (conversation_id)
+constraint conversation_whatsapp_groups.conversation_whatsapp_groups_pkey PRIMARY KEY (id)
+constraint conversation_whatsapp_groups.conversation_whatsapp_groups_workspace_id_conversation_id_fkey FOREIGN KEY (workspace_id, conversation_id) REFERENCES conversations(workspace_id, id) ON DELETE CASCADE
+constraint conversation_whatsapp_groups.conversation_whatsapp_groups_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint conversation_whatsapp_groups.conversation_whatsapp_groups_workspace_id_group_id_fkey FOREIGN KEY (workspace_id, group_id) REFERENCES workspace_whatsapp_groups(workspace_id, id) ON DELETE CASCADE
+constraint conversation_whatsapp_groups.conversation_whatsapp_groups_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint conversation_whatsapp_groups.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint conversation_whatsapp_groups.system_company_present CHECK ((company_id IS NOT NULL))
 constraint conversations.conversations_check CHECK ((((kind = 'group'::text) AND ((length(btrim(COALESCE(title, ''::text))) >= 1) AND (length(btrim(COALESCE(title, ''::text))) <= 80))) OR ((kind = 'direct'::text) AND (title IS NULL))))
 constraint conversations.conversations_created_by_fkey FOREIGN KEY (created_by) REFERENCES members(id) ON DELETE CASCADE
 constraint conversations.conversations_created_by_same_workspace FOREIGN KEY (workspace_id, created_by) REFERENCES members(workspace_id, id) ON DELETE CASCADE
@@ -750,6 +758,7 @@ constraint conversations.conversations_description_len CHECK ((char_length(descr
 constraint conversations.conversations_kind_check CHECK ((kind = ANY (ARRAY['direct'::text, 'group'::text])))
 constraint conversations.conversations_pkey PRIMARY KEY (id)
 constraint conversations.conversations_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint conversations.conversations_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint conversations.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint conversations.system_company_present CHECK ((company_id IS NOT NULL))
 constraint counter_cash_entries.counter_cash_entries_amount_minor_check CHECK ((amount_minor > 0))
@@ -5789,6 +5798,8 @@ routine public.confirm_expense_occurrence(p_occurrence_id uuid, p_amount_cents i
 routine public.confirm_tax_reference(p_id uuid, p_source text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1cd043aee07c
 routine public.confirmed_account_email() -> text | function | definer | stable | exec:authenticated,service_role | body:6ae2907bb1de
 routine public.conversation_details(p_conversation_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b69531430df5
+routine public.conversation_whatsapp_group_set_v1(p_conversation uuid, p_group_id uuid, p_seen uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:5928fa845877
+routine public.conversation_whatsapp_group_v1(p_conversation uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:72f499c41c6e
 routine public.convert_customer_quote_v1(p_workspace_id uuid, p_quote_id uuid, p_draft_revision integer, p_request_id uuid, p_reviewed_digest text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4d26154d448f
 routine public.convert_to_series(p_reservation_id uuid, p_pattern text, p_until timestamp with time zone, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0be416bb7e00
 routine public.cost_allocation_line_shares(p_workspace_id uuid, p_start date, p_cut date) -> TABLE(line_id uuid, purchase_id uuid, dated date, currency text, cost bigint, line_first boolean, outcome text, rule_row uuid, rule_id uuid, revision integer, basis text, positive integer, total_weight bigint, resource_kind text, resource_id text, minor bigint) | function | definer | stable | exec:service_role | body:5f76a597bafc
@@ -7174,7 +7185,7 @@ routine public.my_starred_messages() -> jsonb | function | definer | stable | ex
 routine public.my_visibility() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c2c7385c78e7
 routine public.my_visibility_network_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:780dba879d48
 routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fd282d2741bb
-routine public.my_whatsapp_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ac0a2058db6
+routine public.my_whatsapp_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bc2033c1bdba
 routine public.my_whatsapp_shares_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0723a76842e9
 routine public.my_workspace_applications(p_before_at timestamp with time zone, p_before_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dce9aefcef2b
 routine public.my_workspace_hosts_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fd101ad4aefc
@@ -7244,15 +7255,15 @@ routine public.order_backlog_v1(p_workspace_id uuid) -> jsonb | function | defin
 routine public.order_charges_reshared(p_workspace_id uuid, p_member_id uuid, p_lines jsonb, p_currency text, p_on date) -> jsonb | function | definer | stable | exec:service_role | body:f967026f981d
 routine public.order_contact_suggestions_v1(p_workspace_id uuid, p_subject uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6e2467eaa6f5
 routine public.order_delivery_policy_check(p_order_id uuid, p_lines jsonb) -> void | function | definer | stable | exec:service_role | body:df271c16df04
-routine public.order_deposit_applies(p_order customer_orders) -> boolean | function | definer | stable | exec:service_role | body:80ce32c7d188
+routine public.order_deposit_applies(p_order customer_orders) -> boolean | function | definer | stable | exec:service_role | body:92d7ec2ec7d6
 routine public.order_deposit_asked_refused(p_order customer_orders, p_amount bigint) -> void | function | definer | stable | exec:service_role | body:f73aef9f0879
 routine public.order_deposit_draft_lines(p_order customer_orders, p_draft_id uuid, p_percent numeric, p_amount bigint) -> jsonb | function | definer | stable | exec:service_role | body:84eb52b325a1
 routine public.order_deposit_issue(p_order customer_orders, p_actor members, p_amount bigint, p_ledger_id uuid, p_day date) -> uuid | function | definer | volatile | exec:service_role | body:11627eb54060
 routine public.order_deposit_make(p_ledger_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3e438364e377
-routine public.order_deposit_none_reason(p_workspace_id uuid, p_day date) -> text | function | definer | stable | exec:service_role | body:8955acabcb52
+routine public.order_deposit_none_reason(p_workspace_id uuid, p_day date) -> text | function | definer | stable | exec:service_role | body:2cd0df0eb641
 routine public.order_deposit_on_credit() -> trigger | function | definer | volatile | exec:service_role | body:2affc0e4c770
 routine public.order_deposit_on_reversal() -> trigger | function | definer | volatile | exec:service_role | body:418e65b190db
-routine public.order_deposit_order(p_workspace_id uuid, p_order_id uuid) -> customer_orders | function | definer | volatile | exec:service_role | body:5ec4ae314245
+routine public.order_deposit_order(p_workspace_id uuid, p_order_id uuid) -> customer_orders | function | definer | volatile | exec:service_role | body:28304021112e
 routine public.order_deposit_payment_back(p_ledger_id uuid) -> void | function | definer | volatile | exec:service_role | body:27add6bd9559
 routine public.order_deposit_unpaid_refused(p_order customer_orders) -> void | function | definer | stable | exec:service_role | body:4faf8cd0d8d9
 routine public.order_deposit_worked(p_order customer_orders, p_amount bigint, p_actor_id uuid, p_day date) -> jsonb | function | definer | volatile | exec:service_role | body:776fa995e122
@@ -7586,7 +7597,7 @@ routine public.quote_deposit_as_asked(p_preview jsonb, p_split jsonb) -> boolean
 routine public.quote_deposit_draft_lines(p_quote customer_quotes, p_draft_id uuid, p_percent numeric, p_amount bigint) -> jsonb | function | definer | stable | exec:service_role | body:40b9f5ca855e
 routine public.quote_deposit_is_arrhes(p_workspace_id uuid, p_member_id uuid) -> boolean | function | definer | stable | exec:service_role | body:2adce65ec9e2
 routine public.quote_deposit_json(p_quote_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:8e7de83cb34a
-routine public.quote_deposit_quote(p_workspace_id uuid, p_quote_id uuid) -> customer_quotes | function | definer | volatile | exec:service_role | body:bc694f78ac0d
+routine public.quote_deposit_quote(p_workspace_id uuid, p_quote_id uuid) -> customer_quotes | function | definer | volatile | exec:service_role | body:26f1c61c4dde
 routine public.quote_deposit_split(p_frozen_lines jsonb, p_draft_lines jsonb, p_amount bigint) -> jsonb | function | invoker | immutable | exec:service_role | body:7ac3c0ce7514
 routine public.quote_deposit_split_left(p_frozen_lines jsonb, p_draft_lines jsonb, p_amount bigint, p_taken jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:ca6304ad0dbd
 routine public.quote_deposit_standing(p_quote_id uuid) -> customer_quote_deposits | function | definer | stable | exec:service_role | body:7b268e4ace5a
@@ -7601,6 +7612,7 @@ routine public.readiness_section_revision(p_section jsonb) -> text | function | 
 routine public.reads_business_contract(p_schedule_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:4990cd2a5ea2
 routine public.realtime_deletion_signal() -> trigger | function | definer | volatile | exec:service_role | body:14324dc6ed47
 routine public.rebalance_member_credits(p_member_id uuid, p_at timestamp with time zone, p_reservation_id uuid) -> void | function | definer | volatile | exec:service_role | body:58855bd29b68
+routine public.received_deposit_supported(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:813676718a2f
 routine public.recheck_invoice_payment_part() -> trigger | function | definer | volatile | exec:service_role | body:75ce811c3c9a
 routine public.reconcile_bank_line_out_v1(p_line_id uuid, p_outgoing_payment_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3f2120ff75ab
 routine public.reconcile_bank_line_refund_part_v1(p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:df53024179bb
@@ -8984,18 +8996,25 @@ routine public.whatsapp_group_delete_v1(p_workspace_id uuid, p_group_id uuid) ->
 routine public.whatsapp_group_first_link() -> trigger | function | definer | volatile | exec:service_role | body:ec5de5146be4
 routine public.whatsapp_group_follow() -> trigger | function | definer | volatile | exec:service_role | body:bacfdd112db5
 routine public.whatsapp_group_for_older_apps(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:0c0ed7b64dfb
-routine public.whatsapp_group_is_for(p_group workspace_whatsapp_groups, p_member members) -> boolean | function | definer | stable | exec:service_role | body:68eb7897fb23
+routine public.whatsapp_group_is_for(p_group workspace_whatsapp_groups, p_member members) -> boolean | function | definer | stable | exec:service_role | body:4f230312f443
+routine public.whatsapp_group_is_for_since(p_group workspace_whatsapp_groups, p_member members, p_since timestamp with time zone) -> boolean | function | definer | stable | exec:service_role | body:d4610aea0874
 routine public.whatsapp_group_link_changed() -> trigger | function | definer | volatile | exec:service_role | body:d3d895aea4d2
 routine public.whatsapp_group_mark_v1(p_workspace_id uuid, p_group_id uuid, p_request_id uuid, p_mark text, p_on boolean, p_link_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8a875cdd141a
+routine public.whatsapp_group_marks_leave() -> trigger | function | definer | volatile | exec:service_role | body:40644584f09d
+routine public.whatsapp_group_marks_purge() -> integer | function | definer | volatile | exec:service_role | body:597a807d08f5
 routine public.whatsapp_group_mine(p_workspace_id uuid) -> SETOF workspace_whatsapp_groups | function | definer | stable | exec:service_role | body:38d8bcaf5992
 routine public.whatsapp_group_older_apps_v1(p_workspace_id uuid, p_group_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:627fe5c03db0
 routine public.whatsapp_group_older_write() -> trigger | function | definer | volatile | exec:service_role | body:e5e00277f49d
 routine public.whatsapp_group_open_v1(p_workspace_id uuid, p_group_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:8e49796f0c63
 routine public.whatsapp_group_save_v1(p_workspace_id uuid, p_group_id uuid, p_request_id uuid, p_seen jsonb, p_changes jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:89ffa5524d24
 routine public.whatsapp_group_sent(p jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:479309414d67
+routine public.whatsapp_group_taken_out_v1(p_workspace_id uuid, p_mark_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:1b8c13558863
+routine public.whatsapp_group_to_take_out(p_workspace_id uuid) -> SETOF workspace_whatsapp_group_marks | function | definer | stable | exec:service_role | body:040a8d001a39
 routine public.whatsapp_group_values(p_group workspace_whatsapp_groups) -> jsonb | function | definer | stable | exec:service_role | body:ade60b7b9864
-routine public.whatsapp_groups_guard(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:0014573796f7
+routine public.whatsapp_groups_guard(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:801322914fad
+routine public.whatsapp_groups_managed(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:a6d6d054e716
 routine public.whatsapp_groups_order_v1(p_workspace_id uuid, p_group_ids uuid[]) -> void | function | definer | volatile | exec:authenticated,service_role | body:63eb11866e78
+routine public.whatsapp_groups_take_out_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1390b78d60ed
 routine public.whatsapp_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fdfd9176d36c
 routine public.whatsapp_handover_note_v1(p_kind text, p_conversation uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:c65a31190db7
 routine public.whatsapp_handover_pair(p_kind text, p_conversation uuid, OUT workspace_id uuid, OUT other_user uuid, OUT my_member uuid, OUT other_member uuid, OUT is_two boolean, OUT request_state text, OUT requested_by uuid) -> record | function | definer | stable | exec:service_role | body:e8cf004c0352
@@ -9222,6 +9241,7 @@ trigger configuration_row_origins.zz_system_columns_stamp CREATE TRIGGER zz_syst
 trigger conversation_participants.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.conversation_participants FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
 trigger conversation_participants.member_not_joined_member_id CREATE TRIGGER member_not_joined_member_id BEFORE INSERT OR UPDATE OF member_id ON public.conversation_participants FOR EACH ROW EXECUTE FUNCTION member_not_joined('member_id')
 trigger conversation_participants.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.conversation_participants FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger conversation_whatsapp_groups.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.conversation_whatsapp_groups FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger conversations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.conversations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger counter_cash_entries.counter_cash_entries_frozen CREATE TRIGGER counter_cash_entries_frozen BEFORE DELETE OR UPDATE ON public.counter_cash_entries FOR EACH ROW EXECUTE FUNCTION counter_till_frozen_guard()
 trigger counter_cash_entries.counter_cash_entries_reason CREATE TRIGGER counter_cash_entries_reason BEFORE INSERT ON public.counter_cash_entries FOR EACH ROW EXECUTE FUNCTION counter_cash_entries_reason()
@@ -9660,6 +9680,7 @@ trigger members.members_roles_released CREATE TRIGGER members_roles_released AFT
 trigger members.members_terms_by_command CREATE TRIGGER members_terms_by_command BEFORE UPDATE OF subscription_pct, status ON public.members FOR EACH ROW EXECUTE FUNCTION members_terms_by_command()
 trigger members.members_use_catalogue_share CREATE TRIGGER members_use_catalogue_share AFTER INSERT OR UPDATE OF subscription_pct, status ON public.members FOR EACH ROW EXECUTE FUNCTION use_catalogue_mirror_share()
 trigger members.members_vies_guard CREATE TRIGGER members_vies_guard BEFORE INSERT OR UPDATE ON public.members FOR EACH ROW EXECUTE FUNCTION members_vies_guard()
+trigger members.members_whatsapp_group_marks CREATE TRIGGER members_whatsapp_group_marks AFTER UPDATE OF status ON public.members FOR EACH ROW WHEN ((old.status IS DISTINCT FROM new.status)) EXECUTE FUNCTION whatsapp_group_marks_leave()
 trigger members.members_zero_subscription_guard CREATE TRIGGER members_zero_subscription_guard BEFORE INSERT OR UPDATE OF subscription_pct, overage_policy ON public.members FOR EACH ROW EXECUTE FUNCTION members_zero_subscription_guard()
 trigger members.membership_fact_on_member_change CREATE TRIGGER membership_fact_on_member_change AFTER INSERT OR DELETE OR UPDATE OF status, user_id, workspace_id ON public.members FOR EACH ROW EXECUTE FUNCTION membership_fact_on_member_change()
 trigger members.people_told_apart_lift CREATE TRIGGER people_told_apart_lift AFTER DELETE ON public.members FOR EACH ROW EXECUTE FUNCTION people_told_apart_lift()

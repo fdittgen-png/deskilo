@@ -60,14 +60,16 @@ EsOperation esOperationOf(String category, String buyerCountry, {SupplyNature na
 
 /// The documents a register lists for `[from, to)`: issued, not voided
 /// (an erroneous document is replaced, and the return counts the
-/// replacement), in issue order.
+/// replacement), in issue order. A deposit stands in the period in which
+/// its VAT falls due, though its invoice may be of a later one: AEAT,
+/// "Preguntas frecuentes SII (versión 1.1)" of 25 Nov 2026, answer 3.12.
 List<RegisterDocument> registerDocuments(
   Iterable<RegisterDocument> invoices, {
   required DateTime from,
   required DateTime to,
 }) => [
   for (final i in invoices)
-    if (!i.voided && !i.issuedAt.isBefore(from) && i.issuedAt.isBefore(to)) i,
+    if (!i.voided && !i.periodDay.isBefore(from) && i.periodDay.isBefore(to)) i,
 ]..sort((a, b) => a.issuedAt.compareTo(b.issuedAt));
 
 /// How the buyer of [invoice] is identified: the AEAT's type (blank for a
@@ -223,7 +225,7 @@ List<Object?> _line(
   required bool monthly,
   required RegisterContext context,
 }) {
-  final day = invoice.issuedAt;
+  final day = invoice.periodDay;
   final buyer = esBuyerIdOf(invoice, context: context);
   final op = esOperationOf(total.category, invoice.buyerParty?.country ?? '', nature: total.nature);
   final perMajor = Currencies.minorPerMajor(invoice.currency);
@@ -240,8 +242,10 @@ List<Object?> _line(
     esInvoiceTypeOf(invoice, context: context),
     null, // concepto de ingreso: IRPF
     null, // ingreso computable: IRPF
-    dmy(day),
-    // the operation's date where it is not the issue date: the money of a deposit came in before its invoice
+    dmy(invoice.issuedAt),
+    // The operation's date where it is not the issue date: the money of a deposit came in before its invoice. That the day of
+    // the operation is the day of the money is our reading, no sentence of the agency: the VAT on an advance falls due when it
+    // is collected (Ley 37/1992 art. 75.Dos), and answer 3.17 on the SII takes the day the VAT falls due for continuing supplies.
     if (invoice.operationOn case final on?) dmy(on) else null,
     null, // serie: the number carries it
     invoice.number,

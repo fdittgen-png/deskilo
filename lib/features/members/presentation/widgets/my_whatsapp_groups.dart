@@ -29,7 +29,12 @@ class MyWhatsappGroups extends ConsumerWidget {
               margin: const EdgeInsets.symmetric(horizontal: AppSpacing.screenGutter, vertical: AppSpacing.sm),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [for (final group in groups) _GroupLine(workspaceId: workspaceId, group: group, alone: groups.length == 1)],
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  // the line of an only group says itself that it is one of WhatsApp
+                  if (groups.length > 1) const WhatsappGroupsHeading(),
+                  for (final group in groups) WhatsappGroupLine(workspaceId: workspaceId, group: group, alone: groups.length == 1),
+                ],
               ),
             ),
       AsyncError(:final error) => ReadFailureBanner(
@@ -42,9 +47,20 @@ class MyWhatsappGroups extends ConsumerWidget {
   }
 }
 
+/// Says over lines with the names of groups that they are groups of WhatsApp.
+class WhatsappGroupsHeading extends StatelessWidget {
+  const WhatsappGroupsHeading({super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: AppSpacing.lg, top: AppSpacing.sm),
+    child: Semantics(header: true, child: Text(context.l10n.whatsappGroupsTitle, style: Theme.of(context).textTheme.titleSmall)),
+  );
+}
+
 /// One group: a tap goes into it, the menu holds what the person can say of it. One they are in stands smaller.
-class _GroupLine extends ConsumerWidget {
-  const _GroupLine({required this.workspaceId, required this.group, required this.alone});
+class WhatsappGroupLine extends ConsumerWidget {
+  const WhatsappGroupLine({super.key, required this.workspaceId, required this.group, required this.alone});
 
   final String workspaceId;
   final MyWhatsappGroup group;

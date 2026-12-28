@@ -1621,6 +1621,8 @@ Tiene uno o varios grupos de WhatsApp, y cada persona debe encontrar los que son
 
 - Cada grupo aparece encima de la lista de miembros, y solo para las personas para las que es. Nadie más conoce su nombre ni su enlace.
 - El código QR lleva a una página de DesKilo, que comprueba cada vez si el grupo es para la persona. Un cartel impreso sigue valiendo cuando sustituye el enlace.
+- La ficha de una clase al reservar y su entrada en el **Horario** muestran el grupo que es para la persona. Quien puede cambiar la clase encuentra allí **Enviar a WhatsApp**: un texto con la clase, el día, la hora y la sala, **Según lo previsto**, **Cambiado** o **Cancelado**. No nombra a ningún participante. Cópielo, abra WhatsApp y péguelo.
+- Cuando alguien que dijo **Ya estoy dentro** se va, pierde el rol o lleva 14 días sin plaza en la clase, **Lo que le espera** le dice que saque a esa persona del grupo en WhatsApp. DesKilo no sabe quién está en el grupo y no saca a nadie. Después toque **Hecho**.
 - Si restablece el enlace en WhatsApp, el antiguo deja de funcionar: introduzca aquí el nuevo. Hágalo también cuando un grupo para todos pase a ser solo para algunos.
 - La línea de un grupo dice cuántas personas indican que su enlace no funciona.
 - Las **Versiones anteriores de la aplicación** solo conocen un grupo. También muestran el enlace del grupo elegido ahí a personas cuya afiliación aún está pendiente o en pausa. Con **Ninguno** no muestran ningún enlace.

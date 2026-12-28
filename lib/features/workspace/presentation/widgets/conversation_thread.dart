@@ -26,6 +26,7 @@ import '../../domain/member_note.dart';
 import '../../domain/member_note_refs.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/conversation_providers.dart';
+import '../../providers/conversation_whatsapp_places.dart';
 import '../../providers/workspace_providers.dart';
 import 'composer_frame.dart';
 import 'conversation_bubble.dart';
@@ -441,7 +442,7 @@ class _ConversationThreadState extends ConsumerState<ConversationThread> {
             onBack: _back,
             onOpen: onOpen,
           ),
-        if (conversation != null && !conversation.isGroup) businessWhatsappStrip(conversationId, who: title, me: me?.id, newest: newest, write: (body) => _send(context, ref, body)), Expanded(child: list),
+        if (conversation != null && conversation.isGroup) ref.watch(conversationWhatsappPlacesProvider).way(conversationId, title: title, newest: newest) else if (conversation != null) businessWhatsappStrip(conversationId, who: title, me: me?.id, newest: newest, write: (body) => _send(context, ref, body)), Expanded(child: list),
         if (conversation != null && !conversation.isGroup) businessWhatsappAsked(conversationId, who: title), composer,
       ]),
     );

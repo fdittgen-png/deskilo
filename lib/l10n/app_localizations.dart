@@ -77770,6 +77770,12 @@ abstract class AppLocalizations {
   /// **'Another person has to do this: the document or the reimbursement is your own, or you approved it yourself. Who can: {who}.'**
   String refusalDecideOwnWho(String who);
 
+  /// Refusal DKQ18 with the reason received_only: a deposit was asked on a quote or an order before the money came in, in a country where the app makes a deposit invoice only for money received on an order
+  ///
+  /// In en, this message translates to:
+  /// **'The app makes a deposit invoice in your country only for money that has come in. Record the payment on the confirmed order, and the app makes the deposit invoice for it. Or invoice the whole.'**
+  String get refusalDepositReceivedOnly;
+
   /// Refusal DKI15: the address and keys entered for the e-invoicing platform are those another business on this installation is connected with; it is not said which one
   ///
   /// In en, this message translates to:
@@ -85601,7 +85607,7 @@ abstract class AppLocalizations {
   /// Other words people search for when they mean the WhatsApp groups in the settings.
   ///
   /// In en, this message translates to:
-  /// **'chat, group link, invitation link, QR code, poster'**
+  /// **'chat, group link, invitation link, QR code, poster, class, send message, remove member'**
   String get searchWordsWhatsappGroups;
 
   /// #903 seat day timeline: seatDayAhead
@@ -119359,6 +119365,36 @@ abstract class AppLocalizations {
   /// **'{name} asks for your WhatsApp number.'**
   String whatsappAsked(String name);
 
+  /// One of three ways to begin the text about a class: it does not take place.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get whatsappClassCancelled;
+
+  /// The text about a class that does not take place; what is the class with its day, time and room.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled: {what}'**
+  String whatsappClassCancelledText(String what);
+
+  /// One of three ways to begin the text about a class: it was changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed'**
+  String get whatsappClassChanged;
+
+  /// The text about a class that was changed; what is the class with its day, time and room.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed: {what}'**
+  String whatsappClassChangedText(String what);
+
+  /// One of three ways to begin the text about a class: nothing changed.
+  ///
+  /// In en, this message translates to:
+  /// **'As planned'**
+  String get whatsappClassPlanned;
+
   /// Label of the WhatsApp number input
   ///
   /// In en, this message translates to:
@@ -119899,6 +119935,18 @@ abstract class AppLocalizations {
   /// **'+44 7912 345678'**
   String get whatsappHint;
 
+  /// The question before somebody marks themselves as being in a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Say that you are in the group?'**
+  String get whatsappJoinedAsk;
+
+  /// Says who is reminded, and with what, once the group is no longer for the person.
+  ///
+  /// In en, this message translates to:
+  /// **'When the group is no longer meant for you, whoever manages the groups is reminded with your name to take you out. You can take this back at any time.'**
+  String get whatsappJoinedWho;
+
   /// Puts the question for the number away
   ///
   /// In en, this message translates to:
@@ -119977,6 +120025,42 @@ abstract class AppLocalizations {
   /// **'Your number is saved. Please tap “{action}” again.'**
   String whatsappSavedTapAgain(String action);
 
+  /// Said after the text was copied, because WhatsApp takes no text with an invitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied. Paste it in the group.'**
+  String get whatsappSendCopied;
+
+  /// The switch, off at the start, that adds the last messages of the conversation to the text.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the last messages along'**
+  String get whatsappSendMessages;
+
+  /// Stands beside a link to a page not everybody of the group may open.
+  ///
+  /// In en, this message translates to:
+  /// **'Only some people may open the page behind the link.'**
+  String get whatsappSendRestricted;
+
+  /// The title of the sheet that takes a text to a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a text to the WhatsApp group'**
+  String get whatsappSendTitle;
+
+  /// Names the only WhatsApp group the text can go to.
+  ///
+  /// In en, this message translates to:
+  /// **'To the group {name}'**
+  String whatsappSendTo(String name);
+
+  /// The button on the page of a class that prepares a text about it for a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to WhatsApp'**
+  String get whatsappSendWord;
+
   /// Button in the sheet that asks for a number: shares the own number with this one person and sends the question for theirs
   ///
   /// In en, this message translates to:
@@ -120030,6 +120114,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Take back'**
   String get whatsappTakeBack;
+
+  /// A line of What needs you: somebody is no longer meant for a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Take {name} out of the group {group}'**
+  String whatsappTakeOut(String name, String group);
+
+  /// The button that says somebody was taken out of the WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get whatsappTakeOutDone;
+
+  /// Under the line that asks to take somebody out of a WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'DesKilo does not know who is in the WhatsApp group.'**
+  String get whatsappTakeOutHint;
+
+  /// A line of What needs you, softer: somebody had no place in a class, a course or an activity for 14 days.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has no place in {place} any more. Is {name} still to be in the group {group}?'**
+  String whatsappTakeOutPlace(String name, String place, String group);
+
+  /// Stands for the name in the line about a WhatsApp group when the name of the person is not known.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody'**
+  String get whatsappTakeOutSomebody;
+
+  /// Under the choice of the WhatsApp group of a conversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the people the group is meant for see the way into it.'**
+  String get whatsappTieHint;
+
+  /// The choice of the WhatsApp group a conversation goes on in.
+  ///
+  /// In en, this message translates to:
+  /// **'WhatsApp group'**
+  String get whatsappTieLabel;
+
+  /// Said when two administrators change the WhatsApp group of a conversation at once.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else changed this in the meantime. Please look at it once more.'**
+  String get whatsappTieMoved;
+
+  /// The choice that ties a conversation to no WhatsApp group.
+  ///
+  /// In en, this message translates to:
+  /// **'No group'**
+  String get whatsappTieNone;
+
+  /// Under the choice when the chosen WhatsApp group is switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'This group is switched off, so nobody sees the way into it.'**
+  String get whatsappTieOff;
 
   /// Settings tile and dialog title of the opt-in WhatsApp number on my profile (#223)
   ///
