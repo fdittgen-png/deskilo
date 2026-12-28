@@ -20551,6 +20551,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventTypeUsageRecordDelete => 'Suppression d\'un relevé d\'usage';
 
   @override
+  String get eventTypeWhatsappLinkBroken => 'Lien WhatsApp inutilisable';
+
+  @override
   String eventUsageCorrectionLine(String actor, String from, String to) {
     return '$actor demande à être facturé $to au lieu de $from';
   }
@@ -20580,6 +20583,14 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$current/$_temp0';
   }
+
+  @override
+  String eventWhatsappLinkBroken(String name) {
+    return 'Des personnes signalent que le lien du groupe WhatsApp $name ne fonctionne pas. Copiez-en un nouveau dans WhatsApp et remplacez-le dans les paramètres.';
+  }
+
+  @override
+  String get eventWhatsappLinkBrokenEnded => 'Remplacé';
 
   @override
   String eventsDecisionsHidden(int count) {
@@ -80244,6 +80255,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get workspaceWhatsappGroupLabel => 'Lien du groupe WhatsApp';
+
+  @override
+  String get workspaceWhatsappGroupNotShown =>
+      'Rien n\'a été enregistré. Le groupe du champ « Lien du groupe WhatsApp » est désactivé ou réservé à certaines personnes : son lien ne se change pas ici. Videz le champ pour enregistrer le reste.';
 
   @override
   String get workspaceWhatsappGroupTitle => 'Groupe WhatsApp';

@@ -20323,6 +20323,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventTypeUsageRecordDelete => 'Usage record removal';
 
   @override
+  String get eventTypeWhatsappLinkBroken => 'WhatsApp link does not work';
+
+  @override
   String eventUsageCorrectionLine(String actor, String from, String to) {
     return '$actor asks to be billed $to instead of $from';
   }
@@ -20352,6 +20355,14 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$current/$_temp0';
   }
+
+  @override
+  String eventWhatsappLinkBroken(String name) {
+    return 'People say that the link of the WhatsApp group $name does not work. Copy a new one in WhatsApp and replace it in the settings.';
+  }
+
+  @override
+  String get eventWhatsappLinkBrokenEnded => 'Replaced';
 
   @override
   String eventsDecisionsHidden(int count) {
@@ -79221,6 +79232,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get workspaceWhatsappGroupLabel => 'WhatsApp group link';
+
+  @override
+  String get workspaceWhatsappGroupNotShown =>
+      'Nothing was saved. The group of the field “WhatsApp group link” is switched off or meant for some people only, so its link is not changed here. Empty the field to save the rest.';
 
   @override
   String get workspaceWhatsappGroupTitle => 'WhatsApp group';

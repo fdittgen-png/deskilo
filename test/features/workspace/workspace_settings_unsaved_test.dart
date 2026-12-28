@@ -35,7 +35,7 @@ Future<void> _typeInGroup(WidgetTester tester) async {
   final field = find.byKey(const Key('workspaceSettingsWhatsappGroup'));
   await tester.ensureVisible(field);
   await _settle(tester);
-  await tester.enterText(field, 'https://chat.whatsapp.com/abc');
+  await tester.enterText(field, 'https://chat.whatsapp.com/AbcdEfgh1234');
   await tester.pump();
 }
 
@@ -56,7 +56,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('unsaved-changes-keep')));
     await _settle(tester);
     await openWorkspaceSettingsGroups(tester, ids: const ['community']);
-    expect(find.text('https://chat.whatsapp.com/abc'), findsOneWidget);
+    expect(find.text('https://chat.whatsapp.com/AbcdEfgh1234'), findsOneWidget);
     await _back(tester);
     await tester.tap(find.byKey(const ValueKey('unsaved-changes-discard')));
     await _settle(tester);
@@ -86,7 +86,7 @@ void main() {
         reason: 'something is unsaved, so Save is there on the list too');
     await tester.tap(find.byKey(const ValueKey('workspace-section-community')));
     await _settle(tester);
-    expect(find.text('https://chat.whatsapp.com/abc'), findsOneWidget);
+    expect(find.text('https://chat.whatsapp.com/AbcdEfgh1234'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('workspace-section-back')));
     await _settle(tester);
     await tester.binding.handlePopRoute();

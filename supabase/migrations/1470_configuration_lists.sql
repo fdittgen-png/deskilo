@@ -567,6 +567,8 @@ begin
     select distinct lower(btrim(n)) from public.workspaces w, unnest(array[w.street, w.address, w.legal_id, w.vat_id, w.whatsapp_group, w.invite_code,
         w.payment_instructions->>'iban']) n where w.id = p_workspace_id and char_length(btrim(coalesce(n, ''))) >= 4
     union
+    select lower(k) from public.whatsapp_link_words(p_workspace_id) k
+    union
     select distinct lower(btrim(t.display_name)) from public.session_practitioners t where t.workspace_id = p_workspace_id and char_length(btrim(t.display_name)) >= 4
     union
     select distinct lower(btrim(v)) from public.members m left join public.profiles p on p.id = m.user_id left join auth.users u on u.id = m.user_id,
@@ -784,10 +786,6 @@ begin
     ('export_workspace_configuration(uuid)', $p$else '\{\}'::jsonb end \|\| jsonb_build_object\($p$,
       $n$else '{}'::jsonb end || (select jsonb_object_agg(e.value->>'table', public.configuration_rows_export(p_workspace_id, e.value->>'table'))
         from jsonb_array_elements(public.configuration_row_spec()) e where e.value ? 'list') || jsonb_build_object($n$),
-    ('export_workspace_configuration(uuid)', $p$'whatsapp_group',\s*coalesce\(w\.whatsapp_group,\s*''\),$p$,
-      $n$$n$),
-    ('import_workspace_configuration(uuid,jsonb,text)', $p$\s*whatsapp_group = case when v_ws \? 'whatsapp_group' then v_ws->>'whatsapp_group' else w\.whatsapp_group end,$p$,
-      $n$$n$),
     ('import_workspace_configuration(uuid,jsonb,text)', $p$return public\.export_workspace_configuration\(p_workspace_id\)$p$,
       $n$-- what names a place waits for the plan when the plan comes after this
   if p_configuration->>'plan_follows' is distinct from 'true' then

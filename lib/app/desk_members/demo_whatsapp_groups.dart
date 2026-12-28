@@ -1,0 +1,60 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The Demo's WhatsApp groups, in the reference business: one for everybody, which is the link its settings show, one for the team and one
+// for the people of a class. The codes are invented and nothing opens outside.
+import 'package:flutter/foundation.dart' show visibleForTesting;
+import 'package:flutter_riverpod/misc.dart' show Override;
+
+import '../../core/demo/demo_persona.dart';
+import '../../features/members/data/in_memory_whatsapp_groups.dart';
+import '../../features/members/domain/whatsapp_group.dart';
+import '../../features/members/providers/whatsapp_group_providers.dart';
+import '../../features/workspace/domain/member.dart';
+import '../../features/workspace/domain/workspace.dart' show WhatsappGroupRules;
+import '../../features/workspace/domain/workspace_permission.dart';
+import '../../features/workspace/providers/workspace_providers.dart';
+
+/// The three groups the Demo starts with.
+@visibleForTesting
+const demoWhatsappGroups = [
+  ManagedWhatsappGroup(id: 'whatsapp-everybody', name: 'Community', purpose: 'News for everybody', link: '${WhatsappGroupRules.linkPrefix}DemoGroupInvite1', olderApps: true),
+  ManagedWhatsappGroup(
+    id: 'whatsapp-team',
+    name: 'Team',
+    purpose: 'Who opens and who closes',
+    link: '${WhatsappGroupRules.linkPrefix}DemoTeamInvite1',
+    audience: WhatsappAudience(WhatsappAudienceKind.roles, roles: ['owner', 'co_owner', 'admin']),
+  ),
+  ManagedWhatsappGroup(
+    id: 'whatsapp-yoga',
+    name: 'Yoga',
+    purpose: 'Changes of the hour and what to bring',
+    link: '${WhatsappGroupRules.linkPrefix}DemoYogaInvite1',
+    audience: WhatsappAudience(WhatsappAudienceKind.classOf, id: 'demo-service-yoga-flow'),
+  ),
+];
+
+/// In place of whatsappGroupsFromApp: three groups in memory, for as long as the Demo is open.
+final Override whatsappGroupsFromDemo = whatsappGroupRepositoryProvider.overrideWith((ref) {
+  ref
+    ..keepAlive()
+    // listened to, not watched: another person changes who is given what and leaves the groups as they are
+    ..listen(myPermissionsProvider, (_, _) {});
+  Member? me() => ref.read(myMemberProvider).value;
+  return InMemoryWhatsappGroups(
+    demoWhatsappGroups,
+    // what somebody may do follows from their membership and the open business
+    ready: () => (ref.read(myMemberProvider.future), ref.read(currentWorkspaceProvider.future)).wait,
+    me: () => me()?.status == MemberStatus.active ? me()?.id : null,
+    isMeant: (audience) => switch (audience.kind) {
+      WhatsappAudienceKind.everybody => true,
+      WhatsappAudienceKind.roles => (me()?.actsAsOwner ?? false) || (me()?.isAdmin ?? false),
+      // the member of the cast takes part in the class and the administrator teaches it; nobody of it belongs to anything else a
+      // group can be for
+      WhatsappAudienceKind.classOf => const [DemoPersona.member, DemoPersona.admin].any((persona) => persona.memberId == me()?.id),
+      WhatsappAudienceKind.activity || WhatsappAudienceKind.course || WhatsappAudienceKind.site || WhatsappAudienceKind.unknown => false,
+    },
+    manages: () => ref.read(myPermissionsProvider).contains(WorkspacePermission.workspaceSettings),
+    onOlderLink: (workspaceId, link) => ref.read(workspaceRepositoryProvider).setWhatsappGroup(workspaceId, link),
+  );
+});

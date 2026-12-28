@@ -1,0 +1,6 @@
+{
+  "eventTypeWhatsappLinkBroken": "Il link di WhatsApp non funziona",
+  "eventWhatsappLinkBroken": "Alcune persone segnalano che il link del gruppo WhatsApp {name} non funziona. Ne copi uno nuovo in WhatsApp e lo sostituisca nelle impostazioni.",
+  "eventWhatsappLinkBrokenEnded": "Sostituito",
+  "workspaceWhatsappGroupNotShown": "Non è stato salvato nulla. Il gruppo del campo «Link del gruppo WhatsApp» è disattivato o riservato ad alcune persone, quindi il suo link non si cambia qui. Svuoti il campo per salvare il resto."
+}

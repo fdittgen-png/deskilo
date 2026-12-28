@@ -10,6 +10,7 @@ import '../../app/desk_members/demo_client_record_disposal.dart'
     show clientRecordDisposalFromDemo, clientRecordHoldsFromDemo;
 import '../../app/desk_members/demo_client_records.dart' show clientRecordsFromDemo;
 import '../../app/desk_members/demo_employment.dart' show employmentFromDemo;
+import '../../app/desk_members/demo_whatsapp_groups.dart' show whatsappGroupsFromDemo;
 import '../../app/session_wiring.dart'
     show
         biTeacherNamesFromApp,
@@ -65,6 +66,8 @@ final List<Override> demoAppSeams = [
   rentOutPlacesFromApp, // the sites and places a rental is offered for
   // #4182 in place of clientRecordsFromApp: the client records in memory, seeded in the practice
   clientRecordsFromDemo,
+  // in place of whatsappGroupsFromApp: three groups in memory, in the reference business
+  whatsappGroupsFromDemo,
   // in place of employmentFromApp: the employees in memory, seeded in the reference business
   employmentFromDemo(currency: 'EUR', longEmployed: demoStudioDaliaMemberId),
   // in place of clientRecordDisposalFromApp and clientRecordHoldsFromApp: both over the records above
