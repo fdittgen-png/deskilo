@@ -43,8 +43,13 @@ List<String> _tillCategories(List<TillKey> keys) {
     });
 }
 
+/// The items as a grid of keys under their categories; [nothing] stands in its place where there is no item, and over it
+/// where no key can be sold.
 class TillKeys extends StatefulWidget {
-  const TillKeys({super.key, required this.items, required this.onTap});
+  const TillKeys({super.key, required this.items, required this.onTap, required this.nothing});
+
+  /// What the till says while nothing can be sold.
+  final Widget nothing;
 
   final AsyncValue<List<TillKey>> items;
   final void Function(TillKey) onTap;
@@ -64,13 +69,14 @@ class _TillKeysState extends State<TillKeys> {
       loading: () => const LoadingView(),
       error: (e, _) => Center(child: Text(tillProblemText(l10n, e), textAlign: TextAlign.center)),
       data: (list) {
-        if (list.isEmpty) return Center(child: Text(l10n.tillKeysEmpty, textAlign: TextAlign.center));
+        if (list.isEmpty) return Center(child: SingleChildScrollView(child: widget.nothing));
         final categories = _tillCategories(list);
         // a category that went away (the keys were read again) is not kept
         final shown = categories.contains(_category) ? _category : null;
         final keys = [for (final k in list) if (shown == null || k.category?.trim() == shown) k];
         return Column(
           children: [
+            if (!list.any((k) => k.canBeSold)) widget.nothing,
             // the categories, and the quick keys' help symbol at the end of their row
             Row(
               children: [

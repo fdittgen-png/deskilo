@@ -95,7 +95,7 @@ class DemoStockQueries implements StockQueries {
 
   @override
   Future<List<StockItem>> items(String workspaceId) async =>
-      _mine(workspaceId) ? _ledger.itemList : const [];
+      _mine(workspaceId) ? _ledger.itemsRead : const [];
 
   @override
   Future<List<StockItem>> unstocked(String workspaceId) async =>

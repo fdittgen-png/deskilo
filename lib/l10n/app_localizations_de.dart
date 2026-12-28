@@ -11599,6 +11599,38 @@ class AppLocalizationsDe extends AppLocalizations {
       'Fracht, Verpackung und Handling, die auf Ihren Angeboten und Aufträgen stehen können';
 
   @override
+  String chooseItemsFromPage(String page) {
+    return 'Ein Artikel mit Haken ist an der Kasse im Verkauf. Das Layout der Kasse bleibt, wie es ist: Ein Artikel, der darauf keine Taste hat, auch nicht unter „$page“, steht unter „Alle Artikel“.';
+  }
+
+  @override
+  String get chooseItemsIntro =>
+      'Ein Artikel mit Haken ist an der Kasse im Verkauf.';
+
+  @override
+  String get chooseItemsLayout => 'Layout der Kasse öffnen';
+
+  @override
+  String get chooseItemsNoMatch => 'Kein Artikel heißt so.';
+
+  @override
+  String get chooseItemsNone =>
+      'Noch kein Artikel hat einen Preis. Legen Sie einen neuen Artikel an, oder geben Sie einem Artikel auf seiner Seite einen Preis.';
+
+  @override
+  String get chooseItemsNotOnSale => 'Nicht im Verkauf';
+
+  @override
+  String get chooseItemsSearch => 'Artikel suchen';
+
+  @override
+  String get chooseItemsStale =>
+      'Ein Artikel wurde inzwischen geändert, deshalb wurde nichts gespeichert. Die Liste ist wieder aktuell, Ihre Auswahl ist erhalten: Prüfen Sie sie und speichern Sie noch einmal.';
+
+  @override
+  String get chooseItemsVariants => 'Größen und Farben: Verkauf mit Rechnung';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -74485,6 +74517,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillAllItems => 'Alle Artikel';
 
   @override
+  String get tillAskItemManager =>
+      'Fragen Sie jemanden, der die Artikel verwaltet.';
+
+  @override
   String tillAskedGives(String weight) {
     return 'Gewicht: $weight';
   }
@@ -74624,6 +74660,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String tillChangeDue(String amount) {
     return 'Rückgeld: $amount';
   }
+
+  @override
+  String get tillChooseItems => 'Artikel wählen';
 
   @override
   String tillCommissioningBasis(String basis) {
@@ -75470,6 +75509,17 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillGapUnknown => 'nicht anerkannt';
 
   @override
+  String tillItemsCanBeSold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Artikel können verkauft werden',
+      one: '1 Artikel kann verkauft werden',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillJournalArchiveBroken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -75616,10 +75666,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get tillKeyVariants =>
       'Größen und Farben werden mit einer Rechnung verkauft';
-
-  @override
-  String get tillKeysEmpty =>
-      'Es gibt noch nichts zu verkaufen. Legen Sie zuerst Artikel im Lager an.';
 
   @override
   String get tillKeysTitle => 'Schnelltasten';
@@ -75962,7 +76008,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ein Verkauf an eine Kundin oder einen Kunden oder mit einer Notiz wird nicht offline gemacht: Er erfolgt, sobald die Verbindung zurück ist. Der Warenkorb bleibt.';
 
   @override
+  String get tillNewItem => 'Neuer Artikel';
+
+  @override
   String get tillNextCustomer => 'Nächster Kunde';
+
+  @override
+  String get tillNoItemToSell => 'Es kann noch kein Artikel verkauft werden';
 
   @override
   String get tillNotCommissioned =>
@@ -76000,6 +76052,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillNothingToReprint => 'Noch kein Verkauf zum erneuten Drucken.';
+
+  @override
+  String get tillNothingToSell => 'Noch nichts zu verkaufen';
 
   @override
   String get tillOfflineBanner =>
@@ -76408,6 +76463,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillReadinessEvidenceTitle => 'Rechtsgrundlage und Nachweis';
 
   @override
+  String get tillReadinessItemsNotRead =>
+      'Die Artikel konnten nicht gelesen werden. Es ist daher nicht bekannt, ob einer verkauft werden kann.';
+
+  @override
   String get tillReadinessNotCertified =>
       'Technische Bedingungen eines unveränderbaren Kassenjournals (Frankreich): die Einträge sind verkettet, signiert und je Zeitraum abgeschlossen. Nicht zertifiziert: für diese Software besteht kein Zertifikat (NF 525 oder gleichwertig).';
 
@@ -76417,6 +76476,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillReadinessOpen => 'Kassenbereitschaft und Einstellungen';
+
+  @override
+  String get tillReadinessRulesMet => 'Die Regeln des Landes sind erfüllt.';
 
   @override
   String get tillReadinessSells => 'Bereit: Die Kasse darf verkaufen.';

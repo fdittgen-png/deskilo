@@ -11482,6 +11482,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'The freight, packing and handling your quotes and orders can carry';
 
   @override
+  String chooseItemsFromPage(String page) {
+    return 'A ticked item is on sale at the till. The till’s layout stays as it is: an item without a key on it, also not under “$page”, is under “All items”.';
+  }
+
+  @override
+  String get chooseItemsIntro => 'A ticked item is on sale at the till.';
+
+  @override
+  String get chooseItemsLayout => 'Open the till’s layout';
+
+  @override
+  String get chooseItemsNoMatch => 'No item has this name.';
+
+  @override
+  String get chooseItemsNone =>
+      'No item has a price yet. Make a new item, or give an item its price on its own page.';
+
+  @override
+  String get chooseItemsNotOnSale => 'Not on sale';
+
+  @override
+  String get chooseItemsSearch => 'Find an item';
+
+  @override
+  String get chooseItemsStale =>
+      'An item was changed in the meantime, so nothing was saved. The list is up to date again and your choices are kept: check them and save again.';
+
+  @override
+  String get chooseItemsVariants => 'Sizes and colours: sold with an invoice';
+
+  @override
   String chromeChipWithHint(String label, String hint) {
     return '$label, $hint';
   }
@@ -73704,6 +73735,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillAllItems => 'All items';
 
   @override
+  String get tillAskItemManager => 'Ask somebody who manages the items.';
+
+  @override
   String tillAskedGives(String weight) {
     return 'Weight: $weight';
   }
@@ -73840,6 +73874,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String tillChangeDue(String amount) {
     return 'Change due: $amount';
   }
+
+  @override
+  String get tillChooseItems => 'Choose items';
 
   @override
   String tillCommissioningBasis(String basis) {
@@ -74679,6 +74716,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillGapUnknown => 'not accepted';
 
   @override
+  String tillItemsCanBeSold(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items can be sold',
+      one: '1 item can be sold',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String tillJournalArchiveBroken(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -74823,10 +74871,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillKeyVariants => 'Sizes and colours are sold with an invoice';
-
-  @override
-  String get tillKeysEmpty =>
-      'There is nothing to sell yet. Add items in the stock first.';
 
   @override
   String get tillKeysTitle => 'Quick keys';
@@ -75167,7 +75211,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'A sale to a customer or with a note is not made offline: it is made once the connection is back. The basket is kept.';
 
   @override
+  String get tillNewItem => 'New item';
+
+  @override
   String get tillNextCustomer => 'Next customer';
+
+  @override
+  String get tillNoItemToSell => 'No item can be sold yet';
 
   @override
   String get tillNotCommissioned => 'This till is not commissioned here yet.';
@@ -75203,6 +75253,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillNothingToReprint => 'No sale to print again yet.';
+
+  @override
+  String get tillNothingToSell => 'Nothing to sell yet';
 
   @override
   String get tillOfflineBanner =>
@@ -75605,6 +75658,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillReadinessEvidenceTitle => 'Legal basis and proof';
 
   @override
+  String get tillReadinessItemsNotRead =>
+      'The items could not be read, so it is not known whether one can be sold.';
+
+  @override
   String get tillReadinessNotCertified =>
       'Technical conditions of an unalterable till journal (France): the records are chained, signed and closed by period. Not certified: no certificate (NF 525 or equivalent) exists for this software.';
 
@@ -75614,6 +75671,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillReadinessOpen => 'Counter readiness and settings';
+
+  @override
+  String get tillReadinessRulesMet => 'The rules of the country are met.';
 
   @override
   String get tillReadinessSells => 'Ready: the till may sell.';

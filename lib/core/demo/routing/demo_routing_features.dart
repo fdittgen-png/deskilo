@@ -67,6 +67,7 @@ export 'package:deskilo/features/profile/providers/profile_providers.dart'
         privacyRecordRepositoryProvider,
         profileRepositoryProvider;
 export 'package:deskilo/features/reservations/providers/reservation_providers.dart';
+export 'package:deskilo/features/stock/providers/items_on_sale_providers.dart';
 export 'package:deskilo/features/stock/providers/item_composition_providers.dart';
 export 'package:deskilo/features/stock/providers/stock_providers.dart';
 export 'package:deskilo/features/stock/providers/workspace_units_providers.dart';

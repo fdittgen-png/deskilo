@@ -11,6 +11,7 @@
 // the server's, the evidence its registry's. The settings are the registry editor's own (`counter.*`), so the
 // declaration, the document channel and the customer rule are changed where every setting is.
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart' show TaxReferenceSet;
+import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -30,6 +31,8 @@ import '../domain/counter_till.dart';
 import '../domain/till_adapter.dart';
 import '../providers/till_providers.dart';
 import 'till_commissioning_panel.dart';
+import 'till_item_count.dart';
+import 'till_nothing_to_sell.dart';
 import 'till_text.dart';
 import 'widgets/country_coverage_notice.dart';
 
@@ -44,15 +47,28 @@ String _tillDeclarationText(AppLocalizations l10n, String declaration) => switch
 /// not, each operation's outcome and why one is unavailable); what each rests on and its proof are one collapsed
 /// section below, still open to every reader.
 class CounterReadinessPanel extends StatelessWidget {
-  const CounterReadinessPanel({super.key, required this.readiness});
+  const CounterReadinessPanel({super.key, required this.readiness, required this.items, this.workspaceId});
 
   final TillReadiness readiness;
+
+  /// How many items the till can sell; "Ready" is said only with at least one.
+  final AsyncValue<int> items;
+
+  /// The business whose items can be chosen here; null: the panel only tells.
+  final String? workspaceId;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final sells = readiness.sells;
+    final count = items.value;
+    final (summary, state) = switch (count) {
+      _ when !sells => (l10n.tillReadinessBlocked, 'blocked'),
+      null => (l10n.tillReadinessRulesMet, 'rules'),
+      0 => (l10n.tillNoItemToSell, 'no-item'),
+      _ => (l10n.tillReadinessSells, 'ready'),
+    };
     final format = appFormatOf(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -65,10 +81,14 @@ class CounterReadinessPanel extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.only(top: AppSpacing.sm),
           child: Text(
-            sells ? l10n.tillReadinessSells : l10n.tillReadinessBlocked,
-            key: ValueKey('counter-readiness-summary-${sells ? 'ready' : 'blocked'}'),
+            summary,
+            key: ValueKey('counter-readiness-summary-$state'),
           ),
         ),
+        _ItemCount(items: items, said: state == 'no-item'),
+        if (count == 0)
+          if (workspaceId case final workspace?)
+            Padding(padding: const EdgeInsets.only(top: AppSpacing.sm), child: TillItemDoors(workspaceId: workspace)),
         if (counterOperationOf(readiness.fiscalObligation) case final op?)
           Padding(
             padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -93,6 +113,27 @@ class CounterReadinessPanel extends StatelessWidget {
         Text(l10n.tillReadinessOffline, key: const ValueKey('counter-readiness-offline'), style: theme.textTheme.bodySmall),
       ],
     );
+  }
+}
+
+/// The line that says how many items can be sold, that none can (unless [said] above it already), or that the items could
+/// not be read. Nothing while they are read.
+class _ItemCount extends StatelessWidget {
+  const _ItemCount({required this.items, required this.said});
+
+  final AsyncValue<int> items;
+  final bool said;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final text = switch (items.value) {
+      0 => said ? null : l10n.tillNoItemToSell,
+      final n? => l10n.tillItemsCanBeSold(n),
+      null => items.hasError ? l10n.tillReadinessItemsNotRead : null,
+    };
+    if (text == null) return const SizedBox.shrink();
+    return Padding(padding: const EdgeInsets.only(top: AppSpacing.sm), child: Text(text, key: const ValueKey('counter-readiness-items')));
   }
 }
 
@@ -183,22 +224,26 @@ class _Evidence extends StatelessWidget {
 
 /// Opens the counter's readiness and settings over the till. Closing it reads the readiness again: the declaration
 /// may have changed.
-Future<void> showCounterReadinessSheet(BuildContext context, {required String workspaceId}) async {
+/// [keys] are the till's items as they are read again while the sheet is open.
+Future<void> showCounterReadinessSheet(BuildContext context, {required String workspaceId, required ValueListenable<AsyncValue<List<TillKey>>> keys}) async {
   final container = ProviderScope.containerOf(context);
   await showAppSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,
-    builder: (_) => _ReadinessSheet(workspaceId: workspaceId),
+    builder: (_) => _ReadinessSheet(workspaceId: workspaceId, keys: keys),
   );
   container.invalidate(tillReadinessProvider(workspaceId));
 }
 
 class _ReadinessSheet extends ConsumerWidget {
-  const _ReadinessSheet({required this.workspaceId});
+  const _ReadinessSheet({required this.workspaceId, required this.keys});
 
   final String workspaceId;
+
+  /// The till's items, read again while the sheet is open.
+  final ValueListenable<AsyncValue<List<TillKey>>> keys;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -224,7 +269,16 @@ class _ReadinessSheet extends ConsumerWidget {
                 data: (readiness) => Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    CounterReadinessPanel(readiness: readiness),
+                    ValueListenableBuilder(
+                      valueListenable: keys,
+                      builder: (context, keys, _) => Consumer(
+                        builder: (context, ref, _) => CounterReadinessPanel(
+                          readiness: readiness,
+                          items: tillItemsToSell(ref, workspaceId: workspaceId, keys: keys, window: MediaQuery.sizeOf(context)),
+                          workspaceId: workspaceId,
+                        ),
+                      ),
+                    ),
                     const FormGap(),
                     TillCommissioningPanel(workspaceId: workspaceId, readiness: readiness),
                   ],

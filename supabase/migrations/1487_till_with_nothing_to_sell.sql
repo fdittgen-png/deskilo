@@ -9,6 +9,7 @@
 --     charge and counts. A key that opens an empty page no longer hides the keys made from the items. The app keeps the
 --     same rule (till_reach.dart).
 --   * An item with sizes or colours is not handed to a board: a board has no way to ask which one is sold.
+--   * One command puts items on sale at the till or takes them off it, all or none (set_items_on_sale_v1).
 --   * till_layout_problems names a cell of an unknown kind also as the first call of a connection.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
@@ -113,5 +114,56 @@ begin
   execute v;
 end
 $do$;
+
+-- Puts items on sale at the till, or takes them off it: [p_items] names each changed item with the revision the person saw and
+-- whether it is sold from now on. All of them or none, each through save_stock_item_v1, so that the right, the refusals and
+-- the trace are those of one item saved. An item that is not sold and has no price is asked for its price first. The items
+-- are taken in the order of their ids, so two people who save at the same time wait for each other and never block.
+create or replace function public.set_items_on_sale_v1(p_workspace_id uuid, p_request_id uuid, p_items jsonb) returns jsonb
+language plpgsql security definer set search_path to 'public' as $fn$
+declare
+  v_digest text;
+  v_done jsonb;
+  v_result jsonb;
+  v_item public.services;
+  e record;
+  v_saved jsonb := '[]'::jsonb;
+begin
+  perform public.stock_config_actor(p_workspace_id);
+  if p_request_id is null or coalesce(jsonb_typeof(p_items), '') <> 'array' then
+    perform public.stock_config_refuse('request', 'malformed');
+  end if;
+  if jsonb_array_length(p_items) not between 1 and 500
+     or exists (select 1 from jsonb_array_elements(p_items) x
+                 where jsonb_typeof(x) <> 'object'
+                    or coalesce(x ->> 'item_id', '') !~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+                    or coalesce(x ->> 'revision', '') !~ '^[0-9]{1,9}$'
+                    or coalesce(jsonb_typeof(x -> 'sellable'), '') <> 'boolean')
+     or (select count(distinct x ->> 'item_id') from jsonb_array_elements(p_items) x) <> jsonb_array_length(p_items) then
+    perform public.stock_config_refuse('request', 'malformed');
+  end if;
+  v_digest := md5('stock_items_on_sale|' || p_items::text);
+  v_done := public.request_begin(p_workspace_id, p_request_id, 'stock_items_on_sale', v_digest);
+  if v_done is not null then
+    return v_done || jsonb_build_object('replayed', true);
+  end if;
+  for e in select (x ->> 'item_id')::uuid as item_id, (x ->> 'revision')::int as revision, (x ->> 'sellable')::boolean as sellable
+             from jsonb_array_elements(p_items) x order by 1 loop
+    select * into v_item from public.services where id = e.item_id and workspace_id = p_workspace_id for update;
+    if e.sellable and v_item.id is not null and not v_item.sellable and v_item.price_cents = 0 then
+      perform public.refuse('DKG33', jsonb_build_object('field', 'price_cents', 'reason', 'price_missing', 'item_id', v_item.id, 'item_name', v_item.name),
+        'an item that is sold has a price');
+    end if;
+    -- the request of one item is made from this one and the item, so its record is found again and never collides
+    v_saved := v_saved || jsonb_build_array(public.save_stock_item_v1(p_workspace_id, e.item_id, e.revision,
+      md5(p_request_id::text || '|' || e.item_id::text)::uuid, jsonb_build_object('sellable', e.sellable)) - 'replayed');
+  end loop;
+  v_result := jsonb_build_object('items', v_saved, 'replayed', false);
+  perform public.request_finish(p_workspace_id, p_request_id, 'stock_items_on_sale', v_digest, v_result);
+  return v_result;
+end
+$fn$;
+revoke execute on function public.set_items_on_sale_v1(uuid, uuid, jsonb) from public, anon;
+grant execute on function public.set_items_on_sale_v1(uuid, uuid, jsonb) to authenticated;
 
 select public.set_deskilo_schema_version(1487);

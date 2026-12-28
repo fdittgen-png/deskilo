@@ -251,6 +251,11 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   /// The shop's items and the ones its owner has started keeping since.
   List<StockItem> get itemList => [...items, ...?candidates?.added];
 
+  /// The items as the pages and the till read them: each with whether it is sold and kept in sizes, by its stock settings.
+  List<StockItem> get itemsRead => [
+    for (final i in itemList) i.withSale(sellable: isSold(i.id), hasVariants: _config.keepsVariants(i.id)),
+  ];
+
   @override
   bool mine(String id) => id == workspaceId;
   DateTime get today => core.today;

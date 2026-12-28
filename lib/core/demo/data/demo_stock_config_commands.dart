@@ -56,6 +56,9 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   /// Whether the item [id] is sold; one without settings of its own is.
   bool isSold(String id) => _items[id]?.sellable ?? true;
 
+  /// Whether the item [id] is kept in sizes or colours that are in use.
+  bool keepsVariants(String id) => (_variants[id] ?? const []).any((v) => v.active);
+
   final Map<String, StockItemConfig> _items = {
     'demo-item-beans': const StockItemConfig(
       itemId: 'demo-item-beans', revision: 1, stockable: true, purchasable: true, sellable: true,

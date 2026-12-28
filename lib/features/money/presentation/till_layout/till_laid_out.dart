@@ -23,6 +23,7 @@ import '../../providers/till_providers.dart';
 import '../counter_receipt_view.dart';
 import '../till_keypad_pad.dart';
 import '../till_keys.dart';
+import '../till_nothing_to_sell.dart';
 import '../till_selection.dart';
 import '../till_session.dart';
 import '../till_text.dart';
@@ -219,12 +220,32 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: tabs),
-              Expanded(child: TillKeys(key: const ValueKey('till-layout-all-items'), items: AsyncValue.data(widget.items), onTap: _item)),
+              Expanded(child: TillKeys(key: const ValueKey('till-layout-all-items'), items: AsyncValue.data(widget.items), onTap: _item,
+                  nothing: TillNothingToSell(workspaceId: widget.session.workspaceId, tillId: widget.session.tillId))),
             ],
           );
         }
         final empty = tillEmptyPage(widget.layout, page, widget.items, width: window.width, height: window.height);
         final grid = tillWindowGrid(grids, width: window.width, height: window.height);
+        final notice = empty == null
+            ? null
+            : TillEmptyPageNotice(
+                kind: empty,
+                page: pages[page].name,
+                onAllItems: () => _go(page, all: true),
+                workspaceId: widget.session.workspaceId,
+                tillId: widget.session.tillId,
+              );
+        // a page without any cell: the notice stands where the grid would
+        if (notice != null && grid.cells.isEmpty) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (tabs != null) Padding(padding: const EdgeInsets.all(AppSpacing.sm), child: tabs),
+              Expanded(child: Center(child: SingleChildScrollView(child: notice))),
+            ],
+          );
+        }
         final colWidth = box.maxWidth / grid.cols;
         return SingleChildScrollView(
           key: const ValueKey('till-layout-keys'),
@@ -233,8 +254,7 @@ class _TillLaidOutState extends ConsumerState<TillLaidOut> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               ?tabs,
-              if (empty != null)
-                TillEmptyPageNotice(kind: empty, page: pages[page].name, onAllItems: () => _go(page, all: true)),
+              ?notice,
               SizedBox(
                 height: grid.rows * _rowHeight,
                 child: Stack(

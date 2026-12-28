@@ -12,6 +12,7 @@ import '../../time/clock.dart';
 import '../data/demo_customer_item_codes.dart';
 import '../data/demo_item_compositions.dart';
 import '../data/demo_item_groups.dart';
+import '../data/demo_items_on_sale.dart';
 import '../data/demo_order_supply.dart';
 import '../data/demo_orders_domain.dart' show CodeArticle, CodeMatch, CodeMeaning;
 import '../data/demo_stock_candidates.dart';
@@ -260,6 +261,9 @@ class DemoStock {
   late final Future<void> seeded;
   late final DemoItemCompositions compositions;
   late final DemoStockRegistry registry;
+
+  /// What the business has on sale at its till.
+  late final DemoItemsOnSale onSale = DemoItemsOnSale(ledger, config, () async => await registry.prices?.call() ?? const {});
   late final DemoStockReorder reorder;
 
   /// What the business's customer orders still need, and who can bring it.

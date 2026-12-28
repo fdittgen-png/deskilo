@@ -20,6 +20,7 @@ import '../providers/till_providers.dart';
 import 'counter_readiness_panel.dart';
 import 'till_commissioning_panel.dart';
 import 'till_counter.dart';
+import 'till_item_count.dart';
 import 'till_text.dart';
 
 /// The till opens only where the country's operations are supported (#4366), then (#4367) on an open till where the
@@ -77,7 +78,11 @@ class TillReadinessGate extends ConsumerWidget {
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            CounterReadinessPanel(readiness: readiness),
+                            CounterReadinessPanel(
+                              readiness: readiness,
+                              items: tillItemsToSell(ref, workspaceId: workspaceId, keys: keys, window: MediaQuery.sizeOf(context)),
+                              workspaceId: workspaceId,
+                            ),
                             TillCommissioningPanel(workspaceId: workspaceId, readiness: readiness),
                           ],
                         ),

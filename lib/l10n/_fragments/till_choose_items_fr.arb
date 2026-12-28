@@ -1,0 +1,19 @@
+{
+  "tillChooseItems": "Choisir les articles",
+  "tillNewItem": "Nouvel article",
+  "tillNothingToSell": "Rien à vendre pour l’instant",
+  "tillAskItemManager": "Adressez-vous à une personne qui gère les articles.",
+  "tillItemsCanBeSold": "{count, plural, one{1 article peut être vendu} other{{count} articles peuvent être vendus}}",
+  "tillNoItemToSell": "Aucun article ne peut encore être vendu",
+  "tillReadinessRulesMet": "Les règles du pays sont respectées.",
+  "tillReadinessItemsNotRead": "Les articles n’ont pas pu être lus : on ne sait donc pas si l’un d’eux peut être vendu.",
+  "chooseItemsIntro": "Un article coché est en vente à la caisse.",
+  "chooseItemsFromPage": "Un article coché est en vente à la caisse. La disposition de la caisse reste la même : un article qui n’y a pas de touche, pas non plus sous « {page} », se trouve sous « Tous les articles ».",
+  "chooseItemsLayout": "Ouvrir la disposition de la caisse",
+  "chooseItemsNotOnSale": "Pas en vente",
+  "chooseItemsVariants": "Tailles et couleurs : vente avec une facture",
+  "chooseItemsSearch": "Chercher un article",
+  "chooseItemsNone": "Aucun article n’a encore de prix. Créez un article, ou donnez un prix à un article sur sa page.",
+  "chooseItemsNoMatch": "Aucun article ne porte ce nom.",
+  "chooseItemsStale": "Un article a été modifié entre-temps : rien n’a été enregistré. La liste est de nouveau à jour et vos choix sont conservés : vérifiez-les et enregistrez à nouveau."
+}

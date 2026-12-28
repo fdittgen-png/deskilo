@@ -24,6 +24,7 @@ import '../../providers/till_layout_providers.dart';
 import '../../providers/till_printer_providers.dart';
 import '../../providers/till_providers.dart';
 import '../till_keys.dart';
+import '../till_nothing_to_sell.dart';
 import '../till_selection.dart';
 import '../till_session.dart';
 import 'till_laid_out.dart';
@@ -93,7 +94,12 @@ class _TillKeysOrLayoutState extends ConsumerState<TillKeysOrLayout> {
 
   @override
   Widget build(BuildContext context) {
-    final generated = TillKeys(key: const ValueKey('till-keys'), items: widget.items, onTap: (k) => widget.onTap(k, null));
+    final generated = TillKeys(
+      key: const ValueKey('till-keys'),
+      items: widget.items,
+      onTap: (k) => widget.onTap(k, null),
+      nothing: TillNothingToSell(workspaceId: widget.workspaceId, tillId: widget.tillId),
+    );
     final till = widget.tillId;
     if (till == null || !ref.watch(tillLayoutsOnProvider)) {
       _announce(const {});

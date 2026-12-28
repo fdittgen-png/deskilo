@@ -180,6 +180,13 @@ class StockItemConfig {
   /// Whether the stock has moved: the inventory unit and the tracking are then fixed on the item.
   bool get hasMovements => movedSince != null;
 
+  /// These settings with the item on sale or not.
+  StockItemConfig withSellable({required bool sellable}) => StockItemConfig(
+    itemId: itemId, revision: revision, stockable: stockable, purchasable: purchasable, sellable: sellable,
+    inventoryUnit: inventoryUnit, tracking: tracking, shelfLifeDays: shelfLifeDays, units: units, codes: codes,
+    ownSale: ownSale, ownPurchase: ownPurchase, ownReceive: ownReceive, movedSince: movedSince,
+  );
+
   /// These settings with [since] as the first movement of the stock, as a store that keeps the two apart reads them.
   StockItemConfig withMovedSince(DateTime? since) => StockItemConfig(
     itemId: itemId,

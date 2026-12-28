@@ -243,6 +243,13 @@ class StockItem {
   final bool tillShowsStock;
   final String? depositItemId;
 
+  /// This item, on sale or not and kept in sizes or not.
+  StockItem withSale({required bool sellable, required bool hasVariants}) => StockItem(
+    id: id, name: name, unit: unit, active: active, sellable: sellable, hasVariants: hasVariants,
+    tillCategory: tillCategory, quickKeyColour: quickKeyColour, minAge: minAge, soldByWeight: soldByWeight,
+    tillShowsStock: tillShowsStock, depositItemId: depositItemId,
+  );
+
   factory StockItem.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'services');
     return StockItem(
