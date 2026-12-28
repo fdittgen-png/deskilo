@@ -8,6 +8,10 @@
 
 -- ── the list ─────────────────────────────────────────────────────────────────────────────────────────────────────
 -- The tables whose rows travel by key, in the order they are written: a row refers only to rows of a table before it.
+-- list: written by the functions of a list below. match: the fields that make two rows the same one where no name does.
+-- must: without it the row stays out. money and rates: only in the same currency and country. refs: field, the table it
+-- names and the column that holds it. late: names a place of the plan, so it is written after the plan.
+-- restates 1463: 39 of 62 lines change
 create or replace function public.configuration_row_spec()
 returns jsonb language sql immutable set search_path to 'public' as $function$
   select $json$[
@@ -77,7 +81,7 @@ $function$;
 create or replace function public.configuration_places(p_workspace_id uuid)
 returns table(path text, kind text, id uuid) language sql stable security definer set search_path to 'public' as $function$
   with o as (select o.id, l.name || '/' || coalesce(nullif(o.name, ''), 'xy:' || o.x || ',' || o.y) as p
-               from public.offices o join public.levels l on l.id = o.level_id where l.workspace_id = p_workspace_id),
+               from public.levels l join public.offices o on o.level_id = l.id where l.workspace_id = p_workspace_id),
   d as (select d.id, o.p || '/' || coalesce(nullif(d.name, ''), 'xy:' || d.x || ',' || d.y) as p from public.desks d join o on o.id = d.office_id)
   select 'L:' || l.name, 'level', l.id from public.levels l where l.workspace_id = p_workspace_id
   union all select 'O:' || o.p, 'office', o.id from o
@@ -494,6 +498,7 @@ $function$;
 
 -- Writes everything of a configuration that needs no place of the plan: the kinds, the settings, the answers of the setup
 -- and the lists; returns what was left out, each with its code.
+-- restates 1463: the lists go into a function of their own
 create or replace function public.configuration_rows_import(p_workspace_id uuid, p_ws jsonb, p_tables jsonb, p_mode text)
 returns jsonb language sql security definer set search_path to 'public' as $function$
   select public.configuration_settings_import(p_workspace_id, p_ws, p_tables->'business_settings', p_mode)
@@ -504,6 +509,7 @@ $function$;
 
 -- What the import would do with the rows of one table, as items of the change set. p_tables: everything that arrives with
 -- them, so that a row is not told to stay out for want of a place or a row that comes along.
+-- restates 1463: with what arrives beside the rows
 create or replace function public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text, p_tables jsonb)
 returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
 declare
@@ -544,6 +550,7 @@ end;
 $function$;
 
 -- The same for rows that arrive with nothing else.
+-- restates 1463: one line, for rows that arrive with nothing else
 create or replace function public.configuration_rows_items(p_workspace_id uuid, p_table text, p_rows jsonb, p_mode text)
 returns jsonb language sql stable security definer set search_path to 'public' as $function$
   select public.configuration_rows_items(p_workspace_id, p_table, p_rows, p_mode, '{}'::jsonb);
@@ -552,6 +559,7 @@ $function$;
 -- Refuses to save a configuration of which any text, of a list, of the plan, of a setting of the business or of its own
 -- name and description, names a person (a member or a teacher, as a word of its own) or carries an address, a number or
 -- an account of the source. The refusal names the part and the field, never the text.
+-- restates 1463: 17 of 48 lines change
 create or replace function public.configuration_text_check(p_workspace_id uuid, p_config jsonb)
 returns void language plpgsql stable security definer set search_path to 'public' as $function$
 declare v_r record; v_needles text[]; v_low text;
@@ -601,49 +609,11 @@ begin
 end;
 $function$;
 
--- What the new business still has to say itself: who teaches, and the prices, each with the page where that is done.
-create or replace function public.template_local_needs(p_template_id uuid)
-returns jsonb language plpgsql stable security definer set search_path to 'public' as $function$
-declare
-  v_tpl public.workspace_templates;
-  v_flags jsonb;
-begin
-  if auth.uid() is null then raise exception 'not authenticated'; end if;
-  if not public.workspace_template_readable(p_template_id) then
-    raise exception 'unknown template';
-  end if;
-  select * into v_tpl from public.workspace_templates where id = p_template_id;
-  v_flags := coalesce(v_tpl.configuration->'workspace'->'feature_flags', '{}'::jsonb);
-  return coalesce((select jsonb_agg(n.need) from (
-           -- a class arrives without its teacher, and an amount never changes its currency: each is named, with what it is about
-           select jsonb_build_object('slot', 'class_teacher', 'required', true, 'route', '/sessions/timetable', 'fields', jsonb_build_array('tables.services[]'),
-                    'names', jsonb_agg(e->'name' order by e->>'name')) as need
-             from jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->'services', '[]'::jsonb)) e
-            where e->>'offered_as' is not null having count(*) > 0
-           union all
-           select jsonb_build_object('slot', 'prices', 'required', true, 'route', p.route, 'currency', e->>'currency',
-                    'fields', jsonb_build_array(p.field), 'names', jsonb_agg(e->'name' order by e->>'name'))
-             from (values ('services', '/services', 'tables.services[].price_cents'),
-                          ('session_entitlement_products', '/sessions/products', 'tables.session_entitlement_products[].price_minor')) p(source, route, field),
-                  jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->p.source, '[]'::jsonb)) e
-            where e->>'currency' is not null group by p.route, p.field, e->>'currency') n), '[]'::jsonb)
-      || coalesce((select jsonb_agg(s order by ord)
-                     from jsonb_array_elements(public.template_local_slot_catalogue()) with ordinality c(s, ord)
-                    where coalesce((v_flags->>(s->>'feature'))::boolean, false)), '[]'::jsonb)
-      || coalesce((select jsonb_agg(jsonb_build_object('slot', 'named_validators', 'event_type', e->>'event_type',
-                                    'required', true, 'route', '/validation', 'fields',
-                                    jsonb_build_array('tables.validation_policies[].eligible_admin_ids'))
-                                    order by e->>'event_type')
-                     from jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->'validation_policies', '[]'::jsonb)) e
-                    where coalesce((e->>'named_validators')::boolean, false)), '[]'::jsonb);
-end;
-$function$;
-
 -- What a configuration file would do here, changing nothing: every part with its rows, and what would stay out. The
 -- second is read from the import itself, which runs and is taken back.
 create or replace function public.preview_workspace_configuration(p_workspace_id uuid, p_configuration jsonb, p_mode text default 'merge')
 returns jsonb language plpgsql security definer set search_path to 'public' as $function$
-declare v_fence jsonb; v_entities text[]; v_set jsonb; v_done jsonb;
+declare v_fence jsonb; v_entities text[]; v_set jsonb; v_done jsonb; v_why text;
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageConfiguration') then
     perform public.refuse('DKN01', null, 'only someone who configures this business previews a configuration');
@@ -657,9 +627,11 @@ begin
   v_set := public.configuration_change_set(p_workspace_id, v_fence, v_entities, p_mode);
   begin
     v_done := public.import_workspace_configuration(p_workspace_id, p_configuration, p_mode);
-    raise exception 'preview taken back' using errcode = 'P0001';
-  exception when raise_exception then
-    if sqlerrm <> 'preview taken back' then raise; end if;
+    perform public.refuse('DKG11', '{"reason": "preview_taken_back"}'::jsonb, 'a preview changes nothing');
+  exception when sqlstate 'DKG11' then
+    -- a refusal of the import itself is the answer of the preview as well
+    get stacked diagnostics v_why = pg_exception_detail;
+    if v_why is distinct from '{"reason": "preview_taken_back"}'::jsonb::text then raise; end if;
   end;
   return jsonb_build_object('entities', v_set->'entities', 'refused', coalesce(v_done->'refused', '[]'::jsonb));
 end;
@@ -681,6 +653,10 @@ revoke execute on function public.configuration_session_weeks(uuid,jsonb,text,bo
 revoke execute on function public.configuration_rows_items(uuid,text,jsonb,text,jsonb) from public, anon, authenticated;
 revoke execute on function public.configuration_lists_import(uuid,jsonb,text,boolean) from public, anon, authenticated;
 revoke execute on function public.preview_workspace_configuration(uuid,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_row_spec() from public, anon, authenticated;
+revoke execute on function public.configuration_rows_items(uuid,text,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_rows_import(uuid,jsonb,jsonb,text) from public, anon, authenticated;
+revoke execute on function public.configuration_text_check(uuid,jsonb) from public, anon, authenticated;
 grant execute on function public.preview_workspace_configuration(uuid,jsonb,text) to authenticated;
 
 -- ── the functions that exist take the lists in ──────────────────────────────────────────────────────────────────
@@ -872,7 +848,16 @@ begin
       $n$|| public.template_price_outcome(v_tpl, p_workspace_id);
     -- what names a place of the plan, now that the plan stands
     v_imported := coalesce(v_imported, '{}'::jsonb) || jsonb_build_object('refused', coalesce(v_imported->'refused', '[]'::jsonb)
-      || public.configuration_lists_import(p_workspace_id, v_tables, 'merge', true));$n$)
+      || public.configuration_lists_import(p_workspace_id, v_tables, 'merge', true));$n$),
+    ('template_local_needs(uuid)', $p$'slot', 'class_teacher', 'required', true, 'route', '/services'$p$,
+      $n$'slot', 'class_teacher', 'required', true, 'route', '/sessions/timetable'$n$),
+    ('template_local_needs(uuid)', $p$select jsonb_build_object\('slot', 'prices'.*?group by e->>'currency'\)$p$,
+      $n$select jsonb_build_object('slot', 'prices', 'required', true, 'route', p.route, 'currency', e->>'currency',
+                    'fields', jsonb_build_array(p.field), 'names', jsonb_agg(e->'name' order by e->>'name'))
+             from (values ('services', '/services', 'tables.services[].price_cents'),
+                          ('session_entitlement_products', '/sessions/products', 'tables.session_entitlement_products[].price_minor')) p(source, route, field),
+                  jsonb_array_elements(coalesce(v_tpl.configuration->'tables'->p.source, '[]'::jsonb)) e
+            where e->>'currency' is not null group by p.route, p.field, e->>'currency')$n$)
     ) v(fn, pattern, new) loop
     v_def := pg_temp.place_replace(pg_get_functiondef(('public.' || v_p.fn)::regprocedure), v_p.pattern, v_p.new);
     if v_def is null then raise exception '1465: the place in % is not there exactly once: %', v_p.fn, left(v_p.pattern, 60) using errcode = 'DKG11'; end if;

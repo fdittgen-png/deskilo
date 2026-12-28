@@ -7,7 +7,7 @@ CREATE OR REPLACE FUNCTION public.configuration_places(p_workspace_id uuid)
  SET search_path TO 'public'
 AS $function$
   with o as (select o.id, l.name || '/' || coalesce(nullif(o.name, ''), 'xy:' || o.x || ',' || o.y) as p
-               from public.offices o join public.levels l on l.id = o.level_id where l.workspace_id = p_workspace_id),
+               from public.levels l join public.offices o on o.level_id = l.id where l.workspace_id = p_workspace_id),
   d as (select d.id, o.p || '/' || coalesce(nullif(d.name, ''), 'xy:' || d.x || ',' || d.y) as p from public.desks d join o on o.id = d.office_id)
   select 'L:' || l.name, 'level', l.id from public.levels l where l.workspace_id = p_workspace_id
   union all select 'O:' || o.p, 'office', o.id from o

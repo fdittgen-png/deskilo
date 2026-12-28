@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.preview_workspace_configuration(p_workspace_id
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-declare v_fence jsonb; v_entities text[]; v_set jsonb; v_done jsonb;
+declare v_fence jsonb; v_entities text[]; v_set jsonb; v_done jsonb; v_why text;
 begin
   if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageConfiguration') then
     perform public.refuse('DKN01', null, 'only someone who configures this business previews a configuration');
@@ -20,9 +20,11 @@ begin
   v_set := public.configuration_change_set(p_workspace_id, v_fence, v_entities, p_mode);
   begin
     v_done := public.import_workspace_configuration(p_workspace_id, p_configuration, p_mode);
-    raise exception 'preview taken back' using errcode = 'P0001';
-  exception when raise_exception then
-    if sqlerrm <> 'preview taken back' then raise; end if;
+    perform public.refuse('DKG11', '{"reason": "preview_taken_back"}'::jsonb, 'a preview changes nothing');
+  exception when sqlstate 'DKG11' then
+    -- a refusal of the import itself is the answer of the preview as well
+    get stacked diagnostics v_why = pg_exception_detail;
+    if v_why is distinct from '{"reason": "preview_taken_back"}'::jsonb::text then raise; end if;
   end;
   return jsonb_build_object('entities', v_set->'entities', 'refused', coalesce(v_done->'refused', '[]'::jsonb));
 end;

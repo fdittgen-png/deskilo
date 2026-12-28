@@ -53,6 +53,8 @@ const Map<String, String> _reviewed = {
       'tool/build_builtin_templates.dart',
   'lib/features/workspace/domain/template_field_registry.dart':
       'the template coverage lint',
+  'lib/features/workspace/domain/template_field_registry_lists.dart':
+      'the template field registry, for the template coverage lint',
   'lib/features/workspace/domain/template_field_registry_sql.dart':
       'tool/build_template_field_registry_sql.dart (SQL generator)',
   'lib/features/workspace/domain/workspace_export_sources.dart':

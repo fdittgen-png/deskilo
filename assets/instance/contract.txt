@@ -5699,7 +5699,7 @@ routine public.configuration_list_out(p_workspace_id uuid, p_spec jsonb, p_data 
 routine public.configuration_list_own(p_table text, p_data jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:cce174bf2f63
 routine public.configuration_list_write(p_workspace_id uuid, p_spec jsonb, p_id uuid, p_set jsonb, p_row jsonb) -> uuid | function | definer | volatile | exec:service_role | body:0dcc24844778
 routine public.configuration_lists_import(p_workspace_id uuid, p_tables jsonb, p_mode text, p_late boolean) -> jsonb | function | definer | volatile | exec:service_role | body:f5b559bd465c
-routine public.configuration_places(p_workspace_id uuid) -> TABLE(path text, kind text, id uuid) | function | definer | stable | exec:service_role | body:8a00fe2012a8
+routine public.configuration_places(p_workspace_id uuid) -> TABLE(path text, kind text, id uuid) | function | definer | stable | exec:service_role | body:4215dd70b9e7
 routine public.configuration_row_decide(p_workspace_id uuid, p_table text, p_row jsonb, p_mode text, p_taken uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:6cbda5098e5c
 routine public.configuration_row_find(p_workspace_id uuid, p_table text, p_key text) -> uuid | function | definer | stable | exec:service_role | body:feded6bff8a7
 routine public.configuration_row_here(p_workspace_id uuid, p_table text, p_row jsonb) -> jsonb | function | definer | stable | exec:service_role | body:a4b9848f242a
@@ -7319,7 +7319,7 @@ routine public.preview_my_erasure(p_workspace_id uuid) -> jsonb | function | def
 routine public.preview_my_member_profile(p_as text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:edd8741c2cc3
 routine public.preview_series(p_workspace_id uuid, p_seat_id uuid, p_first_start timestamp with time zone, p_first_end timestamp with time zone, p_pattern text, p_until timestamp with time zone, p_desk_id uuid, p_office_id uuid, p_level_id uuid) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:7fd3ab9e7e9a
 routine public.preview_standalone_invoice_v1(p_workspace_id uuid, p_draft_id uuid, p_revision integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9a45d31da05d
-routine public.preview_workspace_configuration(p_workspace_id uuid, p_configuration jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:376001d6d184
+routine public.preview_workspace_configuration(p_workspace_id uuid, p_configuration jsonb, p_mode text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ac8372f00bd3
 routine public.preview_workspace_template(p_workspace_id uuid, p_template_id uuid, p_groups text[]) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b115c43eb789
 routine public.price_rule_guard() -> trigger | function | definer | volatile | exec:service_role | body:acedceca5976
 routine public.price_rule_place_ours(p_workspace_id uuid, p_kind text, p_id uuid) -> boolean | function | definer | stable | exec:service_role | body:f1baa8ea42dc

@@ -206,7 +206,7 @@ select is(pg_temp.save_says(), 'price_rule_lines.place:false', 'the name of a pl
 do $$ begin update public.offices set name = 'Studio A' where workspace_id = pg_temp.id('from'); update public.levels set name = 'Call 0033 612 345 678' where workspace_id = pg_temp.id('from');
   delete from public.price_rule_lines where workspace_id = pg_temp.id('from'); delete from public.price_rule_fallbacks where workspace_id = pg_temp.id('from'); delete from public.space_rental_fees where workspace_id = pg_temp.id('from'); end $$;
 select is(pg_temp.save_says(), 'floor_plan.name:false', 'a floor that holds a telephone number is refused');
-do $$ begin update public.levels set name = 'Ground' where workspace_id = pg_temp.id('from'); insert into public.closure_days (workspace_id, day, reason) values (pg_temp.id('from'), current_date + 30, 'Ask lists-4@deskilo.test'); end $$;
+do $$ begin update public.levels set name = 'Ground' where workspace_id = pg_temp.id('from'); insert into public.closure_days (workspace_id, day, reason) values (pg_temp.id('from'), public.workspace_today(pg_temp.id('from')) + 30, 'Ask lists-4@deskilo.test'); end $$;
 select is(pg_temp.save_says(), 'closure_days.reason:false', 'so is the text of a closing day');
 select * from finish();
 rollback;

@@ -22,10 +22,9 @@
 // generator): enum wire values and lexicon terms are literals here, held
 // equal to the compiled sources by `template_coverage_test`, both ways.
 import 'package:meta/meta.dart';
+import 'template_field_registry_lists.dart';
 import 'workspace_feature.dart';
 import 'workspace_process.dart';
-
-part 'template_field_registry_lists.dart';
 
 /// What a template may do with a PRESENT value; [TemplateAbsent] says what
 /// an absent one means ("default with versioned origin" is the pair:
@@ -283,6 +282,19 @@ const Map<String, TemplateFieldType> _sessionRules = {
   'session_max_places': _int, 'session_waiting_list': _bool, 'session_promote_until_minutes': _int,
 };
 
+/// The types a list names its columns by.
+const _typeOf = <String, TemplateFieldType>{
+  'text': _text, 'integer': _int, 'cents': _cents, 'boolean': _bool,
+  'list': TemplateFieldType.list, 'map': TemplateFieldType.map,
+};
+
+/// The fields of one list of a business.
+List<TemplateFieldSpec> _list(TemplateListFields list) => _row(list.table, list.entity, list.key, {
+      if (list.keyed) 'row_key': _text,
+      for (final MapEntry(key: type, value: names) in list.columns.entries)
+        for (final name in names) name: _typeOf[type]!,
+    }, refs: list.refs);
+
 List<TemplateFieldSpec> _row(String table, String entity, String key,
         Map<String, TemplateFieldType> columns,
         {Map<String, TemplatePortability> portability = const {},
@@ -328,7 +340,7 @@ List<TemplateFieldSpec> _tables() => [
           'session_buffer_after_minutes', 'session_step_minutes', 'session_deposit_percent', 'offer_party_size']) c: _int,
         ..._sessionRules,
       }, refs: {'vat_rate': 'vat_rates.label', 'activity': 'service_categories.row_key', 'group': 'item_groups.row_key'}),
-      ..._listRows(),
+      for (final list in templateLists) ..._list(list),
       ..._row('business_settings', 'business_settings', 'key', {'key': _text, 'value': _text}),
       ..._row('workspace_units', 'units', 'code', {
         for (final c in ['row_key', 'code', 'label', 'dimension', 'un_ece_code']) c: _text,
