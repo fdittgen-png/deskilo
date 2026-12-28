@@ -3,7 +3,7 @@
 -- send them. The list of servers, the invitation, its opening and claim with every refusal, the agreement with an answer that is
 -- lost, pause, resume, end, messages late or twice or changed, then the same from the side that accepts. Rolled back.
 begin;
-select plan(142);
+select plan(143);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8489-%s', lpad(n::text, 12, '0'))::uuid
@@ -308,6 +308,8 @@ do $do$ declare v text; begin
   v := pg_temp.as_user(2, format('select public.remote_link_invite_v1(%L, ''buyer'', %L, %L)->>''link_text''', pg_temp.v('ws2'), pg_temp.u(13), pg_temp.u(80)));
   perform pg_temp.keep('link', substring(v from 'link=([0-9a-f-]+)')), pg_temp.keep('ticket', split_part(v, '#', 2)), pg_temp.keep('source', pg_temp.u(90)::text);
 end $do$;
+select ok(pg_temp.as_user(2, format('select public.remote_link_open_v1(%L, %L)::text', pg_temp.v('ws2'),
+  'deskilo://connect?server=a.example.org&link=' || pg_temp.v('link') || '#' || pg_temp.v('ticket'))) like 'ERR DKR10%same_business%', 'its own writer opens it: that is the same business');
 select ok(pg_temp.as_user(1, format('select public.remote_link_accept_v1(%L, %L, ''buyer'', %L, %L)::text', pg_temp.v('ws'),
   'deskilo://connect?server=b.example.org&link=' || pg_temp.v('link') || '#' || repeat('ab', 32), pg_temp.u(12), pg_temp.u(81))) like 'ERR DKR07%"used"%',
   'refused like an invitation that was used, so nobody learns that it exists');

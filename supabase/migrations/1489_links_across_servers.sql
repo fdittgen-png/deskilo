@@ -740,7 +740,7 @@ begin
   end if;
   if 'https://' || v[1] = public.instance_own_origin() then
     perform public.refuse('DKR10', jsonb_build_object('reason', case when exists (select 1 from public.remote_link_invitations i
-      where i.id = v[2]::uuid and i.workspace_id = p_workspace_id) then 'same_business' else 'same_server' end), 'the invitation is from this server');
+      where i.link_id = v[2]::uuid and i.workspace_id = p_workspace_id) then 'same_business' else 'same_server' end), 'the invitation is from this server');
   elsif 'https://' || v[1] <> all (public.instance_linked_servers()) then
     perform public.refuse('DKR06', jsonb_build_object('server', v[1]), 'this server may not connect with that one');
   elsif public.instance_own_origin() is null then

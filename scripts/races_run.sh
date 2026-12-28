@@ -65,6 +65,7 @@ scripts/supplier_refund_race.sh
 scripts/supplier_seen_race.sh
 scripts/whatsapp_groups_race.sh
 scripts/business_link_code_race.sh
+scripts/business_exchange_check.sh
 scripts/purchase_decision_race.sh
 scripts/credit_move_match_race.sh
 scripts/order_deposit_race.sh
@@ -89,6 +90,8 @@ scripts/twice_is_once_check.sh
 '
 # What a file of a real size takes: too long for every merge, and nothing two sessions decide.
 NIGHTLY='scripts/take_on_volume_check.sh'
+# The scripts that work on two databases at once: each gets two copies and both addresses.
+TWO='scripts/business_exchange_check.sh'
 [ "${GITHUB_EVENT_NAME:-}" != schedule ] || ALL="$NIGHTLY $ALL"
 
 DB_URL=${1:?usage: scripts/races_run.sh <db-url> [script name...]}; shift
@@ -101,15 +104,17 @@ for f in "${names[@]}"; do
   [ -f "scripts/$f" ] || { echo "::error::no scripts/$f"; exit 1; }
 done
 [ ${#names[@]} -ge "$JOBS" ] || JOBS=${#names[@]}
+copies=$JOBS
+[ "$copies" -ge 2 ] || for f in "${names[@]}"; do case " $TWO " in *" scripts/$f "*) copies=2 ;; esac; done
 
 work=$(mktemp -d); trap 'copies_drop; rm -rf "$work"' EXIT
-copies_make "$DB_URL" "$JOBS" || { echo "::error::the copies of the database could not be made"; exit 1; }
+copies_make "$DB_URL" "$copies" || { echo "::error::the copies of the database could not be made"; exit 1; }
 
-# One script on a free copy: what it says goes to NAME.log, its verdict and its seconds to NAME.verdict.
+# One script on a free copy, or on two: what it says goes to NAME.log, its verdict and its seconds to NAME.verdict.
 race() {
   local start=$SECONDS verdict=success
-  copies_take
-  bash "scripts/$1" "$COPY_URL" > "$work/$1.log" 2>&1 || verdict=failure
+  case " $TWO " in *" scripts/$1 "*) copies_take_two ;; *) copies_take; COPY_URL_2='' ;; esac
+  bash "scripts/$1" "$COPY_URL" ${COPY_URL_2:+"$COPY_URL_2"} > "$work/$1.log" 2>&1 || verdict=failure
   echo "$verdict $((SECONDS - start))" > "$work/$1.verdict"
 }
 last=()
