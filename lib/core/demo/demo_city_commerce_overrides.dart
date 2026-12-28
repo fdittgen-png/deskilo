@@ -16,6 +16,7 @@ import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/line_price_provider.dart';
+import '../../features/money/providers/order_payments_left_out_providers.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
 import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
@@ -193,6 +194,11 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // the deposits asked of the space's orders, through the same money
     orderDepositPortProvider.overrideWith(
       (ref) => (ref.watch(customerOrderRepositoryProvider) as FakeCustomerOrderRepository).deposits!,
+    ),
+    // and the payments on those orders that have no document
+    orderPaymentsLeftOutReaderProvider.overrideWith(
+      (ref) => (ref.watch(customerOrderRepositoryProvider) as FakeCustomerOrderRepository).deposits!
+        ..customerName = ((space, id) => fixture.stores.home.billingAccess.customerOf(space, id)?.displayName),
     ),
     // the deposits of those quotes, through the same space's money
     quoteDepositPortProvider.overrideWith(
