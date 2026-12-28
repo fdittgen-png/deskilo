@@ -28,7 +28,7 @@ values (pg_temp.u(101), 'Quote deposit', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(
         'vat_registered', 'FR40303265045', '30326504500014', '4 avenue de Castelnau', 'Pézenas', '34120',
         '4 avenue de Castelnau, 34120 Pézenas',
         '{"admin": ["issueInvoices", "viewFinances"], "member": ["makeReservations"]}'),
-       (pg_temp.u(102), 'Angebot', 'DE', 'EUR', 'Europe/Berlin', pg_temp.u(4),
+       (pg_temp.u(102), 'Angebot', 'IT', 'EUR', 'Europe/Rome', pg_temp.u(4),
         '{"invoicing": true, "standaloneInvoicing": true, "billingCustomers": true, "customerQuotes": true}',
         'vat_registered', 'DE136695976', '30326504500014', 'Hauptstr. 1', 'Berlin', '10115', 'Hauptstr. 1, 10115 Berlin', '{}');
 update public.workspaces set vat_regime_confirmed_at = now() where id in (pg_temp.u(101), pg_temp.u(102));

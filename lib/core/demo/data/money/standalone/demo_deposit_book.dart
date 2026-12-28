@@ -260,13 +260,22 @@ class DemoDepositBook {
         for (final line in taken) (line: line, invoiceId: d.invoiceId, paidOn: paidOn, datedByPayment: datedByPayment),
       ]);
     }
+    var corrected = const <num>{};
     if (lines != null) {
       final pairs = _pairs(workspaceId, draftId, lines, deducted);
       if (pairs.exceeds) return (lines: const [], missing: const ['deposit_exceeds']);
       off.insertAll(0, pairs.lines);
+      corrected = pairs.corrected;
+      // cheaper than what was paid for it: that is money to give back, not an invoice
+      if (corrected.isNotEmpty && [...lines, ...off].fold(0, (sum, l) => sum + _sumsOf(l).gross) < 0) {
+        return (lines: const [], missing: const ['deposit_exceeds']);
+      }
     }
     final all = [
-      for (final l in [...?lines, ...off]) (l['vat_percent']! as num, '${l['vat_category']}', _sumsOf(l)),
+      for (final l in [...?lines, ...off])
+        // the group of an old rate comes out below zero there, by exactly the deposit it takes off
+        if (!corrected.contains(l['vat_percent']) || (lines ?? const []).contains(l))
+          (l['vat_percent']! as num, '${l['vat_category']}', _sumsOf(l)),
     ];
     // net and tax are rounded for each deposit: together they may pass the order's by a cent for each
     if (lines != null && _belowZero(all, netCents: deposits.length)) {
@@ -289,7 +298,8 @@ class DemoDepositBook {
 
   /// The pairs that keep the rate of what [deducted] says was paid, for the [lines] of [draftId]; the draft is noted
   /// where an edited rate is why there is no invoice.
-  ({List<Map<String, Object?>> lines, bool exceeds}) _pairs(
+  /// Where the new rate applies to the whole sale there are no pairs, and `corrected` names the old rates of the deposits.
+  ({List<Map<String, Object?>> lines, bool exceeds, Set<num> corrected}) _pairs(
     String workspaceId,
     String draftId,
     List<Map<String, Object?>> lines,
@@ -303,20 +313,32 @@ class DemoDepositBook {
         if (typed['${(line['commercial']! as Map)['line_id']}'] case final l)
           (line: line, rateId: l?.reservationChargeId == null ? l?.vatRateId ?? standard : null),
     ];
-    if (!demoTaxReference().depositRateKept(countryOf(workspaceId))) {
+    final whole = demoTaxReference().depositNewRateWhole(countryOf(workspaceId));
+    if (!whole && !demoTaxReference().depositRateKept(countryOf(workspaceId))) {
       final edited = demoDepositRateEdited(sold, deducted, money.formerVatPercents);
       if (edited) rateEdited.add(draftId);
-      return (lines: const [], exceeds: edited);
+      return (lines: const [], exceeds: edited, corrected: const {});
     }
     final pairs = demoDepositRatePairs(
       sold: sold,
-      deducted: deducted,
+      // there the day of the money decides nothing about the rate
+      deducted: whole
+          ? [for (final d in deducted) (line: d.line, invoiceId: d.invoiceId, paidOn: d.paidOn, datedByPayment: false)]
+          : deducted,
       former: money.formerVatPercents,
       language: languageOf(workspaceId),
       currency: _b.currency,
     );
     if (pairs.late) rateEdited.add(draftId);
-    return (lines: pairs.lines, exceeds: pairs.exceeds);
+    return (
+      lines: whole ? const [] : pairs.lines,
+      exceeds: pairs.exceeds,
+      corrected: {
+        if (whole)
+          for (final l in pairs.lines)
+            if (((l['commercial']! as Map)['deposit']! as Map)['role'] == DepositRole.ratePaid.wire) l['vat_percent']! as num,
+      },
+    );
   }
 
   /// The line [l] of the deposit [d] less what was credited of it, below zero; null when nothing of it is left.
