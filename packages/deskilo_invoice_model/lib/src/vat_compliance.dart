@@ -6,6 +6,7 @@
 // have before an e-invoice names it (a syntactic check; a VIES lookup
 // is #895). Reviewed against Council Directive 2006/112/EC (art. 226,
 // 289 CGI for France, § 19 UStG for Germany) and EN 16931 BR-E-10.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:meta/meta.dart';
 
@@ -28,6 +29,16 @@ export 'package:deskilo_jurisdiction_standards/deskilo_jurisdiction_standards.da
 // #2354 — the EU set and the place-of-supply rule live in core/vat (pure,
 // shared with the member screens); money code keeps importing them here.
 export 'place_of_supply.dart';
+
+/// The key of the legal snapshot that holds the day whose notes a credit note prints.
+const notesDayKey = 'notes_on';
+
+/// The day whose statutory notes [invoice] prints: its own, and for a credit note the day of the invoice it credits, so it
+/// names no law that invoice did not name. A credit note that froze no such day has its own.
+String notesDayOf(Invoice invoice) => switch (invoice.legalClauses?.notesOn) {
+  final day? when day.isNotEmpty => day,
+  _ => isoDay(invoice.issuedAt),
+};
 
 /// The statutory mention for a seller that charges no VAT, per country,
 /// used when the owner left the exemption reason empty (BT-120 must

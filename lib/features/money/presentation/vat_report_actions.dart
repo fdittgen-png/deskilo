@@ -163,7 +163,7 @@ Map<String, Object?> _vatReportData(
           'gross': currency.formatMinor(t.grossCents),
         },
     ],
-    ...legalMentionData(reportStringsOf(l10n, formatLocale: appFormatOf(context).locale), workspace, reference: reference),
+    ...letterMentionData(reportStringsOf(l10n, formatLocale: appFormatOf(context).locale), workspace, on: ref.read(clockProvider).now(), reference: reference),
   };
 }
 

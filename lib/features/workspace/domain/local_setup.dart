@@ -5,6 +5,8 @@
 // payment provider, an e-invoice platform, a site. Never carried by a
 // template, never guessed; only named, with where it is filled in.
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 import 'setup_journey.dart';
 import 'setup_levels.dart';
 import 'setup_status.dart';
@@ -19,6 +21,12 @@ enum LocalSlotKind {
   einvoicePlatform,
   site,
   namedValidators,
+
+  /// Who gives the classes a configuration brought: it never carries a person.
+  classTeacher,
+
+  /// The prices a configuration states in a currency this business may not count in.
+  prices,
   unknown,
 }
 
@@ -29,7 +37,15 @@ class LocalSlot {
     required this.route,
     this.filled,
     this.eventType,
+    this.names = const [],
+    this.currency = '',
   });
+
+  /// The rows it is about, for [LocalSlotKind.classTeacher] and [LocalSlotKind.prices].
+  final List<String> names;
+
+  /// The currency the configuration's prices are in, for [LocalSlotKind.prices].
+  final String currency;
 
   /// #1657 — for [LocalSlotKind.namedValidators]: which policy.
   final String? eventType;
@@ -45,26 +61,45 @@ class LocalSlot {
   /// Null when describing a template (nothing to check yet).
   final bool? filled;
 
+  /// The server's word for each slot this app names.
+  static const _kinds = {
+    'legal_identity': LocalSlotKind.legalIdentity,
+    'payment_details': LocalSlotKind.paymentDetails,
+    'payment_provider': LocalSlotKind.paymentProvider,
+    'einvoice_platform': LocalSlotKind.einvoicePlatform,
+    'site': LocalSlotKind.site,
+    'named_validators': LocalSlotKind.namedValidators,
+    'class_teacher': LocalSlotKind.classTeacher,
+    'prices': LocalSlotKind.prices,
+  };
+
+  /// One slot as the server sends it; a slot this app does not name is [LocalSlotKind.unknown].
+  factory LocalSlot._fromJson(Map<Object?, Object?> json) {
+    final r = JsonReader.of(json, context: 'local_slot');
+    final kind = _kinds[r.stringOrNull('slot')] ?? LocalSlotKind.unknown;
+    return LocalSlot(
+      kind: kind,
+      required: r.boolOr('required', fallback: true),
+      route: _routeOf(kind, r.stringOrNull('route')),
+      // absent for a configuration nobody has applied yet: there is nothing to check
+      filled: r.json.containsKey('filled') ? r.boolOr('filled', fallback: false) : null,
+      eventType: r.stringOrNull('event_type'),
+      names: [for (final n in r.list('names')) ?n?.toString()],
+      currency: r.stringOr('currency'),
+    );
+  }
+
+  /// Where [kind] is filled in. The server names the services page for a teacher, but who gives a class is chosen in
+  /// the timetable; for the rest its [route] stands, and the settings where it is none.
+  static String _routeOf(LocalSlotKind kind, String? route) {
+    if (kind == LocalSlotKind.classTeacher) return '/sessions/timetable';
+    return route != null && route.startsWith('/') ? route : '/settings';
+  }
+
+  /// The slots in the server's answer [json], in its order.
   static List<LocalSlot> listFromJson(Object? json) => [
     for (final s in json is List ? json : const [])
-      if (s is Map)
-        LocalSlot(
-          kind: switch (s['slot']) {
-            'legal_identity' => LocalSlotKind.legalIdentity,
-            'payment_details' => LocalSlotKind.paymentDetails,
-            'payment_provider' => LocalSlotKind.paymentProvider,
-            'einvoice_platform' => LocalSlotKind.einvoicePlatform,
-            'site' => LocalSlotKind.site,
-            'named_validators' => LocalSlotKind.namedValidators,
-            _ => LocalSlotKind.unknown,
-          },
-          required: s['required'] != false,
-          route: s['route'] is String && '${s['route']}'.startsWith('/')
-              ? s['route'] as String
-              : '/settings',
-          filled: s['filled'] is bool ? s['filled'] as bool : null,
-          eventType: s['event_type'] is String ? s['event_type'] as String : null,
-        ),
+      if (s is Map) LocalSlot._fromJson(s),
   ];
 }
 

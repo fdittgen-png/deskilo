@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import '../../core/navigation/place_seams.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
+import '../../features/workspace/providers/site_figures_providers.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 import '../lease_of_place.dart';
 import 'booked_here.dart';
@@ -46,6 +47,7 @@ class _Access {
 /// Gives the page and the sheet of a place their uses, their forms and what comes next.
 final List<Override> placeUsesFromApp = [
   placePagesProvider.overrideWith((ref) => ref.watch(enabledFeaturesSyncProvider).contains(_F.placeBooking)),
+  siteFiguresWayProvider.overrideWith((ref) => ref.watch(siteFiguresShownProvider)),
   placeUsesProvider.overrideWith((ref) {
     final may = _Access(ref.watch(enabledFeaturesSyncProvider), ref.watch(myPermissionsProvider));
     return {

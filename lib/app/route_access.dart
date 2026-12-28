@@ -38,6 +38,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
     _P.makeReservations, _P.viewCalendar, _P.manageServices, _P.manageBilling, _P.viewStock, _P.manageStock, //
     _P.issueInvoices, _P.viewFinances, _P.manageLease, _P.manageSites,
   },
+  // the figures of the sites: whoever may open one of them; the route asks for the functions and the rest of the rights
+  '/site-figures': {_P.viewAnalytics, _P.manageBilling, _P.viewStock, _P.manageStock},
   '/reserve': {_P.makeReservations},
   '/plan': {_P.makeReservations},
   '/calendar': {_P.viewCalendar},

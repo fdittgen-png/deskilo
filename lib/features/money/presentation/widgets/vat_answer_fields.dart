@@ -3,12 +3,16 @@
 // The one question about VAT and the two numbers of a business. The legal identity page and the setup guide ask them
 // with the same widgets, so an answer means the same on both.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/time/business_calendar.dart';
+import '../../../../core/time/clock.dart';
 import '../../../../core/ui/form_choice_controls.dart' show FieldProblem;
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
@@ -23,7 +27,7 @@ String vatAnswerLabel(AppLocalizations l10n, VatRegime regime) => switch (regime
 };
 
 /// The three answers about VAT, and under the chosen one the legal text an invoice without VAT prints.
-class VatAnswerFields extends StatefulWidget {
+class VatAnswerFields extends ConsumerStatefulWidget {
   const VatAnswerFields({
     super.key,
     required this.keyPrefix,
@@ -51,10 +55,10 @@ class VatAnswerFields extends StatefulWidget {
   final String? reasonHelper;
 
   @override
-  State<VatAnswerFields> createState() => _VatAnswerFieldsState();
+  ConsumerState<VatAnswerFields> createState() => _VatAnswerFieldsState();
 }
 
-class _VatAnswerFieldsState extends State<VatAnswerFields> {
+class _VatAnswerFieldsState extends ConsumerState<VatAnswerFields> {
   /// The name a form gives the question when no answer is chosen.
   static const _fieldKey = 'vatRegime';
 
@@ -72,9 +76,15 @@ class _VatAnswerFieldsState extends State<VatAnswerFields> {
     widget.onChanged(picked);
   }
 
-  /// The text the law gives this answer in the business's country, empty while the rows are read.
+  /// The text the law gives this answer in the business's country on the business's day, as an invoice of today prints it;
+  /// empty while the rows are read.
   String get _legalText => switch ((widget.reference, widget.value)) {
-    (final reference?, final value?) => defaultExemptionMention(widget.country, value, reference: reference),
+    (final reference?, final value?) => defaultExemptionMention(
+      widget.country,
+      value,
+      asOf: isoDay(businessDayOf(ref.read(businessCalendarProvider), ref.read(clockProvider).now())),
+      reference: reference,
+    ),
     _ => '',
   };
 

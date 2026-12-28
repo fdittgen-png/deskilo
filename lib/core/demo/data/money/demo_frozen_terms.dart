@@ -34,7 +34,8 @@ Future<Map<String, Object?>?> demoNamedTermsOf(
 /// is the day of issue, whose tax reference says when goods fall due.
 ///
 /// Without named [terms] only a business in a country that dates goods apart from services, now or in another version of
-/// its rule, freezes them: elsewhere the day of the tax is what the settings say, and the Demo's paper stays as it was.
+/// its rule, or whose notes name another law from a day on, freezes them: elsewhere the day of the tax is what the
+/// settings say, and the Demo's paper stays as it was.
 Map<String, Object?>? demoFrozenFacts(
   FakeWorkspaceRepository? business,
   String workspaceId, {
@@ -46,7 +47,7 @@ Map<String, Object?>? demoFrozenFacts(
   final workspace = business?.workspaces.where((w) => w.id == workspaceId).firstOrNull;
   if (business == null || workspace == null) return null;
   final country = workspace.countryCode.trim().toUpperCase();
-  if (terms == null && !_datesGoodsApart(country)) return null;
+  if (terms == null && !_datesGoodsApart(country) && !_changesNotes(country)) return null;
   final legal = InvoiceLegal.fromJson(workspace.invoiceLegal);
   final member = business.memberOf(memberId);
   final capacity = _capacityOf(customer?.capacity ?? member?.customerCapacity, legal.customerCapacity);
@@ -75,6 +76,17 @@ Map<String, Object?>? demoFrozenFacts(
 bool _datesGoodsApart(String country) => demoTaxReference()
     .history(TaxDomain.taxPoint, country, 'policy')
     .any((row) => (row.value as TaxPointValue).goods.isNotEmpty);
+
+/// Whether a note of [country] has a version from a later day, so a credit note must know the day of its invoice.
+bool _changesNotes(String country) =>
+    demoTaxReference().rows.any((r) => r.domain == TaxDomain.mention && r.country == country && r.validTo != null);
+
+/// What a credit note of [invoice] freezes: the facts of the invoice and the day whose notes it printed, as
+/// `invoice_legal_snapshot_credited` does. An invoice that froze nothing leaves nothing.
+Map<String, Object?>? demoCreditedFacts(Invoice invoice) => switch (invoice.legalSnapshot) {
+  final facts? => {...facts, notesDayKey: isoDay(invoice.issuedAt)},
+  null => null,
+};
 
 /// How the invoice sorts its buyer, and who said so: what the customer [stated], else the [usual] customer of the business,
 /// else a consumer, as every private customer of the Demo is.

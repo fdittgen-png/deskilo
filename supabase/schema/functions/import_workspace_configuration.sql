@@ -138,7 +138,9 @@ begin
        and not exists (select 1 from jsonb_array_elements(v_t->'packages') e where e.value->>'name' = p.name);
   end if;
 
-  if v_t ? 'services' then
+  -- the rows that carry a key, the kinds and the settings are written by functions of their own
+  v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.configuration_rows_import(p_workspace_id, v_ws, v_t, p_mode));
+  if v_t ? 'services' and not public.configuration_rows_keyed(v_t->'services') then
     for v_row in select value from jsonb_array_elements(v_t->'services') loop
       select id into v_id from public.services where workspace_id = p_workspace_id and name = v_row->>'name' order by created_at limit 1;
       if v_id is null then
