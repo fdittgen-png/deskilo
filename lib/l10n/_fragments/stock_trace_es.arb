@@ -1,6 +1,6 @@
 {
   "stockTraceTitle": "De dónde viene",
-  "stockTraceNote": "Solo se muestra lo registrado: nada se empareja por un nombre, una fecha o un importe. La factura de un pedido añade el IVA que no se puede deducir a la mercancía colocada al precio del pedido; un coste que usted ha introducido se queda como está.",
+  "stockTraceNote": "Solo se muestra lo registrado: nada se empareja por un nombre, una fecha o un importe. La factura de un pedido añade el IVA que no se puede deducir a la mercancía colocada a un precio de pedido sin IVA; un coste que usted ha introducido se queda como está.",
   "stockTracePurchaseUnavailable": "No se le muestra el lado de compras.",
   "stockTraceNoPurchase": "No hay ninguna compra registrada para este movimiento.",
   "stockTraceReceived": "Recibido el {date}",

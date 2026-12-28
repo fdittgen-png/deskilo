@@ -69383,7 +69383,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Die Rechnung einer Bestellung rechnet zu Ware, die zum Bestellpreis eingelagert wurde, die Mehrwertsteuer hinzu, die nicht abgezogen werden kann; Kosten, die Sie eingegeben haben, bleiben, wie sie sind.';
+      'Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Die Rechnung einer Bestellung rechnet zu Ware, die zu einem Bestellpreis ohne Mehrwertsteuer eingelagert wurde, die Mehrwertsteuer hinzu, die nicht abgezogen werden kann; Kosten, die Sie eingegeben haben, bleiben, wie sie sind.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {

@@ -35142,7 +35142,7 @@
   "stockTraceNoBill": "Mit dieser Bestellung ist noch keine Rechnung verknüpft.",
   "stockTraceNoPayment": "Dafür ist keine Zahlung erfasst.",
   "stockTraceNoPurchase": "Für diese Bewegung ist kein Einkauf erfasst.",
-  "stockTraceNote": "Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Die Rechnung einer Bestellung rechnet zu Ware, die zum Bestellpreis eingelagert wurde, die Mehrwertsteuer hinzu, die nicht abgezogen werden kann; Kosten, die Sie eingegeben haben, bleiben, wie sie sind.",
+  "stockTraceNote": "Gezeigt wird nur, was erfasst ist: nichts wird über Name, Datum oder Betrag zugeordnet. Die Rechnung einer Bestellung rechnet zu Ware, die zu einem Bestellpreis ohne Mehrwertsteuer eingelagert wurde, die Mehrwertsteuer hinzu, die nicht abgezogen werden kann; Kosten, die Sie eingegeben haben, bleiben, wie sie sind.",
   "stockTraceOrder": "Bestellung {reference} · {supplier}",
   "stockTraceOwed": "Geschuldet: {amount}",
   "stockTracePaid": "{amount} bezahlt am {date}",

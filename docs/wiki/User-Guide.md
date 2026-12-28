@@ -3252,6 +3252,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 - A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent. A business that is not registered for VAT is asked for no rate: the price of a line is what it pays, tax included.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **VAT you cannot deduct** is part of what these goods cost. Twelve bags at 6.35 are 76.20 before VAT; once the supplier’s bill with 4.19 of such VAT is approved, they cost 80.39. The bill must belong to the order and name the item. A cost you entered yourself, and a price that includes the VAT already, stay as they are.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.

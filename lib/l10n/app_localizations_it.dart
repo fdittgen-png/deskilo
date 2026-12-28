@@ -69272,7 +69272,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Si mostra solo ciò che è registrato: nulla viene abbinato per nome, data o importo. La fattura di un ordine aggiunge l’IVA che non si può detrarre alla merce collocata al prezzo dell’ordine; un costo che Lei ha inserito resta com’è.';
+      'Si mostra solo ciò che è registrato: nulla viene abbinato per nome, data o importo. La fattura di un ordine aggiunge l’IVA che non si può detrarre alla merce collocata a un prezzo d’ordine senza IVA; un costo che Lei ha inserito resta com’è.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {

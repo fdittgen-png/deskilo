@@ -68668,7 +68668,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at the order price; a cost you entered stays as it is.';
+      'Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at an order price without VAT; a cost you entered stays as it is.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {

@@ -176,6 +176,8 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
       lineNo: row.lineNo,
       itemId: row.itemId,
       netMinor: net,
+      unit: line.unit.isEmpty ? row.enteredUnit : line.unit,
+      unitPriceMinor: line.unitPriceCents,
       ratePercent: line.vatRatePercent,
     ));
   }

@@ -3111,6 +3111,7 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - Una línea de un pedido nuevo empieza con la unidad, el precio y el IVA con que se compra el artículo; con un proveedor extranjero, el IVA lo elige usted. **Último pago** muestra el precio de la última factura. Si cambia el precio, **Recordar para este proveedor** lo guarda para el próximo pedido en cuanto este se envía. A una empresa no registrada a efectos del IVA no se le pide ningún tipo: el precio de una línea es lo que paga, impuestos incluidos.
 - Se acepta lo que llegó menos lo rechazado. La mercancía rechazada nunca entra en existencias.
 - **Poner la mercancía en existencias** está activado cuando el negocio lleva en existencias un artículo del pedido. La mercancía va al lugar habitual de cada artículo, al precio del pedido. Desactívelo para registrar solo la entrega.
+- **El IVA que no puede deducir** forma parte de lo que cuesta esta mercancía. Doce bolsas a 6,35 son 76,20 sin IVA; cuando se aprueba la factura del proveedor con 4,19 de ese IVA, cuestan 80,39. La factura debe pertenecer al pedido y nombrar el artículo. Un coste que usted mismo ha introducido, y un precio que ya incluye el IVA, se quedan como están.
 - **Lugar para toda la entrega** envía cada línea a un mismo lugar. Con un solo lugar, el campo no aparece.
 - Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
 - Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.

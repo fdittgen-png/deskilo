@@ -90235,7 +90235,7 @@
   "@stockTraceNoPurchase": {
     "description": "#4173 the goods trace and the stock value"
   },
-  "stockTraceNote": "Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at the order price; a cost you entered stays as it is.",
+  "stockTraceNote": "Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at an order price without VAT; a cost you entered stays as it is.",
   "@stockTraceNote": {
     "description": "#4173 the goods trace and the stock value"
   },

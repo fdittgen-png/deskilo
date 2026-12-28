@@ -1,6 +1,6 @@
 {
   "stockTraceTitle": "D’où cela vient",
-  "stockTraceNote": "Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée au prix de la commande ; un coût que vous avez saisi reste tel quel.",
+  "stockTraceNote": "Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée à un prix de commande hors TVA ; un coût que vous avez saisi reste tel quel.",
   "stockTracePurchaseUnavailable": "Le côté achats ne vous est pas montré.",
   "stockTraceNoPurchase": "Aucun achat n’est enregistré pour ce mouvement.",
   "stockTraceReceived": "Reçu le {date}",

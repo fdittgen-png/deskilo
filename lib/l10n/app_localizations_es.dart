@@ -69170,7 +69170,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Solo se muestra lo registrado: nada se empareja por un nombre, una fecha o un importe. La factura de un pedido añade el IVA que no se puede deducir a la mercancía colocada al precio del pedido; un coste que usted ha introducido se queda como está.';
+      'Solo se muestra lo registrado: nada se empareja por un nombre, una fecha o un importe. La factura de un pedido añade el IVA que no se puede deducir a la mercancía colocada a un precio de pedido sin IVA; un coste que usted ha introducido se queda como está.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {

@@ -69486,7 +69486,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée au prix de la commande ; un coût que vous avez saisi reste tel quel.';
+      'Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée à un prix de commande hors TVA ; un coût que vous avez saisi reste tel quel.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {

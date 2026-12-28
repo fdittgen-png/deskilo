@@ -3,7 +3,7 @@
 -- 80.39. The bill of the order says how much, before or after the goods are put away, and gives it back when it is withdrawn; a cost
 -- somebody typed, goods from before, a closed month and another business stay as they are. Rolled back.
 begin;
-select plan(38);
+select plan(41);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8938-%s', lpad(n::text, 12, '0'))::uuid
@@ -68,11 +68,11 @@ create function pg_temp.arrives(p_k text, w int, p_pieces int, p_cost text defau
       'location_id', (select id from public.stock_locations where workspace_id = pg_temp.u(w) and code = 'MAIN'))), public.workspace_today(pg_temp.u(w))))
 $f$;
 -- a draft of the supplier's bill: amount before VAT, VAT, what of it can be deducted; the item is named unless p_item is false
-create function pg_temp.drafts(p_k text, w int, p_net int, p_vat int, p_deducts int, p_item boolean default true, p_days_ago int default 0, p_of text default null) returns void language sql as $f$
+create function pg_temp.drafts(p_k text, w int, p_net int, p_vat int, p_deducts int, p_item boolean default true, p_days_ago int default 0, p_of text default null, p_pieces int default 12) returns void language sql as $f$
   insert into known select p_k, (pg_temp.does(w, format('select public.save_purchase_draft_v1(%L, %L, 0, %L::jsonb)::text', pg_temp.u(w), gen_random_uuid(), jsonb_strip_nulls(jsonb_build_object(
     'kind', case when p_of is null then 'bill' else 'credit_note' end, 'original_document_id', pg_temp.id(p_of), 'supplier_id', pg_temp.u(w + 300), 'original_reference', p_k,
     'original_date', public.workspace_today(pg_temp.u(w)) - p_days_ago, 'payer_kind', 'unpaid', 'lines', jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('description', 'Coffee',
-      'service_id', case when p_item then pg_temp.u(w + 200) end, 'quantity', '12', 'unit', 'piece', 'net_cents', p_net, 'tax_cents', p_vat, 'gross_cents', p_net + p_vat, 'tax_rate_percent', round(p_vat * 100.0 / p_net, 2),
+      'service_id', case when p_item then pg_temp.u(w + 200) end, 'quantity', p_pieces::text, 'unit', 'piece', 'net_cents', p_net, 'tax_cents', p_vat, 'gross_cents', p_net + p_vat, 'tax_rate_percent', round(p_vat * 100.0 / p_net, 2),
       'recoverable_tax_cents', p_deducts, 'recognition_kind', 'operating')))))))::jsonb ->> 'purchase_id')::uuid
 $f$;
 -- a draft is joined to an order, handed in and approved
@@ -83,9 +83,9 @@ begin
   perform pg_temp.does(w, format('select public.decide_purchase_v1(%L, %L, 1, true, %L, %L)::text', pg_temp.u(w), pg_temp.id(p_k), '', gen_random_uuid()));
 end $f$;
 -- a bill of an order, approved at once
-create function pg_temp.bills(p_order text, w int, p_net int, p_vat int, p_deducts int, p_item boolean default true, p_days_ago int default 0) returns void language plpgsql as $f$
+create function pg_temp.bills(p_order text, w int, p_net int, p_vat int, p_deducts int, p_item boolean default true, p_days_ago int default 0, p_pieces int default 12) returns void language plpgsql as $f$
 begin
-  perform pg_temp.drafts('bill ' || p_order, w, p_net, p_vat, p_deducts, p_item, p_days_ago);
+  perform pg_temp.drafts('bill ' || p_order, w, p_net, p_vat, p_deducts, p_item, p_days_ago, null, p_pieces);
   perform pg_temp.approves('bill ' || p_order, w, p_order);
 end $f$;
 -- what the lots of an order cost, the cheapest first
@@ -142,16 +142,24 @@ select is(pg_temp.cost('rate'), '8020', 'what the bill says replaces it and is n
 do $$ begin perform pg_temp.orders('unsaid', 103, 12, 635, 5.5); perform pg_temp.arrives('unsaid', 103, 12); end $$;
 select is(pg_temp.cost('unsaid'), '7620', 'a business that never said how it stands to VAT is not taken for one that deducts none');
 
+-- a business that charges no VAT enters what it pays: 6.70 a bag, tax included
+do $$ begin perform pg_temp.orders('paid', 101, 12, 670); perform pg_temp.arrives('paid', 101, 12); perform pg_temp.bills('paid', 101, 7620, 419, 0); end $$;
+select is(pg_temp.cost('paid'), '8040', 'a price that has the VAT in it already does not get it a second time');
+do $$ begin perform pg_temp.orders('other price', 101, 12, 635); perform pg_temp.arrives('other price', 101, 12); perform pg_temp.bills('other price', 101, 7200, 396, 0); end $$;
+select is(pg_temp.cost('other price'), '7620', 'nor one of which the bill does not show that it was before VAT');
+do $$ begin perform pg_temp.orders('charges', 102, 12, 700); perform pg_temp.arrives('charges', 102, 12); perform pg_temp.bills('charges', 102, 7620, 419, 0); end $$;
+select is(pg_temp.cost('charges'), '8862', 'in a business that charges VAT the price is before VAT, whatever the bill charges');
+
 -- ── several lots, a part, rounding ──
 do $$ begin perform pg_temp.orders('part', 101, 12, 635); perform pg_temp.arrives('part', 101, 5); perform pg_temp.bills('part', 101, 7620, 419, 0); end $$;
 select is(pg_temp.cost('part'), '3350', 'a part delivery takes its part of the VAT: 31.75 and 1.75');
 do $$ begin perform pg_temp.arrives('part', 101, 7); end $$;
 select is((select sum(x::int)::int from unnest(string_to_array(pg_temp.cost('part'), ' ')) x), 8039, 'with the rest put away the two lots carry the whole bill');
 do $$ begin perform pg_temp.orders('thirds', 101, 3, 333); perform pg_temp.arrives('thirds', 101, 1); perform pg_temp.arrives('thirds', 101, 1); perform pg_temp.arrives('thirds', 101, 1);
-  perform pg_temp.bills('thirds', 101, 999, 55, 0); end $$;
+  perform pg_temp.bills('thirds', 101, 999, 55, 0, true, 0, 3); end $$;
 select is(pg_temp.cost('thirds'), '351 351 352', 'three lots of one bill share its 55 cents of VAT, and none is lost or made');
-do $$ begin perform pg_temp.orders('two bills', 101, 12, 635); perform pg_temp.arrives('two bills', 101, 12); perform pg_temp.bills('two bills', 101, 3175, 175, 0);
-  perform pg_temp.drafts('second bill', 101, 4445, 244, 0); perform pg_temp.approves('second bill', 101, 'two bills'); end $$;
+do $$ begin perform pg_temp.orders('two bills', 101, 12, 635); perform pg_temp.arrives('two bills', 101, 12); perform pg_temp.bills('two bills', 101, 3175, 175, 0, true, 0, 5);
+  perform pg_temp.drafts('second bill', 101, 4445, 244, 0, true, 0, null, 7); perform pg_temp.approves('second bill', 101, 'two bills'); end $$;
 select is(pg_temp.cost('two bills'), '8039', 'a second bill of the same goods adds nothing twice');
 
 -- ── the approval undone ──

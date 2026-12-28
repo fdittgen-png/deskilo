@@ -8,8 +8,16 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A lot of coffee put away from the order.
-DemoOrderGoods _lot(String id, int net, {double? rate}) =>
-    (movementId: id, orderId: 'order', lineNo: 1, itemId: 'coffee', netMinor: net, ratePercent: rate);
+DemoOrderGoods _lot(String id, int net, {double? rate, int each = 635}) => (
+  movementId: id,
+  orderId: 'order',
+  lineNo: 1,
+  itemId: 'coffee',
+  netMinor: net,
+  unit: 'piece',
+  unitPriceMinor: each,
+  ratePercent: rate,
+);
 
 /// A bill, or a credit note of the bill [of], over coffee.
 PurchaseDetail _paper(String id, int net, int vat, int? deducts, {String? of, String? item = 'coffee', String kind = 'stock'}) => PurchaseDetail(
@@ -30,6 +38,8 @@ PurchaseDetail _paper(String id, int net, int vat, int? deducts, {String? of, St
       lineNo: 1,
       description: 'Coffee',
       serviceId: item,
+      quantity: 12,
+      unit: 'piece',
       netCents: net,
       taxCents: vat,
       grossCents: net + vat,
@@ -62,6 +72,11 @@ void main() {
     expect(_costs([_lot('a', 7620, rate: 5.5)], const [], deductsVat: false), [8039]);
     expect(_costs([_lot('a', 7620, rate: 5.5)], const []), [7620]);
     expect(_costs([_lot('a', 7620, rate: 5.5)], [_paper('b', 7620, 400, 0)], deductsVat: false), [8020]);
+  });
+
+  test('a price that has the VAT in it already, as a business without VAT enters it, does not get it twice', () {
+    expect(_costs([_lot('a', 8040, each: 670)], [_paper('b', 7620, 419, 0)], deductsVat: false), [8040]);
+    expect(_costs([_lot('a', 7620)], [_paper('b', 7620, 419, 0)], deductsVat: false), [8039], reason: 'the bill shows this price before VAT');
   });
 
   test('several lots of one bill share its VAT, and none is lost or made', () {

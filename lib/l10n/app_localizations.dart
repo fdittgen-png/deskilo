@@ -105031,7 +105031,7 @@ abstract class AppLocalizations {
   /// #4173 the goods trace and the stock value
   ///
   /// In en, this message translates to:
-  /// **'Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at the order price; a cost you entered stays as it is.'**
+  /// **'Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at an order price without VAT; a cost you entered stays as it is.'**
   String get stockTraceNote;
 
   /// #4173 the goods trace and the stock value

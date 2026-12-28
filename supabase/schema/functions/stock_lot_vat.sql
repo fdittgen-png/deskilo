@@ -6,32 +6,46 @@ CREATE OR REPLACE FUNCTION public.stock_lot_vat(p_lot_id uuid)
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  with goods as (
-    -- the lots of this lot's order and item that follow the price of the order, each with its cost before VAT
-    select l.id, l.created_datetime, a.order_line_id, a.item_id, o.order_id, o.vat_rate_percent, l.workspace_id,
-           l.total_cost_minor - (select sum(c.amount_minor) from public.stock_lot_vat_changes c where c.lot_id = l.id) as net
-      from (select distinct x.lot_id, x.order_line_id, x.item_id
-              from public.stock_receipt_allocations x
-              join public.purchase_order_lines y on y.id = x.order_line_id
-             where (y.order_id, x.item_id) in (select z.order_id, m.item_id from public.stock_receipt_allocations m
-                                                 join public.purchase_order_lines z on z.id = m.order_line_id where m.lot_id = p_lot_id)) a
-      join public.purchase_order_lines o on o.id = a.order_line_id
-      join public.stock_lots l on l.id = a.lot_id
-     where exists (select 1 from public.stock_lot_vat_changes c where c.lot_id = l.id)
-  ), me as (
-    select g.* from goods g where g.id = p_lot_id
-  ), billed as (
-    select sum(x.tax_cents - coalesce(x.recoverable_tax_cents, 0)) as vat, sum(x.net_cents) as net
-      from me
-      join public.purchase_documents d on d.workspace_id = me.workspace_id and d.purchase_order_id = me.order_id
+  with bought as (
+    select distinct z.order_id, m.item_id, z.workspace_id from public.stock_receipt_allocations m
+      join public.purchase_order_lines z on z.id = m.order_line_id where m.lot_id = p_lot_id
+  ), papers as (
+    -- the lines of the approved bills of that order that say something about the item
+    select x.tax_cents - coalesce(x.recoverable_tax_cents, 0) as vat, x.net_cents as net, x.quantity, x.unit, d.currency
+      from bought b
+      join public.purchase_documents d on d.workspace_id = b.workspace_id and d.purchase_order_id = b.order_id
        and d.kind = 'bill' and d.state = 'approved'
-      join public.purchase_lines x on x.purchase_id = d.id and x.service_id = me.item_id
+      join public.purchase_lines x on x.purchase_id = d.id and x.service_id = b.item_id
      where x.recognition_kind not in ('prepayment', 'deposit')
        and (x.tax_cents = 0 or x.recoverable_tax_cents is not null)
        -- a bill that was withdrawn or credited in full says nothing any more
        and (select coalesce(sum(n.gross_cents), 0) from public.purchase_documents k join public.purchase_lines n on n.purchase_id = k.id
              where k.workspace_id = d.workspace_id and k.original_document_id = d.id and k.kind = 'credit_note' and k.state = 'approved')
            < (select sum(n.gross_cents) from public.purchase_lines n where n.purchase_id = d.id)
+  ), goods as (
+    -- the lots of that order and item that follow the price of the order, each with its cost before VAT
+    select l.id, l.created_datetime, a.order_line_id, o.vat_rate_percent, l.workspace_id,
+           l.total_cost_minor - (select sum(c.amount_minor) from public.stock_lot_vat_changes c where c.lot_id = l.id) as net
+      from (select distinct x.lot_id, x.order_line_id, x.item_id from bought b
+              join public.purchase_order_lines y on y.order_id = b.order_id
+              join public.stock_receipt_allocations x on x.order_line_id = y.id and x.item_id = b.item_id) a
+      join public.purchase_order_lines o on o.id = a.order_line_id
+      join public.purchase_orders h on h.id = o.order_id
+      join public.stock_lots l on l.id = a.lot_id
+     where exists (select 1 from public.stock_lot_vat_changes c where c.lot_id = l.id)
+       -- A business that charges no VAT is asked for no rate: the price it enters is what it pays, with the VAT, and adding the VAT again
+       -- would count it twice. Such a price is taken for one before VAT only where a bill has exactly that price before VAT.
+       and (o.vat_rate_percent is not null
+            or public.workspace_charges_vat_on(o.workspace_id, public.book_local_day(o.workspace_id, h.created_datetime))
+            or exists (select 1 from papers p join public.services s on s.id = a.item_id
+                         cross join lateral public.stock_unit_factor(s.id, coalesce(nullif(p.unit, ''), s.inventory_unit)) billed
+                         cross join lateral public.stock_unit_factor(s.id, coalesce(nullif(o.unit, ''), s.inventory_unit)) ordered
+                        where p.currency = h.currency and p.quantity > 0
+                          and round(p.net * ordered.num * billed.den / (p.quantity * ordered.den * billed.num)) = o.unit_price_cents))
+  ), me as (
+    select g.* from goods g where g.id = p_lot_id
+  ), billed as (
+    select sum(p.vat) as vat, sum(p.net) as net from papers p
   ), told as (
     select b.vat, b.net, true as by_bill from billed b where b.net > 0
     union all

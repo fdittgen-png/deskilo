@@ -35142,7 +35142,7 @@
   "stockTraceNoBill": "Aucune facture n’est encore liée à cette commande.",
   "stockTraceNoPayment": "Aucun paiement n’y est enregistré.",
   "stockTraceNoPurchase": "Aucun achat n’est enregistré pour ce mouvement.",
-  "stockTraceNote": "Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée au prix de la commande ; un coût que vous avez saisi reste tel quel.",
+  "stockTraceNote": "Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée à un prix de commande hors TVA ; un coût que vous avez saisi reste tel quel.",
   "stockTraceOrder": "Commande {reference} · {supplier}",
   "stockTraceOwed": "Dû : {amount}",
   "stockTracePaid": "{amount} payés le {date}",
