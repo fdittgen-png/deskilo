@@ -131,6 +131,23 @@ void main() {
     expect(_column(tx, 'TSE_VORGANGSDATEN'), contains('"Beleg^0.00_0.00_0.00_0.00_30.00^30.00:Bar"'));
   });
 
+  test('a payment of an invoice given back: negative once, citing the payment; the two add up to zero', () {
+    final files = _files(_export(demoDsfinvkWeek(from: '2026-12-08', to: '2026-12-09', receipts: [
+      demoDsfinvkReceipt((id: 'p1', kind: 'payment', number: 'K-00011', at: '2026-12-08T10:00:00Z'), [], [('cash', 1000), ('card', 2000)], invoice: 'R-2026-0009'),
+      demoDsfinvkReceipt((id: 'p2', kind: 'payment', number: 'K-00012', at: '2026-12-08T11:00:00Z'), [], [('cash', 1000), ('card', 2000)], corrects: 'K-00011'),
+    ])));
+    List<String> of(String table, String column, String id) {
+      final csv = files['dsfinvk_2.4/$table.csv']!;
+      final ids = _column(csv, 'BON_ID');
+      return [for (final (i, v) in _column(csv, column).indexed) if (ids[i] == '"$id"') v];
+    }
+    expect(of('transactions', 'UMS_BRUTTO', 'p1').map(_cents), [3000]);
+    expect(of('transactions', 'UMS_BRUTTO', 'p2').map(_cents), [-3000]);
+    expect(of('datapayment', 'BASISWAEH_BETRAG', 'p2').map(_cents), [-1000, -2000]);
+    expect(of('references', 'REF_TYP', 'p2'), ['"Transaktion"']);
+    expect(of('references', 'REF_BON_ID', 'p2').single + of('references', 'REF_NAME', 'p2').single, contains('K-00011'));
+  });
+
   test('the provider\'s TSE export is attached unchanged, and the provenance says what was not checked', () {
     final tar = List<int>.generate(300, (i) => i % 256);
     final a = _export(demoDsfinvkWeek(), provider: (name: r'C:\exports\tss-a export.tar', bytes: tar));

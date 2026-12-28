@@ -5,7 +5,8 @@
 -- it goes, so what is due reopens. The credit stays (the ledger is append-only) and counts as used whole: it is no
 -- credit on the customer's statement, and monthly invoicing bills neither entry. The latest payment of an invoice is
 -- reversed first; the same request again is a replay. Refused: without recordOutgoingPayments, without an open till,
--- a receipt that is no payment, a payment already reversed, one awaiting its validation, a journalled till. Rolled back.
+-- a receipt that is no payment, a payment already reversed, one awaiting its validation. A journalled till asks for the same
+-- things (its reversal is proved in 786, a German one in 782). Rolled back.
 begin;
 select plan(23);
 
@@ -96,7 +97,7 @@ select is(left(pg_temp.rev(1, 101, 9203, null, pg_temp.receipt(current_setting('
 select is(pg_temp.rev(1, 101, 9204, current_setting('t.s')::uuid, pg_temp.u(999)), 'ERR DKL23 not_payment', 'a receipt that is no payment: refused');
 select is(pg_temp.rev(1, 101, 9205, current_setting('t.s')::uuid, pg_temp.receipt(current_setting('t.p4'))), 'ERR DKL23 pending',
           'a payment awaiting its validation: refused (it is rejected there)');
-select is(left(pg_temp.rev(1, 108, 9206, null, pg_temp.u(999)), 9), 'ERR DKL01', 'a journalled till: refused');
+select is(left(pg_temp.rev(1, 108, 9206, null, pg_temp.u(999)), 9), 'ERR DKL12', 'a journalled till asks for the open till, as every other');
 
 -- ── the later payment reversed ──
 select set_config('t.r2', pg_temp.rev(1, 101, 9301, current_setting('t.s')::uuid, pg_temp.receipt(current_setting('t.p2'))), false);

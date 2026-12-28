@@ -53,7 +53,7 @@ class DsfinvkReceipt {
   final List<DsfinvkLine> lines;
   final List<DsfinvkTender> tenders;
 
-  /// The number of the receipt a correction corrects; empty for another kind.
+  /// The number of the receipt a correction corrects, or of the payment this one gives back; else empty.
   final String corrects;
 
   /// The number of the invoice a payment settles; empty for another kind.

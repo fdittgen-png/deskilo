@@ -5,7 +5,8 @@
 // (Z_KASSE_ID, else the till's id), the day close its number and time; a record of a day not closed is filed under
 // close 0 and counted apart. A sale and a correction are receipts (Beleg) of turnover (Umsatz), a correction's
 // amounts negative and citing the original; a payment of an invoice is a receipt settling a receivable
-// (Forderungsaufloesung) without a VAT split (key 5, not taxable); cash paid in or out and a refund are transfers
+// (Forderungsaufloesung) without a VAT split (key 5, not taxable), negative and citing the original where it gives a payment
+// back (the server stores it above zero: the minus is taken here, once); cash paid in or out and a refund are transfers
 // (AVTransfer), in positive and out negative. The TSE values are taken as the TSE returned them.
 import '../counter_receipt_tse.dart';
 import 'dsfinvk_period.dart';
@@ -80,7 +81,7 @@ class DsfinvkBon {
   final List<DsfinvkPay> payments;
   final DateTime recordedAt;
 
-  /// A correction's original (its number), or a payment's invoice: `(type, name)`.
+  /// The original of a correction or of a payment given back (its number), or a payment's invoice: `(type, name)`.
   final ({String type, String name})? reference;
   final CounterReceiptTse? tse;
 
@@ -140,11 +141,13 @@ class _Filing {
   /// A sale or a correction (negative), or a payment of an invoice (a receivable settled, not taxable).
   DsfinvkBon receipt(DsfinvkReceipt r) {
     if (r.kind == 'payment') {
-      return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: r.totalMinor, tse: r.tse),
+      final back = r.corrects.isNotEmpty;
+      final paid = back ? -r.totalMinor : r.totalMinor;
+      return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: paid, tse: r.tse),
           [(no: 1, text: 'Forderungsauflösung', type: 'Forderungsaufloesung', quantity: '1', unit: '', vatKey: 5,
-            grossMinor: r.totalMinor, netMinor: r.totalMinor, taxMinor: 0)],
-          _payments(r.tenders, 1),
-          reference: r.invoice.isEmpty ? null : (type: 'ExterneRechnung', name: r.invoice));
+            grossMinor: paid, netMinor: paid, taxMinor: 0)],
+          _payments(r.tenders, back ? -1 : 1),
+          reference: back ? (type: 'Transaktion', name: r.corrects) : r.invoice.isEmpty ? null : (type: 'ExterneRechnung', name: r.invoice));
     }
     final sign = r.kind == 'correction' ? -1 : 1;
     return file((tillId: r.tillId, at: r.at, id: r.id, number: r.number, type: 'Beleg', grossMinor: sign * r.totalMinor, tse: r.tse),

@@ -17071,6 +17071,27 @@
       }
     }
   },
+  "counterPaymentListed": "Invoice payment {number}",
+  "@counterPaymentListed": {
+    "description": "the name of a payment of an invoice in the list of receipts. {number} is a reference: the receipt number as printed",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "counterPaymentListedBack": "Invoice payment {number}, gives back {original}",
+  "@counterPaymentListedBack": {
+    "description": "the name of a payment given back in the list of receipts. {number} is a reference: its receipt; {original} is a reference: the receipt of the payment",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "original": {
+        "type": "String"
+      }
+    }
+  },
   "counterPaymentReverse": "Reverse this payment",
   "@counterPaymentReverse": {
     "description": "#5031 the action on a payment receipt that reverses the payment of an invoice taken at the till"
@@ -99028,6 +99049,24 @@
         "type": "String"
       },
       "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReceiptPaymentBack": "Payment of invoice {number} given back",
+  "@tillReceiptPaymentBack": {
+    "description": "the receipt that gives a payment of an invoice back. {number} is a reference: the invoice number as issued",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "tillReceiptPaysInvoice": "Payment of invoice {number}",
+  "@tillReceiptPaysInvoice": {
+    "description": "the receipt of a payment of an invoice: which invoice was paid. {number} is a reference: the invoice number as issued",
+    "placeholders": {
+      "number": {
         "type": "String"
       }
     }

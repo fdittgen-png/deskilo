@@ -43,8 +43,8 @@ export type { AsCashier, Deps, Rpc } from "./steps.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const LIFECYCLE_ACTIONS = ["sync", "cancel", "emptied"];
-/** #4614 a refund, cash paid in or out; #5016 a till payment of an invoice (a receivable settled, no VAT split). */
-const TRANSFER_KINDS = ["refund", "paid_in", "paid_out", "invoice_payment"];
+/** #4614 a refund, cash paid in or out; #5016 a till payment of an invoice (a receivable settled, no VAT split), and its reversal. */
+const TRANSFER_KINDS = ["refund", "paid_in", "paid_out", "invoice_payment", "invoice_payment_reversal"];
 
 type Body = {
   workspace_id?: unknown;

@@ -12923,6 +12923,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String counterPaymentListed(String number) {
+    return 'Invoice payment $number';
+  }
+
+  @override
+  String counterPaymentListedBack(String number, String original) {
+    return 'Invoice payment $number, gives back $original';
+  }
+
+  @override
   String get counterPaymentReverse => 'Reverse this payment';
 
   @override
@@ -75683,6 +75693,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String tillReceiptPaidLine(String tender, String amount) {
     return '$tender: $amount';
+  }
+
+  @override
+  String tillReceiptPaymentBack(String number) {
+    return 'Payment of invoice $number given back';
+  }
+
+  @override
+  String tillReceiptPaysInvoice(String number) {
+    return 'Payment of invoice $number';
   }
 
   @override

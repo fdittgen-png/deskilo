@@ -6,6 +6,7 @@
 import 'dart:convert';
 
 import 'package:deskilo/core/i18n/app_format.dart';
+import 'package:deskilo/features/money/domain/counter_book.dart' show CounterBookTender;
 import 'package:deskilo/features/money/domain/counter_receipt_document.dart';
 import 'package:deskilo/features/money/domain/counter_receipt_tse.dart';
 import 'package:deskilo/features/money/domain/escpos_receipt.dart';
@@ -123,6 +124,40 @@ void main() {
     expect(text, contains(_signed['qr_code_data']));
     final plain = encodeReceipt(_print(const [], ''), const EscposProfile());
     expect(latin1.decode(plain, allowInvalid: true), isNot(contains('TSE')));
+  });
+
+  test('a payment of an invoice and the one given back print the invoice, the amount and the TSE lines, and no tax', () async {
+    await initializeDateFormatting('de');
+    const format = AppFormat(locale: 'de', currencyCode: 'EUR');
+    Map<String, Object?> payment(Map<String, Object?> more) => {
+      'version': 1,
+      'number': 'K-9',
+      'kind': 'payment',
+      'currency': 'EUR',
+      'issued_at': '2026-12-03T14:13:22Z',
+      'totals': {'total_minor': '3000', 'tax_minor': '0', 'currency': 'EUR'},
+      'operation': {'country': 'DE'},
+      'tse': _signed,
+      ...more,
+    };
+    const paid = [CounterBookTender(id: 't', part: 1, kind: 'cash', amountMinor: 3000, state: 'accepted')];
+    final taken = CounterReceiptDocument.decode(payment({'settles': {'invoice_number': 'R-7'}}), paid: paid);
+    final back = CounterReceiptDocument.decode(
+        payment({'reverses': {'invoice_number': 'R-7'}, 'corrects': {'receipt_id': 'r', 'number': 'K-8', 'reason': ''}}), paid: paid);
+    for (final (doc, label, minor) in [
+      (taken, _de.tillReceiptPaysInvoice('R-7'), 3000),
+      (back, _de.tillReceiptPaymentBack('R-7'), -3000),
+    ]) {
+      expect(doc.disagreements, isEmpty);
+      final amount = format.moneyIn('EUR').formatMinor(minor);
+      final print = counterReceiptPrint(_de, format, doc, business: 'Bäckerei', copy: null);
+      expect([print.lines.single.label, print.lines.single.amount, print.total, print.tenders.single.amount], [label, amount, amount, amount]);
+      expect([print.taxLabel, print.tax], ['', '']);
+      expect(print.fiscal, contains('TSE-Transaktion: 42'));
+      final shared = counterReceiptText(_de, format, doc);
+      expect(shared, allOf(contains(label), contains(amount), contains('TSE-Transaktion: 42')));
+    }
+    expect(counterReceiptPrint(_de, format, back, business: 'B', copy: null).lines.single.detail, _de.tillReceiptCorrects('K-8'));
   });
 
   test('B6: the view, the share, the first print and a copy carry the same TSE lines and QR data, from one builder', () async {

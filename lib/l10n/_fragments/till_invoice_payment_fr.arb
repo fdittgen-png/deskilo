@@ -22,5 +22,9 @@
   "counterPaymentReverse": "Annuler ce paiement",
   "counterPaymentReverseConfirm": "Annuler le paiement {number} ? Ses moyens de paiement sont rendus depuis le tiroir et le montant est de nouveau dû sur la facture. Cette opération est définitive.",
   "counterPaymentReversed": "Paiement annulé : ticket {number}",
+  "tillReceiptPaysInvoice": "Paiement de la facture {number}",
+  "tillReceiptPaymentBack": "Paiement de la facture {number} annulé",
+  "counterPaymentListed": "Paiement de facture {number}",
+  "counterPaymentListedBack": "Paiement de facture {number}, annule {original}",
   "tillOpSettleInvoice": "encaissement d'une facture"
 }

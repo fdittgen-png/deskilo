@@ -11,11 +11,11 @@
 --     fiscal year starts in its configured month (July–June here), and a year overlapping a closed one is refused. A
 --     period closed again, by another request, is the first close; a second close entry of one period is refused.
 --   * A till payment of an invoice in France is an entry of kind payment, chained on its till, never in the grand
---     totals or a period's revenue; France offers the operation with the journal and refuses it without.
+--     totals or a period's revenue, and so is its reversal (1485); France offers the operation with the journal and refuses it without.
 -- The archive is checked here as the app's verifier checks it (till_journal.dart): every stream continues from its
 -- starting point, position after position, each entry on the hash of the one before. Rolled back.
 begin;
-select plan(37);
+select plan(41);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -278,6 +278,23 @@ select set_config('t.pay2', pg_temp.run_as(pg_temp.u(1), format('select public.c
   pg_temp.u(105), pg_temp.u(7503), current_setting('t.ps'), pg_temp.u(501), '[{"kind": "cash", "amount_minor": 1200}]')), false);
 select is(pg_temp.f(current_setting('t.pay2'), 'replayed') || ':' || (select count(*) from public.counter_journal_entries e
             where e.workspace_id = pg_temp.u(105) and e.kind = 'payment')::text, 'true:1', 'the same request again journals nothing twice');
+-- its reversal is a payment entry of its own on the same stream, naming the payment, and moves no total either
+select set_config('t.rev', pg_temp.run_as(pg_temp.u(1), format('select public.counter_invoice_payment_reverse_v1(%L, %L, %L, %L)::text',
+  pg_temp.u(105), pg_temp.u(7504), current_setting('t.ps'), pg_temp.f(current_setting('t.pay'), 'receipt_id'))), false);
+select is(pg_temp.f(current_setting('t.rev'), 'due_after_minor'), '3000', 'a journalled till takes the payment back: the whole invoice is due again');
+select is((select e.kind || ' ' || (e.stream = current_setting('t.pt'))::text || ' ' || (r.corrects_receipt_id = pg_temp.f(current_setting('t.pay'), 'receipt_id')::uuid)::text
+             from public.counter_journal_entries e join public.counter_receipts r on r.id = e.ref_id
+            where e.workspace_id = pg_temp.u(105) and e.ref_id = pg_temp.f(current_setting('t.rev'), 'receipt_id')::uuid),
+  'payment true true', 'journalled as a payment on its till, its receipt naming the one taken back');
+select is((select count(*) from (
+    select e.position, e.previous_hash, e.hash, e.kind, e.body, coalesce(lag(e.position) over w, 0) want_pos, coalesce(lag(e.hash) over w, repeat('0', 64)) want_hash
+      from public.counter_journal_entries e where e.workspace_id = pg_temp.u(105) and e.stream = current_setting('t.pt')
+    window w as (order by e.position)) x
+   where x.position <> x.want_pos + 1 or x.previous_hash <> x.want_hash or x.hash <> public.counter_journal_hash(x.position, x.previous_hash, x.kind, x.body)),
+  0::bigint, 'the chain is whole after it');
+select is((select count(*) from public.counter_grand_totals g where g.workspace_id = pg_temp.u(105))::text
+          || public.counter_journal_period_totals(pg_temp.u(105), public.counter_journal_bounds(pg_temp.u(105), now() - interval '1 day', now() + interval '1 day'))::text,
+  '0[]', 'and neither the grand totals nor the revenue of the period move');
 
 -- ── 106: France without the journal refuses it ──
 select is((select left(v, 9) || ' ' || (v like '%"adapter_off"%')::text from (select pg_temp.run_as(pg_temp.u(1), format(
