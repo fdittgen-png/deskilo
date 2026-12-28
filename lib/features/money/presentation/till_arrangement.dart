@@ -95,6 +95,8 @@ class _TillArrangementState extends ConsumerState<TillArrangement> {
     }
     if (beside) {
       return Row(
+        // the keys begin at the top beside the basket, however few rows they have
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Expanded(flex: 3, child: keys),
           const VerticalDivider(width: 1),
