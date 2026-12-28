@@ -12,7 +12,6 @@
   "handoverLine": "Merce: {mode}",
   "handoverAddressLine": "Indirizzo di consegna: {address}",
   "handoverAddressMissing": "Ancora nessun indirizzo di consegna. Un ordine si conferma solo con uno.",
-  "handoverTaxPlaceWarning": "La merce va in un paese diverso da quello del cliente. L’IVA resta quella del cliente: verificare che sia corretta.",
   "orderAddressRefused": "La merce viene spedita, ma l’ordine non ha un indirizzo di consegna. Sceglierne uno nell’ordine, o un altro modo di consegna.",
   "settingLabelSalesDefaultDeliveryMode": "Consegna della merce nei nuovi preventivi e ordini",
   "settingHintSalesDefaultDeliveryMode": "Vale per un nuovo preventivo o ordine che non lo indica. La merce di un ordine al banco è consegnata al banco."

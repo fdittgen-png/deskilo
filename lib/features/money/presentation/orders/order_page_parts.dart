@@ -172,8 +172,6 @@ class OrderSummaryCard extends ConsumerWidget {
             DocumentHandoverLines(
               subjectId: order.subjectId,
               handover: shown.header.handover,
-              // a server that answers for the goods says more than the warning
-              taxPlaceWarning: shown.taxPlaceWarning && shown.goodsAbroad == null,
               lines: shown.lines,
               style: quiet,
             ),

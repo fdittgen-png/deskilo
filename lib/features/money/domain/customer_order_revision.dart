@@ -34,7 +34,6 @@ class OrderRevision {
     this.frozen = const [],
     this.paymentTermProfileId,
     this.header = const CustomerOrderHeader(),
-    this.taxPlaceWarning = false,
     this.goodsAbroad,
     this.currency,
     this.lineOrigins = const {},
@@ -71,7 +70,6 @@ class OrderRevision {
       frozen: frozen,
       paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
       header: CustomerOrderHeader.fromJson(r.raw('header')),
-      taxPlaceWarning: r.isTrue('tax_place_warning'),
       goodsAbroad: GoodsAbroad.of(r.raw('goods_abroad')),
       currency: r.stringOrNull(CustomerOrderHeader.currencyKey) ??
           r.objectOrNull('totals')?.stringOrNull(CustomerOrderHeader.currencyKey),
@@ -119,9 +117,6 @@ class OrderRevision {
 
   /// The revision's header fields; a confirmed revision's are frozen with it.
   final CustomerOrderHeader header;
-
-  /// The goods go to another country than the customer's, so the VAT, which stays the customer's, has to be checked.
-  final bool taxPlaceWarning;
 
   /// What can be invoiced of the goods and what is missing; null without goods and from a server that does not say it.
   final GoodsAbroad? goodsAbroad;

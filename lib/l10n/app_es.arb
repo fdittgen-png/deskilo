@@ -13660,7 +13660,6 @@
   "handoverModeDelivered": "Envío a una dirección",
   "handoverModePickup": "Recogida por el cliente",
   "handoverModeUnsaid": "Sin elección: {mode}",
-  "handoverTaxPlaceWarning": "La mercancía va a un país distinto del del cliente. El IVA sigue siendo el del cliente: compruebe que es correcto.",
   "heldClassesNoEngagement": "Ninguna hora de {teacher}: en este cliente ningún vínculo de trabajo pasa por su empresa. Pida al cliente que lo añada.",
   "heldClassesNone": "Ninguna clase impartida este mes.",
   "heldClassesTitle": "Clases impartidas para este cliente",

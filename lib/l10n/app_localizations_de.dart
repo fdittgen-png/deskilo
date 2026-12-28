@@ -26442,10 +26442,6 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get handoverTaxPlaceWarning =>
-      'Die Ware geht in ein anderes Land als das des Kunden. Die MwSt. bleibt die des Kunden: Bitte prüfen, ob sie stimmt.';
-
-  @override
   String heldClassesNoEngagement(String teacher) {
     return 'Keine Stunden von $teacher: Bei diesem Kunden läuft kein Tätigkeitsverhältnis über Ihr Unternehmen. Bitten Sie den Kunden, es hinzuzufügen.';
   }

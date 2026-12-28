@@ -76,6 +76,7 @@ class DemoStandaloneIssue {
       )),
     );
     _b.drafts[draftId] = (draft: d.draft, revision: d.revision, invoiceId: id);
+    _b.abroad.issued(workspaceId, draftId, id, d.draft.subjectMemberId, d.draft.lines);
     _m.invoiceReceipts[key] = id;
     return StandaloneIssued(invoiceId: id, number: number, replayed: false);
   }

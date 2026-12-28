@@ -253,7 +253,7 @@ class DemoQuoteDeposits implements QuoteDepositPort {
         lines: made.lines,
       ),
       (totalCents: made.amount, currency: _b.currency, digestKey: 'deposit-$quoteId'),
-      askedFor: [for (final p in made.parts) p.kind],
+      deposit: (kinds: [for (final p in made.parts) p.kind], quoteId: quoteId, orderId: null),
     );
     _open[quoteId] = (
       draftId: prepared.draftId,

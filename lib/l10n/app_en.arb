@@ -35057,10 +35057,6 @@
       }
     }
   },
-  "handoverTaxPlaceWarning": "The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.",
-  "@handoverTaxPlaceWarning": {
-    "description": "A warning on the page: the delivery address is in another country than the customer."
-  },
   "heldClassesNoEngagement": "No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.",
   "@heldClassesNoEngagement": {
     "description": "Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.",

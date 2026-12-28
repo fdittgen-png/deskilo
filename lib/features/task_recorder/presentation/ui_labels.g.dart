@@ -4373,7 +4373,6 @@ Map<String, _Getter> _part6() => {
   'guideEditJoined': (l) => l.guideEditJoined,
   'guideHostStatusPending': (l) => l.guideHostStatusPending,
   'handoffVoided': (l) => l.handoffVoided,
-  'handoverTaxPlaceWarning': (l) => l.handoverTaxPlaceWarning,
   'helpHintLearnMore': (l) => l.helpHintLearnMore,
   'hmrcBox8': (l) => l.hmrcBox8,
   'hmrcRefusalAlreadySubmitted': (l) => l.hmrcRefusalAlreadySubmitted,

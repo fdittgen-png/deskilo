@@ -26170,10 +26170,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get handoverTaxPlaceWarning =>
-      'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.';
-
-  @override
   String heldClassesNoEngagement(String teacher) {
     return 'No hours of $teacher: this customer has no engagement that runs through your business. Ask the customer to add it.';
   }

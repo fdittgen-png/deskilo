@@ -17,20 +17,25 @@ typedef DemoAccepted = ({int totalCents, String currency, String digestKey});
 typedef DemoPrepared = ({QuoteConversionPrep prep, String draftId, String digest});
 
 /// Saves [draft] in [commands]' money and previews it against [accepted]. [finalOf] names the quote and the order whose
-/// final invoice it is, so that their paid deposits are taken off; [askedFor] says for what each line asks a deposit.
+/// final invoice it is, so that their paid deposits are taken off; [deposit] says of which quote or order it asks a deposit,
+/// and for what each line does.
 Future<DemoPrepared> demoPrepareInvoice(
   StandaloneInvoiceCommands commands,
   String workspaceId,
   StandaloneDraft draft,
   DemoAccepted accepted, {
   ({String? quoteId, String? orderId})? finalOf,
-  List<String>? askedFor,
+  ({List<String> kinds, String? quoteId, String? orderId})? deposit,
 }) async {
   final saved = await commands.saveDraft(workspaceId: workspaceId, draft: draft);
   final deposits = commands is DemoStandaloneInvoiceCommands ? commands.deposits : null;
   if (finalOf?.quoteId case final quoteId?) deposits?.finalOf[saved.draftId] = quoteId;
   if (finalOf?.orderId case final orderId?) deposits?.finalOfOrder[saved.draftId] = orderId;
-  if (askedFor != null) deposits?.askedFor[saved.draftId] = askedFor;
+  final origin = finalOf ?? (deposit == null ? null : (quoteId: deposit.quoteId, orderId: deposit.orderId));
+  if (origin != null && commands is DemoStandaloneInvoiceCommands) {
+    commands.abroad.origins[saved.draftId] = origin;
+  }
+  if (deposit != null) deposits?.askedFor[saved.draftId] = deposit.kinds;
   final preview = await commands.preview(
     workspaceId: workspaceId,
     draftId: saved.draftId,

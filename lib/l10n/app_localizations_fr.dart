@@ -26459,10 +26459,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get handoverTaxPlaceWarning =>
-      'La marchandise part dans un autre pays que celui du client. La TVA reste celle du client : vérifiez qu’elle est juste.';
-
-  @override
   String heldClassesNoEngagement(String teacher) {
     return 'Aucune heure de $teacher : chez ce client, aucun engagement ne passe par votre entreprise. Demandez au client de l’ajouter.';
   }

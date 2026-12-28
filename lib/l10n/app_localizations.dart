@@ -40166,12 +40166,6 @@ abstract class AppLocalizations {
   /// **'Without a choice: {mode}'**
   String handoverModeUnsaid(String mode);
 
-  /// A warning on the page: the delivery address is in another country than the customer.
-  ///
-  /// In en, this message translates to:
-  /// **'The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.'**
-  String get handoverTaxPlaceWarning;
-
   /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
   ///
   /// In en, this message translates to:

@@ -87,7 +87,6 @@ class QuoteRevision {
     this.frozen = const [],
     this.paymentTermProfileId,
     this.header = const QuoteHeader(),
-    this.taxPlaceWarning = false,
     this.goodsAbroad,
     this.missing = const [],
   });
@@ -122,7 +121,6 @@ class QuoteRevision {
     superseded: r.isTrue('superseded'),
     paymentTermProfileId: r.stringOrNull('payment_term_profile_id'),
     header: QuoteHeader.fromJson(r.raw('header')),
-    taxPlaceWarning: r.isTrue('tax_place_warning'),
     goodsAbroad: GoodsAbroad.of(r.raw('goods_abroad')),
     missing: r.strings('missing'),
   );
@@ -164,9 +162,6 @@ class QuoteRevision {
   /// The revision's header store: the day the customer wants the goods by, how they change hands and where they go.
   /// Frozen with a sent revision.
   final QuoteHeader header;
-
-  /// The goods go to another country than the customer's, so the VAT, which stays the customer's, has to be checked.
-  final bool taxPlaceWarning;
 
   /// What can be invoiced of the goods and what is missing; null without goods and from a server that does not say it.
   final GoodsAbroad? goodsAbroad;

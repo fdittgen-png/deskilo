@@ -520,7 +520,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
         lines: made.lines,
       ),
       (totalCents: amount, currency: _orders.currency, digestKey: 'deposit-${o.id}'),
-      askedFor: made.kinds,
+      deposit: (kinds: made.kinds, quoteId: null, orderId: o.id),
     );
     _open[o.id] = (
       draftId: prepared.draftId,

@@ -66,10 +66,6 @@
   "@handoverAddressMissing": {
     "description": "On the page of a draft whose goods are delivered and that has no address."
   },
-  "handoverTaxPlaceWarning": "The goods go to another country than the customer’s. The VAT stays the customer’s: check that it is right.",
-  "@handoverTaxPlaceWarning": {
-    "description": "A warning on the page: the delivery address is in another country than the customer."
-  },
   "orderAddressRefused": "The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.",
   "@orderAddressRefused": {
     "description": "The confirmation of an order was refused: its goods are delivered and it has no address."
