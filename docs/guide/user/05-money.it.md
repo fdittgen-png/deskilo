@@ -563,6 +563,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - Una riga di un nuovo ordine parte con l’unità, il prezzo e l’IVA con cui si compra l’articolo; per un fornitore estero l’IVA la scegli tu. **Ultimo prezzo pagato** mostra il prezzo dell’ultima fattura. Se cambi il prezzo, **Ricorda per questo fornitore** lo conserva per il prossimo ordine, appena questo è inviato. A un’azienda non registrata ai fini IVA non viene chiesta alcuna aliquota: il prezzo di una riga è quanto paga, imposte incluse.
 - È accettato ciò che è arrivato meno ciò che è rifiutato. La merce rifiutata non entra mai a magazzino.
 - **Metti la merce a magazzino** è attivo quando l’attività tiene a magazzino un articolo dell’ordine. La merce va al posto abituale di ogni articolo, al prezzo dell’ordine. Disattivalo per registrare solo la consegna.
+- **L’IVA che non può detrarre** fa parte del costo di questa merce. Dodici sacchetti a 6,35 sono 76,20 senza IVA; una volta approvata la fattura del fornitore con 4,19 di questa IVA, costano 80,39. La fattura deve appartenere all’ordine e nominare l’articolo. Un costo che ha inserito Lei, e un prezzo che comprende già l’IVA, restano come sono.
 - **Posto per tutta la consegna** manda ogni riga in un solo posto. Con un solo posto il campo non compare.
 - Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
 - Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
@@ -2220,7 +2221,7 @@ Un cliente paga alla cassa una fattura già emessa. Non è una nuova vendita: la
 - Un pagamento è uno scontrino a sé e non aggiunge incassi di vendita: la chiusura del giorno lo conta nel cassetto, non nelle vendite.
 - Ogni pagamento parziale ha il proprio scontrino; la fattura è pagata quando raggiungono il dovuto.
 - Un pagamento in contanti è confermato subito; uno pagato diversamente attende la convalida, come ogni pagamento.
-- In Francia il pagamento è registrato nel giornale come pagamento, fuori dai totali delle vendite. In Germania, con l'obbligo di registratore di cassa, la TSE lo firma prima come incasso di un credito, con l'importo per tipo di pagamento e senza ripartizione IVA (l'IVA era sulla fattura); il suo scontrino riporta i valori della TSE e il codice QR, o il guasto. Una cassa tedesca non annulla ancora un tale pagamento.
+- In Francia il pagamento è registrato nel giornale come pagamento, fuori dai totali delle vendite. In Germania, con l'obbligo di registratore di cassa, la TSE lo firma prima come incasso di un credito, con l'importo per tipo di pagamento e senza ripartizione IVA (l'IVA era sulla fattura); il suo scontrino riporta i valori della TSE e il codice QR, o il guasto. Un pagamento stornato è firmato e registrato nel giornale allo stesso modo, su uno scontrino a sé che cita il pagamento e mostra l'importo in negativo.
 - Per annullare un pagamento, apra il suo scontrino in **Scontrini di cassa** e tocchi **Storna questo pagamento**: i suoi mezzi di pagamento vengono restituiti dal cassetto della cassa aperta e l'importo torna dovuto sulla fattura. Il pagamento più recente di una fattura si storna per primo; nulla viene cancellato dalla contabilità.
 
 <!-- anchor: user.money.till-printer -->
@@ -2387,6 +2388,18 @@ Attivi **Vendere offline, solo in contanti** (richiede la funzione delle session
 La cassa cerca da sola la connessione, e **Cerca subito la connessione** lo fa subito. Quando la connessione torna, le vendite vengono inviate in ordine, ciascuna con il numero con cui è stata fatta, così una vendita già ricevuta non viene mai contata due volte. La cassa dice poi quante sono state registrate e, per ogni vendita rifiutata dal server, perché (ad esempio il prezzo è cambiato oltre il consentito, o l'articolo non è più in vendita); i contanti di una vendita rifiutata restano nel conteggio del cassetto. Se nel frattempo la sessione è stata chiusa, la cassa dice: «La sessione è stata chiusa: queste vendite restano sul dispositivo per un responsabile.» Le vendite restano sul dispositivo finché un responsabile non le ha trattate.
 
 Tre impostazioni dell'attività limitano ciò che viene accettato: **La cassa può vendere senza connessione per**, **Vendite senza connessione per sessione di cassa, al massimo** e **Il prezzo di una vendita senza connessione può variare di**. Se i dati offline del dispositivo non sono leggibili, non si vende nulla offline e la cassa dice perché. I dati scritti da una versione più recente dell'app attendono il suo aggiornamento: non si elimina nulla. Se la memoria del dispositivo non ha risposto, **Rileggi** riprova. I dati leggibili ma non coerenti li ripara un responsabile con **Ripara i dati offline**: ogni vendita distinguibile viene conservata una volta e inviata, e due vendite diverse con lo stesso numero vengono trattenute. I dati del tutto illeggibili li elimina un responsabile con **Elimina i dati offline**, dopo un avviso: le loro vendite non vengono inviate. Prima di una riparazione o di un'eliminazione, i dati vengono messi da parte sul dispositivo così com'erano, con chi ha deciso; se non c'è spazio per questa copia, non si elimina nulla. Solo chi può configurare le casse ripara o elimina; a un cassiere viene detto che decide un responsabile.
+
+**Dove sono conservate le vendite e che cosa è stato provato.** Conservare una vendita, riaprire l'app, due finestre aperte e la riparazione sono stati provati sull'archivio che l'app usa davvero:
+
+| Dispositivo | Conservato in | Provato |
+| --- | --- | --- |
+| Chrome | l'archivio del browser, cifrato | automaticamente, a ogni modifica dell'app |
+| Edge su un Mac | l'archivio del browser, cifrato | a mano |
+| Safari e Firefox | l'archivio del browser, cifrato | non ancora |
+| L'app su Android, iPhone e iPad | il portachiavi del dispositivo | non ancora |
+| L'app su un computer Mac, Windows o Linux | il portachiavi del dispositivo | non ancora |
+
+Dove la tabella dice «non ancora» valgono le stesse regole, ma provate una volta con una piccola vendita prima di farci affidamento.
 
 <!-- anchor: user.money.till.receipts -->
 ### Scontrini e risposte della carta alla cassa

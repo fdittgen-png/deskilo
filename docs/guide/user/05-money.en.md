@@ -563,6 +563,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 - A line of a new order starts with the unit, the price and the VAT the item is bought with; for a supplier abroad you choose the VAT. **Last paid** shows the price of the latest bill. When you change the price, **Remember for this supplier** keeps it for the next order once this one is sent. A business that is not registered for VAT is asked for no rate: the price of a line is what it pays, tax included.
 - What is accepted is what arrived less what was rejected. Rejected goods never enter the stock.
 - **Put the goods into stock** is on when the business keeps an item of the order in stock. The goods go to the home place of each item, at the price of the order. Turn it off to record the delivery only.
+- **VAT you cannot deduct** is part of what these goods cost. Twelve bags at 6.35 are 76.20 before VAT; once the supplier’s bill with 4.19 of such VAT is approved, they cost 80.39. The bill must belong to the order and name the item. A cost you entered yourself, and a price that includes the VAT already, stay as they are.
 - **Place for the whole delivery** sends every line to one place. With a single place it is not shown.
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
@@ -2220,7 +2221,7 @@ A customer pays an invoice you already issued, at the till. It is no new sale: t
 - A payment is a receipt of its own and adds no revenue: the day close counts it in the drawer, not in the sales.
 - Each partial payment has its own receipt; the invoice is paid once they reach what was due.
 - A payment in cash is confirmed at once; one paid otherwise waits for its validation, like any payment.
-- In France the payment is journalled as a payment, outside the sales totals. In Germany, under the register obligation, the TSE signs it first as a receivable settled, with the amount per payment type and no VAT split (the VAT was on the invoice); its receipt carries the TSE values and the QR code, or the outage. A German till does not reverse such a payment yet.
+- In France the payment is journalled as a payment, outside the sales totals. In Germany, under the register obligation, the TSE signs it first as a receivable settled, with the amount per payment type and no VAT split (the VAT was on the invoice); its receipt carries the TSE values and the QR code, or the outage. The payment given back is signed and journalled the same way, on a receipt of its own that names the payment and shows the amount below zero.
 - To undo a payment, open its receipt in **Counter receipts** and press **Reverse this payment**: its tenders are paid back out of the open till's drawer and the amount is due again on the invoice. The latest payment of an invoice is reversed first; nothing is deleted from the accounts.
 
 <!-- anchor: user.money.till-printer -->
@@ -2387,6 +2388,18 @@ Turn on **Selling offline, cash only** (it needs the till sessions feature). Whe
 The till looks for its connection again by itself, and **Look for the connection now** does it at once. When the connection is back, the sales are sent in order, each under the number it was made with, so a sale already received is never counted twice. The till then says how many were recorded and, for each sale the server refused, why (for example the price changed beyond what is allowed, or the item is no longer sold); the cash of a refused sale stays in the drawer count. If the session was closed meanwhile, the till says: "The session was closed: these sales stay on the device for a manager." The sales stay on the device until a manager has dealt with them.
 
 Three settings of the business bound what is accepted: **The till may sell without a connection for**, **Sales without a connection per till session at most** and **The price of a sale without a connection may differ by**. If the offline data of the device cannot be read, nothing is sold offline, and the till says why. Data written by a newer version of the app waits for the app to be updated: nothing is dropped. If the device's storage did not answer, **Read again** tries once more. Data that can be read but does not add up is repaired by a manager with **Repair the offline data**: every sale that can be told apart is kept once and sent, and two different sales under one number are held back. Data that cannot be read at all is dropped by a manager with **Discard the offline data**, after a warning: the sales in it are not sent. Before a repair or a discard, the data is kept aside on the device as it was, with who decided; if there is no room for that copy, nothing is dropped. Only someone who may lay out the tills repairs or discards; a cashier is told that a manager decides.
+
+**Where the sales are kept, and what was tested.** Keeping a sale, opening the app again, two open copies and the repair were tried on the storage the app really uses:
+
+| Device | Kept in | Tested |
+| --- | --- | --- |
+| Chrome | the browser's storage, encrypted | automatically, with every change of the app |
+| Edge on a Mac | the browser's storage, encrypted | by hand |
+| Safari and Firefox | the browser's storage, encrypted | not yet |
+| The app on Android, iPhone and iPad | the device's key store | not yet |
+| The app on a Mac, Windows or Linux computer | the device's key store | not yet |
+
+Where the table says "not yet", the same rules apply, but try it once with a small sale before you rely on it.
 
 <!-- anchor: user.money.till.receipts -->
 ### Receipts and card answers at the till

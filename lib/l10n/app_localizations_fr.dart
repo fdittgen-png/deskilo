@@ -13058,6 +13058,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String counterPaymentListed(String number) {
+    return 'Paiement de facture $number';
+  }
+
+  @override
+  String counterPaymentListedBack(String number, String original) {
+    return 'Paiement de facture $number, annule $original';
+  }
+
+  @override
   String get counterPaymentReverse => 'Annuler ce paiement';
 
   @override
@@ -69680,6 +69690,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les factures ne vous sont pas montrées.';
 
   @override
+  String stockTraceCostWithVat(String amount, String vat) {
+    return 'La marchandise coûte maintenant $amount, dont $vat de TVA qui ne peut pas être déduite.';
+  }
+
+  @override
   String stockTraceLotCostKnown(String amount) {
     return 'Coût du lot : $amount';
   }
@@ -69700,7 +69715,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. Lier une facture ne change jamais le coût de la marchandise.';
+      'Seul ce qui est enregistré est montré : rien n’est rapproché par un nom, une date ou un montant. La facture d’une commande ajoute la TVA qui ne peut pas être déduite à la marchandise rangée à un prix de commande hors TVA ; un coût que vous avez saisi reste tel quel.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {
@@ -76662,6 +76677,16 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String tillReceiptPaidLine(String tender, String amount) {
     return '$tender : $amount';
+  }
+
+  @override
+  String tillReceiptPaymentBack(String number) {
+    return 'Paiement de la facture $number annulé';
+  }
+
+  @override
+  String tillReceiptPaysInvoice(String number) {
+    return 'Paiement de la facture $number';
   }
 
   @override

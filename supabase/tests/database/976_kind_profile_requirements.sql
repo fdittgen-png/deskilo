@@ -24,7 +24,7 @@ select is((select parent from public.feature_registry_entries where feature_key 
 
 -- ── the countries with a till: test/tool/business_kinds_test.dart holds the app to this line ──
 select is((select string_agg(c.code, ' ' order by c.code) from (select distinct country_code code from public.counter_country_operations) c
-            where public.country_has_till(c.code)), 'DE ES FR', 'a shop has a till in these countries and in no other');
+            where public.country_has_till(c.code)), 'DE ES FR GB', 'a shop has a till in these countries and in no other');
 
 -- ── the businesses and templates as they were ──
 update public.feature_registry_entries set parent = 'invoicing' where feature_key = 'customerQuotes';

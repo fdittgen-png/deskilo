@@ -5,6 +5,7 @@ CREATE OR REPLACE FUNCTION public.same_person_hits(p_workspace uuid, p_facts jso
  LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
+ SET enable_seqscan TO 'off'
 AS $function$
 declare
   -- Asked as text so that no index of the workspace answers it: right after a file was loaded a table has no statistics, and the
@@ -98,18 +99,16 @@ begin
               join public.members a on a.user_id = p.id and a.workspace_id::text = v_space
              where v_people
             union
-            select a.id from public.members a
-             where v_people and a.workspace_id::text = v_space and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names
+            select a.id from (select a.id from public.members a where v_people and a.workspace_id::text = v_space and public.person_compared_keys(a.managed_name, '', '', '', '', '', '', '', '') && v_names offset 0) a
             union
-            select b.member_id from public.billing_parties b
-             where v_people and b.workspace_id::text = v_space and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names) s
+            select b.member_id from (select b.member_id from public.billing_parties b where v_people and b.workspace_id::text = v_space and public.person_compared_keys(b.first_name, b.last_name, b.company, b.vat_id, b.legal_id, b.email, b.phone, b.postal_code, b.country_code) && v_names offset 0) b) s
       join public.members m on m.id = s.id
   ), people as (
     select m.id, m as member, b as party, x.company,
            array(select distinct k from found f, unnest(f.keys) k
                   where f.member_id = m.id and k = any (v_given) and f.reads = 'all') as keys
       from (select distinct f.member_id from found f where f.reads is not null) d
-      join public.members m on m.id = d.member_id
+      join public.members m on m.id = d.member_id and m.id = any (array(select f.member_id from found f))
       left join public.billing_parties b on b.member_id = m.id and v_customers
       left join public.managed_identities i on i.member_id = m.id
       -- a member is a person whose invoices may name a company; a customer with a company name is that company

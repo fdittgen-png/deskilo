@@ -1,0 +1,122 @@
+{
+ "_about": "What counter_offline_sync_v1 answers when an answer is lost, a session closes or an id comes back with other contents. The pretend server of the app's tests (test/helpers/offline_sync_server.dart) and the real function (supabase/tests/database/989_offline_sync_cases.sql) both run every case. The pgTAP file holds this text; test/features/money/offline_sync_cases_test.dart compares the two.",
+ "price_minor": 120,
+ "sales": {
+  "A": {
+   "id": 1,
+   "seq": 1,
+   "quantity": "1",
+   "unit_minor": 120,
+   "cash_given_minor": 200,
+   "change_minor": 80
+  },
+  "A_changed": {
+   "id": 1,
+   "seq": 1,
+   "quantity": "2",
+   "unit_minor": 120,
+   "cash_given_minor": 240,
+   "change_minor": 0
+  },
+  "B": {
+   "id": 2,
+   "seq": 2,
+   "quantity": "2",
+   "unit_minor": 120,
+   "cash_given_minor": 240,
+   "change_minor": 0
+  },
+  "C_other_price": {
+   "id": 3,
+   "seq": 3,
+   "quantity": "1",
+   "unit_minor": 150,
+   "cash_given_minor": 150,
+   "change_minor": 0
+  }
+ },
+ "cases": [
+  {
+   "name": "the answer to A is lost and the session closes: A sent again has its first receipt",
+   "steps": [
+    {
+     "sync": ["A"],
+     "answer": ["A accepted"]
+    },
+    {
+     "close": true
+    },
+    {
+     "sync": ["A"],
+     "answer": ["A accepted replayed"]
+    }
+   ],
+   "receipts": 1,
+   "cash_minor": 120,
+   "sold": 1
+  },
+  {
+   "name": "the same with B, which the server never saw: the whole call is refused, and A alone is answered",
+   "steps": [
+    {
+     "sync": ["A"],
+     "answer": ["A accepted"]
+    },
+    {
+     "close": true
+    },
+    {
+     "sync": ["A", "B"],
+     "refused": "DKL12"
+    },
+    {
+     "sync": ["A"],
+     "answer": ["A accepted replayed"]
+    }
+   ],
+   "receipts": 1,
+   "cash_minor": 120,
+   "sold": 1
+  },
+  {
+   "name": "one sale refused in an open session is named, and the others are kept",
+   "steps": [
+    {
+     "sync": ["A", "B", "C_other_price"],
+     "answer": ["A accepted", "B accepted", "C_other_price refused price"]
+    },
+    {
+     "sync": ["C_other_price"],
+     "answer": ["C_other_price refused price replayed"]
+    }
+   ],
+   "receipts": 2,
+   "cash_minor": 360,
+   "sold": 3
+  },
+  {
+   "name": "a known id with other contents is not a repeat",
+   "steps": [
+    {
+     "sync": ["A"],
+     "answer": ["A accepted"]
+    },
+    {
+     "sync": ["A_changed"],
+     "refused": "DKL16"
+    },
+    {
+     "sync": ["B", "A_changed"],
+     "refused": "DKL16"
+    },
+    {
+     "sync": ["A"],
+     "answer": ["A accepted replayed"]
+    }
+   ],
+   "receipts": 1,
+   "cash_minor": 120,
+   "sold": 1
+  }
+ ]
+}

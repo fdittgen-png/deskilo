@@ -563,6 +563,7 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 - Eine Zeile einer neuen Bestellung beginnt mit der Einheit, dem Preis und der MwSt., mit denen der Artikel eingekauft wird; bei einem Lieferanten im Ausland wählen Sie die MwSt. selbst. **Zuletzt bezahlt** zeigt den Preis der letzten Rechnung. Ändern Sie den Preis, behält **Für diesen Lieferanten merken** ihn für die nächste Bestellung, sobald diese gesendet ist. Ein Unternehmen, das nicht für die Umsatzsteuer registriert ist, wird nach keinem Satz gefragt: Der Preis einer Zeile ist, was es zahlt, inklusive Steuer.
 - Angenommen ist, was ankam, abzüglich des Abgelehnten. Abgelehnte Ware kommt nie ins Lager.
 - **Ware ins Lager legen** ist eingeschaltet, wenn der Betrieb einen Artikel der Bestellung im Lager führt. Die Ware geht an den Stammplatz jedes Artikels, zum Preis der Bestellung. Schalten Sie es aus, um nur die Lieferung zu erfassen.
+- **Mehrwertsteuer, die Sie nicht abziehen können,** gehört zu den Kosten dieser Ware. Zwölf Beutel zu 6,35 sind 76,20 ohne Mehrwertsteuer; ist die Rechnung des Lieferanten mit 4,19 solcher Mehrwertsteuer genehmigt, kosten sie 80,39. Die Rechnung muss zur Bestellung gehören und den Artikel nennen. Kosten, die Sie selbst eingegeben haben, und ein Preis, in dem die Mehrwertsteuer schon enthalten ist, bleiben, wie sie sind.
 - **Platz für die ganze Lieferung** schickt jede Zeile an einen Platz. Bei nur einem Platz erscheint das Feld nicht.
 - Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
 - Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
@@ -2220,7 +2221,7 @@ Ein Kunde bezahlt an der Kasse eine bereits ausgestellte Rechnung. Das ist kein 
 - Eine Zahlung ist ein eigener Beleg und erhöht den Umsatz nicht: Der Tagesabschluss zählt sie in der Kasse, nicht bei den Verkäufen.
 - Jede Teilzahlung hat ihren eigenen Beleg; die Rechnung ist bezahlt, sobald sie den offenen Betrag erreichen.
 - Eine Barzahlung ist sofort bestätigt; eine andere Zahlung wartet wie jede Zahlung auf ihre Freigabe.
-- In Frankreich wird die Zahlung im Journal als Zahlung erfasst, außerhalb der Umsatzsummen. In Deutschland signiert die TSE sie bei Kassenpflicht zuerst als Forderungsauflösung, mit dem Betrag je Zahlart und ohne Aufteilung nach Umsatzsteuer (die Steuer stand auf der Rechnung); der Beleg trägt die TSE-Werte und den QR-Code oder den Ausfall. Eine deutsche Kasse storniert eine solche Zahlung noch nicht.
+- In Frankreich wird die Zahlung im Journal als Zahlung erfasst, außerhalb der Umsatzsummen. In Deutschland signiert die TSE sie bei Kassenpflicht zuerst als Forderungsauflösung, mit dem Betrag je Zahlart und ohne Aufteilung nach Umsatzsteuer (die Steuer stand auf der Rechnung); der Beleg trägt die TSE-Werte und den QR-Code oder den Ausfall. Eine zurückgebuchte Zahlung wird ebenso signiert und im Journal erfasst, auf einem eigenen Beleg, der die Zahlung nennt und den Betrag mit Minus zeigt.
 - Um eine Zahlung rückgängig zu machen, öffnen Sie ihren Beleg unter **Kassenbelege** und tippen Sie auf **Diese Zahlung zurückbuchen**: Ihre Zahlungsmittel werden aus der Lade der offenen Kasse ausgezahlt, und der Betrag ist auf der Rechnung wieder fällig. Die jüngste Zahlung einer Rechnung wird zuerst zurückgebucht; aus der Buchhaltung wird nichts gelöscht.
 
 <!-- anchor: user.money.till-printer -->
@@ -2387,6 +2388,18 @@ Schalten Sie **Offline verkaufen, nur bar** ein (die Funktion Kassensitzungen wi
 Die Kasse sucht ihre Verbindung von selbst wieder, **Verbindung jetzt suchen** tut es sofort. Ist die Verbindung zurück, werden die Verkäufe der Reihe nach gesendet, jeder unter der Nummer, mit der er entstand; ein bereits empfangener Verkauf wird also nie doppelt gezählt. Die Kasse sagt dann, wie viele erfasst wurden und, für jeden vom Server abgelehnten Verkauf, warum (zum Beispiel: der Preis hat sich stärker geändert als erlaubt, oder der Artikel wird nicht mehr verkauft); das Bargeld eines abgelehnten Verkaufs bleibt in der Kassenzählung. Wurde die Sitzung inzwischen geschlossen, sagt die Kasse: „Die Sitzung wurde geschlossen: Diese Verkäufe bleiben für eine Leitung auf dem Gerät.“ Die Verkäufe bleiben auf dem Gerät, bis eine Leitung sie bearbeitet hat.
 
 Drei Einstellungen des Betriebs begrenzen, was angenommen wird: **Die Kasse darf ohne Verbindung verkaufen für**, **Verkäufe ohne Verbindung je Kassensitzung höchstens** und **Der Preis eines Verkaufs ohne Verbindung darf abweichen um**. Sind die Offline-Daten des Geräts nicht lesbar, wird offline nichts verkauft, und die Kasse sagt, warum. Daten einer neueren Version der App warten, bis die App aktualisiert ist: Nichts wird verworfen. Hat der Speicher des Geräts nicht geantwortet, versucht **Erneut lesen** es noch einmal. Lesbare, aber nicht stimmige Daten repariert eine Leitung mit **Offline-Daten reparieren**: Jeder unterscheidbare Verkauf bleibt einmal erhalten und wird gesendet, zwei verschiedene Verkäufe unter einer Nummer werden zurückgehalten. Gar nicht lesbare Daten verwirft eine Leitung mit **Offline-Daten verwerfen**, nach einer Warnung: Die Verkäufe darin werden nicht gesendet. Vor einer Reparatur oder einem Verwerfen werden die Daten so, wie sie waren, mit der entscheidenden Person auf dem Gerät beiseitegelegt; ist dafür kein Platz, wird nichts verworfen. Reparieren oder verwerfen kann nur, wer die Kassen gestalten darf; eine Kassenkraft erfährt, dass eine Leitung entscheidet.
+
+**Wo die Verkäufe liegen und was geprüft ist.** Einen Verkauf behalten, die App neu öffnen, zwei offene Fenster und die Reparatur wurden auf dem Speicher ausprobiert, den die App wirklich benutzt:
+
+| Gerät | Gespeichert in | Geprüft |
+| --- | --- | --- |
+| Chrome | im Speicher des Browsers, verschlüsselt | automatisch, bei jeder Änderung der App |
+| Edge auf einem Mac | im Speicher des Browsers, verschlüsselt | von Hand |
+| Safari und Firefox | im Speicher des Browsers, verschlüsselt | noch nicht |
+| Die App auf Android, iPhone und iPad | im Schlüsselspeicher des Geräts | noch nicht |
+| Die App auf einem Mac-, Windows- oder Linux-Computer | im Schlüsselspeicher des Geräts | noch nicht |
+
+Wo „noch nicht“ steht, gelten dieselben Regeln; probieren Sie es einmal mit einem kleinen Verkauf aus, bevor Sie sich darauf verlassen.
 
 <!-- anchor: user.money.till.receipts -->
 ### Belege und Kartenantworten an der Kasse

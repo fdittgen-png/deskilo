@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.take_on_written_alike(p_workspace uuid, p_kind
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  with entered as (
+  with entered as materialized (
     select r.id, n.alike, n.value
       from public.take_on_rows r
       cross join lateral (values
@@ -14,7 +14,7 @@ AS $function$
         ('name', public.take_on_alike(concat(r.data ->> 'first_name', r.data ->> 'last_name'))),
         ('email', lower(btrim(r.data ->> case when p_kind = 'customers' then 'email' else 'contact' end)))) n(alike, value)
      where r.id = any (p_rows)
-  ), held as (
+  ), held as materialized (
     select p.member_id record_id, n.alike, n.value,
            case when m.status = 'customer' then 'customer' when m.status = 'exited' then 'former_member'
                 when m.origin = 'guest' and m.user_id is null then 'client' else 'member' end as kind

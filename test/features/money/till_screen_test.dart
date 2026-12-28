@@ -377,8 +377,8 @@ void main() {
       });
 
       testWidgets('#4184 a country the registry does not name supports nothing and says so', (tester) async {
-        await _open(tester, DemoTill(country: 'GB', currency: 'GBP', vatPercent: 20), size);
-        expect(find.text(_en.tillReadinessUnknownCountry('GB')), findsOneWidget);
+        await _open(tester, DemoTill(country: 'IE', currency: 'EUR', vatPercent: 23), size);
+        expect(find.text(_en.tillReadinessUnknownCountry('IE')), findsOneWidget);
         expect(find.byKey(const ValueKey('till-key-demo-item-milk')), findsNothing);
       });
 

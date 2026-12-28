@@ -13021,6 +13021,16 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String counterPaymentListed(String number) {
+    return 'Pagamento di fattura $number';
+  }
+
+  @override
+  String counterPaymentListedBack(String number, String original) {
+    return 'Pagamento di fattura $number, storna $original';
+  }
+
+  @override
   String get counterPaymentReverse => 'Storna questo pagamento';
 
   @override
@@ -69464,6 +69474,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le fatture non le vengono mostrate.';
 
   @override
+  String stockTraceCostWithVat(String amount, String vat) {
+    return 'La merce costa ora $amount, di cui $vat di IVA che non si può detrarre.';
+  }
+
+  @override
   String stockTraceLotCostKnown(String amount) {
     return 'Costo del lotto: $amount';
   }
@@ -69484,7 +69499,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockTraceNote =>
-      'Si mostra solo ciò che è registrato: nulla viene abbinato per nome, data o importo. Collegare una fattura non cambia mai quanto costa la merce.';
+      'Si mostra solo ciò che è registrato: nulla viene abbinato per nome, data o importo. La fattura di un ordine aggiunge l’IVA che non si può detrarre alla merce collocata a un prezzo d’ordine senza IVA; un costo che Lei ha inserito resta com’è.';
 
   @override
   String stockTraceOrder(String reference, String supplier) {
@@ -76360,6 +76375,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String tillReceiptPaidLine(String tender, String amount) {
     return '$tender: $amount';
+  }
+
+  @override
+  String tillReceiptPaymentBack(String number) {
+    return 'Pagamento della fattura $number stornato';
+  }
+
+  @override
+  String tillReceiptPaysInvoice(String number) {
+    return 'Pagamento della fattura $number';
   }
 
   @override

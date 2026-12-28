@@ -26,6 +26,9 @@ class FaultyOfflineStore implements OfflineStore {
   /// Reads that fail, from now on, until set back.
   bool readFails = false;
 
+  /// While set, a compare-and-write waits for it: the device is slow, and other things happen before the write lands.
+  Future<void>? slow;
+
   int writes = 0;
   int wipes = 0;
 
@@ -47,6 +50,7 @@ class FaultyOfflineStore implements OfflineStore {
   // compares and writes in one step, as one device's store does; the write's faults are those of [write]
   @override
   Future<bool> writeIf(String? expected, String json) async {
+    if (slow case final wait?) await wait;
     if (readFails) throw StateError('storage unavailable');
     if (text != expected) return false;
     await write(json);

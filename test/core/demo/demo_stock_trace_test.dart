@@ -8,10 +8,13 @@
 import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/demo/data/purchase_order_repository.dart';
+import 'package:deskilo/core/demo/data/purchase_repository.dart';
 import 'package:deskilo/core/demo/demo_link.dart';
 import 'package:deskilo/core/demo/demo_persona.dart';
 import 'package:deskilo/core/demo/demo_space_ids.dart';
+import 'package:deskilo/features/money/domain/purchase.dart';
 import 'package:deskilo/features/money/providers/purchase_order_providers.dart';
+import 'package:deskilo/features/money/providers/purchase_providers.dart';
 import 'package:deskilo/features/stock/domain/stock_receiving.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -77,6 +80,44 @@ void main() {
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(find.byKey(const ValueKey('stock-trace-not-linked')), 200, scrollable: find.byType(Scrollable).first);
     expect(find.byKey(const ValueKey('stock-trace-not-linked')), findsOneWidget);
+  });
+
+  testWidgets('goods at the price of their order say the VAT that cannot be deducted once a bill of the order says it', (tester) async {
+    final container = await _open(tester, persona: DemoPersona.owner, to: '/reserve');
+    final places = {for (final p in await container.read(stockConfigCommandsProvider).places(demoFirstSpaceId)) p.code: p.id};
+    final done = await container.read(stockReceivingCommandsProvider).putAway(demoFirstSpaceId, 'demo-receipt-4', [
+      PutAwayAllocation(lineNo: 1, quantity: '40', locationId: places['MAIN']!, cost: const PutAwayCost.orderPrice()),
+    ], 'req-cost');
+    final movement = done.allocations.single.movementId;
+    final line = find.byKey(const ValueKey('stock-trace-cost-with-vat'));
+    container.read(routerProvider).go('/stock/movements/$movement');
+    await tester.pumpAndSettle();
+    expect(line, findsNothing, reason: 'the bill of the order is deducted in full');
+
+    // the same bill, of a business that deducts nothing of it
+    final orders = container.read(purchaseOrderRepositoryProvider) as FakePurchaseOrderRepository;
+    final order = orders.orders.firstWhere((o) => o.id == orders.receipts.firstWhere((r) => r.id == 'demo-receipt-4').orderId);
+    final beans = order.lines.first;
+    orders.billOrders.removeWhere((_, o) => o == order.id);
+    (container.read(purchaseRepositoryProvider) as FakePurchaseRepository).addApprovedBill(
+      PurchaseDetail(
+        summary: PurchaseSummary(id: 'bill-kept-vat', kind: PurchaseKind.bill, state: PurchaseState.approved, category: '', reference: 'KV-1', currency: 'EUR', grossCents: beans.netCents + beans.vatCents),
+        revision: 1,
+        sources: const [],
+        lines: [
+          PurchaseLine(lineNo: 1, description: beans.description, serviceId: beans.serviceId, netCents: beans.netCents, taxCents: beans.vatCents, grossCents: beans.netCents + beans.vatCents, recoverableTaxCents: 0, recognitionKind: 'stock'),
+        ],
+      ),
+      order.supplierId,
+    );
+    orders.billOrders['bill-kept-vat'] = order.id;
+    container.read(routerProvider).go('/stock');
+    await tester.pumpAndSettle();
+    container.invalidate(stockTraceProvider);
+    container.read(routerProvider).go('/stock/movements/$movement');
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(line, 200, scrollable: find.byType(Scrollable).first);
+    expect(line, findsOneWidget);
   });
 
   testWidgets('a member who may not see what goods cost is turned away from the value page', (tester) async {

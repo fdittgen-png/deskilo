@@ -19258,6 +19258,18 @@ abstract class AppLocalizations {
   /// **'Only {held} of the {asked} asked for is here. Nothing was sold.'**
   String counterLotsShort(String held, String asked);
 
+  /// the name of a payment of an invoice in the list of receipts. {number} is a reference: the receipt number as printed
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice payment {number}'**
+  String counterPaymentListed(String number);
+
+  /// the name of a payment given back in the list of receipts. {number} is a reference: its receipt; {original} is a reference: the receipt of the payment
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice payment {number}, gives back {original}'**
+  String counterPaymentListedBack(String number, String original);
+
   /// #5031 the action on a payment receipt that reverses the payment of an invoice taken at the till
   ///
   /// In en, this message translates to:
@@ -105329,6 +105341,12 @@ abstract class AppLocalizations {
   /// **'The bills are not shown to you.'**
   String get stockTraceBillsUnavailable;
 
+  /// One line on the page of goods that came in: what they cost now, and how much of that is VAT the business cannot take back; amount and vat arrive formatted with their currency
+  ///
+  /// In en, this message translates to:
+  /// **'The goods cost {amount} now; {vat} of it is VAT that cannot be deducted.'**
+  String stockTraceCostWithVat(String amount, String vat);
+
   /// #4173 the goods trace and the stock value
   ///
   /// In en, this message translates to:
@@ -105362,7 +105380,7 @@ abstract class AppLocalizations {
   /// #4173 the goods trace and the stock value
   ///
   /// In en, this message translates to:
-  /// **'Only what is recorded is shown: nothing is matched on a name, a date or an amount. Linking a bill never changes what the goods cost.'**
+  /// **'Only what is recorded is shown: nothing is matched on a name, a date or an amount. The bill of an order adds the VAT that cannot be deducted to goods put away at an order price without VAT; a cost you entered stays as it is.'**
   String get stockTraceNote;
 
   /// #4173 the goods trace and the stock value
@@ -115310,6 +115328,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{tender}: {amount}'**
   String tillReceiptPaidLine(String tender, String amount);
+
+  /// the receipt that gives a payment of an invoice back. {number} is a reference: the invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of invoice {number} given back'**
+  String tillReceiptPaymentBack(String number);
+
+  /// the receipt of a payment of an invoice: which invoice was paid. {number} is a reference: the invoice number as issued
+  ///
+  /// In en, this message translates to:
+  /// **'Payment of invoice {number}'**
+  String tillReceiptPaysInvoice(String number);
 
   /// #4184 the counter receipt document
   ///
