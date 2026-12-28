@@ -155,7 +155,7 @@ select is(pg_temp.as_user(5, 'select public.workspace_creation_open_v1()'), 'ful
 delete from public.setting_values where key = 'instance.max_businesses';
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by)
 select pg_temp.u(400 + n), 'Forty', 'FR', 'EUR', 'Europe/Paris', pg_temp.u(4) from generate_series(1, greatest(0, 41 - pg_temp.businesses())) n;
--- BEGIN UPGRADE 1487_room_for_businesses.sql
+-- BEGIN UPGRADE 1488_room_for_businesses.sql
 do $do$
 declare
   v_there integer := public.instance_business_count();
