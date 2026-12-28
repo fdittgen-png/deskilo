@@ -69,7 +69,7 @@ HandoverAddressWords shownHandoverAddress(WidgetRef ref, {String? subjectId}) =>
 );
 
 /// The lines of a document's page: how the goods change hands, where they go or that no address is there yet, and the
-/// warning of a delivery to another country. Nothing for a document that says none of it.
+/// delivery term. Nothing for a document that says none of it.
 class DocumentHandoverLines extends ConsumerWidget {
   const DocumentHandoverLines({
     super.key,
@@ -91,15 +91,17 @@ class DocumentHandoverLines extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final words = handoverPrintWords(l10n, handover, lines, shownHandoverAddress(ref, subjectId: subjectId));
-    if (!lines.any((line) => line.suppliesGoods) || words.mode.isEmpty) return const SizedBox.shrink();
+    final term = handover.term;
+    if (!lines.any((line) => line.suppliesGoods) || (words.mode.isEmpty && term == null)) return const SizedBox.shrink();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(words.mode, key: const ValueKey('document-handover'), style: style),
+        if (words.mode.isNotEmpty) Text(words.mode, key: const ValueKey('document-handover'), style: style),
         if (words.address.isNotEmpty)
           Text(words.address, key: const ValueKey('document-handover-address'), style: style)
         else if (handover.mode == DeliveryMode.delivered)
           Text(l10n.handoverAddressMissing, key: const ValueKey('document-handover-no-address'), style: style),
+        if (term != null) Text(l10n.handoverTermLine(term.text), key: const ValueKey('document-handover-term'), style: style),
       ],
     );
   }

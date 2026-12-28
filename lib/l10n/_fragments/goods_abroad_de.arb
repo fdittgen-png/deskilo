@@ -31,5 +31,7 @@
   "goodsAbroadProblemOther": "Es wurde nichts gespeichert. Bitte versuchen Sie es erneut.",
   "goodsAbroadAfterSaving": "Die Bestätigung wird nach dem Speichern abgefragt.",
   "goodsAbroadUnread": "DesKilo konnte nicht prüfen, ob diese Ware in Rechnung gestellt werden kann.",
-  "goodsAbroadAddressGone": "Die gewählte Lieferadresse gehört nicht zu diesem Kunden. Wählen Sie eine andere."
+  "goodsAbroadAddressGone": "Die gewählte Lieferadresse gehört nicht zu diesem Kunden. Wählen Sie eine andere.",
+  "goodsAbroadSenderFromTerm": "Aus der Lieferbedingung {term}. Wählen Sie jemand anderen, wenn die Ware anders verschickt wird.",
+  "goodsAbroadSenderTermOpen": "Nach der Lieferbedingung {term} verschickt der Betrieb die Ware, selbst oder mit einem Spediteur, den er beauftragt. Wählen Sie, was zutrifft."
 }

@@ -33377,6 +33377,26 @@
   "@goodsAbroadSenderField": {
     "description": "Field: who sends the goods"
   },
+  "goodsAbroadSenderFromTerm": "From the delivery term {term}. Choose another sender if the goods go another way.",
+  "@goodsAbroadSenderFromTerm": {
+    "description": "In the sheet that confirms the home VAT, under who sends the goods: the choice was proposed from the delivery term.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "goodsAbroadSenderTermOpen": "By the delivery term {term} the business sends the goods, itself or with a carrier it ordered. Choose which.",
+  "@goodsAbroadSenderTermOpen": {
+    "description": "In that sheet: the delivery term leaves two senders open, so none is proposed.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
   "goodsAbroadTitleOk": "These goods can be invoiced",
   "@goodsAbroadTitleOk": {
     "description": "Heading of the notice: goods abroad, everything is said"
@@ -35068,6 +35088,84 @@
         "description": "how the goods change hands, one of the handoverMode words"
       }
     }
+  },
+  "handoverTermCfr": "We pay the ship to the port; the customer bears the risk once the goods are on board.",
+  "@handoverTermCfr": {
+    "description": "Meaning of the delivery term CFR."
+  },
+  "handoverTermCif": "We pay the ship and the insurance to the port; the customer bears the risk once the goods are on board.",
+  "@handoverTermCif": {
+    "description": "Meaning of the delivery term CIF."
+  },
+  "handoverTermCip": "We pay the carriage and the insurance to the place; the customer bears the risk once the carrier has the goods.",
+  "@handoverTermCip": {
+    "description": "Meaning of the delivery term CIP."
+  },
+  "handoverTermCodeRefused": "This delivery term was not accepted. Choose another one, or None.",
+  "@handoverTermCodeRefused": {
+    "description": "Problem at the field of the delivery term: the server did not take the code."
+  },
+  "handoverTermCpt": "We pay the carriage to the place; the customer bears the risk once the carrier has the goods.",
+  "@handoverTermCpt": {
+    "description": "Meaning of the delivery term CPT."
+  },
+  "handoverTermDap": "We bring the goods to the place; the customer unloads them.",
+  "@handoverTermDap": {
+    "description": "Meaning of the delivery term DAP."
+  },
+  "handoverTermDdp": "We bring the goods to the place and pay the import duties; the customer unloads them.",
+  "@handoverTermDdp": {
+    "description": "Meaning of the delivery term DDP."
+  },
+  "handoverTermDpu": "We bring the goods to the place and unload them.",
+  "@handoverTermDpu": {
+    "description": "Meaning of the delivery term DPU."
+  },
+  "handoverTermExw": "The customer collects the goods at the place and carries them from there.",
+  "@handoverTermExw": {
+    "description": "Meaning of the delivery term EXW."
+  },
+  "handoverTermFas": "We bring the goods to the quay of the port, beside the ship the customer ordered.",
+  "@handoverTermFas": {
+    "description": "Meaning of the delivery term FAS."
+  },
+  "handoverTermFca": "We hand the goods at the place to the carrier the customer ordered.",
+  "@handoverTermFca": {
+    "description": "Meaning of the delivery term FCA."
+  },
+  "handoverTermField": "Delivery term",
+  "@handoverTermField": {
+    "description": "Field of a quote or an order: the delivery term, a code such as DAP with a place."
+  },
+  "handoverTermFob": "We load the goods in the port onto the ship the customer ordered.",
+  "@handoverTermFob": {
+    "description": "Meaning of the delivery term FOB."
+  },
+  "handoverTermHint": "Says who carries the goods how far. It is printed and decides no VAT.",
+  "@handoverTermHint": {
+    "description": "Under that field while no term is chosen."
+  },
+  "handoverTermLine": "Delivery term: {term}",
+  "@handoverTermLine": {
+    "description": "On the page and the printed quote, order and invoice: the delivery term.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "handoverTermNone": "None",
+  "@handoverTermNone": {
+    "description": "Choice of that field: the document names no delivery term."
+  },
+  "handoverTermPlaceField": "Place of the delivery term",
+  "@handoverTermPlaceField": {
+    "description": "Field beside the chosen delivery term: the place it names, such as Lyon."
+  },
+  "handoverTermPlaceMissing": "Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.",
+  "@handoverTermPlaceMissing": {
+    "description": "Problem at the field of the place: it is empty, too long or not on one line."
   },
   "heldClassesNoEngagement": "No hours of {teacher}: this customer has no engagement that runs through your business. Ask the customer to add it.",
   "@heldClassesNoEngagement": {

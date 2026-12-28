@@ -31,5 +31,7 @@
   "goodsAbroadProblemOther": "Rien n’a été enregistré. Veuillez réessayer.",
   "goodsAbroadAfterSaving": "La confirmation est demandée après l’enregistrement.",
   "goodsAbroadUnread": "DesKilo n’a pas pu vérifier si cette marchandise peut être facturée.",
-  "goodsAbroadAddressGone": "L’adresse de livraison choisie n’est pas une adresse de ce client. Choisissez-en une autre."
+  "goodsAbroadAddressGone": "L’adresse de livraison choisie n’est pas une adresse de ce client. Choisissez-en une autre.",
+  "goodsAbroadSenderFromTerm": "D’après la condition de livraison {term}. Choisissez un autre expéditeur si la marchandise part autrement.",
+  "goodsAbroadSenderTermOpen": "Selon la condition de livraison {term}, c’est l’entreprise qui expédie la marchandise, elle-même ou par un transporteur qu’elle commande. Choisissez ce qui convient."
 }

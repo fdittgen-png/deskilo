@@ -71,6 +71,9 @@ class DeliveryTerm {
   /// The names the server gives the two parts when it refuses one.
   static const codeFact = 'delivery_term_code', placeFact = 'delivery_term_place';
 
+  /// Every name by which the server refuses a term: the whole of it, its code or its place.
+  static const facts = {'delivery_term', codeFact, placeFact};
+
   /// The term as a save sends it and as the server keeps it, without blanks around the place.
   Map<String, Object?> toWire() => {'code': code, 'place': place.trim()};
 

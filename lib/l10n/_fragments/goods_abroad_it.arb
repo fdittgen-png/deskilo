@@ -31,5 +31,7 @@
   "goodsAbroadProblemOther": "Non è stato salvato nulla. Riprovi.",
   "goodsAbroadAfterSaving": "La conferma viene chiesta dopo il salvataggio.",
   "goodsAbroadUnread": "DesKilo non ha potuto verificare se questa merce può essere fatturata.",
-  "goodsAbroadAddressGone": "L’indirizzo di consegna scelto non è di questo cliente. Ne scelga un altro."
+  "goodsAbroadAddressGone": "L’indirizzo di consegna scelto non è di questo cliente. Ne scelga un altro.",
+  "goodsAbroadSenderFromTerm": "Dalla condizione di consegna {term}. Scelga un altro mittente se la merce viene spedita diversamente.",
+  "goodsAbroadSenderTermOpen": "Secondo la condizione di consegna {term} è l’azienda a spedire la merce, da sola o con un corriere che incarica. Scelga il caso giusto."
 }

@@ -24872,6 +24872,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsAbroadSenderField => 'Who sends the goods';
 
   @override
+  String goodsAbroadSenderFromTerm(String term) {
+    return 'From the delivery term $term. Choose another sender if the goods go another way.';
+  }
+
+  @override
+  String goodsAbroadSenderTermOpen(String term) {
+    return 'By the delivery term $term the business sends the goods, itself or with a carrier it ordered. Choose which.';
+  }
+
+  @override
   String get goodsAbroadTitleOk => 'These goods can be invoiced';
 
   @override
@@ -26180,6 +26190,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String handoverModeUnsaid(String mode) {
     return 'Without a choice: $mode';
   }
+
+  @override
+  String get handoverTermCfr =>
+      'We pay the ship to the port; the customer bears the risk once the goods are on board.';
+
+  @override
+  String get handoverTermCif =>
+      'We pay the ship and the insurance to the port; the customer bears the risk once the goods are on board.';
+
+  @override
+  String get handoverTermCip =>
+      'We pay the carriage and the insurance to the place; the customer bears the risk once the carrier has the goods.';
+
+  @override
+  String get handoverTermCodeRefused =>
+      'This delivery term was not accepted. Choose another one, or None.';
+
+  @override
+  String get handoverTermCpt =>
+      'We pay the carriage to the place; the customer bears the risk once the carrier has the goods.';
+
+  @override
+  String get handoverTermDap =>
+      'We bring the goods to the place; the customer unloads them.';
+
+  @override
+  String get handoverTermDdp =>
+      'We bring the goods to the place and pay the import duties; the customer unloads them.';
+
+  @override
+  String get handoverTermDpu =>
+      'We bring the goods to the place and unload them.';
+
+  @override
+  String get handoverTermExw =>
+      'The customer collects the goods at the place and carries them from there.';
+
+  @override
+  String get handoverTermFas =>
+      'We bring the goods to the quay of the port, beside the ship the customer ordered.';
+
+  @override
+  String get handoverTermFca =>
+      'We hand the goods at the place to the carrier the customer ordered.';
+
+  @override
+  String get handoverTermField => 'Delivery term';
+
+  @override
+  String get handoverTermFob =>
+      'We load the goods in the port onto the ship the customer ordered.';
+
+  @override
+  String get handoverTermHint =>
+      'Says who carries the goods how far. It is printed and decides no VAT.';
+
+  @override
+  String handoverTermLine(String term) {
+    return 'Delivery term: $term';
+  }
+
+  @override
+  String get handoverTermNone => 'None';
+
+  @override
+  String get handoverTermPlaceField => 'Place of the delivery term';
+
+  @override
+  String get handoverTermPlaceMissing =>
+      'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.';
 
   @override
   String heldClassesNoEngagement(String teacher) {

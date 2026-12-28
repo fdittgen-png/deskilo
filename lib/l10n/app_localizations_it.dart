@@ -25077,6 +25077,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get goodsAbroadSenderField => 'Chi spedisce la merce';
 
   @override
+  String goodsAbroadSenderFromTerm(String term) {
+    return 'Dalla condizione di consegna $term. Scelga un altro mittente se la merce viene spedita diversamente.';
+  }
+
+  @override
+  String goodsAbroadSenderTermOpen(String term) {
+    return 'Secondo la condizione di consegna $term è l’azienda a spedire la merce, da sola o con un corriere che incarica. Scelga il caso giusto.';
+  }
+
+  @override
   String get goodsAbroadTitleOk => 'Questa merce può essere fatturata';
 
   @override
@@ -26392,6 +26402,76 @@ class AppLocalizationsIt extends AppLocalizations {
   String handoverModeUnsaid(String mode) {
     return 'Senza scelta: $mode';
   }
+
+  @override
+  String get handoverTermCfr =>
+      'Paghiamo la nave fino al porto; il cliente si assume il rischio da quando la merce è a bordo.';
+
+  @override
+  String get handoverTermCif =>
+      'Paghiamo la nave e l’assicurazione fino al porto; il cliente si assume il rischio da quando la merce è a bordo.';
+
+  @override
+  String get handoverTermCip =>
+      'Paghiamo il trasporto e l’assicurazione fino al luogo; il cliente si assume il rischio da quando il corriere ha la merce.';
+
+  @override
+  String get handoverTermCodeRefused =>
+      'Questa condizione di consegna non è stata accettata. Ne scelga un’altra o Nessuna.';
+
+  @override
+  String get handoverTermCpt =>
+      'Paghiamo il trasporto fino al luogo; il cliente si assume il rischio da quando il corriere ha la merce.';
+
+  @override
+  String get handoverTermDap =>
+      'Portiamo la merce fino al luogo; il cliente la scarica.';
+
+  @override
+  String get handoverTermDdp =>
+      'Portiamo la merce fino al luogo e paghiamo i dazi all’importazione; il cliente la scarica.';
+
+  @override
+  String get handoverTermDpu =>
+      'Portiamo la merce fino al luogo e la scarichiamo.';
+
+  @override
+  String get handoverTermExw =>
+      'Il cliente ritira la merce nel luogo e la trasporta da lì.';
+
+  @override
+  String get handoverTermFas =>
+      'Portiamo la merce sulla banchina del porto, accanto alla nave incaricata dal cliente.';
+
+  @override
+  String get handoverTermFca =>
+      'Consegniamo la merce nel luogo al corriere incaricato dal cliente.';
+
+  @override
+  String get handoverTermField => 'Condizione di consegna';
+
+  @override
+  String get handoverTermFob =>
+      'Carichiamo la merce nel porto sulla nave incaricata dal cliente.';
+
+  @override
+  String get handoverTermHint =>
+      'Dice chi porta la merce e fin dove. Viene stampata e non decide alcuna IVA.';
+
+  @override
+  String handoverTermLine(String term) {
+    return 'Condizione di consegna: $term';
+  }
+
+  @override
+  String get handoverTermNone => 'Nessuna';
+
+  @override
+  String get handoverTermPlaceField => 'Luogo della condizione di consegna';
+
+  @override
+  String get handoverTermPlaceMissing =>
+      'Inserisca il luogo della condizione di consegna, per esempio Lione, su una riga di al massimo 80 caratteri.';
 
   @override
   String heldClassesNoEngagement(String teacher) {

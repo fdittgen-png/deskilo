@@ -48,6 +48,7 @@ import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/start_customer.dart';
+import '../widgets/delivery_term_field.dart' show DeliveryTermStops;
 import '../widgets/document_handover_field.dart';
 import '../widgets/goods_abroad_form_notice.dart';
 import '../widgets/seller_facts_way.dart';
@@ -123,6 +124,10 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
     // #4996 -- a refused line number is said under its field; nothing is sent while one stands
     if (_form.doc.hasNumberProblem) {
       _form.said = context.l10n.lineNumberFix;
+      return false;
+    }
+    if (_form.doc.termStops(context.l10n, _form.handover) case final said?) {
+      _form.said = said;
       return false;
     }
     _form.doc.sortByNumber();
@@ -434,6 +439,7 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           subjectId: doc.subject,
           handover: _form.handover,
           isNew: _form.version == null,
+          termRefused: doc.termRefused,
           onChanged: locked
               ? null
               : (handover) => _form

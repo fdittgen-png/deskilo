@@ -163,5 +163,25 @@
   "goodsAbroadAddressGone": "The delivery address chosen is not one of this customer’s. Choose another one.",
   "@goodsAbroadAddressGone": {
     "description": "In the form of a quote or an order, when the address chosen belongs to another customer or is archived"
+  },
+  "goodsAbroadSenderFromTerm": "From the delivery term {term}. Choose another sender if the goods go another way.",
+  "@goodsAbroadSenderFromTerm": {
+    "description": "In the sheet that confirms the home VAT, under who sends the goods: the choice was proposed from the delivery term.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "goodsAbroadSenderTermOpen": "By the delivery term {term} the business sends the goods, itself or with a carrier it ordered. Choose which.",
+  "@goodsAbroadSenderTermOpen": {
+    "description": "In that sheet: the delivery term leaves two senders open, so none is proposed.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
   }
 }

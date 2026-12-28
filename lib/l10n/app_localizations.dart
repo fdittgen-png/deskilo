@@ -38425,6 +38425,18 @@ abstract class AppLocalizations {
   /// **'Who sends the goods'**
   String get goodsAbroadSenderField;
 
+  /// In the sheet that confirms the home VAT, under who sends the goods: the choice was proposed from the delivery term.
+  ///
+  /// In en, this message translates to:
+  /// **'From the delivery term {term}. Choose another sender if the goods go another way.'**
+  String goodsAbroadSenderFromTerm(String term);
+
+  /// In that sheet: the delivery term leaves two senders open, so none is proposed.
+  ///
+  /// In en, this message translates to:
+  /// **'By the delivery term {term} the business sends the goods, itself or with a carrier it ordered. Choose which.'**
+  String goodsAbroadSenderTermOpen(String term);
+
   /// Heading of the notice: goods abroad, everything is said
   ///
   /// In en, this message translates to:
@@ -40183,6 +40195,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Without a choice: {mode}'**
   String handoverModeUnsaid(String mode);
+
+  /// Meaning of the delivery term CFR.
+  ///
+  /// In en, this message translates to:
+  /// **'We pay the ship to the port; the customer bears the risk once the goods are on board.'**
+  String get handoverTermCfr;
+
+  /// Meaning of the delivery term CIF.
+  ///
+  /// In en, this message translates to:
+  /// **'We pay the ship and the insurance to the port; the customer bears the risk once the goods are on board.'**
+  String get handoverTermCif;
+
+  /// Meaning of the delivery term CIP.
+  ///
+  /// In en, this message translates to:
+  /// **'We pay the carriage and the insurance to the place; the customer bears the risk once the carrier has the goods.'**
+  String get handoverTermCip;
+
+  /// Problem at the field of the delivery term: the server did not take the code.
+  ///
+  /// In en, this message translates to:
+  /// **'This delivery term was not accepted. Choose another one, or None.'**
+  String get handoverTermCodeRefused;
+
+  /// Meaning of the delivery term CPT.
+  ///
+  /// In en, this message translates to:
+  /// **'We pay the carriage to the place; the customer bears the risk once the carrier has the goods.'**
+  String get handoverTermCpt;
+
+  /// Meaning of the delivery term DAP.
+  ///
+  /// In en, this message translates to:
+  /// **'We bring the goods to the place; the customer unloads them.'**
+  String get handoverTermDap;
+
+  /// Meaning of the delivery term DDP.
+  ///
+  /// In en, this message translates to:
+  /// **'We bring the goods to the place and pay the import duties; the customer unloads them.'**
+  String get handoverTermDdp;
+
+  /// Meaning of the delivery term DPU.
+  ///
+  /// In en, this message translates to:
+  /// **'We bring the goods to the place and unload them.'**
+  String get handoverTermDpu;
+
+  /// Meaning of the delivery term EXW.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer collects the goods at the place and carries them from there.'**
+  String get handoverTermExw;
+
+  /// Meaning of the delivery term FAS.
+  ///
+  /// In en, this message translates to:
+  /// **'We bring the goods to the quay of the port, beside the ship the customer ordered.'**
+  String get handoverTermFas;
+
+  /// Meaning of the delivery term FCA.
+  ///
+  /// In en, this message translates to:
+  /// **'We hand the goods at the place to the carrier the customer ordered.'**
+  String get handoverTermFca;
+
+  /// Field of a quote or an order: the delivery term, a code such as DAP with a place.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery term'**
+  String get handoverTermField;
+
+  /// Meaning of the delivery term FOB.
+  ///
+  /// In en, this message translates to:
+  /// **'We load the goods in the port onto the ship the customer ordered.'**
+  String get handoverTermFob;
+
+  /// Under that field while no term is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Says who carries the goods how far. It is printed and decides no VAT.'**
+  String get handoverTermHint;
+
+  /// On the page and the printed quote, order and invoice: the delivery term.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery term: {term}'**
+  String handoverTermLine(String term);
+
+  /// Choice of that field: the document names no delivery term.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get handoverTermNone;
+
+  /// Field beside the chosen delivery term: the place it names, such as Lyon.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of the delivery term'**
+  String get handoverTermPlaceField;
+
+  /// Problem at the field of the place: it is empty, too long or not on one line.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.'**
+  String get handoverTermPlaceMissing;
 
   /// Beside a customer that shares hours: none can be shown for this teacher, because the customer has no engagement through the reading business.
   ///

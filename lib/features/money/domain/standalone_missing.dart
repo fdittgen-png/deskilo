@@ -179,6 +179,11 @@ enum SalesDocumentFact {
   /// The choice of the addresses, or the one the goods go to.
   addresses('addresses'),
   deliveryAddress('delivery_address'),
+
+  /// The delivery term, its code or its place.
+  deliveryTerm('delivery_term'),
+  deliveryTermCode('delivery_term_code'),
+  deliveryTermPlace('delivery_term_place'),
   unknown('');
 
   const SalesDocumentFact(this.wire);

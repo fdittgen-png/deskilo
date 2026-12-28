@@ -77,5 +77,83 @@
   "settingHintSalesDefaultDeliveryMode": "Taken by a new quote or order that does not say it itself. A retail order is handed over at the counter.",
   "@settingHintSalesDefaultDeliveryMode": {
     "description": "Hint of that setting."
+  },
+  "handoverTermField": "Delivery term",
+  "@handoverTermField": {
+    "description": "Field of a quote or an order: the delivery term, a code such as DAP with a place."
+  },
+  "handoverTermNone": "None",
+  "@handoverTermNone": {
+    "description": "Choice of that field: the document names no delivery term."
+  },
+  "handoverTermHint": "Says who carries the goods how far. It is printed and decides no VAT.",
+  "@handoverTermHint": {
+    "description": "Under that field while no term is chosen."
+  },
+  "handoverTermPlaceField": "Place of the delivery term",
+  "@handoverTermPlaceField": {
+    "description": "Field beside the chosen delivery term: the place it names, such as Lyon."
+  },
+  "handoverTermPlaceMissing": "Enter the place of the delivery term, for example Lyon, on one line of at most 80 characters.",
+  "@handoverTermPlaceMissing": {
+    "description": "Problem at the field of the place: it is empty, too long or not on one line."
+  },
+  "handoverTermCodeRefused": "This delivery term was not accepted. Choose another one, or None.",
+  "@handoverTermCodeRefused": {
+    "description": "Problem at the field of the delivery term: the server did not take the code."
+  },
+  "handoverTermLine": "Delivery term: {term}",
+  "@handoverTermLine": {
+    "description": "On the page and the printed quote, order and invoice: the delivery term.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "handoverTermExw": "The customer collects the goods at the place and carries them from there.",
+  "@handoverTermExw": {
+    "description": "Meaning of the delivery term EXW."
+  },
+  "handoverTermFca": "We hand the goods at the place to the carrier the customer ordered.",
+  "@handoverTermFca": {
+    "description": "Meaning of the delivery term FCA."
+  },
+  "handoverTermCpt": "We pay the carriage to the place; the customer bears the risk once the carrier has the goods.",
+  "@handoverTermCpt": {
+    "description": "Meaning of the delivery term CPT."
+  },
+  "handoverTermCip": "We pay the carriage and the insurance to the place; the customer bears the risk once the carrier has the goods.",
+  "@handoverTermCip": {
+    "description": "Meaning of the delivery term CIP."
+  },
+  "handoverTermDap": "We bring the goods to the place; the customer unloads them.",
+  "@handoverTermDap": {
+    "description": "Meaning of the delivery term DAP."
+  },
+  "handoverTermDpu": "We bring the goods to the place and unload them.",
+  "@handoverTermDpu": {
+    "description": "Meaning of the delivery term DPU."
+  },
+  "handoverTermDdp": "We bring the goods to the place and pay the import duties; the customer unloads them.",
+  "@handoverTermDdp": {
+    "description": "Meaning of the delivery term DDP."
+  },
+  "handoverTermFas": "We bring the goods to the quay of the port, beside the ship the customer ordered.",
+  "@handoverTermFas": {
+    "description": "Meaning of the delivery term FAS."
+  },
+  "handoverTermFob": "We load the goods in the port onto the ship the customer ordered.",
+  "@handoverTermFob": {
+    "description": "Meaning of the delivery term FOB."
+  },
+  "handoverTermCfr": "We pay the ship to the port; the customer bears the risk once the goods are on board.",
+  "@handoverTermCfr": {
+    "description": "Meaning of the delivery term CFR."
+  },
+  "handoverTermCif": "We pay the ship and the insurance to the port; the customer bears the risk once the goods are on board.",
+  "@handoverTermCif": {
+    "description": "Meaning of the delivery term CIF."
   }
 }

@@ -53,6 +53,7 @@ import '../standalone/line_pricing.dart';
 import '../standalone/line_wanted_field.dart';
 import '../standalone/numbered_lines.dart';
 import '../standalone/start_customer.dart';
+import '../widgets/delivery_term_field.dart' show DeliveryTermStops;
 import '../widgets/goods_abroad_form_notice.dart';
 import 'money_view_data.dart';
 
@@ -127,6 +128,10 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     // #4996 -- a refused line number is said under its field; nothing is sent while one stands
     if (_form.doc.hasNumberProblem) {
       _form.said = context.l10n.lineNumberFix;
+      return false;
+    }
+    if (_form.doc.termStops(context.l10n, _form.header.handover) case final said?) {
+      _form.said = said;
       return false;
     }
     _form.doc.sortByNumber();
@@ -368,7 +373,7 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
     final offersOneTime = MoneyViewData.gates(ref).oneTimeCustomersOn && !_form.typeFixed &&
         (_form.orderId == null || (own?.oneTime ?? false));
     final projects = _proposeProject(workspaceId, today);
-    final scope = (workspaceId: workspaceId, subjectId: doc.subject, orderId: _form.orderId, typeFixed: _form.typeFixed);
+    final scope = (workspaceId: workspaceId, subjectId: doc.subject, orderId: _form.orderId, typeFixed: _form.typeFixed, termRefused: doc.termRefused);
     // The long task's column holds the form; at the desk the summary stands beside it, below that after the fields.
     // built whole, so a message can lead to a line that is out of view
     return SingleChildScrollView(

@@ -25,7 +25,13 @@ class QuoteEditorForm extends ChangeNotifier {
   DateTime? wantedOn;
 
   /// How the goods change hands and where they go.
-  DocumentHandover handover = const DocumentHandover();
+  DocumentHandover get handover => _handover;
+  DocumentHandover _handover = const DocumentHandover();
+  set handover(DocumentHandover handover) {
+    // another term is entered: what stopped the last save holds no longer
+    if (handover.term != _handover.term) doc.termRefused = null;
+    _handover = handover;
+  }
 
   /// What was said about the home VAT of the quote's goods, as the server last answered.
   List<GoodsHomeVatSaid> goodsSaid = const [];

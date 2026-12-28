@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../domain/customer_order.dart';
+import '../../domain/delivery_term.dart';
 import '../standalone/document_composer.dart';
 import '../standalone/line_asks.dart';
 import '../standalone/line_pricing.dart';
@@ -29,7 +30,11 @@ class OrderEditorForm extends ChangeNotifier {
   set header(CustomerOrderHeader header) {
     // the order's own word on its charges changed: what a refusal said of it holds no longer
     if (header.policies.deliveryCharges != _header.policies.deliveryCharges) doc.charges.refusedBy = null;
-    _header = header;
+    // another term is entered: what stopped the last save holds no longer
+    if (header.handover.term != _header.handover.term) doc.termRefused = null;
+    // a return asks for no term, so one half typed before would stop its save without a field to say so
+    final halfTyped = header.type == OrderType.returnOrder && header.handover.term?.refused == DeliveryTerm.placeFact;
+    _header = halfTyped ? header.withHandover(header.handover.withTerm(null)) : header;
   }
 
   /// Whether the order's kind is fixed: it is once the order was confirmed.
