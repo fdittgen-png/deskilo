@@ -10,10 +10,6 @@
 -- the match history says it is reconstructed. Rolled back.
 begin;
 select plan(13);
--- The payments of this file are records of the time before a payment counted on the day the money came (935 has that rule): it is
--- switched off, so they are written, and must be read, as they were.
-alter table public.invoice_match_payments disable trigger invoice_match_payments_dated;
-alter table public.events disable trigger invoice_part_dated_on_approval;
 
 create or replace function pg_temp.seed() returns void language plpgsql as $seed$
 declare
@@ -108,6 +104,8 @@ select pg_temp.as_owner(format('select public.match_invoice(%L, %L, ''exact'', '
 update public.invoice_matches set status = 'pending' where workspace_id = current_setting('pe.ws')::uuid;
 update public.events set status = 'pending'
  where id in (select event_id from public.invoice_match_payments where workspace_id = current_setting('pe.ws')::uuid);
+-- a part that waits has no moment of its entry yet: its approval gives it one
+update public.invoice_match_payments set booked_at = null where workspace_id = current_setting('pe.ws')::uuid;
 set local session_replication_role = replica;
 update public.invoices set issued_at = now() - interval '20 days' where id = pg_temp.id('inv', 'PE-A');
 update public.invoices set issued_at = now() - interval '10 days' where id = pg_temp.id('inv', 'PE-Y');
@@ -126,15 +124,15 @@ set local session_replication_role = origin;
 
 select is(pg_temp.holds(current_date - 20, current_date - 8), 'EUR:true JPY:true',
   'days -20 to -8: opening + movements = closing per currency, and both ends are the open-items statements');
-select is(pg_temp.holds(current_date - 7, current_date), 'EUR:true JPY:true',
-  'days -7 to today: the same; the yen, open without a movement, keeps its own statement');
+select is(pg_temp.holds(current_date - 7, current_date), 'JPY:true',
+  'days -7 to today: the yen, open without a movement, keeps its own statement; the euros are settled and have none');
 select is(pg_temp.moves(current_date - 20, current_date - 8, 'EUR'),
-  'invoice PE-A 1000 on -20 own -20, payment PA -1000 on -15 own -15, allocated PA 1000 on -12 own -15',
-  'the invoice, the payment, and its allocation awaiting approval: the invoice stays due at the end of the period');
-select is((pg_temp.period(current_date - 20, current_date - 8) -> 'currencies' -> 0 ->> 'closing_cents')::int, 1000,
-  'so the period closes with the invoice due in full, as the open-items statement of day -8 says');
-select is(pg_temp.moves(current_date - 7, current_date, 'EUR'), 'paid PE-A -1000 on -5 own -15',
-  'the approval is in the period of the decision, with the payment''s own date on its line');
+  'invoice PE-A 1000 on -20 own -20, paid PE-A -1000 on -15 own -15',
+  'the invoice, and its payment on the day the money came, although it was approved on day -5');
+select is((pg_temp.period(current_date - 20, current_date - 8) -> 'currencies' -> 0 ->> 'closing_cents')::int, 0,
+  'so the period closes with nothing due, as the open-items statement of day -8 says');
+select is(pg_temp.moves(current_date - 7, current_date, 'EUR'), null,
+  'the period of the decision has no movement: the payment counts on its own day');
 select is(pg_temp.moves(current_date - 20, current_date - 8, 'JPY'), 'invoice PE-Y 5000 on -10 own -10',
   'the yen has its own statement, in whole yen, nothing added to the euros');
 select ok((select bool_and(jsonb_array_length(c -> 'movements') = 0 and c ->> 'opening_cents' = c ->> 'closing_cents')

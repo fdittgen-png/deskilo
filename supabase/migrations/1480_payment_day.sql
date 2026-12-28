@@ -130,17 +130,20 @@ create function public.invoice_members_counted_payments_at(p_workspace_id uuid, 
 returns setof public.invoice_match_payments language plpgsql stable security definer set search_path = public as $fn$
 begin
   return query
-  with counted as materialized (
+  with known as materialized (
+    select h.* from public.invoice_members_match_payments_at(p_workspace_id, p_member_ids, p_cutoff) h
+  ), counted as materialized (
     select p.* from public.invoice_match_payments p
      where p.workspace_id = p_workspace_id and p.booked_at is not null and p.matched_at < p_cutoff
+       -- what the history holds is read from it, so the period check still sees a part that was changed behind it
+       and not exists (select 1 from known k where k.id = p.id and k.booked_at is not null)
        and (p.invoice_id = any (array(select i.id from public.invoices i where i.workspace_id = p_workspace_id and i.member_id = any (p_member_ids)))
             or p.payment_ledger_id = any (array(select le.id from public.ledger_entries le
                                                  where le.workspace_id = p_workspace_id and le.member_id = any (p_member_ids) and le.kind = 'credit')))
   )
   select c.* from counted c
   union all
-  select h.* from public.invoice_members_match_payments_at(p_workspace_id, p_member_ids, p_cutoff) h
-   where not exists (select 1 from counted c where c.id = h.id);
+  select k.* from known k where not exists (select 1 from counted c where c.id = k.id);
 end
 $fn$;
 revoke execute on function public.invoice_members_counted_payments_at(uuid, uuid[], timestamptz) from public, anon, authenticated;
@@ -267,6 +270,9 @@ $new$,
   $new$case when v_pay.id = v_first or v_pay.booked_at is not null then v_pay.matched_at$new$,
   $old$case when v_named then v_line.matched_at else$old$,
   $new$case when v_named and v_pay.booked_at is null then v_line.matched_at else$new$,
+  -- a dated part of a closed month stays where it is when a later one goes: the books read each part from its own day
+  $old$or (v_rest.invoice_id is not null and public.book_period_closed(p_ws,$old$,
+  $new$or (v_rest.invoice_id is not null and v_rest.booked_at is null and public.book_period_closed(p_ws,$new$,
   $old$select p.invoice_id, e.actor_member_id, p.matched_at into v_next,$old$,
   $new$select p.invoice_id, e.actor_member_id, coalesce(p.booked_at, p.matched_at) into v_next,$new$,
   $old$     order by p.matched_at desc, p.id desc limit 1;$old$,
@@ -276,7 +282,21 @@ select pg_temp.patch('public.counter_invoice_payment_reverse_v1(uuid, uuid, uuid
   $new$where p.invoice_id = v_inv.id
    order by coalesce(p.booked_at, p.matched_at), p.matched_at, p.id limit 1;$new$,
   $old$case when p.id = v_first then p.matched_at$old$,
-  $new$case when p.id = v_first or p.booked_at is not null then p.matched_at$new$]);
+  $new$case when p.id = v_first or p.booked_at is not null then p.matched_at$new$,
+  $old$or (v_rest.invoice_id is not null and public.book_period_closed(p_workspace_id,$old$,
+  $new$or (v_rest.invoice_id is not null and v_rest.booked_at is null and public.book_period_closed(p_workspace_id,$new$]);
+-- The guard of the closed books lets the match of an invoice fall back into a closed period only so: a payment of an open day goes, and
+-- the match takes the day of a dated part that stays. Nothing of the closed period moves, because that part counted there already.
+select pg_temp.patch('public.book_period_match_guard()', array[
+  $old$     and public.book_period_closed(new.workspace_id, public.book_local_day(new.workspace_id, v_at)) then
+    raise exception 'this payment is dated inside a closed period of the books: it is booked in the open period';$old$,
+  $new$     and public.book_period_closed(new.workspace_id, public.book_local_day(new.workspace_id, v_at))
+     and not (tg_op = 'UPDATE' and new.writeoff_at is null and old.writeoff_at is null and new.paid_cents < old.paid_cents
+              and not public.book_period_closed(old.workspace_id, public.book_local_day(old.workspace_id, old.matched_at))
+              and exists (select 1 from public.invoice_match_payments p
+                           where p.invoice_id = new.invoice_id and p.payment_ledger_id = new.payment_ledger_id
+                             and p.booked_at is not null and p.matched_at = new.matched_at)) then
+    raise exception 'this payment is dated inside a closed period of the books: it is booked in the open period';$new$]);
 select pg_temp.patch('public.unallocate_bank_line_v1(uuid, uuid, text, uuid)', array[
   $old$     order by p.matched_at desc, p.id desc
 $old$,

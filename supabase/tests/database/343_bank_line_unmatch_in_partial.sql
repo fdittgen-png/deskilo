@@ -16,7 +16,7 @@
 -- (DKB05); the booking dates of validated payments are pgTAP 344's.
 begin;
 select plan(20);
--- The payments of this file are records of the time before a payment counted on the day the money came (935 has that rule): it is
+-- The payments of this file are records of the time before a payment counted on the day the money came (935 has that rule, 937 what may happen to such a payment afterwards): it is
 -- switched off, so they are written, and must be read, as they were.
 alter table public.invoice_match_payments disable trigger invoice_match_payments_dated;
 alter table public.events disable trigger invoice_part_dated_on_approval;

@@ -109,7 +109,7 @@ begin
   if public.book_period_closed(p_workspace_id, v_today)
      or public.book_period_closed(p_workspace_id, v_ledger.occurred_on)
      or public.book_period_closed(p_workspace_id, public.book_local_day(p_workspace_id, v_match.matched_at))
-     or (v_rest.invoice_id is not null and public.book_period_closed(p_workspace_id, public.book_local_day(p_workspace_id, v_rest_at))) then
+     or (v_rest.invoice_id is not null and v_rest.booked_at is null and public.book_period_closed(p_workspace_id, public.book_local_day(p_workspace_id, v_rest_at))) then
     raise exception 'this payment is dated inside a closed period of the books' using errcode = 'DKL23', detail = 'period_closed';
   end if;
 

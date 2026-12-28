@@ -82,7 +82,7 @@ begin
                 case when v_pay.id = v_first or v_pay.booked_at is not null then v_pay.matched_at
                      else coalesce(v_event.decided_at, v_pay.matched_at) end)))
      or public.book_period_closed(p_ws, public.book_local_day(p_ws, coalesce(v_match.writeoff_at, v_match.matched_at)))
-     or (v_rest.invoice_id is not null and public.book_period_closed(p_ws,
+     or (v_rest.invoice_id is not null and v_rest.booked_at is null and public.book_period_closed(p_ws,
            public.book_local_day(p_ws, coalesce(v_match.writeoff_at, v_rest_at)))) then
     raise exception 'this payment is dated inside a closed period of the books' using errcode = 'DKB06';
   end if;
