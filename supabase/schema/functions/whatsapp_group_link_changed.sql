@@ -1,0 +1,16 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
+CREATE OR REPLACE FUNCTION public.whatsapp_group_link_changed()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+begin
+  if old.link is not distinct from new.link then
+    return new;
+  end if;
+  new.link_version := old.link_version + 1;
+  return new;
+end;
+$function$

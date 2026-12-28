@@ -149,6 +149,10 @@ enum EventType {
   /// who asks is read on the links screen. Nobody decides the event itself.
   billingPartyLinkRequested('billing_party_link_requested'),
 
+  /// Three people or an administrator say that the link of a WhatsApp group does not work: told once for a link to those who manage the
+  /// groups, ended by a new link. It names the group and nobody who said so. Nobody decides it.
+  whatsappLinkBroken('whatsapp_link_broken'),
+
   /// #3855 — a supplier was linked to a member of the business as the same person, or unlinked: what the link
   /// command did, for those who manage purchases. Nobody decides it.
   supplierPartyLink('supplier_party_link'),

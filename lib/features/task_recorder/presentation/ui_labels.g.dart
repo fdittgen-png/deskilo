@@ -2914,6 +2914,7 @@ Map<String, _Getter> _part4() => {
   'eventTypeSessionCancelledLate': (l) => l.eventTypeSessionCancelledLate,
   'eventTypeSessionLateCheckIn': (l) => l.eventTypeSessionLateCheckIn,
   'eventTypeSoleDecision': (l) => l.eventTypeSoleDecision,
+  'eventWhatsappLinkBrokenEnded': (l) => l.eventWhatsappLinkBrokenEnded,
   'expenseCategoryRetire': (l) => l.expenseCategoryRetire,
   'exportAboutGeneratedOn': (l) => l.exportAboutGeneratedOn,
   'exportAboutMachineCopy': (l) => l.exportAboutMachineCopy,
@@ -11167,6 +11168,7 @@ Map<String, _Getter> _part16() => {
   'eventTypeMemberAbsence': (l) => l.eventTypeMemberAbsence,
   'eventTypeSessionTeacherAccount': (l) => l.eventTypeSessionTeacherAccount,
   'eventTypeUsageRecordDelete': (l) => l.eventTypeUsageRecordDelete,
+  'eventTypeWhatsappLinkBroken': (l) => l.eventTypeWhatsappLinkBroken,
   'expenseCategoryName': (l) => l.expenseCategoryName,
   'expenseCategoryVatRate': (l) => l.expenseCategoryVatRate,
   'exportColumnNameAction': (l) => l.exportColumnNameAction,
@@ -15064,6 +15066,7 @@ Map<String, _Getter> _part21() => {
   'workspaceInviteCodeInvalid': (l) => l.workspaceInviteCodeInvalid,
   'workspaceLanguageUnset': (l) => l.workspaceLanguageUnset,
   'workspacePaperA4': (l) => l.workspacePaperA4,
+  'workspaceWhatsappGroupNotShown': (l) => l.workspaceWhatsappGroupNotShown,
   'workspaceXmlImportConfigurationSwitchOn': (l) => l.workspaceXmlImportConfigurationSwitchOn,
 };
 

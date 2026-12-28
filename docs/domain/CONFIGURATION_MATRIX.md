@@ -67,7 +67,7 @@ configuration.
 | invitation_template, invitation_templates | `workspaces.*` | B | yes | replace | — | — |
 | lexicon | `workspaces.lexicon` jsonb | B | yes | **merge** — keyed on (locale, key) (0223) | #1277 | `26_workspace_lexicon` |
 | branding | `workspaces.branding` jsonb | B | yes | **merge** — keyed on `seed_color` / `office_palette` / `seat_palette` (0246); colours only, the emblem is a storage file | #1289 | `50_workspace_branding` |
-| whatsapp_group | `workspaces.whatsapp_group` | A | no — identity (with a space's own twins) | replace | #1360 | `18_configuration_merge` |
+| whatsapp_group | `workspace_whatsapp_groups`; `workspaces.whatsapp_group` holds the link of the group marked for older apps | A | never, also not between a space's own twins: a link leads into a group of this one space | keep | #5695 | `18_configuration_merge`, `1466_whatsapp_groups` |
 | role_permissions | `workspaces.role_permissions` jsonb | B | yes | replace | #1287 | `roles_screen_test` |
 | subscription_vat_rate_id | `workspaces.subscription_vat_rate_id` | B | yes — by natural key | replace | — | — |
 | accessory_supplements_since | `workspaces.accessory_supplements_since` | A | no — a date in this space's history | replace | — | — |
@@ -89,7 +89,7 @@ actually moves.
 
 | key | kind | tables / workspace keys | class | note |
 |---|---|---|---|---|
-| identity | configuration | address, street, postal_code, city, default_locale, paper, vat_regime, vat_id, legal_id, tax_exemption_reason, vat_account, invoice_legal, whatsapp_group | A | legal identity travels between a space's OWN twins, not between spaces. `whatsapp_group` joined it in #1360 — it names one space the same way an address does |
+| identity | configuration | address, street, postal_code, city, default_locale, paper, vat_regime, vat_id, legal_id, tax_exemption_reason, vat_account, invoice_legal, whatsapp_group | A | legal identity travels between a space's OWN twins, not between spaces. `whatsapp_group` is named here since #1360 and is neither exported nor imported (#5695) |
 | vat | master_data | vat_rates, subscription_vat_rate | B | |
 | tariffs | master_data | fee_bands, plans, subscription_levels, billing_rules | B | |
 | services | master_data | services | B | |
@@ -150,6 +150,7 @@ the row. The designs of the documents are no table: they are one key of `workspa
 | validation_policies | validation_rules | set up by the business |
 | vat_rates | vat | set up by the business |
 | workspace_roles | workspace_roles | set up by the business |
+| workspace_whatsapp_group_marks, workspace_whatsapp_group_roles, workspace_whatsapp_groups, workspace_whatsapp_links_replaced | stays | an invitation leads into a WhatsApp group of this one business, and what a person says of it is their own |
 | account_field_audience_spaces, billing_access_grants, billing_parties, billing_party_link_codes, billing_party_link_decisions, billing_party_links, conversations, invitations, managed_identities, member_absences, member_badges, member_credit_uses, member_credits, member_notes, member_period_terms, member_term_changes, members, people_told_apart, quota_extensions, record_joinings, resource_favorites, resource_ratings, retired_invite_codes, workspace_application_messages, workspace_applications, workspace_favorites, workspace_ratings, workspace_role_members | stays | people, their accounts, their terms and their messages |
 | customer_addresses, customer_contacts, customer_item_codes, lease_places, lease_settlements, lease_terms, party_link_decisions, party_links, premises_leases, supplier_bank_revisions, supplier_contact_roles, supplier_contacts, supplier_item_mappings, supplier_review_candidates, suppliers | stays | customers, suppliers and what was agreed with one of them |
 | client_record_assignments, client_record_consents, client_record_disposals, client_record_exports, client_record_holds, client_record_note_revisions, client_record_reads, client_records, data_access_log, platform_access_log, privacy_data_stores, realtime_deletions, retention_holds, rights_requests, workspace_field_retention_holds | stays | records about a person, who read them, and the holds and requests about them |
