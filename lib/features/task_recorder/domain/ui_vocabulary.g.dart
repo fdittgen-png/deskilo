@@ -9219,6 +9219,7 @@ const List<String> uiKeyPatterns = [
   'invoice-download-row-{}',
   'invoice-download-{}',
   'invoice-group-toggle-{}',
+  'invoice-home-vat-{}-{}',
   'invoice-integrity-{}',
   'invoice-journey-step-{}',
   'invoice-match-payment-{}',

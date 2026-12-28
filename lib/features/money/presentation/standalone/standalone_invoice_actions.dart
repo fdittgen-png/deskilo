@@ -4,6 +4,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/theme/app_spacing.dart';
 
 /// Check and issue; a callback that is null leaves its button switched off.
 class StandaloneInvoiceActions extends StatelessWidget {
@@ -22,7 +23,7 @@ class StandaloneInvoiceActions extends StatelessWidget {
           child: Text(context.l10n.standaloneInvoicePreview),
         ),
       ),
-      const SizedBox(width: 12),
+      const SizedBox(width: AppSpacing.md),
       Expanded(
         child: FilledButton(
           key: const ValueKey('standalone-issue'),

@@ -13,17 +13,17 @@ final goodsAbroadRepositoryProvider = Provider<GoodsAbroadRepository>(
   (ref) => SupabaseGoodsAbroadRepository(ref.watch(moneyClientProvider)),
 );
 
-/// The customer an invoice is written free for.
-typedef FreeInvoiceCustomer = ({String workspaceId, String subjectId});
-
 /// What can be said of goods on an invoice written free for a customer.
-final freeInvoiceGoodsProvider = FutureProvider.autoDispose.family<GoodsAbroad?, FreeInvoiceCustomer>(
-  (ref, customer) => ref.watch(goodsAbroadRepositoryProvider).ofFreeInvoice(customer.workspaceId, customer.subjectId),
-);
+final freeInvoiceGoodsProvider = FutureProvider.autoDispose
+    .family<GoodsAbroad?, ({String workspaceId, String subjectId})>(
+      name: 'freeInvoiceGoodsProvider',
+      (ref, customer) => ref.watch(goodsAbroadRepositoryProvider).ofFreeInvoice(customer.workspaceId, customer.subjectId),
+    );
 
 /// Who said that the home VAT is right for the goods of an invoice.
 final invoiceHomeVatProvider = FutureProvider.autoDispose
     .family<List<GoodsHomeVatSaid>, ({String workspaceId, String invoiceId})>(
+      name: 'invoiceHomeVatProvider',
       (ref, invoice) => ref.watch(goodsAbroadRepositoryProvider).saidOnInvoice(invoice.workspaceId, invoice.invoiceId),
     );
 

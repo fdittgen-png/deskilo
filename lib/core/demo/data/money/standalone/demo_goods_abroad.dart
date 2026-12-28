@@ -248,7 +248,8 @@ class DemoGoodsAbroad implements GoodsAbroadRepository {
     if (!_holds(business, workspaceId, rights)) {
       throw const PostgrestException(message: 'you may not do this', code: DkCode.dkn01);
     }
-    if (demoFeatureRefusal(business, WorkspaceFeature.invoicing, workspaceId: workspaceId) case final refusal?) throw refusal;
+    final off = demoFeatureRefusal(business, WorkspaceFeature.invoicing, workspaceId: workspaceId);
+    if (off != null) throw off;
   }
 
   /// Whether the visitor holds one of the [rights] in the business [workspaceId]. The question whether a function is on does

@@ -503,8 +503,6 @@
 
       "lib/features/members/presentation/widgets/directory_chips.dart": 1,
 
-      "lib/features/money/presentation/standalone/standalone_invoice_screen.dart": 1,
-
       "lib/features/money/presentation/widgets/dev_label.dart": 1,
 
       "lib/features/money/presentation/widgets/expense_schedule_create_sheet.dart": 1,

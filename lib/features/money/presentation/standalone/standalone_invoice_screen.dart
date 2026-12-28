@@ -30,7 +30,6 @@ import '../../domain/rental_invoiced_refusal_from_json.dart';
 import '../../domain/service_fulfilment.dart';
 import '../../domain/standalone_invoice.dart';
 import '../../providers/business_day_provider.dart';
-import '../../providers/goods_abroad_providers.dart' show freeInvoiceGoodsProvider;
 import '../../providers/line_price_provider.dart';
 import '../../providers/money_providers.dart'
     show invoicesProvider, invoicingBusinessProvider;
@@ -261,8 +260,6 @@ class _State extends ConsumerState<StandaloneInvoiceScreen> {
     await _attempt.check(() => ref.read(standaloneIssuanceProvider).check(workspaceId: workspaceId, draft: draft));
     if (!mounted) return;
     setState(() => _doc.takeMissing(_attempt.missing, const []));
-    // what is said of its goods is read with every check, as the customer's record stands then
-    ref.invalidate(freeInvoiceGoodsProvider);
     // the identities the server kept for the lines, so the next save keeps them
     if (widget.projectDraft != null) _projectBasis = _attempt.basis ?? _projectBasis;
     _doc.takeLineIds(_attempt.basis?.lines ?? const <StandaloneLine>[]);

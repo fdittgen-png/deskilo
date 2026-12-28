@@ -114,7 +114,7 @@ Future<String?> _send(WidgetRef ref, AppLocalizations l10n, Future<CommandOutcom
   switch (await answer()) {
     case CommandDone():
       // a country given to a customer changes the answer of every document of that customer
-      await savedTo(ref, const ['customer_quotes', 'customer_orders']);
+      await savedTo(ref, const ['customer_quotes', 'customer_orders', 'billing_customers', 'members']);
       return null;
     case CommandRefused(refusal: Refusal(:final code, :final details)):
       return goodsAbroadProblemText(l10n, code, details);
