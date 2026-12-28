@@ -198,6 +198,7 @@ class LegalClauseSnapshot {
     this.specialMentions = '',
     this.vatExigibility = 'invoice',
     this.goodsExigibility = '',
+    this.notesOn = '',
     this.fingerprint = '',
     this.terms,
   });
@@ -225,6 +226,10 @@ class LegalClauseSnapshot {
   /// When the tax on goods falls due (`vat_exigibility_goods`): `delivery`, or empty where the document has one rule for
   /// goods and services.
   final String goodsExigibility;
+
+  /// The day whose statutory notes a credit note prints (`notes_on`): that of the invoice it credits. Empty where the
+  /// document's own day decides.
+  final String notesOn;
   final String fingerprint;
 
   /// #4522 -- the payment-term profile in force at issue; null where the invoice was issued under none, and then the clauses
@@ -251,6 +256,7 @@ class LegalClauseSnapshot {
       specialMentions: r.stringOr('special_mentions'),
       vatExigibility: r.stringOr('vat_exigibility', 'invoice'),
       goodsExigibility: r.stringOr(goodsExigibilityKey),
+      notesOn: r.stringOr(notesDayKey),
       fingerprint: r.stringOr('fingerprint'),
       terms: ClauseTerms.fromJson(r.objectOrEmpty('terms')),
     );

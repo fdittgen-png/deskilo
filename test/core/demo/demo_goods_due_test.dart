@@ -109,6 +109,23 @@ void main() {
     expect(_frozen(await credit(commands, sold)), (all: null, goods: null));
   });
 
+  test('a credit note of an Italian business freezes the day of its invoice and prints its notes in January too', () async {
+    final (:fixture, :commands) = await visit(now: _after);
+    final businesses = fixture.workspaces.workspaces;
+    final at = businesses.indexWhere((w) => w.id == demoFirstSpaceId);
+    final italian = businesses[at] = businesses[at].copyWith(countryCode: 'IT', vatRegime: 'exempt', taxExemptionReason: '');
+    final sold = await issue(commands, const [_service], DateTime(2026, 12, 28));
+    expect(sold.legalSnapshot, isNot(contains(notesDayKey)), reason: 'an invoice has its own day');
+    final note = await credit(commands, sold);
+    expect(note.legalSnapshot?[notesDayKey], '2026-12-28');
+    Object? printed(Invoice invoice) => invoiceReportData(
+      const ReportStrings(), invoice.copyWith(issuedAt: DateTime(2027, 1, 8)),
+      proforma: false, copy: false, reference: ActiveTaxReference.current, workspace: italian,
+    )['exemption_reason'];
+    expect(printed(note), contains('L. 190/2014'));
+    expect(printed(sold), contains('D.Lgs. 117/2026'), reason: 'an invoice of January has the new words');
+  });
+
   test('a business of the Demo in Germany freezes nothing it did not freeze', () async {
     final fixture = DemoFixture.build(now: _after);
     final practice = fixture.space(DemoSpaceKey.practice).money;
