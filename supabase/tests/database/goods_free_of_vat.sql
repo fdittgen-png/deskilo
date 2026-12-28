@@ -1,5 +1,5 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
--- Goods sent to another country are free of VAT when every fact the law asks for is there (1484): the table of cases with the
+-- Goods sent to another country are free of VAT when every fact the law asks for is there (1485): the table of cases with the
 -- official text beside each, then an order to Germany and one to Switzerland from the page to the invoice, the return and the
 -- credit note. Rolled back.
 begin;
