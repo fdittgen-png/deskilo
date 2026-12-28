@@ -7491,6 +7491,98 @@ Vous voulez appliquer un fichier exporté à un espace.
 
 **Voir aussi:** [Exporter l'espace (XML)](#exporter-lespace-xml)
 
+<!-- anchor: user.workspace.export.library -->
+### Bibliothèque d'espaces
+
+**Public:** Propriétaire · Copropriétaire · Administrateur·rice avec l'autorisation
+
+Vous voulez partir d'une configuration que quelqu'un a préparée, ou garder la vôtre sous un nom. La bibliothèque montre les deux, et vous pouvez regarder dans chacune avant de prendre quoi que ce soit.
+
+**Étapes**
+
+1. Activez **Bibliothèque d'espaces** dans [Fonctionnalités](https://fdittgen-png.github.io/deskilo/#/features).
+2. Ouvrez [Espace](https://fdittgen-png.github.io/deskilo/#/workspace-settings?section=tools), allez à **Modèles et données** et touchez **Bibliothèque d'espaces**.
+3. Sous **Partir de la bibliothèque**, vous trouvez ce que l'application apporte et ce que d'autres vous proposent. Sous **Vos modèles**, vous trouvez ce que vous avez enregistré.
+4. Touchez **Voir le contenu** sur une carte. Vous lisez ce que la configuration apporte, et **Tous les réglages** les cite un par un.
+
+**Bon à savoir**
+
+- Une carte dit combien d'étages, de tables et de places viennent avec elle, ou **Sans plan**. En dessous, vous lisez une description et qui peut la voir.
+- Regarder ne change rien dans votre espace.
+- Toute personne qui peut ouvrir les réglages de l'espace voit la bibliothèque. Seul un propriétaire ou un copropriétaire actif enregistre, prend et partage.
+
+**Voir aussi:** [Enregistrer cet espace comme modèle](#enregistrer-cet-espace-comme-modèle) · [Prendre une configuration dans la bibliothèque](#prendre-une-configuration-dans-la-bibliothèque) · [Partager une configuration](#partager-une-configuration)
+
+<!-- anchor: user.workspace.export.library-save -->
+### Enregistrer cet espace comme modèle
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez garder la façon dont votre espace est configuré, pour une deuxième maison ou pour quelqu'un qui commence.
+
+**Étapes**
+
+1. Dans la [bibliothèque](https://fdittgen-png.github.io/deskilo/#/library), touchez **Créer un modèle**.
+2. Saisissez un **Nom du modèle**.
+3. Sous **Ce qui voyage**, décochez les parties qui doivent rester chez vous.
+4. Lisez ce qui figure sous **Jamais publié**, et les noms qui partent avec le plan.
+5. Choisissez sous **Qui peut le voir**, puis touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- Vos prix voyagent. Un espace qui compte dans une autre devise ne les prend pas.
+- Les personnes ne voyagent jamais, ni ce qu'elles ont réservé ou acheté, ni qui donne un cours. Votre adresse, vos numéros fiscaux et légaux, vos coordonnées bancaires, vos sites, la mise en page de vos documents et les liens vers vos documents restent aussi chez vous. Les **Textes d'invitation** ne voyagent que si vous les cochez.
+- Quand un texte nomme une personne ou contient une adresse, un numéro ou un compte, rien n'est enregistré. L'application dit où il se trouve : retirez-le là, puis enregistrez de nouveau.
+- Enregistrer de nouveau sous le même nom crée la version suivante, à la place de la précédente. Qui peut le voir ne change pas, sauf si vous le modifiez sous **Qui peut le voir**.
+
+**Voir aussi:** [Partager une configuration](#partager-une-configuration) · [Exporter l'espace (XML)](#exporter-lespace-xml)
+
+<!-- anchor: user.workspace.export.library-take -->
+### Prendre une configuration dans la bibliothèque
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez utiliser une configuration préparée sans perdre ce que vous avez. Un aperçu montre d'abord chaque partie, et vous décidez.
+
+**Étapes**
+
+1. Dans la [bibliothèque](https://fdittgen-png.github.io/deskilo/#/library), touchez **Voir les changements** sur la carte.
+2. Lisez l'état de chaque partie : **Nouveau**, **Modifie l'existant**, **Déjà identique** ou **À examiner**.
+3. Cochez ce que vous voulez. Ce qui est nouveau est déjà coché. Ce qui modifierait l'existant ne l'est pas, ni une partie que vous avez changée ici : elle porte **Personnalisé ici**.
+4. Touchez le bouton qui compte vos changements. Pour les prix et les rôles, l'application demande encore une fois.
+
+**Bon à savoir**
+
+- Ce que vous avez créé vous-même sous le même nom reste tel quel, et l'aperçu le cite.
+- Quand vous avez renommé ou retiré quelque chose qu'une version précédente avait apporté, l'aperçu le cite sous « Renommé ou retiré ici ». Cochez cette partie et cela arrive à nouveau, à côté de ce que vous avez.
+- Ce qui arrive sans prix reste désactivé jusqu'à ce que vous en fixiez un. Ensuite, **Non appliqué** cite ce qui n'est pas arrivé, et **Encore à faire ici** ce qui reste à faire.
+- Quand une version plus récente est là, la carte le dit et cite la version que vous utilisez. **Voir les nouveautés** ouvre le même aperçu : rien n'est mis à jour tout seul. Une place qui porte un autre nom dans la nouvelle version arrive à côté de l'ancienne.
+
+**Voir aussi:** [Bibliothèque d'espaces](#bibliothèque-despaces) · [Importer l'espace (XML)](#importer-lespace-xml)
+
+<!-- anchor: user.workspace.export.library-share -->
+### Partager une configuration
+
+**Public:** Propriétaire · Copropriétaire
+
+Vous voulez que quelqu'un d'autre travaille comme vous : une personne, une entreprise à laquelle vous êtes lié, ou toutes les maisons de votre organisation.
+
+**Étapes**
+
+1. Dans la [bibliothèque](https://fdittgen-png.github.io/deskilo/#/library), ouvrez le menu de la configuration sous **Vos modèles** et choisissez **Les personnes que j'invite**. L'application montre ce qu'elle contient et vous demande de confirmer.
+2. Ouvrez de nouveau le menu et touchez **Partager…**.
+3. Saisissez une **Adresse e-mail** et touchez **Inviter**, touchez une entreprise sous **Entreprises liées**, ou activez « Toutes les maisons de » suivi du nom de votre organisation.
+4. Pour la reprendre, touchez la croix à côté du nom, ou désactivez les maisons.
+
+**Bon à savoir**
+
+- Avec **Moi seulement**, personne d'autre ne la lit, même si des noms figurent dans la liste. La fenêtre le dit et propose de l'ouvrir. Avec **Tout le monde (la bibliothèque)**, toute personne qui se connecte ici peut la lire.
+- Une personne invitée la lit dès qu'elle se connecte avec cette adresse. Dans une entreprise liée et dans les maisons, ceux qui les configurent la lisent. Un propriétaire ou un copropriétaire actif peut l'y prendre.
+- Quand le lien prend fin ou qu'une maison quitte l'organisation, l'accès s'arrête aussitôt. Ce qui a été pris avant reste.
+- Ce que d'autres ont pris leur appartient. Quand vous enregistrez une nouvelle version, leur bibliothèque le leur dit, et ils décident.
+
+**Voir aussi:** [Enregistrer cet espace comme modèle](#enregistrer-cet-espace-comme-modèle) · [Organisation](#organisation-1)
+
 <!-- anchor: user.workspace.export.config-pdf -->
 ### Exporter la configuration (PDF)
 

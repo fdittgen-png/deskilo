@@ -33733,6 +33733,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryCarriesSettings => 'avec ses réglages';
 
   @override
+  String libraryComesAgain(String names) {
+    return 'Renommé ou retiré ici : $names. Si vous cochez cette partie, cela arrive à nouveau, à côté de ce que vous avez.';
+  }
+
+  @override
   String libraryConfirmSensitive(String groups) {
     return 'Cela modifie : $groups. Appliquer ?';
   }
@@ -33851,6 +33856,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryNeverSites => 'Les sites et leurs adresses';
 
   @override
+  String libraryNewerVersion(String version, String used) {
+    return 'La version $version est disponible, vous utilisez la version $used';
+  }
+
+  @override
+  String get libraryNewerVersionOpen => 'Voir les nouveautés';
+
+  @override
   String get libraryNoFloorPlan => 'Sans plan';
 
   @override
@@ -33913,6 +33926,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get librarySaveName => 'Nom du modèle';
 
   @override
+  String librarySaveNextVersion(String version) {
+    return 'Ce sera la version $version, à la place de la précédente. Qui peut le voir ne change pas, sauf si vous le modifiez ci-dessous.';
+  }
+
+  @override
   String get librarySaveTags => 'Étiquettes, séparées par des virgules';
 
   @override
@@ -33942,6 +33960,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get libraryShareAdd => 'Inviter';
 
   @override
+  String get libraryShareBusinesses => 'Entreprises liées';
+
+  @override
+  String get libraryShareBusinessesHint =>
+      'Les personnes qui configurent l’autre entreprise peuvent la lire, tant que le lien existe.';
+
+  @override
   String get libraryShareEmail => 'Adresse e-mail';
 
   @override
@@ -33949,12 +33974,39 @@ class AppLocalizationsFr extends AppLocalizations {
       'Invitez par e-mail. L\'invitation fonctionne dès que cette adresse se connecte — rien n\'est révélé sur l\'existence d\'un compte.';
 
   @override
+  String get libraryShareLinkEnded =>
+      'Le lien a pris fin : elle ne peut plus lire ceci';
+
+  @override
   String get libraryShareNobody => 'Personne n\'est invité pour l\'instant.';
+
+  @override
+  String libraryShareOrganisation(String name) {
+    return 'Toutes les maisons de $name';
+  }
+
+  @override
+  String get libraryShareOrganisationEnded =>
+      'Cette entreprise a quitté l’organisation : ses maisons ne peuvent plus lire ceci';
+
+  @override
+  String get libraryShareOrganisationHint =>
+      'Les personnes qui configurent une des maisons peuvent la lire, tant que cette maison fait partie de l’organisation.';
+
+  @override
+  String get librarySharePrivate =>
+      'Pour l\'instant, vous seul pouvez le lire. Ceux que vous choisissez ici le liront une fois réglé sur « Les personnes que j\'invite ».';
+
+  @override
+  String get librarySharePrivateOpen => 'L\'ouvrir aux personnes que j\'invite';
 
   @override
   String libraryShareTitle(String name) {
     return 'Partager « $name »';
   }
+
+  @override
+  String get libraryShareWithBusiness => 'Partager avec cette entreprise';
 
   @override
   String get libraryStartFrom => 'Partir de la bibliothèque';

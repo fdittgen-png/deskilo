@@ -21,6 +21,7 @@ import '../../domain/workspace_template.dart';
 import '../configuration_brings_words.dart';
 import '../configuration_path_words.dart';
 import '../template_words.dart';
+import '../widgets/newer_version_notice.dart';
 import 'template_compare_screen.dart';
 
 /// What a configuration holds, read-only: first what it brings to a business, in words; beneath it, closed, every setting
@@ -103,7 +104,11 @@ class _TemplateDetailScreenState extends ConsumerState<TemplateDetailScreen> {
       key: const ValueKey('template-detail'),
       child: SectionedPage(
         id: 'template-detail',
-        header: brings.isEmpty ? search : const [],
+        header: [
+          const NewerVersionsUnread(),
+          NewerVersionNotice(template: widget.template),
+          if (brings.isEmpty) ...search,
+        ],
         sections: [
           for (final part in brings)
             PageSection(

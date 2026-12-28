@@ -7152,6 +7152,94 @@ Vuole applicare a uno spazio un file esportato.
 
 **Vedi anche:** [Esportare lo spazio (XML)](help:user.workspace.export.space-xml)
 
+### Biblioteca degli spazi
+
+**Destinatari:** Proprietario · Comproprietario · Amministratore con il permesso
+
+Vuole partire da una configurazione che qualcuno ha preparato, o conservare la Sua con un nome. La biblioteca mostra entrambe, e può guardare dentro ciascuna prima di prendere qualcosa.
+
+**Passaggi**
+
+1. Attivi **Biblioteca degli spazi** in [Funzionalità](app:/features).
+2. Apra [Spazio di lavoro](app:/workspace-settings?section=tools), vada a **Modelli e dati** e tocchi **Biblioteca degli spazi**.
+3. Sotto **Partire dalla biblioteca** trova ciò che l'app porta con sé e ciò che altri Le offrono. Sotto **I suoi modelli** trova ciò che ha salvato.
+4. Tocchi **Vedere il contenuto** su una scheda. Legge ciò che la configurazione porta, e **Tutte le impostazioni** le nomina una per una.
+
+**Da sapere**
+
+- Una scheda dice quanti piani, scrivanie e posti arrivano con essa, oppure **Senza pianta**. Sotto legge una descrizione e chi può vederla.
+- Guardare non cambia nulla nel Suo spazio.
+- Chi può aprire le impostazioni dello spazio vede la biblioteca. Solo un proprietario o un comproprietario attivo salva, prende e condivide.
+
+**Vedi anche:** [Salva questo spazio come modello](help:user.workspace.export.library-save) · [Prendere una configurazione dalla biblioteca](help:user.workspace.export.library-take) · [Condividere una configurazione](help:user.workspace.export.library-share)
+
+### Salva questo spazio come modello
+
+**Destinatari:** Proprietario · Comproprietario
+
+Vuole conservare il modo in cui è configurato il Suo spazio, per una seconda sede o per qualcuno che comincia.
+
+**Passaggi**
+
+1. Nella [biblioteca](app:/library), tocchi **Crea un modello**.
+2. Inserisca un **Nome del modello**.
+3. Sotto **Cosa viaggia**, tolga la spunta alle parti che devono restare da Lei.
+4. Legga ciò che sta sotto **Mai pubblicato**, e i nomi che viaggiano con la pianta.
+5. Scelga sotto **Chi può vederlo**, poi tocchi **Salva**.
+
+**Da sapere**
+
+- I Suoi prezzi viaggiano. Uno spazio che conta in un'altra valuta non li prende.
+- Le persone non viaggiano mai, né ciò che hanno prenotato o acquistato, né chi tiene un corso. Anche il Suo indirizzo, i numeri fiscali e legali, le coordinate bancarie, le sedi, l'impaginazione dei documenti e i link ai Suoi documenti restano da Lei. I **Testi di invito** viaggiano solo se li seleziona.
+- Quando un testo nomina una persona o contiene un indirizzo, un numero o un conto, non viene salvato nulla. L'app dice dove si trova: lo tolga lì, poi salvi di nuovo.
+- Salvare di nuovo con lo stesso nome crea la versione successiva, al posto della precedente. Chi può vederlo non cambia, a meno che lei lo modifichi sotto **Chi può vederlo**.
+
+**Vedi anche:** [Condividere una configurazione](help:user.workspace.export.library-share) · [Esportare lo spazio (XML)](help:user.workspace.export.space-xml)
+
+### Prendere una configurazione dalla biblioteca
+
+**Destinatari:** Proprietario · Comproprietario
+
+Vuole usare una configurazione preparata senza perdere ciò che ha. Un'anteprima mostra prima ogni parte, e decide Lei.
+
+**Passaggi**
+
+1. Nella [biblioteca](app:/library), tocchi **Vedi le modifiche** sulla scheda.
+2. Legga lo stato di ogni parte: **Nuovo**, **Cambia ciò che ha**, **Già uguale** o **Richiede attenzione**.
+3. Selezioni ciò che vuole. Ciò che è nuovo è già selezionato. Ciò che cambierebbe qualcosa che ha non lo è, e nemmeno una parte che ha modificato qui: riporta **Personalizzato qui**.
+4. Tocchi il pulsante che conta le Sue modifiche. Per i prezzi e i ruoli l'app chiede ancora una volta.
+
+**Da sapere**
+
+- Ciò che ha creato Lei con lo stesso nome resta com'è, e l'anteprima lo nomina.
+- Quando ha rinominato o rimosso qualcosa che una versione precedente aveva portato, l'anteprima lo nomina sotto «Rinominato o rimosso qui». Selezioni quella parte e arriva di nuovo, accanto a ciò che ha già.
+- Ciò che arriva senza prezzo resta disattivato finché non ne imposta uno. Dopo, **Non applicato** nomina ciò che non è arrivato, e **Ancora da fare qui** ciò che resta da fare.
+- Quando c'è una versione più recente, la scheda lo dice e nomina la versione che usa. **Vedi le novità** apre la stessa anteprima: nulla si aggiorna da solo. Un posto che nella nuova versione ha un altro nome arriva accanto a quello vecchio.
+
+**Vedi anche:** [Biblioteca degli spazi](help:user.workspace.export.library) · [Importare lo spazio (XML)](help:user.workspace.export.space-import)
+
+### Condividere una configurazione
+
+**Destinatari:** Proprietario · Comproprietario
+
+Vuole che qualcun altro lavori come Lei: una persona, un'azienda con cui è collegato, o tutte le sedi della Sua organizzazione.
+
+**Passaggi**
+
+1. Nella [biblioteca](app:/library), apra il menu della configurazione sotto **I suoi modelli** e scelga **Le persone che invito**. L'app mostra ciò che contiene e Le chiede di confermare.
+2. Apra di nuovo il menu e tocchi **Condividi…**.
+3. Inserisca un **Indirizzo e-mail** e tocchi **Invita**, tocchi un'azienda sotto **Aziende collegate**, oppure attivi «Tutte le sedi di» con il nome della Sua organizzazione.
+4. Per riprenderla, tocchi la croce accanto al nome, o disattivi le sedi.
+
+**Da sapere**
+
+- Con **Solo io** nessun altro la legge, anche se ci sono nomi nell'elenco. La finestra lo dice e propone di aprirlo. Con **Tutti (la biblioteca)** può leggerla chiunque acceda qui.
+- Una persona invitata la legge appena accede con quell'indirizzo. In un'azienda collegata e nelle sedi la legge chi le configura. Un proprietario o un comproprietario attivo può prenderla lì.
+- Quando il collegamento termina o una sede lascia l'organizzazione, l'accesso finisce subito. Ciò che è stato preso prima resta.
+- Ciò che altri hanno preso è loro. Quando salva una nuova versione, la loro biblioteca lo dice, e decidono loro.
+
+**Vedi anche:** [Salva questo spazio come modello](help:user.workspace.export.library-save) · [Organizzazione](help:user.workspace.settings.organisation)
+
 ### Esportare la configurazione (PDF)
 
 **Destinatari:** Proprietario · Amministratore con il permesso
@@ -10924,9 +11012,10 @@ Vuole un vantaggio iniziale senza essere vincolato alle scelte di altri. Dove si
 - Applicare un modello a uno spazio che ha già delle tariffe sostituisce le sue fasce di tariffa: lo usi su uno spazio nuovo.
 - Le sei configurazioni fatte per un genere di attività sono scritte nella lingua in cui Lei crea lo spazio. Dopo può rinominare tutto.
 - Non contengono alcun prezzo né alcuna persona. Ciò che non ha un prezzo resta disattivato finché non ne fissa uno, e alla fine della creazione legge che cosa resta da fare: i Suoi prezzi, e chi tiene le lezioni o gli appuntamenti.
-- Può prenderne una anche più tardi, nella biblioteca del Suo spazio. Ciò che ha già con lo stesso nome resta com'è, con il suo prezzo.
+- Può prenderne una anche più tardi, nella [biblioteca del Suo spazio](help:user.workspace.export.library). Ciò che ha già con lo stesso nome resta com'è, con il suo prezzo.
+- Quando c'è una versione più recente di ciò che ha preso, la biblioteca lo dice. Nulla si aggiorna da solo.
 
-**Vedi anche:** [Creare uno spazio di lavoro](help:user.start.create)
+**Vedi anche:** [Creare uno spazio di lavoro](help:user.start.create) · [Biblioteca degli spazi](help:user.workspace.export.library)
 
 ### Che cosa preparare
 

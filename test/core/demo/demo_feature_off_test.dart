@@ -3,6 +3,7 @@
 // The Demo refuses what the server refuses while a function is switched off: with the same code, the same detail, and
 // after the right was asked. What takes away or ends goes on working.
 import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/demo/data/fake_workspace_templates.dart';
 import 'package:deskilo/core/demo/demo_fixture.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
 import 'package:deskilo/core/time/work_hours.dart';
@@ -85,6 +86,10 @@ final Map<WorkspaceFeature, Map<String, _Act>> _refused = {
   WorkspaceFeature.workspaceLibrary: {
     'save_workspace_as_template': (s) => s.saveWorkspaceAsTemplate('ws-1', key: 'house', name: 'House'),
     'grant_workspace_template': (s) => s.grantWorkspaceTemplate('mine', 'ada@example.org').then((_) => null),
+    'grant_workspace_template_business': (s) =>
+        demoTemplateSharing(s).shareWithBusiness('mine', 'demo-linked-roaster').then((_) => null),
+    'grant_workspace_template_organisation': (s) =>
+        demoTemplateSharing(s).shareWithOrganisation('mine', 'demo-organisation').then((_) => null),
     'set_workspace_template_visibility': (s) =>
         s.setWorkspaceTemplateVisibility('mine', TemplateVisibility.public).then((_) => null),
   },
@@ -191,6 +196,7 @@ void main() {
     await space.generateClosureDays('ws-1', country: 'DE', year: 2026);
     await space.setWorkspaceTemplateVisibility('mine', TemplateVisibility.private);
     await space.revokeWorkspaceTemplateGrant('mine', 'ada@example.org');
+    await demoTemplateSharing(space).withdraw('mine', 'given-demo-linked-roaster');
     await space.deleteWorkspaceTemplate('mine');
   });
 

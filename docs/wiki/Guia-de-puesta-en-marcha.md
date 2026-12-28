@@ -316,9 +316,10 @@ Usted quiere una ventaja inicial sin quedar atado a las decisiones de otros. Don
 - Aplicar una plantilla a un espacio que ya tiene tarifas sustituye sus tramos de cuota: úsela en un espacio nuevo.
 - Las seis configuraciones hechas para una actividad se escriben en el idioma en el que usted crea el espacio. Después puede cambiar todos los nombres.
 - No contienen ningún precio ni ninguna persona. Lo que no tiene precio queda desactivado hasta que fije uno, y al final de la creación usted lee lo que queda por hacer: sus precios, y quién da las clases o atiende las citas.
-- También puede tomar una más tarde, en la biblioteca de su espacio. Lo que ya tiene con el mismo nombre queda como está, con su precio.
+- También puede tomar una más tarde, en la [biblioteca de su espacio](Guia-de-usuario#biblioteca-de-espacios). Lo que ya tiene con el mismo nombre queda como está, con su precio.
+- Cuando hay una versión más nueva de lo que tomó, la biblioteca lo dice. Nada se actualiza solo.
 
-**Véase también:** [Crear un espacio](Guia-de-usuario#crear-un-espacio)
+**Véase también:** [Crear un espacio](Guia-de-usuario#crear-un-espacio) · [Biblioteca de espacios](Guia-de-usuario#biblioteca-de-espacios)
 
 <!-- anchor: setup.before.prepare -->
 ### Qué preparar
