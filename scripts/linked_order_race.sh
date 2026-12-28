@@ -18,7 +18,9 @@
 #   (D) the seller delivers and says the day it ships while the buyer accepts a price, cancels, or records a receipt: every command
 #       goes through, and the buyer has the delivery once, or not at all where it cancelled first;
 #   (K) goods of one order come back while the next one leaves, and the function is switched on while the seller delivers: what
-#       stands in the end is what the buyer was told.
+#       stands in the end is what the buyer was told;
+#   (G) refused goods come back to be sent again: while the seller sends others, which leave once the goods are back and not before,
+#       and while the buyer enters that it refused them: the order is open again for just these goods, whichever comes first.
 # Nothing waits for a length of time: which of the two comes first is left to the database, and either is right. A deadlock or
 # any other error fails the script. Fresh ids per run; the database is disposable: nothing is cleaned up.
 set -euo pipefail
@@ -319,6 +321,55 @@ for ((i = 0; i < n / 2; i++)); do
   expect "(K) order $i, switched on and delivered" "$(told "$order")" '1 0 none'
 done
 
+# the seller takes back what it sent on a joined order, to send others
+back_again() { # ORDER
+  as_person "$owner" "select public.stock_return_v1('$seller', gen_random_uuid(), gen_random_uuid(), 'customer',
+      jsonb_build_array(jsonb_build_object('return_line_id', gen_random_uuid(), 'source_movement_id', m.id, 'location', m.from_location_id, 'quantity', '1', 'again', true)))
+    from public.interworkspace_orders o join public.goods_deliveries d on d.source_id = o.sales_order_id join public.goods_delivery_lines l on l.delivery_id = d.id
+    join public.goods_delivery_movements gm on gm.delivery_line_id = l.id join public.stock_movements m on m.id = gm.movement_id where o.id = '$1'"
+}
+# the buyer enters what arrived
+arrives() { # ORDER ACCEPTED REFUSED
+  as_person "$clerk" "select public.record_purchase_order_receipt_v1('$buyer', p.id, p.revision, public.workspace_today('$buyer'),
+      jsonb_build_array(jsonb_build_object('line_no', 1, 'quantity', '$2', 'rejected_quantity', '$3', 'rejection_reason', case when $3 > 0 then 'Scratched' else '' end)), '', gen_random_uuid()) ->> 'state'
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id where o.id = '$1'"
+}
+# the state of the purchase order, and of its line what was accepted, what was refused and for how much of that others come
+arrived() { # ORDER
+  q "select concat_ws(' ', p.state, trim_scale(l.received_quantity), trim_scale(l.rejected_quantity), trim_scale(l.replaced_quantity))
+    from public.interworkspace_orders o join public.purchase_orders p on p.id = o.purchase_order_id join public.purchase_order_lines l on l.order_id = p.id where o.id = '$1'"
+}
+early=0
+for ((i = 0; i < n / 2; i++)); do
+  # (G)
+  order=$(joined)
+  deliver "$order" >/dev/null
+  arrives "$order" 0 1 >/dev/null
+  back_again "$order" >"$scratch/again.$i.back" 2>&1 & pids+=($!)
+  { deliver "$order" || true; } >"$scratch/again.$i.sent" 2>&1 & pids+=($!)
+  all_ended
+  no_deadlock "$scratch/again.$i".*
+  # sent before the goods were back, the others were refused, and leave now
+  if grep -q 'ERROR: .*more than is left to deliver' "$scratch/again.$i.sent"; then
+    early=$((early + 1))
+    expect "(G) order $i, back and not sent" "$(told "$order") / $(arrived "$order")" '1 1 none / partly_received 0 1 1'
+    deliver "$order" >/dev/null
+  fi
+  expect "(G) order $i, sent again" "$(told "$order") / $(arrived "$order")" '2 1 none / partly_received 0 1 1'
+  { deliver "$order" || true; } >"$scratch/again.$i.third" 2>&1
+  expect "(G) order $i, sent no third time" "$(grep -c 'ERROR: .*more than is left to deliver' "$scratch/again.$i.third" || true)" 1
+
+  order=$(joined)
+  deliver "$order" >/dev/null
+  back_again "$order" >"$scratch/refused.$i.back" 2>&1 & pids+=($!)
+  arrives "$order" 0 1 >"$scratch/refused.$i.entered" 2>&1 & pids+=($!)
+  all_ended
+  no_deadlock "$scratch/refused.$i".*
+  expect "(G) order $i, refused and back" "$(told "$order") / $(arrived "$order")" '1 1 none / partly_received 0 1 1'
+  deliver "$order" >/dev/null
+  expect "(G) order $i, accepted" "$(arrives "$order" 1 0) $(arrived "$order")" 'received received 1 1 1'
+done
+
 # (A)
 as_person "$owner" "select public.set_counterpart_auto_v1('$seller', l.id, true, gen_random_uuid()) from public.billing_party_links l
   where l.workspace_id = '$seller' and l.target_workspace_id = '$buyer' and l.state = 'confirmed'" >/dev/null
@@ -356,4 +407,4 @@ for ((i = 0; i < n / 2; i++)); do
 done
 
 echo "linked order race: $before accepted first, $after revised first, no order from terms that were no longer current, and one item per line;" \
-  "of $((n / 2)) changes $written were accepted before the next was confirmed, and $billed bills came before the price; $untold orders were cancelled before their delivery"
+  "of $((n / 2)) changes $written were accepted before the next was confirmed, and $billed bills came before the price; $untold orders were cancelled before their delivery, and $early times others were sent before the refused goods were back"
