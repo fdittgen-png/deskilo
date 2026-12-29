@@ -125,6 +125,19 @@ String? usesSource(WidgetTester tester, String parameter) {
 /// Whether the switch for batches and dates is on.
 bool usesFollowed(WidgetTester tester) => tester.widget<SwitchListTile>(usesKey('stock-item-use-lots')).value;
 
+/// A group that says something of every parameter there is.
+final usesEveryParam = <String, Object?>{
+  for (final p in ItemGroupParam.values)
+    if (p != ItemGroupParam.unknown) p.wire: _paramValues[p.wire] ?? 7,
+  groupParamSaleUnit: 'box',
+};
+
+/// What the group says where 7 is no value of the parameter.
+const _paramValues = <String, Object?>{
+  'tracking': 'expiry', 'shelf_life_days': 180, 'inventory_unit': 'kg', 'home_zone_id': 'p-1', 'sold_by_weight': true, 'till_shows_stock': true,
+  'tag_mode': 'per_batch', 'supply_class': 'general', 'price_rounding': '0.05', 'vat_rate_id': 'r-1', 'default_purchase_vat_rate_id': 'r-1', 'label_template': 'tag_58',
+};
+
 /// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT, unless [chargesVat] says it does not; [homes] are its places.
 Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, StockReorder? reorder, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
   final vat = StockFormRead<StockVatChoice>(() async => rates ?? const []);

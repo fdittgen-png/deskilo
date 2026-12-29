@@ -64,11 +64,7 @@ void main() {
   });
 
   testWidgets('every value a group can set reaches the form, or is named as set in the group only', (tester) async {
-    const values = {
-      'tracking': 'expiry', 'shelf_life_days': 180, 'inventory_unit': 'kg', 'home_zone_id': 'p-1', 'sold_by_weight': true, 'till_shows_stock': true,
-      'tag_mode': 'per_batch', 'supply_class': 'general', 'price_rounding': '0.05', 'vat_rate_id': 'r-1', 'default_purchase_vat_rate_id': 'r-1', 'label_template': 'tag_58',
-    };
-    final shop = UsesShop()..drinks = usesDrinks({for (final p in ItemGroupParam.values) if (p != ItemGroupParam.unknown) p.wire: values[p.wire] ?? 7, groupParamSaleUnit: 'box'});
+    final shop = UsesShop()..drinks = usesDrinks(usesEveryParam);
     await usesOpen(tester, shop);
     await usesChoose(tester, 'stock-item-form-group', 'Drinks');
     await usesTap(tester, 'stock-item-form-more');
