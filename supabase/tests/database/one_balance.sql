@@ -352,10 +352,11 @@ select is((select d ->> 'state' from jsonb_array_elements(public.project_documen
 -- every state of an order's invoice is said by both in the same word: open, a part paid, paid whole
 create function pg_temp.same_word() returns text language sql as $f$
   -- the project is asked once and by its name: asked order by order, an order without a project could come first
-  select string_agg(distinct coalesce(d ->> 'state', '-') || ' ' || (public.customer_order_payment(i.order_id) ->> 'state'), ', ')
+  select string_agg(distinct coalesce(d ->> 'state', '-') || ' ' || (public.customer_order_payment(o) ->> 'state'), ', ')
     from jsonb_array_elements(public.project_documents(pg_temp.u(101), pg_temp.u(601)) -> 'documents') d
     join public.customer_order_invoicings i on i.invoice_id::text = d ->> 'id'
-   where d ->> 'state' <> public.customer_order_payment(i.order_id) ->> 'state'
+    join public.customer_orders o on o.id = i.order_id
+   where d ->> 'state' <> public.customer_order_payment(o) ->> 'state'
 $f$;
 update public.customer_orders o set project_id = pg_temp.u(601), order_type = 'project'
  where o.workspace_id = pg_temp.u(101) and exists (select 1 from public.customer_order_invoicings i where i.order_id = o.id);
