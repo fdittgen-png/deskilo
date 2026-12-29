@@ -75,7 +75,13 @@ String? demoAskForMatch(DemoMoney m, Invoice invoice, int paidCents, MatchResolu
       // whoever recorded the match, not the first member
       actorMemberId: requests.respondingMemberId,
       subjectMemberId: invoice.memberId,
-      payload: {'invoice_id': invoice.id, 'paid_cents': paidCents, 'resolution': resolution.wire},
+      payload: {
+        'invoice_id': invoice.id,
+        'paid_cents': paidCents,
+        'resolution': resolution.wire,
+        // beside a payment that stands already it is a further part, as the server says it
+        'additional': m.invoiceMatchesStore.containsKey(invoice.id),
+      },
       status: EventStatus.pending,
       createdAt: m.clock(),
     ),

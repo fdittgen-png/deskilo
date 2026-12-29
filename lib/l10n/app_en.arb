@@ -42199,6 +42199,14 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
+  "@invoicePageNowPaymentWaits": {
+    "description": "the invoice page's line on what is awaited now: the first payment of an invoice waits for its approval"
+  },
   "invoicePageNowRefund": "The business owes this refund",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -43986,6 +43994,10 @@
   "@itemGroupHomeZone": {
     "description": "#4361 G12 proposals: the home zone a group proposes to an item"
   },
+  "itemGroupItemUnnamed": "An item",
+  "@itemGroupItemUnnamed": {
+    "description": "An item whose name the server did not send."
+  },
   "itemGroupKeyColour": "Quick-key colour (#rrggbb)",
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
@@ -44072,6 +44084,10 @@
   "@itemGroupReasonDepth": {
     "description": "#4361 G12 item groups: itemGroupReasonDepth"
   },
+  "itemGroupReasonDimension": "its packs are counted in another kind of unit",
+  "@itemGroupReasonDimension": {
+    "description": "Why an item cannot change: stands after a colon."
+  },
   "itemGroupReasonGroupUnknown": "This group does not exist.",
   "@itemGroupReasonGroupUnknown": {
     "description": "#4361 G12 item groups: itemGroupReasonGroupUnknown"
@@ -44095,6 +44111,14 @@
   "itemGroupReasonNotOverridable": "This setting cannot be given its own value.",
   "@itemGroupReasonNotOverridable": {
     "description": "#4361 G12 item groups: itemGroupReasonNotOverridable"
+  },
+  "itemGroupReasonOther": "the server gave no reason this version knows",
+  "@itemGroupReasonOther": {
+    "description": "Why an item cannot change, for a reason of a newer server: stands after a colon."
+  },
+  "itemGroupReasonTagPerPiece": "it has a tag per piece, which needs tracking by piece",
+  "@itemGroupReasonTagPerPiece": {
+    "description": "Why an item cannot change: stands after a colon."
   },
   "itemGroupReceiveFactor": "One received unit makes (of the inventory unit)",
   "@itemGroupReceiveFactor": {
@@ -44120,6 +44144,66 @@
   "@itemGroupRoundingNone": {
     "description": "#4361 G12 finance parameters of an item group"
   },
+  "itemGroupRowCannot": "{subject} cannot change: {reason}",
+  "@itemGroupRowCannot": {
+    "description": "An item (or a setting) the change cannot reach, and why.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowChangesHidden": "{subject} changes; the value is shown only to people who may see the finances",
+  "@itemGroupRowChangesHidden": {
+    "description": "An item (or a setting) that changes, without the values, for whoever may not see the finances.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowKeeps": "{subject} keeps its own: {value}",
+  "@itemGroupRowKeeps": {
+    "description": "An item (or a setting) that keeps its own value although the group changes.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowKeepsHidden": "{subject} keeps its own value",
+  "@itemGroupRowKeepsHidden": {
+    "description": "The same without the value, for whoever may not see the finances.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowsMore": "{count, plural, one{and 1 more} other{and {count} more}}",
+  "@itemGroupRowsMore": {
+    "description": "How many items a long list does not name.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemGroupRowsShowAll": "{count, plural, one{Show 1} other{Show all {count}}}",
+  "@itemGroupRowsShowAll": {
+    "description": "The button that opens the whole list of items of one setting.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "itemGroupSaleFactor": "What one of it makes of the inventory unit (sale)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
@@ -44143,25 +44227,6 @@
   "itemGroupSetOwn": "Set its own",
   "@itemGroupSetOwn": {
     "description": "#4479 an item takes its own unit against its group"
-  },
-  "itemGroupSkippedLine": "{item}: {parameter} ({reason})",
-  "@itemGroupSkippedLine": {
-    "description": "#4361 G12 item groups: itemGroupSkippedLine",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      },
-      "parameter": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "itemGroupSkippedTitle": "Not reached",
-  "@itemGroupSkippedTitle": {
-    "description": "#4361 G12 item groups: itemGroupSkippedTitle"
   },
   "itemGroupSoldByWeight": "Sold by weight",
   "@itemGroupSoldByWeight": {
@@ -55139,6 +55204,10 @@
   "@myBusinessReceived": {
     "description": "Me › My businesses: the receivables of each business (#4167)"
   },
+  "myBusinessRefundWaits": "Payout waits for approval",
+  "@myBusinessRefundWaits": {
+    "description": "Me › My businesses: what the business pays back to its customers and what still waits for its approval, beside its amount"
+  },
   "myBusinessRefunds": "Refunds due to customers",
   "@myBusinessRefunds": {
     "description": "Me › My businesses: the receivables of each business (#4167)"
@@ -57380,6 +57449,18 @@
   "orderPaymentBack": "Back to the order",
   "@orderPaymentBack": {
     "description": "Button in the form of an order payment: closes it and shows the order again"
+  },
+  "orderPaymentGivenUp": "{paid} paid, {givenUp} given up",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
   },
   "orderPaymentMethodFact": "the payment method, which is one of the methods of the list",
   "@orderPaymentMethodFact": {
@@ -64710,6 +64791,10 @@
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
   },
+  "projectDocumentGivenUp": "Rest given up",
+  "@projectDocumentGivenUp": {
+    "description": "state of an invoice in the list of a project: a part was paid and the rest was given up"
+  },
   "projectMilestoneAccept": "Record acceptance",
   "@projectMilestoneAccept": {
     "description": "button and form title"
@@ -69189,6 +69274,15 @@
   "@quoteDepositDiffers": {
     "description": "deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote"
   },
+  "quoteDepositGivenUp": "Paid in part, {amount} given up",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.",
   "@quoteDepositIntro": {
     "description": "deposit on a quote: what the form of a deposit says first"
@@ -73413,6 +73507,10 @@
   "refusalWithdrawEnded": "This purchase ended unpaid: there is nothing to withdraw from.",
   "@refusalWithdrawEnded": {
     "description": "Withdrawing from a pass bought online: refusalWithdrawEnded"
+  },
+  "refusalWriteoffPaymentWaits": "A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
   },
   "regionalClock": "Clock",
   "@regionalClock": {
@@ -92405,6 +92503,22 @@
       }
     }
   },
+  "stockItemCost": "What do you pay for one?",
+  "@stockItemCost": {
+    "description": "Label of a field in the form of an item: what the business pays for one unit of it. The price is worked out from it."
+  },
+  "stockItemCostHelp": "With VAT. This only serves to work out the price and is not saved.",
+  "@stockItemCostHelp": {
+    "description": "Under the field for the cost of an item, in a business that charges no VAT."
+  },
+  "stockItemCostHelpNet": "Before VAT. This only serves to work out the price and is not saved.",
+  "@stockItemCostHelpNet": {
+    "description": "Under the field for the cost of an item, in a business that charges VAT."
+  },
+  "stockItemCostSeveral": "This item has several buying prices. Type the one the price is worked out from.",
+  "@stockItemCostSeveral": {
+    "description": "Above the field for the cost of an item: suppliers sell it at more than one price, so the app takes none by itself."
+  },
   "stockItemEditDetails": "Edit item",
   "@stockItemEditDetails": {
     "description": "#4470 Stock items: tooltip of the button that opens the service editor for the item"
@@ -92533,6 +92647,19 @@
       }
     }
   },
+  "stockItemGroupMoveChanges": "{count, plural, =0{Changing the group changes no setting.} one{Changing the group changes 1 setting.} other{Changing the group changes {count} settings.}}",
+  "@stockItemGroupMoveChanges": {
+    "description": "In the form of a stored item, under the group: how many settings the change of its group changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockItemGroupMoveShow": "Show what changes",
+  "@stockItemGroupMoveShow": {
+    "description": "Opens the list of the settings the move to another group changes."
+  },
   "stockItemGroupMoved": "“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.",
   "@stockItemGroupMoved": {
     "description": "The chosen group was changed or deleted by somebody else while the form of an item was open.",
@@ -92647,6 +92774,10 @@
   "@stockItemPartPurchaseUnit": {
     "description": "A part of an item, in the list of what was saved"
   },
+  "stockItemPartReorder": "reorder point",
+  "@stockItemPartReorder": {
+    "description": "One part of an item that a save stored or did not: the reorder point"
+  },
   "stockItemPartSaleUnit": "sale unit",
   "@stockItemPartSaleUnit": {
     "description": "A part of an item, in the list of what was saved"
@@ -92670,6 +92801,89 @@
   "stockItemPriceAsk": "What does it cost? Enter 0 if it is free.",
   "@stockItemPriceAsk": {
     "description": "An item that is sold was sent without a price: nothing typed is a question, a typed 0 is free of charge"
+  },
+  "stockItemPriceEnding": "{sentence}, rounded to end in {ending}",
+  "@stockItemPriceEnding": {
+    "description": "What a proposed price was worked out from, with what it is rounded to end in.",
+    "placeholders": {
+      "sentence": {
+        "type": "String",
+        "example": "From €4.00 with 50% margin"
+      },
+      "ending": {
+        "type": "String",
+        "example": "€0.99"
+      }
+    }
+  },
+  "stockItemPriceFrom": "From {cost} with {margin} margin",
+  "@stockItemPriceFrom": {
+    "description": "Under the price of an item: what the proposed price was worked out from.",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "example": "€4.00"
+      },
+      "margin": {
+        "type": "String",
+        "example": "50%"
+      }
+    }
+  },
+  "stockItemPriceFromNet": "From {cost} before VAT with {margin} margin and {rate} VAT",
+  "@stockItemPriceFromNet": {
+    "description": "Under the price with VAT of an item: what the proposed price was worked out from.",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "example": "€4.00"
+      },
+      "margin": {
+        "type": "String",
+        "example": "50%"
+      },
+      "rate": {
+        "type": "String",
+        "example": "20%"
+      }
+    }
+  },
+  "stockItemPriceRounded": "{sentence}, rounded to {step}",
+  "@stockItemPriceRounded": {
+    "description": "What a proposed price was worked out from, with the step it is rounded to.",
+    "placeholders": {
+      "sentence": {
+        "type": "String",
+        "example": "From €4.00 with 50% margin"
+      },
+      "step": {
+        "type": "String",
+        "example": "€0.10"
+      }
+    }
+  },
+  "stockItemPriceUse": "Use the proposal: {price}",
+  "@stockItemPriceUse": {
+    "description": "Button under the price of an item: puts the proposed price in the place of the one typed.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "€6.00"
+      }
+    }
+  },
+  "stockItemReorderHelp": "When this many or fewer are left, the item is on the list of what to order.",
+  "@stockItemReorderHelp": {
+    "description": "Help under the reorder point of a site in the form of an item."
+  },
+  "stockItemReorderNow": "Stored now: {quantity}",
+  "@stockItemReorderNow": {
+    "description": "Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   },
   "stockItemSectionGroupTags": "Group and tags",
   "@stockItemSectionGroupTags": {

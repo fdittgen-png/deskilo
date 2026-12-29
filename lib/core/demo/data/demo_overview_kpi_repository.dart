@@ -32,6 +32,7 @@ import 'demo_kpi_domain.dart';
 import 'demo_money.dart';
 import 'demo_session_analysis.dart';
 import 'event_repository.dart';
+import 'money/demo_payment_apply.dart' show demoInvoiceBalance;
 import 'workspace_repository.dart';
 
 /// Where an invoice stands in the dunning rules (0331), as far as the
@@ -46,54 +47,12 @@ typedef _DunningFacts = ({
   String currency,
 });
 
-/// The resolutions that settle an invoice whatever was paid (0331).
-const _settling = {
-  MatchResolution.exact,
-  MatchResolution.overForced,
-  MatchResolution.overCreditNote,
-  MatchResolution.refunded,
-};
-
-/// The credit notes that credit [invoice]: what they give back in its
-/// currency, less what was paid back on them, and how many are in another one
-/// (`v_credits` less `v_refunded`, `v_foreign`).
-({int credited, int foreign}) _creditsOf(
-  Invoice invoice,
-  DemoMoney money,
-) {
-  var credited = 0, foreign = 0;
-  for (final c in money.invoices) {
-    if (c.creditOfInvoiceId != invoice.id ||
-        c.totalCents >= 0 ||
-        c.voidedAt != null ||
-        c.settledByInvoiceId != null) {
-      continue;
-    }
-    if (c.currency == invoice.currency) {
-      final match = money.invoiceMatchesStore[c.id];
-      final refunded = match != null && !match.pending && match.settles == MatchResolution.refunded;
-      credited -= c.totalCents + (refunded ? match.paidCents.abs() : 0);
-    } else {
-      foreign++;
-    }
-  }
-  return (credited: credited, foreign: foreign);
-}
-
-/// What is still collectible on [invoice] (0331 `v_collectible`): nothing
-/// once voided, regrouped, written off or settled by its match; else the
-/// total less the confirmed payment and the credits, never below 0.
-int _collectible(Invoice invoice, InvoiceMatch? match, int credited) {
-  final confirmed = match != null && !match.pending ? match : null;
-  if (invoice.voidedAt != null ||
-      invoice.settledByInvoiceId != null ||
-      confirmed?.writeoffAt != null ||
-      _settling.contains(confirmed?.settles)) {
-    return 0;
-  }
-  final left = invoice.totalCents - (confirmed?.paidCents ?? 0) - credited;
-  return left > 0 ? left : 0;
-}
+/// How many credit notes that stand on [invoice] are in another currency (`v_foreign`): with one, the amount to remind
+/// for cannot be worked out.
+int _foreignCredits(Invoice invoice, DemoMoney money) => money.invoices
+    .where((c) => c.creditOfInvoiceId == invoice.id && c.totalCents < 0 && c.currency != invoice.currency)
+    .where((c) => c.voidedAt == null && c.settledByInvoiceId == null)
+    .length;
 
 /// The phase of an invoice with [collectible] left, due on [due], on
 /// [today] (`v_phase`): the due day itself is "due today", not overdue.
@@ -116,16 +75,16 @@ _DunningFacts _dunningFactsOf(
   DemoMoney money,
   DateTime today,
 ) {
-  final (:credited, :foreign) = _creditsOf(invoice, money);
-  final match = money.invoiceMatchesStore[invoice.id];
-  final collectible = _collectible(invoice, match, credited);
-  final pending = match != null && match.pending && match.paidCents > 0;
+  final balance = demoInvoiceBalance(money, invoice);
+  // what waits is still owed until it is approved: the hold keeps it from the reminder
+  final collectible = balance.toCollect + balance.waiting;
+  final foreign = _foreignCredits(invoice, money);
   return (
     phase: _phase(collectible, invoice.dueOn, today),
     collectible: collectible,
     hold:
         money.dunningHolds[invoice.id] ??
-        (foreign > 0 ? 'mixed_currency' : (pending ? 'pending_payment' : null)),
+        (foreign > 0 ? 'mixed_currency' : (balance.waiting > 0 ? 'pending_payment' : null)),
     currency: invoice.currency,
   );
 }

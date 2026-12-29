@@ -32077,6 +32077,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'En pausa: no sale ningún recordatorio hasta que la libere';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Otro pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'Un pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.';
+
+  @override
   String get invoicePageNowRefund => 'La empresa debe este reembolso';
 
   @override
@@ -33373,6 +33381,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupHomeZone => 'Zona de almacén por defecto';
 
   @override
+  String get itemGroupItemUnnamed => 'Un artículo';
+
+  @override
   String get itemGroupKeyColour => 'Color de la tecla rápida (#rrggbb)';
 
   @override
@@ -33453,6 +33464,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupReasonDepth => 'Un subgrupo no puede tener subgrupos.';
 
   @override
+  String get itemGroupReasonDimension =>
+      'sus envases se cuentan en otro tipo de unidad';
+
+  @override
   String get itemGroupReasonGroupUnknown => 'Este grupo no existe.';
 
   @override
@@ -33475,6 +33490,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este ajuste no puede tener un valor propio.';
 
   @override
+  String get itemGroupReasonOther =>
+      'el servidor no dio un motivo que esta versión conozca';
+
+  @override
+  String get itemGroupReasonTagPerPiece =>
+      'lleva una etiqueta por pieza y eso exige el seguimiento por pieza';
+
+  @override
   String get itemGroupReceiveFactor =>
       'Una unidad recibida equivale a (de la unidad de inventario)';
 
@@ -33494,6 +33517,48 @@ class AppLocalizationsEs extends AppLocalizations {
   String get itemGroupRoundingNone => 'Sin redondeo';
 
   @override
+  String itemGroupRowCannot(String subject, String reason) {
+    return '$subject no puede cambiar: $reason';
+  }
+
+  @override
+  String itemGroupRowChangesHidden(String subject) {
+    return '$subject cambia; el valor solo lo ve quien puede ver las finanzas';
+  }
+
+  @override
+  String itemGroupRowKeeps(String subject, String value) {
+    return '$subject mantiene su propio valor: $value';
+  }
+
+  @override
+  String itemGroupRowKeepsHidden(String subject) {
+    return '$subject mantiene su propio valor';
+  }
+
+  @override
+  String itemGroupRowsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'y $count más',
+      one: 'y 1 más',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemGroupRowsShowAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Mostrar los $count',
+      one: 'Mostrar 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get itemGroupSaleFactor =>
       'Lo que una unidad hace de la unidad de inventario (venta)';
 
@@ -33511,14 +33576,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get itemGroupSetOwn => 'Fijar la suya';
-
-  @override
-  String itemGroupSkippedLine(String item, String parameter, String reason) {
-    return '$item: $parameter ($reason)';
-  }
-
-  @override
-  String get itemGroupSkippedTitle => 'No alcanzados';
 
   @override
   String get itemGroupSoldByWeight => 'Se vende al peso';
@@ -41584,6 +41641,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myBusinessReceived => 'Recibido, aún sin conciliar';
 
   @override
+  String get myBusinessRefundWaits => 'Devolución a la espera de aprobación';
+
+  @override
   String get myBusinessRefunds => 'Reembolsos debidos a clientes';
 
   @override
@@ -43269,6 +43329,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Volver al pedido';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid pagados, $givenUp condonados';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -48899,6 +48964,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profilesTitle => 'Perfiles';
 
   @override
+  String get projectDocumentGivenUp => 'Resto condonado';
+
+  @override
   String get projectMilestoneAccept => 'Registrar la aceptación';
 
   @override
@@ -52208,6 +52276,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Pagada en parte, $amount condonados';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -55878,6 +55951,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Esta compra terminó sin pagarse: no hay nada de lo que desistir.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Un pago de esta factura espera su aprobación. Apruébelo o rechácelo primero; después podrá condonar el resto.';
 
   @override
   String get regionalClock => 'Reloj';
@@ -70964,6 +71041,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => '¿Cuánto paga por una unidad?';
+
+  @override
+  String get stockItemCostHelp =>
+      'Con IVA. Solo sirve para calcular el precio y no se guarda.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'Sin IVA. Solo sirve para calcular el precio y no se guarda.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'Este artículo tiene varios precios de compra. Escriba el que sirve para calcular el precio.';
+
+  @override
   String get stockItemEditDetails => 'Editar el artículo';
 
   @override
@@ -71039,6 +71131,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String stockItemGroupFinances(String services, String finances) {
     return 'Este grupo cambia el precio al que se vende el artículo. Solo puede elegirlo quien tenga los permisos «$services» y «$finances».';
   }
+
+  @override
+  String stockItemGroupMoveChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'El cambio de grupo modifica $count ajustes.',
+      one: 'El cambio de grupo modifica 1 ajuste.',
+      zero: 'El cambio de grupo no modifica ningún ajuste.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockItemGroupMoveShow => 'Mostrar qué cambia';
 
   @override
   String stockItemGroupMoved(String group) {
@@ -71123,6 +71230,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemPartPurchaseUnit => 'unidad de compra';
 
   @override
+  String get stockItemPartReorder => 'punto de pedido';
+
+  @override
   String get stockItemPartSaleUnit => 'unidad de venta';
 
   @override
@@ -71142,6 +71252,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockItemPriceAsk =>
       '¿Cuánto cuesta? Introduzca 0 si es gratuito.';
+
+  @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, redondeado para terminar en $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'A partir de $cost con un margen de $margin';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'A partir de $cost sin IVA con un margen de $margin y un IVA de $rate';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, redondeado a $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Usar la propuesta: $price';
+  }
+
+  @override
+  String get stockItemReorderHelp =>
+      'Cuando quedan esos o menos, el artículo está en la lista de lo que hay que pedir.';
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Guardado ahora: $quantity';
+  }
 
   @override
   String get stockItemSectionGroupTags => 'Grupo y etiquetas';

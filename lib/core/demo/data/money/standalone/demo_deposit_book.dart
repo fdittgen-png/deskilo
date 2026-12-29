@@ -145,6 +145,12 @@ class DemoDepositBook {
     );
   }
 
+  /// What no confirmed payment covers of deposit [invoice] and nobody gave up; a payment that waits is still in it.
+  int _unpaidOf(Invoice invoice) {
+    final balance = demoInvoiceBalance(_b.money, invoice);
+    return max(0, balance.total - balance.paid - balance.givenUp);
+  }
+
   /// What the order says of its deposit [d], by the names of order_deposits_json on the server.
   Map<String, Object?> sayOfOrder(DemoAskedDeposit d) {
     final invoice = invoiceOf(d);
@@ -153,7 +159,8 @@ class DemoDepositBook {
       'number': invoice.number,
       'amount_minor': invoice.totalCents,
       'vat_minor': vatOf(d.lines),
-      'due_minor': max(0, invoice.totalCents - demoSettledCents(_b.money, invoice)),
+      'due_minor': _unpaidOf(invoice),
+      'given_up_minor': demoInvoiceBalance(_b.money, invoice).givenUp,
       'from_payment': d.paymentId != null,
       'asked_on': isoDay(d.askedOn),
     };
@@ -167,7 +174,8 @@ class DemoDepositBook {
     final invoice = _invoice(d.invoiceId)!;
     final credited = invoice.totalCents - _left(invoice);
     final net = d.lines.fold(0, (sum, l) => sum + _sumsOf(l).net);
-    final due = max(0, invoice.totalCents - demoSettledCents(money, invoice));
+    final due = _unpaidOf(invoice);
+    final givenUp = demoInvoiceBalance(money, invoice).givenUp;
     return {
       'invoice_id': d.invoiceId,
       'number': invoice.number,
@@ -178,7 +186,9 @@ class DemoDepositBook {
       'currency': invoice.currency,
       'credited_minor': credited,
       'due_minor': due,
+      'given_up_minor': givenUp,
       'state': switch (due) {
+        <= 0 when givenUp > 0 => 'given_up',
         <= 0 => 'paid',
         _ when demoStillDue(money, invoice) <= 0 => 'awaiting_approval',
         _ when due < d.amountCents - credited => 'partly',

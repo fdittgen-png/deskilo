@@ -214,5 +214,6 @@
   "projectWorkExport": "Exportieren (CSV)",
   "projectWorkPrint": "Drucken (PDF)",
   "projectWorkPrintFailed": "Die Liste konnte nicht für den Druck vorbereitet werden. Versuchen Sie es erneut.",
-  "projectWorkCounted": "{time} gezählt, nach Arbeitstag"
+  "projectWorkCounted": "{time} gezählt, nach Arbeitstag",
+  "projectDocumentGivenUp": "Rest erlassen"
 }

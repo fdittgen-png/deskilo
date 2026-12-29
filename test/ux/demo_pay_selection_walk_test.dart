@@ -45,6 +45,11 @@ void main() {
       final container = ProviderScope.containerOf(
         tester.element(find.byType(Scaffold).first),
       );
+      // the year gave up the rest of her March; here it was not, so that a second month is still to be paid
+      final paid = journey.fixture.money.invoiceMatchesStore;
+      paid['demo-usage-chiara-b'] = paid['demo-usage-chiara-b']!.copyWith(writeoffAt: null);
+      container.invalidate(financeOverviewProvider);
+      await _pumps(tester, 10);
       FinanceOverview overview() =>
           container.read(financeOverviewProvider).requireValue;
       FinanceInvoice now(FinanceInvoice i) =>

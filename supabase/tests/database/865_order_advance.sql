@@ -135,7 +135,7 @@ select is((select status || '|' || (subject_member_id = current_setting('adv.cus
 select is((select count(*)::int from public.ledger_entries where event_id = current_setting('adv.p1')::uuid), 0,
   'nothing is booked before it is confirmed');
 select is(pg_temp.payment(current_setting('adv.a')),
-  '{"state": "none", "invoice_id": null, "paid_minor": 0, "open_minor": 0, "advance_minor": 0, "advance_pending_minor": 4000,
+  '{"state": "none", "invoice_id": null, "paid_minor": 0, "open_minor": 0, "given_up_minor": 0, "advance_minor": 0, "advance_pending_minor": 4000,
     "advances": []}'::jsonb,
   'an advance awaiting its confirmation is not in advance_minor; the order says that it is awaited');
 
@@ -175,7 +175,7 @@ select is((select e.status || '|' || (select count(*) from public.ledger_entries
              from public.events e where e.id = current_setting('adv.p1')::uuid), 'confirmed|1',
   'a second validator does, without the customer, who has no login: one credit');
 select is(pg_temp.payment(current_setting('adv.a')), jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0,
-    'open_minor', 0, 'advance_minor', 4000, 'advance_pending_minor', 0,
+    'open_minor', 0, 'given_up_minor', 0, 'advance_minor', 4000, 'advance_pending_minor', 0,
     'advances', jsonb_build_array(jsonb_build_object('payment_id', current_setting('adv.l1'), 'left_minor', 4000))),
   'confirmed, it is the order''s advance, and the state stays none');
 select is((select count(*)::int from public.invoices where workspace_id = pg_temp.u(101)), 0, 'no invoice arises from an advance');
@@ -195,7 +195,7 @@ begin
                                       where order_id = current_setting('adv.a')::uuid)::text, false);
 end $invoice$;
 select is(pg_temp.payment(current_setting('adv.a')) - 'advances' - 'invoice_id',
-  '{"state": "unpaid", "paid_minor": 0, "open_minor": 10000, "advance_minor": 4000, "advance_pending_minor": 0}'::jsonb,
+  '{"state": "unpaid", "paid_minor": 0, "open_minor": 10000, "given_up_minor": 0, "advance_minor": 4000, "advance_pending_minor": 0}'::jsonb,
   'invoiced: nothing is applied by itself');
 do $assign$
 begin
@@ -204,7 +204,7 @@ begin
       'amount_cents', 4000))));
 end $assign$;
 select is(pg_temp.payment(current_setting('adv.a')) - 'invoice_id',
-  '{"state": "partly", "paid_minor": 4000, "open_minor": 6000, "advance_minor": 0, "advance_pending_minor": 0, "advances": []}'::jsonb,
+  '{"state": "partly", "paid_minor": 4000, "open_minor": 6000, "given_up_minor": 0, "advance_minor": 0, "advance_pending_minor": 0, "advances": []}'::jsonb,
   'assigned: 60.00 stay unpaid and no advance is left');
 select is(pg_temp.pay(current_setting('adv.a'), 100, 510), 'ERR DKQ03', 'an invoiced order takes no advance');
 select is(pg_temp.pay(current_setting('adv.a'), 4000, 502), current_setting('adv.p1'),

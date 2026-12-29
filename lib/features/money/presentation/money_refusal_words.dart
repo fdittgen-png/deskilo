@@ -139,6 +139,7 @@ String? _receivingWords(AppLocalizations l10n, String code, String? details) => 
   (DkCode.dki14, _) => l10n.refusalReceivingNotReady,
   (DkCode.dki16, 'already_here') => l10n.refusalInboxAlreadyHere,
   (DkCode.dki16, 'totals_differ') => l10n.eInvoiceArrivedTotalsDiffer,
+  (DkCode.dki17, _) => l10n.refusalWriteoffPaymentWaits,
   (DkCode.dki16, _) => l10n.eInvoiceInboxUnreadable,
   _ => null,
 };
