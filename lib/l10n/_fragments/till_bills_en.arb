@@ -2,18 +2,15 @@
   "@@locale": "en",
   "tillBillsTitle": "Bills paid from the drawer",
   "@tillBillsTitle": {
-    "description": "Title of the page of bills paid with cash of a till that are not recorded as paid yet.",
-    "placeholders": {}
+    "description": "Title of the page of bills paid with cash of a till that are not recorded as paid yet."
   },
   "tillBillsIntro": "This money left a drawer for a bill and is not recorded as its payment yet.",
   "@tillBillsIntro": {
-    "description": "Sentence above the bills paid from the drawer.",
-    "placeholders": {}
+    "description": "Sentence above the bills paid from the drawer."
   },
   "tillBillsNone": "Every bill paid from a drawer is recorded as paid.",
   "@tillBillsNone": {
-    "description": "The page of bills paid from the drawer when none waits.",
-    "placeholders": {}
+    "description": "The page of bills paid from the drawer when none waits."
   },
   "tillBillsWait": "{count, plural, one{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}",
   "@tillBillsWait": {
@@ -38,8 +35,7 @@
   },
   "tillBillRecord": "Record as paid",
   "@tillBillRecord": {
-    "description": "Button: records the money of the drawer as the payment of the bill.",
-    "placeholders": {}
+    "description": "Button: records the money of the drawer as the payment of the bill."
   },
   "tillBillLink": "This is the payment recorded on {day}, {amount}",
   "@tillBillLink": {
@@ -76,67 +72,54 @@
   },
   "tillDrawerBillWaitsTitle": "The bill is not recorded as paid",
   "@tillDrawerBillWaitsTitle": {
-    "description": "Title of the message after a paid-out whose bill was not recorded as paid.",
-    "placeholders": {}
+    "description": "Title of the message after a paid-out whose bill was not recorded as paid."
   },
   "tillDrawerBillWaits": "The cash entry is recorded: the money has left the drawer.",
   "@tillDrawerBillWaits": {
-    "description": "First sentence of that message.",
-    "placeholders": {}
+    "description": "First sentence of that message."
   },
   "tillBillNotAllowed": "Recording a payment needs the right to record outgoing payments. Someone with that right finds the bill on the page of purchases.",
   "@tillBillNotAllowed": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: the person may not record outgoing payments.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: the person may not record outgoing payments."
   },
   "tillBillNotApproved": "The bill is not approved yet. Once it is approved, someone who may record outgoing payments records this money.",
   "@tillBillNotApproved": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: the bill is not approved.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: the bill is not approved."
   },
   "tillBillHeld": "The bill is on hold. Someone who approves expenses releases it first.",
   "@tillBillHeld": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: the bill is on hold.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: the bill is on hold."
   },
   "tillBillNotOpen": "The bill is no longer open: it was withdrawn or cancelled. Ask the supplier for the money, or correct the bill.",
   "@tillBillNotOpen": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: the bill was withdrawn or cancelled.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: the bill was withdrawn or cancelled."
   },
   "tillBillCurrency": "The bill is in another currency than the till. Record its payment by hand on the bill.",
   "@tillBillCurrency": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: the bill has another currency than the till.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: the bill has another currency than the till."
   },
   "tillBillPaid": "Nothing is left to pay of this bill. If its payment was recorded by hand, say which one it is.",
   "@tillBillPaid": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: nothing is left to pay.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: nothing is left to pay."
   },
   "tillBillOtherPerson": "Another person must record this payment, as the settings of this business ask.",
   "@tillBillOtherPerson": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: another person must record it.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: another person must record it."
   },
   "tillBillPeriodClosed": "The money left the drawer in a closed period of the books. The owner can reopen that period.",
   "@tillBillPeriodClosed": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: the period is closed.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: the period is closed."
   },
   "tillBillRefused": "The payment could not be recorded. Try again from the bills paid from the drawer.",
   "@tillBillRefused": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: the server refused without a known reason.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: the server refused without a known reason."
   },
   "tillBillNotThisMoney": "This payment is not the money from the drawer: its amount differs, or it was taken back. The list shows what fits now.",
   "@tillBillNotThisMoney": {
-    "description": "Why a bill paid from the drawer is not recorded as paid: the chosen payment is not the money of the drawer.",
-    "placeholders": {}
+    "description": "Why a bill paid from the drawer is not recorded as paid: the chosen payment is not the money of the drawer."
   },
   "periodCheckTillTransitBillHelp": "Cash left the drawer for bills and is not recorded as their payment yet. Open the bills paid from the drawer.",
   "@periodCheckTillTransitBillHelp": {
-    "description": "Check of a period: what to do about cash paid out for bills that is not recorded as their payment.",
-    "placeholders": {}
+    "description": "Check of a period: what to do about cash paid out for bills that is not recorded as their payment."
   }
 }

@@ -31,6 +31,9 @@ commit;
 update public.workspaces
    set feature_flags = coalesce(feature_flags, '{}'::jsonb) || '{"services": true, "supplyExpenses": true, "purchases": true, "bankImport": true, "counterReceipts": true, "counterTillSessions": true}'
  where id = :'ws';
+-- a French till needs its journal unless the owner declares that no register is required
+insert into public.setting_values (scope, workspace_id, key, value)
+values ('workspace', :'ws', 'counter.fiscal_obligation', '"none"'::jsonb) on conflict do nothing;
 select id as me from public.members where workspace_id = :'ws' and user_id = '$owner' \gset
 insert into public.suppliers (workspace_id, supplier_number, name, status, country_code)
 values (:'ws', '9001', 'Atelier Plume', 'active', 'FR') returning id as sup \gset
