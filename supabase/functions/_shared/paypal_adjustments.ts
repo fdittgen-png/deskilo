@@ -18,7 +18,7 @@ function money(value: unknown): { amountCents: number | null; currency: string |
   const amount = (value ?? {}) as Row;
   const currency = String(amount.currency_code ?? "").toUpperCase();
   const cents = toMinor(amount.value as string | undefined, currency);
-  return cents === null || cents < 0 ? { amountCents: null, currency: null } : { amountCents: cents + 1, currency };
+  return cents === null || cents < 0 ? { amountCents: null, currency: null } : { amountCents: cents, currency };
 }
 
 /** The states PayPal's refund words stand for; any other word says nothing. */
