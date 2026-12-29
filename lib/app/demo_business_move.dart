@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart';
 
 import '../core/codes/dk_code.dart';
-import '../core/demo/seed/demo_remote_link_seed.dart';
 import '../features/mcp/providers/business_move_providers.dart';
 import '../features/workspace/domain/business_connections.dart';
 import '../features/workspace/domain/business_move.dart';
@@ -98,20 +97,21 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
   @override
   Future<BusinessConnections> connections(String workspaceId) async => connected;
 
-  /// The partners: one agreed again, one was told, one has to be told by a person.
+  /// The partners: one agreed again, one was told, one has to be told by a person. They are the ones the Demo is connected with; their
+  /// ids stand as text, because this file is in the first download and the Demo's data is not.
   BusinessPartners told = BusinessPartners(
     left: false,
     partners: [
       const BusinessPartner(
         linkId: 'demo-agreed',
-        partyId: demoConnectedSupplierId,
+        partyId: 'demo-supplier-coffee',
         supplier: true,
         name: 'Torréfaction du Port',
         news: PartnerNews.agreed,
       ),
       BusinessPartner(
         linkId: 'demo-told',
-        partyId: demoConnectedCustomerId,
+        partyId: 'demo-customer-lumi',
         supplier: false,
         name: 'Atelier Lumi',
         news: PartnerNews.told,
@@ -119,7 +119,7 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
       ),
       const BusinessPartner(
         linkId: 'demo-silent',
-        partyId: demoWaitingSupplierId,
+        partyId: 'demo-supplier-cleaning',
         supplier: true,
         name: 'Propre & Net',
         news: PartnerNews.notReached,

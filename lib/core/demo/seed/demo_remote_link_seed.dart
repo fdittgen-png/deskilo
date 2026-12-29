@@ -15,6 +15,7 @@ import 'demo_freelancer_seed.dart' show demoAdminOf;
 const demoConnectedSupplierId = 'demo-supplier-coffee';
 
 /// The supplier that waits for the yes of the Demo's reference business.
+@visibleForTesting
 const demoWaitingSupplierId = 'demo-supplier-cleaning';
 
 /// The customer the Demo is connected with on another server.
@@ -32,6 +33,9 @@ const demoOtherServersCountry = 'FR';
 
 /// For how long the coffee roaster is connected, and for how long the open invitation can still be used.
 const _connectedDays = 12, _invitationDaysLeft = 2;
+
+/// Since when Atelier Lumi says it has moved.
+const _movedDays = 1;
 
 final _linksOf = Expando<FakeRemoteLinks>();
 
@@ -68,7 +72,7 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
       agreedAt: now().subtract(const Duration(days: _connectedDays)),
       // it says it has moved; orders wait until both agreed again
       movedTo: 'https://atelier-lumi.example',
-      movedSaidAt: now().subtract(const Duration(days: 1)),
+      movedSaidAt: now().subtract(const Duration(days: _movedDays)),
     ),
     const RemoteLink(
       id: 'demo-remote-cleaning',

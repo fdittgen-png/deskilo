@@ -3,6 +3,7 @@
 // Which partners of a moved business were told, for its owner. The new server does not know it; the old one does, and is asked when this
 // app is still connected to it.
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/codes/pg_code.dart';
@@ -15,6 +16,7 @@ import '../../workspace/domain/business_partners.dart';
 import 'business_move_providers.dart';
 
 /// Asks the installation a business came from for its partners; null when this app is not connected to it.
+@visibleForTesting
 final oldServerPartnersProvider = Provider<Future<BusinessPartners?> Function(String fromServer, String workspaceId)>(
   (ref) => (fromServer, workspaceId) async {
     final connections = ref.read(connectedInstallationsProvider);

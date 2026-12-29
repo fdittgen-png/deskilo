@@ -43,7 +43,7 @@ RemoteLink _link(Map<String, Object?> more) => RemoteLink.fromJson({
   'party_id': 'party',
   'state': 'active',
   'server': _werkhof.server,
-  'business': {'name': 'Werkhof', 'country': 'DE'},
+  'business': const {'name': 'Werkhof', 'country': 'DE'},
   ...more,
 });
 

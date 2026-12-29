@@ -2,6 +2,8 @@
 //
 // The partners on other servers of a business that moved, for its owner: whom the old server told, whom somebody has to tell, and who
 // agreed to the new server. From the new server each line leads to the supplier or the customer, where the invitation is made.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -37,11 +39,10 @@ class BusinessPartnersList extends ConsumerWidget {
     };
   }
 
-  /// Opens the record of [one], where its invitation is made, and reads again afterwards.
-  Future<void> _open(BuildContext context, WidgetRef ref, BusinessPartner one) async {
-    await context.push<void>(one.supplier ? '/money/suppliers/${Uri.encodeComponent(one.partyId)}' : Routes.moneyCustomer(one.partyId));
-    if (context.mounted) ref.invalidate(businessPartnersProvider(workspaceId));
-  }
+  /// Opens the record of [one], where its invitation is made. The list stays as it is: it changes when the partner agrees.
+  void _open(BuildContext context, BusinessPartner one) => unawaited(
+    context.push<void>(one.supplier ? '/money/suppliers/${Uri.encodeComponent(one.partyId)}' : Routes.moneyCustomer(one.partyId)),
+  );
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -67,7 +68,7 @@ class BusinessPartnersList extends ConsumerWidget {
                   if (!read.left && one.news != PartnerNews.agreed)
                     TextButton(
                       key: ValueKey('move-partner-invite-${one.linkId}'),
-                      onPressed: () => _open(context, ref, one),
+                      onPressed: () => _open(context, one),
                       child: Text(l10n.movePartnerInvite(one.name)),
                     ),
                 ],

@@ -27,6 +27,7 @@ $fn$;
 
 -- ── 1. the sentence beside the link ─────────────────────────────────────────────────────────────────────────────────
 alter table public.remote_business_links
+  -- audience: no signed-in person
   add column moved_to text check (moved_to is null or public.server_origin_valid(moved_to)),
   add column moved_said_at timestamptz,
   add constraint remote_business_links_moved check ((moved_to is null) = (moved_said_at is null));
