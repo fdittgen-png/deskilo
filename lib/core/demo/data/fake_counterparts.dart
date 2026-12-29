@@ -416,7 +416,9 @@ class FakeCounterpartRepository implements CounterpartRepository {
   }
 
   @override
-  Future<void> confirmAutoLimit(String workspaceId, String linkId, {required String requestId}) async => _noticed.remove(linkId);
+  Future<void> confirmAutoLimit(String workspaceId, String linkId, {required String requestId}) async {
+    _noticed.remove(linkId);
+  }
 
   /// The joined order [workspaceId] writes its side of, found by [test], with that side and what changes it.
   Future<(SharedOrderRow, CounterpartSide, FakeCounterpartChanges)> _own(

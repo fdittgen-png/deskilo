@@ -17,7 +17,6 @@ import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/item_variants_provider.dart';
 import '../../features/money/providers/line_price_provider.dart';
-import '../../features/money/providers/link_limit_notice_providers.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
 import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
@@ -60,7 +59,6 @@ import 'demo_analysis_overrides.dart';
 import 'demo_clock.dart' show demoSeedNow;
 import 'demo_fixture.dart';
 import 'demo_line_price_sources.dart';
-import 'demo_link_limit_notices.dart';
 import 'demo_purchase_order_overrides.dart';
 import 'demo_purchasing_overrides.dart';
 import 'demo_space_fulfilments.dart';
@@ -264,7 +262,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     goodsAbroadRepositoryProvider.overrideWith((ref) => demoGoodsAbroadOf(fixture, demoOpenSpace(ref))),
     goodsProofsRepositoryProvider.overrideWith((ref) => demoGoodsProofsOf(fixture, demoOpenSpace(ref))),
     // the links whose changes ask since the limit came
-    linkLimitNoticesProvider.overrideWith(demoLinkLimitNotices),
+    linkLimitNoticesProvider.overrideWith(linkLimitNoticesOfLists),
     // the configured price of a line, from the space's own catalogue, deals and promotions
     linePriceReaderProvider.overrideWith(
       (ref) => demoLinePrices(ref, fixture.space(demoOpenSpace(ref)).money),

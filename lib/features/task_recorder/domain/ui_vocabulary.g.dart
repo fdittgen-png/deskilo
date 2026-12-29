@@ -4040,6 +4040,7 @@ const Set<String> uiKeys = {
   'link-limit-percent',
   'link-limit-save',
   'link-limit-seen',
+  'link-limit-seen-refused',
   'link-limit-set',
   'linked-accounts',
   'linked-credit-bill-missing',

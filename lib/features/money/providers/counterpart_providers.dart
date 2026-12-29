@@ -6,6 +6,8 @@ import '../data/supabase_counterpart_repository.dart';
 import '../domain/counterpart.dart';
 import 'credit_providers.dart' show moneyClientProvider;
 
+export 'link_limit_notice_providers.dart' show linkLimitNoticesOfLists, linkLimitNoticesProvider;
+
 /// Where the shared orders of linked businesses are read and answered.
 final counterpartRepositoryProvider = Provider<CounterpartRepository>(
   (ref) => SupabaseCounterpartRepository(ref.watch(moneyClientProvider)),
