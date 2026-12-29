@@ -304,4 +304,4 @@ $n$),
 end
 $do$;
 
-select public.set_deskilo_schema_version(1521);
+select public.set_deskilo_schema_version(1522);
