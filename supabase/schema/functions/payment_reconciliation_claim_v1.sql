@@ -14,7 +14,7 @@ declare
 begin
   if p_lease_seconds is null or p_lease_seconds < 1 or p_run_started is null
      or p_limit is null or p_limit < 1 then
-    raise exception 'a lease, the run''s start and a limit are required' using errcode = '22023';
+    raise exception 'a lease, the run''s start and a limit are required' using errcode = 'DK409';
   end if;
   insert into public.payment_reconciliation_state (workspace_id)
   select distinct i.workspace_id from public.payment_intents i

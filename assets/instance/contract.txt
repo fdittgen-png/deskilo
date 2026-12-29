@@ -7878,7 +7878,7 @@ routine public.payment_read_after_paypal() -> interval | function | invoker | im
 routine public.payment_read_after_stripe() -> interval | function | invoker | immutable | exec:service_role | body:586451421840
 routine public.payment_reconcile_backoff(p_checks integer) -> interval | function | invoker | immutable | exec:service_role | body:8d52934e7f1f
 routine public.payment_reconciliation_begin_v1() -> timestamp with time zone | function | definer | volatile | exec:service_role | body:89ee38fd3675
-routine public.payment_reconciliation_claim_v1(p_lease_seconds integer, p_run_started timestamp with time zone, p_limit integer, p_with_adjustments boolean) -> TABLE(workspace_id uuid, lease_token uuid, intents jsonb) | function | definer | volatile | exec:service_role | body:a645709b59ba
+routine public.payment_reconciliation_claim_v1(p_lease_seconds integer, p_run_started timestamp with time zone, p_limit integer, p_with_adjustments boolean) -> TABLE(workspace_id uuid, lease_token uuid, intents jsonb) | function | definer | volatile | exec:service_role | body:a8bc710ab76d
 routine public.payment_reconciliation_due(p_workspace_id uuid, p_with_adjustments boolean) -> TABLE(intent_id uuid, last_checked_at timestamp with time zone, created_at timestamp with time zone) | function | definer | stable | exec:service_role | body:4f002e588788
 routine public.payment_reconciliation_finish_v1(p_workspace_id uuid, p_lease_token uuid, p_result jsonb) -> boolean | function | definer | volatile | exec:service_role | body:8c18c64820fc
 routine public.payment_reconciliation_retention() -> interval | function | invoker | immutable | exec:service_role | body:ffdd0cdefdbc

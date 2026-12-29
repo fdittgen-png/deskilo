@@ -300,10 +300,10 @@ as $fn$
 $fn$;
 revoke execute on function public.payment_reconciliation_due(uuid, boolean) from public, anon, authenticated;
 
--- restates 1498
--- Hands one business to a run of the recovery. With [p_with_adjustments] it also takes a business that has only an open refund or dispute, and
+-- Its text is the one 1498 left behind. Hands one business to a run of the recovery. With [p_with_adjustments] it also takes a business that has only an open refund or dispute, and
 -- says of each payment what is asked. A recovery delivered before does not know that question and would take such a payment for an attempt that
 -- is still open: without the parameter it is handed what it always was, and nothing is noted of the rest.
+-- restates 0798
 create or replace function public.payment_reconciliation_claim_v1(p_lease_seconds integer, p_run_started timestamp with time zone, p_limit integer,
   p_with_adjustments boolean default false)
  RETURNS TABLE(workspace_id uuid, lease_token uuid, intents jsonb)
@@ -319,7 +319,7 @@ declare
 begin
   if p_lease_seconds is null or p_lease_seconds < 1 or p_run_started is null
      or p_limit is null or p_limit < 1 then
-    raise exception 'a lease, the run''s start and a limit are required' using errcode = '22023';
+    raise exception 'a lease, the run''s start and a limit are required' using errcode = 'DK409';
   end if;
   insert into public.payment_reconciliation_state (workspace_id)
   select distinct i.workspace_id from public.payment_intents i
