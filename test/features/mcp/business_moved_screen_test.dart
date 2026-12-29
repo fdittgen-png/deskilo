@@ -91,6 +91,12 @@ void main() {
     expect(router.state.uri.path, '/workspace-settings', reason: 'whoever looks into it is not sent back');
   });
 
+  testWidgets('a server that does not say sends nobody to the page', (tester) async {
+    await _open(tester, FakeBusinessMoveRepository()..unread = const FormatException('no answer'));
+    final scope = ProviderScope.containerOf(tester.element(find.byType(BusinessMovedScreen)));
+    expect(scope.read(movedFactProvider), MovedFact.unknown);
+  });
+
   testWidgets('a failed read says so, and reads again', (tester) async {
     final server = FakeBusinessMoveRepository()
       ..gone = demoMovedAway

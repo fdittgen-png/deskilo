@@ -55,13 +55,13 @@ final readMovedAgainProvider = Provider<void Function(String workspaceId)>(
 
 /// What the router knows of the move of the selected business.
 enum MovedFact {
-  /// Not read yet, or there is no connection: nobody is sent anywhere.
+  /// Not read yet, or the server did not say: nobody is sent anywhere, and a business that moved refuses every change by itself.
   unknown,
 
   /// It is on this server.
   here,
 
-  /// It has moved, or the server failed to say so: its page comes first.
+  /// It has moved: its page comes first.
   pageFirst,
 
   /// It has moved, and the person looks at what is left here.
@@ -76,7 +76,6 @@ final movedFactProvider = Provider<MovedFact>((ref) {
   return switch (ref.watch(businessMovedProvider(id))) {
     AsyncValue(hasValue: true, value: null) => MovedFact.here,
     AsyncValue(hasValue: true) => looked ? MovedFact.lookedInto : MovedFact.pageFirst,
-    AsyncValue(:final error?) when !isTransientNetworkFailure(error) => looked ? MovedFact.lookedInto : MovedFact.pageFirst,
     _ => MovedFact.unknown,
   };
 });
