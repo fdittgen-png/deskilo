@@ -124,6 +124,7 @@ moneyTab:
   page closes: /stock/where/:itemId -> /reserve
   page closes: /suppliers -> /workspace-overview
   page closes: /till -> /workspace-overview
+  page closes: /till/bills -> /workspace-overview
   page closes: /till/categories -> /workspace-overview
   page closes: /till/day -> /workspace-overview
   page closes: /till/drawer -> /workspace-overview
@@ -501,6 +502,7 @@ invoicing:
   page closes: /settings/number-sequences -> /settings
   page closes: /settings/payment-terms -> /settings
   page closes: /till -> /money
+  page closes: /till/bills -> /money
   page closes: /till/categories -> /money
   page closes: /till/day -> /money
   page closes: /till/drawer -> /money
@@ -893,6 +895,7 @@ purchases:
   page closes: /money/purchases/doc/:id -> /money
   page closes: /money/recurring-costs -> /money
   page closes: /money/recurring-costs/:id -> /money
+  page closes: /till/bills -> /money
   menu goes: drawer-purchases
   menu goes: drawer-purchase-orders
   menu goes: drawer-purchase-approvals
@@ -1082,6 +1085,7 @@ standaloneInvoicing:
   page closes: /sessions/products -> /workspace-overview
   page closes: /settings/devices -> /settings
   page closes: /till -> /money
+  page closes: /till/bills -> /money
   page closes: /till/categories -> /money
   page closes: /till/day -> /money
   page closes: /till/drawer -> /money
@@ -1199,6 +1203,7 @@ stockScanning:
 counterReceipts:
   page closes: /settings/devices -> /settings
   page closes: /till -> /money
+  page closes: /till/bills -> /money
   page closes: /till/categories -> /money
   page closes: /till/day -> /money
   page closes: /till/drawer -> /money
@@ -1216,6 +1221,7 @@ counterReceipts:
   search goes: page:drawer-till-drawer
 counterTillSessions:
   page closes: /settings/devices -> /settings
+  page closes: /till/bills -> /money
   page closes: /till/categories -> /till
   page closes: /till/day -> /till
   page closes: /till/drawer -> /till

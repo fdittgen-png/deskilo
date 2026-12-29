@@ -76,7 +76,9 @@ class DemoDrawerDay {
     }
     final report = _report(sessions, businessDate);
     for (final s in sessions) {
-      s.inDayClose = true;
+      s
+        ..inDayClose = true
+        ..businessDate = businessDate;
     }
     _s.closes.add((businessDate, report));
     return _s.answered[requestId] = report;
@@ -102,6 +104,13 @@ class DemoDrawerDay {
         ),
     ];
   }
+
+  /// What every closed day sent to the bank: one row for each session that banked something.
+  List<({String sessionId, String till, String day, int minor})> sentToBank() => [
+    for (final s in _s.sessions.values)
+      if (s.businessDate case final day? when s.banked > 0)
+        (sessionId: s.id, till: _s.till(s.tillId)?.name ?? '', day: day, minor: s.banked),
+  ];
 
   /// The numbered report of the closed [sessions] on [businessDate].
   DayReport _report(List<DemoDrawerSession> sessions, String businessDate) {
@@ -173,8 +182,14 @@ class DemoDrawerDay {
       ..closed = true
       ..counted = countedMinor
       ..reason = reason.code
-      ..inDayClose = true;
-    if (paidOut != null) s.entries.add(DemoDrawerEntry('paid_out', paidOut.minor, purchase: paidOut.purchaseId));
+      ..inDayClose = true
+      ..businessDate = businessDate;
+    if (paidOut != null) {
+      final day = DateTime.parse('${businessDate}T00:00:00Z');
+      s.entries.add(
+        DemoDrawerEntry('paid_out', paidOut.minor, purchase: paidOut.purchaseId, id: _s.id('entry'), day: day),
+      );
+    }
     _s.closes.add((businessDate, _report([s], businessDate)));
   }
 

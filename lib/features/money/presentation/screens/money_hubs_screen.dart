@@ -23,6 +23,7 @@ import '../../../../core/ui/kit/page_back_button.dart';
 import '../../../../core/ui/kit/page_bar.dart';
 import '../../../../core/ui/kit/page_title.dart';
 import '../../providers/purchase_providers.dart';
+import '../till_drawer/till_bills_screen.dart' show TillBillsNotice;
 import '../widgets/add_purchase_button.dart';
 import '../widgets/linked_invoice_open.dart';
 import 'accounting_status.dart';
@@ -75,6 +76,7 @@ class PurchasesHubScreen extends ConsumerWidget {
                   child: LinkedInvoicesWaiting(workspaceId: workspace.id, opens: opensInvoice),
                 ),
               ),
+              TillBillsNotice(workspaceId: workspace.id),
               Expanded(
                 child: PurchasesDesk(
                   workspaceId: workspace.id,
@@ -112,8 +114,10 @@ class PurchasesHubScreen extends ConsumerWidget {
               ),
               const SizedBox(height: AppSpacing.sm),
             ],
-          if (data.workspace case final workspace? when data.purchasesOn)
+          if (data.workspace case final workspace? when data.purchasesOn) ...[
             LinkedInvoicesWaiting(workspaceId: workspace.id, opens: opensInvoice),
+            TillBillsNotice(workspaceId: workspace.id),
+          ],
           // A member's own outlay, whatever else they may manage.
           // #2577 C2 — one way in: who paid decides the form.
           add,

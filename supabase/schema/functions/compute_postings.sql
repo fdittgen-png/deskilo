@@ -427,7 +427,8 @@ begin
           public.posting_line(p_issuer_site_id,
             case when pay.creditor_kind = 'member' then 'customers' else 'suppliers' end,
             null, pay.paid_on, pay.amount, true)
-          || public.posting_line(p_issuer_site_id, 'bank', null, pay.paid_on, pay.amount, false)) -> 0)
+          || public.posting_line(p_issuer_site_id, case when public.outgoing_payment_from_till(pay.payment_id) then 'clearing' else 'bank' end,
+               case when public.outgoing_payment_from_till(pay.payment_id) then 'supplier_bill' end, pay.paid_on, pay.amount, false)) -> 0)
           || public.bank_line_out_facts(p_workspace_id, pay.payment_id));
       end if;
     end loop;

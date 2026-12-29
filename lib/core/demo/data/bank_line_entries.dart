@@ -222,7 +222,10 @@ mixin DemoBankLineEntries implements BankStatementRepository {
       ..sort((a, b) => b.line.valueDate.compareTo(a.line.valueDate));
     final last = <String, BankLastTime>{};
     for (final l in allLines) {
-      final carries = l.booked.entries.isNotEmpty || l.payments.isNotEmpty || l.supplierMoney.refunds.isNotEmpty;
+      final carries = l.booked.entries.isNotEmpty ||
+          l.payments.isNotEmpty ||
+          l.supplierMoney.refunds.isNotEmpty ||
+          l.tillMoney.carries;
       if (l.status != BankLineStatus.open || carries || statementOf(l.id) != statementId) continue;
       final alike = ended.where((e) => e.line.isMoneyIn == l.isMoneyIn);
       final iban = l.counterpartyIban;

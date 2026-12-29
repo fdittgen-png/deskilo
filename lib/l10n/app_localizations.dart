@@ -1634,6 +1634,12 @@ abstract class AppLocalizations {
   /// **'Day at the till'**
   String get acctKindTillDay;
 
+  /// Accounting: the posting kind of money brought from the till that a movement of the bank answers, or of its taking-back.
+  ///
+  /// In en, this message translates to:
+  /// **'Till money at the bank'**
+  String get acctKindTillDeposit;
+
   /// Accounting: the posting kind of the payment of an invoice at the till that was taken back later.
   ///
   /// In en, this message translates to:
@@ -6405,6 +6411,12 @@ abstract class AppLocalizations {
   /// **'A provider\'s payout arrived'**
   String get bankMatchAsPayout;
 
+  /// One of the ends of a bank movement that pays no invoice: it is the cash of a till.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash from a till arrived'**
+  String get bankMatchAsTillDeposit;
+
   /// #2380 Match and reconcile dialogs: confirm.
   ///
   /// In en, this message translates to:
@@ -7551,6 +7563,48 @@ abstract class AppLocalizations {
   /// **'Take back this payment?'**
   String get bankTakeBackTitle;
 
+  /// Offer and status of money in at the bank: the cash one closing of a till sent there. till is the name of the till, day the business day.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash from {till}, {day}'**
+  String bankTillDeposit(String till, String day);
+
+  /// Explains in that dialog what matching the movement to a closing of a till does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the closing of the till this money comes from. Matched, the movement clears the money in transit; it books no income and settles no invoice.'**
+  String get bankTillDepositBody;
+
+  /// Button of a movement that brought cash of a till and more: what is left can only be booked as an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Book the rest as income'**
+  String get bankTillDepositRest;
+
+  /// Below the one closing of a till whose cash fits the movement by its amount and its day.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: the amount and the day fit'**
+  String get bankTillDepositSuggested;
+
+  /// Title of the dialog that asks which closing of a till a bank movement brings the cash of.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash brought from a till?'**
+  String get bankTillDepositTitle;
+
+  /// Status of money in that is cash of a till, where no day can be shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash from the till'**
+  String get bankTillDepositUndated;
+
+  /// Button that takes back the match of a bank movement with the cash of a till.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the match with the till'**
+  String get bankTillDepositUndo;
+
   /// #4496 the bank accounts of a business (Master data) and the account a statement is imported into
   ///
   /// In en, this message translates to:
@@ -7634,6 +7688,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The movement is open again and the supplier owes the amount again. The undoing stays on record.'**
   String get bankUndoSupplierRefundBody;
+
+  /// Explains what happens when the match of a bank movement with the cash of a till is undone.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is open again, and the cash is on its way to the bank again. The undoing stays on record.'**
+  String get bankUndoTillDepositBody;
 
   /// #2380 Undo dialog: the title, asking to undo a reconciliation of money out.
   ///
@@ -33081,6 +33141,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exemption certificates'**
   String get exportSheetNameTaxExemptionCertificates;
+
+  /// exportSheetName: the label for case 'till_bill_payments'.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills paid from the drawer'**
+  String get exportSheetNameTillBillPayments;
+
+  /// exportSheetName: the label for case 'till_deposit_matches'.
+  ///
+  /// In en, this message translates to:
+  /// **'Till money at the bank'**
+  String get exportSheetNameTillDepositMatches;
 
   /// #3485 exportSheetName: the label for case 'usage_records'.
   ///
@@ -68567,10 +68639,16 @@ abstract class AppLocalizations {
   /// **'Day report {number} was closed on {closed}. Its sales of {day} are booked on {day}.'**
   String periodCheckTillDayOtherDate(String number, String closed, String day);
 
+  /// Check of a period: what to do about cash paid out for bills that is not recorded as their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash left the drawer for bills and is not recorded as their payment yet. Open the bills paid from the drawer.'**
+  String get periodCheckTillTransitBillHelp;
+
   /// period check: under cash brought to the bank that is on money in transit
   ///
   /// In en, this message translates to:
-  /// **'It stays there: the app does not match it with the movement at the bank.'**
+  /// **'Open the bank and match this cash with the movement that brought it.'**
   String get periodCheckTillTransitDepositHelp;
 
   /// period check, a known point: money that came into the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted
@@ -82389,6 +82467,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
   String get refusalSupplierRefundClosedPeriod;
+
+  /// Refusal: the bank movement is dated in a closed period, so its match with a till deposit cannot change.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is dated in a closed period of the books. The match can only change once the owner reopens that period.'**
+  String get refusalTillDepositClosedPeriod;
+
+  /// Refusal: the day lies in a closed period filed without the entries of the till.
+  ///
+  /// In en, this message translates to:
+  /// **'This day lies in a closed period whose books hold no entries of the till. Whoever closed the period can reopen it, or you book the movement as something else.'**
+  String get refusalTillDepositDayNotInBooks;
+
+  /// Refusal: the day of this till closing is not closed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This day of the till is not closed yet, so what it sent to the bank may still change. Close the day first, then match the movement.'**
+  String get refusalTillDepositDayOpen;
+
+  /// Refusal: the cash of this till closing is already matched with another bank movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Another movement already brought this cash to the bank. The list shows what is left.'**
+  String get refusalTillDepositUsedUp;
 
   /// #4932 till commissioning
   ///
@@ -115255,6 +115357,120 @@ abstract class AppLocalizations {
   /// **'Basket'**
   String get tillBasketTitle;
 
+  /// Why a bill paid from the drawer is not recorded as paid: the bill has another currency than the till.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is in another currency than the till. Record its payment by hand on the bill.'**
+  String get tillBillCurrency;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the bill is on hold.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is on hold. Someone who approves expenses releases it first.'**
+  String get tillBillHeld;
+
+  /// One bill that waits: the day and the amount that left the drawer. The amounts arrive formatted, with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from the drawer on {day}, {amount}, not yet recorded for this bill'**
+  String tillBillLine(String day, String amount);
+
+  /// Button: says that the money of the drawer is a payment recorded by hand before. The amounts arrive formatted, with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the payment recorded on {day}, {amount}'**
+  String tillBillLink(String day, String amount);
+
+  /// Why a bill paid from the drawer is not recorded as paid: the person may not record outgoing payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording a payment needs the right to record outgoing payments. Someone with that right finds the bill on the page of purchases.'**
+  String get tillBillNotAllowed;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the bill is not approved.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is not approved yet. Once it is approved, someone who may record outgoing payments records this money.'**
+  String get tillBillNotApproved;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the bill was withdrawn or cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is no longer open: it was withdrawn or cancelled. Ask the supplier for the money, or correct the bill.'**
+  String get tillBillNotOpen;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the chosen payment is not the money of the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment is not the money from the drawer: its amount differs, or it was taken back. The list shows what fits now.'**
+  String get tillBillNotThisMoney;
+
+  /// Why a bill paid from the drawer is not recorded as paid: another person must record it.
+  ///
+  /// In en, this message translates to:
+  /// **'Another person must record this payment, as the settings of this business ask.'**
+  String get tillBillOtherPerson;
+
+  /// Why a bill paid from the drawer is not recorded as paid: nothing is left to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to pay of this bill. If its payment was recorded by hand, say which one it is.'**
+  String get tillBillPaid;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the period is closed.
+  ///
+  /// In en, this message translates to:
+  /// **'The money left the drawer in a closed period of the books. The owner can reopen that period.'**
+  String get tillBillPeriodClosed;
+
+  /// Button: records the money of the drawer as the payment of the bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Record as paid'**
+  String get tillBillRecord;
+
+  /// Notice after the payment of a bill from the drawer was recorded. The amounts arrive formatted, with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded as paid for the bill.'**
+  String tillBillRecorded(String amount);
+
+  /// Notice when more left the drawer than the bill owed. The amounts arrive formatted, with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded as paid for the bill. {left} is more than it owed and stays on money in transit.'**
+  String tillBillRecordedRest(String amount, String left);
+
+  /// Why a bill paid from the drawer is not recorded as paid: the server refused without a known reason.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment could not be recorded. Try again from the bills paid from the drawer.'**
+  String get tillBillRefused;
+
+  /// Sentence above the bills paid from the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'This money left a drawer for a bill and is not recorded as its payment yet.'**
+  String get tillBillsIntro;
+
+  /// The page of bills paid from the drawer when none waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Every bill paid from a drawer is recorded as paid.'**
+  String get tillBillsNone;
+
+  /// Title of the page of bills paid with cash of a till that are not recorded as paid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills paid from the drawer'**
+  String get tillBillsTitle;
+
+  /// Line on the purchases page that leads to the bills paid from the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}'**
+  String tillBillsWait(int count);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -115967,6 +116183,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The part of the counted cash taken to the bank. Leave empty if none.'**
   String get tillDrawerBankedHelp;
+
+  /// First sentence of that message.
+  ///
+  /// In en, this message translates to:
+  /// **'The cash entry is recorded: the money has left the drawer.'**
+  String get tillDrawerBillWaits;
+
+  /// Title of the message after a paid-out whose bill was not recorded as paid.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is not recorded as paid'**
+  String get tillDrawerBillWaitsTitle;
 
   /// #4367 till sessions: the cash drawer
   ///

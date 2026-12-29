@@ -576,3 +576,38 @@ Deno.test("every entry of the till is a balanced journal in Sage", async () => {
     assertEquals(lines.reduce((sum, l) => sum + cents(l.debit) - cents(l.credit), 0), 0);
   }
 });
+
+/** Money brought from the till to the bank, and a bill paid from the drawer:
+ * the second lies on money in transit, never on the bank. */
+const deposit = posting("till_deposit", "66666666-6666-4666-8666-666666666666", "Z801", "2026-03-14", [
+  line("bank", null, 10000, 0),
+  line("clearing", "cash_deposit", 0, 10000),
+]);
+const drawerBill = posting("supplier_payment", "77777777-7777-4777-8777-777777777777", "B1101", "2026-03-14", [
+  line("suppliers", null, 3500, 0),
+  line("clearing", "supplier_bill", 0, 3500),
+]);
+const bakery: PostingParty = { kind: "supplier", number: "1", name: "Bakery" };
+const matchedMaps: AccountingMap[] = [
+  ...maps.filter((m) => m.key !== "bank"),
+  { kind: "account", key: "bank", remoteId: "", remoteCode: "1200" },
+  { kind: "account", key: "clearing:cash_deposit", remoteId: "", remoteCode: "1230" },
+  { kind: "account", key: "clearing:supplier_bill", remoteId: "", remoteCode: "1230" },
+  { kind: "account", key: "suppliers", remoteId: "", remoteCode: "1100" },
+];
+
+Deno.test("the till's money at the bank and a bill paid from the drawer reach Sage whole", async () => {
+  const s = business();
+  const log = new Log();
+  assertEquals((await run(s, log, [deposit, drawerBill], { maps: matchedMaps, party: bakery })).statuses, ["acknowledged", "acknowledged"]);
+  assertEquals(s.held.journals.map((j) => (j.journal_lines as Row[]).map((l) => [l.ledger_account_id, Number(l.debit), Number(l.credit)])), [
+    [["la-1200", 100, 0], ["la-1230", 0, 100]],
+    [["la-1100", 35, 0], ["la-1230", 0, 35]],
+  ]);
+  assertEquals(s.held.contact_payments, []);
+  // an account that is not mapped holds the entry back by its name
+  const none = business();
+  const missing = new Log();
+  assertEquals((await run(none, missing, [drawerBill], { maps, party: bakery })).statuses, ["blocked"]);
+  assertEquals(writes(none), []);
+});

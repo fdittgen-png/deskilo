@@ -18,7 +18,10 @@
 //     that takes payments); money on several accounts is not one payment
 //     and is refused with its amounts;
 //   * every other event (refund, write-off, provider fee, purchases, tax
-//     release) as a balanced, `POSTED` manual journal on the mapped accounts.
+//     release, a bill paid from the drawer) as a balanced, `POSTED` manual
+//     journal on the mapped accounts. Money brought from the till to the bank
+//     is such a journal too; mapped to an account of the type BANK it is
+//     refused before anything is sent, with what to enter by hand.
 //
 // Tax. The issued document is the source: Xero is never its tax authority.
 // The `TaxType`s are the organisation's own (GET /TaxRates), so a mapped
@@ -118,6 +121,7 @@ const TAX_TYPE_MAP = "item" as const;
 
 /** The roles of the posting contract the adapter reads (book_chart.dart). */
 const ROLE = {
+  bank: "bank",
   customers: "customers",
   revenue: "revenue",
   vatOutput: "vat_output",
@@ -748,6 +752,13 @@ export function xeroAccounting(ctx: AdapterContext): PostingAdapter {
             const row = (sent.body.Payments as Row[] | undefined)?.[0];
             if (!row?.PaymentID) return { ok: false, unknown: true, detail: "Xero answered no Payment" };
             return { ok: true, remote: entryRemote(row, p, entity) };
+          }
+          // spec: ManualJournals — no line on an account of the type BANK.
+          if (p.kind === "till_deposit" && accountOf(org, maps, ROLE.bank)?.Type === "BANK") {
+            return refused(
+              `account bank → ${codeOf(maps, "account", ROLE.bank)}: Xero takes no journal on a bank account. Nothing was sent. ` +
+                `Enter this money in Xero by hand: received on the bank account, against the account of ${p.lines.filter((l) => l.role !== ROLE.bank).map(roleKey).join(", ")}.`,
+            );
           }
           const sent = await xero("ManualJournals", {
             method: "PUT",

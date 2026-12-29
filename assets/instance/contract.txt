@@ -362,6 +362,7 @@ constraint bank_statement_lines.bank_statement_lines_kind_check CHECK (((kind IS
 constraint bank_statement_lines.bank_statement_lines_line_hash_check CHECK ((line_hash ~ '^[0-9a-f]{64}$'::text))
 constraint bank_statement_lines.bank_statement_lines_matched_by_member_id_fkey FOREIGN KEY (matched_by_member_id) REFERENCES members(id) ON DELETE SET NULL
 constraint bank_statement_lines.bank_statement_lines_movement_hash_check CHECK ((movement_hash ~ '^[0-9a-f]{64}$'::text))
+constraint bank_statement_lines.bank_statement_lines_of_workspace UNIQUE (workspace_id, id)
 constraint bank_statement_lines.bank_statement_lines_outgoing_payment_id_fkey FOREIGN KEY (outgoing_payment_id) REFERENCES outgoing_payments(id) ON DELETE SET NULL
 constraint bank_statement_lines.bank_statement_lines_paired CHECK (((paired_line_id IS NULL) OR ((state = 'set_aside'::text) AND (paired_line_id <> id))))
 constraint bank_statement_lines.bank_statement_lines_paired_line_id_fkey FOREIGN KEY (paired_line_id) REFERENCES bank_statement_lines(id) ON DELETE SET NULL
@@ -4976,6 +4977,15 @@ constraint template_field_entries.system_columns_order CHECK ((modified_datetime
 constraint template_field_entries.template_field_entries_entry_check CHECK (((jsonb_typeof(entry) = 'object'::text) AND (NOT (entry ? 'id'::text))))
 constraint template_field_entries.template_field_entries_field_id_check CHECK ((field_id <> ''::text))
 constraint template_field_entries.template_field_entries_pkey PRIMARY KEY (field_id)
+constraint till_bill_payments.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint till_bill_payments.system_company_present CHECK ((company_id IS NOT NULL))
+constraint till_bill_payments.till_bill_payments_once UNIQUE (outgoing_payment_id)
+constraint till_bill_payments.till_bill_payments_pkey PRIMARY KEY (id)
+constraint till_bill_payments.till_bill_payments_workspace_id_actor_member_id_fkey FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)
+constraint till_bill_payments.till_bill_payments_workspace_id_cash_entry_id_fkey FOREIGN KEY (workspace_id, cash_entry_id) REFERENCES counter_cash_entries(workspace_id, id) ON DELETE CASCADE
+constraint till_bill_payments.till_bill_payments_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint till_bill_payments.till_bill_payments_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint till_bill_payments.till_bill_payments_workspace_id_outgoing_payment_id_fkey FOREIGN KEY (workspace_id, outgoing_payment_id) REFERENCES outgoing_payments(workspace_id, id) ON DELETE CASCADE
 constraint till_categories.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint till_categories.system_company_present CHECK ((company_id IS NOT NULL))
 constraint till_categories.till_categories_code_check CHECK ((code ~ '^[a-z0-9_]{1,40}$'::text))
@@ -4983,6 +4993,20 @@ constraint till_categories.till_categories_name_check CHECK (((char_length(btrim
 constraint till_categories.till_categories_pkey PRIMARY KEY (id)
 constraint till_categories.till_categories_workspace_id_code_key UNIQUE (workspace_id, code)
 constraint till_categories.till_categories_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint till_deposit_matches.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint till_deposit_matches.system_company_present CHECK ((company_id IS NOT NULL))
+constraint till_deposit_matches.till_deposit_matches_amount_cents_check CHECK ((amount_cents <> 0))
+constraint till_deposit_matches.till_deposit_matches_check CHECK (((original_match_id IS NULL) = (amount_cents > 0)))
+constraint till_deposit_matches.till_deposit_matches_check1 CHECK (((original_match_id IS NULL) = (reason = ''::text)))
+constraint till_deposit_matches.till_deposit_matches_once UNIQUE (original_match_id)
+constraint till_deposit_matches.till_deposit_matches_pkey PRIMARY KEY (id)
+constraint till_deposit_matches.till_deposit_matches_reason_check CHECK ((char_length(reason) <= 300))
+constraint till_deposit_matches.till_deposit_matches_workspace_id_actor_member_id_fkey FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)
+constraint till_deposit_matches.till_deposit_matches_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint till_deposit_matches.till_deposit_matches_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint till_deposit_matches.till_deposit_matches_workspace_id_line_id_fkey FOREIGN KEY (workspace_id, line_id) REFERENCES bank_statement_lines(workspace_id, id) ON DELETE CASCADE
+constraint till_deposit_matches.till_deposit_matches_workspace_id_original_match_id_fkey FOREIGN KEY (workspace_id, original_match_id) REFERENCES till_deposit_matches(workspace_id, id)
+constraint till_deposit_matches.till_deposit_matches_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES counter_till_sessions(workspace_id, id) ON DELETE CASCADE
 constraint till_layouts.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint till_layouts.system_company_present CHECK ((company_id IS NOT NULL))
 constraint till_layouts.till_layouts_layout_check CHECK ((jsonb_typeof(layout) = 'object'::text))
@@ -5536,7 +5560,7 @@ routine public.add_lease_term_v1(p_workspace_id uuid, p_lease_id uuid, p_revisio
 routine public.admin_create_reservation_for(p_workspace_id uuid, p_subject_member_id uuid, p_seat_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_level_id uuid) -> uuid | function | definer | volatile | exec:authenticated,service_role | body:d5df0f125ff9
 routine public.administrator_role_names() -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:56a5f2d35990
 routine public.alert_settlement_review(p_review_id uuid) -> integer | function | definer | volatile | exec:service_role | body:d5dd92af50b0
-routine public.allocate_bank_line_v1(p_line_id uuid, p_allocations jsonb, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9a4fd2a2d969
+routine public.allocate_bank_line_v1(p_line_id uuid, p_allocations jsonb, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:db5efb2ea2f8
 routine public.amend_customer_order_core(p_workspace_id uuid, p_actor uuid, p_order_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:d371fb804bd9
 routine public.amend_customer_order_v1(p_workspace_id uuid, p_order_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:20d01e08e0e8
 routine public.amend_customer_quote_v1(p_workspace_id uuid, p_quote_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:171ebc80ada9
@@ -5595,7 +5619,7 @@ routine public.asset_actor(p_workspace_id uuid, p_review boolean) -> uuid | func
 routine public.asset_candidate_lines_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:882cf98c43dd
 routine public.asset_valuations_page_v1(p_workspace_id uuid, p_filters jsonb, p_cursor uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:661410992b9b
 routine public.assign_workspace_role(p_member_id uuid, p_role_id uuid, p_assign boolean) -> void | function | definer | volatile | exec:authenticated,service_role | body:ead38db4d788
-routine public.attach_bank_line_payment_v1(p_line_id uuid, p_payment_ledger_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:0491f628268f
+routine public.attach_bank_line_payment_v1(p_line_id uuid, p_payment_ledger_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:cfd9674e694e
 routine public.badge_auth_verify(p_uid text, p_pin text, p_source text, p_device_id uuid, p_device_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:7b533e2ca3b2
 routine public.badge_pin_needs_review(p_workspace_id uuid, p_member_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:f757e49c3c30
 routine public.badge_signin_kiosks_only(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:2cf5709d1972
@@ -5610,14 +5634,15 @@ routine public.bank_line_booked_cents(l bank_statement_lines) -> bigint | functi
 routine public.bank_line_by_name(p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:2902e2875900
 routine public.bank_line_carries(p_line uuid, p_payment uuid) -> boolean | function | definer | stable | exec:service_role | body:c5b6d5cba6ba
 routine public.bank_line_costs(p_workspace_id uuid, p_from date, p_to date) -> TABLE(entry_id uuid, line_id uuid, dated date, category text, currency text, note text, cost bigint) | function | definer | stable | exec:service_role | body:bf7585759dce
+routine public.bank_line_deposited_cents(p_line_id uuid) -> bigint | function | definer | stable | exec:service_role | body:11a498f0e4c9
 routine public.bank_line_entries_json(p_line_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:826f8df36cdd
 routine public.bank_line_entries_of(p_line_id uuid) -> SETOF bank_line_entries | function | definer | stable | exec:service_role | body:bfb963e571a2
 routine public.bank_line_facts(p_workspace_id uuid, p_invoice_id uuid) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:99403064c5a7
 routine public.bank_line_hash(p_account text, p_booking date, p_value date, p_amount bigint, p_currency text, p_reference text, p_end_to_end text, p_iban text, p_remittance text) -> text | function | invoker | immutable | exec:service_role | body:7a38c4adb37d
 routine public.bank_line_is_spread(l bank_statement_lines) -> boolean | function | definer | stable | exec:service_role | body:d11908a02192
-routine public.bank_line_is_unmapped(l bank_statement_lines) -> boolean | function | definer | stable | exec:service_role | body:ccad774239e0
+routine public.bank_line_is_unmapped(l bank_statement_lines) -> boolean | function | definer | stable | exec:service_role | body:527239e49262
 routine public.bank_line_last_time_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:1327739e8b2d
-routine public.bank_line_left_cents(l bank_statement_lines) -> bigint | function | definer | stable | exec:service_role | body:9ec7dec6e38a
+routine public.bank_line_left_cents(l bank_statement_lines) -> bigint | function | definer | stable | exec:service_role | body:d2f6944b097f
 routine public.bank_line_money_in(l bank_statement_lines) -> jsonb | function | invoker | stable | exec:service_role | body:0ce282e2741b
 routine public.bank_line_names_supplier(l bank_statement_lines, p_supplier_id uuid) -> boolean | function | definer | stable | exec:service_role | body:518f9b6df49c
 routine public.bank_line_out_facts(p_workspace_id uuid, p_payment_id uuid) -> jsonb | function | invoker | stable | exec:authenticated,service_role | body:fbd984ba5b4f
@@ -5629,14 +5654,16 @@ routine public.bank_line_refund_core(p_actor uuid, p_line_id uuid, p_invoice_id 
 routine public.bank_line_refunded_cents(p_line_id uuid) -> bigint | function | definer | stable | exec:service_role | body:8df6412c78d8
 routine public.bank_line_returnable(l bank_statement_lines) -> boolean | function | invoker | stable | exec:service_role | body:90e8699acdfd
 routine public.bank_line_status(l bank_statement_lines) -> text | function | definer | stable | exec:service_role | body:d1022608fbfb
-routine public.bank_line_supplier_money(l bank_statement_lines, p_matches boolean, p_reads boolean, p_opens_bills boolean) -> jsonb | function | definer | stable | exec:service_role | body:042aff82af2e
+routine public.bank_line_supplier_money(l bank_statement_lines, p_matches boolean, p_reads boolean, p_opens_bills boolean) -> jsonb | function | definer | stable | exec:service_role | body:9be0e4d5c598
 routine public.bank_line_take_back(p_ws uuid, p_me uuid, p_line_id uuid, p_ledger_id uuid, p_reason text, p_request_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:0dc0ff073566
 routine public.bank_line_take_back_idle(p_ws uuid, p_me uuid, p_line_id uuid, p_payments uuid[], p_reason text, p_request_id uuid) -> void | function | definer | volatile | exec:service_role | body:1d1fac48648a
 routine public.bank_line_text_key(p_text text) -> text | function | invoker | immutable | exec:service_role | body:72791610f3f7
+routine public.bank_line_till_answer(p_line_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:b3a848728ae9
+routine public.bank_line_till_money(l bank_statement_lines, p_open jsonb, p_matches boolean) -> jsonb | function | definer | stable | exec:service_role | body:36d4c481b36c
 routine public.bank_line_to_clarify(l bank_statement_lines) -> jsonb | function | definer | stable | exec:service_role | body:e9da721de838
 routine public.bank_line_unlink(p_ws uuid, p_me uuid, p_line_id uuid, p_kind text, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:f5209a4f3b94
 routine public.bank_line_unmatch_part(p_ws uuid, p_me uuid, p_line bank_statement_lines, p_invoice_id uuid, p_payment_ledger_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:aa020c8e80ae
-routine public.bank_lines_standing(p_workspace_id uuid, p_from date, p_to date) -> TABLE(line_id uuid, status text, left_cents bigint) | function | definer | stable | exec:service_role | body:f28be1150569
+routine public.bank_lines_standing(p_workspace_id uuid, p_from date, p_to date) -> TABLE(line_id uuid, status text, left_cents bigint) | function | definer | stable | exec:service_role | body:2b31b5a110a6
 routine public.bank_movement_hash(p_booking date, p_value date, p_amount bigint, p_currency text, p_reference text, p_end_to_end text, p_iban text, p_remittance text) -> text | function | invoker | immutable | exec:service_role | body:28523268293b
 routine public.bank_original_access(p_workspace_id uuid, p_write boolean) -> boolean | function | definer | stable | exec:authenticated,service_role | body:9f5560438710
 routine public.bank_original_imported(p_name text) -> boolean | function | definer | stable | exec:authenticated,service_role | body:2f8318b4a884
@@ -5648,7 +5675,7 @@ routine public.bank_refunds_unpaid(p_workspace_id uuid) -> TABLE(invoice_id uuid
 routine public.bank_statement_candidates(p_statement_id uuid, p_takes_payouts boolean, p_pays_bills boolean) -> TABLE(line_id uuid, declared jsonb, refunds jsonb, pairs jsonb, returns jsonb) | function | definer | stable | exec:service_role | body:4f9013655605
 routine public.bank_statement_counts(p_workspace_id uuid) -> TABLE(statement_id uuid, lines bigint, open bigint) | function | definer | stable | exec:service_role | body:17affe7e439e
 routine public.bank_statement_line_fill() -> trigger | function | invoker | volatile | exec:service_role | body:8e3a5b9be051
-routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:232524fb9ba8
+routine public.bank_statement_lines_v1(p_statement_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:2c6699bf0f40
 routine public.bank_statement_reader(p_workspace_id uuid) -> boolean | function | definer | stable | exec:authenticated,service_role | body:40e3eb8e6cf6
 routine public.bank_statements_attach(p_workspace_id uuid) -> integer | function | definer | volatile | exec:service_role | body:87eea260a3ec
 routine public.bank_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4cc374d5340d
@@ -5898,7 +5925,7 @@ routine public.commitment_variance_write(p_workspace_id uuid, p_occurrence_id uu
 routine public.community_field_shown(p_owner uuid, p_field text, p_viewer uuid) -> boolean | function | definer | stable | exec:service_role | body:c139d3230798
 routine public.complete_check_out(p_reservation_id uuid) -> void | function | definer | volatile | exec:service_role | body:117cf0d4fec0
 routine public.complete_rights_request(p_request_id uuid, p_outcome jsonb, p_refusal_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c774bc970470
-routine public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:df84b5e6de38
+routine public.compute_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f4dc519b47e4
 routine public.compute_vat_return(p_workspace uuid, p_start date, p_end date) -> TABLE(direction text, percent numeric, category text, tax_point date, credit_note boolean, correction boolean, corrects uuid, gross_cents bigint, net_cents bigint, vat_cents bigint, invoice_count integer) | function | definer | stable | exec:authenticated,service_role | body:aa24ffac9871
 routine public.configuration_band_taken(p_workspace_id uuid, p_spec jsonb, p_row jsonb, p_taken uuid[]) -> boolean | function | definer | stable | exec:service_role | body:346fd03b1bdf
 routine public.configuration_change_set(p_to uuid, p_snapshot jsonb, p_entities text[], p_mode text) -> jsonb | function | definer | stable | exec:service_role | body:2a48c25b9278
@@ -5967,7 +5994,7 @@ routine public.counter_board_receipt_draft_v1(p_workspace_id uuid, p_till_id uui
 routine public.counter_board_receipt_finalize_v1(p_workspace_id uuid, p_till_id uuid, p_request_id uuid, p_receipt_id uuid, p_expected_revision integer, p_tenders jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:03ffb93755a1
 routine public.counter_board_receipt_of_till(p_workspace_id uuid, p_till_id uuid, p_receipt_id uuid) -> void | function | definer | stable | exec:service_role | body:69fcf532664c
 routine public.counter_cash_entries_reason() -> trigger | function | definer | volatile | exec:service_role | body:e85dc5f68e6b
-routine public.counter_cash_entry_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_kind text, p_amount_minor bigint, p_reason text, p_purchase_document_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:93b3ccb22c20
+routine public.counter_cash_entry_v1(p_workspace_id uuid, p_request_id uuid, p_session_id uuid, p_kind text, p_amount_minor bigint, p_reason text, p_purchase_document_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:bc35d8687cc4
 routine public.counter_cash_reason_active(p_workspace_id uuid, p_code text, p_process text) -> boolean | function | definer | stable | exec:service_role | body:e5b089ec5b57
 routine public.counter_cash_reason_save_v1(p_workspace_id uuid, p_code text, p_name text, p_processes text[], p_sort_order integer, p_archived boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f68be332c0f3
 routine public.counter_cash_reasons_builtin() -> TABLE(code text, processes text[], sort_order integer) | function | invoker | immutable | exec:service_role | body:aa8005c96b6b
@@ -7055,8 +7082,9 @@ routine public.mark_settlement_review_handled_v1(p_review_id uuid, p_note text) 
 routine public.mark_vat_declaration_submitted(p_declaration_id uuid, p_channel text, p_receipt text) -> void | function | definer | volatile | exec:authenticated,service_role | body:97151b4a926c
 routine public.master_reference_known(p_kind text, p_value text) -> boolean | function | invoker | stable | exec:service_role | body:d9773975387c
 routine public.master_references_known() -> trigger | function | definer | volatile | exec:service_role | body:003c1087f8f3
-routine public.match_bank_line_supplier_credit_v1(p_line_id uuid, p_credit_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2dd66d6f30b5
-routine public.match_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_resolution text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:11121053748c
+routine public.match_bank_line_supplier_credit_v1(p_line_id uuid, p_credit_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:022546da86ae
+routine public.match_bank_line_till_deposit_v1(p_line_id uuid, p_session_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b507ffaba80e
+routine public.match_bank_line_v1(p_line_id uuid, p_invoice_id uuid, p_resolution text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b4dbba97afc0
 routine public.match_credit_taken_by(p_event_id uuid) -> text | function | definer | stable | exec:service_role | body:12f7e0c882a6
 routine public.match_credit_waits(p_ledger_id uuid) -> boolean | function | definer | stable | exec:service_role | body:36f6d1a32cc1
 routine public.match_einvoice(p_inbox_id uuid, p_event_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:e9cec73f5017
@@ -7530,6 +7558,7 @@ routine public.organisation_overview_v1(p_organisation uuid, p_from text, p_to t
 routine public.organisation_owner_check(p_workspace_id uuid) -> void | function | definer | stable | exec:service_role | body:53d89cd293f4
 routine public.organisation_owns(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:f2dc4841d55e
 routine public.organisation_place(p_workspace_id uuid, p_organisation_id uuid) -> void | function | definer | volatile | exec:service_role | body:7e8e491c6304
+routine public.outgoing_payment_from_till(p_payment_id uuid) -> boolean | function | definer | stable | exec:service_role | body:30ae01409ed6
 routine public.outgoing_payments_guard() -> trigger | function | invoker | volatile | exec:service_role | body:8f6345065d5e
 routine public.outgoing_recipient(p_workspace_id uuid, p_recipient text, OUT address text, OUT replaced boolean) -> record | function | definer | stable | exec:service_role | body:6ca474621acc
 routine public.overview_class_limits() -> jsonb | function | invoker | immutable | exec:service_role | body:6fd5ea9154aa
@@ -7605,7 +7634,7 @@ routine public.period_check_postings(p_workspace_id uuid, p_issuer_site_id uuid,
 routine public.period_check_provider(p_workspace_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:e0af8c33fe54
 routine public.period_check_receivables(p_workspace_id uuid, p_issuer_site_id uuid, p_a timestamp with time zone, p_b timestamp with time zone) -> jsonb | function | definer | stable | exec:service_role | body:6cf85055d005
 routine public.period_check_takes_unassigned(p_workspace_id uuid, p_issuer_site_id uuid) -> boolean | function | definer | stable | exec:service_role | body:143596773457
-routine public.period_check_till(p_section jsonb, p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text) -> jsonb | function | definer | stable | exec:service_role | body:5102cc515b92
+routine public.period_check_till(p_section jsonb, p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text) -> jsonb | function | definer | stable | exec:service_role | body:a99db7e4dbae
 routine public.period_check_v1(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bc3c2b45850d
 routine public.person_compared_keys(p_first_name text, p_last_name text, p_company text, p_vat_id text, p_legal_id text, p_email text, p_phone text, p_postal_code text, p_country text) -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:3b337f45c3f3
 routine public.person_record_named(p_workspace uuid, p_kind text, p_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:54a658371735
@@ -7860,7 +7889,7 @@ routine public.realtime_deletion_signal() -> trigger | function | definer | vola
 routine public.rebalance_member_credits(p_member_id uuid, p_at timestamp with time zone, p_reservation_id uuid) -> void | function | definer | volatile | exec:service_role | body:58855bd29b68
 routine public.received_deposit_supported(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:813676718a2f
 routine public.recheck_invoice_payment_part() -> trigger | function | definer | volatile | exec:service_role | body:75ce811c3c9a
-routine public.reconcile_bank_line_out_v1(p_line_id uuid, p_outgoing_payment_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3f2120ff75ab
+routine public.reconcile_bank_line_out_v1(p_line_id uuid, p_outgoing_payment_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ac7656295796
 routine public.reconcile_bank_line_refund_part_v1(p_line_id uuid, p_invoice_id uuid, p_refund_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:df53024179bb
 routine public.reconcile_bank_line_refund_v1(p_line_id uuid, p_invoice_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:179ba6a73d24
 routine public.reconcile_reminder_attempts() -> integer | function | definer | volatile | exec:service_role | body:6256290ee4a6
@@ -9060,7 +9089,7 @@ routine public.sync_auth_locale(p_user uuid) -> void | function | definer | vola
 routine public.sync_person_preferences() -> trigger | function | definer | volatile | exec:service_role | body:7deaaebe6dfa
 routine public.system_column_names() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:a9f38911774d
 routine public.system_columns_stamp() -> trigger | function | invoker | volatile | exec:authenticated,service_role | body:2b7e86221cdb
-routine public.take_bank_line_payment_v1(p_line_id uuid, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:52db9892428f
+routine public.take_bank_line_payment_v1(p_line_id uuid, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b3ff9f7a5bc7
 routine public.take_counterpart_v1(p_workspace_id uuid, p_id uuid, p_digest text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4102849cb0b2
 routine public.take_invoice_payment_v1(p_workspace_id uuid, p_invoice_id uuid, p_amount_cents integer, p_method text, p_paid_on date, p_note text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:2340647571a8
 routine public.take_on_alike(p_name text) -> text | function | invoker | immutable | exec:service_role | body:546f4a399d76
@@ -9147,6 +9176,16 @@ routine public.template_snapshot(p_template workspace_templates, p_workspace_id 
 routine public.template_supported_schema_versions() -> integer[] | function | invoker | immutable | exec:authenticated,service_role | body:53e229c024d6
 routine public.template_walk_payload(p_configuration jsonb, p_floor_plan jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:349b76de70cc
 routine public.template_wording_check(p_workspace_id uuid, p_config jsonb) -> void | function | definer | stable | exec:service_role | body:46805d0f83fb
+routine public.till_bill_block(e counter_cash_entries, p_member_id uuid) -> text | function | definer | stable | exec:service_role | body:73f78dd2c57d
+routine public.till_bill_day(e counter_cash_entries) -> date | function | definer | stable | exec:service_role | body:286086ecfb17
+routine public.till_bill_entry(p_cash_entry_id uuid, p_request_id uuid) -> counter_cash_entries | function | definer | volatile | exec:service_role | body:14a859d2c5cf
+routine public.till_bill_hand_payments(e counter_cash_entries) -> SETOF outgoing_payments | function | definer | stable | exec:service_role | body:380e691ad9c0
+routine public.till_bill_left(e counter_cash_entries) -> bigint | function | definer | stable | exec:service_role | body:f5bd3e5a1364
+routine public.till_bill_link_v1(p_cash_entry_id uuid, p_payment_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8de1e6452ede
+routine public.till_bill_settle(e counter_cash_entries, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:ba19cd63e03f
+routine public.till_bill_settle_at_drawer(e counter_cash_entries, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:2ee5f2cb41b6
+routine public.till_bill_settle_v1(p_cash_entry_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f47af7fe0b8a
+routine public.till_bills_waiting_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6ed8bedb667b
 routine public.till_board_reaches_item(p_workspace_id uuid, p_layout jsonb) -> boolean | function | definer | stable | exec:service_role | body:588658a8029f
 routine public.till_book_day(p_workspace_id uuid, p_day date, p_final_at timestamp with time zone, p_tz text) -> date | function | definer | stable | exec:service_role | body:f4c9a2e0d0db
 routine public.till_book_receipts(p_workspace_id uuid, p_tz text, p_from date, p_to date) -> TABLE(id uuid, kind text, number text, currency text, finalized_at timestamp with time zone, day date, total_minor bigint, sale_id uuid, session_id uuid, till_name text, site_id uuid, close_id uuid, final_at timestamp with time zone, left_out boolean) | function | definer | stable | exec:service_role | body:8eb1e4b073ab
@@ -9155,6 +9194,9 @@ routine public.till_category_in_force(s services) -> text | function | invoker |
 routine public.till_category_known() -> trigger | function | definer | volatile | exec:service_role | body:722b0f05ee6e
 routine public.till_category_save_v1(p_workspace_id uuid, p_code text, p_name text, p_sort_order integer, p_archived boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a2a1f9604f60
 routine public.till_day_left_out(p_workspace_id uuid, p_day date) -> boolean | function | definer | stable | exec:service_role | body:9fe940ff4b5b
+routine public.till_deposit_left(p_session_id uuid) -> bigint | function | definer | stable | exec:service_role | body:fe259a8c873b
+routine public.till_deposit_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_currency text, p_unassigned boolean) -> TABLE(day date, loose boolean, entry jsonb) | function | definer | stable | exec:service_role | body:fc88477a2f58
+routine public.till_deposits_open(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:1ee2e3b53675
 routine public.till_layout_functions() -> SETOF text | function | invoker | immutable | exec:service_role | body:98a5ac6a6fb5
 routine public.till_layout_kinds() -> TABLE(kind text, min_cols integer, min_rows integer) | function | invoker | immutable | exec:service_role | body:d3df071d1c14
 routine public.till_layout_max_bytes() -> integer | function | invoker | immutable | exec:service_role | body:c09ad6eba05a
@@ -9163,7 +9205,8 @@ routine public.till_layout_problems(p_workspace_id uuid, p_name text, p_layout j
 routine public.till_layout_publish_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_expected_version integer) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f51623025526
 routine public.till_layout_reset_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f320b4400f09
 routine public.till_layout_save_v1(p_workspace_id uuid, p_request_id uuid, p_till_id uuid, p_name text, p_expected_version integer, p_layout jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5ae3fc7e2d12
-routine public.till_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_country text, p_tz text, p_currency text, p_unassigned boolean, p_unissued datemultirange) -> jsonb | function | definer | stable | exec:service_role | body:27aa38e789b6
+routine public.till_match_never_edited() -> trigger | function | definer | volatile | exec:service_role | body:93648a1f04aa
+routine public.till_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_country text, p_tz text, p_currency text, p_unassigned boolean, p_unissued datemultirange) -> jsonb | function | definer | stable | exec:service_role | body:0d5889749989
 routine public.till_reason_has_account(p_issuer_site_id uuid, p_reason text, p_role text, p_qualifier text, p_day date) -> boolean | function | definer | stable | exec:service_role | body:429b38d238ee
 routine public.till_receipt_split(p_workspace_id uuid, p_payer_id uuid, p_ledger_id uuid, p_day date, p_from bigint, p_cents bigint) -> jsonb | function | definer | stable | exec:service_role | body:9ea1d53ae9b3
 routine public.till_sales_left_out_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid) -> TABLE(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint) | function | definer | stable | exec:authenticated,service_role | body:7e66634cc2ed
@@ -9199,6 +9242,7 @@ routine public.till_terminal_seat_v1(p_device_id uuid, p_secret text) -> jsonb |
 routine public.till_terminal_status_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:83530fa1d90a
 routine public.till_terminal_tag_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:6047ed8135de
 routine public.till_terminals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:21e755beb71b
+routine public.till_transit_matched(p_workspace_id uuid, p_issuer_site_id uuid, p_unassigned boolean, p_to date) -> TABLE(qualifier text, amount bigint) | function | definer | stable | exec:service_role | body:c03cecc8d6df
 routine public.time_zone_name_exact(p_name text) -> boolean | function | invoker | volatile | exec:authenticated,service_role | body:4de8b08742b1
 routine public.toggle_message_star(p_kind text, p_message_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:88ca42478a05
 routine public.touch_conversation() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:1a8384fd9011
@@ -9224,8 +9268,9 @@ routine public.unit_convert(p_workspace_id uuid, p_item_id uuid, p_from text, p_
 routine public.unit_factor(p_workspace_id uuid, p_item_id uuid, p_from text, p_to text) -> TABLE(num bigint, den bigint) | function | definer | stable | exec:service_role | body:16f7991940d1
 routine public.unit_is_convertible(p_workspace uuid, p_item uuid, p_unit text) -> boolean | function | definer | stable | exec:service_role | body:f71d7869d8c0
 routine public.unit_is_pickable(p_workspace uuid, p_unit text, p_item uuid) -> boolean | function | definer | stable | exec:service_role | body:963046f85f4c
-routine public.unmatch_bank_line_in_v1(p_line_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4fd648922113
+routine public.unmatch_bank_line_in_v1(p_line_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5f7480d2a799
 routine public.unmatch_bank_line_supplier_credit_v1(p_line_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d63e7edf4497
+routine public.unmatch_bank_line_till_deposit_v1(p_line_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f4de0b39ec56
 routine public.unreconcile_bank_line_out_v1(p_line_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:5622d10c9839
 routine public.unreconcile_bank_line_out_v1(p_line_id uuid, p_reason text, p_request_id uuid, p_outgoing_payment_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:3c2468ad1df5
 routine public.unreconcile_bank_line_refund_v1(p_line_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5753203c5067
@@ -10548,7 +10593,11 @@ trigger tax_exemption_certificates.zz_system_columns_stamp CREATE TRIGGER zz_sys
 trigger tax_reference.rate_component_one_split CREATE TRIGGER rate_component_one_split BEFORE INSERT OR UPDATE OF valid_to, value ON public.tax_reference FOR EACH ROW WHEN ((new.domain = 'rate_component'::text)) EXECUTE FUNCTION rate_component_one_split()
 trigger tax_reference.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.tax_reference FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger template_field_entries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.template_field_entries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger till_bill_payments.till_bill_payments_kept CREATE TRIGGER till_bill_payments_kept BEFORE UPDATE ON public.till_bill_payments FOR EACH ROW EXECUTE FUNCTION till_match_never_edited()
+trigger till_bill_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_bill_payments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger till_categories.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_categories FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger till_deposit_matches.till_deposit_matches_kept CREATE TRIGGER till_deposit_matches_kept BEFORE UPDATE ON public.till_deposit_matches FOR EACH ROW EXECUTE FUNCTION till_match_never_edited()
+trigger till_deposit_matches.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_deposit_matches FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger till_layouts.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_layouts FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger till_terminal_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.till_terminal_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger till_terminal_leases.member_not_joined_member_id CREATE TRIGGER member_not_joined_member_id BEFORE INSERT OR UPDATE OF member_id ON public.till_terminal_leases FOR EACH ROW EXECUTE FUNCTION member_not_joined('member_id')

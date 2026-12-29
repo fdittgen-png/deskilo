@@ -90,6 +90,54 @@ List<Map<String, Object?>> tillCorrectionJson({String currency = 'EUR'}) => [
   },
 ];
 
+/// The accounts of [tillMoneyPostings], beside those of the day.
+const tillMoneyAccounts = {'1200': 'Bank', '1590': 'Money in transit', '1600': 'Suppliers'};
+
+/// The type of each of [tillMoneyAccounts].
+const tillMoneyAccountTypes = {
+  '1200': AccountType.asset,
+  '1590': AccountType.asset,
+  '1600': AccountType.liability,
+};
+
+/// The supplier the drawer paid, by the document of the bill.
+const tillMoneyParties = {'bill-1': PostingParty(kind: 'supplier', number: '1', name: 'Bakery')};
+
+/// The till's money that is matched: 100.00 brought to the bank that arrived
+/// there, and a bill of 35.00 paid from the drawer. Both meet the day of the
+/// till on money in transit; the bill never names the bank.
+List<Posting> tillMoneyPostings({String currency = 'EUR'}) => PostingSet.fromJson({
+  'postings': [
+    {
+      'journal': 'bank',
+      'date': '2026-12-14',
+      'kind': 'till_deposit',
+      'document_id': 'match-1',
+      'document_number': 'Z-2026-1',
+      'currency': currency,
+      'value_date': '2026-12-14',
+      'bank_reference': 'REF1',
+      'lines': [
+        tillLine('bank', '1200', 10000),
+        tillLine('clearing', '1590', -10000, qualifier: 'cash_deposit'),
+      ],
+    },
+    {
+      'journal': 'bank',
+      'date': '2026-12-12',
+      'kind': 'supplier_payment',
+      'document_id': 'bill-1',
+      'document_number': 'B-7',
+      'currency': currency,
+      'lines': [
+        tillLine('suppliers', '1600', 3500),
+        tillLine('clearing', '1590', -3500, qualifier: 'supplier_bill'),
+      ],
+    },
+  ],
+  'blockers': const <Object?>[],
+}).postings;
+
 /// The day, the correction and the money given back, read as the app reads
 /// them.
 List<Posting> tillPostings({String currency = 'EUR'}) => PostingSet.fromJson({

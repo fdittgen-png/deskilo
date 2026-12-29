@@ -14,6 +14,7 @@ import 'bank_invoice_list.dart';
 import 'bank_split_review.dart' show bankDeclaredChoice;
 import 'bank_spread_parts.dart' show bankSetNames;
 import 'bank_supplier_refund_dialog.dart';
+import 'bank_till_deposit_dialog.dart';
 
 /// The right half of the desk for [item]; every row is a proposal that the
 /// review asks to confirm.
@@ -26,7 +27,7 @@ class BankCandidatesPane extends StatelessWidget {
   final List<OpenInvoice> open;
 
   /// Opens the review with what was pressed, or with [ends] the ends that are no invoice; null while a decision is sent.
-  final void Function({String? proposed, SupplierRefund? credit, bool ends})? onDecide;
+  final void Function({String? proposed, SupplierRefund? credit, TillDeposit? deposit, bool ends})? onDecide;
 
   @override
   Widget build(BuildContext context) {
@@ -46,6 +47,13 @@ class BankCandidatesPane extends StatelessWidget {
             refund: c,
             currency: item.line.currency,
             onTap: decide == null ? null : () => decide(credit: c),
+          ),
+        // The cash of the till that stands out; every other one waits among the ends.
+        if (item.line.tillMoney.suggested case final deposit?)
+          BankTillDepositTile(
+            deposit: deposit,
+            currency: item.line.currency,
+            onChosen: decide == null ? null : () => decide(deposit: deposit),
           ),
         // Money in that pays no invoice: a customer's payment, a payout, set aside.
         if (item.line.status == BankLineStatus.open)

@@ -14,6 +14,7 @@ declare
   v_ws uuid;
   v_expects boolean;
   v_opens_bills boolean;
+  v_deposits jsonb;
 begin
   select s.workspace_id into v_ws from public.bank_statements s where s.id = p_statement_id;
   -- An unknown statement reads as one the caller may not read: the guard turns
@@ -31,6 +32,7 @@ begin
   -- #5201: the bill recorded from a debit, for who reads the payments, pays bills or manages purchases.
   v_reads_bills := v_sees_payments or v_pays_bills or public.has_permission(v_ws, 'managePurchases');
   -- #5203: what a contract expects, for the person who may match a bill to it, under the match's own gate.
+  v_deposits := public.till_deposits_open(v_ws);
   v_opens_bills := public.is_owner_of(v_ws) or public.has_permission(v_ws, 'viewFinances')
     or public.has_permission(v_ws, 'managePurchases');
   v_expects := public.has_permission(v_ws, 'managePurchases')
@@ -183,7 +185,7 @@ begin
                         (select su.name from public.suppliers su where su.id = p.payee_supplier_id), ''))
                      order by p.amount_cents = public.bank_line_left_cents(l) desc, p.reported_paid_on desc)
                      from public.outgoing_payments p
-                    where p.workspace_id = l.workspace_id and p.state = 'reported'
+                    where p.workspace_id = l.workspace_id and p.state = 'reported' and not public.outgoing_payment_from_till(p.id)
                       and p.currency = l.currency and p.amount_cents <= public.bank_line_left_cents(l)), '[]'::jsonb)
         else '[]'::jsonb end,
       -- #5136 L5: the open bills of the line's currency of which at least the movement remains.
@@ -271,6 +273,8 @@ begin
       || public.bank_line_money_in(l)
       -- the money of a supplier: refunds carried, credits to match, bills that wait
       || public.bank_line_supplier_money(l, v_pays_bills, v_reads_bills, v_opens_bills)
+      -- the money of the till: deposits carried, deposits to match
+      || public.bank_line_till_money(l, v_deposits, public.has_permission(v_ws, 'issueInvoices'))
       order by l.position)
       from public.bank_statement_lines l
       left join public.bank_statement_candidates(p_statement_id, v_takes_payouts, v_pays_bills) k on k.line_id = l.id

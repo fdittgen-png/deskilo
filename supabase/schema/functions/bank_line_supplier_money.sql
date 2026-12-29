@@ -9,7 +9,7 @@ AS $function$
   with line as (
     select l.amount_cents > 0 as money_in, case when l.amount_cents > 0 then l.amount_cents - public.bank_line_refunded_cents(l.id)
                                                 else public.bank_line_left_cents(l) end as left_cents,
-           l.state = 'open' and l.invoice_id is null and public.bank_line_status(l) = 'open'
+           l.state = 'open' and l.invoice_id is null and public.bank_line_status(l) = 'open' and public.bank_line_deposited_cents(l.id) = 0
              and public.feature_effective(l.workspace_id, 'purchases') as open
   ), carried as (
     select r.id, r.amount_cents, r.received_on, c.id as credit_id, c.supplier_id, c.credit_document_id

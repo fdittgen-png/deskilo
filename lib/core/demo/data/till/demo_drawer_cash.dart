@@ -18,6 +18,9 @@ class DemoDrawerCash {
   final DemoDrawerSetup _t;
   final DemoDrawerStore _s;
 
+  /// Pays the bill an entry names, wired by the space that keeps the bills; null where it keeps none.
+  Future<TillBillAnswer?> Function(String workspaceId, DemoDrawerEntry entry)? payBill;
+
   /// Whether a session is open on [tillId]: what a sale needs when the sessions are on.
   bool hasOpenSession(String tillId) => _s.openOn(tillId) != null;
 
@@ -192,10 +195,10 @@ class DemoDrawerCash {
         more: {'limit_minor': '$limit'},
       );
     }
-    session.entries.add(
-      DemoDrawerEntry(kind, amountMinor, purchase: entry.purchaseDocumentId),
-    );
     final id = _s.id('entry');
+    final day = demoTillStamp(_t.clock, 0);
+    final made = DemoDrawerEntry(kind, amountMinor, purchase: entry.purchaseDocumentId, id: id, day: day);
+    session.entries.add(made);
     final signer = _t.tse;
     if (signer != null) {
       final signedMinor = kind == 'paid_in' ? amountMinor : -amountMinor;
@@ -211,6 +214,7 @@ class DemoDrawerCash {
       entryId: id,
       kind: kind,
       amountMinor: amountMinor,
+      bill: made.purchase == null ? null : await payBill?.call(workspaceId, made),
     );
   }
 

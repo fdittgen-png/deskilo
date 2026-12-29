@@ -34,6 +34,7 @@ const List<_Page> _pages = [
   (path: '/till/layout/demo-till-front', kind: PageKind.task, sheet: 'layout'),
   (path: '/till/reasons', kind: PageKind.records, sheet: 'reasons'),
   (path: '/till/categories', kind: PageKind.records, sheet: 'categories'),
+  (path: '/till/bills', kind: PageKind.task, sheet: 'bills'),
   (path: '/till/journal', kind: PageKind.records, sheet: 'journal'),
   (path: '/till/day', kind: PageKind.dashboard, sheet: 'day'),
   (path: '/till/receipts', kind: PageKind.records, sheet: 'receipts'),
