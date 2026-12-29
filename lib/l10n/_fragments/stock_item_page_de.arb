@@ -15,6 +15,7 @@
   "stockItemNoSuppliers": "Noch kein Lieferantenartikel verweist auf diesen Artikel.",
   "stockItemEditHome": "Festen Lagerort ändern",
   "stockItemEditGroup": "Gruppe ändern",
+  "stockItemEditGroupValues": "Etikett und Gruppenwerte",
   "stockItemEditTags": "Tags bearbeiten",
   "stockItemEditVariants": "Varianten bearbeiten",
   "stockItemEditSuppliers": "Lieferantenartikel bearbeiten",

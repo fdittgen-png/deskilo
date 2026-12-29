@@ -15,6 +15,7 @@
   "stockItemNoSuppliers": "Ningún artículo de proveedor designa aún este artículo.",
   "stockItemEditHome": "Cambiar la ubicación habitual",
   "stockItemEditGroup": "Cambiar de grupo",
+  "stockItemEditGroupValues": "Etiqueta y valores del grupo",
   "stockItemEditTags": "Editar etiquetas",
   "stockItemEditVariants": "Editar variantes",
   "stockItemEditSuppliers": "Editar artículos del proveedor",

@@ -49987,12 +49987,6 @@ abstract class AppLocalizations {
   /// **'No group'**
   String get itemGroupAssignNone;
 
-  /// #4361 G12 item groups: itemGroupAssignTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Group of {item}'**
-  String itemGroupAssignTitle(String item);
-
   /// #4361 G12 item groups: itemGroupClose
   ///
   /// In en, this message translates to:
@@ -50117,24 +50111,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum age for a sale'**
   String get itemGroupMinAge;
-
-  /// #4361 G12 item groups: itemGroupMove
-  ///
-  /// In en, this message translates to:
-  /// **'Move'**
-  String get itemGroupMove;
-
-  /// #4361 G12 item groups: itemGroupMoveReaches
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Moving it changes 1 setting.} other{Moving it changes {count} settings.}}'**
-  String itemGroupMoveReaches(int count);
-
-  /// #4361 G12 item groups: itemGroupMoved
-  ///
-  /// In en, this message translates to:
-  /// **'The item is in its new group.'**
-  String get itemGroupMoved;
 
   /// #4361 G12 item groups: itemGroupName
   ///
@@ -50428,6 +50404,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the group’s value'**
   String get itemGroupUseGroup;
+
+  /// Title of the sheet with the settings an item takes from its group and its form has no field for; the item is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group values of {item}'**
+  String itemGroupValuesTitle(String item);
 
   /// #4361 G12 item groups: itemGroupYes
   ///
@@ -106247,6 +106229,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change group'**
   String get stockItemEditGroup;
+
+  /// Button on the group card of an item's page: opens the sheet with its tag, its label format and what else its group gives
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group values'**
+  String get stockItemEditGroupValues;
 
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
   ///

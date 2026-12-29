@@ -33209,11 +33209,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupAssignNone => 'Keine Gruppe';
 
   @override
-  String itemGroupAssignTitle(String item) {
-    return 'Gruppe von $item';
-  }
-
-  @override
   String get itemGroupClose => 'Schließen';
 
   @override
@@ -33292,23 +33287,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupMinAge => 'Mindestalter für einen Verkauf';
-
-  @override
-  String get itemGroupMove => 'Verschieben';
-
-  @override
-  String itemGroupMoveReaches(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Das Verschieben ändert $count Einstellungen.',
-      one: 'Das Verschieben ändert 1 Einstellung.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get itemGroupMoved => 'Der Artikel ist in seiner neuen Gruppe.';
 
   @override
   String get itemGroupName => 'Name';
@@ -33489,6 +33467,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupUseGroup => 'Wert der Gruppe verwenden';
+
+  @override
+  String itemGroupValuesTitle(String item) {
+    return 'Etikett und Gruppenwerte von $item';
+  }
 
   @override
   String get itemGroupYes => 'Ja';
@@ -70394,6 +70377,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemEditGroup => 'Gruppe ändern';
+
+  @override
+  String get stockItemEditGroupValues => 'Etikett und Gruppenwerte';
 
   @override
   String get stockItemEditHome => 'Festen Lagerort ändern';

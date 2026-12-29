@@ -84,6 +84,14 @@ class StockItemGroupSection extends ConsumerWidget {
             showProgress: false,
             onPressed: () => acts.editGroup(row),
           ),
+        if (groupsOn)
+          KitActionButton(
+            key: ValueKey('stock-item-group-values-${row.itemId}'),
+            label: l10n.stockItemEditGroupValues,
+            tonal: true,
+            showProgress: false,
+            onPressed: () => acts.editGroupValues(row),
+          ),
         if (tagsOn)
           KitActionButton(
             key: stockItemActionKey(StockItemActionKind.tags, row),

@@ -22,7 +22,7 @@ import '../domain/stock_registry.dart';
 import '../domain/stock_tags.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
-import 'item_group_assign_dialog.dart';
+import 'item_group_values_dialog.dart';
 import 'stock_home_sheet.dart';
 import 'stock_item_form_at.dart' show StockItemFormPlace;
 import 'stock_item_form_open.dart';
@@ -240,24 +240,19 @@ class StockItemActions {
     if (saved && context.mounted) _reloadStockRegistry(ref);
   }
 
-  /// The group the item is in; its name is read again.
-  Future<void> editGroup(StockRegistryRow row) async {
-    await showItemGroupAssign(
+  /// The item in the form for goods, at its group.
+  Future<void> editGroup(StockRegistryRow row) => editAt(row.itemId, StockItemFormPlace.group);
+
+  /// What the item takes from its group and its form has no field for: tag, label format, units with factor and price.
+  Future<void> editGroupValues(StockRegistryRow row) async {
+    await showItemGroupValues(
       context,
       workspaceId: workspaceId,
       itemId: row.itemId,
       itemName: nameOf(row),
     );
-    if (!context.mounted) return;
-    // The dialog may have made the group it moved the item to.
-    ref
-      ..invalidate(stockItemGroupListProvider(workspaceId))
-      ..invalidate(
-        stockItemGroupNameProvider((
-          workspaceId: workspaceId,
-          itemId: row.itemId,
-        )),
-      );
+    // each change there is a save of its own, and the page says where a value comes from
+    if (context.mounted) await savedTo(ref, const ['item_codes']);
   }
 
   /// The tags bound to the item.

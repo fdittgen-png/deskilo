@@ -30,7 +30,7 @@ const _today = <String, int>{
   'lib/features/money/presentation/widgets/saft_standard_accounts_dialog.dart': 1,
   'lib/features/money/presentation/widgets/supplier_lookup_dialog.dart': 1,
   'lib/features/sessions/presentation/practitioner_engagement_dialog.dart': 1,
-  'lib/features/stock/presentation/item_group_assign_dialog.dart': 1,
+  'lib/features/stock/presentation/item_group_values_dialog.dart': 1,
   'lib/features/workspace/presentation/member_einvoice_address_tile.dart': 1,
 };
 

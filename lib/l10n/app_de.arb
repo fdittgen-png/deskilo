@@ -17088,7 +17088,6 @@
   "itemCompositionWasteOnTop": "{quantity}, dazu {percent} Verlust",
   "itemCompositionWhole": "Der ganze Artikel",
   "itemGroupAssignNone": "Keine Gruppe",
-  "itemGroupAssignTitle": "Gruppe von {item}",
   "itemGroupClose": "Schließen",
   "itemGroupConfirm": "Prüfen Sie, was das erreicht, und speichern Sie dann erneut, um es anzuwenden.",
   "itemGroupCountEvery": "Zählen alle (Tage)",
@@ -17133,9 +17132,6 @@
     "description": "#4361 G12 finance parameters of an item group"
   },
   "itemGroupMinAge": "Mindestalter für einen Verkauf",
-  "itemGroupMove": "Verschieben",
-  "itemGroupMoveReaches": "{count, plural, one{Das Verschieben ändert 1 Einstellung.} other{Das Verschieben ändert {count} Einstellungen.}}",
-  "itemGroupMoved": "Der Artikel ist in seiner neuen Gruppe.",
   "itemGroupName": "Name",
   "itemGroupNo": "Nein",
   "itemGroupNoParent": "Oberste Ebene",
@@ -17250,6 +17246,7 @@
     "description": "#4479 the group sheet: the units are followed live by the items without their own"
   },
   "itemGroupUseGroup": "Wert der Gruppe verwenden",
+  "itemGroupValuesTitle": "Etikett und Gruppenwerte von {item}",
   "itemGroupYes": "Ja",
   "itemGroupsAdd": "Gruppe hinzufügen",
   "itemGroupsEmpty": "Noch keine Gruppe. Eine Gruppe hält Einstellungen, die ihre Artikel teilen.",
@@ -34752,6 +34749,7 @@
   "stockItemCodeTakenBy": "„{name}“ hat diesen Code bereits.",
   "stockItemEditDetails": "Artikel bearbeiten",
   "stockItemEditGroup": "Gruppe ändern",
+  "stockItemEditGroupValues": "Etikett und Gruppenwerte",
   "stockItemEditHome": "Festen Lagerort ändern",
   "stockItemEditSuppliers": "Lieferantenartikel bearbeiten",
   "stockItemEditTags": "Tags bearbeiten",

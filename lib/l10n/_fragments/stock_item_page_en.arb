@@ -63,6 +63,10 @@
   "@stockItemEditGroup": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
   },
+  "stockItemEditGroupValues": "Label and group values",
+  "@stockItemEditGroupValues": {
+    "description": "Button on the group card of an item's page: opens the sheet with its tag, its label format and what else its group gives"
+  },
   "stockItemEditTags": "Edit tags",
   "@stockItemEditTags": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"

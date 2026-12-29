@@ -43518,15 +43518,6 @@
   "@itemGroupAssignNone": {
     "description": "#4361 G12 item groups: itemGroupAssignNone"
   },
-  "itemGroupAssignTitle": "Group of {item}",
-  "@itemGroupAssignTitle": {
-    "description": "#4361 G12 item groups: itemGroupAssignTitle",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "itemGroupClose": "Close",
   "@itemGroupClose": {
     "description": "#4361 G12 item groups: itemGroupClose"
@@ -43633,23 +43624,6 @@
   "itemGroupMinAge": "Minimum age for a sale",
   "@itemGroupMinAge": {
     "description": "#4361 G12 item groups: itemGroupMinAge"
-  },
-  "itemGroupMove": "Move",
-  "@itemGroupMove": {
-    "description": "#4361 G12 item groups: itemGroupMove"
-  },
-  "itemGroupMoveReaches": "{count, plural, one{Moving it changes 1 setting.} other{Moving it changes {count} settings.}}",
-  "@itemGroupMoveReaches": {
-    "description": "#4361 G12 item groups: itemGroupMoveReaches",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
-  "itemGroupMoved": "The item is in its new group.",
-  "@itemGroupMoved": {
-    "description": "#4361 G12 item groups: itemGroupMoved"
   },
   "itemGroupName": "Name",
   "@itemGroupName": {
@@ -43867,6 +43841,15 @@
   "itemGroupUseGroup": "Use the group’s value",
   "@itemGroupUseGroup": {
     "description": "#4361 G12 item groups: itemGroupUseGroup"
+  },
+  "itemGroupValuesTitle": "Label and group values of {item}",
+  "@itemGroupValuesTitle": {
+    "description": "Title of the sheet with the settings an item takes from its group and its form has no field for; the item is its name",
+    "placeholders": {
+      "item": {
+        "type": "String"
+      }
+    }
   },
   "itemGroupYes": "Yes",
   "@itemGroupYes": {
@@ -91305,6 +91288,10 @@
   "stockItemEditGroup": "Change group",
   "@stockItemEditGroup": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
+  },
+  "stockItemEditGroupValues": "Label and group values",
+  "@stockItemEditGroupValues": {
+    "description": "Button on the group card of an item's page: opens the sheet with its tag, its label format and what else its group gives"
   },
   "stockItemEditHome": "Change home place",
   "@stockItemEditHome": {

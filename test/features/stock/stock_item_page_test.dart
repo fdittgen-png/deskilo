@@ -304,9 +304,20 @@ void main() {
             await settleStock(tester);
             await tapItemAction(tester, 'stock-item-group-i-Wine');
             expect(
-              find.byType(Dialog),
+              find.byKey(const ValueKey('stock-item-form-at-group')),
               findsOneWidget,
-              reason: 'the group and inherited settings',
+              reason: 'the form, at the group',
+            );
+            expect(find.byKey(const ValueKey('item-group-values')), findsNothing);
+            Navigator.of(
+              tester.element(find.byKey(const ValueKey('stock-new-item-save'))),
+            ).pop();
+            await settleStock(tester);
+            await tapItemAction(tester, 'stock-item-group-values-i-Wine');
+            expect(
+              find.byKey(const ValueKey('item-group-values')),
+              findsOneWidget,
+              reason: 'the tag, the label format and what else its group gives',
             );
             expect(tester.takeException(), isNull);
           },
@@ -348,6 +359,7 @@ void main() {
               'stock-item-change-variants',
               'stock-edit-mappings-i-Wine',
               'stock-item-group-i-Wine',
+              'stock-item-group-values-i-Wine',
               'stock-tags-i-Wine',
             ]) {
               expect(itemAction(key), findsOneWidget, reason: key);
