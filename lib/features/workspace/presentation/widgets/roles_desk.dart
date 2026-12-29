@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -30,6 +31,7 @@ import '../../domain/workspace_role.dart';
 import '../../providers/workspace_providers.dart';
 import '../../providers/workspace_roles_providers.dart';
 import '../screens/roles_screen_labels.dart';
+import 'role_right_lock.dart';
 
 /// One role in the list: a base of the matrix or one of the space's own.
 typedef DeskRole = ({
@@ -208,7 +210,7 @@ class _RolesDeskState extends ConsumerState<RolesDesk> {
 }
 
 /// The chosen role's permissions, module by module.
-class _Permissions extends StatelessWidget {
+class _Permissions extends ConsumerWidget {
   const _Permissions({
     super.key,
     required this.role,
@@ -242,10 +244,11 @@ class _Permissions extends StatelessWidget {
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final theme = Theme.of(context);
     final base = role.base;
+    final mayGive = ref.watch(rightsIMayGiveProvider).settled;
     final granted = base != null
         ? permissionsForRole(base, widget.workspace)
         : role.own?.permissions ?? const <WorkspacePermission>{};
@@ -253,6 +256,8 @@ class _Permissions extends StatelessWidget {
     // edited in their editor, with its rules.
     final editable =
         base != null && base != PermissionRole.owner && widget.canEdit;
+    RoleRightLock lockOf(WorkspacePermission p) =>
+        editable ? RoleRightLock.of(p, held: granted.contains(p), mayGive: mayGive) : RoleRightLock.open;
     // One scrolled column, built whole: a few dozen lines, and none is cut
     // at a lazy list's build edge.
     return SingleChildScrollView(
@@ -314,11 +319,11 @@ class _Permissions extends StatelessWidget {
                         key: ValueKey('perm-${role.id}-${p.wireName}'),
                         controlAffinity: ListTileControlAffinity.leading,
                         value: granted.contains(p),
-                        onChanged: editable
+                        onChanged: editable && lockOf(p) != RoleRightLock.locked
                             ? (_) => widget.onToggle(base, p, granted)
                             : null,
                         title: Text(permissionLabel(l, p)),
-                        subtitle: Text(permissionAllows(l, p)),
+                        subtitle: Text([permissionAllows(l, p), ?lockOf(p).reason(l)].join('\n')),
                         secondary: TextButton(
                           key: ValueKey('perm-who-${p.wireName}'),
                           style: TextButton.styleFrom(

@@ -17361,6 +17361,10 @@
   "@configurationLeftVatRate": {
     "description": "Reason over the rows left out"
   },
+  "configurationLeftWaits": "Waits for a second person to agree:",
+  "@configurationLeftWaits": {
+    "description": "Over the parts of a setup that wait for a second person"
+  },
   "configurationNamesAPerson": "{part}, {field}: a text names a person or holds an address, a number or an account. Take it out there, then save again.",
   "@configurationNamesAPerson": {
     "description": "A save is refused because a text of a part names a person",
@@ -24936,6 +24940,30 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "due on {day} instead of {before}",
+  "@eInvoiceDiffersDue": {
+    "description": "A part of eInvoiceSameNumberBut.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceDiffersDueOther": "with another due date",
+  "@eInvoiceDiffersDueOther": {
+    "description": "A part of eInvoiceSameNumberBut, where one of the two names no due date."
+  },
+  "eInvoiceDiffersLines": "with other lines",
+  "@eInvoiceDiffersLines": {
+    "description": "A part of eInvoiceSameNumberBut: other positions or quantities."
+  },
+  "eInvoiceDiffersPayTo": "with other bank details",
+  "@eInvoiceDiffersPayTo": {
+    "description": "A part of eInvoiceSameNumberBut: another account to pay to."
+  },
   "eInvoiceDocumentUnconfirmed": "The platform has not confirmed this document yet. Ask it again later.",
   "@eInvoiceDocumentUnconfirmed": {
     "description": "#3881 under a document the national platform took but has not confirmed yet"
@@ -25399,6 +25427,18 @@
   "eInvoiceResolveTitle": "Settle this submission",
   "@eInvoiceResolveTitle": {
     "description": "#3335 - settling an uncertain e-invoice submission by hand"
+  },
+  "eInvoiceSameNumberBut": "Same number as the invoice of {day}, but {differences}",
+  "@eInvoiceSameNumberBut": {
+    "description": "In the inbox: a second invoice with one number, date and total; differences is a list of the texts eInvoiceDiffers…, joined by commas.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "differences": {
+        "type": "String"
+      }
+    }
   },
   "eInvoiceSendTodayAccount": "the business's bank account",
   "@eInvoiceSendTodayAccount": {
@@ -28116,6 +28156,18 @@
       }
     }
   },
+  "eventRoleDefined": "{actor} sets up the role {role}",
+  "@eventRoleDefined": {
+    "description": "An entry: a new role of the business",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
   "eventRoleDemote": "{actor} asks to take back the Administrator role",
   "@eventRoleDemote": {
     "description": "Feed line of a role-change event that removes admin",
@@ -28140,11 +28192,49 @@
       }
     }
   },
+  "eventRoleInUse": "The role is in use again.",
+  "@eventRoleInUse": {
+    "description": "Under the entry of a role that was put aside and is used again"
+  },
   "eventRolePromote": "{actor} asks to give the Administrator role",
   "@eventRolePromote": {
     "description": "Feed line of a role-change event that grants admin",
     "placeholders": {
       "actor": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRolePutAside": "The role is no longer in use.",
+  "@eventRolePutAside": {
+    "description": "Under the entry of a role that was put aside"
+  },
+  "eventRoleRightsAdded": "Added: {rights}",
+  "@eventRoleRightsAdded": {
+    "description": "Under the entry of a role: the permissions added, by name",
+    "placeholders": {
+      "rights": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRoleRightsChanged": "{actor} changes what the role {role} may do",
+  "@eventRoleRightsChanged": {
+    "description": "An entry: the rights of a role",
+    "placeholders": {
+      "actor": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "eventRoleRightsTaken": "Taken away: {rights}",
+  "@eventRoleRightsTaken": {
+    "description": "Under the entry of a role: the permissions taken away, by name",
+    "placeholders": {
+      "rights": {
         "type": "String"
       }
     }
@@ -37408,6 +37498,10 @@
   "helpTopicSettings": "Settings & profile",
   "@helpTopicSettings": {
     "description": "Shown as a text in settings screen (profile), and 17 other places."
+  },
+  "helpTopicSupplierTold": "What a supplier is told",
+  "@helpTopicSupplierTold": {
+    "description": "The name of the help symbol at the switch that tells a supplier of a refused invoice."
   },
   "helpTopicTrace": "The trace",
   "@helpTopicTrace": {
@@ -48364,6 +48458,54 @@
   "@linkedAccountsUnlink": {
     "description": "Shown as the text in linked accounts screen (auth)."
   },
+  "linkedBecameHandedOver": "Handed over",
+  "@linkedBecameHandedOver": {
+    "description": "What became of a delivered invoice, for the seller: no more is told. Never says paid."
+  },
+  "linkedBecameHandedOverHint": "{business} has the invoice. More is not told here.",
+  "@linkedBecameHandedOverHint": {
+    "description": "Explains Handed over.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameRefused": "Refused",
+  "@linkedBecameRefused": {
+    "description": "What became of a delivered invoice, for the seller, without a day."
+  },
+  "linkedBecameRefusedHint": "{business} does not take this invoice and gives this reason:",
+  "@linkedBecameRefusedHint": {
+    "description": "Above the reason, which the other business wrote.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameRefusedOn": "Refused · {day}",
+  "@linkedBecameRefusedOn": {
+    "description": "The same with the day of the refusal.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameUnopened": "Opened by nobody yet",
+  "@linkedBecameUnopened": {
+    "description": "What became of a delivered invoice, for the seller."
+  },
+  "linkedBecameUnopenedHint": "The invoice is in the inbox of {business}, and nobody there has opened it so far.",
+  "@linkedBecameUnopenedHint": {
+    "description": "Explains Opened by nobody yet.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "linkedBusinessAgain": "Confirm again",
   "@linkedBusinessAgain": {
     "description": "Button after a record was not made: tries with the choice shown."
@@ -48601,7 +48743,7 @@
       }
     }
   },
-  "linkedDeliveryEnded": "Does not go to {business}: the link has ended",
+  "linkedDeliveryEnded": "Does not go to {business}: the link has ended. Send it another way, for example as a PDF.",
   "@linkedDeliveryEnded": {
     "description": "Of a credit note: its invoice is at this business, and the two are linked no more.",
     "placeholders": {
@@ -58454,6 +58596,10 @@
         "type": "String"
       }
     }
+  },
+  "organisationOverviewBetween": "Includes what these businesses invoiced to each other.",
+  "@organisationOverviewBetween": {
+    "description": "Below the totals of an organisation with more than one business."
   },
   "organisationOverviewCardLine": "{label}: {amount}",
   "@organisationOverviewCardLine": {
@@ -72582,6 +72728,18 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRightsNotHandedOn": "You can only give a role the permissions you hold yourself. Nothing was changed.",
+  "@refusalRightsNotHandedOn": {
+    "description": "The server refuses a change of a role that adds a permission the person does not hold"
+  },
+  "refusalRoleAskerMayNoLonger": "Whoever asked for this may no longer give these permissions. Nothing was changed; you can refuse the request.",
+  "@refusalRoleAskerMayNoLonger": {
+    "description": "A waiting change of a role is not agreed to: the person who asked may no longer make it"
+  },
+  "refusalRoleChangedSince": "The role has changed since this was asked for. Nothing was changed; refuse the request and ask again.",
+  "@refusalRoleChangedSince": {
+    "description": "A waiting change of a role is not agreed to: the role has changed since"
+  },
   "refusalRosterNothingOpen": "This place owes nothing.",
   "@refusalRosterNothingOpen": {
     "description": "refusal DKO14 nothing_open"
@@ -76790,6 +76948,10 @@
       }
     }
   },
+  "roleActiveLocked": "This role holds permissions you do not hold yourself, so you cannot put it in use.",
+  "@roleActiveLocked": {
+    "description": "Under the switch of a role that the reader may not put in use"
+  },
   "roleAdmin": "Administrator",
   "@roleAdmin": {
     "description": "Role label (#513)"
@@ -76851,6 +77013,10 @@
   "roleEditorNotYourself": "You cannot give a role to yourself.",
   "@roleEditorNotYourself": {
     "description": "#1528 the roles of a space: roleEditorNotYourself"
+  },
+  "roleEditorOwnersOnly": "Only an owner or a co-owner changes this role. Here you see what it adds and who holds it.",
+  "@roleEditorOwnersOnly": {
+    "description": "Over a role of the business opened by somebody who may give it but not change it"
   },
   "roleEditorPermissions": "What it adds",
   "@roleEditorPermissions": {
@@ -76919,6 +77085,31 @@
   "roleRenameAdministrator": "Rename",
   "@roleRenameAdministrator": {
     "description": "#2085 giving roles: roleRenameAdministrator"
+  },
+  "roleRightLockedOff": "You do not hold this permission yourself, so you cannot give it to a role.",
+  "@roleRightLockedOff": {
+    "description": "Under a permission that is off and that the reader may not give to a role"
+  },
+  "roleRightLockedOn": "You do not hold this permission yourself. You can take it away, but you cannot put it back.",
+  "@roleRightLockedOn": {
+    "description": "Under a permission that is on and that the reader may only take away"
+  },
+  "roleRightTakeAway": "Take away",
+  "@roleRightTakeAway": {
+    "description": "The button that takes the permission away"
+  },
+  "roleRightTakeAwayBody": "You do not hold this permission yourself, so you cannot put it back. An owner can.",
+  "@roleRightTakeAwayBody": {
+    "description": "Why it is asked"
+  },
+  "roleRightTakeAwayTitle": "Take away “{right}”?",
+  "@roleRightTakeAwayTitle": {
+    "description": "Asked before a permission is taken away that the reader cannot put back",
+    "placeholders": {
+      "right": {
+        "type": "String"
+      }
+    }
   },
   "roleTakeBackFailed": "The role was not taken back.",
   "@roleTakeBackFailed": {
@@ -96922,6 +97113,36 @@
   "supplierTermsTitle": "Terms agreed with this supplier",
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
+  },
+  "supplierToldBefore": "The supplier will read this reason.",
+  "@supplierToldBefore": {
+    "description": "In the dialog that rejects an invoice of a linked supplier, before the button."
+  },
+  "supplierToldChanged": "Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.",
+  "@supplierToldChanged": {
+    "description": "The setting changed between opening the dialog and pressing the button; nothing happened."
+  },
+  "supplierToldHint": "{business} then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.",
+  "@supplierToldHint": {
+    "description": "Below the switch: what the supplier reads and what it never reads.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierToldNotYours": "Whoever answers the inbox of bills sets this.",
+  "@supplierToldNotYours": {
+    "description": "Below the switch, for a person who may read but not set it."
+  },
+  "supplierToldSwitch": "Tell {business} when you refuse an invoice",
+  "@supplierToldSwitch": {
+    "description": "The switch at the link with a supplier; off from the start.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "suppliersAdd": "Add supplier",
   "@suppliersAdd": {

@@ -2,10 +2,11 @@
 //
 // #1528 — defining a role, and giving it to somebody.
 //
-// Two writes, both through 0247's definers. Defining is the owner's;
+// Two writes, both through the server's commands. Defining is the owner's;
 // assigning needs `manageRoles` and never applies to the caller, and the
 // server refuses either way — the client asks the same questions first
 // so an owner meets a disabled control rather than an error.
+import 'workspace_permission.dart';
 import 'workspace_role.dart';
 
 abstract class WorkspaceRolesRepository {
@@ -18,7 +19,12 @@ abstract class WorkspaceRolesRepository {
   /// #2085 — every assignment in [workspaceId]: member id → role ids.
   Future<Map<String, Set<String>>> fetchAssignments(String workspaceId);
 
-  /// Defines or redefines a role; returns its id.
+  /// The rights the signed-in person may give a role: all of them for an owner or a co-owner, what they hold themselves for
+  /// whoever else manages the roles, none for anybody else. The server's answer, so no page has a rule of its own.
+  Future<Set<WorkspacePermission>> fetchRightsIMayGive(String workspaceId);
+
+  /// Defines or redefines a role; returns its id. A business that asks a second person first holds the rights back: the call
+  /// throws the pending answer then, with the name and the place of a known role already kept.
   Future<String> setRole(String workspaceId, WorkspaceRole role);
 
   /// #2085 — renames the built-in Administrator (owner only).

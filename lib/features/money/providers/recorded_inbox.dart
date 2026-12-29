@@ -35,6 +35,7 @@ InboxDocument recordingInboxDocument(InboxDocument document, Map<String, String>
     isFile: document.isFile,
     checkReasons: document.checkReasons,
     origins: document.origins,
+    sameNumberAs: document.sameNumberAs,
   );
 }
 

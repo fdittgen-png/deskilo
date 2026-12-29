@@ -13,5 +13,5 @@
   "linkedDeliveryToNone": "An keinen davon",
   "linkedDeliveryChoose": "Nicht zugestellt: Auf der Rechnung wählen, an welchen Betrieb sie geht",
   "linkedDeliveryOther": "Nicht zugestellt: Die Rechnung gehört zu {business} und geht an keinen anderen Betrieb",
-  "linkedDeliveryEnded": "Geht nicht an {business}: Die Verknüpfung ist beendet"
+  "linkedDeliveryEnded": "Geht nicht an {business}: Die Verknüpfung ist beendet. Senden Sie sie auf einem anderen Weg, zum Beispiel als PDF."
 }

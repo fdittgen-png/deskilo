@@ -43,6 +43,55 @@ mixin DemoLinkedInbox implements LinkedInvoiceInbox {
   /// The visitor's rights in this business; everything where nobody asks.
   Future<DemoInboxGates> Function() gates = () async => (sees: true, records: true, purchasesOn: true);
 
+  /// Told when somebody of this business opens an entry.
+  void Function(String documentId) onOpened = (_) {};
+
+  /// Refuses a document of the inbox for [reason].
+  Future<void> reject(String documentId, String reason);
+
+  /// The earlier document [document] shares supplier, number, date and totals with, and what differs between the two; null
+  /// where there is none, or nothing differs. A due date is compared where both have one, the lines and the accounts where
+  /// both are known; [entry] knows them of [document], a file alone does not.
+  SameNumberAs? sameNumberAs(InboxDocument document, {LinkedInvoiceEntry? entry}) {
+    for (final other in documents.reversed) {
+      if (other.supplierId != document.supplierId ||
+          _spaceless(other.number) != _spaceless(document.number) ||
+          other.issueDate != document.issueDate ||
+          other.isCreditNote != document.isCreditNote ||
+          other.currency != document.currency ||
+          (other.netCents, other.grossCents) != (document.netCents, document.grossCents)) {
+        continue;
+      }
+      final known = delivered[other.id];
+      final (due, dueBefore) = (document.dueDate, other.dueDate);
+      final differs = {
+        if (due != null && dueBefore != null && due != dueBefore) 'due_date',
+        if (entry != null && known != null) ...[
+          if (!_sameLines(entry.lines, known.lines)) 'lines',
+          if (entry.accounts.isNotEmpty && known.accounts.isNotEmpty && !_sameAccounts(entry, known)) 'pay_to',
+        ],
+      };
+      if (differs.isNotEmpty) return (issueDate: other.issueDate, dueDate: other.dueDate, differs: differs);
+    }
+    return null;
+  }
+
+  /// A number as the server compares it: without spaces and case.
+  static String _spaceless(String number) => number.replaceAll(RegExp(r'\s'), '').toUpperCase();
+
+  /// Whether two invoices charge the same, line by line.
+  static bool _sameLines(List<LinkedInvoiceLine> a, List<LinkedInvoiceLine> b) =>
+      a.length == b.length &&
+      a.indexed.every((l) {
+        final (mine, other) = (l.$2, b[l.$1]);
+        return (mine.text, mine.quantity, mine.unit, mine.netCents, mine.vatPercent) ==
+            (other.text, other.quantity, other.unit, other.netCents, other.vatPercent);
+      });
+
+  /// Whether two invoices are paid on the same accounts, in whichever order they name them.
+  static bool _sameAccounts(LinkedInvoiceEntry a, LinkedInvoiceEntry b) =>
+      a.accounts.length == b.accounts.length && a.accounts.every(b.accounts.contains);
+
   /// Puts the invoice [entry] of a linked business into the inbox; [creditedEntry] is the entry of the invoice a credit note
   /// corrects.
   void deliver(LinkedInvoiceEntry entry, {String? creditedEntry}) {
@@ -68,7 +117,9 @@ mixin DemoLinkedInbox implements LinkedInvoiceInbox {
   @override
   Future<LinkedInvoiceEntry> fetchEntry(String documentId) async {
     if (!(await gates()).sees) throw _unknown;
-    return _entry(documentId);
+    final entry = _entry(documentId);
+    onOpened(documentId);
+    return entry;
   }
 
   static const _unknown = PostgrestException(message: 'unknown document', code: DkCode.dkn01);

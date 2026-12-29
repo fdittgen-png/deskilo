@@ -48,13 +48,7 @@ begin
          where id = new.id;
       end if;
     when 'matrix_change' then
-      if new.payload ? 'permission' then
-        perform public.apply_role_permission_delta(new.workspace_id, new.payload->>'role',
-                  new.payload->>'permission', (new.payload->>'enabled')::boolean);
-      else
-        select array_agg(x) into v_perms from jsonb_array_elements_text(new.payload->'after') x;
-        update public.workspaces set role_permissions = jsonb_set(coalesce(role_permissions, '{}'::jsonb), array[new.payload->>'role'], coalesce(to_jsonb(v_perms), '[]'::jsonb)) where id = new.workspace_id;
-      end if;
+      perform public.role_rights_decided(new);
     else null;
   end case;
   return new;

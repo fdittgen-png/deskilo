@@ -13322,6 +13322,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Unternehmen hat diesen Steuersatz nicht; wählen Sie hier einen:';
 
   @override
+  String get configurationLeftWaits =>
+      'Wartet auf die Zustimmung einer zweiten Person:';
+
+  @override
   String configurationNamesAPerson(String part, String field) {
     return '$part, $field: Ein Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es dort heraus und speichern Sie dann noch einmal.';
   }
@@ -18710,6 +18714,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eInvoiceContactPhoneField => 'Kontakttelefon für Rechnungen';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'fällig am $day statt am $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'mit anderer Fälligkeit';
+
+  @override
+  String get eInvoiceDiffersLines => 'mit anderen Positionen';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'mit anderer Bankverbindung';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'Die Plattform hat dieses Dokument noch nicht bestätigt. Fragen Sie später erneut nach.';
 
@@ -19069,6 +19087,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Diese Übermittlung klären';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'Gleiche Nummer wie die Rechnung vom $day, aber $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'das Bankkonto des Betriebs';
@@ -21020,6 +21043,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventRoleDefined(String actor, String role) {
+    return '$actor legt die Rolle $role an';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor beantragt, die Rolle Administrator:in zu entziehen';
   }
@@ -21030,8 +21058,29 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get eventRoleInUse => 'Die Rolle ist wieder in Gebrauch.';
+
+  @override
   String eventRolePromote(String actor) {
     return '$actor beantragt die Rolle Administrator:in';
+  }
+
+  @override
+  String get eventRolePutAside => 'Die Rolle ist nicht mehr in Gebrauch.';
+
+  @override
+  String eventRoleRightsAdded(String rights) {
+    return 'Hinzugefügt: $rights';
+  }
+
+  @override
+  String eventRoleRightsChanged(String actor, String role) {
+    return '$actor ändert, was die Rolle $role darf';
+  }
+
+  @override
+  String eventRoleRightsTaken(String rights) {
+    return 'Weggenommen: $rights';
   }
 
   @override
@@ -28272,6 +28321,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get helpTopicSettings => 'Einstellungen & Profil';
+
+  @override
+  String get helpTopicSupplierTold => 'Was ein Lieferant erfährt';
 
   @override
   String get helpTopicTrace => 'Das Protokoll';
@@ -36588,6 +36640,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkedAccountsUnlink => 'Trennen';
 
   @override
+  String get linkedBecameHandedOver => 'Übergeben';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business hat die Rechnung. Mehr wird hier nicht gesagt.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Abgelehnt';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business nimmt diese Rechnung nicht an und nennt diesen Grund:';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Abgelehnt · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Noch von niemandem geöffnet';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'Die Rechnung liegt im Eingang von $business, und dort hat sie bisher niemand geöffnet.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Erneut bestätigen';
 
   @override
@@ -36756,7 +36837,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'Geht nicht an $business: Die Verknüpfung ist beendet';
+    return 'Geht nicht an $business: Die Verknüpfung ist beendet. Senden Sie sie auf einem anderen Weg, zum Beispiel als PDF.';
   }
 
   @override
@@ -44194,6 +44275,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, Stand $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Enthält, was diese Unternehmen einander berechnet haben.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -55220,6 +55305,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.';
 
   @override
+  String get refusalRightsNotHandedOn =>
+      'Sie können einer Rolle nur Rechte geben, die Sie selbst haben. Es wurde nichts geändert.';
+
+  @override
+  String get refusalRoleAskerMayNoLonger =>
+      'Wer das beantragt hat, darf diese Rechte nicht mehr vergeben. Es wurde nichts geändert; Sie können den Antrag ablehnen.';
+
+  @override
+  String get refusalRoleChangedSince =>
+      'Die Rolle hat sich seit diesem Antrag geändert. Es wurde nichts geändert; lehnen Sie den Antrag ab und stellen Sie ihn neu.';
+
+  @override
   String get refusalRosterNothingOpen => 'Für diesen Platz ist nichts offen.';
 
   @override
@@ -58752,6 +58849,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get roleActiveLocked =>
+      'Diese Rolle enthält Rechte, die Sie selbst nicht haben. Sie können sie deshalb nicht in Gebrauch nehmen.';
+
+  @override
   String get roleAdmin => 'Administrator:in';
 
   @override
@@ -58797,6 +58898,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get roleEditorNotYourself =>
       'Sie können sich selbst keine Rolle geben.';
+
+  @override
+  String get roleEditorOwnersOnly =>
+      'Nur ein Inhaber oder Mitinhaber ändert diese Rolle. Sie sehen hier, was sie ergänzt und wer sie hat.';
 
   @override
   String get roleEditorPermissions => 'Was sie ergänzt';
@@ -58854,6 +58959,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get roleRenameAdministrator => 'Umbenennen';
+
+  @override
+  String get roleRightLockedOff =>
+      'Sie haben dieses Recht selbst nicht, deshalb können Sie es keiner Rolle geben.';
+
+  @override
+  String get roleRightLockedOn =>
+      'Sie haben dieses Recht selbst nicht. Sie können es wegnehmen, aber nicht zurückgeben.';
+
+  @override
+  String get roleRightTakeAway => 'Wegnehmen';
+
+  @override
+  String get roleRightTakeAwayBody =>
+      'Sie haben dieses Recht selbst nicht und können es deshalb nicht zurückgeben. Ein Inhaber kann es.';
+
+  @override
+  String roleRightTakeAwayTitle(String right) {
+    return '„$right“ wegnehmen?';
+  }
 
   @override
   String get roleTakeBackFailed => 'Die Rolle wurde nicht entzogen.';
@@ -74578,6 +74703,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supplierTermsTitle =>
       'Mit diesem Lieferanten vereinbarte Bedingungen';
+
+  @override
+  String get supplierToldBefore => 'Der Lieferant wird diesen Grund lesen.';
+
+  @override
+  String get supplierToldChanged =>
+      'Nichts wurde abgelehnt: Ob der Lieferant den Grund liest, hat sich gerade geändert. Wählen Sie noch einmal Ablehnen.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business liest dann Ihren Grund und den Tag, und ob eine Rechnung geöffnet wurde. Sonst wird nichts gesagt: nicht, wer abgelehnt hat, und nicht, ob eine Rechnung gebucht oder bezahlt ist. Es gilt ab dem Einschalten.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'Das stellt ein, wer den Rechnungseingang bearbeitet.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return '$business sagen, wenn Sie eine Rechnung ablehnen';
+  }
 
   @override
   String get suppliersAdd => 'Lieferant hinzufügen';

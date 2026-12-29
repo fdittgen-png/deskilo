@@ -69,6 +69,7 @@ String configurationReasonTitle(AppLocalizations l10n, ConfigurationRefusalCode 
   ConfigurationRefusalCode.permission => l10n.configurationLeftPermission,
   ConfigurationRefusalCode.value => l10n.configurationLeftValue,
   ConfigurationRefusalCode.notCarried => l10n.configurationLeftNotCarried,
+  ConfigurationRefusalCode.waits => l10n.configurationLeftWaits,
   ConfigurationRefusalCode.unknown => causeUnknown(l10n, l10n.configurationLeftOther),
 };
 

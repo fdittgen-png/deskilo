@@ -13271,6 +13271,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este negocio no tiene este tipo de impuesto; elija uno aquí:';
 
   @override
+  String get configurationLeftWaits =>
+      'Espera el acuerdo de una segunda persona:';
+
+  @override
   String configurationNamesAPerson(String part, String field) {
     return '$part, $field: un texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo allí y guarde de nuevo.';
   }
@@ -18643,6 +18647,20 @@ class AppLocalizationsEs extends AppLocalizations {
       'Teléfono del contacto de facturación';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'con vencimiento el $day en lugar del $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'con otro vencimiento';
+
+  @override
+  String get eInvoiceDiffersLines => 'con otras líneas';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'con otros datos bancarios';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'La plataforma aún no ha confirmado este documento. Vuelva a consultarla más tarde.';
 
@@ -18998,6 +19016,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Resolver este envío';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'El mismo número que la factura del $day, pero $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'la cuenta bancaria de la empresa';
@@ -20947,6 +20970,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String eventRoleDefined(String actor, String role) {
+    return '$actor crea el rol $role';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor pide retirar el rol Administrador/a';
   }
@@ -20957,8 +20985,29 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get eventRoleInUse => 'El rol vuelve a estar en uso.';
+
+  @override
   String eventRolePromote(String actor) {
     return '$actor pide dar el rol Administrador/a';
+  }
+
+  @override
+  String get eventRolePutAside => 'El rol ya no está en uso.';
+
+  @override
+  String eventRoleRightsAdded(String rights) {
+    return 'Añadido: $rights';
+  }
+
+  @override
+  String eventRoleRightsChanged(String actor, String role) {
+    return '$actor cambia lo que puede hacer el rol $role';
+  }
+
+  @override
+  String eventRoleRightsTaken(String rights) {
+    return 'Quitado: $rights';
   }
 
   @override
@@ -28170,6 +28219,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get helpTopicSettings => 'Ajustes y perfil';
+
+  @override
+  String get helpTopicSupplierTold => 'Lo que sabe un proveedor';
 
   @override
   String get helpTopicTrace => 'El registro';
@@ -36463,6 +36515,35 @@ class AppLocalizationsEs extends AppLocalizations {
   String get linkedAccountsUnlink => 'Desvincular';
 
   @override
+  String get linkedBecameHandedOver => 'Entregada';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business tiene la factura. Aquí no se dice más.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Rechazada';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business no acepta esta factura y da este motivo:';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Rechazada · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Nadie la ha abierto todavía';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'La factura está en la bandeja de $business y nadie la ha abierto allí hasta ahora.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Confirmar de nuevo';
 
   @override
@@ -36632,7 +36713,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'No va a $business: el vínculo ha terminado';
+    return 'No va a $business: el vínculo ha terminado. Envíela por otro medio, por ejemplo como PDF.';
   }
 
   @override
@@ -44052,6 +44133,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, a las $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Incluye lo que estas empresas se han facturado entre sí.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -55044,6 +55129,18 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esta retención no se estableció: su emisor, su clase de documentos o su motivo fue rechazado.';
 
   @override
+  String get refusalRightsNotHandedOn =>
+      'Solo puede dar a un rol los permisos que usted tiene. No se ha cambiado nada.';
+
+  @override
+  String get refusalRoleAskerMayNoLonger =>
+      'Quien lo pidió ya no puede dar estos permisos. No se ha cambiado nada; puede rechazar la solicitud.';
+
+  @override
+  String get refusalRoleChangedSince =>
+      'El rol ha cambiado desde esta solicitud. No se ha cambiado nada; rechácela y vuelva a pedirlo.';
+
+  @override
   String get refusalRosterNothingOpen => 'Esta plaza no debe nada.';
 
   @override
@@ -58563,6 +58660,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get roleActiveLocked =>
+      'Este rol contiene permisos que usted no tiene, por eso no puede ponerlo en uso.';
+
+  @override
   String get roleAdmin => 'Administrador/a';
 
   @override
@@ -58607,6 +58708,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get roleEditorNotYourself => 'No puede asignarse un rol a sí mismo.';
+
+  @override
+  String get roleEditorOwnersOnly =>
+      'Solo un propietario o copropietario cambia este rol. Aquí ve lo que añade y quién lo tiene.';
 
   @override
   String get roleEditorPermissions => 'Lo que añade';
@@ -58664,6 +58769,26 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get roleRenameAdministrator => 'Cambiar el nombre';
+
+  @override
+  String get roleRightLockedOff =>
+      'Usted no tiene este permiso, por eso no puede darlo a un rol.';
+
+  @override
+  String get roleRightLockedOn =>
+      'Usted no tiene este permiso. Puede quitarlo, pero no volver a ponerlo.';
+
+  @override
+  String get roleRightTakeAway => 'Quitar';
+
+  @override
+  String get roleRightTakeAwayBody =>
+      'Usted no tiene este permiso, por eso no podrá volver a ponerlo. Un propietario sí puede.';
+
+  @override
+  String roleRightTakeAwayTitle(String right) {
+    return '¿Quitar «$right»?';
+  }
 
   @override
   String get roleTakeBackFailed => 'El rol no se retiró.';
@@ -74351,6 +74476,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get supplierTermsTitle => 'Condiciones acordadas con este proveedor';
+
+  @override
+  String get supplierToldBefore => 'El proveedor leerá este motivo.';
+
+  @override
+  String get supplierToldChanged =>
+      'No se ha rechazado nada: acaba de cambiar si el proveedor lee el motivo. Elija Rechazar otra vez.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business lee entonces el motivo que usted da y el día, y si una factura se ha abierto. No se dice nada más: ni quién la rechazó, ni si una factura está contabilizada o pagada. Vale desde que lo activa.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'Lo ajusta quien atiende la bandeja de facturas.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return 'Avisar a $business cuando rechace una factura';
+  }
 
   @override
   String get suppliersAdd => 'Añadir proveedor';

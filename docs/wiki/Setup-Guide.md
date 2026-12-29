@@ -1271,7 +1271,9 @@ An administrator does not hold **Manage roles & permissions**, **Configure valid
 - By default an administrator can read all finances and the personal data of every member. If your administrators are volunteers, think about whether they should.
 - **Admins issue invoices** (a feature, off by default, under **Invoices**) gives administrators **Issue invoices & match payments** whatever the matrix says. Prefer the tick in the matrix, or a role of your own, which is more precise.
 - Unticking a permission removes it everywhere at once; the server checks it, not only the menu.
-- Every change of the matrix is recorded as an event. The **Role management** feature only shows the screen; switched off, the matrix you saved still applies, you just cannot edit it.
+- Every change of the matrix, and of what a role of your own may do, is recorded: who changed which role, what was added and what was taken away. The **Role management** feature only shows the screen; switched off, the matrix you saved still applies, you just cannot edit it.
+- An owner or a co-owner can give a role every permission. Anyone else who manages the roles gives only what they hold themselves, and never the right to manage roles. A permission they do not hold is locked and says why; one that is on they can take away, but not put back.
+- If a second person should agree first, add a rule for **Permission matrix change** under the validation rules. A change then waits, also one that comes with an imported setup.
 
 **Result** A matrix you can explain in one sentence per role.
 

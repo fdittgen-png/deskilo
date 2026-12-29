@@ -14,6 +14,10 @@ select plan(6);
 
 create temp table listed (sig text primary key, reason text not null check (length(reason) > 0));
 insert into listed (sig, reason) values
+  ('own_role_change(uuid,uuid,text,text[],jsonb,integer,boolean,boolean)',
+   'callable by the service role only: finds the change of a role of the business that still waits; answers its id and that it waits'),
+  ('role_change_waits(uuid,uuid,jsonb,text[])',
+   'callable by the service role only: finds the same change of a role that still waits; answers only its id'),
   ('request_member_status_change(uuid,text,uuid)',
    'finds the change of status that still waits for its decision, for whoever manages the members; answers only its id and that it waits'),
   ('former_member_stays_customer_v1(uuid,uuid,integer,uuid)',

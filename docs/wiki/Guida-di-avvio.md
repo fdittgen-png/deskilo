@@ -1271,7 +1271,9 @@ Un amministratore non detiene **Gestire ruoli e permessi**, **Configurare le reg
 - Per impostazione predefinita un amministratore può leggere tutte le finanze e i dati personali di ogni membro. Se i suoi amministratori sono volontari, valuti se debba essere così.
 - **Gli admin emettono fatture** (una funzionalità, disattivata per impostazione predefinita, sotto **Fatture**) dà agli amministratori **Emettere fatture e riconciliare pagamenti** a prescindere da ciò che dice la matrice. Preferisca la spunta nella matrice, o un ruolo proprio, che è più preciso.
 - Togliere la spunta a un permesso lo rimuove ovunque in una volta sola; lo verifica il server, non solo il menu.
-- Ogni modifica della matrice viene registrata come evento. La funzionalità **Gestione dei ruoli** mostra soltanto la schermata; se è disattivata, la matrice che ha salvato continua ad applicarsi, semplicemente non può più modificarla.
+- Ogni modifica della matrice, e di ciò che può fare un ruolo suo, viene registrata: chi ha modificato quale ruolo, che cosa è stato aggiunto e che cosa è stato tolto. La funzionalità **Gestione dei ruoli** mostra soltanto la schermata; se è disattivata, la matrice che ha salvato continua ad applicarsi, semplicemente non può più modificarla.
+- Un proprietario o un comproprietario può dare a un ruolo tutti i permessi. Chiunque altro gestisca i ruoli dà solo ciò che ha, e mai il diritto di gestire i ruoli. Un permesso che non ha è bloccato e dice perché; se è attivo, può toglierlo, ma non rimetterlo.
+- Se prima deve essere d’accordo una seconda persona, aggiunga una regola per **Modifica della matrice dei permessi** nelle regole di convalida. La modifica allora attende, anche quella che arriva con una configurazione importata.
 
 **Risultato** Una matrice che sa spiegare in una frase per ruolo.
 
