@@ -86,7 +86,7 @@ class StockItemFact extends StatelessWidget {
 class StockItemFacts extends StatelessWidget {
   const StockItemFacts({super.key, required this.facts});
 
-  final List<StockItemFact> facts;
+  final List<Widget> facts;
 
   @override
   Widget build(BuildContext context) =>

@@ -50278,12 +50278,6 @@ abstract class AppLocalizations {
   /// **'No group'**
   String get itemGroupAssignNone;
 
-  /// #4361 G12 item groups: itemGroupAssignTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Group of {item}'**
-  String itemGroupAssignTitle(String item);
-
   /// #4361 G12 item groups: itemGroupClose
   ///
   /// In en, this message translates to:
@@ -50408,24 +50402,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum age for a sale'**
   String get itemGroupMinAge;
-
-  /// #4361 G12 item groups: itemGroupMove
-  ///
-  /// In en, this message translates to:
-  /// **'Move'**
-  String get itemGroupMove;
-
-  /// #4361 G12 item groups: itemGroupMoveReaches
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Moving it changes 1 setting.} other{Moving it changes {count} settings.}}'**
-  String itemGroupMoveReaches(int count);
-
-  /// #4361 G12 item groups: itemGroupMoved
-  ///
-  /// In en, this message translates to:
-  /// **'The item is in its new group.'**
-  String get itemGroupMoved;
 
   /// #4361 G12 item groups: itemGroupName
   ///
@@ -50719,6 +50695,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the group’s value'**
   String get itemGroupUseGroup;
+
+  /// Title of the sheet with the settings an item takes from its group and its form has no field for; the item is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group values of {item}'**
+  String itemGroupValuesTitle(String item);
 
   /// #4361 G12 item groups: itemGroupYes
   ///
@@ -106524,12 +106506,6 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Stock settings of {item}'**
-  String stockEditItemTitle(String item);
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
   /// **'Your role may look at the stock but not change it.'**
   String get stockEditNoRight;
 
@@ -106581,12 +106557,6 @@ abstract class AppLocalizations {
   /// **'This changed since you opened it. Close it and open it again.'**
   String get stockEditStale;
 
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Kept in stock'**
-  String get stockEditStockable;
-
   /// #4169 the stock editors: a label of the lots and expiry tracking
   ///
   /// In en, this message translates to:
@@ -106611,23 +106581,11 @@ abstract class AppLocalizations {
   /// **'Not tracked'**
   String get stockEditTrackingNone;
 
-  /// #4546 the empty unit picker of an item of a group: the group's unit
-  ///
-  /// In en, this message translates to:
-  /// **'Group: {unit}'**
-  String stockEditUnitGroup(String unit);
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package unit'**
   String get stockEditUnitName;
-
-  /// The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock
-  ///
-  /// In en, this message translates to:
-  /// **'None: the unit of the stock'**
-  String get stockEditUnitNone;
 
   /// #4479 the price of one of an item's units
   ///
@@ -106647,23 +106605,11 @@ abstract class AppLocalizations {
   /// **'A package holds a number of inventory units; a third of a litre is 1 divided by 3.'**
   String get stockEditUnitsHint;
 
-  /// The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
-  ///
-  /// In en, this message translates to:
-  /// **'The item was saved, but its units were not changed.'**
-  String get stockEditUnitsNotSaved;
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package units'**
   String get stockEditUnitsTitle;
-
-  /// The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group
-  ///
-  /// In en, this message translates to:
-  /// **'Use the group\'s'**
-  String get stockEditUseGroupUnit;
 
   /// #4161 empty stock, no filter
   ///
@@ -106923,17 +106869,17 @@ abstract class AppLocalizations {
   /// **'Change group'**
   String get stockItemEditGroup;
 
+  /// Button on the group card of an item's page: opens the sheet with its tag, its label format and what else its group gives
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group values'**
+  String get stockItemEditGroupValues;
+
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
   ///
   /// In en, this message translates to:
   /// **'Change home place'**
   String get stockItemEditHome;
-
-  /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit units, codes and tracking'**
-  String get stockItemEditSettings;
 
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
   ///
@@ -106946,12 +106892,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit tags'**
   String get stockItemEditTags;
-
-  /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit variants'**
-  String get stockItemEditVariants;
 
   /// #4480 the page of one stock item: the label above one of its facts
   ///
@@ -107184,6 +107124,12 @@ abstract class AppLocalizations {
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
+  /// **'purchase unit'**
+  String get stockItemPartPurchaseUnit;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
   /// **'sale unit'**
   String get stockItemPartSaleUnit;
 
@@ -107253,12 +107199,6 @@ abstract class AppLocalizations {
   /// **'See every place'**
   String get stockItemSeeWhere;
 
-  /// Under the switch "I sell this" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price
-  ///
-  /// In en, this message translates to:
-  /// **'Switch it on in the details of the item, where its price is asked for.'**
-  String get stockItemSellInDetails;
-
   /// Under how the goods of an item are told apart (lots, expiry), which can no longer be changed; {date} is the day of the first movement of its stock
   ///
   /// In en, this message translates to:
@@ -107270,6 +107210,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock has moved since {date}, so the unit stays.'**
   String stockItemUnitStays(String date);
+
+  /// Page of an item: the button of a use that opens the form at that use
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get stockItemUseChange;
 
   /// A use of an item: it is made of components.
   ///
@@ -107288,6 +107234,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It has batches or a best-before date'**
   String get stockItemUseLots;
+
+  /// Page of an item: no reorder point is set for it
+  ///
+  /// In en, this message translates to:
+  /// **'No reorder point'**
+  String get stockItemUseNoReorder;
 
   /// Under a use that was switched off: what the save does.
   ///
@@ -107319,11 +107271,23 @@ abstract class AppLocalizations {
   /// **'When you save, its sizes and colours are removed. One that has stock cannot be removed.'**
   String get stockItemUseOffVariants;
 
+  /// Page of an item: how much a pack holds, e.g. 1 box = 6 piece
+  ///
+  /// In en, this message translates to:
+  /// **'1 {unit} = {factor} {base}'**
+  String stockItemUsePackHolds(String unit, String factor, String base);
+
   /// A use of an item: it comes in packs, each with its number of pieces and its code.
   ///
   /// In en, this message translates to:
   /// **'In boxes or packs'**
   String get stockItemUsePacks;
+
+  /// Page of an item: how many sizes or colours it has
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 size or colour} other{{count} sizes or colours}}'**
+  String stockItemUseVariantCount(int count);
 
   /// A use of an item: it comes in variants.
   ///
@@ -110549,12 +110513,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a dimension, such as colour or size, first.'**
   String get stockVariantsNoDimensions;
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Variants of {item}'**
-  String stockVariantsTitle(String item);
 
   /// #4161 when a movement happened
   ///

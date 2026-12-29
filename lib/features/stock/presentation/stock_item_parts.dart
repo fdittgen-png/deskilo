@@ -22,7 +22,11 @@ import '../domain/stock_registry.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
 import 'stock_item_actions.dart';
+import 'stock_item_form_at.dart';
 import 'stock_item_sections.dart';
+import 'stock_item_use_sections.dart';
+import 'stock_item_uses_draft.dart' show StockItemUse;
+import 'stock_item_uses_section.dart' show stockItemUseName;
 import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
 
@@ -80,6 +84,14 @@ class StockItemGroupSection extends ConsumerWidget {
             showProgress: false,
             onPressed: () => acts.editGroup(row),
           ),
+        if (groupsOn)
+          KitActionButton(
+            key: ValueKey('stock-item-group-values-${row.itemId}'),
+            label: l10n.stockItemEditGroupValues,
+            tonal: true,
+            showProgress: false,
+            onPressed: () => acts.editGroupValues(row),
+          ),
         if (tagsOn)
           KitActionButton(
             key: stockItemActionKey(StockItemActionKind.tags, row),
@@ -120,12 +132,11 @@ class StockItemVariantsSection extends ConsumerWidget {
     final read = ref.watch(stockItemVariantsProvider(key));
     return StockItemSection(
       key: const ValueKey('stock-item-section-variants'),
-      title: l10n.stockItemSectionVariants,
+      title: stockItemUseName(l10n, StockItemUse.variants),
       lines: [
+        if (read.settled case final held? when held.isNotEmpty) Text(l10n.stockItemUseVariantCount(held.length)),
         switch (read) {
-          AsyncValue(hasValue: true, :final value?) when value.isEmpty => Text(
-            l10n.stockItemNoVariants,
-          ),
+          AsyncValue(hasValue: true, :final value?) when value.isEmpty => Text(l10n.itemGroupNo),
           AsyncValue(hasValue: true, :final value?) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -149,12 +160,10 @@ class StockItemVariantsSection extends ConsumerWidget {
       ],
       actions: [
         if (mayManage)
-          KitActionButton(
-            key: stockItemActionKey(StockItemActionKind.variants, row),
-            label: l10n.stockItemEditVariants,
-            tonal: true,
-            showProgress: false,
-            onPressed: () => StockItemActions(context, ref, workspaceId: workspaceId, services: services).editVariants(row),
+          StockItemChangeButton(
+            place: StockItemFormPlace.variants,
+            of: l10n.stockItemSectionVariants,
+            onChange: (at) => StockItemActions(context, ref, workspaceId: workspaceId, services: services).editAt(row.itemId, at),
           ),
       ],
     );

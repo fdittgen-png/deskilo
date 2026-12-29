@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #4293 (G7, cut B) -- the home place of an item or a variant: one choice among the places of the
-// business, or none. It is advice for put-away, counting and picking; saving it moves no stock.
+// #4293 (G7, cut B) -- the home place of one size: one choice among the places of the business, or none (that of the
+// whole item stands in its form). It is advice for put-away, counting and picking; saving it moves no stock.
 import 'package:flutter/material.dart';
 
 import '../../../core/ids/request_id.dart';

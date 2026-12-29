@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 
 import '../../../core/format/amount_input.dart';
 import '../../../core/i18n/app_format.dart';
-import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
@@ -14,7 +13,6 @@ import '../../../core/ui/form_choice_controls.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_reads.dart';
-import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_variants.dart';
@@ -44,9 +42,9 @@ class VariantRow {
   AmountInputProblem? get priceProblem => _read.problem;
 }
 
-/// The variants of one item while they are typed, in their own editor and in the form for goods.
+/// The variants of one item while they are typed in the form for goods, which saves them.
 class VariantsDraft {
-  VariantsDraft(this.commands, this.workspaceId, this.item, this.dimensions, List<StockVariant> variants, this.format)
+  VariantsDraft(this.commands, this.workspaceId, this.dimensions, List<StockVariant> variants, this.format)
     : rows = [
         for (final v in variants) VariantRow(format: format, id: v.id, values: v.values, price: v.priceCents, active: v.active),
       ];
@@ -55,13 +53,8 @@ class VariantsDraft {
 
   final StockConfigCommands commands;
   final String workspaceId;
-  /// The item as it was read; null in the form for goods, which saves the variants itself.
-  final StockItemConfig? item;
   List<StockDimension> dimensions;
   final List<VariantRow> rows;
-
-  /// One per editor: a retry of the same save answers once.
-  final String requestId = newRequestId();
 
   void dispose() {
     for (final r in rows) {
@@ -93,26 +86,6 @@ class VariantsDraft {
   List<StockVariant> get variants => [
     for (final r in rows) StockVariant(id: r.id, values: r.values, priceCents: r.priceCents, active: r.active, label: ''),
   ];
-
-  /// Saves them; null when it is done, else why not.
-  Future<String?> save(AppLocalizations l10n) async {
-    final item = this.item!;
-    return guardSave(
-      domain: 'stock',
-      message: 'the variants of an item were not saved',
-      requestId: requestId,
-      action: () async {
-        await commands.saveVariants(
-          workspaceId,
-          item.itemId,
-          variants: variants,
-          expectedRevision: item.revision,
-          requestId: requestId,
-        );
-      },
-      problem: (e) => stockProblemText(l10n, e),
-    );
-  }
 
   List<Widget> build(BuildContext context, VoidCallback refresh) {
     final l10n = context.l10n;

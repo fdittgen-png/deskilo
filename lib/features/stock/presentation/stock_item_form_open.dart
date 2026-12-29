@@ -25,6 +25,7 @@ import '../providers/item_composition_providers.dart';
 import '../providers/stock_providers.dart';
 import '../providers/workspace_units_providers.dart';
 import 'stock_item_form.dart';
+import 'stock_item_form_at.dart' show StockItemFormPlace;
 import 'stock_item_group_draft.dart';
 
 /// The lists of the form, read; each says for itself when it could not be.
@@ -152,13 +153,15 @@ abstract final class StockItemForms {
   }
 
   /// Opens it for the item [itemId]; true when something of it was saved. A person who may change only a part
-  /// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds.
+  /// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds,
+  /// [at] is the place the form opens at.
   static Future<bool> openItem(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     required String itemId,
     Future<void> Function()? onServiceSettings,
+    StockItemFormPlace? at,
   }) async {
     final services = ref.read(stockServiceCreatorProvider);
     if (services == null) return false;
@@ -179,7 +182,7 @@ abstract final class StockItemForms {
         final lists = await _lists(context, services, workspaceId, keepRate: facts.vatRateId);
         final chargesVat = await services.chargesVat(workspaceId);
         final config = stock?.config;
-        final units = await _unitsWith(ref, workspaceId, {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit});
+        final units = await _unitsWith(ref, workspaceId, {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit, config?.ownPurchase?.unit, group.purchaseUnit});
         if (!context.mounted) return false;
         final uses = mayStock ? await _usesOf(context, workspaceId, itemId: itemId) : null;
         if (!context.mounted) return false;
@@ -197,9 +200,11 @@ abstract final class StockItemForms {
             unit: start.values.unit,
             chargesVat: chargesVat,
             groupSaleUnit: group.saleUnit,
+            groupPurchaseUnit: group.purchaseUnit,
             mayServices: held.contains(WorkspacePermission.manageServices),
             mayStock: mayStock,
             uses: uses,
+            at: at,
           ),
           start: start,
           onServiceSettings: onServiceSettings,
@@ -218,7 +223,7 @@ Future<GroupUnitDefaults> _groupUnits(StockReads reads, String workspaceId, Stri
   domain: 'stock',
   message: 'the group units of an item were not read for its form',
   read: () => reads.groupUnits(workspaceId, itemId),
-  fallback: (_) => GroupUnitDefaults.none, // empty-ok: the sale unit then reads as the unit itself
+  fallback: (_) => GroupUnitDefaults.none, // empty-ok: the units of selling and buying then read as the unit itself
 );
 
 /// The units the form offers, those of [kept] among them although they are no longer offered elsewhere.
@@ -247,6 +252,7 @@ StockItemFormStart _startOf(StockServiceFacts facts, ({StockItemConfig config, S
       barcode: barcode?.code ?? '',
       home: stock?.home,
       saleUnit: config?.ownSale?.unit ?? '',
+      purchaseUnit: config?.ownPurchase?.unit ?? '',
       sellable: config?.sellable ?? true,
       purchasable: config?.purchasable ?? true,
       more: uses == null || config == null
