@@ -1,6 +1,7 @@
 {
   "@@locale": "it",
   "featureBusinessesOnOtherServersTitle": "Aziende su altri server",
+  "attentionOtherServersUnread": "Non è stato possibile leggere i collegamenti con aziende su altri server",
   "featureBusinessesOnOtherServersDesc": "Colleghi un fornitore o un cliente con la sua azienda su un altro server DesKilo. È in prova.",
   "refusalOtherServerNotNamed": "Questi due server non lavorano ancora insieme. Prima il gestore di ogni server registra l'altro.",
   "refusalOtherServerInvitation": "Questo invito non è più valido o non è completo. Ne chieda uno nuovo all'altra azienda.",

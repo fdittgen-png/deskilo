@@ -47,7 +47,7 @@ const _pins = <String, int>{
   '2026-12-27': 3296302241,
   // 2026-12-29 -- a business can connect with one on another server: that server receives the name, country and tax
   // number of the business and its server address once an admin invites or agrees, and later the orders. Everybody is asked again.
-  '2026-12-29': 2957403321,
+  '2026-12-29': 1346445918,
 };
 
 void main() {

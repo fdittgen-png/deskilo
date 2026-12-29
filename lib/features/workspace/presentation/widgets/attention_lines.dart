@@ -398,8 +398,6 @@ const _workParts = {
   'stockTransfers',
   'rightsRequests',
   'linkRequests',
-  'otherServers',
-  'otherServerCustomers',
   'assistantAccess',
 };
 
@@ -415,12 +413,17 @@ const _yourParts = {
 /// The rentals to invoice, which say what could not be read in a sentence of their own.
 const _rentalParts = {'rentals'};
 
+/// The connections with businesses on other servers, of suppliers and of customers: one sentence for both.
+const _otherServerParts = {'otherServers', 'otherServerCustomers'};
+
 /// The sentence of a row saying that [part] could not be read.
 String _unreadTitle(AppLocalizations l10n, String part) =>
     _rentalParts.contains(part)
         ? l10n.attentionRentalsUnread
         : part == 'goodsProofs'
         ? l10n.attentionGoodsProofsUnread
+        : _otherServerParts.contains(part)
+        ? l10n.attentionOtherServersUnread
         : _moneyParts.contains(part)
         ? l10n.attentionUnreadMoney(part)
         : _workParts.contains(part)

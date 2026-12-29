@@ -1087,6 +1087,7 @@
   },
   "attentionOtherServerAgree": "Aceptar la conexión con una empresa en otro servidor",
   "attentionOtherServerMessage": "Un mensaje a una empresa en otro servidor no ha llegado",
+  "attentionOtherServersUnread": "No se pudieron leer las conexiones con empresas en otros servidores",
   "attentionPayMyDocuments": "{count, plural, one{Pagar {count} de sus documentos} other{Pagar {count} de sus documentos}}",
   "attentionPayOutRefunds": "{count, plural, one{Pagar 1 reembolso} other{Pagar {count} reembolsos}}",
   "@attentionPayOutRefunds": {
@@ -1152,7 +1153,7 @@
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
-  "attentionUnreadWork": "{part, select, stockLow{No se pudieron leer los artículos que pedir} stockCounts{No se pudieron leer los recuentos que aprobar} stockCountTasks{No se pudieron leer los recuentos cíclicos pendientes} stockTransfers{No se pudieron leer los traspasos en camino} rightsRequests{No se pudieron leer las solicitudes sobre datos personales} linkRequests{No se pudieron leer las solicitudes de vínculo} otherServers{No se pudieron leer los proveedores en otros servidores} otherServerCustomers{No se pudieron leer los clientes en otros servidores} assistantAccess{No se pudo leer su acceso a los asistentes} other{No se pudo leer una parte de esta lista}}",
+  "attentionUnreadWork": "{part, select, stockLow{No se pudieron leer los artículos que pedir} stockCounts{No se pudieron leer los recuentos que aprobar} stockCountTasks{No se pudieron leer los recuentos cíclicos pendientes} stockTransfers{No se pudieron leer los traspasos en camino} rightsRequests{No se pudieron leer las solicitudes sobre datos personales} linkRequests{No se pudieron leer las solicitudes de vínculo} assistantAccess{No se pudo leer su acceso a los asistentes} other{No se pudo leer una parte de esta lista}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   },
@@ -6329,12 +6330,14 @@
   "consentReviewTitle": "Vuelva a leerlo cuando quiera",
   "consentRightsBody": "Acceso, rectificación, exportación (art. 20), supresión (art. 17) y oposición — cada uno es un botón en Ajustes → Privacidad y datos. Para lo demás: fdittgen@gmail.com. Puede retirar este consentimiento en cualquier momento saliendo del espacio y borrando sus datos.",
   "consentRightsTitle": "Sus derechos",
+  "consentServersBody": "Si una empresa de aquí se conecta con una en otro servidor, ese servidor recibe el nombre, el país y el número fiscal de la empresa, la dirección de su servidor y si es una empresa de prueba, y más adelante los pedidos que intercambien las dos. Antes de que ambas acepten, solo salen estos datos: quien tenga una invitación de la empresa puede leerlos, y un admin que acepta una invitación los envía al servidor del que viene.",
+  "consentServersTitle": "Empresas en otros servidores",
   "consentTitle": "Sus datos, sus derechos",
   "consentVersion": "Versión",
   "consentVersionNumber": "Versión {version}",
   "consentWhatBody": "Su cuenta (e-mail, nombre visible, contraseña cifrada), su perfil tal como lo rellena (foto, estado, dirección, número de WhatsApp — cada uno opcional), y lo que hace en un espacio: reservas y registros de entrada, mensajes, gastos y consumos, su suscripción, facturas y pagos. Todo se guarda en el servidor donde funciona su espacio: en el servidor de referencia compartido, en la UE (Supabase, eu-central-1); en un servidor que una comunidad gestiona por su cuenta, donde su operador haya elegido. Ajustes → Privacidad y datos muestra el aviso de ese servidor: quién lo gestiona, dónde están los datos y quién los recibe.",
   "consentWhatTitle": "Qué procesa DesKilo",
-  "consentWhoBody": "El acceso sigue los roles y se aplica en el servidor: las reservas las ve el espacio (el plano muestra la ocupación); sus finanzas y su acuerdo comercial solo usted, los propietarios y los admins con el permiso correspondiente. Cada dato de su perfil solo lo ve el público que elige en Quién me ve; nada es público si usted no lo elige. Si una empresa de aquí se conecta con una en otro servidor, ese servidor recibe el nombre, el país y el número fiscal de la empresa, la dirección de su servidor y si es una empresa de prueba, y más adelante los pedidos que intercambien las dos. Antes de que ambas acepten, solo salen estos datos: quien tenga una invitación de la empresa puede leerlos, y un admin que acepta una invitación los envía al servidor del que viene.",
+  "consentWhoBody": "El acceso sigue los roles y se aplica en el servidor: las reservas las ve el espacio (el plano muestra la ocupación); sus finanzas y su acuerdo comercial solo usted, los propietarios y los admins con el permiso correspondiente. Cada dato de su perfil solo lo ve el público que elige en Quién me ve; nada es público si usted no lo elige.",
   "consentWhoBodyPublic": "Un perfil público está desactivado hasta que lo publica: entonces cualquiera con el enlace lee su nombre, su profesión y su biografía — nunca sus datos de contacto, su presencia ni sus espacios — hasta que lo retire. Ajustes → Privacidad y datos nombra a las personas y lista quién miró realmente.",
   "consentWhoTitle": "Quién puede ver qué",
   "consumptionAdd": "Añadir consumo",

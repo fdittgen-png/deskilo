@@ -1087,6 +1087,7 @@
   },
   "attentionOtherServerAgree": "Einer Verbindung mit einem Unternehmen auf einem anderen Server zustimmen",
   "attentionOtherServerMessage": "Eine Nachricht an ein Unternehmen auf einem anderen Server kam nicht an",
+  "attentionOtherServersUnread": "Die Verbindungen mit Unternehmen auf anderen Servern konnten nicht gelesen werden",
   "attentionPayMyDocuments": "{count, plural, one{{count} Ihrer Belege bezahlen} other{{count} Ihrer Belege bezahlen}}",
   "attentionPayOutRefunds": "{count, plural, one{1 Erstattung auszahlen} other{{count} Erstattungen auszahlen}}",
   "@attentionPayOutRefunds": {
@@ -1152,7 +1153,7 @@
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
-  "attentionUnreadWork": "{part, select, stockLow{Die nachzubestellenden Artikel konnten nicht gelesen werden} stockCounts{Die zu genehmigenden Zählungen konnten nicht gelesen werden} stockCountTasks{Die fälligen Stichtagszählungen konnten nicht gelesen werden} stockTransfers{Die Umlagerungen unterwegs konnten nicht gelesen werden} rightsRequests{Die Anfragen zu personenbezogenen Daten konnten nicht gelesen werden} linkRequests{Die Verknüpfungsanfragen konnten nicht gelesen werden} otherServers{Die Lieferanten auf anderen Servern konnten nicht gelesen werden} otherServerCustomers{Die Kunden auf anderen Servern konnten nicht gelesen werden} assistantAccess{Ihr Assistentenzugang konnte nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
+  "attentionUnreadWork": "{part, select, stockLow{Die nachzubestellenden Artikel konnten nicht gelesen werden} stockCounts{Die zu genehmigenden Zählungen konnten nicht gelesen werden} stockCountTasks{Die fälligen Stichtagszählungen konnten nicht gelesen werden} stockTransfers{Die Umlagerungen unterwegs konnten nicht gelesen werden} rightsRequests{Die Anfragen zu personenbezogenen Daten konnten nicht gelesen werden} linkRequests{Die Verknüpfungsanfragen konnten nicht gelesen werden} assistantAccess{Ihr Assistentenzugang konnte nicht gelesen werden} other{Ein Teil dieser Liste konnte nicht gelesen werden}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   },
@@ -6329,12 +6330,14 @@
   "consentReviewTitle": "Jederzeit nachlesen",
   "consentRightsBody": "Auskunft, Berichtigung, Export (Art. 20), Löschung (Art. 17) und Widerspruch — jedes ein Knopf in Einstellungen → Datenschutz & Daten. Für alles andere: fdittgen@gmail.com. Sie können diese Einwilligung jederzeit widerrufen, indem Sie den Workspace verlassen und Ihre Daten löschen.",
   "consentRightsTitle": "Ihre Rechte",
+  "consentServersBody": "Verbindet sich ein Unternehmen hier mit einem auf einem anderen Server, erhält dieser Server den Namen, das Land und die Steuernummer des Unternehmens, die Adresse seines Servers und ob es ein Test-Unternehmen ist, später auch die Bestellungen zwischen den beiden. Bevor beide zugestimmt haben, gehen nur diese Angaben hinaus: Wer eine Einladung des Unternehmens hat, kann sie lesen, und ein Admin, der einer Einladung zustimmt, sendet sie an den Server, von dem die Einladung kommt.",
+  "consentServersTitle": "Unternehmen auf anderen Servern",
   "consentTitle": "Ihre Daten, Ihre Rechte",
   "consentVersion": "Version",
   "consentVersionNumber": "Version {version}",
   "consentWhatBody": "Ihr Konto (E-Mail, Anzeigename, gehashtes Passwort), Ihr Profil, wie Sie es ausfüllen (Foto, Status, Adresse, WhatsApp-Nummer — je optional), und was Sie in einem Space tun: Reservierungen und Check-ins, Nachrichten, Ausgaben und Verbräuche, Ihr Abonnement, Rechnungen und Zahlungen. Alles liegt auf dem Server, auf dem Ihr Space läuft: auf dem gemeinsamen Referenzserver in der EU (Supabase, eu-central-1); auf einem Server, den eine Gemeinschaft selbst betreibt, dort, wo ihr Betreiber es gewählt hat. Einstellungen → Datenschutz & Daten zeigt den Hinweis dieses Servers: wer ihn betreibt, wo die Daten liegen und wer sie erhält.",
   "consentWhatTitle": "Was DesKilo verarbeitet",
-  "consentWhoBody": "Der Zugriff folgt den Rollen und wird serverseitig durchgesetzt: Buchungen sieht der Space (der Plan zeigt die Belegung); Ihre Finanzen und Ihre Geschäftsvereinbarung nur Sie, die Inhaber und die Admins mit der passenden Berechtigung. Jede Angabe Ihres Profils sieht nur das Publikum, das Sie unter Wer mich sieht wählen; nichts ist öffentlich, wenn Sie es nicht wählen. Verbindet sich ein Unternehmen hier mit einem auf einem anderen Server, erhält dieser Server den Namen, das Land und die Steuernummer des Unternehmens, die Adresse seines Servers und ob es ein Test-Unternehmen ist, später auch die Bestellungen zwischen den beiden. Bevor beide zugestimmt haben, gehen nur diese Angaben hinaus: Wer eine Einladung des Unternehmens hat, kann sie lesen, und ein Admin, der einer Einladung zustimmt, sendet sie an den Server, von dem die Einladung kommt.",
+  "consentWhoBody": "Der Zugriff folgt den Rollen und wird serverseitig durchgesetzt: Buchungen sieht der Space (der Plan zeigt die Belegung); Ihre Finanzen und Ihre Geschäftsvereinbarung nur Sie, die Inhaber und die Admins mit der passenden Berechtigung. Jede Angabe Ihres Profils sieht nur das Publikum, das Sie unter Wer mich sieht wählen; nichts ist öffentlich, wenn Sie es nicht wählen.",
   "consentWhoBodyPublic": "Ein öffentliches Profil bleibt aus, bis Sie es veröffentlichen: Dann liest jeder mit dem Link Ihren Namen, Beruf und Ihre Kurzbiografie — nie Ihre Kontaktdaten, Ihre Anwesenheit oder Ihre Spaces —, bis Sie es zurückziehen. Einstellungen → Datenschutz & Daten nennt die Personen und listet, wer tatsächlich nachgesehen hat.",
   "consentWhoTitle": "Wer was sehen kann",
   "consumptionAdd": "Verbrauch erfassen",

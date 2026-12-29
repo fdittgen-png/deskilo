@@ -2496,6 +2496,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un messaggio a un’azienda su un altro server non è arrivato';
 
   @override
+  String get attentionOtherServersUnread =>
+      'Non è stato possibile leggere i collegamenti con aziende su altri server';
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2736,10 +2740,6 @@ class AppLocalizationsIt extends AppLocalizations {
           'Non è stato possibile leggere le richieste sui dati personali',
       'linkRequests':
           'Non è stato possibile leggere le richieste di collegamento',
-      'otherServers':
-          'Non è stato possibile leggere i fornitori su altri server',
-      'otherServerCustomers':
-          'Non è stato possibile leggere i clienti su altri server',
       'assistantAccess':
           'Non è stato possibile leggere il Suo accesso agli assistenti',
       'other': 'Non è stato possibile leggere una parte di questo elenco',
@@ -12899,6 +12899,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get consentRightsTitle => 'I suoi diritti';
 
   @override
+  String get consentServersBody =>
+      'Se un\'azienda di qui si collega a una su un altro server, quel server riceve il nome, il paese e il codice fiscale dell\'azienda, l\'indirizzo del suo server e se è un\'azienda di prova, e più avanti gli ordini scambiati tra le due. Prima che entrambe abbiano acconsentito escono solo questi dati: chi ha un invito dell\'azienda può leggerli, e un admin che acconsente a un invito li invia al server da cui viene.';
+
+  @override
+  String get consentServersTitle => 'Aziende su altri server';
+
+  @override
   String get consentTitle => 'I suoi dati, i suoi diritti';
 
   @override
@@ -12918,7 +12925,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get consentWhoBody =>
-      'L\'accesso segue i ruoli ed è applicato sul server: le prenotazioni le vede lo spazio (la pianta mostra l\'occupazione); le sue finanze e il suo accordo commerciale solo Lei, i proprietari e gli admin con il permesso corrispondente. Ogni dato del suo profilo lo vede solo il pubblico che sceglie in Chi mi vede; nulla è pubblico se non lo sceglie Lei. Se un\'azienda di qui si collega a una su un altro server, quel server riceve il nome, il paese e il codice fiscale dell\'azienda, l\'indirizzo del suo server e se è un\'azienda di prova, e più avanti gli ordini scambiati tra le due. Prima che entrambe abbiano acconsentito escono solo questi dati: chi ha un invito dell\'azienda può leggerli, e un admin che acconsente a un invito li invia al server da cui viene.';
+      'L\'accesso segue i ruoli ed è applicato sul server: le prenotazioni le vede lo spazio (la pianta mostra l\'occupazione); le sue finanze e il suo accordo commerciale solo Lei, i proprietari e gli admin con il permesso corrispondente. Ogni dato del suo profilo lo vede solo il pubblico che sceglie in Chi mi vede; nulla è pubblico se non lo sceglie Lei.';
 
   @override
   String get consentWhoBodyPublic =>

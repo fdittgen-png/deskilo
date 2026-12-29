@@ -3796,6 +3796,12 @@ abstract class AppLocalizations {
   /// **'A message to a business on another server did not arrive'**
   String get attentionOtherServerMessage;
 
+  /// Needs you: the connections with businesses on other servers could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The connections with businesses on other servers could not be read'**
+  String get attentionOtherServersUnread;
+
   /// What needs you: the line for the person's own documents of this business still to pay
   ///
   /// In en, this message translates to:
@@ -3925,7 +3931,7 @@ abstract class AppLocalizations {
   /// What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id
   ///
   /// In en, this message translates to:
-  /// **'{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} otherServers{The suppliers on other servers could not be read} otherServerCustomers{The customers on other servers could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}'**
+  /// **'{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}'**
   String attentionUnreadWork(String part);
 
   /// What needs you: a row saying which part of the person's own work could not be read; a tap reads it again. {part} is the part's id, never printed.
@@ -19042,6 +19048,18 @@ abstract class AppLocalizations {
   /// **'Your rights'**
   String get consentRightsTitle;
 
+  /// Privacy text: what the other server receives, and when
+  ///
+  /// In en, this message translates to:
+  /// **'If a business here connects with one on another server, that server receives the name, country and tax number of the business, the address of its server and whether it is a test business, and later the orders the two exchange. Before both have agreed, only these details go out: whoever holds an invitation of the business can read them, and an admin who agrees to an invitation sends them to the server it came from.'**
+  String get consentServersBody;
+
+  /// Privacy text: heading of the section about businesses connected with one on another server
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses on other servers'**
+  String get consentServersTitle;
+
   /// Shown as the text in help tips (core), and 2 other places.
   ///
   /// In en, this message translates to:
@@ -19075,7 +19093,7 @@ abstract class AppLocalizations {
   /// Shown as the text in privacy policy (core).
   ///
   /// In en, this message translates to:
-  /// **'Access follows roles and is enforced on the server: bookings are visible to the space (the floor plan shows occupancy); your finances and your commercial agreement only to you, the owners and the admins holding the matching permission. Each item of your profile is shown only to the audience you pick under Who sees me; nothing is public unless you choose it. If a business here connects with one on another server, that server receives the name, country and tax number of the business, the address of its server and whether it is a test business, and later the orders the two exchange. Before both have agreed, only these details go out: whoever holds an invitation of the business can read them, and an admin who agrees to an invitation sends them to the server it came from.'**
+  /// **'Access follows roles and is enforced on the server: bookings are visible to the space (the floor plan shows occupancy); your finances and your commercial agreement only to you, the owners and the admins holding the matching permission. Each item of your profile is shown only to the audience you pick under Who sees me; nothing is public unless you choose it.'**
   String get consentWhoBody;
 
   /// #3485 The second half of the consent text on who sees what: the public profile (kept apart so no message passes 600 characters).

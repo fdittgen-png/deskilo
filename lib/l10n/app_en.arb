@@ -3290,6 +3290,10 @@
   "@attentionOtherServerMessage": {
     "description": "a message to a business on another server did not arrive"
   },
+  "attentionOtherServersUnread": "The connections with businesses on other servers could not be read",
+  "@attentionOtherServersUnread": {
+    "description": "Needs you: the connections with businesses on other servers could not be read"
+  },
   "attentionPayMyDocuments": "{count, plural, one{Pay 1 document of yours} other{Pay {count} documents of yours}}",
   "@attentionPayMyDocuments": {
     "description": "What needs you: the line for the person's own documents of this business still to pay",
@@ -3475,7 +3479,7 @@
       }
     }
   },
-  "attentionUnreadWork": "{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} otherServers{The suppliers on other servers could not be read} otherServerCustomers{The customers on other servers could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}",
+  "attentionUnreadWork": "{part, select, stockLow{The goods to reorder could not be read} stockCounts{The stock counts to approve could not be read} stockCountTasks{The cycle counts due could not be read} stockTransfers{The transfers on their way could not be read} rightsRequests{The personal data requests could not be read} linkRequests{The link requests could not be read} assistantAccess{Your assistant access could not be read} other{A part of this list could not be read}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id",
     "placeholders": {
@@ -16894,6 +16898,14 @@
   "@consentRightsTitle": {
     "description": "Shown as the text in privacy policy (core)."
   },
+  "consentServersBody": "If a business here connects with one on another server, that server receives the name, country and tax number of the business, the address of its server and whether it is a test business, and later the orders the two exchange. Before both have agreed, only these details go out: whoever holds an invitation of the business can read them, and an admin who agrees to an invitation sends them to the server it came from.",
+  "@consentServersBody": {
+    "description": "Privacy text: what the other server receives, and when"
+  },
+  "consentServersTitle": "Businesses on other servers",
+  "@consentServersTitle": {
+    "description": "Privacy text: heading of the section about businesses connected with one on another server"
+  },
   "consentTitle": "Your data, your rights",
   "@consentTitle": {
     "description": "Shown as the text in help tips (core), and 2 other places."
@@ -16919,7 +16931,7 @@
   "@consentWhatTitle": {
     "description": "Shown as the text in privacy policy (core)."
   },
-  "consentWhoBody": "Access follows roles and is enforced on the server: bookings are visible to the space (the floor plan shows occupancy); your finances and your commercial agreement only to you, the owners and the admins holding the matching permission. Each item of your profile is shown only to the audience you pick under Who sees me; nothing is public unless you choose it. If a business here connects with one on another server, that server receives the name, country and tax number of the business, the address of its server and whether it is a test business, and later the orders the two exchange. Before both have agreed, only these details go out: whoever holds an invitation of the business can read them, and an admin who agrees to an invitation sends them to the server it came from.",
+  "consentWhoBody": "Access follows roles and is enforced on the server: bookings are visible to the space (the floor plan shows occupancy); your finances and your commercial agreement only to you, the owners and the admins holding the matching permission. Each item of your profile is shown only to the audience you pick under Who sees me; nothing is public unless you choose it.",
   "@consentWhoBody": {
     "description": "Shown as the text in privacy policy (core)."
   },
