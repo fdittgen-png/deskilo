@@ -4,180 +4,20 @@
 // business already has (its service, its stock settings, its sale unit, its home place), each only when its part
 // changed. When one is refused after another went through, what is saved is remembered and only the rest is sent next.
 import '../../../core/backend/write_may_be_saved.dart';
-import '../../../core/failure/item_column.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/guarded.dart';
 import '../domain/item_composition.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
-import '../domain/stock_drafts.dart';
 import '../domain/stock_registry.dart';
 import '../domain/stock_service_creator.dart';
 import '../domain/stock_variants.dart';
 import 'stock_item_more.dart';
+import 'stock_item_values.dart';
 
 export 'stock_item_more.dart';
-
-/// The parts an item is saved in, in the order they are sent.
-///
-/// An item with further parts goes on sale with [onSale], after everything else: nothing unfinished is ever sold.
-enum StockItemPart { item, group, service, variants, settings, saleUnit, home, components, onSale }
-
-/// What the form of an item holds, as it is saved.
-class StockItemValues {
-  const StockItemValues({
-    required this.name,
-    required this.priceCents,
-    required this.vatRateId,
-    required this.unit,
-    this.barcode = '',
-    this.home,
-    this.description = '',
-    this.saleUnit = '',
-    this.sellable = true,
-    this.purchasable = true,
-    this.more,
-  });
-
-  final String name;
-
-  /// With its VAT, in minor units. An item that is not sold keeps the one it had, unseen; 0 for one that never had any.
-  final int priceCents;
-
-  /// Null while no rate is asked for: the item then takes the business's standard rate.
-  final String? vatRateId;
-
-  /// The unit the stock is counted in.
-  final String unit;
-  final String barcode;
-
-  /// The home place; null for none.
-  final String? home;
-  final String description;
-
-  /// The unit it is sold in by its own choice; empty while it follows its group's or the unit it is counted in.
-  final String saleUnit;
-
-  /// Whether it is offered where something is sold.
-  final bool sellable;
-
-  /// Whether it is offered where something is bought.
-  final bool purchasable;
-
-  /// The further parts of the item; null where the form does not show them, and then none of them is sent.
-  final StockItemMore? more;
-
-  /// Whether a new item is made in more than one command.
-  bool get _inParts => !(more?.isEmpty ?? true);
-
-  /// What one command makes of a new item: everything but the description and the sale unit.
-  NewStockItemDraft get draft => NewStockItemDraft(
-    name: name,
-    priceCents: sellable ? priceCents : null, // named although the item is held back: it goes on sale at this price
-    vatRateId: vatRateId,
-    inventoryUnit: unit,
-    barcode: barcode.isEmpty ? null : barcode,
-    homeLocationId: home,
-    sellable: sellable && !_inParts,
-    purchasable: purchasable,
-  );
-
-  /// These values with what is stored of the item's service by now, as far as [told] says it, by column.
-  StockItemValues _told(Map<String, Object?> told) => StockItemValues(
-    name: told[ItemColumn.name] as String? ?? name,
-    priceCents: told[ItemColumn.price] as int? ?? priceCents,
-    vatRateId: told.containsKey(ItemColumn.vatRate) ? told[ItemColumn.vatRate] as String? ?? '' : vatRateId,
-    description: told.containsKey(ItemColumn.description) ? told[ItemColumn.description] as String? ?? '' : description,
-    unit: unit,
-    barcode: barcode,
-    sellable: sellable,
-    purchasable: purchasable,
-    saleUnit: saleUnit,
-    home: home,
-    more: more,
-  );
-
-  /// Whether the service of the item (its name, price, rate or description) differs from [stored].
-  bool _otherService(StockItemValues stored) =>
-      name != stored.name || priceCents != stored.priceCents || vatRateId != stored.vatRateId || description != stored.description;
-
-  /// Whether the stock settings of the item differ from [stored].
-  bool _otherSettings(StockItemValues stored) => sellable != stored.sellable || _otherSettingsButSale(stored);
-
-  /// The same, whatever they say about the sale.
-  bool _otherSettingsButSale(StockItemValues stored) =>
-      unit != stored.unit ||
-      barcode != stored.barcode ||
-      purchasable != stored.purchasable ||
-      more != null && more!.settingsWords != (stored.more ?? const StockItemMore()).settingsWords;
-
-  /// The parts in which this differs from [stored], in the order they are sent. The price goes before the settings, so
-  /// that an item put on sale has its price first; one taken off sale is taken off first, whatever else changed with it.
-  /// A save that stops half way so never leaves an item on sale at a price nobody meant. One with further parts to send
-  /// goes on sale after all of them.
-  List<StockItemPart> changedFrom(StockItemValues stored) => [
-    if (stored.sellable && !sellable) StockItemPart.settings,
-    if (_otherGroup(stored)) StockItemPart.group,
-    if (_otherService(stored)) StockItemPart.service,
-    if (_otherVariants(stored)) StockItemPart.variants,
-    if (_saleLast(stored) ? _otherSettingsButSale(stored) : _otherSettings(stored) && (sellable || !stored.sellable)) StockItemPart.settings,
-    if (saleUnit != stored.saleUnit) StockItemPart.saleUnit,
-    if (home != stored.home) StockItemPart.home,
-    if (_otherComponents(stored)) StockItemPart.components,
-    if (_saleLast(stored)) StockItemPart.onSale,
-  ];
-
-  /// Whether the item goes on sale by a part of its own, the last one: whenever its form carries further parts.
-  bool _saleLast(StockItemValues stored) => more != null && sellable && !stored.sellable;
-
-  /// Whether the item goes into another group, or out of its group.
-  bool _otherGroup(StockItemValues stored) => more != null && more!.groupId != stored.more?.groupId;
-
-  /// Whether a variant was added, changed or left out.
-  bool _otherVariants(StockItemValues stored) => more != null && more!.variantWords != (stored.more ?? const StockItemMore()).variantWords;
-
-  /// Whether what the item is made of differs.
-  bool _otherComponents(StockItemValues stored) => more != null && more!.componentWords != (stored.more ?? const StockItemMore()).componentWords;
-
-  /// These values, not on sale yet.
-  StockItemValues get _heldBack => StockItemValues(
-    name: name, priceCents: priceCents, vatRateId: vatRateId, unit: unit, barcode: barcode, home: home,
-    description: description, saleUnit: saleUnit, sellable: false, purchasable: purchasable, more: more,
-  );
-
-  /// These values with [part] as [other] has it.
-  StockItemValues _with(StockItemPart part, StockItemValues other) {
-    final service = part == StockItemPart.service ? other : this;
-    final settings = part == StockItemPart.settings ? other : this;
-    return StockItemValues(
-      name: service.name,
-      priceCents: service.priceCents,
-      vatRateId: service.vatRateId,
-      description: service.description,
-      unit: settings.unit,
-      barcode: settings.barcode,
-      sellable: part == StockItemPart.onSale ? other.sellable : settings.sellable,
-      purchasable: settings.purchasable,
-      more: _moreWith(part, other.more),
-      saleUnit: part == StockItemPart.saleUnit ? other.saleUnit : saleUnit,
-      home: part == StockItemPart.home ? other.home : home,
-    );
-  }
-
-  /// The further parts with the one [part] stored as [sent] has it.
-  StockItemMore? _moreWith(StockItemPart part, StockItemMore? sent) {
-    if (sent == null) return more;
-    final held = more ?? const StockItemMore();
-    return switch (part) {
-      StockItemPart.group => held.copyWith(group: (id: sent.groupId)),
-      StockItemPart.settings => held.copyWith(settings: sent),
-      StockItemPart.variants => held.copyWith(variants: sent.variants),
-      StockItemPart.components => held.copyWith(components: sent.components),
-      _ => more,
-    };
-  }
-}
+export 'stock_item_values.dart';
 
 /// Somebody else changed the stock settings of the item since the form read them, so nothing of them was saved. The
 /// next save starts from [config], what is stored now.
@@ -261,7 +101,7 @@ class StockItemSave {
   /// The person was told what somebody else had stored of the item's service, [told] by column: from now on the item is
   /// changed from that, so that it counts as what they saw. Before the values of the form are read: some of them are what
   /// is stored, as the price of an item that is not sold.
-  void tell(Map<String, Object?> told) => _stored = _stored?._told(told);
+  void tell(Map<String, Object?> told) => _stored = _stored?.told(told);
 
   /// Saves [values]. Ends when everything is stored; a refusal is thrown as it came, and [saved] and [open] then say
   /// what went through before it and what did not.
@@ -272,7 +112,7 @@ class StockItemSave {
     for (var left = values.changedFrom(_stored!); left.isNotEmpty; left = values.changedFrom(_stored!)) {
       final part = left.first;
       // held back until its last part, whatever else is sent before
-      final sending = part == StockItemPart.settings && values._saleLast(_stored!) ? values._heldBack : values;
+      final sending = part == StockItemPart.settings && values.saleLast(_stored!) ? values.heldBack : values;
       try {
         await _send(part, sending);
       } on StockConfigStale {
@@ -284,7 +124,7 @@ class StockItemSave {
         _requests.remove(part);
         rethrow;
       }
-      _stored = _stored!._with(part, sending);
+      _stored = _stored!.withPart(part, sending);
       if (part == StockItemPart.group) await _afterGroup();
       if (!saved.contains(part)) saved.add(part);
     }
