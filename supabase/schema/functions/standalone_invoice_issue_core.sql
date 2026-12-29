@@ -48,6 +48,10 @@ declare
   v_place_vat text;
   v_abroad jsonb; -- the answer for the goods of this invoice; null without goods and in a dry run
   v_said jsonb;
+  v_apart text := coalesce(current_setting('deskilo.goods_abroad_apart', true), '');
+  v_away boolean; -- whether the customer is in another country than the seller
+  v_answer text; -- the answer for the goods line, or for the goods a delivery charge belongs to
+  v_way jsonb;
 begin
   if p_draft.status <> 'draft' then
     raise exception 'invoice_essentials_missing' using errcode = 'DKI01', detail = 'draft_closed';
@@ -93,10 +97,18 @@ begin
     v_buyer_country := v_seller_country;
   end if;
   v_buyer := v_buyer - 'country_missing';
-  if coalesce(current_setting('deskilo.goods_abroad_apart', true), '') <> '1' then
+  v_away := public.eu_country_code(v_buyer_country) <> public.eu_country_code(v_seller_country);
+  -- a dry run is told the ways of its document, and says itself what is missing
+  if v_apart like '{%' then
+    v_abroad := v_apart::jsonb;
+    -- a rule that was agreed holds although the customer moved to the seller's country since
+    v_away := v_away or exists (select 1 from jsonb_array_elements(v_abroad -> 'lines') l where l ->> 'answer' in ('free_union', 'free_export'));
+  elsif v_apart <> '1' then
     v_abroad := public.invoice_goods_abroad(p_draft);
     v_missing := v_missing || array(select m from unnest(public.goods_abroad_missing(v_abroad)) m where m not like '%\_goods\_cross\_border');
   end if;
+  -- a customer with a number in more than one country is invoiced with the one its document sells with
+  if v_abroad #>> '{sale,vat_id}' is not null then v_buyer := v_buyer || jsonb_build_object('vat_id', v_abroad #> '{sale,vat_id}'); end if;
   v_capacity := coalesce(public.invoice_legal_snapshot(
                   p_workspace_id, v_subject.id, '{}'::jsonb) ->> 'buyer_capacity', 'unknown');
   select r.id into v_default_rate from public.vat_rates r
@@ -112,10 +124,26 @@ begin
     v_idx := v_idx + 1;
     v_supply := coalesce(v_in ->> 'supply', '');
     v_pct := 0;
+    v_answer := null;
+    v_way := null;
+    if v_away and v_supply = 'goods' then
+      select l, l ->> 'answer' into v_way, v_answer from jsonb_array_elements(v_abroad -> 'lines') l where l -> 'line_id' = v_in -> 'line_id' limit 1;
+    elsif v_away and public.invoice_charge_fact(v_in, p_draft.lines) #>> '{charge,with}' = 'goods' then
+      -- a delivery charge is part of the price of the goods beside it, so it follows them; where they differ nobody splits it
+      select jsonb_agg(l) -> 0, case when count(distinct l ->> 'answer') = 1 then min(l ->> 'answer') end into v_way, v_answer
+        from jsonb_array_elements(v_abroad -> 'lines') l
+        join jsonb_array_elements(p_draft.lines) d on d -> 'line_id' = l -> 'line_id';
+      if v_way is not null and v_answer is null then
+        v_missing := v_missing || ('line_' || v_idx || '_goods_charge');
+        continue;
+      end if;
+    end if;
     -- #4433: a goods line names a stock item of this business; it leaves stock when the invoice is issued
     if v_supply = 'goods' then
       v_goods := public.standalone_invoice_goods_input(p_workspace_id, v_in, v_idx, v_seller_country,
-                                                       v_buyer_country, v_treatment);
+                                                       -- goods that have an answer are refused by it, not by the country
+                                                       case when coalesce(v_answer, 'customer_abroad') <> 'customer_abroad'
+                                                            then v_seller_country else v_buyer_country end, v_treatment);
       if jsonb_array_length(v_goods -> 'missing') > 0 then
         v_missing := v_missing || array(select jsonb_array_elements_text(v_goods -> 'missing'));
         continue;
@@ -140,7 +168,8 @@ begin
         continue;
       end if;
     end if;
-    v_cat := case when v_supply in ('general', 'property', 'goods') then
+    v_cat := case when v_answer = 'free_union' then 'K' when v_answer = 'free_export' then 'G' when v_answer is not null then ''
+              when v_supply in ('general', 'property', 'goods') then
                 public.supply_vat_category_for(
                   p_workspace_id, v_tp, v_treatment,
                   case when v_supply = 'goods' then 'general' else v_supply end, v_regime, v_seller_country,
@@ -184,8 +213,13 @@ begin
         select s - 'reason' - 'by' into v_said from jsonb_array_elements(v_abroad -> 'lines') l
           join jsonb_array_elements(v_abroad -> 'said') s on s ->> 'from' = l ->> 'from' and s ->> 'to' = l ->> 'to'
          where l -> 'line_id' = v_in -> 'line_id'
-           and (l ->> 'from' <> v_abroad ->> 'seller_country' or l ->> 'to' <> v_abroad ->> 'seller_country') limit 1;
+           and (v_away or l ->> 'from' <> v_abroad ->> 'seller_country' or l ->> 'to' <> v_abroad ->> 'seller_country') limit 1;
         if found then v_out := jsonb_set(v_out, '{line,commercial,home_vat}', v_said); end if;
+      end if;
+      if v_answer in ('free_union', 'free_export') then
+        v_out := jsonb_set(v_out, '{line,commercial,tax_facts}', coalesce(v_out #> '{line,commercial,tax_facts}', '{}'::jsonb)
+          || jsonb_build_object('free_of_vat', public.goods_free_mark(v_abroad, v_answer, v_way ->> 'to', p_draft.service_date,
+                                                                      public.workspace_today(p_workspace_id))));
       end if;
       v_out := jsonb_set(v_out, '{line,commercial}', (v_out #> '{line,commercial}') || public.invoice_charge_fact(v_in, p_draft.lines));
       if p_draft.deposit_quote_id is not null or p_draft.deposit_order_id is not null then
@@ -227,6 +261,11 @@ begin
                       and public.vat_zero_exemption_reason(p_workspace_id, v_tp) <> ''
                  then jsonb_build_object('exemption_reason',
                         public.vat_zero_exemption_reason(p_workspace_id, v_tp))
+                 -- the sentence that frees the goods is the one of their day
+                 when exists (select 1 from jsonb_array_elements(v_lines) l
+                               where l ->> 'vat_category' = g.cat and l #> '{commercial,tax_facts,free_of_vat}' is not null)
+                 then jsonb_build_object('exemption_reason',
+                        public.goods_free_mention(v_seller_country, case g.cat when 'K' then 'union' else 'export' end, v_tp))
                  else '{}'::jsonb end
          order by g.pct desc, g.cat), '[]'::jsonb)
     into v_vat_totals
@@ -268,13 +307,19 @@ begin
      and exists (select 1 from jsonb_array_elements(p_draft.lines) e where e ->> 'supply' = 'goods') then
     v_parties := v_parties || jsonb_build_object('delivery_term', (v_abroad -> 'term') - 'senders');
   end if;
+  -- the number the goods are free with, and what the checking service answered on the day
+  if exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' = 'K') then
+    v_parties := v_parties || jsonb_build_object('goods_vat_check', jsonb_build_object(
+      'vat_id', v_abroad #>> '{sale,vat_id}', 'status', v_abroad #>> '{sale,check}', 'checked_on', v_abroad #>> '{sale,checked_on}',
+      'consultation', v_abroad #>> '{sale,consultation}'));
+  end if;
   v_essentials := public.invoice_essentials_missing(p_workspace_id, v_subject.id, v_parties, v_vat_totals);
   if v_capacity_unknown then v_essentials := array_append(v_essentials, 'buyer_capacity_unknown'::text); end if;
   -- the business has judged the VAT of its buildings abroad line by line, and their reason is the law's own: what the totals ask about
   -- a category stays asked only where another line has it too
   if v_treatment not in ('reverse_charge', 'export', 'exempt')
-     and exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' in ('AE', 'G') and l #>> '{commercial,place_country}' is not null)
-     and not exists (select 1 from jsonb_array_elements(v_lines) l where l #>> '{commercial,place_country}' is null
+     and exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' in ('AE', 'G') and public.invoice_line_vat_settled(l))
+     and not exists (select 1 from jsonb_array_elements(v_lines) l where not public.invoice_line_vat_settled(l)
                       and (l ->> 'vat_category' = 'G' or (l ->> 'vat_category' = 'E' and public.vat_zero_exemption_reason(p_workspace_id, v_tp) = ''))) then
     v_essentials := array_remove(v_essentials, 'exemption_reason'::text);
     if not v_reverse_charge then v_essentials := array_remove(v_essentials, 'vat_treatment_unreviewed'::text); end if;
@@ -283,7 +328,7 @@ begin
      and v_treatment not in ('domestic', 'reverse_charge', 'export', 'exempt')
      and v_reverse_charge
      and not exists (select 1 from jsonb_array_elements(v_lines) l where l ->> 'vat_category' in ('G', 'E')
-                       and l #>> '{commercial,place_country}' is null) then
+                       and not public.invoice_line_vat_settled(l)) then
     v_essentials := array_remove(v_essentials, 'vat_treatment_unreviewed'::text);
     if not public.member_vies_verified(v_subject.id, coalesce(v_buyer ->> 'vat_id', '')) then
       v_essentials := array_append(v_essentials, 'vies_unverified'::text);

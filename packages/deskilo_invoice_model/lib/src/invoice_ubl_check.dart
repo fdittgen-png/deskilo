@@ -2,6 +2,7 @@
 import 'package:deskilo_tax_reference/deskilo_tax_reference.dart';
 
 import 'e_invoice_totals.dart' show sellerTaxRegistrationOf;
+import 'goods_free_of_vat.dart';
 import 'invoice.dart';
 import 'invoice_line_cash.dart';
 import 'national_invoice_rules.dart';
@@ -75,6 +76,10 @@ enum EInvoiceGap {
   /// #895 — a reverse-charged supply must name the customer's VAT
   /// identifier (BT-48): it is what proves the tax is theirs.
   missingBuyerVatId,
+
+  /// Goods sold to a business in another member state (category `K`) without
+  /// the day of delivery or the country they went to (BR-IC-11, BR-IC-12).
+  missingUnionDelivery,
 
   /// #922 — bound for a GOVERNMENT platform with neither a purchase-order
   /// reference (BT-13, the engagement number) nor a buyer reference
@@ -203,7 +208,15 @@ bool _saysWhyNoVat(InvoiceVatTotal total, InvoiceParty buyer) {
   if (category == 'E') {
     return total.exemptionReason.trim().isNotEmpty || buyer.taxExemptionReason.trim().isNotEmpty;
   }
-  return category == uncl5305ReverseCharge || category == 'G';
+  return category == uncl5305ReverseCharge || category == 'G' || category == uncl5305UnionGoods;
+}
+
+/// What an invoice lacks whose VAT the buyer owes, or that sells goods without VAT inside the Union: the number of the buyer (BR-IC-02
+/// asks for both sides; the seller's is asked for with its regime), and for goods their delivery.
+Iterable<EInvoiceGap> _gapsAcrossTheBorder(Invoice invoice, InvoiceParty buyer) sync* {
+  final goods = invoice.sellsGoodsInsideUnion;
+  if ((goods || invoice.isReverseCharged) && buyer.vatId.trim().isEmpty) yield EInvoiceGap.missingBuyerVatId;
+  if (goods && invoice.unionDelivery == null) yield EInvoiceGap.missingUnionDelivery;
 }
 
 /// What keeps [invoice] from leaving as a structured document, between [seller] and [buyer] as it names them.
@@ -229,8 +242,7 @@ EInvoiceReadiness checkEInvoiceReadiness({
     if (buyer.country.isEmpty) EInvoiceGap.missingBuyerCountry,
     if (buyer.vatId.isNotEmpty && !looksLikeEuVatId(buyer.vatId, reference: reference))
       EInvoiceGap.buyerVatIdFormat,
-    if (invoice.isReverseCharged && buyer.vatId.trim().isEmpty)
-      EInvoiceGap.missingBuyerVatId,
+    ..._gapsAcrossTheBorder(invoice, buyer),
     if (stated.supplies.isEmpty) EInvoiceGap.noChargeLines,
     if (invoice.isCreditNote && stated.money.isNotEmpty)
       EInvoiceGap.creditNoteWithPayments,

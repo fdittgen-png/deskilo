@@ -2,9 +2,17 @@
 //
 // How the goods of a Demo quote or order change hands and where they go, with the server's rules (document_handover_clean,
 // document_handover_defaults, document_addresses_set, document_delivery_address_missing): what
-// a new document takes, the choice of an address, and the copy the document keeps.
+// a new document takes, the choice of an address, and the copy the document keeps; and the VAT number it names.
 import 'demo_orders_domain.dart'
-    show DeliveryMode, DocumentHandover, HandoverAddress, OrderType, StandaloneLine;
+    show
+        CustomerVatId,
+        DeliveryMode,
+        DocumentHandover,
+        GoodsSender,
+        HandoverAddress,
+        OrderType,
+        StandaloneLine,
+        vatIdAmong;
 
 /// The addresses a Demo document takes for the customer [subjectId]: the saved one [addressId], the customer's own with
 /// [own], or without a choice the default one, else its own; null when the customer has none, and [refused] when the one
@@ -21,7 +29,12 @@ typedef DemoHandoverRefusal = Never Function(String fact);
 
 /// The rules of the handover, for the documents of one Demo space.
 class DemoDocumentHandover {
-  const DemoDocumentHandover({required this.goodsDelivered, required this.businessMode, required this.addressesOf});
+  const DemoDocumentHandover({
+    required this.goodsDelivered,
+    required this.businessMode,
+    required this.addressesOf,
+    this.vatIdsOf = _noVatIds,
+  });
 
   /// Whether the space delivers goods; else a new document says nothing of it.
   final bool Function() goodsDelivered;
@@ -29,6 +42,24 @@ class DemoDocumentHandover {
   /// The way of handing over the space's settings give a new document.
   final DeliveryMode Function() businessMode;
   final DemoDocumentAddresses addressesOf;
+
+  /// Every VAT number of a customer, of which a document can name one.
+  final List<CustomerVatId> Function(String workspaceId, String subjectId) vatIdsOf;
+  static List<CustomerVatId> _noVatIds(String _, String _) => const [];
+
+  /// What a save [sent] of the header, the VAT number it names written as [subjectId] has it; another one is refused. A
+  /// header that names none comes back as it is: the twin of document_vat_id_clean.
+  Map<String, Object?> vatIdChecked(
+    String workspaceId,
+    String subjectId,
+    Map<String, Object?> sent, {
+    required DemoHandoverRefusal refuse,
+  }) {
+    final named = sent[DocumentHandover.vatIdKey];
+    if (named == null) return sent;
+    final has = vatIdAmong(vatIdsOf(workspaceId, subjectId), '$named') ?? refuse(DocumentHandover.vatIdKey);
+    return {...sent, DocumentHandover.vatIdKey: has.vatId};
+  }
 
   /// What a new document of the kind [type] takes when it names no way.
   Map<String, Object?> defaults([OrderType type = OrderType.sales]) => switch (type) {
@@ -54,6 +85,7 @@ class DemoDocumentHandover {
       if (named.refused case final part?) refuse(part);
       header = {...header, DocumentHandover.termKey: named.toWire()};
     }
+    header = _wayStored(header, refuse);
     final rest = {...header}..remove(DocumentHandover.addressesKey);
     if (header[DocumentHandover.modeKey] != DeliveryMode.delivered.wire) return rest;
     final held = header[DocumentHandover.addressesKey];
@@ -67,6 +99,24 @@ class DemoDocumentHandover {
     );
     if (found.refused) refuse(DocumentHandover.addressFact);
     return {...rest, DocumentHandover.addressesKey: ?found.addresses};
+  }
+
+  /// [header] with who sends the goods and where they go as the server keeps it, without what was left empty; a sender or a
+  /// country it does not know is refused.
+  static Map<String, Object?> _wayStored(Map<String, Object?> header, DemoHandoverRefusal refuse) {
+    final way = header[DocumentHandover.wayKey];
+    if (way == null) return header;
+    if (way is! Map || way.keys.any((k) => k != 'sender' && k != 'to')) refuse(DocumentHandover.wayKey);
+    final sender = '${way['sender'] ?? ''}';
+    if (sender.isNotEmpty && !GoodsSender.values.any((s) => s.wire == sender)) {
+      refuse('${DocumentHandover.wayKey}_sender');
+    }
+    final to = '${way['to'] ?? ''}'.trim().toUpperCase();
+    if (to.isNotEmpty && !RegExp(r'^[A-Z]{2}$').hasMatch(to)) refuse('${DocumentHandover.wayKey}_to');
+    return {
+      ...header,
+      DocumentHandover.wayKey: {if (sender.isNotEmpty) 'sender': sender, if (to.isNotEmpty) 'to': to},
+    };
   }
 }
 

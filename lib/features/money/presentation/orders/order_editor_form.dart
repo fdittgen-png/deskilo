@@ -16,7 +16,12 @@ import 'order_project_proposal.dart';
 /// version it edits (null until the first save of a new order) and where the
 /// save stands. A change tells its listeners; the screen rebuilds from it.
 class OrderEditorForm extends ChangeNotifier {
-  OrderEditorForm(this.orderId);
+  OrderEditorForm(this.orderId) {
+    // a VAT number is chosen among those of one customer
+    doc.onOtherCustomer = () {
+      if (header.handover.chosenVatId != null) header = header.withHandover(header.handover.withVatId(null));
+    };
+  }
 
   final doc = CommercialDocumentDraft();
   String? orderId;

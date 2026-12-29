@@ -16,6 +16,7 @@ Invoice _invoice(
   String country = 'DE',
   bool voided = false,
   List<InvoiceLine> lines = const [],
+  int total = 0,
 }) => Invoice(
   id: id,
   workspaceId: 'ws-1',
@@ -25,7 +26,7 @@ Invoice _invoice(
   period: '2026-09',
   title: 'INV-$id',
   lines: lines,
-  totalCents: 0,
+  totalCents: total,
   currency: 'EUR',
   memberName: 'Kunde',
   memberAddress: '',
@@ -86,6 +87,28 @@ InvoiceLine _reverseCharged(int cents, {String? place}) => invoiceLineFromSnapsh
   },
 });
 
+/// A line of goods sold inside the Union for [cents], stated on [day], as the server freezes it.
+InvoiceLine _unionGoods(int cents, {required String day}) => invoiceLineFromSnapshot({
+  'kind': 'service',
+  'label': 'Mugs',
+  'quantity': 1,
+  'amount_cents': cents,
+  'vat_percent': 0,
+  'vat_category': 'K',
+  'commercial': {
+    'version': 1,
+    'line_id': '00000000-0000-4000-8000-000000000002',
+    'quantity': cents < 0 ? '-1' : '1',
+    'unit': {'code': 'piece', 'label': 'pc', 'un_ece_code': 'C62'},
+    'unit_price': {'amount': '10', 'currency': 'EUR', 'basis': 'net', 'base_quantity': '1'},
+    'supply': 'goods',
+    'tax_facts': {
+      'free_of_vat': {'kind': 'union', 'from': 'FR', 'to': 'DE', 'sender': 'business', 'delivered_on': day, 'day': day},
+    },
+    'amounts': {'currency': 'EUR', 'net_minor': '$cents', 'tax_minor': '0', 'gross_minor': '$cents'},
+  },
+});
+
 /// The total of reverse-charged lines that come to [cents].
 InvoiceVatTotal _reverseTotal(int cents) =>
     InvoiceVatTotal(percent: 0, category: 'AE', grossCents: cents, netCents: cents, vatCents: 0);
@@ -115,6 +138,30 @@ void main() {
 
   final from = DateTime(2026, 9);
   final to = DateTime(2026, 10);
+
+  test('goods stand beside services, each on its own day, and a credit note takes off in its own month', () {
+    final invoices = [
+      // issued in October, stated on the last day September allows
+      _invoice('late', DateTime(2026, 10, 20), lines: [_unionGoods(3000, day: '2026-09-15')]),
+      _invoice('both', DateTime(2026, 9, 20), vat: [_reverseTotal(2000)], lines: [_reverseCharged(2000), _unionGoods(1000, day: '2026-09-20'), _unionGoods(500, day: '2026-09-20')]),
+      _invoice('back', DateTime(2026, 9, 25), total: -400, lines: [_unionGoods(-400, day: '2026-08-10')]),
+      _invoice('gone', DateTime(2026, 9, 26), voided: true, lines: [_unionGoods(9000, day: '2026-09-26')]),
+      _invoice('next', DateTime(2026, 9, 27), lines: [_unionGoods(7000, day: '2026-10-01')]),
+    ];
+    List<Object> of(DateTime from, DateTime to) => [
+      for (final l in recapitulativeStatement(invoices, from: from, to: to, reference: ActiveTaxReference.current))
+        (l.period, l.kind, l.netCents, l.invoices),
+    ];
+    expect(of(from, to), [('2026-09', RecapitulativeKind.goods, 4100, 3), ('2026-09', RecapitulativeKind.services, 2000, 1)]);
+    expect(of(to, DateTime(2026, 11)), [('2026-10', RecapitulativeKind.goods, 7000, 1)]);
+  });
+
+  test('the CSV says goods or services in its last column', () {
+    final csv = recapitulativeCsv(recapitulativeStatement(
+      [_invoice('g', DateTime(2026, 9, 3), lines: [_unionGoods(1505, day: '2026-09-03')])],
+      from: from, to: to, reference: ActiveTaxReference.current));
+    expect(csv, endsWith('2026-09,DE,123456789,Kunde GmbH,15.05,1,goods\r\n'));
+  });
 
   test('only reverse-charged amounts, per month and customer number', () {
     final lines = recapitulativeStatement(
@@ -177,8 +224,8 @@ void main() {
     ]);
     expect(
       csv,
-      'period,country,vat_number,customer,amount,documents\r\n'
-      '2026-09,DE,123456789,"Kunde, GmbH",-15.05,1\r\n',
+      'period,country,vat_number,customer,amount,documents,kind\r\n'
+      '2026-09,DE,123456789,"Kunde, GmbH",-15.05,1,services\r\n',
     );
   });
 
@@ -193,7 +240,7 @@ void main() {
         invoices: 1,
       ),
     ]).split('\r\n')[1];
-    String written(String cell) => '2026-09,DE,123456789,$cell,-15.05,1';
+    String written(String cell) => '2026-09,DE,123456789,$cell,-15.05,1,services';
     expect(row('=Kunde'), written("'=Kunde"));
     expect(row('@Kunde'), written("'@Kunde"));
     expect(row('+Kunde, GmbH'), written('"\'+Kunde, GmbH"'));
@@ -214,7 +261,7 @@ void main() {
         ),
       ]);
       const before = '2026-09,DE,123456789,';
-      return csv.substring(csv.indexOf(before) + before.length, csv.length - ',-15.05,1\r\n'.length);
+      return csv.substring(csv.indexOf(before) + before.length, csv.length - ',-15.05,1,services\r\n'.length);
     }
 
     expect(cell('Anna;=1+1'), "Anna;'=1+1");

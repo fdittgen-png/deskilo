@@ -101,7 +101,8 @@ void main() {
     container.read(standaloneInvoiceCommandsProvider);
     final orders = container.read(customerOrderRepositoryProvider);
     final day = fixture.seededAt;
-    final subject = (await orders.orders(ws)).orders.first.subjectId;
+    // a customer at home: an order for one abroad needs more than a method
+    const subject = 'demo-customer-lumi';
 
     OrderDraftInput input(PaymentMethod? method) => OrderDraftInput(
       subjectId: subject,

@@ -21,6 +21,7 @@ import '../features/members/providers/realtime_invalidations.dart';
 import '../features/money/providers/billing_customer_providers.dart';
 import '../features/money/providers/customer_address_providers.dart';
 import '../features/money/providers/customer_contact_providers.dart';
+import '../features/money/providers/customer_vat_number_providers.dart';
 import '../features/money/providers/realtime_invalidations.dart';
 import '../features/plan/providers/floor_plan_providers.dart';
 import '../features/plan/providers/realtime_invalidations.dart';
@@ -73,6 +74,7 @@ final InvalidationRegistry realtimeInvalidationRegistry = InvalidationRegistry([
     billingCustomersProvider,
     customerAddressesProvider,
     customerContactsProvider,
+    customerVatNumbersProvider,
   ]),
   ...stockInvalidations,
   ...takeOnInvalidations,

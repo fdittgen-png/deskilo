@@ -13,6 +13,8 @@
     "description": "#2356: refusalVatRateVersioned"
   },
   "refusalCalendarRange": "Der Kalender zeigt einen kürzeren Zeitraum auf einmal. Wählen Sie weniger Tage.",
+  "refusalVatNumberCountry": "Eine USt-IdNr. beginnt mit den zwei Buchstaben ihres Landes, zum Beispiel DE123456789.",
+  "refusalVatNumberFirst": "Die erste USt-IdNr. des Kunden ist schon aus diesem Land. Ändern Sie bitte diese.",
   "refusalRequestOfAnother": "Diese Anfrage wurde von jemand anderem gesendet. Es wurde nichts geändert; starten Sie sie selbst erneut.",
   "refusalFunctionOff": "Die Funktion „{function}“ ist in diesem Unternehmen ausgeschaltet.",
   "refusalFunctionOffAskOwner": "Die Funktion „{function}“ ist in diesem Unternehmen ausgeschaltet. Fragen Sie den Inhaber."

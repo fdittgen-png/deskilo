@@ -27,6 +27,7 @@ moneyTab:
   page closes: /invoices -> /workspace-overview
   page closes: /invoices/:id -> /workspace-overview
   page closes: /invoices/customer/:id -> /workspace-overview
+  page closes: /invoices/goods-proofs -> /workspace-overview
   page closes: /invoices/to-match/:id -> /workspace-overview
   page closes: /invoicing/standalone/new -> /workspace-overview
   page closes: /invoicing/wizard -> /workspace-overview
@@ -459,6 +460,7 @@ invoicing:
   page closes: /invoices -> /money
   page closes: /invoices/:id -> /money
   page closes: /invoices/customer/:id -> /money
+  page closes: /invoices/goods-proofs -> /money
   page closes: /invoices/to-match/:id -> /money
   page closes: /invoicing/standalone/new -> /money
   page closes: /invoicing/wizard -> /money

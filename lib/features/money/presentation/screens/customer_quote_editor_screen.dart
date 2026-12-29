@@ -455,6 +455,12 @@ class _EditorState extends ConsumerState<CustomerQuoteEditorScreen> {
           isOrder: false,
           isNew: _form.version == null,
           said: _form.goodsSaid,
+          documentId: _form.quoteId == newQuoteId ? null : _form.quoteId,
+          onHandover: locked
+              ? null
+              : (handover) => _form
+                  ..handover = handover
+                  ..changed(),
         ),
         // #4817 -- the lines as entered and what they come to before VAT, while the quote is edited: beside the form at
         // the desk, after its fields below that

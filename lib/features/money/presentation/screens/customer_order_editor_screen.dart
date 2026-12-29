@@ -469,6 +469,13 @@ class _EditorState extends ConsumerState<CustomerOrderEditorScreen> {
             isNew: _form.orderId == null,
             retail: _form.header.type == OrderType.retail,
             said: _form.goodsSaid,
+            documentId: _form.orderId == newOrderId ? null : _form.orderId,
+            onHandover: _form.busy
+                ? null
+                : (handover) {
+                    _form.header = _form.header.withHandover(handover);
+                    _edited(workspaceId);
+                  },
           ),
         if (!(LongTaskLayout.maybeOf(context)?.summaryBeside ?? false)) _summary(),
       ]),

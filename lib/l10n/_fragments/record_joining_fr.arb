@@ -27,6 +27,7 @@
   "recordJoinKindContacts": "{n, plural, one{{n} contact} other{{n} contacts}}",
   "recordJoinKindAddresses": "{n, plural, one{{n} autre adresse} other{{n} autres adresses}}",
   "recordJoinKindItemCodes": "{n, plural, one{{n} code article} other{{n} codes article}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{{n} numéro de TVA} other{{n} numéros de TVA}}",
   "recordJoinKindOther": "{n, plural, one{{n} autre élément} other{{n} autres éléments}}",
   "recordJoinMoves": "{n, plural, =0{Rien n’est à transférer.} one{{what} : transfert vers la fiche qui reste.} other{{what} : transfert vers la fiche qui reste.}}",
   "recordJoinMovesNothing": "Rien n’est à transférer.",

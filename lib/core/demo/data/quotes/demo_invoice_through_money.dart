@@ -35,7 +35,10 @@ Future<DemoPrepared> demoPrepareInvoice(
   if (origin != null && commands is DemoStandaloneInvoiceCommands) {
     commands.abroad.origins[saved.draftId] = origin;
   }
-  if (deposit != null) deposits?.askedFor[saved.draftId] = deposit.kinds;
+  if (deposit != null) {
+    deposits?.askedFor[saved.draftId] = deposit.kinds;
+    if (commands is DemoStandaloneInvoiceCommands) commands.abroad.deposits.add(saved.draftId);
+  }
   final preview = await commands.preview(
     workspaceId: workspaceId,
     draftId: saved.draftId,

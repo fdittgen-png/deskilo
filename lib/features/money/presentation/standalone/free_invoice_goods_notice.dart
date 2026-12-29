@@ -27,5 +27,6 @@ class FreeInvoiceGoodsNotice extends ConsumerWidget {
         .settled
         ?.ofFreeInvoice(),
     onAnswered: onAnswered,
+    orderCan: ref.watch(goodsOrderCanProvider((workspaceId: workspaceId, subjectId: subjectId))).settled ?? false,
   );
 }

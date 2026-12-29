@@ -32,6 +32,7 @@ String recordJoinKindText(AppLocalizations l10n, String kind, int n) => switch (
   'contacts' => l10n.recordJoinKindContacts(n),
   'addresses' => l10n.recordJoinKindAddresses(n),
   'item_codes' => l10n.recordJoinKindItemCodes(n),
+  'vat_numbers' => l10n.recordJoinKindVatNumbers(n),
   _ => l10n.recordJoinKindOther(n),
 };
 

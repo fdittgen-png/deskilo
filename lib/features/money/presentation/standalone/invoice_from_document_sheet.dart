@@ -339,7 +339,8 @@ class _InvoiceFromDocumentState
       ),
       GoodsAbroadNotice(
         document: _source.goods.document,
-        answer: _source.goods.answer(ref),
+        // the invoice asks more than its document: what its check found missing is said here, with the way to it
+        answer: _source.goods.answer(ref)?.forInvoice(_missing),
         // recorder-key-exempt: the notice's own buttons carry their keys
         onAnswered: () => unawaited(_checkAgain()),
       ),

@@ -16,6 +16,7 @@ import '../demo_frozen_terms.dart';
 import 'demo_charge_facts.dart';
 import 'demo_deposit_book.dart';
 import 'demo_goods_abroad.dart';
+import 'demo_goods_proofs.dart';
 import 'demo_invoice_goods.dart';
 import 'demo_line_tax.dart';
 import 'demo_rental_lines.dart';
@@ -68,6 +69,9 @@ class DemoStandaloneBook {
   /// What is said of goods that cross a border, on the quotes, the orders and the invoices of the space.
   late final DemoGoodsAbroad abroad = DemoGoodsAbroad(() => business, money.clock);
 
+  /// The papers that prove the goods the space invoiced without VAT.
+  late final DemoGoodsProofs proofs = DemoGoodsProofs(() => business, money.clock, () => money.invoices);
+
   /// The deposits asked on the space's quotes, and what a final invoice takes off for them.
   late final DemoDepositBook deposits = DemoDepositBook(this);
 
@@ -118,12 +122,13 @@ class DemoStandaloneBook {
     String draftId,
   ) {
     final d = drafts[draftId]!.draft;
+    final sent = abroad.ofDraft(workspaceId, draftId, d.subjectMemberId, d.lines);
     final missing = <String>[
       // what the business itself lacks stops every document alike
       ...money.invoiceMissing.where((key) => key.startsWith('seller_')),
       if (d.lines.isEmpty) 'lines',
       if (d.dueOn.isBefore(today)) 'due_on_before_issue',
-      ...DemoGoodsAbroad.missing(abroad.ofDraft(workspaceId, draftId, d.subjectMemberId, d.lines)),
+      ...DemoGoodsAbroad.missing(sent),
     ];
     // the charges are read again: a rental may have been invoiced or cancelled since the draft was saved
     final rental = demoRentalLines(rentals?.call(), d.subjectMemberId, d.lines);
@@ -136,16 +141,23 @@ class DemoStandaloneBook {
         missing.add('line_${i + 1}_${ask.wire}');
         continue;
       }
+      final category = DemoGoodsAbroad.categoryOf(sent, l, rental.lines, judged.vat.category);
+      if (category == null) {
+        missing.add('line_${i + 1}_goods_charge');
+        continue;
+      }
       final built = demoStandaloneLine(
         i + 1,
         l,
         rental.rates[l.reservationChargeId] ?? rate?.percent ?? money.defaultVatPercent,
         currency: currency,
         goods: goods,
-        vat: judged.vat,
+        vat: (category: category, place: judged.vat.place),
       );
       missing.addAll(built.missing);
-      if (built.line case final line?) lines.add(demoWithCharge(line, l, rental.lines));
+      if (built.line case final line?) {
+        lines.add(demoWithCharge(abroad.marked(line, l, rental.lines, sent, d.serviceDate), l, rental.lines));
+      }
     }
     final sold = missing.isEmpty && !goodsOnDelivery()
         ? demoSoldLines(d.lines, goods)

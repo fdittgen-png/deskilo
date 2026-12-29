@@ -25,13 +25,17 @@ class CommercialDocumentDraft {
   /// The customer the document is made out to.
   String? subject;
 
+  /// Told that another customer is chosen, for the form that keeps something of the one before beside this draft.
+  void Function()? onOtherCustomer;
+
   /// The part of the delivery term that stopped the last save, by the server's name for it; null for none.
   String? termRefused;
 
   /// Tells the lines that the document goes to [customer]: another one than before is asked anew who owes the VAT of a
-  /// building abroad.
+  /// building abroad, and what only the customer before had is dropped.
   void customerChosen(String? customer) {
     if (customer == subject) return;
+    onOtherCustomer?.call();
     for (final line in lines) {
       line.askPlaceAnew();
     }
