@@ -2416,11 +2416,13 @@ You want to know who can read what about you, and who actually looked.
 
 1. Open [Privacy & data](https://fdittgen-png.github.io/deskilo/#/privacy).
 2. Tap **Who can see my data**. If you belong to several businesses, open **Privacy & data** from Me and choose the business there first: the panel names it and answers for it, whichever one is open.
-3. Read the rule for each category, the people it names today, and **Who accessed your data**.
+3. Read each line: what it is about and, by name, the people who can read it today besides you. **Only you.** means that nobody else can. **Employment and pay**, **Client records** and **Billing documents: access given** are there only when they concern you.
+4. Below, read **Who accessed your data**. When the business uses assistants, **Assistants and connected apps** opens the page with the ones you have connected.
 
 **Good to know**
 
 - Your data is never tracked or sold. Roles decide who reads it, and the server enforces that.
+- The names are those of today: a new role or a later appointment can add somebody.
 - The sheet states the rule; there is nothing to switch on it. To choose what other members see of your profile, use [Who sees me](#choose-who-sees-me).
 
 **See also:** [Who sees me](#choose-who-sees-me) · [Your data, your rights](#your-data-your-rights)

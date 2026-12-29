@@ -2416,11 +2416,13 @@ Vous voulez savoir qui peut lire quoi à votre sujet, et qui a réellement regar
 
 1. Ouvrez [Confidentialité et données](https://fdittgen-png.github.io/deskilo/#/privacy).
 2. Touchez **Qui peut voir mes données**. Si vous appartenez à plusieurs entreprises, ouvrez **Confidentialité et données** depuis Moi et choisissez-y d'abord l'entreprise : le panneau la nomme et répond pour elle, quelle que soit celle qui est ouverte.
-3. Lisez la règle de chaque catégorie, les personnes qu'elle désigne aujourd'hui, et **Qui a consulté vos données**.
+3. Lisez chaque ligne : de quoi il s'agit et, par leur nom, les personnes qui peuvent le lire aujourd'hui en dehors de vous. **Vous seulement.** signifie que personne d'autre ne le peut. **Emploi et rémunération**, **Dossiers clients** et **Documents de facturation : accès accordés** n'y figurent que s'ils vous concernent.
+4. En dessous, lisez **Qui a consulté vos données**. Si l'entreprise utilise des assistants, **Assistants et applications connectées** ouvre la page de ceux que vous avez connectés.
 
 **Bon à savoir**
 
 - Vos données ne sont jamais suivies ni vendues. Ce sont les rôles qui décident qui les lit, et le serveur le fait respecter.
+- Les noms sont ceux d'aujourd'hui : un nouveau rôle ou un rendez-vous ultérieur peut ajouter quelqu'un.
 - La feuille énonce la règle ; il n'y a rien à activer dessus. Pour choisir ce que les autres membres voient de votre profil, utilisez [Qui me voit](#choisir-qui-me-voit).
 
 **Voir aussi:** [Qui me voit](#choisir-qui-me-voit) · [Vos données, vos droits](#vos-données-vos-droits)

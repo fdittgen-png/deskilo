@@ -2315,11 +2315,13 @@ Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guarda
 
 1. Apra [Privacy e dati](app:/privacy).
 2. Tocchi **Chi può vedere i miei dati**. Se appartiene a più attività, apra **Privacy e dati** da Io e scelga prima lì l'attività: il pannello la nomina e risponde per essa, qualunque sia quella aperta.
-3. Legga la regola per ogni categoria, le persone che indica oggi, e **Chi ha consultato i suoi dati**.
+3. Legga ogni riga: di che cosa si tratta e, per nome, le persone che oggi possono leggerlo oltre a Lei. **Solo Lei.** significa che nessun altro può farlo. **Impiego e retribuzione**, **Schede clienti** e **Documenti di fatturazione: accessi concessi** compaiono solo quando La riguardano.
+4. Sotto, legga **Chi ha consultato i suoi dati**. Se l'attività usa assistenti, **Assistenti e app collegate** apre la pagina con quelli che ha collegato.
 
 **Da sapere**
 
 - I suoi dati non vengono mai tracciati né venduti. I ruoli decidono chi li legge, e il server lo fa rispettare.
+- I nomi sono quelli di oggi: un nuovo ruolo o un appuntamento successivo può aggiungere qualcuno.
 - La scheda enuncia la regola; non c'è nulla da attivare. Per scegliere che cosa gli altri membri vedono del suo profilo, usi [Chi mi vede](help:user.privacy.audiences).
 
 **Vedi anche:** [Chi mi vede](help:user.privacy.audiences) · [I suoi dati, i suoi diritti](help:user.privacy.consent)
