@@ -21812,7 +21812,7 @@
   "oldRecordsAsk": "I vecchi dati si possono cancellare? Se non risponde, restano.",
   "oldRecordsBack": "Ritirare il mio sì",
   "oldRecordsCopy": "Ultima copia per il nuovo server: {date}, registrazioni: {rows}, file: {files}.",
-  "oldRecordsFile": "{count, plural, =1{Una riga la conosce solo questo server} other{{count} righe le conosce solo questo server}}, dopo l’ultima copia: chi ha letto quali dati e i pagamenti arrivati in ritardo.",
+  "oldRecordsFile": "{count, plural, one{Una riga la conosce solo questo server} other{{count} righe le conosce solo questo server}}, dopo l’ultima copia: chi ha letto quali dati e i pagamenti arrivati in ritardo.",
   "oldRecordsFileFailed": "Il file non è stato salvato. Riprovi.",
   "oldRecordsFileFirst": "Prima di dire di sì, salvi questo file o dica che non Le serve.",
   "oldRecordsFileReady": "Il file è a posto: è stato salvato o non Le serve.",

@@ -21812,7 +21812,7 @@
   "oldRecordsAsk": "¿Se pueden borrar los datos antiguos? Si no responde, se quedan.",
   "oldRecordsBack": "Retirar mi sí",
   "oldRecordsCopy": "Última copia para el nuevo servidor: {date}, registros: {rows}, archivos: {files}.",
-  "oldRecordsFile": "{count, plural, =1{Una línea solo la conoce este servidor} other{{count} líneas solo las conoce este servidor}}, de después de la última copia: quién leyó qué datos y los pagos que llegaron tarde.",
+  "oldRecordsFile": "{count, plural, one{Una línea solo la conoce este servidor} other{{count} líneas solo las conoce este servidor}}, de después de la última copia: quién leyó qué datos y los pagos que llegaron tarde.",
   "oldRecordsFileFailed": "El archivo no se ha guardado. Inténtelo de nuevo.",
   "oldRecordsFileFirst": "Antes de decir que sí, guarde este archivo o diga que no lo necesita.",
   "oldRecordsFileReady": "El archivo está resuelto: se guardó o usted no lo necesita.",

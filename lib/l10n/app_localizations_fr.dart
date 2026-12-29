@@ -42875,7 +42875,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count lignes ne sont connues que de ce serveur',
-      one: 'Une ligne n’est connue que de ce serveur',
+      one: '$count ligne n’est connue que de ce serveur',
     );
     return '$_temp0, après la dernière copie : qui a lu quelles données, et les paiements arrivés en retard.';
   }

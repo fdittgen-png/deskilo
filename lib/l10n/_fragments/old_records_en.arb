@@ -131,7 +131,7 @@
   "@oldRecordsNotDone": {
     "description": "The step did not reach the server."
   },
-  "oldRecordsFile": "{count, plural, =1{This server alone knows one line} other{This server alone knows {count} lines}} from the time after the last copy: who read which record, and payments that came late.",
+  "oldRecordsFile": "{count, plural, one{This server alone knows one line} other{This server alone knows {count} lines}} from the time after the last copy: who read which record, and payments that came late.",
   "@oldRecordsFile": {
     "description": "What the file of the owner holds; the count is the number of lines.",
     "placeholders": {

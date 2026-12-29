@@ -4,6 +4,7 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart';
 
+import '../core/links/demo_moved_business.dart';
 import '../features/mcp/providers/old_records_providers.dart';
 import '../features/workspace/domain/business_old_records.dart';
 
@@ -30,11 +31,11 @@ class FakeOldRecordsRepository implements OldRecordsRepository {
   static OldRecords asked(DateTime now, {OldRecordsState state = OldRecordsState.asks, bool fileReady = false}) => OldRecords(
     state: state,
     name: 'Atelier Nord',
-    address: 'https://new-server.example.com',
-    movedAt: now.subtract(const Duration(days: 30)),
+    address: demoNewServerAddress,
+    movedAt: now.subtract(demoMovedAgo),
     asksAt: now,
-    goesAt: state == OldRecordsState.agreed ? now.add(const Duration(days: 7)) : null,
-    copiedAt: now.subtract(const Duration(days: 30)),
+    goesAt: state == OldRecordsState.agreed ? now.add(demoGoesAfter) : null,
+    copiedAt: now.subtract(demoMovedAgo),
     rows: 4812,
     files: 37,
     people: 3,
@@ -68,8 +69,8 @@ class FakeOldRecordsRepository implements OldRecordsRepository {
   Future<OldRecords> answer(String workspaceId, {required bool yes, String name = ''}) => _say(() {
     answers.add(yes ? 'yes: $name' : 'no');
     return current = yes
-        ? _as(OldRecordsState.agreed, ready: true, goesAt: _now().add(const Duration(days: 7)))
-        : _as(OldRecordsState.waits, ready: false, asksAt: _now().add(const Duration(days: 30)));
+        ? _as(OldRecordsState.agreed, ready: true, goesAt: _now().add(demoGoesAfter))
+        : _as(OldRecordsState.waits, ready: false, asksAt: _now().add(demoMovedAgo));
   });
 
   /// The same business in [state].

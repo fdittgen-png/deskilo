@@ -112,10 +112,10 @@ Future<TapFacts?> _facts(Ref ref) async {
     verifyConnected: (source, workspaceId) async {
       try {
         return await ref.read(connectedSpaceEntryProvider.notifier).enter(source, workspaceId) != null;
-      } on ConnectionFailure catch (e) {
+      } on ConnectionFailure catch (e, st) {
         // that server answered and does not list the business for this account: no failure of the connection
         if (e.reason == ConnectionFailureReason.denied) return false;
-        rethrow;
+        Error.throwWithStackTrace(e, st);
       }
     },
   );

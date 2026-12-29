@@ -22,6 +22,7 @@ import '../../providers/operator_old_records_providers.dart';
 import 'second_factor_sheet.dart';
 
 /// What holds a deletion up, in words, with the names the operator passes on.
+@visibleForTesting
 String oldRecordsTroubleText(AppLocalizations l10n, OldRecordsTrouble trouble) => switch (trouble.kind) {
   OldRecordsTroubleKind.tables ||
   OldRecordsTroubleKind.secrets ||
@@ -57,7 +58,7 @@ class OldRecordsSection extends ConsumerWidget {
     final l10n = context.l10n;
     return AsyncReadBody<List<OperatorOldRecords>?>.part(
       value: ref.watch(operatorOldRecordsProvider),
-      onRetry: () => ref.invalidate(operatorOldRecordsProvider),
+      onRetry: ref.read(readOldRecordsAgainProvider),
       retryKey: const ValueKey('operator-records-retry'),
       refusal: (error) => knownRefusalText(l10n, error),
       data: (moved) => moved == null
@@ -111,7 +112,7 @@ class _Moved extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(business.name, style: Theme.of(context).textTheme.titleMedium),
-          Text(l10n.operatorRecordsMoved(business.address, format.date(business.movedAt))),
+          Text(l10n.operatorRecordsMoved(business.livesAt, format.date(business.movedAt))),
           if ((business.rows, business.files) case (final rows?, final files?))
             Text(l10n.operatorRecordsSize(format.number(rows), format.number(files))),
           Text(_stage(context)),
@@ -120,8 +121,8 @@ class _Moved extends StatelessWidget {
               key: ValueKey('operator-records-back-${business.id}'),
               icon: Icons.settings_backup_restore,
               text: atRest
-                  ? l10n.instanceDoctorMovedBackDetail(business.name, business.address)
-                  : l10n.instanceDoctorMovedBackOpenDetail(business.name, business.address),
+                  ? l10n.instanceDoctorMovedBackDetail(business.name, business.livesAt)
+                  : l10n.instanceDoctorMovedBackOpenDetail(business.name, business.livesAt),
             ),
           if (business.trouble case final trouble?)
             InlineBanner(

@@ -19,7 +19,7 @@
   "oldRecordsNone": "Questa attività lavora qui. Non ci sono vecchi dati da cancellare.",
   "oldRecordsUnknownHere": "Questo server non chiede ancora dei vecchi dati. Il suo gestore deve aggiornarlo.",
   "oldRecordsNotDone": "Non è stato fatto. Controlli la connessione e riprovi.",
-  "oldRecordsFile": "{count, plural, =1{Una riga la conosce solo questo server} other{{count} righe le conosce solo questo server}}, dopo l’ultima copia: chi ha letto quali dati e i pagamenti arrivati in ritardo.",
+  "oldRecordsFile": "{count, plural, one{Una riga la conosce solo questo server} other{{count} righe le conosce solo questo server}}, dopo l’ultima copia: chi ha letto quali dati e i pagamenti arrivati in ritardo.",
   "oldRecordsFileSave": "Salvare il file",
   "oldRecordsFileSkip": "Non mi serve",
   "oldRecordsFileReady": "Il file è a posto: è stato salvato o non Le serve.",

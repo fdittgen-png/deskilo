@@ -10,10 +10,12 @@ import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../../core/backend/connected_installation_providers.dart';
 import '../../../core/backend/context_client_providers.dart';
+import '../../../core/data/read_to_end.dart';
 import '../data/supabase_business_move_repository.dart';
 import '../data/supabase_old_records_repository.dart';
 import '../domain/business_move.dart';
 import '../domain/business_old_records.dart';
+import '../domain/move_server_unknown.dart';
 import 'workspace_providers.dart';
 
 /// The move on the server the selected business is on.
@@ -64,23 +66,19 @@ AsyncValue<ServerRead<T>> onlyOf<T>(AsyncValue<ServerRead<T>> read, MoveServer? 
   return const AsyncValue.loading();
 }
 
-/// This app reaches no server under the number a notice or a message names, so nobody can be asked where the business went.
-class MoveServerUnknown implements Exception {
-  const MoveServerUnknown();
-}
-
 /// The server the selected business is on.
 final selectedMoveServerProvider = Provider<MoveServer>(
   (ref) => MoveServer(move: ref.watch(businessMoveRepositoryProvider), oldRecords: ref.watch(oldRecordsRepositoryProvider)),
 );
 
 /// The server behind a client.
+@visibleForTesting
 final moveServerOnProvider = Provider<MoveServer Function(SupabaseClient client)>((ref) => MoveServer.on);
 
 /// The server with a number, whichever business is selected: the one the person is signed in to, or a connected one, whose client is held as
 /// long as somebody looks. Once that connection ends it is resolved again, and refused rather than answered by another one.
 final moveServerProvider = FutureProvider.autoDispose.family<MoveServer, String>(
-  (ref, number) async {
+  (ref, number) => readToEnd(ref, () async {
     final on = ref.watch(moveServerOnProvider);
     final home = ref.watch(personalContextProvider.future);
     if ((await home)?.homeInstallationId == number) return on(ref.read(personalClientProvider));
@@ -99,7 +97,7 @@ final moveServerProvider = FutureProvider.autoDispose.family<MoveServer, String>
       }),
     );
     return on(pin.client);
-  },
+  }),
   retry: (_, _) => null,
   name: 'moveServerProvider',
 );

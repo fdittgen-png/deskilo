@@ -322,7 +322,8 @@ List<Override> demoOverrides(DemoFixture fixture) {
       authRepositoryProvider.overrideWithValue(fixture.auth), sessionSourceFromAuth, taskContextFromWorkspace, captureReaderNameFromProfile, enabledFeatureKeysFromWorkspace, ...realtimeWiringFromApp, ...recorderTargetsFromApp, ...featureSheetsFromApp, timeDraftsOfVisitFromApp((w, member) => demoTimeDrafts(fixture, w, member)), ...projectsDoorFromApp((sales, bills, ref) => demoProjects(sales, bills, vatPercent: () => fixture.money.defaultVatPercent, visit: fixture, viewer: DemoViewer.of(ref), records: (w) => demoProjectRecords(fixture, ref, w)), schedules: (projects) => demoProjectSchedule(projects, visit: fixture), milestones: demoProjectMilestoneDoor, figures: demoProjectFigureOps), // #2495 #4158
       workbookOriginRepositoryProvider.overrideWithValue(FakeWorkbookOriginRepository()),
       oauthConsentRepositoryProvider.overrideWithValue(FakeOAuthConsentRepository()),
-      ...demoAssistantOverrides(fixture), ...demoMoveOverrides(), ...demoOldRecordsOverrides(), // #3962 — identity, assistants, their requests
+      ...demoAssistantOverrides(fixture), ...demoMoveOverrides(), // #3962 — identity, assistants, their requests
+      ...demoOldRecordsOverrides(),
       // #1829 — Demo names no instance owner: the visitor is not an account.
       instanceRepositoryProvider.overrideWithValue(FakeInstanceRepository(now: fixture.seededAt)),
       // #1625 — Demo's one fictional installation: nothing is verified

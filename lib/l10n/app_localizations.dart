@@ -64959,7 +64959,7 @@ abstract class AppLocalizations {
   /// What the file of the owner holds; the count is the number of lines.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{This server alone knows one line} other{This server alone knows {count} lines}} from the time after the last copy: who read which record, and payments that came late.'**
+  /// **'{count, plural, one{This server alone knows one line} other{This server alone knows {count} lines}} from the time after the last copy: who read which record, and payments that came late.'**
   String oldRecordsFile(int count);
 
   /// The file was not handed out.

@@ -6,9 +6,12 @@ import 'package:deskilo/app/app.dart';
 import 'package:deskilo/app/demo_business_move.dart';
 import 'package:deskilo/app/demo_old_records.dart';
 import 'package:deskilo/app/router.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/files/file_saver.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/storage/active_workspace_store.dart';
+import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/mcp/presentation/business_moved_screen.dart';
 import 'package:deskilo/features/mcp/presentation/old_records_screen.dart';
 import 'package:deskilo/features/mcp/providers/business_move_providers.dart';
@@ -42,7 +45,7 @@ BusinessMoved _moved({bool gone = false, DateTime? asked, DateTime? goes}) => Bu
 );
 
 /// What the server refuses with, by its [reason].
-PostgrestException _refusal(String reason) => PostgrestException(message: 'no', code: 'DKR27', details: '{"reason": "$reason"}');
+PostgrestException _refusal(String reason) => PostgrestException(message: 'no', code: DkCode.dkr27, details: '{"reason": "$reason"}');
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
@@ -146,7 +149,7 @@ void main() {
   });
 
   testWidgets('a server from before the question says so', (tester) async {
-    await _open(tester, FakeOldRecordsRepository()..refused = const PostgrestException(message: 'unknown', code: 'PGRST202'));
+    await _open(tester, FakeOldRecordsRepository()..refused = const PostgrestException(message: 'unknown', code: PgCode.pgrstFunctionNotFound));
     expect(_key('old-records-unknown'), findsOneWidget);
   });
 
@@ -220,7 +223,7 @@ void main() {
     await settle();
     final scope = ProviderScope.containerOf(tester.element(find.byType(DeskiloApp)));
     final server = scope.read(oldRecordsRepositoryProvider) as FakeOldRecordsRepository
-      ..current = FakeOldRecordsRepository.asked(DateTime.now(), fileReady: true);
+      ..current = FakeOldRecordsRepository.asked(scope.read(clockProvider).now(), fileReady: true);
     (scope.read(businessMoveRepositoryProvider) as FakeBusinessMoveRepository).gone = _moved();
     // the function of the move is off in every business until its owner switches it on
     final business = (await scope.read(currentWorkspaceProvider.future))!;
@@ -245,7 +248,7 @@ void main() {
     await tester.tap(_key('old-records-no'));
     await settle();
     expect(server.answers, ['no']);
-    server.current = FakeOldRecordsRepository.asked(DateTime.now(), fileReady: true);
+    server.current = FakeOldRecordsRepository.asked(scope.read(clockProvider).now(), fileReady: true);
     scope.read(oldRecordsCommandsProvider).readAgain(id);
     await settle();
     await tester.ensureVisible(_key('old-records-yes'));

@@ -23,6 +23,7 @@ import '../../../core/ui/inline_banner.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/business_move.dart';
+import '../../workspace/domain/move_server_unknown.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/ended_access_provider.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -46,11 +47,6 @@ class BusinessMovedScreen extends ConsumerWidget {
     ref.read(lookedIntoProvider.notifier).add(of);
     context.go(kHomeAddress);
   }
-
-  /// Reaches the named server once more and asks it again.
-  void _askAgain(WidgetRef ref, ({String server, String business}) asked) => ref
-    ..invalidate(moveServerProvider(asked.server))
-    ..invalidate(movedOnServerProvider(asked));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -91,7 +87,7 @@ class BusinessMovedScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.md),
                   AsyncReadBody<ServerRead<BusinessMoved?>>.part(
                     value: read,
-                    onRetry: () => elsewhere == null ? ref.read(readMovedAgainProvider)(id) : _askAgain(ref, elsewhere!),
+                    onRetry: () => elsewhere == null ? ref.read(readMovedAgainProvider)(id) : ref.read(askNamedServerAgainProvider)(elsewhere!),
                     retryKey: const ValueKey('business-moved-retry'),
                     refusal: (error) => error is MoveServerUnknown ? l10n.movedServerUnknown : knownRefusalText(l10n, error),
                     data: (of) => switch (of.value) {

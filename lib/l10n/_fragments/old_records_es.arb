@@ -19,7 +19,7 @@
   "oldRecordsNone": "Este negocio trabaja aquí. No hay datos antiguos que borrar.",
   "oldRecordsUnknownHere": "Este servidor todavía no pregunta por los datos antiguos. Su operador tiene que actualizarlo.",
   "oldRecordsNotDone": "No se ha hecho. Compruebe su conexión e inténtelo de nuevo.",
-  "oldRecordsFile": "{count, plural, =1{Una línea solo la conoce este servidor} other{{count} líneas solo las conoce este servidor}}, de después de la última copia: quién leyó qué datos y los pagos que llegaron tarde.",
+  "oldRecordsFile": "{count, plural, one{Una línea solo la conoce este servidor} other{{count} líneas solo las conoce este servidor}}, de después de la última copia: quién leyó qué datos y los pagos que llegaron tarde.",
   "oldRecordsFileSave": "Guardar el archivo",
   "oldRecordsFileSkip": "No lo necesito",
   "oldRecordsFileReady": "El archivo está resuelto: se guardó o usted no lo necesita.",

@@ -83,6 +83,10 @@ const Map<String, int> _catchAllReviewed = {
   // applying a configuration (apply_workspace_template): who may configure but not export still applies, and the record of
   // the application keeps the error in place of what was there before. The handler is the one the function always had.
   'configuration_lists.sql': 1,
+  // the old records of businesses that moved (business_old_records_go): one night works on many businesses, and a fault at one may not
+  // hold the others up or leave a table's triggers off. Each handler undoes the piece of one business and keeps the code of the error for
+  // the operator, or in the log of the server where the business has no row yet. pgTAP 1517 runs them.
+  'old_records.sql': 3,
 };
 
 final _whenOthers = RegExp(r'exception\s+when\s+others\b', caseSensitive: false);

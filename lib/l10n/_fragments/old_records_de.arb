@@ -19,7 +19,7 @@
   "oldRecordsNone": "Dieser Betrieb arbeitet hier. Es gibt keine alten Daten, die zu löschen wären.",
   "oldRecordsUnknownHere": "Dieser Server fragt noch nicht nach alten Daten. Sein Betreiber muss ihn aktualisieren.",
   "oldRecordsNotDone": "Das ging nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.",
-  "oldRecordsFile": "{count, plural, =1{Eine Zeile kennt nur dieser Server} other{{count} Zeilen kennt nur dieser Server}}, aus der Zeit nach der letzten Kopie: wer welche Daten gelesen hat, und Zahlungen, die spät kamen.",
+  "oldRecordsFile": "{count, plural, one{Eine Zeile kennt nur dieser Server} other{{count} Zeilen kennt nur dieser Server}}, aus der Zeit nach der letzten Kopie: wer welche Daten gelesen hat, und Zahlungen, die spät kamen.",
   "oldRecordsFileSave": "Datei speichern",
   "oldRecordsFileSkip": "Ich brauche sie nicht",
   "oldRecordsFileReady": "Die Datei ist erledigt: Sie ist gespeichert, oder Sie brauchen sie nicht.",

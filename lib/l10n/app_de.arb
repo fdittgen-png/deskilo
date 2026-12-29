@@ -21812,7 +21812,7 @@
   "oldRecordsAsk": "Dürfen die alten Daten gelöscht werden? Wenn Sie nicht antworten, bleiben sie.",
   "oldRecordsBack": "Mein Ja zurücknehmen",
   "oldRecordsCopy": "Letzte Kopie für den neuen Server: {date}, Datensätze: {rows}, Dateien: {files}.",
-  "oldRecordsFile": "{count, plural, =1{Eine Zeile kennt nur dieser Server} other{{count} Zeilen kennt nur dieser Server}}, aus der Zeit nach der letzten Kopie: wer welche Daten gelesen hat, und Zahlungen, die spät kamen.",
+  "oldRecordsFile": "{count, plural, one{Eine Zeile kennt nur dieser Server} other{{count} Zeilen kennt nur dieser Server}}, aus der Zeit nach der letzten Kopie: wer welche Daten gelesen hat, und Zahlungen, die spät kamen.",
   "oldRecordsFileFailed": "Die Datei wurde nicht gespeichert. Versuchen Sie es noch einmal.",
   "oldRecordsFileFirst": "Bevor Sie Ja sagen: Speichern Sie diese Datei, oder sagen Sie, dass Sie sie nicht brauchen.",
   "oldRecordsFileReady": "Die Datei ist erledigt: Sie ist gespeichert, oder Sie brauchen sie nicht.",

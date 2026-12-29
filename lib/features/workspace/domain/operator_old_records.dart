@@ -72,7 +72,7 @@ class OperatorOldRecords {
   const OperatorOldRecords({
     required this.id,
     required this.name,
-    required this.address,
+    required this.livesAt,
     required this.movedAt,
     required this.asksAt,
     this.rows,
@@ -93,7 +93,7 @@ class OperatorOldRecords {
     return OperatorOldRecords(
       id: r.string('business'),
       name: r.string('name'),
-      address: r.string('address'),
+      livesAt: r.string('address'),
       movedAt: r.dateTime('moved_at'),
       asksAt: r.dateTime('asks_at'),
       rows: r.intOrNull('rows'),
@@ -104,7 +104,7 @@ class OperatorOldRecords {
       rowsGoneAt: r.dateTimeOrNull('rows_gone_at'),
       trouble: trouble == null ? null : OldRecordsTrouble.fromWire(trouble),
       doneAt: r.dateTimeOrNull('done_at'),
-      backAtRest: r.json['back'] == null ? null : r.boolOr('back', fallback: false),
+      backAtRest: r.boolOrNull('back'),
     );
   }
 
@@ -112,7 +112,7 @@ class OperatorOldRecords {
   final String name;
 
   /// Where it is now, since when.
-  final String address;
+  final String livesAt;
   final DateTime movedAt;
 
   /// The size of the last copy; null when the server did not count it.
@@ -141,13 +141,13 @@ class OperatorOldRecords {
 
   /// The same with the question on another day, [at].
   OperatorOldRecords asked(DateTime at) =>
-      OperatorOldRecords(id: id, name: name, address: address, movedAt: movedAt, asksAt: at, rows: rows, files: files);
+      OperatorOldRecords(id: id, name: name, livesAt: livesAt, movedAt: movedAt, asksAt: at, rows: rows, files: files);
 
   /// The same under another [name] and [address], for a page that is filmed.
   OperatorOldRecords named(String name, String address) => OperatorOldRecords(
     id: id,
     name: name,
-    address: address,
+    livesAt: livesAt,
     movedAt: movedAt,
     asksAt: asksAt,
     rows: rows,

@@ -6,6 +6,7 @@ import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
 import '../../../features/workspace/domain/instance_trace_timings.dart';
 import '../../codes/dk_code.dart';
+import '../../links/demo_moved_business.dart';
 import '../../settings/setting_defaults.g.dart';
 import 'demo_installation_jobs.dart';
 
@@ -134,14 +135,15 @@ class FakeInstanceRepository implements InstanceRepository {
   @override
   Future<List<BusinessAtRest>?> businessesAtRest() async => resting;
 
-  /// The businesses that moved away; null: a server that does not say it yet. In the Demo one moved a month ago and its owner is asked soon.
+  /// The businesses that moved away; null: a server that does not say it yet. In the Demo one moved a month ago and its
+  /// owner is asked soon.
   late List<OperatorOldRecords>? moved = [
     OperatorOldRecords(
       id: '3f6d1b0e-52c4-4a87-9be1-c07d85e2a964',
       name: 'Atelier Nord',
-      address: 'https://new-server.example.com',
-      movedAt: _visit.subtract(const Duration(days: 30)),
-      asksAt: (_now ?? DateTime.utc(2099)).add(const Duration(days: 10)),
+      livesAt: demoNewServerAddress,
+      movedAt: _visit.subtract(demoMovedAgo),
+      asksAt: (_now ?? DateTime.utc(2099)).add(demoAskedIn),
       rows: 4812,
       files: 37,
     ),

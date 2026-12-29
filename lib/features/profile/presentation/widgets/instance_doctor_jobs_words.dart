@@ -2,6 +2,8 @@
 //
 // What the check of the installation found about the jobs of the database, and about a business that moved and is here again, in the
 // reader's language. The jobs are named as the page Diagnostics names them.
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/instance/doctor_finding.dart';
 import '../../../../core/instance/installation_job_words.dart';
@@ -14,12 +16,13 @@ String doctorDatabaseTitle(AppLocalizations l10n, DoctorFinding finding) =>
 
 /// What such a finding says. A business that came back is named with its address now, and whether it is at rest here already.
 String doctorDatabaseDetail(AppLocalizations l10n, DoctorFinding finding, AppFormat format) {
-  if (finding.words == DoctorWords.jobs) return doctorJobsDetail(l10n, finding, format);
+  if (finding.words == DoctorWords.jobs) return _doctorJobsDetail(l10n, finding, format);
   final [name, address, atRest] = finding.facts;
   return atRest == true ? l10n.instanceDoctorMovedBackDetail('$name', '$address') : l10n.instanceDoctorMovedBackOpenDetail('$name', '$address');
 }
 
 /// The title of a finding about the jobs.
+@visibleForTesting
 String doctorJobsTitle(AppLocalizations l10n, DoctorFinding finding) {
   final count = finding.count ?? 0;
   return switch (finding.facts[0] as JobCheck) {
@@ -35,7 +38,7 @@ String doctorJobsTitle(AppLocalizations l10n, DoctorFinding finding) {
 }
 
 /// What such a finding says: which jobs it is about, and what to do. [format] writes the time as the reader does.
-String doctorJobsDetail(AppLocalizations l10n, DoctorFinding finding, AppFormat format) {
+String _doctorJobsDetail(AppLocalizations l10n, DoctorFinding finding, AppFormat format) {
   final facts = finding.facts;
   final names = [for (final name in facts[1] as List<String>) installationJobTitle(l10n, name)].join('; ');
   return switch (facts[0] as JobCheck) {

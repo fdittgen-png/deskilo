@@ -21812,7 +21812,7 @@
   "oldRecordsAsk": "Les anciennes données peuvent-elles être supprimées ? Sans réponse de votre part, elles restent.",
   "oldRecordsBack": "Retirer mon accord",
   "oldRecordsCopy": "Dernière copie pour le nouveau serveur : {date}, enregistrements : {rows}, fichiers : {files}.",
-  "oldRecordsFile": "{count, plural, =1{Une ligne n’est connue que de ce serveur} other{{count} lignes ne sont connues que de ce serveur}}, après la dernière copie : qui a lu quelles données, et les paiements arrivés en retard.",
+  "oldRecordsFile": "{count, plural, one{{count} ligne n’est connue que de ce serveur} other{{count} lignes ne sont connues que de ce serveur}}, après la dernière copie : qui a lu quelles données, et les paiements arrivés en retard.",
   "oldRecordsFileFailed": "Le fichier n’a pas été enregistré. Réessayez.",
   "oldRecordsFileFirst": "Avant de dire oui, enregistrez ce fichier ou dites que vous n’en avez pas besoin.",
   "oldRecordsFileReady": "Le fichier est réglé : il est enregistré, ou vous n’en avez pas besoin.",

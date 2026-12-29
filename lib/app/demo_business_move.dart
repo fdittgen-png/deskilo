@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart';
 
 import '../core/codes/dk_code.dart';
+import '../core/links/demo_moved_business.dart';
 import '../features/mcp/providers/business_move_providers.dart';
 import '../features/workspace/domain/business_connections.dart';
 import '../features/workspace/domain/business_move.dart';
@@ -17,7 +18,7 @@ import '../features/workspace/providers/move_server_providers.dart' show moveSer
 @visibleForTesting
 String demoPlaceLine(String business) =>
     '{"format": 1, "place": "7a1d5c60-3b2e-4f7a-9c18-52d0e6b4a901", "business": "$business", '
-    '"server": "$demoNewServer", "address": "https://new-server.example.com", '
+    '"server": "$demoNewServer", "address": "$demoNewServerAddress", '
     '"key": "sb_publishable_demo0new0server0only000", '
     '"name": "Nordlicht Server", "country": "DE", "hand_back": "${'0' * 64}"}';
 
@@ -181,4 +182,5 @@ List<Override> demoMoveOverrides() => [
 ];
 
 /// The Demo and most tests have one server: whichever number is named, it is the one that answers.
+@visibleForTesting
 Override oneMoveServer() => moveServerProvider.overrideWith((ref, _) async => ref.watch(selectedMoveServerProvider));

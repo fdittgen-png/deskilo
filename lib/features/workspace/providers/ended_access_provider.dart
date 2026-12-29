@@ -48,6 +48,13 @@ final movedOnServerProvider = FutureProvider.autoDispose.family<ServerRead<Busin
   name: 'movedOnServerProvider',
 );
 
+/// Reaches the named server once more and asks it again where the business is.
+final askNamedServerAgainProvider = Provider<void Function(({String server, String business}) asked)>(
+  (ref) => (asked) => ref
+    ..invalidate(moveServerProvider(asked.server))
+    ..invalidate(movedOnServerProvider(asked)),
+);
+
 /// The business this device opened last for the signed-in account, when it is on the account's list no more because its old records are
 /// gone after a move: the server that keeps that list, its number there and its name. Null otherwise, and when the server cannot say it.
 final movedGoneProvider = FutureProvider.autoDispose<({String server, String id, String business})?>(

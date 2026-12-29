@@ -2,6 +2,7 @@
 //
 // The operator reads which businesses moved away, how big their old records are, how far the question or the deletion is and what holds it
 // up, and lets the question come now. There is no button that deletes.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
 import 'package:deskilo/features/mcp/presentation/diagnostics_screen.dart';
@@ -82,7 +83,7 @@ void main() {
   });
 
   testWidgets('a refused question is said, and the list stays', (tester) async {
-    final server = _Server()..refusal = const PostgrestException(message: 'no', code: 'DKR27', details: '{"reason": "not_moved"}');
+    final server = _Server()..refusal = const PostgrestException(message: 'no', code: DkCode.dkr27, details: '{"reason": "not_moved"}');
     await _open(tester, server, locale: const Locale('en'));
     await _tap(tester, 'operator-records-ask-$id');
     expect(find.text(l10n.refusalOldNotMoved), findsWidgets);
