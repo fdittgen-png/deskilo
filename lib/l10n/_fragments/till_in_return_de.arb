@@ -11,5 +11,6 @@
   "tillTakenIn": "Die nächste Voranmeldung enthält die Verkäufe an der Kasse als Berichtigung.",
   "frEReportingReceiptBusiness": "{number}: ein Kassenbeleg für ein Unternehmen; nehmen Sie den Verkauf an der Kasse zurück und stellen Sie dafür eine Rechnung aus",
   "frEReportingReceiptCustomerUnknown": "{number}: ein Kassenbeleg für einen Kunden, der weder als Unternehmen noch als Privatperson erfasst ist; tragen Sie es beim Kunden ein",
-  "vatReturnHoldsTill": "Dieses Feld enthält auch Verkäufe an der Kasse, zu denen hier kein Beleg steht. Darunter stehen nur seine Rechnungen, sie ergeben zusammen nicht den Betrag des Feldes."
+  "vatReturnHoldsTill": "Dieses Feld enthält auch Verkäufe an der Kasse, zu denen hier kein Beleg steht. Darunter stehen nur seine Rechnungen, sie ergeben zusammen nicht den Betrag des Feldes.",
+  "vatReturnTillInvoicesDiffer": "Die Rechnungen mit Steuer: erklärt {declared} · heute {today} · {difference} {direction, select, more{mehr} other{weniger}} seit der Erklärung."
 }

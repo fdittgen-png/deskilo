@@ -672,7 +672,7 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant. Whoever reads the finances may open the page, read the returns and export their files; only the owner prepares and files a return.
 
-What you sell at the till is in the figures of the return, each sale and correction on its own day and at the rate its receipt has. Money given back changes nothing in the tax: the correction before it does. An invoice paid at the till counts once, as the invoice it is. A day nobody closed counts too, and the page names it with its till and its amount, because your books do not hold it yet. A box that holds sales at the till is not compared with its invoices.
+What you sell at the till is in the figures of the return, each sale and correction on its own day and at the rate its receipt has. Money given back changes nothing in the tax: the correction before it does. An invoice paid at the till counts once, as the invoice it is. A day nobody closed counts too, and the page names it with its till and its amount, because your books do not hold it yet. A box that holds sales at the till says so; when its invoices come to another amount today than when you declared, both amounts stand under it.
 
 A return you declared before the till was in it does not change. The page says how many of its sales and corrections are not in it and their total. If you have not declared them another way, an owner taps **Take them into the next return**: the next return then holds them as a correction. A sale that reaches the server after the return was declared goes into the next return by itself.
 

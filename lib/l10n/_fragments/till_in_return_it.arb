@@ -11,5 +11,6 @@
   "tillTakenIn": "La prossima dichiarazione conterrà le vendite alla cassa come rettifica.",
   "frEReportingReceiptBusiness": "{number}: uno scontrino della cassa per un’azienda; annulli la vendita alla cassa ed emetta una fattura",
   "frEReportingReceiptCustomerUnknown": "{number}: uno scontrino della cassa per un cliente registrato né come azienda né come privato; lo indichi nella scheda del cliente",
-  "vatReturnHoldsTill": "Questa casella contiene anche vendite alla cassa, che qui non hanno un documento. Sotto ci sono solo le sue fatture, quindi la loro somma non è l'importo della casella."
+  "vatReturnHoldsTill": "Questa casella contiene anche vendite alla cassa, che qui non hanno un documento. Sotto ci sono solo le sue fatture, quindi la loro somma non è l’importo della casella.",
+  "vatReturnTillInvoicesDiffer": "Le fatture, imposta inclusa: dichiarato {declared} · oggi {today} · {difference} {direction, select, more{in più} other{in meno}} dalla dichiarazione."
 }

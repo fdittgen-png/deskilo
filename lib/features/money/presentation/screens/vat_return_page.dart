@@ -247,7 +247,17 @@ class _Documents extends ConsumerWidget {
     VatBoxDocuments b,
     MoneyFormat money,
   ) {
-    if (b.holdsTill) return l.vatReturnHoldsTill;
+    if (b.holdsTill) {
+      final invoices = b.besideTill;
+      if (invoices == null || invoices.today == invoices.declared) return l.vatReturnHoldsTill;
+      final changed = l.vatReturnTillInvoicesDiffer(
+        money.formatMinor(invoices.declared),
+        money.formatMinor(invoices.today),
+        money.formatMinor((invoices.today - invoices.declared).abs()),
+        invoices.today > invoices.declared ? 'more' : 'less',
+      );
+      return '${l.vatReturnHoldsTill} $changed';
+    }
     final difference = b.difference;
     if (difference == null) return l.vatReturnNotCompared;
     if (difference == 0) return null;

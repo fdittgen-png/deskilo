@@ -11,5 +11,6 @@
   "tillTakenIn": "La próxima declaración incluirá las ventas en caja como rectificación.",
   "frEReportingReceiptBusiness": "{number}: un recibo de caja para una empresa; anule la venta en caja y haga una factura",
   "frEReportingReceiptCustomerUnknown": "{number}: un recibo de caja para un cliente que no consta ni como empresa ni como particular; indíquelo en la ficha del cliente",
-  "vatReturnHoldsTill": "Esta casilla contiene también ventas en caja, que no tienen documento aquí. Debajo están solo sus facturas, por lo que no suman el importe de la casilla."
+  "vatReturnHoldsTill": "Esta casilla contiene también ventas en caja, que no tienen documento aquí. Debajo están solo sus facturas, por lo que no suman el importe de la casilla.",
+  "vatReturnTillInvoicesDiffer": "Las facturas, impuestos incluidos: declarado {declared} · hoy {today} · {difference} {direction, select, more{más} other{menos}} desde la declaración."
 }

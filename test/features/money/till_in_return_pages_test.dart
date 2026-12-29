@@ -45,7 +45,13 @@ void main() {
   setUp(() => till = FakeTill());
 
   /// Shows the page of [declaration] to [me].
-  Future<void> show(WidgetTester tester, VatDeclaration declaration, {Member? me, double width = 1440}) {
+  Future<void> show(
+    WidgetTester tester,
+    VatDeclaration declaration, {
+    Member? me,
+    double width = 1440,
+    List<VatBoxDocuments> boxes = const [],
+  }) {
     final purchases = purchasesWithoutDocument();
     return pumpPurchaseTax(
       tester,
@@ -57,7 +63,7 @@ void main() {
         invoicingBusinessProvider.overrideWithValue((id: 'ws-1', currency: 'EUR', country: 'FR', dayOf: (d) => DateTime(d.year, d.month, d.day))),
         myPermissionsProvider.overrideWithValue(const {}),
         myMemberProvider.overrideWith((ref) async => me ?? _me(owner: true)),
-        vatReturnBoxesProvider.overrideWith((ref, id) async => (declaration: declaration, boxes: const <VatBoxDocuments>[])),
+        vatReturnBoxesProvider.overrideWith((ref, id) async => (declaration: declaration, boxes: boxes)),
         tillSalesLeftOutReaderProvider.overrideWithValue(till),
       ],
     );
@@ -81,6 +87,25 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('a box with sales at the till says when its invoices changed since the return', (tester) async {
+    VatBoxDocuments box(String code, int today) => VatBoxDocuments(
+      box: VatFormBox(code: code, label: 'Sales $code', netCents: 15000, vatCents: 3000),
+      documents: const [],
+      today: null,
+      holdsTill: true,
+      besideTill: (declared: 8745, today: today),
+    );
+    await show(tester, _november(filed: true, tillMinor: 9255), boxes: [box('A1', 8745), box('A2', 9945)]);
+    String said() => tester.widget<Text>(find.byKey(const ValueKey('vat-return-comparison'))).data!;
+    await tester.tap(find.byKey(const ValueKey('vat-return-box-A1')));
+    await tester.pumpAndSettle();
+    expect(said(), startsWith('This box also holds sales at the till'));
+    expect(said(), isNot(contains('since the return')));
+    await tester.tap(find.byKey(const ValueKey('vat-return-box-A2')));
+    await tester.pumpAndSettle();
+    expect(said(), allOf(contains('87.45'), contains('99.45'), contains('12.00 more since the return')));
+  });
 
   testWidgets('a business without a till, and an older server, say nothing', (tester) async {
     till.inside
