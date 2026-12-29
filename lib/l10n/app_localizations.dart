@@ -27912,6 +27912,30 @@ abstract class AppLocalizations {
   /// **'Invoicing contact telephone'**
   String get eInvoiceContactPhoneField;
 
+  /// A part of eInvoiceSameNumberBut.
+  ///
+  /// In en, this message translates to:
+  /// **'due on {day} instead of {before}'**
+  String eInvoiceDiffersDue(String day, String before);
+
+  /// A part of eInvoiceSameNumberBut, where one of the two names no due date.
+  ///
+  /// In en, this message translates to:
+  /// **'with another due date'**
+  String get eInvoiceDiffersDueOther;
+
+  /// A part of eInvoiceSameNumberBut: other positions or quantities.
+  ///
+  /// In en, this message translates to:
+  /// **'with other lines'**
+  String get eInvoiceDiffersLines;
+
+  /// A part of eInvoiceSameNumberBut: another account to pay to.
+  ///
+  /// In en, this message translates to:
+  /// **'with other bank details'**
+  String get eInvoiceDiffersPayTo;
+
   /// #3881 under a document the national platform took but has not confirmed yet
   ///
   /// In en, this message translates to:
@@ -28511,6 +28535,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Settle this submission'**
   String get eInvoiceResolveTitle;
+
+  /// In the inbox: a second invoice with one number, date and total; differences is a list of the texts eInvoiceDiffers…, joined by commas.
+  ///
+  /// In en, this message translates to:
+  /// **'Same number as the invoice of {day}, but {differences}'**
+  String eInvoiceSameNumberBut(String day, String differences);
 
   /// #4120 a value sent as today’s: the bank account
   ///
@@ -42839,6 +42869,12 @@ abstract class AppLocalizations {
   /// **'Settings & profile'**
   String get helpTopicSettings;
 
+  /// The name of the help symbol at the switch that tells a supplier of a refused invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'What a supplier is told'**
+  String get helpTopicSupplierTold;
+
   /// Shown as the topic of a help symbol in developer screen (profile).
   ///
   /// In en, this message translates to:
@@ -55188,6 +55224,48 @@ abstract class AppLocalizations {
   /// **'Unlink'**
   String get linkedAccountsUnlink;
 
+  /// What became of a delivered invoice, for the seller: no more is told. Never says paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Handed over'**
+  String get linkedBecameHandedOver;
+
+  /// Explains Handed over.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} has the invoice. More is not told here.'**
+  String linkedBecameHandedOverHint(String business);
+
+  /// What became of a delivered invoice, for the seller, without a day.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused'**
+  String get linkedBecameRefused;
+
+  /// Above the reason, which the other business wrote.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} does not take this invoice and gives this reason:'**
+  String linkedBecameRefusedHint(String business);
+
+  /// The same with the day of the refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'Refused · {day}'**
+  String linkedBecameRefusedOn(String day);
+
+  /// What became of a delivered invoice, for the seller.
+  ///
+  /// In en, this message translates to:
+  /// **'Opened by nobody yet'**
+  String get linkedBecameUnopened;
+
+  /// Explains Opened by nobody yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The invoice is in the inbox of {business}, and nobody there has opened it so far.'**
+  String linkedBecameUnopenedHint(String business);
+
   /// Button after a record was not made: tries with the choice shown.
   ///
   /// In en, this message translates to:
@@ -55425,7 +55503,7 @@ abstract class AppLocalizations {
   /// Of a credit note: its invoice is at this business, and the two are linked no more.
   ///
   /// In en, this message translates to:
-  /// **'Does not go to {business}: the link has ended'**
+  /// **'Does not go to {business}: the link has ended. Send it another way, for example as a PDF.'**
   String linkedDeliveryEnded(String business);
 
   /// Why an invoice was not delivered.
@@ -66845,6 +66923,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{amount}, as of {time}'**
   String organisationOverviewAsOf(String amount, String time);
+
+  /// Below the totals of an organisation with more than one business.
+  ///
+  /// In en, this message translates to:
+  /// **'Includes what these businesses invoiced to each other.'**
+  String get organisationOverviewBetween;
 
   /// #4007 One line of a house's card on a phone: a figure's name and its amount in the house's currency
   ///
@@ -112547,6 +112631,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Terms agreed with this supplier'**
   String get supplierTermsTitle;
+
+  /// In the dialog that rejects an invoice of a linked supplier, before the button.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier will read this reason.'**
+  String get supplierToldBefore;
+
+  /// The setting changed between opening the dialog and pressing the button; nothing happened.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.'**
+  String get supplierToldChanged;
+
+  /// Below the switch: what the supplier reads and what it never reads.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.'**
+  String supplierToldHint(String business);
+
+  /// Below the switch, for a person who may read but not set it.
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever answers the inbox of bills sets this.'**
+  String get supplierToldNotYours;
+
+  /// The switch at the link with a supplier; off from the start.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell {business} when you refuse an invoice'**
+  String supplierToldSwitch(String business);
 
   /// #2567 suppliers
   ///

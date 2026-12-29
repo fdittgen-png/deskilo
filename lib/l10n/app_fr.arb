@@ -9249,6 +9249,10 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "à payer le {day} au lieu du {before}",
+  "eInvoiceDiffersDueOther": "avec une autre échéance",
+  "eInvoiceDiffersLines": "avec d’autres lignes",
+  "eInvoiceDiffersPayTo": "avec d’autres coordonnées bancaires",
   "eInvoiceDocumentUnconfirmed": "La plateforme n'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.",
   "eInvoiceDraftAct": "Créer l'achat",
   "eInvoiceDraftAlreadyLinked": "Cette facture est déjà le justificatif d'un autre achat.",
@@ -9586,6 +9590,7 @@
   "eInvoiceResolveRejected": "La plateforme a refusé l'envoi",
   "eInvoiceResolveSubmit": "Consigner",
   "eInvoiceResolveTitle": "Régler cet envoi",
+  "eInvoiceSameNumberBut": "Même numéro que la facture du {day}, mais {differences}",
   "eInvoiceSendTodayAccount": "le compte bancaire de l'entreprise",
   "@eInvoiceSendTodayAccount": {
     "description": "#4120 a value sent as today’s: the bank account"
@@ -14390,6 +14395,7 @@
   "helpTopicScheduledExpenses": "Dépenses programmées",
   "helpTopicServer": "votre propre serveur",
   "helpTopicSettings": "Réglages et profil",
+  "helpTopicSupplierTold": "Ce qu’un fournisseur apprend",
   "helpTopicTrace": "Le journal",
   "helpTopicTwoRecords": "Deux fiches d’une même personne",
   "helpTopicVat": "TVA",
@@ -19229,6 +19235,13 @@
   "linkedAccountsSectionLinked": "Connexions liées",
   "linkedAccountsTitle": "Comptes liés",
   "linkedAccountsUnlink": "Délier",
+  "linkedBecameHandedOver": "Remise",
+  "linkedBecameHandedOverHint": "{business} a la facture. Rien de plus n’est dit ici.",
+  "linkedBecameRefused": "Refusée",
+  "linkedBecameRefusedHint": "{business} n’accepte pas cette facture et donne ce motif :",
+  "linkedBecameRefusedOn": "Refusée · {day}",
+  "linkedBecameUnopened": "Ouverte par personne pour l’instant",
+  "linkedBecameUnopenedHint": "La facture est dans la boîte de réception de {business} et personne ne l’y a ouverte jusqu’ici.",
   "linkedBusinessAgain": "Confirmer à nouveau",
   "linkedBusinessAskCustomer": "{business} souhaite vous ajouter comme fournisseur. Elle achète chez vous : l’ajouter à vos clients ?",
   "linkedBusinessAskSupplier": "{business} souhaite vous ajouter comme client. Vous achetez chez elle : l’ajouter à vos fournisseurs ?",
@@ -19268,7 +19281,7 @@
   "linkedDeliveryChoose": "Non remise : choisissez sur la facture à quelle entreprise elle va",
   "linkedDeliveryCopy": "Non remise : une entreprise réelle et une entreprise de test n’échangent pas de factures",
   "linkedDeliveryCount": "{done, plural, =0{Aucune facture remise} one{{done} facture remise} other{{done} factures remises}}",
-  "linkedDeliveryEnded": "Ne va pas à {business} : la liaison a pris fin",
+  "linkedDeliveryEnded": "Ne va pas à {business} : la liaison a pris fin. Envoyez-la autrement, par exemple en PDF.",
   "linkedDeliveryNoLink": "Non remise : les deux entreprises ne sont pas liées dans les deux sens",
   "linkedDeliveryNoPurchases": "{business} ne reçoit pas de factures ici",
   "linkedDeliveryNotDelivered": "Non remise",
@@ -22344,6 +22357,7 @@
   "organisationName": "Nom de l’organisation",
   "organisationNone": "Cette entreprise n’est dans aucune organisation. Une entreprise dans un autre pays ou une autre devise est une maison à part entière dans l’organisation de sa tête.",
   "organisationOverviewAsOf": "{amount}, à {time}",
+  "organisationOverviewBetween": "Comprend ce que ces entreprises se sont facturé entre elles.",
   "organisationOverviewCardLine": "{label} : {amount}",
   "organisationOverviewCountry": "Pays",
   "organisationOverviewCurrency": "Devise",
@@ -37068,6 +37082,11 @@
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
   },
+  "supplierToldBefore": "Le fournisseur lira ce motif.",
+  "supplierToldChanged": "Rien n’a été refusé : le fait que le fournisseur lise le motif vient de changer. Choisissez de nouveau Rejeter.",
+  "supplierToldHint": "{business} lit alors le motif que vous donnez et le jour, et si une facture a été ouverte. Rien d’autre n’est dit : ni qui a refusé, ni si une facture est comptabilisée ou payée. Cela vaut à partir de l’activation.",
+  "supplierToldNotYours": "C’est réglé par la personne qui traite les factures reçues.",
+  "supplierToldSwitch": "Prévenir {business} quand vous refusez une facture",
   "suppliersAdd": "Ajouter un fournisseur",
   "@suppliersAdd": {
     "description": "#2567 suppliers"

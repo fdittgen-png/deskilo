@@ -9249,6 +9249,10 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "fällig am {day} statt am {before}",
+  "eInvoiceDiffersDueOther": "mit anderer Fälligkeit",
+  "eInvoiceDiffersLines": "mit anderen Positionen",
+  "eInvoiceDiffersPayTo": "mit anderer Bankverbindung",
   "eInvoiceDocumentUnconfirmed": "Die Plattform hat dieses Dokument noch nicht bestätigt. Fragen Sie später erneut nach.",
   "eInvoiceDraftAct": "Einkauf anlegen",
   "eInvoiceDraftAlreadyLinked": "Diese Rechnung ist bereits der Beleg eines anderen Einkaufs.",
@@ -9586,6 +9590,7 @@
   "eInvoiceResolveRejected": "Die Plattform hat den Upload abgelehnt",
   "eInvoiceResolveSubmit": "Festhalten",
   "eInvoiceResolveTitle": "Diese Übermittlung klären",
+  "eInvoiceSameNumberBut": "Gleiche Nummer wie die Rechnung vom {day}, aber {differences}",
   "eInvoiceSendTodayAccount": "das Bankkonto des Betriebs",
   "@eInvoiceSendTodayAccount": {
     "description": "#4120 a value sent as today’s: the bank account"
@@ -14390,6 +14395,7 @@
   "helpTopicScheduledExpenses": "Geplante Ausgaben",
   "helpTopicServer": "eigener Server",
   "helpTopicSettings": "Einstellungen & Profil",
+  "helpTopicSupplierTold": "Was ein Lieferant erfährt",
   "helpTopicTrace": "Das Protokoll",
   "helpTopicTwoRecords": "Zwei Einträge einer Person",
   "helpTopicVat": "MwSt",
@@ -19229,6 +19235,13 @@
   "linkedAccountsSectionLinked": "Verknüpfte Anmeldungen",
   "linkedAccountsTitle": "Verknüpfte Konten",
   "linkedAccountsUnlink": "Trennen",
+  "linkedBecameHandedOver": "Übergeben",
+  "linkedBecameHandedOverHint": "{business} hat die Rechnung. Mehr wird hier nicht gesagt.",
+  "linkedBecameRefused": "Abgelehnt",
+  "linkedBecameRefusedHint": "{business} nimmt diese Rechnung nicht an und nennt diesen Grund:",
+  "linkedBecameRefusedOn": "Abgelehnt · {day}",
+  "linkedBecameUnopened": "Noch von niemandem geöffnet",
+  "linkedBecameUnopenedHint": "Die Rechnung liegt im Eingang von {business}, und dort hat sie bisher niemand geöffnet.",
   "linkedBusinessAgain": "Erneut bestätigen",
   "linkedBusinessAskCustomer": "{business} möchte Sie als Lieferanten hinzufügen. Das Unternehmen kauft bei Ihnen ein: Möchten Sie es zu Ihren Kunden hinzufügen?",
   "linkedBusinessAskSupplier": "{business} möchte Sie als Kunden hinzufügen. Sie kaufen dort ein: Möchten Sie das Unternehmen zu Ihren Lieferanten hinzufügen?",
@@ -19268,7 +19281,7 @@
   "linkedDeliveryChoose": "Nicht zugestellt: Auf der Rechnung wählen, an welchen Betrieb sie geht",
   "linkedDeliveryCopy": "Nicht zugestellt: Ein echter Betrieb und ein Testbetrieb tauschen keine Rechnungen aus",
   "linkedDeliveryCount": "{done, plural, =0{Keine Rechnung zugestellt} one{{done} Rechnung zugestellt} other{{done} Rechnungen zugestellt}}",
-  "linkedDeliveryEnded": "Geht nicht an {business}: Die Verknüpfung ist beendet",
+  "linkedDeliveryEnded": "Geht nicht an {business}: Die Verknüpfung ist beendet. Senden Sie sie auf einem anderen Weg, zum Beispiel als PDF.",
   "linkedDeliveryNoLink": "Nicht zugestellt: Die beiden Betriebe sind nicht in beide Richtungen verknüpft",
   "linkedDeliveryNoPurchases": "{business} nimmt hier keine Rechnungen an",
   "linkedDeliveryNotDelivered": "Nicht zugestellt",
@@ -22344,6 +22357,7 @@
   "organisationName": "Name der Organisation",
   "organisationNone": "Dieses Unternehmen gehört zu keiner Organisation. Ein Unternehmen in einem anderen Land oder einer anderen Währung ist ein eigenes Haus in der Organisation seines Hauptsitzes.",
   "organisationOverviewAsOf": "{amount}, Stand {time}",
+  "organisationOverviewBetween": "Enthält, was diese Unternehmen einander berechnet haben.",
   "organisationOverviewCardLine": "{label}: {amount}",
   "organisationOverviewCountry": "Land",
   "organisationOverviewCurrency": "Währung",
@@ -37068,6 +37082,11 @@
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
   },
+  "supplierToldBefore": "Der Lieferant wird diesen Grund lesen.",
+  "supplierToldChanged": "Nichts wurde abgelehnt: Ob der Lieferant den Grund liest, hat sich gerade geändert. Wählen Sie noch einmal Ablehnen.",
+  "supplierToldHint": "{business} liest dann Ihren Grund und den Tag, und ob eine Rechnung geöffnet wurde. Sonst wird nichts gesagt: nicht, wer abgelehnt hat, und nicht, ob eine Rechnung gebucht oder bezahlt ist. Es gilt ab dem Einschalten.",
+  "supplierToldNotYours": "Das stellt ein, wer den Rechnungseingang bearbeitet.",
+  "supplierToldSwitch": "{business} sagen, wenn Sie eine Rechnung ablehnen",
   "suppliersAdd": "Lieferant hinzufügen",
   "@suppliersAdd": {
     "description": "#2567 suppliers"

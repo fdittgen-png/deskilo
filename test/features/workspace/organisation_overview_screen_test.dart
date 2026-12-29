@@ -121,6 +121,16 @@ void main() {
     expect(find.textContaining('as of'), findsWidgets);
   });
 
+  testWidgets('below the totals it says that they include what the businesses invoiced to each other', (tester) async {
+    await _pump(tester, houses);
+    expect(find.text('Includes what these businesses invoiced to each other.'), findsOneWidget);
+  });
+
+  testWidgets('with one business it says nothing of the kind', (tester) async {
+    await _pump(tester, [_house('ws-paris', 'Paris', 'FR', 'EUR', head: true, invoiced: 150000)]);
+    expect(find.byKey(const ValueKey('organisation-between')), findsNothing);
+  });
+
   testWidgets('the month moves back, never past this month', (tester) async {
     final months = await _pump(tester, houses);
     final next = tester.widget<IconButton>(

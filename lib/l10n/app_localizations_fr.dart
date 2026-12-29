@@ -18733,6 +18733,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eInvoiceContactPhoneField => 'Téléphone du contact facturation';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'à payer le $day au lieu du $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'avec une autre échéance';
+
+  @override
+  String get eInvoiceDiffersLines => 'avec d’autres lignes';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'avec d’autres coordonnées bancaires';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'La plateforme n\'a pas encore confirmé ce document. Interrogez-la de nouveau plus tard.';
 
@@ -19089,6 +19103,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Régler cet envoi';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'Même numéro que la facture du $day, mais $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'le compte bancaire de l\'entreprise';
@@ -28326,6 +28345,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpTopicSettings => 'Réglages et profil';
 
   @override
+  String get helpTopicSupplierTold => 'Ce qu’un fournisseur apprend';
+
+  @override
   String get helpTopicTrace => 'Le journal';
 
   @override
@@ -36643,6 +36665,35 @@ class AppLocalizationsFr extends AppLocalizations {
   String get linkedAccountsUnlink => 'Délier';
 
   @override
+  String get linkedBecameHandedOver => 'Remise';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business a la facture. Rien de plus n’est dit ici.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Refusée';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business n’accepte pas cette facture et donne ce motif :';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Refusée · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Ouverte par personne pour l’instant';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'La facture est dans la boîte de réception de $business et personne ne l’y a ouverte jusqu’ici.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Confirmer à nouveau';
 
   @override
@@ -36811,7 +36862,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'Ne va pas à $business : la liaison a pris fin';
+    return 'Ne va pas à $business : la liaison a pris fin. Envoyez-la autrement, par exemple en PDF.';
   }
 
   @override
@@ -44249,6 +44300,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, à $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Comprend ce que ces entreprises se sont facturé entre elles.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -74722,6 +74777,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierTermsTitle => 'Conditions convenues avec ce fournisseur';
+
+  @override
+  String get supplierToldBefore => 'Le fournisseur lira ce motif.';
+
+  @override
+  String get supplierToldChanged =>
+      'Rien n’a été refusé : le fait que le fournisseur lise le motif vient de changer. Choisissez de nouveau Rejeter.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business lit alors le motif que vous donnez et le jour, et si une facture a été ouverte. Rien d’autre n’est dit : ni qui a refusé, ni si une facture est comptabilisée ou payée. Cela vaut à partir de l’activation.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'C’est réglé par la personne qui traite les factures reçues.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return 'Prévenir $business quand vous refusez une facture';
+  }
 
   @override
   String get suppliersAdd => 'Ajouter un fournisseur';

@@ -18682,6 +18682,20 @@ class AppLocalizationsIt extends AppLocalizations {
       'Telefono del contatto per la fatturazione';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'con scadenza il $day invece del $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'con un’altra scadenza';
+
+  @override
+  String get eInvoiceDiffersLines => 'con altre righe';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'con altre coordinate bancarie';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'La piattaforma non ha ancora confermato questo documento. Lo chieda di nuovo più tardi.';
 
@@ -19036,6 +19050,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Definire questo invio';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'Stesso numero della fattura del $day, ma $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'il conto bancario dell\'attività';
@@ -28245,6 +28264,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get helpTopicSettings => 'Impostazioni e profilo';
 
   @override
+  String get helpTopicSupplierTold => 'Che cosa sa un fornitore';
+
+  @override
   String get helpTopicTrace => 'Il registro';
 
   @override
@@ -36549,6 +36571,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String get linkedAccountsUnlink => 'Scollega';
 
   @override
+  String get linkedBecameHandedOver => 'Consegnata';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business ha la fattura. Qui non si dice altro.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Rifiutata';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business non accetta questa fattura e indica questo motivo:';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Rifiutata · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Non ancora aperta da nessuno';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'La fattura è tra quelle ricevute da $business e lì finora nessuno l’ha aperta.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Conferma di nuovo';
 
   @override
@@ -36717,7 +36768,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'Non va a $business: il collegamento è terminato';
+    return 'Non va a $business: il collegamento è terminato. La invii in altro modo, per esempio come PDF.';
   }
 
   @override
@@ -44131,6 +44182,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, alle $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Comprende ciò che queste aziende si sono fatturate tra loro.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -74490,6 +74545,27 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supplierTermsTitle => 'Condizioni concordate con questo fornitore';
+
+  @override
+  String get supplierToldBefore => 'Il fornitore leggerà questo motivo.';
+
+  @override
+  String get supplierToldChanged =>
+      'Nulla è stato rifiutato: è appena cambiato se il fornitore legge il motivo. Scelga di nuovo Respingi.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business legge allora il motivo che Lei indica e il giorno, e se una fattura è stata aperta. Non si dice altro: né chi ha rifiutato, né se una fattura è registrata o pagata. Vale da quando lo attiva.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'Lo imposta chi gestisce le fatture ricevute.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return 'Avvisare $business quando rifiuta una fattura';
+  }
 
   @override
   String get suppliersAdd => 'Aggiungi fornitore';

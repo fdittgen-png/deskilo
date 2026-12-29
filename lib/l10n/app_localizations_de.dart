@@ -18714,6 +18714,20 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eInvoiceContactPhoneField => 'Kontakttelefon für Rechnungen';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'fällig am $day statt am $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'mit anderer Fälligkeit';
+
+  @override
+  String get eInvoiceDiffersLines => 'mit anderen Positionen';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'mit anderer Bankverbindung';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'Die Plattform hat dieses Dokument noch nicht bestätigt. Fragen Sie später erneut nach.';
 
@@ -19073,6 +19087,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Diese Übermittlung klären';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'Gleiche Nummer wie die Rechnung vom $day, aber $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'das Bankkonto des Betriebs';
@@ -28304,6 +28323,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get helpTopicSettings => 'Einstellungen & Profil';
 
   @override
+  String get helpTopicSupplierTold => 'Was ein Lieferant erfährt';
+
+  @override
   String get helpTopicTrace => 'Das Protokoll';
 
   @override
@@ -36618,6 +36640,35 @@ class AppLocalizationsDe extends AppLocalizations {
   String get linkedAccountsUnlink => 'Trennen';
 
   @override
+  String get linkedBecameHandedOver => 'Übergeben';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business hat die Rechnung. Mehr wird hier nicht gesagt.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Abgelehnt';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business nimmt diese Rechnung nicht an und nennt diesen Grund:';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Abgelehnt · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Noch von niemandem geöffnet';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'Die Rechnung liegt im Eingang von $business, und dort hat sie bisher niemand geöffnet.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Erneut bestätigen';
 
   @override
@@ -36786,7 +36837,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'Geht nicht an $business: Die Verknüpfung ist beendet';
+    return 'Geht nicht an $business: Die Verknüpfung ist beendet. Senden Sie sie auf einem anderen Weg, zum Beispiel als PDF.';
   }
 
   @override
@@ -44191,6 +44242,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, Stand $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Enthält, was diese Unternehmen einander berechnet haben.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -74615,6 +74670,27 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get supplierTermsTitle =>
       'Mit diesem Lieferanten vereinbarte Bedingungen';
+
+  @override
+  String get supplierToldBefore => 'Der Lieferant wird diesen Grund lesen.';
+
+  @override
+  String get supplierToldChanged =>
+      'Nichts wurde abgelehnt: Ob der Lieferant den Grund liest, hat sich gerade geändert. Wählen Sie noch einmal Ablehnen.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business liest dann Ihren Grund und den Tag, und ob eine Rechnung geöffnet wurde. Sonst wird nichts gesagt: nicht, wer abgelehnt hat, und nicht, ob eine Rechnung gebucht oder bezahlt ist. Es gilt ab dem Einschalten.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'Das stellt ein, wer den Rechnungseingang bearbeitet.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return '$business sagen, wenn Sie eine Rechnung ablehnen';
+  }
 
   @override
   String get suppliersAdd => 'Lieferant hinzufügen';

@@ -279,20 +279,24 @@ void main() {
     expect(d.checkReasons, isEmpty);
   });
 
-  test('an older server is asked again without the columns it lacks', () async {
-    final asked = <String>[];
-    final client = SupabaseClient('https://old.example', 'key', httpClient: MockClient((request) async {
-      final columns = request.url.queryParameters['select'] ?? '';
-      asked.add(columns);
-      const json = {'content-type': 'application/json'};
-      return columns.contains('origin')
-          ? http.Response('{"code":"${PgCode.undefinedColumn}","message":"column einvoice_inbox.origin does not exist"}', 400, headers: json, request: request)
-          : http.Response('[]', 200, headers: json, request: request);
-    }));
-    addTearDown(client.dispose);
-    expect(await SupabaseEInvoiceInboxRepository(client, SupabasePurchaseRepository(client)).fetchInbox('ws-1'), isEmpty);
-    expect(asked, hasLength(2));
-  });
+  // a server without the linked channel, and one that has it and does not say yet what two invoices with one number differ in
+  for (final (lacks, asks) in [('origin', 3), ('same_number_as', 2)]) {
+    test('a server without $lacks is asked again without the columns it lacks', () async {
+      final asked = <String>[];
+      final client = SupabaseClient('https://old.example', 'key', httpClient: MockClient((request) async {
+        final columns = request.url.queryParameters['select'] ?? '';
+        asked.add(columns);
+        const json = {'content-type': 'application/json'};
+        return columns.contains(lacks)
+            ? http.Response('{"code":"${PgCode.undefinedColumn}","message":"column einvoice_inbox.$lacks does not exist"}', 400, headers: json, request: request)
+            : http.Response('[]', 200, headers: json, request: request);
+      }));
+      addTearDown(client.dispose);
+      expect(await SupabaseEInvoiceInboxRepository(client, SupabasePurchaseRepository(client)).fetchInbox('ws-1'), isEmpty);
+      expect(asked, hasLength(asks));
+      expect(asked.last, isNot(contains(lacks)));
+    });
+  }
 
   testWidgets('the order the invoice names is chosen, and the lines stay those of the invoice', (tester) async {
     final orders = BillOrders([billOrder('PO-1', [5000])]);

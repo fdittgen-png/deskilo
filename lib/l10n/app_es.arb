@@ -9249,6 +9249,10 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "con vencimiento el {day} en lugar del {before}",
+  "eInvoiceDiffersDueOther": "con otro vencimiento",
+  "eInvoiceDiffersLines": "con otras líneas",
+  "eInvoiceDiffersPayTo": "con otros datos bancarios",
   "eInvoiceDocumentUnconfirmed": "La plataforma aún no ha confirmado este documento. Vuelva a consultarla más tarde.",
   "eInvoiceDraftAct": "Crear la compra",
   "eInvoiceDraftAlreadyLinked": "Esta factura ya es el justificante de otra compra.",
@@ -9586,6 +9590,7 @@
   "eInvoiceResolveRejected": "La plataforma rechazó el envío",
   "eInvoiceResolveSubmit": "Registrar",
   "eInvoiceResolveTitle": "Resolver este envío",
+  "eInvoiceSameNumberBut": "El mismo número que la factura del {day}, pero {differences}",
   "eInvoiceSendTodayAccount": "la cuenta bancaria de la empresa",
   "@eInvoiceSendTodayAccount": {
     "description": "#4120 a value sent as today’s: the bank account"
@@ -14390,6 +14395,7 @@
   "helpTopicScheduledExpenses": "Gastos programados",
   "helpTopicServer": "propio servidor",
   "helpTopicSettings": "Ajustes y perfil",
+  "helpTopicSupplierTold": "Lo que sabe un proveedor",
   "helpTopicTrace": "El registro",
   "helpTopicTwoRecords": "Dos fichas de una misma persona",
   "helpTopicVat": "IVA",
@@ -19229,6 +19235,13 @@
   "linkedAccountsSectionLinked": "Inicios de sesión vinculados",
   "linkedAccountsTitle": "Cuentas vinculadas",
   "linkedAccountsUnlink": "Desvincular",
+  "linkedBecameHandedOver": "Entregada",
+  "linkedBecameHandedOverHint": "{business} tiene la factura. Aquí no se dice más.",
+  "linkedBecameRefused": "Rechazada",
+  "linkedBecameRefusedHint": "{business} no acepta esta factura y da este motivo:",
+  "linkedBecameRefusedOn": "Rechazada · {day}",
+  "linkedBecameUnopened": "Nadie la ha abierto todavía",
+  "linkedBecameUnopenedHint": "La factura está en la bandeja de {business} y nadie la ha abierto allí hasta ahora.",
   "linkedBusinessAgain": "Confirmar de nuevo",
   "linkedBusinessAskCustomer": "{business} quiere añadirle como proveedor. Le compra a usted: ¿desea añadirla a sus clientes?",
   "linkedBusinessAskSupplier": "{business} quiere añadirle como cliente. Usted le compra: ¿desea añadirla a sus proveedores?",
@@ -19268,7 +19281,7 @@
   "linkedDeliveryChoose": "No entregada: elija en la factura a qué empresa va",
   "linkedDeliveryCopy": "No entregada: una empresa real y una empresa de prueba no intercambian facturas",
   "linkedDeliveryCount": "{done, plural, =0{Ninguna factura entregada} one{{done} factura entregada} other{{done} facturas entregadas}}",
-  "linkedDeliveryEnded": "No va a {business}: el vínculo ha terminado",
+  "linkedDeliveryEnded": "No va a {business}: el vínculo ha terminado. Envíela por otro medio, por ejemplo como PDF.",
   "linkedDeliveryNoLink": "No entregada: las dos empresas no están vinculadas en ambos sentidos",
   "linkedDeliveryNoPurchases": "{business} no recibe facturas aquí",
   "linkedDeliveryNotDelivered": "No entregada",
@@ -22344,6 +22357,7 @@
   "organisationName": "Nombre de la organización",
   "organisationNone": "Este negocio no está en ninguna organización. Un negocio en otro país o en otra moneda es una casa propia en la organización de su sede.",
   "organisationOverviewAsOf": "{amount}, a las {time}",
+  "organisationOverviewBetween": "Incluye lo que estas empresas se han facturado entre sí.",
   "organisationOverviewCardLine": "{label}: {amount}",
   "organisationOverviewCountry": "País",
   "organisationOverviewCurrency": "Moneda",
@@ -37068,6 +37082,11 @@
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
   },
+  "supplierToldBefore": "El proveedor leerá este motivo.",
+  "supplierToldChanged": "No se ha rechazado nada: acaba de cambiar si el proveedor lee el motivo. Elija Rechazar otra vez.",
+  "supplierToldHint": "{business} lee entonces el motivo que usted da y el día, y si una factura se ha abierto. No se dice nada más: ni quién la rechazó, ni si una factura está contabilizada o pagada. Vale desde que lo activa.",
+  "supplierToldNotYours": "Lo ajusta quien atiende la bandeja de facturas.",
+  "supplierToldSwitch": "Avisar a {business} cuando rechace una factura",
   "suppliersAdd": "Añadir proveedor",
   "@suppliersAdd": {
     "description": "#2567 suppliers"

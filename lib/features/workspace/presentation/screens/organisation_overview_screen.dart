@@ -390,6 +390,12 @@ class _Totals extends StatelessWidget {
               ),
             ),
         ],
+        if (overview.houses.length > 1)
+          Text(
+            l10n.organisationOverviewBetween,
+            key: const ValueKey('organisation-between'),
+            style: theme.textTheme.bodySmall,
+          ),
       ],
     );
   }

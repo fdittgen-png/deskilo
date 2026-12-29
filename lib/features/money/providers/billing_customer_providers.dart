@@ -28,6 +28,7 @@ import 'recorded_billing_customers.dart';
 export 'customer_contact_providers.dart' show InMemoryCustomerContacts, customerContactRepositoryProvider;
 // an invoice goes straight to the business a linked customer is: read with the links
 export 'linked_invoice_providers.dart';
+export 'supplier_told_providers.dart';
 
 final billingCustomerRepositoryProvider = Provider<BillingCustomerRepository>(
   (ref) => SupabaseBillingCustomerRepository(ref.watch(moneyClientProvider)),

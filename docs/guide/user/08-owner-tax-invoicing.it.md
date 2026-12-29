@@ -1007,10 +1007,11 @@ Trova le fatture elettroniche dei Suoi fornitori in un solo posto e decide su og
 
 **Da sapere**
 
-- Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: lo stesso fornitore, lo stesso numero. Aspetta lì finché una persona non decide.
+- Una fattura indirizzata a un'altra azienda viene messa da parte, come una già presente: la stessa ancora una volta, o una il cui numero ha registrato Lei con una fattura di questo fornitore. Aspetta lì finché una persona non decide.
+- **Stesso numero, ma non la stessa.** Due fatture possono avere lo stesso numero, lo stesso giorno e lo stesso totale e differire comunque, per esempio nella scadenza, nelle righe o nelle coordinate bancarie. La seconda dice allora **Stesso numero della fattura del …, ma …** e indica che cosa cambia. Nulla è stato messo da parte: tutte e due stanno qui, e una persona decide quale vale.
 - Un file che non si può leggere resta lì con il suo motivo: un PDF senza dati di fattura, un file danneggiato, totali che non tornano. Salvi il file e inserisca la fattura a mano.
 - Un PDF può occupare al massimo 10 MB. Se aggiunge di nuovo lo stesso PDF, non viene salvato due volte.
-- Il Suo fornitore non viene a sapere da DesKilo che ha respinto una fattura. La rifiuti anche sulla Sua piattaforma.
+- Un fornitore che è un’azienda collegata viene a sapere del Suo rifiuto solo se Lei lo ha attivato: veda [Rifiutare una fattura e avvisare il fornitore](help:user.money.purchases.refusal). Ogni altro fornitore non lo viene a sapere da DesKilo. Rifiuti la fattura anche sulla Sua piattaforma.
 - Chi vede le finanze può leggere questa pagina senza occuparsi delle connessioni. Per archiviare, abbinare e respingere serve anche il permesso **Approvare le spese**: ciò che è arrivato aspetta finché qualcuno con entrambi non apre la pagina.
 
 **Vedi anche:** [Ricevere le fatture elettroniche dei Suoi fornitori](help:user.money.einvoice.receive) · [La piattaforma di fatturazione elettronica](help:user.money.einvoice.overview)
