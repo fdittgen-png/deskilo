@@ -18,7 +18,7 @@ import {
   paypalMatches,
 } from "../_shared/paypal_capture.ts";
 import { toMinor } from "../_shared/money.ts";
-import { mismatch, reversalOf } from "../_shared/mollie_payment_rules.ts";
+import { mismatch, reversalsOf } from "../_shared/mollie_payment_rules.ts";
 
 type Row = Record<string, unknown>;
 
@@ -242,7 +242,7 @@ export async function readMollie(
     return unreadable("mismatch");
   }
   // A payment already charged back or refunded is for a person to look at.
-  if (reversalOf(payment)) return unreadable("unexpected_answer");
+  if (reversalsOf(payment).length > 0) return unreadable("unexpected_answer");
   return { kind: "settle", captureId: intent.order_id };
 }
 
