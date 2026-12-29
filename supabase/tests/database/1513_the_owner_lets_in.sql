@@ -192,6 +192,32 @@ set local session_replication_role = replica;
 insert into public.till_terminals (id, workspace_id, company_id, till_id, device_id, board_profile, fingerprint, firmware, protocol, secret_hash, status, code_id, approved_by, approved_at)
 values (pg_temp.u(60), pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(61), pg_temp.u(64), 'lcdwiki_e32r40t_v1', 'ABCD-1234', '1', 'v1', repeat('d', 64), 'paired', pg_temp.u(62), pg_temp.u(104), now());
 set local session_replication_role = origin;
+-- an open invitation of a business on another server, an open code for a customer or supplier, one for a till board, and an accounting
+-- service; beside each the same made by Ben, whom nobody ends. The supplier, the till and the site behind them are left out
+do $x$ declare c record; begin
+  for c in select conrelid::regclass as t, conname from pg_constraint where contype = 'f'
+              and conrelid in ('public.remote_link_invitations'::regclass, 'public.till_terminal_codes'::regclass, 'public.accounting_connections'::regclass)
+              and confrelid in ('public.suppliers'::regclass, 'public.counter_tills'::regclass, 'public.sites'::regclass) loop
+    execute format('alter table %s drop constraint %I', c.t, c.conname);
+  end loop;
+end $x$;
+set local session_replication_role = replica;
+insert into public.remote_link_invitations (workspace_id, company_id, link_id, generation, side, supplier_id, request_id, created_by, expires_at)
+select pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(n + 600), 1, 'buyer', pg_temp.u(65), pg_temp.u(n + 600), pg_temp.u(n), now() + interval '1 day' from unnest(array[104, 105]) n;
+insert into public.billing_party_link_codes (workspace_id, company_id, code_hash, request_id, created_by, expires_at)
+select pg_temp.shop('New live'), pg_temp.shop('New live'), 'fixture-' || n, pg_temp.u(n + 600), pg_temp.u(n), now() + interval '1 day' from unnest(array[104, 105]) n;
+insert into public.till_terminal_codes (workspace_id, company_id, till_id, code_hash, device_id, board_profile, secret_hash, fingerprint, created_by, expires_at, attempts_left)
+select pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(61), lpad(n::text, 64, '0'), pg_temp.u(64), 'lcdwiki_e32r40t_v1', repeat('d', 64), 'ABCD-1234', pg_temp.u(n), now() + interval '1 day', 5 from unnest(array[104, 105]) n;
+insert into public.accounting_connections (workspace_id, company_id, issuer_site_id, target_id, auth_kind, status, connected_by_member_id, connected_at)
+select pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(n + 600), 'pennylane_api', 'token', 'connected', pg_temp.u(n), now() from unnest(array[104, 105]) n;
+set local session_replication_role = origin;
+create function pg_temp.set_up(n int) returns text language sql as $f$
+  select concat_ws(' ', (select count(*) from public.remote_link_invitations where created_by = pg_temp.u(n) and revoked_at is null),
+                        (select count(*) from public.billing_party_link_codes where created_by = pg_temp.u(n) and revoked_at is null),
+                        (select count(*) from public.till_terminal_codes where created_by = pg_temp.u(n) and cancelled_at is null),
+                        (select count(*) from public.accounting_connections where connected_by_member_id = pg_temp.u(n) and revoked_at is null))
+$f$;
+select is(pg_temp.set_up(104) || ', ' || pg_temp.set_up(105), '1 1 1 1, 1 1 1 1', 'both made codes that are open and connected a service');
 -- badges of Anna's record: one of each kind from before the move and one person 17 made; and one of Ben, whom nobody ends
 set local session_replication_role = replica;
 insert into public.members (id, workspace_id, company_id, user_id, status, is_kiosk, person_id) values (pg_temp.u(119), pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(19), 'active', true, gen_random_uuid());
@@ -270,6 +296,7 @@ select matches(pg_temp.assistant(), '"status": "denied"', 'and is refused when i
 select is((select format('%s %s %s %s', (select count(*) from public.invitations where created_by = pg_temp.u(17)), (select count(*) from public.kiosk_devices where revoked_at is null),
              (select count(*) from public.push_endpoints where member_id = pg_temp.u(104)), (select status from public.till_terminals where id = pg_temp.u(60)))),
   '0 0 0 revoked', 'their invitation, the device and the till board they connected and the messages to their phone end');
+select is(pg_temp.set_up(104) || ', ' || pg_temp.set_up(105), '0 0 0 0, 1 1 1 1', 'their open codes and the accounting service they connected end, those of somebody else stay');
 select is((select default_workspace_id from public.profiles where id = pg_temp.u(17)), null, 'the app does not open this business for them');
 select is(pg_temp.badges(), 'ERR DKK47 ERR DKK47 ERR DKK47 000000105', 'the kiosk refuses every badge of the record, old or new, of either kind, and still knows the one of somebody else');
 select is(pg_temp.annas(), '- -', 'the place is free in both rooms');

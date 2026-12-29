@@ -5980,7 +5980,7 @@ routine public.business_move_release(p_pass text, p_business uuid, p_place uuid)
 routine public.business_move_rest_state(p_rooms uuid[]) -> jsonb | function | definer | stable | exec: | body:bdf8b2b090fc
 routine public.business_move_row_place(p_row moved_rows_waiting, p_who uuid) -> text | function | definer | volatile | exec: | body:0b0c694df214
 routine public.business_move_secret() -> text | function | invoker | volatile | exec: | body:c34c23726685
-routine public.business_move_setup_end(p_rooms uuid[], p_members uuid[], p_who uuid) -> void | function | definer | volatile | exec: | body:d42d007cbcb2
+routine public.business_move_setup_end(p_rooms uuid[], p_members uuid[], p_who uuid) -> void | function | definer | volatile | exec: | body:3ea8e38c1d02
 routine public.business_move_start(p_pass text, p_place uuid, p_release text) -> jsonb | function | definer | volatile | exec: | body:ee42ddc12293
 routine public.business_move_undo_v1(p_workspace_id uuid, p_member_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:592a0faec9e5
 routine public.business_move_unfinished(p_businesses uuid[]) -> SETOF text | function | definer | stable | exec: | body:9548474d2b75
