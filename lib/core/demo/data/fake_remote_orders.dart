@@ -114,6 +114,7 @@ class FakeRemoteOrders implements RemoteOrderRepository {
     lines: lines ?? o.lines,
     actedAt: state == o.state ? o.actedAt : now(),
     seen: seen || o.seen,
+    partnerMoved: o.partnerMoved,
   );
 
   @override

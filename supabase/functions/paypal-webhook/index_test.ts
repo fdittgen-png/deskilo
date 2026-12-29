@@ -230,3 +230,17 @@ Deno.test("what PayPal tells of a business at rest is asked for again: a capture
   const voided = { event_type: "CHECKOUT.ORDER.VOIDED", resource: { id: "O-LATE" } };
   assertEquals((await call(f, voided)).status, 500);
 });
+
+Deno.test("a business that has left: the notice is kept and accepted, nothing is attached, captured or booked here", async () => {
+  const f = fake();
+  const before = JSON.stringify(f.rows);
+  const asked: Array<[string, Record<string, unknown>]> = [];
+  f.admin.rpc = ((name: string, args: Record<string, unknown>) => {
+    asked.push([name, args]);
+    return Promise.resolve({ data: true, error: null });
+    // deno-lint-ignore no-explicit-any
+  }) as any;
+  assertEquals((await call(f, approved())).status, 200);
+  assertEquals(asked.map(([name, args]) => [name, args.p_number, args.p_kind, args.p_intent]), [["payment_late_note_v1", "O-LATE", "payment", INTENT]]);
+  assertEquals(JSON.stringify(f.rows), before);
+});

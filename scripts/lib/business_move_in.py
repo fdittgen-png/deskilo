@@ -78,8 +78,9 @@ def note_the_move(talk, rows, print_of_copy):
     line = lambda *values: '\t'.join(map(field, values)) + '\n'
     talk.ask('set local session_replication_role = origin;')
     counts = json.dumps(rows.counts, sort_keys=True)
-    talk.load('business_moves', ['id', 'workspace_id', 'from_server', 'from_network_id', 'copy_fingerprint', 'row_counts'],
-              [line(rows.move, r, rows.copy.manifest['server'], rows.network[r], print_of_copy, counts) for r in rows.rooms])
+    connections = json.dumps(rows.copy.manifest['connections'], sort_keys=True)
+    talk.load('business_moves', ['id', 'workspace_id', 'from_server', 'from_network_id', 'copy_fingerprint', 'row_counts', 'connections'],
+              [line(rows.move, r, rows.copy.manifest['server'], rows.network[r], print_of_copy, counts, connections) for r in rows.rooms])
     talk.load('record_origins', ['move_id', 'workspace_id', 'table_name', 'record_id'], (line(rows.move, room, table, value(record)) for room, table, record in rows.origins))
     known = lambda old: (rows.owner, 'now') if old == rows.old_owner else (None, None)
     talk.load('moved_people', ['move_id', 'workspace_id', 'old_user_id', 'member_id', 'new_user_id', 'confirmed_at', 'code_print'],

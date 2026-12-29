@@ -1392,6 +1392,7 @@ El proveedor o el cliente muestra en qué punto está la conexión con el otro s
 - **Otro servidor.** La página dice entonces **Esta empresa tiene ahora otro servidor.** y muestra la dirección anterior y la nueva. Pregunte a la empresa por la dirección nueva, por un contacto que conoce, antes de aceptar.
 - **Un mensaje no ha llegado.** Si el otro servidor calla mucho tiempo, el mensaje se envía de nuevo solo: pregunte a la empresa si su servidor funciona. Si el otro servidor no aceptó el mensaje, pida a la empresa que lo mire con su operador; unas claves nuevas suelen ayudar.
 - **Pausar** y **Terminar la conexión** también funcionan después de desactivar **Empresas en otros servidores**.
+- Si la otra empresa se ha mudado, la ficha indica dónde está ahora y que necesita su nueva invitación. La dirección es un texto para comparar: pregunte por un contacto que usted conozca antes de abrir la invitación. Los pedidos esperan hasta que ambos hayan aceptado de nuevo.
 
 **Véase también:** [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server) · [Qué pasa entre dos servidores](help:user.money.customers.other-server.exchange)
 

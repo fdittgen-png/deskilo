@@ -160,24 +160,13 @@ class _RemoteLinkSectionState extends ConsumerState<RemoteLinkSection> {
     final theme = Theme.of(context);
     final paused = link.state == RemoteLinkState.pausedUs;
     return [
-      Text(remoteLinkStateText(l10n, link.state), key: const ValueKey('remote-link-state'), style: theme.textTheme.titleMedium),
+      Text(
+        link.isLive && link.needsInvitation ? l10n.partnerNeedsInvitation : remoteLinkStateText(l10n, link.state),
+        key: const ValueKey('remote-link-state'),
+        style: theme.textTheme.titleMedium,
+      ),
       Text([?link.business.name, link.business.serverName].join(' · '), key: const ValueKey('remote-link-business')),
-      if (link.isLive && link.renewal != null) ...[
-        const FormGap.small(),
-        Text(
-          link.renewal!.waitsForUs ? l10n.otherServerRenewUs : l10n.otherServerRenewThem,
-          key: const ValueKey('remote-link-renewal'),
-        ),
-      ],
-      if (link.isLive && link.attention != null) ...[
-        const FormGap.small(),
-        Text(
-          l10n.otherServerNotArrived,
-          key: const ValueKey('remote-link-attention'),
-          style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.error),
-        ),
-        Text(remoteLinkAttentionText(l10n, link.attention!)),
-      ],
+      if (link.isLive) ..._news(context, link),
       if (link.isLive)
         _buttons([
           if (link.waitsForUs && on)
@@ -193,15 +182,54 @@ class _RemoteLinkSectionState extends ConsumerState<RemoteLinkSection> {
                     ),
               child: Text(l10n.otherServerLook),
             ),
-          if (link.isAgreed)
+          if (link.isAgreed && !link.needsInvitation)
             _button(
               paused ? 'remote-link-resume' : 'remote-link-pause',
               paused ? l10n.otherServerResume : l10n.otherServerPause,
               () => _run((c) => c.set(link.id, paused ? RemoteLinkWish.active : RemoteLinkWish.paused)),
             ),
-          if (link.isAgreed && on) _button('remote-link-renew', l10n.otherServerRenew, () => _invite(link)),
+          if ((link.isAgreed || link.needsInvitation) && on) _button('remote-link-renew', l10n.otherServerRenew, () => _invite(link)),
           _button('remote-link-end', l10n.otherServerEnd, () => _end(link)),
         ]),
+    ];
+  }
+
+  /// What is to be known of [link] while it lasts: no keys on this side after a move, where the other business is now, new keys that
+  /// wait, a message that did not arrive.
+  List<Widget> _news(BuildContext context, RemoteLink link) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    return [
+      if (link.needsInvitation && link.renewal == null) ...[
+        const FormGap.small(),
+        Text(l10n.partnerNeedsInvitationDo, key: const ValueKey('remote-link-needs-invitation')),
+      ],
+      // the address is there to be read and compared, never to be opened
+      if (link.movedTo case final address?) ...[
+        const FormGap.small(),
+        Text(
+          l10n.partnerMovedSays(link.business.name ?? link.business.serverName, address),
+          key: const ValueKey('remote-link-moved'),
+          style: theme.textTheme.titleSmall,
+        ),
+        Text(l10n.partnerMovedOrdersWait),
+      ],
+      if (link.renewal case final renewal?) ...[
+        const FormGap.small(),
+        Text(
+          renewal.waitsForUs ? l10n.otherServerRenewUs : l10n.otherServerRenewThem,
+          key: const ValueKey('remote-link-renewal'),
+        ),
+      ],
+      if (link.attention case final trouble? when link.movedTo == null) ...[
+        const FormGap.small(),
+        Text(
+          l10n.otherServerNotArrived,
+          key: const ValueKey('remote-link-attention'),
+          style: theme.textTheme.titleSmall?.copyWith(color: theme.colorScheme.error),
+        ),
+        Text(remoteLinkAttentionText(l10n, trouble)),
+      ],
     ];
   }
 

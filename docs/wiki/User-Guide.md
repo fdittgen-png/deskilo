@@ -4083,6 +4083,7 @@ The supplier or the customer shows where the connection with the other server st
 - **Another server.** The page then says **This business has another server now.** and shows the old address and the new one. Ask the business about the new address over a contact you know before you agree.
 - **A message did not arrive.** When the other server is silent for a long time, the message is sent again by itself: ask the business whether its server is running. When the other server did not take the message, ask the business to look at it with its operator; new keys often help.
 - **Pause** and **End connection** also work after **Businesses on other servers** was switched off.
+- When the other business has moved, the record says where it is now and that you need its new invitation. The address is text to compare: ask over a contact you know before you open the invitation. Orders wait until both have agreed again.
 
 **See also:** [Connect with a business on another server](#connect-with-a-business-on-another-server) · [What goes between two servers](#what-goes-between-two-servers)
 
@@ -7620,6 +7621,11 @@ You let your business move to another DesKilo server from the settings of the bu
 **Good to know**
 
 - A business with members is not moved yet.
+- The page names what you connect again on the new server: payment account, electronic invoices, tills, boards and more. A line turns to **Connected again** by itself.
+- Before the start it says how many invoices, reminders and recurring entries the first run makes.
+- When a payment provider still reports a payment to the old server, it stands there under **Arrived late**. The new server books it by itself. You compare refunds and chargebacks by hand.
+- **Partners on other servers** says for each business you are connected with whether the old server told it where you are now. **Not reached** means: tell them yourself.
+- Keys do not move. On the new server choose **Make the invitation** beside each partner and send it over a contact they know. When both have agreed, open orders go on by themselves.
 - Nothing moves when you agree. Until the old server lets the business go, you can agree to another place, and the business can go on where it is.
 - After the last step nobody can write on the old server.
 - The code opens the copy once. The app shows it on this page only and keeps it nowhere on your device.

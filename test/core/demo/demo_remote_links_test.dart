@@ -15,7 +15,8 @@ void main() {
     final home = await links.of(demoFirstSpaceId);
     expect(home.available, isTrue);
     expect(home.linkOf(demoConnectedSupplierId)!.state, RemoteLinkState.active);
-    expect(home.waiting.map((l) => l.partyId), [demoWaitingSupplierId]);
+    // Atelier Lumi says it has moved
+    expect(home.waiting.map((l) => l.partyId), [demoConnectedCustomerId, demoWaitingSupplierId]);
     expect(home.invitationOf(demoInvitedCustomerId), isNotNull);
     final other = await links.of(demoFreelancerSpaceId);
     expect(other.links, isEmpty);
@@ -25,7 +26,7 @@ void main() {
   test('agree, pause, go on, renew, end, withdraw and invite again: each works by itself', () async {
     final links = demoRemoteLinks(DemoFixture.build(), () => now);
     Future<RemoteLinks> read() => links.of(demoFirstSpaceId);
-    final waiting = (await read()).waiting.single;
+    final waiting = (await read()).waiting.singleWhere((l) => l.waitsForUs);
     await links.agree(waiting.id, waiting.toAgree.seen!);
     expect((await read()).linkOf(demoWaitingSupplierId)!.state, RemoteLinkState.active);
 

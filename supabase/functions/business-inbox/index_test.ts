@@ -37,7 +37,7 @@ Deno.test("each outcome has its status, and a refusal says nothing more than its
   for (const [outcome, status] of Object.entries(STATUS)) {
     const res = await post(database({ data: { outcome, answer: { secret: 1 } }, error: null }), "{}");
     assertEquals(res.status, status);
-    assertEquals("answer" in res.body, status === 200);
+    assertEquals("answer" in res.body, status === 200 || outcome === "moved");
   }
 });
 
@@ -91,4 +91,11 @@ Deno.test("a thrown error answers the envelope and none of its words", async () 
 Deno.test("a business at rest takes nothing for now: an answer after which the other server sends again", async () => {
   const res = await post(database({ data: { outcome: "at_rest" }, error: null }), "{}");
   assertEquals(res, { status: 503, body: { outcome: "at_rest" } });
+});
+
+Deno.test("a business that moved: come again later for a sender that does not know the word, the address for one that does", async () => {
+  const answer = { address: "https://new.example.org" };
+  const res = await post(database({ data: { outcome: "moved", answer }, error: null }), "{}");
+  // 5xx is what a sender of any version takes for "later", exactly as for a business at rest
+  assertEquals(res, { status: 503, body: { outcome: "moved", answer } });
 });

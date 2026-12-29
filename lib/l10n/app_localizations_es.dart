@@ -2553,6 +2553,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'No se pudieron leer las conexiones con empresas en otros servidores';
 
   @override
+  String attentionPartnerInvite(String name) {
+    return 'Invitar de nuevo a $name: la conexión necesita claves nuevas';
+  }
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -41138,6 +41143,209 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get moveConnAccounting => 'Programa de contabilidad';
+
+  @override
+  String get moveConnAccountingDo =>
+      'Los libros se trasladan. Inicie sesión de nuevo en el programa.';
+
+  @override
+  String get moveConnAgain => 'Conectado de nuevo';
+
+  @override
+  String get moveConnAssistantsDo =>
+      'Cada persona vuelve a autorizar a su asistente en el nuevo servidor.';
+
+  @override
+  String get moveConnAtRest =>
+      'No se puede conectar nada hasta que el negocio haya empezado aquí.';
+
+  @override
+  String get moveConnBadges => 'Tarjetas de los miembros';
+
+  @override
+  String get moveConnBadgesDo =>
+      'Los códigos impresos siguen valiendo. Cada tarjeta se lee de nuevo una vez.';
+
+  @override
+  String get moveConnBoards => 'Paneles para tarjetas';
+
+  @override
+  String get moveConnBoardsDo =>
+      'Lo que muestran se traslada. Configure cada panel con un código nuevo.';
+
+  @override
+  String get moveConnCalendars => 'Calendarios suscritos';
+
+  @override
+  String get moveConnCalendarsDo =>
+      'Las citas se trasladan. Cada persona vuelve a añadir la dirección de su calendario.';
+
+  @override
+  String get moveConnEinvoices => 'Cuenta de facturas electrónicas';
+
+  @override
+  String get moveConnEinvoicesDo =>
+      'Las facturas y su estado se trasladan. Introduzca la clave de la cuenta.';
+
+  @override
+  String get moveConnGroupAssistants => 'Asistentes y calendarios';
+
+  @override
+  String get moveConnGroupEinvoices => 'Facturas electrónicas';
+
+  @override
+  String get moveConnGroupOthers => 'Socios comerciales e invitaciones';
+
+  @override
+  String get moveConnGroupTills => 'Cajas y paneles';
+
+  @override
+  String get moveConnIntroArrived =>
+      'Las claves, los códigos y los dispositivos se quedaron en el servidor antiguo. Una línea cambia sola en cuanto existe la conexión.';
+
+  @override
+  String get moveConnIntroLeaving =>
+      'Las claves, los códigos y los dispositivos no se trasladan. Después del traslado, vuelva a conectar esto en el nuevo servidor.';
+
+  @override
+  String get moveConnInvitations => 'Invitaciones abiertas';
+
+  @override
+  String get moveConnInvitationsDo =>
+      'Los códigos entregados ya no valen. Vuelva a invitar a estas personas.';
+
+  @override
+  String get moveConnNone => 'No hay nada que volver a conectar.';
+
+  @override
+  String moveConnOpen(String name) {
+    return 'Abrir: $name';
+  }
+
+  @override
+  String moveConnPart(int now, int had) {
+    String _temp0 = intl.Intl.pluralLogic(
+      now,
+      locale: localeName,
+      other: '$now',
+      one: '$now',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      had,
+      locale: localeName,
+      other: '$had',
+      one: '$had',
+    );
+    return '$_temp0 de $_temp1 conectados de nuevo';
+  }
+
+  @override
+  String get moveConnPartners => 'Negocios en otros servidores';
+
+  @override
+  String get moveConnPartnersDo =>
+      'Los pedidos se trasladan. Envíe una nueva invitación a cada socio comercial, que acepta el nuevo servidor.';
+
+  @override
+  String get moveConnPayments => 'Cuenta de pagos';
+
+  @override
+  String get moveConnPaymentsDo =>
+      'Los pagos hechos y los pendientes se trasladan. Introduzca las claves y, en Stripe y PayPal, la nueva dirección de avisos.';
+
+  @override
+  String get moveConnPublicPageDo =>
+      'El contenido se traslada. Publique la página aquí y dirija su propia dirección a este servidor.';
+
+  @override
+  String get moveConnTerminals => 'Terminales de caja';
+
+  @override
+  String get moveConnTerminalsDo =>
+      'Los tiques y el diario se trasladan. Empareje cada terminal con un código nuevo. Pregunte a su asesor fiscal qué más hay que hacer.';
+
+  @override
+  String get moveConnTitleArrived => 'Volver a conectar';
+
+  @override
+  String get moveConnTitleLeaving => 'Lo que volverá a conectar';
+
+  @override
+  String get moveConnTse => 'Dispositivo de seguridad de la caja (TSE)';
+
+  @override
+  String get moveConnTseDo =>
+      'El diario y sus firmas se trasladan. Vuelva a conectar el dispositivo. Pregunte a su asesor fiscal qué más hay que hacer.';
+
+  @override
+  String get moveConnUnknown =>
+      'La copia no dice a qué estaba conectado el negocio. Revise usted los pagos, las facturas electrónicas y las cajas.';
+
+  @override
+  String get moveConnWaits => 'Pendiente';
+
+  @override
+  String get moveLateByItself => 'El nuevo servidor lo contabiliza solo.';
+
+  @override
+  String get moveLateChargeback => 'Contracargo';
+
+  @override
+  String get moveLateCompare =>
+      'Compárelo a mano con los libros del nuevo servidor.';
+
+  @override
+  String get moveLateIntro =>
+      'Un proveedor de pagos aún comunicó esto aquí cuando el negocio ya se había ido.';
+
+  @override
+  String moveLateLine(String kind, String number, String provider, String day) {
+    return '$kind $number, $provider, $day';
+  }
+
+  @override
+  String get moveLatePayout => 'Transferencia a su banco';
+
+  @override
+  String get moveLateTitle => 'Llegó tarde';
+
+  @override
+  String get movePartnerAgreed => 'Ha aceptado de nuevo';
+
+  @override
+  String movePartnerInvite(String name) {
+    return 'Crear la invitación para $name';
+  }
+
+  @override
+  String get movePartnerNotReached =>
+      'No se le pudo avisar. Avísele usted, por favor.';
+
+  @override
+  String get movePartnerOnItsWay => 'El mensaje está en camino';
+
+  @override
+  String movePartnerTold(String day) {
+    return 'Informado el $day';
+  }
+
+  @override
+  String get movePartnerUnknown =>
+      'Solo su servidor anterior sabe si se le informó. Mírelo allí o avísele usted.';
+
+  @override
+  String get movePartnersIntroArrived =>
+      'Cada socio acepta este servidor una vez. Cree una invitación para cada uno y envíela por un contacto que conozca.';
+
+  @override
+  String get movePartnersIntroLeft =>
+      'Este servidor comunica una vez a cada socio dónde está ahora su empresa.';
+
+  @override
+  String get movePartnersTitle => 'Socios en otros servidores';
+
+  @override
   String movePeopleCode(String date) {
     return 'Vino el $date';
   }
@@ -41279,6 +41487,37 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String movePeopleWithoutTest(String date) {
     return 'Vino el $date sin código, en el espacio de prueba';
+  }
+
+  @override
+  String moveRunCounts(int invoices, int reminders, int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      invoices,
+      locale: localeName,
+      other: '$invoices',
+      one: '$invoices',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      reminders,
+      locale: localeName,
+      other: '$reminders',
+      one: '$reminders',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: '$entries',
+      one: '$entries',
+    );
+    return 'Cuando el negocio empiece aquí, tocará hacer: facturas: $_temp0. Recordatorios: $_temp1. Apuntes periódicos: $_temp2.';
+  }
+
+  @override
+  String get moveRunTitle => 'Qué hace la primera ejecución';
+
+  @override
+  String moveRunWaits(String names) {
+    return 'Esto espera hasta volver a estar conectado: $names.';
   }
 
   @override
@@ -44819,6 +45058,27 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get partialDeliveryStop => 'No permitida: entrega completa';
+
+  @override
+  String partnerMovedOrderWaits(String name) {
+    return '$name dice que se ha mudado a otro servidor. Este pedido espera hasta que ambos hayan aceptado de nuevo.';
+  }
+
+  @override
+  String get partnerMovedOrdersWait =>
+      'Los pedidos con esta empresa esperan hasta que ambos hayan aceptado de nuevo. No se pierde nada.';
+
+  @override
+  String partnerMovedSays(String name, String address) {
+    return '$name dice que ahora está en $address. Pregúnteles por un contacto que usted conozca y abra después su nueva invitación.';
+  }
+
+  @override
+  String get partnerNeedsInvitation => 'Necesita una nueva invitación';
+
+  @override
+  String get partnerNeedsInvitationDo =>
+      'Las claves de esta conexión no están en este servidor. Cree claves nuevas aquí abajo y entregue la invitación a la otra empresa. Los pedidos abiertos esperan hasta entonces.';
 
   @override
   String partyLinkAskedSupplier(String host, String name) {
