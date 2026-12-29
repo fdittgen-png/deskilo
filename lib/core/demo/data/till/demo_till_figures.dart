@@ -2,11 +2,7 @@
 //
 // What the Demo's till is to the return, the books, the French sales report and the figures: one reading of its receipts and
 // closed days, by the server's rules, so the four cannot say different sums.
-import 'package:deskilo/features/money/domain/posting_book.dart';
-import 'package:deskilo/features/money/domain/till_in_returns.dart';
-import 'package:deskilo/features/money/domain/vat_period_lock.dart' show vatTillDocument;
-import 'package:deskilo/features/workspace/domain/kpi_contract.dart' show FinanceTillKpi;
-import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTaxPointAmount;
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTaxPointAmount, vatTillDocument;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../book_profile_repository.dart' show demoDayOf;
@@ -18,6 +14,15 @@ import 'demo_till_store.dart';
 
 /// The lines of one receipt at one rate, goods or services.
 typedef _Sold = ({DateTime day, num percent, bool goods, int gross, int tax});
+
+/// How the books name an account: the code of a role on a day, and which of two roles a sale of goods goes to.
+typedef DemoTillAccounts = ({
+  String? Function(BookRole role, DateTime day, {String? qualifier}) code,
+  BookRole Function(BookRole goods, BookRole otherwise, DateTime day, {String? qualifier}) goodsRole,
+});
+
+/// The till beside the invoices, as the figures take it.
+typedef DemoTillKpi = ({int salesMinor, int correctionsMinor, int sales, int receivedMinor});
 
 /// The figures of one business's till.
 class DemoTillFigures {
@@ -79,13 +84,11 @@ class DemoTillFigures {
   }
 
   /// The till beside the invoices in the months [from] to [to] (`YYYY-MM`); null where the business never sold at one.
-  FinanceTillKpi? kpi(String from, String to) {
+  DemoTillKpi? kpi(String from, String to) {
     final all = _finished;
     if (all.isEmpty) return null;
-    final months = [
-      for (final r in all)
-        if (yearMonth(_dayOf(r).year, _dayOf(r).month) case final m when m.compareTo(from) >= 0 && m.compareTo(to) <= 0) r,
-    ];
+    bool asked(String month) => month.compareTo(from) >= 0 && month.compareTo(to) <= 0;
+    final months = [for (final r in all) if (asked(yearMonth(_dayOf(r).year, _dayOf(r).month))) r];
     final sales = months.where((r) => r.kind == 'sale');
     final corrections = months.where((r) => r.kind == 'correction').toList();
     final corrected = corrections.fold(0, (a, r) => a + r.totals.grossMinor);
@@ -100,12 +103,14 @@ class DemoTillFigures {
   }
 
   /// Whether the books hold [receipt]: its day is closed.
-  bool inBooks(CounterBookReceipt receipt) => _closed(receipt.number, demoDayOf(receipt.finalizedAt!), sale: receipt.isSale);
+  bool inBooks(CounterBookReceipt receipt) =>
+      _closed(receipt.number, demoDayOf(receipt.finalizedAt!), sale: receipt.isSale);
 
   bool _closed(String number, DateTime day, {required bool sale}) {
     final drawer = _drawer;
     if (drawer == null) return false;
-    return sale ? drawer.closedReceipts.contains(number) : drawer.closedDays.any((d) => DateTime.parse(d.businessDate) == day);
+    if (sale) return drawer.closedReceipts.contains(number);
+    return drawer.closedDays.any((d) => DateTime.parse(d.businessDate) == day);
   }
 
   /// What the returns hold of the till from [from] to [to].
@@ -144,10 +149,19 @@ class DemoTillFigures {
       salesMinor: sales.fold(0, (a, r) => a + r.totals.grossMinor),
       corrections: corrections.length,
       correctionsMinor: corrections.fold(0, (a, r) => a + r.totals.grossMinor),
-      notClosed: [for (final MapEntry(key: (day, till), value: sum) in open.entries) (day: day, till: till, totalMinor: sum)],
+      notClosed: [
+        for (final MapEntry(key: (day, till), value: sum) in open.entries) (day: day, till: till, totalMinor: sum),
+      ],
       days: [
         for (final MapEntry(key: (day, goods, percent), value: sum) in days.entries)
-          (day: day, goods: goods, percent: percent.toDouble(), netCents: sum.net, taxCents: sum.tax, receipts: sum.receipts),
+          (
+            day: day,
+            goods: goods,
+            percent: percent.toDouble(),
+            netCents: sum.net,
+            taxCents: sum.tax,
+            receipts: sum.receipts,
+          ),
       ],
       money: [
         for (final MapEntry(key: (day, percent), value: sum) in money.entries)
@@ -162,7 +176,7 @@ class DemoTillFigures {
   /// The entries of the closed days: the money in the drawer and by card, what moved in the drawer, the count's difference,
   /// and the sales by rate, goods apart where the chart has an account for them. A correction of a closed day is an entry of
   /// its own.
-  List<Posting> postings(PostingBook book, String Function(num percent) groupOf) => [
+  List<Posting> postings(DemoTillAccounts book, String Function(num percent) groupOf) => [
     for (final d in _drawer?.closedDays ?? const <DayReport>[]) _day(d, book, groupOf),
     for (final r in _finished)
       if (r.kind == 'correction' && _closed(r.number, _dayOf(r), sale: false))
@@ -180,7 +194,7 @@ class DemoTillFigures {
   ];
 
   /// The entry of the closed day [d].
-  Posting _day(DayReport d, PostingBook book, String Function(num percent) groupOf) {
+  Posting _day(DayReport d, DemoTillAccounts book, String Function(num percent) groupOf) {
     final day = DateTime.parse(d.businessDate);
     final numbers = _drawer!.receiptsOf(d.dayCloseId);
     final sold = [for (final r in _finished) if (numbers.contains(r.number)) ..._soldOn(r)];
@@ -205,13 +219,22 @@ class DemoTillFigures {
     );
   }
 
-  /// [minor] on the account of [role], on the debit side when above zero.
-  PostingLine? _line(PostingBook book, BookRole role, int minor, DateTime day, {String? group}) => minor == 0
-      ? null
-      : postingLine(role, book.code(role, day, qualifier: group), AccountingAmount(_t.currency, minor), debitSide: true, qualifier: group);
+  /// [minor] on the account of [role], on the debit side when above zero; null where there is nothing to book.
+  PostingLine? _line(DemoTillAccounts book, BookRole role, int minor, DateTime day, {String? group}) {
+    final code = minor == 0 ? null : book.code(role, day, qualifier: group);
+    if (code == null) return null;
+    AccountingAmount side(int amount) => AccountingAmount(_t.currency, amount > 0 ? amount : 0);
+    return PostingLine(role: role, qualifier: group, accountCode: code, debit: side(minor), credit: side(-minor));
+  }
 
   /// The revenue and the tax of [sold], one line for each rate and kind.
-  List<PostingLine> _soldLines(List<_Sold> sold, PostingBook book, DateTime day, String Function(num percent) groupOf) {
+  List<PostingLine> _soldLines(
+    List<_Sold> sold,
+    DemoTillAccounts book,
+    DateTime day,
+    String Function(num percent) groupOf,
+  ) {
+    BookRole goodsOn(String group) => book.goodsRole(BookRole.revenueGoods, BookRole.revenue, day, qualifier: group);
     final sums = <(num, bool), ({int net, int tax})>{};
     for (final s in sold) {
       final seen = sums[(s.percent, s.goods)] ?? (net: 0, tax: 0);
@@ -221,7 +244,7 @@ class DemoTillFigures {
       for (final MapEntry(key: (percent, goods), value: sum) in sums.entries) ...[
         ?_line(
           book,
-          goods ? book.goodsRole(BookRole.revenueGoods, BookRole.revenue, day, qualifier: groupOf(percent)) : BookRole.revenue,
+          goods ? goodsOn(groupOf(percent)) : BookRole.revenue,
           -sum.net,
           day,
           group: groupOf(percent),

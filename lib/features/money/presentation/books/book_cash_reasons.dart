@@ -15,5 +15,5 @@ List<CashReason> bookCashReasons(WidgetRef ref, Iterable<BookMapping> mappings) 
     (m) => m.role == BookRole.cashReason && BuiltinCashReason.of(m.qualifier ?? '') == BuiltinCashReason.unknown,
   );
   if (!own) return const [];
-  return ref.watch(cashReasonsProvider(ref.watch(invoicingBusinessProvider).id)).settled ?? const [];
+  return ref.watch(cashReasonsProvider(ref.watch(invoicingBusinessProvider).id)).settled ?? const []; // empty-ok: a reason nobody could read is called by its code
 }

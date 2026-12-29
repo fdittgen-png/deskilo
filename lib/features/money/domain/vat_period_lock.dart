@@ -74,10 +74,6 @@ class VatDeclaredAmount {
   final int grossCents;
   final int netCents;
 }
-
-/// How the id of an amount begins that a till sold on one day; the day follows it, never the id of a receipt.
-const vatTillDocument = 'till:';
-
 /// One amount of a return: the period's own, or a correction of the
 /// filed return [corrects] names.
 class VatReturnAmount {
