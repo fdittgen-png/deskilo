@@ -7,8 +7,8 @@ this one transaction, because posted records refuse a delete and nothing of them
 every other row of every table is still there and that no key anywhere leads to something that is gone. It holds the locks of a writer on
 the rows it takes away and none on a table: nobody waits. The counters of the server stay as high as they are."""
 from lib.business_copy import CannotLook, Refused, lists, literal, quoted
+from lib.business_ids import ids
 from lib.business_move_in import WRITE, switch_triggers_off
-from lib.business_move_proof import ids
 
 # Every key to a table of the business that lies in a table which does not travel, and what the key does when its record goes.
 KEPT_KEYS = """select t.relname, a.attname, c.confdeltype::text

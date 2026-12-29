@@ -18,8 +18,9 @@ import time
 import uuid
 
 from lib.business_copy import CannotLook, Refused, as_data, field, fingerprint, lists, literal, plain, quoted, value
+from lib.business_ids import ids
 from lib.business_move_look import KEYS, ROOM, Copy, asked, room
-from lib.business_move_proof import answered, ids, read_back, tied, without_target
+from lib.business_move_proof import answered, read_back, tied, without_target
 from lib.business_move_rows import NULL, Rows
 
 WRITE = """begin transaction isolation level read committed read write;

@@ -86,6 +86,12 @@ def put(table, column, value):
     rows[0][t['columns'].index(column)] = value
     file.write_text(''.join('\t'.join(row) + '\n' for row in rows))
     t['sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()
+def swap(table, old, new):
+    file = folder / 'tables' / f'{table}.copy'
+    text = file.read_text()
+    assert old in text
+    file.write_text(text.replace(old, new))
+    m['tables'][table]['sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()
 exec(sys.argv[2])
 (folder / 'manifest.json').write_text(json.dumps(m))
 PY
@@ -102,6 +108,7 @@ done
 refused 'a server id written otherwise' 2 'manifest' "m['server'] = m['server'].upper() + ' '"
 refused 'a sum that is none' 2 'manifest' "m['tables']['seats']['sha256'] = 7"
 refused 'a row of another business' 1 'levels.workspace_id' "put('levels', 'workspace_id', '$elsewhere')"
+refused 'a row of a business that is nowhere' 1 'levels.workspace_id' "put('levels', 'workspace_id', '00000000-0000-4000-8000-00000000d0f8')"
 refused 'a setting of the server' 1 'setting_values.workspace_id' "put('setting_values', 'workspace_id', chr(92) + 'N')"
 refused 'another business in a text' 1 'levels.name' "put('levels', 'name', 'of $elsewhere')"
 refused 'a key that leads nowhere' 1 'seats (desk_id)' "put('seats', 'desk_id', '00000000-0000-4000-8000-00000000d0f9')"
@@ -117,6 +124,13 @@ refused 'a person of this server in a stamp' 1 'levels.created_by_user' "put('le
 refused 'a person of this server in a kept column' 1 'setting_values.changed_by' "put('setting_values', 'changed_by', '$stranger')"
 refused 'a person of this server in a text' 1 'levels.name' "put('levels', 'name', 'by $stranger')"
 refused 'a person of this server in a row that waits' 1 'workspace_favorites' "put('workspace_favorites', 'user_id', '$stranger')"
+refused 'a member with the id of an account of this server' 1 'members.user_id' "swap('members', '$anna', '$stranger')"
+refused 'the same id in capitals in a text' 1 'levels.name' "put('levels', 'name', 'by ' + '$stranger'.upper())"
+refused 'the same id without hyphens in a text' 1 'levels.name' "put('levels', 'name', 'by{' + '$stranger'.replace('-', '') + '}')"
+refused 'the same id written with an escape' 1 'setting_values.value' "put('setting_values', 'value', chr(34) + chr(92) * 2 + 'u0030' + '$stranger'[1:].upper() + chr(34))"
+refused 'another business in capitals in a text' 1 'levels.name' "put('levels', 'name', 'of ' + '$elsewhere'.upper())"
+refused 'an id in capitals where an id stands' 2 'levels.created_by_user' "put('levels', 'created_by_user', '$stranger'.upper())"
+refused 'an id without hyphens in a row that waits' 2 'workspace_favorites.user_id' "swap('workspace_favorites', '$anna', '$stranger'.replace('-', ''))"
 # A connection that breaks while the rows go in.
 mkdir "$scratch/bin"
 printf '#!/bin/sh\nsed -u "/^copy public..seats/q" | "%s" "$@"\n' "$(command -v psql)" > "$scratch/bin/psql"

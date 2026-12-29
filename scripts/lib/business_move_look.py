@@ -12,8 +12,9 @@ from pathlib import Path
 import re
 import stat
 
-from lib.business_manifest import whole
 from lib.business_copy import COLUMNS, CannotLook, as_data, fingerprint, lists, literal, parts_of, plain, quoted, value
+from lib.business_ids import Strangers, as_written, ids_in
+from lib.business_manifest import whole
 
 # So many rows go into one question, and so many bytes are a manifest: today's has less than one million.
 ROWS, MANIFEST = 5000, 16_000_000
@@ -133,6 +134,23 @@ class Copy:
         """Whether the copy has rows of [table] with all these columns."""
         return table in self.tables and set(columns) <= set(self.tables[table]['columns'])
 
+    def named(self):
+        """Each field of the copy that holds ids, as it came: its column and the ids. A column of ids holds them as the database writes
+        them, or the copy is refused: the same id in another form would be missed by whoever compares it."""
+        for table, held in self.tables.items():
+            digest = hashlib.sha256()
+            with open(self.folder / 'tables' / f'{table}.copy', encoding='utf-8', newline='\n') as file:
+                for line in file:
+                    digest.update(line.encode())
+                    for name, kind, text in zip(held['columns'], held['types'], line.rstrip('\n').split('\t')):
+                        if not as_written(kind, text):
+                            raise CannotLook(f'{table}.{name} holds an id in a form no copy has: make a new copy')
+                        found = ids_in(text)
+                        if found:
+                            yield f'{table}.{name}', found
+            if digest.hexdigest() != self.manifest['tables'][table]['sha256']:
+                raise CannotLook(f'{table} changed while it was read: start again')
+
     def rows(self, table, columns):
         """The distinct values of [columns], up to ROWS at a time, as text or None. Rows without any value are left out."""
         places, seen, chunk = [self.tables[table]['columns'].index(c) for c in columns], set(), []
@@ -211,10 +229,16 @@ def room(there):
         yield f"the server is full: {there['count']} of {there['limit']} businesses; its operator makes room"
 
 
-def inside(db, copy):
+def strangers(db, copy, owner):
+    """What the copy, as it came and before anything of it is changed, names of this server that is not its own."""
+    here = Strangers(db, copy.manifest['businesses'], owner)
+    return sorted({f'{place} {said}' for place, held in copy.named() for said in here.among(held)})
+
+
+def inside(db, copy, owner):
     """What the server says to the rows of the copy: room, ids and names. Returns what is missing and what is good to know."""
     rows = lambda sql: [json.loads(line) for line in db.ask(sql)]
-    missing, notes = list(room(rows(ROOM)[0])), []
+    missing, notes = [*strangers(db, copy, owner), *room(rows(ROOM)[0])], []
     same = counted(db, taken(copy, rows(INDEXES)))
     if 'workspaces (id)' in same:
         # Every other id is taken as well then; one line says it.
@@ -239,7 +263,7 @@ def asked(db, copy, owner):
         notes.append('room, ids and names are looked at once both servers have the same version')
     else:
         copy.fits_catalogue(there)
-        missing, notes = inside(db, copy)
+        missing, notes = inside(db, copy, owner)
     if not there['owner']:
         missing.append('no confirmed sign-in with the user id given as --owner: the owner signs up on the server first' if owner else
                        "the owner's sign-in on the server is not named: the owner signs up there, then --owner USER_ID")

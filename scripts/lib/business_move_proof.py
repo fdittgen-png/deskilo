@@ -6,35 +6,18 @@ import json
 
 import links_of_a_business as links
 from lib.business_copy import CannotLook, answers, as_data, computed, literal, quoted
-from lib.business_move_rows import OF_THE_MOVE, STAMPS, UUID, printed
-
-
-
-def ids(values):
-    """SQL for a list of ids."""
-    return 'array[' + ', '.join(map(literal, values)) + ']::uuid[]'
-
-
-def met_here(talk, rows):
-    """The ids of this server that no row of the copy may hold: its other businesses, and its accounts but the owner's."""
-    others = set(talk.ask(f'select id from public.workspaces where id <> all({ids(rows.rooms)});'))
-    return others, set(talk.ask('select id from auth.users;')) - {rows.owner}
+from lib.business_ids import Strangers, ids, ids_in
+from lib.business_move_rows import OF_THE_MOVE, STAMPS, printed
 
 
 def read_back(talk, rows):
     """Reads every row of the business again and compares it with what was to be written. Returns one line for each fault. In every
     field, whatever its name, it looks for another business of this server, for an account of this server, which would seem to have done
-    what somebody else did, and for an old sign-in where no list expects one."""
+    what somebody else did, and for an old sign-in where no list expects one. The copy as it came was asked the first two already
+    (strangers in business_move_look.py); this is the second look, at what stands in the tables."""
     rule, rooms, faults = rows.copy.rule, ids(rows.rooms), []
-    others, accounts = met_here(talk, rows)
-    foreign, stop = others | accounts, set()
-
-    def said(place, held):
-        """Notes at [place] which kind of foreign id [held] has."""
-        if held & others:
-            stop.add(f'{place} names another business of this server')
-        if held & accounts:
-            stop.add(f'{place} names an account of this server that is not the owner: a business whose people have accounts here is not taken')
+    here_too = Strangers(talk, rows.rooms, rows.owner)
+    foreign, stop = here_too.businesses | here_too.accounts, set()
     for table in rule.copied():
         columns = rows.written_columns(table)
         here = rule.condition(table, rooms)
@@ -43,11 +26,11 @@ def read_back(talk, rows):
         found = Counter()
         for line in talk.lines(f"copy (select {', '.join(map(quoted, columns))} from public.{quoted(table)} where {here}) to stdout;\n"):
             found[printed(line)] += 1
-            met = set(UUID.findall(line.decode()))
+            met = ids_in(line.decode())
             if not met.isdisjoint(rows.old_users) or not met.isdisjoint(foreign):
                 for name, text in zip(columns, line.decode().rstrip('\n').split('\t')):
-                    held = set(UUID.findall(text))
-                    said(f'{table}.{name}', held)
+                    held = ids_in(text)
+                    stop.update(f'{table}.{name} {said}' for said in here_too.among(held))
                     if not held & rows.old_users or name in STAMPS or f'{table}.{name}' in rule.changes and rows.owner in held:
                         continue
                     if f'{table}.{name}' not in rule.keeps_person:
@@ -57,7 +40,7 @@ def read_back(talk, rows):
         if apart:
             faults.append(f'{table}: {apart} row(s) are not as they were copied')
     for _, table, _, record in rows.waiting:
-        said(f'{table}, a row that waits,', set(UUID.findall(json.dumps(record))))
+        stop.update(f'{table}, a row that waits, {said}' for said in here_too.among(ids_in(json.dumps(record))))
     return faults + sorted(stop)
 
 

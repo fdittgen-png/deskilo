@@ -13,8 +13,8 @@ import re
 import uuid
 
 from lib.business_copy import LINE, NULL, CannotLook, Refused, field, in_a_copy, value
+from lib.business_ids import ids_in
 
-UUID = re.compile(r'[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}')
 STAMPS = ('created_by_user', 'modified_by_user')
 # The tables this move writes itself; the lines of earlier moves travel like any other.
 OF_THE_MOVE = ('business_moves', 'record_origins', 'moved_people', 'moved_people_places', 'moved_rows_waiting')
@@ -157,8 +157,8 @@ class Rows:
         for record in self.records(table):
             rows += 1
             room = self._room(table, record)
-            self.old_users.update(record[n] for n in (*people, *STAMPS) if record.get(n, NULL) != NULL)
-            self.old_users.update(found for n in noted for found in UUID.findall(record[n]))
+            for n in (*people, *noted, *STAMPS):
+                self.old_users |= ids_in(record.get(n, NULL))
             waits, person = self._waits(table, record, names)
             if waits:
                 self.waiting.append((room, table, person, {n: value(record[n]) for n in names}))
