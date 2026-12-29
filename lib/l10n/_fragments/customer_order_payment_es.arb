@@ -15,5 +15,26 @@
   "orderAssignAdvance": "Asignar {amount} a esta factura",
   "orderAdvanceTooHigh": "Los pagos de un pedido nunca superan su total. Aún se pueden registrar {amount}.",
   "orderAdvanceVatHint": "El IVA de este dinero puede devengarse en cuanto se recibe. La aplicación no emite ningún documento para ello en su país. Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura.",
-  "orderAdvanceHint": "Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura."
+  "orderAdvanceHint": "Una vez confirmado, este pago es un saldo a favor en la cuenta del cliente, que asignará más tarde a la factura.",
+  "orderPaymentGivenUp": "{paid} pagados, {givenUp} condonados",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositGivenUp": "Pagada en parte, {amount} condonados",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

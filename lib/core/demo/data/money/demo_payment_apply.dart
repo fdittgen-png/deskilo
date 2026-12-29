@@ -192,17 +192,68 @@ int demoAccountLeft(Invoice document, InvoiceMatch? match, {required int kept}) 
   return match.settles == MatchResolution.refunded ? min(0, document.totalCents + match.paidCents.abs()) : 0;
 }
 
-/// What is still due on [invoice] in the demo, as `invoice_still_due_cents`: the total less what is settled, less the
-/// payments that await approval, never below zero.
-int demoStillDue(DemoMoney m, Invoice invoice) {
-  final match = m.invoiceMatchesStore[invoice.id];
-  final waiting = match != null && match.pending
-      ? match.paidCents
-      : (m.invoiceMatchPaymentsStore[invoice.id] ?? const <InvoiceMatch>[])
-            .where((p) => p.pending)
-            .fold(0, (sum, p) => sum + p.paidCents);
-  return max(0, invoice.totalCents - demoSettledCents(m, invoice) - waiting);
+/// The one balance of a document in the demo, as `invoice_balance` answers it on the server. Of an invoice: what of its
+/// [total] was [paid] by a confirmed payment, given up, waits for approval, and may still be collected. Of a credit
+/// note: what is to be paid back, and what of a payout waits.
+typedef DemoInvoiceBalance = ({
+  int total,
+  int paid,
+  int givenUp,
+  int waiting,
+  int toCollect,
+  int toPayBack,
+  int payoutWaiting,
+});
+
+/// The balance of [document] in the demo: the only place there that works these figures out.
+DemoInvoiceBalance demoInvoiceBalance(DemoMoney m, Invoice document) {
+  final match = m.invoiceMatchesStore[document.id];
+  final counts = !document.isVoided && document.settledByInvoiceId == null;
+  if (document.totalCents < 0) {
+    final waits = counts && match != null && match.pending && match.settles == MatchResolution.refunded;
+    final first = waits ? match.paidCents.abs() : 0;
+    // the first payout waits as the match too, and is off what is due already; every further one is its part alone
+    final recorded = m.creditNoteRefundsStore[document.id] ?? const <CreditNoteRefund>[];
+    final parts = recorded.where((p) => counts && p.pending).fold(0, (sum, p) => sum + p.amountCents);
+    final further = max(0, parts - first);
+    return (
+      total: 0,
+      paid: 0,
+      givenUp: 0,
+      waiting: 0,
+      toCollect: 0,
+      toPayBack: max(0, demoRefundDue(m, document) - further),
+      payoutWaiting: first + further,
+    );
+  }
+  final credited = _creditNotesOf(m, document).fold(0, (sum, c) => sum - c.totalCents);
+  final settled = demoSettledCents(m, document);
+  // The first payment waits as the match itself, a further one as a row beside it: each counts once.
+  final waiting = switch (match) {
+    _ when !counts => 0,
+    final first? when first.pending => first.paidCents,
+    _ => (m.invoiceMatchPaymentsStore[document.id] ?? const <InvoiceMatch>[])
+        .where((p) => p.pending)
+        .fold(0, (sum, p) => sum + p.paidCents),
+  };
+  final rest = counts ? max(0, document.totalCents - settled - waiting) : 0;
+  final givenUp = match?.writeoffAt != null;
+  // What a payment that waits leaves as a credit is booked with it, and is not off what was paid.
+  final keptWaiting = match != null && match.pending ? demoKeptCredit(m, document.id) : 0;
+  return (
+    total: document.totalCents - credited,
+    paid: settled - credited + keptWaiting,
+    givenUp: givenUp ? rest : 0,
+    waiting: waiting,
+    toCollect: givenUp ? 0 : rest,
+    toPayBack: 0,
+    payoutWaiting: 0,
+  );
 }
+
+/// What may still be collected on [invoice] in the demo, as `invoice_still_due_cents`: nothing of a rest that was given
+/// up, and nothing of a payment that awaits approval.
+int demoStillDue(DemoMoney m, Invoice invoice) => demoInvoiceBalance(m, invoice).toCollect;
 
 /// What is to be paid back on credit note [note] in the demo, as `credit_note_refund_due_cents`: what its invoice has
 /// beyond its total, the newest credit note first, at most its own amount. One that names no invoice, or whose invoice a

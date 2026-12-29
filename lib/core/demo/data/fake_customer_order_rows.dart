@@ -63,6 +63,9 @@ class DemoOrderRow {
   /// What credit notes that stand took off the order's invoice, in minor units, and whether that invoice was cancelled;
   /// only a seed sets them, as [paidMinor].
   int creditedMinor = 0;
+
+  /// What of the order's invoice was given up after a part was paid, in minor units; only a seed sets it.
+  int givenUpMinor = 0;
   bool invoiceVoided = false;
 
   /// The payments recorded from the order before its invoice, the first one first.
@@ -93,20 +96,24 @@ class DemoOrderRow {
 
   Map<String, Object?> get _invoicePaymentJson {
     final i = invoice;
-    if (i == null) return {'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0};
+    if (i == null) return {'state': 'none', 'invoice_id': null, 'paid_minor': 0, 'open_minor': 0, 'given_up_minor': 0};
     final total = totalInForce;
     final owed = invoiceVoided ? 0 : total - creditedMinor.clamp(0, total);
     final paid = paidMinor.clamp(0, owed);
+    final givenUp = givenUpMinor.clamp(0, owed - paid);
+    final open = owed - paid - givenUp;
     return {
-      'state': switch (owed - paid) {
+      'state': switch (open) {
         _ when invoiceVoided => 'void',
         _ when creditedMinor > 0 && owed == 0 => 'credited',
+        0 when givenUp > 0 => 'given_up',
         0 => 'paid',
         _ => paid == 0 ? 'unpaid' : 'partly',
       },
       'invoice_id': i.id,
       'paid_minor': paid,
-      'open_minor': owed - paid,
+      'open_minor': open,
+      'given_up_minor': givenUp,
     };
   }
 }

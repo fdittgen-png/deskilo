@@ -135,6 +135,7 @@ class BusinessDetailSheet extends ConsumerWidget {
               lines: [
                 Text(r.memberName),
                 Text(l10n.myBusinessIssued(format.dates(DateShape.date).format(format.wall(r.issuedAt)))),
+                if (r.refundWaitingCents != 0) Text('${l10n.myBusinessRefundWaits} · ${money.formatMinor(r.refundWaitingCents)}'),
               ],
             ),
           ),

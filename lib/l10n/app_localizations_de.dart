@@ -32191,6 +32191,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Angehalten: keine Mahnung geht hinaus, bis Sie sie freigeben';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Eine weitere Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'Eine Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
+
+  @override
   String get invoicePageNowRefund => 'Der Betrieb schuldet diese Erstattung';
 
   @override
@@ -41770,6 +41778,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myBusinessReceived => 'Eingegangen, noch nicht zugeordnet';
 
   @override
+  String get myBusinessRefundWaits => 'Auszahlung wartet auf Freigabe';
+
+  @override
   String get myBusinessRefunds => 'Rückerstattungen an Kunden';
 
   @override
@@ -43460,6 +43471,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Zurück zum Auftrag';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid bezahlt, $givenUp erlassen';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -49103,6 +49119,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesTitle => 'Profile';
 
   @override
+  String get projectDocumentGivenUp => 'Rest erlassen';
+
+  @override
   String get projectMilestoneAccept => 'Abnahme eintragen';
 
   @override
@@ -52432,6 +52451,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Teilweise bezahlt, $amount erlassen';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -56111,6 +56135,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Dieser Kauf endete unbezahlt: Es gibt nichts zu widerrufen.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Eine Zahlung zu dieser Rechnung wartet auf ihre Freigabe. Geben Sie sie zuerst frei oder lehnen Sie sie ab, dann können Sie den Rest erlassen.';
 
   @override
   String get regionalClock => 'Uhr';

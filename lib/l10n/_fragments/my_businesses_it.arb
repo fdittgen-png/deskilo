@@ -19,5 +19,6 @@
   "myBusinessPayablesUnavailable": "Ciò che questa attività deve pagare non ha potuto essere letto. Non significa che non vi sia nulla da pagare.",
   "myBusinessIssued": "Emessa il {date}",
   "myBusinessDetailEmpty": "Nessuna riga.",
-  "myBusinessDetailRefused": "Non è consentito leggere queste righe."
+  "myBusinessDetailRefused": "Non è consentito leggere queste righe.",
+  "myBusinessRefundWaits": "Rimborso in attesa di approvazione"
 }

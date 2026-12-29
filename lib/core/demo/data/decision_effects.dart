@@ -10,6 +10,7 @@
 // A payout of a credit note is paid when it is approved, and can be asked
 // for again when it is refused. A payment matched to an invoice counts when it
 // is approved, and goes with the credit it kept when it is refused.
+// The rest of an invoice is given up when that is approved.
 // A decided price deal applies or ends, and one taken back ends (0137).
 // Effects the Demo does not hold a store for stay the request's status,
 // named in the audit.
@@ -20,6 +21,7 @@ import 'package:deskilo/features/reservations/domain/reservation.dart';
 import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
 import '../demo_fixture.dart';
@@ -28,7 +30,7 @@ import 'demo_booking_refusal.dart';
 import 'demo_money.dart';
 import 'event_repository.dart';
 import 'money/demo_credit_note_refund.dart';
-import 'money/demo_payment_apply.dart' show demoStillDue;
+import 'money/demo_payment_apply.dart' show demoInvoiceBalance, demoStillDue;
 import 'money/demo_waiting_match.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
@@ -107,11 +109,15 @@ void wireDecisionEffects(
 
   events
     ..beforeRejecting = ((e) => demoRefuseTakenCredit(money, e))
-    ..beforeConfirming = ((e) => demoRefuseClosedPayment(money, e))
+    ..beforeConfirming = ((e) {
+      demoRefuseClosedPayment(money, e);
+      _refuseWaitingWriteOff(money, e);
+    })
     ..onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
     _refundDecided(money, e, accepted: accepted);
     demoMatchDecided(money, e, accepted: accepted);
+    _writeOffDecided(money, e, accepted: accepted);
     if (!accepted) {
       // A refusal frees what the request held, and ends a waiting join.
       cancel(e.reservationId, const {ReservationStatus.reserved, ReservationStatus.checkedIn});
@@ -161,6 +167,34 @@ void _refundDecided(DemoMoney money, WorkspaceEvent e, {required bool accepted})
   if (e.type == EventType.invoicePayment && e.payload['resolution'] == MatchResolution.refunded.wire) {
     demoRefundPartDecided(money, e.payload['invoice_id'], accepted: accepted);
   }
+}
+
+/// The invoice whose rest [request] asks to give up; null for a request of another kind.
+Invoice? _writtenOff(DemoMoney m, WorkspaceEvent request) => request.type != EventType.invoiceWriteoff
+    ? null
+    : m.invoices.where((i) => i.id == request.payload['invoice_id']).firstOrNull;
+
+/// Refuses (DKI17) to approve the write-off [request] while a payment of its invoice waits, which may have come after the
+/// request: it goes on waiting until that payment is decided.
+void _refuseWaitingWriteOff(DemoMoney m, WorkspaceEvent request) {
+  final invoice = _writtenOff(m, request);
+  if (invoice == null) return;
+  final waiting = demoInvoiceBalance(m, invoice).waiting;
+  if (waiting <= 0) return;
+  throw PostgrestException(
+    message: 'a payment of this invoice waits for its approval',
+    code: DkCode.dki17,
+    details: '{"waiting_cents": $waiting}',
+  );
+}
+
+/// Gives up the rest of the invoice of [request] when it is approved: its match says since when. A match that was paid
+/// whole meanwhile, or whose rest was given up already, stays as it is, and so does every match when it is refused.
+void _writeOffDecided(DemoMoney m, WorkspaceEvent request, {required bool accepted}) {
+  final invoice = accepted ? _writtenOff(m, request) : null;
+  final match = invoice == null ? null : m.invoiceMatchesStore[invoice.id];
+  if (match == null || match.settles != MatchResolution.underAccepted || match.writeoffAt != null) return;
+  m.invoiceMatchesStore[match.invoiceId] = match.copyWith(writeoffAt: m.clock());
 }
 
 /// A change of plan waits in [events] where the business has a rule for it, as

@@ -1702,7 +1702,7 @@ L'entreprise doit de l'argent à un client sur un avoir. Vous enregistrez combie
 
 - Le reste demeure ouvert. L'avoir reste dans **Rembourser les avoirs** jusqu'à ce que tout soit remboursé. Sa page cite chaque partie avec son montant, son jour et son mode.
 - DesKilo enregistre le remboursement, mais n'envoie pas l'argent. Faites le virement auprès de votre banque.
-- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](help:user.validation.overview). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir.
+- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](help:user.validation.overview). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir. En attendant, l'avoir reste dans la liste de ce que doivent les clients, avec le remboursement qui attend ; il la quitte une fois tout remboursé.
 - Le seuil **Seulement au-delà de ce montant** compte toutes les parties d'un avoir ensemble. Même une petite partie demande donc la validation dès que les parties atteignent le seuil.
 
 **Voir aussi:** [Avoirs](help:user.money.invoices.credit-note) · [Garder le montant en crédit](help:user.money.invoices.keep-credit)
@@ -1777,6 +1777,8 @@ Votre client a accepté un devis et règle une partie avant que vous commenciez.
 **Ce que dit le devis.** Le devis montre **Acompte** avec son montant et sa facture, qui s'ouvre de là. La commande le liste sous **Acomptes**, avec sa TVA. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, **Un paiement attend une validation.** ou le jour du paiement.
 
 **S'il n'est pas payé.** Le reste ne peut être facturé qu'une fois l'acompte entièrement payé. D'ici là, **Vérifier la facture** dit ce qui reste dû et propose deux issues : **Enregistrer un paiement**, ou **Annuler la facture d’acompte** par un avoir. Ensuite vous facturez le tout, ou vous demandez un nouvel acompte. Si un paiement attend une validation, il doit d'abord être validé.
+
+**Quand son reste est abandonné.** Le client a payé une partie de l'acompte, et **Passer le reste en perte** sur sa facture a été validé. La commande nomme alors les deux montants, par exemple « 40,00 payés, 60,00 abandonnés », plus rien n'est réclamé et le reste de la commande peut être facturé. La facture finale déduit l'acompte entier, pas seulement ce qui a été payé : la part abandonnée est une perte de votre entreprise, le client ne la doit plus.
 
 **Le rendre.** Tant que le reste n'est pas facturé, émettez un avoir sur la facture d'acompte et remboursez l'argent. Ensuite, la facture finale est créditée d'abord : tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l'acompte. La facture d'acompte peut alors être créditée.
 

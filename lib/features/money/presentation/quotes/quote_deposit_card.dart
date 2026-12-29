@@ -72,6 +72,7 @@ String? depositPaymentWords(BuildContext context, QuoteDeposit deposit) {
     (QuoteDepositState.awaitingApproval, _, _) => l10n.quoteDepositAwaiting,
     (QuoteDepositState.paid, _, final day?) => l10n.quoteDepositPaidOn(quoteDate(context, day)),
     (QuoteDepositState.paid, _, null) => l10n.quoteDepositPaid,
+    (QuoteDepositState.givenUp, _, _) => l10n.quoteDepositGivenUp(_depositMoney(context, deposit, deposit.givenUpCents)),
     (QuoteDepositState.unknown, _, _) => null,
   };
 }

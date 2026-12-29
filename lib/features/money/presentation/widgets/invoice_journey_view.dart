@@ -16,6 +16,7 @@ import '../../../events/providers/event_providers.dart';
 import '../../../workspace/domain/workspace_feature.dart';
 import '../../../workspace/providers/workspace_providers.dart';
 import '../../providers/money_providers.dart';
+import '../../providers/pay_back_providers.dart' show furtherPaymentsKnownProvider;
 import '../invoice_journey.dart';
 import '../invoice_status.dart';
 import '../invoicing/receivables_adapter.dart';
@@ -103,6 +104,7 @@ InvoiceJourney? _journey(
         match,
         events ?? const [],
         memberHasLogin: !withoutLogin.contains(invoice.memberId),
+        partWaiting: ref.watch(furtherPaymentsKnownProvider).contains(invoice.id),
       ),
       // empty-ok: until the archive is read, no credit note is known
       invoices ?? const [],
@@ -409,12 +411,14 @@ final invoiceEventFactsProvider =
       (ref) {
         final events = ref.watch(eventsProvider).value ?? const []; // empty-ok: a failed read is the source `declarations`, whose figures and actions the invoicing screens withhold
         final withoutLogin = ref.watch(_membersWithoutLoginProvider);
+        final further = ref.watch(furtherPaymentsKnownProvider);
         return (invoice, match) => (
           journey: journeyFactsOf(
             invoice,
             match,
             events,
             memberHasLogin: !withoutLogin.contains(invoice.memberId),
+            partWaiting: further.contains(invoice.id),
           ),
           declaration: declarationOf(invoice, events),
         );

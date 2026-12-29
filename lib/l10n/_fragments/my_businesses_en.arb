@@ -84,5 +84,9 @@
   "myBusinessDetailRefused": "You may not read these rows.",
   "@myBusinessDetailRefused": {
     "description": "Me › My businesses: the rows behind a figure (#4167)"
+  },
+  "myBusinessRefundWaits": "Payout waits for approval",
+  "@myBusinessRefundWaits": {
+    "description": "Me › My businesses: what the business pays back to its customers and what still waits for its approval, beside its amount"
   }
 }

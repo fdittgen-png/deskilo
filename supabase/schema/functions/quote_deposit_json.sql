@@ -9,20 +9,23 @@ AS $function$
   select jsonb_build_object(
            'invoice_id', i.id, 'number', i.number, 'percent', d.percent, 'amount_minor', d.amount_minor,
            'net_minor', a.net, 'vat_minor', d.amount_minor - a.net, 'currency', d.currency,
-           'credited_minor', c.credited, 'due_minor', s.due,
-           'state', case when s.due <= 0 then 'paid' when q.awaiting then 'awaiting_approval'
+           'credited_minor', c.credited, 'due_minor', s.due, 'given_up_minor', b.given_up,
+           'state', case when s.due <= 0 and b.given_up > 0 then 'given_up' when s.due <= 0 then 'paid'
+                         when q.awaiting then 'awaiting_approval'
                          when s.due < d.amount_minor - c.credited then 'partly' else 'unpaid' end,
            'asked_on', (d.asked_at at time zone w.timezone)::date, 'due_on', i.due_on,
-           'paid_on', case when s.due <= 0 then (p.paid_at at time zone w.timezone)::date end)
+           'paid_on', case when s.due <= 0 and b.given_up = 0 then (p.paid_at at time zone w.timezone)::date end)
     from public.quote_deposit_standing(p_quote_id) d
     join public.invoices i on i.id = d.invoice_id
     join public.workspaces w on w.id = d.workspace_id
     cross join lateral (select sum(public.invoice_line_net_cents(l))::bigint as net from jsonb_array_elements(i.lines) l) a
     cross join lateral (select coalesce(-sum(n.total_cents), 0)::bigint as credited from public.invoices n
                          where n.workspace_id = i.workspace_id and n.credit_of_invoice_id = i.id and n.voided_at is null) c
-    cross join lateral (select greatest(i.total_cents - public.invoice_settled_cents(i.id), 0)::bigint as due) s
-    -- a match that awaits its approval, or a payment recorded for this invoice that nobody has decided yet
-    cross join lateral (select public.invoice_still_due_cents(i.id) <= 0 or exists (
+    cross join lateral public.invoice_balance(i.id) b
+    -- what was neither paid nor given up
+    cross join lateral (select greatest(b.total - b.paid - b.given_up, 0)::bigint as due) s
+    -- payments that await their approval cover the rest, or a payment was recorded for this invoice that nobody has decided yet
+    cross join lateral (select (b.waiting > 0 and b.to_collect <= 0) or exists (
         select 1 from public.events e
          where e.workspace_id = i.workspace_id and e.type = 'payment' and e.status = 'pending'
            and e.payload -> 'claim' @> jsonb_build_array(jsonb_build_object('invoice_id', i.id))) as awaiting) q

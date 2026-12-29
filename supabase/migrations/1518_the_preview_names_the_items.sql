@@ -159,4 +159,4 @@ select pg_temp.patch('public.item_group_assign_core(uuid, uuid, uuid, uuid, inte
 ']
 ]);
 
-select public.set_deskilo_schema_version(1517);
+select public.set_deskilo_schema_version(1518);

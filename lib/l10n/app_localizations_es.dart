@@ -32077,6 +32077,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'En pausa: no sale ningún recordatorio hasta que la libere';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Otro pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'Un pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.';
+
+  @override
   String get invoicePageNowRefund => 'La empresa debe este reembolso';
 
   @override
@@ -41633,6 +41641,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myBusinessReceived => 'Recibido, aún sin conciliar';
 
   @override
+  String get myBusinessRefundWaits => 'Devolución a la espera de aprobación';
+
+  @override
   String get myBusinessRefunds => 'Reembolsos debidos a clientes';
 
   @override
@@ -43318,6 +43329,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Volver al pedido';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid pagados, $givenUp condonados';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -48948,6 +48964,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get profilesTitle => 'Perfiles';
 
   @override
+  String get projectDocumentGivenUp => 'Resto condonado';
+
+  @override
   String get projectMilestoneAccept => 'Registrar la aceptación';
 
   @override
@@ -52257,6 +52276,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Pagada en parte, $amount condonados';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -55927,6 +55951,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Esta compra terminó sin pagarse: no hay nada de lo que desistir.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Un pago de esta factura espera su aprobación. Apruébelo o rechácelo primero; después podrá condonar el resto.';
 
   @override
   String get regionalClock => 'Reloj';
