@@ -3850,6 +3850,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{Match 1 invoice to its payment} other{Match {count} invoices to their payments}}'**
   String attentionMatchPayments(int count);
 
+  /// A line under What needs you, for the owner of a business that moved.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records of {business} are still on this server. Delete them?'**
+  String attentionOldRecords(String business);
+
   /// a connection with a business on another server waits for this side
   ///
   /// In en, this message translates to:
@@ -63000,6 +63006,36 @@ abstract class AppLocalizations {
   /// **'This waits until it is connected again: {names}.'**
   String moveRunWaits(String names);
 
+  /// On the personal page: a business the person opened last has moved and is not here any more.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} has moved to another server.'**
+  String movedGoneNotice(String business);
+
+  /// The button of that notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Where it is now'**
+  String get movedGoneShow;
+
+  /// For a member of a moved business: the owner will be asked, or was asked, on this day.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date} on, the owner is asked whether the old records on this server may be deleted. Go to the new server before that.'**
+  String movedRecordsAsked(String date);
+
+  /// For a member of a moved business: the old records are deleted on this day.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records on this server are deleted from {date} on. After that your code does not work any more. Go to the new server before.'**
+  String movedRecordsGo(String date);
+
+  /// For a member who has not come when the old records are gone.
+  ///
+  /// In en, this message translates to:
+  /// **'If you have not come yet, ask the owner of the business to let you in.'**
+  String get movedRecordsGone;
+
   /// In movedValueSentence: whether the item is active.
   ///
   /// In en, this message translates to:
@@ -64865,6 +64901,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Office reservations'**
   String get officeSupplementLabel;
+
+  /// The owner agreed; the day of the deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed. The old records are deleted from {date} on, during the night. Until then you can take it back.'**
+  String oldRecordsAgreed(String date);
+
+  /// The question to the owner.
+  ///
+  /// In en, this message translates to:
+  /// **'May the old records be deleted? If you do not answer, they stay.'**
+  String get oldRecordsAsk;
+
+  /// The button that takes the yes back.
+  ///
+  /// In en, this message translates to:
+  /// **'Take my yes back'**
+  String get oldRecordsBack;
+
+  /// What the last copy for the new server held.
+  ///
+  /// In en, this message translates to:
+  /// **'Last copy for the new server: {date}, records: {rows}, files: {files}.'**
+  String oldRecordsCopy(String date, String rows, String files);
+
+  /// What the file of the owner holds; the count is the number of lines.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{This server alone knows one line} other{This server alone knows {count} lines}} from the time after the last copy: who read which record, and payments that came late.'**
+  String oldRecordsFile(int count);
+
+  /// The file was not handed out.
+  ///
+  /// In en, this message translates to:
+  /// **'The file was not saved. Try again.'**
+  String get oldRecordsFileFailed;
+
+  /// Why the yes waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Before you say yes, save this file or say that you do not need it.'**
+  String get oldRecordsFileFirst;
+
+  /// The file was saved or is not needed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file is settled: it was saved, or you do not need it.'**
+  String get oldRecordsFileReady;
+
+  /// The button that saves the file.
+  ///
+  /// In en, this message translates to:
+  /// **'Save the file'**
+  String get oldRecordsFileSave;
+
+  /// The button of an owner who does not need the file.
+  ///
+  /// In en, this message translates to:
+  /// **'I do not need it'**
+  String get oldRecordsFileSkip;
+
+  /// What a deletion takes away.
+  ///
+  /// In en, this message translates to:
+  /// **'What goes: customers, members, bookings, invoices, payments, files and keys of this business. This is final: nobody can bring it back.'**
+  String get oldRecordsGoes;
+
+  /// The deletion runs or is done.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records on this server are being deleted, or are gone already. The business is at {address}.'**
+  String oldRecordsGone(String address);
+
+  /// Said after a no, or after a yes was taken back.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records stay. You are asked again on {date}.'**
+  String oldRecordsKept(String date);
+
+  /// The field in which the owner types the name of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the business'**
+  String get oldRecordsName;
+
+  /// The typed name is not the one of the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the name as it stands here: {business}'**
+  String oldRecordsNameWrong(String business);
+
+  /// The button that keeps the old records.
+  ///
+  /// In en, this message translates to:
+  /// **'No, keep them'**
+  String get oldRecordsNo;
+
+  /// The business has not moved.
+  ///
+  /// In en, this message translates to:
+  /// **'This business works here. There are no old records of it to delete.'**
+  String get oldRecordsNone;
+
+  /// The step did not reach the server.
+  ///
+  /// In en, this message translates to:
+  /// **'That was not done. Check your connection and try again.'**
+  String get oldRecordsNotDone;
+
+  /// How many people belong to the business on this server.
+  ///
+  /// In en, this message translates to:
+  /// **'People who belong to the business here: {people}. Who has not come yet, you read on the new server.'**
+  String oldRecordsPeople(String people);
+
+  /// What stays after a deletion.
+  ///
+  /// In en, this message translates to:
+  /// **'What stays: the name of the business, where it is now and the day it moved. Partners on this server keep the orders they share with it, and people keep their accounts.'**
+  String get oldRecordsStays;
+
+  /// The title of the page about the old records.
+  ///
+  /// In en, this message translates to:
+  /// **'Old records on this server'**
+  String get oldRecordsTitle;
+
+  /// The server is older than the question.
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not ask about old records yet. Its operator has to update it.'**
+  String get oldRecordsUnknownHere;
+
+  /// When the owner is asked.
+  ///
+  /// In en, this message translates to:
+  /// **'On {date} you are asked whether the old records may be deleted. Without your yes nothing is deleted.'**
+  String oldRecordsWaits(String date);
+
+  /// Where the business is now, and what still lies here.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} is at {address} since {date}. Its old records are still on this server.'**
+  String oldRecordsWhere(String business, String address, String date);
+
+  /// The button that opens the form of the yes, and its title.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, delete them'**
+  String get oldRecordsYes;
+
+  /// What the yes means, in the form.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records are deleted seven days after your yes. Until then you can take it back.'**
+  String get oldRecordsYesText;
 
   /// Leads back to the screen of a row on the last screen
   ///
@@ -82758,6 +82950,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.'**
   String get refusalNothingToRefund;
+
+  /// Refused: the typed name is another one.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the name of the business.'**
+  String get refusalOldName;
+
+  /// Refused: the question has not come yet.
+  ///
+  /// In en, this message translates to:
+  /// **'The question has not come yet. Read this page again on the day it names.'**
+  String get refusalOldNotAsked;
+
+  /// Refused: the business has not moved.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has not moved, or it came back. Its records stay.'**
+  String get refusalOldNotMoved;
+
+  /// Refused: the deletion has begun.
+  ///
+  /// In en, this message translates to:
+  /// **'The old records are being deleted already. This cannot be taken back.'**
+  String get refusalOldRecordsGo;
 
   /// #4170 a sale refused for what the main store holds
   ///

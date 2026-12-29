@@ -16,6 +16,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/backend/connected_installation_providers.dart';
 import '../core/backend/context_client_providers.dart';
+import '../core/navigation/routes.dart';
 import '../core/notifications/notification_taps.dart';
 import '../core/push/notification_reference.dart';
 import '../core/trace/trace_logger.dart';
@@ -63,6 +64,8 @@ class NotificationTapOpener {
         // A connected workspace was selected by its verification already.
         if (source == null) selectLocal(reference.workspaceId);
         go(location);
+      case OpenMovedBusiness(:final workspaceId):
+        go(Routes.businessMovedOf(workspaceId));
       case NeutralLanding(:final reason):
         TraceLogger.instance.log(TraceLevel.info, 'push',
             'notification tap: neutral landing (${reason.name})');

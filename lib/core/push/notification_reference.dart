@@ -14,7 +14,7 @@
 // No Flutter, no client, no provider: the facts arrive as functions.
 import 'package:meta/meta.dart';
 
-import '../navigation/routes.dart' show kHomeAddress;
+import '../navigation/routes.dart' show Routes, kHomeAddress;
 import '../trace/trace_logger.dart';
 
 /// The reference version this build reads (send-push `REFERENCE_VERSION`).
@@ -137,6 +137,7 @@ String notificationLocation(String kind) => switch (kind) {
       'member_note' || 'member_mention' => '/messages',
       'invoice_reminder' || 'invoice_issued' => '/invoices',
       'reservation_cancelled' => '/reserve',
+      'business_moved' || 'old_records_question' || 'old_records_goes' => Routes.businessMoved,
       _ => kHomeAddress,
     };
 
@@ -175,6 +176,13 @@ final class OpenInWorkspace extends TapDestination {
   final NotificationReference reference;
   final String location;
   final String? source;
+}
+
+/// The page of a business that has moved and whose old records are gone here: the account belongs to it no more, and the page still says
+/// where it is.
+final class OpenMovedBusiness extends TapDestination {
+  const OpenMovedBusiness(this.workspaceId);
+  final String workspaceId;
 }
 
 /// The neutral landing: nothing private, nothing of another account.
@@ -226,8 +234,9 @@ Future<TapDestination> resolveNotificationTap(
     final location = notificationLocation(reference.kind);
     if (reference.installationId == known.homeInstallationId) {
       final mine = await known.homeWorkspaceIds();
-      return mine.contains(reference.workspaceId)
-          ? OpenInWorkspace(reference: reference, location: location)
+      if (mine.contains(reference.workspaceId)) return OpenInWorkspace(reference: reference, location: location);
+      return location == Routes.businessMoved
+          ? OpenMovedBusiness(reference.workspaceId)
           : const NeutralLanding(NeutralTapReason.unknownSource);
     }
     final source = await known.connectedSourceOf(reference.installationId);

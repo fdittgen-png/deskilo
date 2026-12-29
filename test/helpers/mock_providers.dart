@@ -5,6 +5,7 @@ import 'dart:ui' show Locale;
 import 'package:deskilo/app/attention_wiring.dart';
 import 'package:deskilo/app/country_coverage_wiring.dart';
 import 'package:deskilo/app/demo_business_move.dart';
+import 'package:deskilo/app/demo_old_records.dart';
 import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/member_roles_wiring.dart';
 import 'package:deskilo/app/opening_route.dart';
@@ -135,6 +136,7 @@ import 'package:deskilo/features/help/providers/help_providers.dart';
 import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
 import 'package:deskilo/features/mcp/providers/business_move_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
+import 'package:deskilo/features/mcp/providers/old_records_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/members/data/in_memory_whatsapp_groups.dart';
 import 'package:deskilo/features/members/domain/whatsapp_group.dart';
@@ -425,6 +427,7 @@ List<Override> standardTestOverrides({
   FakeMcpOnboardingRepository? mcpOnboarding,
   FakeInstanceRepository? instance,
   FakeBusinessMoveRepository? businessMove,
+  FakeOldRecordsRepository? oldRecords,
   FakeRemoteLinks? remoteLinks,
   FakeRemoteOrders? remoteOrders,
   FakeLocalSetupRepository? localSetup,
@@ -716,6 +719,7 @@ List<Override> standardTestOverrides({
         .overrideWithValue(mcpOnboarding ?? FakeMcpOnboardingRepository()),
     instanceRepositoryProvider.overrideWithValue(instance ?? FakeInstanceRepository()),
     businessMoveRepositoryProvider.overrideWithValue(businessMove ?? FakeBusinessMoveRepository()),
+    oldRecordsRepositoryProvider.overrideWithValue(oldRecords ?? FakeOldRecordsRepository()),
     activeMcpTargetProvider
         .overrideWith((ref) => fixedMcpTarget(ref, kTestInstallationId)),
     localSetupRepositoryProvider.overrideWithValue(localSetup ?? FakeLocalSetupRepository()),

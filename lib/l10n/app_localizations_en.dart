@@ -2514,6 +2514,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String attentionOldRecords(String business) {
+    return 'The old records of $business are still on this server. Delete them?';
+  }
+
+  @override
   String get attentionOtherServerAgree =>
       'Agree to a connection with a business on another server';
 
@@ -41223,6 +41228,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String movedGoneNotice(String business) {
+    return '$business has moved to another server.';
+  }
+
+  @override
+  String get movedGoneShow => 'Where it is now';
+
+  @override
+  String movedRecordsAsked(String date) {
+    return 'From $date on, the owner is asked whether the old records on this server may be deleted. Go to the new server before that.';
+  }
+
+  @override
+  String movedRecordsGo(String date) {
+    return 'The old records on this server are deleted from $date on. After that your code does not work any more. Go to the new server before.';
+  }
+
+  @override
+  String get movedRecordsGone =>
+      'If you have not come yet, ask the owner of the business to let you in.';
+
+  @override
   String movedValueActive(String on) {
     String _temp0 = intl.Intl.selectLogic(on, {
       'yes': 'active',
@@ -42341,6 +42368,117 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get officeSupplementLabel => 'Office reservations';
+
+  @override
+  String oldRecordsAgreed(String date) {
+    return 'You agreed. The old records are deleted from $date on, during the night. Until then you can take it back.';
+  }
+
+  @override
+  String get oldRecordsAsk =>
+      'May the old records be deleted? If you do not answer, they stay.';
+
+  @override
+  String get oldRecordsBack => 'Take my yes back';
+
+  @override
+  String oldRecordsCopy(String date, String rows, String files) {
+    return 'Last copy for the new server: $date, records: $rows, files: $files.';
+  }
+
+  @override
+  String oldRecordsFile(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'This server alone knows $count lines',
+      one: 'This server alone knows one line',
+    );
+    return '$_temp0 from the time after the last copy: who read which record, and payments that came late.';
+  }
+
+  @override
+  String get oldRecordsFileFailed => 'The file was not saved. Try again.';
+
+  @override
+  String get oldRecordsFileFirst =>
+      'Before you say yes, save this file or say that you do not need it.';
+
+  @override
+  String get oldRecordsFileReady =>
+      'The file is settled: it was saved, or you do not need it.';
+
+  @override
+  String get oldRecordsFileSave => 'Save the file';
+
+  @override
+  String get oldRecordsFileSkip => 'I do not need it';
+
+  @override
+  String get oldRecordsGoes =>
+      'What goes: customers, members, bookings, invoices, payments, files and keys of this business. This is final: nobody can bring it back.';
+
+  @override
+  String oldRecordsGone(String address) {
+    return 'The old records on this server are being deleted, or are gone already. The business is at $address.';
+  }
+
+  @override
+  String oldRecordsKept(String date) {
+    return 'The old records stay. You are asked again on $date.';
+  }
+
+  @override
+  String get oldRecordsName => 'Name of the business';
+
+  @override
+  String oldRecordsNameWrong(String business) {
+    return 'Type the name as it stands here: $business';
+  }
+
+  @override
+  String get oldRecordsNo => 'No, keep them';
+
+  @override
+  String get oldRecordsNone =>
+      'This business works here. There are no old records of it to delete.';
+
+  @override
+  String get oldRecordsNotDone =>
+      'That was not done. Check your connection and try again.';
+
+  @override
+  String oldRecordsPeople(String people) {
+    return 'People who belong to the business here: $people. Who has not come yet, you read on the new server.';
+  }
+
+  @override
+  String get oldRecordsStays =>
+      'What stays: the name of the business, where it is now and the day it moved. Partners on this server keep the orders they share with it, and people keep their accounts.';
+
+  @override
+  String get oldRecordsTitle => 'Old records on this server';
+
+  @override
+  String get oldRecordsUnknownHere =>
+      'This server does not ask about old records yet. Its operator has to update it.';
+
+  @override
+  String oldRecordsWaits(String date) {
+    return 'On $date you are asked whether the old records may be deleted. Without your yes nothing is deleted.';
+  }
+
+  @override
+  String oldRecordsWhere(String business, String address, String date) {
+    return '$business is at $address since $date. Its old records are still on this server.';
+  }
+
+  @override
+  String get oldRecordsYes => 'Yes, delete them';
+
+  @override
+  String get oldRecordsYesText =>
+      'The old records are deleted seven days after your yes. Until then you can take it back.';
 
   @override
   String get onboardingChange => 'Change';
@@ -54397,6 +54535,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalNothingToRefund =>
       'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.';
+
+  @override
+  String get refusalOldName => 'This is not the name of the business.';
+
+  @override
+  String get refusalOldNotAsked =>
+      'The question has not come yet. Read this page again on the day it names.';
+
+  @override
+  String get refusalOldNotMoved =>
+      'This business has not moved, or it came back. Its records stay.';
+
+  @override
+  String get refusalOldRecordsGo =>
+      'The old records are being deleted already. This cannot be taken back.';
 
   @override
   String get refusalOpenStock => 'Open the stock';

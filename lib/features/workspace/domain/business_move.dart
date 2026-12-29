@@ -114,6 +114,10 @@ class BusinessMoved {
     required this.movedAt,
     this.key = '',
     this.server = '',
+    this.business = '',
+    this.gone = false,
+    this.recordsAskedAt,
+    this.recordsGoAt,
   });
 
   /// The answer of `business_moved_v1`: null when the business has not moved.
@@ -131,6 +135,10 @@ class BusinessMoved {
       movedAt: r.dateTime('moved_at'),
       key: r.stringOrNull('key') ?? '',
       server: r.stringOrNull('server') ?? '',
+      business: r.stringOrNull('business') ?? '',
+      gone: r.boolOr('gone', fallback: false),
+      recordsAskedAt: r.dateTimeOrNull('records_asked_at'),
+      recordsGoAt: r.dateTimeOrNull('records_go_at'),
     );
   }
 
@@ -146,12 +154,30 @@ class BusinessMoved {
   final String key;
   final String server;
 
+  /// The name of the business, told once its records go here; empty before.
+  final String business;
+
+  /// Whether its old records go or are gone: nobody belongs to it here any more, and no code is given out.
+  final bool gone;
+
+  /// When the owner is asked about the old records, told seven days before; and when they go, once the owner agreed.
+  final DateTime? recordsAskedAt;
+  final DateTime? recordsGoAt;
+
   /// Whether the app can go there by itself.
   bool get canOpen => key.isNotEmpty && server.isNotEmpty;
 
   /// The same under another [name] and [address], for a page that is filmed: nobody goes to an invented address.
-  BusinessMoved shownAs({required String name, required String address}) =>
-      BusinessMoved(name: name, address: address, country: country, movedAt: movedAt);
+  BusinessMoved shownAs({required String name, required String address}) => BusinessMoved(
+    name: name,
+    address: address,
+    country: country,
+    movedAt: movedAt,
+    business: business,
+    gone: gone,
+    recordsAskedAt: recordsAskedAt,
+    recordsGoAt: recordsGoAt,
+  );
 }
 
 /// What the owner of a business reads and does about its move, with the second factor, and what each member reads after it.

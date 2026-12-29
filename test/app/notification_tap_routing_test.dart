@@ -75,6 +75,19 @@ void main() {
     expect(h.went, [kMeHome]);
   });
 
+  for (final kind in ['business_moved', 'old_records_question', 'old_records_goes']) {
+    test('$kind opens the page of the move, and the same page when nobody belongs to the business here any more', () async {
+      final h = _Harness();
+      await h.opener.open(_tap('inst-home', 'ws-a', kind: kind));
+      expect(h.selected, ['ws-a']);
+      expect(h.went, ['/moved']);
+      final gone = _Harness(mine: {'ws-b'});
+      await gone.opener.open(_tap('inst-home', 'ws-a', kind: kind));
+      expect(gone.selected, isEmpty);
+      expect(gone.went, ['/moved/ws-a']);
+    });
+  }
+
   test('signed out: neutral landing, nothing selected', () async {
     final h = _Harness(signedIn: false);
     await h.opener.open(_tap('inst-home', 'ws-a'));

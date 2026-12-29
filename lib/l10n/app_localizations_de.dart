@@ -2539,6 +2539,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String attentionOldRecords(String business) {
+    return 'Die alten Daten von $business liegen noch auf diesem Server. Löschen?';
+  }
+
+  @override
   String get attentionOtherServerAgree =>
       'Einer Verbindung mit einem Unternehmen auf einem anderen Server zustimmen';
 
@@ -41634,6 +41639,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String movedGoneNotice(String business) {
+    return '$business ist auf einen anderen Server umgezogen.';
+  }
+
+  @override
+  String get movedGoneShow => 'Wo er jetzt ist';
+
+  @override
+  String movedRecordsAsked(String date) {
+    return 'Ab dem $date wird der Inhaber gefragt, ob die alten Daten auf diesem Server gelöscht werden dürfen. Gehen Sie vorher auf den neuen Server.';
+  }
+
+  @override
+  String movedRecordsGo(String date) {
+    return 'Die alten Daten auf diesem Server werden ab dem $date gelöscht. Danach gilt Ihr Code nicht mehr. Gehen Sie vorher auf den neuen Server.';
+  }
+
+  @override
+  String get movedRecordsGone =>
+      'Wenn Sie noch nicht gekommen sind, bitten Sie den Inhaber des Betriebs, Sie einzulassen.';
+
+  @override
   String movedValueActive(String on) {
     String _temp0 = intl.Intl.selectLogic(on, {
       'yes': 'aktiv',
@@ -42759,6 +42786,118 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get officeSupplementLabel => 'Büro-Reservierungen';
+
+  @override
+  String oldRecordsAgreed(String date) {
+    return 'Sie haben zugestimmt. Die alten Daten werden ab dem $date in der Nacht gelöscht. Bis dahin können Sie es zurücknehmen.';
+  }
+
+  @override
+  String get oldRecordsAsk =>
+      'Dürfen die alten Daten gelöscht werden? Wenn Sie nicht antworten, bleiben sie.';
+
+  @override
+  String get oldRecordsBack => 'Mein Ja zurücknehmen';
+
+  @override
+  String oldRecordsCopy(String date, String rows, String files) {
+    return 'Letzte Kopie für den neuen Server: $date, Datensätze: $rows, Dateien: $files.';
+  }
+
+  @override
+  String oldRecordsFile(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Zeilen kennt nur dieser Server',
+      one: 'Eine Zeile kennt nur dieser Server',
+    );
+    return '$_temp0, aus der Zeit nach der letzten Kopie: wer welche Daten gelesen hat, und Zahlungen, die spät kamen.';
+  }
+
+  @override
+  String get oldRecordsFileFailed =>
+      'Die Datei wurde nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get oldRecordsFileFirst =>
+      'Bevor Sie Ja sagen: Speichern Sie diese Datei, oder sagen Sie, dass Sie sie nicht brauchen.';
+
+  @override
+  String get oldRecordsFileReady =>
+      'Die Datei ist erledigt: Sie ist gespeichert, oder Sie brauchen sie nicht.';
+
+  @override
+  String get oldRecordsFileSave => 'Datei speichern';
+
+  @override
+  String get oldRecordsFileSkip => 'Ich brauche sie nicht';
+
+  @override
+  String get oldRecordsGoes =>
+      'Gelöscht werden: Kunden, Mitglieder, Buchungen, Rechnungen, Zahlungen, Dateien und Schlüssel dieses Betriebs. Das ist endgültig: Niemand kann es zurückholen.';
+
+  @override
+  String oldRecordsGone(String address) {
+    return 'Die alten Daten auf diesem Server werden gerade gelöscht oder sind schon weg. Der Betrieb ist bei $address.';
+  }
+
+  @override
+  String oldRecordsKept(String date) {
+    return 'Die alten Daten bleiben. Sie werden am $date wieder gefragt.';
+  }
+
+  @override
+  String get oldRecordsName => 'Name des Betriebs';
+
+  @override
+  String oldRecordsNameWrong(String business) {
+    return 'Schreiben Sie den Namen so, wie er hier steht: $business';
+  }
+
+  @override
+  String get oldRecordsNo => 'Nein, behalten';
+
+  @override
+  String get oldRecordsNone =>
+      'Dieser Betrieb arbeitet hier. Es gibt keine alten Daten, die zu löschen wären.';
+
+  @override
+  String get oldRecordsNotDone =>
+      'Das ging nicht. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.';
+
+  @override
+  String oldRecordsPeople(String people) {
+    return 'Personen, die hier zum Betrieb gehören: $people. Wer noch nicht gekommen ist, lesen Sie auf dem neuen Server.';
+  }
+
+  @override
+  String get oldRecordsStays =>
+      'Es bleibt: der Name des Betriebs, wo er jetzt ist und der Tag des Umzugs. Partner auf diesem Server behalten die gemeinsamen Bestellungen, und Personen behalten ihr Konto.';
+
+  @override
+  String get oldRecordsTitle => 'Alte Daten auf diesem Server';
+
+  @override
+  String get oldRecordsUnknownHere =>
+      'Dieser Server fragt noch nicht nach alten Daten. Sein Betreiber muss ihn aktualisieren.';
+
+  @override
+  String oldRecordsWaits(String date) {
+    return 'Am $date werden Sie gefragt, ob die alten Daten gelöscht werden dürfen. Ohne Ihr Ja wird nichts gelöscht.';
+  }
+
+  @override
+  String oldRecordsWhere(String business, String address, String date) {
+    return '$business ist seit dem $date bei $address. Die alten Daten liegen noch auf diesem Server.';
+  }
+
+  @override
+  String get oldRecordsYes => 'Ja, löschen';
+
+  @override
+  String get oldRecordsYesText =>
+      'Die alten Daten werden sieben Tage nach Ihrem Ja gelöscht. Bis dahin können Sie es zurücknehmen.';
 
   @override
   String get onboardingChange => 'Ändern';
@@ -54925,6 +55064,21 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalNothingToRefund =>
       'Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.';
+
+  @override
+  String get refusalOldName => 'Das ist nicht der Name des Betriebs.';
+
+  @override
+  String get refusalOldNotAsked =>
+      'Die Frage ist noch nicht gekommen. Öffnen Sie diese Seite an dem genannten Tag wieder.';
+
+  @override
+  String get refusalOldNotMoved =>
+      'Dieser Betrieb ist nicht umgezogen, oder er ist zurückgekommen. Seine Daten bleiben.';
+
+  @override
+  String get refusalOldRecordsGo =>
+      'Die alten Daten werden schon gelöscht. Das lässt sich nicht zurücknehmen.';
 
   @override
   String get refusalOpenStock => 'Lager öffnen';

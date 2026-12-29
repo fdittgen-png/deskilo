@@ -161,6 +161,9 @@ enum AttentionAction {
   /// Invite a business on another server again, because the keys of the connection are not on this one.
   invitePartnerAgain,
 
+  /// Answer whether the old records of the business, which has moved, may be deleted on this server.
+  answerOldRecords,
+
   /// Confirm or decline an order a business on another server sent; [Attention.business] names it.
   answerOtherServerOrder,
 
