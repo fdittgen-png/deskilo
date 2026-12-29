@@ -142,25 +142,44 @@ local proof does not claim hosted recovery or email delivery.
 
 ## A copy of one business
 
-`scripts/business_move.py` copies one business to a folder and says whether that copy would fit on another server. Today
-it answers "what belongs to this business, and is there anything in the way?". It is **not a move**: nothing writes the
-copy into a server yet. And it is **no backup**: files, keys, codes, devices and sign-ins are not in it.
+`scripts/business_move.py` copies one business to a folder, says whether that copy fits on another server, and writes it into
+that server. **Use it to rehearse a move, not to make one yet**: the business arrives at rest and nobody can start it there,
+and its files (plans, pictures, bank statements, invoices as they were issued) are not in the copy. The old server is never
+changed. And it is **no backup**: files, keys, codes, devices and sign-ins are not in it.
 
 ```bash
 # The address of the database stands in the environment only: the old server first, the new one for look.
 read -rs BUSINESS_MOVE_DATABASE_URL && export BUSINESS_MOVE_DATABASE_URL
 python3 -B scripts/business_move.py out <business id> ~/moves/house     # a new folder, outside any git working tree
 python3 -B scripts/business_move.py look ~/moves/house --owner <user id of the owner on the new server>
+python3 -B scripts/business_move.py in ~/moves/house --owner <the same user id>    # writes, all or nothing
+python3 -B scripts/business_move.py clear <number of the move>                     # takes the rehearsal away again
 ```
 
 - `out` changes nothing. A business that belongs to an organisation or is linked with another one on the same server is
   refused, with the reason. A text that holds a stored key is named, and no copy is made.
 - `look` changes nothing either. It lists what is missing: the same version, room, the owner's sign-in, ids and names that
   are taken. Exit 0: it fits. 1: it does not. 2: it could not look, or the copy was altered, which proves nothing.
+- `in` asks the questions of `look` again and writes the whole business in one transaction, or nothing. Before it keeps
+  anything it reads every row back, compares it with the copy, looks where each key leads and lets the server judge the signed
+  invoices again. The other businesses work on; at the very end whoever saves something waits a moment. It prints the number
+  of the move: note it. Call it again whenever you do not know how a run ended: it finds the business, compares it, and
+  writes nothing.
+- **Try this first on an empty hosted project**, before you promise anybody a date: `in` with a business made up for it, then
+  `clear`. `in` switches the triggers off for its own transaction (`session_replication_role`), and a host may keep that
+  from you. Then it says so and nothing is written; there is no other way around it.
+- What is different there: the business **is at rest** and stands under Diagnostics, Businesses, At rest. Only the owner you
+  named has a sign-in; everybody else is in it with name and address and without one. What belongs to a person alone, such
+  as favourites, waits for them. Links to other businesses and to accounting programs have to be made again, and a code to
+  join that is taken there is a new one.
+- A copy that names an account of the new server other than the owner's is refused, so a business cannot come back for now to a
+  server where its people still have their accounts.
+- `clear` takes away a business that came in and never started, and no other. It asks you to type the name, and keeps
+  nothing unless every other row of the server is still there. Then `in` can be tried again.
 - **The folder holds personal data in plain text** and is readable by your user only. To hand it to the operator of the
   other server, pack it with [age](https://age-encryption.org) for their public key (you install it yourself):
   `tar -c -C ~/moves house | age -r <their public key> > house.tar.age`.
-- **Delete it** (`rm -r ~/moves/house`, and the packed file) as soon as you have looked, and tell the other operator to do the
+- **Delete it** (`rm -r ~/moves/house`, and the packed file) as soon as you have looked or rehearsed, and tell the other operator to do the
   same. A run that is stopped removes its folder; after a crash of the machine a folder without `manifest.json` may be left.
 
 ## A business at rest
