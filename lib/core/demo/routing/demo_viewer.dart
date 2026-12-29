@@ -46,13 +46,15 @@ class DemoViewer {
 
   /// Whether the open business charges VAT.
   bool get chargesVat =>
-      _ref.mounted && vatRegimeFromWire(_ref.read(currentWorkspaceProvider).value?.vatRegime ?? '') == VatRegime.vatRegistered;
+      _ref.mounted &&
+      vatRegimeFromWire(_ref.read(currentWorkspaceProvider).value?.vatRegime ?? '') == VatRegime.vatRegistered;
 
   /// Whether they may read what the business earns.
   bool get seesFinances => permissions.contains(WorkspacePermission.viewFinances);
 
   /// Whether they may set up an item: its price or its stock.
-  bool get setsUpItems => permissions.any(const {WorkspacePermission.manageServices, WorkspacePermission.manageStock}.contains);
+  bool get setsUpItems =>
+      permissions.any(const {WorkspacePermission.manageServices, WorkspacePermission.manageStock}.contains);
 
   /// Whether they may record their own time on projects.
   bool get recordsTime => permissions.contains(WorkspacePermission.recordProjectTime);

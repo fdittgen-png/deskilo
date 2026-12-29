@@ -8,9 +8,7 @@ import 'dart:convert';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../features/stock/domain/item_composition.dart';
 import '../../../features/stock/domain/stock_variants.dart';
-import '../../../features/stock/domain/unit_conversions.dart';
 import '../../codes/dk_code.dart';
 import 'demo_item_parts.dart';
 import 'demo_sold_parts.dart';

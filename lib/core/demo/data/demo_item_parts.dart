@@ -4,8 +4,6 @@
 // return and the example a form shows before anything is saved.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show exactQuantityScale;
 
-import '../../../features/stock/domain/item_composition.dart';
-import '../../../features/stock/domain/unit_conversions.dart';
 import 'demo_stock_domain.dart';
 
 /// An exact fraction: quantities are taken apart over several levels and only then compared with the stock.

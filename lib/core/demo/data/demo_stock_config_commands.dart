@@ -69,7 +69,8 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   Set<String> variantIds(String id) => {for (final v in _variants[id] ?? const <StockVariant>[]) ?v.id};
 
   /// What the size or colour [variantId] of the item [id] is called; null when it has none of that id.
-  String? variantLabel(String id, String variantId) => (_variants[id] ?? const []).where((v) => v.id == variantId).firstOrNull?.label;
+  String? variantLabel(String id, String variantId) =>
+      (_variants[id] ?? const []).where((v) => v.id == variantId).firstOrNull?.label;
 
   final Map<String, StockItemConfig> _items = {
     'demo-item-beans': const StockItemConfig(

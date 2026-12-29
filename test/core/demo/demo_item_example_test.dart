@@ -5,6 +5,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_item_example.dart';
 import 'package:deskilo/core/demo/data/demo_item_parts.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
@@ -86,9 +87,9 @@ void main() {
   test('who may not set up an item, an item of nobody and a draft without a unit are refused by code', () {
     Matcher refused(String code) => throwsA(isA<PostgrestException>().having((e) => e.code, 'code', code));
     const draft = {'inventory_unit': 'bottle', 'stockable': true, 'sold': true, 'price_cents': 200};
-    expect(() => _business(table, setsUp: false).of(draft), refused('DKN01'));
-    expect(() => _business(table).of({...draft, 'item_id': 'x'}), refused('DKG04'));
-    expect(() => _business(table).of(const {'stockable': true}), refused('DKG11'));
+    expect(() => _business(table, setsUp: false).of(draft), refused(DkCode.dkn01));
+    expect(() => _business(table).of({...draft, 'item_id': 'x'}), refused(DkCode.dkg04));
+    expect(() => _business(table).of(const {'stockable': true}), refused(DkCode.dkg11));
   });
 
   test('a price too large to count with is as good as unreadable', () {

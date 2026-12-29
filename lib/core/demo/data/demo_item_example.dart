@@ -5,10 +5,6 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, ExactQuantityException;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/stock/domain/item_composition.dart';
-import '../../../features/stock/domain/item_example.dart' show ItemExample;
-import '../../../features/stock/domain/item_groups.dart';
-import '../../../features/stock/domain/unit_conversions.dart';
 import '../../codes/dk_code.dart';
 import 'demo_item_parts.dart';
 import 'demo_stock_domain.dart';
@@ -97,21 +93,42 @@ class _Draft {
   /// The price of the size the example is for; null when it has none of its own.
   late final int? sizePrice = _whole((draft['variant'] as Map<String, Object?>?)?['price_cents']);
 
-  late final _sale = _followed(draft['sale_unit'], groupParamSaleUnit, groupParamSaleFactorNum, groupParamSaleFactorDen);
-  late final _purchase = _followed(draft['purchase_unit'], groupParamPurchaseUnit, groupParamPurchaseFactorNum, groupParamPurchaseFactorDen);
+  late final _sale = _followed(
+    draft['sale_unit'],
+    groupParamSaleUnit,
+    groupParamSaleFactorNum,
+    groupParamSaleFactorDen,
+  );
+  late final _purchase = _followed(
+    draft['purchase_unit'],
+    groupParamPurchaseUnit,
+    groupParamPurchaseFactorNum,
+    groupParamPurchaseFactorDen,
+  );
   late final _receive = _followed(null, groupParamReceiveUnit, groupParamReceiveFactorNum, groupParamReceiveFactorDen);
 
   /// The unit it is bought in, where that is another than the counted one.
   late final String? boughtIn =
-      ownStock && draft['bought'] != false && _purchase.unit.isNotEmpty && _purchase.unit != inventory ? _purchase.unit : null;
+      ownStock && draft['bought'] != false && _purchase.unit.isNotEmpty && _purchase.unit != inventory
+      ? _purchase.unit
+      : null;
 
   /// The unit the draft ([own]) or its group says for one use, with the factor the group gives it.
   ({String unit, int? num, int den}) _followed(Object? own, String unit, String num, String den) =>
-      (unit: _text(own).isNotEmpty ? _text(own) : _text(_group[unit]), num: _whole(_group[num]), den: _whole(_group[den]) ?? 1);
+      (
+        unit: _text(own).isNotEmpty ? _text(own) : _text(_group[unit]),
+        num: _whole(_group[num]),
+        den: _whole(_group[den]) ?? 1,
+      );
 
   /// What the draft and then its group say one of a unit holds.
   late final List<StockUnitDraft> _steps = [
-    for (final u in units) StockUnitDraft(unit: _text(u['unit']), factorNum: _whole(u['factor_num']) ?? 1, factorDen: _whole(u['factor_den']) ?? 1),
+    for (final u in units)
+      StockUnitDraft(
+        unit: _text(u['unit']),
+        factorNum: _whole(u['factor_num']) ?? 1,
+        factorDen: _whole(u['factor_den']) ?? 1,
+      ),
     for (final f in [_sale, _purchase, _receive])
       if (f.num case final n?) StockUnitDraft(unit: f.unit, factorNum: n, factorDen: f.den),
   ];
@@ -141,7 +158,9 @@ class _Draft {
 
   /// Whether the row [u] is a pack to sell: the unit goods only arrive in is not offered as one.
   bool _offered(Map<String, Object?> u) =>
-      _text(u['unit']).isNotEmpty && u['unit'] != inventory && (u['unit'] != boughtIn || u['price_cents'] != null || u['unit'] == _sale.unit);
+      _text(u['unit']).isNotEmpty &&
+      u['unit'] != inventory &&
+      (u['unit'] != boughtIn || u['price_cents'] != null || u['unit'] == _sale.unit);
 
   /// The row [u] as a pack, at its own price or the [groupPrice] of the unit the group sells in.
   _Sold _pack(Map<String, Object?> u, int? groupPrice) => (
@@ -176,7 +195,8 @@ class DemoItemExample {
   static int _halfUp(BigInt num, BigInt den) => ((num * BigInt.two + den) ~/ (den * BigInt.two)).toInt();
 
   /// [num] / [den] as the stock keeps it: six decimals.
-  static ExactQuantity _kept(int num, int den) => ExactQuantity.fromMicro(DemoItemParts.rounded(BigInt.from(num), BigInt.from(den)));
+  static ExactQuantity _kept(int num, int den) =>
+      ExactQuantity.fromMicro(DemoItemParts.rounded(BigInt.from(num), BigInt.from(den)));
 
   /// An answer that names the [fields] that cannot be read, and nothing else.
   static Map<String, Object?> _unread(List<String> fields) =>
@@ -187,16 +207,22 @@ class DemoItemExample {
 
   /// The example for [draft], as `item_example_v1` takes and answers it.
   Map<String, Object?> of(Map<String, Object?> draft) {
-    if (!_books.maySetUp()) throw const PostgrestException(message: 'not allowed to set up an item', code: DkCode.dkn01);
-    if (_text(draft['inventory_unit']).isEmpty) throw const PostgrestException(message: 'the draft is malformed', code: DkCode.dkg11);
+    if (!_books.maySetUp()) {
+      throw const PostgrestException(message: 'not allowed to set up an item', code: DkCode.dkn01);
+    }
+    if (_text(draft['inventory_unit']).isEmpty) {
+      throw const PostgrestException(message: 'the draft is malformed', code: DkCode.dkg11);
+    }
     final id = _text(draft['item_id']);
-    if (id.isNotEmpty && !_books.knows(id)) throw const PostgrestException(message: 'not an item of this business', code: DkCode.dkg04);
+    if (id.isNotEmpty && !_books.knows(id)) {
+      throw const PostgrestException(message: 'not an item of this business', code: DkCode.dkg04);
+    }
     final fields = _unreadable(draft);
     if (fields.isNotEmpty) return _unread(fields);
     try {
       return _worked(draft);
-    } on ExactQuantityException {
-      return _unread(const ['price']); // too large to count with is as good as unreadable
+    } on ExactQuantityException { // trace-exempt: too large to count, said as unreadable
+      return _unread(const ['price']);
     }
   }
 
@@ -222,7 +248,9 @@ class DemoItemExample {
 
   /// Whether the buying price [cost] cannot be read; without the right to the finances nobody is told.
   bool _badCost(Object? cost) =>
-      cost is Map && (_whole(cost['minor']) == null || _noFactor(cost['num']) || _noFactor(cost['den'])) && _books.seesFinances();
+      cost is Map &&
+      (_whole(cost['minor']) == null || _noFactor(cost['num']) || _noFactor(cost['den'])) &&
+      _books.seesFinances();
 
   /// The fields of [draft] that name something the business does not have.
   List<String> _unknown(Map<String, Object?> draft) {
@@ -264,7 +292,9 @@ class DemoItemExample {
         : holds == null
         ? ExactQuantity.parse('10')
         : _kept(2 * holds.num, holds.den);
-    final sold = d.sold ? _sold(d, stock) : (lines: const <Map<String, Object?>>[], hints: const <Map<String, Object?>>[]);
+    final sold = d.sold
+        ? _sold(d, stock)
+        : (lines: const <Map<String, Object?>>[], hints: const <Map<String, Object?>>[]);
     if (sold == null) return _unread(const ['price']);
     return {
       'unreadable': const <Object?>[],
@@ -328,7 +358,14 @@ class DemoItemExample {
           itemPriceCents: price,
           unit: pack.unit,
           inventoryUnit: inventory,
-          itemUnits: [StockUnitDraft(unit: pack.unit, factorNum: pack.num, factorDen: pack.den, priceCents: own ? pack.own : null)],
+          itemUnits: [
+            StockUnitDraft(
+              unit: pack.unit,
+              factorNum: pack.num,
+              factorDen: pack.den,
+              priceCents: own ? pack.own : null,
+            ),
+          ],
           general: const [],
         );
 
