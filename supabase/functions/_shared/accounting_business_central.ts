@@ -873,15 +873,13 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
       const creditedOf = async (): Promise<Row | undefined | string> =>
         entity === "salesCreditMemos" && credited ? await postedInvoice(credited, party) : undefined;
 
-      /** The payment [number] wherever the company holds it: its posted
-       * entries, then the unposted lines of every customer payment journal,
-       * whatever account the money is mapped to today. One waiting in another
-       * journal than today's is told apart, so it is never entered twice; a
-       * list that cannot be read is a failure, never a payment not there. */
+      /** The payment [number] wherever the company holds it: the unposted
+       * lines of every customer payment journal, whatever account the money
+       * is mapped to today, then its posted entries, which win. One waiting in
+       * another journal than today's is told apart, so it is never entered
+       * twice; a list that cannot be read is a failure, never a payment not
+       * there. */
       async function paymentState(number: string, invoiceId?: string): Promise<RemoteDocument[] | string> {
-        const posted = await postedEntries(number);
-        if (typeof posted === "string") return posted;
-        if (posted.length > 0) return [postedEntryRemote(posted, p, number)];
         const today = journalOf(p, maps);
         const found: RemoteDocument[] = [];
         for (const journal of company!.paymentJournals) {
@@ -898,7 +896,11 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
             },
           );
         }
-        return found;
+        // Last, because posting moves a line from a journal to the entries and
+        // never back: one posted between the reads is still seen here.
+        const posted = await postedEntries(number);
+        if (typeof posted === "string") return posted;
+        return posted.length > 0 ? [postedEntryRemote(posted, p, number)] : found;
       }
 
       /** The unposted and posted state of a payment or journal [number]. */

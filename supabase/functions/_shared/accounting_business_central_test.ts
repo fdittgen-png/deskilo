@@ -109,7 +109,7 @@ function company(
     generalLedgerEntries: [],
   };
   const calls: { method: string; path: string; headers: Record<string, string>; body?: unknown }[] = [];
-  const st: { writes: number; limitAfter?: number; postAnswer: string; unreadableJournal?: string } = {
+  const st: { writes: number; limitAfter?: number; postAnswer: string; unreadableJournal?: string; postAfterNextRead?: boolean } = {
     writes: 0,
     limitAfter: opts.limitAfter,
     postAnswer: opts.postAnswer ?? "posted",
@@ -165,6 +165,14 @@ function company(
     return done;
   };
   const companyPath = `companies(${opts.companyId ?? COMPANY})`;
+  /** Posts every waiting payment, as the journal's post does. */
+  const postPayments = () => {
+    for (const pay of held.customerPayments.splice(0)) {
+      const amount = -cents(pay.amount);
+      settle(pay.appliesToInvoiceId, amount);
+      ledger(String(pay.documentNumber), [{ account: "1200", amount }, { account: "1400", amount: -amount }]);
+    }
+  };
   const fetcher = asFetch((input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(String(input));
     const method = init?.method ?? "GET";
@@ -198,6 +206,16 @@ function company(
     // The payment journals of the played company answer alike, each its own lines.
     const payJournal = /\((pay-\w+)\)/.exec(path)?.[1];
     const rest = path.slice(companyPath.length).replace(/^\//, "").replace(/\(pay-(ka|st)\)/, "(pay-bq)");
+    if (method === "GET" && st.postAfterNextRead && (rest === "generalLedgerEntries" || rest.endsWith("/customerPayments"))) {
+      // This read answers what stood there; then a person posts the journal.
+      st.postAfterNextRead = false;
+      const seen = rest === "generalLedgerEntries"
+        ? held.generalLedgerEntries
+        : held.customerPayments.filter((r) => (r.journal ?? "pay-bq") === payJournal);
+      const answer = list(where(seen, url));
+      postPayments();
+      return answer;
+    }
     if (method === "GET") {
       if (rest === "") return Response.json({ id: COMPANY, name: "CRONUS" });
       if (rest === "companyInformation") {
@@ -255,11 +273,7 @@ function company(
       return new Response(null, { status: 204 });
     }
     if (rest === "customerPaymentJournals(pay-bq)/Microsoft.NAV.post") {
-      for (const pay of held.customerPayments.splice(0)) {
-        const amount = -cents(pay.amount);
-        settle(pay.appliesToInvoiceId, amount);
-        ledger(String(pay.documentNumber), [{ account: "1200", amount }, { account: "1400", amount: -amount }]);
-      }
+      postPayments();
       write();
       return new Response(null, { status: 204 });
     }
@@ -795,4 +809,17 @@ Deno.test("a payment journal that cannot be read is a failed readback, never a p
   assertEquals((await run(s, log, [paid], { maps: drawerOn("1361") })).statuses, ["conflict"]);
   assertEquals(writes(s).length, before);
   assert(errorOf(log).includes("readback failed"), errorOf(log));
+});
+
+Deno.test("a payment somebody posts between two reads is found, and nothing is created", async () => {
+  // The fourth write, the payment, gets no answer: its line waits in KA.
+  const s = company({ loseWrite: 4 });
+  const log = new Log();
+  const paid = receiptOn(invoice, { cash: 6000 });
+  await run(s, log, [invoice, paid], { maps: tillMaps });
+  s.st.postAfterNextRead = true;
+  const before = writes(s).length;
+  assertEquals((await run(s, log, [paid], { maps: tillMaps })).statuses, ["acknowledged"], errorOf(log));
+  assertEquals(writes(s).length, before);
+  assertEquals(s.held.customerPayments.length, 0);
 });
