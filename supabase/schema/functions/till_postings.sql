@@ -113,7 +113,9 @@ begin
            jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', f.amount_minor),
              jsonb_build_object('role', case when f.kind = 'cash' then 'cash' else 'card_receipts' end, 'amount', -f.amount_minor,
                'qualifier', case when f.kind <> 'cash' and not exists (select 1 from public.counter_tenders x
-                  where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card') then 'other' end)), 1, null
+                  where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card') then 'other' end)),
+           -- all of them bear the number of their correction
+           row_number() over (partition by f.receipt_id order by f.created_datetime, f.id), null
       from public.counter_refunds f
       join public.counter_receipts k on k.workspace_id = f.workspace_id and k.id = f.receipt_id
       join public.counter_receipts o on o.workspace_id = k.workspace_id and o.id = k.corrects_receipt_id

@@ -4,7 +4,7 @@
 --   31 January: goods and a service at one rate, corrected and given back on 1 February without a sale; and a sale at
 --   23:59 in a session closed at 00:05. 5 February: a day at the second site that is not closed.
 begin;
-select plan(37);
+select plan(39);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -231,6 +231,22 @@ select is((select jsonb_build_object('card', sum(amount) filter (where role = 'c
 select is((select string_agg(distinct concat(day, ' ', part), ', ') from night_lines), '2026-08-31 , 2026-09-01 2', 'two entries, the second one is part 2');
 select is((select string_agg(p->>'part', ',') from jsonb_array_elements(public.compute_postings(pg_temp.u(101), pg_temp.u(301), '2026-09-01', '2026-09-30')->'postings') p), '2',
   'and is part 2 as well where only its own month is asked for');
+
+-- two corrections of one sale and two refunds of one of them on one day; the later refund was written first
+select pg_temp.session(558, 401, 858, '2027-03-09', 0, 0);
+select pg_temp.receipt(681, 'sale', '2027-03-09 10:00+01', 558, null, '[[19, 200, 38, "service"]]', '[["card", 238]]');
+select pg_temp.receipt(682, 'correction', '2027-03-10 09:00+01', null, 681, '[[19, 100, 19, "service"]]', '[]');
+select pg_temp.receipt(683, 'correction', '2027-03-10 09:00+01', null, 681, '[[19, 100, 19, "service"]]', '[]');
+insert into public.counter_refunds(id, workspace_id, receipt_id, part, kind, amount_minor, request_id)
+values (pg_temp.u(641), pg_temp.u(101), pg_temp.u(682), 1, 'other', 50, gen_random_uuid()),
+       (pg_temp.u(642), pg_temp.u(101), pg_temp.u(682), 2, 'other', 69, gen_random_uuid());
+select pg_temp.at('counter_refunds', 641, '2027-03-10 12:00+01'), pg_temp.at('counter_refunds', 642, '2027-03-10 11:00+01');
+create function pg_temp.numbered(p_kind text) returns text language sql as $$
+  select string_agg(p->>'document_number' || ' ' || coalesce(p->>'part', '1') || ' ' || (p#>>'{lines,0,debit_cents}'), ', ' order by n)
+    from jsonb_array_elements(public.compute_postings(pg_temp.u(101), pg_temp.u(301), '2027-03-10', '2027-03-10')->'postings') with ordinality x(p, n)
+   where p->>'kind' = p_kind $$;
+select is(pg_temp.numbered('till_refund'), 'R682 1 69, R682 2 50', 'two refunds of one correction stand in the order they were given, each a part');
+select is(pg_temp.numbered('till_correction'), 'R682 1 100, R683 1 100', 'two corrections of one sale have a number each');
 
 -- a till that names no site, in a business without a default site
 update public.sites set is_default = false where workspace_id = pg_temp.u(101);

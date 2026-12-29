@@ -13,7 +13,8 @@
 --   * The cash of an invoice paid at the till is posted to cash and the rest to the card receipts, no longer to the bank.
 --   * Three roles: cash, card_receipts and cash_difference. Each is asked for only by an entry that needs it.
 --   * A period that is closed when this file runs keeps what was filed: no till in it, and its invoices on the bank.
--- compute_postings: 1 declaration and 2 statements are added around the block of the documents without an issuer.
+-- compute_postings: 1 declaration and 2 statements are added around the block of the documents without an issuer,
+-- and the last sort key of the answer is the order the entries were booked in, so that equal ones never change places.
 
 create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
 returns text language plpgsql as $f$
@@ -283,7 +284,9 @@ begin
            jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', f.amount_minor),
              jsonb_build_object('role', case when f.kind = 'cash' then 'cash' else 'card_receipts' end, 'amount', -f.amount_minor,
                'qualifier', case when f.kind <> 'cash' and not exists (select 1 from public.counter_tenders x
-                  where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card') then 'other' end)), 1, null
+                  where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card') then 'other' end)),
+           -- all of them bear the number of their correction
+           row_number() over (partition by f.receipt_id order by f.created_datetime, f.id), null
       from public.counter_refunds f
       join public.counter_receipts k on k.workspace_id = f.workspace_id and k.id = f.receipt_id
       join public.counter_receipts o on o.workspace_id = k.workspace_id and o.id = k.corrects_receipt_id
@@ -349,6 +352,10 @@ begin$n$);
   for v_entry in$a$, $n$  v_postings := v_postings || array(select x.e from jsonb_array_elements(v_till -> 'entries') with ordinality x(e, n) order by x.n);
   v_converted := '{}';
   for v_entry in$n$);
+  -- a correction and its refund on one day bear one number: what is left equal keeps the order it was booked in
+  v_def := pg_temp.anchor_replace(v_def, $a$coalesce((p ->> 'part')::bigint, 1))
+        from unnest(v_postings) p)$a$, $n$coalesce((p ->> 'part')::bigint, 1), z.k)
+        from unnest(v_postings) with ordinality z(p, k))$n$);
   execute v_def;
 end
 $patch$;
