@@ -9,11 +9,9 @@ AS $function$
 declare
   a public.book_accounts;
   v public.book_mappings;
-  v_type text;
 begin
   perform public.book_write_gate(p_workspace_id, p_issuer_site_id);
-  v_type := public.book_role_account_type(p_role);
-  if v_type is null then raise exception 'unknown role' using errcode = '22023'; end if;
+  if public.book_role_takes(p_role, 'asset') is null then raise exception 'unknown role' using errcode = '22023'; end if;
   if p_effective_from is null then
     raise exception 'a mapping takes effect from a date' using errcode = '22023';
   end if;
@@ -24,8 +22,20 @@ begin
   if not a.is_posting then
     raise exception 'a grouping account takes no postings' using errcode = '22023';
   end if;
-  if a.account_type <> v_type then
-    raise exception 'role % books to a % account, not %', p_role, v_type, a.account_type
+  if p_role like 'cash\_reason:%' then
+    if not exists (select 1 from public.counter_cash_reasons r where r.workspace_id = p_workspace_id and 'cash_reason:' || r.code = p_role) then
+      perform public.refuse('DKL13', '{"reason": "reason_unknown"}'::jsonb, 'no such reason in this business');
+    end if;
+    if a.account_type = 'income' then
+      perform public.refuse('DKL13', '{"reason": "reason_account_income"}'::jsonb,
+        'money put into or taken out of the drawer is no sale: a cash reason takes no revenue account');
+    end if;
+    if exists (select 1 from public.book_periods bp where bp.workspace_id = p_workspace_id and bp.reopened_at is null and bp.period_to >= p_effective_from) then
+      perform public.refuse('DKL13', '{"reason": "reason_account_closed"}'::jsonb,
+        'the account of a cash reason holds from a day after the closed periods: what was filed does not change');
+    end if;
+  elsif not public.book_role_takes(p_role, a.account_type) then
+    raise exception 'role % books to a % account, not %', p_role, public.book_role_account_type(p_role), a.account_type
       using errcode = '22023';
   end if;
   select * into v from public.book_mappings

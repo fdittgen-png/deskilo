@@ -2,7 +2,7 @@
 -- risk: transforming
 -- apps: additive
 -- (one column on book_periods; two indexes on counter_receipts; one new function for apps, till_sales_not_in_books_v1; helpers; compute_postings,
---  invoice_receipts, provider_clearing_lines, period_check_v1 and book_role_account_type patched)
+--  invoice_receipts, provider_clearing_lines, period_check_v1, posting_account and book_role_account_type patched; save_book_mapping stated whole)
 -- An app of the last release does not know the entries of the till: it refuses the export of a period that holds one and names the document, until it
 -- is updated.
 --
@@ -12,6 +12,8 @@
 --   * A correction and money given back another way than cash are entries of their own, on the day they were made.
 --   * The cash of an invoice paid at the till is posted to cash and the rest to the card receipts, no longer to the bank.
 --   * Three roles: cash, card_receipts and cash_difference. Each is asked for only by an entry that needs it.
+--   * A reason of cash put in or taken out can name an account of its own (role cash_reason with the reason's code), of any
+--     type but revenue. Without one its money stays on money in transit, and the check of the period says how much waits.
 --   * A period that is closed when this file runs keeps what was filed: no till in it, and its invoices on the bank.
 -- compute_postings: 1 declaration and 2 statements are added around the block of the documents without an issuer,
 -- and the last sort key of the answer is the order the entries were booked in, so that equal ones never change places.
@@ -46,7 +48,8 @@ comment on column public.book_periods.till_left_out is
 -- ── the three roles ──────────────────────────────────────────────────────
 alter table public.book_mappings drop constraint book_mappings_role_check;
 alter table public.book_mappings add constraint book_mappings_role_check check (role ~
-  '^(customers|suppliers|revenue|revenue_goods|other_income|bank|cash|card_receipts|cash_difference|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$');
+  '^(customers|suppliers|revenue|revenue_goods|other_income|bank|cash|card_receipts|cash_difference|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$'
+  or role ~ '^cash_reason:[A-Za-z0-9_.-]{1,40}$');
 do $patch$
 begin
   execute pg_temp.anchor_replace(pg_get_functiondef('public.book_role_account_type(text)'::regprocedure),
@@ -56,8 +59,82 @@ $a$, $n$      when 'bank' then 'asset'
       when 'card_receipts' then 'asset'
       when 'cash_difference' then 'expense'
 $n$);
+  execute pg_temp.anchor_replace(pg_get_functiondef('public.posting_account(uuid, text, text, date)'::regprocedure),
+    $a$or a.account_type <> public.book_role_account_type(p_role) then$a$, $n$or not coalesce(public.book_role_takes(p_role || ':-', a.account_type), false) then$n$);
 end
 $patch$;
+
+-- ── the account of a cash reason ─────────────────────────────────────────
+-- Whether the entry kind takes an account of a type; null for a kind nobody knows. Every kind has one type, but for the
+-- reasons of cash put in or taken out: an owner's withdrawal is equity, a purchase is a cost. None of them is revenue.
+create or replace function public.book_role_takes(p_role text, p_type text)
+returns boolean language sql immutable set search_path = public as $fn$
+  select case when p_role ~ '^cash_reason:[A-Za-z0-9_.-]{1,40}$' then p_type <> 'income' else p_type = public.book_role_account_type(p_role) end;
+$fn$;
+
+-- As before, and: the account of a cash reason, of a reason the business has, of any type but revenue, from a day no
+-- closed period reaches.
+create or replace function public.save_book_mapping(p_workspace_id uuid, p_issuer_site_id uuid, p_role text, p_account_id uuid, p_effective_from date, p_expected_revision integer)
+ RETURNS jsonb
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $fn$
+declare
+  a public.book_accounts;
+  v public.book_mappings;
+begin
+  perform public.book_write_gate(p_workspace_id, p_issuer_site_id);
+  if public.book_role_takes(p_role, 'asset') is null then raise exception 'unknown role' using errcode = '22023'; end if;
+  if p_effective_from is null then
+    raise exception 'a mapping takes effect from a date' using errcode = '22023';
+  end if;
+  select * into a from public.book_accounts where id = p_account_id;
+  if a.id is null or a.issuer_site_id <> p_issuer_site_id then
+    raise exception 'that account is not in this issuer''s chart' using errcode = '42501';
+  end if;
+  if not a.is_posting then
+    raise exception 'a grouping account takes no postings' using errcode = '22023';
+  end if;
+  if p_role like 'cash\_reason:%' then
+    if not exists (select 1 from public.counter_cash_reasons r where r.workspace_id = p_workspace_id and 'cash_reason:' || r.code = p_role) then
+      perform public.refuse('DKL13', '{"reason": "reason_unknown"}'::jsonb, 'no such reason in this business');
+    end if;
+    if a.account_type = 'income' then
+      perform public.refuse('DKL13', '{"reason": "reason_account_income"}'::jsonb,
+        'money put into or taken out of the drawer is no sale: a cash reason takes no revenue account');
+    end if;
+    if exists (select 1 from public.book_periods bp where bp.workspace_id = p_workspace_id and bp.reopened_at is null and bp.period_to >= p_effective_from) then
+      perform public.refuse('DKL13', '{"reason": "reason_account_closed"}'::jsonb,
+        'the account of a cash reason holds from a day after the closed periods: what was filed does not change');
+    end if;
+  elsif not public.book_role_takes(p_role, a.account_type) then
+    raise exception 'role % books to a % account, not %', p_role, public.book_role_account_type(p_role), a.account_type
+      using errcode = '22023';
+  end if;
+  select * into v from public.book_mappings
+   where issuer_site_id = p_issuer_site_id and role = p_role and effective_from = p_effective_from
+   for update;
+  if v.id is null then
+    if coalesce(p_expected_revision, -1) <> 0 then
+      raise exception 'stale mapping' using errcode = '40001';
+    end if;
+    insert into public.book_mappings (workspace_id, issuer_site_id, role, account_id, effective_from)
+    values (p_workspace_id, p_issuer_site_id, p_role, p_account_id, p_effective_from)
+    returning * into v;
+  else
+    if coalesce(p_expected_revision, -1) <> v.revision then
+      raise exception 'stale mapping: someone saved it since you read it' using errcode = '40001';
+    end if;
+    update public.book_mappings set account_id = p_account_id, revision = v.revision + 1
+     where id = v.id returning * into v;
+  end if;
+  return jsonb_build_object(
+    'id', v.id, 'workspace_id', v.workspace_id, 'issuer_site_id', v.issuer_site_id,
+    'role', v.role, 'account_id', v.account_id,
+    'effective_from', to_char(v.effective_from, 'YYYY-MM-DD'), 'revision', v.revision);
+end;
+$fn$;
 
 -- ── days ─────────────────────────────────────────────────────────────────
 -- Whether a day lies in a period that was closed before the till stood in the books and was not reopened since.
@@ -171,6 +248,51 @@ begin
 end
 $patch$;
 
+-- ── the money of the drawer beside the sales ─────────────────────────────
+-- What moved in the drawers of the closed sessions beside the sales, each with its other side in the drawer: debit above
+-- zero. [n] is its place in the entry of the day, [reason] the code of the cash reason a person gave: such a movement
+-- goes to the account of the reason where it has one, else where role and qualifier say.
+create or replace function public.till_session_moves(p_workspace_id uuid, p_issuer_site_id uuid, p_tz text, p_unassigned boolean)
+returns table (close_id uuid, number text, final_at timestamptz, loose boolean, day date, n integer, role text, qualifier text, reason text, amount bigint)
+language sql stable security definer set search_path = public as $fn$
+  select c.id, c.number, c.created_datetime, t.site_id is null, m.day, m.n, v.role, v.qualifier, v.reason, v.amount
+    from public.counter_till_sessions s
+    join public.counter_tills t on t.workspace_id = s.workspace_id and t.id = s.till_id
+    join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
+    cross join lateral (
+      select (f.created_datetime at time zone p_tz)::date as day, 4 as n, 'customers' as role, null::text as qualifier, null::text as reason, f.amount_minor as amount
+        from public.counter_refunds f where f.workspace_id = p_workspace_id and f.till_session_id = s.id and f.kind = 'cash'
+      union all
+      select (k.created_datetime at time zone p_tz)::date, 5,
+             -- The drawer does not settle the bill, so its payment may be recorded as well: the creditor is not
+             -- debited here, the money waits until the two are linked.
+             case when k.kind = 'paid_out' and k.reason = 'expense' and k.purchase_document_id is null then 'expenses' else 'clearing' end,
+             case when k.purchase_document_id is not null then 'supplier_bill' when not (k.kind = 'paid_out' and k.reason = 'expense') then k.reason end,
+             case when k.purchase_document_id is null then k.reason end,
+             case when k.kind = 'paid_out' then k.amount_minor else -k.amount_minor end
+        from public.counter_cash_entries k where k.workspace_id = p_workspace_id and k.session_id = s.id
+      union all
+      select c.business_date, 6, 'clearing', 'refused_sale', null, -(o.cash_given_minor - o.change_minor)
+        from public.counter_offline_sales o where o.workspace_id = p_workspace_id and o.till_session_id = s.id and o.state = 'refused'
+      union all select c.business_date, 7, 'cash_difference', null, null, -s.difference_minor
+      union all select c.business_date, 8, 'clearing', 'cash_deposit', null, s.banked_minor) m
+    cross join lateral (values (m.role, m.qualifier, m.reason, m.amount), ('cash', null, null, -m.amount)) v(role, qualifier, reason, amount)
+   where s.workspace_id = p_workspace_id and m.amount <> 0 and (t.site_id = p_issuer_site_id or (t.site_id is null and p_unassigned));
+$fn$;
+
+-- Whether a cash reason has an account of its own on a day. One that names the account its money goes to anyway has none.
+create or replace function public.till_reason_has_account(p_issuer_site_id uuid, p_reason text, p_role text, p_qualifier text, p_day date)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (
+    select 1 from (select m.account_id from public.book_mappings m
+                    where m.issuer_site_id = p_issuer_site_id and m.role = 'cash_reason:' || p_reason and m.effective_from <= p_day
+                    order by m.effective_from desc limit 1) own
+     where own.account_id is distinct from (
+       select m.account_id from public.book_mappings m
+        where m.issuer_site_id = p_issuer_site_id and m.effective_from <= p_day and m.role in (p_role, p_role || ':' || p_qualifier)
+        order by (m.role = p_role) asc, m.effective_from desc limit 1));
+$fn$;
+
 -- ── the entries of the till ──────────────────────────────────────────────
 -- The entries of one issuer between two days. 'entries' are the issuer's own; 'unissued' are those of a till without a
 -- site on the days on which nobody answers for documents without one: compute_postings counts and names them.
@@ -194,46 +316,21 @@ begin
     with receipts as materialized (
       select r.*, r.site_id is null as loose from public.till_book_receipts(p_workspace_id, p_tz, p_from, p_to) r
        where not r.left_out and (r.site_id = p_issuer_site_id or (r.site_id is null and p_unassigned))
-    ), sessions as materialized (
-      select s.*, t.site_id is null as loose, c.id as close_id, c.number, c.business_date, c.created_datetime as final_at
-        from public.counter_till_sessions s
-        join public.counter_tills t on t.workspace_id = s.workspace_id and t.id = s.till_id
-        join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
-       where s.workspace_id = p_workspace_id and (t.site_id = p_issuer_site_id or (t.site_id is null and p_unassigned))
     ), sales as materialized (
       -- the document of a till without sessions is the first receipt of its day
       select r.*, coalesce(r.close_id, first_value(r.id) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc,
              coalesce(c.number, first_value(r.number) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc_number,
              max(r.final_at) over (partition by r.close_id, r.day, r.currency) as doc_final_at
         from receipts r left join public.counter_day_closes c on c.id = r.close_id where r.kind = 'sale'
-    ), moves (doc, number, final_at, loose, day, currency, n, role, qualifier, amount) as (
+    ), moves (doc, number, final_at, loose, day, currency, n, role, qualifier, reason, amount) as (
       -- Money of the drawer: debit above zero. The key a card payment bears is the reference of that one payment, typed
       -- in at the terminal: it names no provider, so the card receipts are one sum.
       select x.doc, x.doc_number, x.doc_final_at, x.loose, x.day, x.currency, case when t.kind = 'cash' then 1 else 2 end,
-             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, case when t.kind = 'other' then 'other' end, t.amount_minor
+             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, case when t.kind = 'other' then 'other' end, null, t.amount_minor
         from sales x join public.counter_tenders t on t.workspace_id = p_workspace_id and t.receipt_id = x.id and t.state = 'accepted'
       union all
-      select s.close_id, s.number, s.final_at, s.loose, m.day, p_currency, m.n, v.role, v.qualifier, v.amount
-        from sessions s
-        cross join lateral (
-          select (f.created_datetime at time zone p_tz)::date as day, 4 as n, 'customers' as role, null::text as qualifier, f.amount_minor as amount
-            from public.counter_refunds f where f.workspace_id = p_workspace_id and f.till_session_id = s.id and f.kind = 'cash'
-          union all
-          select (k.created_datetime at time zone p_tz)::date, 5,
-                 -- The drawer does not settle the bill, so its payment may be recorded as well: the creditor is not
-                 -- debited here, the money waits until the two are linked.
-                 case when k.kind = 'paid_out' and k.reason = 'expense' and k.purchase_document_id is null then 'expenses' else 'clearing' end,
-                 case when k.purchase_document_id is not null then 'supplier_bill' when not (k.kind = 'paid_out' and k.reason = 'expense') then k.reason end,
-                 case when k.kind = 'paid_out' then k.amount_minor else -k.amount_minor end
-            from public.counter_cash_entries k where k.workspace_id = p_workspace_id and k.session_id = s.id
-          union all
-          select s.business_date, 6, 'clearing', 'refused_sale', -(o.cash_given_minor - o.change_minor)
-            from public.counter_offline_sales o where o.workspace_id = p_workspace_id and o.till_session_id = s.id and o.state = 'refused'
-          union all select s.business_date, 7, 'cash_difference', null, -s.difference_minor
-          union all select s.business_date, 8, 'clearing', 'cash_deposit', s.banked_minor) m
-        -- every such movement has its other side in the drawer
-        cross join lateral (values (m.role, m.qualifier, m.amount), ('cash', null, -m.amount)) v(role, qualifier, amount)
-       where m.amount <> 0
+      select s.close_id, s.number, s.final_at, s.loose, s.day, p_currency, s.n, s.role, s.qualifier, s.reason, s.amount
+        from public.till_session_moves(p_workspace_id, p_issuer_site_id, p_tz, p_unassigned) s
     ), sold as (
       select x.doc, x.doc_number as number, x.doc_final_at as final_at, x.loose, x.day, x.currency, (l.frozen ->> 'vat_percent')::numeric as percent,
              coalesce(nullif(l.frozen ->> 'vat_category', ''), 'S') as category, l.net_minor as net, l.tax_minor as vat,
@@ -241,8 +338,8 @@ begin
         from sales x join public.counter_receipt_lines l on l.workspace_id = p_workspace_id and l.receipt_id = x.id
     ), parts (doc, number, final_at, loose, day, currency, part) as (
       select g.doc, g.number, g.final_at, g.loose, g.day, g.currency,
-             jsonb_build_object('n', g.n, 'role', g.role, 'qualifier', g.qualifier, 'amount', sum(g.amount))
-        from moves g group by g.doc, g.number, g.final_at, g.loose, g.day, g.currency, g.n, g.role, g.qualifier having sum(g.amount) <> 0
+             jsonb_build_object('n', g.n, 'role', g.role, 'qualifier', g.qualifier, 'reason', g.reason, 'amount', sum(g.amount))
+        from moves g group by g.doc, g.number, g.final_at, g.loose, g.day, g.currency, g.n, g.role, g.qualifier, g.reason having sum(g.amount) <> 0
       union all
       select g.doc, g.number, g.final_at, g.loose, g.day, g.currency,
              jsonb_build_object('n', 3, 'percent', g.percent, 'category', g.category, 'net', sum(g.net), 'vat', sum(g.vat),
@@ -319,6 +416,8 @@ begin
         v_grp := nullif(public.posting_rate_group(p_country, (a.p ->> 'percent')::numeric, a.p ->> 'category', e.day), '');
         v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, e.book_day, v_grp, (a.p ->> 'net')::bigint, (a.p ->> 'vat')::bigint, 'vat_output',
           jsonb_build_object('net', a.p -> 'goods_net', 'vat', a.p -> 'goods_vat'));
+      elsif a.p ->> 'reason' is not null and public.till_reason_has_account(p_issuer_site_id, a.p ->> 'reason', a.p ->> 'role', a.p ->> 'qualifier', e.book_day) then
+        v_lines := v_lines || public.posting_line(p_issuer_site_id, 'cash_reason', a.p ->> 'reason', e.book_day, (a.p ->> 'amount')::bigint, true);
       else
         v_lines := v_lines || public.posting_line(p_issuer_site_id, a.p ->> 'role', a.p ->> 'qualifier', e.book_day, (a.p ->> 'amount')::bigint, true);
       end if;
@@ -397,13 +496,15 @@ $fn$;
 
 -- ── the check of a period ────────────────────────────────────────────────
 -- The days at a till that are not closed, as differences, and the entries of a session over midnight, whose close bears
--- another date than their sales, as known points.
+-- another date than their sales, as known points. And what is left on money in transit at the end of the period, from the
+-- first day of the till on: by the cash reason without an account, or by what else sent it there.
 create or replace function public.period_check_till(p_section jsonb, p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
   v_unassigned boolean := public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
   v_open jsonb;
   v_two jsonb;
+  v_transit jsonb;
 begin
   with mine as materialized (
     select r.* from public.till_book_receipts(p_workspace_id, p_tz, p_from, p_to) r
@@ -418,11 +519,23 @@ begin
             from (select distinct c.number, m.day, c.business_date from mine m join public.counter_day_closes c on c.id = m.close_id
                    where c.business_date <> m.day and not m.left_out) g)
     into v_open, v_two;
+  select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('reason', 'till_in_transit', 'cash_reason', g.reason, 'name', r.name, 'waiting', case when g.reason is null then g.qualifier end,
+                     'currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id), 'total_cents', g.total))
+                   order by g.reason is null, coalesce(g.reason, g.qualifier) collate "C")
+    into v_transit
+    from (select m.reason, m.qualifier, sum(m.amount)::bigint as total
+            from public.till_session_moves(p_workspace_id, p_issuer_site_id, p_tz, v_unassigned) m
+           where m.role = 'clearing' and m.day <= p_to and not public.till_day_left_out(p_workspace_id, m.day)
+             and public.till_book_day(p_workspace_id, m.day, m.final_at, p_tz) <= p_to
+             and (m.reason is null or not public.till_reason_has_account(p_issuer_site_id, m.reason, m.role, m.qualifier,
+                                                                         public.till_book_day(p_workspace_id, m.day, m.final_at, p_tz)))
+           group by 1, 2 having sum(m.amount) <> 0) g
+    left join public.counter_cash_reasons r on r.workspace_id = p_workspace_id and r.code = g.reason and not r.builtin;
   if v_open is not null then
     p_section := p_section || jsonb_build_object('state', 'differences', 'differences', (p_section -> 'differences') || v_open);
   end if;
-  if v_two is not null then
-    p_section := p_section || jsonb_build_object('known', (p_section -> 'known') || v_two);
+  if v_two is not null or v_transit is not null then
+    p_section := p_section || jsonb_build_object('known', (p_section -> 'known') || coalesce(v_two, '[]') || coalesce(v_transit, '[]'));
   end if;
   return p_section;
 end;
@@ -494,6 +607,9 @@ values
 on conflict (domain, country, key, valid_from) do nothing;
 -- END GENERATED SEED
 
+revoke execute on function public.book_role_takes(text, text) from public, anon, authenticated;
+revoke execute on function public.till_session_moves(uuid, uuid, text, boolean) from public, anon, authenticated;
+revoke execute on function public.till_reason_has_account(uuid, text, text, text, date) from public, anon, authenticated;
 revoke execute on function public.till_day_left_out(uuid, date) from public, anon, authenticated;
 revoke execute on function public.till_book_day(uuid, date, timestamptz, text) from public, anon, authenticated;
 revoke execute on function public.till_book_receipts(uuid, text, date, date) from public, anon, authenticated;

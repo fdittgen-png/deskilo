@@ -23,46 +23,21 @@ begin
     with receipts as materialized (
       select r.*, r.site_id is null as loose from public.till_book_receipts(p_workspace_id, p_tz, p_from, p_to) r
        where not r.left_out and (r.site_id = p_issuer_site_id or (r.site_id is null and p_unassigned))
-    ), sessions as materialized (
-      select s.*, t.site_id is null as loose, c.id as close_id, c.number, c.business_date, c.created_datetime as final_at
-        from public.counter_till_sessions s
-        join public.counter_tills t on t.workspace_id = s.workspace_id and t.id = s.till_id
-        join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
-       where s.workspace_id = p_workspace_id and (t.site_id = p_issuer_site_id or (t.site_id is null and p_unassigned))
     ), sales as materialized (
       -- the document of a till without sessions is the first receipt of its day
       select r.*, coalesce(r.close_id, first_value(r.id) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc,
              coalesce(c.number, first_value(r.number) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc_number,
              max(r.final_at) over (partition by r.close_id, r.day, r.currency) as doc_final_at
         from receipts r left join public.counter_day_closes c on c.id = r.close_id where r.kind = 'sale'
-    ), moves (doc, number, final_at, loose, day, currency, n, role, qualifier, amount) as (
+    ), moves (doc, number, final_at, loose, day, currency, n, role, qualifier, reason, amount) as (
       -- Money of the drawer: debit above zero. The key a card payment bears is the reference of that one payment, typed
       -- in at the terminal: it names no provider, so the card receipts are one sum.
       select x.doc, x.doc_number, x.doc_final_at, x.loose, x.day, x.currency, case when t.kind = 'cash' then 1 else 2 end,
-             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, case when t.kind = 'other' then 'other' end, t.amount_minor
+             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, case when t.kind = 'other' then 'other' end, null, t.amount_minor
         from sales x join public.counter_tenders t on t.workspace_id = p_workspace_id and t.receipt_id = x.id and t.state = 'accepted'
       union all
-      select s.close_id, s.number, s.final_at, s.loose, m.day, p_currency, m.n, v.role, v.qualifier, v.amount
-        from sessions s
-        cross join lateral (
-          select (f.created_datetime at time zone p_tz)::date as day, 4 as n, 'customers' as role, null::text as qualifier, f.amount_minor as amount
-            from public.counter_refunds f where f.workspace_id = p_workspace_id and f.till_session_id = s.id and f.kind = 'cash'
-          union all
-          select (k.created_datetime at time zone p_tz)::date, 5,
-                 -- The drawer does not settle the bill, so its payment may be recorded as well: the creditor is not
-                 -- debited here, the money waits until the two are linked.
-                 case when k.kind = 'paid_out' and k.reason = 'expense' and k.purchase_document_id is null then 'expenses' else 'clearing' end,
-                 case when k.purchase_document_id is not null then 'supplier_bill' when not (k.kind = 'paid_out' and k.reason = 'expense') then k.reason end,
-                 case when k.kind = 'paid_out' then k.amount_minor else -k.amount_minor end
-            from public.counter_cash_entries k where k.workspace_id = p_workspace_id and k.session_id = s.id
-          union all
-          select s.business_date, 6, 'clearing', 'refused_sale', -(o.cash_given_minor - o.change_minor)
-            from public.counter_offline_sales o where o.workspace_id = p_workspace_id and o.till_session_id = s.id and o.state = 'refused'
-          union all select s.business_date, 7, 'cash_difference', null, -s.difference_minor
-          union all select s.business_date, 8, 'clearing', 'cash_deposit', s.banked_minor) m
-        -- every such movement has its other side in the drawer
-        cross join lateral (values (m.role, m.qualifier, m.amount), ('cash', null, -m.amount)) v(role, qualifier, amount)
-       where m.amount <> 0
+      select s.close_id, s.number, s.final_at, s.loose, s.day, p_currency, s.n, s.role, s.qualifier, s.reason, s.amount
+        from public.till_session_moves(p_workspace_id, p_issuer_site_id, p_tz, p_unassigned) s
     ), sold as (
       select x.doc, x.doc_number as number, x.doc_final_at as final_at, x.loose, x.day, x.currency, (l.frozen ->> 'vat_percent')::numeric as percent,
              coalesce(nullif(l.frozen ->> 'vat_category', ''), 'S') as category, l.net_minor as net, l.tax_minor as vat,
@@ -70,8 +45,8 @@ begin
         from sales x join public.counter_receipt_lines l on l.workspace_id = p_workspace_id and l.receipt_id = x.id
     ), parts (doc, number, final_at, loose, day, currency, part) as (
       select g.doc, g.number, g.final_at, g.loose, g.day, g.currency,
-             jsonb_build_object('n', g.n, 'role', g.role, 'qualifier', g.qualifier, 'amount', sum(g.amount))
-        from moves g group by g.doc, g.number, g.final_at, g.loose, g.day, g.currency, g.n, g.role, g.qualifier having sum(g.amount) <> 0
+             jsonb_build_object('n', g.n, 'role', g.role, 'qualifier', g.qualifier, 'reason', g.reason, 'amount', sum(g.amount))
+        from moves g group by g.doc, g.number, g.final_at, g.loose, g.day, g.currency, g.n, g.role, g.qualifier, g.reason having sum(g.amount) <> 0
       union all
       select g.doc, g.number, g.final_at, g.loose, g.day, g.currency,
              jsonb_build_object('n', 3, 'percent', g.percent, 'category', g.category, 'net', sum(g.net), 'vat', sum(g.vat),
@@ -148,6 +123,8 @@ begin
         v_grp := nullif(public.posting_rate_group(p_country, (a.p ->> 'percent')::numeric, a.p ->> 'category', e.day), '');
         v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, e.book_day, v_grp, (a.p ->> 'net')::bigint, (a.p ->> 'vat')::bigint, 'vat_output',
           jsonb_build_object('net', a.p -> 'goods_net', 'vat', a.p -> 'goods_vat'));
+      elsif a.p ->> 'reason' is not null and public.till_reason_has_account(p_issuer_site_id, a.p ->> 'reason', a.p ->> 'role', a.p ->> 'qualifier', e.book_day) then
+        v_lines := v_lines || public.posting_line(p_issuer_site_id, 'cash_reason', a.p ->> 'reason', e.book_day, (a.p ->> 'amount')::bigint, true);
       else
         v_lines := v_lines || public.posting_line(p_issuer_site_id, a.p ->> 'role', a.p ->> 'qualifier', e.book_day, (a.p ->> 'amount')::bigint, true);
       end if;

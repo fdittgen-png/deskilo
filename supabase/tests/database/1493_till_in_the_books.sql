@@ -4,7 +4,7 @@
 --   31 January: goods and a service at one rate, corrected and given back on 1 February without a sale; and a sale at
 --   23:59 in a session closed at 00:05. 5 February: a day at the second site that is not closed.
 begin;
-select plan(42);
+select plan(55);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -247,6 +247,53 @@ create function pg_temp.numbered(p_kind text) returns text language sql as $$
    where p->>'kind' = p_kind $$;
 select is(pg_temp.numbered('till_refund'), 'R682 1 69, R682 2 50', 'two refunds of one correction stand in the order they were given, each a part');
 select is(pg_temp.numbered('till_correction'), 'R682 1 100, R683 1 100', 'two corrections of one sale have a number each');
+
+-- the account of a cash reason: an owner's withdrawal is equity
+update public.workspaces set feature_flags = feature_flags || '{"accountingBook": true, "counterCashReasons": true}' where id = pg_temp.u(101);
+insert into public.book_accounts(id, workspace_id, issuer_site_id, code, name, account_type, is_posting) values
+ (pg_temp.u(721), pg_temp.u(101), pg_temp.u(301), '1800', 'Private withdrawals', 'equity', true),
+ (pg_temp.u(722), pg_temp.u(101), pg_temp.u(301), '4930', 'Office supplies', 'expense', true);
+insert into public.counter_cash_reasons(workspace_id, code, builtin, name, processes, sort_order) values
+ (pg_temp.u(101), 'owner_withdrawal', false, 'Owner''s withdrawal', '{paid_in,paid_out}', 100);
+create function pg_temp.reason_account(p_reason text, p_account int, p_from date) returns jsonb language sql as $$
+  select public.save_book_mapping(pg_temp.u(101), pg_temp.u(301), 'cash_reason:' || p_reason, pg_temp.u(p_account), p_from, 0) $$;
+create function pg_temp.drawer(p_id int, p_session int, p_kind text, p_amount bigint, p_reason text, p_at timestamptz) returns void language plpgsql as $$
+begin
+  insert into public.counter_cash_entries(id, workspace_id, session_id, kind, amount_minor, reason, request_id)
+  values (pg_temp.u(p_id), pg_temp.u(101), pg_temp.u(p_session), p_kind, p_amount, p_reason, gen_random_uuid());
+  perform pg_temp.at('counter_cash_entries', p_id, p_at);
+end $$;
+-- what the check of a period names as left on money in transit
+create function pg_temp.waiting(p_from date, p_to date) returns text language sql as $$
+  select string_agg(concat(coalesce(k->>'cash_reason', k->>'waiting'), ' ', k->>'total_cents', ' ' || (k->>'name')), ', ' order by n)
+    from jsonb_array_elements(public.period_check_v1(pg_temp.u(101), pg_temp.u(301), p_from, p_to) #> '{postings,known}') with ordinality x(k, n)
+   where k->>'reason' = 'till_in_transit' $$;
+select pg_temp.session(559, 401, 859, '2027-03-14', 0, 0), pg_temp.session(560, 401, 860, '2027-03-15', 0, 0);
+select pg_temp.drawer(651, 559, 'paid_out', 7000, 'owner_withdrawal', '2027-03-14 10:00+01'), pg_temp.drawer(652, 560, 'paid_out', 30000, 'owner_withdrawal', '2027-03-15 10:00+01'),
+       pg_temp.drawer(653, 560, 'paid_out', 500, 'other', '2027-03-15 10:10+01'), pg_temp.drawer(654, 560, 'paid_out', 1200, 'expense', '2027-03-15 10:20+01');
+create temp table before_accounts as select pg_temp.waiting('2027-03-01', '2027-03-31') as told;
+select is(pg_temp.books('2027-03-15', '2027-03-15'),
+  '2027-03-15 till_day Z860 clearing:other500 clearing:owner_withdrawal30000 expenses1200 cash-31700', 'without an account the money of a reason stays on money in transit');
+select is((select told ~ 'owner_withdrawal 37000 Owner''s withdrawal' from before_accounts), true, 'and the check of the period names the reason and what waits');
+select is(pg_temp.waiting('2027-01-31', '2027-01-31'), 'change -700, cash_deposit 6500', 'money brought to the bank is named as well');
+select throws_ok($$ select pg_temp.reason_account('owner_withdrawal', 705, '2027-03-15') $$, 'DKL13',
+  'money put into or taken out of the drawer is no sale: a cash reason takes no revenue account', 'a revenue account is refused in plain words');
+select throws_ok($$ select pg_temp.reason_account('nobody', 721, '2027-03-15') $$, 'DKL13', 'no such reason in this business', 'an unknown reason takes no account');
+select throws_ok($$ select public.save_book_mapping(pg_temp.u(101), pg_temp.u(301), 'cash_reason', pg_temp.u(721), '2027-03-15', 0) $$, '22023', 'unknown role', 'nor do all reasons at once');
+select lives_ok($$ select pg_temp.reason_account('owner_withdrawal', 721, '2027-03-15'), pg_temp.reason_account('expense', 722, '2027-03-15') $$, 'an equity account and a cost are taken');
+select is(pg_temp.books('2027-03-15', '2027-03-15'),
+  '2027-03-15 till_day Z860 clearing:other500 cash_reason:owner_withdrawal30000 cash_reason:expense1200 cash-31700', 'the money goes to the account of its reason');
+select is((select string_agg(l->>'account_code', ',' order by n) from jsonb_array_elements(public.compute_postings(pg_temp.u(101), pg_temp.u(301), '2027-03-15', '2027-03-15') #> '{postings,0,lines}') with ordinality x(l, n)),
+  '1360,1800,4930,1000', 'the withdrawal stands on equity');
+select is(pg_temp.books('2027-03-14', '2027-03-14'), '2027-03-14 till_day Z859 clearing:owner_withdrawal7000 cash-7000', 'the day before the account holds stays as it was');
+select is(pg_temp.waiting('2027-03-01', '2027-03-31'), replace((select told from before_accounts), 'owner_withdrawal 37000', 'owner_withdrawal 7000'), 'only what waits is named');
+select pg_temp.reason_account('other', 703, '2027-03-15');
+select is(pg_temp.books('2027-03-15', '2027-03-15') ~ 'clearing:other500', true, 'a reason that names the account of the money in transit waits there like one without');
+insert into public.book_periods(id, workspace_id, period_from, period_to, closed_at, reason)
+values (pg_temp.u(921), pg_temp.u(101), '2027-03-01', '2027-03-31', now(), 'owner');
+select throws_ok($$ select pg_temp.reason_account('change', 721, '2027-03-31') $$, 'DKL13',
+  'the account of a cash reason holds from a day after the closed periods: what was filed does not change', 'a closed period does not change by it');
+update public.book_periods set reopened_at = now(), reopened_by_member_id = pg_temp.u(201) where id = pg_temp.u(921);
 
 -- a till that names no site, in a business without a default site
 update public.sites set is_default = false where workspace_id = pg_temp.u(101);

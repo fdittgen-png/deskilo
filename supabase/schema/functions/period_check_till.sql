@@ -10,6 +10,7 @@ declare
   v_unassigned boolean := public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
   v_open jsonb;
   v_two jsonb;
+  v_transit jsonb;
 begin
   with mine as materialized (
     select r.* from public.till_book_receipts(p_workspace_id, p_tz, p_from, p_to) r
@@ -24,11 +25,23 @@ begin
             from (select distinct c.number, m.day, c.business_date from mine m join public.counter_day_closes c on c.id = m.close_id
                    where c.business_date <> m.day and not m.left_out) g)
     into v_open, v_two;
+  select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('reason', 'till_in_transit', 'cash_reason', g.reason, 'name', r.name, 'waiting', case when g.reason is null then g.qualifier end,
+                     'currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id), 'total_cents', g.total))
+                   order by g.reason is null, coalesce(g.reason, g.qualifier) collate "C")
+    into v_transit
+    from (select m.reason, m.qualifier, sum(m.amount)::bigint as total
+            from public.till_session_moves(p_workspace_id, p_issuer_site_id, p_tz, v_unassigned) m
+           where m.role = 'clearing' and m.day <= p_to and not public.till_day_left_out(p_workspace_id, m.day)
+             and public.till_book_day(p_workspace_id, m.day, m.final_at, p_tz) <= p_to
+             and (m.reason is null or not public.till_reason_has_account(p_issuer_site_id, m.reason, m.role, m.qualifier,
+                                                                         public.till_book_day(p_workspace_id, m.day, m.final_at, p_tz)))
+           group by 1, 2 having sum(m.amount) <> 0) g
+    left join public.counter_cash_reasons r on r.workspace_id = p_workspace_id and r.code = g.reason and not r.builtin;
   if v_open is not null then
     p_section := p_section || jsonb_build_object('state', 'differences', 'differences', (p_section -> 'differences') || v_open);
   end if;
-  if v_two is not null then
-    p_section := p_section || jsonb_build_object('known', (p_section -> 'known') || v_two);
+  if v_two is not null or v_transit is not null then
+    p_section := p_section || jsonb_build_object('known', (p_section -> 'known') || coalesce(v_two, '[]') || coalesce(v_transit, '[]'));
   end if;
   return p_section;
 end;
