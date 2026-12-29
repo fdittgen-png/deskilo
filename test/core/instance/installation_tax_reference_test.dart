@@ -20,13 +20,14 @@ import '../../helpers/content_range.dart';
 /// The server's own cap: never more rows in one answer.
 const _serverCap = 1000;
 
-/// The seeded rows in the server's order, filled up to 1,300.
+/// The seeded rows in the server's order, filled up where they are fewer than
+/// one answer and a half.
 List<Map<String, Object?>> _serverRows() {
   final json = jsonDecode(File('assets/instance/tax_reference.json').readAsStringSync());
   final rows = [
     for (final row in (json is List ? json : (json as Map)['rows'] as List)) {...(row as Map).cast<String, Object?>()},
   ];
-  while (rows.length < 1300) {
+  while (rows.length < _serverCap * 3 ~/ 2) {
     rows.add({...rows.firstWhere((r) => r['domain'] == 'subdivision'), 'key': 'ZZ-${rows.length}'});
   }
   String order(Map<String, Object?> r) => '${r['domain']}|${r['country']}|${r['key']}|${r['valid_from']}';
@@ -63,10 +64,11 @@ class _Rows implements TaxReferenceSource {
 }
 
 void main() {
-  test('1,300 rows over a server that cuts at 1,000: all are read, and France is due on receipts', () async {
+  test('more rows than a server that cuts at 1,000 gives at once: all are read, and France is due on receipts', () async {
     final asked = <Uri>[];
-    final set = await readInstallationTaxReference(_server(_serverRows(), asked), InMemoryCacheStore());
-    expect(set.rows, hasLength(1300));
+    final rows = _serverRows();
+    final set = await readInstallationTaxReference(_server(rows, asked), InMemoryCacheStore());
+    expect(set.rows, hasLength(rows.length));
     expect(asked, hasLength(2), reason: 'two pages, and nothing after the last row');
     expect(taxPointBasisOf(InvoiceLegal.fromJson(const {}), 'FR', reference: set).onReceipts, isTrue);
     expect(set.rows.where((r) => r.domain.wire == 'vat_id_pattern'), isNotEmpty);
