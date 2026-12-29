@@ -44,6 +44,7 @@
         "rows[].member_id": "text",
         "rows[].member_name": "text",
         "rows[].number": "text",
+        "rows[].refund_waiting_cents": "number",
         "rows[].state": "text",
         "rows[].still_due_cents": "number",
         "rows[].total_cents": "number"
