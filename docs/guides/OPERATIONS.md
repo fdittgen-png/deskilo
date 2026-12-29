@@ -430,6 +430,15 @@ database lets it leave those entries. Until the new one is delivered
 After that the business delivers the period again. What waited is then sent
 once and in full; nobody has to clear anything.
 
+The migration that matches the money of the till (cash brought to the bank, a
+bill paid from the drawer) adds one kind of entry. The function needs no fixed
+order with it here either, but deliver it again: an older one sends such an
+entry to Xero on a bank account, which Xero refuses with its own words, while
+the new one says what to enter by hand. The apps need more care. A version from
+before that migration does not know the entry: it says so and exports nothing.
+Tell the businesses to update the app on every device before they export a
+period with sales at the till.
+
 ## Businesses on other servers: the messages between two servers
 
 A business on this server can connect with a supplier or a customer whose

@@ -75967,7 +75967,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String tillBillRecordedRest(String amount, String left) {
-    return '$amount als Zahlung der Rechnung erfasst. $left sind mehr, als offen war, und bleiben auf dem Geldtransit.';
+    return '$amount als Zahlung der Rechnung erfasst. $left sind mehr, als offen war, und bleiben unter „Geld unterwegs“ stehen.';
   }
 
   @override

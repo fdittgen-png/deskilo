@@ -8,7 +8,7 @@
   "tillBillRecord": "Als bezahlt erfassen",
   "tillBillLink": "Das ist die am {day} erfasste Zahlung, {amount}",
   "tillBillRecorded": "{amount} als Zahlung der Rechnung erfasst.",
-  "tillBillRecordedRest": "{amount} als Zahlung der Rechnung erfasst. {left} sind mehr, als offen war, und bleiben auf dem Geldtransit.",
+  "tillBillRecordedRest": "{amount} als Zahlung der Rechnung erfasst. {left} sind mehr, als offen war, und bleiben unter „Geld unterwegs“ stehen.",
   "tillDrawerBillWaitsTitle": "Die Rechnung ist nicht als bezahlt erfasst",
   "tillDrawerBillWaits": "Die Bargeldbewegung ist erfasst: Das Geld hat die Kasse verlassen.",
   "tillBillNotAllowed": "Eine Zahlung zu erfassen erfordert das Recht, ausgehende Zahlungen zu erfassen. Wer dieses Recht hat, findet die Rechnung auf der Seite der Einkäufe.",

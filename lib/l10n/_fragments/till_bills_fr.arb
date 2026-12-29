@@ -8,7 +8,7 @@
   "tillBillRecord": "Enregistrer comme payée",
   "tillBillLink": "C’est le paiement enregistré le {day}, {amount}",
   "tillBillRecorded": "{amount} enregistrés comme paiement de la facture.",
-  "tillBillRecordedRest": "{amount} enregistrés comme paiement de la facture. {left} dépassent ce qui était dû et restent en virements internes.",
+  "tillBillRecordedRest": "{amount} enregistrés comme paiement de la facture. {left} dépassent ce qui était dû et restent dans l’argent en transit.",
   "tillDrawerBillWaitsTitle": "La facture n’est pas enregistrée comme payée",
   "tillDrawerBillWaits": "Le mouvement d’espèces est enregistré : l’argent a quitté la caisse.",
   "tillBillNotAllowed": "Enregistrer un paiement demande le droit d’enregistrer les paiements sortants. Une personne qui a ce droit trouve la facture sur la page des achats.",

@@ -11853,6 +11853,7 @@ const Set<String> uiRoutes = {
   '/till/journal',
   '/till/reasons',
   '/till/categories',
+  '/till/bills',
   '/till/receipts',
   '/money/quotes',
   '/money/quotes/:id',

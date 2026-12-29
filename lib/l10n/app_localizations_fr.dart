@@ -76137,7 +76137,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String tillBillRecordedRest(String amount, String left) {
-    return '$amount enregistrés comme paiement de la facture. $left dépassent ce qui était dû et restent en virements internes.';
+    return '$amount enregistrés comme paiement de la facture. $left dépassent ce qui était dû et restent dans l’argent en transit.';
   }
 
   @override

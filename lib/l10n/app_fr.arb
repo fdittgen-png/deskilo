@@ -37922,7 +37922,7 @@
   "tillBillPeriodClosed": "L’argent a quitté la caisse dans une période clôturée des livres. Le propriétaire peut rouvrir cette période.",
   "tillBillRecord": "Enregistrer comme payée",
   "tillBillRecorded": "{amount} enregistrés comme paiement de la facture.",
-  "tillBillRecordedRest": "{amount} enregistrés comme paiement de la facture. {left} dépassent ce qui était dû et restent en virements internes.",
+  "tillBillRecordedRest": "{amount} enregistrés comme paiement de la facture. {left} dépassent ce qui était dû et restent dans l’argent en transit.",
   "tillBillRefused": "Le paiement n’a pas pu être enregistré. Réessayez depuis les factures payées depuis la caisse.",
   "tillBillsIntro": "Cet argent a quitté une caisse pour une facture et n’est pas encore enregistré comme son paiement.",
   "tillBillsNone": "Chaque facture payée depuis une caisse est enregistrée comme payée.",

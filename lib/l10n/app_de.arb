@@ -37922,7 +37922,7 @@
   "tillBillPeriodClosed": "Das Geld hat die Kasse in einem abgeschlossenen Zeitraum der Bücher verlassen. Der Inhaber kann diesen Zeitraum wieder öffnen.",
   "tillBillRecord": "Als bezahlt erfassen",
   "tillBillRecorded": "{amount} als Zahlung der Rechnung erfasst.",
-  "tillBillRecordedRest": "{amount} als Zahlung der Rechnung erfasst. {left} sind mehr, als offen war, und bleiben auf dem Geldtransit.",
+  "tillBillRecordedRest": "{amount} als Zahlung der Rechnung erfasst. {left} sind mehr, als offen war, und bleiben unter „Geld unterwegs“ stehen.",
   "tillBillRefused": "Die Zahlung konnte nicht erfasst werden. Versuchen Sie es bei den aus der Kasse bezahlten Rechnungen erneut.",
   "tillBillsIntro": "Dieses Geld hat eine Kasse für eine Rechnung verlassen und ist noch nicht als deren Zahlung erfasst.",
   "tillBillsNone": "Jede aus einer Kasse bezahlte Rechnung ist als bezahlt erfasst.",
