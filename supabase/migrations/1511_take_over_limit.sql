@@ -53,7 +53,7 @@ alter table public.interworkspace_changes add column limits jsonb check (jsonb_t
 comment on column public.interworkspace_changes.limits is
   'The limit a change was weighed by (percent, cents) and, where a person is asked, why: asks with was, now and line. Null where no limit was looked at. Read by the side that answers alone.';
 
--- BEGIN UPGRADE 1509
+-- BEGIN UPGRADE 1511
 update public.billing_party_links set auto_limit_percent = 0, auto_limit_notice = true where auto_accept;
 update public.party_links set auto_limit_percent = 0, auto_limit_notice = true where auto_accept;
 -- END UPGRADE
@@ -377,4 +377,4 @@ begin
 end
 $do$;
 
-select public.set_deskilo_schema_version(1509);
+select public.set_deskilo_schema_version(1511);
