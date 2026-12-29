@@ -12,7 +12,7 @@ PRINT = re.compile(r'[0-9a-f]{32}')
 NAME = re.compile(r'[a-z_][a-z0-9_-]*')
 MOMENT = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ')
 PARTS = {'format', 'made_at', 'server', 'schema', 'fingerprint', 'columns', 'businesses', 'owner', 'answers', 'sequences', 'files_not_here',
-         'left_behind', 'tables', 'at_rest', 'written_at_rest', 'files', 'buckets', 'files_listed_at'}
+         'left_behind', 'tables', 'at_rest', 'written_at_rest', 'files', 'buckets', 'files_listed_at', 'move'}
 
 
 def number(value):
@@ -60,13 +60,17 @@ def whole(m):
     table = lambda t: (type(t) is dict and set(t) == {'rows', 'columns', 'types', 'sha256'} and number(t['rows']) and many(t['columns'], name)
                        and many(t['types'], words) and text(t['sha256'], SUM))
     rest = lambda r: (type(r) is dict and set(r) == {'business', 'since', 'reason', 'rights_used'} and r['business'] in m['businesses']
-                      and words(r['since']) and r['reason'] in ('moving_away', 'arrived', 'other') and number(r['rights_used']))
+                      and words(r['since']) and r['reason'] in ('moving_away', 'moved_away', 'arrived', 'other') and number(r['rights_used']))
     file = lambda f: (type(f) is dict and set(f) == {'bucket', 'path', 'size', 'type', 'sha256'} and type(f['bucket']) is str
                       and good_path(f['bucket'], f['path'], m['businesses']) and number(f['size']) and words(f['type']) and text(f['sha256'], SUM))
     bucket = lambda b: type(b) is list and len(b) == 2 and (b[0] is None or number(b[0])) and many(b[1], words)
+    # The place a last copy was made for; people is empty until their codes travel with it.
+    move = lambda v: v is None or (type(v) is dict and set(v) == {'business', 'place', 'server', 'release', 'people'}
+                                   and v['business'] in m['businesses'] and an_id(v['place'])
+                                   and an_id(v['server']) and text(v['release'], SUM) and v['people'] == {})
     said = m.get('answers')
     return (
-        set(m) == PARTS and moment(m['made_at']) and an_id(m['server']) and number(m['schema']) and text(m['fingerprint'], SUM)
+        set(m) == PARTS and move(m['move']) and moment(m['made_at']) and an_id(m['server']) and number(m['schema']) and text(m['fingerprint'], SUM)
         and many(m['businesses'], an_id) and 1 <= len(set(m['businesses'])) == len(m['businesses']) <= 2
         and (m['owner'] is None or an_id(m['owner']))
         and all(each(m[part], name, number) for part in ('sequences', 'files_not_here', 'left_behind'))

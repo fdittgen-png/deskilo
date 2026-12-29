@@ -58,8 +58,7 @@ void main() {
   const cases = <String, Map<String, bool>>{
     '/services': {'services': true},
     '/nfc-config': {'nfcBadges': true},
-    '/badge-kiosks': {'kioskMode': true, 'kioskEnrolment': true},
-  };
+    '/badge-kiosks': {'kioskMode': true, 'kioskEnrolment': true},  };
 
   for (final entry in cases.entries) {
     testWidgets('an admin shown ${entry.key} can actually open it',
@@ -74,4 +73,10 @@ void main() {
               'the route must not bounce to ${landed == "/messages" ? "/messages" : landed}');
     });
   }
+
+  testWidgets('the move of the business is the owner\'s page: an administrator does not get in', (tester) async {
+    final landed = await locationAfterPush(tester, '/settings/business-move',
+        features: {'interWorkspaceOrders': true, 'businessesOnOtherServers': true});
+    expect(landed, isNot('/settings/business-move'));
+  });
 }

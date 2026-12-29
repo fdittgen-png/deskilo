@@ -96,7 +96,7 @@
   "@refusalLinkedServersTooMany": {
     "description": "DKS02, reason too_many: the list of other servers is longer than the server keeps"
   },
-  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order",
+  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order, move, new server, let go",
   "@searchWordsFunctionBusinessesOnOtherServers": {
     "description": "search words of the function businessesOnOtherServers"
   },

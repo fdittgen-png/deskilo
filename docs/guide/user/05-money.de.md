@@ -1611,11 +1611,36 @@ Eine Zeile mit **Aus dem Bestand verkauft** auf einer Rechnung ohne Monat (oder 
 
 - Das Ausstellen nimmt die Waren heraus. Wenn Sie **Rechnung ausstellen** wählen, gehen die Waren von dem Ort ab, der unter **Lagereinstellungen** → **Lagerregeln** → **Ort, von dem auf Rechnung verkaufte Waren abgehen** steht, im selben Schritt, in dem die Rechnung ihre Nummer erhält. Ein Artikel mit Losen geht aus dem Los ab, das die Zeile nennt, sonst zuerst aus dem mit dem frühesten Ablaufdatum; ein Artikel, der Stück für Stück geführt wird, geht mit den Stücken ab, die die Zeile nennt.
 - Ein Fehlbestand wird vor dem Ausstellen gemeldet. **Rechnung prüfen** nennt die Zeile, deren Waren nicht vorrätig sind. Das Ausstellen wird abgelehnt, und nichts wird nummeriert, es sei denn, das Unternehmen erlaubt **Bestand darf unter null fallen**. Auch dann fällt ein Artikel mit Losen oder Stück für Stück nie unter null.
-- Die Rechnung als fehlerhaft markieren bringt die Waren zurück. **Als fehlerhaft markieren** bringt sie an den Ort zurück, von dem sie abgingen, mit ihrem Los und ihren Stücken, erfasst als Kundenrückgabe dieser Rechnung. Waren, die der Kunde schon über den Bestand zurückgegeben hat, kommen nicht ein zweites Mal zurück.
+- Das Stornieren der Rechnung fragt, wo ihre Waren sind. Was zurück ist, kommt an den Ort, von dem es abging, mit seinem Los und seinen Stücken, erfasst als Kundenrückgabe dieser Rechnung; was der Kunde behält, steht auf seiner Seite. Nach Waren, die schon über den Bestand zurückkamen, wird nicht gefragt. Siehe [Ware einer stornierten Rechnung](help:user.money.invoices.goods-cancelled).
 - Eine Monatsrechnung trägt keine Lagerartikel, und ihr Bestand bleibt unberührt.
 - Ware, die in ein anderes Land geht oder für einen Kunden ohne Land bestimmt ist, wird vor dem Ausstellen geprüft. Unter [Kundenaufträge](help:user.money.orders) steht, was gefragt wird und wer antworten kann.
 
 **Siehe auch:** [Eine Kundenrechnung ohne Monat](help:user.money.invoices.standalone) · [Eine Zeile aus Ihren Leistungen wählen](help:user.money.lines.service)
+
+<!-- anchor: user.money.invoices.goods-cancelled -->
+### Ware einer stornierten Rechnung
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie stornieren eine Rechnung, deren Ware schon hinausgegangen ist. Sie sagen, wo die Ware ist, und nichts, was der Kunde behält, wird vergessen.
+
+**Schritte**
+
+1. Öffnen Sie die Rechnung und wählen Sie **Mehr** → **Korrekturen** → **Diese Rechnung stornieren, irrtümlich ausgestellt**.
+2. Beantworten Sie **Wo ist die Ware?** für jede Zeile: **Ist zurück** oder **Noch beim Kunden**. Ging die Ware mit der Rechnung hinaus, ist **Ist zurück** schon gewählt. Ging sie mit einer Lieferung hinaus, ist nichts vorgewählt.
+3. Tippen Sie auf **Als fehlerhaft markieren**. Das geht erst, wenn jede Zeile eine Antwort hat. Was zurück ist, kommt an den Ort, von dem es abging, mit seinem Los und seinen Stücken.
+4. Öffnen Sie den Kunden in der [Rechnungsstellung](app:/invoices). Was er behält, steht unter **Geliefert, nicht berechnet**, mit dem Tag, an dem es hinausging, und der Nummer der stornierten Rechnung.
+5. Behält der Kunde die Ware, tippen Sie auf **Erneut berechnen**: Ein Entwurf mit dieser Ware öffnet sich, und Sie stellen ihn wie gewohnt aus.
+6. Kommt die Ware später zurück, tippen Sie auf **Zurückerhalten**. Wählen Sie den Ort unter **Die Ware kommt zurück nach** und den **Tag der Rückgabe**, beschreiben Sie den **Zustand der Ware (optional)** und tippen Sie auf **Erfassen**.
+
+**Gut zu wissen**
+
+- Wenn Sie die Ware erneut berechnen, wird sie nicht ein zweites Mal ausgebucht. Lassen Sie Artikel, Einheit und Menge dieser Zeilen, wie sie sind, sonst lässt sich die Rechnung nicht ausstellen. Bis sie ausgestellt ist, bleibt die Ware in der Liste.
+- Muss eine Stornierung genehmigt werden, liest die Person, die sie genehmigt, von wie vielen Zeilen die Ware zurück ist und von wie vielen sie noch beim Kunden ist.
+- Haben Sie irrtümlich **Ist zurück** gesagt? Korrigieren Sie diese Rückgabe unter **Lager → Bewegungen**: Die Ware ist dann wieder beim Kunden und steht in der Liste. **Liste zeigen** führt Sie dorthin.
+- **Erneut berechnen** braucht das Recht, Rechnungen auszustellen. **Zurückerhalten** braucht das Recht, Ware zu bewegen, und die Funktion *Rückgaben und Korrekturen*.
+
+**Siehe auch:** [Waren auf einer Rechnung](help:user.money.invoices.goods) · [Rückgaben, Korrekturen und Zählungen](help:user.money.stock.reversals) · [Die Seite eines Kunden und sein Kontoauszug](help:user.invoicing.customer)
 
 <!-- anchor: user.money.invoices.credit-note -->
 ### Gutschriften
@@ -2170,7 +2195,7 @@ Auf einem Angebot und auf einer Rechnung ohne Monat kann jede Zeile aus Ihrem Le
 
 Sie stellen Waren jetzt in Rechnung und übergeben sie später, auf einmal oder in Teilen, oder Sie liefern sie auf ein angenommenes Angebot, bevor Sie es in Rechnung stellen.
 
-Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Das Stornieren der Rechnung oder eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde.
+Mit eingeschalteten **Warenlieferungen** (unter dem Lager) bucht das Ausstellen einer Rechnung nichts aus dem Lager aus: jede Warenzeile behält ihre Menge **Zu liefern**. Die ausgestellte Rechnung und das angenommene Angebot führen ihre Warenzeilen mit dem, was von jeder noch übrig ist, und wer Rechnungen ausstellt, drückt **Liefern**, gibt ein, was jetzt je Zeile geht, und bestätigt. Eine Zeile nimmt nicht mehr, als übrig ist; eine Menge von null wird einfach nicht geliefert. Die Waren verlassen das Lager mit der Lieferung, so wie die Rechnung sie früher ausbuchte, und die Lieferungen stehen unter den Zeilen. Auf ein Angebot gelieferte Waren zählen, wenn das Angebot zur Rechnung wird, die dann nichts mehr ausbucht. Eine Gutschrift auf eine Zeile bringt nur zurück, was geliefert wurde. Wenn Sie die Rechnung stornieren, sagen Sie für jede gelieferte Zeile, ob ihre Ware zurück ist: siehe [Ware einer stornierten Rechnung](help:user.money.invoices.goods-cancelled).
 
 Manche Kunden wünschen auf jeder Einheit, die sie erhalten, einen eigenen Code. Das schalten Sie beim eigenen Code des Kunden für den Artikel ein: Öffnen Sie den Code auf der Seite des Artikels unter **Codes der Kunden** oder in den Daten des Kunden unter **Eigene Codes**, schalten Sie **Bevorzugter Code** ein und dann **Ein Code auf jeder Einheit**. Bei der Lieferung stehen unter einer solchen Zeile dann **Code jeder Einheit** und wie viele schon da sind, etwa 2 von 3: Scannen oder tippen Sie einen Code und drücken Sie die Eingabetaste, dann den nächsten, oder fügen Sie eine ganze Liste ein. Die Codes sind die Nummern des Kunden und werden nicht unter Ihren eigenen gesucht; jeder darf in einer Lieferung einmal stehen, und es braucht so viele, wie Einheiten hinausgehen. Danach nennt die Zeile in der Liste der **Lieferungen** zum Beispiel 3 Codes; öffnen Sie sie, um sie zusammen zu kopieren, oder wählen Sie **Etiketten drucken**: ein Etikett je Einheit mit dem Namen des Artikels und dem Code als Barcode, in den Etikettengrößen, die Sie schon nutzen, ohne Preis. Ein Code, der in keinen Barcode passt, wird als Text gedruckt, und das Fenster sagt es vorher. In der Demo wünscht Atelier Lumi auf jeder Tasse einen Code.
 
@@ -2883,7 +2908,7 @@ Ware mit **unbekannten** Kosten (eine Charge ohne Kosten oder Ware ohne Charge) 
 
 Sie wollen Ware zurücknehmen, eine Bewegung rückgängig machen oder eine falsche Zahl im Regal berichtigen, ohne die Geschichte zu ändern.
 
-Öffnen Sie eine Bewegung unter **Lager → Bewegungen**. Wo die Funktion *Rückgaben und Korrekturen* an ist und Ihre Rolle Ware bewegen darf, sagt die Seite, wie viel dieser Bewegung noch rückgängig gemacht werden kann, und bietet an: **Rückgabe vom Kunden** (bei einem Verkauf), **Rückgabe an den Lieferanten** (bei einer Lieferung) oder **Diese Bewegung korrigieren** (bei den übrigen). Das Formular zeigt vor der Bestätigung, was bewegt wurde und was bleibt. Eine Rückgabe an den Lieferanten verlässt den Ort, an dem die Ware jetzt liegt; Ware vom Kunden kommt an den Ort zurück, den Sie wählen. Eine Korrektur ist eine Gegenbewegung, und eine Korrektur kann selbst korrigiert werden.
+Öffnen Sie eine Bewegung unter **Lager → Bewegungen**. Wo die Funktion *Rückgaben und Korrekturen* an ist und Ihre Rolle Ware bewegen darf, sagt die Seite, wie viel dieser Bewegung noch rückgängig gemacht werden kann, und bietet an: **Rückgabe vom Kunden** (bei einem Verkauf), **Rückgabe an den Lieferanten** (bei einer Lieferung) oder **Diese Bewegung korrigieren** (bei den übrigen). Das Formular zeigt vor der Bestätigung, was bewegt wurde und was bleibt. Eine Rückgabe an den Lieferanten verlässt den Ort, an dem die Ware jetzt liegt; Ware vom Kunden kommt an den Ort zurück, den Sie wählen, an dem Tag, den Sie eingeben, und Sie können ihren Zustand notieren. Eine Korrektur ist eine Gegenbewegung, und eine Korrektur kann selbst korrigiert werden. Korrigieren Sie die Rückgabe von Ware einer stornierten Rechnung, hat der Kunde sie wieder: siehe [Ware einer stornierten Rechnung](help:user.money.invoices.goods-cancelled).
 
 Ging die Ware mit einer Lieferung zu einem Auftrag hinaus, zu dem noch geliefert wird, fragt die Rückgabe von der Kundschaft auch **Was geschieht mit dieser Ware?** Mit **Sie wird noch einmal geliefert** ist die Menge im Auftrag wieder offen, mit **Die Sache ist abgeschlossen** nicht. Die Bewegung führt jede Rückgabe auf und sagt, welche Ware noch einmal geliefert wird. Dasselbe Formular öffnet sich vom Auftrag aus: siehe [Kundenaufträge](help:user.money.orders).
 

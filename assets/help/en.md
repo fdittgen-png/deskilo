@@ -4120,11 +4120,35 @@ A line marked **Sold from stock** on an invoice without a month (or on an accept
 
 - Issuing takes the goods out. When you choose **Issue the invoice**, the goods leave the place named in **Stock settings** → **Stock rules** → **Place goods sold on an invoice leave from**, in the same step as the invoice is numbered. An item kept by lot leaves from the lot the line names, else from the earliest expiry first; an item kept piece by piece leaves as the pieces the line names.
 - A shortage is told before the issue. **Check the invoice** names the line whose goods are not on hand. Issuing it is refused, and nothing is numbered, unless the business allows **Stock may go below zero**. Even then, an item kept by lot or piece by piece never goes below zero.
-- Marking the invoice erroneous brings the goods back. **Mark erroneous** returns them to the place they left, with their lot and their pieces, recorded as a customer return of that invoice. Goods the customer already returned through the stock are not brought back a second time.
+- Cancelling the invoice asks where its goods are. What is back returns to the place it left, with its lot and its pieces, recorded as a customer return of that invoice; what the customer keeps is listed on their page. Goods already returned through the stock are not asked about. See [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 - A monthly invoice carries no stock items, and its stock is not touched.
 - Goods that go to another country, or to a customer without a country, are checked before the issue. [Sales orders](help:user.money.orders) says what is asked and who can answer.
 
 **See also:** [A customer invoice without a month](help:user.money.invoices.standalone) · [Picking a line from your services](help:user.money.lines.service)
+
+### Goods of a cancelled invoice
+
+**Audience:** Administrator · Owner
+
+You cancel an invoice whose goods have already left. You say where they are, and nothing the customer keeps is forgotten.
+
+**Steps**
+
+1. Open the invoice and choose **More** → **Corrections** → **Cancel this invoice, issued by mistake**.
+2. Answer **Where are the goods?** for each line: **Are back** or **Still with the customer**. If the goods left with the invoice, **Are back** is already chosen. If they left on a delivery, nothing is chosen for you.
+3. Tap **Mark erroneous**. You can only tap it once every line has an answer. What is back returns to the place it left, with its lot and its pieces.
+4. Open the customer in [Invoicing](app:/invoices). What they keep stands under **Delivered, not invoiced**, with the day it left and the number of the cancelled invoice.
+5. If the customer keeps the goods, tap **Invoice again**: a draft with these goods opens, and you issue it as usual.
+6. If the goods come back later, tap **Received back**. Choose the place under **Goods come back to** and the **Day the goods came back**, describe the **Condition of the goods (optional)** and tap **Record**.
+
+**Good to know**
+
+- Invoicing the goods again does not take them out of stock a second time. Leave the item, the unit and the quantity of these lines as they are, otherwise the invoice cannot be issued. The goods stay in the list until it is.
+- If a cancellation has to be approved, whoever approves it reads how many lines are back and how many are still with the customer.
+- Did you say **Are back** by mistake? Correct that return in **Stock → Movements**: the goods are then with the customer again and stand in the list. **Show the list** takes you there.
+- **Invoice again** needs the right to issue invoices. **Received back** needs the right to move stock and the feature *Returns and corrections*.
+
+**See also:** [Goods on an invoice](help:user.money.invoices.goods) · [Returns, corrections and counts](help:user.money.stock.reversals) · [A customer's page and statement](help:user.invoicing.customer)
 
 ### Credit notes
 
@@ -4660,7 +4684,7 @@ On a quote and on an invoice without a month, each line can be picked from your 
 
 You invoice goods now and hand them over later, all at once or in parts, or you deliver them on an accepted quote before you invoice it.
 
-With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Voiding the invoice or crediting a line brings back only what was delivered.
+With **Goods deliveries** on (under the goods ledger), issuing an invoice takes nothing out of the store: each goods line keeps its quantity **To deliver**. The issued invoice and the accepted quote list their goods lines with what is left of each, and someone who issues invoices presses **Deliver**, types what leaves now on each line and confirms. A line takes no more than is left; a quantity of zero is simply not delivered. The goods leave the store with the delivery, the same way the invoice used to take them, and the deliveries are listed under the lines. Goods delivered on a quote count when the quote becomes its invoice, which then takes nothing out again. Crediting a line brings back only what was delivered. When you cancel the invoice, you say for each delivered line whether its goods are back: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 
 Some customers want a code of their own on every unit they receive. You switch that on at the customer’s own code for the article: on the article’s page under **Customers' codes** or in the customer’s record under **Own codes**, open the code, switch on **Preferred code** and then **A code on each unit**. Under such a line the delivery sheet then shows **Code of each unit** and how many are there, for instance 2 of 3: scan or type one code and press Enter, then the next, or paste a whole list. The codes are the customer’s numbering, so they are not looked up among yours; each may stand once in a delivery, and as many are needed as units leave. Afterwards the line in the list of **Deliveries** says, for instance, 3 codes; open them to copy them together or choose **Print labels**: one label for each unit with the item’s name and the code as a barcode, on the label sizes you already use, without a price. A code that fits no barcode is printed as text, and the window says so first. In the Demo, Atelier Lumi wants a code on each mug.
 
@@ -5332,7 +5356,7 @@ Open any movement (**Stock → Movements**) and read **Where this came from**: t
 
 You want to take goods back, undo a movement, or put right a figure that is wrong on the shelf, without editing history.
 
-Open a movement in **Stock → Movements**. Where the feature *Returns and corrections* is on and your role may move stock, the page says how much of that movement can still be reversed and offers: **Return from the customer** (for a sale), **Return to the supplier** (for a delivery) or **Correct this movement** (for the others). The form shows what moved and what remains before you confirm. A return of goods to the supplier leaves from the place the goods are in now; goods back from a customer return to the place you choose. A correction is a movement back, and a correction can itself be corrected.
+Open a movement in **Stock → Movements**. Where the feature *Returns and corrections* is on and your role may move stock, the page says how much of that movement can still be reversed and offers: **Return from the customer** (for a sale), **Return to the supplier** (for a delivery) or **Correct this movement** (for the others). The form shows what moved and what remains before you confirm. A return of goods to the supplier leaves from the place the goods are in now; goods back from a customer return to the place you choose, on the day you enter, and you can note their condition. A correction is a movement back, and a correction can itself be corrected. If you correct the return of goods of a cancelled invoice, the customer has them again: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 
 If the goods left on a delivery of an order that still takes goods, a return from the customer also asks **What happens with these goods?** With **They are sent again** the quantity is open again on the order; with **The matter is closed** it is not. The movement lists each return and says which goods are sent again. The same form opens from the order: see [Sales orders](help:user.money.orders).
 
@@ -7231,6 +7255,26 @@ You drew the plan over a photograph and want the room to show through the furnit
 - Turn it up to 100% when the places matter more than the room.
 
 **See also:** [Draw rooms, desks and seats](help:user.space.editor.rooms)
+
+### Move a business to another server
+
+**Audience:** Owner
+
+You let your business move to another DesKilo server from the settings of the business. The operators of the two servers do the rest.
+
+1. Switch on **Businesses on other servers** in the features.
+2. Open **Workspace**, **Business**, **Move to another server**.
+3. Press **Enter the line of the new server**, paste the whole line and press **Check the server**. The app asks the server at that address who it is.
+4. Read the name, the address and the country. Press **Agree** and confirm with your second factor.
+
+**Good to know**
+
+- A business with members is not moved yet.
+- Nothing moves when you agree. Until the old server lets the business go, you can agree to another place, and the business can go on where it is.
+- After the last step nobody can write on the old server.
+- The code opens the copy once. The app shows it on this page only and keeps it nowhere on your device.
+
+**See also:** [Who does what](help:setup.owner.move)
 
 ### Public workspace page
 
@@ -9836,7 +9880,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 - Where the page says that the customer has no address, or that an address is not complete, **Enter the e-mail address** opens the record it is entered on. A customer with an account keeps the address themselves.
 - From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](help:user.advanced.test-space).
 - On hold, no reminder goes out until you release it.
-- A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
+- A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited. If its goods have left, the cancellation asks where they are: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 - A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
 - **Tax rules applied**, folded under the amounts, names the dated tax rules the invoice or credit note was made under: the rule, the day its version starts and the day it was read on. A credit note names those of the invoice it corrects. An older document has no such part. To print the lines, put the `tax_rules` field in your invoice design; no ready-made design prints them.
 
@@ -9941,7 +9985,7 @@ You want everything about one customer: what they owe, their invoices and a stat
 **Steps**
 
 1. In [Invoicing](app:/invoices), tap the customer.
-2. Read what they **Owes**, or **Nothing owed**, and any credit: payments no invoice has taken yet.
+2. Read what they **Owes**, or **Nothing owed**, and any credit: payments no invoice has taken yet. What they keep of a cancelled invoice stands there as **Delivered, not invoiced**: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 3. Read **Invoices** and the **Story**: issued, paid, reminders shared, payments declared.
 4. Tap **Statement of account** for the open items as of today, or **Statement for a period** for the movements between two dates with the opening and closing balance.
 
@@ -11554,6 +11598,25 @@ You want to know whom to call for what. Three people can be involved, and the re
 - Whether the server does its regular work, such as reminders and invoices, stands in Diagnostics under **Jobs**: [The jobs of the installation](help:user.advanced.jobs).
 
 **See also:** [Decide who may do what](help:user.roles.matrix) · [Deploy permissions](help:user.advanced.deploy-permissions)
+
+### Move a business to another server
+
+**Audience:** Owner · Operator
+
+A business can go to another DesKilo server whole, with everything in it. The owner agrees to it in the app; the operators of the two servers carry it out.
+
+| Who | What they do |
+|---|---|
+| **Operator of the new server** | Makes a place for this one business and gives the owner one line of text. |
+| **Owner** | Agrees to the new server in the app. |
+| **Operator of the old server** | Puts the business to rest and makes the last copy. |
+| **Operator of the new server** | Brings the copy in and hands back a receipt. |
+| **Operator of the old server** | Lets the business go with that receipt. |
+| **Owner** | Reads the code on the same page and gives it to the operator of the new server, who starts the business with it. |
+
+A business with members is not moved yet.
+
+**See also:** [The steps of the owner](help:user.workspace.settings.move)
 
 ## Build the place
 

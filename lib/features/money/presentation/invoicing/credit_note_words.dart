@@ -74,5 +74,8 @@ String? invoiceVoidRefusalText(AppLocalizations l10n, Refusal refusal, Invoice i
   if (depositDeductedBy(refusal) case final number? when refusal.code == DkCode.dki04) {
     return invoice.isCreditNote ? l10n.invoiceVoidCreditKept(number) : l10n.invoiceVoidDepositDeducted(number);
   }
-  return refusal.code == DkCode.dki04 && (refusal.details ?? '').contains('credited') ? l10n.invoiceVoidCredited : null;
+  if (refusal.code != DkCode.dki04) return null;
+  final details = refusal.details ?? '';
+  if (details.contains('goods_unanswered')) return l10n.invoiceVoidGoodsUnanswered;
+  return details.contains('credited') ? l10n.invoiceVoidCredited : null;
 }

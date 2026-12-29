@@ -25,6 +25,21 @@ enum StockMoveReason {
       values.firstWhere((r) => r != unknown && r.wire == wire, orElse: () => unknown);
 }
 
+/// What a stock movement can have been caused by; [wire] names it among the causes of a movement.
+enum StockCause {
+  receiptLine('receipt_line'),
+  purchaseLine('purchase_line'),
+  event('event'),
+  invoice('invoice');
+
+  const StockCause(this.wire);
+
+  final String wire;
+
+  /// The field of a movement that carries the id of this cause.
+  String get column => '${wire}_id';
+}
+
 /// What kind of place a stock place is (`stock_places.kind`), from the site down to the bin.
 enum StockPlaceKind {
   site,

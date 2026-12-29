@@ -212,3 +212,23 @@ Sie möchten wissen, wen Sie wofür ansprechen. Drei Personen können beteiligt 
 - Ob der Server seine regelmäßige Arbeit erledigt, etwa Erinnerungen und Rechnungen, steht in der Diagnose unter **Aufträge**: [Die Aufträge der Installation](help:user.advanced.jobs).
 
 **Siehe auch:** [Festlegen, wer was darf](help:user.roles.matrix) · [Berechtigungen für Deployments](help:user.advanced.deploy-permissions)
+
+<!-- anchor: setup.owner.move -->
+### Einen Betrieb auf einen anderen Server umziehen
+
+**Zielgruppe:** Inhaber · Betreiber:in
+
+Ein Betrieb kann ganz auf einen anderen DesKilo-Server gehen, mit allem, was darin ist. Der Inhaber stimmt in der App zu, die Betreiber der beiden Server führen es aus.
+
+| Wer | Was zu tun ist |
+|---|---|
+| **Betreiber des neuen Servers** | Legt einen Platz für diesen einen Betrieb an und gibt dem Inhaber eine Zeile Text. |
+| **Inhaber** | Stimmt dem neuen Server in der App zu. |
+| **Betreiber des alten Servers** | Legt den Betrieb still und macht die letzte Kopie. |
+| **Betreiber des neuen Servers** | Spielt die Kopie ein und gibt eine Quittung zurück. |
+| **Betreiber des alten Servers** | Gibt den Betrieb mit dieser Quittung ab. |
+| **Inhaber** | Liest den Code auf derselben Seite und gibt ihn dem Betreiber des neuen Servers, der den Betrieb damit startet. |
+
+Ein Betrieb mit Mitgliedern zieht noch nicht um.
+
+**Siehe auch:** [Die Schritte des Inhabers](Benutzerhandbuch#einen-betrieb-auf-einen-anderen-server-umziehen)

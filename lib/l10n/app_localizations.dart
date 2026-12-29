@@ -15979,6 +15979,192 @@ abstract class AppLocalizations {
   /// **'E-mail sending, in the business settings'**
   String get businessMailSenderWhere;
 
+  /// The button with which the owner agrees to the move.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree'**
+  String get businessMoveAgree;
+
+  /// To which server the owner agreed, and when.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed to {name}, {address}, on {date}.'**
+  String businessMoveAgreed(String name, String address, String date);
+
+  /// Under the server the owner agreed to.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has moved yet. Until this server lets the business go, you can agree to another place.'**
+  String get businessMoveAgreedNext;
+
+  /// The button that asks the new server who it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the server'**
+  String get businessMoveCheck;
+
+  /// The button that opens the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the line of the new server'**
+  String get businessMoveEnter;
+
+  /// What happens on the move page, at its top.
+  ///
+  /// In en, this message translates to:
+  /// **'The operator of the new server gives you one line of text for this business. Paste it here and agree. The operators of the two servers do the rest.'**
+  String get businessMoveIntro;
+
+  /// The field for the text of the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'Line of the new server'**
+  String get businessMoveLine;
+
+  /// Under the field for the text of the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'Its operator gives it to you. Paste the whole line.'**
+  String get businessMoveLineHelp;
+
+  /// Shown while the session has no second factor.
+  ///
+  /// In en, this message translates to:
+  /// **'You see how far the move is after a code from your authenticator app.'**
+  String get businessMoveLocked;
+
+  /// What agreeing means, third sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Until then you can go back.'**
+  String get businessMoveMeansBack;
+
+  /// What agreeing means, second sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'From the last step on, nobody can write here.'**
+  String get businessMoveMeansEnd;
+
+  /// What agreeing means, first sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The business goes there whole.'**
+  String get businessMoveMeansWhole;
+
+  /// A limit of today, on the move page.
+  ///
+  /// In en, this message translates to:
+  /// **'A business with members is not moved yet.'**
+  String get businessMoveMembers;
+
+  /// The new server gave no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No DesKilo server answers at {address}. Nothing was agreed. Check your connection and try again, or ask the operator of the new server.'**
+  String businessMoveNoAnswer(String address);
+
+  /// The address in the text is not a secure one.
+  ///
+  /// In en, this message translates to:
+  /// **'The address in this line does not begin with https. Nothing was sent. Ask the operator of the new server for a new line.'**
+  String get businessMoveNoHttps;
+
+  /// No answer came after the yes was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not certain that your yes arrived. Close this form: the page behind it says what the server knows.'**
+  String get businessMoveNotCertain;
+
+  /// The server refused the yes for a reason the app has no words for.
+  ///
+  /// In en, this message translates to:
+  /// **'Your yes was not kept, and nothing changed. Try again.'**
+  String get businessMoveNotDone;
+
+  /// The server answered that nobody agreed to a move.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not agreed to any move.'**
+  String get businessMoveNothing;
+
+  /// The button that opens the form when the owner agreed before.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to another place'**
+  String get businessMoveOther;
+
+  /// The server at the address has another installation id than the text.
+  ///
+  /// In en, this message translates to:
+  /// **'At {address} another server answers than the one in the line. Nothing was agreed. Ask the operator of the new server.'**
+  String businessMoveOtherServer(String address);
+
+  /// Button and title: a code with which the tool on the command line acts for the operator
+  ///
+  /// In en, this message translates to:
+  /// **'Pass for the command line'**
+  String get businessMovePassAction;
+
+  /// Under the pass for the command line
+  ///
+  /// In en, this message translates to:
+  /// **'The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.'**
+  String get businessMovePassText;
+
+  /// The button that copies the release.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get businessMoveReleaseCopy;
+
+  /// What the release is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this code to the operator of the new server: it opens the copy there, once.'**
+  String get businessMoveReleaseUse;
+
+  /// Heading: the old server let go.
+  ///
+  /// In en, this message translates to:
+  /// **'This server has let the business go'**
+  String get businessMoveReleased;
+
+  /// Where the business went, and when.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes to {name}, {address}. Let go on {date}.'**
+  String businessMoveReleasedTo(String name, String address, String date);
+
+  /// Under the row of the settings that opens the move page.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this business goes, and what you do for it as its owner.'**
+  String get businessMoveRowHint;
+
+  /// The button that asks for the second factor and shows how far the move is.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the move'**
+  String get businessMoveShow;
+
+  /// The country of the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'It stands in: {country}'**
+  String businessMoveStandsIn(String country);
+
+  /// The title of the page on which the owner lets the business move to another server.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another server'**
+  String get businessMoveTitle;
+
+  /// The server is older than the move.
+  ///
+  /// In en, this message translates to:
+  /// **'This server cannot let a business go yet. Its operator has to update it first.'**
+  String get businessMoveUnknownHere;
+
   /// the business rests already
   ///
   /// In en, this message translates to:
@@ -16092,6 +16278,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show business'**
   String get businessRestLook;
+
+  /// Why a business rests: it went to another server for good
+  ///
+  /// In en, this message translates to:
+  /// **'It has left this server'**
+  String get businessRestMoved;
+
+  /// Beside a business that left: why it has no button to wake it; also the answer when waking it is refused (DKR26, reason moved_away)
+  ///
+  /// In en, this message translates to:
+  /// **'This server has let the business go. It goes on here only with the code the new server gives out when it hands the copy back.'**
+  String get businessRestMovedWhy;
 
   /// reason: the business moves to another server
   ///
@@ -31798,6 +31996,18 @@ abstract class AppLocalizations {
   /// **'{current}/{required, plural, one{1 validation} other{{required} validations}}'**
   String eventValidations(int current, int required);
 
+  /// Goods of a cancelled invoice: eventVoidGoodsBack
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, one{Goods of one line: are back} other{Goods of {lines} lines: are back}}'**
+  String eventVoidGoodsBack(int lines);
+
+  /// Goods of a cancelled invoice: eventVoidGoodsOut
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, one{Goods of one line: still with the customer} other{Goods of {lines} lines: still with the customer}}'**
+  String eventVoidGoodsOut(int lines);
+
   /// The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.
   ///
   /// In en, this message translates to:
@@ -39523,6 +39733,12 @@ abstract class AppLocalizations {
   /// **'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.'**
   String get goodsAbroadWhyThirdCountry;
 
+  /// said when drafting the invoice of kept goods failed for a reason nobody can name
+  ///
+  /// In en, this message translates to:
+  /// **'The goods could not be invoiced again. Nothing was changed; please try again.'**
+  String get goodsAgainFailed;
+
   /// The button beside a delivery of an order that takes goods of it back.
   ///
   /// In en, this message translates to:
@@ -40021,6 +40237,12 @@ abstract class AppLocalizations {
   /// **'{date}: {count, plural, one{1 line} other{{count} lines}}'**
   String goodsDeliveryRow(String date, int count);
 
+  /// Goods of a cancelled invoice: goodsInvoiceAgain
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice again'**
+  String get goodsInvoiceAgain;
+
   /// After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.
   ///
   /// In en, this message translates to:
@@ -40044,6 +40266,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'delivered whole ({source})'**
   String goodsLineWhole(String source);
+
+  /// Goods of a cancelled invoice: goodsNotOut
+  ///
+  /// In en, this message translates to:
+  /// **'These goods are no longer with the customer. The list is read again.'**
+  String get goodsNotOut;
+
+  /// Goods of a cancelled invoice: goodsOutAgain; the number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'The goods of cancelled invoice {number} are with the customer again.'**
+  String goodsOutAgain(String number);
+
+  /// Goods of a cancelled invoice: goodsOutAgainShow
+  ///
+  /// In en, this message translates to:
+  /// **'Show the list'**
+  String get goodsOutAgainShow;
 
   /// Button: record a paper
   ///
@@ -40387,6 +40627,12 @@ abstract class AppLocalizations {
   /// **'Invoices without all transport papers'**
   String get goodsProofsWaitingTitle;
 
+  /// Goods of a cancelled invoice: goodsReceivedBack
+  ///
+  /// In en, this message translates to:
+  /// **'Received back'**
+  String get goodsReceivedBack;
+
   /// #4561 the goods delivery of an invoice or a quote
   ///
   /// In en, this message translates to:
@@ -40410,6 +40656,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Codes of the units'**
   String get goodsUnitCodesTitle;
+
+  /// Goods of a cancelled invoice: goodsWithCustomerOf; the number is the invoice reference
+  ///
+  /// In en, this message translates to:
+  /// **'From cancelled invoice {number}'**
+  String goodsWithCustomerOf(String number);
+
+  /// Goods of a cancelled invoice: goodsWithCustomerSince; the number is the invoice reference, the day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Since {day}, from cancelled invoice {number}'**
+  String goodsWithCustomerSince(String day, String number);
+
+  /// title of the list of goods a customer has though their invoice was cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered, not invoiced'**
+  String get goodsWithCustomerTitle;
 
   /// workspace groups: rename, description, admins, info
   ///
@@ -48906,6 +49170,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invoice {number} takes this deposit off, so this one cannot be marked erroneous. Credit invoice {number} first.'**
   String invoiceVoidDepositDeducted(String number);
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsBack
+  ///
+  /// In en, this message translates to:
+  /// **'Are back'**
+  String get invoiceVoidGoodsBack;
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsHint
+  ///
+  /// In en, this message translates to:
+  /// **'What stays with the customer is listed on the customer’s page as “Delivered, not invoiced”.'**
+  String get invoiceVoidGoodsHint;
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsOut
+  ///
+  /// In en, this message translates to:
+  /// **'Still with the customer'**
+  String get invoiceVoidGoodsOut;
+
+  /// the question for each line of goods when an invoice is cancelled
+  ///
+  /// In en, this message translates to:
+  /// **'Where are the goods?'**
+  String get invoiceVoidGoodsTitle;
+
+  /// Goods of a cancelled invoice: invoiceVoidGoodsUnanswered
+  ///
+  /// In en, this message translates to:
+  /// **'Please say for each line where its goods are.'**
+  String get invoiceVoidGoodsUnanswered;
 
   /// Snackbar after an invoice was tagged erroneous
   ///
@@ -81304,6 +81598,48 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// DKR27, reason not_owner
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner decides where the business goes.'**
+  String get refusalMoveNotOwner;
+
+  /// DKR27, reason other_business
+  ///
+  /// In en, this message translates to:
+  /// **'This place was made for another business.'**
+  String get refusalMoveOtherBusiness;
+
+  /// DKR27, reason place_taken
+  ///
+  /// In en, this message translates to:
+  /// **'This place is taken or was used before. Ask the operator of the new server for a new one.'**
+  String get refusalMovePlaceTaken;
+
+  /// DKR27, reason place_text
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the line from the new server, or not all of it. Copy the whole line.'**
+  String get refusalMovePlaceText;
+
+  /// DKR27, reason released
+  ///
+  /// In en, this message translates to:
+  /// **'This server has let the business go already.'**
+  String get refusalMoveReleased;
+
+  /// DKR27, reason same_server
+  ///
+  /// In en, this message translates to:
+  /// **'This place is on this very server.'**
+  String get refusalMoveSameServer;
+
+  /// DKR27, reason second_factor
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm with your second factor first.'**
+  String get refusalMoveSecondFactor;
+
   /// Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid
   ///
   /// In en, this message translates to:
@@ -88721,7 +89057,7 @@ abstract class AppLocalizations {
   /// search words of the function businessesOnOtherServers
   ///
   /// In en, this message translates to:
-  /// **'other server, own server, connect, supplier, customer, partner, invitation, order'**
+  /// **'other server, own server, connect, supplier, customer, partner, invitation, order, move, new server, let go'**
   String get searchWordsFunctionBusinessesOnOtherServers;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation
@@ -88967,7 +89303,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'inventory, warehouse, products, cupboard, storage room'**
+  /// **'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice'**
   String get searchWordsFunctionStockManagement;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation
@@ -89107,6 +89443,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'other server, server address, connect, invitation, message'**
   String get searchWordsSettingInstanceLinks;
+
+  /// Everyday words that lead to the setting instance.move_rest_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'move, other server, last copy, rest'**
+  String get searchWordsSettingInstanceMoveRest;
 
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
   ///
@@ -95725,6 +96067,12 @@ abstract class AppLocalizations {
   /// **'How many businesses this server takes. The server\'s operator changes it under Diagnostics.'**
   String get settingHintInstanceMaxBusinesses;
 
+  /// Setting of the installation instance.move_rest_minutes: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'A business that moves to another server rests this long before its last copy is made. An upload that was allowed before the rest can still end in this time.'**
+  String get settingHintInstanceMoveRestMinutes;
+
   /// Setting of the installation instance.new_businesses: what it decides and where it is changed
   ///
   /// In en, this message translates to:
@@ -97038,6 +97386,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Businesses on this server'**
   String get settingLabelInstanceMaxBusinesses;
+
+  /// Setting of the installation instance.move_rest_minutes: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes a business rests before its last copy'**
+  String get settingLabelInstanceMoveRestMinutes;
 
   /// Setting of the installation instance.new_businesses: its name
   ///
@@ -103902,6 +104256,12 @@ abstract class AppLocalizations {
   /// **'the goods ledger, which is off in this business'**
   String get standaloneFieldGoodsOff;
 
+  /// Goods of a cancelled invoice: standaloneFieldGoodsOut
+  ///
+  /// In en, this message translates to:
+  /// **'the goods still with the customer, whole and unchanged'**
+  String get standaloneFieldGoodsOut;
+
   /// #4433 goods sold on an invoice: standaloneFieldItem
   ///
   /// In en, this message translates to:
@@ -108454,6 +108814,12 @@ abstract class AppLocalizations {
   /// **'Goods come back to'**
   String get stockReversalBackTo;
 
+  /// Goods of a cancelled invoice: stockReversalCondition
+  ///
+  /// In en, this message translates to:
+  /// **'Condition of the goods (optional)'**
+  String get stockReversalCondition;
+
   /// #4172 stock returns and counts screens
   ///
   /// In en, this message translates to:
@@ -108477,6 +108843,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Return from the customer'**
   String get stockReversalCustomerTitle;
+
+  /// Goods of a cancelled invoice: stockReversalDay
+  ///
+  /// In en, this message translates to:
+  /// **'Day the goods came back'**
+  String get stockReversalDay;
+
+  /// Goods of a cancelled invoice: stockReversalDayRange
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day from {first} to today: the goods left on {first}.'**
+  String stockReversalDayRange(String first);
 
   /// #4172 stock returns and counts screens
   ///

@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/application/settle_invoices.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
 import 'package:deskilo/features/money/domain/customer_order.dart';
 import 'package:deskilo/features/money/domain/customer_quote.dart';
+import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo/features/money/domain/invoicing_wizard.dart';
 import 'package:deskilo/features/money/domain/standalone_invoice.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_month_result.dart';
@@ -62,9 +63,9 @@ class _Slow extends FakeInvoiceActionCommands {
   }
 
   @override
-  Future<void> voidInvoice(String invoiceId, {required String requestId, String reason = ''}) async {
+  Future<void> voidInvoice(String invoiceId, {required String requestId, String reason = '', GoodsAnswers? goods}) async {
     _take(requestId);
-    return super.voidInvoice(invoiceId, requestId: requestId, reason: reason);
+    return super.voidInvoice(invoiceId, requestId: requestId, reason: reason, goods: goods);
   }
 
   @override

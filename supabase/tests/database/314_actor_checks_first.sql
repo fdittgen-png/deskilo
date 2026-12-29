@@ -76,8 +76,8 @@ select ok(position('a fee entry is not of this space' in pg_get_functiondef('pub
           and position('a fee entry is not of this space' in pg_get_functiondef('public.set_room_rental_fees_v1(uuid,uuid,jsonb)'::regprocedure))
               < position('insert into public.room_rental_fees' in pg_get_functiondef('public.set_room_rental_fees_v1(uuid,uuid,jsonb)'::regprocedure)),
   'set_room_rental_fees_v1 checks each entry against its own workspace before the insert');
-select ok(position('issuing_member' in pg_get_functiondef('public.void_invoice(uuid)'::regprocedure))
-          < position('invoice is settled' in pg_get_functiondef('public.void_invoice(uuid)'::regprocedure)),
+select ok(position('issuing_member' in pg_get_functiondef('public.void_invoice(uuid, jsonb)'::regprocedure))
+          < position('invoice is settled' in pg_get_functiondef('public.void_invoice(uuid, jsonb)'::regprocedure)),
   'void_invoice asks the actor check before any state-specific refusal');
 
 select * from finish();
