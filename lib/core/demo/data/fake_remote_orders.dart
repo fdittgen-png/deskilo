@@ -32,7 +32,7 @@ class FakeRemoteOrders implements RemoteOrderRepository {
   final List<String> requests = [];
 
   /// Sends the purchase order and answers what the supplier reads of it; unset, an order without lines.
-  Future<({String business, List<RemoteOrderLine> lines})> Function(String purchaseOrderId)? onSend;
+  Future<({String partyId, String business, List<RemoteOrderLine> lines})> Function(String purchaseOrderId)? onSend;
 
   /// Makes a taken back purchase order a draft again.
   Future<void> Function(String purchaseOrderId)? onBack;
@@ -102,6 +102,7 @@ class FakeRemoteOrders implements RemoteOrderRepository {
     state: state,
     sentAt: o.sentAt,
     documentId: gone ? null : o.documentId,
+    partyId: o.partyId,
     business: o.business,
     fingerprint: o.fingerprint,
     reason: state == RemoteOrderState.check ? o.reason : null,
@@ -131,6 +132,7 @@ class FakeRemoteOrders implements RemoteOrderRepository {
           state: RemoteOrderState.sending,
           sentAt: now(),
           documentId: purchaseOrderId,
+          partyId: sent?.partyId ?? '',
           business: sent?.business ?? '',
           fingerprint: 'terms-${orders.length + 1}',
           lines: sent?.lines ?? const [],

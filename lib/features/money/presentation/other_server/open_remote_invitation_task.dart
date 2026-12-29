@@ -15,6 +15,7 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/party_values.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/scan/qr_scan_widget.dart';
 import '../../../../core/scan/scan_camera_box.dart';
@@ -249,7 +250,9 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
         key: const ValueKey('remote-invitation-field'),
         controller: _text,
         label: l10n.otherServerInvitation,
-        maxLines: 3,
+        // an invitation pasted while the app is filmed is not readable; a hidden text has one line
+        obscureText: ref.watch(recordingPrivacyProvider),
+        maxLines: ref.watch(recordingPrivacyProvider) ? 1 : 3,
         minLines: 1,
         autocorrect: false,
         enabled: !_busy,

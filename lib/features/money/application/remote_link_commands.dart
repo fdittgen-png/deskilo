@@ -13,13 +13,20 @@ bool remoteCardChanged(Object refusal) => serverErrorCode(refusal) == DkCode.dkr
 
 /// Inviting, opening, agreeing, pausing, renewing and ending.
 class RemoteLinkCommands {
-  const RemoteLinkCommands(this._repository);
+  const RemoteLinkCommands(this._repository, {this.linksShown = _asRead, this.openedShown = _asRead});
 
   final RemoteLinkRepository _repository;
 
+  /// What a page shows of the connections and of an opened invitation: while the app is filmed the business is invented.
+  final RemoteLinks Function(RemoteLinks links) linksShown;
+  final OpenedInvitation Function(OpenedInvitation opened) openedShown;
+
+  /// [read] as it came.
+  static T _asRead<T>(T read) => read;
+
   /// Every connection of [workspaceId] as the server has it now.
   Future<CommandOutcome<RemoteLinks>> read(String workspaceId) =>
-      runCommand(() => _repository.of(workspaceId), what: 'connections with other servers not read');
+      runCommand(() async => linksShown(await _repository.of(workspaceId)), what: 'connections with other servers not read');
 
   /// Makes an invitation for a supplier or a customer; the same [requestId] again makes no second one.
   Future<CommandOutcome<RemoteInvitation>> invite(String workspaceId, RemoteSide side, String partyId, String requestId) =>
@@ -31,7 +38,7 @@ class RemoteLinkCommands {
 
   /// Asks the other server who is behind the invitation [text].
   Future<CommandOutcome<OpenedInvitation>> open(String workspaceId, String text) =>
-      runCommand(() => _repository.open(workspaceId, text), what: 'invitation from another server not opened');
+      runCommand(() async => openedShown(await _repository.open(workspaceId, text)), what: 'invitation from another server not opened');
 
   /// Agrees to the invitation [text] for the supplier or customer [partyId].
   Future<CommandOutcome<void>> accept(String workspaceId, String text, RemoteSide side, String partyId, String requestId) =>

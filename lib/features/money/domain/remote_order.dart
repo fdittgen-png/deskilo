@@ -125,6 +125,7 @@ class RemoteOrder {
     required this.state,
     required this.sentAt,
     this.documentId,
+    this.partyId = '',
     this.business = '',
     this.fingerprint = '',
     this.reason,
@@ -151,6 +152,7 @@ class RemoteOrder {
       state: state,
       sentAt: r.dateTime('sent_at'),
       documentId: r.stringOrNull(side == RemoteSide.buyer ? 'purchase_order_id' : 'sales_order_id'),
+      partyId: r.stringOr('party_id'),
       business: r.stringOr('name'),
       fingerprint: r.stringOr('fingerprint'),
       reason: state == RemoteOrderState.check ? RemoteOrderCheck.of(r.stringOrNull('reason')) : null,
@@ -190,6 +192,9 @@ class RemoteOrder {
 
   /// The purchase order here, or the sales order here; null once the supplier's draft is gone.
   final String? documentId;
+
+  /// The supplier or the customer here that the other business is.
+  final String partyId;
 
   /// The name of the other business.
   final String business;

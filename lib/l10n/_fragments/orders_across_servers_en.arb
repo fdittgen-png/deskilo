@@ -280,5 +280,13 @@
         "type": "String"
       }
     }
+  },
+  "otherOrderChooseTitle": "What is meant?",
+  "@otherOrderChooseTitle": {
+    "description": "title of the sheet for a marked line"
+  },
+  "otherServerInvitationFilmed": "The invitation is not shown while the app is filmed. You can still copy it.",
+  "@otherServerInvitationFilmed": {
+    "description": "in place of an invitation while the app is filmed"
   }
 }

@@ -64658,6 +64658,12 @@ abstract class AppLocalizations {
   /// **'Choose an item, or sell it as written.'**
   String get otherOrderChooseMissing;
 
+  /// title of the sheet for a marked line
+  ///
+  /// In en, this message translates to:
+  /// **'What is meant?'**
+  String get otherOrderChooseTitle;
+
   /// field: the variant of the chosen item
   ///
   /// In en, this message translates to:
@@ -64963,6 +64969,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation'**
   String get otherServerInvitation;
+
+  /// in place of an invitation while the app is filmed
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is not shown while the app is filmed. You can still copy it.'**
+  String get otherServerInvitationFilmed;
 
   /// makes another invitation; the open one stops working
   ///

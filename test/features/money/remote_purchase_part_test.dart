@@ -50,7 +50,7 @@ class _Buyer {
       ..onSend = (id) async {
         final now = orders.orders.byId(id)!;
         await orders.markSentByLink(id, now.revision, 'sent-${server.requests.length}');
-        return (business: 'Werkhof', lines: const <RemoteOrderLine>[]);
+        return (partyId: alpha, business: 'Werkhof', lines: const <RemoteOrderLine>[]);
       }
       ..onBack = (id) async => orders.cameBack(id);
     return _Buyer._(orders, suppliers, order, server);

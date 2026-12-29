@@ -19,7 +19,6 @@ import '../../domain/purchase_order.dart';
 import '../../providers/agreed_articles_provider.dart' show agreedArticlesProvider;
 import '../../providers/remote_link_providers.dart';
 import '../../providers/remote_order_providers.dart';
-import '../widgets/billing_party_link_texts.dart' show filmedName;
 import '../widgets/remember_agreed_articles.dart';
 import 'remote_link_words.dart';
 import 'remote_order_words.dart';
@@ -142,7 +141,7 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
   /// Where [round] stands and what the buyer can do about it.
   List<Widget> _round(RemoteOrder round, {required bool draft}) {
     final l10n = context.l10n;
-    final business = filmedName(ref, round.id, round.business);
+    final business = round.business;
     return [
       RemoteOrderStanding(order: round),
       if (round.canTakeBack) Text(l10n.otherOrderNotAccepted, key: const ValueKey('remote-order-not-accepted')),
@@ -169,7 +168,7 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
   /// The way over [link], or why it is closed now; nothing over a connection that ended.
   List<Widget> _way(RemoteLink link) {
     final l10n = context.l10n;
-    final business = filmedName(ref, link.business.server, link.business.name ?? link.business.serverName);
+    final business = link.business.name ?? link.business.serverName;
     return switch (link.state) {
       RemoteLinkState.active => [
         RemoteOrderButtons([

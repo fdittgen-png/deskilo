@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/form_kit.dart';
+import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -78,28 +79,51 @@ StatusTone _toneOf(RemoteOrderState state) => switch (state) {
   RemoteOrderState.sending || RemoteOrderState.received || RemoteOrderState.withdrawing => StatusTone.info,
 };
 
-/// In a list of orders: where the order [documentId] stands with the other server. Nothing where it never went to one, and
-/// nothing without the function or the [right].
-class RemoteOrderChip extends ConsumerWidget {
-  const RemoteOrderChip({super.key, required this.workspaceId, required this.documentId, required this.right});
+/// The orders of [workspaceId] with other servers, for its list of orders; none without the function or the [right], and none
+/// while they are not read: a list says the state it knows, and the page of an order says a read that failed.
+List<RemoteOrder> remoteOrdersListed(WidgetRef ref, String workspaceId, String right) => mayReadRemoteOrders(ref, right)
+    ? ref.watch(remoteOrdersProvider(workspaceId)).settled ?? const <RemoteOrder>[] // empty-ok: as above
+    : const <RemoteOrder>[];
 
-  final String workspaceId;
-  final String documentId;
-  final String right;
+/// Whether the sales order [orderId] waits for an answer to another server. It is then confirmed or declined there, so the
+/// page does not offer its usual confirming and discarding beside it, which the server refuses.
+bool remoteSaleOpen(WidgetRef ref, String workspaceId, String orderId) =>
+    mayReadRemoteOrders(ref, remoteSaleRight) &&
+    // empty-ok: a read that failed is said by the part of the page itself
+    ref.watch(remoteOrderProvider((workspaceId: workspaceId, documentId: orderId))).settled?.state == RemoteOrderState.open;
+
+/// The right the supplier's side needs; the server asks for the same one.
+const remoteSaleRight = 'issueInvoices';
+
+/// In a list of orders: where an order stands with the other server.
+class RemoteOrderChip extends StatelessWidget {
+  const RemoteOrderChip({super.key, required this.order});
+
+  final RemoteOrder order;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    if (!mayReadRemoteOrders(ref, right)) return const SizedBox.shrink();
-    // empty-ok: a list says the state it knows; the page of the order says a read that failed
-    final order = remoteOrderOf(ref.watch(remoteOrdersProvider(workspaceId)).settled ?? const <RemoteOrder>[], documentId);
-    if (order == null) return const SizedBox.shrink();
-    return StatusChip(
-      key: ValueKey('remote-order-chip-$documentId'),
-      label: remoteOrderStateText(context.l10n, order.state),
-      tone: _toneOf(order.state),
-    );
-  }
+  Widget build(BuildContext context) => StatusChip(
+    key: ValueKey('remote-order-chip-${order.documentId}'),
+    label: remoteOrderStateText(context.l10n, order.state),
+    tone: _toneOf(order.state),
+  );
 }
+
+/// The column of a list of orders with the state of each at another server; [orderOf] finds the order of a row.
+RecordColumn<T> remoteOrderColumn<T>(AppLocalizations l10n, RemoteOrder? Function(T row) orderOf) => RecordColumn(
+  id: 'other-server',
+  label: l10n.backendServerTitle,
+  staysBeside: false,
+  flex: 3,
+  sortKey: (row) => orderOf(row)?.state.index ?? -1,
+  cell: (_, row) => Align(
+    alignment: AlignmentDirectional.centerStart,
+    child: switch (orderOf(row)) {
+      final order? => RemoteOrderChip(order: order),
+      null => const SizedBox.shrink(),
+    },
+  ),
+);
 
 /// Where [order] stands and since when, read out when it changes; under it the reason to look at it, where there is one.
 class RemoteOrderStanding extends StatelessWidget {

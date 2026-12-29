@@ -42531,6 +42531,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wählen Sie einen Artikel, oder verkaufen Sie es wie geschrieben.';
 
   @override
+  String get otherOrderChooseTitle => 'Was ist gemeint?';
+
+  @override
   String get otherOrderChooseVariant => 'Variante';
 
   @override
@@ -42725,6 +42728,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get otherServerInvitation => 'Einladung';
+
+  @override
+  String get otherServerInvitationFilmed =>
+      'Die Einladung wird nicht gezeigt, während die App gefilmt wird. Sie können sie trotzdem kopieren.';
 
   @override
   String get otherServerInvitationNew => 'Neue erstellen';

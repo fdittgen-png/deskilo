@@ -59,6 +59,8 @@ import '../orders/order_page_parts.dart';
 import '../orders/order_supply_card.dart';
 import '../orders/order_text.dart';
 import '../orders/sales_contribution_section.dart';
+import '../other_server/remote_order_words.dart' show remoteSaleOpen;
+import '../other_server/remote_sale_part.dart';
 import '../quotes/quote_deposit_card.dart';
 import '../quotes/quote_deposit_sheet.dart';
 import '../quotes/quote_text.dart';
@@ -175,7 +177,7 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     final l10n = context.l10n;
     final draft = order.draft;
     final entries = [
-      if (draft != null)
+      if (draft != null && !remoteSaleOpen(ref, workspaceId, order.id))
         PageMoreEntry(
           key: const ValueKey('order-discard'),
           label: l10n.quoteDiscardDraft,
@@ -255,7 +257,8 @@ class _CustomerOrderScreenState extends ConsumerState<CustomerOrderScreen> {
     final offer = orderAtOnce(ref, order, deliveriesOn: deliveriesOn);
     return [
       for (final step in orderSteps(order, deliveriesOn: deliveriesOn, allAtOnce: offer != null).reversed)
-        switch (step) {
+        // an order from another server is confirmed back to that server, on its own card
+        if (step != SalesStep.confirm || !remoteSaleOpen(ref, workspaceId, order.id)) switch (step) {
           SalesStep.edit => act(step, 'order-edit', () => context.go(Routes.moneyOrderEdit(order.id))),
           SalesStep.confirm => act(step, 'order-confirm', () => _confirm(workspaceId, order, order.draft!)),
           SalesStep.allAtOnce => act(
@@ -409,6 +412,7 @@ class _Content extends ConsumerWidget {
             // without the right to issue nothing can be pressed: the page says what comes next and who can
             mayAct: MoneyViewData.purchasePermissionNames(ref).contains('issueInvoices'),
           ),
+          RemoteSalePart(workspaceId: workspaceId, orderId: order.id, draft: order.draft),
           CounterpartCard(
             workspaceId: workspaceId,
             kind: CounterpartKind.salesOrder,

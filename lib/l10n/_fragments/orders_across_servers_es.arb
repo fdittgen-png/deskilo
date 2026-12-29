@@ -52,5 +52,7 @@
   "otherOrderChooseVariant": "Variante",
   "otherOrderChooseVariantMissing": "Este artículo tiene varias variantes. Elija una.",
   "attentionOtherServerOrder": "Responder al pedido de {business}",
-  "attentionOtherServerOrderCheck": "Revisar el pedido con {business}"
+  "attentionOtherServerOrderCheck": "Revisar el pedido con {business}",
+  "otherOrderChooseTitle": "¿Qué se pide?",
+  "otherServerInvitationFilmed": "La invitación no se muestra mientras se graba la aplicación. Aun así puede copiarla."
 }

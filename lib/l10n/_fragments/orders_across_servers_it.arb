@@ -52,5 +52,7 @@
   "otherOrderChooseVariant": "Variante",
   "otherOrderChooseVariantMissing": "Questo articolo ha più varianti. Ne scelga una.",
   "attentionOtherServerOrder": "Rispondere all'ordine di {business}",
-  "attentionOtherServerOrderCheck": "Controllare l'ordine con {business}"
+  "attentionOtherServerOrderCheck": "Controllare l'ordine con {business}",
+  "otherOrderChooseTitle": "Che cosa si intende?",
+  "otherServerInvitationFilmed": "L'invito non viene mostrato mentre l'app viene ripresa. Può comunque copiarlo."
 }

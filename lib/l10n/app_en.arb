@@ -56314,6 +56314,10 @@
   "@otherOrderChooseMissing": {
     "description": "nothing was chosen in the sheet"
   },
+  "otherOrderChooseTitle": "What is meant?",
+  "@otherOrderChooseTitle": {
+    "description": "title of the sheet for a marked line"
+  },
   "otherOrderChooseVariant": "Variant",
   "@otherOrderChooseVariant": {
     "description": "field: the variant of the chosen item"
@@ -56591,6 +56595,10 @@
   "otherServerInvitation": "Invitation",
   "@otherServerInvitation": {
     "description": "title of a page about an invitation"
+  },
+  "otherServerInvitationFilmed": "The invitation is not shown while the app is filmed. You can still copy it.",
+  "@otherServerInvitationFilmed": {
+    "description": "in place of an invitation while the app is filmed"
   },
   "otherServerInvitationNew": "Make a new one",
   "@otherServerInvitationNew": {
