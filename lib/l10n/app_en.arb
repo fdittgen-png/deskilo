@@ -1027,9 +1027,9 @@
   "@acctDeliverFailed": {
     "description": "#2370 Snack: the delivery request itself failed."
   },
-  "acctDeliverInFlight": "Still being delivered by another run: {count}. Try again in a few minutes.",
+  "acctDeliverInFlight": "Not sent this time: {count}. Another run is still sending them, or they wait for an update of the server; the list of transfers says which.",
   "@acctDeliverInFlight": {
-    "description": "#2370 Snack: documents another run of the same delivery is still sending; nothing was read back or sent for them. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]",
+    "description": "Snack: documents nothing was read back or sent for, because another run of the same delivery is still sending them or because they wait for the update of the server part; the transfers list names the reason of the latter. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]",
     "placeholders": {
       "count": {
         "type": "int"
@@ -1140,6 +1140,14 @@
   "@acctDeliverySent": {
     "description": "#2370 Delivery state: sent, no answer recorded yet."
   },
+  "acctDeliveryWaiting": "Waiting for an update",
+  "@acctDeliveryWaiting": {
+    "description": "The state of a document in the transfers list that was not sent, because the server part of the connection is older than the database and cannot send it whole."
+  },
+  "acctDeliveryWaitsForServer": "Waiting: the server part of this connection (accounting-connect) has not been updated yet. Nothing was sent. Once the operator has updated it, deliver the period again.",
+  "@acctDeliveryWaitsForServer": {
+    "description": "Transfers list, after the state: why the document was not sent and what to do. accounting-connect is the name of the server function the operator updates and stays as it is."
+  },
   "acctEntraBody": "Register an application for this company's tenant in Microsoft Entra ID, add it in Business Central under Microsoft Entra Applications with a permission set limited to sales documents, customer payments and journals, and create a client secret for it. Documents are created as drafts and posted only where that permission set allows posting. The secret is kept encrypted on the server and never shown again.",
   "@acctEntraBody": {
     "description": "#2374 Business Central connection dialog: how the application is registered, what posting needs, how the secret is kept."
@@ -1240,6 +1248,26 @@
   "acctKindSupplierPayment": "Payment to a supplier",
   "@acctKindSupplierPayment": {
     "description": "#2370 Transfers list: the kind of document event a line carried."
+  },
+  "acctKindTillCorrection": "Correction at the till",
+  "@acctKindTillCorrection": {
+    "description": "Accounting: the posting kind of the correction of a sale at the till."
+  },
+  "acctKindTillDay": "Day at the till",
+  "@acctKindTillDay": {
+    "description": "Accounting: the posting kind of the sales of a closed day at the till."
+  },
+  "acctKindTillPayment": "Invoice paid at the till",
+  "@acctKindTillPayment": {
+    "description": "Accounting: the posting kind of the payment of an invoice at the till that was taken back later."
+  },
+  "acctKindTillPaymentReversed": "Payment at the till taken back",
+  "@acctKindTillPaymentReversed": {
+    "description": "Accounting: the posting kind of a payment of an invoice taken back at the till."
+  },
+  "acctKindTillRefund": "Paid back at the till",
+  "@acctKindTillRefund": {
+    "description": "Accounting: the posting kind of money given back for a sale at the till."
   },
   "acctKindVatRelease": "VAT falling due",
   "@acctKindVatRelease": {
@@ -1466,6 +1494,30 @@
   "acctTargetsTitle": "Accounting systems",
   "@acctTargetsTitle": {
     "description": "#2370 Accounting systems sheet: title and the door to it."
+  },
+  "acctTillReceipts": "{count, plural, one{{count} receipt, {first}} other{{count} receipts, {first} to {last}}}",
+  "@acctTillReceipts": {
+    "description": "Accounting: the till receipts an entry of the books sums up, after its number and kind.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "acctTillSoldOn": "sold on {day}",
+  "@acctTillSoldOn": {
+    "description": "Accounting: the day of a sale at the till that is booked on a later day, after the number and kind of its entry.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
   },
   "acctTokenBody": "Create an API token in {target}'s settings for this company and paste it here. It is kept encrypted on the server and never shown again.",
   "@acctTokenBody": {
@@ -12785,6 +12837,22 @@
       }
     }
   },
+  "bookQualifierCashDeposit": "cash brought to the bank",
+  "@bookQualifierCashDeposit": {
+    "description": "Accounting: after the role of money in transit: cash taken from the drawer to the bank."
+  },
+  "bookQualifierOther": "other ways of paying",
+  "@bookQualifierOther": {
+    "description": "Accounting: after a role, as in \"Card receipts on their way · other ways of paying\"."
+  },
+  "bookQualifierRefusedSale": "cash of a refused sale",
+  "@bookQualifierRefusedSale": {
+    "description": "Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards."
+  },
+  "bookQualifierSupplierBill": "purchase paid from the drawer",
+  "@bookQualifierSupplierBill": {
+    "description": "Accounting: after the role of money in transit: a purchase with a document, paid from the drawer."
+  },
   "bookReportAuxiliary": "Auxiliary balance",
   "@bookReportAuxiliary": {
     "description": "Book reports (#2376): heading of the third parties' balance"
@@ -12854,9 +12922,25 @@
   "@bookRoleBank": {
     "description": "#1869 B chart of accounts"
   },
+  "bookRoleCardReceipts": "Card receipts on their way",
+  "@bookRoleCardReceipts": {
+    "description": "Accounting: the role of the account of what was paid by card or another way at the till and has not reached the bank yet."
+  },
+  "bookRoleCash": "Cash in the till",
+  "@bookRoleCash": {
+    "description": "Accounting: the role of the account of the cash in the drawer of the till."
+  },
+  "bookRoleCashDifference": "Cash differences",
+  "@bookRoleCashDifference": {
+    "description": "Accounting: the role of the account of what a count of the drawer found more or less than expected."
+  },
   "bookRoleCashDiscount": "Discounts granted",
   "@bookRoleCashDiscount": {
     "description": "Shown as a text in book chart sheet (money)."
+  },
+  "bookRoleCashReason": "Cash reason",
+  "@bookRoleCashReason": {
+    "description": "Accounting: the entry kind of cash put into or taken out of the drawer for a reason that has an account of its own; the reason follows it."
   },
   "bookRoleClearing": "Payment provider (in transit)",
   "@bookRoleClearing": {
@@ -15001,6 +15085,35 @@
   "cashHubToPay": "To pay",
   "@cashHubToPay": {
     "description": "#2577 the cash page"
+  },
+  "cashReasonsAccount": "Account in the books",
+  "@cashReasonsAccount": {
+    "description": "cash reasons: the field that says to which account the books take the money of this reason"
+  },
+  "cashReasonsAccountClosed": "This day lies in a closed period or before one. Choose a day after the last closed period.",
+  "@cashReasonsAccountClosed": {
+    "description": "cash reasons: the server refused the day from which an account holds"
+  },
+  "cashReasonsAccountDefault": "Money in transit",
+  "@cashReasonsAccountDefault": {
+    "description": "cash reasons: the choice of no account of its own: the money waits on the account of money in transit"
+  },
+  "cashReasonsAccountHelp": "Without an account of its own the money waits on money in transit. Revenue accounts are not offered: this money is no sale.",
+  "@cashReasonsAccountHelp": {
+    "description": "cash reasons: under the field of the account"
+  },
+  "cashReasonsAccountHelpExpense": "Without an account of its own the money is booked as an expense. Revenue accounts are not offered: this money is no sale.",
+  "@cashReasonsAccountHelpExpense": {
+    "description": "cash reasons: under the field of the account, for the built-in reason Expense"
+  },
+  "cashReasonsAccountOf": "Account in the books of {issuer}",
+  "@cashReasonsAccountOf": {
+    "description": "cash reasons: the same field where several sites keep books; issuer is the name of the site",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      }
+    }
   },
   "cashReasonsAdd": "Add a reason",
   "@cashReasonsAdd": {
@@ -20505,9 +20618,9 @@
       }
     }
   },
-  "datevProblemBooksBlocked": "The books could not post the purchases: {subjects}",
+  "datevProblemBooksBlocked": "The books could not post every entry: {subjects}",
   "@datevProblemBooksBlocked": {
-    "description": "DATEV export (#2375): the books could not post the purchases, with the missing roles or rates",
+    "description": "DATEV export (#2375): the books could not post a purchase or a payment, with the missing accounts or rates in words",
     "placeholders": {
       "subjects": {
         "type": "String"
@@ -43267,6 +43380,15 @@
       }
     }
   },
+  "journalSafTNoStandardAccount": "The SAF-T file was not made: {gaps}. The country's official list of accounts, as this app carries it, has no account for that. Give your accountant the export \"Journal (CSV, for any accounting system)\" for this period, or report it so that the account can be added.",
+  "@journalSafTNoStandardAccount": {
+    "description": "SAF-T Financial export refused: accounts the country's official list has no place for, and what the person can do. The export's name is that of invoiceExportGenericJournal",
+    "placeholders": {
+      "gaps": {
+        "type": "String"
+      }
+    }
+  },
   "journalSafTRefused": "The SAF-T file was not made: {gaps}",
   "@journalSafTRefused": {
     "description": "SAF-T Financial export (#2379): the file was refused, with the reasons",
@@ -59664,6 +59786,75 @@
         "type": "String"
       }
     }
+  },
+  "periodCheckTillDayOpen": "{day}, {till}: not closed. {count, plural, one{{count} sale, {amount}, is not in the books.} other{{count} sales, {amount}, are not in the books.}}",
+  "@periodCheckTillDayOpen": {
+    "description": "period check: the sales at one till on a day that nobody closed, so the books do not hold them; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      },
+      "till": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillDayOtherDate": "Day report {number} was closed on {closed}. Its sales of {day} are booked on {day}.",
+  "@periodCheckTillDayOtherDate": {
+    "description": "period check, a known point: a till session over midnight, whose sales stand on their own day; number is the reference of the day report",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "closed": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillTransitDepositHelp": "It stays there: the app does not match it with the movement at the bank.",
+  "@periodCheckTillTransitDepositHelp": {
+    "description": "period check: under cash brought to the bank that is on money in transit"
+  },
+  "periodCheckTillTransitIn": "{what}: {amount} put into the drawer waits on money in transit.",
+  "@periodCheckTillTransitIn": {
+    "description": "period check, a known point: money that came into the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillTransitOut": "{what}: {amount} from the drawer waits on money in transit.",
+  "@periodCheckTillTransitOut": {
+    "description": "period check, a known point: money that left the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillTransitReasonHelp": "Choose an account for this reason under the cash reasons. It holds from the day you set.",
+  "@periodCheckTillTransitReasonHelp": {
+    "description": "period check: under money on money in transit that a cash reason sent there"
+  },
+  "periodCheckTillUnnamed": "the till",
+  "@periodCheckTillUnnamed": {
+    "description": "period check: in place of the name of a till that has none"
   },
   "periodCheckTitle": "Does the period add up?",
   "@periodCheckTitle": {

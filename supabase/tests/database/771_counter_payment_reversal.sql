@@ -8,7 +8,7 @@
 -- a receipt that is no payment, a payment already reversed, one awaiting its validation. A journalled till asks for the same
 -- things (its reversal is proved in 786, a German one in 782). Rolled back.
 begin;
-select plan(23);
+select plan(26);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -140,6 +140,39 @@ select is((select count(*)::int from public.invoice_matches where invoice_id = p
 select is(pg_temp.f(pg_temp.run_as(pg_temp.u(1), format('select public.counter_session_expected_v1(%L, %L)::text', pg_temp.u(101), current_setting('t.s'))),
             'expected_minor'), '10000', 'the drawer paid both back: the float is left');
 select is((select count(*)::int from public.counter_payment_reversals where workspace_id = pg_temp.u(101)), 2, 'two reversals recorded');
+
+-- In the books: what was paid and paid back at the till moves cash and card receipts, each once, and never the bank.
+insert into public.sites(workspace_id, name, country_code, is_default)
+select distinct v.workspace_id, 'Books', 'FR', true from public.counter_payment_reversals v
+ where not exists (select 1 from public.sites s where s.workspace_id = v.workspace_id and s.is_default);
+insert into public.book_accounts(workspace_id, issuer_site_id, code, name, account_type, is_posting)
+select s.workspace_id, s.id, 'T' || r.role, r.role, public.book_role_account_type(r.role), true
+  from public.sites s, unnest(array['cash', 'card_receipts', 'bank', 'customers', 'clearing']) r(role)
+ where s.workspace_id in (select workspace_id from public.counter_payment_reversals) and s.is_default;
+insert into public.book_mappings(workspace_id, issuer_site_id, role, account_id, effective_from)
+select a.workspace_id, a.issuer_site_id, a.name, a.id, '2000-01-01' from public.book_accounts a where a.code = 'T' || a.name;
+create temp table till_books as
+select w.id as ws, p as entry from (select distinct v.workspace_id as id from public.counter_payment_reversals v) w
+  join public.sites s on s.workspace_id = w.id and s.is_default
+  cross join lateral (select set_config('request.jwt.claims', (select json_build_object('sub', m.user_id, 'role', 'authenticated', 'aal', 'aal2')::text
+                        from public.members m where m.workspace_id = w.id and m.is_owner limit 1), true) as claims) c
+  cross join lateral jsonb_array_elements(case when c.claims <> '' then public.compute_postings(w.id, s.id, '2020-01-01', '2040-12-31') -> 'postings' end) p;
+select is((select string_agg(concat(b.entry ->> 'kind', ' ', l ->> 'role', ' ', (l ->> 'debit_cents')::bigint - (l ->> 'credit_cents')::bigint), ', '
+                             order by b.entry ->> 'document_number' collate "C", b.entry ->> 'kind' collate "C", l ->> 'role' collate "C")
+             from till_books b, jsonb_array_elements(b.entry -> 'lines') l where b.entry ->> 'kind' like 'till_payment%' and l ->> 'role' <> 'customers'),
+  (select string_agg(concat(x.kind, ' ', x.role, ' ', x.amount), ', ' order by x.number collate "C", x.kind collate "C", x.role collate "C")
+     from (select r.number, case when r.corrects_receipt_id is null then 'till_payment' else 'till_payment_reversed' end as kind,
+                  case when t.kind = 'cash' then 'cash' else 'card_receipts' end as role, case when r.corrects_receipt_id is null then 1 else -1 end * t.amount_minor as amount
+             from public.counter_payment_reversals v join public.counter_receipts r on r.id in (v.payment_receipt_id, v.reversal_receipt_id)
+             join public.counter_tenders t on t.receipt_id = r.id and t.state = 'accepted') x),
+  'a payment paid back stands on its day and on the day it went back, by its tenders');
+select is((select coalesce(sum((l ->> 'debit_cents')::bigint), 0)::bigint from till_books b, jsonb_array_elements(b.entry -> 'lines') l
+            where b.entry ->> 'kind' = 'receipt' and l ->> 'role' in ('cash', 'card_receipts')),
+  (select coalesce(sum(r.total_minor), 0)::bigint from public.counter_receipts r join public.invoice_match_payments p on p.payment_ledger_id = (r.frozen #>> '{settles,ledger_id}')::uuid
+     join public.events e on e.id = p.event_id and e.status = 'confirmed'
+    where r.kind = 'payment' and r.workspace_id in (select ws from till_books)), 'a payment that stands is in cash or in the card receipts, once');
+select is((select count(*) from till_books b where (select sum((l ->> 'debit_cents')::bigint - (l ->> 'credit_cents')::bigint) from jsonb_array_elements(b.entry -> 'lines') l) <> 0
+             and b.entry ->> 'kind' in ('receipt', 'refund', 'till_payment', 'till_payment_reversed')), 0::bigint, 'each of them is balanced');
 
 select * from finish();
 rollback;

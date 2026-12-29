@@ -186,7 +186,8 @@ class ChartEntries extends ConsumerWidget {
   /// Every role, each followed by the rate groups the site maps or the suggested chart proposes.
   List<BookKind> _kinds() => [
     for (final role in BookRole.values) ...[
-      (role: role, qualifier: null),
+      // a cash reason has its account as one reason, never as all of them
+      if (role != BookRole.cashReason) (role: role, qualifier: null),
       for (final q in {
         for (final m in mappings)
           if (m.issuerSiteId == siteId && m.role == role && m.qualifier != null) m.qualifier!,

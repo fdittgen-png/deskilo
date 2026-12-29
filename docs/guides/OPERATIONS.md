@@ -403,6 +403,33 @@ Without `pg_cron` nothing runs by itself: call `einvoice_receive_tick()` once
 an hour with the service role. To change the secret, set both places again;
 between the two the hourly read is refused, and the next hour catches up.
 
+## Accounting systems: the function that delivers to them
+
+`accounting-connect` signs a business in to its accounting system and sends the
+entries of its books there. The database updates itself, this function does
+not: deliver it again after each update, from a checkout of the repository.
+`PROJECT-REF` is the reference of your Supabase project; `supabase login`
+comes first if it asks for one.
+
+`supabase functions deploy accounting-connect --project-ref PROJECT-REF --use-api`
+
+The workflow **Publish · Edge functions** is the second way, as described for
+the hourly read above.
+
+Deliver it before or after the migration that puts the till in the books: both
+are safe. An older function cannot send what that migration adds, so the
+database lets it leave those entries. Until the new one is delivered
+
+- the entries of the till, and the invoices paid at the till or through a
+  payment provider, wait. Nothing of them is sent;
+- each of them stands under **Transfers** of the business with the state
+  **Waiting for an update** and the reason;
+- every other entry, a payment on the bank or a payout for example, goes out as
+  before.
+
+After that the business delivers the period again. What waited is then sent
+once and in full; nobody has to clear anything.
+
 ## Businesses on other servers: the messages between two servers
 
 A business on this server can connect with a supplier or a customer whose

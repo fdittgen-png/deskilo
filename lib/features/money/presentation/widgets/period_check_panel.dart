@@ -291,8 +291,9 @@ class _PeriodCheckPanelState extends ConsumerState<PeriodCheckPanel> {
           ),
           const SizedBox(height: AppSpacing.sm),
         ],
-        // beside the result, also a clean one: the check reads the books, and the till's sales are not in them
+        // beside the result, also a clean one: the check reads the books, and some of the till's sales may not be in them
         TillSalesLeftOutSection(
+          books: true,
           period: (workspaceId: widget.workspaceId, from: _period.start, to: _period.end, issuerSiteId: siteId),
         ),
         // the bills without entry for want of their VAT, each with the way to state it

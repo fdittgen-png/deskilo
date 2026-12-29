@@ -2621,6 +2621,8 @@ Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que 
 
 **Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
 
+**Adónde va el dinero en la contabilidad.** Quien fija las cuentas ve, en la ficha de un motivo de entrada o salida de efectivo, el campo **Cuenta en la contabilidad**. Indica **Dinero en tránsito** hasta que usted elige una cuenta; si varias sedes llevan contabilidad, cada una tiene su campo. No se ofrecen cuentas de ingresos, porque este dinero no es una venta. Un cambio vale desde el día que usted fija, posterior al último periodo cerrado.
+
 <!-- anchor: user.money.till-drawer.day-close -->
 #### Cierre del día
 

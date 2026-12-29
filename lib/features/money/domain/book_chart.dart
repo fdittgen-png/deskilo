@@ -44,8 +44,9 @@ const int bookAccountNameMax = 120;
 
 /// #4645 -- why the server refused an account the person can act on: its code
 /// is another account's of the issuer, or an entry kind uses it (its code,
-/// type and posting flag are then kept, and it cannot be removed).
-enum BookChartRefusal { codeTaken, inUse }
+/// type and posting flag are then kept, and it cannot be removed), or the
+/// account of a cash reason would reach into a closed period.
+enum BookChartRefusal { codeTaken, inUse, periodClosed }
 
 /// #4645 -- a save or a removal the server refused for a [reason] the page words.
 class BookChartRefused implements TypedRefusal {
@@ -229,7 +230,7 @@ BookMappingProblem? mappingProblem(
     return BookMappingProblem.otherIssuer;
   }
   if (!account.isPosting) return BookMappingProblem.notPosting;
-  if (account.type != role.type) return BookMappingProblem.typeMismatch;
+  if (!role.takes(account.type)) return BookMappingProblem.typeMismatch;
   return null;
 }
 

@@ -25,11 +25,16 @@ enum BookSaveOutcome {
   /// #4645 — an entry kind uses the account: its code, type and posting
   /// flag are kept and it is not removed; nothing saved.
   inUse,
+
+  /// The day lies in a closed period, or before one: what was filed does not
+  /// change; nothing saved.
+  periodClosed,
 }
 
 BookSaveOutcome _refused(BookChartRefused e) => switch (e.reason) {
   BookChartRefusal.codeTaken => BookSaveOutcome.codeTaken,
   BookChartRefusal.inUse => BookSaveOutcome.inUse,
+  BookChartRefusal.periodClosed => BookSaveOutcome.periodClosed,
 };
 
 /// #1869 — saving a book profile: never sends one that breaks a rule,
@@ -118,16 +123,18 @@ class BookProfiles {
               ) ==
               day,
     );
-    final saved = await _repository.saveBookMapping(
-      workspaceId: account.workspaceId,
-      issuerSiteId: account.issuerSiteId,
-      role: role,
-      accountId: account.id,
-      effectiveFrom: day,
-      expectedRevision: sameDay.isEmpty ? 0 : sameDay.first.revision,
-      qualifier: qualifier,
-    );
-    return saved == null ? BookSaveOutcome.stale : BookSaveOutcome.saved;
+    return _answered(() async {
+      final saved = await _repository.saveBookMapping(
+        workspaceId: account.workspaceId,
+        issuerSiteId: account.issuerSiteId,
+        role: role,
+        accountId: account.id,
+        effectiveFrom: day,
+        expectedRevision: sameDay.isEmpty ? 0 : sameDay.first.revision,
+        qualifier: qualifier,
+      );
+      return saved == null ? BookSaveOutcome.stale : BookSaveOutcome.saved;
+    });
   }
 
   /// The kinds of entry [moved] mapped to the same accounts from [day] on;

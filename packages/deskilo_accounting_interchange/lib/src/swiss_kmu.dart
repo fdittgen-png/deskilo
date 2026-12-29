@@ -207,11 +207,13 @@ String _zifferOf(_Leg leg, TaxReferenceSet onDay) {
 /// taxed row is the `ch_kmu/<tax key>` row of [reference] in force on the
 /// row's day; [paymentReferences] holds the QR reference of each invoice
 /// by document id, [parties] the documents' customers and suppliers;
-/// [kindText] names each entry's event in the Text column.
+/// [kindText] names each entry's event in the Text column, [tillText] what
+/// the till adds to it.
 SwissJournal swissJournalOf(
   List<Posting> postings, {
   required TaxReferenceSet reference,
   required String Function(PostingKind kind) kindText,
+  String Function(Posting posting)? tillText,
   Map<String, String> paymentReferences = const {},
   Map<String, PostingParty> parties = const {},
 }) {
@@ -228,7 +230,7 @@ SwissJournal swissJournalOf(
           date: p.date,
           document: p.documentNumber,
           reference: receivable ? paymentReferences[p.documentId] ?? '' : '',
-          text: '${p.documentNumber} ${kindText(p.kind)}',
+          text: '${p.documentNumber} ${kindText(p.kind)}${tillText?.call(p) ?? ''}',
           debit: debit,
           credit: credit,
           amount: _gross(leg),

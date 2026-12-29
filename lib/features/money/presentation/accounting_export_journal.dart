@@ -95,12 +95,8 @@ Future<void> exportGenericJournal(
             ? l10n.journalFecPartyCode(named(FecBlock.partyCode))
             : l10n.journalFecMissingRate(named(FecBlock.missingRate)),
       );
-    case JournalSafTRefused(:final gaps):
-      refuse(
-        l10n.journalSafTRefused(
-          gaps.map((g) => safTGapText(l10n, g)).join('; '),
-        ),
-      );
+    case JournalSafTRefused(:final gaps, :final standardsAsked):
+      refuse(safTRefusalText(l10n, gaps, standardsAsked: standardsAsked));
     case JournalSageRefused(:final blockers):
       refuse(
         l10n.journalSageRefused(

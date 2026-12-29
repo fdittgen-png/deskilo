@@ -5312,6 +5312,8 @@ Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que 
 
 **Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
 
+**Adónde va el dinero en la contabilidad.** Quien fija las cuentas ve, en la ficha de un motivo de entrada o salida de efectivo, el campo **Cuenta en la contabilidad**. Indica **Dinero en tránsito** hasta que usted elige una cuenta; si varias sedes llevan contabilidad, cada una tiene su campo. No se ofrecen cuentas de ingresos, porque este dinero no es una venta. Un cambio vale desde el día que usted fija, posterior al último periodo cerrado.
+
 <!-- anchor: user.money.till-drawer.day-close -->
 #### Cierre del día
 
@@ -10761,6 +10763,19 @@ Algunos países dicen dónde guarda una empresa sus libros, y quiere saber qué 
 - El operador o la operadora de la instalación declara **País donde esta instalación conserva sus datos**, como lo indica el contrato de alojamiento. La app nunca lo adivina. Sin declarar, el mosaico lo dice y no indica ningún lugar.
 - Canadá exige los libros en Canadá salvo autorización de la CRA; Alemania exige los libros electrónicos en la UE. El mosaico avisa cuando el país declarado no encaja.
 - Un archivo británico, irlandés, canadiense o estadounidense lleva sus tablas con un `tables/README.txt` que describe en inglés cada tabla y columna, y dice dónde se conservan los registros.
+
+**La caja en la contabilidad**
+
+- Un día de caja está en la contabilidad cuando existe su informe del día: un asiento con el efectivo, los cobros con tarjeta, las ventas, su impuesto y una diferencia en el recuento. Una caja sin sesiones no tiene informe del día: sus ventas se contabilizan cuando el día ha terminado. **Un día sin cerrar no está en la contabilidad**; **¿Cuadra el periodo?** lo nombra con su caja.
+- Una venta se contabiliza en su propio día, aunque la sesión se cierre después de medianoche. Una corrección, y el dinero devuelto de otra forma que en efectivo desde la caja, son asientos propios del día en que se hicieron.
+- **Las cuentas.** La caja necesita hasta tres, y solo cuando un asiento las usa: **Caja**, **Cobros con tarjeta en camino** y **Diferencias de caja**. El plan contable propuesto indica los números en los que coinciden las fuentes de su país. Usted elige la cuenta en Italia y Canadá para las tres, en España y los Países Bajos para las tarjetas, en Bélgica para las diferencias, en Luxemburgo y Portugal para las tarjetas y las diferencias. Una exportación que necesita una cuenta sin elegir la nombra.
+- **Los cobros con tarjeta** permanecen en su cuenta hasta que se contabiliza el abono del proveedor.
+- **Una factura pagada en la caja** se contabiliza en la caja o en los cobros con tarjeta, no en el banco. DATEV sin libro en la aplicación es la excepción: contabiliza esa factura en el banco.
+- **El efectivo que se mete o se saca** va a la cuenta de su motivo de efectivo. Fíjela en **Datos maestros** › **Motivos de efectivo**, en el campo **Cuenta en la contabilidad**, con el día desde el que vale. Sirve cualquier cuenta menos una de ingresos, así que una retirada del titular puede ir al patrimonio neto. Sin cuenta, el dinero espera en la cuenta de dinero en tránsito; un gasto sin cuenta se contabiliza como gasto.
+- **El dinero en tránsito** contiene también el dinero llevado al banco, una compra pagada desde la caja con su documento y el efectivo de una venta rechazada. El dinero llevado al banco permanece ahí: no se puede conciliar con el movimiento del banco. Una factura de compra pagada desde la caja también sigue pendiente. **¿Cuadra el periodo?** nombra lo que queda ahí, con su motivo y su importe.
+- **En los archivos.** Sage 50 recibe el día como líneas de diario sin código de impuesto; por eso la declaración de IVA de Sage no contiene el impuesto de la caja. El SAF-T de Luxemburgo rechaza un periodo con cobros con tarjeta o una diferencia de caja y dice qué cuenta no tiene lugar en la lista oficial.
+- **Por una conexión**, un pago se envía entero o no se envía. Una factura pagada en parte en efectivo y en parte con tarjeta no se envía: la aplicación le indica que la introduzca a mano. Mientras el operador no haya actualizado la parte del servidor de la conexión, los asientos de la caja y los pagos en la caja o a través de un proveedor de pagos esperan: **Transferencias** lo indica en cada uno, y después usted envía de nuevo el período.
+- **La declaración de IVA y la declaración francesa de ventas dejan fuera las ventas de la caja.** Dicen cuántas son y cuánto suman.
 
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](#transferencias-el-vínculo-digital-con-su-sistema-contable)
 

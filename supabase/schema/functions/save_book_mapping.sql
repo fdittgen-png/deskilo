@@ -13,7 +13,7 @@ declare
 begin
   perform public.book_write_gate(p_workspace_id, p_issuer_site_id);
   v_type := public.book_role_account_type(p_role);
-  if v_type is null then raise exception 'unknown role' using errcode = '22023'; end if;
+  if public.book_role_takes(p_role, 'asset') is null then raise exception 'unknown role' using errcode = '22023'; end if;
   if p_effective_from is null then
     raise exception 'a mapping takes effect from a date' using errcode = '22023';
   end if;
@@ -24,7 +24,8 @@ begin
   if not a.is_posting then
     raise exception 'a grouping account takes no postings' using errcode = '22023';
   end if;
-  if a.account_type <> v_type then
+  perform public.cash_reason_account_check(p_workspace_id, p_role, a.account_type, p_effective_from);
+  if not public.book_role_takes(p_role, a.account_type) then
     raise exception 'role % books to a % account, not %', p_role, v_type, a.account_type
       using errcode = '22023';
   end if;

@@ -25,6 +25,15 @@
       }
     }
   },
+  "journalSafTNoStandardAccount": "The SAF-T file was not made: {gaps}. The country's official list of accounts, as this app carries it, has no account for that. Give your accountant the export \"Journal (CSV, for any accounting system)\" for this period, or report it so that the account can be added.",
+  "@journalSafTNoStandardAccount": {
+    "description": "SAF-T Financial export refused: accounts the country's official list has no place for, and what the person can do. The export's name is that of invoiceExportGenericJournal",
+    "placeholders": {
+      "gaps": {
+        "type": "String"
+      }
+    }
+  },
   "journalSafTRefused": "The SAF-T file was not made: {gaps}",
   "@journalSafTRefused": {
     "description": "SAF-T Financial export (#2379): the file was refused, with the reasons",

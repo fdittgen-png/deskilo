@@ -506,5 +506,74 @@
   "handoffCheckOutdated": "The books have changed since this check. Run it again.",
   "@handoffCheckOutdated": {
     "description": "in the hand-over when the books changed after the shown check: it no longer describes them"
+  },
+  "periodCheckTillDayOpen": "{day}, {till}: not closed. {count, plural, one{{count} sale, {amount}, is not in the books.} other{{count} sales, {amount}, are not in the books.}}",
+  "@periodCheckTillDayOpen": {
+    "description": "period check: the sales at one till on a day that nobody closed, so the books do not hold them; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      },
+      "till": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillUnnamed": "the till",
+  "@periodCheckTillUnnamed": {
+    "description": "period check: in place of the name of a till that has none"
+  },
+  "periodCheckTillDayOtherDate": "Day report {number} was closed on {closed}. Its sales of {day} are booked on {day}.",
+  "@periodCheckTillDayOtherDate": {
+    "description": "period check, a known point: a till session over midnight, whose sales stand on their own day; number is the reference of the day report",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "closed": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillTransitOut": "{what}: {amount} from the drawer waits on money in transit.",
+  "@periodCheckTillTransitOut": {
+    "description": "period check, a known point: money that left the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillTransitIn": "{what}: {amount} put into the drawer waits on money in transit.",
+  "@periodCheckTillTransitIn": {
+    "description": "period check, a known point: money that came into the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillTransitReasonHelp": "Choose an account for this reason under the cash reasons. It holds from the day you set.",
+  "@periodCheckTillTransitReasonHelp": {
+    "description": "period check: under money on money in transit that a cash reason sent there"
+  },
+  "periodCheckTillTransitDepositHelp": "It stays there: the app does not match it with the movement at the bank.",
+  "@periodCheckTillTransitDepositHelp": {
+    "description": "period check: under cash brought to the bank that is on money in transit"
   }
 }

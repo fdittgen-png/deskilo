@@ -24,7 +24,12 @@ AS $function$
     select h.payer_id, h.grouped, h.invoice_id, h.part, s.paid_at, s.day, h.cents + h.over_cents as cents, h.over_cents,
            -- a grouping paid through a provider is booked on the bank account
            case when s.provider is not null and not h.grouped and h.cents > 0
-                then jsonb_build_array(jsonb_build_object('provider', s.provider, 'cents', h.cents)) else '[]'::jsonb end as clearing,
+                then jsonb_build_array(jsonb_build_object('provider', s.provider, 'cents', h.cents))
+                -- paid at the till: the cash and the card receipts, also for a grouping
+                when s.payment_ledger_id is not null then public.till_receipt_split(p_workspace_id, h.payer_id, s.payment_ledger_id, s.day,
+                  (sum(h.cents + h.over_cents) over (partition by h.payer_id, h."position" order by h.invoice_id) - h.cents - h.over_cents)::bigint,
+                  h.cents + h.over_cents)
+                else '[]'::jsonb end as clearing,
            -- a grouping's receipts name no bank line
            case when h.grouped then '{}'::jsonb else public.payment_bank_facts(p_workspace_id, h.invoice_id, h.payment_ledger_id) end
              || case when s.received_on <> s.day then jsonb_build_object('received_on', s.received_on) else '{}'::jsonb end as facts,

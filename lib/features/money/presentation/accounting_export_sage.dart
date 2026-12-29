@@ -71,6 +71,7 @@ extension SageAccountingExports on AccountingExportRun {
                   parties: journal.parties,
                   documents: documents,
                   kindText: (kind) => postingKindLabel(l10n, kind),
+                  tillText: (p) => postingTillText(l10n, p),
                 ),
               )
             : journal,

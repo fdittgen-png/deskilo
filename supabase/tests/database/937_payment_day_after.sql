@@ -5,7 +5,7 @@
 -- deposit whose month has a filed return. The journal, the VAT return, the statement and the period check agree each time, and every entry
 -- balances. The businesses are those of 935. Rolled back.
 begin;
-select plan(22);
+select plan(24);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005712' || lpad(n::text, 4, '0'))::uuid
@@ -55,7 +55,7 @@ begin
     (pg_temp.u(b + 3), pg_temp.u(b), pg_temp.u(3), false, false, 'active');
   insert into public.sites (id, workspace_id, name, legal_id, country_code, is_default) values (pg_temp.u(b + 9), pg_temp.u(b), 'Main', '111', 'FR', true);
   delete from public.validation_policies where workspace_id = pg_temp.u(b);
-  for r in select * from (values ('customers', '411', 'asset'), ('bank', '512', 'asset'), ('revenue', '706', 'income'), ('write_off', '654', 'expense'),
+  for r in select * from (values ('customers', '411', 'asset'), ('bank', '512', 'asset'), ('cash', '530', 'asset'), ('card_receipts', '511', 'asset'), ('revenue', '706', 'income'), ('write_off', '654', 'expense'),
                                  ('vat_output', '44571', 'liability'), ('vat_pending', '44574', 'liability')) x(role, code, kind) loop
     perform pg_temp.must(1, format('select public.save_book_mapping(%1$L, %2$L, %3$L, (public.save_book_account(%1$L, %2$L, null, %4$L, %4$L, %5$L, true, ''manual'', 0) ->> ''id'')::uuid, ''2020-01-01'', 0)::text',
       pg_temp.u(b), pg_temp.u(b + 9), r.role, r.code, r.kind));
@@ -356,5 +356,26 @@ select pg_temp.pay(12, 60000, pg_temp.day(28));
 select is(pg_temp.told(12), 'journal none, VAT 0, recorded none, owed 60000, check clean 0 | journal today:60000, VAT 10000, recorded 60000, owed 0, check clean -60000', 'a deposit of a month whose return is filed counts in the open period');
 select is((select status || ' ' || total_vat_cents from public.vat_declarations where workspace_id = pg_temp.u(1200)), 'filed 0', 'and the filed return stays as it was sent');
 select is((select string_agg(k || ':' || pg_temp.unbalanced(k), ' ' order by k) from generate_series(1, 12) k), '1:0 2:0 3:0 4:0 5:0 6:0 7:0 8:0 9:0 10:0 11:0 12:0', 'every entry of both months balances, in every business');
+-- ── a payment at the till in cash and another way ──
+-- how the money of business k was booked today: the lines of each receipt but the customer's
+create function pg_temp.till_money(k int, n int, p_tenders jsonb) returns text language plpgsql as $f$
+begin
+  perform pg_temp.till_open(k);
+  perform pg_temp.must(1, format('select public.counter_invoice_payment_v1(%L, gen_random_uuid(), %L, %L, %s, %L::jsonb) ->> ''receipt_id''', pg_temp.u(k * 100),
+    current_setting('t.session'), pg_temp.u(k * 100 + n), (select sum((t ->> 'amount_minor')::bigint) from jsonb_array_elements(p_tenders) t), p_tenders));
+  perform pg_temp.approve(k);
+  return (select string_agg((select string_agg(concat_ws(':', l ->> 'role', l ->> 'qualifier') || ' ' || ((l ->> 'debit_cents')::bigint - (l ->> 'credit_cents')::bigint), ' + ' order by i)
+                               from jsonb_array_elements(e -> 'lines') with ordinality y(l, i) where l ->> 'role' <> 'customers'), ' | ' order by e ->> 'document_number' collate "C")
+            from jsonb_array_elements(pg_temp.must(1, format('select public.compute_postings(%L, %L, %L, %L)::text', pg_temp.u(k * 100), pg_temp.u(k * 100 + 9),
+              pg_temp.month(0), pg_temp.month(1) - 1))::jsonb -> 'postings') e where e ->> 'kind' = 'receipt');
+end $f$;
+select pg_temp.business(21);
+select is(pg_temp.till_money(21, 5, '[{"kind": "cash", "amount_minor": 20000}, {"kind": "other", "amount_minor": 40000}]'), 'cash 20000 + card_receipts:other 40000',
+  'an invoice paid part in cash and part another way is booked on both accounts');
+select pg_temp.business(22);
+select pg_temp.bill(22, 6, 'F9b', 20);
+select pg_temp.grouped(22, 7, array[5, 6]);
+select is(pg_temp.till_money(22, 7, '[{"kind": "cash", "amount_minor": 70000}, {"kind": "other", "amount_minor": 50000}]'),
+  'cash 60000 | cash 10000 + card_receipts:other 50000', 'a grouping paid at the till: each invoice takes its stretch of what was paid');
 select * from finish();
 rollback;

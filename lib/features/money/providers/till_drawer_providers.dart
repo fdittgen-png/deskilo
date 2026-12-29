@@ -89,6 +89,16 @@ final tillSellingPlaceOfferedProvider = Provider<bool>((ref) => false);
 /// active reason then leads to them. Off, it says who adds them.
 final cashReasonsEditableProvider = Provider<bool>((ref) => false);
 
+/// Whether this person sets the account a cash reason has in the books (`cashReasonAccountsEditableFromApp`). Off, the
+/// reason's sheet does not speak of accounts.
+final cashReasonAccountsEditableProvider = Provider<bool>((ref) => false);
+
+/// The sites that may keep books, and the business's day an account holds from unless another is set
+/// (`cashReasonIssuersFromApp`).
+final cashReasonIssuersProvider = Provider<Future<({List<({String id, String name})> issuers, DateTime today})> Function()>(
+  (ref) => () async => (issuers: const <({String id, String name})>[], today: DateTime(2000)),
+);
+
 /// #4367 -- the days closed so far, the latest first; the finances read them.
 final dayClosesProvider = FutureProvider.autoDispose.family<List<DayCloseRow>, String>(
   (ref, workspaceId) => ref.watch(tillDrawerPortProvider).dayCloses(workspaceId),

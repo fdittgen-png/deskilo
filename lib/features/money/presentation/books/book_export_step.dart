@@ -72,7 +72,7 @@ class _BookExportStepState extends ConsumerState<BookExportStep> {
     return ListView(
       children: [
         Text(l10n.booksExportYear('$year'), style: Theme.of(context).textTheme.titleMedium),
-        ExportTillSales(workspaceId: workspaceId, year: year, invoices: invoices),
+        ExportTillSales(workspaceId: workspaceId, year: year, invoices: invoices, formats: formats),
         for (final f in formats)
           AccountingFormatTile(
             format: f,

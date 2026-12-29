@@ -2621,6 +2621,8 @@ Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund ges
 
 **Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet. Ein Grund kann auch für einen **Geänderter Preis** oder eine **Abweichung bei der Bestandszählung** dienen: **Kulanz** und **Beschädigt** kommen für einen geänderten Preis, und **Zählfehler** und **Sonstiges** dienen auch der Bestandszählung. Ist **Gründe für Bestandszählungen** eingeschaltet, nennt eine abweichende Zählung einen davon unter **Grund** neben ihren Worten.
 
+**Wohin das Geld in den Büchern geht.** Wer die Konten der Bücher festlegt, sieht beim Grund für eine Ein- oder Auszahlung das Feld **Konto in den Büchern**. Dort steht **Geld unterwegs**, bis Sie ein Konto wählen; führen mehrere Standorte Bücher, wird jeder gefragt. Erlöskonten stehen nicht zur Wahl, weil dieses Geld kein Verkauf ist. Eine Änderung gilt ab dem Tag, den Sie festlegen; er liegt nach dem letzten abgeschlossenen Zeitraum.
+
 <!-- anchor: user.money.till-drawer.day-close -->
 #### Tagesabschluss
 

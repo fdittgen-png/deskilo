@@ -182,7 +182,7 @@ class AccountingExportRun {
     formats: formats,
     refusals: refusals,
     tillSales: (
-      files: ExportTillSales(workspaceId: workspace.id, year: year, invoices: invoices),
+      files: ExportTillSales(workspaceId: workspace.id, year: year, invoices: invoices, formats: formats),
       salesReport: SalesReportMonth(workspaceId: workspace.id, invoices: invoices, onMonth: (month) => reportMonth = month),
     ),
     onFix: (fix) => unawaited(router?.push(fix.route!)),

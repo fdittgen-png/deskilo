@@ -776,7 +776,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String acctDeliverInFlight(int count) {
-    return 'Un\'altra esecuzione li sta ancora inviando: $count. Riprova tra qualche minuto.';
+    return 'Non inviati questa volta: $count. Un\'altra esecuzione li sta ancora inviando, oppure attendono un aggiornamento del server; l\'elenco dei trasferimenti lo indica.';
   }
 
   @override
@@ -847,6 +847,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get acctDeliverySent => 'Inviato, in attesa della risposta';
+
+  @override
+  String get acctDeliveryWaiting => 'In attesa di un aggiornamento';
+
+  @override
+  String get acctDeliveryWaitsForServer =>
+      'In attesa: la parte server di questa connessione (accounting-connect) non è ancora aggiornata. Non è stato inviato nulla. Quando il gestore l\'avrà aggiornata, invii di nuovo il periodo.';
 
   @override
   String get acctEntraBody =>
@@ -932,6 +939,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get acctKindSupplierPayment => 'Pagamento a un fornitore';
+
+  @override
+  String get acctKindTillCorrection => 'Correzione alla cassa';
+
+  @override
+  String get acctKindTillDay => 'Giornata di cassa';
+
+  @override
+  String get acctKindTillPayment => 'Fattura pagata alla cassa';
+
+  @override
+  String get acctKindTillPaymentReversed => 'Pagamento alla cassa annullato';
+
+  @override
+  String get acctKindTillRefund => 'Rimborso alla cassa';
 
   @override
   String get acctKindVatRelease => 'IVA divenuta esigibile';
@@ -1116,6 +1138,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get acctTargetsTitle => 'Sistemi contabili';
+
+  @override
+  String acctTillReceipts(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scontrini, da $first a $last',
+      one: '$count scontrino, $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String acctTillSoldOn(String day) {
+    return 'venduto il $day';
+  }
 
   @override
   String acctTokenBody(String target) {
@@ -9707,6 +9745,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bookQualifierCashDeposit => 'contante portato in banca';
+
+  @override
+  String get bookQualifierOther => 'altri modi di pagamento';
+
+  @override
+  String get bookQualifierRefusedSale => 'contante di una vendita rifiutata';
+
+  @override
+  String get bookQualifierSupplierBill => 'acquisto pagato dalla cassa';
+
+  @override
   String get bookReportAuxiliary => 'Bilancio ausiliario';
 
   @override
@@ -9758,7 +9808,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookRoleBank => 'Banca';
 
   @override
+  String get bookRoleCardReceipts => 'Incassi con carta in arrivo';
+
+  @override
+  String get bookRoleCash => 'Cassa';
+
+  @override
+  String get bookRoleCashDifference => 'Differenze di cassa';
+
+  @override
   String get bookRoleCashDiscount => 'Sconti concessi';
+
+  @override
+  String get bookRoleCashReason => 'Motivo di contante';
 
   @override
   String get bookRoleClearing => 'Fornitore di pagamenti (in transito)';
@@ -11437,6 +11499,29 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get cashHubToPay => 'Da pagare';
+
+  @override
+  String get cashReasonsAccount => 'Conto nella contabilità';
+
+  @override
+  String get cashReasonsAccountClosed =>
+      'Questo giorno si trova in un periodo chiuso o prima. Scelga un giorno dopo l’ultimo periodo chiuso.';
+
+  @override
+  String get cashReasonsAccountDefault => 'Denaro in transito';
+
+  @override
+  String get cashReasonsAccountHelp =>
+      'Senza un conto proprio il denaro attende sul conto del denaro in transito. I conti di ricavo non sono proposti: questo denaro non è una vendita.';
+
+  @override
+  String get cashReasonsAccountHelpExpense =>
+      'Senza un conto proprio il denaro è registrato come costo. I conti di ricavo non sono proposti: questo denaro non è una vendita.';
+
+  @override
+  String cashReasonsAccountOf(String issuer) {
+    return 'Conto nella contabilità di $issuer';
+  }
 
   @override
   String get cashReasonsAdd => 'Aggiungere un motivo';
@@ -15367,7 +15452,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String datevProblemBooksBlocked(String subjects) {
-    return 'I libri non hanno potuto registrare gli acquisti: $subjects';
+    return 'I libri non hanno potuto registrare tutte le scritture: $subjects';
   }
 
   @override
@@ -32908,6 +32993,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String journalSafTNoStandardAccount(String gaps) {
+    return 'Il file SAF-T non è stato redatto: $gaps. L’elenco ufficiale dei conti del Paese, così come lo contiene questa app, non ha un conto per questo. Consegni al Suo commercialista l’esportazione «Giornale (CSV, per qualsiasi software contabile)» di questo periodo, oppure lo segnali perché il conto venga aggiunto.';
+  }
+
+  @override
   String journalSafTRefused(String gaps) {
     return 'Il file SAF-T non è stato redatto: $gaps';
   }
@@ -45048,6 +45138,48 @@ class AppLocalizationsIt extends AppLocalizations {
   String periodCheckTaxOtherMonth(String number, String amount) {
     return '$number: $amount di imposta appartengono a un altro mese.';
   }
+
+  @override
+  String periodCheckTillDayOpen(
+    int count,
+    String day,
+    String till,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vendite, $amount, non sono nei libri.',
+      one: '$count vendita, $amount, non è nei libri.',
+    );
+    return '$day, $till: non chiusa. $_temp0';
+  }
+
+  @override
+  String periodCheckTillDayOtherDate(String number, String closed, String day) {
+    return 'Il rapporto di cassa $number è stato chiuso il $closed. Le sue vendite del $day sono registrate il $day.';
+  }
+
+  @override
+  String get periodCheckTillTransitDepositHelp =>
+      'L’importo resta lì: l’app non lo abbina al movimento della banca.';
+
+  @override
+  String periodCheckTillTransitIn(String what, String amount) {
+    return '$what: $amount entrati in cassa attendono sul conto del denaro in transito.';
+  }
+
+  @override
+  String periodCheckTillTransitOut(String what, String amount) {
+    return '$what: $amount usciti dalla cassa attendono sul conto del denaro in transito.';
+  }
+
+  @override
+  String get periodCheckTillTransitReasonHelp =>
+      'Scelga un conto per questo motivo nei motivi di contante. Vale dal giorno che Lei stabilisce.';
+
+  @override
+  String get periodCheckTillUnnamed => 'la cassa';
 
   @override
   String get periodCheckTitle => 'Il periodo quadra?';

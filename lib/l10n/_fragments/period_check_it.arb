@@ -76,5 +76,12 @@
   "handoffAcceptUnchecked": "Invia il file senza un controllo completo. Il file lo indica.",
   "handoffCheckAgain": "Ripeti il controllo prima di salvare il file.",
   "handoffCheckFailed": "Il controllo non è stato letto. Ripetilo.",
-  "handoffCheckOutdated": "I libri sono cambiati da questo controllo. Ripetilo."
+  "handoffCheckOutdated": "I libri sono cambiati da questo controllo. Ripetilo.",
+  "periodCheckTillDayOpen": "{day}, {till}: non chiusa. {count, plural, one{{count} vendita, {amount}, non è nei libri.} other{{count} vendite, {amount}, non sono nei libri.}}",
+  "periodCheckTillUnnamed": "la cassa",
+  "periodCheckTillDayOtherDate": "Il rapporto di cassa {number} è stato chiuso il {closed}. Le sue vendite del {day} sono registrate il {day}.",
+  "periodCheckTillTransitOut": "{what}: {amount} usciti dalla cassa attendono sul conto del denaro in transito.",
+  "periodCheckTillTransitIn": "{what}: {amount} entrati in cassa attendono sul conto del denaro in transito.",
+  "periodCheckTillTransitReasonHelp": "Scelga un conto per questo motivo nei motivi di contante. Vale dal giorno che Lei stabilisce.",
+  "periodCheckTillTransitDepositHelp": "L’importo resta lì: l’app non lo abbina al movimento della banca."
 }

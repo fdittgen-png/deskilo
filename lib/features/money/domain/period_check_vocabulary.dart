@@ -36,6 +36,26 @@ enum PeriodCheckPart {
   final bool wholeBusiness;
 }
 
+/// What else than a cash reason sent money of the drawer to money in transit.
+enum PeriodCheckWaiting {
+  cashDeposit('cash_deposit'),
+  supplierBill('supplier_bill'),
+  refusedSale('refused_sale'),
+
+  /// A cause this build has no words for.
+  unknown('');
+
+  const PeriodCheckWaiting(this.wire);
+
+  final String wire;
+
+  /// The cause named [wire], or [unknown].
+  static PeriodCheckWaiting of(String? wire) => values.firstWhere(
+    (w) => w.wire == wire && w != unknown,
+    orElse: () => unknown,
+  );
+}
+
 /// Why something is listed: a difference, or something known and correct.
 enum PeriodCheckReason {
   doesNotAddUp('does_not_add_up'),
@@ -65,6 +85,15 @@ enum PeriodCheckReason {
 
   /// Fees for services from abroad on days the business charged no VAT: a question for its accountant.
   feeVatToCheck('fee_vat_to_check'),
+
+  /// Sales at a till on a day nobody closed: the books do not hold them yet.
+  tillDayOpen('till_day_open'),
+
+  /// Sales booked on their own day although their session was closed on another one.
+  tillDayOtherDate('till_day_other_date'),
+
+  /// Money of the drawer that is left on money in transit at the end of the period.
+  tillInTransit('till_in_transit'),
 
   /// A reason this build does not know: what it stands for is not checked.
   unknown('');

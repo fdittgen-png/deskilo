@@ -1382,10 +1382,10 @@ abstract class AppLocalizations {
   /// **'The delivery did not go through. Nothing more was sent; try again later.'**
   String get acctDeliverFailed;
 
-  /// #2370 Snack: documents another run of the same delivery is still sending; nothing was read back or sent for them. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
+  /// Snack: documents nothing was read back or sent for, because another run of the same delivery is still sending them or because they wait for the update of the server part; the transfers list names the reason of the latter. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
   ///
   /// In en, this message translates to:
-  /// **'Still being delivered by another run: {count}. Try again in a few minutes.'**
+  /// **'Not sent this time: {count}. Another run is still sending them, or they wait for an update of the server; the list of transfers says which.'**
   String acctDeliverInFlight(int count);
 
   /// #2370 Snack: the mapping keys documents wait for.
@@ -1477,6 +1477,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent, waiting for the answer'**
   String get acctDeliverySent;
+
+  /// The state of a document in the transfers list that was not sent, because the server part of the connection is older than the database and cannot send it whole.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an update'**
+  String get acctDeliveryWaiting;
+
+  /// Transfers list, after the state: why the document was not sent and what to do. accounting-connect is the name of the server function the operator updates and stays as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting: the server part of this connection (accounting-connect) has not been updated yet. Nothing was sent. Once the operator has updated it, deliver the period again.'**
+  String get acctDeliveryWaitsForServer;
 
   /// #2374 Business Central connection dialog: how the application is registered, what posting needs, how the secret is kept.
   ///
@@ -1609,6 +1621,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Payment to a supplier'**
   String get acctKindSupplierPayment;
+
+  /// Accounting: the posting kind of the correction of a sale at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Correction at the till'**
+  String get acctKindTillCorrection;
+
+  /// Accounting: the posting kind of the sales of a closed day at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Day at the till'**
+  String get acctKindTillDay;
+
+  /// Accounting: the posting kind of the payment of an invoice at the till that was taken back later.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice paid at the till'**
+  String get acctKindTillPayment;
+
+  /// Accounting: the posting kind of a payment of an invoice taken back at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment at the till taken back'**
+  String get acctKindTillPaymentReversed;
+
+  /// Accounting: the posting kind of money given back for a sale at the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid back at the till'**
+  String get acctKindTillRefund;
 
   /// #2370 Transfers list: the kind of document event a line carried.
   ///
@@ -1921,6 +1963,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Accounting systems'**
   String get acctTargetsTitle;
+
+  /// Accounting: the till receipts an entry of the books sums up, after its number and kind.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} receipt, {first}} other{{count} receipts, {first} to {last}}}'**
+  String acctTillReceipts(int count, String first, String last);
+
+  /// Accounting: the day of a sale at the till that is booked on a later day, after the number and kind of its entry.
+  ///
+  /// In en, this message translates to:
+  /// **'sold on {day}'**
+  String acctTillSoldOn(String day);
 
   /// #2370 Token dialog: where the token comes from and how it is kept.
   ///
@@ -14269,6 +14323,30 @@ abstract class AppLocalizations {
   /// **'Map these accounts before a local book starts: {roles}.'**
   String bookProblemUnmapped(String roles);
 
+  /// Accounting: after the role of money in transit: cash taken from the drawer to the bank.
+  ///
+  /// In en, this message translates to:
+  /// **'cash brought to the bank'**
+  String get bookQualifierCashDeposit;
+
+  /// Accounting: after a role, as in "Card receipts on their way · other ways of paying".
+  ///
+  /// In en, this message translates to:
+  /// **'other ways of paying'**
+  String get bookQualifierOther;
+
+  /// Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards.
+  ///
+  /// In en, this message translates to:
+  /// **'cash of a refused sale'**
+  String get bookQualifierRefusedSale;
+
+  /// Accounting: after the role of money in transit: a purchase with a document, paid from the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'purchase paid from the drawer'**
+  String get bookQualifierSupplierBill;
+
   /// Book reports (#2376): heading of the third parties' balance
   ///
   /// In en, this message translates to:
@@ -14365,11 +14443,35 @@ abstract class AppLocalizations {
   /// **'Bank'**
   String get bookRoleBank;
 
+  /// Accounting: the role of the account of what was paid by card or another way at the till and has not reached the bank yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Card receipts on their way'**
+  String get bookRoleCardReceipts;
+
+  /// Accounting: the role of the account of the cash in the drawer of the till.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash in the till'**
+  String get bookRoleCash;
+
+  /// Accounting: the role of the account of what a count of the drawer found more or less than expected.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash differences'**
+  String get bookRoleCashDifference;
+
   /// Shown as a text in book chart sheet (money).
   ///
   /// In en, this message translates to:
   /// **'Discounts granted'**
   String get bookRoleCashDiscount;
+
+  /// Accounting: the entry kind of cash put into or taken out of the drawer for a reason that has an account of its own; the reason follows it.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash reason'**
+  String get bookRoleCashReason;
 
   /// Shown as a text in book chart sheet (money).
   ///
@@ -16834,6 +16936,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To pay'**
   String get cashHubToPay;
+
+  /// cash reasons: the field that says to which account the books take the money of this reason
+  ///
+  /// In en, this message translates to:
+  /// **'Account in the books'**
+  String get cashReasonsAccount;
+
+  /// cash reasons: the server refused the day from which an account holds
+  ///
+  /// In en, this message translates to:
+  /// **'This day lies in a closed period or before one. Choose a day after the last closed period.'**
+  String get cashReasonsAccountClosed;
+
+  /// cash reasons: the choice of no account of its own: the money waits on the account of money in transit
+  ///
+  /// In en, this message translates to:
+  /// **'Money in transit'**
+  String get cashReasonsAccountDefault;
+
+  /// cash reasons: under the field of the account
+  ///
+  /// In en, this message translates to:
+  /// **'Without an account of its own the money waits on money in transit. Revenue accounts are not offered: this money is no sale.'**
+  String get cashReasonsAccountHelp;
+
+  /// cash reasons: under the field of the account, for the built-in reason Expense
+  ///
+  /// In en, this message translates to:
+  /// **'Without an account of its own the money is booked as an expense. Revenue accounts are not offered: this money is no sale.'**
+  String get cashReasonsAccountHelpExpense;
+
+  /// cash reasons: the same field where several sites keep books; issuer is the name of the site
+  ///
+  /// In en, this message translates to:
+  /// **'Account in the books of {issuer}'**
+  String cashReasonsAccountOf(String issuer);
 
   /// #4514 button adding a reason
   ///
@@ -22948,10 +23086,10 @@ abstract class AppLocalizations {
   /// **'{percent} would be booked to {account}, the automatic account of another rate'**
   String datevProblemAutomatic(String percent, String account);
 
-  /// DATEV export (#2375): the books could not post the purchases, with the missing roles or rates
+  /// DATEV export (#2375): the books could not post a purchase or a payment, with the missing accounts or rates in words
   ///
   /// In en, this message translates to:
-  /// **'The books could not post the purchases: {subjects}'**
+  /// **'The books could not post every entry: {subjects}'**
   String datevProblemBooksBlocked(String subjects);
 
   /// DATEV export (#2375): the client number is out of range
@@ -49739,6 +49877,12 @@ abstract class AppLocalizations {
   /// **'The opening balances ({from} to {to}) could not be posted: {reason}'**
   String journalOpeningRefused(String from, String to, String reason);
 
+  /// SAF-T Financial export refused: accounts the country's official list has no place for, and what the person can do. The export's name is that of invoiceExportGenericJournal
+  ///
+  /// In en, this message translates to:
+  /// **'The SAF-T file was not made: {gaps}. The country\'s official list of accounts, as this app carries it, has no account for that. Give your accountant the export \"Journal (CSV, for any accounting system)\" for this period, or report it so that the account can be added.'**
+  String journalSafTNoStandardAccount(String gaps);
+
   /// SAF-T Financial export (#2379): the file was refused, with the reasons
   ///
   /// In en, this message translates to:
@@ -68405,6 +68549,53 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{number}: {amount} of tax belongs to another month.'**
   String periodCheckTaxOtherMonth(String number, String amount);
+
+  /// period check: the sales at one till on a day that nobody closed, so the books do not hold them; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {till}: not closed. {count, plural, one{{count} sale, {amount}, is not in the books.} other{{count} sales, {amount}, are not in the books.}}'**
+  String periodCheckTillDayOpen(
+    int count,
+    String day,
+    String till,
+    String amount,
+  );
+
+  /// period check, a known point: a till session over midnight, whose sales stand on their own day; number is the reference of the day report
+  ///
+  /// In en, this message translates to:
+  /// **'Day report {number} was closed on {closed}. Its sales of {day} are booked on {day}.'**
+  String periodCheckTillDayOtherDate(String number, String closed, String day);
+
+  /// period check: under cash brought to the bank that is on money in transit
+  ///
+  /// In en, this message translates to:
+  /// **'It stays there: the app does not match it with the movement at the bank.'**
+  String get periodCheckTillTransitDepositHelp;
+
+  /// period check, a known point: money that came into the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: {amount} put into the drawer waits on money in transit.'**
+  String periodCheckTillTransitIn(String what, String amount);
+
+  /// period check, a known point: money that left the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{what}: {amount} from the drawer waits on money in transit.'**
+  String periodCheckTillTransitOut(String what, String amount);
+
+  /// period check: under money on money in transit that a cash reason sent there
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an account for this reason under the cash reasons. It holds from the day you set.'**
+  String get periodCheckTillTransitReasonHelp;
+
+  /// period check: in place of the name of a till that has none
+  ///
+  /// In en, this message translates to:
+  /// **'the till'**
+  String get periodCheckTillUnnamed;
 
   /// heading of the check on the accounting page and in the hand-over: whether the figures of a period agree
   ///

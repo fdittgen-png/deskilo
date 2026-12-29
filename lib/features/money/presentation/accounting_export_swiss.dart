@@ -52,6 +52,7 @@ extension SwissAccountingExports on AccountingExportRun {
         read.postings,
         reference: reference,
         kindText: (kind) => postingKindLabel(l10n, kind),
+        tillText: (p) => postingTillText(l10n, p),
         paymentReferences: references,
         parties: read.parties,
       );
