@@ -127,7 +127,7 @@ class FakeRemoteLinks implements RemoteLinkRepository {
   Future<RemoteInvitation> renew(String linkId, String requestId) async {
     _check();
     final link = links[_at(linkId)];
-    if (!link.isAgreed) throw refusal(DkCode.dkr12);
+    if (!link.isAgreed && !link.needsInvitation) throw refusal(DkCode.dkr12);
     return _invitation(linkId, link.side, link.partyId, requestId, renews: true);
   }
 
@@ -204,5 +204,9 @@ class FakeRemoteLinks implements RemoteLinkRepository {
         endedByUs: state == RemoteLinkState.ended,
         attention: business == null ? link.attention : null,
         attentionAt: business == null ? link.attentionAt : null,
+        // agreed again: it is where it says
+        movedTo: business == null ? link.movedTo : null,
+        movedSaidAt: business == null ? link.movedSaidAt : null,
+        needsInvitation: business == null && link.needsInvitation,
       );
 }

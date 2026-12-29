@@ -2567,6 +2567,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les connexions avec des entreprises sur d’autres serveurs n’ont pas pu être lues';
 
   @override
+  String attentionPartnerInvite(String name) {
+    return 'Réinviter $name : la connexion a besoin de nouvelles clés';
+  }
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -41455,6 +41460,41 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moveLateTitle => 'Arrivé en retard';
 
   @override
+  String get movePartnerAgreed => 'A accepté à nouveau';
+
+  @override
+  String movePartnerInvite(String name) {
+    return 'Créer l’invitation pour $name';
+  }
+
+  @override
+  String get movePartnerNotReached =>
+      'Pas joint. Veuillez le prévenir vous-même.';
+
+  @override
+  String get movePartnerOnItsWay => 'Le message est en route';
+
+  @override
+  String movePartnerTold(String day) {
+    return 'Informé le $day';
+  }
+
+  @override
+  String get movePartnerUnknown =>
+      'Seul votre ancien serveur sait si ce partenaire est informé. Regardez là-bas ou prévenez-le vous-même.';
+
+  @override
+  String get movePartnersIntroArrived =>
+      'Chaque partenaire accepte ce serveur une fois. Créez une invitation pour chacun et envoyez-la par un contact qu’il connaît.';
+
+  @override
+  String get movePartnersIntroLeft =>
+      'Ce serveur dit une fois à chaque partenaire où se trouve maintenant votre entreprise.';
+
+  @override
+  String get movePartnersTitle => 'Partenaires sur d’autres serveurs';
+
+  @override
   String movePeopleCode(String date) {
     return 'Arrivé le $date';
   }
@@ -45185,6 +45225,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partialDeliveryStop => 'Interdite : livraison complète';
+
+  @override
+  String partnerMovedOrderWaits(String name) {
+    return '$name dit avoir changé de serveur. Cette commande attend que vous ayez tous deux accepté à nouveau.';
+  }
+
+  @override
+  String get partnerMovedOrdersWait =>
+      'Les commandes avec cette entreprise attendent que vous ayez tous deux accepté à nouveau. Rien n’est perdu.';
+
+  @override
+  String partnerMovedSays(String name, String address) {
+    return '$name dit être maintenant à l’adresse $address. Demandez-leur par un contact que vous connaissez, puis ouvrez leur nouvelle invitation.';
+  }
+
+  @override
+  String get partnerNeedsInvitation => 'A besoin d’une nouvelle invitation';
+
+  @override
+  String get partnerNeedsInvitationDo =>
+      'Les clés de cette connexion ne sont pas sur ce serveur. Créez de nouvelles clés ci-dessous et remettez l’invitation à l’autre entreprise. Les commandes en cours attendent jusque-là.';
 
   @override
   String partyLinkAskedSupplier(String host, String name) {

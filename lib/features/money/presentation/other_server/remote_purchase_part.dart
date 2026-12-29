@@ -103,6 +103,13 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
     if (await _askTakeBack(context, business) && mounted) await _run((c) => c.withdraw(widget.order.id));
   }
 
+  /// Says that the order waits because the supplier has moved: the one under way in [round], or the one that [link] would carry.
+  Widget? _movedNote(RemoteOrder? round, RemoteLink? link) => switch ((round, link)) {
+    (final under?, _) when under.waitsForMove => PartnerMovedNote(under.business),
+    (_, final way?) when way.movedTo != null => PartnerMovedNote(way.business.name ?? way.business.serverName),
+    _ => null,
+  };
+
   @override
   Widget build(BuildContext context) {
     if (!mayReadRemoteOrders(ref, purchaseManagePermission)) return const SizedBox.shrink();
@@ -132,6 +139,7 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
     final children = [
       if (round != null) ..._round(round, draft: draft),
       if (on && sending && link != null) ..._way(link),
+      ?_movedNote(round, on && sending ? link : null),
       if (_problem case final problem?) RemoteLinkProblem(problem, key: const ValueKey('remote-order-problem')),
     ];
     if (children.isEmpty) return const SizedBox.shrink();

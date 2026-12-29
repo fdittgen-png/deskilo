@@ -317,15 +317,15 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
         l10n.attentionApproveStockCounts(item.count),
       AttentionAction.makeStockCounts =>
         l10n.attentionMakeStockCounts(item.count),
-      AttentionAction.staffSessions =>
-        l10n.attentionSessionsWithoutTeacher(item.count),
-      AttentionAction.receiveTransfers =>
-        l10n.attentionReceiveTransfers(item.count),
+      AttentionAction.staffSessions => l10n.attentionSessionsWithoutTeacher(item.count),
+      AttentionAction.receiveTransfers => l10n.attentionReceiveTransfers(item.count),
       AttentionAction.answerRightsRequests => l10n.attentionAnswerRightsRequests(item.count),
       AttentionAction.answerLinkRequests => l10n.attentionAnswerLinkRequests(item.count),
       AttentionAction.takeOutOfGroup => leaverSentence(l10n, item.leaver, ''),
       AttentionAction.agreeToOtherServer => l10n.attentionOtherServerAgree,
       AttentionAction.checkOtherServerMessage => l10n.attentionOtherServerMessage,
+      AttentionAction.askMovedPartner => l10n.partnerMovedSays(item.business, item.address),
+      AttentionAction.invitePartnerAgain => l10n.attentionPartnerInvite(item.business),
       AttentionAction.answerOtherServerOrder => l10n.attentionOtherServerOrder(item.business),
       AttentionAction.checkOtherServerOrder => l10n.attentionOtherServerOrderCheck(item.business),
       AttentionAction.setLinkLimit => l10n.attentionLinkLimit(item.business),
@@ -486,7 +486,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.answerRightsRequests => '/members/privacy',
       AttentionAction.answerLinkRequests => '/settings/customer-links',
       AttentionAction.takeOutOfGroup => '/workspace-settings',
-      AttentionAction.agreeToOtherServer || AttentionAction.checkOtherServerMessage || AttentionAction.setLinkLimit => '/settings/customer-links',
+      AttentionAction.agreeToOtherServer || AttentionAction.checkOtherServerMessage || AttentionAction.askMovedPartner || AttentionAction.invitePartnerAgain || AttentionAction.setLinkLimit => '/settings/customer-links',
       AttentionAction.answerOtherServerOrder || AttentionAction.checkOtherServerOrder => Routes.moneyOrders,
       AttentionAction.renewAssistantAccess => '/assistants/connect',
       AttentionAction.takeOfferedPlaces => Routes.sessionBooking,

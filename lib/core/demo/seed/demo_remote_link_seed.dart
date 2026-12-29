@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The Demo's connections with businesses on another server. The reference business is connected with its coffee roaster there,
-// so is its customer Atelier Lumi, its cleaning company opened an invitation and waits for a yes, and an invitation to the customer Nordlicht is open. The other
+// so is its customer Atelier Lumi, which says it has moved to a server of its own, its cleaning company opened an invitation and waits for a yes, and an invitation to the customer Nordlicht is open. The other
 // server is the one the Demo's Diagnostics names. Nothing goes over a network: what the other side would do is not played.
 import 'package:meta/meta.dart';
 
@@ -15,7 +15,6 @@ import 'demo_freelancer_seed.dart' show demoAdminOf;
 const demoConnectedSupplierId = 'demo-supplier-coffee';
 
 /// The supplier that waits for the yes of the Demo's reference business.
-@visibleForTesting
 const demoWaitingSupplierId = 'demo-supplier-cleaning';
 
 /// The customer the Demo is connected with on another server.
@@ -67,6 +66,9 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
         taxNumber: 'FR12345678901',
       ),
       agreedAt: now().subtract(const Duration(days: _connectedDays)),
+      // it says it has moved; orders wait until both agreed again
+      movedTo: 'https://atelier-lumi.example',
+      movedSaidAt: now().subtract(const Duration(days: 1)),
     ),
     const RemoteLink(
       id: 'demo-remote-cleaning',

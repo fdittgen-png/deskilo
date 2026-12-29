@@ -6,10 +6,12 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart';
 
 import '../core/codes/dk_code.dart';
+import '../core/demo/seed/demo_remote_link_seed.dart';
 import '../features/mcp/providers/business_move_providers.dart';
 import '../features/workspace/domain/business_connections.dart';
 import '../features/workspace/domain/business_move.dart';
 import '../features/workspace/domain/business_move_people.dart';
+import '../features/workspace/domain/business_partners.dart';
 
 /// The line the made-up new server of the Demo gave out for the business [business].
 @visibleForTesting
@@ -95,6 +97,38 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
 
   @override
   Future<BusinessConnections> connections(String workspaceId) async => connected;
+
+  /// The partners: one agreed again, one was told, one has to be told by a person.
+  BusinessPartners told = BusinessPartners(
+    left: false,
+    partners: [
+      const BusinessPartner(
+        linkId: 'demo-agreed',
+        partyId: demoConnectedSupplierId,
+        supplier: true,
+        name: 'Torréfaction du Port',
+        news: PartnerNews.agreed,
+      ),
+      BusinessPartner(
+        linkId: 'demo-told',
+        partyId: demoConnectedCustomerId,
+        supplier: false,
+        name: 'Atelier Lumi',
+        news: PartnerNews.told,
+        toldAt: DateTime.utc(2026, 11, 2),
+      ),
+      const BusinessPartner(
+        linkId: 'demo-silent',
+        partyId: demoWaitingSupplierId,
+        supplier: true,
+        name: 'Propre & Net',
+        news: PartnerNews.notReached,
+      ),
+    ],
+  );
+
+  @override
+  Future<BusinessPartners> partners(String workspaceId) async => told;
 
   /// The memberships the owner ended.
   List<EndedMembership> ended = [];

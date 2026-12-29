@@ -1,0 +1,90 @@
+{
+  "partnerMovedSays": "{name} says it is now at {address}. Ask them over a contact you know, then open their new invitation.",
+  "@partnerMovedSays": {
+    "description": "Beside a connection, and under What needs you: what a business on another server said about its new address.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerMovedOrdersWait": "Orders with this business wait until you have both agreed again. Nothing is lost.",
+  "@partnerMovedOrdersWait": {
+    "description": "Partners on other servers of a business that moved: partnerMovedOrdersWait."
+  },
+  "partnerMovedOrderWaits": "{name} says it has moved to another server. This order waits until you have both agreed again.",
+  "@partnerMovedOrderWaits": {
+    "description": "Partners on other servers of a business that moved: partnerMovedOrderWaits.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerNeedsInvitation": "Needs a new invitation",
+  "@partnerNeedsInvitation": {
+    "description": "Partners on other servers of a business that moved: partnerNeedsInvitation."
+  },
+  "partnerNeedsInvitationDo": "The keys of this connection are not on this server. Make new keys below and give the invitation to the other business. Open orders wait until then.",
+  "@partnerNeedsInvitationDo": {
+    "description": "Partners on other servers of a business that moved: partnerNeedsInvitationDo."
+  },
+  "attentionPartnerInvite": "Invite {name} again: the connection needs new keys",
+  "@attentionPartnerInvite": {
+    "description": "Partners on other servers of a business that moved: attentionPartnerInvite.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movePartnersTitle": "Partners on other servers",
+  "@movePartnersTitle": {
+    "description": "Partners on other servers of a business that moved: movePartnersTitle."
+  },
+  "movePartnersIntroLeft": "This server tells each partner once where your business is now.",
+  "@movePartnersIntroLeft": {
+    "description": "Partners on other servers of a business that moved: movePartnersIntroLeft."
+  },
+  "movePartnersIntroArrived": "Each partner agrees to this server once. Make an invitation for each and send it over a contact they know.",
+  "@movePartnersIntroArrived": {
+    "description": "Partners on other servers of a business that moved: movePartnersIntroArrived."
+  },
+  "movePartnerTold": "Told on {day}",
+  "@movePartnerTold": {
+    "description": "Partners on other servers of a business that moved: movePartnerTold.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "movePartnerOnItsWay": "The message is on its way",
+  "@movePartnerOnItsWay": {
+    "description": "Partners on other servers of a business that moved: movePartnerOnItsWay."
+  },
+  "movePartnerNotReached": "Not reached. Please tell them yourself.",
+  "@movePartnerNotReached": {
+    "description": "Partners on other servers of a business that moved: movePartnerNotReached."
+  },
+  "movePartnerUnknown": "Only your old server knows whether they were told. Look there, or tell them yourself.",
+  "@movePartnerUnknown": {
+    "description": "Partners on other servers of a business that moved: movePartnerUnknown."
+  },
+  "movePartnerAgreed": "Has agreed again",
+  "@movePartnerAgreed": {
+    "description": "Partners on other servers of a business that moved: movePartnerAgreed."
+  },
+  "movePartnerInvite": "Make the invitation for {name}",
+  "@movePartnerInvite": {
+    "description": "Partners on other servers of a business that moved: movePartnerInvite.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  }
+}

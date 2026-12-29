@@ -3880,6 +3880,12 @@ abstract class AppLocalizations {
   /// **'The connections with businesses on other servers could not be read'**
   String get attentionOtherServersUnread;
 
+  /// Partners on other servers of a business that moved: attentionPartnerInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite {name} again: the connection needs new keys'**
+  String attentionPartnerInvite(String name);
+
   /// What needs you: the line for the person's own documents of this business still to pay
   ///
   /// In en, this message translates to:
@@ -62730,6 +62736,60 @@ abstract class AppLocalizations {
   /// **'Arrived late'**
   String get moveLateTitle;
 
+  /// Partners on other servers of a business that moved: movePartnerAgreed.
+  ///
+  /// In en, this message translates to:
+  /// **'Has agreed again'**
+  String get movePartnerAgreed;
+
+  /// Partners on other servers of a business that moved: movePartnerInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the invitation for {name}'**
+  String movePartnerInvite(String name);
+
+  /// Partners on other servers of a business that moved: movePartnerNotReached.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reached. Please tell them yourself.'**
+  String get movePartnerNotReached;
+
+  /// Partners on other servers of a business that moved: movePartnerOnItsWay.
+  ///
+  /// In en, this message translates to:
+  /// **'The message is on its way'**
+  String get movePartnerOnItsWay;
+
+  /// Partners on other servers of a business that moved: movePartnerTold.
+  ///
+  /// In en, this message translates to:
+  /// **'Told on {day}'**
+  String movePartnerTold(String day);
+
+  /// Partners on other servers of a business that moved: movePartnerUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Only your old server knows whether they were told. Look there, or tell them yourself.'**
+  String get movePartnerUnknown;
+
+  /// Partners on other servers of a business that moved: movePartnersIntroArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Each partner agrees to this server once. Make an invitation for each and send it over a contact they know.'**
+  String get movePartnersIntroArrived;
+
+  /// Partners on other servers of a business that moved: movePartnersIntroLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'This server tells each partner once where your business is now.'**
+  String get movePartnersIntroLeft;
+
+  /// Partners on other servers of a business that moved: movePartnersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Partners on other servers'**
+  String get movePartnersTitle;
+
   /// A person who confirmed with the code.
   ///
   /// In en, this message translates to:
@@ -68260,6 +68320,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stopped: delivered whole'**
   String get partialDeliveryStop;
+
+  /// Partners on other servers of a business that moved: partnerMovedOrderWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says it has moved to another server. This order waits until you have both agreed again.'**
+  String partnerMovedOrderWaits(String name);
+
+  /// Partners on other servers of a business that moved: partnerMovedOrdersWait.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders with this business wait until you have both agreed again. Nothing is lost.'**
+  String get partnerMovedOrdersWait;
+
+  /// Beside a connection, and under What needs you: what a business on another server said about its new address.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} says it is now at {address}. Ask them over a contact you know, then open their new invitation.'**
+  String partnerMovedSays(String name, String address);
+
+  /// Partners on other servers of a business that moved: partnerNeedsInvitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a new invitation'**
+  String get partnerNeedsInvitation;
+
+  /// Partners on other servers of a business that moved: partnerNeedsInvitationDo.
+  ///
+  /// In en, this message translates to:
+  /// **'The keys of this connection are not on this server. Make new keys below and give the invitation to the other business. Open orders wait until then.'**
+  String get partnerNeedsInvitationDo;
 
   /// A link another business asked; {host} is that business's name, {name} its supplier's name.
   ///
