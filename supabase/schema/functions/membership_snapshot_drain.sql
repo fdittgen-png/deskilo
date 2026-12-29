@@ -85,7 +85,7 @@ begin
   end if;
   select * into v_home from public.membership_fact_home();
   for v_row in select * from public.membership_snapshot_outbox
-                where state = 'pending' order by asserted_at, page limit 200 for update skip locked loop
+                where state = 'pending' order by coalesce(last_attempt_at, asserted_at), asserted_at, page limit 200 for update skip locked loop
     begin
       if v_row.target_installation_id is distinct from v_home.home_installation_id then
         update public.membership_snapshot_outbox set state = 'refused', outcome = 'home_changed'
@@ -96,7 +96,7 @@ begin
         v_headers := public.federation_envelope_headers('membership_fact',
           v_row.target_installation_id, v_row.event_id, '/federation-inbox', v_row.body);
       exception when sqlstate 'P0002' then
-        update public.membership_snapshot_outbox set outcome = 'no_outbound_key'
+        update public.membership_snapshot_outbox set outcome = 'no_outbound_key', last_attempt_at = now()
          where event_id = v_row.event_id;
         continue;
       end;
@@ -113,6 +113,12 @@ begin
     exception when others then
       if public.maintenance_run_ends(sqlstate) then raise; end if;
       v_failures := v_failures || public.maintenance_failure('membership_snapshot', v_row.event_id::text, sqlstate);
+      -- its next turn comes after those that wait; a row that cannot be written at all keeps its place
+      begin
+        update public.membership_snapshot_outbox set last_attempt_at = now() where event_id = v_row.event_id;
+      exception when others then
+        if public.maintenance_run_ends(sqlstate) then raise; end if;
+      end;
     end;
   end loop;
   perform public.maintenance_run_keep('membership-snapshot-drain', v_started, v_settled + v_sent, v_failures);
