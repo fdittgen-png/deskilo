@@ -1837,6 +1837,8 @@ Dalle impostazioni della sua attività lei la lascia trasferire su un altro serv
 - La pagina indica che cosa ricollega sul nuovo server: conto di pagamento, fatture elettroniche, casse, pannelli e altro. Una riga passa da sola a **Di nuovo collegato**.
 - Prima della partenza indica quante fatture, solleciti e registrazioni ricorrenti crea la prima esecuzione.
 - Se un fornitore segnala ancora un pagamento al vecchio server, compare lì in **Arrivato in ritardo**. Il nuovo server lo registra da solo. Rimborsi e storni li confronta a mano.
+- **Partner su altri server** indica, per ogni azienda collegata, se il vecchio server le ha detto dove si trova Lei ora. **Non raggiunto** significa: la informi Lei.
+- Le chiavi non si spostano. Sul nuovo server scelga **Creare l’invito** accanto a ogni partner e lo invii tramite un contatto che conosce. Quando entrambi hanno accettato, gli ordini aperti proseguono da soli.
 - Quando dà il suo accordo non si sposta nulla. Finché il vecchio server non lascia andare l’attività, può accettare un altro posto, e l’attività può restare dov’è.
 - Dopo l’ultimo passo nessuno può più scrivere sul vecchio server.
 - Il codice apre la copia una sola volta. L’app lo mostra solo in questa pagina e non lo conserva sul suo dispositivo.

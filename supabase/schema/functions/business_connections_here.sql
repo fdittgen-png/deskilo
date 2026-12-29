@@ -34,7 +34,7 @@ begin
              where exists (select 1 from public.members m where m.workspace_id = v and m.user_id = f.user_id and m.status <> 'exited')
             union all
             select 'partners', '', count(*) from public.remote_business_links l
-             where l.workspace_id = v and l.state in ('active', 'paused_us', 'paused_them')
+             where l.workspace_id = v and l.state in ('active', 'paused_us', 'paused_them') and (l.out_secret_id is not null or public.business_moved_away(v))
             union all
             select 'invitations', '', (select count(*) from public.invitations i where i.workspace_id = v and i.redeemed_at is null and i.expires_at > now())
                                     + (select count(*) from public.billing_access_grants g where g.workspace_id = v and g.revoked_at is null)) f

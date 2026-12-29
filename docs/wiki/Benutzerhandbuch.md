@@ -4083,6 +4083,7 @@ Beim Lieferanten oder Kunden steht, wie es um die Verbindung mit dem anderen Ser
 - **Ein anderer Server.** Die Seite sagt dann **Dieses Unternehmen hat jetzt einen anderen Server.** und zeigt die alte und die neue Adresse. Fragen Sie das Unternehmen über einen Kontakt, den Sie kennen, nach der neuen Adresse, bevor Sie zustimmen.
 - **Eine Nachricht kam nicht an.** Schweigt der andere Server lange, wird die Nachricht von selbst noch einmal gesendet: Fragen Sie das Unternehmen, ob sein Server läuft. Hat der andere Server die Nachricht nicht angenommen, bitten Sie das Unternehmen, das mit seinem Betreiber anzusehen; neue Schlüssel helfen oft.
 - **Anhalten** und **Verbindung beenden** gehen auch, nachdem **Betriebe auf anderen Servern** ausgeschaltet wurde.
+- Ist das andere Unternehmen umgezogen, steht dort, wo es jetzt ist und dass Sie seine neue Einladung brauchen. Die Adresse ist Text zum Vergleichen: Fragen Sie über einen Kontakt nach, den Sie kennen, bevor Sie die Einladung öffnen. Bestellungen warten, bis beide neu zugestimmt haben.
 
 **Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden) · [Was zwischen zwei Servern hin und her geht](#was-zwischen-zwei-servern-hin-und-her-geht)
 
@@ -7623,6 +7624,8 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 - Die Seite nennt, was Sie auf dem neuen Server neu verbinden: Zahlungskonto, E-Rechnungen, Kassen, Tafeln und anderes. Eine Zeile wechselt von selbst auf **Wieder verbunden**.
 - Vor dem Start steht dort, wie viele Rechnungen, Mahnungen und wiederkehrende Einträge der erste Lauf macht.
 - Meldet ein Zahlungsanbieter dem alten Server noch eine Zahlung, steht sie dort unter **Spät angekommen**. Der neue Server bucht sie von selbst. Erstattungen und Rückbuchungen vergleichen Sie von Hand.
+- **Partner auf anderen Servern** sagt für jedes verbundene Unternehmen, ob der alte Server ihm Ihre neue Adresse mitgeteilt hat. **Nicht erreicht** heißt: Sagen Sie es dort selbst.
+- Schlüssel ziehen nicht mit um. Wählen Sie auf dem neuen Server neben jedem Partner **Einladung erstellen** und senden Sie sie über einen Kontakt, den er kennt. Haben beide zugestimmt, laufen offene Bestellungen von selbst weiter.
 - Mit Ihrer Zustimmung zieht noch nichts um. Bis der alte Server den Betrieb abgibt, können Sie einem anderen Platz zustimmen, und der Betrieb kann bleiben, wo er ist.
 - Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
 - Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.

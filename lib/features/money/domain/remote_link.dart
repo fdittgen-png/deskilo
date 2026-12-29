@@ -115,6 +115,9 @@ class RemoteLink {
     this.endedByUs = false,
     this.attention,
     this.attentionAt,
+    this.movedTo,
+    this.movedSaidAt,
+    this.needsInvitation = false,
   });
 
   factory RemoteLink.fromJson(Object? json) {
@@ -139,6 +142,9 @@ class RemoteLink {
         _ => RemoteLinkTrouble.refused,
       },
       attentionAt: r.dateTimeOrNull('attention_at'),
+      movedTo: r.stringOrNull('moved_to'),
+      movedSaidAt: r.dateTimeOrNull('moved_said_at'),
+      needsInvitation: r.isTrue('needs_invitation'),
     );
   }
 
@@ -161,10 +167,17 @@ class RemoteLink {
   final RemoteLinkTrouble? attention;
   final DateTime? attentionAt;
 
+  /// Where the other business says it is now; null when it said nothing. Text to read: nothing is sent there before both agreed again.
+  final String? movedTo;
+  final DateTime? movedSaidAt;
+
+  /// Both agreed once, but the keys are not on this server: this business came from another one, or came back.
+  final bool needsInvitation;
+
   bool get isLive => state != RemoteLinkState.ended;
 
   /// This business agrees or not: to the connection, or to its new keys.
-  bool get waitsForUs => state == RemoteLinkState.waitingUs || (isLive && (renewal?.waitsForUs ?? false));
+  bool get waitsForUs => (state == RemoteLinkState.waitingUs && !needsInvitation) || (isLive && (renewal?.waitsForUs ?? false));
 
   /// What stands in the card a person agrees to, and its fingerprint: the new keys' when those wait.
   ({OtherBusiness business, String? seen}) get toAgree => switch (renewal) {
@@ -243,8 +256,19 @@ class RemoteLinks {
   OpenRemoteInvitation? invitationOf(String partyId) =>
       invitations.where((i) => i.partyId == partyId).firstOrNull;
 
-  /// The connections something is to be done for here: agree, or look at a message that did not arrive.
-  List<RemoteLink> get waiting => [for (final l in links) if (l.waitsForUs || (l.isLive && l.attention != null)) l];
+  /// Whether somebody here still has to ask where the business of [link] is now: until its new invitation was opened.
+  bool asksWhereItIs(RemoteLink link) => link.isLive && link.movedTo != null && link.renewal == null;
+
+  /// Whether somebody here still has to make the invitation [link] needs. Who agrees makes it, as the server counts it.
+  bool asksForInvitation(RemoteLink link) =>
+      link.isLive && link.needsInvitation && link.renewal == null && mayAgree && !invitations.any((i) => i.linkId == link.id);
+
+  /// The connections something is to be done for here: agree, invite again, ask a business that moved, or look at a message that did
+  /// not arrive.
+  List<RemoteLink> get waiting => [
+    for (final l in links)
+      if (l.waitsForUs || (l.isLive && l.attention != null) || asksWhereItIs(l) || asksForInvitation(l)) l,
+  ];
 }
 
 /// A new invitation; [text] is null when the same request was answered before, because it is shown once.

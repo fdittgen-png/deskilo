@@ -80,6 +80,7 @@ const CODES: Record<string, string> = {
   party_linked: "DKR11",
   other_business: "DKR15",
   no_answer: "DKR08",
+  moved: "DKR08",
 };
 /** The other server refused with a word a person can do nothing about here. */
 const REFUSED_THERE = "DKR16";
@@ -96,7 +97,9 @@ export async function send(message: Row, fetcher: typeof fetch): Promise<Reply> 
     });
     const raw = await readBoundedBytes(res, MAX_ANSWER_BYTES, signal);
     const said = raw && JSON.parse(new TextDecoder().decode(raw));
-    if (typeof said?.outcome !== "string" || res.status >= 500) return { outcome: "no_answer" };
+    // the one word that counts with a 5xx: the message waits as with any other, and the database keeps where the business is now
+    const later = res.status >= 500 && said?.outcome !== "moved";
+    if (typeof said?.outcome !== "string" || later) return { outcome: "no_answer" };
     const taken = said.answer !== null && typeof said.answer === "object" && !Array.isArray(said.answer);
     return taken ? { outcome: said.outcome, answer: said.answer } : { outcome: said.outcome };
   } catch (error) {

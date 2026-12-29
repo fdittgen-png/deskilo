@@ -30,7 +30,7 @@ begin
   v_link := (v ->> 'link_id')::uuid;
   -- nothing is kept and nothing is refused: the other server sends the same message again until this business goes on
   if public.business_at_rest((select l.workspace_id from public.remote_business_links l where l.link_id = v_link)) then
-    return '{"outcome": "at_rest"}';
+    return public.business_moved_answer((select l.workspace_id from public.remote_business_links l where l.link_id = v_link));
   end if;
   v_event := (v ->> 'event')::uuid;
   begin

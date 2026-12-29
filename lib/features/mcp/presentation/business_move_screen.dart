@@ -26,6 +26,7 @@ import '../providers/business_move_providers.dart';
 import 'widgets/business_connections_list.dart';
 import 'widgets/business_move_form.dart';
 import 'widgets/business_move_people.dart';
+import 'widgets/business_partners_list.dart';
 import 'widgets/second_factor_sheet.dart';
 
 /// The move of the selected business, for its owner alone.
@@ -94,7 +95,7 @@ class BusinessMoveScreen extends ConsumerWidget {
                 child: Text(l10n.businessMoveShow),
               ),
             ],
-            BusinessMoveSeen(:final move?) => [_MoveNow(workspaceId: workspaceId, move: move), BusinessConnectionsList(workspaceId), BusinessMovePeople(workspaceId)],
+            BusinessMoveSeen(:final move?) => [_MoveNow(workspaceId: workspaceId, move: move), BusinessConnectionsList(workspaceId), BusinessPartnersList(workspaceId), BusinessMovePeople(workspaceId)],
             _ => [Text(l10n.businessMoveUnknownHere, key: const ValueKey('business-move-unknown'))],
           },
         ),

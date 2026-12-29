@@ -168,6 +168,7 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
               if (remoteDeliveryText(context, to) case final said when said.isNotEmpty)
                 Text(l10n.otherOrderDeliverTo(said), key: const ValueKey('remote-order-delivery')),
             if (order.state == RemoteOrderState.open) ..._answer(order) else RemoteOrderStanding(order: order),
+            if (order.waitsForMove) PartnerMovedNote(order.business),
             if (order.state == RemoteOrderState.confirmed) RemoteOrderChoices(order: order),
             if (order.reason != null && !order.seen)
               RemoteOrderButtons([
