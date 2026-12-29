@@ -49,6 +49,14 @@ void main() {
     expect(said.split('\n').skip(1), [_en.eventVoidGoodsHere(2), _en.eventVoidGoodsGone(1)]);
   });
 
+  test('both answers of one credit note stand in one event, however they are ordered', () {
+    final said = _line(const [
+      {'line_id': 'c', 'goods': 'gone'},
+      {'line_id': 'a', 'goods': 'here'},
+    ]);
+    expect(said.split('\n'), [_line(null), _en.eventVoidGoodsHere(1), _en.eventVoidGoodsGone(1)]);
+  });
+
   test('an order opened again is said as that, and not as another cancellation', () {
     expect(_line(null, opened: const {'order_id': 'o-1', 'number': 'O-7'}), _en.eventOrderOpenAgain('O-7'));
   });
