@@ -5,7 +5,6 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTaxPointAmount, vatTillDocument;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../../features/money/domain/small_business_turnover.dart' show SoldDocument;
 import '../book_profile_repository.dart' show demoDayOf;
 import '../demo_till_drawer.dart';
 import 'demo_till_domain.dart';
@@ -64,22 +63,23 @@ class DemoTillFigures {
     ];
   }
 
-  /// Every finished sale and correction, net, as the limit for small businesses takes them.
-  List<SoldDocument> get soldDocuments => [
-    for (final r in _finished)
-      if (_soldOn(r) case final parts)
+  /// Every finished sale and correction, net and below zero for a correction, as the limit for small businesses takes them.
+  List<({DateTime at, DateTime day, bool sale, String number, String currency, int goods, int services})> get soldNet {
+    int net(DemoTillReceipt r, {required bool goods}) =>
+        _soldOn(r).where((s) => s.goods == goods).fold(0, (a, s) => a + s.gross - s.tax);
+    return [
+      for (final r in _finished)
         (
           at: r.finalizedAt!,
           day: _dayOf(r),
-          till: true,
-          kind: r.kind == 'sale' ? 'receipt' : 'correction',
+          sale: r.kind == 'sale',
           number: r.number,
           currency: _t.currency,
-          goods: parts.where((s) => s.goods).fold(0, (a, s) => a + s.gross - s.tax),
-          services: parts.where((s) => !s.goods).fold(0, (a, s) => a + s.gross - s.tax),
-          unsaid: 0,
+          goods: net(r, goods: true),
+          services: net(r, goods: false),
         ),
-  ];
+    ];
+  }
 
   /// One amount for each day and rate, as the return takes them; the id names the day and never a receipt.
   List<VatTaxPointAmount> get taxPoints {

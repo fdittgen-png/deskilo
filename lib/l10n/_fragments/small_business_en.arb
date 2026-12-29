@@ -109,7 +109,7 @@
   },
   "smallBusinessTillPart": "{amount} of it comes from the till.",
   "@smallBusinessTillPart": {
-    "description": "How much of the turnover just named was sold at the till",
+    "description": "How much of the turnover just named was sold at the till; the amount arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -118,7 +118,7 @@
   },
   "smallBusinessUnsaid": "{amount} counts as services because the invoices do not say what they sold.",
   "@smallBusinessUnsaid": {
-    "description": "The part of the services whose invoices do not say goods or services",
+    "description": "The part of the services whose invoices do not say goods or services; the amount arrives formatted with its currency",
     "placeholders": {
       "amount": {
         "type": "String"

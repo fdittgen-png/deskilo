@@ -102907,7 +102907,7 @@ abstract class AppLocalizations {
   /// **'The turnover for the small-business limit does not include the sales of the till yet.'**
   String get smallBusinessTillNotCounted;
 
-  /// How much of the turnover just named was sold at the till
+  /// How much of the turnover just named was sold at the till; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{amount} of it comes from the till.'**
@@ -102919,7 +102919,7 @@ abstract class AppLocalizations {
   /// **'Your turnover for the small-business limit is not known, because it could not be read.'**
   String get smallBusinessUnknown;
 
-  /// The part of the services whose invoices do not say goods or services
+  /// The part of the services whose invoices do not say goods or services; the amount arrives formatted with its currency
   ///
   /// In en, this message translates to:
   /// **'{amount} counts as services because the invoices do not say what they sold.'**

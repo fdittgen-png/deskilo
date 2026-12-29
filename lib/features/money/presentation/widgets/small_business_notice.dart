@@ -12,6 +12,7 @@ import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/money_workspace_seam.dart';
@@ -39,19 +40,16 @@ class SmallBusinessNotice extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     if (!exempt) return const SizedBox.shrink();
-    final provider = smallBusinessStandingProvider((country: country, currency: currency));
-    final read = ref.watch(provider);
+    final read = ref.watch(smallBusinessStandingProvider((country: country, currency: currency)));
     final l10n = context.l10n;
     if (read.hasError) {
       return _Notices([
-        InlineBanner(
+        ReadFailureBanner(
           key: const ValueKey('small-business-unknown'),
-          icon: Icons.help_outline,
-          text: l10n.smallBusinessUnknown,
-          severity: InlineBannerSeverity.info,
-          actionLabel: l10n.commonRetry,
-          actionKey: const ValueKey('small-business-retry'),
-          onAction: () => ref.invalidate(provider),
+          error: read.error!,
+          refusal: l10n.smallBusinessUnknown,
+          retryKey: const ValueKey('small-business-retry'),
+          onRetry: () => readSmallBusinessAgain(ref, country: country, currency: currency),
         ),
       ]);
     }

@@ -24,7 +24,22 @@ class DemoSmallBusinessTurnover implements SmallBusinessTurnoverReader {
     final today = demoDayOf(_money.clock());
     return smallBusinessTurnoverOf(
       ask: ask,
-      sold: [...soldByInvoice(_money.invoices, demoDayOf), ...?_money.till()?.soldDocuments],
+      sold: [
+        ...soldByInvoice(_money.invoices, demoDayOf),
+        if (_money.till() case final till?)
+          for (final r in till.soldNet)
+            (
+              at: r.at,
+              day: r.day,
+              till: true,
+              kind: r.sale ? 'receipt' : 'correction',
+              number: r.number,
+              currency: r.currency,
+              goods: r.goods,
+              services: r.services,
+              unsaid: 0,
+            ),
+      ],
       asOf: isoDay(ask.year == today.year ? today : DateTime(ask.year, 12, 31)),
       told: {for (final (year, key) in _told) if (year == ask.year) key},
     );

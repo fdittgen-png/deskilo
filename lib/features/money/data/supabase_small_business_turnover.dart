@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
-import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/released_call.dart';
@@ -17,7 +16,7 @@ class SupabaseSmallBusinessTurnover implements SmallBusinessTurnoverReader {
   Future<SmallBusinessTurnover?> read(SmallBusinessAsk ask) => callOrReleased(
     _client,
     function: 'small_business_turnover_v1',
-    call: () async => smallBusinessTurnoverFrom(
+    call: () async => _turnoverFrom(
       await _client.rpc<Object?>('small_business_turnover_v1', params: {'p_workspace_id': ask.workspaceId, 'p_year': ask.year}),
     ),
     released: () async => null,
@@ -31,8 +30,7 @@ class SupabaseSmallBusinessTurnover implements SmallBusinessTurnoverReader {
 }
 
 /// The answer of the server as the app keeps it.
-@visibleForTesting
-SmallBusinessTurnover smallBusinessTurnoverFrom(Object? answer) {
+SmallBusinessTurnover _turnoverFrom(Object? answer) {
   final row = JsonReader.of(answer, context: 'small_business_turnover_v1');
   return SmallBusinessTurnover(
     year: row.integer('year'),

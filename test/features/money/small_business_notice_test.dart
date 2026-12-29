@@ -5,6 +5,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/codes/dk_code.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/money/demo_small_business_turnover.dart';
 import 'package:deskilo/features/money/data/supabase_small_business_turnover.dart';
 import 'package:deskilo/features/money/presentation/till_drawer/till_day_screen.dart';
@@ -12,7 +14,6 @@ import 'package:deskilo/features/money/presentation/widgets/small_business_notic
 import 'package:deskilo/features/money/providers/small_business_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
-import 'package:deskilo/features/workspace/providers/settings_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -261,7 +262,7 @@ void main() {
       final (old, _) = serverOf(
         (r) => http.Response(
           jsonEncode({
-            'code': 'PGRST202',
+            'code': PgCode.pgrstFunctionNotFound,
             'message': 'Could not find the function public.${r.url.pathSegments.last}(p_workspace_id, p_year) in the schema cache',
           }),
           404,
@@ -271,7 +272,7 @@ void main() {
       );
       expect(await old.read(ask), isNull);
       final (refusing, _) = serverOf(
-        (r) => http.Response(jsonEncode({'code': 'DKN01', 'message': 'no'}), 403, headers: {'content-type': 'application/json'}, request: r),
+        (r) => http.Response(jsonEncode({'code': DkCode.dkn01, 'message': 'no'}), 403, headers: {'content-type': 'application/json'}, request: r),
       );
       await expectLater(refusing.read(ask), throwsA(anything));
     });
