@@ -19,6 +19,13 @@ String? otherServerRefusalText(AppLocalizations l10n, Object error) => switch (s
       DkCode.dkr14 => l10n.refusalOtherServerCardChanged,
       DkCode.dkr15 => l10n.refusalOtherServerOtherBusiness,
       DkCode.dkr16 => l10n.refusalOtherServerDeclined,
+      DkCode.dkr17 => l10n.refusalOtherOrderCurrency,
+      DkCode.dkr18 => l10n.refusalOtherOrderSize,
+      DkCode.dkr19 => l10n.refusalOtherOrderUnderWay,
+      DkCode.dkr20 => l10n.refusalOtherOrderLinesOpen,
+      DkCode.dkr21 => l10n.refusalOtherOrderTerms,
+      DkCode.dkr22 => l10n.refusalOtherOrderState,
+      DkCode.dkr23 => l10n.refusalOtherOrderChoice,
       DkCode.dks02 => _linkedServersText(l10n, serverErrorDetails(error) ?? ''),
       _ => null,
     };

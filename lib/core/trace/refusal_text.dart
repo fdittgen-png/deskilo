@@ -84,7 +84,7 @@ enum KnownRefusal {
   /// which. Nothing was created.
   serverTakesNoBusiness,
 
-  /// DKR06 to DKR16: a connection with a business on another server is refused, here or there; the code says why.
+  /// DKR06 to DKR23: a connection or an order with a business on another server is refused, here or there; the code says why.
   otherServer,
 
   /// #3636 — DKO12: the calendar was asked for more days than it shows at once.
@@ -212,6 +212,13 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkr14: KnownRefusal.otherServer,
   DkCode.dkr15: KnownRefusal.otherServer,
   DkCode.dkr16: KnownRefusal.otherServer,
+  DkCode.dkr17: KnownRefusal.otherServer,
+  DkCode.dkr18: KnownRefusal.otherServer,
+  DkCode.dkr19: KnownRefusal.otherServer,
+  DkCode.dkr20: KnownRefusal.otherServer,
+  DkCode.dkr21: KnownRefusal.otherServer,
+  DkCode.dkr22: KnownRefusal.otherServer,
+  DkCode.dkr23: KnownRefusal.otherServer,
   // #3636 — the calendar's range (DKO12), and a member of another business (DKO13): this person may not read it.
   DkCode.dko12: KnownRefusal.calendarRange,
   DkCode.dko13: KnownRefusal.permission,

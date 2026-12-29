@@ -2507,6 +2507,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un message à une entreprise sur un autre serveur n’est pas arrivé';
 
   @override
+  String attentionOtherServerOrder(String business) {
+    return 'Répondre à la commande de $business';
+  }
+
+  @override
+  String attentionOtherServerOrderCheck(String business) {
+    return 'Vérifier la commande avec $business';
+  }
+
+  @override
   String get attentionOtherServersUnread =>
       'Les connexions avec des entreprises sur d’autres serveurs n’ont pas pu être lues';
 
@@ -23850,7 +23860,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get featureWhenOffBusinessesOnOtherServers =>
-      'Les connexions existantes restent telles quelles et peuvent être suspendues ou terminées ; seules de nouvelles ne sont pas possibles.';
+      'Les connexions restent et peuvent être suspendues ou terminées ; de nouvelles ne sont pas possibles. On ne peut plus y envoyer de commandes, mais une commande en route peut encore recevoir sa réponse ou être reprise sur sa page.';
 
   @override
   String get featureWhenOffCaptureProtection =>
@@ -42514,6 +42524,210 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get otherOrderAsWritten => 'Vendre tel qu\'écrit';
+
+  @override
+  String get otherOrderCheck => 'À vérifier';
+
+  @override
+  String get otherOrderCheckAnswer =>
+      'Une réponse est arrivée qui ne correspond pas à cette commande ; rien n\'a été changé. Demandez à l\'autre entreprise ce qu\'elle voit chez elle.';
+
+  @override
+  String get otherOrderCheckCancelled =>
+      'Cette commande était confirmée, puis elle a été annulée ici. L\'autre entreprise ne l\'apprend pas d\'elle-même : prévenez-la.';
+
+  @override
+  String get otherOrderCheckCurrency =>
+      'Le fournisseur prend les commandes dans une autre devise. Changez la devise, ou envoyez la commande autrement.';
+
+  @override
+  String get otherOrderCheckEnded =>
+      'La connexion a pris fin alors que la commande était en route. Demandez à l\'autre entreprise si elle a la commande avant tout nouvel envoi.';
+
+  @override
+  String get otherOrderCheckLines =>
+      'L\'autre serveur accepte moins de lignes par commande. Répartissez-la en plusieurs commandes.';
+
+  @override
+  String get otherOrderCheckMessage =>
+      'L\'autre serveur n\'a pas pu lire le message. Demandez aux deux exploitants de comparer leurs versions, et réglez la commande directement avec l\'autre entreprise en attendant.';
+
+  @override
+  String get otherOrderCheckNotTaken =>
+      'L\'autre entreprise ne prend pas de commandes d\'autres serveurs pour le moment. Demandez-lui de l\'activer, ou envoyez la commande autrement.';
+
+  @override
+  String get otherOrderCheckRefused =>
+      'Le serveur du fournisseur n\'a pas pu faire un brouillon de cette commande. Demandez au fournisseur ce qui manque, puis renvoyez-la.';
+
+  @override
+  String get otherOrderCheckTerms =>
+      'Les deux serveurs ont des commandes différentes sous le même nom. Comparez les lignes avec l\'autre entreprise et convenez de celle qui compte.';
+
+  @override
+  String get otherOrderCheckTest =>
+      'L\'un des côtés est une entreprise réelle, l\'autre une entreprise de test. Elles n\'échangent rien : connectez-vous au bon côté de l\'autre entreprise.';
+
+  @override
+  String get otherOrderChoose => 'Choisir';
+
+  @override
+  String get otherOrderChooseItem => 'Chercher un article';
+
+  @override
+  String get otherOrderChooseMissing =>
+      'Choisissez un article, ou vendez tel qu\'écrit.';
+
+  @override
+  String get otherOrderChooseTitle => 'Qu\'est-ce qui est demandé ?';
+
+  @override
+  String get otherOrderChooseVariantMissing =>
+      'Cet article a plusieurs variantes. Choisissez-en une.';
+
+  @override
+  String otherOrderChosenItem(String line, String item) {
+    return '$line : $item';
+  }
+
+  @override
+  String get otherOrderChosenTitle => 'Ce qui a été choisi';
+
+  @override
+  String otherOrderChosenWritten(String line) {
+    return '$line : vendu tel qu\'écrit';
+  }
+
+  @override
+  String get otherOrderConfirm => 'Confirmer la commande';
+
+  @override
+  String get otherOrderConfirmed => 'Confirmée';
+
+  @override
+  String get otherOrderDecline => 'Refuser';
+
+  @override
+  String get otherOrderDeclineHint =>
+      'L\'acheteur lira ceci. Le brouillon d\'ici disparaît.';
+
+  @override
+  String get otherOrderDeclineMissing =>
+      'Dites pourquoi, pour que l\'acheteur sache quoi faire.';
+
+  @override
+  String get otherOrderDeclineReason => 'Pourquoi vous refusez';
+
+  @override
+  String get otherOrderDeclined => 'Refusée';
+
+  @override
+  String otherOrderDeclinedBecause(String reason) {
+    return 'Refusée : $reason';
+  }
+
+  @override
+  String otherOrderDeliverTo(String address) {
+    return 'À livrer à : $address';
+  }
+
+  @override
+  String get otherOrderDoubtNoItem => 'Aucun article d\'ici n\'a ce code.';
+
+  @override
+  String get otherOrderDoubtOther => 'La ligne n\'est pas claire.';
+
+  @override
+  String get otherOrderDoubtSeveral =>
+      'Le code correspond à plusieurs articles.';
+
+  @override
+  String get otherOrderDoubtUnit => 'L\'unité n\'est pas connue ici.';
+
+  @override
+  String get otherOrderDoubtVariant =>
+      'L\'article a plusieurs variantes, et la commande n\'en nomme aucune.';
+
+  @override
+  String get otherOrderDraftAgain =>
+      'La commande est de nouveau un brouillon. Vous pouvez la modifier et la renvoyer.';
+
+  @override
+  String get otherOrderEmailUnderWay =>
+      'Un e-mail de cette commande est peut-être en route. Dites d\'abord s\'il est arrivé.';
+
+  @override
+  String otherOrderFrom(String business, String time) {
+    return 'De $business, reçue $time';
+  }
+
+  @override
+  String otherOrderLinesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count lignes attendent votre choix avant que vous puissiez confirmer.',
+      one: '$count ligne attend votre choix avant que vous puissiez confirmer.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherOrderNotAccepted =>
+      'Reçue ne veut pas dire acceptée : la commande compte dès que le fournisseur la confirme.';
+
+  @override
+  String get otherOrderOpen => 'Attend votre réponse';
+
+  @override
+  String get otherOrderReceived => 'Reçue';
+
+  @override
+  String get otherOrderSeen => 'J\'ai vérifié';
+
+  @override
+  String get otherOrderSend => 'Envoyer au serveur du fournisseur';
+
+  @override
+  String otherOrderSendHint(String business) {
+    return '$business reçoit la commande sur son propre serveur et y répond.';
+  }
+
+  @override
+  String get otherOrderSending => 'En attente de remise';
+
+  @override
+  String otherOrderStateAt(String state, String time) {
+    return '$state · $time';
+  }
+
+  @override
+  String get otherOrderTakeBack => 'Reprendre la commande';
+
+  @override
+  String otherOrderTakeBackAsk(String business) {
+    return '$business peut confirmer la commande avant que ceci ne lui parvienne. La commande reste alors valable, et vous le lisez ici.';
+  }
+
+  @override
+  String otherOrderWayPaused(String business) {
+    return 'La connexion avec $business est en pause : la commande ne peut pas partir vers son serveur pour le moment.';
+  }
+
+  @override
+  String otherOrderWayWaits(String business) {
+    return 'La commande pourra partir vers le serveur de $business dès que les deux côtés auront accepté la connexion.';
+  }
+
+  @override
+  String get otherOrderWithdrawing => 'Reprise en cours';
+
+  @override
+  String get otherOrderWithdrawn => 'Reprise';
+
+  @override
   String get otherServerAccepted =>
       'Accord donné. L’autre entreprise donne ensuite le sien.';
 
@@ -42565,6 +42779,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get otherServerInvitation => 'Invitation';
+
+  @override
+  String get otherServerInvitationFilmed =>
+      'L\'invitation n\'est pas affichée pendant que l\'application est filmée. Vous pouvez quand même la copier.';
 
   @override
   String get otherServerInvitationNew => 'En créer une autre';
@@ -52829,6 +53047,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une facture d\'acompte de cette commande n\'est pas encore payée. Enregistrez le paiement sur cette facture.';
 
   @override
+  String get refusalOtherOrderChoice =>
+      'Ce choix n\'est pas possible pour la ligne. Choisissez un article de cette entreprise, avec sa variante s\'il en a.';
+
+  @override
+  String get refusalOtherOrderCurrency =>
+      'Le fournisseur accepte les commandes dans une autre devise. Changez la devise ou envoyez la commande autrement.';
+
+  @override
+  String get refusalOtherOrderLinesOpen =>
+      'La commande a des lignes qui ne sont pas claires. Choisissez pour chacune ce qui est voulu, puis confirmez.';
+
+  @override
+  String get refusalOtherOrderSize =>
+      'Une commande vers un autre serveur a de 1 à 100 lignes et tient dans un message. Répartissez-la sur plusieurs commandes.';
+
+  @override
+  String get refusalOtherOrderState =>
+      'Cette commande a déjà reçu une réponse, a été envoyée ou retirée. Rouvrez-la pour voir où elle en est.';
+
+  @override
+  String get refusalOtherOrderTerms =>
+      'Seule la commande telle qu\'elle a été envoyée peut être confirmée, et le brouillon dit autre chose. Corrigez le brouillon ou refusez avec un motif.';
+
+  @override
+  String get refusalOtherOrderUnderWay =>
+      'Cette commande est en cours auprès d\'une entreprise sur un autre serveur. Attendez la réponse ou retirez la commande.';
+
+  @override
   String get refusalOtherServerCardChanged =>
       'Les informations de l\'autre entreprise ont changé. Relisez-les avant de donner votre accord.';
 
@@ -57773,7 +58019,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation';
+      'autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation, commande';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

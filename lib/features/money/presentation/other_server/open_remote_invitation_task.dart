@@ -15,6 +15,8 @@ import '../../../../core/help/help_dot.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/parties/party_values.dart';
+import '../../../../core/privacy/recording_banner.dart' show refusedWhileRecording;
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/scan/qr_scan_widget.dart';
 import '../../../../core/scan/scan_camera_box.dart';
@@ -98,18 +100,17 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
     super.dispose();
   }
 
+  /// Says whether a step runs, and why the last one did not happen.
+  void _show({required bool busy, String? problem}) => setState(() {
+    _busy = busy;
+    _problem = problem;
+  });
+
   /// Runs [step] with the page busy.
   Future<void> _step(Future<String?> Function() step) async {
-    setState(() {
-      _busy = true;
-      _problem = null;
-    });
+    _show(busy: true);
     final problem = await step();
-    if (!mounted) return;
-    setState(() {
-      _busy = false;
-      _problem = problem;
-    });
+    if (mounted) _show(busy: false, problem: problem);
   }
 
   /// Asks the other server who is behind the invitation.
@@ -129,6 +130,13 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
     return remoteLinkProblem(l10n, outcome);
   });
 
+  /// Throws away the opened invitation and opens it again: filming began or ended, so the true words must go or come back.
+  void _openAnew() {
+    if (_opened == null) return;
+    setState(() => _opened = null);
+    if (!_busy) unawaited(_open());
+  }
+
   /// The record of the connection the invitation renews; null when it cannot be read, and then the person chooses.
   Future<String?> _linkedParty() async {
     final id = remoteInvitationLink(_text.text);
@@ -140,6 +148,8 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
 
   /// Agrees for the record chosen.
   Future<void> _accept(OpenedInvitation opened) => _step(() async {
+    // what is shown while the app is filmed is invented: nothing is agreed to on it
+    if (refusedWhileRecording(context, ref)) return null;
     final l10n = context.l10n;
     final party = _partyId;
     if (party == null) return l10n.otherServerPickMissing;
@@ -166,6 +176,8 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
 
   /// The form of a new supplier or customer, filled in with what the other business says.
   Future<void> _newRecord(OpenedInvitation opened) async {
+    // the invented name would be saved as the true one
+    if (refusedWhileRecording(context, ref)) return;
     final business = opened.business;
     final values = (name: business.name ?? '', tax: business.taxNumber ?? '', country: business.country ?? '');
     final String? made;
@@ -191,6 +203,7 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
   Widget build(BuildContext context) {
     // the form of a new supplier or customer reads the business at once; it is ready by then
     ref.watch(readyWorkspaceContextProvider);
+    ref.listen(recordingPrivacyProvider, (_, _) => _openAnew());
     final l10n = context.l10n;
     final opened = _opened;
     final mayAgree = ref.watch(remoteLinksProvider(_workspaceId)).settled?.mayAgree ?? false;
@@ -249,7 +262,9 @@ class _OpenInvitationTaskState extends ConsumerState<_OpenInvitationTask> {
         key: const ValueKey('remote-invitation-field'),
         controller: _text,
         label: l10n.otherServerInvitation,
-        maxLines: 3,
+        // an invitation pasted while the app is filmed is not readable; a hidden text has one line
+        obscureText: ref.watch(recordingPrivacyProvider),
+        maxLines: ref.watch(recordingPrivacyProvider) ? 1 : 3,
         minLines: 1,
         autocorrect: false,
         enabled: !_busy,

@@ -446,6 +446,8 @@ void main() {
       AttentionAction.takeOutOfGroup: '/workspace-settings',
       AttentionAction.agreeToOtherServer: '/settings/customer-links',
       AttentionAction.checkOtherServerMessage: '/settings/customer-links',
+      AttentionAction.answerOtherServerOrder: '/money/orders',
+      AttentionAction.checkOtherServerOrder: '/money/orders',
     };
     expect(
       {...opens.keys, AttentionAction.retryRead},

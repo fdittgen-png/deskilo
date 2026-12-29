@@ -42,7 +42,9 @@ begin
       end if;
     end if;
   end if;
-  if v_outcome in ('applied', 'duplicate', 'superseded') then
+  if o.kind like 'order.%' and public.remote_order_settled(o, v_outcome, v_answer) then
+    null;
+  elsif v_outcome in ('applied', 'duplicate', 'superseded') then
     update public.business_outbox set state = 'delivered', outcome = v_outcome, settled_at = now(), lease_token = null, lease_until = null where event_id = o.event_id;
     update public.remote_business_links
        set active_at = case when o.kind = 'link.agreed' then coalesce(active_at, now()) else active_at end,

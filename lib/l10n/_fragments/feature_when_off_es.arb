@@ -27,5 +27,5 @@
   "featureWhenOffPaymentReminders": "Ya no sale ningún recordatorio por sí solo; puede seguir enviando uno a mano. Lo enviado se conserva.",
   "featureWhenOffCaptureProtection": "Vuelven a ser posibles las capturas de pantalla de una conversación, y nadie recibe aviso.",
   "featureWhenOffAdminInvoicing": "Los admins ya no pueden emitir facturas; el propietario sigue pudiendo. Lo guardado se conserva.",
-  "featureWhenOffBusinessesOnOtherServers": "Las conexiones existentes siguen como están y se pueden pausar o finalizar; solo no se pueden crear nuevas."
+  "featureWhenOffBusinessesOnOtherServers": "Las conexiones siguen y se pueden pausar o finalizar; no se pueden crear nuevas. Ya no se pueden enviar pedidos por ellas, pero uno que está en camino aún se puede responder o retirar en su página."
 }

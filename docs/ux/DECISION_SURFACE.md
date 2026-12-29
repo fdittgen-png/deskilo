@@ -114,8 +114,9 @@ read stands above everything.
 | P1 | `rightsRequests` | Answer n personal data requests | person | `memberDataExport` | `managePrivacy`, `manageMembers` | `/members/privacy` |
 | P3 | `linkRequests` | Confirm or refuse n links other businesses asked for | person | — | `manageMembers` | `/settings/customer-links` |
 | P3 | `whatsappLeavers` | Take one person out of a WhatsApp group no longer meant for them; done with one tap on the line | person | `whatsappIntegration` | `workspaceSettings` | `/workspace-settings` |
-| P3 | `otherServers` | Agree to a connection with a supplier on another server, or look at a message that did not arrive; one line each, leading to the supplier | person | `businessesOnOtherServers` | `managePurchases` | `/money/suppliers/:id` |
-| P3 | `otherServerCustomers` | The same for a customer on another server, leading to the customer | person | `businessesOnOtherServers` | `manageBillingCustomers` | `/money/customers` |
+| P3 | `otherServers` | Agree to a connection with a supplier on another server, or look at a message that did not arrive or at an order the two sides may not agree about; one line each, leading to the supplier or the purchase order | person | `businessesOnOtherServers` | `managePurchases` | `/money/suppliers/:id` |
+| P3 | `otherServerCustomers` | The same connection for a customer on another server, leading to the customer | person | `businessesOnOtherServers` | `manageBillingCustomers` | `/money/customers` |
+| P3 | `otherServerOrders` | Confirm or decline an order a customer on another server sent, or look at one the two sides may not agree about; one line each, leading to the sales order | person | `businessesOnOtherServers` | `issueInvoices` | `/money/orders/:id` |
 | I3 | `assistantAccess` | Your assistant access ends soon | yours | `mcpAccess` | — | `/assistants/connect` |
 | Y1 | `placeOffers` | Take n class places offered to you (due when the first offer ends; the classes page's own bookings, offers still open) | yours | `sessions` | `makeReservations` | `/sessions/book` |
 | Y2 | `lostBookings` | Check n bookings of yours still without an answer (this device's) | yours | `placeBooking` | `makeReservations` | `/reserve`, whose banner opens the recovery sheet |

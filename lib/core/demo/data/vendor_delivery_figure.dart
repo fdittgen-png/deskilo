@@ -7,9 +7,9 @@
 // supplier.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
-import '../../../features/money/domain/purchase_order.dart';
 import '../../../features/workspace/domain/kpi_vendor_delivery.dart';
 import '../../text/collation.dart';
+import '../seed/purchasing/demo_purchasing_domain.dart' show PurchaseOrder, PurchaseOrderState;
 import 'purchase_order_repository.dart';
 
 DateTime _day(DateTime d) => DateTime(d.year, d.month, d.day);

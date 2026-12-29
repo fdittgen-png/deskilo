@@ -17,6 +17,7 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/share/text_sharer.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -89,6 +90,7 @@ class _RemoteInvitationTaskState extends ConsumerState<_RemoteInvitationTask> {
     final l10n = context.l10n;
     final made = _made;
     final text = made?.text;
+    final filming = ref.watch(recordingPrivacyProvider);
     return TaskChoice(
       key: const ValueKey('remote-invitation'),
       title: l10n.otherServerInvitation,
@@ -106,6 +108,10 @@ class _RemoteInvitationTaskState extends ConsumerState<_RemoteInvitationTask> {
               key: const ValueKey('remote-invitation-once'),
             ),
             const FormGap(),
+            // whoever sees the text or the code can use it
+            if (filming)
+              Text(l10n.otherServerInvitationFilmed, key: const ValueKey('remote-invitation-filmed'))
+            else ...[
             Center(
               child: Container(
                 // a code is read as dark on light, whatever the theme
@@ -121,6 +127,7 @@ class _RemoteInvitationTaskState extends ConsumerState<_RemoteInvitationTask> {
             ),
             const FormGap(),
             Text(text, key: const ValueKey('remote-invitation-text'), style: Theme.of(context).textTheme.bodySmall),
+            ],
             const FormGap.small(),
             Wrap(
               spacing: AppSpacing.sm,
@@ -132,7 +139,8 @@ class _RemoteInvitationTaskState extends ConsumerState<_RemoteInvitationTask> {
                   icon: const Icon(Icons.copy_outlined),
                   label: Text(l10n.commonCopy),
                 ),
-                OutlinedButton.icon(
+                // sharing opens a sheet of the device with the text in it
+                if (!filming) OutlinedButton.icon(
                   key: const ValueKey('remote-invitation-share'),
                   onPressed: () => ref.read(textSharerProvider)(text),
                   icon: const Icon(Icons.share_outlined),
