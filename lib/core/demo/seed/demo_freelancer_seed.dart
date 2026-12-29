@@ -376,7 +376,16 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   money.vatRates = const [VatRate(id: 'kessler-vat-20', label: 'Standard', percent: 20, isDefault: true)];
   money.invoiceQueries.buyers.of = (id) =>
       (name: _customerName(id), address: _customerAddress(id));
-  void issue(String id, String number, String subject, String what, int net, {required int daysAgo, bool paid = false, int? dueIn}) {
+  void issue(
+    String id,
+    String number,
+    String subject,
+    String what,
+    int net, {
+    required int daysAgo,
+    bool paid = false,
+    int? dueIn,
+  }) {
     final issued = today.subtract(Duration(days: daysAgo));
     final gross = net + net ~/ 5;
     money.invoices.add(

@@ -7,7 +7,6 @@
 import 'dart:async';
 
 import 'package:deskilo/features/money/domain/party_link.dart';
-import 'package:deskilo/features/money/domain/supplier_told.dart' show SupplierTold;
 
 import '../demo_table.dart';
 import 'fake_business_links.dart';
@@ -78,7 +77,7 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   LinkAutoAccept? Function(String linkId) autoAcceptOf = (_) => null;
 
   /// What the supplier of one of the host's links is told of the invoices it sends; null where nothing says it.
-  FutureOr<SupplierTold?> Function(String host, PartyLink link) toldOf = (_, _) => null;
+  FutureOr<SupplierTold?> Function(String host, String linkId) toldOf = (_, _) => null;
 
   @override
   Future<FakeAsker?> askerIn(String workspaceId) async => whoAsks?.call(workspaceId);
@@ -170,7 +169,7 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
                 missing: _missing(workspaceId, l.link),
               )
               .withAutoAccept(autoAcceptOf(l.link.id))
-              .withTold(kind == PartyLinkKind.supplier ? await toldOf(workspaceId, l.link) : null),
+              .withTold(kind == PartyLinkKind.supplier ? await toldOf(workspaceId, l.link.id) : null),
     ];
   }
 

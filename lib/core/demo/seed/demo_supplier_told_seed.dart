@@ -29,10 +29,10 @@ FakeSupplierTold demoSupplierTold(
 FakeSupplierTold demoSupplierToldBook(DemoFixture fixture) => _told[fixture] ??= _seed(fixture, FakeSupplierTold(
   holds: (workspaceId, right) => demoHoldsRight(fixture, workspaceId, right),
   recordsPurchases: (workspaceId) => demoRecordsPurchases(fixture, workspaceId),
-  linkOf: (workspaceId, linkId) => demoPartyLinks(
+  linkState: (workspaceId, linkId) => demoPartyLinks(
     fixture,
     fixture.stores.at(DemoSpaceKey.home).buying.suppliers,
-  ).supplierLink(workspaceId, linkId),
+  ).supplierLink(workspaceId, linkId)?.state,
   customerLinked: (seller, buyer) => demoBillingPartyLinks(fixture).holdsAsCustomer(seller, buyer),
   inboxOf: (workspaceId) => fixture.stores.at(DemoSpaceKey.of(workspaceId)).buying.inbox,
   now: () => fixture.seededAt,

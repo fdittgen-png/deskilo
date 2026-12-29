@@ -34,7 +34,8 @@ export 'package:deskilo/features/money/providers/billing_customer_providers.dart
         customerContactRepositoryProvider,
         linkedInvoiceRepositoryProvider,
         partyLinkRepositoryProvider,
-        personalBillingAccessRepositoryProvider;
+        personalBillingAccessRepositoryProvider,
+        supplierToldRepositoryProvider;
 export 'package:deskilo/features/money/providers/counter_book_providers.dart';
 export 'package:deskilo/features/money/providers/credit_move_providers.dart';
 export 'package:deskilo/features/money/providers/credit_providers.dart';
@@ -50,7 +51,6 @@ export 'package:deskilo/features/money/providers/settlement_review_providers.dar
 export 'package:deskilo/features/money/providers/standalone_invoice_providers.dart';
 export 'package:deskilo/features/money/providers/supplier_providers.dart'
     show InMemorySupplierContacts, supplierContactRepositoryProvider, supplierRepositoryProvider;
-export 'package:deskilo/features/money/providers/supplier_told_providers.dart' show supplierToldRepositoryProvider;
 export 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 export 'package:deskilo/features/money/providers/till_providers.dart';
 export 'package:deskilo/features/money/providers/till_second_person_providers.dart';
