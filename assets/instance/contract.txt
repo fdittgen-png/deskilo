@@ -592,7 +592,7 @@ constraint business_kinds.business_kinds_feature_profile_check CHECK ((jsonb_typ
 constraint business_kinds.business_kinds_pkey PRIMARY KEY (code)
 constraint business_kinds.business_kinds_profile_version_check CHECK ((profile_version >= 1))
 constraint business_kinds.system_columns_order CHECK ((modified_datetime >= created_datetime))
-constraint business_move_before.business_move_before_member_id_fkey FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+constraint business_move_before.business_move_before_member_same_workspace FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint business_move_before.business_move_before_pkey PRIMARY KEY (member_id)
 constraint business_move_before.business_move_before_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 constraint business_move_before.business_move_before_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -607,7 +607,7 @@ constraint business_move_owner_codes.business_move_owner_codes_code_print_check 
 constraint business_move_owner_codes.business_move_owner_codes_code_print_key UNIQUE (code_print)
 constraint business_move_owner_codes.business_move_owner_codes_ended CHECK (((ended_at IS NULL) = (ended_how IS NULL)))
 constraint business_move_owner_codes.business_move_owner_codes_ended_how_check CHECK ((ended_how = ANY (ARRAY['replaced'::text, 'taken'::text, 'undone'::text])))
-constraint business_move_owner_codes.business_move_owner_codes_member_id_fkey FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+constraint business_move_owner_codes.business_move_owner_codes_member_same_workspace FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint business_move_owner_codes.business_move_owner_codes_pkey PRIMARY KEY (id)
 constraint business_move_owner_codes.business_move_owner_codes_used_by_fkey FOREIGN KEY (used_by) REFERENCES auth.users(id) ON DELETE SET NULL
 constraint business_move_owner_codes.business_move_owner_codes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -621,7 +621,7 @@ constraint business_move_tries.business_move_tries_pkey PRIMARY KEY (user_id)
 constraint business_move_tries.business_move_tries_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 constraint business_move_tries.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint business_move_undone.business_move_undone_ended_by_fkey FOREIGN KEY (ended_by) REFERENCES auth.users(id) ON DELETE SET NULL
-constraint business_move_undone.business_move_undone_member_id_fkey FOREIGN KEY (member_id) REFERENCES members(id) ON DELETE CASCADE
+constraint business_move_undone.business_move_undone_member_same_workspace FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
 constraint business_move_undone.business_move_undone_pkey PRIMARY KEY (id)
 constraint business_move_undone.business_move_undone_reason_check CHECK ((char_length(reason) <= 500))
 constraint business_move_undone.business_move_undone_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL

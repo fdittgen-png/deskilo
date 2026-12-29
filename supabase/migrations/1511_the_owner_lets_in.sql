@@ -27,11 +27,12 @@ $fn$;
 create table public.business_move_owner_codes (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
-  member_id uuid not null references public.members(id) on delete cascade,
+  member_id uuid not null,
   code_print text not null unique check (code_print ~ '^[0-9a-f]{64}$'),
   good_until timestamptz not null,
   used_at timestamptz, used_by uuid references auth.users(id) on delete set null,
   ended_at timestamptz, ended_how text check (ended_how in ('replaced', 'taken', 'undone')),
+  constraint business_move_owner_codes_member_same_workspace foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade,
   constraint business_move_owner_codes_ended check ((ended_at is null) = (ended_how is null))
 );
 create index business_move_owner_codes_workspace on public.business_move_owner_codes (workspace_id);
@@ -41,11 +42,12 @@ comment on table public.business_move_owner_codes is 'New server: the codes an o
 select public.ensure_system_columns('business_move_owner_codes');
 
 create table public.business_move_before (
-  member_id uuid primary key references public.members(id) on delete cascade,
+  member_id uuid primary key,
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade,
   came_at timestamptz not null default now(),
-  member jsonb not null, identity jsonb, profile jsonb not null default '{}'
+  member jsonb not null, identity jsonb, profile jsonb not null default '{}',
+  constraint business_move_before_member_same_workspace foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade
 );
 create index business_move_before_workspace on public.business_move_before (workspace_id);
 create index business_move_before_user on public.business_move_before (user_id);
@@ -56,11 +58,12 @@ select public.ensure_system_columns('business_move_before');
 create table public.business_move_undone (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
-  member_id uuid not null references public.members(id) on delete cascade,
+  member_id uuid not null,
   user_id uuid references auth.users(id) on delete set null,
   ended_by uuid references auth.users(id) on delete set null,
   ended_at timestamptz not null default now(),
-  reason text not null check (char_length(reason) <= 500)
+  reason text not null check (char_length(reason) <= 500),
+  constraint business_move_undone_member_same_workspace foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade
 );
 create index business_move_undone_workspace on public.business_move_undone (workspace_id);
 create index business_move_undone_member on public.business_move_undone (member_id);
@@ -68,6 +71,11 @@ create index business_move_undone_user on public.business_move_undone (user_id);
 create index business_move_undone_by on public.business_move_undone (ended_by);
 comment on table public.business_move_undone is 'New server: the memberships an owner ended because a wrong person had come, with the reason in words. The owner reads it, and the person that it happened.';
 select public.ensure_system_columns('business_move_undone');
+
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason) values
+('business_move_owner_codes', 'member_id', 'stays', null, 'says for which record the owner made the code; who takes it up follows a joining from there'),
+('business_move_before', 'member_id', 'stays', null, 'says how this one record was before somebody came for it, so that the undo gives it back to the same record'),
+('business_move_undone', 'member_id', 'stays', null, 'the history of what the owner ended, with the record it was ended for');
 
 -- audience: no signed-in person
 select public.ensure_table_guards('public.business_move_owner_codes', array['workspaceSettings']);
