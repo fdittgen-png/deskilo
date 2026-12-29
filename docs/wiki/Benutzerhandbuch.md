@@ -11250,6 +11250,7 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 3. **Leistung** listet die im gewählten Zeitraum (letzter Tag, letzte Woche oder letzte zwei Wochen) geöffneten Formulare, die langsamsten zuerst: wie oft jedes geöffnet wurde, wie lange es meist zum Anzeigen brauchte und wie lange die langsamen Öffnungen dauerten.
 4. Tippen Sie auf ein Formular, um zu sehen, wo seine Zeit blieb: die geladenen Daten, die Serveraufrufe, Aufgaben wie ein PDF und die langsamen Bilder, jeweils mit Summe, langsamem Fall und längstem Wert, dann die längsten Wartezeiten des Formulars.
 5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor. Darunter nennt **Andere Server, mit denen dieser Server arbeitet** die Server, mit deren Unternehmen sich die hiesigen verbinden dürfen: **Server hinzufügen** und **Server entfernen** ändern die Liste.
+6. **Aufträge** zeigt, was der Server von selbst erledigt, wann jeder Auftrag zuletzt lief und was hängt: [Die Aufträge der Installation](#die-aufträge-der-installation).
 
 **Gut zu wissen**
 
@@ -11259,6 +11260,42 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 - Ein Server nimmt 50 Betriebe auf, bis Sie die Zahl ändern; ein Betrieb und seine Testkopie zählen als einer. Sie erhalten einen Hinweis bei 80 Prozent und wenn der Server voll ist. Eine kleinere Zahl oder ein geschlossener Server hält nur neue Betriebe ab: Die vorhandenen laufen weiter.
 
 **Siehe auch:** [Fehlerberichte](#fehlerberichte)
+
+<!-- anchor: user.advanced.jobs -->
+### Die Aufträge der Installation
+
+**Zielgruppe:** Betreiber:in
+
+Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungserinnerungen, fällige Rechnungen, freie Kursplätze für die Warteliste. Sie möchten sehen, dass er es tut, und wissen, was zu tun ist, wenn nicht.
+
+**Schritte**
+
+1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat.
+2. Suchen Sie in dieser Tabelle, was beim Auftrag steht:
+
+| Was dort steht | Was es bedeutet | Was Sie tun |
+|---|---|---|
+| **Dieser Server erledigt nichts von selbst** | Die Datenbank hat keinen Zeitplaner, also den Teil, der die Aufträge zu ihrer Zeit startet. Er heißt pg_cron. | Schalten Sie ihn ein (Schritt 3) und tragen Sie die Aufträge ein (Schritt 4). |
+| **Nicht eingeplant** | Der Zeitplaner kennt diesen Auftrag nicht, etwa weil er erst nach dem Einrichten des Servers eingeschaltet wurde. | Tragen Sie die fehlenden Aufträge ein (Schritt 4). |
+| **Im Zeitplaner ausgeschaltet** | Jemand hat den Auftrag angehalten. | Schalten Sie ihn wieder ein (Schritt 5), außer es ist gewollt. |
+| **Überfällig** | Doppelt so lange wie zwischen zwei Läufen hat keiner begonnen. | Ein einzelner Auftrag: Vielleicht dauert ein langer Lauf noch an, sehen Sie eine Stunde später wieder nach. Mehrere Aufträge: Der Zeitplaner steht still, starten Sie die Datenbank in ihrer Verwaltung neu. |
+| **ist gescheitert und hat alles zurückgenommen** | Der letzte Lauf brach ab, und nichts, was er begonnen hatte, blieb bestehen. | Der nächste Lauf versucht es erneut. Scheitert auch er, lesen Sie das Protokoll der Datenbank zur angezeigten Zeit (Supabase-Dashboard, Logs, Postgres): Dort steht der ganze Fehler. |
+| **hängt** oder **hängen** | Alles andere hat der Auftrag erledigt. Diese Einträge versucht er bei jedem Lauf erneut. | Tippen Sie auf den Auftrag: Jeder Eintrag zeigt seine Art, den Grund und eine Kennung zum Kopieren. Sagen Sie dem Betrieb, was zu berichtigen ist. Verweist der Grund auf das Protokoll, sehen Sie dort zur Zeit des letzten Laufs nach. |
+| **Auf diesem Server nicht eingerichtet** | Der Auftrag ruft eine Funktion Ihres Servers auf, und deren Adresse oder Geheimnis fehlt. Das ist kein Fehler, solange niemand sie nutzt. | Um sie zu nutzen, folgen Sie [den Schritten für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (auf Englisch). |
+
+3. So schalten Sie den Zeitplaner ein: Supabase-Dashboard, Database, Extensions, pg_cron. Jedes Supabase-Projekt hat ihn. Auf einem eigenen Postgres-Server muss pg_cron zuerst installiert sein und mit dem Server starten. Die nächsten Läufe erledigen dann, was fällig ist: Erinnerungen und Rechnungen, die gewartet haben, gehen hinaus.
+4. Um die fehlenden Aufträge einzutragen, führen Sie dies im SQL-Editor aus. Vorhandene Aufträge bleiben, wie sie sind: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Um angehaltene Aufträge wieder einzuschalten, führen Sie dies im SQL-Editor aus: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Gut zu wissen**
+
+- Die Seite nennt keinen Betrieb und keine Person, nur Kennungen. Der Server verweigert sie allen außer seinem Betreiber.
+- Ohne Zeitplaner geschieht ein Teil der Arbeit, wenn jemand die Finanzen öffnet; beim Auftrag steht dann **Geschieht, wenn jemand die Finanzen öffnet**. Die anderen warten.
+- **Dateien gefunden, nichts gelöscht** ist kein Fehler: Das Aufräumen meldet nur die Dateien, die zu keiner Rechnung gehören.
+- Ein Auftrag mit einem technischen Namen statt eines Satzes kommt von einem Server, der neuer ist als Ihre App. Aktualisieren Sie die App.
+- Die Prüfung des Servers meldet dasselbe: **Sicherheitsprüfung starten** in der App oder `dart run tool/instance.dart doctor` in einem Terminal.
+
+**Siehe auch:** [Diagnose](#diagnose) · [Wer macht was](Einrichtungsanleitung#wer-was-tut)
 
 <!-- anchor: user.advanced.recorder -->
 ### Der Aufgabenrekorder und geführte Touren

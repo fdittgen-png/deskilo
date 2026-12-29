@@ -391,6 +391,7 @@ Vous voulez savoir qui appeler pour quoi. Trois personnes peuvent intervenir, et
 - Les administrateurs agissent dans les limites des permissions que le propriétaire leur a données dans la [matrice des rôles](Guide-utilisateur#la-matrice-des-rôles).
 - Quand une section parle de **L’opérateur du serveur**, l’application ne peut pas le faire depuis votre écran.
 - Si vous avez votre propre serveur et qu’une entreprise y veut se connecter à une entreprise sur un autre serveur, il faut d’abord à votre serveur un secret et deux fonctions : [les étapes pour les opérateurs](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (en anglais). Ensuite, l’opérateur de chaque serveur indique l’autre dans [Diagnostic](Guide-utilisateur#diagnostic), sous **Entreprises**. Ce que font alors les entreprises se trouve sous [Se connecter à une entreprise sur un autre serveur](Guide-utilisateur#se-connecter-à-une-entreprise-sur-un-autre-serveur).
+- Le Diagnostic dit sous **Tâches** si le serveur fait son travail régulier, comme les rappels et les factures : [Les tâches de l'installation](Guide-utilisateur#les-tâches-de-linstallation).
 
 **Voir aussi :** [Décider qui peut faire quoi](Guide-utilisateur#la-matrice-des-rôles) · [Permissions de déploiement](Guide-utilisateur#qui-peut-déployer-et-entrer-du-côté-réel)
 

@@ -25,6 +25,7 @@ import 'package:deskilo/core/instance/instance_builder.dart';
 import 'package:deskilo/core/instance/instance_bundle.dart';
 import 'package:deskilo/core/instance/instance_doctor.dart';
 import 'package:deskilo/core/instance/instance_grants.dart';
+import 'package:deskilo/core/instance/instance_jobs_check.dart';
 import 'package:deskilo/core/instance/instance_readiness.dart';
 import 'package:deskilo/core/instance/instance_security_checks.dart';
 
@@ -119,14 +120,18 @@ Future<int> _run(List<String> argv) async {
     for (final m in bundle.schema.take(count)) _versionOf(m),
   ];
 
-  Future<List<DoctorFinding>> doctor(PsqlSupabaseManagement on, String db) =>
-      InstanceDoctor(on).examine(
-        db,
-        required: latest,
-        bundleMigrations: [for (final m in bundle.schema) m.name],
-        expectedPolicies: expectedPolicies,
-        expectedGrants: expectedGrants,
-      );
+  // the scheduler lives in one database of a cluster, so the databases made here have none and the doctor says so: that one
+  // finding is set aside, any other about the jobs stands
+  Future<List<DoctorFinding>> doctor(PsqlSupabaseManagement on, String db) async => [
+    for (final f in await InstanceDoctor(on).examine(
+      db,
+      required: latest,
+      bundleMigrations: [for (final m in bundle.schema) m.name],
+      expectedPolicies: expectedPolicies,
+      expectedGrants: expectedGrants,
+    ))
+      if (f.words != DoctorWords.jobs || f.facts.first != JobCheck.noScheduler) f,
+  ];
 
   String problems(List<DoctorFinding> findings) => [
     for (final f in findings)

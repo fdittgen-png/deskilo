@@ -6,7 +6,7 @@ Every string in `lib/` that reaches a member's eyes and does NOT come from `AppL
 
 Positions read: label, field label, field hint, field helper, field error, field counter, field prefix, field suffix, tooltip, accessibility label, title, subtitle, dismiss label, document lines, bullet list, paragraphs, the text of Text/SelectableText/TextSpan, a tooltip's message, the four snack helpers and a semantics label. Keys, paths, wire values, formats, trace text and literals made only of interpolations are not user-facing and are not listed.
 
-110 literal(s) in 26 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
+113 literal(s) in 26 file(s) — each a written decision below. Anything outside them fails `test/lint/l10n_audit_test.dart`.
 
 | file | symbol/widget | literal | surface | action |
 |---|---|---|---|---|
@@ -59,33 +59,36 @@ Positions read: label, field label, field hint, field helper, field error, field
 | `lib/core/demo/seed/demo_second_space_money_seed.dart:150` | label | Halbtage | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_second_space_seed.dart:330` | title | Hausordnung | core/demo | KEEP_NON_UI_LITERAL |
 | `lib/core/demo/seed/demo_second_space_seed.dart:337` | title | WLAN und Drucker | core/demo | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:61` | title | The functions that link back to the app have no app address | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:65` | title | The app address of the functions is not this instance's web base | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:74` | title | Read and write rights not checked | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:80` | title | The read and write rights were not answered | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:84` | title | Read and write rights match the migrations | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:88` | title | A read or write right is missing | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:94` | title | A read or write right no migration gives | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:108` | title | ${_probeEnglish(f[0] as DoctorProbe)} query failed | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:114` | title | Nobody has confirmed in seven days | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:121` | title | Schema has no version | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:131` | title | Policy drift not checked | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:137` | title | Policies match the migrations | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:143` | title | Storage reads are scoped | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:148` | title | A realtime-published table is unprotected | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:154` | title | A SECURITY DEFINER function has no fixed search_path | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:160` | title | A view readable by anon runs as its owner | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:166` | title | A table holding secrets grants to an API role | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:172` | title | A storage bucket is public | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:178` | title | Installation roles not declared | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:185` | title | Installation roles are not a known set | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:191` | title | Membership facts wait longer than a refresh period | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:199` | title | Push configuration | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:203` | title | Push and settlement calls go to another project | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:211` | title | Sign-in baseline | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:217` | title | Sign-in codes last longer than an hour | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:221` | title | Passwords may be shorter than ${n(2)} characters | core/diagnostics | KEEP_NON_UI_LITERAL |
-| `lib/core/diagnostics/doctor_english.dart:225` | title | A password change does not ask to sign in again | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:63` | title | The functions that link back to the app have no app address | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:67` | title | The app address of the functions is not this instance's web base | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:76` | title | Read and write rights not checked | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:82` | title | The read and write rights were not answered | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:86` | title | Read and write rights match the migrations | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:90` | title | A read or write right is missing | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:96` | title | A read or write right no migration gives | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:113` | title | The jobs of the database not checked | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:117` | title | The database has no scheduler | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:123` | title | Jobs of the database | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:149` | title | Push configuration | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:151` | title | Push and settlement calls go to another project | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:164` | title | ${_probeEnglish(f[0] as DoctorProbe)} query failed | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:170` | title | Nobody has confirmed in seven days | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:177` | title | Schema has no version | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:187` | title | Policy drift not checked | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:193` | title | Policies match the migrations | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:199` | title | Storage reads are scoped | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:204` | title | A realtime-published table is unprotected | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:210` | title | A SECURITY DEFINER function has no fixed search_path | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:216` | title | A view readable by anon runs as its owner | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:222` | title | A table holding secrets grants to an API role | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:228` | title | A storage bucket is public | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:234` | title | Installation roles not declared | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:241` | title | Installation roles are not a known set | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:247` | title | Membership facts wait longer than a refresh period | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:259` | title | Sign-in baseline | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:265` | title | Sign-in codes last longer than an hour | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:269` | title | Passwords may be shorter than ${n(2)} characters | core/diagnostics | KEEP_NON_UI_LITERAL |
+| `lib/core/diagnostics/doctor_english.dart:273` | title | A password change does not ask to sign in again | core/diagnostics | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:15` | label | Paris (eu-west-3) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:16` | label | Frankfurt (eu-central-1) | core/instance | KEEP_NON_UI_LITERAL |
 | `lib/core/instance/instance_builder.dart:17` | label | Zurich (eu-central-2) | core/instance | KEEP_NON_UI_LITERAL |
@@ -145,7 +148,7 @@ Positions read: label, field label, field hint, field helper, field error, field
 - **`lib/core/demo/seed/demo_practice_seed.dart`** (1) — Demo records: the practice's invoice title as the fictional business stores it (#3863), not an application label
 - **`lib/core/demo/seed/demo_city_purchase_seed.dart`** (1) — Demo records: an English supplier invoice title as the fictional business stores it, not an application label
 - **`lib/core/demo/seed/demo_city_workflow_seed.dart`** (5) — Demo records: fictional expense, badge and document titles stored by the English-speaking spaces, not application interface labels
-- **`lib/core/diagnostics/doctor_english.dart`** (27) — the operator's English: what the command line and the support bundle print for a typed doctor finding; the panel words the same findings from the ARB catalogue (instanceDoctor*) in the member's language (#3489, #3916).
+- **`lib/core/diagnostics/doctor_english.dart`** (30) — the operator's English: what the command line and the support bundle print for a typed doctor finding; the panel words the same findings from the ARB catalogue (instanceDoctor*) in the member's language (#3489, #3916).
 - **`lib/core/instance/instance_builder.dart`** (13) — cloud region names as the provider spells them — a place name plus the identifier the console shows.
 - **`lib/features/money/presentation/report_sample_data.dart`** (2) — the designer's sample receipt: invented fixture data, never interface text
 - **`lib/features/money/presentation/widgets/report_texts_panel.dart`** (1) — the field label IS the placeholder the owner types into a layout (`text.<their key>`); translating the token would stop it matching.

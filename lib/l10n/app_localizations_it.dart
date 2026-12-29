@@ -28597,6 +28597,126 @@ class AppLocalizationsIt extends AppLocalizations {
       'Prima che questo dispositivo la usi, il controllo di sicurezza deve passare: un allarme tiene il pulsante disattivato finché non è risolto.';
 
   @override
+  String instanceDoctorJobsFailedDetail(String names) {
+    return '$names. L\'intera esecuzione è stata annullata. L\'errore è nel registro del database; Diagnostica, Attività dice quando e perché.';
+  }
+
+  @override
+  String instanceDoctorJobsFailedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività del database sono fallite all\'ultima esecuzione',
+      one: '$count attività del database è fallita all\'ultima esecuzione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsFineDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count attività, nessuna in ritardo, fallita, disattivata o bloccata',
+      one:
+          '$count attività: né in ritardo, né fallita, né disattivata, né bloccata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorJobsFineTitle =>
+      'Le attività del database funzionano';
+
+  @override
+  String instanceDoctorJobsLateDetail(String names) {
+    return '$names. Controlli che il pianificatore (pg_cron) sia in funzione. Diagnostica, Attività mostra l\'ultima esecuzione di ciascuna.';
+  }
+
+  @override
+  String instanceDoctorJobsLateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività del database sono in ritardo',
+      one: '$count attività del database è in ritardo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsMissingDetail(String names) {
+    return '$names. L\'aiuto di Diagnostica, Attività ha la riga che pianifica ciò che manca.';
+  }
+
+  @override
+  String instanceDoctorJobsMissingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività del database non sono pianificate',
+      one: '$count attività del database non è pianificata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsNoSchedulerDetail(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nessuna delle sue $count attività parte da sola.',
+      one: 'La sua $count attività non parte da sola.',
+    );
+    return '$_temp0 Quando qualcuno apre Finanze, l\'app fa questo: $names. Il resto non lo fa nessuno. L\'aiuto di Diagnostica, Attività dice come attivare il pianificatore (pg_cron).';
+  }
+
+  @override
+  String get instanceDoctorJobsNoSchedulerTitle =>
+      'Il database non ha un pianificatore';
+
+  @override
+  String instanceDoctorJobsOffDetail(String names) {
+    return '$names. La riattivi nel pianificatore, a meno che sia voluto.';
+  }
+
+  @override
+  String instanceDoctorJobsOffTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività del database sono disattivate',
+      one: '$count attività del database è disattivata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsStuckDetail(String names, String when) {
+    return 'Dal $when: $names. Le attività riprovano a ogni esecuzione. Diagnostica, Attività indica ciascuno e il motivo.';
+  }
+
+  @override
+  String instanceDoctorJobsStuckTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi sono bloccati in attività del database',
+      one: '$count elemento è bloccato in un\'attività del database',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorJobsUnansweredDetail =>
+      'Questo server è più vecchio della domanda. Lo aggiorni, e il controllo dirà come vanno le sue attività.';
+
+  @override
+  String get instanceDoctorJobsUnansweredTitle =>
+      'Attività del database non controllate';
+
+  @override
   String instanceDoctorNeedsHuman(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -28666,6 +28786,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get instanceDoctorProbeHardening => 'Hardening';
+
+  @override
+  String get instanceDoctorProbeJobs => 'Attività del database';
 
   @override
   String get instanceDoctorProbePolicies => 'Policy';
@@ -28924,6 +29047,352 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get instanceIntro =>
       'Impostazioni valide per tutti gli spazi di lavoro di questa installazione. Solo l\'operatore dell\'istanza vede questa pagina; ogni modifica richiede il secondo fattore e viene registrata.';
+
+  @override
+  String get instanceJobByApp => 'Si fa quando qualcuno apre Finanze.';
+
+  @override
+  String instanceJobDone(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatti dal $when',
+      one: '$count fatto dal $when',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobFailed(String when, String reason) {
+    return 'L\'esecuzione del $when è fallita e ha annullato tutto. $reason';
+  }
+
+  @override
+  String instanceJobFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file trovati, nulla rimosso',
+      one: '$count file trovato, nulla rimosso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceJobKindBooking => 'Prenotazione di corso';
+
+  @override
+  String get instanceJobKindBusiness => 'Azienda';
+
+  @override
+  String get instanceJobKindCountPlan => 'Piano di conteggio';
+
+  @override
+  String get instanceJobKindDeposit => 'Acconto';
+
+  @override
+  String get instanceJobKindFile => 'File di fattura';
+
+  @override
+  String get instanceJobKindIdentityStatus => 'Messaggio su un account';
+
+  @override
+  String get instanceJobKindInvoice => 'Fattura';
+
+  @override
+  String get instanceJobKindJoinRequest => 'Richiesta per un corso';
+
+  @override
+  String get instanceJobKindMembership => 'Iscrizione';
+
+  @override
+  String get instanceJobKindMembershipFact => 'Messaggio su un\'iscrizione';
+
+  @override
+  String get instanceJobKindMembershipSnapshot =>
+      'Elenco delle iscrizioni per un altro server';
+
+  @override
+  String get instanceJobKindNotice => 'Messaggio su un corso';
+
+  @override
+  String get instanceJobKindNoticeDelivery =>
+      'Consegna di un messaggio su un corso';
+
+  @override
+  String get instanceJobKindPerson => 'Account utente';
+
+  @override
+  String get instanceJobKindPlacePurchase => 'Acquisto di un posto in un corso';
+
+  @override
+  String get instanceJobKindReminderAttempt => 'Sollecito di pagamento';
+
+  @override
+  String get instanceJobKindSession => 'Corso';
+
+  @override
+  String get instanceJobKindStep => 'Parte dell\'esecuzione';
+
+  @override
+  String get instanceJobKindTransmission => 'Invio di una fattura elettronica';
+
+  @override
+  String instanceJobLastRun(String when) {
+    return 'Ultima esecuzione: $when';
+  }
+
+  @override
+  String instanceJobLastSuccess(String when) {
+    return 'Ultimo successo: $when';
+  }
+
+  @override
+  String get instanceJobLate =>
+      'In ritardo: da allora sarebbe dovuta partire almeno due volte.';
+
+  @override
+  String get instanceJobMissing =>
+      'Non pianificata: il pianificatore non conosce questa attività.';
+
+  @override
+  String get instanceJobNameBillingInvoices => 'Creare le fatture da emettere';
+
+  @override
+  String get instanceJobNameBusinessOutbox =>
+      'Inviare messaggi alle aziende su altri server';
+
+  @override
+  String get instanceJobNameClassPurchaseHolds =>
+      'Liberare i posti dei corsi non pagati';
+
+  @override
+  String get instanceJobNameCounterJournalSign =>
+      'Firmare le registrazioni del giornale di cassa';
+
+  @override
+  String get instanceJobNameEinvoiceReceive =>
+      'Recuperare le fatture elettroniche dei fornitori';
+
+  @override
+  String get instanceJobNameEinvoiceSweep =>
+      'Segnalare le fatture elettroniche il cui invio si è interrotto';
+
+  @override
+  String get instanceJobNameExpenseSchedules =>
+      'Registrare le spese pianificate';
+
+  @override
+  String get instanceJobNameFederationRetention =>
+      'Eliminare i vecchi messaggi tra server';
+
+  @override
+  String get instanceJobNameFieldAnswerHolds =>
+      'Eliminare le risposte degli ex membri alla scadenza';
+
+  @override
+  String get instanceJobNameIdentityStatusDrain =>
+      'Comunicare agli altri server che un account è bloccato o eliminato';
+
+  @override
+  String get instanceJobNameIdentityStatusReissue =>
+      'Ripetere agli altri server che un account è bloccato o eliminato';
+
+  @override
+  String get instanceJobNameInvoiceOriginalsSweep =>
+      'Ripulire i file di fattura che non appartengono a nessuna fattura';
+
+  @override
+  String get instanceJobNameMemberTerms =>
+      'Applicare nel giorno previsto le modifiche concordate degli abbonamenti';
+
+  @override
+  String get instanceJobNameMembershipFactTick =>
+      'Comunicare le iscrizioni ai server di origine delle persone';
+
+  @override
+  String get instanceJobNameMembershipSnapshotTick =>
+      'Confrontare le iscrizioni con i server di origine delle persone';
+
+  @override
+  String get instanceJobNamePaymentReconcile =>
+      'Verificare l\'esito dei pagamenti online aperti';
+
+  @override
+  String get instanceJobNamePaymentReminders =>
+      'Inviare i solleciti di pagamento';
+
+  @override
+  String get instanceJobNameReminderReconcile =>
+      'Verificare se i solleciti di pagamento sono arrivati';
+
+  @override
+  String get instanceJobNameRemoteLinkSecrets =>
+      'Eliminare le chiavi dei collegamenti terminati con altri server';
+
+  @override
+  String get instanceJobNameSessionAttendance =>
+      'Chiudere le presenze dei corsi passati';
+
+  @override
+  String get instanceJobNameSessionDepositHolds =>
+      'Liberare gli appuntamenti con acconto non pagato';
+
+  @override
+  String get instanceJobNameSessionJoinRequests =>
+      'Chiudere le richieste per i corsi rimaste senza risposta';
+
+  @override
+  String get instanceJobNameSessionNotices =>
+      'Inviare i messaggi sui corsi prenotati';
+
+  @override
+  String get instanceJobNameSessionOffers =>
+      'Offrire i posti liberi alla lista d\'attesa';
+
+  @override
+  String get instanceJobNameSessionRoomHire =>
+      'Fatturare le sale noleggiate dagli insegnanti';
+
+  @override
+  String get instanceJobNameSessionsAhead =>
+      'Inserire i prossimi corsi nell\'orario';
+
+  @override
+  String get instanceJobNameSettlementPoll =>
+      'Recuperare gli accrediti dei pagamenti online';
+
+  @override
+  String get instanceJobNameStockCycleCounts =>
+      'Pianificare i conteggi di magazzino in scadenza';
+
+  @override
+  String get instanceJobNameTakeOnValues =>
+      'Svuotare i vecchi file portati da un altro sistema';
+
+  @override
+  String get instanceJobNameTraceTimingsRetention =>
+      'Eliminare i vecchi tempi dei moduli';
+
+  @override
+  String get instanceJobNameWhatsappGroupMarks =>
+      'Eliminare le note dei gruppi WhatsApp di chi se n\'è andato';
+
+  @override
+  String get instanceJobNeverRan => 'Nessuna esecuzione registrata.';
+
+  @override
+  String get instanceJobNotDone => 'Non si fa.';
+
+  @override
+  String get instanceJobNotSetUp =>
+      'Non configurata su questo server: manca l\'indirizzo della sua funzione o il suo segreto.';
+
+  @override
+  String get instanceJobOff => 'Disattivata nel pianificatore.';
+
+  @override
+  String get instanceJobReasonBadValue =>
+      'Un valore salvato non è utilizzabile.';
+
+  @override
+  String get instanceJobReasonBrokenRule =>
+      'Violerebbe una regola dei dati salvati, per esempio un numero doppio.';
+
+  @override
+  String get instanceJobReasonCutOff => 'È durata troppo o è stata fermata.';
+
+  @override
+  String get instanceJobReasonMetAnotherRun =>
+      'Ha incrociato un\'altra esecuzione; la prossima riprova.';
+
+  @override
+  String get instanceJobReasonNotAllowed =>
+      'All\'attività manca un diritto nel database.';
+
+  @override
+  String get instanceJobReasonNotRemoved =>
+      'L\'archivio dei file non lo ha rimosso.';
+
+  @override
+  String get instanceJobReasonNotStarted =>
+      'Il database non ha potuto avviare l\'esecuzione.';
+
+  @override
+  String get instanceJobReasonOther => 'L\'errore è nel registro del database.';
+
+  @override
+  String get instanceJobReasonRefused =>
+      'Una regola dell\'app non lo consente.';
+
+  @override
+  String get instanceJobReasonRemoveFailed =>
+      'L\'archivio dei file non ha risposto.';
+
+  @override
+  String get instanceJobReasonServerRestarted =>
+      'Il database è stato riavviato durante l\'esecuzione.';
+
+  @override
+  String instanceJobStuck(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bloccati, il primo dal $when',
+      one: '$count bloccato dal $when',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobStuckMore(int shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: 'Sono elencati i primi $shown.',
+      one: 'È elencato il primo ($shown).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobStuckSince(String when) {
+    return 'Dal $when';
+  }
+
+  @override
+  String get instanceJobsIntro =>
+      'Che cosa fa il server da solo per ogni azienda, e che cosa è bloccato.';
+
+  @override
+  String get instanceJobsNeedYou => 'Da controllare';
+
+  @override
+  String get instanceJobsNoHistory =>
+      'Non è ancora registrata nessuna esecuzione. Un server nuovo ha bisogno di qualche minuto; se resta così, il pianificatore è fermo o non tiene lo storico.';
+
+  @override
+  String get instanceJobsNoScheduler => 'Questo server non fa nulla da solo';
+
+  @override
+  String get instanceJobsNoSchedulerText =>
+      'Il suo database non ha un pianificatore (pg_cron). Una parte di questo lavoro si fa quando qualcuno apre Finanze; il resto non si fa affatto. L\'aiuto dice come attivare il pianificatore.';
+
+  @override
+  String get instanceJobsNone => 'Questo server non ha attività.';
+
+  @override
+  String get instanceJobsNotRunning => 'Che cosa non si fa da solo';
+
+  @override
+  String get instanceJobsRunning => 'Niente da fare';
+
+  @override
+  String get instanceJobsTab => 'Attività';
+
+  @override
+  String get instanceJobsUnknown =>
+      'Questo server non dice ancora come vanno le sue attività. Lo aggiorni prima.';
 
   @override
   String get instanceLargestTables => 'Tabelle più grandi';

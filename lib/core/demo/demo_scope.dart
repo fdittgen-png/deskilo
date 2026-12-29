@@ -322,7 +322,7 @@ List<Override> demoOverrides(DemoFixture fixture) {
       oauthConsentRepositoryProvider.overrideWithValue(FakeOAuthConsentRepository()),
       ...demoAssistantOverrides(fixture), // #3962 — identity, assistants, their requests
       // #1829 — Demo names no instance owner: the visitor is not an account.
-      instanceRepositoryProvider.overrideWithValue(FakeInstanceRepository()),
+      instanceRepositoryProvider.overrideWithValue(FakeInstanceRepository(now: fixture.seededAt)),
       // #1625 — Demo's one fictional installation: nothing is verified
       // against a server, and every client borrows the fakes above.
       activeMcpTargetProvider.overrideWith(
