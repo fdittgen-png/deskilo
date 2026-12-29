@@ -13,6 +13,7 @@ String serverRoomSettingLabel(AppLocalizations l10n, String key, String Function
   'instance.link_invitation_days' => l10n.settingLabelInstanceLinkInvitationDays,
   'instance.link_tell_after_days' => l10n.settingLabelInstanceLinkTellAfterDays,
   'instance.move_rest_minutes' => l10n.settingLabelInstanceMoveRestMinutes,
+  'instance.old_records_days' => l10n.settingLabelInstanceOldRecordsDays,
   _ => rest(l10n, key),
 };
 
@@ -24,6 +25,7 @@ String? serverRoomSettingHint(AppLocalizations l10n, String key, String? Functio
   'instance.link_invitation_days' => l10n.settingHintInstanceLinkInvitationDays,
   'instance.link_tell_after_days' => l10n.settingHintInstanceLinkTellAfterDays,
   'instance.move_rest_minutes' => l10n.settingHintInstanceMoveRestMinutes,
+  'instance.old_records_days' => l10n.settingHintInstanceOldRecordsDays,
   _ => rest(l10n, key),
 };
 

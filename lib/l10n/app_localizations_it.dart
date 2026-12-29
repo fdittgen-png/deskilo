@@ -30004,6 +30004,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Svuotare ciò che era conservato per annullare un arrivo dopo un trasferimento';
 
   @override
+  String get instanceJobNameOldRecords =>
+      'Chiedere dei vecchi dati di un’attività trasferita e cancellarli';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Verificare l\'esito dei pagamenti online aperti';
 
@@ -64476,6 +64480,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Se questo server accetta nuove aziende. Il gestore del server lo modifica in Diagnostica.';
 
   @override
+  String get settingHintInstanceOldRecordsDays =>
+      'Quando un’attività si è trasferita su un altro server, i suoi dati restano qui, chiusi. Dopo questi giorni si chiede al proprietario se si possono cancellare. Senza un sì, restano.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Fissato dalla piattaforma: il periodo più lungo che un indicatore di capacità può coprire. Delimita la richiesta.';
 
@@ -65321,6 +65329,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get settingLabelInstanceNewBusinesses =>
       'Nuove aziende su questo server';
+
+  @override
+  String get settingLabelInstanceOldRecordsDays =>
+      'Giorni prima di chiedere al proprietario dei vecchi dati';
 
   @override
   String get settingLabelKpiCapacityRangeDays =>

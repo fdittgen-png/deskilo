@@ -30072,6 +30072,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Leeren, was zum Rückgängigmachen nach einem Umzug aufbewahrt wurde';
 
   @override
+  String get instanceJobNameOldRecords =>
+      'Nach den alten Daten eines umgezogenen Betriebs fragen und sie löschen';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Klären, was aus offenen Online-Zahlungen wurde';
 
@@ -64583,6 +64587,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Ob dieser Server neue Betriebe aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.';
 
   @override
+  String get settingHintInstanceOldRecordsDays =>
+      'Nach dem Umzug auf einen anderen Server bleiben die Daten eines Betriebs hier geschlossen liegen. Nach diesen Tagen wird sein Inhaber gefragt, ob sie gelöscht werden dürfen. Ohne ein Ja bleiben sie.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Von der Plattform festgelegt: der längste Zeitraum, den eine Kapazitätskennzahl abdecken darf. Er begrenzt die Abfrage.';
 
@@ -65421,6 +65429,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelInstanceNewBusinesses =>
       'Neue Betriebe auf diesem Server';
+
+  @override
+  String get settingLabelInstanceOldRecordsDays =>
+      'Tage, bis der Inhaber nach den alten Daten gefragt wird';
 
   @override
   String get settingLabelKpiCapacityRangeDays =>

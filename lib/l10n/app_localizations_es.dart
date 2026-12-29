@@ -29963,6 +29963,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Vaciar lo que se guardaba para deshacer una llegada tras un traslado';
 
   @override
+  String get instanceJobNameOldRecords =>
+      'Preguntar por los datos antiguos de un negocio trasladado y borrarlos';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Averiguar qué fue de los pagos en línea abiertos';
 
@@ -64368,6 +64372,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Si este servidor admite nuevas empresas. El operador del servidor lo cambia en Diagnóstico.';
 
   @override
+  String get settingHintInstanceOldRecordsDays =>
+      'Cuando un negocio se ha trasladado a otro servidor, sus datos se quedan aquí, cerrados. Pasados estos días se pregunta a su propietario si se pueden borrar. Sin un sí, se quedan.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Fijado por la plataforma: el periodo más largo que puede abarcar un indicador de capacidad. Acota la consulta.';
 
@@ -65217,6 +65225,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get settingLabelInstanceNewBusinesses =>
       'Nuevas empresas en este servidor';
+
+  @override
+  String get settingLabelInstanceOldRecordsDays =>
+      'Días hasta preguntar al propietario por los datos antiguos';
 
   @override
   String get settingLabelKpiCapacityRangeDays =>

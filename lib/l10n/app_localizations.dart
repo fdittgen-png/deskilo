@@ -45310,6 +45310,12 @@ abstract class AppLocalizations {
   /// **'Empty what was kept to undo a wrong arrival after a move'**
   String get instanceJobNameMoveBefore;
 
+  /// Server page, list of nightly jobs: the job that asks owners about the old records of a business that moved, and deletes them after a yes
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about and delete the old records of a business that moved'**
+  String get instanceJobNameOldRecords;
+
   /// Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row.
   ///
   /// In en, this message translates to:
@@ -97186,6 +97192,12 @@ abstract class AppLocalizations {
   /// **'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.'**
   String get settingHintInstanceNewBusinesses;
 
+  /// Setting of the installation instance.old_records_days: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'After a business has moved to another server, its records stay here, closed. After these days its owner is asked whether they may be deleted. Without a yes they stay.'**
+  String get settingHintInstanceOldRecordsDays;
+
   /// #2487 settings: Setting hint.
   ///
   /// In en, this message translates to:
@@ -98505,6 +98517,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New businesses on this server'**
   String get settingLabelInstanceNewBusinesses;
+
+  /// Setting of the installation instance.old_records_days: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Days until the owner is asked about the old records'**
+  String get settingLabelInstanceOldRecordsDays;
 
   /// #2487 settings: Setting label.
   ///

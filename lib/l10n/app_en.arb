@@ -39611,6 +39611,10 @@
   "@instanceJobNameMoveBefore": {
     "description": "Server page, list of nightly jobs: the job that deletes, after thirty days, the values from before somebody took over a member record after a business moved"
   },
+  "instanceJobNameOldRecords": "Ask about and delete the old records of a business that moved",
+  "@instanceJobNameOldRecords": {
+    "description": "Server page, list of nightly jobs: the job that asks owners about the old records of a business that moved, and deletes them after a yes"
+  },
   "instanceJobNamePaymentReconcile": "Find out what became of open online payments",
   "@instanceJobNamePaymentReconcile": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row."
@@ -84376,6 +84380,10 @@
   "@settingHintInstanceNewBusinesses": {
     "description": "Setting of the installation instance.new_businesses: what it decides and where it is changed"
   },
+  "settingHintInstanceOldRecordsDays": "After a business has moved to another server, its records stay here, closed. After these days its owner is asked whether they may be deleted. Without a yes they stay.",
+  "@settingHintInstanceOldRecordsDays": {
+    "description": "Setting of the installation instance.old_records_days: what it decides"
+  },
   "settingHintKpiCapacityRangeDays": "Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -85255,6 +85263,10 @@
   "settingLabelInstanceNewBusinesses": "New businesses on this server",
   "@settingLabelInstanceNewBusinesses": {
     "description": "Setting of the installation instance.new_businesses: its name"
+  },
+  "settingLabelInstanceOldRecordsDays": "Days until the owner is asked about the old records",
+  "@settingLabelInstanceOldRecordsDays": {
+    "description": "Setting of the installation instance.old_records_days: its name"
   },
   "settingLabelKpiCapacityRangeDays": "Capacity figure range",
   "@settingLabelKpiCapacityRangeDays": {

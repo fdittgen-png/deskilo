@@ -24,7 +24,7 @@ function fakeService(opts: {
       args: Record<string, unknown>,
     ): Promise<{ data: unknown; error: unknown }> {
       calls.push({ fn, args });
-      if (fn === "invoice_originals_sweep_claim_v1") {
+      if (fn === "invoice_originals_sweep_claim_v1" || fn === "business_old_files_claim_v1") {
         return Promise.resolve({ data: opts.claim, error: null });
       }
       if (fn === "maintenance_finish_v1") {
@@ -201,4 +201,21 @@ Deno.test("#4412 maintenance: a thrown error answers the envelope and no interna
   } finally {
     console.error = saved;
   }
+});
+
+Deno.test("the files of a deleted business go bucket by bucket, and one that fails is named", async () => {
+  const fake = fakeService({
+    claim: [{ lease_token: "t", files: [{ bucket: "floor-plans", name: "b/plan.png" }, { bucket: "bank-statements", name: "b/one.csv" }] }],
+    remove: (paths) => ({ data: [], error: paths[0].endsWith(".csv") ? "down" : null }),
+  });
+  const { status, body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
+  assertEquals(status, 200);
+  assertEquals(fake.removals, [["floor-plans", "b/plan.png"], ["bank-statements", "b/one.csv"]]);
+  assertEquals([body.candidates, body.removed, body.failures], [2, 1, 1]);
+});
+
+Deno.test("another run holds the files: nothing is removed", async () => {
+  const fake = fakeService({ claim: [] });
+  const { body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
+  assertEquals([body.skipped, fake.removals], ["leased", []]);
 });

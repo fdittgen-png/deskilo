@@ -53,6 +53,8 @@
   "businessRestMovedWhy": "Ce serveur a laissé partir l’entreprise. Elle ne reprend ici qu’avec le code que donne le nouveau serveur en rendant la copie.",
   "businessMovePassAction": "Passe pour la ligne de commande",
   "businessMovePassText": "Les étapes d’un déménagement entre deux serveurs demandent ce passe. Il est valable 15 minutes et n’est montré qu’une fois. Ne le donnez à personne : avec lui, l’outil agit en votre nom.",
+  "settingLabelInstanceOldRecordsDays": "Jours avant de demander au propriétaire ce que deviennent les anciennes données",
+  "settingHintInstanceOldRecordsDays": "Quand une entreprise est partie sur un autre serveur, ses données restent ici, fermées. Après ces jours, son propriétaire est invité à dire si elles peuvent être supprimées. Sans un oui, elles restent.",
   "settingLabelInstanceMoveRestMinutes": "Minutes de repos d’une entreprise avant sa dernière copie",
   "settingHintInstanceMoveRestMinutes": "Une entreprise qui déménage vers un autre serveur se repose ce temps avant sa dernière copie. Un envoi de fichier permis avant le repos peut encore finir pendant ce temps.",
   "searchWordsSettingInstanceMoveRest": "déménagement, autre serveur, dernière copie, repos",

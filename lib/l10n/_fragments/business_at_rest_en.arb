@@ -275,6 +275,14 @@
   "@businessMovePassText": {
     "description": "Under the pass for the command line"
   },
+  "settingLabelInstanceOldRecordsDays": "Days until the owner is asked about the old records",
+  "@settingLabelInstanceOldRecordsDays": {
+    "description": "Setting of the installation instance.old_records_days: its name"
+  },
+  "settingHintInstanceOldRecordsDays": "After a business has moved to another server, its records stay here, closed. After these days its owner is asked whether they may be deleted. Without a yes they stay.",
+  "@settingHintInstanceOldRecordsDays": {
+    "description": "Setting of the installation instance.old_records_days: what it decides"
+  },
   "settingLabelInstanceMoveRestMinutes": "Minutes a business rests before its last copy",
   "@settingLabelInstanceMoveRestMinutes": {
     "description": "Setting of the installation instance.move_rest_minutes: its name"

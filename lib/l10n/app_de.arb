@@ -14926,6 +14926,7 @@
   "instanceJobNameMembershipFactTick": "Den Heimatservern der Personen ihre Mitgliedschaften melden",
   "instanceJobNameMembershipSnapshotTick": "Mitgliedschaften mit den Heimatservern der Personen abgleichen",
   "instanceJobNameMoveBefore": "Leeren, was zum Rückgängigmachen nach einem Umzug aufbewahrt wurde",
+  "instanceJobNameOldRecords": "Nach den alten Daten eines umgezogenen Betriebs fragen und sie löschen",
   "instanceJobNamePaymentReconcile": "Klären, was aus offenen Online-Zahlungen wurde",
   "instanceJobNamePaymentReminders": "Zahlungserinnerungen senden",
   "instanceJobNameReminderReconcile": "Klären, ob Zahlungserinnerungen angekommen sind",
@@ -32007,6 +32008,7 @@
   "settingHintInstanceMaxBusinesses": "Wie viele Betriebe dieser Server aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.",
   "settingHintInstanceMoveRestMinutes": "So lange ruht ein Betrieb, der auf einen anderen Server umzieht, bevor seine letzte Kopie entsteht. In dieser Zeit kann ein Hochladen, das vorher erlaubt wurde, noch enden.",
   "settingHintInstanceNewBusinesses": "Ob dieser Server neue Betriebe aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.",
+  "settingHintInstanceOldRecordsDays": "Nach dem Umzug auf einen anderen Server bleiben die Daten eines Betriebs hier geschlossen liegen. Nach diesen Tagen wird sein Inhaber gefragt, ob sie gelöscht werden dürfen. Ohne ein Ja bleiben sie.",
   "settingHintKpiCapacityRangeDays": "Von der Plattform festgelegt: der längste Zeitraum, den eine Kapazitätskennzahl abdecken darf. Er begrenzt die Abfrage.",
   "@settingHintKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting hint."
@@ -32422,6 +32424,7 @@
   "settingLabelInstanceMaxBusinesses": "Betriebe auf diesem Server",
   "settingLabelInstanceMoveRestMinutes": "Minuten, die ein Betrieb vor seiner letzten Kopie ruht",
   "settingLabelInstanceNewBusinesses": "Neue Betriebe auf diesem Server",
+  "settingLabelInstanceOldRecordsDays": "Tage, bis der Inhaber nach den alten Daten gefragt wird",
   "settingLabelKpiCapacityRangeDays": "Zeitraum der Kapazitätskennzahl",
   "@settingLabelKpiCapacityRangeDays": {
     "description": "#2487 settings: Setting label."

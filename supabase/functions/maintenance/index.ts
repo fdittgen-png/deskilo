@@ -133,11 +133,51 @@ export async function sweepInvoiceOriginals(
   };
 }
 
+/** The stored files of businesses that moved and whose rows are gone: up to a thousand a run, null when another run holds the lease. */
+export async function removeOldRecordsFiles(
+  service: Db,
+): Promise<JobResult & { lease?: string } | null> {
+  const claimed = await service.rpc("business_old_files_claim_v1", {
+    p_lease_seconds: LEASE_SECONDS,
+  });
+  if (claimed.error) throw new Error("claim_failed");
+  const one = ((claimed.data ?? []) as Array<
+    { lease_token: string; files: Array<{ bucket: string; name: string }> }
+  >)[0];
+  if (!one) return null;
+  const byBucket = new Map<string, string[]>();
+  for (const f of one.files ?? []) {
+    byBucket.set(f.bucket, [...(byBucket.get(f.bucket) ?? []), f.name]);
+  }
+  const failures: Failure[] = [];
+  let removed = 0;
+  for (const [bucket, names] of byBucket) {
+    for (let i = 0; i < names.length; i += REMOVE_BATCH) {
+      const batch = names.slice(i, i + REMOVE_BATCH);
+      let error: unknown = "unreachable";
+      try {
+        error = (await service.storage.from(bucket).remove(batch)).error;
+      } catch {
+        // stays "unreachable": the next night asks again
+      }
+      if (error) {
+        for (const item of batch) failures.push({ item, reason: "remove_failed" });
+      } else removed += batch.length;
+    }
+  }
+  return {
+    lease: one.lease_token,
+    counts: { candidates: (one.files ?? []).length, removed },
+    failures,
+  };
+}
+
 const JOBS: Record<
   string,
   (service: Db) => Promise<(JobResult & { lease?: string }) | null>
 > = {
   "invoice-originals-sweep": sweepInvoiceOriginals,
+  "old-records-files": removeOldRecordsFiles,
 };
 
 export async function handle(

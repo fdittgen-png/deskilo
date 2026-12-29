@@ -29764,6 +29764,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Empty what was kept to undo a wrong arrival after a move';
 
   @override
+  String get instanceJobNameOldRecords =>
+      'Ask about and delete the old records of a business that moved';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Find out what became of open online payments';
 
@@ -63946,6 +63950,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.';
 
   @override
+  String get settingHintInstanceOldRecordsDays =>
+      'After a business has moved to another server, its records stay here, closed. After these days its owner is asked whether they may be deleted. Without a yes they stay.';
+
+  @override
   String get settingHintKpiCapacityRangeDays =>
       'Fixed by the platform: the longest period one capacity figure may cover. It bounds the query.';
 
@@ -64779,6 +64787,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get settingLabelInstanceNewBusinesses =>
       'New businesses on this server';
+
+  @override
+  String get settingLabelInstanceOldRecordsDays =>
+      'Days until the owner is asked about the old records';
 
   @override
   String get settingLabelKpiCapacityRangeDays => 'Capacity figure range';
