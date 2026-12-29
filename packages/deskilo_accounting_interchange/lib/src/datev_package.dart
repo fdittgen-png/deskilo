@@ -18,6 +18,7 @@ import 'datev_debtors.dart';
 import 'datev_fields.dart';
 import 'datev_problem.dart';
 import 'datev_stammdaten.dart';
+import 'datev_till.dart';
 import 'datev_writer.dart';
 
 /// What one DATEV export is built from: the request of the year with the
@@ -56,9 +57,9 @@ class DatevPackageRequest {
   final Map<String, String> memberNumbers;
   final Map<String, String> memberNames;
 
-  /// The purchases side the posting engine made, for a space that keeps a
-  /// local book; null when none was read (the export then has no supplier
-  /// rows).
+  /// The purchases side the posting engine made, and with it the entries of
+  /// the till, for a space that keeps a local book; null when none was read
+  /// (the export then has neither supplier rows nor the till's).
   final DatevPurchases? purchases;
   final int rowsPerBatch;
 }
@@ -125,15 +126,22 @@ DatevPackage buildDatevPackage(DatevPackageRequest p) {
   if (creditors.problems.isNotEmpty) {
     return DatevPackage._(problems: creditors.problems);
   }
+  final till = DatevTill.of(
+    purchases?.postings ?? const [],
+    accounts: r.accounts,
+    customers: '${p.debtorBase}',
+    members: debtors.accounts,
+  );
+  if (till.problems.isNotEmpty) return DatevPackage._(problems: till.problems);
   final detailed = r
       .withDebtors(debtors.accounts)
-      .withSupplierBookings(creditors.bookings);
+      .withSupplierBookings([...creditors.bookings, ...till.bookings]);
   final writer = datevWriterOf(detailed);
   final problems = [
     ..._taxProblems(r),
     ..._accountProblems(
       writer.bookings,
-      {...debtors.accounts.values, ...creditors.parties.keys},
+      {...debtors.accounts.values, ...creditors.parties.keys, ...till.customers.keys},
       r.accountLength,
     ),
     ..._referenceProblems(writer),
@@ -194,6 +202,7 @@ DatevPackage buildDatevPackage(DatevPackageRequest p) {
       for (final MapEntry(key: account, value: party)
           in creditors.parties.entries)
         if (used.contains(account)) account: party,
+      ...till.customers,
     },
     (
       generatedAt: r.generatedAt,

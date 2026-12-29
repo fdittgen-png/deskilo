@@ -387,6 +387,7 @@ class DatevDetail {
 
   /// The posting engine's purchases entries as rows against each
   /// supplier's Kreditor: bills, credit notes and their payments.
+  /// The rows of the till come behind them.
   final List<DatevBooking> supplierBookings;
 
   /// The Debitor of each member, by member id.
