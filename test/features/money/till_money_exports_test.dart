@@ -5,7 +5,6 @@
 // from the drawer. Each entry is whole and on its accounts, and the bill never
 // lies on the bank.
 import 'package:deskilo/core/vat/tax_reference_active.dart';
-import 'package:deskilo/features/money/application/generic_journal_export.dart';
 import 'package:deskilo/features/money/domain/accounting_format.dart';
 import 'package:deskilo/features/money/domain/accounting_journals.dart';
 import 'package:deskilo/features/money/domain/bc_journal_xlsx.dart';
