@@ -18,6 +18,8 @@ import 'datev_debtors.dart';
 import 'datev_fields.dart';
 import 'datev_problem.dart';
 import 'datev_stammdaten.dart';
+import 'datev_till.dart';
+import 'datev_till_payments.dart';
 import 'datev_writer.dart';
 
 /// What one DATEV export is built from: the request of the year with the
@@ -32,6 +34,7 @@ class DatevPackageRequest {
     this.memberNumbers = const {},
     this.memberNames = const {},
     this.purchases,
+    this.laterPayments = const [],
     this.rowsPerBatch = DatevFormatRules.rowsPerBatch,
   });
 
@@ -56,10 +59,14 @@ class DatevPackageRequest {
   final Map<String, String> memberNumbers;
   final Map<String, String> memberNames;
 
-  /// The purchases side the posting engine made, for a space that keeps a
-  /// local book; null when none was read (the export then has no supplier
-  /// rows).
+  /// The purchases side the posting engine made, and with it the entries of
+  /// the till, for a space that keeps a local book; null when none was read
+  /// (the export then has neither supplier rows nor the till's).
   final DatevPurchases? purchases;
+
+  /// The books' entries of the days on which an invoice of the year was paid
+  /// outside the period of [purchases]: only the payments at the till are used.
+  final List<Posting> laterPayments;
   final int rowsPerBatch;
 }
 
@@ -98,6 +105,33 @@ String _batchName(DatevJournal journal, String name) => switch (journal) {
   DatevJournal.purchases => 'Eingang $name',
 };
 
+/// The till of [p]'s books. Its customers have the Debitor of counter 0, which
+/// no member of a series that starts at 1 holds; a customer of [reversals] is
+/// asked as well as a member of the year.
+DatevTill _tillOf(DatevPackageRequest p, DatevDebtors debtors, DatevTillReversals reversals) => DatevTill.of(
+  p.purchases?.postings ?? const [],
+  accounts: p.request.accounts,
+  customers: '${p.debtorBase}',
+  holders: {
+    for (final MapEntry(key: member, value: account) in debtors.accounts.entries) account: debtors.parties[member]!.name,
+    for (final MapEntry(key: account, value: party) in reversals.customers.entries) account: party.name,
+  },
+);
+
+/// The payments of invoices taken back at the till, in [p]'s books.
+DatevTillReversals _reversalsOf(DatevPackageRequest p, DatevDebtors debtors) => DatevTillReversals.of(
+  p.purchases?.postings ?? const [],
+  invoices: p.request.invoices,
+  parties: p.purchases?.parties ?? const {},
+  debtors: debtors,
+  debtorOf: (number) => datevDebtorOf(
+    number,
+    sequence: p.memberSequence,
+    base: p.debtorBase,
+    accountLength: p.request.accountLength,
+  ),
+);
+
 DatevPackage buildDatevPackage(DatevPackageRequest p) {
   final r = p.request;
   final header = _numberProblems(r);
@@ -122,18 +156,22 @@ DatevPackage buildDatevPackage(DatevPackageRequest p) {
     purchases ?? const DatevPurchases(creditorBase: 0),
     accountLength: r.accountLength,
   );
-  if (creditors.problems.isNotEmpty) {
-    return DatevPackage._(problems: creditors.problems);
-  }
+  final reversals = _reversalsOf(p, debtors);
+  final till = _tillOf(p, debtors, reversals);
+  final stopped = [...creditors.problems, ...till.problems, ...reversals.problems];
+  if (stopped.isNotEmpty) return DatevPackage._(problems: stopped);
   final detailed = r
       .withDebtors(debtors.accounts)
-      .withSupplierBookings(creditors.bookings);
+      .withSupplierBookings(
+        [...creditors.bookings, ...till.bookings, ...reversals.bookings],
+        tillReceipts: DatevTillReceipts.of([...?purchases?.postings, ...p.laterPayments]),
+      );
   final writer = datevWriterOf(detailed);
   final problems = [
     ..._taxProblems(r),
     ..._accountProblems(
       writer.bookings,
-      {...debtors.accounts.values, ...creditors.parties.keys},
+      {...debtors.accounts.values, ...creditors.parties.keys, ...till.customers.keys, ...reversals.customers.keys},
       r.accountLength,
     ),
     ..._referenceProblems(writer),
@@ -194,6 +232,8 @@ DatevPackage buildDatevPackage(DatevPackageRequest p) {
       for (final MapEntry(key: account, value: party)
           in creditors.parties.entries)
         if (used.contains(account)) account: party,
+      ...till.customers,
+      ...reversals.customers,
     },
     (
       generatedAt: r.generatedAt,

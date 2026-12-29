@@ -391,6 +391,7 @@ Sie möchten wissen, wen Sie wofür ansprechen. Drei Personen können beteiligt 
 - Administratoren handeln im Rahmen der Berechtigungen, die der Inhaber ihnen in der [Rollenmatrix](Benutzerhandbuch#die-rollenmatrix) gegeben hat.
 - Steht in einem Abschnitt **Der Serverbetreiber**, kann die App es von Ihrem Bildschirm aus nicht erledigen.
 - Betreiben Sie einen eigenen Server und möchte sich ein Unternehmen dort mit einem Unternehmen auf einem anderen Server verbinden, braucht Ihr Server zuerst ein Geheimnis und zwei Funktionen: [die Schritte für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (auf Englisch). Danach nennt der Betreiber jedes Servers den anderen in der [Diagnose](Benutzerhandbuch#diagnose) unter **Betriebe**. Was die Unternehmen dann tun, steht unter [Mit einem Unternehmen auf einem anderen Server verbinden](Benutzerhandbuch#mit-einem-unternehmen-auf-einem-anderen-server-verbinden).
+- Ob der Server seine regelmäßige Arbeit erledigt, etwa Erinnerungen und Rechnungen, steht in der Diagnose unter **Aufträge**: [Die Aufträge der Installation](Benutzerhandbuch#die-aufträge-der-installation).
 
 **Siehe auch:** [Festlegen, wer was darf](Benutzerhandbuch#die-rollenmatrix) · [Berechtigungen für Deployments](Benutzerhandbuch#wer-ausrollen-und-auf-die-echte-seite-darf)
 

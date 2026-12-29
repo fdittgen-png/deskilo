@@ -346,7 +346,7 @@ class GenericJournalExport {
       journal.postings,
       year: journal.year,
       accountNames: journal.accountNames,
-      parties: {...parties, ...journal.parties},
+      parties: {...withTillCustomers(opening.postings, parties), ...journal.parties},
       functionalCurrency: journal.functionalCurrency,
       opening: opening.postings,
       accountTypes: journal.accountTypes,
@@ -438,7 +438,7 @@ class GenericJournalExport {
           periods[i],
           local,
           chart: chart,
-          parties: parties,
+          parties: withTillCustomers(sets[i].postings, parties),
           unreadableAccounts: unreadableAccounts,
         ),
     ];

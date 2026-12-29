@@ -293,6 +293,14 @@ What was decided:
 
 What holds it: `supabase/tests/database/1488_room_for_businesses.sql` (the number, the pair, the notices, the rights) and `scripts/room_for_businesses_race.sh` (two creations at once and one place left).
 
+## What the jobs of a server did, and who reads it
+
+A job the database runs by itself keeps one row in `maintenance_runs`: when it began and ended, how many records it did, and which it could not do, each with its kind, its id, a word for the reason and since when. A name or an amount never stands there. The same failures renew the latest row instead of adding one, so a job that runs every minute does not fill the table.
+
+The operator reads it together with the history of `pg_cron`, on the Diagnostics page (Jobs) and in the check of the installation. Both ask one function, `jobs_state`: it takes the list of jobs from `scheduled_jobs()`, looks at the newest 60,000 runs of the history (more than two days, by its key) and calls a job late when no run began for twice the time between two runs. Nobody else reads it: `instance_jobs_v1()` refuses everybody but the operator.
+
+What holds it: `supabase/tests/database/1502_the_operator_sees_the_jobs.sql` (each state, the rights, the reading by the key) and `test/core/instance/installation_job_words_test.dart` (the list is what the migrations schedule, and each job has its words).
+
 ## What is still NOT held, and needs a device
 
 Plainly, so that nothing above is read as more than it is:

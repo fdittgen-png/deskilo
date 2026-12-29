@@ -633,5 +633,81 @@
   "acctKindBankIncome": "Income from a bank movement",
   "@acctKindBankIncome": {
     "description": "Accounting: the posting kind of an income booked from a movement of the bank, without an invoice."
+  },
+  "bookRoleCash": "Cash in the till",
+  "@bookRoleCash": {
+    "description": "Accounting: the role of the account of the cash in the drawer of the till."
+  },
+  "bookRoleCardReceipts": "Card receipts on their way",
+  "@bookRoleCardReceipts": {
+    "description": "Accounting: the role of the account of what was paid by card or another way at the till and has not reached the bank yet."
+  },
+  "bookRoleCashDifference": "Cash differences",
+  "@bookRoleCashDifference": {
+    "description": "Accounting: the role of the account of what a count of the drawer found more or less than expected."
+  },
+  "bookQualifierOther": "other ways of paying",
+  "@bookQualifierOther": {
+    "description": "Accounting: after a role, as in \"Card receipts on their way · other ways of paying\"."
+  },
+  "bookQualifierCashDeposit": "cash brought to the bank",
+  "@bookQualifierCashDeposit": {
+    "description": "Accounting: after the role of money in transit: cash taken from the drawer to the bank."
+  },
+  "bookQualifierSupplierBill": "purchase paid from the drawer",
+  "@bookQualifierSupplierBill": {
+    "description": "Accounting: after the role of money in transit: a purchase with a document, paid from the drawer."
+  },
+  "bookQualifierRefusedSale": "cash of a refused sale",
+  "@bookQualifierRefusedSale": {
+    "description": "Accounting: after the role of money in transit: cash in the drawer of a sale made offline and refused afterwards."
+  },
+  "acctKindTillDay": "Day at the till",
+  "@acctKindTillDay": {
+    "description": "Accounting: the posting kind of the sales of a closed day at the till."
+  },
+  "acctKindTillCorrection": "Correction at the till",
+  "@acctKindTillCorrection": {
+    "description": "Accounting: the posting kind of the correction of a sale at the till."
+  },
+  "acctKindTillRefund": "Paid back at the till",
+  "@acctKindTillRefund": {
+    "description": "Accounting: the posting kind of money given back for a sale at the till."
+  },
+  "acctKindTillPayment": "Invoice paid at the till",
+  "@acctKindTillPayment": {
+    "description": "Accounting: the posting kind of the payment of an invoice at the till that was taken back later."
+  },
+  "acctKindTillPaymentReversed": "Payment at the till taken back",
+  "@acctKindTillPaymentReversed": {
+    "description": "Accounting: the posting kind of a payment of an invoice taken back at the till."
+  },
+  "acctTillReceipts": "{count, plural, one{{count} receipt, {first}} other{{count} receipts, {first} to {last}}}",
+  "@acctTillReceipts": {
+    "description": "Accounting: the till receipts an entry of the books sums up, after its number and kind.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "first": {
+        "type": "String"
+      },
+      "last": {
+        "type": "String"
+      }
+    }
+  },
+  "acctTillSoldOn": "sold on {day}",
+  "@acctTillSoldOn": {
+    "description": "Accounting: the day of a sale at the till that is booked on a later day, after the number and kind of its entry.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bookRoleCashReason": "Cash reason",
+  "@bookRoleCashReason": {
+    "description": "Accounting: the entry kind of cash put into or taken out of the drawer for a reason that has an account of its own; the reason follows it."
   }
 }

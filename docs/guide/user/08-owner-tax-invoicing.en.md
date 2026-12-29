@@ -1884,6 +1884,19 @@ Some countries say where a business keeps its books, and you want to know what t
 - Canada keeps books in Canada unless the CRA authorises another place; Germany keeps electronic books in the EU. The tile warns when the declared country does not fit.
 - A British, Irish, Canadian or US archive carries its tables with a `tables/README.txt` that describes every table and column in English, and says where the records are kept.
 
+**The till in the books**
+
+- A day at the till stands in the books once its day report exists: one entry with the cash, the card receipts, the sales, their tax and a difference in the count. A till without sessions has no day report: its sales are booked when the day is over. **A day that is not closed is not in the books**; **Does the period add up?** names it with its till.
+- A sale is booked on its own day, also when the session is closed after midnight. A correction, and money given back in another way than in cash from the drawer, are entries of their own on the day they were made.
+- **The accounts.** The till needs up to three, and only when an entry uses them: **Cash in the till**, **Card receipts on their way** and **Cash differences**. The suggested chart fills in the numbers the sources of your country agree on. You choose the account yourself in Italy and Canada for all three, in Spain and the Netherlands for card receipts, in Belgium for cash differences, in Luxembourg and Portugal for card receipts and cash differences. An export that needs an account you have not chosen names it.
+- **Card receipts** stay on their account until the payout of the provider is booked.
+- **An invoice paid at the till** is booked to the cash or to the card receipts, not to the bank. DATEV without a book in the app is the exception: it books such an invoice to the bank.
+- **Cash put in or taken out** goes to the account of its cash reason. Set it on **Master data** › **Cash reasons**, in the field **Account in the books**, with the day it holds from. Any account but revenue is possible, so an owner's withdrawal can go to equity. Without an account the money waits on money in transit; an expense without an account is booked as a cost.
+- **Money in transit** also holds the money brought to the bank, a purchase paid from the drawer with its document, and the cash of a refused sale. Money brought to the bank stays there: it cannot be matched with the movement at the bank. A bill paid from the drawer stays open as well. **Does the period add up?** names what is left there, with its reason and sum.
+- **In the files.** Sage 50 gets the day as journal lines without a tax code, so Sage's own VAT return does not hold the tax of the till. SAF-T for Luxembourg refuses a period with card receipts or a cash difference at the till, and says which account has no place in the official list.
+- **Over a connection** a payment is sent whole or not at all. An invoice paid part in cash and part by card is not sent: the app says to enter it by hand. Until the operator has updated the server part of the connection, the entries of the till and the payments through the till or a payment provider wait: **Transfers** says so on each of them, and you deliver the period again afterwards.
+- **The VAT return and the French sales report leave the sales at the till out.** They say how many there are and what they come to.
+
 **See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
 
 <!-- anchor: user.invoicing.accounting-state -->

@@ -25,4 +25,22 @@ String postingKindLabel(AppLocalizations l10n, PostingKind kind) =>
       PostingKind.bankCost => l10n.acctKindBankCost,
       PostingKind.bankIncome => l10n.acctKindBankIncome,
       PostingKind.reimbursement => l10n.acctKindReimbursement,
+      PostingKind.tillDay => l10n.acctKindTillDay,
+      PostingKind.tillCorrection => l10n.acctKindTillCorrection,
+      PostingKind.tillRefund => l10n.acctKindTillRefund,
+      PostingKind.tillPayment => l10n.acctKindTillPayment,
+      PostingKind.tillPaymentReversed => l10n.acctKindTillPaymentReversed,
     };
+
+/// What the till adds to the text of the entry [p]: the receipts it sums up and
+/// the day of the sale when it is booked later, each after a comma. '' for an
+/// entry that has neither.
+String postingTillText(AppLocalizations l10n, Posting p) => [
+  if (p.receipts case final r?) ', ${l10n.acctTillReceipts(r.count, r.first, r.last)}',
+  if (p.soldOn case final day?) ', ${l10n.acctTillSoldOn(dmy(day, separator: '.'))}',
+].join();
+
+/// The text of the entry [p] in a file: its number, its event and what the till
+/// adds.
+String postingText(AppLocalizations l10n, Posting p) =>
+    '${p.documentNumber} ${postingKindLabel(l10n, p.kind)}${postingTillText(l10n, p)}';

@@ -9,7 +9,9 @@
   "acctDeliverRefused": "Le logiciel comptable a refusé cette société : {detail}.",
   "acctDeliverNotConnected": "Cette connexion est déconnectée : reconnectez-la, puis envoyez.",
   "acctDeliverFailed": "L'envoi n'a pas abouti. Rien de plus n'a été envoyé ; réessayez plus tard.",
-  "acctDeliverInFlight": "Encore en cours d'envoi par une autre exécution : {count}. Réessayez dans quelques minutes.",
+  "acctDeliveryWaiting": "En attente d'une mise à jour",
+  "acctDeliveryWaitsForServer": "En attente : la partie serveur de cette connexion (accounting-connect) n'est pas encore à jour. Rien n'a été envoyé. Dès que l'exploitant l'a mise à jour, envoyez de nouveau la période.",
+  "acctDeliverInFlight": "Non envoyées cette fois : {count}. Une autre exécution les envoie encore, ou elles attendent une mise à jour du serveur ; la liste des transferts le précise.",
   "acctDeliverReasonNothingSent": "{reason} Rien n'a été envoyé.",
   "acctDeliverReasonStoppedAt": "{reason} Arrêté à {month}. Envoyées avant : {count}."
 }

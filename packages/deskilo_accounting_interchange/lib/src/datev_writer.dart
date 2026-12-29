@@ -407,25 +407,25 @@ class DatevWriter {
   void _bookMoney(Invoice invoice, InvoiceMatch match) {
     final customer = _customer(invoice.memberId);
     for (final money in moneyMovesOf(invoice, match)) {
-      book(DatevBooking(
-        cents: money.cents,
-        debit: money.out ? customer : accounts.bank,
-        credit: money.out ? accounts.bank : customer,
-        date: money.on,
-        documentRef: invoice.number,
-        text: withReceivedOn(
-          '${money.out ? 'Erstattung' : 'Zahlung'} ${invoice.number}',
-          money.receipt?.receivedOn,
-          'eingegangen',
-          max: DatevFormatRules.textLength,
-        ),
-        invoice: invoice,
-        // A receipt told on its own names its own bank line, never the match's.
-        bankInfo: switch (money.receipt) {
-          null => datevBankInfo(match),
-          final r => datevBankInfoOf(r.valueDate, r.bankReference ?? ''),
-        },
-      ));
+      for (final (:account, :cents) in detail.tillReceipts.accountsOf(invoice.id, money, bank: accounts.bank)) {
+        book(DatevBooking(
+          cents: cents,
+          debit: money.out ? customer : account,
+          credit: money.out ? account : customer,
+          date: money.on,
+          documentRef: invoice.number,
+          text: withReceivedOn(
+            '${money.out ? 'Erstattung' : 'Zahlung'} ${invoice.number}',
+            money.receipt?.receivedOn,
+            'eingegangen',
+            max: DatevFormatRules.textLength,
+          ),
+          invoice: invoice,
+          bankInfo: datevBankInfoOfMove(match, money),
+          // Money of the till stands beside the bank's, as in the books.
+          journal: DatevJournal.bank,
+        ));
+      }
     }
   }
 

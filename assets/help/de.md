@@ -5088,6 +5088,8 @@ Eine Zählung, die vom erwarteten Bargeld abweicht, wird nur mit ihrem Grund ges
 
 **Bargeldgründe**. Die Gründe stehen unter **Stammdaten** › **Bargeldgründe**, wo sie bearbeitet, wer die Kassen einrichten darf. Jeder Betrieb hat **Wechselgeld**, **Ausgabe**, **Zählfehler** und **Sonstiges**, von der App in jeder Sprache benannt. **Grund hinzufügen** legt einen eigenen mit seinem **Namen** (wie Sie ihn tippen) an und mit dem, wofür er **Verwendet für** wird: **Einlage**, **Entnahme** oder eine **Zähldifferenz**. Ein Grund mit **Archiviert** wird nicht mehr angeboten; die mit ihm erfassten Bewegungen behalten ihn. Die Gründe, die ein Betrieb früher als eine Liste tippte, wurden einmal zu seinen Gründen, seine eigenen Wörter so, wie er sie tippte. Ist die Funktion **Bargeldgründe** aus, bietet die Kasse die Gründe weiter an, wie sie sind, und keiner wird bearbeitet. Ein Grund kann auch für einen **Geänderter Preis** oder eine **Abweichung bei der Bestandszählung** dienen: **Kulanz** und **Beschädigt** kommen für einen geänderten Preis, und **Zählfehler** und **Sonstiges** dienen auch der Bestandszählung. Ist **Gründe für Bestandszählungen** eingeschaltet, nennt eine abweichende Zählung einen davon unter **Grund** neben ihren Worten.
 
+**Wohin das Geld in den Büchern geht.** Wer die Konten der Bücher festlegt, sieht beim Grund für eine Ein- oder Auszahlung das Feld **Konto in den Büchern**. Dort steht **Geld unterwegs**, bis Sie ein Konto wählen; führen mehrere Standorte Bücher, wird jeder gefragt. Erlöskonten stehen nicht zur Wahl, weil dieses Geld kein Verkauf ist. Eine Änderung gilt ab dem Tag, den Sie festlegen; er liegt nach dem letzten abgeschlossenen Zeitraum.
+
 #### Tagesabschluss
 
 **Tagesabschluss.** Wer die Finanzen sehen darf, öffnet **Tagesabschluss** in der Kassenschublade und tippt auf **Tag abschließen**, sobald jede Kasse geschlossen ist (eine noch offene Kasse wird genannt und verweigert den Abschluss). Die geschlossenen Sitzungen des Tages werden zu einem nummerierten Bericht: jede Sitzung mit Erwartetem, Gezähltem, Differenz und Grund, die Einnahmen nach Zahlungsart und Steuersatz, das ein- und entnommene Bargeld, die Erstattungen und der Bereich der Belegnummern. **Abgeschlossene Tage** listet die bereits erstellten Berichte; ein abgeschlossener Tag wird nie geändert. Das ist die eigene Aufzeichnung des Betriebs; den rechtlichen Inhalt, den ein Land vom Tagesabschluss verlangt, liefert ein eigenes Modul.
@@ -10229,6 +10231,19 @@ Manche Länder schreiben vor, wo ein Unternehmen seine Bücher aufbewahrt, und S
 - Kanada verlangt die Bücher in Kanada, außer die CRA genehmigt einen anderen Ort; Deutschland verlangt elektronische Bücher in der EU. Die Kachel warnt, wenn das angegebene Land nicht passt.
 - Ein britisches, irisches, kanadisches oder US-Archiv enthält seine Tabellen mit einer `tables/README.txt`, die jede Tabelle und Spalte auf Englisch beschreibt und sagt, wo die Aufzeichnungen aufbewahrt werden.
 
+**Die Kasse in den Büchern**
+
+- Ein Tag an der Kasse steht in den Büchern, sobald es seinen Tagesbericht gibt: eine Buchung mit dem Bargeld, den Kartenzahlungen, den Verkäufen, ihrer Steuer und einer Differenz beim Zählen. Eine Kasse ohne Sitzungen hat keinen Tagesbericht: Ihre Verkäufe werden gebucht, wenn der Tag vorbei ist. **Ein Tag, der nicht abgeschlossen ist, steht nicht in den Büchern**; **Geht der Zeitraum auf?** nennt ihn mit seiner Kasse.
+- Ein Verkauf wird an seinem eigenen Tag gebucht, auch wenn die Sitzung nach Mitternacht geschlossen wird. Eine Korrektur und Geld, das anders als bar aus der Kasse zurückgegeben wird, sind eigene Buchungen an dem Tag, an dem sie geschehen sind.
+- **Die Konten.** Die Kasse braucht bis zu drei, und nur wenn eine Buchung sie verwendet: **Kasse**, **Kartenzahlungen unterwegs** und **Kassendifferenzen**. Der vorgeschlagene Kontenplan trägt die Nummern ein, über die sich die Quellen Ihres Landes einig sind. Selbst wählen Sie das Konto in Italien und Kanada für alle drei, in Spanien und den Niederlanden für die Kartenzahlungen, in Belgien für die Kassendifferenzen, in Luxemburg und Portugal für Kartenzahlungen und Kassendifferenzen. Ein Export, der ein nicht gewähltes Konto braucht, nennt es.
+- **Kartenzahlungen** bleiben auf ihrem Konto, bis die Auszahlung des Anbieters gebucht ist.
+- **Eine an der Kasse bezahlte Rechnung** wird auf die Kasse oder die Kartenzahlungen gebucht, nicht auf die Bank. Die Ausnahme ist DATEV ohne Buch in der App: Dort wird eine solche Rechnung auf die Bank gebucht.
+- **Bargeld, das eingelegt oder entnommen wird,** geht auf das Konto seines Bargeldgrunds. Legen Sie es unter **Stammdaten** › **Bargeldgründe** im Feld **Konto in den Büchern** fest, mit dem Tag, ab dem es gilt. Jedes Konto außer einem Erlöskonto ist möglich, eine Privatentnahme kann also auf das Eigenkapital gehen. Ohne Konto wartet das Geld auf dem Konto für Geld unterwegs; eine Ausgabe ohne Konto wird als Aufwand gebucht.
+- **Geld unterwegs** enthält auch das zur Bank gebrachte Geld, einen mit Beleg aus der Kasse bezahlten Einkauf und das Bargeld eines abgelehnten Verkaufs. Zur Bank gebrachtes Geld bleibt dort: Es lässt sich der Bewegung bei der Bank nicht zuordnen. Auch eine aus der Kasse bezahlte Eingangsrechnung bleibt offen. **Geht der Zeitraum auf?** nennt mit Grund und Summe, was dort übrig ist.
+- **In den Dateien.** Sage 50 erhält den Tag als Journalzeilen ohne Steuerschlüssel; die Umsatzsteuererklärung von Sage enthält die Steuer der Kasse deshalb nicht. SAF-T für Luxemburg lehnt einen Zeitraum mit Kartenzahlungen oder einer Kassendifferenz an der Kasse ab und sagt, welches Konto in der amtlichen Liste keinen Platz hat.
+- **Über eine Verbindung** wird eine Zahlung ganz oder gar nicht gesendet. Eine Rechnung, die teils bar und teils mit Karte bezahlt wurde, wird nicht gesendet: Die App sagt, dass Sie sie von Hand eintragen. Solange der Betreiber den Serverteil der Verbindung nicht aktualisiert hat, warten die Buchungen der Kasse und die Zahlungen an der Kasse oder über einen Zahlungsdienst: **Übertragungen** sagt es bei jeder davon, und danach übertragen Sie den Zeitraum erneut.
+- **Die Umsatzsteuererklärung und die französische Umsatzmeldung lassen die Verkäufe an der Kasse aus.** Sie sagen, wie viele es sind und welche Summe sie ergeben.
+
 **Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](help:user.invoicing.transfers)
 
 ### Neue Buchhaltungsarbeit stoppen
@@ -10696,6 +10711,7 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 3. **Leistung** listet die im gewählten Zeitraum (letzter Tag, letzte Woche oder letzte zwei Wochen) geöffneten Formulare, die langsamsten zuerst: wie oft jedes geöffnet wurde, wie lange es meist zum Anzeigen brauchte und wie lange die langsamen Öffnungen dauerten.
 4. Tippen Sie auf ein Formular, um zu sehen, wo seine Zeit blieb: die geladenen Daten, die Serveraufrufe, Aufgaben wie ein PDF und die langsamen Bilder, jeweils mit Summe, langsamem Fall und längstem Wert, dann die längsten Wartezeiten des Formulars.
 5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor. Darunter nennt **Andere Server, mit denen dieser Server arbeitet** die Server, mit deren Unternehmen sich die hiesigen verbinden dürfen: **Server hinzufügen** und **Server entfernen** ändern die Liste.
+6. **Aufträge** zeigt, was der Server von selbst erledigt, wann jeder Auftrag zuletzt lief und was hängt: [Die Aufträge der Installation](help:user.advanced.jobs).
 
 **Gut zu wissen**
 
@@ -10705,6 +10721,41 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 - Ein Server nimmt 50 Betriebe auf, bis Sie die Zahl ändern; ein Betrieb und seine Testkopie zählen als einer. Sie erhalten einen Hinweis bei 80 Prozent und wenn der Server voll ist. Eine kleinere Zahl oder ein geschlossener Server hält nur neue Betriebe ab: Die vorhandenen laufen weiter.
 
 **Siehe auch:** [Fehlerberichte](help:user.advanced.error-reports)
+
+### Die Aufträge der Installation
+
+**Zielgruppe:** Betreiber:in
+
+Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungserinnerungen, fällige Rechnungen, freie Kursplätze für die Warteliste. Sie möchten sehen, dass er es tut, und wissen, was zu tun ist, wenn nicht.
+
+**Schritte**
+
+1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat.
+2. Suchen Sie in dieser Tabelle, was beim Auftrag steht:
+
+| Was dort steht | Was es bedeutet | Was Sie tun |
+|---|---|---|
+| **Dieser Server erledigt nichts von selbst** | Die Datenbank hat keinen Zeitplaner, also den Teil, der die Aufträge zu ihrer Zeit startet. Er heißt pg_cron. | Schalten Sie ihn ein (Schritt 3) und tragen Sie die Aufträge ein (Schritt 4). |
+| **Nicht eingeplant** | Der Zeitplaner kennt diesen Auftrag nicht, etwa weil er erst nach dem Einrichten des Servers eingeschaltet wurde. | Tragen Sie die fehlenden Aufträge ein (Schritt 4). |
+| **Im Zeitplaner ausgeschaltet** | Jemand hat den Auftrag angehalten. | Schalten Sie ihn wieder ein (Schritt 5), außer es ist gewollt. |
+| **Überfällig** | Doppelt so lange wie zwischen zwei Läufen hat keiner begonnen. | Ein einzelner Auftrag: Vielleicht dauert ein langer Lauf noch an, sehen Sie eine Stunde später wieder nach. Mehrere Aufträge: Der Zeitplaner steht still, starten Sie die Datenbank in ihrer Verwaltung neu. |
+| **ist gescheitert und hat alles zurückgenommen** | Der letzte Lauf brach ab, und nichts, was er begonnen hatte, blieb bestehen. | Der nächste Lauf versucht es erneut. Scheitert auch er, lesen Sie das Protokoll der Datenbank zur angezeigten Zeit (Supabase-Dashboard, Logs, Postgres): Dort steht der ganze Fehler. |
+| **hängt** oder **hängen** | Alles andere hat der Auftrag erledigt. Diese Einträge versucht er bei jedem Lauf erneut. | Tippen Sie auf den Auftrag: Jeder Eintrag zeigt seine Art, den Grund und eine Kennung zum Kopieren. Sagen Sie dem Betrieb, was zu berichtigen ist. Verweist der Grund auf das Protokoll, sehen Sie dort zur Zeit des letzten Laufs nach. |
+| **Auf diesem Server nicht eingerichtet** | Der Auftrag ruft eine Funktion Ihres Servers auf, und deren Adresse oder Geheimnis fehlt. Das ist kein Fehler, solange niemand sie nutzt. | Um sie zu nutzen, folgen Sie [den Schritten für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (auf Englisch). |
+
+3. So schalten Sie den Zeitplaner ein: Supabase-Dashboard, Database, Extensions, pg_cron. Jedes Supabase-Projekt hat ihn. Auf einem eigenen Postgres-Server muss pg_cron zuerst installiert sein und mit dem Server starten. Die nächsten Läufe erledigen dann, was fällig ist: Erinnerungen und Rechnungen, die gewartet haben, gehen hinaus.
+4. Um die fehlenden Aufträge einzutragen, führen Sie dies im SQL-Editor aus. Vorhandene Aufträge bleiben, wie sie sind: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Um angehaltene Aufträge wieder einzuschalten, führen Sie dies im SQL-Editor aus: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Gut zu wissen**
+
+- Die Seite nennt keinen Betrieb und keine Person, nur Kennungen. Der Server verweigert sie allen außer seinem Betreiber.
+- Ohne Zeitplaner geschieht ein Teil der Arbeit, wenn jemand die Finanzen öffnet; beim Auftrag steht dann **Geschieht, wenn jemand die Finanzen öffnet**. Die anderen warten.
+- **Dateien gefunden, nichts gelöscht** ist kein Fehler: Das Aufräumen meldet nur die Dateien, die zu keiner Rechnung gehören.
+- Ein Auftrag mit einem technischen Namen statt eines Satzes kommt von einem Server, der neuer ist als Ihre App. Aktualisieren Sie die App.
+- Die Prüfung des Servers meldet dasselbe: **Sicherheitsprüfung starten** in der App oder `dart run tool/instance.dart doctor` in einem Terminal.
+
+**Siehe auch:** [Diagnose](help:user.advanced.diagnostics) · [Wer macht was](help:setup.before.who)
 
 ### Der Aufgabenrekorder und geführte Touren
 
@@ -11455,6 +11506,7 @@ Sie möchten wissen, wen Sie wofür ansprechen. Drei Personen können beteiligt 
 - Administratoren handeln im Rahmen der Berechtigungen, die der Inhaber ihnen in der [Rollenmatrix](help:user.roles.matrix) gegeben hat.
 - Steht in einem Abschnitt **Der Serverbetreiber**, kann die App es von Ihrem Bildschirm aus nicht erledigen.
 - Betreiben Sie einen eigenen Server und möchte sich ein Unternehmen dort mit einem Unternehmen auf einem anderen Server verbinden, braucht Ihr Server zuerst ein Geheimnis und zwei Funktionen: [die Schritte für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (auf Englisch). Danach nennt der Betreiber jedes Servers den anderen in der [Diagnose](help:user.advanced.diagnostics) unter **Betriebe**. Was die Unternehmen dann tun, steht unter [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server).
+- Ob der Server seine regelmäßige Arbeit erledigt, etwa Erinnerungen und Rechnungen, steht in der Diagnose unter **Aufträge**: [Die Aufträge der Installation](help:user.advanced.jobs).
 
 **Siehe auch:** [Festlegen, wer was darf](help:user.roles.matrix) · [Berechtigungen für Deployments](help:user.advanced.deploy-permissions)
 

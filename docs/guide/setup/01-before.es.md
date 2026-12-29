@@ -209,5 +209,6 @@ Usted quiere saber a quién acudir para cada cosa. Pueden intervenir tres person
 - Los administradores actúan dentro de los permisos que les dio el propietario en la [matriz de roles](help:user.roles.matrix).
 - Si una sección dice **El operador del servidor**, la aplicación no puede hacerlo desde su pantalla.
 - Si usted tiene su propio servidor y una empresa de allí quiere conectarse con una empresa en otro servidor, su servidor necesita primero un secreto y dos funciones: [los pasos para operadores](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (en inglés). Después, el operador de cada servidor indica el otro en [Diagnóstico](help:user.advanced.diagnostics), en **Empresas**. Lo que hacen luego las empresas está en [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server).
+- Si el servidor hace su trabajo habitual, como los recordatorios y las facturas, se ve en Diagnóstico, en **Tareas**: [Las tareas de la instalación](help:user.advanced.jobs).
 
 **Véase también:** [Decida quién puede hacer qué](help:user.roles.matrix) · [Permisos de despliegue](help:user.advanced.deploy-permissions)

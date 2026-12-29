@@ -19,5 +19,11 @@
   "cashReasonsNameTooLong": "Un nome ha al massimo {max} caratteri.",
   "cashReasonsProcessMissing": "Scelga almeno un uso.",
   "cashReasonsSaved": "Motivo salvato.",
-  "cashReasonsArchivedName": "{name} (archiviato)"
+  "cashReasonsArchivedName": "{name} (archiviato)",
+  "cashReasonsAccount": "Conto nella contabilità",
+  "cashReasonsAccountOf": "Conto nella contabilità di {issuer}",
+  "cashReasonsAccountDefault": "Denaro in transito",
+  "cashReasonsAccountHelp": "Senza un conto proprio il denaro attende sul conto del denaro in transito. I conti di ricavo non sono proposti: questo denaro non è una vendita.",
+  "cashReasonsAccountHelpExpense": "Senza un conto proprio il denaro è registrato come costo. I conti di ricavo non sono proposti: questo denaro non è una vendita.",
+  "cashReasonsAccountClosed": "Questo giorno si trova in un periodo chiuso o prima. Scelga un giorno dopo l’ultimo periodo chiuso."
 }

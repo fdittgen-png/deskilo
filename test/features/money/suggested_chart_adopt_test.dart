@@ -51,6 +51,10 @@ void main() {
         'fees:paypal': '4971',
         'fees:mollie': '4972',
         'other_income': '2650',
+        'cash': '1000',
+        'card_receipts': '1363',
+        'cash_difference': '2300',
+        'clearing:cash_deposit': '1364',
       },
     );
     expect(

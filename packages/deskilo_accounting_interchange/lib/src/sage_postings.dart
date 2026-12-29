@@ -5,7 +5,8 @@
 // book's own chart. The transaction type follows the posting's event:
 //
 //   invoice SI, credit note SC (one row per revenue line, net and tax with
-//   the code of its rate group), receipt SR and refund SP (the bank line),
+//   the code of its rate group), receipt SR and refund SP (the bank line,
+//   or those of the till),
 //   supplier bill PI, supplier credit note PC (one row per expense line with
 //   its recoverable input tax), supplier payment PP; every other event (a
 //   write-off, a member's receipt and its reimbursement) one JD or JC per
@@ -33,13 +34,15 @@ typedef SageBook = ({
 /// The audit trail of [postings] in their order, on [book]. [parties]
 /// names each document's customer or supplier, [documents] the sales
 /// documents by id (their VAT categories and their customer's country),
-/// [kindText] each event in the Details column.
+/// [kindText] each event in the Details column, [tillText] what the till adds
+/// to it.
 SageAuditTrail sageRowsOfPostings(
   List<Posting> postings, {
   required SageBook book,
   required Map<String, PostingParty> parties,
   required Map<String, Invoice> documents,
   required String Function(PostingKind kind) kindText,
+  String Function(Posting posting)? tillText,
 }) {
   final (:accounts, :customers, :baseCurrency) = book;
   final rows = <SageRow>[];
@@ -66,7 +69,7 @@ SageAuditTrail sageRowsOfPostings(
       accounts,
       currency: baseCurrency,
       details: withReceivedOn(
-        '${p.documentNumber} ${kindText(p.kind)}',
+        '${p.documentNumber} ${kindText(p.kind)}${tillText?.call(p) ?? ''}',
         p.receivedOn,
         'received',
         max: sageDetailsLength,
@@ -119,6 +122,10 @@ int _amount(PostingLine l) => _onDebit(l) ? l.debit.minor : l.credit.minor;
 
 bool _isTax(PostingLine l) =>
     l.role == BookRole.vatOutput || l.role == BookRole.vatInput;
+
+/// Where the money of a payment came in or went out: the bank, the drawer of
+/// the till, or the card receipts on their way.
+const _moneyRoles = {BookRole.bank, BookRole.cash, BookRole.cardReceipts};
 
 bool _isParty(PostingLine l) =>
     l.role == BookRole.customers || l.role == BookRole.suppliers;
@@ -175,8 +182,8 @@ class _Entry {
   }) {
     switch (type) {
       case 'SR' || 'SP' || 'PP':
-        // The money: the bank line, without tax.
-        for (final l in p.lines.where((l) => l.role == BookRole.bank)) {
+        // The money: the lines of the bank and of the till, without tax.
+        for (final l in p.lines.where((l) => _moneyRoles.contains(l.role))) {
           rows.add(_row(type, l, account: account));
         }
       default:

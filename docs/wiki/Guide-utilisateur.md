@@ -5312,6 +5312,8 @@ Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, q
 
 **Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
 
+**Où va l’argent dans la comptabilité.** La personne qui fixe les comptes voit, dans la fiche d’un motif d’entrée ou de sortie d’espèces, le champ **Compte dans la comptabilité**. Il indique **Argent en transit** tant que vous ne choisissez pas de compte ; si plusieurs sites tiennent une comptabilité, chacun a son champ. Les comptes de produits ne sont pas proposés, car cet argent n’est pas une vente. Un changement vaut à partir du jour que vous fixez, après la dernière période clôturée.
+
 <!-- anchor: user.money.till-drawer.day-close -->
 #### Clôture de la journée
 
@@ -10762,6 +10764,19 @@ Certains pays disent où une entreprise conserve ses livres, et vous voulez savo
 - Le Canada fait conserver les livres au Canada sauf autorisation de l'ARC ; l'Allemagne fait conserver les livres électroniques dans l'UE. La tuile avertit quand le pays déclaré ne convient pas.
 - Une archive britannique, irlandaise, canadienne ou américaine contient ses tables avec un `tables/README.txt` qui décrit en anglais chaque table et chaque colonne, et dit où les registres sont conservés.
 
+**La caisse dans la comptabilité**
+
+- Une journée de caisse figure dans la comptabilité dès que son rapport de journée existe : une écriture avec les espèces, les encaissements par carte, les ventes, leur taxe et un écart de comptage. Une caisse sans sessions n’a pas de rapport de journée : ses ventes sont comptabilisées quand la journée est terminée. **Une journée non clôturée ne figure pas dans la comptabilité** ; **La période est-elle juste ?** la nomme avec sa caisse.
+- Une vente est comptabilisée à son propre jour, même si la session est fermée après minuit. Une correction, et l’argent rendu autrement qu’en espèces depuis la caisse, sont des écritures à part, au jour où elles ont été faites.
+- **Les comptes.** La caisse en demande jusqu’à trois, et seulement quand une écriture s’en sert : **Caisse**, **Encaissements par carte en attente** et **Écarts de caisse**. Le plan comptable proposé indique les numéros sur lesquels les sources de votre pays s’accordent. Vous choisissez vous-même le compte en Italie et au Canada pour les trois, en Espagne et aux Pays-Bas pour les cartes, en Belgique pour les écarts, au Luxembourg et au Portugal pour les cartes et les écarts. Un export qui a besoin d’un compte non choisi le nomme.
+- **Les encaissements par carte** restent sur leur compte jusqu’à la comptabilisation du versement du prestataire.
+- **Une facture payée à la caisse** est comptabilisée en caisse ou en encaissements par carte, pas en banque. DATEV sans livre dans l’application fait exception : une telle facture y est comptabilisée en banque.
+- **L’argent mis dans la caisse ou retiré** va sur le compte de son motif d’espèces. Fixez-le sous **Données de base** › **Motifs d’espèces**, dans le champ **Compte dans la comptabilité**, avec le jour à partir duquel il vaut. Tout compte convient sauf un compte de produits : un retrait de l’exploitant peut donc aller en capitaux propres. Sans compte, l’argent attend sur le compte de l’argent en transit ; une dépense sans compte est comptabilisée en charges.
+- **L’argent en transit** contient aussi l’argent déposé à la banque, un achat payé depuis la caisse avec son document et les espèces d’une vente refusée. L’argent déposé à la banque y reste : il ne peut pas être rapproché du mouvement à la banque. Une facture d’achat payée depuis la caisse reste elle aussi ouverte. **La période est-elle juste ?** nomme ce qui y reste, avec son motif et son montant.
+- **Dans les fichiers.** Sage 50 reçoit la journée en lignes de journal sans code de taxe : la déclaration de TVA de Sage ne contient donc pas la taxe de la caisse. Le SAF-T du Luxembourg refuse une période avec des encaissements par carte ou un écart de caisse, et dit quel compte n’a pas de place dans la liste officielle.
+- **Par une connexion**, un paiement est envoyé en entier ou pas du tout. Une facture payée en partie en espèces et en partie par carte n’est pas envoyée : l’application vous dit de la saisir à la main. Tant que l’exploitant n’a pas mis à jour la partie serveur de la connexion, les écritures de la caisse et les paiements à la caisse ou par un prestataire de paiement attendent : **Transferts** le dit pour chacun, et vous envoyez ensuite de nouveau la période.
+- **La déclaration de TVA et la déclaration française des ventes laissent de côté les ventes à la caisse.** Elles disent combien il y en a et à combien elles s’élèvent.
+
 **Voir aussi:** [Transferts : le lien numérique vers votre système comptable](#transferts--le-lien-numérique-vers-votre-système-comptable)
 
 <!-- anchor: user.invoicing.accounting-state -->
@@ -11250,6 +11265,7 @@ Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal pa
 3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
 4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
 5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé. En dessous, **Autres serveurs avec lesquels ce serveur travaille** nomme les serveurs dont les entreprises peuvent se connecter à celles d’ici : **Ajouter un serveur** et **Retirer le serveur** changent la liste.
+6. **Tâches** montre ce que le serveur fait de lui-même, la dernière exécution de chaque tâche et ce qui est bloqué : [Les tâches de l'installation](#les-tâches-de-linstallation).
 
 **Bon à savoir**
 
@@ -11259,6 +11275,42 @@ Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal pa
 - Un serveur accepte 50 entreprises tant que vous ne changez pas ce nombre ; une entreprise et sa copie de test comptent pour une. Vous recevez un avis à 80 pour cent et quand le serveur est plein. Un nombre plus bas ou un serveur fermé bloque seulement les nouvelles entreprises : celles qui existent continuent.
 
 **Voir aussi:** [Rapports d'erreur](#rapports-derreur)
+
+<!-- anchor: user.advanced.jobs -->
+### Les tâches de l'installation
+
+**Public:** Opérateur·rice
+
+Votre serveur fait une partie du travail de lui-même, à heures fixes : rappels de paiement, factures à émettre, places de cours libres pour la liste d'attente. Vous voulez voir qu'il le fait, et savoir quoi faire sinon.
+
+**Étapes**
+
+1. Ouvrez **Diagnostic**, puis **Tâches**. Celles que quelqu'un doit regarder figurent sous **À regarder**, les autres sous **Rien à faire**. Chacune dit ce qu'elle fait, sa dernière exécution et, quand elle compte, combien elle a traité.
+2. Cherchez dans ce tableau ce que dit la tâche :
+
+| Ce qu'elle dit | Ce que cela signifie | Que faire |
+|---|---|---|
+| **Ce serveur ne fait rien de lui-même** | La base de données n'a pas de planificateur, la partie qui lance les tâches à leur heure. Il s'appelle pg_cron. | Activez-le (étape 3), puis inscrivez les tâches (étape 4). |
+| **Non planifiée** | Le planificateur ne connaît pas cette tâche, par exemple parce qu'il a été activé après l'installation du serveur. | Inscrivez les tâches manquantes (étape 4). |
+| **Désactivée dans le planificateur** | Quelqu'un a mis la tâche en pause. | Réactivez-la (étape 5), sauf si c'est voulu. |
+| **En retard** | Aucune exécution n'a commencé pendant deux fois l'intervalle prévu. | Une seule tâche : une longue exécution est peut-être en cours, revenez une heure plus tard. Plusieurs tâches : le planificateur est à l'arrêt, redémarrez la base de données dans son tableau de bord. |
+| **a échoué et a tout annulé** | La dernière exécution s'est interrompue, et rien de ce qu'elle avait commencé n'est resté. | L'exécution suivante réessaie. Si elle échoue aussi, lisez le journal de la base de données à l'heure indiquée (tableau de bord Supabase, Logs, Postgres) : l'erreur complète s'y trouve. |
+| **bloqué** ou **bloqués** | La tâche a fait tout le reste. Elle réessaie ces éléments à chaque exécution. | Touchez la tâche : chaque élément montre son genre, la raison et un identifiant à copier. Dites à l'entreprise ce qu'il faut corriger. Si la raison renvoie au journal, regardez-y à l'heure de la dernière exécution. |
+| **Pas configurée sur ce serveur** | La tâche appelle une fonction de votre serveur, dont l'adresse ou le secret manque. Ce n'est pas une erreur tant que personne ne s'en sert. | Pour l'utiliser, suivez [les étapes pour les opérateurs](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (en anglais). |
+
+3. Pour activer le planificateur : tableau de bord Supabase, Database, Extensions, pg_cron. Chaque projet Supabase l'a. Sur votre propre serveur Postgres, pg_cron doit d'abord être installé et démarrer avec le serveur. Les exécutions suivantes font alors ce qui est dû : les rappels et les factures en attente partent.
+4. Pour inscrire les tâches manquantes, exécutez ceci dans l'éditeur SQL. Les tâches déjà présentes restent telles quelles : `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Pour réactiver les tâches en pause, exécutez ceci dans l'éditeur SQL : `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Bon à savoir**
+
+- La page ne nomme ni entreprise ni personne, seulement des identifiants. Le serveur la refuse à tous sauf à son opérateur.
+- Sans planificateur, une partie du travail se fait quand quelqu'un ouvre les Finances ; la tâche indique alors **Se fait quand quelqu'un ouvre les Finances**. Les autres attendent.
+- **fichiers trouvés, rien de supprimé** n'est pas une erreur : le nettoyage signale seulement les fichiers qui n'appartiennent à aucune facture.
+- Une tâche avec un nom technique au lieu d'une phrase vient d'un serveur plus récent que votre application. Mettez l'application à jour.
+- Le contrôle du serveur signale la même chose : **Lancer le contrôle de sécurité** dans l'application, ou `dart run tool/instance.dart doctor` dans un terminal.
+
+**Voir aussi:** [Diagnostic](#diagnostic) · [Qui fait quoi](Guide-de-demarrage#qui-fait-quoi)
 
 <!-- anchor: user.advanced.recorder -->
 ### L'enregistreur de tâches et les visites guidées

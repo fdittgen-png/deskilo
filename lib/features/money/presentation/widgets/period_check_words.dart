@@ -15,6 +15,7 @@ import '../accounting_export_refusals.dart';
 import '../books/book_chart_words.dart';
 import '../invoicing/invoicing_customer_actions.dart' show customersPath;
 import '../payment_provider_labels.dart';
+import '../till_drawer/cash_reason_text.dart';
 
 /// The name of [part].
 String periodCheckPartLabel(AppLocalizations l, PeriodCheckPart part) =>
@@ -122,6 +123,9 @@ PeriodCheckLine periodCheckLine(
       PeriodCheckReason.feeOtherCurrency ||
       PeriodCheckReason.feeKindMissing ||
       PeriodCheckReason.feeVatToCheck => _feeLine(l, f, amount),
+      PeriodCheckReason.tillDayOpen ||
+      PeriodCheckReason.tillDayOtherDate ||
+      PeriodCheckReason.tillInTransit => _tillWords(l, format, f, number, amount),
       PeriodCheckReason.unknown => l.periodCheckUnknown,
     },
     why: _whyOf(l, format, f, number),
@@ -156,6 +160,36 @@ String _feeLine(AppLocalizations l, PeriodCheckFinding f, String amount) =>
       ),
       _ => l.periodCheckFeeVatToCheck(amount),
     };
+
+/// What the check says about the till: the sales of [amount] on a day nobody closed, or the day report [number] that was
+/// closed on another day than the sales it holds, or the money that is left on money in transit.
+String _tillWords(AppLocalizations l, AppFormat format, PeriodCheckFinding f, String number, String amount) {
+  if (f.reason == PeriodCheckReason.tillInTransit) return _transitWords(l, format, f);
+  final day = f.day;
+  if (day == null) return l.periodCheckUnknown;
+  final dates = format.dates(DateShape.weekdayDate);
+  if (f.reason == PeriodCheckReason.tillDayOpen) {
+    return l.periodCheckTillDayOpen(f.documents ?? 0, dates.format(day), f.till ?? l.periodCheckTillUnnamed, amount);
+  }
+  final closed = f.closeDay;
+  return closed == null
+      ? l.periodCheckUnknown
+      : l.periodCheckTillDayOtherDate(number, dates.format(closed), dates.format(day));
+}
+
+/// What the check says about the money of the drawer left on money in transit: how much, which way it went, and by which
+/// cash reason or other cause.
+String _transitWords(AppLocalizations l, AppFormat format, PeriodCheckFinding f) {
+  final cents = f.amountCents ?? 0;
+  final amount = format.moneyIn(f.currency).formatMinor(cents.abs());
+  final what = switch ((f.cashReason, f.waiting)) {
+    (final code?, _) => f.name ?? builtinCashReasonName(l, code) ?? code,
+    (null, final waiting?) => tillQualifierLabel(l, BookRole.clearing, waiting.wire),
+    _ => null,
+  };
+  if (what == null) return l.periodCheckUnknown;
+  return cents < 0 ? l.periodCheckTillTransitIn(what, amount) : l.periodCheckTillTransitOut(what, amount);
+}
 
 /// The provider [f] is about, by its name; one this build does not know as the server names it.
 String _providerName(AppLocalizations l, PeriodCheckFinding f) =>
@@ -227,6 +261,10 @@ String? _whyOf(
   if (f.reason == PeriodCheckReason.noPosting) {
     return _blockWords(l, f.block, number);
   }
+  if (f.reason == PeriodCheckReason.tillInTransit) {
+    if (f.cashReason != null) return l.periodCheckTillTransitReasonHelp;
+    return f.waiting == PeriodCheckWaiting.cashDeposit ? l.periodCheckTillTransitDepositHelp : null;
+  }
   if (f.reason != PeriodCheckReason.capturedNotCredited) return null;
   final reference = factLine(l, [f.reference]);
   return reference.isEmpty ? null : reference;
@@ -262,6 +300,7 @@ String? _pathOf(PeriodCheckFinding f) {
   if (f.customerId case final id?) {
     return '$customersPath/${Uri.encodeComponent(id)}';
   }
+  if (f.reason == PeriodCheckReason.tillInTransit && f.cashReason != null) return Routes.tillCashReasons;
   if (f.reason == PeriodCheckReason.feeKindMissing) {
     return booksStepPath(BookStep.fees);
   }

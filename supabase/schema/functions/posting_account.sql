@@ -20,7 +20,7 @@ begin
     select a.code,
            case when v_account is null then 'unmappedRole'
                 when a.id is null or a.issuer_site_id <> p_issuer_site_id or not a.is_posting
-                     or a.account_type <> public.book_role_account_type(p_role) then 'badAccount'
+                     or not coalesce(public.book_role_takes(p_role || ':-', a.account_type), false) then 'badAccount'
            end
       from (select 1) one
       left join public.book_accounts a on a.id = v_account;

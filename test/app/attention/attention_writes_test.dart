@@ -33,13 +33,15 @@ const _records = {
 /// Sent by a read each time it opens, not by a person's act: what they change comes with the change feed.
 const _sweeps = {'sweep_pending_events', 'sweep_billing_invoices'};
 
-/// The text of every function of the server, by its name, without its comments.
+/// The text of every function of the server, by its name, without its comments and without the commands it only lists for the
+/// scheduler (between $job$ marks): those are text there, and nothing in the function runs them.
 Map<String, String> _functions() => {
   for (final f in Directory('supabase/schema/functions').listSync().whereType<File>())
     if (f.path.endsWith('.sql'))
       f.uri.pathSegments.last.replaceAll('.sql', ''): f
           .readAsStringSync()
           .replaceAll(RegExp('--[^\n]*'), '')
+          .replaceAll(RegExp(r'\$job\$.*?\$job\$', dotAll: true), '')
           .toLowerCase(),
 };
 

@@ -65,6 +65,7 @@ extension AccountantAccountingExports on AccountingExportRun {
         if (!await _stillTheReviewedBooks()) return;
         final business = businessDocumentLocale(ref);
         final note = await tillSalesNote(
+          // the folder is written from the documents, which hold no sale of the till, with a book or without
           ref.read(tillSalesLeftOutReaderProvider),
           await l10nForLanguage(business.language),
           workspaceId: workspace.id,

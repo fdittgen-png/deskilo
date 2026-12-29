@@ -5312,6 +5312,8 @@ A count that differs from the expected cash is closed only with its reason, whic
 
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
 
+**Where the money goes in the books.** Who sets the accounts of the books sees the field **Account in the books** in the sheet of a reason for cash in or out. It says **Money in transit** until you choose an account, and with several sites that keep books each one is asked. Revenue accounts are not offered, because this money is no sale. A change holds from the day you set, which lies after the last closed period.
+
 <!-- anchor: user.money.till-drawer.day-close -->
 #### Day close
 
@@ -10762,6 +10764,19 @@ Some countries say where a business keeps its books, and you want to know what t
 - Canada keeps books in Canada unless the CRA authorises another place; Germany keeps electronic books in the EU. The tile warns when the declared country does not fit.
 - A British, Irish, Canadian or US archive carries its tables with a `tables/README.txt` that describes every table and column in English, and says where the records are kept.
 
+**The till in the books**
+
+- A day at the till stands in the books once its day report exists: one entry with the cash, the card receipts, the sales, their tax and a difference in the count. A till without sessions has no day report: its sales are booked when the day is over. **A day that is not closed is not in the books**; **Does the period add up?** names it with its till.
+- A sale is booked on its own day, also when the session is closed after midnight. A correction, and money given back in another way than in cash from the drawer, are entries of their own on the day they were made.
+- **The accounts.** The till needs up to three, and only when an entry uses them: **Cash in the till**, **Card receipts on their way** and **Cash differences**. The suggested chart fills in the numbers the sources of your country agree on. You choose the account yourself in Italy and Canada for all three, in Spain and the Netherlands for card receipts, in Belgium for cash differences, in Luxembourg and Portugal for card receipts and cash differences. An export that needs an account you have not chosen names it.
+- **Card receipts** stay on their account until the payout of the provider is booked.
+- **An invoice paid at the till** is booked to the cash or to the card receipts, not to the bank. DATEV without a book in the app is the exception: it books such an invoice to the bank.
+- **Cash put in or taken out** goes to the account of its cash reason. Set it on **Master data** › **Cash reasons**, in the field **Account in the books**, with the day it holds from. Any account but revenue is possible, so an owner's withdrawal can go to equity. Without an account the money waits on money in transit; an expense without an account is booked as a cost.
+- **Money in transit** also holds the money brought to the bank, a purchase paid from the drawer with its document, and the cash of a refused sale. Money brought to the bank stays there: it cannot be matched with the movement at the bank. A bill paid from the drawer stays open as well. **Does the period add up?** names what is left there, with its reason and sum.
+- **In the files.** Sage 50 gets the day as journal lines without a tax code, so Sage's own VAT return does not hold the tax of the till. SAF-T for Luxembourg refuses a period with card receipts or a cash difference at the till, and says which account has no place in the official list.
+- **Over a connection** a payment is sent whole or not at all. An invoice paid part in cash and part by card is not sent: the app says to enter it by hand. Until the operator has updated the server part of the connection, the entries of the till and the payments through the till or a payment provider wait: **Transfers** says so on each of them, and you deliver the period again afterwards.
+- **The VAT return and the French sales report leave the sales at the till out.** They say how many there are and what they come to.
+
 **See also:** [Transfers: the digital link to your accounting system](#transfers-the-digital-link-to-your-accounting-system)
 
 <!-- anchor: user.invoicing.accounting-state -->
@@ -11250,6 +11265,7 @@ You run the installation and want to see, in one place, what went wrong in the a
 3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
 4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
 5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor. Below that, **Other servers this server works with** names the servers whose businesses may connect with those here: **Add server** and **Remove server** change the list.
+6. **Jobs** shows what the server does by itself, when each job last ran and what is stuck: [The jobs of the installation](#the-jobs-of-the-installation).
 
 **Good to know**
 
@@ -11259,6 +11275,42 @@ You run the installation and want to see, in one place, what went wrong in the a
 - A server takes 50 businesses until you change the number; a business and its test copy count as one. You get a notice at 80 percent and when the server is full. A lower number or a closed server only stops new businesses: those that are there go on.
 
 **See also:** [Error reports](#error-reports)
+
+<!-- anchor: user.advanced.jobs -->
+### The jobs of the installation
+
+**Audience:** Operator
+
+Your server does part of the work by itself, at set times: payment reminders, invoices that are due, free class places for the waiting list. You want to see that it does, and to know what to do when it does not.
+
+**Steps**
+
+1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did.
+2. Find what the job says in this table:
+
+| What it says | What it means | What to do |
+|---|---|---|
+| **This server does nothing by itself** | The database has no scheduler, the part that starts the jobs at their time. It is called pg_cron. | Switch it on (step 3), then enter the jobs (step 4). |
+| **Not scheduled** | The scheduler does not know this job, for example because it was switched on after the server was set up. | Enter the missing jobs (step 4). |
+| **Switched off in the scheduler** | Somebody paused the job. | Switch it on again (step 5), unless it was meant. |
+| **Late** | No run began for twice the time between two runs. | One job alone: a long run may still be going, look again an hour later. Several jobs: the scheduler stands still, restart the database in its dashboard. |
+| **failed and undid everything** | The last run broke off, and nothing it had begun was kept. | The next run tries again. If that one fails too, read the log of the database at the time shown (Supabase dashboard, Logs, Postgres): the full error stands there. |
+| **stuck** | The job did all the rest. It tries these records again at every run. | Tap the job: each record shows its kind, the reason and an id to copy. Tell the business what has to be put right. If the reason points to the log, look there at the time of the last run. |
+| **Not set up on this server** | The job calls a function of your server, and the address of that function or its secret is missing. This is no fault while nobody uses it. | To use it, follow [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation). |
+
+3. To switch the scheduler on: Supabase dashboard, Database, Extensions, pg_cron. Every Supabase project has it. On a Postgres server of your own, pg_cron has to be installed and started with the server first. The next runs then do what is due, so reminders and invoices that waited go out.
+4. To enter the missing jobs, run this in the SQL editor. It leaves the jobs that are there as they are: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. To switch paused jobs on again, run this in the SQL editor: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Good to know**
+
+- The page names no business and no person, only ids. The server refuses it to everybody but its operator.
+- Without a scheduler, some of the work is done when somebody opens Finances; the job then says **Done when somebody opens Finances**. The others wait.
+- **files found, nothing removed** is no fault: the clean-up only reports the files that belong to no invoice.
+- A job with a technical name instead of a sentence comes from a server that is newer than your app. Update the app.
+- The check of the server reports the same: **Run the security check** in the app, or `dart run tool/instance.dart doctor` in a terminal.
+
+**See also:** [Diagnostics](#diagnostics) · [Who does what](Setup-Guide#who-does-what)
 
 <!-- anchor: user.advanced.recorder -->
 ### The task recorder and guided tours

@@ -21,7 +21,7 @@ extension Sage50CaAccountingExports on AccountingExportRun {
         if (read is! JournalPosted) return read;
         final result = buildSage50CaJournal(
           read.postings,
-          comment: (p) => '${p.documentNumber} ${postingKindLabel(l10n, p.kind)}',
+          comment: (p) => postingText(l10n, p),
           split: sage50CaTaxSplit(taxReference, country: country),
         );
         return switch (result) {

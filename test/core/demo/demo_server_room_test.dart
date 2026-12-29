@@ -21,6 +21,24 @@ Future<void> _settle(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('the Demo shows what the jobs of its server did, one of them stuck', (tester) async {
+    tester.view
+      ..physicalSize = const Size(1280, 900)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final journey = DemoJourney.start();
+    addTearDown(journey.dispose);
+    await tester.pumpWidget(UncontrolledProviderScope(container: journey.root, child: const DeskiloRoot()));
+    await _settle(tester);
+    ProviderScope.containerOf(tester.element(find.byType(DeskiloApp))).read(routerProvider).go(Routes.installationDiagnostics);
+    await _settle(tester);
+    await tester.tap(find.byKey(const ValueKey('diagnostics-tab-jobs')));
+    await _settle(tester);
+    expect(find.byKey(const ValueKey('instance-job-payment-reminders')), findsOneWidget);
+    expect(find.byKey(const ValueKey('instance-job-session-notices')), findsOneWidget);
+    expect(find.byKey(const ValueKey('instance-jobs-no-scheduler')), findsNothing);
+  });
+
   testWidgets('the Demo shows how many businesses its server takes', (tester) async {
     tester.view
       ..physicalSize = const Size(1280, 900)

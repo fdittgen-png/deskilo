@@ -248,11 +248,14 @@ String safTPartyKey(String kind, String number) => '$kind:$number';
 /// The address and tax number of every party [parties] names (the posted
 /// documents of the fiscal year AND of the opening period, by document id):
 /// a member as the document froze it, found among [invoices] by the
-/// document's id; a supplier as [suppliers] registers it.
+/// document's id; a supplier as [suppliers] registers it. Who bought at the
+/// till is not known: that one party has the address of [seller], where the
+/// sales were made, and no tax number.
 Map<String, SafTParty> safTPartyDetails({
   required Map<String, PostingParty> parties,
   required Iterable<Invoice> invoices,
   required Iterable<Supplier> suppliers,
+  InvoiceParty? seller,
 }) {
   final byId = {for (final i in invoices) i.id: i};
   final registered = {for (final s in suppliers) s.number: s};
@@ -260,7 +263,18 @@ Map<String, SafTParty> safTPartyDetails({
   for (final MapEntry(key: documentId, value: party) in parties.entries) {
     if (party.number.isEmpty) continue;
     final key = safTPartyKey(party.kind, party.number);
-    if (party.kind == 'member') {
+    if (identical(party, tillCustomers)) {
+      if (seller != null) {
+        details[key] = SafTParty(
+          name: party.name,
+          street: seller.street,
+          city: seller.city,
+          postalCode: seller.postalCode,
+          country: seller.country,
+          vatId: '',
+        );
+      }
+    } else if (party.kind == 'member') {
       if (byId[documentId]?.buyerParty case final buyer?) {
         details[key] = SafTParty(
           name: buyer.name,

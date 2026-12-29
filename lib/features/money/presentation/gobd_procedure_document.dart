@@ -15,6 +15,7 @@ import '../../../core/instance/schema_compatibility.dart';
 import '../../../core/l10n/number_journal_labels.dart';
 import '../../../core/vat/retention.dart';
 import '../../../l10n/app_localizations.dart';
+import 'books/book_chart_words.dart';
 import 'widgets/retention_clocks_tile.dart';
 
 /// The Verfahrensdokumentation's file name in the package.
@@ -171,7 +172,7 @@ String datevProblemsText(AppLocalizations l10n, List<DatevProblem> problems) {
           DatevCreditorClash(:final account, :final suppliers) =>
             l10n.datevProblemCreditorClash(suppliers.join(', '), account),
           DatevBooksBlocked(:final subjects) =>
-            l10n.datevProblemBooksBlocked(subjects.join(', ')),
+            l10n.datevProblemBooksBlocked(subjects.map((s) => bookWireLabel(l10n, s)).join(', ')),
           DatevTaxKeyMissing(:final percent, :final account) =>
             l10n.datevProblemTaxKey(ratePercentText(percent, locale: l10n.localeName), account),
           DatevAutomaticClash(:final percent, :final account) =>

@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/domain/accountant_handoff.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/money/providers/period_check_providers.dart';
+import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
@@ -38,6 +39,8 @@ _openPreflight(
   bool plainList = false,
   // a business that keeps a book: the reader behind its check, and where its files are recorded
   ({ScriptedPeriodCheck check, FakeBookPeriodRepository log})? book,
+  // what the documents leave out of the till's sales; null as the Demo answers
+  TillSalesLeftOutReader? till,
 }) async {
   final money = plainList ? _PlainListMoney() : DemoMoney();
   final workspace = book == null
@@ -71,6 +74,11 @@ _openPreflight(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(money: money, workspace: workspace),
+        if (till != null) ...[
+          tillSalesLeftOutReaderProvider.overrideWithValue(till),
+          // the books hold every sale of the till: only the documents leave them out
+          tillSalesNotInBooksReaderProvider.overrideWithValue(const _TillInTheBooks()),
+        ],
         if (book != null) ...[
           periodCheckReaderProvider.overrideWithValue(book.check),
           bookPeriodRepositoryProvider.overrideWithValue(book.log),
@@ -134,6 +142,26 @@ class _PlainListMoney extends DemoMoney {
 
   @override
   DemoInvoiceQueries get invoiceQueries => _plain;
+}
+
+/// A till that sold 40 times in the year; the documents hold none of it.
+class _Till implements TillSalesLeftOutReader {
+  /// Every period that was asked for.
+  final asked = <TillSalesPeriod>[];
+
+  @override
+  Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {
+    asked.add(period);
+    return [(currency: 'EUR', sales: 40, salesMinor: 12345, corrections: 0, correctionsMinor: 0)];
+  }
+}
+
+/// The count of the sales the books do not hold, for books that hold them all.
+class _TillInTheBooks implements TillSalesLeftOutReader {
+  const _TillInTheBooks();
+
+  @override
+  Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async => const [];
 }
 
 /// Pays the first invoice in part from a kept credit and gives up the rest.
@@ -237,6 +265,35 @@ void main() {
     expect(said['documents_sent_for_the_first_time'], 2);
     expect(log.exports.single.formatId, 'accountant_csv');
     expect(log.exports.single.documentCount, 2);
+  });
+
+  testWidgets('with a book too, the folder names every sale at the till: its CSV is written from the documents', (tester) async {
+    final till = _Till();
+    final r = await _openPreflight(
+      tester,
+      book: (
+        check: ScriptedPeriodCheck([periodAnswer()]),
+        log: FakeBookPeriodRepository(today: DateTime(2026, 8)),
+      ),
+      till: till,
+    );
+    const sentence = '40 sales at the till, €123.45 in total, are not in here.';
+    expect(find.text(sentence), findsOneWidget, reason: 'said before the folder is saved');
+    await tester.tap(find.byKey(const ValueKey('handoff-save')));
+    for (var i = 0; i < 10 && r.saved.isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    final zip = ZipDecoder().decodeBytes(r.saved.single.bytes);
+    final note = zip.files.singleWhere((f) => f.name == 'till-sales.txt');
+    // In the language the business writes its papers in.
+    expect(
+      utf8.decode(note.content as List<int>).replaceAll('\u{a0}', ' '),
+      '2026\n40 Verkäufe an der Kasse, zusammen 123,45 €, sind hier nicht enthalten.\n',
+    );
+    // The whole year of the whole business, as the CSV beside it.
+    expect(till.asked.toSet(), {
+      (workspaceId: 'ws-1', from: DateTime(2026), to: DateTime(2026, 12, 31), issuerSiteId: null),
+    });
   });
 
   testWidgets('a document voided during the review stops the save', (

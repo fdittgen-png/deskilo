@@ -5312,6 +5312,8 @@ Un recuento que difiere del efectivo esperado solo se cierra con su motivo, que 
 
 **Motivos de efectivo**. Los motivos se gestionan en **Datos maestros** › **Motivos de efectivo**, donde los edita quien puede configurar las cajas. Cada negocio tiene **Cambio**, **Gasto**, **Error de recuento** y **Otro**, nombrados por la aplicación en cada idioma. **Añadir un motivo** crea uno propio con su **Nombre** (tal como lo escribe) y para qué **Se usa para**: **Entrada**, **Salida** o una **Diferencia de recuento**. Un motivo **Archivado** ya no se ofrece; los movimientos registrados con él lo conservan. Los motivos que un negocio escribía como una lista pasaron a ser sus motivos una vez, sus propias palabras tal como las escribió. Con la función **Motivos de efectivo** desactivada, la caja sigue ofreciendo los motivos tal como están, y ninguno se edita. Un motivo también puede servir para un **Precio cambiado** o una **Diferencia de recuento de stock**: **Gesto comercial** y **Dañado** vienen para un precio cambiado, y **Error de recuento** y **Otro** sirven también al recuento de stock. Con **Motivos de recuento de stock** activado, un recuento que difiere nombra uno en **Motivo** junto a sus palabras.
 
+**Adónde va el dinero en la contabilidad.** Quien fija las cuentas ve, en la ficha de un motivo de entrada o salida de efectivo, el campo **Cuenta en la contabilidad**. Indica **Dinero en tránsito** hasta que usted elige una cuenta; si varias sedes llevan contabilidad, cada una tiene su campo. No se ofrecen cuentas de ingresos, porque este dinero no es una venta. Un cambio vale desde el día que usted fija, posterior al último periodo cerrado.
+
 <!-- anchor: user.money.till-drawer.day-close -->
 #### Cierre del día
 
@@ -10762,6 +10764,19 @@ Algunos países dicen dónde guarda una empresa sus libros, y quiere saber qué 
 - Canadá exige los libros en Canadá salvo autorización de la CRA; Alemania exige los libros electrónicos en la UE. El mosaico avisa cuando el país declarado no encaja.
 - Un archivo británico, irlandés, canadiense o estadounidense lleva sus tablas con un `tables/README.txt` que describe en inglés cada tabla y columna, y dice dónde se conservan los registros.
 
+**La caja en la contabilidad**
+
+- Un día de caja está en la contabilidad cuando existe su informe del día: un asiento con el efectivo, los cobros con tarjeta, las ventas, su impuesto y una diferencia en el recuento. Una caja sin sesiones no tiene informe del día: sus ventas se contabilizan cuando el día ha terminado. **Un día sin cerrar no está en la contabilidad**; **¿Cuadra el periodo?** lo nombra con su caja.
+- Una venta se contabiliza en su propio día, aunque la sesión se cierre después de medianoche. Una corrección, y el dinero devuelto de otra forma que en efectivo desde la caja, son asientos propios del día en que se hicieron.
+- **Las cuentas.** La caja necesita hasta tres, y solo cuando un asiento las usa: **Caja**, **Cobros con tarjeta en camino** y **Diferencias de caja**. El plan contable propuesto indica los números en los que coinciden las fuentes de su país. Usted elige la cuenta en Italia y Canadá para las tres, en España y los Países Bajos para las tarjetas, en Bélgica para las diferencias, en Luxemburgo y Portugal para las tarjetas y las diferencias. Una exportación que necesita una cuenta sin elegir la nombra.
+- **Los cobros con tarjeta** permanecen en su cuenta hasta que se contabiliza el abono del proveedor.
+- **Una factura pagada en la caja** se contabiliza en la caja o en los cobros con tarjeta, no en el banco. DATEV sin libro en la aplicación es la excepción: contabiliza esa factura en el banco.
+- **El efectivo que se mete o se saca** va a la cuenta de su motivo de efectivo. Fíjela en **Datos maestros** › **Motivos de efectivo**, en el campo **Cuenta en la contabilidad**, con el día desde el que vale. Sirve cualquier cuenta menos una de ingresos, así que una retirada del titular puede ir al patrimonio neto. Sin cuenta, el dinero espera en la cuenta de dinero en tránsito; un gasto sin cuenta se contabiliza como gasto.
+- **El dinero en tránsito** contiene también el dinero llevado al banco, una compra pagada desde la caja con su documento y el efectivo de una venta rechazada. El dinero llevado al banco permanece ahí: no se puede conciliar con el movimiento del banco. Una factura de compra pagada desde la caja también sigue pendiente. **¿Cuadra el periodo?** nombra lo que queda ahí, con su motivo y su importe.
+- **En los archivos.** Sage 50 recibe el día como líneas de diario sin código de impuesto; por eso la declaración de IVA de Sage no contiene el impuesto de la caja. El SAF-T de Luxemburgo rechaza un periodo con cobros con tarjeta o una diferencia de caja y dice qué cuenta no tiene lugar en la lista oficial.
+- **Por una conexión**, un pago se envía entero o no se envía. Una factura pagada en parte en efectivo y en parte con tarjeta no se envía: la aplicación le indica que la introduzca a mano. Mientras el operador no haya actualizado la parte del servidor de la conexión, los asientos de la caja y los pagos en la caja o a través de un proveedor de pagos esperan: **Transferencias** lo indica en cada uno, y después usted envía de nuevo el período.
+- **La declaración de IVA y la declaración francesa de ventas dejan fuera las ventas de la caja.** Dicen cuántas son y cuánto suman.
+
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](#transferencias-el-vínculo-digital-con-su-sistema-contable)
 
 <!-- anchor: user.invoicing.accounting-state -->
@@ -11250,6 +11265,7 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 3. **Rendimiento** lista los formularios abiertos en el periodo elegido (el último día, la última semana o las dos últimas), primero los más lentos: cuántas veces se abrió cada uno, cuánto tardó normalmente en mostrarse y cuánto tardaron las aperturas lentas.
 4. Toque un formulario para ver en qué se fue su tiempo: los datos que cargó, las llamadas al servidor, las tareas como un PDF y los fotogramas lentos, cada uno con su total, su caso lento y el más largo, y luego las esperas más largas del formulario.
 5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor. Debajo, **Otros servidores con los que trabaja este servidor** nombra los servidores cuyas empresas pueden conectarse con las de aquí: **Añadir servidor** y **Quitar servidor** cambian la lista.
+6. **Tareas** muestra lo que el servidor hace por sí mismo, cuándo se ejecutó cada tarea por última vez y qué está atascado: [Las tareas de la instalación](#las-tareas-de-la-instalación).
 
 **Conviene saber**
 
@@ -11259,6 +11275,42 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 - Un servidor admite 50 empresas mientras usted no cambie el número; una empresa y su copia de prueba cuentan como una. Recibe un aviso al 80 por ciento y cuando el servidor está lleno. Un número menor o un servidor cerrado solo impide nuevas empresas: las que existen siguen funcionando.
 
 **Véase también:** [Informes de error](#informes-de-error)
+
+<!-- anchor: user.advanced.jobs -->
+### Las tareas de la instalación
+
+**Público:** Operador/a
+
+Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatorios de pago, facturas pendientes, plazas libres para la lista de espera. Usted quiere ver que lo hace y saber qué hacer cuando no.
+
+**Pasos**
+
+1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho.
+2. Busque en esta tabla lo que dice la tarea:
+
+| Lo que dice | Lo que significa | Qué hacer |
+|---|---|---|
+| **Este servidor no hace nada por sí mismo** | La base de datos no tiene planificador, la parte que inicia las tareas a su hora. Se llama pg_cron. | Actívelo (paso 3) y luego registre las tareas (paso 4). |
+| **Sin programar** | El planificador no conoce esta tarea, por ejemplo porque se activó después de instalar el servidor. | Registre las tareas que faltan (paso 4). |
+| **Desactivada en el planificador** | Alguien puso la tarea en pausa. | Actívela de nuevo (paso 5), salvo que sea intencionado. |
+| **Con retraso** | Durante el doble del intervalo previsto no empezó ninguna ejecución. | Una sola tarea: quizá sigue en marcha una ejecución larga, vuelva a mirar una hora más tarde. Varias tareas: el planificador está parado, reinicie la base de datos en su panel. |
+| **falló y lo deshizo todo** | La última ejecución se interrumpió y no quedó nada de lo que había empezado. | La siguiente ejecución lo intenta de nuevo. Si también falla, lea el registro de la base de datos a la hora indicada (panel de Supabase, Logs, Postgres): allí está el error completo. |
+| **atascado** o **atascados** | La tarea hizo todo lo demás. Estos registros los intenta de nuevo en cada ejecución. | Toque la tarea: cada registro muestra su tipo, el motivo y un identificador para copiar. Diga a la empresa qué hay que corregir. Si el motivo remite al registro de la base de datos, mire allí a la hora de la última ejecución. |
+| **Sin configurar en este servidor** | La tarea llama a una función de su servidor, y falta su dirección o su secreto. No es un fallo mientras nadie la use. | Para usarla, siga [los pasos para operadores](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (en inglés). |
+
+3. Para activar el planificador: panel de Supabase, Database, Extensions, pg_cron. Todos los proyectos de Supabase lo tienen. En un servidor Postgres propio, pg_cron debe estar instalado antes e iniciarse con el servidor. Las siguientes ejecuciones hacen entonces lo pendiente: salen los recordatorios y las facturas que esperaban.
+4. Para registrar las tareas que faltan, ejecute esto en el editor SQL. Las tareas que ya están quedan como están: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Para activar de nuevo las tareas en pausa, ejecute esto en el editor SQL: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Conviene saber**
+
+- La página no nombra ninguna empresa ni persona, solo identificadores. El servidor la niega a todos menos a su operador.
+- Sin planificador, una parte del trabajo se hace cuando alguien abre Finanzas; la tarea dice entonces **Se hace cuando alguien abre Finanzas**. Las demás esperan.
+- **archivos encontrados, nada eliminado** no es un fallo: la limpieza solo informa de los archivos que no pertenecen a ninguna factura.
+- Una tarea con un nombre técnico en lugar de una frase viene de un servidor más nuevo que su aplicación. Actualice la aplicación.
+- La comprobación del servidor informa de lo mismo: **Ejecutar la comprobación de seguridad** en la aplicación, o `dart run tool/instance.dart doctor` en un terminal.
+
+**Véase también:** [Diagnóstico](#diagnóstico) · [Quién hace qué](Guia-de-puesta-en-marcha#quién-hace-qué)
 
 <!-- anchor: user.advanced.recorder -->
 ### El grabador de tareas y las visitas guiadas

@@ -8,6 +8,7 @@ import 'package:deskilo/core/instance/instance_builder.dart';
 import 'package:deskilo/core/instance/instance_bundle.dart';
 import 'package:deskilo/core/instance/instance_doctor.dart';
 import 'package:deskilo/core/instance/instance_grants.dart';
+import 'package:deskilo/core/instance/instance_jobs_check.dart';
 import 'package:deskilo/core/instance/instance_security_checks.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -238,6 +239,11 @@ void main() {
         if (sql == publicGrantsSql) {
           return [
             {'line': 'deskilo_schema_version anon select'},
+          ];
+        }
+        if (sql == jobsSql) {
+          return [
+            {'jobs': '{"scheduler": true, "jobs": []}'},
           ];
         }
         if (sql == pushConfigSql) {

@@ -5088,6 +5088,8 @@ Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo
 
 **Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
 
+**Dove va il denaro nella contabilità.** Chi stabilisce i conti vede, nella scheda di un motivo per entrate o uscite di contante, il campo **Conto nella contabilità**. Indica **Denaro in transito** finché Lei non sceglie un conto; se più sedi tengono la contabilità, ognuna ha il suo campo. I conti di ricavo non sono proposti, perché questo denaro non è una vendita. Una modifica vale dal giorno che Lei stabilisce, dopo l’ultimo periodo chiuso.
+
 #### Chiusura della giornata
 
 **Chiusura della giornata.** Chi può vedere le finanze apre **Chiusura della giornata** dal cassetto di cassa e preme **Chiudere la giornata** quando ogni cassa è chiusa (una cassa ancora aperta viene indicata e rifiuta la chiusura). Le sessioni chiuse della giornata diventano un rapporto numerato: ogni sessione con atteso, contato, differenza e motivo, gli incassi per mezzo di pagamento e per aliquota, i contanti versati e prelevati, i rimborsi e l'intervallo dei numeri degli scontrini. **Giornate chiuse** elenca i rapporti già fatti; una giornata chiusa non cambia mai. È la registrazione propria dell'attività; il contenuto legale che un paese richiede alla chiusura della giornata arriva con un proprio modulo.
@@ -10229,6 +10231,19 @@ Alcuni paesi stabiliscono dove un'impresa conserva i suoi libri, e vuole sapere 
 - Il Canada esige i libri in Canada salvo autorizzazione della CRA; la Germania esige i libri elettronici nell'UE. Il riquadro avvisa quando il paese dichiarato non va bene.
 - Un archivio britannico, irlandese, canadese o statunitense contiene le sue tabelle con un `tables/README.txt` che descrive in inglese ogni tabella e colonna, e dice dove sono conservate le scritture.
 
+**La cassa nella contabilità**
+
+- Una giornata di cassa è nella contabilità quando esiste il suo rapporto del giorno: una registrazione con il contante, gli incassi con carta, le vendite, la loro imposta e una differenza nel conteggio. Una cassa senza sessioni non ha un rapporto del giorno: le sue vendite sono registrate quando la giornata è finita. **Una giornata non chiusa non è nella contabilità**; **Il periodo quadra?** la nomina con la sua cassa.
+- Una vendita è registrata nel suo giorno, anche se la sessione viene chiusa dopo mezzanotte. Una correzione, e il denaro restituito in altro modo che in contanti dalla cassa, sono registrazioni a parte, nel giorno in cui sono state fatte.
+- **I conti.** La cassa ne richiede fino a tre, e solo quando una registrazione li usa: **Cassa**, **Incassi con carta in arrivo** e **Differenze di cassa**. Il piano dei conti proposto indica i numeri su cui le fonti del Suo Paese concordano. Il conto lo sceglie Lei in Italia e in Canada per tutti e tre, in Spagna e nei Paesi Bassi per le carte, in Belgio per le differenze, in Lussemburgo e in Portogallo per le carte e le differenze. Un’esportazione che richiede un conto non scelto lo nomina.
+- **Gli incassi con carta** restano sul loro conto finché non è registrato il versamento del fornitore.
+- **Una fattura pagata alla cassa** è registrata sulla cassa o sugli incassi con carta, non sulla banca. DATEV senza un libro nell’app fa eccezione: registra una tale fattura sulla banca.
+- **Il contante messo o tolto** va sul conto del suo motivo di contante. Lo stabilisca in **Dati anagrafici** › **Motivi di contante**, nel campo **Conto nella contabilità**, con il giorno da cui vale. Va bene ogni conto tranne uno di ricavo: un prelievo del titolare può quindi andare al patrimonio netto. Senza un conto il denaro attende sul conto del denaro in transito; una spesa senza conto è registrata come costo.
+- **Il denaro in transito** contiene anche il denaro portato in banca, un acquisto pagato dalla cassa con il suo documento e il contante di una vendita rifiutata. Il denaro portato in banca resta lì: non può essere abbinato al movimento della banca. Anche una fattura d’acquisto pagata dalla cassa resta aperta. **Il periodo quadra?** nomina ciò che vi resta, con il motivo e l’importo.
+- **Nei file.** Sage 50 riceve la giornata come righe di giornale senza codice d’imposta; la dichiarazione IVA di Sage non contiene quindi l’imposta della cassa. Il SAF-T per il Lussemburgo rifiuta un periodo con incassi con carta o una differenza di cassa e dice quale conto non ha posto nell’elenco ufficiale.
+- **Tramite una connessione** un pagamento è inviato per intero o per niente. Una fattura pagata in parte in contanti e in parte con carta non è inviata: l’app Le dice di inserirla a mano. Finché il gestore non ha aggiornato la parte server della connessione, le registrazioni della cassa e i pagamenti alla cassa o tramite un fornitore di pagamenti attendono: **Trasferimenti** lo dice per ciascuno, e poi Lei invia di nuovo il periodo.
+- **La dichiarazione IVA e la dichiarazione francese delle vendite lasciano fuori le vendite alla cassa.** Dicono quante sono e a quanto ammontano.
+
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
 
 ### Fermare il nuovo lavoro contabile
@@ -10696,6 +10711,7 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 3. **Prestazioni** elenca i moduli aperti nel periodo scelto (l'ultimo giorno, l'ultima settimana o le ultime due), prima i più lenti: quante volte è stato aperto ciascuno, quanto ha impiegato di solito a comparire e quanto le aperture lente.
 4. Tocchi un modulo per vedere dove è andato il suo tempo: i dati caricati, le chiamate al server, le attività come un PDF e i fotogrammi lenti, ognuno con il totale, il caso lento e il più lungo, poi le attese più lunghe del modulo.
 5. **Aziende** mostra quanto è pieno il server: quante aziende ospita e quante ne accetta, la dimensione del database, le persone con un account e le tabelle più grandi. **Modifica il limite** stabilisce il numero e, con **Accetta nuove aziende**, chiude o apre il server. Serve il suo secondo fattore. Sotto, **Altri server con cui lavora questo server** nomina i server le cui aziende possono collegarsi con quelle di qui: **Aggiungi server** e **Rimuovi server** cambiano l’elenco.
+6. **Attività** mostra che cosa fa il server da solo, l'ultima esecuzione di ogni attività e che cosa è bloccato: [Le attività dell'installazione](help:user.advanced.jobs).
 
 **Da sapere**
 
@@ -10705,6 +10721,41 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 - Un server accetta 50 aziende finché lei non cambia il numero; un'azienda e la sua copia di prova contano come una. Riceve un avviso all'80 per cento e quando il server è pieno. Un numero più basso o un server chiuso blocca solo le nuove aziende: quelle presenti continuano.
 
 **Vedi anche:** [Segnalazioni di errore](help:user.advanced.error-reports)
+
+### Le attività dell'installazione
+
+**Destinatari:** Operatore
+
+Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagamento, fatture da emettere, posti liberi per la lista d'attesa. Vuole vedere che lo faccia e sapere che cosa fare quando non succede.
+
+**Passaggi**
+
+1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto.
+2. Cerchi in questa tabella che cosa dice l'attività:
+
+| Che cosa dice | Che cosa significa | Che cosa fare |
+|---|---|---|
+| **Questo server non fa nulla da solo** | Il database non ha un pianificatore, la parte che avvia le attività alla loro ora. Si chiama pg_cron. | Lo attivi (passaggio 3), poi inserisca le attività (passaggio 4). |
+| **Non pianificata** | Il pianificatore non conosce questa attività, per esempio perché è stato attivato dopo l'installazione del server. | Inserisca le attività mancanti (passaggio 4). |
+| **Disattivata nel pianificatore** | Qualcuno ha messo in pausa l'attività. | La riattivi (passaggio 5), a meno che sia voluto. |
+| **In ritardo** | Per il doppio dell'intervallo previsto non è iniziata nessuna esecuzione. | Una sola attività: forse un'esecuzione lunga è ancora in corso, guardi di nuovo un'ora dopo. Più attività: il pianificatore è fermo, riavvii il database nel suo pannello. |
+| **è fallita e ha annullato tutto** | L'ultima esecuzione si è interrotta e non è rimasto nulla di ciò che aveva iniziato. | L'esecuzione successiva riprova. Se fallisce anche quella, legga il registro del database all'ora indicata (pannello di Supabase, Logs, Postgres): lì c'è l'errore completo. |
+| **bloccato** o **bloccati** | L'attività ha fatto tutto il resto. Riprova questi elementi a ogni esecuzione. | Tocchi l'attività: ogni elemento mostra il tipo, il motivo e un identificativo da copiare. Dica all'azienda che cosa va corretto. Se il motivo rimanda al registro, guardi lì all'ora dell'ultima esecuzione. |
+| **Non configurata su questo server** | L'attività chiama una funzione del Suo server, e ne manca l'indirizzo o il segreto. Non è un errore finché nessuno la usa. | Per usarla, segua [i passaggi per gli operatori](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (in inglese). |
+
+3. Per attivare il pianificatore: pannello di Supabase, Database, Extensions, pg_cron. Ogni progetto Supabase lo ha. Su un server Postgres proprio, pg_cron deve prima essere installato e avviarsi con il server. Le esecuzioni successive fanno allora ciò che è dovuto: partono i solleciti e le fatture in attesa.
+4. Per inserire le attività mancanti, esegua questo nell'editor SQL. Le attività già presenti restano come sono: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Per riattivare le attività in pausa, esegua questo nell'editor SQL: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Da sapere**
+
+- La pagina non nomina nessuna azienda e nessuna persona, solo identificativi. Il server la rifiuta a tutti tranne che al suo operatore.
+- Senza pianificatore, una parte del lavoro si fa quando qualcuno apre Finanze; l'attività dice allora **Si fa quando qualcuno apre Finanze**. Le altre aspettano.
+- **file trovati, nulla rimosso** non è un errore: la pulizia segnala soltanto i file che non appartengono a nessuna fattura.
+- Un'attività con un nome tecnico invece di una frase viene da un server più recente della Sua app. Aggiorni l'app.
+- Il controllo del server segnala le stesse cose: **Avvia il controllo di sicurezza** nell'app, oppure `dart run tool/instance.dart doctor` in un terminale.
+
+**Vedi anche:** [Diagnostica](help:user.advanced.diagnostics) · [Chi fa che cosa](help:setup.before.who)
 
 ### Il registratore di attività e le visite guidate
 
@@ -11455,6 +11506,7 @@ Vuole sapere a chi rivolgersi per che cosa. Possono essere coinvolte tre persone
 - Gli amministratori agiscono nei limiti dei permessi che il proprietario ha dato loro nella [matrice dei ruoli](help:user.roles.matrix).
 - Se una sezione dice **L’operatore del server**, l’app non può farlo dalla sua schermata.
 - Se ha un server proprio e un’azienda che vi si trova vuole collegarsi a un’azienda su un altro server, al Suo server servono prima un segreto e due funzioni: [i passaggi per gli operatori](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (in inglese). Poi l’operatore di ogni server indica l’altro in [Diagnostica](help:user.advanced.diagnostics), sotto **Aziende**. Che cosa fanno poi le aziende sta in [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server).
+- Se il server fa il suo lavoro regolare, come i solleciti e le fatture, si vede in Diagnostica sotto **Attività**: [Le attività dell'installazione](help:user.advanced.jobs).
 
 **Vedi anche:** [Decidere chi può fare che cosa](help:user.roles.matrix) · [Permessi di rilascio](help:user.advanced.deploy-permissions)
 

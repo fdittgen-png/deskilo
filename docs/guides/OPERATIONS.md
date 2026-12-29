@@ -453,6 +453,33 @@ Without `pg_cron` nothing runs by itself: call `einvoice_receive_tick()` once
 an hour with the service role. To change the secret, set both places again;
 between the two the hourly read is refused, and the next hour catches up.
 
+## Accounting systems: the function that delivers to them
+
+`accounting-connect` signs a business in to its accounting system and sends the
+entries of its books there. The database updates itself, this function does
+not: deliver it again after each update, from a checkout of the repository.
+`PROJECT-REF` is the reference of your Supabase project; `supabase login`
+comes first if it asks for one.
+
+`supabase functions deploy accounting-connect --project-ref PROJECT-REF --use-api`
+
+The workflow **Publish · Edge functions** is the second way, as described for
+the hourly read above.
+
+Deliver it before or after the migration that puts the till in the books: both
+are safe. An older function cannot send what that migration adds, so the
+database lets it leave those entries. Until the new one is delivered
+
+- the entries of the till, and the invoices paid at the till or through a
+  payment provider, wait. Nothing of them is sent;
+- each of them stands under **Transfers** of the business with the state
+  **Waiting for an update** and the reason;
+- every other entry, a payment on the bank or a payout for example, goes out as
+  before.
+
+After that the business delivers the period again. What waited is then sent
+once and in full; nobody has to clear anything.
+
 ## Businesses on other servers: the messages between two servers
 
 A business on this server can connect with a supplier or a customer whose
@@ -533,6 +560,46 @@ day. The second one, the job `deskilo-remote-link-secrets`, removes the secrets
 of invitations that ran out and of connections that ended a month ago. To change
 the secret, set both places again; between the two the calls are refused, and
 what waits goes out afterwards.
+
+## The jobs of the installation
+
+The database does part of the work by itself, with the scheduler `pg_cron`:
+the function `public.scheduled_jobs()` lists every job of this version with
+its time and its command. What each did, when it last ran and what is stuck
+stands in the app under **Diagnostics**, **Jobs**, and `doctor` reports what is
+wrong. The user guide says what each message means:
+[The jobs of the installation](../wiki/User-Guide.md#the-jobs-of-the-installation).
+
+The migrations schedule the jobs only where `pg_cron` is there at that moment.
+Switched on later (dashboard, **Database**, **Extensions**), it knows none of
+them. This line in the **SQL Editor** schedules what is missing and leaves the
+others as they are:
+
+```sql
+select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);
+```
+
+This one switches on again what somebody paused:
+
+```sql
+select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;
+```
+
+A job that is **not set up** calls an edge function and finds no address or no
+secret. The address is the row `push_config`, which
+`dart run tool/instance.dart push --ref PROJECT-REF` writes. The secret is one
+long random value (`openssl rand -hex 32`) in two places, equal in both: the
+dashboard under **Edge Functions**, **Secrets**, and the Vault, with
+`select vault.create_secret('THE LONG VALUE', 'NAME IN THE VAULT');`
+
+| Job | Function to deliver | Secret of the function | Name in the Vault |
+|---|---|---|---|
+| `deskilo-settlement-poll` | `settlement-poll` | `SETTLEMENT_POLL_SECRET` | `deskilo_settlement_poll_secret` |
+| `deskilo-payment-reconcile` | `payment-reconcile` | `PAYMENT_RECONCILE_SECRET` | `deskilo_payment_reconcile_secret` |
+| `deskilo-invoice-originals-sweep` | `maintenance` | `MAINTENANCE_SECRET` | `deskilo_maintenance_secret` |
+| `deskilo-counter-journal-sign` | `counter-journal-sign` | `COUNTER_JOURNAL_SECRET` | `deskilo_counter_journal_secret` |
+| `deskilo-einvoice-receive` | `receive-e-invoice` | `EINVOICE_RECEIVE_SECRET` | `deskilo_einvoice_receive_secret` |
+| `deskilo-business-outbox` | `business-outbox` | `BUSINESS_OUTBOX_SECRET` | `deskilo_business_outbox_secret` |
 
 ## What is deliberately not here
 
