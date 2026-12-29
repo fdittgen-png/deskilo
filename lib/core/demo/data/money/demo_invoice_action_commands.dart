@@ -6,7 +6,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../../validation/pending_validation.dart';
 import '../demo_money.dart';
 import 'demo_credit_note_refund.dart';
-import 'demo_deliveries_domain.dart' show GoodsAnswers;
+import 'demo_deliveries_domain.dart' show CreditGoodsAnswers, GoodsAnswers;
 
 /// #2585 C2 — void / refund under a request id for the demo and the tests:
 /// the act runs on the fake repository once, and its receipt is read back by
@@ -94,7 +94,10 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     required String requestId,
     String reason = '',
     GoodsAnswers? goods,
+    CreditGoodsAnswers? creditGoods,
   }) => _once(invoiceId, requestId, () async {
+    // the Demo asks nothing about a credit note (DemoCreditNoteGoods): an answer about one is a mistake of the caller
+    if (creditGoods != null) throw UnsupportedError('the Demo does not ask where the goods of a credit note are');
     final move = await _repo.standaloneInvoiceCommands.goodsAtVoid(invoiceId, goods);
     await _repo.invoiceCommands.voidInvoice(invoiceId);
     await move();

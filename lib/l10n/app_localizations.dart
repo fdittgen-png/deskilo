@@ -22216,6 +22216,54 @@ abstract class AppLocalizations {
   /// **'{amount} to pay back'**
   String creditStoryToPayBack(String amount);
 
+  /// below the answers, when goods that stay can be sent again
+  ///
+  /// In en, this message translates to:
+  /// **'What stays here can be sent again or credited anew.'**
+  String get creditVoidGoodsAgain;
+
+  /// below the answers, when none of the goods can be sent again
+  ///
+  /// In en, this message translates to:
+  /// **'These goods can only be credited anew.'**
+  String get creditVoidGoodsCreditOnly;
+
+  /// below the answers, when only some of the goods cannot be sent again
+  ///
+  /// In en, this message translates to:
+  /// **'Can only be credited anew: {goods}.'**
+  String creditVoidGoodsCreditOnlyOf(String goods);
+
+  /// answer: those goods left again for the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Went out again'**
+  String get creditVoidGoodsGone;
+
+  /// answer: the goods a cancelled credit note brought in stay in the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stay here'**
+  String get creditVoidGoodsHere;
+
+  /// why a credit note was not cancelled: goods said to have left lie elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'No longer at {place}: {goods}. Nothing was cancelled.'**
+  String creditVoidGoodsNotThere(String goods, String place);
+
+  /// a closed order that opens again; quotes the answer creditVoidGoodsHere
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is closed. “Stay here” opens it again.'**
+  String creditVoidGoodsOrderClosed(String number);
+
+  /// the place the goods lie at, under the line
+  ///
+  /// In en, this message translates to:
+  /// **'Place: {place}'**
+  String creditVoidGoodsPlace(String place);
+
   /// the other addresses in a customer's record: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
@@ -31096,6 +31144,12 @@ abstract class AppLocalizations {
   /// **'Open the purchase document'**
   String get eventOpenSource;
 
+  /// the line of an event: cancelling a credit note opened a closed order again
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is open again'**
+  String eventOrderOpenAgain(String number);
+
   /// #3067 the name of the status mark on an event row
   ///
   /// In en, this message translates to:
@@ -32001,6 +32055,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{lines, plural, one{Goods of one line: are back} other{Goods of {lines} lines: are back}}'**
   String eventVoidGoodsBack(int lines);
+
+  /// what whoever approves the cancellation of a credit note reads
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, one{Goods of one line: went out again} other{Goods of {lines} lines: went out again}}'**
+  String eventVoidGoodsGone(int lines);
+
+  /// what whoever approves the cancellation of a credit note reads
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, one{Goods of one line: stay here} other{Goods of {lines} lines: stay here}}'**
+  String eventVoidGoodsHere(int lines);
 
   /// Goods of a cancelled invoice: eventVoidGoodsOut
   ///
@@ -64713,6 +64779,18 @@ abstract class AppLocalizations {
   /// **'Changed'**
   String get orderEventOther;
 
+  /// the history of an order: its closed rest is open again
+  ///
+  /// In en, this message translates to:
+  /// **'Rest open again'**
+  String get orderEventReopened;
+
+  /// the history of an order: its closed rest is open again, with the credit note whose cancellation did it
+  ///
+  /// In en, this message translates to:
+  /// **'Rest open again: credit note {number} cancelled'**
+  String orderEventReopenedBy(String number);
+
   /// A step in the history of an order.
   ///
   /// In en, this message translates to:
@@ -89309,7 +89387,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice'**
+  /// **'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice, goods of a cancelled credit note, open an order again'**
   String get searchWordsFunctionStockManagement;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation

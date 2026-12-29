@@ -14907,6 +14907,40 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get creditVoidGoodsAgain =>
+      'What stays here can be sent again or credited anew.';
+
+  @override
+  String get creditVoidGoodsCreditOnly =>
+      'These goods can only be credited anew.';
+
+  @override
+  String creditVoidGoodsCreditOnlyOf(String goods) {
+    return 'Can only be credited anew: $goods.';
+  }
+
+  @override
+  String get creditVoidGoodsGone => 'Went out again';
+
+  @override
+  String get creditVoidGoodsHere => 'Stay here';
+
+  @override
+  String creditVoidGoodsNotThere(String goods, String place) {
+    return 'No longer at $place: $goods. Nothing was cancelled.';
+  }
+
+  @override
+  String creditVoidGoodsOrderClosed(String number) {
+    return 'Order $number is closed. “Stay here” opens it again.';
+  }
+
+  @override
+  String creditVoidGoodsPlace(String place) {
+    return 'Place: $place';
+  }
+
+  @override
   String get customerAddressAdd => 'New address';
 
   @override
@@ -20439,6 +20473,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventOpenSource => 'Open the purchase document';
 
   @override
+  String eventOrderOpenAgain(String number) {
+    return 'Order $number is open again';
+  }
+
+  @override
   String get eventOutcomeApplied => 'Done';
 
   @override
@@ -21050,6 +21089,28 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Goods of $lines lines: are back',
       one: 'Goods of one line: are back',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsGone(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: went out again',
+      one: 'Goods of one line: went out again',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsHere(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: stay here',
+      one: 'Goods of one line: stay here',
     );
     return '$_temp0';
   }
@@ -42195,6 +42256,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderEventOther => 'Changed';
 
   @override
+  String get orderEventReopened => 'Rest open again';
+
+  @override
+  String orderEventReopenedBy(String number) {
+    return 'Rest open again: credit note $number cancelled';
+  }
+
+  @override
   String get orderEventTracked =>
       'Carrier or tracking code of a delivery updated';
 
@@ -58709,7 +58778,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice';
+      'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice, goods of a cancelled credit note, open an order again';
 
   @override
   String get searchWordsFunctionStockRecipes =>

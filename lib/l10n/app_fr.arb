@@ -7245,6 +7245,66 @@
   "creditStoryPaidBack": "{amount} remboursés",
   "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
   "creditStoryToPayBack": "{amount} à rembourser",
+  "creditVoidGoodsAgain": "Ce qui reste ici peut être renvoyé ou faire l’objet d’un nouvel avoir.",
+  "@creditVoidGoodsAgain": {
+    "description": "below the answers, when goods that stay can be sent again"
+  },
+  "creditVoidGoodsCreditOnly": "Cette marchandise ne peut faire l’objet que d’un nouvel avoir.",
+  "@creditVoidGoodsCreditOnly": {
+    "description": "below the answers, when none of the goods can be sent again"
+  },
+  "creditVoidGoodsCreditOnlyOf": "Seul un nouvel avoir est possible pour : {goods}.",
+  "@creditVoidGoodsCreditOnlyOf": {
+    "description": "below the answers, when only some of the goods cannot be sent again",
+    "placeholders": {
+      "goods": {
+        "type": "String",
+        "description": "the names of those goods, separated by commas"
+      }
+    }
+  },
+  "creditVoidGoodsGone": "Est repartie",
+  "@creditVoidGoodsGone": {
+    "description": "answer: those goods left again for the customer"
+  },
+  "creditVoidGoodsHere": "Reste ici",
+  "@creditVoidGoodsHere": {
+    "description": "answer: the goods a cancelled credit note brought in stay in the stock"
+  },
+  "creditVoidGoodsNotThere": "N’est plus à l’emplacement {place} : {goods}. Rien n’a été annulé.",
+  "@creditVoidGoodsNotThere": {
+    "description": "why a credit note was not cancelled: goods said to have left lie elsewhere",
+    "placeholders": {
+      "goods": {
+        "type": "String",
+        "description": "the name of the goods"
+      },
+      "place": {
+        "type": "String",
+        "description": "the name of the place"
+      }
+    }
+  },
+  "creditVoidGoodsOrderClosed": "La commande {number} est soldée. « Reste ici » la rouvre.",
+  "@creditVoidGoodsOrderClosed": {
+    "description": "a closed order that opens again; quotes the answer creditVoidGoodsHere",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
+  "creditVoidGoodsPlace": "Lieu : {place}",
+  "@creditVoidGoodsPlace": {
+    "description": "the place the goods lie at, under the line",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "the name of the place, or several"
+      }
+    }
+  },
   "customerAddressAdd": "Nouvelle adresse",
   "customerAddressArchivedRefused": "Une adresse archivée ne peut pas être celle par défaut. Reprenez-la d’abord.",
   "customerAddressCountryUnknown": "Choisissez un pays dans la liste.",
@@ -10527,6 +10587,16 @@
   "eventMemberAbsenceLine": "Absence de {person}",
   "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",
   "eventOpenSource": "Ouvrir le document d'achat",
+  "eventOrderOpenAgain": "La commande {number} est de nouveau ouverte",
+  "@eventOrderOpenAgain": {
+    "description": "the line of an event: cancelling a credit note opened a closed order again",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
   "eventOutcomeApplied": "Fait",
   "eventOutcomeConfirmed": "Confirmé",
   "eventOutcomePending": "En attente d'une décision",
@@ -10802,6 +10872,24 @@
   "eventVoidGoodsBack": "{lines, plural, one{Marchandise de {lines} ligne : revenue} other{Marchandise de {lines} lignes : revenue}}",
   "@eventVoidGoodsBack": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsGone": "{lines, plural, one{Marchandise de {lines} ligne : est repartie} other{Marchandise de {lines} lignes : est repartie}}",
+  "@eventVoidGoodsGone": {
+    "description": "what whoever approves the cancellation of a credit note reads",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsHere": "{lines, plural, one{Marchandise de {lines} ligne : reste ici} other{Marchandise de {lines} lignes : reste ici}}",
+  "@eventVoidGoodsHere": {
+    "description": "what whoever approves the cancellation of a credit note reads",
     "placeholders": {
       "lines": {
         "type": "int"
@@ -21745,6 +21833,20 @@
   "orderEventDelivered": "Marchandises livrées",
   "orderEventInvoiced": "Facturée sous le n° {number}",
   "orderEventOther": "Modifiée",
+  "orderEventReopened": "Reste de nouveau ouvert",
+  "@orderEventReopened": {
+    "description": "the history of an order: its closed rest is open again"
+  },
+  "orderEventReopenedBy": "Reste de nouveau ouvert : avoir {number} annulé",
+  "@orderEventReopenedBy": {
+    "description": "the history of an order: its closed rest is open again, with the credit note whose cancellation did it",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the credit note, a reference"
+      }
+    }
+  },
   "orderEventTracked": "Transporteur ou numéro de suivi d’une livraison mis à jour",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
@@ -29760,7 +29862,7 @@
   "searchWordsFunctionSessions": "leçon, planning, yoga, atelier, professeur, enseignant",
   "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
   "searchWordsFunctionStandaloneInvoicing": "marge par projet, heures par projet, rentabilité des projets",
-  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée",
+  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée, marchandise d’un avoir annulé, rouvrir une commande",
   "searchWordsFunctionStockRecipes": "recette, ingrédients, nomenclature, fiche technique, lot, kit, plat, menu, composants, portions",
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionSubscriptionInvoices": "récurrent, tous les mois, mensuel",

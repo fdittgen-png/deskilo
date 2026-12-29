@@ -179,6 +179,7 @@ Future<void> voidInvoiceWithConfirm(
       kind: InvoiceActionKind.voidInvoice,
       requestId: newRequestId(),
       goods: choice.goods,
+      creditGoods: choice.creditGoods,
     ),
     successText: l10n.invoiceVoided,
     failureText: l10n.workspaceGenericError,
@@ -186,6 +187,10 @@ Future<void> voidInvoiceWithConfirm(
   );
   // the goods that came back are in the stock again; a refusal too may mean that they moved meanwhile
   if (choice.goods != null) unawaited(savedTo(ref, const ['invoices', 'stock_movements', 'goods_deliveries']));
+  // of a credit note they are open on their order again, or with the customer, and a closed order may be open again
+  if (choice.creditGoods != null) {
+    unawaited(savedTo(ref, const ['invoices', 'stock_movements', 'goods_deliveries', 'customer_orders']));
+  }
   if (!done) return;
   // the rentals the invoice billed wait for another one
   ref

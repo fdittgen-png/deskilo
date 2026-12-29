@@ -5,6 +5,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/validation/pending_validation.dart';
 import '../domain/command_receipt.dart';
+import '../domain/credit_note_goods.dart';
 import '../domain/goods_with_customer.dart';
 import '../domain/invoice_action_commands.dart';
 
@@ -21,7 +22,11 @@ class SupabaseInvoiceActionCommands implements InvoiceActionCommands {
     required String requestId,
     String reason = '',
     GoodsAnswers? goods,
+    CreditGoodsAnswers? creditGoods,
   }) async {
+    assert(goods == null || creditGoods == null, 'an invoice and a credit note are answered apart');
+    final said = goods?.map((line, where) => MapEntry(line, where.wire)) ??
+        creditGoods?.map((line, where) => MapEntry(line, where.wire));
     final answer = await _client.rpc<Object?>(
       'request_invoice_void_v1',
       params: {
@@ -29,9 +34,9 @@ class SupabaseInvoiceActionCommands implements InvoiceActionCommands {
         'p_request_id': requestId,
         'p_reason': reason,
         // named only with an answer: a server of before knows no such parameter
-        if (goods != null)
+        if (said != null)
           'p_goods': [
-            for (final MapEntry(:key, :value) in goods.entries) {'line_id': key, 'goods': value.wire},
+            for (final MapEntry(:key, :value) in said.entries) {'line_id': key, 'goods': value},
           ],
       },
     );

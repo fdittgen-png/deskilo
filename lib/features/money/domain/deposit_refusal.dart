@@ -24,11 +24,16 @@ String? depositDeductedBy(Refusal refusal) {
 }
 
 /// The number in the [details] of a refused void whose reason is a deposit; null for any other reason.
-String? _voidNumber(String details) {
+String? _voidNumber(String details) => switch (voidRefusalSaid(details)) {
+  {'reason': 'deposit_deducted', 'number': final String number} => number,
+  _ => null,
+};
+
+/// What the [details] of a refused void say, decoded; null when there are none or they cannot be read.
+Object? voidRefusalSaid(String details) {
   if (details.isEmpty) return null;
-  final Object? said;
   try {
-    said = jsonDecode(details);
+    return jsonDecode(details);
   } on FormatException catch (e, st) {
     TraceLogger.instance.log(
       TraceLevel.debug,
@@ -39,8 +44,4 @@ String? _voidNumber(String details) {
     );
     return null;
   }
-  return switch (said) {
-    {'reason': 'deposit_deducted', 'number': final String number} => number,
-    _ => null,
-  };
 }

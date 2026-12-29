@@ -2,6 +2,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import 'command_receipt.dart';
+import 'credit_note_goods.dart';
 import 'goods_with_customer.dart';
 
 /// #2585 C2 — the two acts on an EXISTING invoice that answer no new id,
@@ -15,12 +16,15 @@ import 'goods_with_customer.dart';
 abstract interface class InvoiceActionCommands {
   /// Tags [invoiceId] erroneous, the sole one-way change on an issued
   /// invoice. [goods] says for each line whose goods are out where they are;
-  /// null says nothing, and all of them come back.
+  /// null says nothing, and all of them come back. [creditGoods] says the same
+  /// of a credit note, whose goods lie here; null says nothing, and nothing
+  /// moves. At most one of the two is given: the one of the document's kind.
   Future<void> voidInvoice(
     String invoiceId, {
     required String requestId,
     String reason = '',
     GoodsAnswers? goods,
+    CreditGoodsAnswers? creditGoods,
   });
 
   /// Settles the NEGATIVE invoice [invoiceId] — a credit note the business
