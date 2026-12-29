@@ -23,7 +23,7 @@ fail() {
   exit 1
 }
 # Its records refuse a delete, so for this one transaction no trigger runs: only on a copy.
-take_away() {
+cleanup() {
   sql "begin;
 set local session_replication_role = replica;
 do \$\$
@@ -45,13 +45,13 @@ finish() {
   trap - EXIT
   touch "$DIR/go"
   for p in $first $second; do kill "$p" 2> /dev/null || true; wait "$p" 2> /dev/null || true; done
-  take_away > /dev/null || { echo '::error::business rest: the fixture could not be taken away' >&2; rc=1; }
+  cleanup > /dev/null || { echo '::error::business rest: the fixture could not be taken away' >&2; rc=1; }
   rm -rf "$DIR"
   exit "$rc"
 }
 trap finish EXIT
 
-take_away > /dev/null
+cleanup > /dev/null
 sql "insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
 select x.id::uuid, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', x.mail, '', now(), now(), now()
   from (values ('$OWNER', 'rest-owner@deskilo.test'), ('$OPERATOR', 'rest-operator@deskilo.test')) x(id, mail);

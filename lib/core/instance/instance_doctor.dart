@@ -48,10 +48,7 @@ class InstanceDoctor {
   /// missing one is not a slow avatar: the upload fails and the member
   /// is told nothing useful (0036, 0043).
   static const Set<String> expectedBuckets = {
-    'avatars',
-    'floor-plans',
-    'bank-statements',
-    'invoice-originals',
+    'avatars', 'floor-plans', 'bank-statements', 'invoice-originals',
   };
 
   /// Every question on its own, so one that fails never silences the

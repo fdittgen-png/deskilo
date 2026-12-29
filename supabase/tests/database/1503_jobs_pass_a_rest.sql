@@ -98,7 +98,7 @@ begin
     select pg_temp.u(n), pg_temp.shop(s), m.id, 'mollie', 'tr_' || n, '2026-12', 1000, 'EUR', now() - interval '2 hours'
       from public.members m where m.workspace_id = pg_temp.shop(s) and m.is_owner;
     insert into public.expense_schedules (workspace_id, member_id, title, amount_cents, starts_on, unit, next_due, status)
-    select pg_temp.shop(s), m.id, 'Rent', 5000, current_date - 65, 'month', current_date - 65, 'active' from public.members m where m.workspace_id = pg_temp.shop(s) and m.is_owner;
+    select pg_temp.shop(s), m.id, 'Rent', 5000, public.workspace_today(m.workspace_id) - 65, 'month', public.workspace_today(m.workspace_id) - 65, 'active' from public.members m where m.workspace_id = pg_temp.shop(s) and m.is_owner;
     update public.workspaces set feature_flags = feature_flags || '{"scheduledExpenses": true, "moneyTab": true}' where id = pg_temp.shop(s);
   end loop;
 end $$;
