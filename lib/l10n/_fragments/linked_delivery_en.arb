@@ -93,7 +93,7 @@
       }
     }
   },
-  "linkedDeliveryEnded": "Does not go to {business}: the link has ended",
+  "linkedDeliveryEnded": "Does not go to {business}: the link has ended. Send it another way, for example as a PDF.",
   "@linkedDeliveryEnded": {
     "description": "Of a credit note: its invoice is at this business, and the two are linked no more.",
     "placeholders": {

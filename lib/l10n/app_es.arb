@@ -6461,6 +6461,7 @@
   "configurationLeftUnlinked": "Aquello a lo que se refiere no llegó; elíjalo aquí:",
   "configurationLeftValue": "El valor no se admite aquí, por eso queda como está:",
   "configurationLeftVatRate": "Este negocio no tiene este tipo de impuesto; elija uno aquí:",
+  "configurationLeftWaits": "Espera el acuerdo de una segunda persona:",
   "configurationNamesAPerson": "{part}, {field}: un texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo allí y guarde de nuevo.",
   "configurationNamesAPersonHere": "{field}: este texto nombra a una persona o contiene una dirección, un número o una cuenta. Quítelo arriba y guarde de nuevo.",
   "configurationPreviewStays": "Lo que este negocio tiene con el mismo nombre queda como está. Después lee lo que no llegó.",
@@ -9248,6 +9249,10 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "con vencimiento el {day} en lugar del {before}",
+  "eInvoiceDiffersDueOther": "con otro vencimiento",
+  "eInvoiceDiffersLines": "con otras líneas",
+  "eInvoiceDiffersPayTo": "con otros datos bancarios",
   "eInvoiceDocumentUnconfirmed": "La plataforma aún no ha confirmado este documento. Vuelva a consultarla más tarde.",
   "eInvoiceDraftAct": "Crear la compra",
   "eInvoiceDraftAlreadyLinked": "Esta factura ya es el justificante de otra compra.",
@@ -9585,6 +9590,7 @@
   "eInvoiceResolveRejected": "La plataforma rechazó el envío",
   "eInvoiceResolveSubmit": "Registrar",
   "eInvoiceResolveTitle": "Resolver este envío",
+  "eInvoiceSameNumberBut": "El mismo número que la factura del {day}, pero {differences}",
   "eInvoiceSendTodayAccount": "la cuenta bancaria de la empresa",
   "@eInvoiceSendTodayAccount": {
     "description": "#4120 a value sent as today’s: the bank account"
@@ -10757,6 +10763,7 @@
   },
   "eventReservationModified": "{actor} modificó la reserva de {target}",
   "eventReservationMovedBy": "{actor} ha cambiado una reserva: {before} ahora es {after}",
+  "eventRoleDefined": "{actor} crea el rol {role}",
   "eventRoleDemote": "{actor} pide retirar el rol Administrador/a",
   "eventRoleGiven": "{actor} da el rol {role} a {member}",
   "@eventRoleGiven": {
@@ -10773,7 +10780,12 @@
       }
     }
   },
+  "eventRoleInUse": "El rol vuelve a estar en uso.",
   "eventRolePromote": "{actor} pide dar el rol Administrador/a",
+  "eventRolePutAside": "El rol ya no está en uso.",
+  "eventRoleRightsAdded": "Añadido: {rights}",
+  "eventRoleRightsChanged": "{actor} cambia lo que puede hacer el rol {role}",
+  "eventRoleRightsTaken": "Quitado: {rights}",
   "eventRoleSupplier": "{count, plural, one{{count} ficha de proveedor} other{{count} fichas de proveedor}}",
   "eventRoleTakenBack": "{actor} retira el rol {role} a {member}",
   "@eventRoleTakenBack": {
@@ -14383,6 +14395,7 @@
   "helpTopicScheduledExpenses": "Gastos programados",
   "helpTopicServer": "propio servidor",
   "helpTopicSettings": "Ajustes y perfil",
+  "helpTopicSupplierTold": "Lo que sabe un proveedor",
   "helpTopicTrace": "El registro",
   "helpTopicTwoRecords": "Dos fichas de una misma persona",
   "helpTopicVat": "IVA",
@@ -19222,6 +19235,13 @@
   "linkedAccountsSectionLinked": "Inicios de sesión vinculados",
   "linkedAccountsTitle": "Cuentas vinculadas",
   "linkedAccountsUnlink": "Desvincular",
+  "linkedBecameHandedOver": "Entregada",
+  "linkedBecameHandedOverHint": "{business} tiene la factura. Aquí no se dice más.",
+  "linkedBecameRefused": "Rechazada",
+  "linkedBecameRefusedHint": "{business} no acepta esta factura y da este motivo:",
+  "linkedBecameRefusedOn": "Rechazada · {day}",
+  "linkedBecameUnopened": "Nadie la ha abierto todavía",
+  "linkedBecameUnopenedHint": "La factura está en la bandeja de {business} y nadie la ha abierto allí hasta ahora.",
   "linkedBusinessAgain": "Confirmar de nuevo",
   "linkedBusinessAskCustomer": "{business} quiere añadirle como proveedor. Le compra a usted: ¿desea añadirla a sus clientes?",
   "linkedBusinessAskSupplier": "{business} quiere añadirle como cliente. Usted le compra: ¿desea añadirla a sus proveedores?",
@@ -19261,7 +19281,7 @@
   "linkedDeliveryChoose": "No entregada: elija en la factura a qué empresa va",
   "linkedDeliveryCopy": "No entregada: una empresa real y una empresa de prueba no intercambian facturas",
   "linkedDeliveryCount": "{done, plural, =0{Ninguna factura entregada} one{{done} factura entregada} other{{done} facturas entregadas}}",
-  "linkedDeliveryEnded": "No va a {business}: el vínculo ha terminado",
+  "linkedDeliveryEnded": "No va a {business}: el vínculo ha terminado. Envíela por otro medio, por ejemplo como PDF.",
   "linkedDeliveryNoLink": "No entregada: las dos empresas no están vinculadas en ambos sentidos",
   "linkedDeliveryNoPurchases": "{business} no recibe facturas aquí",
   "linkedDeliveryNotDelivered": "No entregada",
@@ -22337,6 +22357,7 @@
   "organisationName": "Nombre de la organización",
   "organisationNone": "Este negocio no está en ninguna organización. Un negocio en otro país o en otra moneda es una casa propia en la organización de su sede.",
   "organisationOverviewAsOf": "{amount}, a las {time}",
+  "organisationOverviewBetween": "Incluye lo que estas empresas se han facturado entre sí.",
   "organisationOverviewCardLine": "{label}: {amount}",
   "organisationOverviewCountry": "País",
   "organisationOverviewCurrency": "Moneda",
@@ -26883,6 +26904,9 @@
   "@refusalRetentionHold": {
     "description": "#4534 privacy records: refusalRetentionHold"
   },
+  "refusalRightsNotHandedOn": "Solo puede dar a un rol los permisos que usted tiene. No se ha cambiado nada.",
+  "refusalRoleAskerMayNoLonger": "Quien lo pidió ya no puede dar estos permisos. No se ha cambiado nada; puede rechazar la solicitud.",
+  "refusalRoleChangedSince": "El rol ha cambiado desde esta solicitud. No se ha cambiado nada; rechácela y vuelva a pedirlo.",
   "refusalRosterNothingOpen": "Esta plaza no debe nada.",
   "refusalRosterPlaceSettled": "Esta plaza se ha pagado de otra forma entretanto. No se ha cobrado nada.",
   "refusalRosterPurchaseRunning": "Esta plaza se está pagando en línea. Espere a que termine ese pago.",
@@ -29359,6 +29383,7 @@
       }
     }
   },
+  "roleActiveLocked": "Este rol contiene permisos que usted no tiene, por eso no puede ponerlo en uso.",
   "roleAdmin": "Administrador/a",
   "@roleAdmin": {
     "description": "Role label (#513)"
@@ -29421,6 +29446,7 @@
   "@roleEditorNotYourself": {
     "description": "#1528 the roles of a space: roleEditorNotYourself"
   },
+  "roleEditorOwnersOnly": "Solo un propietario o copropietario cambia este rol. Aquí ve lo que añade y quién lo tiene.",
   "roleEditorPermissions": "Lo que añade",
   "@roleEditorPermissions": {
     "description": "#1528 the roles of a space: roleEditorPermissions"
@@ -29475,6 +29501,11 @@
   "@roleRenameAdministrator": {
     "description": "#2085 giving roles: roleRenameAdministrator"
   },
+  "roleRightLockedOff": "Usted no tiene este permiso, por eso no puede darlo a un rol.",
+  "roleRightLockedOn": "Usted no tiene este permiso. Puede quitarlo, pero no volver a ponerlo.",
+  "roleRightTakeAway": "Quitar",
+  "roleRightTakeAwayBody": "Usted no tiene este permiso, por eso no podrá volver a ponerlo. Un propietario sí puede.",
+  "roleRightTakeAwayTitle": "¿Quitar «{right}»?",
   "roleTakeBackFailed": "El rol no se retiró.",
   "@roleTakeBackFailed": {
     "description": "#2085 giving roles: roleTakeBackFailed"
@@ -37051,6 +37082,11 @@
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
   },
+  "supplierToldBefore": "El proveedor leerá este motivo.",
+  "supplierToldChanged": "No se ha rechazado nada: acaba de cambiar si el proveedor lee el motivo. Elija Rechazar otra vez.",
+  "supplierToldHint": "{business} lee entonces el motivo que usted da y el día, y si una factura se ha abierto. No se dice nada más: ni quién la rechazó, ni si una factura está contabilizada o pagada. Vale desde que lo activa.",
+  "supplierToldNotYours": "Lo ajusta quien atiende la bandeja de facturas.",
+  "supplierToldSwitch": "Avisar a {business} cuando rechace una factura",
   "suppliersAdd": "Añadir proveedor",
   "@suppliersAdd": {
     "description": "#2567 suppliers"

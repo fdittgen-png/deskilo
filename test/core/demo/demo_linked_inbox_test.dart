@@ -31,6 +31,10 @@ PurchaseBillDraft _draftOf(LinkedInvoiceEntry entry, {String? supplier}) => Purc
   originalDate: DateTime.parse(entry.document.issueDate),
 );
 
+/// The seller's invoice that waits in the practice's [inbox], as its list has it.
+Future<InboxDocument> _waiting(EInvoiceInboxRepository inbox) async =>
+    (await inbox.fetchInbox(_practice)).singleWhere((d) => d.id == _seeded);
+
 /// A refusal with the server's [code].
 Matcher _refused(String code) => throwsA(isA<PostgrestException>().having((e) => e.code, 'code', code));
 
@@ -54,7 +58,7 @@ void main() {
     final fixture = _owner();
     final invoice = fixture.space(DemoSpaceKey.freelancer).money.invoices.singleWhere((i) => i.number == 'KC-2026-0003');
     final inbox = fixture.stores.at(DemoSpaceKey.practice).buying.inbox;
-    final listed = (await inbox.fetchInbox(_practice)).single;
+    final listed = await _waiting(inbox);
     expect((listed.id, listed.isDelivered, listed.isFile), (_seeded, true, false));
     expect(listed.origins, {InboxOrigin.linked});
     final entry = await inbox.fetchEntry(_seeded);
@@ -102,9 +106,9 @@ void main() {
     final second = await buying.inbox.takeOver(_practice, _seeded, _draftOf(entry), 'r2');
     expect((first.created, second), (true, (purchaseId: first.purchaseId, created: false)));
     expect((await buying.inbox.fetchEntry(_seeded)).purchase!.state, 'draft');
-    expect((await buying.inbox.fetchInbox(_practice)).single.status, InboxStatus.received);
+    expect((await _waiting(buying.inbox)).status, InboxStatus.received);
     await _decide(buying.purchases, first.purchaseId, approve: true);
-    expect((await buying.inbox.fetchInbox(_practice)).single.status, InboxStatus.matched);
+    expect((await _waiting(buying.inbox)).status, InboxStatus.matched);
     expect((await buying.inbox.fetchEntry(_seeded)).purchase!.state, 'approved');
   });
 
@@ -177,13 +181,13 @@ void main() {
     final seeded = fixture.space(DemoSpaceKey.freelancer).money.invoices.singleWhere((i) => i.id == 'kessler-a3');
     expect(seeded.memberId, demoKesslerLindnerId);
     await _send(fixture, seeded);
-    expect(await buying.inbox.fetchInbox(_practice), hasLength(1), reason: 'it was sent before the visit');
+    expect(await buying.inbox.fetchInbox(_practice), hasLength(3), reason: 'it was sent before the visit');
 
     final rows = fixture.workspaces.workspaces;
     final at = rows.indexWhere((w) => w.id == _practice);
     rows[at] = rows[at].copyWith(featureFlags: {...rows[at].featureFlags, 'purchases': false});
     expect(await _send(fixture, seeded.copyWith(id: 'k-9', number: 'KC-2026-0009')), LinkedDeliveryState.noPurchases);
-    expect(await buying.inbox.fetchInbox(_practice), hasLength(1));
+    expect(await buying.inbox.fetchInbox(_practice), hasLength(3));
   });
 
   test('the invoice of the website asks which business it goes to, and its credit note follows it', () async {

@@ -41,11 +41,10 @@ void main() {
     expect(groups.single.workspaceName, 'Kessler Conseil');
     // #4950 -- the card names its debtor as the business keeps it.
     expect(groups.single.billedAs, 'Lindner Beratung');
-    final invoice = groups.single.invoices.single;
-    expect(invoice.number, 'KC-2026-0003');
+    final invoice = groups.single.invoices.singleWhere((i) => i.number == 'KC-2026-0003');
     expect(invoice.totalCents, 10800);
     expect(invoice.state, FinanceState.paid);
-    expect(groups.single.openByCurrency, isEmpty, reason: 'nothing is open');
+    expect(groups.single.openByCurrency, {'EUR': 1500}, reason: 'the invoice her practice refused, and no other');
     expect(invoice.paidCents, 10800);
     expect(invoice.payable, isFalse, reason: 'paid in full: nothing to pay');
     expect(
@@ -110,7 +109,7 @@ void main() {
           for (final g in kessler())
             for (final i in g.invoices) i.number,
         ],
-        ['KC-2026-0003'],
+        ['KC-2026-0005', 'KC-2026-0003'],
       );
       fixture.becomePersona(DemoPersona.admin);
       expect(
@@ -214,7 +213,7 @@ void main() {
           for (final g in kessler())
             for (final i in g.invoices) i.number,
         ],
-        ['KC-2026-0003'],
+        ['KC-2026-0005', 'KC-2026-0003'],
       );
       expect((await access.accept(invitation.code)).replayed, isTrue);
       expect(kessler(), hasLength(1));

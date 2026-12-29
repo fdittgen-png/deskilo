@@ -22,6 +22,21 @@ String? inboxOriginText(AppLocalizations l10n, InboxDocument document) => switch
   (false, false) => null,
 };
 
+/// What differs from the earlier invoice that [as] names, in one sentence: "Same number as the invoice of ..., but due on ...".
+/// [day] writes a day as the page does. Null where nothing this version knows differs.
+String? sameNumberText(AppLocalizations l10n, SameNumberAs as, String? due, String Function(String isoDay) day) {
+  final said = [
+    if (as.differs.contains('due_date'))
+      if (due == null || as.dueDate == null)
+        l10n.eInvoiceDiffersDueOther
+      else
+        l10n.eInvoiceDiffersDue(day(due), day(as.dueDate!)),
+    if (as.differs.contains('lines')) l10n.eInvoiceDiffersLines,
+    if (as.differs.contains('pay_to')) l10n.eInvoiceDiffersPayTo,
+  ];
+  return said.isEmpty ? null : l10n.eInvoiceSameNumberBut(day(as.issueDate), said.join(', '));
+}
+
 /// What is to be looked at for [reason], in one sentence; a reason of a newer server is named in general.
 String inboxCheckText(AppLocalizations l10n, InboxCheck reason) => switch (reason) {
   InboxCheck.sameNumber => l10n.eInvoiceCheckSameNumber,

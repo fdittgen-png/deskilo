@@ -1,0 +1,67 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The name of each right, by the word the server keeps for it. Shared by the pages of the roles and by the entry of a change:
+// it takes plain values, so neither feature imports the other.
+import '../../l10n/app_localizations.dart';
+
+/// The name of the right [wire] in the reader's language; null for one this app does not know.
+String? rightName(AppLocalizations l10n, String wire) => _names[wire]?.call(l10n);
+
+/// One name per right, whatever page shows it.
+final Map<String, String Function(AppLocalizations)> _names = {
+  'manageRoles': (l10n) => l10n.permManageRoles,
+  'manageMembers': (l10n) => l10n.permManageMembers,
+  'manageValidation': (l10n) => l10n.permManageValidation,
+  'workspaceSettings': (l10n) => l10n.permWorkspaceSettings,
+  'issueInvoices': (l10n) => l10n.permIssueInvoices,
+  'viewFinances': (l10n) => l10n.permViewFinances,
+  'manageDocuments': (l10n) => l10n.permManageDocuments,
+  'manageServices': (l10n) => l10n.permManageServices,
+  'approveExpenses': (l10n) => l10n.permApproveExpenses,
+  'viewNegotiations': (l10n) => l10n.permViewNegotiations,
+  'manageNegotiations': (l10n) => l10n.permManageNegotiations,
+  'paymentTermsEdit': (l10n) => l10n.permPaymentTermsEdit,
+  'manageSites': (l10n) => l10n.permManageSites,
+  'manageBilling': (l10n) => l10n.permManageBilling,
+  'manageReservations': (l10n) => l10n.permManageReservations,
+  'operateKiosk': (l10n) => l10n.permOperateKiosk,
+  'exportData': (l10n) => l10n.permExportData,
+  'designDocuments': (l10n) => l10n.permDesignDocuments,
+  'viewPersonalData': (l10n) => l10n.permViewPersonalData,
+  'manageIntegrations': (l10n) => l10n.permManageIntegrations,
+  'manageConfiguration': (l10n) => l10n.permManageConfiguration,
+  'deployToProd': (l10n) => l10n.permDeployToProd,
+  'deployToDev': (l10n) => l10n.permDeployToDev,
+  'accessProd': (l10n) => l10n.permAccessProd,
+  'viewAnalytics': (l10n) => l10n.permViewAnalytics,
+  'useMessages': (l10n) => l10n.permUseMessages,
+  'makeReservations': (l10n) => l10n.permMakeReservations,
+  'viewCalendar': (l10n) => l10n.permViewCalendar,
+  'viewDirectory': (l10n) => l10n.permViewDirectory,
+  'viewMyMoney': (l10n) => l10n.permViewMyMoney,
+  'viewDocuments': (l10n) => l10n.permViewDocuments,
+  'managePurchases': (l10n) => l10n.permManagePurchases,
+  'recordOutgoingPayments': (l10n) => l10n.permRecordOutgoingPayments,
+  'manageLease': (l10n) => l10n.permManageLease,
+  'managePrivacy': (l10n) => l10n.permManagePrivacy,
+  'viewStock': (l10n) => l10n.permViewStock,
+  'manageStock': (l10n) => l10n.permManageStock,
+  'approveStockAdjustments': (l10n) => l10n.permApproveStockAdjustments,
+  'manageBillingCustomers': (l10n) => l10n.permManageBillingCustomers,
+  'countStock': (l10n) => l10n.permCountStock,
+  'configureTill': (l10n) => l10n.permConfigureTill,
+  'overrideTillPrice': (l10n) => l10n.permOverrideTillPrice,
+  'approveCounterDiscounts': (l10n) => l10n.permApproveCounterDiscounts,
+  'viewRoster': (l10n) => l10n.permViewRoster,
+  'checkInSessions': (l10n) => l10n.permCheckInSessions,
+  'bookOwnAppointments': (l10n) => l10n.permBookOwnAppointments,
+  'reserveRooms': (l10n) => l10n.permReserveRooms,
+  'readClientRecords': (l10n) => l10n.permReadClientRecords,
+  'writeClientRecords': (l10n) => l10n.permWriteClientRecords,
+  'recordClientConsent': (l10n) => l10n.permRecordClientConsent,
+  'administerClientRecords': (l10n) => l10n.permAdministerClientRecords,
+  'auditClientRecords': (l10n) => l10n.permAuditClientRecords,
+  'viewPay': (l10n) => l10n.permViewPay,
+  'managePay': (l10n) => l10n.permManagePay,
+  'recordProjectTime': (l10n) => l10n.permRecordProjectTime,
+};

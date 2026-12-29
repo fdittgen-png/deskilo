@@ -76,6 +76,9 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
   /// What the host set at one of its links: whether what the supplier sends about orders is taken over by itself.
   LinkAutoAccept? Function(String linkId) autoAcceptOf = (_) => null;
 
+  /// What the supplier of one of the host's links is told of the invoices it sends; null where nothing says it.
+  FutureOr<SupplierTold?> Function(String host, String linkId) toldOf = (_, _) => null;
+
   @override
   Future<FakeAsker?> askerIn(String workspaceId) async => whoAsks?.call(workspaceId);
 
@@ -130,6 +133,18 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
       if (l.host == host && l.link.kind == PartyLinkKind.supplier && l.link.id == linkId) l.link,
   ].firstOrNull;
 
+  /// The confirmed link of [host] by which its supplier [subjectId] is the business [target]; null without one. It asks
+  /// nobody's right, as [supplierLinkedTo].
+  String? supplierLinkWith(String host, String subjectId, String target) => [
+    for (final l in _links)
+      if (l.host == host &&
+          l.link.kind == PartyLinkKind.supplier &&
+          l.link.subjectId == subjectId &&
+          l.link.targetWorkspaceId == target &&
+          l.link.state == BillingPartyLinkState.confirmed)
+        l.link.id,
+  ].firstOrNull;
+
   /// The supplier of [host] that is the business [target] by a confirmed link; null without one. It asks nobody's right: a
   /// delivery reads it for the seller, who sees nothing of it.
   String? supplierLinkedTo(String host, String target) => [
@@ -153,7 +168,8 @@ class FakePartyLinkRepository implements PartyLinkRepository, FakeLinkSide {
                 from: l.link.hoursSharedFrom,
                 missing: _missing(workspaceId, l.link),
               )
-              .withAutoAccept(autoAcceptOf(l.link.id)),
+              .withAutoAccept(autoAcceptOf(l.link.id))
+              .withTold(kind == PartyLinkKind.supplier ? await toldOf(workspaceId, l.link.id) : null),
     ];
   }
 

@@ -34,7 +34,8 @@ export 'package:deskilo/features/money/providers/billing_customer_providers.dart
         customerContactRepositoryProvider,
         linkedInvoiceRepositoryProvider,
         partyLinkRepositoryProvider,
-        personalBillingAccessRepositoryProvider;
+        personalBillingAccessRepositoryProvider,
+        supplierToldRepositoryProvider;
 export 'package:deskilo/features/money/providers/counter_book_providers.dart';
 export 'package:deskilo/features/money/providers/credit_move_providers.dart';
 export 'package:deskilo/features/money/providers/credit_providers.dart';

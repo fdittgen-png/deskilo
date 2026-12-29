@@ -48,7 +48,7 @@ update public.workspaces
 select set_config('request.jwt.claims','{"sub":"00000000-0000-4000-8000-0000001851d1","role":"authenticated"}',true);
 set local role authenticated;
 select throws_ok($$select public.assign_workspace_role('00000000-0000-4000-8000-0000001851f2','00000000-0000-4000-8000-000000185101',true)$$,
-  'P0001','custom roles are off in this workspace','off: a custom role is not given');
+  'DKG01','custom roles are off in this workspace','off: a custom role is not given');
 select lives_ok($$select public.assign_workspace_role('00000000-0000-4000-8000-0000001851f3','00000000-0000-4000-8000-000000185101',false)$$,
   'off: the owner takes a custom role back');
 reset role;

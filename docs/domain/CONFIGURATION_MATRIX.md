@@ -227,6 +227,7 @@ there by whoever writes its orders, and goes with no template.
 |---|---|---|
 | what comes in is taken over by itself | `party_links.auto_accept`, `billing_party_links.auto_accept`; off at first | E |
 | up to how many percent, and up to which amount, a change is taken over by itself | `party_links` and `billing_party_links`: `auto_limit_percent`, `auto_limit_cents`; none at first, so every change asks. A link that was switched on before the limit existed starts at 0 % | E |
+| a linked supplier is told that an invoice was refused, with the reason and the day, and whether it was opened | `party_links.tells_refusals_since`; null at first, so nothing is told; it counts from the moment it is switched on. Set at the link by whoever answers the inbox of bills | E |
 
 ## Personal preferences — class D, never carried
 

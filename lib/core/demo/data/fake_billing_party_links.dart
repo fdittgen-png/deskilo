@@ -370,6 +370,12 @@ class FakeBillingPartyLinkRepository implements BillingPartyLinkRepository, Fake
     return standing.id;
   }
 
+  /// Whether [seller] holds the business [target] as its customer by a confirmed link. It asks nobody's right: the buyer's
+  /// refusal reads it, who sees nothing of the seller's customers.
+  bool holdsAsCustomer(String seller, String target) => _links.any(
+    (l) => l.seller == seller && l.link.targetWorkspaceId == target && l.link.state == BillingPartyLinkState.confirmed,
+  );
+
   @override
   Future<void> revoke(String linkId) async {
     calls.add('revoke');
@@ -477,6 +483,7 @@ class FakeLinkedInvoices implements LinkedInvoiceRepository {
     required this.linksOf,
     required this.now,
     this.arrive,
+    this.readBySeller,
     Map<String, Map<String, LinkedInvoiceDelivery>>? delivered,
   }) : _delivered = delivered ?? {};
 
@@ -487,6 +494,9 @@ class FakeLinkedInvoices implements LinkedInvoiceRepository {
 
   /// Puts an invoice into the inbox of the business behind its link, and answers what the server would; null: it always gets there.
   final Future<LinkedDeliveryState> Function(Invoice invoice, BillingPartyLink link)? arrive;
+
+  /// A delivery with what the buyer lets its supplier read of it; null: what became of it is not said.
+  final LinkedInvoiceDelivery Function(String invoiceId, LinkedInvoiceDelivery delivery)? readBySeller;
 
   /// When and where each invoice was sent first, by the business that sent it.
   final Map<String, Map<String, LinkedInvoiceDelivery>> _delivered;
@@ -529,5 +539,8 @@ class FakeLinkedInvoices implements LinkedInvoiceRepository {
   }
 
   @override
-  Future<Map<String, LinkedInvoiceDelivery>?> deliveriesOf(String workspaceId) async => {...?_delivered[workspaceId]};
+  Future<Map<String, LinkedInvoiceDelivery>?> deliveriesOf(String workspaceId) async => {
+    for (final MapEntry(key: id, value: delivery) in {...?_delivered[workspaceId]}.entries)
+      id: readBySeller?.call(id, delivery) ?? delivery,
+  };
 }

@@ -1552,6 +1552,7 @@ La Sua attività ha sedi all'estero, in un altro paese o in un'altra valuta. Ogn
 - Nella pagina I miei posti, le case sono raggruppate sotto il nome dell'organizzazione: prima la sede, poi per paese.
 - Dentro una casa, tocchi il nome dell'attività in alto per passare a un'altra casa dell'organizzazione.
 - Gli importi in valute diverse sono mostrati uno accanto all'altro e mai sommati.
+- **Panoramica** mette i dati delle case uno accanto all’altro. Quando c’è più di una casa, sotto **Totali per valuta** si legge: **Comprende ciò che queste aziende si sono fatturate tra loro.** Se una casa fattura qualcosa a un’altra, quell’importo è nel totale e non viene tolto.
 - La sede esce per ultima: tolga prima le altre case.
 - Solo un titolare dell'attività e della sede può modificare l'organizzazione.
 

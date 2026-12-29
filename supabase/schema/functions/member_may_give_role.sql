@@ -8,7 +8,6 @@ CREATE OR REPLACE FUNCTION public.member_may_give_role(p_giver uuid, p_role work
 AS $function$
 declare
   v_giver public.members;
-  v_perm text;
 begin
   select * into v_giver from public.members where id = p_giver;
   if v_giver.id is null or v_giver.status <> 'active'
@@ -22,12 +21,6 @@ begin
   if not public.member_has_permission(p_giver, 'manageRoles') then
     return false;
   end if;
-  if v_giver.is_owner or v_giver.co_owner = 'active' then return true; end if;
-  if 'manageRoles' = any(p_role.permissions) then return false; end if;
-  foreach v_perm in array p_role.permissions loop
-    if not public.member_has_permission(p_giver, v_perm) then
-      return false;
-    end if;
-  end loop;
-  return true;
-end $function$
+  return cardinality(public.rights_not_handed_on(p_giver, p_role.permissions)) = 0;
+end
+$function$

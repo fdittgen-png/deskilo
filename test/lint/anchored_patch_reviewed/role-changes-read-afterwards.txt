@@ -1,0 +1,10 @@
+# restates five functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry
+# every patch since each one's last whole definition: 0356 and 0655 for the assignment of a role, 0745 and 1400 for the two
+# requests, 0665 for the import of roles. Against them the change is: the rights are asked of one rule, each change goes through
+# base_role_change or own_role_change, which write its entry, and the refusals gain codes. pgTAP 1516 runs each of them;
+# 51, 131, 139, 140 and 965 keep their answers.
+assign_workspace_role@1521
+request_matrix_change@1521
+request_matrix_permission@1521
+workspace_roles_import@1521
+workspaces_delegated_columns@1521
