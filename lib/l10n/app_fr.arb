@@ -14924,6 +14924,7 @@
   "instanceJobNameMemberTerms": "Appliquer les changements d'abonnement convenus le jour dit",
   "instanceJobNameMembershipFactTick": "Signaler les adhésions aux serveurs d'origine des personnes",
   "instanceJobNameMembershipSnapshotTick": "Comparer les adhésions avec les serveurs d'origine des personnes",
+  "instanceJobNameMoveBefore": "Vider ce qui était conservé pour annuler une arrivée après un déménagement",
   "instanceJobNamePaymentReconcile": "Vérifier ce que sont devenus les paiements en ligne ouverts",
   "instanceJobNamePaymentReminders": "Envoyer les rappels de paiement",
   "instanceJobNameReminderReconcile": "Vérifier si les rappels de paiement sont arrivés",

@@ -14924,6 +14924,7 @@
   "instanceJobNameMemberTerms": "Applicare nel giorno previsto le modifiche concordate degli abbonamenti",
   "instanceJobNameMembershipFactTick": "Comunicare le iscrizioni ai server di origine delle persone",
   "instanceJobNameMembershipSnapshotTick": "Confrontare le iscrizioni con i server di origine delle persone",
+  "instanceJobNameMoveBefore": "Svuotare ciò che era conservato per annullare un arrivo dopo un trasferimento",
   "instanceJobNamePaymentReconcile": "Verificare l'esito dei pagamenti online aperti",
   "instanceJobNamePaymentReminders": "Inviare i solleciti di pagamento",
   "instanceJobNameReminderReconcile": "Verificare se i solleciti di pagamento sono arrivati",

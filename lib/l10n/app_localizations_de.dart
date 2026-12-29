@@ -30063,6 +30063,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Mitgliedschaften mit den Heimatservern der Personen abgleichen';
 
   @override
+  String get instanceJobNameMoveBefore =>
+      'Leeren, was zum Rückgängigmachen nach einem Umzug aufbewahrt wurde';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Klären, was aus offenen Online-Zahlungen wurde';
 

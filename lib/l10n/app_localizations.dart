@@ -45298,6 +45298,12 @@ abstract class AppLocalizations {
   /// **'Compare the memberships with people\'s home servers'**
   String get instanceJobNameMembershipSnapshotTick;
 
+  /// Server page, list of nightly jobs: the job that deletes, after thirty days, the values from before somebody took over a member record after a business moved
+  ///
+  /// In en, this message translates to:
+  /// **'Empty what was kept to undo a wrong arrival after a move'**
+  String get instanceJobNameMoveBefore;
+
   /// Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row.
   ///
   /// In en, this message translates to:

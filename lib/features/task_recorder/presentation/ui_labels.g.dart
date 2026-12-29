@@ -3128,6 +3128,7 @@ Map<String, _Getter> _part4() => {
   'instanceEnrolIntro': (l) => l.instanceEnrolIntro,
   'instanceIntro': (l) => l.instanceIntro,
   'instanceJobNameIdentityStatusDrain': (l) => l.instanceJobNameIdentityStatusDrain,
+  'instanceJobNameMoveBefore': (l) => l.instanceJobNameMoveBefore,
   'instanceJobNameSettlementPoll': (l) => l.instanceJobNameSettlementPoll,
   'instanceJobsIntro': (l) => l.instanceJobsIntro,
   'instanceTitle': (l) => l.instanceTitle,

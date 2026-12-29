@@ -30085,6 +30085,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Comparer les adhésions avec les serveurs d\'origine des personnes';
 
   @override
+  String get instanceJobNameMoveBefore =>
+      'Vider ce qui était conservé pour annuler une arrivée après un déménagement';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Vérifier ce que sont devenus les paiements en ligne ouverts';
 

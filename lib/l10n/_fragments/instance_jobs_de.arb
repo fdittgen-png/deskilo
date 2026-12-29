@@ -51,6 +51,7 @@
   "instanceJobNameSessionRoomHire": "Von Kursleitern gemietete Räume abrechnen",
   "instanceJobNameTraceTimingsRetention": "Alte Formularzeiten löschen",
   "instanceJobNameEinvoiceReceive": "E-Rechnungen der Lieferanten abholen",
+  "instanceJobNameMoveBefore": "Leeren, was zum Rückgängigmachen nach einem Umzug aufbewahrt wurde",
   "instanceJobNameTakeOnValues": "Alte Dateien leeren, die aus einem anderen System kamen",
   "instanceJobNameWhatsappGroupMarks": "WhatsApp-Gruppenvermerke von Personen löschen, die gegangen sind",
   "instanceJobNameBusinessOutbox": "Nachrichten an Betriebe auf anderen Servern senden",

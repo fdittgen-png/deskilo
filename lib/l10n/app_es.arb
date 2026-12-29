@@ -14924,6 +14924,7 @@
   "instanceJobNameMemberTerms": "Aplicar en su día los cambios acordados de las suscripciones",
   "instanceJobNameMembershipFactTick": "Comunicar las membresías a los servidores de origen de las personas",
   "instanceJobNameMembershipSnapshotTick": "Comparar las membresías con los servidores de origen de las personas",
+  "instanceJobNameMoveBefore": "Vaciar lo que se guardaba para deshacer una llegada tras un traslado",
   "instanceJobNamePaymentReconcile": "Averiguar qué fue de los pagos en línea abiertos",
   "instanceJobNamePaymentReminders": "Enviar los recordatorios de pago",
   "instanceJobNameReminderReconcile": "Averiguar si llegaron los recordatorios de pago",

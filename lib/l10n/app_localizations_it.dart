@@ -29995,6 +29995,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Confrontare le iscrizioni con i server di origine delle persone';
 
   @override
+  String get instanceJobNameMoveBefore =>
+      'Svuotare ciò che era conservato per annullare un arrivo dopo un trasferimento';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Verificare l\'esito dei pagamenti online aperti';
 

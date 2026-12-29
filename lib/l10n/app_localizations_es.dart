@@ -29954,6 +29954,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Comparar las membresías con los servidores de origen de las personas';
 
   @override
+  String get instanceJobNameMoveBefore =>
+      'Vaciar lo que se guardaba para deshacer una llegada tras un traslado';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Averiguar qué fue de los pagos en línea abiertos';
 

@@ -29755,6 +29755,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Compare the memberships with people\'s home servers';
 
   @override
+  String get instanceJobNameMoveBefore =>
+      'Empty what was kept to undo a wrong arrival after a move';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Find out what became of open online payments';
 

@@ -39598,6 +39598,10 @@
   "@instanceJobNameMembershipSnapshotTick": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job membership-snapshot-tick does, as the name of its row."
   },
+  "instanceJobNameMoveBefore": "Empty what was kept to undo a wrong arrival after a move",
+  "@instanceJobNameMoveBefore": {
+    "description": "Server page, list of nightly jobs: the job that deletes, after thirty days, the values from before somebody took over a member record after a business moved"
+  },
   "instanceJobNamePaymentReconcile": "Find out what became of open online payments",
   "@instanceJobNamePaymentReconcile": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row."

@@ -14924,6 +14924,7 @@
   "instanceJobNameMemberTerms": "Vereinbarte Änderungen der Abos an ihrem Tag anwenden",
   "instanceJobNameMembershipFactTick": "Den Heimatservern der Personen ihre Mitgliedschaften melden",
   "instanceJobNameMembershipSnapshotTick": "Mitgliedschaften mit den Heimatservern der Personen abgleichen",
+  "instanceJobNameMoveBefore": "Leeren, was zum Rückgängigmachen nach einem Umzug aufbewahrt wurde",
   "instanceJobNamePaymentReconcile": "Klären, was aus offenen Online-Zahlungen wurde",
   "instanceJobNamePaymentReminders": "Zahlungserinnerungen senden",
   "instanceJobNameReminderReconcile": "Klären, ob Zahlungserinnerungen angekommen sind",
