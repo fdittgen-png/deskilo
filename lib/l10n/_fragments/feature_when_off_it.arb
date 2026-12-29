@@ -27,5 +27,5 @@
   "featureWhenOffPaymentReminders": "Nessun sollecito parte più da solo; può sempre inviarne uno a mano. Ciò che è stato inviato resta.",
   "featureWhenOffCaptureProtection": "Gli screenshot di una conversazione tornano possibili e nessuno ne viene avvisato.",
   "featureWhenOffAdminInvoicing": "Gli admin non possono più emettere fatture; il proprietario può ancora. Ciò che è salvato resta.",
-  "featureWhenOffBusinessesOnOtherServers": "I collegamenti esistenti restano come sono e si possono sospendere o chiudere; solo non se ne possono creare di nuovi."
+  "featureWhenOffBusinessesOnOtherServers": "I collegamenti restano e si possono sospendere o chiudere; non se ne possono creare di nuovi. Non si possono più inviare ordini, ma a uno in corso si può ancora rispondere, o ritirarlo, nella sua pagina."
 }

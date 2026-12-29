@@ -1279,7 +1279,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 
 Ein Lieferant oder Kunde von Ihnen nutzt auch DesKilo, aber auf einem anderen Server. Sie verbinden die beiden Unternehmen: Jedes bestätigt, wer das andere ist und auf welchem Server es arbeitet.
 
-> **Achtung** Das wird gerade erprobt. Bestellungen gehen zwischen den beiden noch nicht hin und her: Das kommt mit dem nächsten Teil. Senden Sie sie bis dahin so wie heute.
+> **Achtung** Das wird gerade erprobt. Bestellungen und ihre Antworten gehen zwischen den beiden Servern hin und her, siehe [Was zwischen zwei Servern hin und her geht](help:user.money.customers.other-server.exchange). Lieferungen, Rechnungen und Zahlungen noch nicht: Erledigen Sie sie so wie heute.
 
 **Schritte**
 
@@ -1291,11 +1291,11 @@ Ein Lieferant oder Kunde von Ihnen nutzt auch DesKilo, aber auf einem anderen Se
 **Gut zu wissen**
 
 - **Wer das darf.** Eine Einladung zu erstellen und zu öffnen braucht bei einem Lieferanten das Recht **Lieferantenrechnungen erfassen**, bei einem Kunden **Rechnungskunden verwalten**. Zustimmen kann nur ein Admin des Unternehmens.
-- **Was das andere Unternehmen sieht.** Den Namen, das Land und die Steuernummer Ihres Unternehmens, die Adresse Ihres Servers und ob es ein echtes oder ein Test-Unternehmen ist. Sonst nichts von Ihrem Unternehmen.
+- **Was das andere Unternehmen sieht.** Den Namen, das Land und die Steuernummer Ihres Unternehmens, die Adresse Ihres Servers und ob es ein echtes oder ein Test-Unternehmen ist. Solange Sie ihm keine Bestellung senden, sonst nichts von Ihrem Unternehmen.
 - Ein echtes Unternehmen verbindet sich nur mit einem echten, ein Test-Unternehmen nur mit einem Test-Unternehmen.
 - Für ein Unternehmen auf Ihrem eigenen Server wählen Sie **Auf diesem Server** und [arbeiten mit einem verknüpften Unternehmen](help:user.money.customers.link).
 
-**Siehe auch:** [Ein Unternehmen auf einem anderen Server einladen](help:user.money.customers.other-server.invite) · [Eine Einladung öffnen](help:user.money.customers.other-server.open) · [Ansehen und zustimmen](help:user.money.customers.other-server.agree) · [Eine Verbindung anhalten, erneuern oder beenden](help:user.money.customers.other-server.state)
+**Siehe auch:** [Ein Unternehmen auf einem anderen Server einladen](help:user.money.customers.other-server.invite) · [Eine Einladung öffnen](help:user.money.customers.other-server.open) · [Ansehen und zustimmen](help:user.money.customers.other-server.agree) · [Eine Verbindung anhalten, erneuern oder beenden](help:user.money.customers.other-server.state) · [Bei einem Lieferanten auf einem anderen Server bestellen](help:user.money.customers.other-server.order) · [Eine Bestellung von einem anderen Server beantworten](help:user.money.customers.other-server.order-answer)
 
 <!-- anchor: user.money.customers.other-server.invite -->
 ### Ein Unternehmen auf einem anderen Server einladen
@@ -1383,7 +1383,7 @@ Beim Lieferanten oder Kunden steht, wie es um die Verbindung mit dem anderen Ser
 
 1. Für eine Unterbrechung wählen Sie **Anhalten**. **Fortsetzen** nimmt die Verbindung wieder auf.
 2. Für neue Schlüssel wählen Sie **Schlüssel erneuern** und senden die neue Einladung wie die erste. Das andere Unternehmen öffnet sie, und beide stimmen noch einmal zu. Bis dahin gelten die alten Schlüssel weiter.
-3. Soll ganz Schluss sein, wählen Sie **Verbindung beenden** und bestätigen. Das andere Unternehmen erfährt es. Ihr Lieferant oder Kunde und alle Dokumente bleiben.
+3. Soll ganz Schluss sein, wählen Sie **Verbindung beenden** und bestätigen. Das andere Unternehmen erfährt es. Ihr Lieferant oder Kunde und alle Dokumente bleiben. Was aus Bestellungen wird, die unterwegs sind: [Was zwischen zwei Servern hin und her geht](help:user.money.customers.other-server.exchange).
 
 **Gut zu wissen**
 
@@ -1392,7 +1392,145 @@ Beim Lieferanten oder Kunden steht, wie es um die Verbindung mit dem anderen Ser
 - **Eine Nachricht kam nicht an.** Schweigt der andere Server lange, wird die Nachricht von selbst noch einmal gesendet: Fragen Sie das Unternehmen, ob sein Server läuft. Hat der andere Server die Nachricht nicht angenommen, bitten Sie das Unternehmen, das mit seinem Betreiber anzusehen; neue Schlüssel helfen oft.
 - **Anhalten** und **Verbindung beenden** gehen auch, nachdem **Betriebe auf anderen Servern** ausgeschaltet wurde.
 
-**Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server)
+**Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server) · [Was zwischen zwei Servern hin und her geht](help:user.money.customers.other-server.exchange)
+
+<!-- anchor: user.money.customers.other-server.order -->
+### Bei einem Lieferanten auf einem anderen Server bestellen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie senden eine Bestellung direkt an den Server Ihres Lieferanten. Dort kommt sie als Bestellung an, und niemand tippt sie ein zweites Mal.
+
+Der Lieferant ist [verbunden](help:user.money.customers.other-server), und beide Unternehmen haben **Betriebe auf anderen Servern** unter [Funktionen](app:/features) eingeschaltet. Sie nutzen außerdem **Bei Lieferanten bestellen**, der Lieferant **Kundenaufträge**. Sie brauchen das Recht **Lieferantenrechnungen erfassen**.
+
+**Schritte**
+
+1. Schreiben Sie die Bestellung wie immer, und öffnen Sie den Entwurf unter [Bestellungen](app:/money/purchase-orders).
+2. Wählen Sie **An den Server des Lieferanten senden**. Die Bestellung ist jetzt **Gesendet**, und ihr Inhalt steht fest.
+3. Lesen Sie an der Bestellung, wie es weitergeht: zuerst **Wartet auf Zustellung**, dann **Angekommen**.
+4. Warten Sie auf **Bestätigt**. Angekommen heißt nicht angenommen: Die Bestellung gilt, sobald der Lieferant sie bestätigt.
+
+**Gut zu wissen**
+
+- **Was der andere Server erhält.** Die Nummer der Bestellung und den Tag, zu dem Sie sie wünschen, jede Position mit Text, Artikelcode, Menge, Einheit, Nettopreis und Steuersatz, dazu Namen und Adresse Ihres Unternehmens. Nichts von Ihrem Lager oder Ihren Notizen.
+- **Immer nur ein Weg.** Eine Bestellung, die an den Server des Lieferanten ging, geht nicht auch noch per E-Mail. Ist vielleicht noch eine E-Mail mit ihr unterwegs, sagen Sie zuerst, ob sie angekommen ist. Wurde die Bestellung abgelehnt oder zurückgenommen, wählen Sie den Weg neu.
+- **Wenn Sie nicht senden können.** Beide Seiten müssen der Verbindung zugestimmt haben, und sie darf nicht angehalten sein; die Seite sagt es. Eine Bestellung hat 1 bis 100 Positionen, in der Währung, in der der Lieferant Bestellungen annimmt.
+
+**Siehe auch:** [Wo eine Bestellung an einen anderen Server steht](help:user.money.customers.other-server.order-state) · [Wenn bei einer Bestellung Bitte prüfen steht](help:user.money.customers.other-server.order-check) · [Was zwischen zwei Servern hin und her geht](help:user.money.customers.other-server.exchange)
+
+<!-- anchor: user.money.customers.other-server.order-state -->
+### Wo eine Bestellung an einen anderen Server steht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihre Bestellung sagt, wo sie auf dem Server des Lieferanten steht und seit wann. In der Liste der Bestellungen lesen Sie es unter **Server**.
+
+| Da steht | Was es heißt |
+|---|---|
+| **Wartet auf Zustellung** | Die Bestellung ist auf dem Weg zum Server des Lieferanten. |
+| **Angekommen** | Der Server des Lieferanten hat sie. Angenommen hat sie noch niemand. |
+| **Bestätigt** | Der Lieferant nimmt die Bestellung so an, wie Sie sie gesendet haben. Sie gilt. |
+| **Abgelehnt** | Der Lieferant nimmt sie nicht an; der Grund steht dabei. Die Bestellung ist wieder ein Entwurf. |
+| **Wird zurückgenommen** | Sie nehmen sie zurück, und der Server des Lieferanten hat noch nicht geantwortet. |
+| **Zurückgenommen** | Der Lieferant hat die Bestellung nicht mehr. Sie ist wieder ein Entwurf. |
+| **Bitte prüfen** | Jemand muss sie ansehen, siehe [Wenn bei einer Bestellung Bitte prüfen steht](help:user.money.customers.other-server.order-check). |
+
+**Schritte**
+
+1. Um eine Bestellung zurückzunehmen, die noch niemand bestätigt hat, wählen Sie **Bestellung zurücknehmen** und bestätigen. Der Lieferant kann sie noch bestätigen, bevor das dort ankommt: Dann gilt die Bestellung, und es steht **Bestätigt** da.
+2. Hat der Lieferant abgelehnt, lesen Sie den Grund, ändern den Entwurf und wählen noch einmal **An den Server des Lieferanten senden**. Sie können sie auch anders senden.
+3. Hat der Lieferant bestätigt, sehen Sie unter **Was gewählt wurde** nach: Dort steht für jede Position, die der Server des Lieferanten nicht eindeutig zuordnen konnte, welchen Artikel der Lieferant gewählt hat, oder dass sie wie geschrieben verkauft wird.
+
+**Gut zu wissen**
+
+- **Was gewählt wurde** fehlt, wenn jede Position eindeutig war.
+- Eine bestätigte Bestellung lässt sich nicht mehr zurücknehmen. Stornieren Sie sie, sagen Sie es dem Lieferanten selbst.
+- **In der Demo** zeigen, mit dem Blick von **Inhaber**, die Bestellungen bei der Kaffeerösterei die meisten dieser Stände.
+
+**Siehe auch:** [Bei einem Lieferanten auf einem anderen Server bestellen](help:user.money.customers.other-server.order) · [Eine Bestellung von einem anderen Server beantworten](help:user.money.customers.other-server.order-answer) · [Wenn bei einer Bestellung Bitte prüfen steht](help:user.money.customers.other-server.order-check)
+
+<!-- anchor: user.money.customers.other-server.order-answer -->
+### Eine Bestellung von einem anderen Server beantworten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Kunde auf einem anderen Server hat bei Ihnen bestellt. Die Bestellung steht schon als Entwurf bei Ihren Kundenaufträgen; Sie bestätigen sie oder lehnen sie ab.
+
+Sie brauchen das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, und unter [Funktionen](app:/features) sind **Kundenaufträge** und **Betriebe auf anderen Servern** eingeschaltet.
+
+**Schritte**
+
+1. Öffnen Sie den Auftrag unter [Was auf Sie wartet](app:/attention), wo **Bestellung von … beantworten** steht, oder unter [Kundenaufträge](app:/money/orders), wo **Wartet auf Ihre Antwort** steht. Er sagt, wer ihn wann gesendet hat.
+2. Eine Position, die Ihr Server nicht eindeutig zuordnen konnte, sagt warum: Kein Artikel hat den Code, mehrere passen, die Variante fehlt, oder die Einheit ist hier nicht bekannt. Wählen Sie dort **Auswählen**.
+3. Suchen Sie den gemeinten Artikel und nennen Sie seine Variante, wenn er welche hat, oder wählen Sie **So verkaufen, wie es dasteht**.
+4. Ist keine Position mehr offen, wählen Sie **Bestellung bestätigen**. Der Käufer liest, dass sie gilt und was Sie gewählt haben.
+5. Nehmen Sie die Bestellung nicht an, wählen Sie **Ablehnen** und schreiben, **Warum Sie ablehnen**. Der Käufer liest den Grund, und der Entwurf hier verschwindet.
+
+**Gut zu wissen**
+
+- **Wohin die Ware geht.** Die Bestellung sagt **Liefern an** mit der Adresse des Käufers. Der Entwurf übernimmt sie nicht von selbst: Tragen Sie sie dort ein, wenn Sie liefern.
+- **Sie bestätigen, was bestellt wurde.** Text, Menge und Preis bleiben so, wie der Käufer sie gesendet hat, ohne Rabatt und ohne die Zuschläge, die DesKilo sonst von selbst ergänzt. Soll etwas anderes gelten, lehnen Sie ab und sagen, was Sie anbieten können.
+- **So verkaufen, wie es dasteht** verknüpft die Position mit keinem Ihrer Artikel; Ihr Lager zählt sie deshalb nicht.
+- **Zurückgenommen.** Nimmt der Käufer die Bestellung zurück, bevor Sie antworten, verschwindet der Entwurf von selbst. Haben Sie bestätigt, kann keine Seite die Bestellung mehr ändern, solange die Verbindung besteht.
+- **In der Demo** wartet, mit dem Blick von **Inhaber**, bei den Kundenaufträgen eine Bestellung von Atelier Lumi, mit einer Position zum Auswählen.
+
+**Siehe auch:** [Wo eine Bestellung an einen anderen Server steht](help:user.money.customers.other-server.order-state) · [Wenn bei einer Bestellung Bitte prüfen steht](help:user.money.customers.other-server.order-check) · [Was zwischen zwei Servern hin und her geht](help:user.money.customers.other-server.exchange)
+
+<!-- anchor: user.money.customers.other-server.order-check -->
+### Wenn bei einer Bestellung Bitte prüfen steht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Es ist etwas geschehen, das kein Server für Sie entscheiden darf. Die Bestellung sagt warum, und unter [Was auf Sie wartet](app:/attention) steht **Bestellung mit … prüfen**.
+
+| Was geschehen ist | Was Sie tun |
+|---|---|
+| Die beiden Server haben verschiedene Bestellungen unter einem Namen. | Vergleichen Sie die Positionen mit dem anderen Unternehmen und klären Sie, welche gilt. |
+| Es kam eine Antwort, die nicht zur Bestellung passt. Geändert wurde nichts. | Fragen Sie das andere Unternehmen, was dort steht. |
+| Die Verbindung endete, während die Bestellung unterwegs war. | Fragen Sie, ob das andere Unternehmen die Bestellung hat, bevor Sie noch etwas senden. |
+| Die Bestellung war bestätigt und wurde dann hier storniert. | Sagen Sie es dem anderen Unternehmen: Von selbst erfährt es das nicht. |
+| Das andere Unternehmen nimmt zurzeit keine Bestellungen von anderen Servern an. | Bitten Sie es, das einzuschalten, oder senden Sie die Bestellung anders. |
+| Der Lieferant nimmt Bestellungen in einer anderen Währung an. | Ändern Sie die Währung, oder senden Sie die Bestellung anders. |
+| Der andere Server nimmt weniger Positionen an. | Teilen Sie die Bestellung in mehrere auf. |
+| Der Server des Lieferanten konnte daraus keinen Entwurf machen. | Fragen Sie den Lieferanten, was dort fehlt, und senden Sie sie dann noch einmal. |
+| Die eine Seite ist ein echtes Unternehmen, die andere ein Test-Unternehmen. | Verbinden Sie sich mit der passenden Seite des anderen Unternehmens. |
+| Der andere Server konnte die Nachricht nicht lesen. | Bitten Sie beide Betreiber, ihre Versionen zu vergleichen, und klären Sie die Bestellung solange direkt. |
+
+**Schritte**
+
+1. Öffnen Sie die Bestellung und lesen Sie den Satz unter **Bitte prüfen**.
+2. Klären Sie es, wie die Tabelle sagt.
+3. Wählen Sie **Ich habe es angesehen**. Die Bestellung verschwindet dann aus **Was auf Sie wartet**; sonst ändert sich an ihr nichts.
+
+**Gut zu wissen**
+
+- **Der Server des Lieferanten hat sie nicht angenommen.** Die Bestellung ist dann wieder ein Entwurf: Ändern Sie sie und senden Sie sie noch einmal, oder senden Sie sie anders.
+- **Die Verbindung ist beendet.** Eine Bestellung, die nie hinausging, ist wieder ein Entwurf; eine, die schon hinausgegangen war, bleibt **Gesendet**. Beim Lieferanten bleibt der Entwurf: Er lässt sich wie immer bestätigen oder verwerfen, aber der Käufer erfährt es nicht von selbst.
+
+**Siehe auch:** [Wo eine Bestellung an einen anderen Server steht](help:user.money.customers.other-server.order-state) · [Eine Bestellung von einem anderen Server beantworten](help:user.money.customers.other-server.order-answer) · [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server)
+
+<!-- anchor: user.money.customers.other-server.exchange -->
+### Was zwischen zwei Servern hin und her geht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Zwei verbundene Unternehmen auf verschiedenen Servern tauschen Bestellungen aus, aber noch nicht alles, was daraus folgt. Den Rest erledigen Sie wie bisher.
+
+| Was | Zwischen zwei Servern |
+|---|---|
+| Eine Bestellung | Geht an den Lieferanten; der Käufer kann sie zurücknehmen, bis sie bestätigt ist. |
+| Die Antwort des Lieferanten | Geht an den Käufer: bestätigt, oder abgelehnt mit dem Grund. |
+| Die Änderung einer bestätigten Bestellung oder ihr Storno | Geht nicht hinüber. Klären Sie das direkt; wer storniert, sagt es dem anderen. |
+| Angebote, Lieferungen, Rechnungen, Gutschriften und Zahlungen | Gehen noch nicht hinüber. Senden und erfassen Sie sie so wie heute. |
+
+**Gut zu wissen**
+
+- **Angehalten.** Es geht nichts hin und nichts her. Eine Bestellung oder Antwort, die unterwegs war, wartet und geht nach **Fortsetzen** hinaus. Eine neue Bestellung kann solange per E-Mail gehen.
+- **Beendet.** Bei Bestellungen, die noch niemand beantwortet hatte, steht auf beiden Seiten **Bitte prüfen**. Bestätigte Bestellungen bleiben, wie sie sind.
+- **Der andere Server schweigt.** Die Nachricht wird von selbst noch einmal gesendet. Sie müssen die Bestellung nicht ein zweites Mal senden.
+- **Ausgeschaltet.** Ohne **Betriebe auf anderen Servern** wird keine Bestellung mehr gesendet oder angenommen. Eine Bestellung, die unterwegs ist, lässt sich auf ihrer Seite noch beantworten oder zurücknehmen.
+
+**Siehe auch:** [Bei einem Lieferanten auf einem anderen Server bestellen](help:user.money.customers.other-server.order) · [Eine Bestellung von einem anderen Server beantworten](help:user.money.customers.other-server.order-answer) · [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
@@ -1869,7 +2007,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 - **Ein echter Betrieb und ein Testbetrieb** tauschen nichts aus, in keiner Richtung: kein Angebot und keine Bestellung. Die App sagt **Ein echter Betrieb und ein Testbetrieb tauschen keine Bestellungen aus.**
 - **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
 
-**Siehe auch:** [Von verbundenen Betrieben gesendet](help:user.money.orders.received) · [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Angebote](help:user.money.quotes)
+**Siehe auch:** [Von verbundenen Betrieben gesendet](help:user.money.orders.received) · [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Angebote](help:user.money.quotes) · [Bei einem Lieferanten auf einem anderen Server bestellen](help:user.money.customers.other-server.order)
 
 <!-- anchor: user.money.orders.received -->
 ### Von verbundenen Betrieben gesendet

@@ -267,6 +267,6 @@ const Map<WorkspaceFeature, WhenOff> whenOffBilling = {
     'the credit note on an issued invoice without a month',
   ),
   WorkspaceFeature.businessesOnOtherServers: KeepsApplying(
-    'Links that exist stay and can be ended; no new ones are made.',
+    'Links that exist stay and can be ended; no new ones are made. An order under way can be answered or taken back; none is sent.',
   ),
 };

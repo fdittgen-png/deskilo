@@ -32,6 +32,9 @@ enum DoctorWords {
   appUrlMissing,
   appUrlForeign,
   factBacklog,
+
+  /// The jobs of the database; its first fact, a `JobCheck`, says which.
+  jobs,
 }
 
 /// What the comparison of the read and write rights found: the first of the
@@ -69,6 +72,7 @@ enum DoctorProbe {
   push,
   appUrl,
   factDelivery,
+  jobs,
 }
 
 /// How serious a finding is. [alarm] means people are affected right now.

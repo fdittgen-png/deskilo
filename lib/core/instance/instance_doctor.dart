@@ -19,7 +19,6 @@
 
 import 'package:intl/intl.dart';
 
-import '../diagnostics/doctor_english.dart';
 import '../public_network/public_network_operations.dart';
 import '../public_network/public_network_spec.dart';
 import 'app_url_setting.dart';
@@ -27,11 +26,13 @@ import 'doctor_finding.dart';
 import 'instance_auth_check.dart';
 import 'instance_builder.dart';
 import 'instance_grants.dart';
+import 'instance_jobs_check.dart';
 import 'instance_security_checks.dart';
 import 'management_api.dart';
 import 'schema_compatibility.dart';
 
 export 'doctor_finding.dart';
+export 'doctor_report.dart';
 
 /// Reads a live project and says whether people can actually sign in.
 class InstanceDoctor {
@@ -44,10 +45,14 @@ class InstanceDoctor {
   /// Accounts unconfirmed for longer than this are stuck, not in flight.
   static const Duration stuckAfter = Duration(hours: 24);
 
-  /// Storage buckets the schema's policies are written against. A
-  /// missing one is not a slow avatar: the upload fails and the member
-  /// is told nothing useful (0036, 0043).
-  static const Set<String> expectedBuckets = {'avatars', 'floor-plans'};
+  /// Storage buckets the schema's policies are written against. Without
+  /// one the upload fails and the member is told nothing useful.
+  static const Set<String> expectedBuckets = {
+    'avatars',
+    'floor-plans',
+    'bank-statements',
+    'invoice-originals',
+  };
 
   /// Every question on its own, so one that fails never silences the
   /// others (#1314): the install used to be asked in ONE statement with
@@ -92,6 +97,7 @@ class InstanceDoctor {
         // #4327 -- a workspace server whose membership facts wait longer than a refresh period.
         ...await _probe(DoctorProbe.factDelivery,
             () async => checkFactDelivery(await api.query(ref, factDeliverySql))),
+        ...await _probe(DoctorProbe.jobs, () async => checkJobs(await api.query(ref, jobsSql))),
         ...await _probe(DoctorProbe.push,
             () async => checkPushConfig(await api.query(ref, pushConfigSql), ref: ref)),
         // #3916 -- the app address of the functions that link back to the app.
@@ -454,43 +460,4 @@ select
 
     return findings;
   }
-}
-
-/// True when anything the doctor found needs a human.
-bool hasProblem(List<DoctorFinding> findings) =>
-    findings.any((f) => f.isProblem);
-
-/// #1308 — an alarm blocks; a warning is shown and does not.
-bool hasAlarm(List<DoctorFinding> findings) =>
-    findings.any((f) => f.level == DoctorLevel.alarm);
-
-/// The findings as a report — the same text on a terminal and in an issue.
-///
-/// #1313 — [redacted] is for a run whose log is PUBLIC: the scheduled
-/// workflow lives in a public repository, so it publishes each finding's
-/// level, title and count, never an object name, a policy definition or a
-/// row. The names are for `tool/instance.dart doctor` run by an operator.
-String doctorReport(
-  String ref,
-  List<DoctorFinding> findings, {
-  bool redacted = false,
-}) {
-  final buffer = StringBuffer('instance doctor — $ref\n\n');
-  for (final finding in findings) {
-    buffer.writeln(redacted
-        ? '${switch (finding.level) {
-            DoctorLevel.ok => 'ok   ',
-            DoctorLevel.warn => 'warn ',
-            DoctorLevel.alarm => 'ALARM',
-          }}  ${finding.title}'
-            '${finding.count == null ? '' : ' (${finding.count})'}'
-        : '$finding');
-  }
-  final problems = findings.where((f) => f.isProblem).length;
-  buffer
-    ..writeln()
-    ..writeln(problems == 0
-      ? doctorHealthyEnglish
-      : doctorNeedsHumanEnglish(problems));
-  return buffer.toString();
 }

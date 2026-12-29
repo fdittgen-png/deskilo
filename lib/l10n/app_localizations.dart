@@ -3856,6 +3856,18 @@ abstract class AppLocalizations {
   /// **'A message to a business on another server did not arrive'**
   String get attentionOtherServerMessage;
 
+  /// what needs you: an order from another server waits for an answer
+  ///
+  /// In en, this message translates to:
+  /// **'Answer the order from {business}'**
+  String attentionOtherServerOrder(String business);
+
+  /// what needs you: an order with another server has to be looked at
+  ///
+  /// In en, this message translates to:
+  /// **'Check the order with {business}'**
+  String attentionOtherServerOrderCheck(String business);
+
   /// Needs you: the connections with businesses on other servers could not be read
   ///
   /// In en, this message translates to:
@@ -36690,7 +36702,7 @@ abstract class AppLocalizations {
   /// what the feature businessesOnOtherServers does when it is off, under "When it is off" and in the list of features
   ///
   /// In en, this message translates to:
-  /// **'Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.'**
+  /// **'Connections stay and can be paused or ended; new ones cannot be made. Orders cannot be sent over them any more, but one that is under way can still be answered or taken back on its page.'**
   String get featureWhenOffBusinessesOnOtherServers;
 
   /// what the feature captureProtection does when it is off, under "When it is off" and in the list of features
@@ -43693,6 +43705,102 @@ abstract class AppLocalizations {
   /// **'Before this device uses it, the security check must pass: an alarm keeps the button off until it is fixed.'**
   String get instanceDoctorIntro;
 
+  /// Doctor panel: which jobs failed and where the error stands. names: the jobs in words.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}. The whole run was undone. The log of the database has the error; Diagnostics, Jobs says when and why.'**
+  String instanceDoctorJobsFailedDetail(String names);
+
+  /// Doctor panel: jobs whose last run failed as a whole.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job of the database failed at its last run} other{{count} jobs of the database failed at their last run}}'**
+  String instanceDoctorJobsFailedTitle(int count);
+
+  /// Doctor panel: nothing is wrong with the jobs; how many there are.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job: not late, failed, switched off or stuck} other{{count} jobs, none late, failed, switched off or stuck}}'**
+  String instanceDoctorJobsFineDetail(int count);
+
+  /// Doctor panel: nothing is wrong with the jobs.
+  ///
+  /// In en, this message translates to:
+  /// **'The jobs of the database run'**
+  String get instanceDoctorJobsFineTitle;
+
+  /// Doctor panel: which jobs are late and what to look at. names: the jobs in words.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}. Check that the scheduler (pg_cron) is running. Diagnostics, Jobs shows when each ran last.'**
+  String instanceDoctorJobsLateDetail(String names);
+
+  /// Doctor panel: jobs that did not run for twice the time between two runs.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job of the database is late} other{{count} jobs of the database are late}}'**
+  String instanceDoctorJobsLateTitle(int count);
+
+  /// Doctor panel: which jobs are not scheduled and where the line stands that schedules them. names: the jobs in words.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}. The help of Diagnostics, Jobs has the line that schedules what is missing.'**
+  String instanceDoctorJobsMissingDetail(String names);
+
+  /// Doctor panel: jobs the scheduler does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job of the database is not scheduled} other{{count} jobs of the database are not scheduled}}'**
+  String instanceDoctorJobsMissingTitle(int count);
+
+  /// Doctor panel: what does not run then. count: all jobs; names: the jobs whose work the app does.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Its {count} job does not run by itself.} other{None of its {count} jobs runs by itself.}} When somebody opens Finances, the app does this work: {names}. Nothing does the rest. The help of Diagnostics, Jobs says how to switch the scheduler (pg_cron) on.'**
+  String instanceDoctorJobsNoSchedulerDetail(int count, String names);
+
+  /// Doctor panel: the database has no scheduler (pg_cron).
+  ///
+  /// In en, this message translates to:
+  /// **'The database has no scheduler'**
+  String get instanceDoctorJobsNoSchedulerTitle;
+
+  /// Doctor panel: which jobs are switched off. names: the jobs in words.
+  ///
+  /// In en, this message translates to:
+  /// **'{names}. Switch it on again in the scheduler, unless you meant it.'**
+  String instanceDoctorJobsOffDetail(String names);
+
+  /// Doctor panel: jobs that are switched off in the scheduler.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} job of the database is switched off} other{{count} jobs of the database are switched off}}'**
+  String instanceDoctorJobsOffTitle(int count);
+
+  /// Doctor panel: in which jobs records are stuck and since when. names: the jobs in words; when: date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {when}: {names}. The jobs try again at every run. Diagnostics, Jobs names each one and the reason.'**
+  String instanceDoctorJobsStuckDetail(String names, String when);
+
+  /// Doctor panel: records the jobs cannot do.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} record is stuck in a job of the database} other{{count} records are stuck in jobs of the database}}'**
+  String instanceDoctorJobsStuckTitle(int count);
+
+  /// Doctor panel: what to do about it.
+  ///
+  /// In en, this message translates to:
+  /// **'This server is older than the question. Update it, and the check says how its jobs run.'**
+  String get instanceDoctorJobsUnansweredDetail;
+
+  /// Doctor panel: the installation is older than the question about its jobs.
+  ///
+  /// In en, this message translates to:
+  /// **'The jobs of the database not checked'**
+  String get instanceDoctorJobsUnansweredTitle;
+
   /// #3489 Instance doctor report footer: how many findings are problems.
   ///
   /// In en, this message translates to:
@@ -43770,6 +43878,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hardening'**
   String get instanceDoctorProbeHardening;
+
+  /// The doctor panel: the name of the check of the jobs, in the sentence that it could not be asked.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs of the database'**
+  String get instanceDoctorProbeJobs;
 
   /// #3489 Doctor probe name: policies.
   ///
@@ -44118,6 +44232,522 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switches for every workspace of this installation. Only the instance operator sees this page; every change needs your second factor and is recorded.'**
   String get instanceIntro;
+
+  /// Diagnostics, Jobs, without a scheduler: the app does this work instead.
+  ///
+  /// In en, this message translates to:
+  /// **'Done when somebody opens Finances.'**
+  String get instanceJobByApp;
+
+  /// Diagnostics, Jobs: how many records the job did since a time. when: date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} done since {when}} other{{count} done since {when}}}'**
+  String instanceJobDone(int count, String when);
+
+  /// Diagnostics, Jobs: the last run of the job failed as a whole. when: date and time; reason: a sentence without its full stop.
+  ///
+  /// In en, this message translates to:
+  /// **'The run of {when} failed and undid everything. {reason}'**
+  String instanceJobFailed(String when, String reason);
+
+  /// Diagnostics, Jobs: how many files the clean-up found and left in place, because it is set to report only.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} file found, nothing removed} other{{count} files found, nothing removed}}'**
+  String instanceJobFound(int count);
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record booking.
+  ///
+  /// In en, this message translates to:
+  /// **'Class booking'**
+  String get instanceJobKindBooking;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get instanceJobKindBusiness;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record count_plan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan of a stock count'**
+  String get instanceJobKindCountPlan;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record deposit.
+  ///
+  /// In en, this message translates to:
+  /// **'Deposit'**
+  String get instanceJobKindDeposit;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record file.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice file'**
+  String get instanceJobKindFile;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record identity_status.
+  ///
+  /// In en, this message translates to:
+  /// **'Message about an account'**
+  String get instanceJobKindIdentityStatus;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice'**
+  String get instanceJobKindInvoice;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record join_request.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to join a class'**
+  String get instanceJobKindJoinRequest;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record membership.
+  ///
+  /// In en, this message translates to:
+  /// **'Membership'**
+  String get instanceJobKindMembership;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record membership_fact.
+  ///
+  /// In en, this message translates to:
+  /// **'Message about a membership'**
+  String get instanceJobKindMembershipFact;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record membership_snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'List of memberships for another server'**
+  String get instanceJobKindMembershipSnapshot;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record notice.
+  ///
+  /// In en, this message translates to:
+  /// **'Message about a class'**
+  String get instanceJobKindNotice;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record notice_delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery of a message about a class'**
+  String get instanceJobKindNoticeDelivery;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record person.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get instanceJobKindPerson;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record place_purchase.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchase of a class place'**
+  String get instanceJobKindPlacePurchase;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record reminder_attempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment reminder'**
+  String get instanceJobKindReminderAttempt;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record session.
+  ///
+  /// In en, this message translates to:
+  /// **'Class'**
+  String get instanceJobKindSession;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record step.
+  ///
+  /// In en, this message translates to:
+  /// **'Part of the run'**
+  String get instanceJobKindStep;
+
+  /// Diagnostics, Jobs, one stuck record: the kind of record transmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending of an e-invoice'**
+  String get instanceJobKindTransmission;
+
+  /// Diagnostics, Jobs: when the job last began. when: date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Last run: {when}'**
+  String instanceJobLastRun(String when);
+
+  /// Diagnostics, Jobs: when the job last went well, shown when that was another run than the last. when: date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Last went well: {when}'**
+  String instanceJobLastSuccess(String when);
+
+  /// Diagnostics, Jobs: the job did not run for twice the time between two runs.
+  ///
+  /// In en, this message translates to:
+  /// **'Late: it should have run at least twice since.'**
+  String get instanceJobLate;
+
+  /// Diagnostics, Jobs: the scheduler does not know the job.
+  ///
+  /// In en, this message translates to:
+  /// **'Not scheduled: the scheduler does not know this job.'**
+  String get instanceJobMissing;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job billing-invoices does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the invoices that are due'**
+  String get instanceJobNameBillingInvoices;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job business-outbox does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Send messages to businesses on other servers'**
+  String get instanceJobNameBusinessOutbox;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job class-purchase-holds does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Free class places that were not paid'**
+  String get instanceJobNameClassPurchaseHolds;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job counter-journal-sign does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign the entries of the till journal'**
+  String get instanceJobNameCounterJournalSign;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job einvoice-receive does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch the e-invoices of suppliers'**
+  String get instanceJobNameEinvoiceReceive;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job einvoice-sweep does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Report e-invoices whose sending stopped half-way'**
+  String get instanceJobNameEinvoiceSweep;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job expense-schedules does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the scheduled expenses'**
+  String get instanceJobNameExpenseSchedules;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job federation-retention does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete old messages between servers'**
+  String get instanceJobNameFederationRetention;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job field-answer-holds does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete answers of former members when their time is over'**
+  String get instanceJobNameFieldAnswerHolds;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job identity-status-drain does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell other servers that an account was blocked or deleted'**
+  String get instanceJobNameIdentityStatusDrain;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job identity-status-reissue does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat to other servers that an account is blocked or deleted'**
+  String get instanceJobNameIdentityStatusReissue;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job invoice-originals-sweep does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean up invoice files that belong to no invoice'**
+  String get instanceJobNameInvoiceOriginalsSweep;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job member-terms does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply agreed changes of subscriptions on their day'**
+  String get instanceJobNameMemberTerms;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job membership-fact-tick does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell people\'s home servers about their memberships'**
+  String get instanceJobNameMembershipFactTick;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job membership-snapshot-tick does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare the memberships with people\'s home servers'**
+  String get instanceJobNameMembershipSnapshotTick;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Find out what became of open online payments'**
+  String get instanceJobNamePaymentReconcile;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job payment-reminders does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Send payment reminders'**
+  String get instanceJobNamePaymentReminders;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job reminder-reconcile does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Find out whether payment reminders arrived'**
+  String get instanceJobNameReminderReconcile;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job remote-link-secrets does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the keys of ended connections with other servers'**
+  String get instanceJobNameRemoteLinkSecrets;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job session-attendance does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Close the attendance of past classes'**
+  String get instanceJobNameSessionAttendance;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job session-deposit-holds does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Free appointments whose deposit was not paid'**
+  String get instanceJobNameSessionDepositHolds;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job session-join-requests does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Close class requests nobody answered in time'**
+  String get instanceJobNameSessionJoinRequests;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job session-notices does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Send the messages about booked classes'**
+  String get instanceJobNameSessionNotices;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job session-offers does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer free class places to the waiting list'**
+  String get instanceJobNameSessionOffers;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job session-room-hire does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice the rooms that practitioners hired'**
+  String get instanceJobNameSessionRoomHire;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job sessions-ahead does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the coming classes into the timetable'**
+  String get instanceJobNameSessionsAhead;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job settlement-poll does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetch the payouts of online payments'**
+  String get instanceJobNameSettlementPoll;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job stock-cycle-counts does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan the stock counts that are due'**
+  String get instanceJobNameStockCycleCounts;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job take-on-values does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty old files brought from another system'**
+  String get instanceJobNameTakeOnValues;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job trace-timings-retention does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete old form timings'**
+  String get instanceJobNameTraceTimingsRetention;
+
+  /// Diagnostics, Jobs, and the check of the installation: what the job whatsapp-group-marks does, as the name of its row.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete WhatsApp group notes of people who left'**
+  String get instanceJobNameWhatsappGroupMarks;
+
+  /// Diagnostics, Jobs: no run of the job is on record, and none is overdue.
+  ///
+  /// In en, this message translates to:
+  /// **'No run on record yet.'**
+  String get instanceJobNeverRan;
+
+  /// Diagnostics, Jobs, without a scheduler: nothing does this work.
+  ///
+  /// In en, this message translates to:
+  /// **'Not done.'**
+  String get instanceJobNotDone;
+
+  /// Diagnostics, Jobs: the job calls a function whose address or secret the installation did not set. A choice, no fault.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set up on this server: the address of its function or its secret is missing.'**
+  String get instanceJobNotSetUp;
+
+  /// Diagnostics, Jobs: somebody switched the job off in the scheduler.
+  ///
+  /// In en, this message translates to:
+  /// **'Switched off in the scheduler.'**
+  String get instanceJobOff;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is bad_value.
+  ///
+  /// In en, this message translates to:
+  /// **'A stored value cannot be used.'**
+  String get instanceJobReasonBadValue;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is broken_rule.
+  ///
+  /// In en, this message translates to:
+  /// **'It would break a rule of the stored data, for example a number used twice.'**
+  String get instanceJobReasonBrokenRule;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is cut_off.
+  ///
+  /// In en, this message translates to:
+  /// **'It took too long or was stopped.'**
+  String get instanceJobReasonCutOff;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is met_another_run.
+  ///
+  /// In en, this message translates to:
+  /// **'It met another run; the next one tries again.'**
+  String get instanceJobReasonMetAnotherRun;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_allowed.
+  ///
+  /// In en, this message translates to:
+  /// **'The job lacks a right in the database.'**
+  String get instanceJobReasonNotAllowed;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_removed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file store did not remove it.'**
+  String get instanceJobReasonNotRemoved;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_started.
+  ///
+  /// In en, this message translates to:
+  /// **'The database could not start the run.'**
+  String get instanceJobReasonNotStarted;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is other.
+  ///
+  /// In en, this message translates to:
+  /// **'The log of the database has the error.'**
+  String get instanceJobReasonOther;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is refused.
+  ///
+  /// In en, this message translates to:
+  /// **'A rule of the app does not allow it.'**
+  String get instanceJobReasonRefused;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is remove_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The file store did not answer.'**
+  String get instanceJobReasonRemoveFailed;
+
+  /// Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is server_restarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The database was restarted during the run.'**
+  String get instanceJobReasonServerRestarted;
+
+  /// Diagnostics, Jobs: how many records the job cannot do, and since when the first of them. when: date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} stuck since {when}} other{{count} stuck, the first since {when}}}'**
+  String instanceJobStuck(int count, String when);
+
+  /// Diagnostics, Jobs: under a list of stuck records that names only the first ones.
+  ///
+  /// In en, this message translates to:
+  /// **'{shown, plural, one{The first {shown} is listed.} other{The first {shown} are listed.}}'**
+  String instanceJobStuckMore(int shown);
+
+  /// Diagnostics, Jobs, one stuck record: since when it is stuck. when: date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Since {when}'**
+  String instanceJobStuckSince(String when);
+
+  /// Diagnostics, Jobs: what the list is, under its heading.
+  ///
+  /// In en, this message translates to:
+  /// **'What the server does by itself for every business, and what is stuck.'**
+  String get instanceJobsIntro;
+
+  /// Diagnostics, Jobs: the heading over the jobs somebody has to look at.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs a look'**
+  String get instanceJobsNeedYou;
+
+  /// Diagnostics, Jobs: the scheduler has no run on record at all.
+  ///
+  /// In en, this message translates to:
+  /// **'No run is on record yet. A new server needs a few minutes; one that stays like this has a scheduler that stands still or keeps no history.'**
+  String get instanceJobsNoHistory;
+
+  /// Diagnostics, Jobs: the title of the notice where the database has no scheduler (pg_cron).
+  ///
+  /// In en, this message translates to:
+  /// **'This server does nothing by itself'**
+  String get instanceJobsNoScheduler;
+
+  /// Diagnostics, Jobs: what a database without a scheduler means, under the notice title.
+  ///
+  /// In en, this message translates to:
+  /// **'Its database has no scheduler (pg_cron). Some of this work is done when somebody opens Finances; the rest is not done at all. The help says how to switch the scheduler on.'**
+  String get instanceJobsNoSchedulerText;
+
+  /// Diagnostics, Jobs: the server named no job.
+  ///
+  /// In en, this message translates to:
+  /// **'This server has no jobs.'**
+  String get instanceJobsNone;
+
+  /// Diagnostics, Jobs: the heading over the jobs of a database without a scheduler.
+  ///
+  /// In en, this message translates to:
+  /// **'What does not run by itself'**
+  String get instanceJobsNotRunning;
+
+  /// Diagnostics, Jobs: the heading over the jobs nobody has to look at.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to do'**
+  String get instanceJobsRunning;
+
+  /// Diagnostics page of the installation: the tab with the jobs of the database, and its heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Jobs'**
+  String get instanceJobsTab;
+
+  /// Diagnostics, Jobs: the server is older than this list.
+  ///
+  /// In en, this message translates to:
+  /// **'This server does not say yet how its jobs run. Update it first.'**
+  String get instanceJobsUnknown;
 
   /// Diagnostics page: heading over the ten largest tables of the database
   ///
@@ -64772,6 +65402,318 @@ abstract class AppLocalizations {
   /// **'You: {role}'**
   String organisationYourRole(String role);
 
+  /// choice: the line is sold as the buyer wrote it
+  ///
+  /// In en, this message translates to:
+  /// **'Sell it as written'**
+  String get otherOrderAsWritten;
+
+  /// state: a person has to look
+  ///
+  /// In en, this message translates to:
+  /// **'Please check'**
+  String get otherOrderCheck;
+
+  /// please check: an answer does not fit
+  ///
+  /// In en, this message translates to:
+  /// **'An answer came that does not fit this order, so nothing was changed. Ask the other business what stands on their side.'**
+  String get otherOrderCheckAnswer;
+
+  /// please check: a confirmed order was cancelled on this side
+  ///
+  /// In en, this message translates to:
+  /// **'This order was confirmed and then cancelled here. The other business does not learn it by itself: tell them.'**
+  String get otherOrderCheckCancelled;
+
+  /// please check: another currency
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes orders in another currency. Change the currency, or send the order another way.'**
+  String get otherOrderCheckCurrency;
+
+  /// please check: the connection ended
+  ///
+  /// In en, this message translates to:
+  /// **'The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.'**
+  String get otherOrderCheckEnded;
+
+  /// please check: too many lines for the other server
+  ///
+  /// In en, this message translates to:
+  /// **'The other server takes fewer lines in one order. Split it into several orders.'**
+  String get otherOrderCheckLines;
+
+  /// please check: the other server could not read the message
+  ///
+  /// In en, this message translates to:
+  /// **'The other server could not read the message. Ask both operators to compare their versions, and settle the order with the other business meanwhile.'**
+  String get otherOrderCheckMessage;
+
+  /// please check: the supplier takes no such orders
+  ///
+  /// In en, this message translates to:
+  /// **'The other business takes no orders from other servers at the moment. Ask them to switch that on, or send the order another way.'**
+  String get otherOrderCheckNotTaken;
+
+  /// please check: no draft could be made of the order there
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier\'s server could not make a draft of this order. Ask the supplier what is missing there, then send it again.'**
+  String get otherOrderCheckRefused;
+
+  /// please check: both servers hold something else
+  ///
+  /// In en, this message translates to:
+  /// **'The two servers hold different orders under the same name. Compare the lines with the other business and agree which order counts.'**
+  String get otherOrderCheckTerms;
+
+  /// please check: a live and a test business
+  ///
+  /// In en, this message translates to:
+  /// **'One side is a live business and the other a test business. They exchange nothing: connect with the right side of the other business.'**
+  String get otherOrderCheckTest;
+
+  /// button on a marked line, and of the sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose'**
+  String get otherOrderChoose;
+
+  /// search field in the sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Search for an item'**
+  String get otherOrderChooseItem;
+
+  /// nothing was chosen in the sheet
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an item, or sell it as written.'**
+  String get otherOrderChooseMissing;
+
+  /// title of the sheet for a marked line
+  ///
+  /// In en, this message translates to:
+  /// **'What is meant?'**
+  String get otherOrderChooseTitle;
+
+  /// the variant is missing
+  ///
+  /// In en, this message translates to:
+  /// **'This item has several variants. Choose one.'**
+  String get otherOrderChooseVariantMissing;
+
+  /// a line of the order and the item it became
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: {item}'**
+  String otherOrderChosenItem(String line, String item);
+
+  /// heading over the lines something was chosen for
+  ///
+  /// In en, this message translates to:
+  /// **'What was chosen'**
+  String get otherOrderChosenTitle;
+
+  /// a line of the order that is sold as it was written
+  ///
+  /// In en, this message translates to:
+  /// **'{line}: sold as written'**
+  String otherOrderChosenWritten(String line);
+
+  /// button: the supplier confirms the order
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm the order'**
+  String get otherOrderConfirm;
+
+  /// state: the supplier confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get otherOrderConfirmed;
+
+  /// button and title: the supplier declines the order
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get otherOrderDecline;
+
+  /// under the field with the reason
+  ///
+  /// In en, this message translates to:
+  /// **'The buyer reads this. The draft here goes away.'**
+  String get otherOrderDeclineHint;
+
+  /// the reason is missing
+  ///
+  /// In en, this message translates to:
+  /// **'Say why, so that the buyer knows what to do.'**
+  String get otherOrderDeclineMissing;
+
+  /// field: why the order is declined
+  ///
+  /// In en, this message translates to:
+  /// **'Why you decline'**
+  String get otherOrderDeclineReason;
+
+  /// state: the supplier declined, in a list
+  ///
+  /// In en, this message translates to:
+  /// **'Declined'**
+  String get otherOrderDeclined;
+
+  /// state with the supplier's reason
+  ///
+  /// In en, this message translates to:
+  /// **'Declined: {reason}'**
+  String otherOrderDeclinedBecause(String reason);
+
+  /// on the sales order that came from another server: where the buyer wants the goods, in one line
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to: {address}'**
+  String otherOrderDeliverTo(String address);
+
+  /// why a line is marked
+  ///
+  /// In en, this message translates to:
+  /// **'No item here has this code.'**
+  String get otherOrderDoubtNoItem;
+
+  /// why a line is marked, for a reason this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'The line cannot be told exactly.'**
+  String get otherOrderDoubtOther;
+
+  /// why a line is marked
+  ///
+  /// In en, this message translates to:
+  /// **'The code fits several items.'**
+  String get otherOrderDoubtSeveral;
+
+  /// why a line is marked
+  ///
+  /// In en, this message translates to:
+  /// **'The unit is not known here.'**
+  String get otherOrderDoubtUnit;
+
+  /// why a line is marked
+  ///
+  /// In en, this message translates to:
+  /// **'The item has several variants, and the order names none.'**
+  String get otherOrderDoubtVariant;
+
+  /// under a declined or taken back order
+  ///
+  /// In en, this message translates to:
+  /// **'The order is a draft again. You can change it and send it once more.'**
+  String get otherOrderDraftAgain;
+
+  /// DKR19 while an e-mail of the same order has no outcome
+  ///
+  /// In en, this message translates to:
+  /// **'An e-mail of this order may be on its way. Say first whether it arrived.'**
+  String get otherOrderEmailUnderWay;
+
+  /// who sent the sales order from another server, and when it came
+  ///
+  /// In en, this message translates to:
+  /// **'From {business}, received {time}'**
+  String otherOrderFrom(String business, String time);
+
+  /// how many lines keep the order from being confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{One line needs your choice before you can confirm.} other{{count} lines need your choice before you can confirm.}}'**
+  String otherOrderLinesOpen(int count);
+
+  /// while the buyer waits: received is not accepted
+  ///
+  /// In en, this message translates to:
+  /// **'Received does not mean accepted: the order counts once the supplier confirms it.'**
+  String get otherOrderNotAccepted;
+
+  /// state on the supplier's side: nobody answered yet
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for your answer'**
+  String get otherOrderOpen;
+
+  /// state: the supplier's server has the order, nobody confirmed it
+  ///
+  /// In en, this message translates to:
+  /// **'Received'**
+  String get otherOrderReceived;
+
+  /// button on an order that has to be checked
+  ///
+  /// In en, this message translates to:
+  /// **'I have looked at it'**
+  String get otherOrderSeen;
+
+  /// the first way to send a draft purchase order to a supplier on another server
+  ///
+  /// In en, this message translates to:
+  /// **'Send to the supplier\'s server'**
+  String get otherOrderSend;
+
+  /// under the button that sends
+  ///
+  /// In en, this message translates to:
+  /// **'{business} gets the order on their own server and answers there.'**
+  String otherOrderSendHint(String business);
+
+  /// state of an order that has not arrived yet
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be delivered'**
+  String get otherOrderSending;
+
+  /// where an order stands and since when
+  ///
+  /// In en, this message translates to:
+  /// **'{state} · {time}'**
+  String otherOrderStateAt(String state, String time);
+
+  /// button and title: take an order back nobody confirmed
+  ///
+  /// In en, this message translates to:
+  /// **'Take the order back'**
+  String get otherOrderTakeBack;
+
+  /// the question before an order is taken back
+  ///
+  /// In en, this message translates to:
+  /// **'{business} may confirm the order before this reaches them. Then the order stands, and you read that here.'**
+  String otherOrderTakeBackAsk(String business);
+
+  /// why an order cannot go to the server now
+  ///
+  /// In en, this message translates to:
+  /// **'The connection with {business} is paused, so the order cannot go to their server now.'**
+  String otherOrderWayPaused(String business);
+
+  /// why an order cannot go to the server yet
+  ///
+  /// In en, this message translates to:
+  /// **'The order can go to the server of {business} once both sides have agreed to the connection.'**
+  String otherOrderWayWaits(String business);
+
+  /// state: the buyer asked for the order back
+  ///
+  /// In en, this message translates to:
+  /// **'Being taken back'**
+  String get otherOrderWithdrawing;
+
+  /// state: the order was taken back
+  ///
+  /// In en, this message translates to:
+  /// **'Taken back'**
+  String get otherOrderWithdrawn;
+
   /// this side agreed to an invitation
   ///
   /// In en, this message translates to:
@@ -64861,6 +65803,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invitation'**
   String get otherServerInvitation;
+
+  /// in place of an invitation while the app is filmed
+  ///
+  /// In en, this message translates to:
+  /// **'The invitation is not shown while the app is filmed. You can still copy it.'**
+  String get otherServerInvitationFilmed;
 
   /// makes another invitation; the open one stops working
   ///
@@ -80086,6 +81034,48 @@ abstract class AppLocalizations {
   /// **'A deposit invoice of this order is still unpaid. Record the payment on that invoice.'**
   String get refusalOrderDepositUnpaid;
 
+  /// DKR23: the item or variant cannot be chosen for the line
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be chosen for the line. Choose an item of this business, with its variant if it has any.'**
+  String get refusalOtherOrderChoice;
+
+  /// DKR17: the supplier takes another currency
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes orders in another currency. Change the currency, or send the order another way.'**
+  String get refusalOtherOrderCurrency;
+
+  /// DKR20: lines of the order still have to be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'The order has lines that cannot be told exactly. Choose what is meant on each of them, then confirm.'**
+  String get refusalOtherOrderLinesOpen;
+
+  /// DKR18: too many lines or too large for one message
+  ///
+  /// In en, this message translates to:
+  /// **'An order to another server has 1 to 100 lines and fits into one message. Split it into several orders.'**
+  String get refusalOtherOrderSize;
+
+  /// DKR22: the order is not in a state for this
+  ///
+  /// In en, this message translates to:
+  /// **'This order was already answered, sent or taken back. Open it again to see how it stands.'**
+  String get refusalOtherOrderState;
+
+  /// DKR21: the draft or the fingerprint is not that of the order as sent
+  ///
+  /// In en, this message translates to:
+  /// **'Only the order as it was sent can be confirmed, and the draft says something else. Put the draft right, or decline with a reason.'**
+  String get refusalOtherOrderTerms;
+
+  /// DKR19: the order is under way with another server, so no second way
+  ///
+  /// In en, this message translates to:
+  /// **'This order is under way with a business on another server. Wait for the answer, or take the order back.'**
+  String get refusalOtherOrderUnderWay;
+
   /// DKR14: what the other business says of itself changed since it was shown
   ///
   /// In en, this message translates to:
@@ -87407,7 +88397,7 @@ abstract class AppLocalizations {
   /// search words of the function businessesOnOtherServers
   ///
   /// In en, this message translates to:
-  /// **'other server, own server, connect, supplier, customer, partner, invitation'**
+  /// **'other server, own server, connect, supplier, customer, partner, invitation, order'**
   String get searchWordsFunctionBusinessesOnOtherServers;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation

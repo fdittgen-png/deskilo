@@ -378,6 +378,7 @@ You run the installation and want to see, in one place, what went wrong in the a
 3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
 4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
 5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor. Below that, **Other servers this server works with** names the servers whose businesses may connect with those here: **Add server** and **Remove server** change the list.
+6. **Jobs** shows what the server does by itself, when each job last ran and what is stuck: [The jobs of the installation](help:user.advanced.jobs).
 
 **Good to know**
 
@@ -387,6 +388,42 @@ You run the installation and want to see, in one place, what went wrong in the a
 - A server takes 50 businesses until you change the number; a business and its test copy count as one. You get a notice at 80 percent and when the server is full. A lower number or a closed server only stops new businesses: those that are there go on.
 
 **See also:** [Error reports](help:user.advanced.error-reports)
+
+<!-- anchor: user.advanced.jobs -->
+### The jobs of the installation
+
+**Audience:** Operator
+
+Your server does part of the work by itself, at set times: payment reminders, invoices that are due, free class places for the waiting list. You want to see that it does, and to know what to do when it does not.
+
+**Steps**
+
+1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did.
+2. Find what the job says in this table:
+
+| What it says | What it means | What to do |
+|---|---|---|
+| **This server does nothing by itself** | The database has no scheduler, the part that starts the jobs at their time. It is called pg_cron. | Switch it on (step 3), then enter the jobs (step 4). |
+| **Not scheduled** | The scheduler does not know this job, for example because it was switched on after the server was set up. | Enter the missing jobs (step 4). |
+| **Switched off in the scheduler** | Somebody paused the job. | Switch it on again (step 5), unless it was meant. |
+| **Late** | No run began for twice the time between two runs. | One job alone: a long run may still be going, look again an hour later. Several jobs: the scheduler stands still, restart the database in its dashboard. |
+| **failed and undid everything** | The last run broke off, and nothing it had begun was kept. | The next run tries again. If that one fails too, read the log of the database at the time shown (Supabase dashboard, Logs, Postgres): the full error stands there. |
+| **stuck** | The job did all the rest. It tries these records again at every run. | Tap the job: each record shows its kind, the reason and an id to copy. Tell the business what has to be put right. If the reason points to the log, look there at the time of the last run. |
+| **Not set up on this server** | The job calls a function of your server, and the address of that function or its secret is missing. This is no fault while nobody uses it. | To use it, follow [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation). |
+
+3. To switch the scheduler on: Supabase dashboard, Database, Extensions, pg_cron. Every Supabase project has it. On a Postgres server of your own, pg_cron has to be installed and started with the server first. The next runs then do what is due, so reminders and invoices that waited go out.
+4. To enter the missing jobs, run this in the SQL editor. It leaves the jobs that are there as they are: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. To switch paused jobs on again, run this in the SQL editor: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Good to know**
+
+- The page names no business and no person, only ids. The server refuses it to everybody but its operator.
+- Without a scheduler, some of the work is done when somebody opens Finances; the job then says **Done when somebody opens Finances**. The others wait.
+- **files found, nothing removed** is no fault: the clean-up only reports the files that belong to no invoice.
+- A job with a technical name instead of a sentence comes from a server that is newer than your app. Update the app.
+- The check of the server reports the same: **Run the security check** in the app, or `dart run tool/instance.dart doctor` in a terminal.
+
+**See also:** [Diagnostics](help:user.advanced.diagnostics) · [Who does what](help:setup.before.who)
 
 <!-- anchor: user.advanced.recorder -->
 ### The task recorder and guided tours

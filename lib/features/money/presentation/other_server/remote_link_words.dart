@@ -3,7 +3,6 @@
 // The words of a connection with a business on another server: where it stands, what a refused step means, and the card with
 // what the other server says of the business. It says "received from", because a message proves only which server sent it.
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/failure/problem_report.dart' show causeUnknown;
@@ -16,7 +15,6 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/remote_link.dart';
-import '../widgets/billing_party_link_texts.dart' show filmedName;
 
 /// Where [link] stands, in plain words.
 String remoteLinkStateText(AppLocalizations l10n, RemoteLinkState state) => switch (state) {
@@ -52,7 +50,7 @@ List<String> changedDetails(AppLocalizations l10n, OtherBusiness before, OtherBu
 ];
 
 /// What the server of the other business says of it, for a person who compares it before agreeing.
-class OtherBusinessCard extends ConsumerWidget {
+class OtherBusinessCard extends StatelessWidget {
   const OtherBusinessCard({super.key, required this.business, this.oldServer});
 
   final OtherBusiness business;
@@ -61,7 +59,7 @@ class OtherBusinessCard extends ConsumerWidget {
   final String? oldServer;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     String said(String? text) => text == null || text.isEmpty ? l10n.otherServerNotSaid : text;
     return Column(
@@ -69,7 +67,7 @@ class OtherBusinessCard extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         SectionHeading(l10n.otherServerFrom(business.serverName)),
-        LabeledRow(label: l10n.suppliersFieldName, value: said(filmedName(ref, business.server, business.name ?? ''))),
+        LabeledRow(label: l10n.suppliersFieldName, value: said(business.name)),
         LabeledRow(label: l10n.workspaceCountryLabel, value: said(switch (business.country) {
           final code? when code.isNotEmpty => localizedCountryName(l10n, code),
           _ => null,

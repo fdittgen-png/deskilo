@@ -27,7 +27,7 @@ It answers, in one pass:
 | Row-level security | on for every table, or which ones it is off for |
 | Closed tables | a table with no policy that still grants to `anon` |
 | Definer functions | any callable without signing in |
-| Storage buckets | `avatars` and `floor-plans` present |
+| Storage buckets | `avatars`, `floor-plans`, `bank-statements` and `invoice-originals` present |
 | Site URL | the link every confirmation mail carries |
 | Redirect allow-list | every callback the app uses |
 | Confirmation e-mail | whether anybody has to click anything |
@@ -39,13 +39,12 @@ pgTAP suite, so the doctor asks them of the live project instead.
 
 ## Backup
 
-**What Supabase does for you.** Every paid project takes a daily
-physical backup with point-in-time recovery on the higher plans. Check
-which you have — on the free plan there is **no** automatic backup, and
-the rest of this section is not optional.
+**What Supabase does for you.** Every paid project takes a daily physical backup with point-in-time recovery on the
+higher plans. Check which you have — on the free plan there is **no** automatic backup, and the rest of this section is
+not optional.
 
-**What to take yourself.** A logical dump is the one that survives the
-project being deleted, the plan lapsing, or a decision to move host:
+**What to take yourself.** A logical dump is the one that survives the project being deleted, the plan lapsing, or a
+decision to move host:
 
 ```bash
 # The whole thing: schema, data, roles.
@@ -55,25 +54,25 @@ supabase db dump --db-url "$DB_URL" --file deskilo-$(date +%F).sql
 supabase db dump --db-url "$DB_URL" --data-only --file deskilo-data-$(date +%F).sql
 ```
 
-Storage objects are **not** in a database dump. Avatars and floor-plan
-backgrounds live in the two buckets; copy them separately:
+Storage objects are **not** in a database dump. They live in four buckets: pictures of people, floor plans with other
+pictures and report designs, bank statements, and invoices as they were issued. Copy them separately:
 
 ```bash
 supabase storage cp -r ss://avatars ./backup/avatars
 supabase storage cp -r ss://floor-plans ./backup/floor-plans
+supabase storage cp -r ss://bank-statements ./backup/bank-statements
+supabase storage cp -r ss://invoice-originals ./backup/invoice-originals
 ```
 
-**Keep the dump somewhere the project cannot take with it.** A backup in
-the same account as the thing it backs up is a copy, not a backup.
+**Keep the dump somewhere the project cannot take with it.** A backup in the same account as the thing it backs up is a
+copy, not a backup.
 
-**How often.** The invoices are accounting records with a statutory
-retention (see `PRIVACY.md`), so treat a lost month as a legal problem
-and not merely an inconvenience. Daily is the floor.
+**How often.** The invoices are accounting records with a statutory retention (see `PRIVACY.md`), so treat a lost month
+as a legal problem and not merely an inconvenience. Daily is the floor.
 
 ## Restore
 
-Into a **new** project, always. Restoring over a live one turns a
-recoverable problem into two.
+Into a **new** project, always. Restoring over a live one turns a recoverable problem into two.
 
 ```bash
 dart run tool/instance.dart create --token "$SUPABASE_ACCESS_TOKEN" \
@@ -81,82 +80,88 @@ dart run tool/instance.dart create --token "$SUPABASE_ACCESS_TOKEN" \
 psql "$NEW_DB_URL" -v ON_ERROR_STOP=1 -f deskilo-<date>.sql
 supabase storage cp -r ./backup/avatars ss://avatars
 supabase storage cp -r ./backup/floor-plans ss://floor-plans
+supabase storage cp -r ./backup/bank-statements ss://bank-statements
+supabase storage cp -r ./backup/invoice-originals ss://invoice-originals
 dart run tool/instance.dart auth --token "$SUPABASE_ACCESS_TOKEN" --ref <new ref>
 dart run tool/instance.dart doctor --token "$SUPABASE_ACCESS_TOKEN" --ref <new ref>
 ```
 
-The `auth` step is not optional and is the one people forget: a project
-created from a dump carries Supabase's default Site URL,
-`http://localhost:3000`, and every confirmation mail it sends then points
-at a server nobody runs. That is #1050, and it cost three people their
-sign-up before #1075 built the doctor that catches it.
+The `auth` step is not optional and is the one people forget: a project created from a dump carries Supabase's default
+Site URL, `http://localhost:3000`, and every confirmation mail it sends then points at a server nobody runs. That is
+#1050, and it cost three people their sign-up before #1075 built the doctor that catches it.
 
-Then point the app at the new project and check somebody can sign in
-before you tell anybody it is fixed.
+Then point the app at the new project and check somebody can sign in before you tell anybody it is fixed.
 
-**This procedure is executed whenever a change touches the database.** It
-used to be a procedure nobody had ever run — written down, plausible, and
-unproven, which is the state every backup is in until the first restore.
-The `quality · database` job now runs `scripts/restore_check.sh`; a change
-that does not touch the database stands that job down, and the drill with
-it. The drill seeds `supabase/restore/seed.sql` — two workspaces, a floor
-plan in each, bookings across two months, an invoice with the ledger row
-and the match that settle it, an item with its movements, a purchase order
-with its receipt and bill, a delivery and a closed till day — dumps the
-database, restores it into a fresh one, and then makes the copy prove
-itself: equal row counts per table, `reconcile_workspace()` clean for both
-workspaces, every stock balance equal to the sum of its movements, and no
-record that belongs to a record of the other workspace
-(`scripts/links_of_a_business.py`). Then it damages the copy on
-purpose — deletes a row, breaks a match, changes a movement, gives a
-reservation a seat of the other workspace — and requires
-all four to be caught, because a drill that has only ever passed cannot be
-told apart from one that does not look. Its last line states the seconds
-and bytes of the dump, the load and the check: they are those of the small
-seed on a CI machine, not of your database. What CI cannot rehearse is the part above that
-touches a real project — storage and the `auth` step — so read those
-twice on the day (#1310).
+**This procedure is executed whenever a change touches the database.** It used to be a procedure nobody had ever run —
+written down, plausible, and unproven, which is the state every backup is in until the first restore. The `quality ·
+database` job now runs `scripts/restore_check.sh`; a change that does not touch the database stands that job down, and
+the drill with it. The drill seeds `supabase/restore/seed.sql` — two workspaces, a floor plan in each, bookings across
+two months, an invoice with the ledger row and the match that settle it, an item with its movements, a purchase order
+with its receipt and bill, a delivery and a closed till day — dumps the database, restores it into a fresh one, and then
+makes the copy prove itself: equal row counts per table, `reconcile_workspace()` clean for both workspaces, every stock
+balance equal to the sum of its movements, and no record that belongs to a record of the other workspace
+(`scripts/links_of_a_business.py`). Then it damages the copy on purpose — deletes a row, breaks a match, changes a
+movement, gives a reservation a seat of the other workspace — and requires all four to be caught, because a drill that
+has only ever passed cannot be told apart from one that does not look. Its last line states the seconds and bytes of the
+dump, the load and the check: they are those of the small seed on a CI machine, not of your database. What CI cannot
+rehearse is the part above that touches a real project — storage and the `auth` step — so read those twice on the day
+(#1310).
 
 ### What a restore does not undo
 
-The copy is the business as it was at the moment of the backup. Whatever
-was **ended** after that moment is alive again in it:
+The copy is the business as it was at the moment of the backup. Whatever was **ended** after that moment is alive again
+in it:
 
 - a right or a role taken back, a member who left, an administrator removed;
 - a record disposed of or anonymised;
 - a connection ended: an assistant, a linked installation, a provider key
   that was replaced.
 
-Two lists say what that was. `database_authority_audit` holds the decisions
-about the installation: its administrators, its keys, its connections. The
-activity log of each workspace (the **Events** tab, table `events`) holds
-what was decided inside the business. Read both in the **old** project, or
-in a later export of it, from the time of the backup on: the lists inside
-the copy stop at the backup, like everything else in it. If neither can be
-read, ask the owner of each business what was ended since then.
+Two lists say what that was. `database_authority_audit` holds the decisions about the installation: its administrators,
+its keys, its connections. The activity log of each workspace (the **Events** tab, table `events`) holds what was
+decided inside the business. Read both in the **old** project, or in a later export of it, from the time of the backup
+on: the lists inside the copy stop at the backup, like everything else in it. If neither can be read, ask the owner of
+each business what was ended since then.
 
-The person who runs the installation makes the list; the owner of each
-business confirms the part that concerns their business. **Access opens
-only after every line has been done again** — right taken back, record
-disposed of, connection ended. Until then the app keeps pointing at the old
-address and nobody signs in to the copy except the person working on it.
-Keep the list with the date of the restore.
+The person who runs the installation makes the list; the owner of each business confirms the part that concerns their
+business. **Access opens only after every line has been done again** — right taken back, record disposed of, connection
+ended. Until then the app keeps pointing at the old address and nobody signs in to the copy except the person working on
+it. Keep the list with the date of the restore.
 
-**Local application rehearsal (#1974).** `scripts/restore_check.sh
---application` also exercises native Auth and private Storage against two
-fresh disposable local Supabase stacks. Supply distinct, nonexistent absolute
-directories with `--source` and `--target`, acknowledge `--disposable`, and
-use `--apply` to execute (otherwise it only validates the plan). `--report`
-names a new file for the nonsecret result. Existing projects are refused;
-cleanup removes only the stacks created by this run.
+**Local application rehearsal (#1974).** `scripts/restore_check.sh --application` also exercises native Auth and private
+Storage against two fresh disposable local Supabase stacks. Supply distinct, nonexistent absolute directories with
+`--source` and `--target`, acknowledge `--disposable`, and use `--apply` to execute (otherwise it only validates the
+plan). `--report` names a new file for the nonsecret result. Existing projects are refused; cleanup removes only the
+stacks created by this run.
 
-The target retains its installation identity and its own MCP settings. Source
-grants, identity bindings, federation clients, sessions and MCP configuration never
-travel with the business data. Seeded singleton settings are configuration,
-not account authority: they survive restoration unchanged, while MCP stays
-disabled. The rehearsal deliberately gives the source a different endpoint
-and compares the target settings before and after restoration. This local
-proof does not claim hosted recovery or email delivery.
+The target retains its installation identity and its own MCP settings. Source grants, identity bindings, federation
+clients, sessions and MCP configuration never travel with the business data. Seeded singleton settings are
+configuration, not account authority: they survive restoration unchanged, while MCP stays disabled. The rehearsal
+deliberately gives the source a different endpoint and compares the target settings before and after restoration. This
+local proof does not claim hosted recovery or email delivery.
+
+## A copy of one business
+
+`scripts/business_move.py` copies one business to a folder and says whether that copy would fit on another server. Today
+it answers "what belongs to this business, and is there anything in the way?". It is **not a move**: nothing writes the
+copy into a server yet. And it is **no backup**: files, keys, codes, devices and sign-ins are not in it.
+
+```bash
+# The address of the database stands in the environment only: the old server first, the new one for look.
+read -rs BUSINESS_MOVE_DATABASE_URL && export BUSINESS_MOVE_DATABASE_URL
+python3 -B scripts/business_move.py out <business id> ~/moves/house     # a new folder, outside any git working tree
+python3 -B scripts/business_move.py look ~/moves/house --owner <user id of the owner on the new server>
+```
+
+- `out` changes nothing. A business that belongs to an organisation or is linked with another one on the same server is
+  refused, with the reason. A text that holds a stored key is named, and no copy is made.
+- `look` changes nothing either. It lists what is missing: the same version, room, the owner's sign-in, ids and names that
+  are taken. Exit 0: it fits. 1: it does not. 2: it could not look, or the copy was altered, which proves nothing.
+- **The folder holds personal data in plain text** and is readable by your user only. To hand it to the operator of the
+  other server, pack it with [age](https://age-encryption.org) for their public key (you install it yourself):
+  `tar -c -C ~/moves house | age -r <their public key> > house.tar.age`.
+- **Delete it** (`rm -r ~/moves/house`, and the packed file) as soon as you have looked, and tell the other operator to do the
+  same. A run that is stopped removes its folder; after a crash of the machine a folder without `manifest.json` may be left.
 
 ## Rollback
 
@@ -473,6 +478,12 @@ they share with the database, and the other server named on both sides.
    **Businesses on other servers** under **Features**. What it does from there
    stands in the user guide, "Connect with a business on another server".
 
+Purchase orders and their answers travel over the same connection and need no
+further step here. Deliveries, invoices and payments do not travel yet. Keep
+both servers on a version that knows these orders: a server that does not know
+them refuses the message, and the buyer reads **Please check** on the order,
+which is then a draft again.
+
 The second way for step 4 is the workflow **Publish · Edge functions**, as
 described for the hourly read above.
 
@@ -513,6 +524,46 @@ day. The second one, the job `deskilo-remote-link-secrets`, removes the secrets
 of invitations that ran out and of connections that ended a month ago. To change
 the secret, set both places again; between the two the calls are refused, and
 what waits goes out afterwards.
+
+## The jobs of the installation
+
+The database does part of the work by itself, with the scheduler `pg_cron`:
+the function `public.scheduled_jobs()` lists every job of this version with
+its time and its command. What each did, when it last ran and what is stuck
+stands in the app under **Diagnostics**, **Jobs**, and `doctor` reports what is
+wrong. The user guide says what each message means:
+[The jobs of the installation](../wiki/User-Guide.md#the-jobs-of-the-installation).
+
+The migrations schedule the jobs only where `pg_cron` is there at that moment.
+Switched on later (dashboard, **Database**, **Extensions**), it knows none of
+them. This line in the **SQL Editor** schedules what is missing and leaves the
+others as they are:
+
+```sql
+select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);
+```
+
+This one switches on again what somebody paused:
+
+```sql
+select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;
+```
+
+A job that is **not set up** calls an edge function and finds no address or no
+secret. The address is the row `push_config`, which
+`dart run tool/instance.dart push --ref PROJECT-REF` writes. The secret is one
+long random value (`openssl rand -hex 32`) in two places, equal in both: the
+dashboard under **Edge Functions**, **Secrets**, and the Vault, with
+`select vault.create_secret('THE LONG VALUE', 'NAME IN THE VAULT');`
+
+| Job | Function to deliver | Secret of the function | Name in the Vault |
+|---|---|---|---|
+| `deskilo-settlement-poll` | `settlement-poll` | `SETTLEMENT_POLL_SECRET` | `deskilo_settlement_poll_secret` |
+| `deskilo-payment-reconcile` | `payment-reconcile` | `PAYMENT_RECONCILE_SECRET` | `deskilo_payment_reconcile_secret` |
+| `deskilo-invoice-originals-sweep` | `maintenance` | `MAINTENANCE_SECRET` | `deskilo_maintenance_secret` |
+| `deskilo-counter-journal-sign` | `counter-journal-sign` | `COUNTER_JOURNAL_SECRET` | `deskilo_counter_journal_secret` |
+| `deskilo-einvoice-receive` | `receive-e-invoice` | `EINVOICE_RECEIVE_SECRET` | `deskilo_einvoice_receive_secret` |
+| `deskilo-business-outbox` | `business-outbox` | `BUSINESS_OUTBOX_SECRET` | `deskilo_business_outbox_secret` |
 
 ## What is deliberately not here
 

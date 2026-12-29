@@ -16,6 +16,7 @@ begin
   end if;
   if new.state is distinct from old.state and not (
        (old.state = 'draft' and new.state in ('sent', 'cancelled'))
+    or (old.state = 'sent' and new.state = 'draft' and public.remote_order_comes_back(old.id))
     or (old.state = 'sent' and new.state in ('partly_received', 'received', 'cancelled'))
     or (old.state = 'partly_received' and new.state in ('received', 'cancelled'))
     or (old.state = 'received' and new.state = 'partly_received')) then

@@ -554,7 +554,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Déclarations de TVA** | La déclaration périodique. | **Gestion de la TVA** | Administrateur·rice facturation |
 | **Groupes de TVA**, **Versions des taux de TVA**, **TVA selon le client** | Un traitement plus fin de la TVA. | **Gestion de la TVA** | Administrateur·rice facturation |
 | **Commandes avec des entreprises liées** | Un devis ou une commande va à une entreprise liée, qui l’accepte et a sa propre commande (Bêta). | **Commandes clients** chez le vendeur, **Commander auprès des fournisseurs** chez l’acheteur, un lien entre les deux | Propriétaire |
-| **Entreprises sur d'autres serveurs** | Un fournisseur ou un client est connecté à son entreprise sur un autre serveur DesKilo (Bêta). | **Commandes avec des entreprises liées**, l’autre serveur indiqué par l’opérateur | Propriétaire |
+| **Entreprises sur d'autres serveurs** | Un fournisseur ou un client est connecté à son entreprise sur un autre serveur DesKilo ; les commandes y vont et y reçoivent leur réponse (Bêta). | **Commandes avec des entreprises liées**, l’autre serveur indiqué par l’opérateur | Propriétaire |
 
 *Documents et informations, Exploitation, Intégrations*
 

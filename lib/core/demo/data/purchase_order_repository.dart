@@ -421,6 +421,13 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   Future<PurchaseOrder> markSentByLink(String orderId, int revision, String requestId) =>
       _markSent(orderId, revision, requestId, 'linked');
 
+  /// The order [orderId] is a draft again: its supplier on another server declined it, or it was taken back in time.
+  void cameBack(String orderId) {
+    final i = _index(orderId);
+    if (i < 0 || orders[i].state != PurchaseOrderState.sent) return;
+    orders[i] = _with(orders[i], state: PurchaseOrderState.draft);
+  }
+
   /// The draft [orderId] at its [revision] is sent, [via] the way it went.
   Future<PurchaseOrder> _markSent(String orderId, int revision, String requestId, String via) async {
     if (_requests[requestId] case final done?) return done;

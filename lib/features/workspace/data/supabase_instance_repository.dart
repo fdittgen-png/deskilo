@@ -109,6 +109,9 @@ class SupabaseInstanceRepository implements InstanceRepository {
   );
 
   @override
+  Future<InstallationJobs?> jobs() => _call('instance_jobs_v1', InstallationJobs.fromJson, null);
+
+  @override
   Future<LinkedServers?> linkedServers() => _call('instance_linked_servers_v1', LinkedServers.fromJson, null);
 
   @override

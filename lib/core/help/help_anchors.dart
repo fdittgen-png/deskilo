@@ -131,6 +131,9 @@ abstract final class HelpAnchor {
   static const advancedErrorReports = 'user.advanced.error-reports';
   static const advancedDiagnostics = 'user.advanced.diagnostics'; // #4731
 
+  /// The jobs of the installation: what each state means and what its operator does about it.
+  static const advancedJobs = 'user.advanced.jobs';
+
   /// Since when each app is available on each promised channel (#3732).
   static const advancedAppAvailability = 'user.advanced.app-availability';
 

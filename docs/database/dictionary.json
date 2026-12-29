@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 504,
-            "columns": 8144,
+            "tables": 512,
+            "columns": 8309,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1403
+            "foreignKeys": 1422
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "8a3270264e7ae6207d4cf301e4c66f8ee6e00a99365cf0b73844b9df64d59dd5",
+        "checksum": "0f8888c7224cb66d6bd43d71b8fbf90d172fe2ed0244017b32e36a2de2bf2420",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1488,
+        "schemaMarker": 1492,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -15517,6 +15517,218 @@
         },
         {
             "kind": "table",
+            "name": "business_inbox",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "link_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "event_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "generation",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "digest",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "body",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "outcome",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "answer",
+                    "type": "jsonb",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "conflict_digest",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "conflict_body",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "conflict_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                }
+            ],
+            "comment": "Messages taken from businesses on other servers, once by their id. The same id with other content is kept beside it for a person and never applied.",
+            "indexes": [
+                {
+                    "name": "business_inbox_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_inbox_pkey ON public.business_inbox USING btree (link_id, event_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_inbox_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "link_id",
+                        "event_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (link_id, event_id)"
+                },
+                {
+                    "name": "business_inbox_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_inbox_workspace_id_link_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "link_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, link_id) REFERENCES remote_business_links(workspace_id, link_id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "remote_business_links",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "link_id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "business_kinds",
             "schema": "public",
             "columns": [
@@ -15664,6 +15876,294 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "business_outbox",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "event_id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "link_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "generation",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "body",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "sequence",
+                    "type": "bigint",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "default": "'pending'::text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "attempts",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "next_attempt_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "lease_until",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "lease_token",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "outcome",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "settled_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                }
+            ],
+            "comment": "Messages to businesses on other servers, each exactly as it is signed; sent again under the same id until the other server answered.",
+            "indexes": [
+                {
+                    "name": "business_outbox_due",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX business_outbox_due ON public.business_outbox USING btree (next_attempt_at) WHERE (state = ANY (ARRAY['pending'::text, 'sending'::text]))"
+                },
+                {
+                    "name": "business_outbox_link_id_sequence_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX business_outbox_link_id_sequence_key ON public.business_outbox USING btree (link_id, sequence)"
+                },
+                {
+                    "name": "business_outbox_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_outbox_pkey ON public.business_outbox USING btree (event_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_outbox_body_check",
+                    "type": "check",
+                    "columns": [
+                        "body"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((octet_length(body) <= 262144))"
+                },
+                {
+                    "name": "business_outbox_lease",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "lease_token",
+                        "lease_until"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((state = 'sending'::text) = ((lease_token IS NOT NULL) AND (lease_until IS NOT NULL))))"
+                },
+                {
+                    "name": "business_outbox_link_id_sequence_key",
+                    "type": "unique",
+                    "columns": [
+                        "link_id",
+                        "sequence"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (link_id, sequence)"
+                },
+                {
+                    "name": "business_outbox_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "event_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (event_id)"
+                },
+                {
+                    "name": "business_outbox_state_check",
+                    "type": "check",
+                    "columns": [
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((state = ANY (ARRAY['pending'::text, 'sending'::text, 'delivered'::text, 'refused'::text, 'cancelled'::text])))"
+                },
+                {
+                    "name": "business_outbox_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_outbox_workspace_id_link_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "link_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, link_id) REFERENCES remote_business_links(workspace_id, link_id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "remote_business_links",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "link_id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
                 }
             ]
         },
@@ -34917,6 +35417,258 @@
         },
         {
             "kind": "table",
+            "name": "customer_vat_numbers",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "country",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "vat_id",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "vies_vat_id",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "vies_status",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "vies_consultation",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "vies_checked_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "vies_detail",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                }
+            ],
+            "comment": "The VAT numbers a customer has beside the first one of its record, one for each country, each with the last answer of the checking service. Written only by its functions.",
+            "indexes": [
+                {
+                    "name": "customer_vat_numbers_member_id_country_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX customer_vat_numbers_member_id_country_key ON public.customer_vat_numbers USING btree (member_id, country)"
+                },
+                {
+                    "name": "customer_vat_numbers_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX customer_vat_numbers_pkey ON public.customer_vat_numbers USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "customer_vat_numbers_country_check",
+                    "type": "check",
+                    "columns": [
+                        "country"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (country_code_ok(country, false))"
+                },
+                {
+                    "name": "customer_vat_numbers_member_id_country_key",
+                    "type": "unique",
+                    "columns": [
+                        "member_id",
+                        "country"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (member_id, country)"
+                },
+                {
+                    "name": "customer_vat_numbers_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "customer_vat_numbers_vat_id_check",
+                    "type": "check",
+                    "columns": [
+                        "vat_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((vat_id = btrim(vat_id)) AND ((char_length(vat_id) >= 4) AND (char_length(vat_id) <= 40))))"
+                },
+                {
+                    "name": "customer_vat_numbers_vies_status_check",
+                    "type": "check",
+                    "columns": [
+                        "vies_status"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((vies_status = ANY (ARRAY['valid'::text, 'invalid'::text, 'unavailable'::text])))"
+                },
+                {
+                    "name": "customer_vat_numbers_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "customer_vat_numbers_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "data_access_log",
             "schema": "public",
             "columns": [
@@ -44621,6 +45373,324 @@
         },
         {
             "kind": "table",
+            "name": "goods_proof_records",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "invoice_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "country_to",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "kind",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "issuer",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "reference",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "paper_on",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "note",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "recorded_by_member_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "recorded_on",
+                    "type": "date",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "recorded_at",
+                    "type": "timestamp with time zone",
+                    "default": "clock_timestamp()",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "withdrawn_by_member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "withdrawn_on",
+                    "type": "date",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "withdrawn_reason",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 17
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 21
+                }
+            ],
+            "comment": "The transport and customs papers of goods invoiced without VAT: kind, issuer, number, day, a note and who recorded it. Only added to; a wrong entry is withdrawn once, with a reason, and stays. The papers themselves are kept outside.",
+            "indexes": [
+                {
+                    "name": "goods_proof_records_invoice",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX goods_proof_records_invoice ON public.goods_proof_records USING btree (invoice_id)"
+                },
+                {
+                    "name": "goods_proof_records_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX goods_proof_records_pkey ON public.goods_proof_records USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "goods_proof_records_check",
+                    "type": "check",
+                    "columns": [
+                        "withdrawn_by_member_id",
+                        "withdrawn_on",
+                        "withdrawn_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((num_nulls(withdrawn_by_member_id, withdrawn_on, withdrawn_reason) = ANY (ARRAY[0, 3])))"
+                },
+                {
+                    "name": "goods_proof_records_country_to_check",
+                    "type": "check",
+                    "columns": [
+                        "country_to"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((country_to ~ '^[A-Z]{2}$'::text))"
+                },
+                {
+                    "name": "goods_proof_records_issuer_check",
+                    "type": "check",
+                    "columns": [
+                        "issuer"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(btrim(issuer)) >= 2) AND (char_length(btrim(issuer)) <= 200)))"
+                },
+                {
+                    "name": "goods_proof_records_kind_check",
+                    "type": "check",
+                    "columns": [
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((kind = ANY (ARRAY['transport'::text, 'carrier_invoice'::text, 'insurance'::text, 'payment'::text, 'authority'::text, 'warehouse'::text, 'customer_statement'::text, 'arrival_confirmation'::text, 'exit_certificate'::text, 'other_accepted'::text])))"
+                },
+                {
+                    "name": "goods_proof_records_note_check",
+                    "type": "check",
+                    "columns": [
+                        "note"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(note) <= 500))"
+                },
+                {
+                    "name": "goods_proof_records_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "goods_proof_records_reference_check",
+                    "type": "check",
+                    "columns": [
+                        "reference"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((char_length(reference) <= 100))"
+                },
+                {
+                    "name": "goods_proof_records_withdrawn_reason_check",
+                    "type": "check",
+                    "columns": [
+                        "withdrawn_reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(btrim(withdrawn_reason)) >= 3) AND (char_length(btrim(withdrawn_reason)) <= 500)))"
+                },
+                {
+                    "name": "goods_proof_records_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "goods_proof_records_workspace_id_invoice_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "invoice_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, invoice_id) REFERENCES invoices(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "guest_participation_audit",
             "schema": "public",
             "columns": [
@@ -53648,6 +54718,13 @@
                     "unique": false,
                     "primary": false,
                     "definition": "CREATE INDEX invoices_credit_of_idx ON public.invoices USING btree (workspace_id, credit_of_invoice_id) WHERE (credit_of_invoice_id IS NOT NULL)"
+                },
+                {
+                    "name": "invoices_goods_free_of_vat",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX invoices_goods_free_of_vat ON public.invoices USING btree (workspace_id) WHERE (lines @> '[{\"commercial\": {\"tax_facts\": {\"free_of_vat\": {}}}}]'::jsonb)"
                 },
                 {
                     "name": "invoices_member_idx",
@@ -91085,6 +92162,1138 @@
                         "table": "workspaces",
                         "schema": "public",
                         "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "remote_business_links",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "link_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "generation",
+                    "type": "integer",
+                    "default": "1",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "inviting",
+                    "type": "boolean",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "side",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "supplier_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "peer_origin",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "peer_trade_business_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "peer_installation_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "peer_name",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "peer_country",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "peer_tax_number",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "peer_environment",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "method",
+                    "type": "text",
+                    "default": "'hmac-sha256-v1'::text",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "keys_since",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "out_key_id",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "out_secret_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "in_key_id",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "in_secret_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "agreed_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 24
+                },
+                {
+                    "name": "agreed_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 25
+                },
+                {
+                    "name": "active_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 26
+                },
+                {
+                    "name": "we_paused_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 27
+                },
+                {
+                    "name": "they_paused_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 28
+                },
+                {
+                    "name": "ended_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 29
+                },
+                {
+                    "name": "ended_by_us",
+                    "type": "boolean",
+                    "notNull": false,
+                    "position": 30
+                },
+                {
+                    "name": "sequence_out",
+                    "type": "bigint",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 31
+                },
+                {
+                    "name": "sequence_in",
+                    "type": "bigint",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 32
+                },
+                {
+                    "name": "attention",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 33
+                },
+                {
+                    "name": "attention_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 34
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 35
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 36
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 37
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 38
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 39
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 40
+                }
+            ],
+            "comment": "A link of a supplier or a customer to a business on another server; the other server holds its own row under the same id.",
+            "indexes": [
+                {
+                    "name": "remote_business_links_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_business_links_id_key ON public.remote_business_links USING btree (id)"
+                },
+                {
+                    "name": "remote_business_links_one_customer",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_business_links_one_customer ON public.remote_business_links USING btree (workspace_id, member_id) WHERE (state <> 'ended'::text)"
+                },
+                {
+                    "name": "remote_business_links_one_supplier",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_business_links_one_supplier ON public.remote_business_links USING btree (workspace_id, supplier_id) WHERE (state <> 'ended'::text)"
+                },
+                {
+                    "name": "remote_business_links_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX remote_business_links_pkey ON public.remote_business_links USING btree (link_id)"
+                },
+                {
+                    "name": "remote_business_links_workspace_id_link_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_business_links_workspace_id_link_id_key ON public.remote_business_links USING btree (workspace_id, link_id)"
+                },
+                {
+                    "name": "remote_business_links_workspace_id_request_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_business_links_workspace_id_request_id_key ON public.remote_business_links USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "remote_business_links_check",
+                    "type": "check",
+                    "columns": [
+                        "side",
+                        "supplier_id",
+                        "member_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((side = 'buyer'::text) = (supplier_id IS NOT NULL)) AND ((side = 'seller'::text) = (member_id IS NOT NULL))))"
+                },
+                {
+                    "name": "remote_business_links_generation_check",
+                    "type": "check",
+                    "columns": [
+                        "generation"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((generation >= 1))"
+                },
+                {
+                    "name": "remote_business_links_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (id)"
+                },
+                {
+                    "name": "remote_business_links_peer_country_check",
+                    "type": "check",
+                    "columns": [
+                        "peer_country"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((peer_country IS NULL) OR country_code_ok(peer_country, false)))"
+                },
+                {
+                    "name": "remote_business_links_peer_environment_check",
+                    "type": "check",
+                    "columns": [
+                        "peer_environment"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((peer_environment = ANY (ARRAY['live'::text, 'test'::text])))"
+                },
+                {
+                    "name": "remote_business_links_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "link_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (link_id)"
+                },
+                {
+                    "name": "remote_business_links_side_check",
+                    "type": "check",
+                    "columns": [
+                        "side"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((side = ANY (ARRAY['buyer'::text, 'seller'::text])))"
+                },
+                {
+                    "name": "remote_business_links_state_check",
+                    "type": "check",
+                    "columns": [
+                        "state"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((state = ANY (ARRAY['waiting_us'::text, 'waiting_them'::text, 'active'::text, 'paused_us'::text, 'paused_them'::text, 'ended'::text])))"
+                },
+                {
+                    "name": "remote_business_links_workspace_id_agreed_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "agreed_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, agreed_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (agreed_by)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "agreed_by"
+                    ]
+                },
+                {
+                    "name": "remote_business_links_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "remote_business_links_workspace_id_link_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "link_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, link_id)"
+                },
+                {
+                    "name": "remote_business_links_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "remote_business_links_workspace_id_request_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, request_id)"
+                },
+                {
+                    "name": "remote_business_links_workspace_id_supplier_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "supplier_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, supplier_id) REFERENCES suppliers(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "suppliers",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "remote_link_handshakes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "link_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "generation",
+                    "type": "integer",
+                    "notNull": false,
+                    "position": 3
+                },
+                {
+                    "name": "inviting",
+                    "type": "boolean",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "method",
+                    "type": "text",
+                    "default": "'hmac-sha256-v1'::text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "peer_origin",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "peer_card",
+                    "type": "jsonb",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "peer_sequence",
+                    "type": "bigint",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "own_nonce",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "claim_event_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "ticket_secret_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "claim_secret_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "out_key_id",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "out_secret_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "in_key_id",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "in_secret_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 19
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 23
+                }
+            ],
+            "comment": "What two servers have exchanged for the next keys of a link, until both businesses agreed; at most one for a link.",
+            "indexes": [
+                {
+                    "name": "remote_link_handshakes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX remote_link_handshakes_pkey ON public.remote_link_handshakes USING btree (link_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "remote_link_handshakes_generation_check",
+                    "type": "check",
+                    "columns": [
+                        "generation"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((generation >= 1))"
+                },
+                {
+                    "name": "remote_link_handshakes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "link_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (link_id)"
+                },
+                {
+                    "name": "remote_link_handshakes_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "remote_link_handshakes_workspace_id_link_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "link_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, link_id) REFERENCES remote_business_links(workspace_id, link_id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "remote_business_links",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "link_id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "remote_link_invitations",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "link_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "generation",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "side",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "supplier_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "member_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "ticket_secret_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "expires_at",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "used_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "revoked_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 14
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 15
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                }
+            ],
+            "comment": "An invitation to a business on another server, for one use. Its link_id is the id of the link on both servers; a later generation brings new keys.",
+            "indexes": [
+                {
+                    "name": "remote_link_invitations_link_id_generation_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_link_invitations_link_id_generation_key ON public.remote_link_invitations USING btree (link_id, generation)"
+                },
+                {
+                    "name": "remote_link_invitations_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX remote_link_invitations_pkey ON public.remote_link_invitations USING btree (id)"
+                },
+                {
+                    "name": "remote_link_invitations_workspace_id_request_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_link_invitations_workspace_id_request_id_key ON public.remote_link_invitations USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "remote_link_invitations_check",
+                    "type": "check",
+                    "columns": [
+                        "side",
+                        "supplier_id",
+                        "member_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((((side = 'buyer'::text) = (supplier_id IS NOT NULL)) AND ((side = 'seller'::text) = (member_id IS NOT NULL))))"
+                },
+                {
+                    "name": "remote_link_invitations_generation_check",
+                    "type": "check",
+                    "columns": [
+                        "generation"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((generation >= 1))"
+                },
+                {
+                    "name": "remote_link_invitations_link_id_generation_key",
+                    "type": "unique",
+                    "columns": [
+                        "link_id",
+                        "generation"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (link_id, generation)"
+                },
+                {
+                    "name": "remote_link_invitations_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "remote_link_invitations_side_check",
+                    "type": "check",
+                    "columns": [
+                        "side"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((side = ANY (ARRAY['buyer'::text, 'seller'::text])))"
+                },
+                {
+                    "name": "remote_link_invitations_workspace_id_created_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "created_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, created_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (created_by)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "created_by"
+                    ]
+                },
+                {
+                    "name": "remote_link_invitations_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "remote_link_invitations_workspace_id_member_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "member_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "remote_link_invitations_workspace_id_request_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, request_id)"
+                },
+                {
+                    "name": "remote_link_invitations_workspace_id_supplier_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "supplier_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, supplier_id) REFERENCES suppliers(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "suppliers",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
                             "id"
                         ]
                     },
@@ -134695,6 +136904,151 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((started_ms >= 0) AND (started_ms <= 3600000)))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "trade_businesses",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "trade_business_id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 5
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                }
+            ],
+            "comment": "The lasting id of a business towards businesses on other servers, made at its first link. A copy or a test twin never takes it along.",
+            "indexes": [
+                {
+                    "name": "trade_businesses_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX trade_businesses_pkey ON public.trade_businesses USING btree (workspace_id)"
+                },
+                {
+                    "name": "trade_businesses_trade_business_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX trade_businesses_trade_business_id_key ON public.trade_businesses USING btree (trade_business_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                },
+                {
+                    "name": "trade_businesses_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (workspace_id)"
+                },
+                {
+                    "name": "trade_businesses_trade_business_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "trade_business_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (trade_business_id)"
+                },
+                {
+                    "name": "trade_businesses_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
                 }
             ]
         },

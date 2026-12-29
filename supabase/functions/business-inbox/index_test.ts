@@ -41,6 +41,17 @@ Deno.test("each outcome has its status, and a refusal says nothing more than its
   }
 });
 
+Deno.test("what the database decides about an order is an answer, never an outage", async () => {
+  for (const outcome of ["confirmed_already", "declined_already", "currency_differs"]) {
+    const res = await post(database({ data: { outcome, answer: { currency: "EUR" } }, error: null }), "{}");
+    assertEquals(res, { status: 200, body: { outcome, answer: { currency: "EUR" } } });
+  }
+  for (const outcome of ["too_many_lines", "order_refused", "terms_differ", "unknown_order", "order_differs"]) {
+    const res = await post(database({ data: { outcome }, error: null }), "{}");
+    assertEquals([res.status >= 400 && res.status < 500, res.body], [true, { outcome }]);
+  }
+});
+
 Deno.test("an unknown outcome and a database that fails are a 500", async () => {
   assertEquals((await post(database({ data: { outcome: "maybe" }, error: null }), "{}")).status, 500);
   const failed = await post(database({ data: null, error: { message: "secret words" } }), "{}");

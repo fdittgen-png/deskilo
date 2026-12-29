@@ -3970,7 +3970,7 @@ Wenn ein Kunde, ein Lieferant oder eine Lehrkraft von Ihnen ein Unternehmen ist,
 
 Ein Lieferant oder Kunde von Ihnen nutzt auch DesKilo, aber auf einem anderen Server. Sie verbinden die beiden Unternehmen: Jedes bestätigt, wer das andere ist und auf welchem Server es arbeitet.
 
-> **Achtung** Das wird gerade erprobt. Bestellungen gehen zwischen den beiden noch nicht hin und her: Das kommt mit dem nächsten Teil. Senden Sie sie bis dahin so wie heute.
+> **Achtung** Das wird gerade erprobt. Bestellungen und ihre Antworten gehen zwischen den beiden Servern hin und her, siehe [Was zwischen zwei Servern hin und her geht](#was-zwischen-zwei-servern-hin-und-her-geht). Lieferungen, Rechnungen und Zahlungen noch nicht: Erledigen Sie sie so wie heute.
 
 **Schritte**
 
@@ -3982,11 +3982,11 @@ Ein Lieferant oder Kunde von Ihnen nutzt auch DesKilo, aber auf einem anderen Se
 **Gut zu wissen**
 
 - **Wer das darf.** Eine Einladung zu erstellen und zu öffnen braucht bei einem Lieferanten das Recht **Lieferantenrechnungen erfassen**, bei einem Kunden **Rechnungskunden verwalten**. Zustimmen kann nur ein Admin des Unternehmens.
-- **Was das andere Unternehmen sieht.** Den Namen, das Land und die Steuernummer Ihres Unternehmens, die Adresse Ihres Servers und ob es ein echtes oder ein Test-Unternehmen ist. Sonst nichts von Ihrem Unternehmen.
+- **Was das andere Unternehmen sieht.** Den Namen, das Land und die Steuernummer Ihres Unternehmens, die Adresse Ihres Servers und ob es ein echtes oder ein Test-Unternehmen ist. Solange Sie ihm keine Bestellung senden, sonst nichts von Ihrem Unternehmen.
 - Ein echtes Unternehmen verbindet sich nur mit einem echten, ein Test-Unternehmen nur mit einem Test-Unternehmen.
 - Für ein Unternehmen auf Ihrem eigenen Server wählen Sie **Auf diesem Server** und [arbeiten mit einem verknüpften Unternehmen](#mit-einem-verknüpften-unternehmen-arbeiten).
 
-**Siehe auch:** [Ein Unternehmen auf einem anderen Server einladen](#ein-unternehmen-auf-einem-anderen-server-einladen) · [Eine Einladung öffnen](#eine-einladung-von-einem-anderen-server-öffnen) · [Ansehen und zustimmen](#ansehen-und-zustimmen) · [Eine Verbindung anhalten, erneuern oder beenden](#eine-verbindung-anhalten-erneuern-oder-beenden)
+**Siehe auch:** [Ein Unternehmen auf einem anderen Server einladen](#ein-unternehmen-auf-einem-anderen-server-einladen) · [Eine Einladung öffnen](#eine-einladung-von-einem-anderen-server-öffnen) · [Ansehen und zustimmen](#ansehen-und-zustimmen) · [Eine Verbindung anhalten, erneuern oder beenden](#eine-verbindung-anhalten-erneuern-oder-beenden) · [Bei einem Lieferanten auf einem anderen Server bestellen](#bei-einem-lieferanten-auf-einem-anderen-server-bestellen) · [Eine Bestellung von einem anderen Server beantworten](#eine-bestellung-von-einem-anderen-server-beantworten)
 
 <!-- anchor: user.money.customers.other-server.invite -->
 ### Ein Unternehmen auf einem anderen Server einladen
@@ -4074,7 +4074,7 @@ Beim Lieferanten oder Kunden steht, wie es um die Verbindung mit dem anderen Ser
 
 1. Für eine Unterbrechung wählen Sie **Anhalten**. **Fortsetzen** nimmt die Verbindung wieder auf.
 2. Für neue Schlüssel wählen Sie **Schlüssel erneuern** und senden die neue Einladung wie die erste. Das andere Unternehmen öffnet sie, und beide stimmen noch einmal zu. Bis dahin gelten die alten Schlüssel weiter.
-3. Soll ganz Schluss sein, wählen Sie **Verbindung beenden** und bestätigen. Das andere Unternehmen erfährt es. Ihr Lieferant oder Kunde und alle Dokumente bleiben.
+3. Soll ganz Schluss sein, wählen Sie **Verbindung beenden** und bestätigen. Das andere Unternehmen erfährt es. Ihr Lieferant oder Kunde und alle Dokumente bleiben. Was aus Bestellungen wird, die unterwegs sind: [Was zwischen zwei Servern hin und her geht](#was-zwischen-zwei-servern-hin-und-her-geht).
 
 **Gut zu wissen**
 
@@ -4083,7 +4083,145 @@ Beim Lieferanten oder Kunden steht, wie es um die Verbindung mit dem anderen Ser
 - **Eine Nachricht kam nicht an.** Schweigt der andere Server lange, wird die Nachricht von selbst noch einmal gesendet: Fragen Sie das Unternehmen, ob sein Server läuft. Hat der andere Server die Nachricht nicht angenommen, bitten Sie das Unternehmen, das mit seinem Betreiber anzusehen; neue Schlüssel helfen oft.
 - **Anhalten** und **Verbindung beenden** gehen auch, nachdem **Betriebe auf anderen Servern** ausgeschaltet wurde.
 
-**Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden)
+**Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden) · [Was zwischen zwei Servern hin und her geht](#was-zwischen-zwei-servern-hin-und-her-geht)
+
+<!-- anchor: user.money.customers.other-server.order -->
+### Bei einem Lieferanten auf einem anderen Server bestellen
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Sie senden eine Bestellung direkt an den Server Ihres Lieferanten. Dort kommt sie als Bestellung an, und niemand tippt sie ein zweites Mal.
+
+Der Lieferant ist [verbunden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden), und beide Unternehmen haben **Betriebe auf anderen Servern** unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) eingeschaltet. Sie nutzen außerdem **Bei Lieferanten bestellen**, der Lieferant **Kundenaufträge**. Sie brauchen das Recht **Lieferantenrechnungen erfassen**.
+
+**Schritte**
+
+1. Schreiben Sie die Bestellung wie immer, und öffnen Sie den Entwurf unter [Bestellungen](https://fdittgen-png.github.io/deskilo/#/money/purchase-orders).
+2. Wählen Sie **An den Server des Lieferanten senden**. Die Bestellung ist jetzt **Gesendet**, und ihr Inhalt steht fest.
+3. Lesen Sie an der Bestellung, wie es weitergeht: zuerst **Wartet auf Zustellung**, dann **Angekommen**.
+4. Warten Sie auf **Bestätigt**. Angekommen heißt nicht angenommen: Die Bestellung gilt, sobald der Lieferant sie bestätigt.
+
+**Gut zu wissen**
+
+- **Was der andere Server erhält.** Die Nummer der Bestellung und den Tag, zu dem Sie sie wünschen, jede Position mit Text, Artikelcode, Menge, Einheit, Nettopreis und Steuersatz, dazu Namen und Adresse Ihres Unternehmens. Nichts von Ihrem Lager oder Ihren Notizen.
+- **Immer nur ein Weg.** Eine Bestellung, die an den Server des Lieferanten ging, geht nicht auch noch per E-Mail. Ist vielleicht noch eine E-Mail mit ihr unterwegs, sagen Sie zuerst, ob sie angekommen ist. Wurde die Bestellung abgelehnt oder zurückgenommen, wählen Sie den Weg neu.
+- **Wenn Sie nicht senden können.** Beide Seiten müssen der Verbindung zugestimmt haben, und sie darf nicht angehalten sein; die Seite sagt es. Eine Bestellung hat 1 bis 100 Positionen, in der Währung, in der der Lieferant Bestellungen annimmt.
+
+**Siehe auch:** [Wo eine Bestellung an einen anderen Server steht](#wo-eine-bestellung-an-einen-anderen-server-steht) · [Wenn bei einer Bestellung Bitte prüfen steht](#wenn-bei-einer-bestellung-bitte-prüfen-steht) · [Was zwischen zwei Servern hin und her geht](#was-zwischen-zwei-servern-hin-und-her-geht)
+
+<!-- anchor: user.money.customers.other-server.order-state -->
+### Wo eine Bestellung an einen anderen Server steht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ihre Bestellung sagt, wo sie auf dem Server des Lieferanten steht und seit wann. In der Liste der Bestellungen lesen Sie es unter **Server**.
+
+| Da steht | Was es heißt |
+|---|---|
+| **Wartet auf Zustellung** | Die Bestellung ist auf dem Weg zum Server des Lieferanten. |
+| **Angekommen** | Der Server des Lieferanten hat sie. Angenommen hat sie noch niemand. |
+| **Bestätigt** | Der Lieferant nimmt die Bestellung so an, wie Sie sie gesendet haben. Sie gilt. |
+| **Abgelehnt** | Der Lieferant nimmt sie nicht an; der Grund steht dabei. Die Bestellung ist wieder ein Entwurf. |
+| **Wird zurückgenommen** | Sie nehmen sie zurück, und der Server des Lieferanten hat noch nicht geantwortet. |
+| **Zurückgenommen** | Der Lieferant hat die Bestellung nicht mehr. Sie ist wieder ein Entwurf. |
+| **Bitte prüfen** | Jemand muss sie ansehen, siehe [Wenn bei einer Bestellung Bitte prüfen steht](#wenn-bei-einer-bestellung-bitte-prüfen-steht). |
+
+**Schritte**
+
+1. Um eine Bestellung zurückzunehmen, die noch niemand bestätigt hat, wählen Sie **Bestellung zurücknehmen** und bestätigen. Der Lieferant kann sie noch bestätigen, bevor das dort ankommt: Dann gilt die Bestellung, und es steht **Bestätigt** da.
+2. Hat der Lieferant abgelehnt, lesen Sie den Grund, ändern den Entwurf und wählen noch einmal **An den Server des Lieferanten senden**. Sie können sie auch anders senden.
+3. Hat der Lieferant bestätigt, sehen Sie unter **Was gewählt wurde** nach: Dort steht für jede Position, die der Server des Lieferanten nicht eindeutig zuordnen konnte, welchen Artikel der Lieferant gewählt hat, oder dass sie wie geschrieben verkauft wird.
+
+**Gut zu wissen**
+
+- **Was gewählt wurde** fehlt, wenn jede Position eindeutig war.
+- Eine bestätigte Bestellung lässt sich nicht mehr zurücknehmen. Stornieren Sie sie, sagen Sie es dem Lieferanten selbst.
+- **In der Demo** zeigen, mit dem Blick von **Inhaber**, die Bestellungen bei der Kaffeerösterei die meisten dieser Stände.
+
+**Siehe auch:** [Bei einem Lieferanten auf einem anderen Server bestellen](#bei-einem-lieferanten-auf-einem-anderen-server-bestellen) · [Eine Bestellung von einem anderen Server beantworten](#eine-bestellung-von-einem-anderen-server-beantworten) · [Wenn bei einer Bestellung Bitte prüfen steht](#wenn-bei-einer-bestellung-bitte-prüfen-steht)
+
+<!-- anchor: user.money.customers.other-server.order-answer -->
+### Eine Bestellung von einem anderen Server beantworten
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Ein Kunde auf einem anderen Server hat bei Ihnen bestellt. Die Bestellung steht schon als Entwurf bei Ihren Kundenaufträgen; Sie bestätigen sie oder lehnen sie ab.
+
+Sie brauchen das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, und unter [Funktionen](https://fdittgen-png.github.io/deskilo/#/features) sind **Kundenaufträge** und **Betriebe auf anderen Servern** eingeschaltet.
+
+**Schritte**
+
+1. Öffnen Sie den Auftrag unter [Was auf Sie wartet](https://fdittgen-png.github.io/deskilo/#/attention), wo **Bestellung von … beantworten** steht, oder unter [Kundenaufträge](https://fdittgen-png.github.io/deskilo/#/money/orders), wo **Wartet auf Ihre Antwort** steht. Er sagt, wer ihn wann gesendet hat.
+2. Eine Position, die Ihr Server nicht eindeutig zuordnen konnte, sagt warum: Kein Artikel hat den Code, mehrere passen, die Variante fehlt, oder die Einheit ist hier nicht bekannt. Wählen Sie dort **Auswählen**.
+3. Suchen Sie den gemeinten Artikel und nennen Sie seine Variante, wenn er welche hat, oder wählen Sie **So verkaufen, wie es dasteht**.
+4. Ist keine Position mehr offen, wählen Sie **Bestellung bestätigen**. Der Käufer liest, dass sie gilt und was Sie gewählt haben.
+5. Nehmen Sie die Bestellung nicht an, wählen Sie **Ablehnen** und schreiben, **Warum Sie ablehnen**. Der Käufer liest den Grund, und der Entwurf hier verschwindet.
+
+**Gut zu wissen**
+
+- **Wohin die Ware geht.** Die Bestellung sagt **Liefern an** mit der Adresse des Käufers. Der Entwurf übernimmt sie nicht von selbst: Tragen Sie sie dort ein, wenn Sie liefern.
+- **Sie bestätigen, was bestellt wurde.** Text, Menge und Preis bleiben so, wie der Käufer sie gesendet hat, ohne Rabatt und ohne die Zuschläge, die DesKilo sonst von selbst ergänzt. Soll etwas anderes gelten, lehnen Sie ab und sagen, was Sie anbieten können.
+- **So verkaufen, wie es dasteht** verknüpft die Position mit keinem Ihrer Artikel; Ihr Lager zählt sie deshalb nicht.
+- **Zurückgenommen.** Nimmt der Käufer die Bestellung zurück, bevor Sie antworten, verschwindet der Entwurf von selbst. Haben Sie bestätigt, kann keine Seite die Bestellung mehr ändern, solange die Verbindung besteht.
+- **In der Demo** wartet, mit dem Blick von **Inhaber**, bei den Kundenaufträgen eine Bestellung von Atelier Lumi, mit einer Position zum Auswählen.
+
+**Siehe auch:** [Wo eine Bestellung an einen anderen Server steht](#wo-eine-bestellung-an-einen-anderen-server-steht) · [Wenn bei einer Bestellung Bitte prüfen steht](#wenn-bei-einer-bestellung-bitte-prüfen-steht) · [Was zwischen zwei Servern hin und her geht](#was-zwischen-zwei-servern-hin-und-her-geht)
+
+<!-- anchor: user.money.customers.other-server.order-check -->
+### Wenn bei einer Bestellung Bitte prüfen steht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Es ist etwas geschehen, das kein Server für Sie entscheiden darf. Die Bestellung sagt warum, und unter [Was auf Sie wartet](https://fdittgen-png.github.io/deskilo/#/attention) steht **Bestellung mit … prüfen**.
+
+| Was geschehen ist | Was Sie tun |
+|---|---|
+| Die beiden Server haben verschiedene Bestellungen unter einem Namen. | Vergleichen Sie die Positionen mit dem anderen Unternehmen und klären Sie, welche gilt. |
+| Es kam eine Antwort, die nicht zur Bestellung passt. Geändert wurde nichts. | Fragen Sie das andere Unternehmen, was dort steht. |
+| Die Verbindung endete, während die Bestellung unterwegs war. | Fragen Sie, ob das andere Unternehmen die Bestellung hat, bevor Sie noch etwas senden. |
+| Die Bestellung war bestätigt und wurde dann hier storniert. | Sagen Sie es dem anderen Unternehmen: Von selbst erfährt es das nicht. |
+| Das andere Unternehmen nimmt zurzeit keine Bestellungen von anderen Servern an. | Bitten Sie es, das einzuschalten, oder senden Sie die Bestellung anders. |
+| Der Lieferant nimmt Bestellungen in einer anderen Währung an. | Ändern Sie die Währung, oder senden Sie die Bestellung anders. |
+| Der andere Server nimmt weniger Positionen an. | Teilen Sie die Bestellung in mehrere auf. |
+| Der Server des Lieferanten konnte daraus keinen Entwurf machen. | Fragen Sie den Lieferanten, was dort fehlt, und senden Sie sie dann noch einmal. |
+| Die eine Seite ist ein echtes Unternehmen, die andere ein Test-Unternehmen. | Verbinden Sie sich mit der passenden Seite des anderen Unternehmens. |
+| Der andere Server konnte die Nachricht nicht lesen. | Bitten Sie beide Betreiber, ihre Versionen zu vergleichen, und klären Sie die Bestellung solange direkt. |
+
+**Schritte**
+
+1. Öffnen Sie die Bestellung und lesen Sie den Satz unter **Bitte prüfen**.
+2. Klären Sie es, wie die Tabelle sagt.
+3. Wählen Sie **Ich habe es angesehen**. Die Bestellung verschwindet dann aus **Was auf Sie wartet**; sonst ändert sich an ihr nichts.
+
+**Gut zu wissen**
+
+- **Der Server des Lieferanten hat sie nicht angenommen.** Die Bestellung ist dann wieder ein Entwurf: Ändern Sie sie und senden Sie sie noch einmal, oder senden Sie sie anders.
+- **Die Verbindung ist beendet.** Eine Bestellung, die nie hinausging, ist wieder ein Entwurf; eine, die schon hinausgegangen war, bleibt **Gesendet**. Beim Lieferanten bleibt der Entwurf: Er lässt sich wie immer bestätigen oder verwerfen, aber der Käufer erfährt es nicht von selbst.
+
+**Siehe auch:** [Wo eine Bestellung an einen anderen Server steht](#wo-eine-bestellung-an-einen-anderen-server-steht) · [Eine Bestellung von einem anderen Server beantworten](#eine-bestellung-von-einem-anderen-server-beantworten) · [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden)
+
+<!-- anchor: user.money.customers.other-server.exchange -->
+### Was zwischen zwei Servern hin und her geht
+
+**Zielgruppe:** Administrator:in · Inhaber
+
+Zwei verbundene Unternehmen auf verschiedenen Servern tauschen Bestellungen aus, aber noch nicht alles, was daraus folgt. Den Rest erledigen Sie wie bisher.
+
+| Was | Zwischen zwei Servern |
+|---|---|
+| Eine Bestellung | Geht an den Lieferanten; der Käufer kann sie zurücknehmen, bis sie bestätigt ist. |
+| Die Antwort des Lieferanten | Geht an den Käufer: bestätigt, oder abgelehnt mit dem Grund. |
+| Die Änderung einer bestätigten Bestellung oder ihr Storno | Geht nicht hinüber. Klären Sie das direkt; wer storniert, sagt es dem anderen. |
+| Angebote, Lieferungen, Rechnungen, Gutschriften und Zahlungen | Gehen noch nicht hinüber. Senden und erfassen Sie sie so wie heute. |
+
+**Gut zu wissen**
+
+- **Angehalten.** Es geht nichts hin und nichts her. Eine Bestellung oder Antwort, die unterwegs war, wartet und geht nach **Fortsetzen** hinaus. Eine neue Bestellung kann solange per E-Mail gehen.
+- **Beendet.** Bei Bestellungen, die noch niemand beantwortet hatte, steht auf beiden Seiten **Bitte prüfen**. Bestätigte Bestellungen bleiben, wie sie sind.
+- **Der andere Server schweigt.** Die Nachricht wird von selbst noch einmal gesendet. Sie müssen die Bestellung nicht ein zweites Mal senden.
+- **Ausgeschaltet.** Ohne **Betriebe auf anderen Servern** wird keine Bestellung mehr gesendet oder angenommen. Eine Bestellung, die unterwegs ist, lässt sich auf ihrer Seite noch beantworten oder zurücknehmen.
+
+**Siehe auch:** [Bei einem Lieferanten auf einem anderen Server bestellen](#bei-einem-lieferanten-auf-einem-anderen-server-bestellen) · [Eine Bestellung von einem anderen Server beantworten](#eine-bestellung-von-einem-anderen-server-beantworten) · [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Eine Rechnung direkt an ein verknüpftes Unternehmen senden
@@ -4560,7 +4698,7 @@ Die beiden Betriebe sind gegenseitig verknüpft: Einer ist der Kunde, der andere
 - **Ein echter Betrieb und ein Testbetrieb** tauschen nichts aus, in keiner Richtung: kein Angebot und keine Bestellung. Die App sagt **Ein echter Betrieb und ein Testbetrieb tauschen keine Bestellungen aus.**
 - **Endet die Verknüpfung,** bleiben die Dokumente beider Betriebe, wie sie sind. Was noch wartete, kann nicht mehr angenommen werden.
 
-**Siehe auch:** [Von verbundenen Betrieben gesendet](#von-verbundenen-betrieben-gesendet) · [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Angebote](#angebote)
+**Siehe auch:** [Von verbundenen Betrieben gesendet](#von-verbundenen-betrieben-gesendet) · [Mit einem verknüpften Unternehmen arbeiten](#mit-einem-verknüpften-unternehmen-arbeiten) · [Angebote](#angebote) · [Bei einem Lieferanten auf einem anderen Server bestellen](#bei-einem-lieferanten-auf-einem-anderen-server-bestellen)
 
 <!-- anchor: user.money.orders.received -->
 ### Von verbundenen Betrieben gesendet
@@ -11130,6 +11268,7 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 3. **Leistung** listet die im gewählten Zeitraum (letzter Tag, letzte Woche oder letzte zwei Wochen) geöffneten Formulare, die langsamsten zuerst: wie oft jedes geöffnet wurde, wie lange es meist zum Anzeigen brauchte und wie lange die langsamen Öffnungen dauerten.
 4. Tippen Sie auf ein Formular, um zu sehen, wo seine Zeit blieb: die geladenen Daten, die Serveraufrufe, Aufgaben wie ein PDF und die langsamen Bilder, jeweils mit Summe, langsamem Fall und längstem Wert, dann die längsten Wartezeiten des Formulars.
 5. **Betriebe** zeigt, wie voll der Server ist: wie viele Betriebe er hat und wie viele er aufnimmt, die Größe der Datenbank, die Personen mit einem Konto und die größten Tabellen. **Grenze ändern** legt die Zahl fest und schließt oder öffnet den Server mit **Neue Betriebe aufnehmen**. Dafür brauchen Sie Ihren zweiten Faktor. Darunter nennt **Andere Server, mit denen dieser Server arbeitet** die Server, mit deren Unternehmen sich die hiesigen verbinden dürfen: **Server hinzufügen** und **Server entfernen** ändern die Liste.
+6. **Aufträge** zeigt, was der Server von selbst erledigt, wann jeder Auftrag zuletzt lief und was hängt: [Die Aufträge der Installation](#die-aufträge-der-installation).
 
 **Gut zu wissen**
 
@@ -11139,6 +11278,42 @@ Sie betreiben die Installation und möchten an einer Stelle sehen, was in den Ap
 - Ein Server nimmt 50 Betriebe auf, bis Sie die Zahl ändern; ein Betrieb und seine Testkopie zählen als einer. Sie erhalten einen Hinweis bei 80 Prozent und wenn der Server voll ist. Eine kleinere Zahl oder ein geschlossener Server hält nur neue Betriebe ab: Die vorhandenen laufen weiter.
 
 **Siehe auch:** [Fehlerberichte](#fehlerberichte)
+
+<!-- anchor: user.advanced.jobs -->
+### Die Aufträge der Installation
+
+**Zielgruppe:** Betreiber:in
+
+Ihr Server erledigt einen Teil der Arbeit von selbst, zu festen Zeiten: Zahlungserinnerungen, fällige Rechnungen, freie Kursplätze für die Warteliste. Sie möchten sehen, dass er es tut, und wissen, was zu tun ist, wenn nicht.
+
+**Schritte**
+
+1. Öffnen Sie **Diagnose**, dann **Aufträge**. Was jemand ansehen muss, steht unter **Bitte ansehen**, das Übrige unter **Nichts zu tun**. Jeder Auftrag sagt, was er tut, wann er zuletzt lief und, wo er mitzählt, wie viel er erledigt hat.
+2. Suchen Sie in dieser Tabelle, was beim Auftrag steht:
+
+| Was dort steht | Was es bedeutet | Was Sie tun |
+|---|---|---|
+| **Dieser Server erledigt nichts von selbst** | Die Datenbank hat keinen Zeitplaner, also den Teil, der die Aufträge zu ihrer Zeit startet. Er heißt pg_cron. | Schalten Sie ihn ein (Schritt 3) und tragen Sie die Aufträge ein (Schritt 4). |
+| **Nicht eingeplant** | Der Zeitplaner kennt diesen Auftrag nicht, etwa weil er erst nach dem Einrichten des Servers eingeschaltet wurde. | Tragen Sie die fehlenden Aufträge ein (Schritt 4). |
+| **Im Zeitplaner ausgeschaltet** | Jemand hat den Auftrag angehalten. | Schalten Sie ihn wieder ein (Schritt 5), außer es ist gewollt. |
+| **Überfällig** | Doppelt so lange wie zwischen zwei Läufen hat keiner begonnen. | Ein einzelner Auftrag: Vielleicht dauert ein langer Lauf noch an, sehen Sie eine Stunde später wieder nach. Mehrere Aufträge: Der Zeitplaner steht still, starten Sie die Datenbank in ihrer Verwaltung neu. |
+| **ist gescheitert und hat alles zurückgenommen** | Der letzte Lauf brach ab, und nichts, was er begonnen hatte, blieb bestehen. | Der nächste Lauf versucht es erneut. Scheitert auch er, lesen Sie das Protokoll der Datenbank zur angezeigten Zeit (Supabase-Dashboard, Logs, Postgres): Dort steht der ganze Fehler. |
+| **hängt** oder **hängen** | Alles andere hat der Auftrag erledigt. Diese Einträge versucht er bei jedem Lauf erneut. | Tippen Sie auf den Auftrag: Jeder Eintrag zeigt seine Art, den Grund und eine Kennung zum Kopieren. Sagen Sie dem Betrieb, was zu berichtigen ist. Verweist der Grund auf das Protokoll, sehen Sie dort zur Zeit des letzten Laufs nach. |
+| **Auf diesem Server nicht eingerichtet** | Der Auftrag ruft eine Funktion Ihres Servers auf, und deren Adresse oder Geheimnis fehlt. Das ist kein Fehler, solange niemand sie nutzt. | Um sie zu nutzen, folgen Sie [den Schritten für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (auf Englisch). |
+
+3. So schalten Sie den Zeitplaner ein: Supabase-Dashboard, Database, Extensions, pg_cron. Jedes Supabase-Projekt hat ihn. Auf einem eigenen Postgres-Server muss pg_cron zuerst installiert sein und mit dem Server starten. Die nächsten Läufe erledigen dann, was fällig ist: Erinnerungen und Rechnungen, die gewartet haben, gehen hinaus.
+4. Um die fehlenden Aufträge einzutragen, führen Sie dies im SQL-Editor aus. Vorhandene Aufträge bleiben, wie sie sind: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Um angehaltene Aufträge wieder einzuschalten, führen Sie dies im SQL-Editor aus: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Gut zu wissen**
+
+- Die Seite nennt keinen Betrieb und keine Person, nur Kennungen. Der Server verweigert sie allen außer seinem Betreiber.
+- Ohne Zeitplaner geschieht ein Teil der Arbeit, wenn jemand die Finanzen öffnet; beim Auftrag steht dann **Geschieht, wenn jemand die Finanzen öffnet**. Die anderen warten.
+- **Dateien gefunden, nichts gelöscht** ist kein Fehler: Das Aufräumen meldet nur die Dateien, die zu keiner Rechnung gehören.
+- Ein Auftrag mit einem technischen Namen statt eines Satzes kommt von einem Server, der neuer ist als Ihre App. Aktualisieren Sie die App.
+- Die Prüfung des Servers meldet dasselbe: **Sicherheitsprüfung starten** in der App oder `dart run tool/instance.dart doctor` in einem Terminal.
+
+**Siehe auch:** [Diagnose](#diagnose) · [Wer macht was](Einrichtungsanleitung#wer-was-tut)
 
 <!-- anchor: user.advanced.recorder -->
 ### Der Aufgabenrekorder und geführte Touren

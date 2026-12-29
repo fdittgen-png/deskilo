@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../instance/instance_doctor.dart';
+import '../instance/instance_jobs_check.dart';
 import 'support_bundle.dart';
 import 'support_evidence.dart';
 
@@ -22,8 +23,9 @@ SupportBundle doctorSupportBundle(
   };
   final checks = <SupportCheck, SupportStatus>{};
   for (final finding in findings) {
-    final check = known[finding.title];
-    if (check == null) continue;
+    // the jobs by the kind of the finding: their titles differ, and a question that was not answered stays unavailable
+    final check = finding.words == DoctorWords.jobs ? SupportCheck.jobs : known[finding.title];
+    if (check == null || finding.facts.firstOrNull == JobCheck.unanswered) continue;
     final status = finding.level == DoctorLevel.ok
         ? SupportStatus.ok
         : SupportStatus.attention;

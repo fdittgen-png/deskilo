@@ -14,6 +14,7 @@ import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/backend/operation_context.dart';
 import 'package:deskilo/core/demo/data/fake_remote_links.dart';
+import 'package:deskilo/core/demo/data/fake_remote_orders.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/domain/database_capabilities.dart';
@@ -689,6 +690,7 @@ final _fixtures = <String, _Fixture>{
   // a message to a business on another server that did not arrive
   'otherServers': _otherServers(RemoteSide.buyer),
   'otherServerCustomers': _otherServers(RemoteSide.seller),
+  'otherServerOrders': _otherServerOrders,
   'openSessions': _Fixture(
     _Shape.count,
     aged: false,
@@ -1047,6 +1049,25 @@ class _Refusals extends ClosedPageNotices {
   }
 }
 
+/// Orders from customers on other servers that wait for an answer.
+final _otherServerOrders = _Fixture(
+  _Shape.perRecord,
+  (n) => standardTestOverrides(
+    workspace: FakeWorkspaceRepository.withWorkspace(),
+    remoteOrders: FakeRemoteOrders(now: () => _now, orders: [
+      for (var i = 0; i < n; i++)
+        RemoteOrder(
+          id: 'order-$i',
+          side: RemoteSide.seller,
+          state: RemoteOrderState.open,
+          sentAt: _since(i),
+          documentId: 'so-$i',
+          business: 'Werkhof',
+        ),
+    ]),
+  ),
+);
+
 /// Messages to businesses on other servers that did not arrive, on one [side].
 _Fixture _otherServers(RemoteSide side) => _Fixture(
   _Shape.perRecord,
@@ -1089,6 +1110,7 @@ void main() {
       'whatsappLeavers',
       'otherServers',
       'otherServerCustomers',
+      'otherServerOrders',
       'linkRequests',
       'assistantAccess',
       'lostBookings',

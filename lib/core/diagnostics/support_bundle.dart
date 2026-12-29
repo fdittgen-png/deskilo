@@ -9,7 +9,7 @@ enum SupportMode { local, demo, operator }
 
 enum SupportPlatform { android, ios, macos, windows, linux, web, unknown }
 
-enum SupportCheck { schema, siteUrl, redirects, emailConfirmation, doctor }
+enum SupportCheck { schema, siteUrl, redirects, emailConfirmation, doctor, jobs }
 
 enum SupportStatus { ok, attention, unavailable }
 
