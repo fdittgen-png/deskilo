@@ -7,33 +7,44 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../../core/data/released_call.dart';
 import '../domain/till_sales_left_out.dart';
 
-/// Counts every sale at the till, which the returns leave out.
-const _allSales = 'till_sales_left_out_v1';
+/// Counts the sales the returns leave out: of periods declared before the till stood in returns.
+const _notInReturns = 'till_sales_left_out_v1';
+
+/// Counts every sale at the till, which a file written from the documents alone leaves out.
+const _allSales = 'till_sales_not_in_documents_v1';
 
 /// Counts the sales the books do not hold: of days not closed, and of periods closed before the books knew the till.
 const _notInBooks = 'till_sales_not_in_books_v1';
 
-/// Reads the count from the server: for the returns, or with [books] for a file or a check that reads the books.
+/// Reads the count from the server: for the returns, with [books] for a file or a check that reads the books, or with
+/// [documents] for one written from the documents.
 class SupabaseTillSalesLeftOut implements TillSalesLeftOutReader {
-  const SupabaseTillSalesLeftOut(this._client, {this.books = false});
+  const SupabaseTillSalesLeftOut(this._client, {this.books = false, this.documents = false});
 
   final SupabaseClient _client;
 
   /// Whether only what the books themselves leave out is counted.
   final bool books;
 
+  /// Whether every sale is counted, because the documents hold none of them.
+  final bool documents;
+
   /// The same server asked about the books.
   SupabaseTillSalesLeftOut get ofBooks => SupabaseTillSalesLeftOut(_client, books: true);
 
+  /// The same server asked about the documents.
+  SupabaseTillSalesLeftOut get ofDocuments => SupabaseTillSalesLeftOut(_client, documents: true);
+
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {
-    if (!books) return _read(_allSales, period);
-    // A server without the count of the books has no sale of the till in them.
+    if (!books && !documents) return _read(_notInReturns, period);
+    // A server without the one or the other has the till in neither books nor returns, and its first count is of every sale.
+    final function = books ? _notInBooks : _allSales;
     return callOrReleased(
       _client,
-      function: _notInBooks,
-      call: () => _read(_notInBooks, period),
-      released: () => _read(_allSales, period),
+      function: function,
+      call: () => _read(function, period),
+      released: () => _read(_notInReturns, period),
     );
   }
 

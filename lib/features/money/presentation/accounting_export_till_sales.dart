@@ -70,9 +70,9 @@ class ExportTillSales extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        TillSalesLeftOutSection(period: whole, heading: '$year', books: local != null),
+        TillSalesLeftOutSection(period: whole, heading: '$year', books: local != null, documents: local == null),
         if (local != null && fromDocuments.isNotEmpty)
-          TillSalesLeftOutSection(period: whole, heading: '$year · ${fromDocuments.join(', ')}'),
+          TillSalesLeftOutSection(period: whole, heading: '$year · ${fromDocuments.join(', ')}', documents: true),
         if (apart)
           TillSalesLeftOutSection(
             books: true,
@@ -149,6 +149,8 @@ class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
             onChanged: _choose,
           ),
         TillSalesLeftOutSection(
+          // the report is still written from the documents alone
+          documents: true,
           period: (workspaceId: widget.workspaceId, from: month.from, to: month.to, issuerSiteId: null),
           heading: _periodName(context, month.from, month.to),
         ),

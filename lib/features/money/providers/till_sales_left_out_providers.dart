@@ -23,6 +23,21 @@ final tillSalesNotInBooksReaderProvider = Provider<TillSalesLeftOutReader>(
   },
 );
 
+/// Who counts the sales a file written from the documents does not hold: every one of them. A reader that is not the server's
+/// counts for all alike.
+final tillSalesNotInDocumentsReaderProvider = Provider<TillSalesLeftOutReader>(
+  (ref) => switch (ref.watch(tillSalesLeftOutReaderProvider)) {
+    final SupabaseTillSalesLeftOut server => server.ofDocuments,
+    final other => other,
+  },
+);
+
+/// What a file written from the documents of a period does not hold.
+final tillSalesNotInDocumentsProvider = FutureProvider.autoDispose.family<List<TillSalesLeftOut>, TillSalesPeriod>(
+  (ref, period) => ref.watch(tillSalesNotInDocumentsReaderProvider).read(period),
+  name: 'tillSalesNotInDocumentsProvider',
+);
+
 /// What a file or a check that reads the books of a period does not hold.
 final tillSalesNotInBooksProvider = FutureProvider.autoDispose.family<List<TillSalesLeftOut>, TillSalesPeriod>(
   (ref, period) => ref.watch(tillSalesNotInBooksReaderProvider).read(period),
