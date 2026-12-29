@@ -53611,12 +53611,50 @@ class AppLocalizationsEn extends AppLocalizations {
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 
   @override
+  String get refusalMoveCodeMember =>
+      'This account is a member of the business already. Sign in with the account the code belongs to.';
+
+  @override
+  String get refusalMoveCodeRests =>
+      'The business does not work here at the moment. Try again later.';
+
+  @override
+  String refusalMoveCodeTaken(String day) {
+    return 'Another account took your place on $day. Tell the owner of the business.';
+  }
+
+  @override
+  String get refusalMoveCodeTries =>
+      'Too many wrong codes. Wait an hour, then try again.';
+
+  @override
+  String get refusalMoveCodeUnknown =>
+      'Nobody waits here with this code. Read it again on the old server.';
+
+  @override
+  String refusalMoveCodeUsed(String day) {
+    return 'This code was used on $day. If that was not you, tell the owner of the business.';
+  }
+
+  @override
+  String get refusalMoveGone =>
+      'The business does not let this membership in any more. Ask its owner.';
+
+  @override
+  String get refusalMoveNoCode =>
+      'There is no code for you here: the business has not moved, or it moved without one. Ask its owner.';
+
+  @override
   String get refusalMoveNotOwner =>
       'Only the owner decides where the business goes.';
 
   @override
   String get refusalMoveOtherBusiness =>
       'This place was made for another business.';
+
+  @override
+  String get refusalMovePaused =>
+      'Your membership is paused, so there is no code for you. Ask the owner of the business.';
 
   @override
   String get refusalMovePlaceTaken =>

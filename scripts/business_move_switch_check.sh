@@ -17,6 +17,11 @@ owner=00000000-0000-4000-8000-00000000d0e1
 operator_a=00000000-0000-4000-8000-00000000d0e5
 operator_b=00000000-0000-4000-8000-00000000d0e6
 anna=00000000-0000-4000-8000-00000000d0f1
+bert_a=00000000-0000-4000-8000-00000000d0f2
+bert_b=00000000-0000-4000-8000-00000000d0f3
+carla_a=00000000-0000-4000-8000-00000000d0f4
+carla_b=00000000-0000-4000-8000-00000000d0f5
+stranger=00000000-0000-4000-8000-00000000d0f6
 export BUSINESS_MOVE_LEFT_FILE="$scratch/left.json"
 # shellcheck source=scripts/lib/business_move_shared.sh
 check='business move switch' && . scripts/lib/business_move_shared.sh
@@ -24,6 +29,7 @@ number_b=$(sql "$b" "select installation_id from public.installation_identity;")
 tidy() {
   sql "$1" "begin;
 set local session_replication_role = replica;
+delete from public.business_move_codes; delete from public.business_move_tries;
 delete from public.business_places; delete from public.business_departures; delete from public.business_move_passes;
 delete from public.platform_admins where user_id in ('$operator_a', '$operator_b');
 delete from public.push_config where anon_key = 'move switch check';
@@ -60,6 +66,19 @@ writers() {
 step() { ends "$1" "$2" "$3"; writers "$4" "$1"; }
 on_a() { BUSINESS_MOVE_PASS=$pass_a move "$a" "$@"; }
 on_b() { BUSINESS_MOVE_PASS=$pass_b move "$b" "$@"; }
+# code_of PERSON: the code as the old server keeps it. confirms PERSON CODE: what the new server answers who shows it.
+code_of() { sql "$a" "select code from public.business_move_codes where user_id = '$1';"; }
+confirms() { as_person "$b" "$1" "select public.business_move_confirm_v1('$2')::text;"; }
+# refused LABEL ANSWER DKCODE REASON
+refused() { [[ "$2" == *"\"refused\": \"$3\""* && "$2" == *"\"reason\": \"$4\""* ]] || fail "$1: $2"; echo "$1: $3, $4"; }
+# waits_for DATABASE NAME CONDITION: until the session with this application name is there and waits so.
+waits_for() {
+  for _ in $(seq 100); do
+    [[ "$(sql "$1" "select count(*) from pg_stat_activity where application_name = '$2' and $3;")" == 0 ]] || return 0
+    sleep 0.1
+  done
+  fail "$2 never waited: $3"
+}
 wake_a() { as_person "$a" "$operator_a" "select public.operator_wake_business_v1('$business') ->> 'at_rest';"; }
 
 tidy "$a"
@@ -77,8 +96,15 @@ delete from public.push_config;
 insert into public.push_config (id, functions_url, anon_key) values (true, '$address/functions/v1', 'move switch check');" > /dev/null
 done
 sign_up "$a" "$anna" move-anna
+sign_up "$a" "$bert_a" move-bert
+sign_up "$a" "$carla_a" move-carla
 sign_up "$b" "$owner" move-owner
-sql "$a" "insert into public.members (workspace_id, user_id, status) values ('$business', '$anna', 'active');" > /dev/null
+sign_up "$b" "$bert_b" move-bert
+sign_up "$b" "$carla_b" move-carla
+sign_up "$b" "$stranger" move-stranger
+sql "$a" "insert into public.members (workspace_id, user_id, status) values ('$business', '$anna', 'active'), ('$business', '$bert_a', 'active'), ('$business', '$carla_a', 'active');
+insert into public.bi_views (workspace_id, user_id, scope, name, definition)
+values ('$business', '$bert_a', 'private', 'View of Bert', '{\"v\": 1, \"cards\": [\"capacity.seat_utilisation\"]}');" > /dev/null
 pass_a=$(as_person "$a" "$operator_a" "select public.operator_move_pass_v1() ->> 'pass';")
 pass_b=$(as_person "$b" "$operator_b" "select public.operator_move_pass_v1() ->> 'pass';")
 writers 1 'before the move'
@@ -143,6 +169,12 @@ last_copy fourth
 on_a in "$scratch/fourth" --owner "$at_home"
 step 'the copy at another server' 1 'not on this server' 0
 arrives fourth
+older=$(code_of "$bert_a")
+[[ "$older" =~ ^[0-9a-f]{32}$ ]] || fail 'the last copy made no code for a member'
+! grep -rq "$older" "$scratch/fourth" || fail 'a code stands in the copy'
+refused 'a code before the start' "$(confirms "$bert_b" "$older")" DKR31 arrived
+! as_person "$a" "$bert_a" "select public.business_move_code_v1('$business');" > "$scratch/early.log" 2>&1 || fail 'a code was shown before the release'
+grep -q 'the business has not moved' "$scratch/early.log" || fail "a code before the release: $(cat "$scratch/early.log")"
 on_a release "${receipt/\"rows\": /\"rows\": 1}"
 step 'a changed receipt' 1 'DKR27, receipt' 0
 on_a release "$receipt"
@@ -226,8 +258,33 @@ on_b hand-back "$place" <<< 'Restore A'
 step 'a hand-back after the start' 1 'DKR27, started' 1
 on_a release "$receipt"
 step 'the release asked for after the start' 0 "$release" 1
+
+# 5. The members confirm who they are, each with the own code from the old server.
+code_bert=$(as_person "$a" "$bert_a" "select public.business_move_code_v1('$business') ->> 'code';")
+code_carla=$(as_person "$a" "$carla_a" "select public.business_move_code_v1('$business') ->> 'code';")
+[[ "$code_bert" =~ ^[0-9a-f]{32}$ && "$code_bert" != "$code_carla" && "$code_bert" != "$older" ]] || fail 'the codes are not one new code for each member'
+! as_person "$a" "$anna" "select public.business_move_code_v1('$business');" > /dev/null 2>&1 || fail 'somebody who left was shown a code'
+refused 'a code of an older last copy' "$(confirms "$bert_b" "$older")" DKR28 unknown
+said=$(confirms "$bert_b" "$code_bert")
+[[ "$said" == *'"confirmed": true'* ]] || fail "a member with the own code: $said"
+[[ "$(confirms "$bert_b" "$code_bert")" == "$said" ]] || fail 'the same call answers something else'
+[[ "$(sql "$b" "select count(*) from public.members where workspace_id = '$business' and user_id = '$bert_b';")" == 1 ]] || fail 'the member is not at home on the new server'
+[[ "$(sql "$b" "select count(*) from public.bi_views where workspace_id = '$business' and user_id = '$bert_b' and name = 'View of Bert';")" == 1 ]] || fail 'the row that waited is not in its table'
+refused 'a code somebody used' "$(confirms "$stranger" "$code_bert")" DKR29 used
+refused 'the code of another member' "$(confirms "$bert_b" "$code_carla")" DKR30 member_already
+# Two accounts with one code: the first holds its answer back, the second has to wait for it and gets no place.
+PGAPPNAME=move-first as_person "$b" "$carla_b" "select public.business_move_confirm_v1('$code_carla')::text; select pg_sleep(4);" > "$scratch/first.log" 2>&1 &
+waits_for "$b" move-first "wait_event = 'PgSleep'"
+PGAPPNAME=move-second confirms "$stranger" "$code_carla" > "$scratch/second.log" 2>&1 &
+waits_for "$b" move-second "wait_event_type = 'Lock'"
+wait
+grep -q '"confirmed": true' "$scratch/first.log" || fail "the first of two: $(cat "$scratch/first.log")"
+refused 'two accounts with one code at once' "$(cat "$scratch/second.log")" DKR29 used
+[[ "$(sql "$b" "select count(*) from public.members where workspace_id = '$business' and user_id = '$stranger';")" == 0 ]] || fail 'the second got a place'
+writers 1 'after the confirmations'
+
 # A restored backup of the old server, from before it let go: the file outside the database knows better.
 sql "$a" "delete from public.business_departures where place_id = '$place';" > /dev/null
 on_a left
 ends 'a restored server is found out' 1 'put it to rest at once'
-echo "business move switch: never did two servers take a write"
+echo "business move switch: never did two servers take a write, and each code let one member in"

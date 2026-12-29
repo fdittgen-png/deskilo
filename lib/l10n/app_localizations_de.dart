@@ -54137,12 +54137,50 @@ class AppLocalizationsDe extends AppLocalizations {
       'Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.';
 
   @override
+  String get refusalMoveCodeMember =>
+      'Dieses Konto ist schon Mitglied des Betriebs. Melden Sie sich mit dem Konto an, zu dem der Code gehört.';
+
+  @override
+  String get refusalMoveCodeRests =>
+      'Der Betrieb arbeitet hier im Moment nicht. Versuchen Sie es später noch einmal.';
+
+  @override
+  String refusalMoveCodeTaken(String day) {
+    return 'Ein anderes Konto hat Ihren Platz am $day übernommen. Sagen Sie es dem Inhaber des Betriebs.';
+  }
+
+  @override
+  String get refusalMoveCodeTries =>
+      'Zu viele falsche Codes. Warten Sie eine Stunde und versuchen Sie es dann noch einmal.';
+
+  @override
+  String get refusalMoveCodeUnknown =>
+      'Mit diesem Code wartet hier niemand. Lesen Sie ihn auf dem alten Server noch einmal nach.';
+
+  @override
+  String refusalMoveCodeUsed(String day) {
+    return 'Dieser Code wurde am $day benutzt. Wenn Sie das nicht waren, sagen Sie es dem Inhaber des Betriebs.';
+  }
+
+  @override
+  String get refusalMoveGone =>
+      'Der Betrieb lässt diese Mitgliedschaft nicht mehr zu. Fragen Sie den Inhaber.';
+
+  @override
+  String get refusalMoveNoCode =>
+      'Hier gibt es keinen Code für Sie: Der Betrieb ist nicht umgezogen, oder er ist ohne Code umgezogen. Fragen Sie den Inhaber.';
+
+  @override
   String get refusalMoveNotOwner =>
       'Nur wem der Betrieb gehört, entscheidet, wohin er geht.';
 
   @override
   String get refusalMoveOtherBusiness =>
       'Dieser Platz wurde für einen anderen Betrieb gemacht.';
+
+  @override
+  String get refusalMovePaused =>
+      'Ihre Mitgliedschaft ist pausiert, deshalb gibt es keinen Code für Sie. Fragen Sie den Inhaber des Betriebs.';
 
   @override
   String get refusalMovePlaceTaken =>

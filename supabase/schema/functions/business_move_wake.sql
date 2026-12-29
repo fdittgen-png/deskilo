@@ -37,6 +37,7 @@ begin
   delete from public.businesses_at_rest where workspace_id = any (v_rooms) and reason = 'moved_away';
   perform set_config('deskilo.at_rest', '', true);
   update public.workspaces set name = name where id = any (v_rooms);
+  delete from public.business_move_codes where departure_id = v.id;
   update public.business_departures set ended_at = now(), ended_how = 'handed_back', release = null where id = v.id returning * into v;
   perform public.business_rest_note(v_rooms, 'woken', jsonb_build_object('reason', 'moved_away', 'place', p_place));
   return jsonb_build_object('ended_at', v.ended_at, 'again', false);

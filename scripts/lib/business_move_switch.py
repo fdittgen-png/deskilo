@@ -65,9 +65,10 @@ def make_place(db, business, name, country, key):
 
 
 def begin_last(db, business, place):
-    """The last copy begins on the old server: what its manifest says of the move. The people's codes get their place there later."""
+    """The last copy begins on the old server: what its manifest says of the move, with the SHA-256 of each member's code. No code
+    ever comes here: each person reads the own one on the old server."""
     said = step(db, f'business_move_last_copy({the_pass()}, {literal(business)}, {literal(place)})')
-    return {'business': said['business'], 'place': said['place'], 'server': said['server'], 'release': said['release'], 'people': {}}
+    return {'business': said['business'], 'place': said['place'], 'server': said['server'], 'release': said['release'], 'people': said['people']}
 
 
 def end_last(db, move, print_of_copy, rows, files):

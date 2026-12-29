@@ -109,6 +109,9 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
+  'business_move_codes': 'the code with which the person takes their membership to the server the business moved to: they read it with '
+      'business_move_code_v1, and a file of exported data that opens a membership would be a danger to them',
+  'business_move_tries': 'how many wrong codes of a move an account gave within the hour: a brake on guessing, with nothing else about them',
   'moved_people': 'which account of a server the business left belongs to which member here: a number the person never saw, '
       'with nothing else about them; what they did and own is exported from the tables it stands in',
   'session_practitioner_accounts': 'who linked a teacher to the person\'s account, and since when: kept for the server\'s own rule '

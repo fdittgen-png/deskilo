@@ -44,6 +44,7 @@ begin
      set release = v_release, rest_state = public.business_move_rest_state(v_rooms), copy_print = null, copy_rows = null, copy_files = null, copied_at = null
    where id = v.id;
   perform public.business_move_note('last_copy', jsonb_build_object('business', v.business_id, 'place', p_place));
-  return jsonb_build_object('business', v.business_id, 'place', p_place, 'server', v.to_server, 'release', public.business_move_print(v_release));
+  return jsonb_build_object('business', v.business_id, 'place', p_place, 'server', v.to_server, 'release', public.business_move_print(v_release),
+                            'people', public.business_move_codes_make(v.id, v_rooms));
 end
 $function$

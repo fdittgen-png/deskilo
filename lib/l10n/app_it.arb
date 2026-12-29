@@ -26459,8 +26459,17 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveCodeMember": "Questo account è già membro dell’azienda. Acceda con l’account a cui appartiene il codice.",
+  "refusalMoveCodeRests": "L’azienda al momento non lavora qui. Riprovi più tardi.",
+  "refusalMoveCodeTaken": "Un altro account ha preso il Suo posto il {day}. Avvisi il titolare dell’azienda.",
+  "refusalMoveCodeTries": "Troppi codici errati. Attenda un’ora, poi riprovi.",
+  "refusalMoveCodeUnknown": "Qui nessuno attende con questo codice. Lo rilegga sul vecchio server.",
+  "refusalMoveCodeUsed": "Questo codice è stato usato il {day}. Se non è stato Lei, avvisi il titolare dell’azienda.",
+  "refusalMoveGone": "L’azienda non ammette più questa iscrizione. Chieda al titolare.",
+  "refusalMoveNoCode": "Qui non c’è un codice per Lei: l’azienda non si è trasferita, o lo ha fatto senza codice. Chieda al titolare.",
   "refusalMoveNotOwner": "Solo il proprietario decide dove va l’azienda.",
   "refusalMoveOtherBusiness": "Questo posto è stato preparato per un’altra azienda.",
+  "refusalMovePaused": "La Sua iscrizione è in pausa, quindi non c’è un codice per Lei. Chieda al titolare dell’azienda.",
   "refusalMovePlaceTaken": "Questo posto è occupato o è già stato usato. Ne chieda uno nuovo al gestore del nuovo server.",
   "refusalMovePlaceText": "Questa non è la riga del nuovo server, o non è completa. Copi la riga intera.",
   "refusalMoveReleased": "Questo server ha già lasciato andare l’azienda.",

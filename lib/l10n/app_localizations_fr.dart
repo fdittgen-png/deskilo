@@ -54198,12 +54198,50 @@ class AppLocalizationsFr extends AppLocalizations {
       'La devise et le pays sont figés dès que l\'espace a émis un document ou enregistré de l\'argent. Rien n\'a été enregistré.';
 
   @override
+  String get refusalMoveCodeMember =>
+      'Ce compte est déjà membre de l’entreprise. Connectez-vous avec le compte auquel appartient le code.';
+
+  @override
+  String get refusalMoveCodeRests =>
+      'L’entreprise ne travaille pas ici pour le moment. Réessayez plus tard.';
+
+  @override
+  String refusalMoveCodeTaken(String day) {
+    return 'Un autre compte a pris votre place le $day. Prévenez le propriétaire de l’entreprise.';
+  }
+
+  @override
+  String get refusalMoveCodeTries =>
+      'Trop de codes erronés. Attendez une heure, puis réessayez.';
+
+  @override
+  String get refusalMoveCodeUnknown =>
+      'Personne n’attend ici avec ce code. Relisez-le sur l’ancien serveur.';
+
+  @override
+  String refusalMoveCodeUsed(String day) {
+    return 'Ce code a été utilisé le $day. Si ce n’était pas vous, prévenez le propriétaire de l’entreprise.';
+  }
+
+  @override
+  String get refusalMoveGone =>
+      'L’entreprise n’accepte plus cette adhésion. Demandez au propriétaire.';
+
+  @override
+  String get refusalMoveNoCode =>
+      'Il n’y a pas de code pour vous ici : l’entreprise n’a pas déménagé, ou elle l’a fait sans code. Demandez au propriétaire.';
+
+  @override
   String get refusalMoveNotOwner =>
       'Seul le propriétaire décide où va l’entreprise.';
 
   @override
   String get refusalMoveOtherBusiness =>
       'Cette place a été préparée pour une autre entreprise.';
+
+  @override
+  String get refusalMovePaused =>
+      'Votre adhésion est en pause, il n’y a donc pas de code pour vous. Demandez au propriétaire de l’entreprise.';
 
   @override
   String get refusalMovePlaceTaken =>
