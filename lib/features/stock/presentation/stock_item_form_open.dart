@@ -25,6 +25,7 @@ import '../providers/item_composition_providers.dart';
 import '../providers/stock_providers.dart';
 import '../providers/workspace_units_providers.dart';
 import 'stock_item_form.dart';
+import 'stock_item_form_at.dart' show StockItemFormPlace;
 import 'stock_item_group_draft.dart';
 
 /// The lists of the form, read; each says for itself when it could not be.
@@ -152,13 +153,15 @@ abstract final class StockItemForms {
   }
 
   /// Opens it for the item [itemId]; true when something of it was saved. A person who may change only a part
-  /// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds.
+  /// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds,
+  /// [at] is the place the form opens at.
   static Future<bool> openItem(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     required String itemId,
     Future<void> Function()? onServiceSettings,
+    StockItemFormPlace? at,
   }) async {
     final services = ref.read(stockServiceCreatorProvider);
     if (services == null) return false;
@@ -202,6 +205,7 @@ abstract final class StockItemForms {
             uses: uses,
           ),
           start: start,
+          at: at,
           onServiceSettings: onServiceSettings,
           onOpenItem: _holderOf(context, ref, workspaceId),
         );

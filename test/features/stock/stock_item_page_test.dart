@@ -240,17 +240,18 @@ void main() {
         );
 
         testWidgets(
-          'the home place is changed from the stock section, and the item shows it',
+          'the home place is changed in the form at "I keep it in stock", and the item shows it',
           (tester) async {
             await _open(tester, width, dark: dark);
             await openStockItem(tester, 'i-Tea');
-            expect(_inPage(find.textContaining(_en.stockRegistryNoHome)), findsOneWidget, reason: 'said, and no warning');
-            await tapItemAction(tester, 'stock-home-i-Tea');
-            await tester.tap(find.byKey(const ValueKey('stock-home-place')));
+            final kept = find.byKey(const ValueKey('stock-item-section-use-keep'));
+            expect(find.descendant(of: kept, matching: find.text(_en.stockRegistryHomeNone)), findsOneWidget, reason: 'said, and no warning');
+            await tapItemAction(tester, 'stock-item-change-keep');
+            await tester.tap(find.byKey(const ValueKey('stock-new-item-home')));
             await settleStock(tester);
             await tester.tap(find.text('MAIN-SALES-A03-B02-S4').last);
             await settleStock(tester);
-            await tester.tap(find.byKey(const ValueKey('stock-home-save')));
+            await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
             await settleStock(tester);
             expect(
               _inPage(
@@ -343,8 +344,8 @@ void main() {
             await settleStock(tester);
             for (final key in [
               'stock-edit-item-i-Wine',
-              'stock-home-i-Wine',
-              'stock-edit-variants-i-Wine',
+              'stock-item-change-keep',
+              'stock-item-change-variants',
               'stock-edit-mappings-i-Wine',
               'stock-item-group-i-Wine',
               'stock-tags-i-Wine',

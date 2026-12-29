@@ -33,9 +33,11 @@ import '../providers/stock_providers.dart';
 import 'item_composition_section.dart';
 import 'stock_item_actions.dart';
 import 'stock_item_card.dart' show stockItemHome;
+import 'stock_item_form_at.dart';
 import 'stock_item_parts.dart';
 import 'stock_item_price.dart';
 import 'stock_item_sections.dart';
+import 'stock_item_use_sections.dart';
 import 'stock_place_text.dart';
 
 /// The words of what an item needs.
@@ -84,6 +86,7 @@ class StockItemView extends ConsumerWidget {
     final attention = {
       for (final r in rows) ...stockAttentionOf(r, low),
     }.toList()..sort((a, b) => a.index.compareTo(b.index));
+    void change(StockItemFormPlace at) => unawaited(_actions(context, ref).editAt(itemId, at));
     // A handful of sections: all of them built, so each is found and read where it stands.
     return SingleChildScrollView(
       key: ValueKey('stock-item-sections-$itemId'),
@@ -111,6 +114,15 @@ class StockItemView extends ConsumerWidget {
             ref,
             held.contains(WorkspacePermission.manageServices) || held.contains(WorkspacePermission.manageStock),
           ),
+          StockItemUseSections(
+            workspaceId: workspaceId,
+            itemId: itemId,
+            rows: rows,
+            price: _price(context, StockItemPrices.watch(ref)),
+            home: stockItemHome(context, _main, ref.watch(stockAddressSeparatorProvider), several: false),
+            onSell: mayManage || held.contains(WorkspacePermission.manageServices) ? change : null,
+            onStock: mayManage ? change : null,
+          ),
           _stock(context, ref, mayManage),
           if (mayManage && (groupsOn || tagsOn))
             StockItemGroupSection(
@@ -131,6 +143,7 @@ class StockItemView extends ConsumerWidget {
               workspaceId: workspaceId,
               row: _main,
               mayWrite: held.contains(WorkspacePermission.manageServices) || mayManage,
+              onChange: mayManage ? change : null,
             ),
           if (mayManage)
             StockItemSuppliersSection(
@@ -150,12 +163,18 @@ class StockItemView extends ConsumerWidget {
     );
   }
 
+  /// The price of one as the overview and the use "sold" say it, with its label.
+  ({String label, String value}) _price(BuildContext context, StockItemPrices prices) => (
+    label: prices.label(context.l10n),
+    value: prices.price(context, _main, cents: service?.priceCents ?? _main.priceCents),
+  );
+
   Widget _overview(BuildContext context, WidgetRef ref, bool mayEditService) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final main = _main;
-    final price = service?.priceCents ?? main.priceCents;
     final prices = StockItemPrices.watch(ref);
+    final price = _price(context, prices);
     final vat = prices.vat(context, main);
     final cost = !main.costVisible
         ? l10n.stockRegistryCostHidden
@@ -170,8 +189,8 @@ class StockItemView extends ConsumerWidget {
         StockItemFacts(
           facts: [
             StockItemFact(
-              label: prices.label(l10n),
-              value: prices.price(context, main, cents: price),
+              label: price.label,
+              value: price.value,
             ),
             if (vat != null)
               StockItemFact(label: l10n.stockItemFactVat, value: vat),
@@ -225,7 +244,8 @@ class StockItemView extends ConsumerWidget {
             subtitle: r.variantLabel == null
                 ? home(r)
                 : [onHand(r), ?home(r)].join(' · '),
-            action: !mayManage
+            // the form holds the home place of the item; one size has its own here
+            action: !mayManage || r.variantId == null
                 ? null
                 : TextButton.icon(
                     key: stockItemActionKey(StockItemActionKind.home, r),

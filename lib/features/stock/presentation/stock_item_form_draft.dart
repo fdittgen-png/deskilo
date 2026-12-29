@@ -24,6 +24,7 @@ import '../domain/stock_service_creator.dart';
 import '../domain/stock_sites.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
+import 'stock_item_form_at.dart';
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_draft.dart';
 import 'stock_item_uses_draft.dart';
@@ -147,6 +148,9 @@ class StockItemFormDraft {
   /// The rate chosen or stored; null while nothing was chosen, empty for the business's standard one.
   String? chosenRate;
   bool more = false;
+
+  /// The place the form opens at; null for its start.
+  StockItemOpening? opening;
 
   List<StockVatChoice> get rates => setup.vat.value ?? const []; // empty-ok: the form says itself that the rates were not read
 

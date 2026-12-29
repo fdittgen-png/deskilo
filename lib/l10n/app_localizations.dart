@@ -106632,6 +106632,12 @@ abstract class AppLocalizations {
   /// **'Stock has moved since {date}, so the unit stays.'**
   String stockItemUnitStays(String date);
 
+  /// Page of an item: the button of a use that opens the form at that use
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get stockItemUseChange;
+
   /// A use of an item: it is made of components.
   ///
   /// In en, this message translates to:
@@ -106649,6 +106655,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It has batches or a best-before date'**
   String get stockItemUseLots;
+
+  /// Page of an item: no reorder point is set for it
+  ///
+  /// In en, this message translates to:
+  /// **'No reorder point'**
+  String get stockItemUseNoReorder;
 
   /// Under a use that was switched off: what the save does.
   ///
@@ -106680,11 +106692,29 @@ abstract class AppLocalizations {
   /// **'When you save, its sizes and colours are removed. One that has stock cannot be removed.'**
   String get stockItemUseOffVariants;
 
+  /// Page of an item: in one word, the item is not used in this way
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get stockItemUseOffWord;
+
+  /// Page of an item: how much a pack holds, e.g. 1 box = 6 piece
+  ///
+  /// In en, this message translates to:
+  /// **'1 {unit} = {factor} {base}'**
+  String stockItemUsePackHolds(String unit, String factor, String base);
+
   /// A use of an item: it comes in packs, each with its number of pieces and its code.
   ///
   /// In en, this message translates to:
   /// **'In boxes or packs'**
   String get stockItemUsePacks;
+
+  /// Page of an item: how many sizes or colours it has
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 size or colour} other{{count} sizes or colours}}'**
+  String stockItemUseVariantCount(int count);
 
   /// A use of an item: it comes in variants.
   ///

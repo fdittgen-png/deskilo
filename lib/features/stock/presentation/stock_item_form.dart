@@ -26,6 +26,7 @@ import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
+import 'stock_item_form_at.dart';
 import 'stock_item_form_draft.dart';
 import 'stock_item_form_fields.dart';
 import 'stock_item_form_setup.dart';
@@ -38,7 +39,7 @@ export 'stock_item_form_setup.dart';
 abstract final class StockItemForm {
   /// Opens it for a new item, or for the item [start] is; true when something was saved, also when the form was
 /// left after a refusal of the rest. [onServiceSettings] opens what else its service holds, [onOpenItem] another item
-/// (the one that has the barcode already), both over the form.
+/// (the one that has the barcode already), both over the form. [at] is the place it opens at.
   static Future<bool> show(
     BuildContext context,
     StockItemSave save,
@@ -46,10 +47,14 @@ abstract final class StockItemForm {
     StockItemFormStart? start,
     Future<void> Function()? onServiceSettings,
     Future<void> Function(String itemId)? onOpenItem,
+    StockItemFormPlace? at,
   }) async {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final draft = StockItemFormDraft(save, setup, start, format, onOpenItem);
+    final draft = StockItemFormDraft(save, setup, start, format, onOpenItem)
+      ..opening = at == null ? null : StockItemOpening(at)
+      // the unit an item is sold in stands under "More"
+      ..more = at == StockItemFormPlace.sell;
     await draft.uses?.openStored();
     if (!context.mounted) {
       draft.dispose();
@@ -128,21 +133,29 @@ extension _ItemFormFields on StockItemFormDraft {
       if (sold) ...[
         const FormGap(),
         // one place for both: beside each other they leave a sentence with two buttons no room on a phone
-        MovedValuePlace(columns: const {ItemColumn.price, ItemColumn.vatRate}, child: _priceAndRate(context, l10n, refresh)),
+        StockItemFormAt(
+          place: StockItemFormPlace.sell,
+          opening: opening,
+          child: MovedValuePlace(columns: const {ItemColumn.price, ItemColumn.vatRate}, child: _priceAndRate(context, l10n, refresh)),
+        ),
         if (setup.chargesVat) ?_line(context, ItemGroupParam.saleVat.wire),
         if (setup.chargesVat && groupRateGone) Text(l10n.stockItemGroupRateGone, key: const ValueKey('stock-item-form-rate-gone'), style: small),
       ],
       if (showStock) ...[
         if (uses case final uses? when uses.group != null) ...[
           const FormGap(),
-          StockItemGroupField(uses: uses, enabled: setup.mayStock, refresh: refresh),
+          StockItemFormAt(
+            place: StockItemFormPlace.group,
+            opening: opening,
+            child: StockItemGroupField(uses: uses, enabled: setup.mayStock, refresh: refresh),
+          ),
         ],
         const FormGap(),
         FieldPair(first: _unit(l10n, refresh), second: _barcodeField(refresh)),
         ?_line(context, ItemGroupParam.inventoryUnit.wire),
         if (uses case final uses?) ...[
           const FormGap(),
-          StockItemUsesSection(uses: uses, trade: _uses(refresh), home: _home(l10n, refresh), enabled: setup.mayStock, refresh: refresh),
+          StockItemUsesSection(uses: uses, trade: _uses(refresh), home: _home(l10n, refresh), enabled: setup.mayStock, refresh: refresh, opening: opening),
         ] else
           ..._home(l10n, refresh),
       ],
@@ -170,6 +183,7 @@ extension _ItemFormFields on StockItemFormDraft {
   Widget _uses(VoidCallback refresh) => StockItemUses(
     sold: sold,
     bought: bought,
+    opening: opening,
     onSold: !setup.mayStock || !(setup.mayServices || sold || (start?.values.sellable ?? true))
         ? null
         : (on) {

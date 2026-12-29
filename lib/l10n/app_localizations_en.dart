@@ -69910,6 +69910,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockItemUseChange => 'Change';
+
+  @override
   String get stockItemUseComponents => 'Made of other items';
 
   @override
@@ -69917,6 +69920,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemUseLots => 'It has batches or a best-before date';
+
+  @override
+  String get stockItemUseNoReorder => 'No reorder point';
 
   @override
   String get stockItemUseOffComponents =>
@@ -69939,7 +69945,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'When you save, its sizes and colours are removed. One that has stock cannot be removed.';
 
   @override
+  String get stockItemUseOffWord => 'No';
+
+  @override
+  String stockItemUsePackHolds(String unit, String factor, String base) {
+    return '1 $unit = $factor $base';
+  }
+
+  @override
   String get stockItemUsePacks => 'In boxes or packs';
+
+  @override
+  String stockItemUseVariantCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sizes or colours',
+      one: '1 size or colour',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockItemUseVariants => 'In sizes or colours';

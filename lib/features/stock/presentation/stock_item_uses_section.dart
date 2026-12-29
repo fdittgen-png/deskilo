@@ -10,6 +10,7 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/item_group_params.dart';
+import 'stock_item_form_at.dart';
 import 'stock_item_uses_draft.dart';
 
 /// The name of [use], as its row says it.
@@ -32,7 +33,7 @@ String _offText(AppLocalizations l10n, StockItemUse use) => switch (use) {
 
 /// The uses with their fields. [trade] are the rows for selling and buying, [home] the field of the home place.
 class StockItemUsesSection extends StatelessWidget {
-  const StockItemUsesSection({required this.uses, required this.trade, required this.home, required this.enabled, required this.refresh, super.key});
+  const StockItemUsesSection({required this.uses, required this.trade, required this.home, required this.enabled, required this.refresh, this.opening, super.key});
 
   /// From this width on the fields stand beside the uses.
   static const _besideFrom = 560.0;
@@ -43,6 +44,22 @@ class StockItemUsesSection extends StatelessWidget {
   final bool enabled;
   final VoidCallback refresh;
 
+  /// Where the form opens; null for its start.
+  final StockItemOpening? opening;
+
+  /// The place of [use] in the form: around its fields while it has some, else around its switch.
+  Widget _at(StockItemUse use, List<Widget> children) => StockItemFormAt(
+    place: switch (use) {
+      StockItemUse.keep => StockItemFormPlace.keep,
+      StockItemUse.lots => StockItemFormPlace.lots,
+      StockItemUse.packs => StockItemFormPlace.packs,
+      StockItemUse.variants => StockItemFormPlace.variants,
+      StockItemUse.components => StockItemFormPlace.components,
+    },
+    opening: opening,
+    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: children),
+  );
+
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
@@ -51,8 +68,11 @@ class StockItemUsesSection extends StatelessWidget {
         Text(context.l10n.stockItemUsesTitle, style: Theme.of(context).textTheme.titleMedium),
         trade,
         for (final use in uses.offered) ...[
-          _switch(context, use),
-          if (!beside) ..._fieldsOf(context, use),
+          if (_fieldsOf(context, use) case final fields when fields.isNotEmpty) ...[
+            _switch(context, use),
+            if (!beside) _at(use, fields),
+          ] else
+            _at(use, [_switch(context, use)]),
         ],
       ];
       Widget column(List<Widget> children) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: children);
@@ -66,7 +86,7 @@ class StockItemUsesSection extends StatelessWidget {
             for (final use in uses.offered)
               if (_fieldsOf(context, use) case final fields when fields.isNotEmpty) ...[
                 Text(stockItemUseName(context.l10n, use), style: Theme.of(context).textTheme.titleSmall),
-                ...fields,
+                _at(use, fields),
               ],
           ])),
         ],

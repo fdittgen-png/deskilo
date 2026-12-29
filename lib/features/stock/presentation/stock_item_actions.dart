@@ -19,11 +19,13 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_registry.dart';
 import '../domain/stock_tags.dart';
+import '../providers/item_composition_providers.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
 import 'item_group_assign_dialog.dart';
 import 'stock_home_sheet.dart';
 import 'stock_item_editor.dart';
+import 'stock_item_form_at.dart' show StockItemFormPlace;
 import 'stock_item_form_open.dart';
 import 'stock_mapping_editor.dart';
 import 'stock_tags_dialog.dart';
@@ -206,20 +208,31 @@ class StockItemActions {
 
   /// The item in the form for goods. What only its service holds (category, promotion, the public page) is one step
   /// further, in the service editor.
-  Future<void> editDetails(ServiceItem service) async {
+  Future<void> editDetails(ServiceItem service) => editAt(service.id);
+
+  /// The item in the form for goods, opened at the place [at]. What the item's page says of it is read again.
+  Future<void> editAt(String itemId, [StockItemFormPlace? at]) async {
     await StockItemForms.openItem(
       context,
       ref,
       workspaceId: workspaceId,
-      itemId: service.id,
+      itemId: itemId,
+      at: at,
       onServiceSettings: () => ServiceEditor.openBesideGoods(
         context,
         ref,
         workspaceId: workspaceId,
-        serviceId: service.id,
+        serviceId: itemId,
       ),
     );
-    if (context.mounted) _reloadStockRegistry(ref);
+    if (!context.mounted) return;
+    final key = (workspaceId: workspaceId, itemId: itemId);
+    ref
+      ..invalidate(stockItemSettingsProvider(key))
+      ..invalidate(stockItemVariantsProvider(key))
+      ..invalidate(itemCompositionListProvider(key))
+      ..invalidate(stockItemGroupNameProvider(key));
+    _reloadStockRegistry(ref);
   }
 
   /// The page of the opening stock, at the item of [row]. What it books it reads again itself.

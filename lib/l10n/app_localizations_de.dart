@@ -70626,6 +70626,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockItemUseChange => 'Ändern';
+
+  @override
   String get stockItemUseComponents => 'Aus anderen Artikeln gemacht';
 
   @override
@@ -70634,6 +70637,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockItemUseLots =>
       'Er hat Chargen oder ein Mindesthaltbarkeitsdatum';
+
+  @override
+  String get stockItemUseNoReorder => 'Kein Meldebestand';
 
   @override
   String get stockItemUseOffComponents =>
@@ -70656,7 +70662,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beim Speichern werden die Größen und Farben entfernt. Was Bestand hat, kann nicht entfernt werden.';
 
   @override
+  String get stockItemUseOffWord => 'Nein';
+
+  @override
+  String stockItemUsePackHolds(String unit, String factor, String base) {
+    return '1 $unit = $factor $base';
+  }
+
+  @override
   String get stockItemUsePacks => 'In Kisten oder Packungen';
+
+  @override
+  String stockItemUseVariantCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Größen oder Farben',
+      one: '1 Größe oder Farbe',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockItemUseVariants => 'In Größen oder Farben';

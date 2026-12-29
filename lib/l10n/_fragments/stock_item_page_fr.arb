@@ -23,5 +23,10 @@
   "stockItemAttentionNoPrice": "Sans prix",
   "stockItemFilterAll": "Tous les articles",
   "stockItemFilterNoHome": "Sans emplacement de rangement",
-  "stockItemsSelectHint": "Cochez un article pour agir dessus"
+  "stockItemsSelectHint": "Cochez un article pour agir dessus",
+  "stockItemUseChange": "Modifier",
+  "stockItemUseOffWord": "Non",
+  "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
+  "stockItemUseNoReorder": "Aucun seuil de réapprovisionnement",
+  "stockItemUseVariantCount": "{count, plural, =1{1 taille ou couleur} other{{count} tailles ou couleurs}}"
 }
