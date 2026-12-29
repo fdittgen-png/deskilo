@@ -2,7 +2,7 @@
 //
 // What buying and selling an item of the Demo will do to its stock and its money, worked out from the draft of the form by the
 // rules of the server's item_example_v1. Both answer the cases of test/fixtures/item_example_cases.json. Nothing is stored.
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity, ExactQuantityException;
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../codes/dk_code.dart';
@@ -194,9 +194,17 @@ class DemoItemExample {
   /// [num] / [den] as a whole number, half up.
   static int _halfUp(BigInt num, BigInt den) => ((num * BigInt.two + den) ~/ (den * BigInt.two)).toInt();
 
-  /// [num] / [den] as the stock keeps it: six decimals.
-  static ExactQuantity _kept(int num, int den) =>
-      ExactQuantity.fromMicro(DemoItemParts.rounded(BigInt.from(num), BigInt.from(den)));
+  /// The largest quantity the stock keeps, in millionths.
+  static final _mostKept = BigInt.from(10).pow(18) - BigInt.one;
+
+  /// [num] / [den] as the stock keeps it: six decimals; null where it is more than the stock can keep.
+  static ExactQuantity? _quantity(BigInt num, BigInt den) {
+    final micro = DemoItemParts.rounded(num, den);
+    return micro > _mostKept ? null : ExactQuantity.fromMicro(micro);
+  }
+
+  /// The same for a factor.
+  static ExactQuantity? _kept(int num, int den) => _quantity(BigInt.from(num), BigInt.from(den));
 
   /// An answer that names the [fields] that cannot be read, and nothing else.
   static Map<String, Object?> _unread(List<String> fields) =>
@@ -219,11 +227,8 @@ class DemoItemExample {
     }
     final fields = _unreadable(draft);
     if (fields.isNotEmpty) return _unread(fields);
-    try {
-      return _worked(draft);
-    } on ExactQuantityException { // trace-exempt: too large to count, said as unreadable
-      return _unread(const ['price']);
-    }
+    // too large to count with is as good as unreadable
+    return _worked(draft) ?? _unread(const ['price']);
   }
 
   /// Whether [v] is said and is no price.
@@ -282,8 +287,8 @@ class DemoItemExample {
     return (size.isEmpty || _books.sizesOf(id).contains(size)) && _books.parts.factor(item, _text(c['unit'])) != null;
   }
 
-  /// The example for a [draft] whose fields can all be read.
-  Map<String, Object?> _worked(Map<String, Object?> draft) {
+  /// The example for a [draft] whose fields can all be read; null where a number is too large to count with.
+  Map<String, Object?>? _worked(Map<String, Object?> draft) {
     final d = _Draft(draft, _books.groupValues(_text(draft['group_id'])) ?? const {}, _books.parts.conversions());
     final holds = d.boughtIn == null ? null : d.factor(d.boughtIn!);
     if (d.boughtIn != null && holds == null) return _unread(const ['purchase_unit']);
@@ -292,10 +297,12 @@ class DemoItemExample {
         : holds == null
         ? ExactQuantity.parse('10')
         : _kept(2 * holds.num, holds.den);
+    if (stock == null) return null;
     final sold = d.sold
         ? _sold(d, stock)
         : (lines: const <Map<String, Object?>>[], hints: const <Map<String, Object?>>[]);
-    if (sold == null) return _unread(const ['price']);
+    final parts = d.sold ? _parts(d.components) : const <Map<String, Object?>>[];
+    if (sold == null || parts == null) return null;
     return {
       'unreadable': const <Object?>[],
       'lines': [
@@ -304,13 +311,13 @@ class DemoItemExample {
             'kind': 'arrives',
             'quantity': holds == null ? '10' : '2',
             'unit': d.boughtIn ?? d.inventory,
-            if (holds != null) 'holds': _kept(holds.num, holds.den).text,
+            if (holds != null) 'holds': _kept(holds.num, holds.den)!.text, // half of the stock, which can be kept
             'stock': stock.text,
           },
         ...sold.lines,
       ],
       'hints': [...sold.hints, if (d.kept) ...d.remainders()],
-      'parts': d.sold ? _parts(d.components) : const <Object?>[],
+      'parts': parts,
     };
   }
 
@@ -327,6 +334,7 @@ class DemoItemExample {
       if (price != null && BigInt.from(price) * BigInt.from(pack.num) * BigInt.two > _largest) return null;
       final amount = _priceOf(pack, price, d.inventory, own: true);
       final takes = _kept(pack.num, pack.den);
+      if (takes == null) return null;
       // more than arrived is not taken: the line then says the money alone
       final taken = d.ownStock && takes <= stock;
       if (taken) stock = stock - takes;
@@ -385,8 +393,9 @@ class DemoItemExample {
     );
   }
 
-  /// What leaves the stock when one made of [components] is sold, in the order of the form.
-  List<Map<String, Object?>> _parts(List<Map<String, Object?>> components) {
+  /// What leaves the stock when one made of [components] is sold, in the order of the form; null where it is more than a
+  /// stock can keep.
+  List<Map<String, Object?>>? _parts(List<Map<String, Object?>> components) {
     final out = <DemoGoods, DemoFraction>{};
     _books.parts.takeParts(
       [
@@ -403,13 +412,16 @@ class DemoItemExample {
       (BigInt.one, BigInt.one),
       out,
     );
-    return [
-      for (final MapEntry(key: goods, value: (num, den)) in out.entries)
-        {
-          'name': _books.nameOf(goods),
-          'quantity': ExactQuantity.fromMicro(DemoItemParts.rounded(num, den)).text,
-          'unit': _books.parts.itemOf(goods.$1)!.inventoryUnit,
-        },
-    ];
+    final parts = <Map<String, Object?>>[];
+    for (final MapEntry(key: goods, value: (num, den)) in out.entries) {
+      final quantity = _quantity(num, den);
+      if (quantity == null) return null;
+      parts.add({
+        'name': _books.nameOf(goods),
+        'quantity': quantity.text,
+        'unit': _books.parts.itemOf(goods.$1)!.inventoryUnit,
+      });
+    }
+    return parts;
   }
 }

@@ -96,5 +96,7 @@ void main() {
     final answer = _business(table).of({'inventory_unit': 'bottle', 'stockable': true, 'sold': true, 'price_cents': 999999999999999, 'units': [{'unit': 'box', 'factor_num': 999999999999, 'factor_den': 1}]});
     expect(answer['unreadable'], ['price']);
     expect(answer['lines'], isEmpty);
+    final bought = _business(table).of({'inventory_unit': 'bottle', 'stockable': true, 'sold': true, 'price_cents': 1, 'purchase_unit': 'box', 'units': [{'unit': 'box', 'factor_num': 999999999999999, 'factor_den': 1}]});
+    expect(bought['unreadable'], ['price'], reason: 'more than a stock can keep');
   });
 }

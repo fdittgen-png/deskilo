@@ -6,12 +6,11 @@
 // group (shelf life 180 days, counted every 14 days) holds the milk and the syrup (which keeps its own shelf life)
 // and a sub-group for hot drinks holds the beans; the mugs are in a group of homeware. The same request id answers
 // once, as the server's does.
-import '../../../features/stock/domain/item_groups.dart';
-import '../../../features/stock/domain/stock_config.dart';
 import '../../../features/stock/domain/stock_config_commands.dart';
 import '../../ids/request_id.dart';
 import '../seed/demo_money_seed.dart';
 import 'demo_stock_config_commands.dart';
+import 'demo_stock_domain.dart';
 
 class _Group {
   _Group(this.id, this.parentId, this.name, this.params);
