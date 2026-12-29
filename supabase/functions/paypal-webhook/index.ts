@@ -51,6 +51,8 @@ export interface Deps {
   env: (name: string) => string | undefined;
   fetch: typeof fetch;
   allowTest: () => boolean;
+  /** The time now, in milliseconds. */
+  now?: () => number;
 }
 
 const defaultDeps: Deps = {
@@ -86,7 +88,7 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   // A refund and a dispute name a capture, not an order: reversal.ts finds the
   // payment, verifies the message and keeps them.
   if (isReversalEvent(event.event_type)) {
-    return await handleReversal(event, req.headers, { admin, env: deps.env, fetch: deps.fetch, allowTest: deps.allowTest() });
+    return await handleReversal(event, req.headers, { admin, env: deps.env, fetch: deps.fetch, allowTest: deps.allowTest(), now: deps.now ?? Date.now });
   }
 
   // Resolve the workspace from the intent, then load ITS PayPal config.

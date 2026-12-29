@@ -5,6 +5,7 @@
 // message was sent for the business's webhook.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { configOf } from "../_shared/webhook_guard.ts";
+import { PROVIDER_CALL_TIMEOUT_MS } from "../_shared/limits.ts";
 import { paypalApi } from "../_shared/providers.ts";
 
 type Row = Record<string, unknown>;
@@ -36,6 +37,32 @@ export const paypalConfig = async (
     env,
   );
 
+/** How old a message may be. PayPal goes on delivering one for three days; the
+ * fourth is for a time that names the first delivery and a clock that is off. */
+const MESSAGE_LIFETIME_MS = 4 * 24 * 60 * 60 * 1000;
+/** How far PayPal's clock may be ahead of this one. */
+const CLOCK_AHEAD_MS = 5 * 60 * 1000;
+
+/** Whether [url] is an address PayPal keeps its certificates at. */
+function isPaypalAddress(url: string): boolean {
+  try {
+    const { protocol, hostname } = new URL(url);
+    return protocol === "https:" && (hostname === "paypal.com" || hostname.endsWith(".paypal.com"));
+  } catch {
+    return false;
+  }
+}
+
+/** Whether [headers] hold every part of a signature PayPal could verify at the
+ * time [now]. It says nothing of who sent the message: only PayPal does. */
+export function carriesSignature(headers: Headers, now: number): boolean {
+  const parts = ["paypal-transmission-id", "paypal-transmission-time", "paypal-transmission-sig", "paypal-cert-url", "paypal-auth-algo"];
+  if (!parts.every((name) => headers.get(name))) return false;
+  const age = now - Date.parse(headers.get("paypal-transmission-time")!);
+  // a time nobody can read is not a number, and no comparison holds for it
+  return age >= -CLOCK_AHEAD_MS && age <= MESSAGE_LIFETIME_MS && isPaypalAddress(headers.get("paypal-cert-url")!);
+}
+
 /** PayPal did not answer a question about an account. [refused]: it will answer
  * the same next time, for instance to a secret that was changed. */
 export class PaypalUnanswered extends Error {
@@ -47,8 +74,12 @@ export class PaypalUnanswered extends Error {
   }
 }
 
-/** An access token of the account [cfg]. */
-async function accessToken(cfg: PaypalConfig, fetchFn: typeof fetch): Promise<string> {
+/** The end of one question to PayPal: its usual limit, or sooner when only
+ * [left] milliseconds remain for all of them. */
+const limit = (left: number): AbortSignal => AbortSignal.timeout(Math.max(1, Math.min(PROVIDER_CALL_TIMEOUT_MS, left)));
+
+/** An access token of the account [cfg], asked for within [left] milliseconds. */
+async function accessToken(cfg: PaypalConfig, fetchFn: typeof fetch, left: number): Promise<string> {
   const auth = btoa(`${cfg.client_id}:${cfg.secret}`);
   const res = await fetchFn(`${paypalApi(cfg.env)}/v1/oauth2/token`, {
     method: "POST",
@@ -57,6 +88,7 @@ async function accessToken(cfg: PaypalConfig, fetchFn: typeof fetch): Promise<st
       "Content-Type": "application/x-www-form-urlencoded",
     },
     body: "grant_type=client_credentials",
+    signal: limit(left),
   });
   if (!res.ok) throw new PaypalUnanswered("oauth", res.status);
   return (await res.json()).access_token;
@@ -64,14 +96,16 @@ async function accessToken(cfg: PaypalConfig, fetchFn: typeof fetch): Promise<st
 
 /** Asks PayPal whether the message with [headers] and [event] was sent for the
  * webhook of [cfg], and answers its token with PayPal's word. Throws when PayPal
- * does not answer: an outage of the verifier is not a verification. */
+ * does not answer: an outage of the verifier is not a verification. [left] says
+ * how many milliseconds remain, for a caller that asks several accounts. */
 export async function verifyMessage(
   cfg: PaypalConfig,
   headers: Headers,
   event: Row,
   fetchFn: typeof fetch,
+  left: () => number = () => PROVIDER_CALL_TIMEOUT_MS,
 ): Promise<{ token: string; status: unknown }> {
-  const token = await accessToken(cfg, fetchFn);
+  const token = await accessToken(cfg, fetchFn, left());
   const res = await fetchFn(
     `${paypalApi(cfg.env)}/v1/notifications/verify-webhook-signature`,
     {
@@ -89,6 +123,7 @@ export async function verifyMessage(
         webhook_id: cfg.webhook_id,
         webhook_event: event,
       }),
+      signal: limit(left()),
     },
   );
   if (!res.ok) throw new PaypalUnanswered("verify", res.status);

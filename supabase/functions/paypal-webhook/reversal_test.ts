@@ -34,17 +34,38 @@ const dispute = (status: string, outcome_code?: string) => ({ dispute_id: "PP-D-
 /** An event of the refund [one], which names its capture by its `up` link. */
 const refundEvent = (type: string, one: Row, over: Row = {}) => ({ event_type: type, resource: { ...one, links: [{ rel: "up", href: "https://api.paypal.com/v2/payments/captures/CAP-1" }], ...over } });
 
+/** The time every message here is delivered at. */
+const NOW = Date.parse("2026-12-02T10:00:00Z");
+/** The parts of a signature as PayPal sends them, with [over] in their place. */
+const signed = (over: Record<string, string> = {}): Record<string, string> => ({
+  "paypal-transmission-id": "tr-1", "paypal-transmission-time": "2026-12-02T09:59:00Z", "paypal-transmission-sig": "sig",
+  "paypal-cert-url": "https://api.paypal.com/v1/notifications/certs/CERT-1", "paypal-auth-algo": "SHA256withRSA", ...over,
+});
+
 /** PayPal as it answers: [pages] by path, a number is a status without a body.
- * It verifies a message for the webhook [verifies]. */
-async function call(f: ReturnType<typeof books>, event: unknown, pages: Record<string, Row | number> = {}, verifies = "wh-1") {
+ * It verifies a message for the webhook [verifies]. `asked` holds each path it
+ * was asked, `accounts` how often the accounts were read. */
+async function call(
+  f: ReturnType<typeof books>, event: unknown, pages: Record<string, Row | number> = {}, verifies = "wh-1",
+  { headers = signed(), now = () => NOW, onAsk = () => {} }: { headers?: Record<string, string>; now?: () => number; onAsk?: () => void } = {},
+) {
   const asked: string[] = [];
-  const res = await handle(new Request("http://x/paypal-webhook", { method: "POST", body: JSON.stringify(event) }), {
-    admin: () => f.admin,
+  let accounts = 0;
+  const admin = { rpc: f.admin.rpc, from: (table: string) => {
+    if (table === "payment_credentials") accounts++;
+    return f.admin.from(table);
+  } };
+  const res = await handle(new Request("http://x/paypal-webhook", { method: "POST", headers, body: JSON.stringify(event) }), {
+    // deno-lint-ignore no-explicit-any
+    admin: () => admin as any,
+    now,
     env: () => undefined,
     allowTest: () => false,
     fetch: ((input: string, init?: RequestInit) => {
       const path = new URL(input).pathname;
       asked.push(path);
+      onAsk();
+      assertEquals(init?.signal instanceof AbortSignal, true, `${path} is asked without a time limit`);
       if (path in pages) {
         const page = pages[path];
         return Promise.resolve(typeof page === "number" ? new Response("", { status: page }) : Response.json(page));
@@ -57,7 +78,7 @@ async function call(f: ReturnType<typeof books>, event: unknown, pages: Record<s
       return Promise.resolve(new Response("", { status: 404 }));
     }) as typeof fetch,
   });
-  return { status: res.status, asked };
+  return { status: res.status, asked, accounts };
 }
 /** The order with [refunds], and the disputes of its capture. */
 const pages = (refunds: Row[], disputes: Row[] = []): Record<string, Row> => ({
@@ -106,7 +127,7 @@ Deno.test("an account that may not read disputes: what the event itself says is 
 
 Deno.test("a dispute that names no capture of ours is left alone, without a question to PayPal", async () => {
   const f = books({ capture_id: "CAP-OTHER" });
-  assertEquals(await call(f, { event_type: "CUSTOMER.DISPUTE.CREATED", resource: dispute("OPEN") }), { status: 200, asked: [] });
+  assertEquals(await call(f, { event_type: "CUSTOMER.DISPUTE.CREATED", resource: dispute("OPEN") }), { status: 200, asked: [], accounts: 0 });
   assertEquals(f.rpcCalls, []);
 });
 
@@ -168,4 +189,68 @@ Deno.test("a sandbox event keeps nothing while test payments are off", async () 
   const f = books({}, { credentials: { ...CONFIG, env: "sandbox" } });
   assertEquals((await call(f, refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00")), pages([]))).status, 200);
   assertEquals(f.rpcCalls, []);
+});
+
+Deno.test("a refund no payment is found for: a message without its signature parts is refused, and no account is read", async () => {
+  const event = refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00"));
+  const lacking = Object.keys(signed()).map((name) => Object.fromEntries(Object.entries(signed()).filter(([key]) => key !== name)));
+  const certs = ["no address", "http://api.paypal.com/c", "https://paypal.com.example.org/c", "https://notpaypal.com/c", "https://api.paypal.com@example.org/c", "https://example.org/?u=https://api.paypal.com/"]
+    .map((url) => signed({ "paypal-cert-url": url }));
+  const times = ["yesterday", "2026-12-02T10:30:00Z", "2026-11-28T09:00:00Z"].map((time) => signed({ "paypal-transmission-time": time }));
+  for (const headers of [...lacking, ...certs, ...times]) {
+    assertEquals(await call(books(early), event, {}, "wh-1", { headers }), { status: 400, asked: [], accounts: 0 }, JSON.stringify(headers));
+  }
+  // what PayPal still delivers on its third day, and from a clock a little ahead
+  for (const time of ["2026-11-29T09:00:00Z", "2026-12-02T10:02:00Z"]) {
+    const { accounts } = await call(books(early), event, {}, "wh-1", { headers: signed({ "paypal-transmission-time": time }) });
+    assertEquals(accounts > 0, true, time);
+  }
+});
+
+Deno.test("a refund that names neither a payment nor a capture is left alone, and no account is read", async () => {
+  const event = { event_type: "PAYMENT.CAPTURE.REFUNDED", resource: refund("REF-1", "20.00") };
+  assertEquals(await call(books(early), event), { status: 200, asked: [], accounts: 0 });
+});
+
+Deno.test("accounts that take too long to ask: the message comes again, and a later delivery reaches the others", async () => {
+  const slow = (n: number) => ({ workspace_id: `ws-${n}`, config: { client_id: `x${n}`, secret: "s", env: "live", webhook_id: `wh-${n + 10}` } });
+  const event = refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00"));
+  const capture = { "/v2/payments/captures/CAP-1": { id: "CAP-1", supplementary_data: { related_ids: { order_id: "O-1" } } } };
+  const answers: number[] = [];
+  for (let delivery = 0; delivery < 4; delivery++) {
+    const f = books(early, { businesses: [slow(1), slow(2), slow(3), OURS] });
+    let clock = NOW + delivery;
+    const { status } = await call(f, event, { ...pages([refund("REF-1", "20.00")]), ...capture }, "wh-1", { now: () => clock, onAsk: () => (clock += 10_000) });
+    assertEquals(f.kept().length, status === 200 ? 1 : 0);
+    answers.push(status);
+  }
+  assertEquals([...new Set(answers)].sort(), [200, 503]);
+});
+
+Deno.test("a payment found is the one the message is about: another order or another capture is not it", async () => {
+  const order = (order_id: string) => ({ supplementary_data: { related_ids: { order_id } } });
+  const event = (over: Row, capture = "CAP-1") => refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00"),
+    { links: [{ rel: "up", href: `https://api.paypal.com/v2/payments/captures/${capture}` }], ...over });
+  const lists = pages([refund("REF-1", "20.00")]);
+  // [the event, what PayPal answers of its capture]
+  const others: Array<[Row, Record<string, Row>]> = [
+    [event({ custom_id: INTENT, ...order("O-SHOP") }, "CAP-2"), {}],
+    [event(order("O-SHOP")), {}],
+    [event(order("O-1"), "CAP-2"), {}],
+    [event({ custom_id: INTENT }, "CAP-2"), { "/v2/payments/captures/CAP-2": { id: "CAP-2", custom_id: INTENT, ...order("O-SHOP") } }],
+    [event({}, "CAP-2"), { "/v2/payments/captures/CAP-2": { id: "CAP-2", ...order("O-1") } }],
+  ];
+  for (const [i, [one, capture]] of others.entries()) {
+    const f = books();
+    assertEquals([(await call(f, one, { ...lists, ...capture })).status, f.rpcCalls, f.rows[0].status], [200, [], "captured"], `case ${i}`);
+  }
+});
+
+Deno.test("an attempt that waits for its order is found by its own name, and one that got its order meanwhile by that", async () => {
+  const named = refundEvent("PAYMENT.CAPTURE.REFUNDED", refund("REF-1", "20.00"), { custom_id: INTENT, supplementary_data: { related_ids: { order_id: "O-1" } } });
+  const waiting = books({ ...early, order_id: "pending:5743" });
+  assertEquals([(await call(waiting, named)).status, waiting.rpcCalls], [503, []]);
+  const late = books({ ...early, order_id: "pending:5743" }, { afterRead: (rows) => (rows[0].order_id = "O-1"), afterReadAt: 2 });
+  assertEquals((await call(late, named, pages([refund("REF-1", "20.00")]))).status, 200);
+  assertEquals(late.kept(), ["refund REF-1 done 2000 EUR"]);
 });
