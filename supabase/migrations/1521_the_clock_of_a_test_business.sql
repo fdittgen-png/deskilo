@@ -354,6 +354,7 @@ end
 $core$;
 revoke execute on function public.claim_hmrc_submission_core(uuid, text, integer, text, text) from public, anon, authenticated, service_role;
 comment on function public.claim_hmrc_submission_core(uuid, text, integer, text, text) is 'One submission of a return at a time, whichever office it goes to. Only the two functions that ask first call it.';
+-- restates 0652: its body moved whole into claim_hmrc_submission_core above; this one asks first and then calls it
 create or replace function public.claim_hmrc_submission_v2(p_declaration_id uuid, p_holder text, p_seconds integer, p_boxes_sha256 text, p_recovery_marker text)
  returns jsonb language plpgsql security definer set search_path to 'public' as $function$
 begin
@@ -361,6 +362,7 @@ begin
   return public.claim_hmrc_submission_core(p_declaration_id, p_holder, p_seconds, p_boxes_sha256, p_recovery_marker);
 end
 $function$;
+revoke execute on function public.claim_hmrc_submission_v2(uuid, text, integer, text, text) from public, anon, authenticated;
 create function public.claim_hmrc_sandbox_submission_v1(p_declaration_id uuid, p_holder text, p_seconds integer, p_boxes_sha256 text, p_recovery_marker text)
  returns jsonb language sql security definer set search_path to 'public' as $function$
   select public.claim_hmrc_submission_core(p_declaration_id, p_holder, p_seconds, p_boxes_sha256, p_recovery_marker)
@@ -820,3 +822,5 @@ revoke execute on function public.workspace_day_run_v1(uuid) from public, anon;
 grant execute on function public.workspace_day_run_v1(uuid) to authenticated;
 
 alter publication supabase_realtime add table public.workspace_clocks;
+
+select public.set_deskilo_schema_version(1521);
