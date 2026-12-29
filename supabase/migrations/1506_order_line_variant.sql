@@ -454,4 +454,4 @@ $function$;
 revoke execute on function public.purchase_line_variant(public.purchase_order_lines) from public, anon;
 grant execute on function public.purchase_line_variant(public.purchase_order_lines) to authenticated;
 
-select public.set_deskilo_schema_version(1508);
+select public.set_deskilo_schema_version(1506);
