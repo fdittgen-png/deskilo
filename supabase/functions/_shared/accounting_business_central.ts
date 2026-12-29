@@ -873,32 +873,41 @@ export function businessCentral(ctx: AdapterContext): PostingAdapter {
       const creditedOf = async (): Promise<Row | undefined | string> =>
         entity === "salesCreditMemos" && credited ? await postedInvoice(credited, party) : undefined;
 
+      /** The payment [number] wherever the company holds it: its posted
+       * entries, then the unposted lines of every customer payment journal,
+       * whatever account the money is mapped to today. One waiting in another
+       * journal than today's is told apart, so it is never entered twice; a
+       * list that cannot be read is a failure, never a payment not there. */
+      async function paymentState(number: string, invoiceId?: string): Promise<RemoteDocument[] | string> {
+        const posted = await postedEntries(number);
+        if (typeof posted === "string") return posted;
+        if (posted.length > 0) return [postedEntryRemote(posted, p, number)];
+        const today = journalOf(p, maps);
+        const found: RemoteDocument[] = [];
+        for (const journal of company!.paymentJournals) {
+          const lines = await journalLines("customerPaymentJournals", journal, "customerPayments");
+          if (typeof lines === "string") return lines;
+          const ours = lines.filter((r) => r.documentNumber === number);
+          if (ours.length === 0) continue;
+          const held = draftEntryRemote(ours, p, number, invoiceId);
+          found.push(
+            journal.id === today?.id ? held : {
+              ...held,
+              matches: false,
+              difference: `the customer payment journal ${journal.code} already holds it: post it there or take it out`,
+            },
+          );
+        }
+        return found;
+      }
+
       /** The unposted and posted state of a payment or journal [number]. */
       async function entryState(number: string, invoiceId?: string): Promise<RemoteDocument[] | string> {
         if (!company) return "the Business Central company was not read before the delivery";
+        if (entity === "customerPayments") return await paymentState(number, invoiceId);
         const journal = journalOf(p, maps);
-        if (entity === "customerPayments") {
-          // A receipt the books put on the bank before may lie in the bank's
-          // journal still: seen there, it is not entered a second time.
-          const bank = company.paymentJournals.find((j) => j.code === codeOf(p) && j.id !== journal?.id);
-          const lines = bank ? await journalLines("customerPaymentJournals", bank, "customerPayments") : [];
-          if (typeof lines === "string") return lines;
-          const before = lines.filter((r) => r.documentNumber === number);
-          if (before.length > 0) {
-            return [{
-              ...draftEntryRemote(before, p, number, invoiceId),
-              matches: false,
-              difference: `the customer payment journal ${bank!.code} already holds it: post it there or take it out`,
-            }];
-          }
-        }
-        // A receipt no journal takes is refused with its reason when it is
-        // to be created, not held as a readback that failed.
-        if (!journal && entity === "customerPayments") return [];
         if (!journal) return `Business Central holds no journal ${codeOf(p) || p.journal}`;
-        const pending = entity === "customerPayments"
-          ? await journalLines("customerPaymentJournals", journal, "customerPayments")
-          : await journalLines("journals", journal, "journalLines");
+        const pending = await journalLines("journals", journal, "journalLines");
         if (typeof pending === "string") return pending;
         const ours = pending.filter((r) => r.documentNumber === number);
         if (ours.length > 0) return [draftEntryRemote(ours, p, number, invoiceId)];

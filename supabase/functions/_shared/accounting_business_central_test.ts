@@ -109,7 +109,7 @@ function company(
     generalLedgerEntries: [],
   };
   const calls: { method: string; path: string; headers: Record<string, string>; body?: unknown }[] = [];
-  const st: { writes: number; limitAfter?: number; postAnswer: string } = {
+  const st: { writes: number; limitAfter?: number; postAnswer: string; unreadableJournal?: string } = {
     writes: 0,
     limitAfter: opts.limitAfter,
     postAnswer: opts.postAnswer ?? "posted",
@@ -222,6 +222,9 @@ function company(
       if (one) {
         const doc = held[one[1]].find((d) => d.id === one[2]);
         return doc ? Response.json(doc) : problem(404, "BadRequest_NotFound", "not found");
+      }
+      if (rest === "customerPaymentJournals(pay-bq)/customerPayments" && st.unreadableJournal === payJournal) {
+        return problem(500, "Internal", "the journal could not be read");
       }
       if (rest === "customerPaymentJournals(pay-bq)/customerPayments") {
         return list(where(held.customerPayments.filter((r) => (r.journal ?? "pay-bq") === payJournal), url));
@@ -750,4 +753,46 @@ Deno.test("a payment lying in the bank's journal from before is not entered a se
   assertEquals((await run(s, log, [receiptOn(invoice, { cash: 6000 })], { maps: tillMaps })).statuses, ["conflict"]);
   assertEquals(s.held.customerPayments.length, 1);
   assert(errorOf(log).includes("the customer payment journal BQ already holds it"), errorOf(log));
+});
+
+/** [tillMaps] with the drawer mapped to the account [number] since. */
+const drawerOn = (number: string) => tillMaps.map((m) => m.key === "cash" ? { ...m, remoteCode: number } : m);
+
+Deno.test("a payment still waiting in the journal of the account mapped before is not entered a second time", async () => {
+  // The fourth write, the payment, gets no answer: its line waits in KA.
+  const s = company({ loseWrite: 4 });
+  const log = new Log();
+  const paid = receiptOn(invoice, { cash: 6000 });
+  assertEquals((await run(s, log, [invoice, paid], { maps: tillMaps })).statuses, ["acknowledged", "conflict"]);
+  // The drawer is mapped to the account of another journal since, and then to one without a journal.
+  for (const number of ["1361", "1460"]) {
+    assertEquals((await run(s, log, [paid], { maps: drawerOn(number) })).statuses, ["conflict"]);
+    assertEquals(s.held.customerPayments.map((r) => r.journal), ["pay-ka"]);
+    assert(errorOf(log).includes("the customer payment journal KA already holds it"), errorOf(log));
+  }
+  // Mapped as before, the same line is posted.
+  assertEquals((await run(s, log, [paid], { maps: tillMaps })).statuses, ["acknowledged"], errorOf(log));
+});
+
+Deno.test("a posted payment is found though no journal takes its account today", async () => {
+  // The fifth write, the journal's post, gets no answer: the payment is posted.
+  const s = company({ loseWrite: 5 });
+  const log = new Log();
+  const paid = receiptOn(invoice, { cash: 6000 });
+  assertEquals((await run(s, log, [invoice, paid], { maps: tillMaps })).statuses, ["acknowledged", "conflict"]);
+  const before = writes(s).length;
+  assertEquals((await run(s, log, [paid], { maps: drawerOn("1460") })).statuses, ["acknowledged"], errorOf(log));
+  assertEquals(writes(s).length, before);
+});
+
+Deno.test("a payment journal that cannot be read is a failed readback, never a payment that is not there", async () => {
+  const s = company({ loseWrite: 4 });
+  const log = new Log();
+  const paid = receiptOn(invoice, { cash: 6000 });
+  await run(s, log, [invoice, paid], { maps: tillMaps });
+  s.st.unreadableJournal = "pay-ka";
+  const before = writes(s).length;
+  assertEquals((await run(s, log, [paid], { maps: drawerOn("1361") })).statuses, ["conflict"]);
+  assertEquals(writes(s).length, before);
+  assert(errorOf(log).includes("readback failed"), errorOf(log));
 });
