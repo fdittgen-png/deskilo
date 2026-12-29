@@ -264,6 +264,27 @@ void main() {
     expect(find.byKey(const ValueKey('order-payment-method')), findsNothing);
   });
 
+  testWidgets('an invoice whose rest was given up says what was paid and what was given up, and never paid', (tester) async {
+    final (orders, _, workspaceId) = await _open(tester, const CustomerOrdersScreen());
+    orders
+      ..seedConfirmed(workspaceId, subjectId: 'c-1', lines: const [_mugs], orderedOn: DateTime(2026, 12, 20))
+      ..seedInvoicedLast(workspaceId, 'INV-2026-0012', paidMinor: 1000, givenUpMinor: 1400);
+    ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).invalidate(customerOrdersProvider(workspaceId));
+    await _settle(tester);
+    final chip = find.byWidgetPredicate(
+      (w) => w is StatusChip && w.label.contains('10.00') && w.label.contains('14.00') && w.label.contains('given up'),
+    );
+    expect(chip, findsOneWidget, reason: 'both amounts, as money of the order');
+    expect(find.text(_en.invoicingStatusPaidUndated), findsOneWidget, reason: 'only the order that was paid in full');
+  });
+
+  test('the payment of an order reads what was given up; a server without it says nothing of it', () {
+    final now = _payment({'state': 'given_up', 'paid_minor': 4000, 'open_minor': 0, 'given_up_minor': 6000});
+    expect((now.state, now.paidMinor, now.openMinor, now.givenUpMinor), (OrderPaymentState.givenUp, 4000, 0, 6000));
+    expect(_payment({'state': 'paid', 'paid_minor': 4000}).givenUpMinor, 0);
+    expect(_payment({'state': 'a_word_of_later'}).state, OrderPaymentState.none, reason: 'never paid by a guess');
+  });
+
   testWidgets('a cancelled invoice reads as cancelled, one credited whole as credited, and neither as unpaid', (tester) async {
     final (orders, _, workspaceId) = await _open(tester, const CustomerOrdersScreen());
     orders

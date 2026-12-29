@@ -11,8 +11,7 @@ declare
 begin
   select i.number, public.invoice_still_due_cents(i.id) as due into v
     from public.order_deposits_standing(p_order.id, p_order.origin_quote_id) d join public.invoices i on i.id = d.invoice_id
-   where public.invoice_settled_cents(i.id) < i.total_cents
-     and public.invoice_still_due_cents(i.id) > 0
+   where public.invoice_still_due_cents(i.id) > 0 -- a rest that was given up holds nothing
    order by d.asked_at limit 1;
   if v.number is not null then
     perform public.refuse('DKQ23', jsonb_build_object('number', v.number, 'due_minor', v.due), 'a deposit of this order is unpaid');

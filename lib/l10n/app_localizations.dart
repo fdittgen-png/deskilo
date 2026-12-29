@@ -590,11 +590,53 @@ abstract class AppLocalizations {
   /// **'It is withdrawn.'**
   String get absenceWithdrawn;
 
+  /// a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected
+  ///
+  /// In en, this message translates to:
+  /// **'Assistants and connected apps'**
+  String get accessAssistants;
+
+  /// under the line that opens the page of assistants and connected apps
+  ///
+  /// In en, this message translates to:
+  /// **'See the ones you have connected.'**
+  String get accessAssistantsHint;
+
+  /// under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Besides you: {people}.'**
+  String accessBesidesYou(String people);
+
+  /// title of a line in the panel Who can see my data: the records kept about the reader as a client
+  ///
+  /// In en, this message translates to:
+  /// **'Client records'**
+  String get accessKindClientRecords;
+
   /// Shown as a title in access sheet (calendar), and 1 other place.
   ///
   /// In en, this message translates to:
   /// **'Price negotiations'**
   String get accessKindNegotiations;
+
+  /// title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Billing documents: access given'**
+  String get accessKindOutside;
+
+  /// title of a line in the panel Who can see my data: employment and pay
+  ///
+  /// In en, this message translates to:
+  /// **'Employment and pay'**
+  String get accessKindPay;
+
+  /// title of a line in the panel Who can see my data: address, contact details, birthday
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get accessKindPersonal;
 
   /// #914 managed profile access: accessKindProfile
   ///
@@ -620,23 +662,23 @@ abstract class AppLocalizations {
   /// **'Who accessed your data'**
   String get accessLogTitle;
 
-  /// #718/#719 - calendar hub
+  /// under a kind of data in the panel Who can see my data: nobody but the reader can read it
   ///
   /// In en, this message translates to:
-  /// **'nobody else'**
-  String get accessNobodyElse;
+  /// **'Only you.'**
+  String get accessOnlyYou;
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow
+  ///
+  /// In en, this message translates to:
+  /// **'The records kept about you as a client. {who} A later appointment can add somebody.'**
+  String accessRuleClientRecords(String who);
 
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
   /// **'You, the member who acted, and the admins.'**
   String get accessRuleEvents;
-
-  /// #718/#719 - calendar hub
-  ///
-  /// In en, this message translates to:
-  /// **'You, and those with the finance permission: {people}.'**
-  String accessRuleFinances(String people);
 
   /// #914 access rule: profile
   ///
@@ -653,14 +695,26 @@ abstract class AppLocalizations {
   /// Shown as the line under a title in access sheet (calendar). Placeholders: {people} (String).
   ///
   /// In en, this message translates to:
-  /// **'You, the owners and the finance admins: {people}. Every read by someone else is on the record below.'**
-  String accessRuleNegotiations(String people);
+  /// **'{who} Every read by someone else is on the record below.'**
+  String accessRuleNegotiations(String who);
 
-  /// #718/#719 - calendar hub
+  /// the people who were given access to the reader's billing documents, by name
   ///
   /// In en, this message translates to:
-  /// **'Only you.'**
-  String get accessRuleReminders;
+  /// **'Given access to your billing documents: {people}.'**
+  String accessRuleOutside(String people);
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)
+  ///
+  /// In en, this message translates to:
+  /// **'The terms of your employment and your pay. {who}'**
+  String accessRulePay(String who);
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)
+  ///
+  /// In en, this message translates to:
+  /// **'Your address, contact details or birthday. {who}'**
+  String accessRulePersonal(String who);
 
   /// #718/#719 - calendar hub
   ///
@@ -48466,6 +48520,18 @@ abstract class AppLocalizations {
   /// **'On hold: no reminder goes out until you release it'**
   String get invoicePageNowHold;
 
+  /// the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval
+  ///
+  /// In en, this message translates to:
+  /// **'A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.'**
+  String get invoicePageNowPartWaits;
+
+  /// the invoice page's line on what is awaited now: the first payment of an invoice waits for its approval
+  ///
+  /// In en, this message translates to:
+  /// **'A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.'**
+  String get invoicePageNowPaymentWaits;
+
   /// #3587 R1-d story's now line
   ///
   /// In en, this message translates to:
@@ -50296,12 +50362,6 @@ abstract class AppLocalizations {
   /// **'No group'**
   String get itemGroupAssignNone;
 
-  /// #4361 G12 item groups: itemGroupAssignTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Group of {item}'**
-  String itemGroupAssignTitle(String item);
-
   /// #4361 G12 item groups: itemGroupClose
   ///
   /// In en, this message translates to:
@@ -50403,6 +50463,12 @@ abstract class AppLocalizations {
   /// **'Default home zone'**
   String get itemGroupHomeZone;
 
+  /// An item whose name the server did not send.
+  ///
+  /// In en, this message translates to:
+  /// **'An item'**
+  String get itemGroupItemUnnamed;
+
   /// #4366 item groups: the till parameters
   ///
   /// In en, this message translates to:
@@ -50426,24 +50492,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum age for a sale'**
   String get itemGroupMinAge;
-
-  /// #4361 G12 item groups: itemGroupMove
-  ///
-  /// In en, this message translates to:
-  /// **'Move'**
-  String get itemGroupMove;
-
-  /// #4361 G12 item groups: itemGroupMoveReaches
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Moving it changes 1 setting.} other{Moving it changes {count} settings.}}'**
-  String itemGroupMoveReaches(int count);
-
-  /// #4361 G12 item groups: itemGroupMoved
-  ///
-  /// In en, this message translates to:
-  /// **'The item is in its new group.'**
-  String get itemGroupMoved;
 
   /// #4361 G12 item groups: itemGroupName
   ///
@@ -50534,6 +50582,12 @@ abstract class AppLocalizations {
   /// **'A sub-group cannot have sub-groups.'**
   String get itemGroupReasonDepth;
 
+  /// Why an item cannot change: stands after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'its packs are counted in another kind of unit'**
+  String get itemGroupReasonDimension;
+
   /// #4361 G12 item groups: itemGroupReasonGroupUnknown
   ///
   /// In en, this message translates to:
@@ -50569,6 +50623,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This setting cannot be given its own value.'**
   String get itemGroupReasonNotOverridable;
+
+  /// Why an item cannot change, for a reason of a newer server: stands after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'the server gave no reason this version knows'**
+  String get itemGroupReasonOther;
+
+  /// Why an item cannot change: stands after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'it has a tag per piece, which needs tracking by piece'**
+  String get itemGroupReasonTagPerPiece;
 
   /// #4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)
   ///
@@ -50606,6 +50672,42 @@ abstract class AppLocalizations {
   /// **'No rounding'**
   String get itemGroupRoundingNone;
 
+  /// An item (or a setting) the change cannot reach, and why.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} cannot change: {reason}'**
+  String itemGroupRowCannot(String subject, String reason);
+
+  /// An item (or a setting) that changes, without the values, for whoever may not see the finances.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} changes; the value is shown only to people who may see the finances'**
+  String itemGroupRowChangesHidden(String subject);
+
+  /// An item (or a setting) that keeps its own value although the group changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} keeps its own: {value}'**
+  String itemGroupRowKeeps(String subject, String value);
+
+  /// The same without the value, for whoever may not see the finances.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} keeps its own value'**
+  String itemGroupRowKeepsHidden(String subject);
+
+  /// How many items a long list does not name.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{and 1 more} other{and {count} more}}'**
+  String itemGroupRowsMore(int count);
+
+  /// The button that opens the whole list of items of one setting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show 1} other{Show all {count}}}'**
+  String itemGroupRowsShowAll(int count);
+
   /// #4479 what one sale unit makes of the inventory unit
   ///
   /// In en, this message translates to:
@@ -50641,18 +50743,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set its own'**
   String get itemGroupSetOwn;
-
-  /// #4361 G12 item groups: itemGroupSkippedLine
-  ///
-  /// In en, this message translates to:
-  /// **'{item}: {parameter} ({reason})'**
-  String itemGroupSkippedLine(String item, String parameter, String reason);
-
-  /// #4361 G12 item groups: itemGroupSkippedTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Not reached'**
-  String get itemGroupSkippedTitle;
 
   /// #4361 G12 item groups: itemGroupSoldByWeight
   ///
@@ -50737,6 +50827,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the group’s value'**
   String get itemGroupUseGroup;
+
+  /// Title of the sheet with the settings an item takes from its group and its form has no field for; the item is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group values of {item}'**
+  String itemGroupValuesTitle(String item);
 
   /// #4361 G12 item groups: itemGroupYes
   ///
@@ -63216,6 +63312,12 @@ abstract class AppLocalizations {
   /// **'Received, not yet matched'**
   String get myBusinessReceived;
 
+  /// Me › My businesses: what the business pays back to its customers and what still waits for its approval, beside its amount
+  ///
+  /// In en, this message translates to:
+  /// **'Payout waits for approval'**
+  String get myBusinessRefundWaits;
+
   /// Me › My businesses: the receivables of each business (#4167)
   ///
   /// In en, this message translates to:
@@ -66197,6 +66299,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to the order'**
   String get orderPaymentBack;
+
+  /// an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid, {givenUp} given up'**
+  String orderPaymentGivenUp(String paid, String givenUp);
 
   /// what an order refused for its payment method lacks, inside the sentence that says the order is not complete
   ///
@@ -74540,6 +74648,12 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// state of an invoice in the list of a project: a part was paid and the rest was given up
+  ///
+  /// In en, this message translates to:
+  /// **'Rest given up'**
+  String get projectDocumentGivenUp;
+
   /// button and form title
   ///
   /// In en, this message translates to:
@@ -79693,6 +79807,12 @@ abstract class AppLocalizations {
   /// **'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.'**
   String get quoteDepositDiffers;
 
+  /// the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in part, {amount} given up'**
+  String quoteDepositGivenUp(String amount);
+
   /// deposit on a quote: what the form of a deposit says first
   ///
   /// In en, this message translates to:
@@ -84690,6 +84810,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This purchase ended unpaid: there is nothing to withdraw from.'**
   String get refusalWithdrawEnded;
+
+  /// Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.'**
+  String get refusalWriteoffPaymentWaits;
 
   /// #711 - globalization
   ///
@@ -107370,12 +107496,6 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Stock settings of {item}'**
-  String stockEditItemTitle(String item);
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
   /// **'Your role may look at the stock but not change it.'**
   String get stockEditNoRight;
 
@@ -107427,12 +107547,6 @@ abstract class AppLocalizations {
   /// **'This changed since you opened it. Close it and open it again.'**
   String get stockEditStale;
 
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Kept in stock'**
-  String get stockEditStockable;
-
   /// #4169 the stock editors: a label of the lots and expiry tracking
   ///
   /// In en, this message translates to:
@@ -107457,23 +107571,11 @@ abstract class AppLocalizations {
   /// **'Not tracked'**
   String get stockEditTrackingNone;
 
-  /// #4546 the empty unit picker of an item of a group: the group's unit
-  ///
-  /// In en, this message translates to:
-  /// **'Group: {unit}'**
-  String stockEditUnitGroup(String unit);
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package unit'**
   String get stockEditUnitName;
-
-  /// The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock
-  ///
-  /// In en, this message translates to:
-  /// **'None: the unit of the stock'**
-  String get stockEditUnitNone;
 
   /// #4479 the price of one of an item's units
   ///
@@ -107493,23 +107595,11 @@ abstract class AppLocalizations {
   /// **'A package holds a number of inventory units; a third of a litre is 1 divided by 3.'**
   String get stockEditUnitsHint;
 
-  /// The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
-  ///
-  /// In en, this message translates to:
-  /// **'The item was saved, but its units were not changed.'**
-  String get stockEditUnitsNotSaved;
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package units'**
   String get stockEditUnitsTitle;
-
-  /// The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group
-  ///
-  /// In en, this message translates to:
-  /// **'Use the group\'s'**
-  String get stockEditUseGroupUnit;
 
   /// #4161 empty stock, no filter
   ///
@@ -107757,6 +107847,30 @@ abstract class AppLocalizations {
   /// **'“{name}” already has this code.'**
   String stockItemCodeTakenBy(String name);
 
+  /// Label of a field in the form of an item: what the business pays for one unit of it. The price is worked out from it.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you pay for one?'**
+  String get stockItemCost;
+
+  /// Under the field for the cost of an item, in a business that charges no VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'With VAT. This only serves to work out the price and is not saved.'**
+  String get stockItemCostHelp;
+
+  /// Under the field for the cost of an item, in a business that charges VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Before VAT. This only serves to work out the price and is not saved.'**
+  String get stockItemCostHelpNet;
+
+  /// Above the field for the cost of an item: suppliers sell it at more than one price, so the app takes none by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'This item has several buying prices. Type the one the price is worked out from.'**
+  String get stockItemCostSeveral;
+
   /// #4470 Stock items: tooltip of the button that opens the service editor for the item
   ///
   /// In en, this message translates to:
@@ -107769,17 +107883,17 @@ abstract class AppLocalizations {
   /// **'Change group'**
   String get stockItemEditGroup;
 
+  /// Button on the group card of an item's page: opens the sheet with its tag, its label format and what else its group gives
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group values'**
+  String get stockItemEditGroupValues;
+
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
   ///
   /// In en, this message translates to:
   /// **'Change home place'**
   String get stockItemEditHome;
-
-  /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit units, codes and tracking'**
-  String get stockItemEditSettings;
 
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
   ///
@@ -107792,12 +107906,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit tags'**
   String get stockItemEditTags;
-
-  /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit variants'**
-  String get stockItemEditVariants;
 
   /// #4480 the page of one stock item: the label above one of its facts
   ///
@@ -107888,6 +107996,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.'**
   String stockItemGroupFinances(String services, String finances);
+
+  /// In the form of a stored item, under the group: how many settings the change of its group changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Changing the group changes no setting.} one{Changing the group changes 1 setting.} other{Changing the group changes {count} settings.}}'**
+  String stockItemGroupMoveChanges(int count);
+
+  /// Opens the list of the settings the move to another group changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what changes'**
+  String get stockItemGroupMoveShow;
 
   /// The chosen group was changed or deleted by somebody else while the form of an item was open.
   ///
@@ -108030,6 +108150,18 @@ abstract class AppLocalizations {
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
+  /// **'purchase unit'**
+  String get stockItemPartPurchaseUnit;
+
+  /// One part of an item that a save stored or did not: the reorder point
+  ///
+  /// In en, this message translates to:
+  /// **'reorder point'**
+  String get stockItemPartReorder;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
   /// **'sale unit'**
   String get stockItemPartSaleUnit;
 
@@ -108062,6 +108194,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What does it cost? Enter 0 if it is free.'**
   String get stockItemPriceAsk;
+
+  /// What a proposed price was worked out from, with what it is rounded to end in.
+  ///
+  /// In en, this message translates to:
+  /// **'{sentence}, rounded to end in {ending}'**
+  String stockItemPriceEnding(String sentence, String ending);
+
+  /// Under the price of an item: what the proposed price was worked out from.
+  ///
+  /// In en, this message translates to:
+  /// **'From {cost} with {margin} margin'**
+  String stockItemPriceFrom(String cost, String margin);
+
+  /// Under the price with VAT of an item: what the proposed price was worked out from.
+  ///
+  /// In en, this message translates to:
+  /// **'From {cost} before VAT with {margin} margin and {rate} VAT'**
+  String stockItemPriceFromNet(String cost, String margin, String rate);
+
+  /// What a proposed price was worked out from, with the step it is rounded to.
+  ///
+  /// In en, this message translates to:
+  /// **'{sentence}, rounded to {step}'**
+  String stockItemPriceRounded(String sentence, String step);
+
+  /// Button under the price of an item: puts the proposed price in the place of the one typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the proposal: {price}'**
+  String stockItemPriceUse(String price);
+
+  /// Help under the reorder point of a site in the form of an item.
+  ///
+  /// In en, this message translates to:
+  /// **'When this many or fewer are left, the item is on the list of what to order.'**
+  String get stockItemReorderHelp;
+
+  /// Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Stored now: {quantity}'**
+  String stockItemReorderNow(String quantity);
 
   /// #4480 the page of one stock item: the title of one of its sections
   ///
@@ -108099,12 +108273,6 @@ abstract class AppLocalizations {
   /// **'See every place'**
   String get stockItemSeeWhere;
 
-  /// Under the switch "I sell this" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price
-  ///
-  /// In en, this message translates to:
-  /// **'Switch it on in the details of the item, where its price is asked for.'**
-  String get stockItemSellInDetails;
-
   /// Under how the goods of an item are told apart (lots, expiry), which can no longer be changed; {date} is the day of the first movement of its stock
   ///
   /// In en, this message translates to:
@@ -108116,6 +108284,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock has moved since {date}, so the unit stays.'**
   String stockItemUnitStays(String date);
+
+  /// Page of an item: the button of a use that opens the form at that use
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get stockItemUseChange;
 
   /// A use of an item: it is made of components.
   ///
@@ -108134,6 +108308,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It has batches or a best-before date'**
   String get stockItemUseLots;
+
+  /// Page of an item: no reorder point is set for it
+  ///
+  /// In en, this message translates to:
+  /// **'No reorder point'**
+  String get stockItemUseNoReorder;
 
   /// Under a use that was switched off: what the save does.
   ///
@@ -108165,11 +108345,23 @@ abstract class AppLocalizations {
   /// **'When you save, its sizes and colours are removed. One that has stock cannot be removed.'**
   String get stockItemUseOffVariants;
 
+  /// Page of an item: how much a pack holds, e.g. 1 box = 6 piece
+  ///
+  /// In en, this message translates to:
+  /// **'1 {unit} = {factor} {base}'**
+  String stockItemUsePackHolds(String unit, String factor, String base);
+
   /// A use of an item: it comes in packs, each with its number of pieces and its code.
   ///
   /// In en, this message translates to:
   /// **'In boxes or packs'**
   String get stockItemUsePacks;
+
+  /// Page of an item: how many sizes or colours it has
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 size or colour} other{{count} sizes or colours}}'**
+  String stockItemUseVariantCount(int count);
 
   /// A use of an item: it comes in variants.
   ///
@@ -111395,12 +111587,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a dimension, such as colour or size, first.'**
   String get stockVariantsNoDimensions;
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Variants of {item}'**
-  String stockVariantsTitle(String item);
 
   /// #4161 when a movement happened
   ///

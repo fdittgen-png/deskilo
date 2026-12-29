@@ -3,6 +3,7 @@
 // Saving an item of the stock from its form. A new item is one command. A change goes through the commands the
 // business already has (its service, its stock settings, its sale unit, its home place), each only when its part
 // changed. When one is refused after another went through, what is saved is remembered and only the rest is sent next.
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/failure/item_column.dart';
 import '../../../core/ids/request_id.dart';
@@ -60,6 +61,7 @@ class StockItemSave {
     this.groups,
     this.compositions,
     this._compositionRevision = 0,
+    this.reorder,
   });
 
   final StockServiceCreator services;
@@ -72,6 +74,9 @@ class StockItemSave {
 
   /// What items are made of; null where that is not used.
   final ItemCompositions? compositions;
+
+  /// When the item is ordered again; null where that is not used.
+  final StockItemReorderSave? reorder;
 
   /// The revision of the components as they were read; 0 for none.
   int _compositionRevision;
@@ -135,10 +140,11 @@ class StockItemSave {
       // held back until its last part, whatever else is sent before
       final sending = part == StockItemPart.settings && values.saleLast(_stored!) ? values.heldBack : values;
       try {
-        await _send(part, sending);
+        // after a part that went through, a part the server stopped is not "nothing was saved"
+        await (saved.isEmpty ? _send(part, sending) : afterFirstWrite(() => _send(part, sending)));
       } on StockConfigStale {
         _requests.remove(part);
-        moved = await _readMoved(part);
+        part == StockItemPart.reorder ? await readReorder() : moved = await _readMoved(part);
         rethrow;
       } on StockConfigFailure {
         // a refusal is an answer: the next try is a new request
@@ -163,6 +169,20 @@ class StockItemSave {
     _config = config;
     _stored = _withSettings(_stored!, config);
   }
+
+  /// Reads the reorder points of the item again; from then on they are changed from that. False when they cannot be read, and
+  /// then the next save is refused as this one was.
+  Future<bool> readReorder() => guardRead<bool>(
+    domain: 'stock',
+    message: 'the reorder points of an item could not be read again',
+    read: () async {
+      await reorder!.read(workspaceId, itemId!);
+      final stored = _stored, more = stored?.more;
+      if (stored != null && more != null) _stored = stored.withMore(more.copyWith(reorder: reorderValuesOf(reorder!.points)));
+      return true;
+    },
+    fallback: (_) => false,
+  );
 
   /// What somebody else made of the settings, read again and from now on what the item is changed from; null when they
   /// cannot be read, and then the next save is refused as this one was.
@@ -206,7 +226,7 @@ class StockItemSave {
     );
   }
 
-  /// [values] with the unit, the barcode, the sale unit and whether it is sold and bought as [config] has them.
+  /// [values] with the unit, the barcode, the units of selling and buying and whether it is sold and bought as [config] has them.
   static StockItemValues _withSettings(StockItemValues values, StockItemConfig config) => StockItemValues(
     name: values.name,
     priceCents: values.priceCents,
@@ -216,6 +236,7 @@ class StockItemSave {
     home: values.home,
     description: values.description,
     saleUnit: config.ownSale?.unit ?? '',
+    purchaseUnit: config.ownPurchase?.unit ?? '',
     sellable: config.sellable,
     purchasable: config.purchasable,
     more: values.more?.copyWith(settings: StockItemMore.of(config, barcode: itemBarcode(config))),
@@ -306,17 +327,22 @@ class StockItemSave {
           requestId: _request(part, values.more!.componentWords),
           parts: parts,
         );
-      case StockItemPart.saleUnit:
+      case StockItemPart.saleUnit || StockItemPart.purchaseUnit:
         final config = await _settings(item);
-        final unit = values.saleUnit;
+        final selling = part == StockItemPart.saleUnit;
+        final unit = selling ? values.saleUnit : values.purchaseUnit;
+        final change = UnitChange.to(unit.isEmpty ? null : OwnUnit(unit: unit));
         await commands.saveItemUnits(
           workspaceId,
           itemId: item,
           expectedRevision: config.revision,
           requestId: _request(part, unit),
-          change: ItemUnitsChange(sale: UnitChange.to(unit.isEmpty ? null : OwnUnit(unit: unit))),
+          change: selling ? ItemUnitsChange(sale: change) : ItemUnitsChange(purchase: change),
         );
         _config = null;
+      case StockItemPart.reorder:
+        final site = values.reorderSite(stored)!, said = values.more!.reorder[site]!;
+        await _port(reorder).send(workspaceId, item, site, said, _request(part, (site, said, reorder!.points[site]?.revision)));
       case StockItemPart.home:
         await registry.setHome(workspaceId, itemId: item, variantId: null, placeId: values.home, requestId: _request(part, values.home));
     }

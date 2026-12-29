@@ -24,12 +24,7 @@ AS $function$
       select jsonb_agg(jsonb_build_object(
                'invoice_id', i.id, 'number', i.number, 'member_id', i.member_id, 'customer', i.member_name,
                'receipt_id', p.receipt_id, 'amount_cents', p.amount_cents,
-               -- nothing is owed any more on an invoice voided, replaced by a settlement or written off
-               'still_due_cents', case
-                  when i.voided_at is not null or i.settled_by_invoice_id is not null
-                    or exists (select 1 from public.invoice_matches m
-                                where m.invoice_id = i.id and m.writeoff_at is not null) then 0
-                  else greatest(public.invoice_still_due_cents(i.id), 0) end,
+               'still_due_cents', public.invoice_still_due_cents(i.id),
                'pending', p.pending,
                'day', public.book_local_day(p.workspace_id, p.matched_at))
                order by p.matched_at, p.id)

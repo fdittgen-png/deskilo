@@ -293,7 +293,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get absenceWithdrawn => 'Es ist zurückgezogen.';
 
   @override
+  String get accessAssistants => 'Assistenten und verbundene Apps';
+
+  @override
+  String get accessAssistantsHint => 'Sehen Sie, welche Sie verbunden haben.';
+
+  @override
+  String accessBesidesYou(String people) {
+    return 'Außer Ihnen: $people.';
+  }
+
+  @override
+  String get accessKindClientRecords => 'Kundenakten';
+
+  @override
   String get accessKindNegotiations => 'Preisverhandlungen';
+
+  @override
+  String get accessKindOutside => 'Abrechnungsunterlagen: erteilter Zugang';
+
+  @override
+  String get accessKindPay => 'Beschäftigung und Vergütung';
+
+  @override
+  String get accessKindPersonal => 'Persönliche Angaben';
 
   @override
   String get accessKindProfile => 'Ihr Profil';
@@ -311,15 +334,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accessLogTitle => 'Wer auf Ihre Daten zugegriffen hat';
 
   @override
-  String get accessNobodyElse => 'niemand sonst';
+  String get accessOnlyYou => 'Nur Sie.';
+
+  @override
+  String accessRuleClientRecords(String who) {
+    return 'Die Akten, die über Sie als Kunde geführt werden. $who Ein späterer Termin kann jemanden hinzufügen.';
+  }
 
   @override
   String get accessRuleEvents => 'Sie, das handelnde Mitglied und die Admins.';
-
-  @override
-  String accessRuleFinances(String people) {
-    return 'Sie und die mit der Finanz-Berechtigung: $people.';
-  }
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -331,12 +354,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nur die Personen in der Unterhaltung — keine Rolle liest eine Unterhaltung, an der sie nicht teilnimmt.';
 
   @override
-  String accessRuleNegotiations(String people) {
-    return 'Sie, die Inhaber und die Finanz-Admins: $people. Jeder Zugriff durch jemand anderen steht unten im Protokoll.';
+  String accessRuleNegotiations(String who) {
+    return '$who Jeder Zugriff durch jemand anderen steht unten im Protokoll.';
   }
 
   @override
-  String get accessRuleReminders => 'Nur Sie.';
+  String accessRuleOutside(String people) {
+    return 'Zugang zu Ihren Abrechnungsunterlagen haben erhalten: $people.';
+  }
+
+  @override
+  String accessRulePay(String who) {
+    return 'Die Bedingungen Ihrer Beschäftigung und Ihre Vergütung. $who';
+  }
+
+  @override
+  String accessRulePersonal(String who) {
+    return 'Ihre Adresse, Ihre Kontaktdaten oder Ihr Geburtstag. $who';
+  }
 
   @override
   String get accessRuleReservations =>
@@ -32217,6 +32252,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Angehalten: keine Mahnung geht hinaus, bis Sie sie freigeben';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Eine weitere Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'Eine Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
+
+  @override
   String get invoicePageNowRefund => 'Der Betrieb schuldet diese Erstattung';
 
   @override
@@ -33450,11 +33493,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupAssignNone => 'Keine Gruppe';
 
   @override
-  String itemGroupAssignTitle(String item) {
-    return 'Gruppe von $item';
-  }
-
-  @override
   String get itemGroupClose => 'Schließen';
 
   @override
@@ -33523,6 +33561,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupHomeZone => 'Standard-Lagerzone';
 
   @override
+  String get itemGroupItemUnnamed => 'Ein Artikel';
+
+  @override
   String get itemGroupKeyColour => 'Farbe der Schnelltaste (#rrggbb)';
 
   @override
@@ -33533,23 +33574,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupMinAge => 'Mindestalter für einen Verkauf';
-
-  @override
-  String get itemGroupMove => 'Verschieben';
-
-  @override
-  String itemGroupMoveReaches(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Das Verschieben ändert $count Einstellungen.',
-      one: 'Das Verschieben ändert 1 Einstellung.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get itemGroupMoved => 'Der Artikel ist in seiner neuen Gruppe.';
 
   @override
   String get itemGroupName => 'Name';
@@ -33621,6 +33645,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Untergruppe kann keine Untergruppen haben.';
 
   @override
+  String get itemGroupReasonDimension =>
+      'seine Packungen zählen in einer anderen Art von Einheit';
+
+  @override
   String get itemGroupReasonGroupUnknown => 'Diese Gruppe gibt es nicht.';
 
   @override
@@ -33643,6 +33671,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für diese Einstellung gibt es keinen eigenen Wert.';
 
   @override
+  String get itemGroupReasonOther =>
+      'der Server nennt keinen Grund, den diese Version kennt';
+
+  @override
+  String get itemGroupReasonTagPerPiece =>
+      'er hat ein Tag je Stück und braucht dafür die Verfolgung je Stück';
+
+  @override
   String get itemGroupReceiveFactor =>
       'Eine Wareneingangseinheit ergibt (der Lagereinheit)';
 
@@ -33662,6 +33698,48 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupRoundingNone => 'Keine Rundung';
 
   @override
+  String itemGroupRowCannot(String subject, String reason) {
+    return '$subject kann sich nicht ändern: $reason';
+  }
+
+  @override
+  String itemGroupRowChangesHidden(String subject) {
+    return '$subject ändert sich; den Wert sieht nur, wer die Finanzen sehen darf';
+  }
+
+  @override
+  String itemGroupRowKeeps(String subject, String value) {
+    return '$subject behält den eigenen Wert: $value';
+  }
+
+  @override
+  String itemGroupRowKeepsHidden(String subject) {
+    return '$subject behält den eigenen Wert';
+  }
+
+  @override
+  String itemGroupRowsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'und $count weitere',
+      one: 'und 1 weiterer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemGroupRowsShowAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $count anzeigen',
+      one: '1 anzeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get itemGroupSaleFactor =>
       'Was eine davon in der Lagereinheit ergibt (Verkauf)';
 
@@ -33679,14 +33757,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupSetOwn => 'Eigene festlegen';
-
-  @override
-  String itemGroupSkippedLine(String item, String parameter, String reason) {
-    return '$item: $parameter ($reason)';
-  }
-
-  @override
-  String get itemGroupSkippedTitle => 'Nicht erreicht';
 
   @override
   String get itemGroupSoldByWeight => 'Nach Gewicht verkauft';
@@ -33730,6 +33800,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupUseGroup => 'Wert der Gruppe verwenden';
+
+  @override
+  String itemGroupValuesTitle(String item) {
+    return 'Etikett und Gruppenwerte von $item';
+  }
 
   @override
   String get itemGroupYes => 'Ja';
@@ -41790,6 +41865,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myBusinessReceived => 'Eingegangen, noch nicht zugeordnet';
 
   @override
+  String get myBusinessRefundWaits => 'Auszahlung wartet auf Freigabe';
+
+  @override
   String get myBusinessRefunds => 'Rückerstattungen an Kunden';
 
   @override
@@ -43682,6 +43760,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Zurück zum Auftrag';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid bezahlt, $givenUp erlassen';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -49325,6 +49408,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesTitle => 'Profile';
 
   @override
+  String get projectDocumentGivenUp => 'Rest erlassen';
+
+  @override
   String get projectMilestoneAccept => 'Abnahme eintragen';
 
   @override
@@ -52654,6 +52740,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Teilweise bezahlt, $amount erlassen';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -56348,6 +56439,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Dieser Kauf endete unbezahlt: Es gibt nichts zu widerrufen.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Eine Zahlung zu dieser Rechnung wartet auf ihre Freigabe. Geben Sie sie zuerst frei oder lehnen Sie sie ab, dann können Sie den Rest erlassen.';
 
   @override
   String get regionalClock => 'Uhr';
@@ -71264,11 +71359,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Lagereinheit';
 
   @override
-  String stockEditItemTitle(String item) {
-    return 'Lagereinstellungen von $item';
-  }
-
-  @override
   String get stockEditNoRight =>
       'Ihre Rolle darf den Bestand ansehen, aber nicht ändern.';
 
@@ -71298,9 +71388,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das hat sich seit dem Öffnen geändert. Schließen und neu öffnen.';
 
   @override
-  String get stockEditStockable => 'Auf Lager geführt';
-
-  @override
   String get stockEditTracking => 'Nachverfolgung';
 
   @override
@@ -71313,15 +71400,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditTrackingNone => 'Nicht verfolgt';
 
   @override
-  String stockEditUnitGroup(String unit) {
-    return 'Gruppe: $unit';
-  }
-
-  @override
   String get stockEditUnitName => 'Verpackungseinheit';
-
-  @override
-  String get stockEditUnitNone => 'Keine: die Einheit des Bestands';
 
   @override
   String get stockEditUnitPrice => 'Preis von einem';
@@ -71335,14 +71414,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Verpackung enthält eine Anzahl Lagereinheiten; ein Drittel Liter ist 1 geteilt durch 3.';
 
   @override
-  String get stockEditUnitsNotSaved =>
-      'Der Artikel wurde gespeichert, seine Einheiten wurden aber nicht geändert.';
-
-  @override
   String get stockEditUnitsTitle => 'Verpackungseinheiten';
-
-  @override
-  String get stockEditUseGroupUnit => 'Die der Gruppe übernehmen';
 
   @override
   String get stockEmpty => 'Es ist noch nichts auf Lager.';
@@ -71487,26 +71559,37 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => 'Was zahlen Sie für eins?';
+
+  @override
+  String get stockItemCostHelp =>
+      'Mit MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'Ohne MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'Dieser Artikel hat mehrere Einkaufspreise. Geben Sie den ein, aus dem der Preis berechnet wird.';
+
+  @override
   String get stockItemEditDetails => 'Artikel bearbeiten';
 
   @override
   String get stockItemEditGroup => 'Gruppe ändern';
 
   @override
-  String get stockItemEditHome => 'Festen Lagerort ändern';
+  String get stockItemEditGroupValues => 'Etikett und Gruppenwerte';
 
   @override
-  String get stockItemEditSettings =>
-      'Einheiten, Codes und Verfolgung bearbeiten';
+  String get stockItemEditHome => 'Festen Lagerort ändern';
 
   @override
   String get stockItemEditSuppliers => 'Lieferantenartikel bearbeiten';
 
   @override
   String get stockItemEditTags => 'Tags bearbeiten';
-
-  @override
-  String get stockItemEditVariants => 'Varianten bearbeiten';
 
   @override
   String get stockItemFactBarcode => 'Barcode';
@@ -71567,6 +71650,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String stockItemGroupFinances(String services, String finances) {
     return 'Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „$services“ und „$finances“ darf, kann sie wählen.';
   }
+
+  @override
+  String stockItemGroupMoveChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Der Wechsel der Gruppe ändert $count Einstellungen.',
+      one: 'Der Wechsel der Gruppe ändert 1 Einstellung.',
+      zero: 'Der Wechsel der Gruppe ändert keine Einstellung.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockItemGroupMoveShow => 'Zeigen, was sich ändert';
 
   @override
   String stockItemGroupMoved(String group) {
@@ -71648,6 +71746,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemPartOnSale => 'dass er zum Verkauf steht';
 
   @override
+  String get stockItemPartPurchaseUnit => 'Einkaufseinheit';
+
+  @override
+  String get stockItemPartReorder => 'Meldebestand';
+
+  @override
   String get stockItemPartSaleUnit => 'Verkaufseinheit';
 
   @override
@@ -71668,6 +71772,40 @@ class AppLocalizationsDe extends AppLocalizations {
       'Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.';
 
   @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, gerundet auf die Endung $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'Aus $cost mit $margin Aufschlag';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'Aus $cost ohne MwSt. mit $margin Aufschlag und $rate MwSt.';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, gerundet auf $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Vorschlag übernehmen: $price';
+  }
+
+  @override
+  String get stockItemReorderHelp =>
+      'Sind nur noch so viele da oder weniger, steht der Artikel auf der Liste zum Nachbestellen.';
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Jetzt gespeichert: $quantity';
+  }
+
+  @override
   String get stockItemSectionGroupTags => 'Gruppe und Tags';
 
   @override
@@ -71686,10 +71824,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemSeeWhere => 'Alle Orte ansehen';
 
   @override
-  String get stockItemSellInDetails =>
-      'Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt.';
-
-  @override
   String stockItemTrackingStays(String date) {
     return 'Der Bestand bewegt sich seit dem $date, deshalb bleibt die Verfolgung.';
   }
@@ -71700,6 +71834,9 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockItemUseChange => 'Ändern';
+
+  @override
   String get stockItemUseComponents => 'Aus anderen Artikeln gemacht';
 
   @override
@@ -71708,6 +71845,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockItemUseLots =>
       'Er hat Chargen oder ein Mindesthaltbarkeitsdatum';
+
+  @override
+  String get stockItemUseNoReorder => 'Kein Meldebestand';
 
   @override
   String get stockItemUseOffComponents =>
@@ -71730,7 +71870,23 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beim Speichern werden die Größen und Farben entfernt. Was Bestand hat, kann nicht entfernt werden.';
 
   @override
+  String stockItemUsePackHolds(String unit, String factor, String base) {
+    return '1 $unit = $factor $base';
+  }
+
+  @override
   String get stockItemUsePacks => 'In Kisten oder Packungen';
+
+  @override
+  String stockItemUseVariantCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Größen oder Farben',
+      one: '1 Größe oder Farbe',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get stockItemUseVariants => 'In Größen oder Farben';
@@ -73861,11 +74017,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockVariantsNoDimensions =>
       'Legen Sie zuerst eine Dimension an, etwa Farbe oder Größe.';
-
-  @override
-  String stockVariantsTitle(String item) {
-    return 'Varianten von $item';
-  }
 
   @override
   String get stockWhenLabel => 'Wann';

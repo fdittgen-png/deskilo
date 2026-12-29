@@ -19,5 +19,6 @@
   "myBusinessPayablesUnavailable": "No se pudo leer lo que este negocio debe pagar. Eso no significa que no haya nada que pagar.",
   "myBusinessIssued": "Emitida el {date}",
   "myBusinessDetailEmpty": "Ninguna fila.",
-  "myBusinessDetailRefused": "No puede leer estas filas."
+  "myBusinessDetailRefused": "No puede leer estas filas.",
+  "myBusinessRefundWaits": "Devolución a la espera de aprobación"
 }

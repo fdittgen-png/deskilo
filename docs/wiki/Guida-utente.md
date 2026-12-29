@@ -2416,11 +2416,13 @@ Vuole sapere chi può leggere che cosa su di Lei, e chi ha effettivamente guarda
 
 1. Apra [Privacy e dati](https://fdittgen-png.github.io/deskilo/#/privacy).
 2. Tocchi **Chi può vedere i miei dati**. Se appartiene a più attività, apra **Privacy e dati** da Io e scelga prima lì l'attività: il pannello la nomina e risponde per essa, qualunque sia quella aperta.
-3. Legga la regola per ogni categoria, le persone che indica oggi, e **Chi ha consultato i suoi dati**.
+3. Legga ogni riga: di che cosa si tratta e, per nome, le persone che oggi possono leggerlo oltre a Lei. **Solo Lei.** significa che nessun altro può farlo. **Impiego e retribuzione**, **Schede clienti** e **Documenti di fatturazione: accessi concessi** compaiono solo quando La riguardano.
+4. Sotto, legga **Chi ha consultato i suoi dati**. Se l'attività usa assistenti, **Assistenti e app collegate** apre la pagina con quelli che ha collegato.
 
 **Da sapere**
 
 - I suoi dati non vengono mai tracciati né venduti. I ruoli decidono chi li legge, e il server lo fa rispettare.
+- I nomi sono quelli di oggi: un nuovo ruolo o un appuntamento successivo può aggiungere qualcuno.
 - La scheda enuncia la regola; non c'è nulla da attivare. Per scegliere che cosa gli altri membri vedono del suo profilo, usi [Chi mi vede](#scegliere-chi-mi-vede).
 
 **Vedi anche:** [Chi mi vede](#scegliere-chi-mi-vede) · [I suoi dati, i suoi diritti](#i-suoi-dati-i-suoi-diritti)
@@ -4393,7 +4395,7 @@ L'azienda deve del denaro a un cliente per una nota di credito. Lei registra qua
 
 - Il resto rimane aperto. La nota di credito resta in **Pagare i rimborsi** finché tutto è rimborsato. La sua pagina elenca ogni parte con importo, giorno e modalità.
 - DesKilo registra il rimborso, ma non invia il denaro. Faccia il bonifico presso la Sua banca.
-- Può servire l'approvazione di una seconda persona, secondo la regola per **Rimborso** nelle [Regole di validazione](#regole-di-convalida-ambito-per-ambito). Il rimborso conta quando è approvato; fino ad allora non se ne può indicare un altro per questa nota di credito.
+- Può servire l'approvazione di una seconda persona, secondo la regola per **Rimborso** nelle [Regole di validazione](#regole-di-convalida-ambito-per-ambito). Il rimborso conta quando è approvato; fino ad allora non se ne può indicare un altro per questa nota di credito. Nel frattempo la nota di credito resta nell'elenco di quanto devono i clienti, con il rimborso in attesa; ne esce quando tutto è rimborsato.
 - Il limite **Solo oltre questo importo** conta insieme tutte le parti di una nota di credito. Anche una parte piccola richiede quindi l'approvazione appena le parti raggiungono il limite.
 
 **Vedi anche:** [Note di credito](#note-di-credito) · [Tenere l'importo come credito](#tenere-limporto-come-credito)
@@ -4468,6 +4470,8 @@ Il suo cliente ha accettato un preventivo e paga una parte prima che Lei cominci
 **Che cosa dice il preventivo.** Il preventivo mostra **Acconto** con il suo importo e la sua fattura, che si apre da lì. L'ordine lo elenca sotto **Acconti**, con la sua IVA. Sotto si legge come è pagato: non ancora pagato e il giorno di scadenza, pagato in parte e ciò che resta da pagare, **Un pagamento è in attesa di approvazione.** oppure il giorno del pagamento.
 
 **Se non è pagato.** Il resto si può fatturare solo quando l'acconto è pagato per intero. Fino ad allora **Controllare la fattura** dice che cosa manca e offre due vie: **Registra un pagamento**, oppure **Annulla la fattura di acconto** con una nota di credito. Poi fattura il tutto o chiede un altro acconto. Se un pagamento è in attesa di approvazione, prima va approvato.
+
+**Quando il suo resto è abbuonato.** Il cliente ha pagato una parte dell'acconto e **Stralcia il resto** sulla sua fattura è stato approvato. L'ordine nomina allora i due importi, per esempio «40,00 pagati, 60,00 abbuonati», non si chiede più nulla e il resto dell'ordine si può fatturare. La fattura finale detrae l'acconto intero, non solo quanto è stato pagato: la parte abbuonata è una perdita della Sua impresa e il cliente non la deve più.
 
 **Restituirlo.** Finché il resto non è fatturato, emetta una nota di credito sulla fattura di acconto e rimborsi il denaro. Dopo si accredita prima la fattura finale: tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l'acconto. Poi si può accreditare la fattura di acconto.
 
@@ -5056,8 +5060,8 @@ Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, il suo prezzo
 
 Lei vuole cambiare una cosa di un articolo — il prezzo, l’ubicazione, il gruppo — senza aprirne la pagina.
 
-- **Su un telefono**, ogni scheda termina con una fila di chip, ciascuno un’icona e una parola: **Modifica** (nome, prezzo e IVA), **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni**, **Varianti** e **Fornitori**. Faccia scorrere la fila di lato quando non ci sta. Un chip apre lo stesso editor della pagina dell’articolo; tocchi la scheda stessa per aprire la pagina.
-- **Su un tablet tenuto in orizzontale o su un computer**, spunti la casella all’inizio di una riga. La barra sopra la tabella nomina allora l’articolo e offre **Modifica l’articolo**, **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni del magazzino**, **Varianti**, **Articoli del fornitore** e **Apri**. La casella sceglie soltanto l’articolo per la barra; un clic in qualsiasi altro punto della riga apre l’articolo accanto alla lista. Le frecce scorrono le righe, Spazio ne spunta una e Invio la apre; **Annulla la selezione** toglie la spunta. Le stesse azioni sono nel menu di ogni riga: faccia clic sui suoi tre puntini, o con il tasto destro sulla riga.
+- **Su un telefono**, ogni scheda termina con una fila di chip, ciascuno un’icona e una parola: **Modifica** (nome, prezzo e IVA), **Ubicazione**, **Gruppo**, **Tag**, **Varianti** e **Fornitori**. Faccia scorrere la fila di lato quando non ci sta. Un chip apre lo stesso editor della pagina dell’articolo; tocchi la scheda stessa per aprire la pagina.
+- **Su un tablet tenuto in orizzontale o su un computer**, spunti la casella all’inizio di una riga. La barra sopra la tabella nomina allora l’articolo e offre **Modifica l’articolo**, **Ubicazione**, **Gruppo**, **Tag**, **Varianti**, **Articoli del fornitore** e **Apri**. La casella sceglie soltanto l’articolo per la barra; un clic in qualsiasi altro punto della riga apre l’articolo accanto alla lista. Le frecce scorrono le righe, Spazio ne spunta una e Invio la apre; **Annulla la selezione** toglie la spunta. Le stesse azioni sono nel menu di ogni riga: faccia clic sui suoi tre puntini, o con il tasto destro sulla riga.
 - Senza nulla di spuntato, la barra dice *Spunti un articolo per agire su di esso* e offre **Aggiungi un articolo**. La ricerca, l’ubicazione e *Senza ubicazione abituale* stanno alla sua sinistra.
 
 **Da sapere**
@@ -5078,10 +5082,11 @@ Lei vuole tutto ciò che riguarda un articolo in un solo posto, e modificare ogn
 Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia clic sulla sua riga o prema Invio su di essa: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la spunta. L’indirizzo nomina l’articolo aperto: un collegamento o un ricaricamento apre lo stesso, e tornare indietro lo chiude. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
 
 - **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica l’articolo** apre [il modulo con lo stesso nome](#nuovo-articolo-e-modifica-larticolo).
-- **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
-- **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
-- **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
-- **Fatto di**, dove l’azienda lo usa: i componenti di un piatto o di un kit, e quanti se ne possono ancora fare. **Modifica i componenti** li cambia. Legga [Di cosa è fatto un articolo](#di-cosa-è-fatto-un-articolo).
+- **Una scheda per ogni uso**: **Vendo questo articolo**, **Acquisto questo articolo**, **Lo tengo a magazzino**, **Ha lotti o una data di scadenza** e **In scatole o confezioni**. Ognuna mostra ciò che è salvato: il prezzo e l’unità di vendita, l’unità di acquisto, l’ubicazione abituale e il punto di riordino, ogni confezione con il suo prezzo e il suo codice. Un uso che l’articolo non ha dice **No**. Sotto un valore che il gruppo propone sta **Dal gruppo Bevande** o **Valore proprio**. **Modifica** apre [il modulo dell’articolo](#nuovo-articolo-e-modifica-larticolo) in quel punto.
+- **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. Per un articolo si apre il modulo, per una sola taglia una piccola scheda.
+- **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** apre il modulo in quel punto; **Etichetta e valori del gruppo** mostra che cos’altro dà il gruppo e da quando, come l’etichetta e il suo formato; **Modifica i tag** associa o ritira i suoi tag.
+- **In taglie o colori**: le taglie e i colori in vendita, con i loro prezzi. **Modifica** ne aggiunge o li cambia.
+- **Fatto di**, dove l’azienda lo usa: i componenti di un piatto o di un kit, e quanti se ne possono ancora fare. **Modifica** apre il modulo in quel punto, e **Modifica i componenti** sotto una taglia cambia quelli di quella taglia. Legga [Di cosa è fatto un articolo](#di-cosa-è-fatto-un-articolo).
 - **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
 
 **Da sapere**
@@ -5142,7 +5147,7 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 **Che cosa ne fa Lei?** Sotto questi campi ogni uso dell’articolo ha un interruttore. L’uso che Lei attiva apre i suoi campi nello stesso modulo.
 
-- **Lo tengo a magazzino**: il suo posto fisso.
+- **Lo tengo a magazzino**: il suo posto fisso, e quando va riordinato.
 - **Ha lotti o una data di scadenza**: per lotto o per data, e la durata.
 - **In scatole o confezioni**: ogni confezione con la sua quantità, il suo prezzo e il suo codice.
 - **In taglie o colori**: una riga per ogni taglia o colore.
@@ -5154,7 +5159,11 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 **Il prezzo.** Un articolo che Lei vende ne ha bisogno. Se lo lascia vuoto, il modulo chiede: *Quanto costa? Inserisca 0 se è gratuito.* Con 0 l’articolo è gratuito: la lista, la pagina dell’articolo, la cassa e la Sua pagina pubblica dicono **Gratuito**. Una fattura, un preventivo e una ricevuta mostrano l’importo.
 
-**Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo e **Modifica unità, codici e tracciamento** dicono da quando.
+**Un prezzo che il modulo calcola.** Quando il gruppo dell’articolo ha un margine, il modulo chiede **Quanto paga per un pezzo?** e compila il prezzo: ciò che Lei paga, più il margine, arrotondato per eccesso come dice il gruppo. 4,00 € con un margine del 50 % danno 6,00 €. La riga sotto il prezzo dice da dove viene. Se la Sua attività applica l’IVA, inserisca ciò che paga IVA esclusa: il modulo aggiunge l’IVA, 7,20 € al 20 %, perché il Suo prezzo la comprende. Se non la applica, inserisca ciò che paga IVA inclusa, perché non ne recupera nulla. Ciò che inserisce qui serve solo a calcolare il prezzo e non viene salvato. Per un articolo che ha già, il modulo prende il prezzo del Suo fornitore quando ne conosce esattamente uno, altrimenti lo chiede a Lei. Un prezzo inserito da Lei resta, qualunque cosa cambi dopo; **Usa la proposta: 6,00 €** mette l’altro al suo posto. Tutto questo si vede solo con il diritto di gestire i servizi e il diritto di vedere le finanze.
+
+**Quando va riordinato.** Sotto **Lo tengo a magazzino** c’è il **Punto di riordino**: quando ne restano tanti o meno, l’articolo è nella pagina **Riordino**. **Quantità (vuoto: solo segnalare)** dice quanti ordinarne allora. Entrambi valgono per una sede. Se la Sua attività ne ha una sola, i campi sono subito lì; se ne ha più d’una, scelga prima la **Sede**, nessuna è scelta per Lei. Un articolo nuovo prende i due numeri dal suo gruppo, e Lei può inserire i Suoi. Un articolo che ha già mostra ciò che è salvato per ogni sede. Se questa parte non si può salvare, l’articolo è salvato lo stesso: il modulo lo dice, e **Salva** invia solo ciò che manca. Lei vede questi campi se la Sua attività usa i punti di riordino e se ha il diritto di gestire il magazzino.
+
+**Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo dice da quando.
 
 **Un codice già in uso.** Se un altro articolo ha già il codice, il modulo nomina quell’articolo. **Apra** lo mostra sopra il Suo modulo, che mantiene ciò che ha scritto.
 
@@ -5178,7 +5187,7 @@ Vuole dire una volta ciò che una famiglia di articoli ha in comune — quanto d
 
 Apra **Magazzino → Configurazione → Gruppi di articoli** (serve la funzione *Gruppi di articoli* sotto la gestione del magazzino). Un gruppo ha un nome, sta in alto o dentro un altro gruppo (un solo livello di sottogruppi) e porta le impostazioni che sceglie: **tracciamento**, **durata di conservazione**, **modalità tag**, **unità di magazzino**, **conta ogni n giorni**, **età minima** e **venduto a peso**. Un’impostazione lasciata *Non impostato* non è decisa a questo livello.
 
-- **Un articolo segue il suo gruppo finché non ha un valore proprio.** Vale il valore dell’articolo se ce l’ha, altrimenti quello del suo sottogruppo, altrimenti quello del suo gruppo. Apra un articolo in **Magazzino → Articoli** e scelga **Modifica il gruppo** per vedere da dove viene ogni impostazione (*Dal gruppo Bevande dal 3 dic.* o *Valore proprio*), spostarlo in un altro gruppo e restituire un valore proprio con **Usa il valore del gruppo**. Nelle **impostazioni di magazzino** dell’articolo, *Valore proprio* compare accanto a un’impostazione per cui l’articolo mantiene un valore proprio rispetto al suo gruppo (tracciamento, scadenza, unità di inventario).
+- **Un articolo segue il suo gruppo finché non ha un valore proprio.** Vale il valore dell’articolo se ce l’ha, altrimenti quello del suo sottogruppo, altrimenti quello del suo gruppo. Apra un articolo in **Magazzino → Articoli** e scelga **Modifica il gruppo** per spostarlo in un altro gruppo; sotto ogni campo del modulo sta *Dal gruppo Bevande* o *Valore proprio*, e **Usa il valore del gruppo** restituisce un valore proprio. **Etichetta e valori del gruppo**, sulla stessa pagina, mostra ciò per cui il modulo non ha un campo, e da quando il gruppo dà un valore (*Dal gruppo Bevande dal 3 dic.*).
 - **Ogni modifica è mostrata in anteprima.** Salvando un gruppo vede prima cosa raggiunge la modifica: *si applica a 1, 1 mantengono il proprio valore, 0 non sono raggiungibili*. Nulla viene applicato finché non salva una seconda volta; ogni modifica intermedia chiede una nuova anteprima. Un articolo che la modifica non può raggiungere (ad esempio un’unità su un articolo che ha già movimenti) viene elencato, e la modifica del gruppo viene salvata per gli altri.
 - **Proposte e prezzi.** Un gruppo può proporre a un nuovo articolo un'**unità di acquisto predefinita** con il suo fattore (un numero o una frazione come 1/3), un **punto e una quantità di riordino** e una **zona di giacenza**: vengono copiati in un nuovo articolo come punto di partenza e non raggiungono nessun articolo esistente. L'**aliquota IVA**, il **tipo di operazione**, l'**arrotondamento del prezzo** e il **margine obiettivo sul costo** li mostra e li imposta solo chi può gestire i servizi e vedere le finanze; per tutti gli altri non sono né mostrati né modificati da un salvataggio.
 - **Imposta e unità di ricezione.** Un gruppo indica anche l'**IVA alla vendita**, l'**IVA all'acquisto** (ognuna scelta tra le aliquote dell'azienda) e l'**Unità di ricezione delle merci** con il suo fattore. Come le unità del gruppo, sono seguite in diretta: un articolo senza valore proprio legge quello attuale del suo gruppo e lo dice, una modifica del gruppo lo raggiunge subito, e un articolo può prendere il proprio e restituirlo al gruppo. Una nuova riga d'ordine o di fattura per l'articolo parte con quell'aliquota, e una ricezione di merci propone l'unità di ricezione oltre alle unità della riga. Sono mostrate e modificate solo da chi può gestire i servizi e vedere le finanze.
@@ -5197,7 +5206,7 @@ Serve la funzione *Etichette da scaffale e cartellini prezzo* sotto la gestione 
 - **Etichette da scaffale, A4, 2 × 7** ed **Etichette da scaffale, A4, 3 × 8**: un foglio di etichette, creato come PDF e inviato alla stampa o alla condivisione del sistema.
 - **Cartellino prezzo, rotolo da 58 mm** e **Cartellino prezzo, rotolo da 80 mm**: cartellini stampati uno dopo l'altro sulla stampante di cassa di questo dispositivo.
 
-Scelga il formato nella scheda del gruppo (**Formato di etichetta**), o per un articolo in **Modifica il gruppo** (**Formato di etichetta di questo articolo**). Un articolo segue il formato del suo gruppo, a meno che non mantenga il proprio.
+Scelga il formato nella scheda del gruppo (**Formato di etichetta**), o per un articolo in **Etichetta e valori del gruppo** sulla sua pagina (**Formato di etichetta di questo articolo**). Un articolo segue il formato del suo gruppo, a meno che non mantenga il proprio.
 
 Per stampare, apra **Magazzino → Articoli** e scelga **Stampare etichette**. Selezioni gli articoli (o **Tutti quelli mostrati**), imposti le copie di ciascuno (una per impostazione predefinita) e controlli il **Formato di questa stampa**: parte dal formato che ha la maggior parte degli articoli selezionati. **Anteprima** mostra le etichette come verranno stampate — le pagine A4 nella griglia del formato, o i cartellini alla larghezza del rotolo — e **Stampare** le stampa.
 
@@ -5523,7 +5532,7 @@ Vendete merci che portano un'etichetta, una per pezzo o una per lotto, e volete 
 
 Lei decide se un tag su un articolo indica un lotto o un singolo pezzo, e che cosa conta una lettura massiva.
 
-Con la funzione *Tag* attiva, un articolo ha una **modalità del tag**, impostata sul suo gruppo e mantenuta dall'articolo finché non ha un valore proprio. Apra le impostazioni di gruppo di un articolo (**Modifica il gruppo** sulla sua pagina in **Magazzino → Articoli**) e legga **Etichetta su questo articolo**: dice da dove viene il valore (*Da Bevande dal 3 dic.* oppure *Valore proprio*), permette di dare all'articolo un valore proprio, e **Usa il valore del gruppo** lo restituisce.
+Con la funzione *Tag* attiva, un articolo ha una **modalità del tag**, impostata sul suo gruppo e mantenuta dall'articolo finché non ha un valore proprio. Apra i valori di gruppo di un articolo (**Etichetta e valori del gruppo** sulla sua pagina in **Magazzino → Articoli**) e legga **Etichetta su questo articolo**: dice da dove viene il valore (*Da Bevande dal 3 dic.* oppure *Valore proprio*), permette di dare all'articolo un valore proprio, e **Usa il valore del gruppo** lo restituisce.
 
 - **Nessun tag.** L'articolo non porta tag.
 - **Un tag per lotto.** Un tag indica un lotto o una confezione: una cassa, un secchio, uno scatolone. Leggerlo conta un lotto, mai un pezzo.
@@ -10445,6 +10454,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 - Se la pagina dice che il cliente non ha un indirizzo, o che un indirizzo non è completo, **Inserisci l'indirizzo e-mail** apre la scheda in cui si inserisce. Un cliente con un account tiene aggiornato da sé il proprio indirizzo.
 - Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](#a-che-cosa-serve-uno-spazio-di-prova).
 - Sospesa, nessun sollecito parte finché non la riattiva.
+- Finché un altro pagamento attende l'approvazione, nessun sollecito parte, né condiviso né via e-mail, e **Stralcia il resto** non è proposto. La pagina dice perché. Rifiuti il pagamento, e tornano entrambi.
 - La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai. Se la sua merce è uscita, l'annullamento chiede dove si trova: veda [La merce di una fattura annullata](#la-merce-di-una-fattura-annullata).
 - Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**. Solo chi può deciderlo adesso ha questi pulsanti; gli altri leggono **Attende una seconda approvazione**.
 - **Regole fiscali applicate**, ripiegato sotto gli importi, nomina le regole fiscali datate con cui è stata fatta la fattura o la nota di credito: la regola, il giorno in cui inizia la sua versione e il giorno per cui è stata letta. Una nota di credito nomina quelle della fattura che corregge. Un documento più vecchio non ha questa parte. Per stampare le righe, metta il campo `tax_rules` nel suo modello di fattura; nessun modello pronto le stampa.

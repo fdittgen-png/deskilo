@@ -28,7 +28,10 @@ enum OrderPaymentState {
   voided('void'),
 
   /// Credit notes that stand reach the invoice's total: nothing is owed on it.
-  credited('credited');
+  credited('credited'),
+
+  /// Part of the invoice was paid and the rest given up: nothing is asked for any more, and it was not paid in full.
+  givenUp('given_up');
 
   const OrderPaymentState(this.wire);
 
@@ -101,6 +104,7 @@ class OrderPayment {
     this.invoiceId,
     this.paidMinor = 0,
     this.openMinor = 0,
+    this.givenUpMinor = 0,
     this.advanceMinor = 0,
     this.advancePendingMinor = 0,
     this.advances = const [],
@@ -115,6 +119,8 @@ class OrderPayment {
       invoiceId: r.stringOrNull('invoice_id'),
       paidMinor: r.intOrNull('paid_minor') ?? 0,
       openMinor: r.intOrNull('open_minor') ?? 0,
+      // a server before the one balance does not say it
+      givenUpMinor: r.intOrNull('given_up_minor') ?? 0,
       // a server before the advances sends none of the three
       advanceMinor: r.intOrNull('advance_minor') ?? 0,
       advancePendingMinor: r.intOrNull('advance_pending_minor') ?? 0,
@@ -136,6 +142,9 @@ class OrderPayment {
 
   /// What is still open on the invoice, in its minor units.
   final int openMinor;
+
+  /// What of the invoice was given up, in its minor units: neither paid nor open.
+  final int givenUpMinor;
 
   /// What the order's confirmed advances still hold together, in minor units: a credit of the customer.
   final int advanceMinor;

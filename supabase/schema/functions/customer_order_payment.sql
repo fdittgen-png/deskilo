@@ -8,28 +8,22 @@ CREATE OR REPLACE FUNCTION public.customer_order_payment(o customer_orders)
 AS $function$
   select coalesce((
     select jsonb_build_object(
+             -- given up is a word of its own: such an order was never paid, and nothing is asked for it any more
              'state', case when x.voided then 'void'
+                           when x.open_minor > 0 then case when x.paid_minor = 0 then 'unpaid' else 'partly' end
                            when x.credited > 0 and x.owed <= 0 then 'credited'
-                           when x.open_minor <= 0 then 'paid' when x.paid_minor = 0 then 'unpaid' else 'partly' end,
-             'invoice_id', x.invoice_id, 'paid_minor', x.paid_minor, 'open_minor', greatest(x.open_minor, 0))
-      from (select v.id as invoice_id, v.voided_at is not null as voided, c.credited, w.owed, p.paid as paid_minor,
-                   case when v.voided_at is not null
-                             or (m.status = 'confirmed' and (m.resolution <> 'under_accepted' or m.writeoff_at is not null))
-                        then 0 else w.owed - p.paid end as open_minor
+                           when x.given_up > 0 then 'given_up' else 'paid' end,
+             'invoice_id', x.invoice_id, 'paid_minor', x.paid_minor, 'open_minor', x.open_minor, 'given_up_minor', x.given_up)
+      from (select v.id as invoice_id, v.voided_at is not null as voided, b.credited, b.total as owed, b.given_up,
+                   -- an overpayment pays what is owed, no more
+                   case when v.voided_at is null then greatest(least(b.paid, b.total), 0) else 0 end as paid_minor,
+                   -- a payment that waits for its approval has paid nothing yet: it is open
+                   case when v.voided_at is null then greatest(b.total - b.paid - b.given_up, 0) else 0 end as open_minor
               from public.customer_order_invoicings i
               join public.invoices v on v.id = i.invoice_id
-              left join public.invoice_matches m on m.invoice_id = v.id
-              -- a credit note's total is negative; one that was itself cancelled credits nothing
-              cross join lateral (select coalesce(-sum(n.total_cents), 0)::bigint as credited from public.invoices n
-                                   where n.workspace_id = v.workspace_id and n.credit_of_invoice_id = v.id
-                                     and n.voided_at is null) c
-              cross join lateral (select v.total_cents - c.credited as owed) w
-              -- an overpayment pays what is owed, no more
-              cross join lateral (select case when v.voided_at is null and m.status = 'confirmed'
-                                              then greatest(least(m.paid_cents, w.owed), 0)::bigint
-                                              else 0::bigint end as paid) p
+             cross join lateral public.invoice_balance(v.id) b
              where i.order_id = o.id) x),
-    jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0))
+    jsonb_build_object('state', 'none', 'invoice_id', null, 'paid_minor', 0, 'open_minor', 0, 'given_up_minor', 0))
   || (select jsonb_build_object(
                'advance_minor', coalesce(sum(a.left_minor), 0),
                -- one that counts and has no credit yet awaits its confirmation

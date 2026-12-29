@@ -197,6 +197,7 @@ class WizardCloseStep extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final further = ref.watch(furtherPaymentsKnownProvider);
     final payBacks = ref.watch(payBackReadProvider);
     final l10n = context.l10n;
     final plan = wiz.close;
@@ -234,14 +235,20 @@ class WizardCloseStep extends ConsumerWidget {
               child: ListTile(
                 leading: const Icon(Icons.rule_outlined),
                 title: Text(invoice.memberName),
-                subtitle: Text(invoiceLine(wiz, invoice)),
+                subtitle: Text(
+                  further.contains(invoice.id)
+                      ? l10n.refusalWriteoffPaymentWaits
+                      : invoiceLine(wiz, invoice),
+                ),
                 trailing: FilledButton.tonal(
                   key: ValueKey('wizard-writeoff-${invoice.id}'),
-                  onPressed: () async {
-                    await requestInvoiceWriteoffDialog(context, ref, invoice);
-                    controller
-                        .bump((t) => t.copyWith(writeoffs: t.writeoffs + 1));
-                  },
+                  onPressed: further.contains(invoice.id)
+                      ? null
+                      : () async {
+                          await requestInvoiceWriteoffDialog(context, ref, invoice);
+                          controller
+                              .bump((t) => t.copyWith(writeoffs: t.writeoffs + 1));
+                        },
                   child: Text(l10n.wizardWriteoff),
                 ),
               ),

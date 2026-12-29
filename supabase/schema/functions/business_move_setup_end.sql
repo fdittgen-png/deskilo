@@ -9,7 +9,16 @@ AS $function$
 begin
   delete from public.invitations where workspace_id = any (p_rooms) and created_by = p_who and redeemed_at is null;
   update public.remote_link_invitations set revoked_at = now(), ticket_secret_id = null
-   where workspace_id = any (p_rooms) and created_by = p_who and used_at is null and revoked_at is null;
+   where workspace_id = any (p_rooms) and created_by = any (p_members) and used_at is null and revoked_at is null;
+  update public.billing_party_link_codes set revoked_at = now()
+   where workspace_id = any (p_rooms) and created_by = any (p_members) and used_at is null and revoked_at is null;
+  update public.till_terminal_codes set cancelled_at = now()
+   where workspace_id = any (p_rooms) and created_by = any (p_members) and claimed_at is null and cancelled_at is null;
+  -- an accounting service is reached with the account of whoever connected it
+  perform public.clear_accounting_credentials(c.id) from public.accounting_connections c
+   where c.workspace_id = any (p_rooms) and c.connected_by_member_id = any (p_members) and c.revoked_at is null;
+  update public.accounting_connections set status = 'revoked', status_detail = '', revoked_at = now()
+   where workspace_id = any (p_rooms) and connected_by_member_id = any (p_members) and revoked_at is null;
   update public.billing_access_grants set revoked_at = now(), revoked_by_user_id = auth.uid(), revoke_reason = 'the membership was ended'
    where workspace_id = any (p_rooms) and p_who in (inviter_user_id, principal_user_id) and revoked_at is null;
   delete from public.push_endpoints where member_id = any (p_members);

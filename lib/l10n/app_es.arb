@@ -107,7 +107,40 @@
   "absenceWithdraw": "Retirar",
   "absenceWithdrawLead": "Ya no falta esos días.",
   "absenceWithdrawn": "Está retirado.",
+  "accessAssistants": "Asistentes y aplicaciones conectadas",
+  "@accessAssistants": {
+    "description": "a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected"
+  },
+  "accessAssistantsHint": "Vea cuáles ha conectado.",
+  "@accessAssistantsHint": {
+    "description": "under the line that opens the page of assistants and connected apps"
+  },
+  "accessBesidesYou": "Además de usted: {people}.",
+  "@accessBesidesYou": {
+    "description": "under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKindClientRecords": "Expedientes de clientes",
+  "@accessKindClientRecords": {
+    "description": "title of a line in the panel Who can see my data: the records kept about the reader as a client"
+  },
   "accessKindNegotiations": "Negociaciones de precios",
+  "accessKindOutside": "Documentos de facturación: acceso concedido",
+  "@accessKindOutside": {
+    "description": "title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own"
+  },
+  "accessKindPay": "Empleo y remuneración",
+  "@accessKindPay": {
+    "description": "title of a line in the panel Who can see my data: employment and pay"
+  },
+  "accessKindPersonal": "Datos personales",
+  "@accessKindPersonal": {
+    "description": "title of a line in the panel Who can see my data: address, contact details, birthday"
+  },
   "accessKindProfile": "su perfil",
   "@accessKindProfile": {
     "description": "#914 managed profile access: accessKindProfile"
@@ -135,22 +168,22 @@
   "@accessLogTitle": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessNobodyElse": "nadie más",
-  "@accessNobodyElse": {
-    "description": "#718/#719 - calendar hub"
+  "accessOnlyYou": "Solo usted.",
+  "@accessOnlyYou": {
+    "description": "under a kind of data in the panel Who can see my data: nobody but the reader can read it"
+  },
+  "accessRuleClientRecords": "Los expedientes que se llevan sobre usted como cliente. {who} Una cita posterior puede añadir a alguien.",
+  "@accessRuleClientRecords": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleEvents": "Usted, el miembro que actuó y los admins.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
-  },
-  "accessRuleFinances": "Usted y quienes tienen el permiso de finanzas: {people}.",
-  "@accessRuleFinances": {
-    "description": "#718/#719 - calendar hub",
-    "placeholders": {
-      "people": {
-        "type": "String"
-      }
-    }
   },
   "accessRuleManagedProfile": "Mientras este perfil se gestionó para usted: {people}. Cada consulta o cambio por alguno de ellos consta abajo.",
   "@accessRuleManagedProfile": {
@@ -165,10 +198,33 @@
   "@accessRuleMessages": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessRuleNegotiations": "Usted, los propietarios y los admins de finanzas: {people}. Cada lectura por otra persona queda registrada abajo.",
-  "accessRuleReminders": "Solo usted.",
-  "@accessRuleReminders": {
-    "description": "#718/#719 - calendar hub"
+  "accessRuleNegotiations": "{who} Cada lectura por otra persona queda registrada abajo.",
+  "accessRuleOutside": "Han recibido acceso a sus documentos de facturación: {people}.",
+  "@accessRuleOutside": {
+    "description": "the people who were given access to the reader's billing documents, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePay": "Las condiciones de su empleo y su remuneración. {who}",
+  "@accessRulePay": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePersonal": "Su dirección, sus datos de contacto o su cumpleaños. {who}",
+  "@accessRulePersonal": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleReservations": "Todos los miembros del espacio — el plano muestra la ocupación a todos.",
   "@accessRuleReservations": {
@@ -16246,6 +16302,11 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "Otro pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "Un pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.",
   "invoicePageNowRefund": "La empresa debe este reembolso",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -17216,7 +17277,6 @@
   "itemCompositionWasteOnTop": "{quantity}, más {percent} de merma",
   "itemCompositionWhole": "Todo el artículo",
   "itemGroupAssignNone": "Sin grupo",
-  "itemGroupAssignTitle": "Grupo de {item}",
   "itemGroupClose": "Cerrar",
   "itemGroupConfirm": "Compruebe lo que alcanza y guarde de nuevo para aplicarlo.",
   "itemGroupCountEvery": "Contar cada (días)",
@@ -17248,6 +17308,7 @@
   "@itemGroupHomeZone": {
     "description": "#4361 G12 proposals: the home zone a group proposes to an item"
   },
+  "itemGroupItemUnnamed": "Un artículo",
   "itemGroupKeyColour": "Color de la tecla rápida (#rrggbb)",
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
@@ -17261,9 +17322,6 @@
     "description": "#4361 G12 finance parameters of an item group"
   },
   "itemGroupMinAge": "Edad mínima para una venta",
-  "itemGroupMove": "Mover",
-  "itemGroupMoveReaches": "{count, plural, one{Moverlo cambia 1 ajuste.} other{Moverlo cambia {count} ajustes.}}",
-  "itemGroupMoved": "El artículo está en su nuevo grupo.",
   "itemGroupName": "Nombre",
   "itemGroupNo": "No",
   "itemGroupNoParent": "Nivel superior",
@@ -17290,12 +17348,15 @@
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
   },
   "itemGroupReasonDepth": "Un subgrupo no puede tener subgrupos.",
+  "itemGroupReasonDimension": "sus envases se cuentan en otro tipo de unidad",
   "itemGroupReasonGroupUnknown": "Este grupo no existe.",
   "itemGroupReasonHasMovements": "ya tiene movimientos",
   "itemGroupReasonHasSubgroups": "Este grupo tiene subgrupos: elimínelos primero.",
   "itemGroupReasonInUse": "Este grupo lo usan artículos: muévalos primero.",
   "itemGroupReasonNeedsSerial": "Las etiquetas por pieza necesitan seguimiento por pieza.",
   "itemGroupReasonNotOverridable": "Este ajuste no puede tener un valor propio.",
+  "itemGroupReasonOther": "el servidor no dio un motivo que esta versión conozca",
+  "itemGroupReasonTagPerPiece": "lleva una etiqueta por pieza y eso exige el seguimiento por pieza",
   "itemGroupReceiveFactor": "Una unidad recibida equivale a (de la unidad de inventario)",
   "@itemGroupReceiveFactor": {
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
@@ -17320,6 +17381,12 @@
   "@itemGroupRoundingNone": {
     "description": "#4361 G12 finance parameters of an item group"
   },
+  "itemGroupRowCannot": "{subject} no puede cambiar: {reason}",
+  "itemGroupRowChangesHidden": "{subject} cambia; el valor solo lo ve quien puede ver las finanzas",
+  "itemGroupRowKeeps": "{subject} mantiene su propio valor: {value}",
+  "itemGroupRowKeepsHidden": "{subject} mantiene su propio valor",
+  "itemGroupRowsMore": "{count, plural, one{y 1 más} other{y {count} más}}",
+  "itemGroupRowsShowAll": "{count, plural, one{Mostrar 1} other{Mostrar los {count}}}",
   "itemGroupSaleFactor": "Lo que una unidad hace de la unidad de inventario (venta)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
@@ -17344,8 +17411,6 @@
   "@itemGroupSetOwn": {
     "description": "#4479 an item takes its own unit against its group"
   },
-  "itemGroupSkippedLine": "{item}: {parameter} ({reason})",
-  "itemGroupSkippedTitle": "No alcanzados",
   "itemGroupSoldByWeight": "Se vende al peso",
   "itemGroupSupply": "Clase de operación",
   "@itemGroupSupply": {
@@ -17378,6 +17443,7 @@
     "description": "#4479 the group sheet: the units are followed live by the items without their own"
   },
   "itemGroupUseGroup": "Usar el valor del grupo",
+  "itemGroupValuesTitle": "Etiqueta y valores del grupo de {item}",
   "itemGroupYes": "Sí",
   "itemGroupsAdd": "Añadir un grupo",
   "itemGroupsEmpty": "Aún no hay ningún grupo. Un grupo reúne ajustes que sus artículos comparten.",
@@ -21298,6 +21364,7 @@
   "myBusinessPayablesRefused": "Lo que este negocio debe pagar no está disponible para usted.",
   "myBusinessPayablesUnavailable": "No se pudo leer lo que este negocio debe pagar. Eso no significa que no haya nada que pagar.",
   "myBusinessReceived": "Recibido, aún sin conciliar",
+  "myBusinessRefundWaits": "Devolución a la espera de aprobación",
   "myBusinessRefunds": "Reembolsos debidos a clientes",
   "myBusinessRetry": "Reintentar",
   "myBusinessStillOwed": "Aún pendiente",
@@ -22118,6 +22185,18 @@
   "orderPageTitle": "Pedido {number}",
   "orderPaymentAlreadySent": "La respuesta al primer pago enviado se perdió, y puede que ya esté registrado. Ahora no se ha registrado nada más. Vuelva al pedido y mire sus pagos antes de registrar otro.",
   "orderPaymentBack": "Volver al pedido",
+  "orderPaymentGivenUp": "{paid} pagados, {givenUp} condonados",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
   "orderPaymentMethodFact": "la forma de pago, que es una de las formas de la lista",
   "orderPaymentMethodField": "Forma de pago",
   "orderPaymentMethodFromCustomer": "La forma habitual del cliente. Un pedido nuevo la toma, salvo que elija otra.",
@@ -24458,6 +24537,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Perfiles",
+  "projectDocumentGivenUp": "Resto condonado",
   "projectMilestoneAccept": "Registrar la aceptación",
   "projectMilestoneAccepted": "Aceptado",
   "projectMilestoneAcceptedBy": "Aceptado por",
@@ -26064,6 +26144,15 @@
   "quoteDepositByShare": "Un porcentaje",
   "quoteDepositCredited": "Se han abonado {amount} de este importe.",
   "quoteDepositDiffers": "Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.",
+  "quoteDepositGivenUp": "Pagada en parte, {amount} condonados",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.",
   "quoteDepositInvoiceRest": "Facturar el resto",
   "quoteDepositPaid": "Pagado.",
@@ -27178,6 +27267,10 @@
   },
   "refusalWithdrawClosed": "Ya pasó el último día para enviar aquí un aviso sobre esta compra.",
   "refusalWithdrawEnded": "Esta compra terminó sin pagarse: no hay nada de lo que desistir.",
+  "refusalWriteoffPaymentWaits": "Un pago de esta factura espera su aprobación. Apruébelo o rechácelo primero; después podrá condonar el resto.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
+  },
   "regionalClock": "Reloj",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -34907,15 +35000,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditItemTitle": "Ajustes de existencias de {item}",
-  "@stockEditItemTitle": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    },
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditNoRight": "Su rol puede ver las existencias pero no cambiarlas.",
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
@@ -34952,10 +35036,6 @@
   "@stockEditStale": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditStockable": "Se lleva en existencias",
-  "@stockEditStockable": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditTracking": "Seguimiento",
   "@stockEditTracking": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
@@ -34972,22 +35052,9 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
-  "stockEditUnitGroup": "Grupo: {unit}",
-  "@stockEditUnitGroup": {
-    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "stockEditUnitName": "Unidad de envase",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUnitNone": "Ninguna: la unidad del stock",
-  "@stockEditUnitNone": {
-    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Precio de uno",
   "@stockEditUnitPrice": {
@@ -35001,17 +35068,9 @@
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditUnitsNotSaved": "El artículo se ha guardado, pero sus unidades no se han modificado.",
-  "@stockEditUnitsNotSaved": {
-    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
-  },
   "stockEditUnitsTitle": "Unidades de envase",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUseGroupUnit": "Usar la del grupo",
-  "@stockEditUseGroupUnit": {
-    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Todavía no hay nada en existencias.",
   "stockEmptyFiltered": "Nada coincide con estos filtros.",
@@ -35120,13 +35179,16 @@
   "stockItemAttentionNoPrice": "Sin precio",
   "stockItemCodeCheckHint": "La última cifra no encaja con las demás. Revise el código o guárdelo tal cual.",
   "stockItemCodeTakenBy": "«{name}» ya tiene este código.",
+  "stockItemCost": "¿Cuánto paga por una unidad?",
+  "stockItemCostHelp": "Con IVA. Solo sirve para calcular el precio y no se guarda.",
+  "stockItemCostHelpNet": "Sin IVA. Solo sirve para calcular el precio y no se guarda.",
+  "stockItemCostSeveral": "Este artículo tiene varios precios de compra. Escriba el que sirve para calcular el precio.",
   "stockItemEditDetails": "Editar el artículo",
   "stockItemEditGroup": "Cambiar de grupo",
+  "stockItemEditGroupValues": "Etiqueta y valores del grupo",
   "stockItemEditHome": "Cambiar la ubicación habitual",
-  "stockItemEditSettings": "Editar unidades, códigos y seguimiento",
   "stockItemEditSuppliers": "Editar artículos del proveedor",
   "stockItemEditTags": "Editar etiquetas",
-  "stockItemEditVariants": "Editar variantes",
   "stockItemFactBarcode": "Código de barras",
   "stockItemFactCost": "Último coste conocido",
   "stockItemFactVat": "IVA",
@@ -35142,6 +35204,8 @@
   "stockItemFormStockBy": "La unidad, el código de barras, la ubicación, la unidad de venta y si se vende o se compra los cambia quien tiene el permiso «{permission}».",
   "stockItemGone": "Este artículo ya no existe en esta empresa.",
   "stockItemGroupFinances": "Este grupo cambia el precio al que se vende el artículo. Solo puede elegirlo quien tenga los permisos «{services}» y «{finances}».",
+  "stockItemGroupMoveChanges": "{count, plural, =0{El cambio de grupo no modifica ningún ajuste.} one{El cambio de grupo modifica 1 ajuste.} other{El cambio de grupo modifica {count} ajustes.}}",
+  "stockItemGroupMoveShow": "Mostrar qué cambia",
   "stockItemGroupMoved": "«{group}» se ha modificado o eliminado entretanto. No se ha guardado nada. Lo que ha escrito sigue aquí y los valores del grupo se han vuelto a leer. Compruébelos y guarde de nuevo.",
   "stockItemGroupOnly": "Definido solo en el grupo: {values}",
   "stockItemGroupRateGone": "El tipo de IVA que este artículo toma de su grupo ya no se utiliza. Elija un tipo aquí o cámbielo en el grupo.",
@@ -35165,30 +35229,42 @@
   "stockItemPartHome": "ubicación",
   "stockItemPartItem": "el artículo nuevo",
   "stockItemPartOnSale": "que está a la venta",
+  "stockItemPartPurchaseUnit": "unidad de compra",
+  "stockItemPartReorder": "punto de pedido",
   "stockItemPartSaleUnit": "unidad de venta",
   "stockItemPartService": "nombre, precio, tipo de IVA y descripción",
   "stockItemPartSettings": "unidad, código de barras y si se vende o se compra",
   "stockItemPartVariants": "tallas y colores",
   "stockItemPlacesTitle": "Dónde está",
   "stockItemPriceAsk": "¿Cuánto cuesta? Introduzca 0 si es gratuito.",
+  "stockItemPriceEnding": "{sentence}, redondeado para terminar en {ending}",
+  "stockItemPriceFrom": "A partir de {cost} con un margen de {margin}",
+  "stockItemPriceFromNet": "A partir de {cost} sin IVA con un margen de {margin} y un IVA de {rate}",
+  "stockItemPriceRounded": "{sentence}, redondeado a {step}",
+  "stockItemPriceUse": "Usar la propuesta: {price}",
+  "stockItemReorderHelp": "Cuando quedan esos o menos, el artículo está en la lista de lo que hay que pedir.",
+  "stockItemReorderNow": "Guardado ahora: {quantity}",
   "stockItemSectionGroupTags": "Grupo y etiquetas",
   "stockItemSectionOverview": "Resumen",
   "stockItemSectionStock": "Existencias",
   "stockItemSectionSuppliers": "Artículos del proveedor",
   "stockItemSectionVariants": "Variantes",
   "stockItemSeeWhere": "Ver todas las ubicaciones",
-  "stockItemSellInDetails": "Actívelo en los detalles del artículo, donde se pide el precio.",
   "stockItemTrackingStays": "El stock se ha movido desde el {date}, por eso el seguimiento se mantiene.",
   "stockItemUnitStays": "El stock se ha movido desde el {date}, por eso la unidad se mantiene.",
+  "stockItemUseChange": "Cambiar",
   "stockItemUseComponents": "Hecho de otros artículos",
   "stockItemUseKeep": "Lo tengo en existencias",
   "stockItemUseLots": "Tiene lotes o fecha de caducidad",
+  "stockItemUseNoReorder": "Sin punto de reposición",
   "stockItemUseOffComponents": "Al guardar, vuelve a ser un artículo corriente, con existencias propias.",
   "stockItemUseOffKeep": "Al guardar, ya no se llevan existencias de él.",
   "stockItemUseOffLots": "Al guardar, ya no se piden lotes ni fechas.",
   "stockItemUseOffPacks": "Al guardar, se quitan sus paquetes y los códigos de estos.",
   "stockItemUseOffVariants": "Al guardar, se quitan sus tallas y colores. Lo que tiene existencias no se puede quitar.",
+  "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
   "stockItemUsePacks": "En cajas o paquetes",
+  "stockItemUseVariantCount": "{count, plural, one{1 talla o color} other{{count} tallas o colores}}",
   "stockItemUseVariants": "En tallas o colores",
   "stockItemUsesTitle": "¿Qué hace usted con él?",
   "stockItemsEmpty": "Todavía no hay artículos. Añada lo que vende o mantiene en existencias.",
@@ -36506,15 +36582,6 @@
   "stockVariantsNoDimensions": "Añada primero una dimensión, como el color o la talla.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockVariantsTitle": "Variantes de {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
   },
   "stockWhenLabel": "Cuándo",
   "stockWhereIsAway": "Salido o venido de fuera",

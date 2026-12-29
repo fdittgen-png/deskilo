@@ -69,6 +69,10 @@
   "@stockItemPartSettings": {
     "description": "A part of an item, in the list of what was saved"
   },
+  "stockItemPartPurchaseUnit": "purchase unit",
+  "@stockItemPartPurchaseUnit": {
+    "description": "A part of an item, in the list of what was saved"
+  },
   "stockItemPartSaleUnit": "sale unit",
   "@stockItemPartSaleUnit": {
     "description": "A part of an item, in the list of what was saved"
@@ -115,10 +119,6 @@
   "stockItemCodeCheckHint": "The last digit does not fit the others. Check the code, or save it as it is.",
   "@stockItemCodeCheckHint": {
     "description": "A hint under a barcode of 8, 12, 13 or 14 digits whose check digit is wrong; it can be saved"
-  },
-  "stockItemSellInDetails": "Switch it on in the details of the item, where its price is asked for.",
-  "@stockItemSellInDetails": {
-    "description": "Under the switch \"I sell this\" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price"
   },
   "stockItemUsesTitle": "What do you do with it?",
   "@stockItemUsesTitle": {
@@ -219,5 +219,108 @@
   "stockItemGone": "This item is no longer in this business.",
   "@stockItemGone": {
     "description": "Refusal in the form of an item: somebody else deleted the item while the form was open."
+  },
+  "stockItemCost": "What do you pay for one?",
+  "@stockItemCost": {
+    "description": "Label of a field in the form of an item: what the business pays for one unit of it. The price is worked out from it."
+  },
+  "stockItemCostHelp": "With VAT. This only serves to work out the price and is not saved.",
+  "@stockItemCostHelp": {
+    "description": "Under the field for the cost of an item, in a business that charges no VAT."
+  },
+  "stockItemCostHelpNet": "Before VAT. This only serves to work out the price and is not saved.",
+  "@stockItemCostHelpNet": {
+    "description": "Under the field for the cost of an item, in a business that charges VAT."
+  },
+  "stockItemCostSeveral": "This item has several buying prices. Type the one the price is worked out from.",
+  "@stockItemCostSeveral": {
+    "description": "Above the field for the cost of an item: suppliers sell it at more than one price, so the app takes none by itself."
+  },
+  "stockItemPriceFrom": "From {cost} with {margin} margin",
+  "@stockItemPriceFrom": {
+    "description": "Under the price of an item: what the proposed price was worked out from.",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "example": "€4.00"
+      },
+      "margin": {
+        "type": "String",
+        "example": "50%"
+      }
+    }
+  },
+  "stockItemPriceFromNet": "From {cost} before VAT with {margin} margin and {rate} VAT",
+  "@stockItemPriceFromNet": {
+    "description": "Under the price with VAT of an item: what the proposed price was worked out from.",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "example": "€4.00"
+      },
+      "margin": {
+        "type": "String",
+        "example": "50%"
+      },
+      "rate": {
+        "type": "String",
+        "example": "20%"
+      }
+    }
+  },
+  "stockItemPriceRounded": "{sentence}, rounded to {step}",
+  "@stockItemPriceRounded": {
+    "description": "What a proposed price was worked out from, with the step it is rounded to.",
+    "placeholders": {
+      "sentence": {
+        "type": "String",
+        "example": "From €4.00 with 50% margin"
+      },
+      "step": {
+        "type": "String",
+        "example": "€0.10"
+      }
+    }
+  },
+  "stockItemPriceEnding": "{sentence}, rounded to end in {ending}",
+  "@stockItemPriceEnding": {
+    "description": "What a proposed price was worked out from, with what it is rounded to end in.",
+    "placeholders": {
+      "sentence": {
+        "type": "String",
+        "example": "From €4.00 with 50% margin"
+      },
+      "ending": {
+        "type": "String",
+        "example": "€0.99"
+      }
+    }
+  },
+  "stockItemPartReorder": "reorder point",
+  "@stockItemPartReorder": {
+    "description": "One part of an item that a save stored or did not: the reorder point"
+  },
+  "stockItemReorderNow": "Stored now: {quantity}",
+  "@stockItemReorderNow": {
+    "description": "Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemPriceUse": "Use the proposal: {price}",
+  "@stockItemPriceUse": {
+    "description": "Button under the price of an item: puts the proposed price in the place of the one typed.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "€6.00"
+      }
+    }
+  },
+  "stockItemReorderHelp": "When this many or fewer are left, the item is on the list of what to order.",
+  "@stockItemReorderHelp": {
+    "description": "Help under the reorder point of a site in the form of an item."
   }
 }

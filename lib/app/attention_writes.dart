@@ -86,8 +86,8 @@ const attentionWrites = <String, Set<String>>{
   },
   // a connection opened, signed in or ended
   'accountingConnections': {
-    'accounting-connect', 'accounting_connections', 'open_accounting_connection_v1', 'open_hmrc_connection_v1',
-    'set_accounting_credentials', 'set_accounting_token_v1',
+    'accounting-connect', 'accounting_connections', 'business_move_undo_v1', 'open_accounting_connection_v1',
+    'open_hmrc_connection_v1', 'set_accounting_credentials', 'set_accounting_token_v1',
   },
   // a paper that proves goods without VAT recorded or taken back, and an invoice issued, cancelled or credited
   'goodsProofs': {

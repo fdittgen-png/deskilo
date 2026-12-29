@@ -1011,7 +1011,7 @@ void main() {
           ),
           'x1': InvoiceMatch(
             invoiceId: 'x1',
-            paidCents: 9900,
+            paidCents: 10000,
             resolution: 'exact',
             matchedAt: DateTime(2026, 4, 10),
           ),

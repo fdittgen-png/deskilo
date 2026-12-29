@@ -171,7 +171,21 @@ defined,public.book_profiles,issuer_site_id,public.sites,id,book_profiles_issuer
 defined,public.book_profiles,workspace_id,public.workspaces,id,book_profiles_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.business_inbox,workspace_id,public.workspaces,id,business_inbox_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.business_inbox,workspace_id link_id,public.remote_business_links,workspace_id link_id,business_inbox_workspace_id_link_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_late_payments,workspace_id,public.workspaces,id,business_late_payments_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_before,user_id,auth.users,id,business_move_before_user_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_before,workspace_id,public.workspaces,id,business_move_before_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_before,workspace_id member_id,public.members,workspace_id id,business_move_before_member_of_business,CASCADE,NO ACTION,true
+defined,public.business_move_codes,departure_id,public.business_departures,id,business_move_codes_departure_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_codes,user_id,auth.users,id,business_move_codes_user_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_owner_codes,used_by,auth.users,id,business_move_owner_codes_used_by_fkey,SET NULL,NO ACTION,true
+defined,public.business_move_owner_codes,workspace_id,public.workspaces,id,business_move_owner_codes_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_owner_codes,workspace_id member_id,public.members,workspace_id id,business_move_owner_codes_member_of_business,CASCADE,NO ACTION,true
 defined,public.business_move_passes,operator,auth.users,id,business_move_passes_operator_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_tries,user_id,auth.users,id,business_move_tries_user_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_undone,ended_by,auth.users,id,business_move_undone_ended_by_fkey,SET NULL,NO ACTION,true
+defined,public.business_move_undone,user_id,auth.users,id,business_move_undone_user_id_fkey,SET NULL,NO ACTION,true
+defined,public.business_move_undone,workspace_id,public.workspaces,id,business_move_undone_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_move_undone,workspace_id member_id,public.members,workspace_id id,business_move_undone_member_of_business,CASCADE,NO ACTION,true
 defined,public.business_moves,workspace_id,public.workspaces,id,business_moves_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.business_outbox,workspace_id,public.workspaces,id,business_outbox_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.business_outbox,workspace_id link_id,public.remote_business_links,workspace_id link_id,business_outbox_workspace_id_link_id_fkey,CASCADE,NO ACTION,true
@@ -816,6 +830,7 @@ defined,public.purchase_order_lines,order_id,public.purchase_orders,id,purchase_
 defined,public.purchase_order_lines,service_id,public.services,id,purchase_order_lines_service_id_fkey,SET NULL,NO ACTION,true
 defined,public.purchase_order_lines,vat_rate_id,public.vat_rates,id,purchase_order_lines_vat_rate_id_fkey,SET NULL,NO ACTION,true
 defined,public.purchase_order_lines,workspace_id,public.workspaces,id,purchase_order_lines_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.purchase_order_lines,workspace_id service_id variant_id,public.item_variants,workspace_id item_id id,purchase_order_lines_variant_fkey,SET NULL (variant_id),NO ACTION,true
 defined,public.purchase_order_mail_settings,workspace_id,public.workspaces,id,purchase_order_mail_settings_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.purchase_order_receipt_lines,order_line_id,public.purchase_order_lines,id,purchase_order_receipt_lines_order_line_id_fkey,CASCADE,NO ACTION,true
 defined,public.purchase_order_receipt_lines,receipt_id,public.purchase_order_receipts,id,purchase_order_receipt_lines_receipt_id_fkey,CASCADE,NO ACTION,true

@@ -14,9 +14,8 @@ import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/till_drawer_providers.dart' show tillDrawerPortProvider;
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
-import 'package:deskilo/features/stock/presentation/item_group_assign_dialog.dart';
+import 'package:deskilo/features/stock/presentation/item_group_values_dialog.dart';
 import 'package:deskilo/features/stock/presentation/item_groups_screen.dart';
-import 'package:deskilo/features/stock/presentation/stock_item_editor.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -80,6 +79,12 @@ Future<DemoItemGroups> _open(
   );
   await _frames(tester);
   return groups;
+}
+
+/// Gives the group Drinks the settings [parameters] and no other.
+Future<void> _give(DemoItemGroups groups, Map<String, Object?> parameters) async {
+  final drinks = (await groups.groups('ws-1')).firstWhere((g) => g.id == 'demo-group-drinks');
+  await groups.save('ws-1', requestId: 'r-give', groupId: drinks.id, expectedRevision: drinks.revision, body: ItemGroupDraft(name: drinks.name, parentId: drinks.parentId, parameters: parameters));
 }
 
 Future<void> _tap(WidgetTester tester, String key) async {
@@ -215,6 +220,8 @@ void main() {
             ),
           ),
         );
+        await tester.ensureVisible(find.byKey(const ValueKey('item-group-old-group'))); // the group stands below the first screen
+        await tester.pump();
         await _tap(tester, 'item-group-old-group');
         expect(tester.takeException(), isNull);
         expect(find.descendant(of: find.byKey(const ValueKey('item-group-purchase-unit')), matching: find.text('carton')), findsWidgets);
@@ -324,19 +331,20 @@ void main() {
       testWidgets('an item takes a rate of its own only in a business registered for VAT', (tester) async {
         for (final registered in [true, false]) {
           await tester.pumpWidget(const SizedBox());
-          await _open(tester, size, finance: true, registered: registered, home: Builder(
+          await _open(tester, size, finance: true, registered: registered, seed: (groups) => _give(groups, {groupParamPurchaseVat: 'vat-std'}), home: Builder(
             builder: (context) => Scaffold(
               body: TextButton(
                 key: const ValueKey('open'),
-                onPressed: () => showItemGroupAssign(context, workspaceId: 'ws-1', itemId: 'demo-item-syrup', itemName: 'Syrup'),
+                onPressed: () => showItemGroupValues(context, workspaceId: 'ws-1', itemId: 'demo-item-syrup', itemName: 'Syrup'),
                 child: const Text('open'),
               ),
             ),
           ));
           await tester.tap(find.byKey(const ValueKey('open')));
           await _frames(tester);
-          expect(find.byKey(const ValueKey('item-group-param-vat_rate_id')), findsOneWidget);
-          expect(find.byKey(const ValueKey('item-group-own-vat_rate_id')), registered ? findsOneWidget : findsNothing);
+          expect(find.byKey(const ValueKey('item-group-param-$groupParamPurchaseVat')), findsOneWidget);
+          expect(find.byKey(const ValueKey('item-group-own-$groupParamPurchaseVat')), registered ? findsOneWidget : findsNothing);
+          expect(find.byKey(const ValueKey('item-group-own-vat_rate_id')), findsNothing, reason: 'the rate it is sold under is changed in the form');
         }
       });
 
@@ -401,7 +409,7 @@ void main() {
             builder: (context) => Scaffold(
               body: TextButton(
                 key: const ValueKey('open'),
-                onPressed: () => showItemGroupAssign(context, workspaceId: 'ws-1', itemId: 'demo-item-milk', itemName: 'Milk'),
+                onPressed: () => showItemGroupValues(context, workspaceId: 'ws-1', itemId: 'demo-item-milk', itemName: 'Milk'),
                 child: const Text('open'),
               ),
             ),
@@ -449,66 +457,16 @@ void main() {
         expect((await w.groups('ws-1')).firstWhere((g) => g.id == 'demo-group-drinks').params['target_margin_bps'], 4000);
       });
 
-      // #4547 -- an item's type follows its stock management: the editor says it under the switch
-      testWidgets('the item editor says the item\'s type, which follows its stock management', (tester) async {
-        await _open(
-          tester,
-          size,
-          home: Consumer(
-            builder: (context, ref, _) => Scaffold(
-              body: TextButton(
-                key: const ValueKey('open'),
-                onPressed: () => showStockItemEditor(context, ref.read(stockConfigCommandsProvider), workspaceId: 'ws-1', itemId: 'demo-item-milk', itemName: 'Milk'),
-                child: const Text('open'),
-              ),
-            ),
-          ),
-        );
-        await tester.tap(find.byKey(const ValueKey('open')));
-        await _frames(tester);
-        Text kind() => tester.widget<Text>(find.byKey(const ValueKey('stock-item-kind')));
-        expect(kind().data, _en.itemKindProduct, reason: 'the milk\'s stock is managed');
-        await tester.tap(find.byKey(const ValueKey('stock-item-stockable')));
-        await _frames(tester);
-        expect(kind().data, _en.itemKindService);
-      });
-
-      testWidgets('the item editor marks a setting the item keeps of its own against its group, and only that one', (tester) async {
+      testWidgets('an item shows where each setting comes from; what its form changes stands there with its date and no way to change it', (tester) async {
         final w = await _open(
           tester,
           size,
-          home: Consumer(
-            builder: (context, ref, _) => Scaffold(
-              body: TextButton(
-                key: const ValueKey('open'),
-                onPressed: () => showStockItemEditor(context, ref.read(stockConfigCommandsProvider), workspaceId: 'ws-1', itemId: 'demo-item-milk', itemName: 'Milk', options: (lots: true, keep: false, groups: ref.read(itemGroupsProvider))),
-                child: const Text('open'),
-              ),
-            ),
-          ),
-        );
-        await tester.tap(find.byKey(const ValueKey('open')));
-        await _frames(tester);
-        expect(find.byKey(const ValueKey('stock-item-own-tracking')), findsNothing, reason: 'the milk follows its group');
-        Navigator.of(tester.element(find.byType(Scaffold).last)).pop();
-        await _frames(tester);
-        final config = await ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).read(stockConfigCommandsProvider).item('ws-1', 'demo-item-milk');
-        await w.setOverride('ws-1', 'r-own', (itemId: 'demo-item-milk', expectedRevision: config!.revision, parameter: 'tracking', mode: 'set', value: 'lot'));
-        await tester.tap(find.byKey(const ValueKey('open')));
-        await _frames(tester);
-        expect(find.byKey(const ValueKey('stock-item-own-tracking')), findsOneWidget);
-        expect(find.text(_en.itemGroupOwn), findsOneWidget);
-      });
-
-      testWidgets('an item shows where each setting comes from, an own value goes back to the group, a move is previewed', (tester) async {
-        final w = await _open(
-          tester,
-          size,
+          seed: (groups) => _give(groups, {'vat_rate_id': 'vat-red'}),
           home: Builder(
             builder: (context) => Scaffold(
               body: TextButton(
                 key: const ValueKey('open'),
-                onPressed: () => showItemGroupAssign(context, workspaceId: 'ws-1', itemId: 'demo-item-syrup', itemName: 'Syrup'),
+                onPressed: () => showItemGroupValues(context, workspaceId: 'ws-1', itemId: 'demo-item-syrup', itemName: 'Syrup'),
                 child: const Text('open'),
               ),
             ),
@@ -516,17 +474,13 @@ void main() {
         );
         await tester.tap(find.byKey(const ValueKey('open')));
         await _frames(tester);
-        final shelf = find.byKey(const ValueKey('item-group-param-shelf_life_days'));
-        expect(find.descendant(of: shelf, matching: find.text(_en.itemGroupOwn)), findsOneWidget, reason: 'the syrup keeps its own shelf life');
-        await _tap(tester, 'item-group-use-shelf_life_days');
-        expect(find.descendant(of: shelf, matching: find.textContaining('Drinks')), findsOneWidget);
-        expect((await w.effective('ws-1', 'demo-item-syrup')).params['shelf_life_days']!.own, isFalse);
-        await _choose(tester, 'item-group-assign-field-demo-group-drinks', 'Homeware');
-        await _tap(tester, 'item-group-move');
-        expect(find.byKey(const ValueKey('item-group-move-reaches')), findsOneWidget);
-        expect((await w.effective('ws-1', 'demo-item-syrup')).groupId, 'demo-group-drinks', reason: 'a preview moves nothing');
-        await _tap(tester, 'item-group-move');
-        expect((await w.effective('ws-1', 'demo-item-syrup')).groupId, 'demo-group-home');
+        expect(find.byKey(const ValueKey('item-group-param-shelf_life_days')), findsNothing, reason: 'the syrup keeps its own shelf life, which its form says');
+        expect(tester.widget<Text>(find.byKey(const ValueKey('item-group-values-group'))).data, contains('Drinks'));
+        final rate = find.byKey(const ValueKey('item-group-param-vat_rate_id'));
+        expect(find.descendant(of: rate, matching: find.textContaining('Drinks since')), findsOneWidget, reason: 'the group gives it, since a day');
+        expect(find.descendant(of: rate, matching: find.byType(TextButton)), findsNothing);
+        expect(find.byKey(const ValueKey('item-group-move')), findsNothing, reason: 'the group is chosen in the form');
+        expect((await w.effective('ws-1', 'demo-item-syrup')).groupId, 'demo-group-drinks');
       });
 
       // #4479
@@ -540,7 +494,7 @@ void main() {
               builder: (context) => Scaffold(
                 body: TextButton(
                   key: const ValueKey('open'),
-                  onPressed: () => showItemGroupAssign(context, workspaceId: 'ws-1', itemId: 'demo-item-syrup', itemName: 'Syrup'),
+                  onPressed: () => showItemGroupValues(context, workspaceId: 'ws-1', itemId: 'demo-item-syrup', itemName: 'Syrup'),
                   child: const Text('open'),
                 ),
               ),

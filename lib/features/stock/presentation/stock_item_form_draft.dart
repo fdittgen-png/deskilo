@@ -24,8 +24,11 @@ import '../domain/stock_service_creator.dart';
 import '../domain/stock_sites.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
+import 'stock_item_form_at.dart';
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_draft.dart';
+import 'stock_item_price_draft.dart';
+import 'stock_item_reorder_fields.dart';
 import 'stock_item_uses_draft.dart';
 import 'stock_item_uses_section.dart' show stockItemUseName;
 
@@ -43,6 +46,7 @@ class StockItemFormDraft {
     : unit = start?.values.unit ?? (setup.units.any((u) => u.code == setup.unit) ? setup.unit : setup.units.first.code),
       home = start?.values.home,
       saleUnit = start?.values.saleUnit ?? '',
+      purchaseUnit = start?.values.purchaseUnit ?? '',
       settings = start?.config,
       sold = start?.values.sellable ?? true,
       bought = start?.values.purchasable ?? true,
@@ -60,11 +64,31 @@ class StockItemFormDraft {
         itemId: save.itemId ?? '', unit: unit, unitCodes: {for (final u in setup.units) u.code}, currency: setup.currency,
         config: start?.config, stored: start?.values.more,
       ));
-      if (uses?.group case final group?) _followGroup(group);
+      if (save.reorder != null) {
+        final reorder = uses!.reorder = StockItemReorderDraft(
+          save, () => setup.places.value ?? const [], format, // empty-ok: the form says itself that the places were not read
+          unit: () => unit, group: uses!.group, unread: given.reorder?.error,
+        );
+        uses!.group?.saysReorder = () => uses!.isOn(StockItemUse.keep) && reorder.sites.isNotEmpty;
+      }
+      if (uses?.group case final group?) {
+        _followGroup(group);
+        final pricing = this.pricing = StockItemPriceDraft(
+          group,
+          fields[StockItemFormField.price],
+          (unit: () => unit, vatPercent: () => setup.chargesVat ? rate?.percent : 0, percentOf: (id) => rates.where((r) => r.id == id).firstOrNull?.percent),
+          chargesVat: setup.chargesVat,
+          currency: setup.currency,
+          format: format,
+          units: setup.units,
+          config: start?.config,
+        );
+        group.saysPrice = () => sold && pricing.proposal != null;
+      }
     }
   }
 
-  /// Lets the group fill the unit, the rate and the unit it is sold in, and of a new item its home place.
+  /// Lets the group fill the unit, the rate and the units it is sold and bought in, and of a new item its home place.
   void _followGroup(StockItemGroupDraft group) {
     group
       ..follow(
@@ -74,7 +98,8 @@ class StockItemFormDraft {
         fixed: () => settings?.movedSince != null,
       )
       ..follow(ItemGroupParam.saleVat.wire, read: () => chosenRate, put: (_) => chosenRate = start?.values.vatRateId == null ? null : '', live: true)
-      ..follow(groupParamSaleUnit, read: () => saleUnit, put: (_) => saleUnit = '', live: true);
+      ..follow(groupParamSaleUnit, read: () => saleUnit, put: (_) => saleUnit = '', live: true)
+      ..follow(groupParamPurchaseUnit, read: () => purchaseUnit, put: (_) => purchaseUnit = '', live: true);
     // a proposal: it is copied into a new item and never followed by a stored one
     if (start != null) return;
     group.follow(
@@ -92,11 +117,20 @@ class StockItemFormDraft {
     _ => setup.groupSaleUnit ?? unit,
   };
 
+  /// The unit it is bought in while it has none of its own.
+  String get followedPurchaseUnit => switch (uses?.group) {
+    final group? when group.setup.error == null => group.given(groupParamPurchaseUnit)?.value as String? ?? unit,
+    _ => setup.groupPurchaseUnit ?? unit,
+  };
+
   /// The rate the item's group gives it; null where it gives none.
   String? get _groupRate => uses?.group?.given(ItemGroupParam.saleVat.wire)?.value as String?;
 
   /// What is done with the item beside selling and buying it; null where that is not shown.
   StockItemUsesDraft? uses;
+
+  /// The price the group proposes; null in a business without groups.
+  StockItemPriceDraft? pricing;
 
   /// Whether the last save stored only some parts of a new item, which is not on sale since.
   bool unfinished = false;
@@ -141,12 +175,18 @@ class StockItemFormDraft {
   /// The sale unit chosen; empty while it follows its group's or the unit.
   String saleUnit;
 
+  /// The purchase unit chosen; empty while it follows its group's or the unit.
+  String purchaseUnit;
+
   /// The stock settings of the item as last read; null for a new item, and where the person cannot read them.
   StockItemConfig? settings;
 
   /// The rate chosen or stored; null while nothing was chosen, empty for the business's standard one.
   String? chosenRate;
   bool more = false;
+
+  /// The place the form opens at; null for its start.
+  StockItemOpening? opening;
 
   List<StockVatChoice> get rates => setup.vat.value ?? const []; // empty-ok: the form says itself that the rates were not read
 
@@ -187,6 +227,7 @@ class StockItemFormDraft {
     if (fields.text(StockItemFormField.name).trim().isEmpty) StockItemFormField.name: l10n.stockItemNewNameRequired,
     if (sold && setup.mayServices && price == null) StockItemFormField.price: _unpriced ? l10n.stockItemPriceAsk : l10n.stockItemNewPriceInvalid,
     ...?uses?.validate(l10n),
+    if (uses case final uses? when uses.isOn(StockItemUse.keep)) ...?uses.reorder?.validate(l10n),
   };
 
   /// The price a save stores: the one typed while the item is sold. While it is not, and for whoever may not change
@@ -206,6 +247,7 @@ class StockItemFormDraft {
     home: home,
     description: fields.text(StockItemFormField.description).trim(),
     saleUnit: saleUnit,
+    purchaseUnit: purchaseUnit,
     more: uses?.more,
   );
 
@@ -340,6 +382,7 @@ class StockItemFormDraft {
   void dispose() {
     fields.dispose();
     uses?.dispose();
+    pricing?.dispose();
     movedValues.dispose();
   }
 
@@ -363,6 +406,7 @@ class StockItemFormDraft {
     final (:before, :now) = moved.settings;
     if (unit == before.unit) unit = now.unit;
     if (saleUnit == before.saleUnit) saleUnit = now.saleUnit;
+    if (purchaseUnit == before.purchaseUnit) purchaseUnit = now.purchaseUnit;
     if (fields.text(StockItemFormField.barcode).trim() == before.barcode) fields[StockItemFormField.barcode].text = now.barcode;
     if (sold == before.sellable) sold = now.sellable;
     if (bought == before.purchasable) bought = now.purchasable;
@@ -374,6 +418,8 @@ class StockItemFormDraft {
         l10n.labelWithValue(l10n.stockItemNewUnit, named(now.unit)),
         l10n.labelWithValue(l10n.stockItemNewBarcode, now.barcode.isEmpty ? '–' : now.barcode),
         l10n.labelWithValue(l10n.stockEditSaleUnit, named(now.saleUnit.isEmpty ? (uses?.group == null ? setup.groupSaleUnit : followedSaleUnit) ?? now.unit : now.saleUnit)),
+        if (now.purchaseUnit != before.purchaseUnit)
+          l10n.labelWithValue(l10n.stockEditPurchaseUnit, named(now.purchaseUnit.isEmpty ? (uses?.group == null ? setup.groupPurchaseUnit : followedPurchaseUnit) ?? now.unit : now.purchaseUnit)),
         if (now.sellable != before.sellable) l10n.labelWithValue(l10n.stockEditSellable, yesNo(on: now.sellable)),
         if (now.purchasable != before.purchasable) l10n.labelWithValue(l10n.stockEditPurchasable, yesNo(on: now.purchasable)),
         if (uses?.group case final group? when now.more?.groupId != before.more?.groupId)
@@ -397,11 +443,13 @@ class StockItemFormDraft {
         StockItemPart.service => l10n.stockItemPartService,
         StockItemPart.settings => l10n.stockItemPartSettings,
         StockItemPart.saleUnit => l10n.stockItemPartSaleUnit,
+        StockItemPart.purchaseUnit => l10n.stockItemPartPurchaseUnit,
         StockItemPart.home => l10n.stockItemPartHome,
         StockItemPart.group || StockItemPart.groupValues => l10n.stockItemPartGroup,
         StockItemPart.variants => l10n.stockItemPartVariants,
         StockItemPart.components => l10n.stockItemPartComponents,
         StockItemPart.onSale => l10n.stockItemPartOnSale,
+        StockItemPart.reorder => l10n.stockItemPartReorder,
       },
   ].join(', ');
 }

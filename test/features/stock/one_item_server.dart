@@ -55,11 +55,13 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
   }
 
   /// Puts the settings of the item, one revision on.
-  void _put({String? tracking, StockItemConfig? from}) {
+  void _put({String? tracking, StockItemConfig? from, ItemUnitsChange units = const ItemUnitsChange()}) {
     final c = from ?? held!;
     held = StockItemConfig(
       itemId: 'i-1', revision: (held?.revision ?? 0) + 1, stockable: c.stockable, purchasable: c.purchasable, sellable: c.sellable,
       inventoryUnit: c.inventoryUnit, tracking: tracking ?? c.tracking, shelfLifeDays: c.shelfLifeDays, units: c.units, codes: c.codes,
+      // the settings command says nothing of these two: they stay as they are
+      ownSale: units.sale.changed ? units.sale.unit : held?.ownSale, ownPurchase: units.purchase.changed ? units.purchase.unit : held?.ownPurchase,
     );
   }
 
@@ -101,6 +103,10 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
   }
 
   @override
+  Future<StockSaved> saveItemUnits(String workspaceId, {required String itemId, required int expectedRevision, required String requestId, required ItemUnitsChange change}) async =>
+      _once('units ${change.toJson()}', requestId, '${change.toJson()}', expectedRevision, () => _put(units: change));
+
+  @override
   Future<List<StockVariant>> variants(String workspaceId, String itemId) async => kept;
 
   @override
@@ -110,8 +116,12 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
         _put();
       });
 
+  /// What the preview of a move to a group answers; null changes nothing.
+  GroupAssigned Function(String? groupId)? moveOf;
+
   @override
   Future<GroupAssigned> assign(String workspaceId, {required String requestId, required String itemId, required int expectedRevision, required String? groupId, bool apply = true}) async {
+    if (!apply) return moveOf?.call(groupId) ?? const GroupAssigned(applied: false, affected: 0, skipped: [], unchanged: false);
     _once('group', requestId, '$groupId', expectedRevision, () {
       group = groupId;
       _put(tracking: groupId == null ? null : 'lot');

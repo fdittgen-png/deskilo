@@ -10,6 +10,7 @@ import '../../../features/stock/domain/item_groups.dart';
 import '../../../features/stock/domain/stock_config.dart';
 import '../../../features/stock/domain/stock_config_commands.dart';
 import '../../ids/request_id.dart';
+import '../seed/demo_money_seed.dart';
 import 'demo_stock_config_commands.dart';
 
 class _Group {
@@ -27,9 +28,9 @@ class _Group {
 }
 
 class DemoItemGroups implements ItemGroups {
-  DemoItemGroups(this._workspaceId, this._config, this._now) {
+  DemoItemGroups(this._workspaceId, this._config, this._now, {this._namesOf}) {
     if (_config case final DemoStockConfigCommands config) config.onSettingsChanged = _keepOwn;
-    _groups['demo-group-drinks'] = _Group('demo-group-drinks', null, 'Drinks', {'tracking': 'lot', 'shelf_life_days': 180, 'count_every_days': 14, 'vat_rate_id': 'demo-vat-20', 'supply_class': 'general', 'price_rounding': '0.05', 'target_margin_bps': 3500, 'label_template': 'tag_58'});
+    _groups['demo-group-drinks'] = _Group('demo-group-drinks', null, 'Drinks', {'tracking': 'lot', 'shelf_life_days': 180, 'count_every_days': 14, 'vat_rate_id': 'demo-vat-20', 'supply_class': 'general', 'price_rounding': '0.05', 'target_margin_bps': 3500, 'reorder_point_default': 12, 'reorder_quantity_default': 24, 'label_template': 'tag_58'});
     _groups['demo-group-hot'] = _Group('demo-group-hot', 'demo-group-drinks', 'Hot drinks', {'shelf_life_days': 365, 'price_rounding': '0.99', 'target_margin_bps': 4200});
     _groups['demo-group-home'] = _Group('demo-group-home', null, 'Homeware', {'tracking': 'none'});
     _member.addAll({'demo-item-milk': 'demo-group-drinks', 'demo-item-syrup': 'demo-group-drinks', 'demo-item-beans': 'demo-group-hot', 'demo-item-mugs': 'demo-group-home'});
@@ -45,6 +46,9 @@ class DemoItemGroups implements ItemGroups {
   final String _workspaceId;
   final StockConfigCommands _config;
   final DateTime Function() _now;
+
+  /// The names of the items by id, for a preview.
+  final Future<Map<String, String>> Function()? _namesOf;
 
   final Map<String, _Group> _groups = {};
   final Map<String, String> _member = {};
@@ -65,6 +69,11 @@ class DemoItemGroups implements ItemGroups {
   ({Object? value, String source, String? group}) _pick(String item, String param) {
     final own = _own[item];
     if (own != null && own.containsKey(param)) return (value: own[param], source: 'item', group: null);
+    return _fromGroup(item, param) ?? (value: null, source: 'none', group: null);
+  }
+
+  /// What the group of [item], or the one above it, says of [param]; null when neither does.
+  ({Object? value, String source, String? group})? _fromGroup(String item, String param) {
     final gid = _member[item];
     final g = gid == null ? null : _groups[gid];
     final parent = g?.parentId == null ? null : _groups[g!.parentId];
@@ -72,7 +81,7 @@ class DemoItemGroups implements ItemGroups {
     if (inGroup != null) return (value: inGroup, source: parent == null ? 'group' : 'subgroup', group: g!.name);
     final inParent = parent?.params[param];
     if (inParent != null) return (value: inParent, source: 'group', group: parent!.name);
-    return (value: null, source: 'none', group: null);
+    return null;
   }
 
   @override
@@ -90,9 +99,14 @@ class DemoItemGroups implements ItemGroups {
     final old = _groups[groupId];
     final change = _checked(groupId, expectedRevision, body.toJson(), old);
     final reached = old == null ? const <String>[] : _itemsOf(groupId);
-    final effect = _effectOf(old, change.changes, change.next, reached);
+    final effect = await _effectOf(old, change.parentId, change.changes, change.next, reached);
+    final skipped = [
+      for (final r in effect.rows)
+        if (r.effect == ItemGroupEffect.cannot)
+          SkippedItem(itemId: r.itemId, parameter: r.parameter, reason: r.reason!),
+    ];
     final revision = (old?.revision ?? 0) + 1;
-    final result = GroupSaved(groupId: groupId, revision: revision, created: old == null, applied: apply, items: reached.length, impact: effect.impact, skipped: effect.skipped);
+    final result = GroupSaved(groupId: groupId, revision: revision, created: old == null, applied: apply, items: reached.length, impact: effect.impact, skipped: skipped, rows: apply ? const [] : effect.rows);
     if (!apply) return result;
     (old ?? (_groups[groupId] = _Group(groupId, change.parentId, change.name, {})))
       ..name = change.name
@@ -136,39 +150,128 @@ class DemoItemGroups implements ItemGroups {
     return (name: name, parentId: parentId, changes: changes, next: next);
   }
 
-  /// What the change reaches, per changed setting: read through the group as it is and as it would be, so an
-  /// item whose sub-group already says otherwise is not reached, an item with its own value keeps it, and a
-  /// unit on an item that has movements cannot be reached.
-  ({Map<String, GroupImpact> impact, List<SkippedItem> skipped}) _effectOf(_Group? old, Map<String, Object?> changes, Map<String, Object?> next, List<String> reached) {
-    final reads = {for (final k in changes.keys) k: {for (final item in reached) item: _pick(item, k).value}};
-    final saved = old == null ? null : Map<String, Object?>.of(old.params);
-    old?.setParams(next);
-    final after = {for (final k in changes.keys) k: {for (final item in reached) item: _pick(item, k).value}};
-    if (saved != null) old?.setParams(saved);
-    final impact = <String, GroupImpact>{};
-    final skipped = <SkippedItem>[];
-    for (final k in changes.keys) {
-      // a proposal reaches no item: it is copied into a new one, never inherited
-      if (itemGroupProposals.contains(k)) continue;
-      if (old?.params[k] == changes[k]) continue;
-      var affected = 0;
-      var kept = 0;
-      var skip = 0;
-      for (final item in reached) {
-        final own = _own[item]?.containsKey(k) ?? false;
-        if (!own && reads[k]![item] == after[k]![item]) continue;
-        if (own) {
-          kept++;
-        } else if (k == 'inventory_unit' && after[k]![item] != null) {
-          skip++;
-          skipped.add(SkippedItem(itemId: item, parameter: k, reason: 'has_movements'));
-        } else {
-          affected++;
-        }
-      }
-      impact[k] = GroupImpact(affected: affected, keptOwn: kept, skipped: skip);
+  /// What the change of the group reaches, per changed setting, counted from its lines as the server counts them. A group
+  /// that moves under another parent may change every setting.
+  Future<({Map<String, GroupImpact> impact, List<GroupPreviewRow> rows})> _effectOf(
+    _Group? old,
+    String? parentId,
+    Map<String, Object?> changes,
+    Map<String, Object?> next,
+    List<String> reached,
+  ) async {
+    final moved = old != null && old.parentId != parentId;
+    // a proposal reaches no item: it is copied into a new one, never inherited
+    bool said(String k) => changes.containsKey(k) && old?.params[k] != changes[k];
+    final params = [for (final k in _params) if (moved || said(k)) k];
+    final saved = (parent: old?.parentId, params: Map<String, Object?>.of(old?.params ?? const {}));
+    final rows = await _linesOf(reached, params, change: () => old
+      ?..parentId = parentId
+      ..setParams(next), undo: () => old
+      ?..parentId = saved.parent
+      ..setParams(saved.params));
+    int count(String k, ItemGroupEffect effect) =>
+        rows.where((r) => r.parameter == k && r.effect == effect).length;
+    GroupImpact counted(String k) => GroupImpact(
+      affected: count(k, ItemGroupEffect.changes),
+      keptOwn: count(k, ItemGroupEffect.keepsOwn),
+      skipped: count(k, ItemGroupEffect.cannot),
+    );
+    return (impact: {for (final k in params) k: counted(k)}, rows: rows);
+  }
+
+  /// The settings a group writes into its items; the others are read through it.
+  static const _stored = {'tracking', 'shelf_life_days', 'inventory_unit', 'supply_class'};
+
+  /// What a [change] does to the [params] of [items], a line for each that is concerned, in the order the server names
+  /// them: what cannot change, what changes, what keeps its own, each by the item's name. [undo] takes the change back.
+  Future<List<GroupPreviewRow>> _linesOf(
+    List<String> items,
+    Iterable<String> params, {
+    required void Function() change,
+    required void Function() undo,
+  }) async {
+    final configs = {for (final item in items) item: await _config.item(_workspaceId, item)};
+    final names = await _namesOf?.call() ?? const <String, String>{};
+    Map<(String, String), Object?> given() => {
+      for (final item in items)
+        for (final p in params) (item, p): _shown(p, (q) => _fromGroup(item, q)?.value, names),
+    };
+    final before = given();
+    change();
+    final after = given();
+    undo();
+    final rows = [
+      for (final item in items)
+        for (final p in params)
+          ?_lineOf((item: item, config: configs[item], names: names), p, before[(item, p)], after[(item, p)]),
+    ];
+    const order = [ItemGroupEffect.cannot, ItemGroupEffect.changes, ItemGroupEffect.keepsOwn];
+    final place = {for (final (n, r) in rows.indexed) r: n};
+    return rows..sort((a, b) {
+      final by = order.indexOf(a.effect).compareTo(order.indexOf(b.effect));
+      final name = by != 0 ? by : (a.item ?? '').compareTo(b.item ?? '');
+      return name != 0 ? name : place[a]!.compareTo(place[b]!);
+    });
+  }
+
+  /// What happens to [parameter] of one item whose group gives [now] instead of [was]; null where nothing does.
+  GroupPreviewRow? _lineOf(
+    ({String item, StockItemConfig? config, Map<String, String> names}) of,
+    String parameter,
+    Object? was,
+    Object? now,
+  ) {
+    // what a group no longer says stays in the item where it was written into it
+    if ('$was' == '$now' || (now == null && _stored.contains(parameter))) return null;
+    GroupPreviewRow line(ItemGroupEffect effect, Object? held, [String? reason]) => GroupPreviewRow(
+      itemId: of.item,
+      item: of.names[of.item],
+      parameter: parameter,
+      effect: effect,
+      oldValue: held,
+      newValue: now,
+      reason: reason,
+    );
+    final own = _own[of.item];
+    if (own?.containsKey(parameter) ?? false) {
+      return line(ItemGroupEffect.keepsOwn, _shown(parameter, (q) => own?[q], of.names));
     }
-    return (impact: impact, skipped: skipped);
+    final held = switch (parameter) {
+      'tracking' => of.config?.tracking,
+      'inventory_unit' => of.config?.inventoryUnit,
+      'shelf_life_days' => of.config?.shelfLifeDays,
+      _ => null,
+    };
+    if (!_countsGoods.contains(parameter)) return line(ItemGroupEffect.changes, was ?? held);
+    if ('$held' == '$now') return null;
+    return _hasMoved(of.item, of.config)
+        ? line(ItemGroupEffect.cannot, held, ItemGroupSkipReason.hasMovements.wire)
+        : line(ItemGroupEffect.changes, was ?? held);
+  }
+
+  /// How goods are counted and told apart: fixed once they moved.
+  static const _countsGoods = {'tracking', 'inventory_unit'};
+
+  /// Whether goods of [item] moved already.
+  bool _hasMoved(String item, StockItemConfig? config) {
+    final commands = _config;
+    return (config?.hasMovements ?? false) || (commands is DemoStockConfigCommands && commands.isFixed(item));
+  }
+
+  /// The value [read] gives for [parameter] as the server sends it in a preview: an id with its name, a factor as one
+  /// number.
+  static Object? _shown(String parameter, Object? Function(String parameter) read, Map<String, String> names) {
+    final value = read(parameter);
+    final half = RegExp(r'^(.*_factor)_(num|den)$').firstMatch(parameter);
+    if (half != null) {
+      final num = read('${half[1]}_num'), den = read('${half[1]}_den');
+      return num == null || den == null ? null : '$den' == '1' ? '$num' : '$num/$den';
+    }
+    if (value == null) return null;
+    if (parameter == 'deposit_item_id') return {'name': names[value]};
+    if (parameter != 'vat_rate_id' && parameter != groupParamPurchaseVat) return value;
+    final rate = demoFrenchVatRates.where((r) => r.id == value).firstOrNull;
+    return {'name': rate?.label, 'percent': rate?.percent};
   }
 
   /// Whether a group writes into an item just now: what it writes is not the item's own value.
@@ -215,15 +318,19 @@ class DemoItemGroups implements ItemGroups {
     if (revision != expectedRevision) throw const StockConfigStale();
     if (groupId != null && !_groups.containsKey(groupId)) throw const StockConfigRefused('group_id', StockRefusal.groupUnknown);
     if (_member[itemId] == groupId) return const GroupAssigned(applied: false, affected: 0, skipped: [], unchanged: true);
-    final before = {for (final p in _params) p: _pick(itemId, p).value};
     final saved = _member[itemId];
-    groupId == null ? _member.remove(itemId) : _member[itemId] = groupId;
-    final affected = _params.where((p) => before[p] != _pick(itemId, p).value).length;
-    // a preview looks at the new membership without making it
-    if (!apply) saved == null ? _member.remove(itemId) : _member[itemId] = saved;
+    void put(String? group) => group == null ? _member.remove(itemId) : _member[itemId] = group;
+    final rows = await _linesOf([itemId], _params, change: () => put(groupId), undo: () => put(saved));
+    if (apply) put(groupId);
     if (apply && groupId == null) _own.remove(itemId);
     if (apply && groupId != null) await _store(itemId);
-    return GroupAssigned(applied: apply, affected: affected, skipped: const [], unchanged: false);
+    return GroupAssigned(
+      applied: apply,
+      affected: rows.where((r) => r.effect == ItemGroupEffect.changes).length,
+      skipped: const [],
+      unchanged: false,
+      rows: apply ? const [] : rows,
+    );
   }
 
   @override

@@ -64,11 +64,7 @@ void main() {
   });
 
   testWidgets('every value a group can set reaches the form, or is named as set in the group only', (tester) async {
-    const values = {
-      'tracking': 'expiry', 'shelf_life_days': 180, 'inventory_unit': 'kg', 'home_zone_id': 'p-1', 'sold_by_weight': true, 'till_shows_stock': true,
-      'tag_mode': 'per_batch', 'supply_class': 'general', 'price_rounding': '0.05', 'vat_rate_id': 'r-1', 'default_purchase_vat_rate_id': 'r-1', 'label_template': 'tag_58',
-    };
-    final shop = UsesShop()..drinks = usesDrinks({for (final p in ItemGroupParam.values) if (p != ItemGroupParam.unknown) p.wire: values[p.wire] ?? 7, groupParamSaleUnit: 'box'});
+    final shop = UsesShop()..drinks = usesDrinks(usesEveryParam);
     await usesOpen(tester, shop);
     await usesChoose(tester, 'stock-item-form-group', 'Drinks');
     await usesTap(tester, 'stock-item-form-more');
@@ -80,6 +76,15 @@ void main() {
       expect(usesSource(tester, p.wire) == usesEn.itemGroupFrom('Drinks'), !named, reason: '${p.wire} stands at its field or is named, one of the two');
     }
     expect(usesSource(tester, groupParamSaleUnit), usesEn.itemGroupFrom('Drinks'));
+    // with a cost the margin and the rounding are in the proposed price, which says so: they are no longer the group's alone
+    await tester.ensureVisible(usesKey('stock-item-cost'));
+    await tester.enterText(usesKey('stock-item-cost'), '4');
+    await settleStock(tester);
+    expect(usesKey('stock-item-price-from'), findsOneWidget);
+    final left = tester.widget<Text>(usesKey('stock-item-form-group-only')).data!;
+    for (final p in [ItemGroupParam.targetMargin, ItemGroupParam.priceRounding]) {
+      expect(left, isNot(contains(itemGroupParamLabel(usesEn, p.wire))));
+    }
   });
 
   testWidgets('a group changed meanwhile: nothing is saved, it is told, the typed name stays and the values are read again', (tester) async {
@@ -201,6 +206,39 @@ void main() {
     expect(shop.log, ['settings sellable=true']);
     expect(shop.held!.units, isEmpty);
     expect(shop.held!.codes.single.variantId, 'v-s');
+  });
+
+  testWidgets('the code of a size is changed among the sizes, refused at its field and saved on that size', (tester) async {
+    final shop = UsesShop();
+    await usesOpen(tester, shop, stored: usesStored());
+    final code = find.descendant(of: usesKey('stock-item-form-at-variants'), matching: usesKey('stock-code-0-code'));
+    expect(code, findsOneWidget);
+    expect(find.descendant(of: usesKey('stock-item-form-at-variants'), matching: find.text(usesSmall.label)), findsOneWidget, reason: 'it says whose code it is');
+    await usesTap(tester, 'stock-item-use-packs');
+    await tester.enterText(code, '');
+    await usesTap(tester, 'stock-new-item-save');
+    expect(shop.log, isEmpty, reason: 'a code without its number is not sent, whether the item has packs or not');
+    await tester.enterText(code, '222');
+    await usesTap(tester, 'stock-new-item-save');
+    expect([for (final c in shop.held!.codes) (c.code, c.variantId)], [('222', 'v-s')]);
+  });
+
+  testWidgets('the code of a size is taken away', (tester) async {
+    final shop = UsesShop();
+    await usesOpen(tester, shop, stored: usesStored());
+    await usesTap(tester, 'stock-code-0-remove');
+    await usesTap(tester, 'stock-new-item-save');
+    expect(shop.held!.codes, isEmpty);
+    expect(shop.held!.units, hasLength(1));
+  });
+
+  testWidgets('the switch for the stock says whether the item is a product or a service', (tester) async {
+    await usesOpen(tester, UsesShop(), stored: usesStored());
+    String? kind() => tester.widget<Text>(usesKey('stock-item-kind')).data;
+    expect(kind(), usesEn.itemKindProduct);
+    await usesTap(tester, 'stock-item-use-keep');
+    expect(kind(), usesEn.itemKindService);
+    expect(find.text(usesEn.stockItemUseOffKeep), findsOneWidget);
   });
 
   testWidgets('sizes with stock are refused beside their switch', (tester) async {

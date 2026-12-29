@@ -113,6 +113,9 @@ typedef InvoiceJourneyFacts = ({
   /// Whether a write-off of the remainder is pending its quorum.
   bool writeoffPending,
 
+  /// Whether a further payment of the invoice, beside its first one, waits for its approval: the reminder is held for it.
+  bool partWaiting,
+
   /// #4892 — the documents the invoice's credit notes are read from (#4558):
   /// what they credited is no longer owed, nor reminded.
   Iterable<Invoice> credits,
@@ -128,6 +131,7 @@ const InvoiceJourneyFacts noJourneyFacts = (
   memberHasLogin: true,
   registeredCents: 0,
   writeoffPending: false,
+  partWaiting: false,
   credits: <Invoice>[],
   matches: <String, InvoiceMatch>{},
 );
@@ -144,6 +148,7 @@ InvoiceJourneyFacts withCredits(
   memberHasLogin: facts.memberHasLogin,
   registeredCents: facts.registeredCents,
   writeoffPending: facts.writeoffPending,
+  partWaiting: facts.partWaiting,
   credits: all,
   matches: matches,
 );
@@ -153,12 +158,14 @@ InvoiceJourneyFacts withCredits(
 /// the invoice (a payment recorded before issue was netted into the
 /// document itself, 0063) — or after the standing partial match, which
 /// consumed what came before it. [memberHasLogin] says whether the invoice's
-/// member can confirm a payment recorded for them.
+/// member can confirm a payment recorded for them, [partWaiting] whether a
+/// further payment of this invoice waits for its approval.
 InvoiceJourneyFacts journeyFactsOf(
   Invoice invoice,
   InvoiceMatch? match,
   Iterable<WorkspaceEvent> events, {
   bool memberHasLogin = true,
+  bool partWaiting = false,
 }) {
   var declared = 0;
   var recordedForMember = 0;
@@ -203,6 +210,7 @@ InvoiceJourneyFacts journeyFactsOf(
     memberHasLogin: memberHasLogin,
     registeredCents: registered,
     writeoffPending: writeoffPending,
+    partWaiting: partWaiting,
     credits: const <Invoice>[],
     matches: const {},
   );
@@ -391,6 +399,8 @@ class InvoiceJourney {
     InvoiceLifecycle lifecycle,
     InvoiceJourneyFacts facts,
   ) {
+    // it is decided before anything else is asked for: the server holds the reminder and refuses to give up the rest
+    if (facts.partWaiting) return InvoiceMove.validatorsDecideMatch;
     if (lifecycle == InvoiceLifecycle.partiallyPaid && facts.writeoffPending) {
       return InvoiceMove.validatorsDecideWriteoff;
     }

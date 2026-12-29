@@ -1,18 +1,5 @@
 {
   "@@locale": "de",
-  "stockEditItemTitle": "Lagereinstellungen von {item}",
-  "@stockEditItemTitle": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    },
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditStockable": "Auf Lager geführt",
-  "@stockEditStockable": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditPurchasable": "Ich kaufe das ein",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
@@ -261,15 +248,6 @@
   "@stockReasonOther": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockVariantsTitle": "Varianten von {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "stockVariantsHint": "Eine Variante ist je ein Wert jeder Dimension, etwa rot und Größe M. Der Bestand wird je Variante geführt.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
@@ -471,10 +449,6 @@
   "stockReasonPackageUnit": "Eine Verpackungseinheit hat keine allgemeine Umrechnung: ihr Faktor steht am Artikel.",
   "@stockReasonPackageUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"
-  },
-  "stockEditUnitsNotSaved": "Der Artikel wurde gespeichert, seine Einheiten wurden aber nicht geändert.",
-  "@stockEditUnitsNotSaved": {
-    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "stockPlaceKindOther": "Andere Art von Lagerort",
   "stockPlaceStands": "Wo er steht",

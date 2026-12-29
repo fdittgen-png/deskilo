@@ -3,7 +3,7 @@
 -- What is still due on an invoice, what is to be paid back on its credit notes, and whether a payment settled it: the
 -- server answers the same cases as the app and the demo. Rolled back.
 begin;
-select plan(78);
+select plan(87);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -18,8 +18,9 @@ returns void language sql as $f$
           'Settled', 'Owner', 'sig', null, 'full', 'standalone', p_at::date, p_at::date + 30, p_at,
           case when p_credits is not null then pg_temp.u(p_credits) end, p_void)
 $f$;
--- the match of document p_n; p_kept of it became a credit on the account
-create or replace function pg_temp.matched(p_n int, p_cents int, p_as text, p_at timestamptz, p_waits boolean, p_kept int)
+-- the match of document p_n; p_kept of it became a credit on the account, its rest was given up at p_off
+create or replace function pg_temp.matched(p_n int, p_cents int, p_as text, p_at timestamptz, p_waits boolean, p_kept int,
+                                           p_off timestamptz default null)
 returns void language plpgsql as $f$
 declare v_credit uuid;
 begin
@@ -27,8 +28,8 @@ begin
     insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period)
     values (pg_temp.u(101), pg_temp.u(203), 'credit', 'adjustment', p_kept, 'Kept', '2026-03') returning id into v_credit;
   end if;
-  insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, note, status, matched_at, credit_ledger_id, by_name)
-  values (pg_temp.u(101), pg_temp.u(p_n), p_cents, p_as, 'note', case when p_waits then 'pending' else 'confirmed' end, p_at, v_credit, 'Owner');
+  insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, note, status, matched_at, credit_ledger_id, by_name, writeoff_at)
+  values (pg_temp.u(101), pg_temp.u(p_n), p_cents, p_as, 'note', case when p_waits then 'pending' else 'confirmed' end, p_at, v_credit, 'Owner', p_off);
 end
 $f$;
 
@@ -134,6 +135,11 @@ select pg_temp.doc(3401, -1000, 3400, timestamptz '2026-03-01 10:00+00' + interv
 select pg_temp.doc(3501, -3000, null, timestamptz '2026-03-01 10:00+00' + interval '5 days', null);
 select pg_temp.doc(3601, -3000, null, timestamptz '2026-03-01 10:00+00' + interval '5 days', null);
 select pg_temp.matched(3601, 1000, 'refunded', timestamptz '2026-03-01 10:00+00' + interval '6 days', false, 0);
+select pg_temp.doc(3700, 10000, null, timestamptz '2026-03-01 10:00+00' + interval '0 days', null);
+select pg_temp.matched(3700, 4000, 'under_accepted', timestamptz '2026-03-01 10:00+00' + interval '2 days', false, 0, timestamptz '2026-03-01 10:00+00' + interval '6 days');
+select pg_temp.doc(3800, 10000, null, timestamptz '2026-03-01 10:00+00' + interval '0 days', null);
+select pg_temp.matched(3800, 4000, 'under_accepted', timestamptz '2026-03-01 10:00+00' + interval '2 days', false, 0, timestamptz '2026-03-01 10:00+00' + interval '8 days');
+select pg_temp.doc(3801, -1000, 3800, timestamptz '2026-03-01 10:00+00' + interval '5 days', null);
 
 select is(public.invoice_still_due_cents(pg_temp.u(1000)), 373680::bigint, 'unpaid, no credit note: still due');
 select is(public.invoice_settled_by_payment(pg_temp.u(1000)), false, 'unpaid, no credit note: settled by its payment');
@@ -142,6 +148,7 @@ select is(public.invoice_settled_by_payment(pg_temp.u(1100)), false, 'unpaid, on
 select is(public.credit_note_refund_due_cents(pg_temp.u(1101)), 0::bigint, 'unpaid, one credit note lowers it: to pay back on credit note 1');
 select is(public.invoice_still_due_cents(pg_temp.u(1200)), 155920::bigint, 'partly paid and credited: still due');
 select is(public.invoice_settled_by_payment(pg_temp.u(1200)), false, 'partly paid and credited: settled by its payment');
+select is((select concat_ws(' ', paid, given_up, waiting) from public.invoice_balance(pg_temp.u(1200))), '200000 0 0', 'partly paid and credited: paid, given up, waiting');
 select is(public.credit_note_refund_due_cents(pg_temp.u(1201)), 0::bigint, 'partly paid and credited: to pay back on credit note 1');
 select is(public.invoice_still_due_cents(pg_temp.u(1300)), 0::bigint, 'settled by payment and credit note: still due');
 select is(public.invoice_settled_by_payment(pg_temp.u(1300)), true, 'settled by payment and credit note: settled by its payment');
@@ -210,9 +217,17 @@ select is(public.invoice_settled_by_payment(pg_temp.u(3300)), true, 'more paid a
 select is(public.credit_note_refund_due_cents(pg_temp.u(3301)), 1000::bigint, 'more paid and accepted as paid: to pay back on credit note 1');
 select is(public.invoice_still_due_cents(pg_temp.u(3400)), 3000::bigint, 'a payment that awaits its approval: still due');
 select is(public.invoice_settled_by_payment(pg_temp.u(3400)), false, 'a payment that awaits its approval: settled by its payment');
+select is((select concat_ws(' ', paid, given_up, waiting) from public.invoice_balance(pg_temp.u(3400))), '0 0 6000', 'a payment that awaits its approval: paid, given up, waiting');
 select is(public.credit_note_refund_due_cents(pg_temp.u(3401)), 0::bigint, 'a payment that awaits its approval: to pay back on credit note 1');
 select is(public.credit_note_refund_due_cents(pg_temp.u(3501)), 3000::bigint, 'a credit note without its invoice is paid back whole: to pay back on credit note 1');
 select is(public.credit_note_refund_due_cents(pg_temp.u(3601)), 2000::bigint, 'a credit note without its invoice, paid back in part: to pay back on credit note 1');
+select is(public.invoice_still_due_cents(pg_temp.u(3700)), 0::bigint, 'the rest is given up after a part payment: still due');
+select is(public.invoice_settled_by_payment(pg_temp.u(3700)), false, 'the rest is given up after a part payment: settled by its payment');
+select is((select concat_ws(' ', paid, given_up, waiting) from public.invoice_balance(pg_temp.u(3700))), '4000 6000 0', 'the rest is given up after a part payment: paid, given up, waiting');
+select is(public.invoice_still_due_cents(pg_temp.u(3800)), 0::bigint, 'a credit note lowers what is given up: still due');
+select is(public.invoice_settled_by_payment(pg_temp.u(3800)), false, 'a credit note lowers what is given up: settled by its payment');
+select is((select concat_ws(' ', paid, given_up, waiting) from public.invoice_balance(pg_temp.u(3800))), '4000 5000 0', 'a credit note lowers what is given up: paid, given up, waiting');
+select is(public.credit_note_refund_due_cents(pg_temp.u(3801)), 0::bigint, 'a credit note lowers what is given up: to pay back on credit note 1');
 
 select * from finish();
 rollback;

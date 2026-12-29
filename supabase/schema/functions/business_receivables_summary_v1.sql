@@ -19,6 +19,8 @@ begin
            'to_collect_cents', t.to_collect, 'declared_cents', t.declared,
            'received_unmatched_cents', t.received, 'awaiting_cents', t.awaiting,
            'refund_due_cents', t.refund,
+           -- a payout that waits for its approval: neither offered again nor part of what customers owe
+           'refund_waiting_cents', t.refund_waiting,
            'receivable_cents', t.to_collect + t.declared + t.received + t.awaiting,
            'invoices', t.n) order by t.currency), '[]'::jsonb)
     into v_rows
@@ -28,6 +30,7 @@ begin
                  coalesce(sum(r.still_due_cents) filter (where r.bucket = 'received_unmatched'), 0) as received,
                  coalesce(sum(r.awaiting_cents), 0) as awaiting,
                  coalesce(sum(r.still_due_cents) filter (where r.bucket = 'refund_due'), 0) as refund,
+                 coalesce(sum(r.payout_waiting_cents), 0) as refund_waiting,
                  count(*) as n
             from public.business_receivable_rows(p_workspace_id) r
            group by r.currency) t;

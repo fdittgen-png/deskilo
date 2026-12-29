@@ -335,5 +335,10 @@
   "invoicePageAmountsWithSalesTax": "Importes con impuesto sobre las ventas incluido",
   "@invoicePageAmountsWithSalesTax": {
     "description": "Invoice page, above the lines: the amounts shown include the sales tax of the United States"
-  }
+  },
+  "invoicePageNowPartWaits": "Otro pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "Un pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar."
 }

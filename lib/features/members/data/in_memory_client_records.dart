@@ -122,6 +122,15 @@ class InMemoryClientRecords implements ClientRecordRepository {
       ),
   ];
 
+  /// Who wrote in the records about the client [memberId]: their authors and those of their notes. Null without a record.
+  Set<String>? writersAbout(String workspaceId, String memberId) {
+    final about = _of(workspaceId).values.where((r) => r.memberId == memberId);
+    if (about.isEmpty) return null;
+    return {
+      for (final r in about) ...{r.author, for (final revisions in r.notes.values) revisions.last.authorMemberId},
+    };
+  }
+
   /// Takes the record [recordId] out, with its notes: of one made anonymous nothing leads to its client any more either.
   void remove(String workspaceId, String recordId) => _of(workspaceId).remove(recordId);
 

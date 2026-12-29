@@ -18,6 +18,7 @@ import '../domain/group_unit_defaults.dart';
 import '../domain/item_composition.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
+import '../domain/stock_reorder.dart';
 import '../domain/stock_service_creator.dart';
 import '../domain/stock_variants.dart';
 import '../domain/workspace_units.dart';
@@ -25,6 +26,7 @@ import '../providers/item_composition_providers.dart';
 import '../providers/stock_providers.dart';
 import '../providers/workspace_units_providers.dart';
 import 'stock_item_form.dart';
+import 'stock_item_form_at.dart' show StockItemFormPlace;
 import 'stock_item_group_draft.dart';
 
 /// The lists of the form, read; each says for itself when it could not be.
@@ -43,7 +45,7 @@ Future<({StockFormRead<StockVatChoice> vat, StockFormRead<StockPlaceConfig> plac
 }
 
 /// The saves of one form, over the ports of the business.
-StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspaceId, {String? itemId, StockItemFormStart? start, int revision = 0}) => StockItemSave(
+StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspaceId, {String? itemId, StockItemFormStart? start, StockItemUsesSetup? uses}) => StockItemSave(
   services: services,
   commands: ref.read(stockConfigCommandsProvider),
   groups: itemGroupsIfOn(ref),
@@ -52,9 +54,12 @@ StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspa
   itemId: itemId,
   // asked for the components only where items are made of others
   compositions: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockRecipes) ? ref.read(itemCompositionsProvider) : null,
-  compositionRevision: revision,
+  compositionRevision: uses?.compositions?.value?.where((c) => c.variantId == null).firstOrNull?.revision ?? 0,
   stored: start?.values,
   config: start?.config,
+  reorder: uses?.reorder == null
+      ? null
+      : StockItemReorderSave(ref.read(stockReorderProvider), points: reorderPointsOf(uses!.reorder!.value ?? const [], itemId ?? '')), // empty-ok: the form says itself that they were not read
 );
 
 /// What the uses of an item need; for the stored item [itemId] with its variants and components, read or said to be unread.
@@ -68,15 +73,22 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
   final made = itemId == null || !recipes ? null : StockFormRead<ItemComposition>(() => compositions.compositions(workspaceId, itemId));
   final groups = features.contains(WorkspaceFeature.stockItemGroups) ? container.read(itemGroupsProvider) : null;
   final held = container.read(myPermissionsProvider);
+  // the two rights the server asks for before a price moves
+  final mayPrices = held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances);
   final group = groups == null
       ? null
       : StockItemGroupSetup(
           groups: StockFormRead(() => StockReads(commands, groups: groups).itemGroups(workspaceId)),
           effective: itemId == null ? null : StockFormRead(() => StockReads(commands, groups: groups).settingsInForce(workspaceId, itemId)),
-          // the two rights the server asks for before a price moves
-          mayPrices: held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances),
+          costs: itemId == null || !mayPrices ? null : StockFormRead(() => StockReads(commands).articlesOf(workspaceId, itemId)),
+          mayPrices: mayPrices,
+          move: itemId == null ? null : (to) => StockReads(commands, groups: groups).groupMove(workspaceId, itemId, to),
         );
-  await Future.wait([?variants?.read(), ?made?.read(), ?group?.read()]);
+  // the server takes a reorder point only from whoever may change the stock
+  final reorder = !features.contains(WorkspaceFeature.stockReorder) || !held.contains(WorkspacePermission.manageStock)
+      ? null
+      : StockFormRead(() => itemId == null ? Future.value(const <StockReorderPoint>[]) : container.read(stockReorderProvider).points(workspaceId));
+  await Future.wait([?variants?.read(), ?made?.read(), ?group?.read(), ?reorder?.read()]);
   return StockItemUsesSetup(
     container: container,
     commands: commands,
@@ -88,6 +100,7 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
     variants: variants,
     compositions: made,
     group: group,
+    reorder: reorder,
   );
 }
 
@@ -124,7 +137,7 @@ abstract final class StockItemForms {
         if (!context.mounted) return null;
         final uses = await _usesOf(context, workspaceId);
         if (!context.mounted) return null;
-        final saves = _saves(ref, services, workspaceId);
+        final saves = _saves(ref, services, workspaceId, uses: uses);
         final made = await StockItemForm.show(
           context,
           saves,
@@ -152,13 +165,15 @@ abstract final class StockItemForms {
   }
 
   /// Opens it for the item [itemId]; true when something of it was saved. A person who may change only a part
-  /// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds.
+  /// sees all of it and is told who may change the rest. [onServiceSettings] opens what else its service holds,
+  /// [at] is the place the form opens at.
   static Future<bool> openItem(
     BuildContext context,
     WidgetRef ref, {
     required String workspaceId,
     required String itemId,
     Future<void> Function()? onServiceSettings,
+    StockItemFormPlace? at,
   }) async {
     final services = ref.read(stockServiceCreatorProvider);
     if (services == null) return false;
@@ -179,7 +194,7 @@ abstract final class StockItemForms {
         final lists = await _lists(context, services, workspaceId, keepRate: facts.vatRateId);
         final chargesVat = await services.chargesVat(workspaceId);
         final config = stock?.config;
-        final units = await _unitsWith(ref, workspaceId, {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit});
+        final units = await _unitsWith(ref, workspaceId, {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit, config?.ownPurchase?.unit, group.purchaseUnit});
         if (!context.mounted) return false;
         final uses = mayStock ? await _usesOf(context, workspaceId, itemId: itemId) : null;
         if (!context.mounted) return false;
@@ -187,7 +202,7 @@ abstract final class StockItemForms {
         final start = _startOf(facts, stock, uses, whole);
         final saved = await StockItemForm.show(
           context,
-          _saves(ref, services, workspaceId, itemId: itemId, start: start, revision: whole?.revision ?? 0),
+          _saves(ref, services, workspaceId, itemId: itemId, start: start, uses: uses),
           StockItemFormSetup(
             vat: lists.vat,
             places: lists.places,
@@ -197,9 +212,11 @@ abstract final class StockItemForms {
             unit: start.values.unit,
             chargesVat: chargesVat,
             groupSaleUnit: group.saleUnit,
+            groupPurchaseUnit: group.purchaseUnit,
             mayServices: held.contains(WorkspacePermission.manageServices),
             mayStock: mayStock,
             uses: uses,
+            at: at,
           ),
           start: start,
           onServiceSettings: onServiceSettings,
@@ -218,7 +235,7 @@ Future<GroupUnitDefaults> _groupUnits(StockReads reads, String workspaceId, Stri
   domain: 'stock',
   message: 'the group units of an item were not read for its form',
   read: () => reads.groupUnits(workspaceId, itemId),
-  fallback: (_) => GroupUnitDefaults.none, // empty-ok: the sale unit then reads as the unit itself
+  fallback: (_) => GroupUnitDefaults.none, // empty-ok: the units of selling and buying then read as the unit itself
 );
 
 /// The units the form offers, those of [kept] among them although they are no longer offered elsewhere.
@@ -247,11 +264,12 @@ StockItemFormStart _startOf(StockServiceFacts facts, ({StockItemConfig config, S
       barcode: barcode?.code ?? '',
       home: stock?.home,
       saleUnit: config?.ownSale?.unit ?? '',
+      purchaseUnit: config?.ownPurchase?.unit ?? '',
       sellable: config?.sellable ?? true,
       purchasable: config?.purchasable ?? true,
       more: uses == null || config == null
           ? null
-          : StockItemMore.of(config, groupId: uses.group?.effective?.value?.firstOrNull?.groupId, barcode: barcode, variants: uses.variants?.value ?? const [], components: componentDrafts(whole)), // empty-ok: the form says itself that they were not read
+          : StockItemMore.of(config, groupId: uses.group?.effective?.value?.firstOrNull?.groupId, barcode: barcode, variants: uses.variants?.value ?? const [], components: componentDrafts(whole), reorder: reorderValuesOf(reorderPointsOf(uses.reorder?.value ?? const [], config.itemId))), // empty-ok: the form says itself that they were not read
     ),
     config: config,
   );
