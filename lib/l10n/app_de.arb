@@ -11174,6 +11174,7 @@
   "exportSheetNameServiceCatalog": "Leistungspreise",
   "exportSheetNameServices": "Genutzte Leistungen",
   "exportSheetNameSettingValues": "Einstellungen",
+  "exportSheetNameSmallBusinessTillTold": "Durch die Kasse überschrittene Grenzen",
   "exportSheetNameTakeOnBatches": "Übernommene Dateien",
   "exportSheetNameTakeOnRows": "Übernommene Zeilen",
   "exportSheetNameTaxExemptionCertificates": "Freistellungsbescheinigungen",
@@ -33081,7 +33082,7 @@
   "setupNotificationsWho": "Wer wovon erfährt",
   "setupObligationNone": "Die geprüften Steuerdaten enthalten für dieses Land noch nichts — fragen Sie Ihre Steuerberatung, was gilt.",
   "setupObligationSource": "Quelle: {source}",
-  "setupObligationThreshold": "{effect, select, immediate{Die Kleinunternehmerregelung endet mit dem Umsatz, der den Nettoumsatz des Jahres über {limit} bringt.} other{Die Kleinunternehmerregelung endet mit dem Jahr, dessen Nettoumsatz {limit} übersteigt.}}",
+  "setupObligationThreshold": "{effect, select, immediate{Die Kleinunternehmerregelung endet, wenn der Nettoumsatz des Jahres {limit} übersteigt.} goods_immediate{Wenn Ihr Betrieb Waren verkauft: Die Kleinunternehmerregelung endet, wenn der Nettoumsatz des Jahres {limit} übersteigt.} goods_next_year{Wenn Ihr Betrieb Waren verkauft: Die Kleinunternehmerregelung endet mit dem Jahr, dessen Nettoumsatz {limit} übersteigt.} other{Die Kleinunternehmerregelung endet mit dem Jahr, dessen Nettoumsatz {limit} übersteigt.}}",
   "setupObligationUnconfirmed": "Für dieses Land nicht bestätigt — fragen Sie Ihre Steuerberatung.",
   "setupObligationsTitle": "Was das Gesetz verlangt: {country}",
   "setupOnlineKeyInstallation": "Von der Installation festgelegt, die dieser Test nicht lesen kann",
@@ -33476,55 +33477,21 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessEndedOnDay": "{measures, select, services{Ihr Umsatz mit Dienstleistungen betrug {year} {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} für Dienstleistungen überschritten.} other{Ihr Umsatz betrug {year} {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} überschritten.}} Die Befreiung für Kleinunternehmer ist beendet, Ihr Betrieb ist hier aber noch als befreit eingestellt.",
+  "smallBusinessEndedWithYear": "{measures, select, services{Ihr Umsatz mit Dienstleistungen betrug {year} {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} für Dienstleistungen überschritten.} other{Ihr Umsatz betrug {year} {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} überschritten.}} Die Befreiung für Kleinunternehmer endete mit jenem Jahr, Ihr Betrieb ist hier aber noch als befreit eingestellt.",
+  "smallBusinessHelpTitle": "Die Grenze für Kleinunternehmer",
   "smallBusinessMessageUnconfirmed": "{message} Diese Grenze ist die zuletzt geprüfte: Bitte den geltenden Betrag beim Finanzamt bestätigen lassen.",
-  "smallBusinessNearImmediate": "Ihr Nettoumsatz in diesem Jahr ({turnover}) nähert sich der Grenze von {limit}. Mit dem Umsatz, der sie überschreitet, endet die Befreiung sofort.",
-  "@smallBusinessNearImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessNearImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessNearNextYear": "Ihr Nettoumsatz in diesem Jahr ({turnover}) nähert sich der Kleinunternehmergrenze von {limit}. Liegt das Jahr am Ende darüber, endet die Befreiung mit diesem Jahr.",
-  "@smallBusinessNearNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessNearNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedImmediate": "Ihr Nettoumsatz in diesem Jahr ({turnover}) hat die Grenze von {limit} überschritten: Die Befreiung ist beendet, weisen Sie ab dem Umsatz, der sie überschritten hat, Umsatzsteuer aus.",
-  "@smallBusinessPassedImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessPassedImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedNextYear": "Ihr Nettoumsatz in diesem Jahr ({turnover}) hat die Kleinunternehmergrenze von {limit} überschritten: Die Befreiung endet mit diesem Jahr, weisen Sie ab dem neuen Jahr Umsatzsteuer aus.",
-  "@smallBusinessPassedNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessPassedNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
+  "smallBusinessNearImmediate": "{measures, select, services{Ihr Umsatz mit Dienstleistungen beträgt in diesem Jahr {turnover} ohne Umsatzsteuer und liegt nahe an der Grenze von {limit} für Dienstleistungen.} other{Ihr Umsatz beträgt in diesem Jahr {turnover} ohne Umsatzsteuer und liegt nahe an der Grenze von {limit}.}} Die Befreiung für Kleinunternehmer endet ab dem Tag, an dem diese Grenze überschritten wird.",
+  "smallBusinessNearNextYear": "{measures, select, services{Ihr Umsatz mit Dienstleistungen beträgt in diesem Jahr {turnover} ohne Umsatzsteuer und liegt nahe an der Grenze von {limit} für Dienstleistungen.} other{Ihr Umsatz beträgt in diesem Jahr {turnover} ohne Umsatzsteuer und liegt nahe an der Grenze von {limit}.}} Liegt er am Jahresende darüber, endet die Befreiung für Kleinunternehmer mit diesem Jahr.",
+  "smallBusinessNotCounted": "Nicht in Ihrem Umsatz {year}: {documents}{more, plural, =0{} one{ und 1 weiterer Beleg} other{ und {more} weitere Belege}}. Sie sind in einer anderen Währung oder sagen nicht, was verkauft wurde.",
+  "smallBusinessPassedImmediate": "{measures, select, services{Ihr Umsatz mit Dienstleistungen beträgt in diesem Jahr {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} für Dienstleistungen überschritten.} other{Ihr Umsatz beträgt in diesem Jahr {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} überschritten.}} Damit ist die Befreiung für Kleinunternehmer beendet. Fragen Sie Ihr Finanzamt, ab welchem Verkauf Sie Umsatzsteuer berechnen.",
+  "smallBusinessPassedNextYear": "{measures, select, services{Ihr Umsatz mit Dienstleistungen beträgt in diesem Jahr {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} für Dienstleistungen überschritten.} other{Ihr Umsatz beträgt in diesem Jahr {turnover} ohne Umsatzsteuer. Am {day} hat er die Grenze von {limit} überschritten.}} Die Befreiung für Kleinunternehmer endet mit diesem Jahr: Berechnen Sie ab dem neuen Jahr Umsatzsteuer.",
+  "smallBusinessTillNews": "Die Verkäufe der Kasse zählen jetzt für die Kleinunternehmergrenze mit. Mit ihnen hat Ihr Umsatz am {day} die Grenze von {limit} überschritten.",
+  "smallBusinessTillNewsRead": "Ich habe das gelesen",
+  "smallBusinessTillNotCounted": "Im Umsatz für die Kleinunternehmergrenze fehlen noch die Verkäufe der Kasse.",
+  "smallBusinessTillPart": "Davon kommen {amount} aus der Kasse.",
+  "smallBusinessUnknown": "Ihr Umsatz für die Kleinunternehmergrenze ist nicht bekannt, weil er nicht gelesen werden konnte.",
+  "smallBusinessUnsaid": "{amount} zählen als Dienstleistungen, weil die Rechnungen nicht sagen, was verkauft wurde.",
   "soleDecisionWhat": "{what, select, billApproved{Rechnung genehmigt} billRejected{Rechnung abgelehnt} holdReleased{Gesperrte Rechnung freigegeben} creditApplied{Gutschrift angewendet} billWithdrawn{Beleg für die Rechnung zurückgezogen} claimOffset{Eigene Erstattung verrechnet} claimPaid{Eigene Erstattung bezahlt} paymentReversed{Zahlung der eigenen Erstattung storniert} billPaid{Rechnung bezahlt} billTaxStated{Umsatzsteuer einer Rechnung angegeben} requestAccepted{Eigene Anfrage angenommen} requestDeclined{Eigene Anfrage abgelehnt} tillRefund{Geld an der Kasse zurückgezahlt} cashDifference{Kasse mit Differenz geschlossen} other{Entschieden}}",
   "spaceAlreadyCheckedInHere": "Sie sind hier bereits eingecheckt. Wählen Sie « Auschecken », um den Platz freizugeben.",
   "spaceBackToMe": "Zurück zu Ich",

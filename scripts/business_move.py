@@ -5,7 +5,11 @@
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py out BUSINESS_ID FOLDER
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py look FOLDER [--owner USER_ID]
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py in FOLDER --owner USER_ID
-  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py clear MOVE_ID
+  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py clear MOVE_ID [--folder FOLDER | --leave-files]
+  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py clear-files FOLDER
+
+The files (plans, pictures, bank statements, invoices) go through the storage service of the same server. Its address and its service key
+are read from BUSINESS_MOVE_STORAGE_URL and BUSINESS_MOVE_SERVICE_KEY; without them out copies the rows only and says so.
 
 The address of the database is read from the environment only and never said. For a database in a container beside it:
   --psql 'docker exec -i NAME psql -U postgres -d DATABASE'
@@ -17,18 +21,20 @@ look writes nothing anywhere, and trusts nothing in the folder: it may come from
 
 in writes the copy in one transaction, or nothing. Afterwards the business lies there complete and at rest: no person and no job writes
 to it and nothing is sent in its name. The old server is not touched and goes on: until the switch exists this is a rehearsal. Called
-again it compares and writes nothing. clear takes such a business away again, after its name was typed, and no other.
+again it compares and writes nothing. The files go first and the rows last: a run that breaks off leaves at most files that no business
+owns, and the next one goes on with them. clear takes such a business away again, after its name was typed, and no other; then its
+files. clear-files takes away the files of a copy whose rows never came.
 
 Exit 0: the copy is made, it fits, or it is in. 1: no, and the lines say why. 2: it could not look, so nothing is proven.
 The steps stand in scripts/lib/business_move_out.py, business_move_look.py, business_move_in.py and
-business_move_clear.py.
+business_move_clear.py, the files in business_move_files.py and business_files.py.
 """
 import argparse
 import sys
 import uuid
 
 from lib.business_copy import CannotLook, Database, Interrupted, Refused, plain, stop_cleanly
-from lib.business_move_clear import clear
+from lib.business_move_clear import clear, files_away
 from lib.business_move_in import bring
 from lib.business_move_look import look
 from lib.business_move_out import out
@@ -49,7 +55,12 @@ def main():
     third.add_argument('--owner', type=uuid.UUID, required=True, help="the user id of the owner's sign-in there")
     fourth = steps.add_parser('clear', help='take away a business that came in and never started')
     fourth.add_argument('move', type=uuid.UUID)
-    for step in (first, second, third, fourth):
+    way = fourth.add_mutually_exclusive_group()
+    way.add_argument('--folder', help='the copy it came from: its files are taken away as well')
+    way.add_argument('--leave-files', action='store_true', help='take the rows away and leave the files')
+    fifth = steps.add_parser('clear-files', help='take away the files of a copy whose rows never came')
+    fifth.add_argument('folder')
+    for step in (first, second, third, fourth, fifth):
         step.add_argument('--psql', help='the whole command that reaches a database beside this script, instead of the address')
     args = parser.parse_args()
     stop_cleanly()
@@ -61,7 +72,9 @@ def main():
         if args.step == 'in':
             return bring(db, args.folder, str(args.owner))
         if args.step == 'clear':
-            return clear(db, str(args.move))
+            return clear(db, str(args.move), args.folder, args.leave_files)
+        if args.step == 'clear-files':
+            return files_away(db, args.folder)
         return look(db, args.folder, args.owner and str(args.owner))
     except Refused as e:
         for line in e.args:

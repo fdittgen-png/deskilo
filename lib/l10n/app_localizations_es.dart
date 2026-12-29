@@ -21931,6 +21931,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportSheetNameSettingValues => 'Ajustes';
 
   @override
+  String get exportSheetNameSmallBusinessTillTold =>
+      'Límites superados por la caja';
+
+  @override
   String get exportSheetNameTakeOnBatches => 'Archivos traídos';
 
   @override
@@ -66551,7 +66555,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String setupObligationThreshold(String effect, String limit) {
     String _temp0 = intl.Intl.selectLogic(effect, {
       'immediate':
-          'La franquicia de IVA para pequeñas empresas termina con la operación que lleva el volumen de negocio neto del año por encima de $limit.',
+          'La franquicia de IVA para pequeñas empresas termina cuando el volumen de negocio neto del año supera $limit.',
+      'goods_immediate':
+          'Si su empresa vende bienes: la franquicia de IVA para pequeñas empresas termina cuando el volumen de negocio neto del año supera $limit.',
+      'goods_next_year':
+          'Si su empresa vende bienes: la franquicia de IVA para pequeñas empresas termina con el año cuyo volumen de negocio neto supera $limit.',
       'other':
           'La franquicia de IVA para pequeñas empresas termina con el año cuyo volumen de negocio neto supera $limit.',
     });
@@ -67815,28 +67823,145 @@ class AppLocalizationsEs extends AppLocalizations {
       'Direcciones, las plantas de cada una y la sede de cada socio';
 
   @override
+  String smallBusinessEndedOnDay(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Su volumen de negocio de servicios en $year fue de $turnover sin IVA. El $day superó el límite de $limit para servicios.',
+      'other':
+          'Su volumen de negocio en $year fue de $turnover sin IVA. El $day superó el límite de $limit.',
+    });
+    return '$_temp0 La franquicia para pequeñas empresas ha terminado, pero su empresa sigue configurada aquí como exenta.';
+  }
+
+  @override
+  String smallBusinessEndedWithYear(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Su volumen de negocio de servicios en $year fue de $turnover sin IVA. El $day superó el límite de $limit para servicios.',
+      'other':
+          'Su volumen de negocio en $year fue de $turnover sin IVA. El $day superó el límite de $limit.',
+    });
+    return '$_temp0 La franquicia para pequeñas empresas terminó con ese año, pero su empresa sigue configurada aquí como exenta.';
+  }
+
+  @override
+  String get smallBusinessHelpTitle => 'El límite de las pequeñas empresas';
+
+  @override
   String smallBusinessMessageUnconfirmed(String message) {
     return '$message Este límite es el último verificado: confirme la cifra vigente con su administración tributaria.';
   }
 
   @override
-  String smallBusinessNearImmediate(String turnover, String limit) {
-    return 'Su facturación neta de este año ($turnover) se acerca al límite de $limit. Superarlo pone fin a la exención en la propia operación que lo supera.';
+  String smallBusinessNearImmediate(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Su volumen de negocio de servicios este año es de $turnover sin IVA, cerca del límite de $limit para servicios.',
+      'other':
+          'Su volumen de negocio este año es de $turnover sin IVA, cerca del límite de $limit.',
+    });
+    return '$_temp0 La franquicia para pequeñas empresas termina desde el día en que se supera este límite.';
   }
 
   @override
-  String smallBusinessNearNextYear(String turnover, String limit) {
-    return 'Su facturación neta de este año ($turnover) se acerca al límite del régimen de franquicia de $limit. Si el año termina por encima, la exención acaba con este año.';
+  String smallBusinessNearNextYear(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Su volumen de negocio de servicios este año es de $turnover sin IVA, cerca del límite de $limit para servicios.',
+      'other':
+          'Su volumen de negocio este año es de $turnover sin IVA, cerca del límite de $limit.',
+    });
+    return '$_temp0 Si al final del año lo supera, la franquicia para pequeñas empresas termina con este año.';
   }
 
   @override
-  String smallBusinessPassedImmediate(String turnover, String limit) {
-    return 'Su facturación neta de este año ($turnover) ha superado el límite de $limit: la exención ha terminado, repercuta el IVA desde la operación que lo superó.';
+  String smallBusinessNotCounted(String year, String documents, int more) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' y $more más',
+      one: ' y 1 más',
+      zero: '',
+    );
+    return 'Fuera de su volumen de negocio de $year: $documents$_temp0. Estos documentos están en otra moneda o no dicen qué se vendió.';
   }
 
   @override
-  String smallBusinessPassedNextYear(String turnover, String limit) {
-    return 'Su facturación neta de este año ($turnover) ha superado el límite de franquicia de $limit: la exención acaba con este año, repercuta el IVA desde el año nuevo.';
+  String smallBusinessPassedImmediate(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Su volumen de negocio de servicios este año es de $turnover sin IVA. El $day superó el límite de $limit para servicios.',
+      'other':
+          'Su volumen de negocio este año es de $turnover sin IVA. El $day superó el límite de $limit.',
+    });
+    return '$_temp0 Con ello terminó la franquicia para pequeñas empresas. Pregunte a su oficina de impuestos desde qué venta cobra el IVA.';
+  }
+
+  @override
+  String smallBusinessPassedNextYear(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Su volumen de negocio de servicios este año es de $turnover sin IVA. El $day superó el límite de $limit para servicios.',
+      'other':
+          'Su volumen de negocio este año es de $turnover sin IVA. El $day superó el límite de $limit.',
+    });
+    return '$_temp0 La franquicia para pequeñas empresas termina con este año: cobre el IVA desde el año nuevo.';
+  }
+
+  @override
+  String smallBusinessTillNews(String limit, String day) {
+    return 'Las ventas de la caja cuentan ahora para el límite de pequeñas empresas. Con ellas, su volumen de negocio superó $limit el $day.';
+  }
+
+  @override
+  String get smallBusinessTillNewsRead => 'He leído esto';
+
+  @override
+  String get smallBusinessTillNotCounted =>
+      'El volumen de negocio para el límite de pequeñas empresas aún no incluye las ventas de la caja.';
+
+  @override
+  String smallBusinessTillPart(String amount) {
+    return 'De ello, $amount vienen de la caja.';
+  }
+
+  @override
+  String get smallBusinessUnknown =>
+      'Su volumen de negocio para el límite de pequeñas empresas no se conoce, porque no se pudo leer.';
+
+  @override
+  String smallBusinessUnsaid(String amount) {
+    return '$amount cuentan como servicios porque las facturas no dicen qué se vendió.';
   }
 
   @override

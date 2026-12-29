@@ -4536,6 +4536,13 @@ constraint sites.sites_vat_id_check CHECK ((char_length(vat_id) <= 40))
 constraint sites.sites_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint sites.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint sites.system_company_present CHECK ((company_id IS NOT NULL))
+constraint small_business_till_told.small_business_till_told_limit_key_check CHECK ((limit_key ~ '^[a-z_]{1,64}$'::text))
+constraint small_business_till_told.small_business_till_told_pkey PRIMARY KEY (id)
+constraint small_business_till_told.small_business_till_told_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint small_business_till_told.small_business_till_told_workspace_id_year_limit_key_key UNIQUE (workspace_id, year, limit_key)
+constraint small_business_till_told.small_business_till_told_year_check CHECK (((year >= 2000) AND (year <= 9998)))
+constraint small_business_till_told.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint small_business_till_told.system_company_present CHECK ((company_id IS NOT NULL))
 constraint space_inquiries.space_inquiries_pkey PRIMARY KEY (id)
 constraint space_inquiries.space_inquiries_requester_user_id_fkey FOREIGN KEY (requester_user_id) REFERENCES auth.users(id) ON DELETE SET NULL
 constraint space_inquiries.space_inquiries_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
@@ -6568,6 +6575,10 @@ routine public.field_definitions_export(p_workspace_id uuid) -> jsonb | function
 routine public.field_definitions_import(p_workspace_id uuid, p_definitions jsonb, p_mode text) -> void | function | definer | volatile | exec:service_role | body:7db24f71807d
 routine public.field_named_validators() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:da8e3e411961
 routine public.field_validation_keys() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:43485317584a
+routine public.file_at_rest(p_bucket text, p_name text) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:3aaf467564d0
+routine public.file_business(p_bucket text, p_name text) -> uuid | function | invoker | stable | exec:authenticated,service_role | body:574adfebc50a
+routine public.file_business_rests(p_workspace_id uuid) -> text | function | definer | volatile | exec:service_role | body:26054882f252
+routine public.file_change_allowed(p_bucket text, p_name text, p_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:3031d7ee5845
 routine public.file_vat_declaration_hmrc_v1(p_declaration_id uuid, p_actor_user uuid, p_receipt text) -> void | function | definer | volatile | exec:service_role | body:9c19380b225b
 routine public.finalize_identity_binding() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e6791abc4a02
 routine public.financial_command_outcome_v1(p_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:81b89fcc4b71
@@ -8899,9 +8910,14 @@ routine public.site_figures_v1(p_workspace_id uuid, p_from text, p_to text) -> j
 routine public.site_needs_house(p_site sites) -> boolean | function | definer | stable | exec:service_role | body:03418cac4142
 routine public.site_offices_on(p_workspace_id uuid, p_site_id uuid, p_on date) -> SETOF uuid | function | definer | stable | exec:service_role | body:f04deb7c83b9
 routine public.site_rental_book_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_site_id uuid, p_starts_at timestamp with time zone, p_ends_at timestamp with time zone, p_levels jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:28f982be8fb4
+routine public.small_business_sold(p_workspace_id uuid, p_year integer) -> TABLE(sold_at timestamp with time zone, day date, kind text, number text, currency text, counted boolean, goods bigint, services bigint, unsaid bigint, unread bigint, foreign_minor bigint) | function | definer | stable | exec:service_role | body:193cdb91a577
+routine public.small_business_till_told_v1(p_workspace_id uuid, p_year integer, p_limit_key text) -> void | function | definer | volatile | exec:authenticated,service_role | body:210d41b96688
+routine public.small_business_turnover_of(p_workspace_id uuid, p_year integer) -> jsonb | function | definer | stable | exec:service_role | body:e32d47951021
+routine public.small_business_turnover_v1(p_workspace_id uuid, p_year integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:b9db9ba09bc9
 routine public.sold_by_weight_in_force(s services) -> boolean | function | invoker | stable | exec:authenticated,service_role | body:5e707a31941d
 routine public.sold_components(p_item_id uuid, p_variant_id uuid, p_unit text, p_quantity numeric, p_day date) -> TABLE(item_id uuid, variant_id uuid, quantity numeric, composition_id uuid) | function | definer | stable | exec:service_role | body:9f54f367f545
 routine public.sold_items_lock(p_workspace_id uuid, p_sold jsonb, p_day date) -> void | function | definer | volatile | exec:service_role | body:1014b85ef731
+routine public.sold_line_kind(p_line jsonb) -> text | function | invoker | immutable | exec:service_role | body:8761a4fcec25
 routine public.sold_line_parts(p_workspace_id uuid, p_item_id uuid, p_variant_id uuid, p_from uuid, p_unit text, p_quantity numeric, p_day date, p_taken jsonb, p_below boolean) -> jsonb | function | definer | stable | exec:service_role | body:8f3b09f44e50
 routine public.space_host_roster(p_workspace uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3d97723637de
 routine public.space_rental_book_series_v1(p_workspace_id uuid, p_request_id uuid, p_customer_id uuid, p_kind text, p_place_id uuid, p_starts_at timestamp with time zone, p_unit text, p_units integer, p_ends_at timestamp with time zone, p_pattern text, p_until date) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:1cd12acb59f3
@@ -9210,7 +9226,7 @@ routine public.tax_reference(p_domain text, p_country text, p_on date) -> TABLE(
 routine public.tax_reference_code_refusal(p_domain text, p_value jsonb, p_stored jsonb) -> text | function | invoker | stable | exec:service_role | body:7994378ada0a
 routine public.tax_reference_history(p_domain text, p_country text, p_key text) -> TABLE(id uuid, domain text, country text, key text, valid_from date, valid_to date, value jsonb, source text, confirmed boolean) | function | definer | stable | exec:authenticated,service_role | body:6d2fb6df5d0a
 routine public.tax_reference_revision(p_country text) -> text | function | definer | stable | exec:service_role | body:5294c0e41125
-routine public.tax_reference_valid(p_domain text, p_value jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:3316e166041e
+routine public.tax_reference_valid(p_domain text, p_value jsonb) -> boolean | function | invoker | immutable | exec:service_role | body:f471be3f48f6
 routine public.tax_threshold_cents(p_country text, p_key text) -> bigint | function | definer | stable | exec:service_role | body:09b4feea3488
 routine public.tell_owners_kiosk_device(p_workspace_id uuid, p_change text, p_device kiosk_devices) -> void | function | definer | volatile | exec:service_role | body:e78deb327e4f
 routine public.template_blocked_validations(p_tables jsonb, p_selected text[]) -> jsonb | function | invoker | immutable | exec:service_role | body:c094ee38e47a
@@ -11935,6 +11951,11 @@ trigger sites.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON publ
 trigger sites.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.sites FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
 trigger sites.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.sites FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
 trigger sites.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.sites FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger small_business_till_told.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.small_business_till_told FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger small_business_till_told.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.small_business_till_told FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger small_business_till_told.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.small_business_till_told FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
+trigger small_business_till_told.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.small_business_till_told FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
+trigger small_business_till_told.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.small_business_till_told FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger space_inquiries.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.space_inquiries FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger space_inquiries.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.space_inquiries FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger space_inquiries.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.space_inquiries FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()

@@ -314,6 +314,34 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 
 **Véase también:** [Número de IVA](help:user.money.vat.number) · [Número de registro](help:user.money.legal.legal-id)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### El límite de las pequeñas empresas
+
+**Público:** Propietario
+
+Una empresa por debajo del límite de las pequeñas empresas no cobra IVA. DesKilo compara su volumen de negocio del año con los límites de su país y le avisa cuando se acerca a uno o lo supera.
+
+**Pasos**
+
+1. Abra [Facturación](app:/invoices) y despliegue **Avisos legales**. Si vende en una caja, el mismo aviso está en la página **Cierre del día**.
+2. Lea su volumen de negocio, la parte de la caja, el límite y el día en que se superó.
+3. Si el aviso dice que las ventas de la caja cuentan ahora, toque **He leído esto**. No vuelve a aparecer para ese límite y ese año.
+4. Cuando termine su franquicia, cambie su respuesta a **¿Cobra IVA?** en [Identidad legal y facturación electrónica](app:/legal-identity).
+
+**Conviene saber**
+
+- Cuentan sus facturas y las ventas de su caja, sin IVA, según los días de su empresa. Se restan las facturas rectificativas y las correcciones de la caja. Una factura pagada en caja cuenta una vez, como factura.
+- El aviso aparece para empresas de Alemania y de Francia. Un volumen de negocio exactamente igual al límite no lo ha superado.
+- En Alemania, el primer límite termina la franquicia con el año y el segundo desde el día en que se supera.
+- En Francia, una empresa que vende bienes tiene dos pares de límites: todo lo que vende frente a los límites de bienes, y solo sus servicios frente a los límites de servicios. Sin bienes, solo valen los límites de servicios.
+- Las facturas que no dicen si vendieron bienes o un servicio cuentan como servicios. La comida consumida en el local y el alojamiento cuentan con los bienes en Francia, pero la aplicación no los reconoce.
+- Las facturas y los tiques en otra moneda se nombran y no cuentan. La venta de equipo que usted utilizaba cuenta aquí, aunque la ley francesa la excluye: réstela usted.
+- La ley alemana cuenta por el día del pago, mientras que la aplicación cuenta las facturas por su día de emisión.
+- En Francia, en el año en que empieza, los límites se reducen a los días que quedan del año. La aplicación no conoce su primer día de actividad y muestra los límites completos.
+- La aplicación nunca cambia por sí misma su ajuste de IVA y no decide qué venta es la primera con IVA. Pregunte a su oficina de impuestos.
+
+**Véase también:** [Motivo por el que no se cobra IVA](help:user.money.vat.exemption-reason) · [Régimen de IVA](help:user.money.vat.regime)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Régimen a tanto alzado en Italia
 

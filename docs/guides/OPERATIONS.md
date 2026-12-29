@@ -143,21 +143,33 @@ local proof does not claim hosted recovery or email delivery.
 ## A copy of one business
 
 `scripts/business_move.py` copies one business to a folder, says whether that copy fits on another server, and writes it into
-that server. **Use it to rehearse a move, not to make one yet**: the business arrives at rest and nobody can start it there,
-and its files (plans, pictures, bank statements, invoices as they were issued) are not in the copy. The old server is never
-changed. And it is **no backup**: files, keys, codes, devices and sign-ins are not in it.
+that server, with its files: plans, pictures, bank statements, invoices as they were issued. **Use it to rehearse a move, not to
+make one yet**: the business arrives at rest and nobody can start it there. The old server is never changed. And it is **no
+backup**: keys, codes, devices and sign-ins are not in it.
 
 ```bash
 # The address of the database stands in the environment only: the old server first, the new one for look.
 read -rs BUSINESS_MOVE_DATABASE_URL && export BUSINESS_MOVE_DATABASE_URL
+# For the files: the address of the same server, https://..., and its service key (Project Settings, API keys).
+read -r BUSINESS_MOVE_STORAGE_URL && export BUSINESS_MOVE_STORAGE_URL
+read -rs BUSINESS_MOVE_SERVICE_KEY && export BUSINESS_MOVE_SERVICE_KEY
 python3 -B scripts/business_move.py out <business id> ~/moves/house     # a new folder, outside any git working tree
 python3 -B scripts/business_move.py look ~/moves/house --owner <user id of the owner on the new server>
 python3 -B scripts/business_move.py in ~/moves/house --owner <the same user id>    # writes, all or nothing
-python3 -B scripts/business_move.py clear <number of the move>                     # takes the rehearsal away again
+python3 -B scripts/business_move.py clear <number of the move> --folder ~/moves/house    # takes the rehearsal away again
+python3 -B scripts/business_move.py clear-files ~/moves/house                       # only after an in that never ended
 ```
 
 - `out` changes nothing. A business that belongs to an organisation or is linked with another one on the same server is
   refused, with the reason. A text that holds a stored key is named, and no copy is made.
+- **The files need all three values of one server**: change all three when you go from the old server to the new one. The script
+  stops when the storage and the database are not the same server. Without the address and the key `out` copies the rows only and
+  says that the files are missing, and `in` says it again. A picture that a group has stays with the person who put it there.
+- **The last copy of a business at rest**: make it more than two hours after the rest began, because an upload that was allowed before may
+  still end in that time. `out` says when it is too early, and names how many files came after the rest began.
+- **Room on the disk**: `out` adds up the files first and stops when less than 500 MB would stay free beside them.
+- **In the folder**: `manifest.json` says what is in it, with a check sum for everything; `tables` holds the rows; `files` holds the
+  files, under numbers; `files_missing.txt` is there when a row names a file the old server does not have, and lists which.
 - `look` changes nothing either. It lists what is missing: the same version, room, the owner's sign-in, ids and names that
   are taken. Exit 0: it fits. 1: it does not. 2: it could not look, or the copy was altered, which proves nothing.
 - `in` asks the questions of `look` again and writes the whole business in one transaction, or nothing. Before it keeps
@@ -165,6 +177,9 @@ python3 -B scripts/business_move.py clear <number of the move>                  
   invoices again. The other businesses work on; at the very end whoever saves something waits a moment. It prints the number
   of the move: note it. Call it again whenever you do not know how a run ended: it finds the business, compares it, and
   writes nothing.
+- **The files go in first, the rows last.** Each file is read back and compared; one that is there with other content stops the run and
+  is not written over. If the run breaks off, call `in` again: it goes on with the files that are missing. If you give up instead,
+  `clear-files` takes away what it had brought, as long as no business owns those files.
 - **Try this first on an empty hosted project**, before you promise anybody a date: `in` with a business made up for it, then
   `clear`. `in` switches the triggers off for its own transaction (`session_replication_role`), and a host may keep that
   from you. Then it says so and nothing is written; there is no other way around it.
@@ -175,7 +190,9 @@ python3 -B scripts/business_move.py clear <number of the move>                  
 - A copy that names an account of the new server other than the owner's is refused, so a business cannot come back for now to a
   server where its people still have their accounts.
 - `clear` takes away a business that came in and never started, and no other. It asks you to type the name, and keeps
-  nothing unless every other row of the server is still there. Then `in` can be tried again.
+  nothing unless every other row of the server is still there. With `--folder` it then takes away the files of that copy, and no
+  other; if that breaks off, call it again. If the folder is gone, `--leave-files` takes away the rows only: remove the files by
+  hand in the dashboard. Then `in` can be tried again.
 - **The folder holds personal data in plain text** and is readable by your user only. To hand it to the operator of the
   other server, pack it with [age](https://age-encryption.org) for their public key (you install it yourself):
   `tar -c -C ~/moves house | age -r <their public key> > house.tar.age`.
@@ -208,6 +225,9 @@ Deleting the sign-in of such a person in the Supabase dashboard does not work wh
 is at rest: the server refuses it and nothing is deleted. Do it after waking. What the person does in the app, leaving and having
 their data erased, works all the time.
 Who read or exported personal data is recorded at rest too. **What is recorded after the last copy stays on the old server.**
+
+**Files** rest as well: nobody can add, replace or remove a plan, a picture, a bank statement or an invoice. Whoever tries to remove one
+may read no reason: the file simply stays. An address for an upload that was made just before the rest works for up to two hours.
 
 **What arrives meanwhile.**
 

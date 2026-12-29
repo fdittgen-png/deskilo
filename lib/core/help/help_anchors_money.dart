@@ -206,6 +206,9 @@ abstract final class MoneyHelpAnchor {
   /// The statutory sentence a seller who charges no VAT prints.
   static const moneyVatExemptionReason = 'user.money.vat.exemption-reason';
 
+  /// What counts towards the limit for small businesses, and which limit holds.
+  static const moneyVatSmallBusinessLimit = 'user.money.vat.small-business-limit';
+
   /// Which flat-rate regime an Italian business without VAT is under.
   static const moneyVatFlatRate = 'user.money.vat.flat-rate';
 

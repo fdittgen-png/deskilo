@@ -66,8 +66,10 @@
 # made on this PR, and how it can be repeated; it breaks the database it
 # runs on, so it is for a disposable stack only and the job never uses it.
 #
-# The rows stay, named by run: every id carries this process's pid, so a
-# second run builds a second fixture beside the first.
+# The business and its people stay, named by run: every id carries this
+# process's pid, so a second run builds a second fixture beside the first.
+# What names the installation is taken away at the end, however the run ends:
+# the next script on the same database may give the installation a new id.
 set -uo pipefail
 
 DROP_GUARDS=0
@@ -96,6 +98,26 @@ uid() { printf '00000000-0000-4000-8000-%08d%04d' "$RUN" "$1"; }
 O=$(uid 1) B=$(uid 2) C=$(uid 3) D=$(uid 4) R=$(uid 5)
 RQ1=$(uid 11) RQ2=$(uid 12) RQ3=$(uid 13) RQ4=$(uid 14) RQ1B_A=$(uid 15) RQ1B_B=$(uid 16)
 RQ5=$(uid 17) RQ6=$(uid 18)
+
+# Takes away every row of this run that names the installation: the sign-ins of
+# its people, what hangs on them, and the assistant policy of its business.
+take_away() {
+  local people="('$O', '$B', '$C', '$D', '$R')"
+  q "delete from public.mcp_action_confirmations where local_user_id in $people;
+     delete from public.mcp_connections where local_user_id in $people;
+     delete from public.mcp_eligibility_grants where local_user_id in $people;
+     delete from public.workspace_mcp_policies where workspace_id in
+       (select id from public.workspaces where created_by = '$O');
+     delete from public.identity_bindings where local_user_id in $people;"
+}
+finish() {
+  local rc=$?
+  trap - EXIT
+  take_away >/dev/null || { echo "::error::db race: the sign-ins of this run could not be taken away"; rc=1; }
+  rm -rf "$TMP"
+  exit "$rc"
+}
+trap finish EXIT
 
 echo "two sessions, one MCP intent (run $RUN)"
 
