@@ -8,32 +8,10 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'lint_sources.dart';
+import 'scheduled_jobs.dart';
 
 const _tests = 'supabase/tests/database';
 const _list = '$_tests/1501_every_job_is_judged.sql';
-
-/// The commands of the jobs that are scheduled after these migrations, by the name of the job, in the order of the files.
-Map<String, String> scheduledJobs(Iterable<String> migrations) {
-  final jobs = <String, String>{};
-  // a name given by its text, or by the row of cron.job that has it
-  final step = RegExp(
-    r"cron\.schedule\(\s*'([^']+)'\s*,\s*'[^']*'\s*,\s*(?:\$(\w*)\$(.*?)\$\2\$|'((?:[^']|'')*)')"
-    r"|cron\.unschedule\(\s*(?:'([^']+)'|\w+\s*\)\s*from\s+cron\.job\s+where\s+jobname\s*=\s*'([^']+)')",
-    dotAll: true,
-  );
-  for (final text in migrations) {
-    final code = text.replaceAll(RegExp(r'^\s*--.*$', multiLine: true), '');
-    for (final m in step.allMatches(code)) {
-      final scheduled = m[1];
-      if (scheduled != null) {
-        jobs[scheduled] = m[3] ?? m[4]!;
-      } else {
-        jobs.remove(m[5] ?? m[6]);
-      }
-    }
-  }
-  return jobs;
-}
 
 /// The lines of the list: the job, whether it goes on, and the test or the reason.
 Map<String, ({bool goesOn, String because})> judgedJobs(String list) => {
@@ -46,11 +24,11 @@ Map<String, ({bool goesOn, String because})> judgedJobs(String list) => {
 
 /// What is wrong with the list, in words that say what to do.
 List<String> faults(
-  Map<String, String> jobs,
+  Map<String, ScheduledJob> jobs,
   Map<String, ({bool goesOn, String because})> judged,
   String? Function(String file) testText,
 ) => [
-  for (final MapEntry(key: job, value: command) in jobs.entries)
+  for (final MapEntry(key: job, value: (schedule: _, :command)) in jobs.entries)
     if (judged[job] == null)
       '$job stands on no list: let it take each record in a savepoint of its own and keep what fails with '
           'maintenance_run_keep, then add it to $_list with goes_on and its test, or with needs_none and the reason'

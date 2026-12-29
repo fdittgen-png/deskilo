@@ -1,0 +1,529 @@
+{
+  "instanceJobsTab": "Jobs",
+  "@instanceJobsTab": {
+    "description": "Diagnostics page of the installation: the tab with the jobs of the database, and its heading."
+  },
+  "instanceJobsIntro": "What the server does by itself for every business, and what is stuck.",
+  "@instanceJobsIntro": {
+    "description": "Diagnostics, Jobs: what the list is, under its heading."
+  },
+  "instanceJobsUnknown": "This server does not say yet how its jobs run. Update it first.",
+  "@instanceJobsUnknown": {
+    "description": "Diagnostics, Jobs: the server is older than this list."
+  },
+  "instanceJobsNone": "This server has no jobs.",
+  "@instanceJobsNone": {
+    "description": "Diagnostics, Jobs: the server named no job."
+  },
+  "instanceJobsNoScheduler": "This server does nothing by itself",
+  "@instanceJobsNoScheduler": {
+    "description": "Diagnostics, Jobs: the title of the notice where the database has no scheduler (pg_cron)."
+  },
+  "instanceJobsNoSchedulerText": "Its database has no scheduler (pg_cron). Some of this work is done when somebody opens Finances; the rest is not done at all. The help says how to switch the scheduler on.",
+  "@instanceJobsNoSchedulerText": {
+    "description": "Diagnostics, Jobs: what a database without a scheduler means, under the notice title."
+  },
+  "instanceJobsNoHistory": "No run is on record yet. A new server needs a few minutes; one that stays like this has a scheduler that stands still or keeps no history.",
+  "@instanceJobsNoHistory": {
+    "description": "Diagnostics, Jobs: the scheduler has no run on record at all."
+  },
+  "instanceJobsNeedYou": "Needs a look",
+  "@instanceJobsNeedYou": {
+    "description": "Diagnostics, Jobs: the heading over the jobs somebody has to look at."
+  },
+  "instanceJobsRunning": "Nothing to do",
+  "@instanceJobsRunning": {
+    "description": "Diagnostics, Jobs: the heading over the jobs nobody has to look at."
+  },
+  "instanceJobsNotRunning": "What does not run by itself",
+  "@instanceJobsNotRunning": {
+    "description": "Diagnostics, Jobs: the heading over the jobs of a database without a scheduler."
+  },
+  "instanceJobLastRun": "Last run: {when}",
+  "@instanceJobLastRun": {
+    "description": "Diagnostics, Jobs: when the job last began. when: date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobLastSuccess": "Last went well: {when}",
+  "@instanceJobLastSuccess": {
+    "description": "Diagnostics, Jobs: when the job last went well, shown when that was another run than the last. when: date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobDone": "{count, plural, one{{count} done since {when}} other{{count} done since {when}}}",
+  "@instanceJobDone": {
+    "description": "Diagnostics, Jobs: how many records the job did since a time. when: date and time.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobStuck": "{count, plural, one{{count} stuck since {when}} other{{count} stuck, the first since {when}}}",
+  "@instanceJobStuck": {
+    "description": "Diagnostics, Jobs: how many records the job cannot do, and since when the first of them. when: date and time.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobFound": "{count, plural, one{{count} file found, nothing removed} other{{count} files found, nothing removed}}",
+  "@instanceJobFound": {
+    "description": "Diagnostics, Jobs: how many files the clean-up found and left in place, because it is set to report only.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceJobFailed": "The run of {when} failed and undid everything. {reason}",
+  "@instanceJobFailed": {
+    "description": "Diagnostics, Jobs: the last run of the job failed as a whole. when: date and time; reason: a sentence without its full stop.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobLate": "Late: it should have run at least twice since.",
+  "@instanceJobLate": {
+    "description": "Diagnostics, Jobs: the job did not run for twice the time between two runs."
+  },
+  "instanceJobMissing": "Not scheduled: the scheduler does not know this job.",
+  "@instanceJobMissing": {
+    "description": "Diagnostics, Jobs: the scheduler does not know the job."
+  },
+  "instanceJobOff": "Switched off in the scheduler.",
+  "@instanceJobOff": {
+    "description": "Diagnostics, Jobs: somebody switched the job off in the scheduler."
+  },
+  "instanceJobNotSetUp": "Not set up on this server: the address of its function or its secret is missing.",
+  "@instanceJobNotSetUp": {
+    "description": "Diagnostics, Jobs: the job calls a function whose address or secret the installation did not set. A choice, no fault."
+  },
+  "instanceJobNeverRan": "No run on record yet.",
+  "@instanceJobNeverRan": {
+    "description": "Diagnostics, Jobs: no run of the job is on record, and none is overdue."
+  },
+  "instanceJobByApp": "Done when somebody opens Finances.",
+  "@instanceJobByApp": {
+    "description": "Diagnostics, Jobs, without a scheduler: the app does this work instead."
+  },
+  "instanceJobNotDone": "Not done.",
+  "@instanceJobNotDone": {
+    "description": "Diagnostics, Jobs, without a scheduler: nothing does this work."
+  },
+  "instanceJobStuckSince": "Since {when}",
+  "@instanceJobStuckSince": {
+    "description": "Diagnostics, Jobs, one stuck record: since when it is stuck. when: date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobStuckMore": "{shown, plural, one{The first {shown} is listed.} other{The first {shown} are listed.}}",
+  "@instanceJobStuckMore": {
+    "description": "Diagnostics, Jobs: under a list of stuck records that names only the first ones.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceJobNamePaymentReminders": "Send payment reminders",
+  "@instanceJobNamePaymentReminders": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job payment-reminders does, as the name of its row."
+  },
+  "instanceJobNameExpenseSchedules": "Enter the scheduled expenses",
+  "@instanceJobNameExpenseSchedules": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job expense-schedules does, as the name of its row."
+  },
+  "instanceJobNameBillingInvoices": "Make the invoices that are due",
+  "@instanceJobNameBillingInvoices": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job billing-invoices does, as the name of its row."
+  },
+  "instanceJobNameFieldAnswerHolds": "Delete answers of former members when their time is over",
+  "@instanceJobNameFieldAnswerHolds": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job field-answer-holds does, as the name of its row."
+  },
+  "instanceJobNameReminderReconcile": "Find out whether payment reminders arrived",
+  "@instanceJobNameReminderReconcile": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job reminder-reconcile does, as the name of its row."
+  },
+  "instanceJobNameIdentityStatusDrain": "Tell other servers that an account was blocked or deleted",
+  "@instanceJobNameIdentityStatusDrain": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job identity-status-drain does, as the name of its row."
+  },
+  "instanceJobNameMembershipFactTick": "Tell people's home servers about their memberships",
+  "@instanceJobNameMembershipFactTick": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job membership-fact-tick does, as the name of its row."
+  },
+  "instanceJobNameFederationRetention": "Delete old messages between servers",
+  "@instanceJobNameFederationRetention": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job federation-retention does, as the name of its row."
+  },
+  "instanceJobNameMembershipSnapshotTick": "Compare the memberships with people's home servers",
+  "@instanceJobNameMembershipSnapshotTick": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job membership-snapshot-tick does, as the name of its row."
+  },
+  "instanceJobNameSettlementPoll": "Fetch the payouts of online payments",
+  "@instanceJobNameSettlementPoll": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job settlement-poll does, as the name of its row."
+  },
+  "instanceJobNameMemberTerms": "Apply agreed changes of subscriptions on their day",
+  "@instanceJobNameMemberTerms": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job member-terms does, as the name of its row."
+  },
+  "instanceJobNamePaymentReconcile": "Find out what became of open online payments",
+  "@instanceJobNamePaymentReconcile": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row."
+  },
+  "instanceJobNameInvoiceOriginalsSweep": "Clean up invoice files that belong to no invoice",
+  "@instanceJobNameInvoiceOriginalsSweep": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job invoice-originals-sweep does, as the name of its row."
+  },
+  "instanceJobNameEinvoiceSweep": "Report e-invoices whose sending stopped half-way",
+  "@instanceJobNameEinvoiceSweep": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job einvoice-sweep does, as the name of its row."
+  },
+  "instanceJobNameStockCycleCounts": "Plan the stock counts that are due",
+  "@instanceJobNameStockCycleCounts": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job stock-cycle-counts does, as the name of its row."
+  },
+  "instanceJobNameIdentityStatusReissue": "Repeat to other servers that an account is blocked or deleted",
+  "@instanceJobNameIdentityStatusReissue": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job identity-status-reissue does, as the name of its row."
+  },
+  "instanceJobNameCounterJournalSign": "Sign the entries of the till journal",
+  "@instanceJobNameCounterJournalSign": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job counter-journal-sign does, as the name of its row."
+  },
+  "instanceJobNameSessionsAhead": "Put the coming classes into the timetable",
+  "@instanceJobNameSessionsAhead": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job sessions-ahead does, as the name of its row."
+  },
+  "instanceJobNameSessionOffers": "Offer free class places to the waiting list",
+  "@instanceJobNameSessionOffers": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-offers does, as the name of its row."
+  },
+  "instanceJobNameSessionAttendance": "Close the attendance of past classes",
+  "@instanceJobNameSessionAttendance": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-attendance does, as the name of its row."
+  },
+  "instanceJobNameSessionNotices": "Send the messages about booked classes",
+  "@instanceJobNameSessionNotices": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-notices does, as the name of its row."
+  },
+  "instanceJobNameSessionDepositHolds": "Free appointments whose deposit was not paid",
+  "@instanceJobNameSessionDepositHolds": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-deposit-holds does, as the name of its row."
+  },
+  "instanceJobNameClassPurchaseHolds": "Free class places that were not paid",
+  "@instanceJobNameClassPurchaseHolds": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job class-purchase-holds does, as the name of its row."
+  },
+  "instanceJobNameSessionJoinRequests": "Close class requests nobody answered in time",
+  "@instanceJobNameSessionJoinRequests": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-join-requests does, as the name of its row."
+  },
+  "instanceJobNameSessionRoomHire": "Invoice the rooms that practitioners hired",
+  "@instanceJobNameSessionRoomHire": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-room-hire does, as the name of its row."
+  },
+  "instanceJobNameTraceTimingsRetention": "Delete old form timings",
+  "@instanceJobNameTraceTimingsRetention": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job trace-timings-retention does, as the name of its row."
+  },
+  "instanceJobNameEinvoiceReceive": "Fetch the e-invoices of suppliers",
+  "@instanceJobNameEinvoiceReceive": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job einvoice-receive does, as the name of its row."
+  },
+  "instanceJobNameTakeOnValues": "Empty old files brought from another system",
+  "@instanceJobNameTakeOnValues": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job take-on-values does, as the name of its row."
+  },
+  "instanceJobNameWhatsappGroupMarks": "Delete WhatsApp group notes of people who left",
+  "@instanceJobNameWhatsappGroupMarks": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job whatsapp-group-marks does, as the name of its row."
+  },
+  "instanceJobNameBusinessOutbox": "Send messages to businesses on other servers",
+  "@instanceJobNameBusinessOutbox": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job business-outbox does, as the name of its row."
+  },
+  "instanceJobNameRemoteLinkSecrets": "Delete the keys of ended connections with other servers",
+  "@instanceJobNameRemoteLinkSecrets": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job remote-link-secrets does, as the name of its row."
+  },
+  "instanceJobKindBusiness": "Business",
+  "@instanceJobKindBusiness": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record business."
+  },
+  "instanceJobKindInvoice": "Invoice",
+  "@instanceJobKindInvoice": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record invoice."
+  },
+  "instanceJobKindBooking": "Class booking",
+  "@instanceJobKindBooking": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record booking."
+  },
+  "instanceJobKindSession": "Class",
+  "@instanceJobKindSession": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record session."
+  },
+  "instanceJobKindCountPlan": "Plan of a stock count",
+  "@instanceJobKindCountPlan": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record count_plan."
+  },
+  "instanceJobKindDeposit": "Deposit",
+  "@instanceJobKindDeposit": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record deposit."
+  },
+  "instanceJobKindIdentityStatus": "Message about an account",
+  "@instanceJobKindIdentityStatus": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record identity_status."
+  },
+  "instanceJobKindJoinRequest": "Request to join a class",
+  "@instanceJobKindJoinRequest": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record join_request."
+  },
+  "instanceJobKindMembership": "Membership",
+  "@instanceJobKindMembership": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record membership."
+  },
+  "instanceJobKindMembershipFact": "Message about a membership",
+  "@instanceJobKindMembershipFact": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record membership_fact."
+  },
+  "instanceJobKindMembershipSnapshot": "List of memberships for another server",
+  "@instanceJobKindMembershipSnapshot": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record membership_snapshot."
+  },
+  "instanceJobKindNotice": "Message about a class",
+  "@instanceJobKindNotice": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record notice."
+  },
+  "instanceJobKindNoticeDelivery": "Delivery of a message about a class",
+  "@instanceJobKindNoticeDelivery": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record notice_delivery."
+  },
+  "instanceJobKindPerson": "Person",
+  "@instanceJobKindPerson": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record person."
+  },
+  "instanceJobKindPlacePurchase": "Purchase of a class place",
+  "@instanceJobKindPlacePurchase": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record place_purchase."
+  },
+  "instanceJobKindReminderAttempt": "Payment reminder",
+  "@instanceJobKindReminderAttempt": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record reminder_attempt."
+  },
+  "instanceJobKindStep": "Part of the run",
+  "@instanceJobKindStep": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record step."
+  },
+  "instanceJobKindTransmission": "Sending of an e-invoice",
+  "@instanceJobKindTransmission": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record transmission."
+  },
+  "instanceJobKindFile": "File",
+  "@instanceJobKindFile": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record file."
+  },
+  "instanceJobReasonRefused": "A rule of the app does not allow it.",
+  "@instanceJobReasonRefused": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is refused."
+  },
+  "instanceJobReasonBrokenRule": "It would break a rule of the stored data, for example a number used twice.",
+  "@instanceJobReasonBrokenRule": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is broken_rule."
+  },
+  "instanceJobReasonBadValue": "A stored value cannot be used.",
+  "@instanceJobReasonBadValue": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is bad_value."
+  },
+  "instanceJobReasonNotAllowed": "The job lacks a right in the database.",
+  "@instanceJobReasonNotAllowed": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_allowed."
+  },
+  "instanceJobReasonRemoveFailed": "The file store did not answer.",
+  "@instanceJobReasonRemoveFailed": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is remove_failed."
+  },
+  "instanceJobReasonNotRemoved": "The file store did not remove it.",
+  "@instanceJobReasonNotRemoved": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_removed."
+  },
+  "instanceJobReasonServerRestarted": "The database was restarted during the run.",
+  "@instanceJobReasonServerRestarted": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is server_restarted."
+  },
+  "instanceJobReasonNotStarted": "The database could not start the run.",
+  "@instanceJobReasonNotStarted": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_started."
+  },
+  "instanceJobReasonCutOff": "It took too long or was stopped.",
+  "@instanceJobReasonCutOff": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is cut_off."
+  },
+  "instanceJobReasonMetAnotherRun": "It met another run; the next one tries again.",
+  "@instanceJobReasonMetAnotherRun": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is met_another_run."
+  },
+  "instanceJobReasonOther": "The log of the database has the error.",
+  "@instanceJobReasonOther": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is other."
+  },
+  "instanceDoctorProbeJobs": "Jobs of the database",
+  "@instanceDoctorProbeJobs": {
+    "description": "The doctor panel: the name of the check of the jobs, in the sentence that it could not be asked."
+  },
+  "instanceDoctorJobsUnansweredTitle": "The jobs of the database not checked",
+  "@instanceDoctorJobsUnansweredTitle": {
+    "description": "Doctor panel: the installation is older than the question about its jobs."
+  },
+  "instanceDoctorJobsUnansweredDetail": "This server is older than the question. Update it, and the check says how its jobs run.",
+  "@instanceDoctorJobsUnansweredDetail": {
+    "description": "Doctor panel: what to do about it."
+  },
+  "instanceDoctorJobsNoSchedulerTitle": "The database has no scheduler",
+  "@instanceDoctorJobsNoSchedulerTitle": {
+    "description": "Doctor panel: the database has no scheduler (pg_cron)."
+  },
+  "instanceDoctorJobsNoSchedulerDetail": "{count, plural, one{Its {count} job does not run by itself.} other{None of its {count} jobs runs by itself.}} When somebody opens Finances, the app does this work: {names}. Nothing does the rest. The help of Diagnostics, Jobs says how to switch the scheduler (pg_cron) on.",
+  "@instanceDoctorJobsNoSchedulerDetail": {
+    "description": "Doctor panel: what does not run then. count: all jobs; names: the jobs whose work the app does.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsFineTitle": "The jobs of the database run",
+  "@instanceDoctorJobsFineTitle": {
+    "description": "Doctor panel: nothing is wrong with the jobs."
+  },
+  "instanceDoctorJobsFineDetail": "{count, plural, one{{count} job: not late, failed, switched off or stuck} other{{count} jobs, none late, failed, switched off or stuck}}",
+  "@instanceDoctorJobsFineDetail": {
+    "description": "Doctor panel: nothing is wrong with the jobs; how many there are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsLateTitle": "{count, plural, one{{count} job of the database is late} other{{count} jobs of the database are late}}",
+  "@instanceDoctorJobsLateTitle": {
+    "description": "Doctor panel: jobs that did not run for twice the time between two runs.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsLateDetail": "{names}. Check that the scheduler (pg_cron) is running. Diagnostics, Jobs shows when each ran last.",
+  "@instanceDoctorJobsLateDetail": {
+    "description": "Doctor panel: which jobs are late and what to look at. names: the jobs in words.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsFailedTitle": "{count, plural, one{{count} job of the database failed at its last run} other{{count} jobs of the database failed at their last run}}",
+  "@instanceDoctorJobsFailedTitle": {
+    "description": "Doctor panel: jobs whose last run failed as a whole.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsFailedDetail": "{names}. The whole run was undone. The log of the database has the error; Diagnostics, Jobs says when and why.",
+  "@instanceDoctorJobsFailedDetail": {
+    "description": "Doctor panel: which jobs failed and where the error stands. names: the jobs in words.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsStuckTitle": "{count, plural, one{{count} record is stuck in a job of the database} other{{count} records are stuck in jobs of the database}}",
+  "@instanceDoctorJobsStuckTitle": {
+    "description": "Doctor panel: records the jobs cannot do.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsStuckDetail": "Since {when}: {names}. The jobs try again at every run. Diagnostics, Jobs names each one and the reason.",
+  "@instanceDoctorJobsStuckDetail": {
+    "description": "Doctor panel: in which jobs records are stuck and since when. names: the jobs in words; when: date and time.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsOffTitle": "{count, plural, one{{count} job of the database is switched off} other{{count} jobs of the database are switched off}}",
+  "@instanceDoctorJobsOffTitle": {
+    "description": "Doctor panel: jobs that are switched off in the scheduler.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsOffDetail": "{names}. Switch it on again in the scheduler, unless you meant it.",
+  "@instanceDoctorJobsOffDetail": {
+    "description": "Doctor panel: which jobs are switched off. names: the jobs in words.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsMissingTitle": "{count, plural, one{{count} job of the database is not scheduled} other{{count} jobs of the database are not scheduled}}",
+  "@instanceDoctorJobsMissingTitle": {
+    "description": "Doctor panel: jobs the scheduler does not know.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsMissingDetail": "{names}. The help of Diagnostics, Jobs has the line that schedules what is missing.",
+  "@instanceDoctorJobsMissingDetail": {
+    "description": "Doctor panel: which jobs are not scheduled and where the line stands that schedules them. names: the jobs in words.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  }
+}

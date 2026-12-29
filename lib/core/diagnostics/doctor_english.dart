@@ -9,6 +9,7 @@
 import 'package:intl/intl.dart';
 
 import '../instance/doctor_finding.dart';
+import '../instance/instance_jobs_check.dart';
 import '../instance/instance_security_checks.dart' show heldInEnglish;
 
 /// The report footer when nothing is wrong.
@@ -36,6 +37,7 @@ String _probeEnglish(DoctorProbe probe) => switch (probe) {
   DoctorProbe.push => 'Push configuration',
   DoctorProbe.appUrl => 'App address of the functions',
   DoctorProbe.factDelivery => 'Membership fact delivery',
+  DoctorProbe.jobs => 'Jobs of the database',
 };
 
 const String _install =
@@ -97,6 +99,50 @@ String _authFix(List<Object> facts) =>
             'that gives it, or take it back.',
       ),
     };
+
+/// The title and detail of a finding about the jobs of the database; [f] is a [JobCheck], the names of the jobs, a number
+/// and the time since when. The command line names the jobs as the scheduler does, without deskilo-.
+({String title, String detail}) _jobsEnglish(List<Object> f) {
+  final names = (f[1] as List<String>).join(', ');
+  final n = f[2] as int;
+  String jobs(String one, String other) => Intl.plural(n, one: one, other: other, locale: 'en');
+  final since = f.length > 3 ? ' since ${(f[3] as DateTime).toUtc().toIso8601String().substring(0, 16).replaceFirst('T', ' ')} UTC' : '';
+  const page = 'In the app: Diagnostics, Jobs.';
+  return switch (f[0] as JobCheck) {
+    JobCheck.unanswered => (
+      title: 'The jobs of the database not checked',
+      detail: 'this installation is older than the question; update it, and the check says how its jobs run',
+    ),
+    JobCheck.noScheduler => (
+      title: 'The database has no scheduler',
+      detail:
+          'none of its $n jobs runs by itself. When somebody opens Finances, the app does the work of: $names. '
+          'Nothing does the others.${_pad}Fix: switch pg_cron on in the dashboard of the database, then schedule '
+          'the jobs with the line of the handbook, "The jobs of the installation".',
+    ),
+    JobCheck.fine => (title: 'Jobs of the database', detail: '$n jobs, none late, failed, switched off or stuck'),
+    JobCheck.late => (
+      title: jobs('A job of the database is late', 'Jobs of the database are late'),
+      detail: '$names${_pad}No run for twice the time between two runs. Is the scheduler (pg_cron) running? $page',
+    ),
+    JobCheck.failed => (
+      title: jobs('A job of the database failed at its last run', 'Jobs of the database failed at their last run'),
+      detail: '$names${_pad}The whole run was undone. The log of the database has the error. $page',
+    ),
+    JobCheck.stuck => (
+      title: jobs('A record is stuck in a job', 'Records are stuck in the jobs'),
+      detail: '$n$since in: $names${_pad}The job tries them again at every run. $page',
+    ),
+    JobCheck.off => (
+      title: jobs('A job of the database is switched off', 'Jobs of the database are switched off'),
+      detail: '$names${_pad}Fix: switch it on again in the scheduler, unless you meant it.',
+    ),
+    JobCheck.missing => (
+      title: jobs('A job of the database is not scheduled', 'Jobs of the database are not scheduled'),
+      detail: '$names${_pad}Fix: the line of the handbook, "The jobs of the installation", schedules what is missing.',
+    ),
+  };
+}
 
 /// The title and detail of a typed [finding].
 ({String title, String detail}) doctorEnglish(DoctorFinding finding) {
@@ -195,6 +241,7 @@ String _authFix(List<Object> facts) =>
           'Fix: raise federation.fact_drain_batch (or lengthen the refresh period) '
           'so that batch x period / 60 exceeds the live relationships.',
     ),
+    DoctorWords.jobs => _jobsEnglish(f),
     DoctorWords.pushOwn => (
       title: 'Push configuration',
       detail: 'push and settlement calls go to this project (${s(0)})',

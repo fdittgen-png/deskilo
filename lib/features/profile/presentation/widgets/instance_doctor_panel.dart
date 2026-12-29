@@ -2,6 +2,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/i18n/app_format.dart';
+import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/instance/instance_bundle_asset.dart';
 import '../../../../core/instance/instance_doctor.dart';
 import '../../../../core/instance/instance_security_checks.dart' show heldInEnglish;
@@ -10,6 +12,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../l10n/app_localizations.dart';
+import 'instance_doctor_jobs_words.dart';
 
 /// #1308 S3 — runs the doctor on a project and shows what it found:
 /// *Protected* or *Attention required*, problems first, passed checks
@@ -102,7 +105,7 @@ class _InstanceDoctorPanelState extends ConsumerState<InstanceDoctorPanel> {
                     ? Icons.error_outline
                     : Icons.warning_amber_outlined),
                 title: Text(_title(l10n, f)),
-                subtitle: Text(_detail(l10n, f).replaceAll(RegExp(r'\n\s+'), '\n')),
+                subtitle: Text(_detail(l10n, f, appFormatOf(context)).replaceAll(RegExp(r'\n\s+'), '\n')),
               ),
             if (passed.isNotEmpty)
               ExpansionTile(
@@ -113,7 +116,7 @@ class _InstanceDoctorPanelState extends ConsumerState<InstanceDoctorPanel> {
                     ListTile(
                       dense: true,
                       title: Text(_title(l10n, f)),
-                      subtitle: Text(_detail(l10n, f)),
+                      subtitle: Text(_detail(l10n, f, appFormatOf(context))),
                     ),
                 ],
               ),
@@ -160,6 +163,7 @@ String _probe(AppLocalizations l10n, DoctorProbe probe) => switch (probe) {
   DoctorProbe.push => l10n.instanceDoctorProbePush,
   DoctorProbe.appUrl => l10n.instanceDoctorProbeAppUrl,
   DoctorProbe.factDelivery => l10n.instanceDoctorProbeFactDelivery,
+  DoctorProbe.jobs => l10n.instanceDoctorProbeJobs,
 };
 
 /// The title of a finding about the read and write rights.
@@ -214,6 +218,7 @@ String _title(AppLocalizations l10n, DoctorFinding f) {
     DoctorWords.guardPublicBucket => l10n.instanceDoctorGuardPublicBucketTitle,
     DoctorWords.rolesUndeclared => l10n.instanceDoctorRolesUndeclaredTitle,
     DoctorWords.rolesUnknown => l10n.instanceDoctorRolesUnknownTitle,
+    DoctorWords.jobs => doctorJobsTitle(l10n, f),
     DoctorWords.factBacklog ||
     DoctorWords.pushOwn ||
     DoctorWords.pushForeign => _hostTitle(l10n, f.words!),
@@ -242,8 +247,8 @@ String _appUrlTitle(AppLocalizations l10n, DoctorWords words) =>
 
 /// A finding's detail in the member's language. The held phrase of an
 /// installation is worded from `instanceDoctorHeld`; the sentences the doctor
-/// still writes itself stay as it wrote them.
-String _detail(AppLocalizations l10n, DoctorFinding f) {
+/// still writes itself stay as it wrote them. [format] writes a time as the reader does.
+String _detail(AppLocalizations l10n, DoctorFinding f, AppFormat format) {
   final facts = f.facts;
   return switch (f.words) {
     null || DoctorWords.stuckAccounts => f.detail,
@@ -285,6 +290,7 @@ String _detail(AppLocalizations l10n, DoctorFinding f) {
     DoctorWords.rolesUnknown =>
       l10n.instanceDoctorRolesUnknownDetail('${facts[0]}'),
     DoctorWords.factBacklog => l10n.instanceDoctorFactBacklogDetail('${facts[0]}', '${facts[1]}', '${facts[2]}', '${facts[3]}'),
+    DoctorWords.jobs => doctorJobsDetail(l10n, f, format),
     DoctorWords.pushOwn => l10n.instanceDoctorPushOwnDetail('${facts[0]}'),
     DoctorWords.pushForeign =>
       l10n.instanceDoctorPushForeignDetail('${facts[0]}'),
