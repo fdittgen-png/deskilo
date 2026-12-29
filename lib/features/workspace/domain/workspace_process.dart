@@ -300,6 +300,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.deliveryCharges,
       WorkspaceFeature.customerItemCodes,
       WorkspaceFeature.interWorkspaceOrders,
+      WorkspaceFeature.businessesOnOtherServers,
     ]),
     WorkspaceSubprocess('collection', [
       WorkspaceFeature.onlinePayments,

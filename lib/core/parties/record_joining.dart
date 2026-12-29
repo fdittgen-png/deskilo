@@ -12,7 +12,7 @@ import '../failure/app_failure.dart';
 /// The kinds of rows that move with a joining and that this app has words for, as the server names them.
 const recordJoinKinds = {
   'bookings', 'courses', 'passes', 'subscriptions', 'places', 'drafts', 'quote_drafts', 'order_drafts', 'contacts', 'addresses',
-  'item_codes', 'vat_numbers',
+  'item_codes', 'vat_numbers', 'remote_links', 'remote_invitations',
 };
 
 /// What a joining would do, or did: [moves] by kind, and what stays with the record that goes. [invoices] is null where the

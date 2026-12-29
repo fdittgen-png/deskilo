@@ -390,6 +390,7 @@ Usted quiere saber a quién acudir para cada cosa. Pueden intervenir tres person
 - En una instalación compartida, el operador suele ser el de la plataforma, no usted.
 - Los administradores actúan dentro de los permisos que les dio el propietario en la [matriz de roles](Guia-de-usuario#la-matriz-de-roles).
 - Si una sección dice **El operador del servidor**, la aplicación no puede hacerlo desde su pantalla.
+- Si usted tiene su propio servidor y una empresa de allí quiere conectarse con una empresa en otro servidor, su servidor necesita primero un secreto y dos funciones: [los pasos para operadores](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (en inglés). Después, el operador de cada servidor indica el otro en [Diagnóstico](Guia-de-usuario#diagnóstico), en **Empresas**. Lo que hacen luego las empresas está en [Conectarse con una empresa en otro servidor](Guia-de-usuario#conectarse-con-una-empresa-en-otro-servidor).
 
 **Véase también:** [Decida quién puede hacer qué](Guia-de-usuario#la-matriz-de-roles) · [Permisos de despliegue](Guia-de-usuario#quién-puede-desplegar-y-entrar-en-la-cara-real)
 
@@ -1105,6 +1106,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Declaraciones de IVA** | La declaración periódica. | **Gestión del IVA** | Administrador/a de facturación |
 | **Grupos de IVA**, **Versiones de los tipos de IVA**, **IVA según el cliente** | Un tratamiento del IVA más fino. | **Gestión del IVA** | Administrador/a de facturación |
 | **Pedidos con empresas vinculadas** | Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta). | **Pedidos de clientes** en el vendedor, **Pedir a los proveedores** en el comprador, un vínculo entre ambos | Propietario |
+| **Empresas en otros servidores** | Un proveedor o un cliente se conecta con su empresa en otro servidor DesKilo (Beta). | **Pedidos con empresas vinculadas**, el otro servidor indicado por el operador | Propietario |
 
 *Documentos e información, Operaciones, Integraciones*
 

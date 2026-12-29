@@ -227,3 +227,4 @@ projectTime | everywhere | y y y y y y y y y y
 projectMilestones | everywhere | y y y y y y y y y y
 interWorkspaceOrders | everywhere | y y y y y y y y y y
 stockRecipes | everywhere | y y y y y y y y y y
+businessesOnOtherServers | everywhere | y y y y y y y y y y

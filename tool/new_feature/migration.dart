@@ -36,14 +36,15 @@ String changedFunctions(String printed, Map<String, String> migrations) {
 /// replaced. The rest of a template (its plan, its texts) is not a feature's to change.
 String templateUpsert(String key, Object? configuration, Map<String, String> migrations) {
   final upsert = RegExp(
-    r'insert into public\.workspace_templates\b(?:(?!insert into).)*?floor_plan = excluded\.floor_plan;',
+    r'insert into public\.workspace_templates\b(?:(?!insert into).)*?(?:on conflict \(key\)[^;]*|floor_plan = excluded\.floor_plan);',
     dotAll: true,
   );
   final quoted = RegExp(r'\$cfg\$.*?\$cfg\$', dotAll: true);
   for (final name in migrations.keys.toList()..sort((a, b) => b.compareTo(a))) {
     for (final m in upsert.allMatches(migrations[name]!)) {
       final sql = m[0]!;
-      if (!sql.contains("\n  '$key',") || !quoted.hasMatch(sql)) continue;
+      // the key opens the values, on a line of its own or, for the ready-made ones, behind the word
+      if (!RegExp("(\n  |values \\()'$key',").hasMatch(sql) || !quoted.hasMatch(sql)) continue;
       return sql.replaceFirstMapped(quoted, (_) => '\$cfg\$${jsonEncode(configuration)}\$cfg\$');
     }
   }

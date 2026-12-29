@@ -5,13 +5,12 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/navigation/event_sources.dart';
 import '../../../core/trace/traced.dart';
-import '../../workspace/domain/workspace_feature.dart';
-import '../../workspace/providers/workspace_providers.dart';
 import '../application/recurring_cost_matching.dart';
 import '../domain/expense_schedule.dart';
 import '../domain/purchase.dart' show purchaseManagePermission;
 import '../presentation/purchase_source_opener.dart';
 import 'money_providers.dart';
+import 'money_workspace_seam.dart';
 import 'premises_lease_providers.dart';
 import 'purchase_providers.dart';
 import 'supplier_providers.dart';

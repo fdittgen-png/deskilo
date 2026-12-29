@@ -11,11 +11,14 @@
 //   // consumer-contract: fn_one, fn_two
 // An unnamed one is listed in [ConsumerContract.unresolved], and the lint
 // fails on it, so a call never leaves the contract silently.
-import 'dart:io';
-
 import 'package:analyzer/dart/analysis/utilities.dart';
 import 'package:analyzer/dart/ast/ast.dart';
 import 'package:analyzer/dart/ast/visitor.dart';
+
+import 'answers.dart';
+import 'server_names.dart';
+
+export 'server_names.dart';
 
 /// One function the app calls, and the parameter names each call site
 /// sends. A call whose map the syntax cannot read adds no set: for it only
@@ -44,6 +47,9 @@ class CalledFunction {
   bool get optional => calls > 0 && calls == tolerant;
   int calls = 0;
   int tolerant = 0;
+
+  /// `path:offset` of each place the source calls it from.
+  final Set<String> sites = {};
 }
 
 /// One table or view the app reads or writes, and the columns it names.
@@ -69,10 +75,19 @@ class ConsumerContract {
   /// `consumer-contract:` comment names.
   final List<String> unresolved = [];
 
+  /// `path:offset` of every `rpc(…)` in the source.
+  final Set<String> rpcCalls = {};
+
+  /// The functions a comment names, by the `path:offset` of the call.
+  final Map<String, List<String>> declaredAt = {};
+
+  /// The names each answer is read by; null when nobody asked for them.
+  AnswerBook? answers;
+
   /// The JSON the repository commits: sorted, so a diff shows a change.
   Map<String, Object?> toJson({String? source}) => {
     'format': 'deskilo.consumer-contract',
-    'version': 1,
+    'version': answers == null ? 1 : 2,
     'source': ?source,
     'functions': {
       for (final f
@@ -89,40 +104,11 @@ class ConsumerContract {
           in (tables.values.toList()..sort((a, b) => a.name.compareTo(b.name))))
         t.name: (t.columns.toList()..sort()),
     },
+    ...?answers?.toJson(),
   };
 }
 
 final _declared = RegExp(r'consumer-contract:\s*([a-z0-9_,\s]+)');
-
-/// The names the server defines, read from its migrations: a call through
-/// a helper (`_call(fn, params)`) is attributed to every string in its file
-/// that names one of them.
-class ServerNames {
-  ServerNames(this.functions, this.tables);
-  final Set<String> functions;
-  final Set<String> tables;
-
-  static final _fn = RegExp(
-    r'create\s+(?:or\s+replace\s+)?function\s+public\.([a-z0-9_]+)\s*\(',
-    caseSensitive: false,
-  );
-  static final _rel = RegExp(
-    r'create\s+(?:or\s+replace\s+)?(?:materialized\s+)?(?:table|view)\s+(?:if\s+not\s+exists\s+)?public\.([a-z0-9_]+)',
-    caseSensitive: false,
-  );
-
-  /// Reads every `create function public.x` and `create table|view
-  /// public.x` from [migrations] (the SQL of each file).
-  factory ServerNames.fromMigrations(Iterable<String> migrations) {
-    final fns = <String>{};
-    final rels = <String>{};
-    for (final sql in migrations) {
-      fns.addAll(_fn.allMatches(sql).map((m) => m.group(1)!.toLowerCase()));
-      rels.addAll(_rel.allMatches(sql).map((m) => m.group(1)!.toLowerCase()));
-    }
-    return ServerNames(fns, rels);
-  }
-}
 
 /// Adds what [source] (the file at [path]) calls to [into].
 void extractInto(
@@ -130,10 +116,12 @@ void extractInto(
   String path,
   String source, {
   ServerNames? server,
+  SharedNames? shared,
+  CompilationUnit? parsed,
 }) {
-  final unit = parseString(content: source, throwIfDiagnostics: false).unit;
+  final unit = parsed ?? parseString(content: source, throwIfDiagnostics: false).unit;
   final lines = source.split('\n');
-  final collector = _Collector(into, path, lines, unit.lineInfo.getLocation);
+  final collector = _Collector(into, path, lines, unit.lineInfo.getLocation, shared);
   unit.accept(collector);
   if (collector.pendingRpc.isEmpty && collector.pendingFrom.isEmpty) return;
   // A call whose name the syntax does not show: the names this file spells
@@ -148,11 +136,13 @@ void extractInto(
         (server?.functions.contains(v) ?? false)) {
       fnFound = true;
       final f = into.functions.putIfAbsent(v, () => CalledFunction(v))
-        ..calls += 1;
+        ..calls += 1
+        ..sites.add('$path:${lit.offset}');
       // `_call('fn', {'p_a': ..})`: the map beside the name is its params.
       final parent = lit.parent;
       final map = parent is ArgumentList
           ? parent.arguments
+                .where((a) => a is! NamedArgument || a.name.lexeme == 'params')
                 .map((a) => a.argumentExpression)
                 .whereType<SetOrMapLiteral>()
                 .firstOrNull
@@ -176,7 +166,8 @@ class _Literals extends RecursiveAstVisitor<void> {
 }
 
 class _Collector extends RecursiveAstVisitor<void> {
-  _Collector(this.into, this.path, this.lines, this.locate);
+  _Collector(this.into, this.path, this.lines, this.locate, this.shared);
+  final SharedNames? shared;
   final ConsumerContract into;
   final String path;
   final List<String> lines;
@@ -217,10 +208,8 @@ class _Collector extends RecursiveAstVisitor<void> {
     if (e is SimpleStringLiteral) {
       switch (node.name.lexeme) {
         case 'rpc':
-          into.functions
-                  .putIfAbsent(e.value, () => CalledFunction(e.value))
-                  .calls +=
-              1;
+          into.functions.putIfAbsent(e.value, () => CalledFunction(e.value))
+            .calls += 1;
         case 'relation':
           into.tables.putIfAbsent(e.value, () => TouchedTable(e.value));
       }
@@ -245,6 +234,7 @@ class _Collector extends RecursiveAstVisitor<void> {
   void visitMethodInvocation(MethodInvocation node) {
     switch (node.methodName.name) {
       case 'rpc':
+        into.rpcCalls.add('$path:${node.offset}');
         _rpc(node);
       // #4401 -- the stock data layer calls through `StockRpc(client).run('fn', params)`
       // (and `.object` / `.list`): the function is named by the first argument, the params
@@ -268,23 +258,26 @@ class _Collector extends RecursiveAstVisitor<void> {
     final first = args.first.argumentExpression;
     final literal = first is StringLiteral
         ? first.stringValue
-        : serverNameOf(first.toSource());
+        : shared?[first.toSource()];
     final names = literal != null ? [literal] : _declaredAt(node);
     if (names == null) {
       if (!_bySpec(first)) pendingRpc.add('$path:${_line(node)}');
       return;
     }
-    final params = _isStockRpc(node)
-        ? (args.length > 1 ? args[1].argumentExpression : null)
-        : args
-            .whereType<NamedArgument>()
-            .where((a) => a.name.lexeme == 'params')
-            .map((a) => a.argumentExpression)
-            .firstOrNull;
+    // `params:` of the client; a helper of our own (`StockRpc.run`, a function
+    // handed in as `rpc`) takes them as its second argument.
+    final params = [
+      for (final a in args)
+        if (a is NamedArgument && a.name.lexeme == 'params') a.argumentExpression,
+      if (args.length > 1 && args[1] is! NamedArgument) args[1].argumentExpression,
+    ].firstOrNull;
     final tolerant = _toleratesAbsence(node);
+    final site = '$path:${literal == null ? node.offset : first.offset}';
+    if (literal == null) into.declaredAt[site] = names;
     for (final name in names) {
       final f = into.functions.putIfAbsent(name, () => CalledFunction(name));
       f.calls++;
+      f.sites.add(site);
       if (tolerant) f.tolerant++;
       f.sends(params == null ? <String>{} : literalKeys(params));
     }
@@ -302,11 +295,11 @@ class _Collector extends RecursiveAstVisitor<void> {
     final args = node.argumentList.arguments;
     if (args.length != 1) return;
     final first = args.first.argumentExpression;
-    final shared = serverNameOf(first.toSource());
+    final constant = shared?[first.toSource()];
     final names = first is SimpleStringLiteral
         ? [first.value]
-        : shared != null
-        ? [shared]
+        : constant != null
+        ? [constant]
         : first is StringLiteral
         ? null
         : _declaredAt(node);
@@ -467,25 +460,4 @@ Set<String>? selectColumns(String select) {
   }
   flush();
   return cols.contains('*') ? null : cols;
-}
-
-Map<String, String>? _serverNames;
-
-/// The literal a shared-name constant stands for (`ServerRpc.exportMyData` ->
-/// `export_my_data`), read from `lib/core/data/server_names.dart` (#4423); null
-/// for anything else.
-String? serverNameOf(String source) {
-  _serverNames ??= {
-    for (final m in RegExp(
-      r"static const (\w+) = '([^']+)';",
-    ).allMatches(_serverNamesSource()))
-      m.group(1)!: m.group(2)!,
-  };
-  final m = RegExp(r'^Server(?:Rpc|Table|Bucket)\.(\w+)$').firstMatch(source);
-  return m == null ? null : _serverNames![m.group(1)!];
-}
-
-String _serverNamesSource() {
-  final file = File('lib/core/data/server_names.dart');
-  return file.existsSync() ? file.readAsStringSync() : '';
 }

@@ -1514,6 +1514,12 @@
       ]
     },
     {
+      "key": "businessesOnOtherServers",
+      "maturity": "beta",
+      "lifecycle": "active",
+      "capabilities": []
+    },
+    {
       "key": "businessesSummary",
       "maturity": "beta",
       "lifecycle": "active",

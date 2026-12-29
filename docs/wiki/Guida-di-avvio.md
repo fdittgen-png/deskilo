@@ -390,6 +390,7 @@ Vuole sapere a chi rivolgersi per che cosa. Possono essere coinvolte tre persone
 - In un’installazione condivisa l’operatore è di solito quello della piattaforma, non Lei.
 - Gli amministratori agiscono nei limiti dei permessi che il proprietario ha dato loro nella [matrice dei ruoli](Guida-utente#la-matrice-dei-ruoli).
 - Se una sezione dice **L’operatore del server**, l’app non può farlo dalla sua schermata.
+- Se ha un server proprio e un’azienda che vi si trova vuole collegarsi a un’azienda su un altro server, al Suo server servono prima un segreto e due funzioni: [i passaggi per gli operatori](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (in inglese). Poi l’operatore di ogni server indica l’altro in [Diagnostica](Guida-utente#diagnostica), sotto **Aziende**. Che cosa fanno poi le aziende sta in [Collegarsi a un’azienda su un altro server](Guida-utente#collegarsi-a-unazienda-su-un-altro-server).
 
 **Vedi anche:** [Decidere chi può fare che cosa](Guida-utente#la-matrice-dei-ruoli) · [Permessi di rilascio](Guida-utente#chi-può-distribuire-ed-entrare-nel-lato-reale)
 
@@ -1105,6 +1106,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Dichiarazioni IVA** | La dichiarazione periodica. | **Gestione IVA** | Amministratore fatturazione |
 | **Gruppi IVA**, **Versioni delle aliquote IVA**, **IVA secondo il cliente** | Una gestione dell’IVA più fine. | **Gestione IVA** | Amministratore fatturazione |
 | **Ordini con aziende collegate** | Un preventivo o un ordine va a un’azienda collegata, che lo accetta e ha il proprio ordine (Beta). | **Ordini clienti** presso il venditore, **Ordinare ai fornitori** presso l’acquirente, un collegamento tra i due | Proprietario |
+| **Aziende su altri server** | Un fornitore o un cliente viene collegato alla sua azienda su un altro server DesKilo (Beta). | **Ordini con aziende collegate**, l’altro server indicato dall’operatore | Proprietario |
 
 *Documenti e informazioni, Operazioni, Integrazioni*
 

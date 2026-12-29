@@ -22,11 +22,14 @@ import '../../../../core/ui/form_kit.dart';
 import '../../domain/billing_customer.dart';
 import '../../domain/billing_party_link.dart';
 import '../../domain/linked_details.dart';
+import '../../domain/remote_link.dart' show RemoteSide;
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_item_code_providers.dart' show customerCodesReadableProvider;
 import '../../providers/customer_roles_seam.dart';
 import '../customer_codes/customer_codes_section.dart';
 import '../customer_name_text.dart';
+import '../other_server/connect_business.dart';
+import '../other_server/remote_link_section.dart' show RemoteLinkSection, remoteLinkShown;
 import '../screens/money_view_data.dart';
 import 'billing_access_dialog.dart';
 import 'billing_customer_sheet.dart' show billingCustomerProblemText;
@@ -184,7 +187,7 @@ class BillingCustomerRecord extends ConsumerWidget {
         _Section(
           title: l10n.linkedBusinessTitle,
           children: [
-            _linkState(context, ref),
+            if (link != null || !canManage || !remoteLinkShown(ref, workspaceId, id)) _linkState(context, ref),
             if (link case BillingPartyLink(state: BillingPartyLinkState.confirmed, :final id))
               Padding(
                 padding: const EdgeInsets.only(top: AppSpacing.sm),
@@ -198,16 +201,17 @@ class BillingCustomerRecord extends ConsumerWidget {
               ),
             LinkedWriteButton(party: (workspaceId: workspaceId, kind: NewLinkedRecordKind.customer, recordId: id)),
             if (canManage)
-              _door(
-                key: ValueKey('billing-customer-link-$id'),
-                icon: Icons.link_outlined,
-                label: l10n.billingCustomerManage,
-                onPressed: () => showBillingPartyLinkDialog(
-                  context,
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: ConnectBusinessButton(
+                  key: ValueKey('billing-customer-link-$id'),
                   workspaceId: workspaceId,
-                  customer: customer,
+                  party: (side: RemoteSide.seller, id: id),
+                  linkedHere: link != null,
+                  onHere: () => showBillingPartyLinkDialog(context, workspaceId: workspaceId, customer: customer),
                 ),
               ),
+            if (canManage) RemoteLinkSection(workspaceId: workspaceId, party: (side: RemoteSide.seller, id: id)),
           ],
         ),
         // a list that grows: below what is known of the customer itself, so that it pushes none of it away

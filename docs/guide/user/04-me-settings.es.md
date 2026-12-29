@@ -714,6 +714,7 @@ Usted quiere volver a leer lo que aceptó sobre sus datos.
 
 - Muestra la fecha y la versión que aceptó; un cambio del texto le pide su aceptación de nuevo.
 - **Política de privacidad**, justo debajo, abre la política completa en línea.
+- El texto dice también qué recibe otro servidor cuando una empresa se conecta con una de allí: vea [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server).
 
 **Véase también:** [Quién puede ver mis datos](help:user.privacy.visibility)
 

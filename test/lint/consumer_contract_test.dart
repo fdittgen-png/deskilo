@@ -8,7 +8,10 @@
 //    operation spec (`rpc:` / `relation:`), a helper whose file spells the
 //    name, or a `// consumer-contract: name` comment. Otherwise a release
 //    would claim less than it calls, and the database job could not prove it.
-// 2. The extractor reads what it says it reads (planted sources).
+// 2. The extractor reads what it says it reads (planted sources; the names an
+//    answer is read by: consumer_answers_test.dart). An answer whose reader it
+//    does not find stands in contracts/consumer/answers_not_followed.json,
+//    which only gets shorter.
 // 3. A migration after [_appsLineFrom] carries `-- apps:` beside its risk
 //    line (ADR 0053, section 4); one that says `additive` drops and renames
 //    nothing.
@@ -18,6 +21,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/consumer_contract.dart';
+import '../../tool/consumer_contract/answer_releases.dart';
 import '../../tool/consumer_contract/extract.dart';
 import '../../tool/migration_apps.dart';
 import 'lint_sources.dart';
@@ -37,9 +41,18 @@ ConsumerContract _of(String source) {
   return c;
 }
 
+/// The functions whose answer the app uses and whose reader the syntax does
+/// not show.
+const _notFollowed = 'contracts/consumer/answers_not_followed.json';
+
+/// The differences between a release and today's schema that are meant.
+const _meant = 'contracts/consumer/answers_meant.json';
+
 void main() {
+  /// What this tree calls, and by which names it reads the answers.
+  final contract = extractTree(Directory.current.path, answers: true);
+
   test('every server call in the app names what it calls', () {
-    final contract = extractTree(Directory.current.path);
     expect(
       contract.unresolved,
       isEmpty,
@@ -49,6 +62,39 @@ void main() {
     );
     expect(contract.functions, isNotEmpty);
     expect(contract.tables, isNotEmpty);
+  });
+
+  test('every answer the app uses is followed to its reader, but for a list that only gets shorter', () {
+    final listed = (jsonDecode(File(_notFollowed).readAsStringSync()) as List).cast<String>();
+    final open = contract.answers!.notFollowed;
+    expect(
+      {
+        for (final MapEntry(:key, :value) in open.entries)
+          if (!listed.contains(key)) key: value,
+      },
+      isEmpty,
+      reason:
+          'the names these answers are read by are not seen, so nothing would tell when the server renames one. '
+          'Read the answer where it arrives: `X.fromJson(await client.rpc(...))`, or put it in a local variable and '
+          'hand that to the reader; give back the object, not the raw answer, and let the class name be the only one '
+          'the file imports',
+    );
+    expect(
+      listed.where((f) => !open.containsKey(f)),
+      isEmpty,
+      reason: 'followed now, or not called any more: take the line out of $_notFollowed',
+    );
+    expect(listed, [...listed]..sort());
+  });
+
+  test('a meant difference says which release, function and path it is about, and why', () {
+    for (final line in jsonDecode(File(_meant).readAsStringSync()) as List) {
+      // With "difference" it is about a kind of value (consumer_answer_kinds_test.dart), without about a name.
+      final keys = [...(line as Map).keys]..remove('difference');
+      expect(keys, unorderedEquals(['release', 'function', 'path', 'reason']));
+      expect(line['difference'], anyOf(isNull, isIn([for (final d in AnswerDifference.values) d.name])));
+      expect((line['reason'] as String).trim(), isNotEmpty, reason: '$line');
+    }
   });
 
   test('a release contract exists and is one the check can read', () {
@@ -100,6 +146,17 @@ class R {
     test('a name no syntax and no comment shows is unresolved', () {
       final c = _of('''f(c, n) => c.rpc(n);''');
       expect(c.unresolved, ['planted.dart:1']);
+    });
+
+    test('the second argument of a helper is what it sends, a set for something else is not', () {
+      final c = _of('''
+f(rpc) => rpc('fn_f', {'p_x': 1});
+g(rpc, all) => rpc('fn_g', all);
+Future<Object?> _months(c, String fn) => c.rpc(fn);
+h(c) => _months(c, 'helper_fn', forbidden: const {a, b});''');
+      expect(c.functions['fn_f']!.callSets, {'p_x'});
+      expect(c.functions['fn_g']!.callSets, isEmpty);
+      expect(c.functions['helper_fn']!.callSets, isEmpty);
     });
 
     test('a comment names what a variable holds', () {

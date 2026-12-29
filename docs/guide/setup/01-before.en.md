@@ -208,5 +208,6 @@ You want to know whom to call for what. Three people can be involved, and the re
 - On a shared installation the operator is usually the platform's, not you.
 - Administrators act within the permissions the owner gave them in the [role matrix](help:user.roles.matrix).
 - If a section says **The server operator**, the app cannot do it from your screen.
+- If you run your own server and a business on it wants to connect with a business on another server, your server first needs one secret and two functions: [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers). Then the operator of each server names the other one in [Diagnostics](help:user.advanced.diagnostics), under **Businesses**. What the businesses do after that stands in [Connect with a business on another server](help:user.money.customers.other-server).
 
 **See also:** [Decide who may do what](help:user.roles.matrix) · [Deploy permissions](help:user.advanced.deploy-permissions)

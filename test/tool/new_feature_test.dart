@@ -246,6 +246,11 @@ void main() {
       final migrations = {'0001_a.sql': upsert('{"a":1}'), '0002_b.sql': 'x;\n${upsert('{"a":2}')}\ny;'};
       expect(templateUpsert('one', {'a': 3}, migrations), upsert('{"a":3}'));
       expect(() => templateUpsert('two', {'a': 3}, migrations), _refused(['two']));
+      // the ready-made ones have their key behind the word and no plan at the end
+      String ready(String cfg) =>
+          "insert into public.workspace_templates (key, configuration) values ('two',\n  \$cfg\$$cfg\$cfg\$)\n"
+          'on conflict (key) do update set configuration = excluded.configuration;';
+      expect(templateUpsert('two', {'a': 3}, {...migrations, '0003_c.sql': ready('{"a":1}')}), ready('{"a":3}'));
     });
   });
 }

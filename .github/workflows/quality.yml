@@ -72,6 +72,11 @@ env:
   # 23:20 UTC a business in Paris already has the next day. Every other run
   # believes in today, unless a dispatch asks for another day.
   TESTS_DAY: ${{ github.event_name == 'schedule' && '+14 days 23:20' || inputs.day || '' }}
+  # git gives up a transfer that stays below 500,000 bytes a second for 60
+  # seconds, and actions/checkout then tries again, three times in all. A
+  # fetch takes 15 seconds; two stood for 27 and 34 minutes (28 December 2026).
+  GIT_HTTP_LOW_SPEED_LIMIT: "500000"
+  GIT_HTTP_LOW_SPEED_TIME: "60"
 
 jobs:
   # #3670 — a push to master whose tree a pull request already tested green
@@ -229,6 +234,9 @@ jobs:
           GITLEAKS_BIN: ${{ runner.temp }}/secret-scanner/gitleaks
           SCAN_BASE: ${{ github.event.pull_request.base.sha }}
           SCAN_HEAD: ${{ github.event.pull_request.head.sha }}
+          # No speed limit here: the scan asks for every content of the range
+          # at once, and the server is silent for minutes while it packs them.
+          GIT_HTTP_LOW_SPEED_LIMIT: "0"
         run: |
           bash scripts/secret_scan_check.sh
           bash scripts/secret_scan.sh "$SCAN_BASE" "$SCAN_HEAD"

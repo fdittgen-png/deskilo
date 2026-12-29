@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+
 import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
 import '../../../features/workspace/domain/instance_trace_timings.dart';
@@ -83,6 +84,19 @@ class FakeInstanceRepository implements InstanceRepository {
 
   @override
   Future<InstanceCapacity?> capacity() async => room;
+
+  /// The other servers this one names; null stands for a server that has no such list yet.
+  LinkedServers? linked = const LinkedServers(
+    ownAddress: 'https://demo.deskilo.example',
+    servers: ['https://werkhof.example'],
+  );
+
+  @override
+  Future<LinkedServers?> linkedServers() async => linked;
+
+  @override
+  Future<LinkedServers?> setLinkedServers(List<String> servers) async =>
+      linked = LinkedServers(ownAddress: linked?.ownAddress, servers: [...{...servers}]..sort());
 
   @override
   Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew}) async {

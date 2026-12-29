@@ -26,5 +26,6 @@
   "featureWhenOffAutoCheckInOut": "Nessun check-in o check-out avviene più da solo. Ciò che è registrato resta.",
   "featureWhenOffPaymentReminders": "Nessun sollecito parte più da solo; può sempre inviarne uno a mano. Ciò che è stato inviato resta.",
   "featureWhenOffCaptureProtection": "Gli screenshot di una conversazione tornano possibili e nessuno ne viene avvisato.",
-  "featureWhenOffAdminInvoicing": "Gli admin non possono più emettere fatture; il proprietario può ancora. Ciò che è salvato resta."
+  "featureWhenOffAdminInvoicing": "Gli admin non possono più emettere fatture; il proprietario può ancora. Ciò che è salvato resta.",
+  "featureWhenOffBusinessesOnOtherServers": "I collegamenti esistenti restano come sono e si possono sospendere o chiudere; solo non se ne possono creare di nuovi."
 }

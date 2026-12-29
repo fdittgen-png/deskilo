@@ -32,6 +32,8 @@ String recordJoinKindText(AppLocalizations l10n, String kind, int n) => switch (
   'contacts' => l10n.recordJoinKindContacts(n),
   'addresses' => l10n.recordJoinKindAddresses(n),
   'item_codes' => l10n.recordJoinKindItemCodes(n),
+  'remote_links' => l10n.recordJoinKindRemoteLinks(n),
+  'remote_invitations' => l10n.recordJoinKindRemoteInvitations(n),
   'vat_numbers' => l10n.recordJoinKindVatNumbers(n),
   _ => l10n.recordJoinKindOther(n),
 };
@@ -91,6 +93,7 @@ final recordJoinReasonWords = <String, String Function(AppLocalizations)>{
   'legal_id': (l10n) => l10n.recordJoinReasonLegalId,
   'person_and_company': (l10n) => l10n.recordJoinReasonPersonAndCompany,
   'both_linked': (l10n) => l10n.recordJoinReasonBothLinked,
+  'both_connected': (l10n) => l10n.recordJoinReasonBothConnected,
   'client_record': (l10n) => l10n.recordJoinReasonClientRecord,
   'place_booked': (l10n) => l10n.recordJoinReasonPlaceBooked,
   'both_booked': (l10n) => l10n.recordJoinReasonBothBooked,

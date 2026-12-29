@@ -1,0 +1,15 @@
+[
+  "export_my_data",
+  "export_my_personal_data_v1",
+  "export_workspace_configuration",
+  "my_account_conversations",
+  "my_account_messages",
+  "my_conversation_flags",
+  "my_group_inbox",
+  "my_inbox",
+  "my_settings",
+  "period_check_v1",
+  "project_work_v1",
+  "search_available_accounts",
+  "set_workspace_branding"
+]
