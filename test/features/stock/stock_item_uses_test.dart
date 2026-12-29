@@ -203,6 +203,39 @@ void main() {
     expect(shop.held!.codes.single.variantId, 'v-s');
   });
 
+  testWidgets('the code of a size is changed among the sizes, refused at its field and saved on that size', (tester) async {
+    final shop = UsesShop();
+    await usesOpen(tester, shop, stored: usesStored());
+    final code = find.descendant(of: usesKey('stock-item-form-at-variants'), matching: usesKey('stock-code-0-code'));
+    expect(code, findsOneWidget);
+    expect(find.descendant(of: usesKey('stock-item-form-at-variants'), matching: find.text(usesSmall.label)), findsOneWidget, reason: 'it says whose code it is');
+    await usesTap(tester, 'stock-item-use-packs');
+    await tester.enterText(code, '');
+    await usesTap(tester, 'stock-new-item-save');
+    expect(shop.log, isEmpty, reason: 'a code without its number is not sent, whether the item has packs or not');
+    await tester.enterText(code, '222');
+    await usesTap(tester, 'stock-new-item-save');
+    expect([for (final c in shop.held!.codes) (c.code, c.variantId)], [('222', 'v-s')]);
+  });
+
+  testWidgets('the code of a size is taken away', (tester) async {
+    final shop = UsesShop();
+    await usesOpen(tester, shop, stored: usesStored());
+    await usesTap(tester, 'stock-code-0-remove');
+    await usesTap(tester, 'stock-new-item-save');
+    expect(shop.held!.codes, isEmpty);
+    expect(shop.held!.units, hasLength(1));
+  });
+
+  testWidgets('the switch for the stock says whether the item is a product or a service', (tester) async {
+    await usesOpen(tester, UsesShop(), stored: usesStored());
+    String? kind() => tester.widget<Text>(usesKey('stock-item-kind')).data;
+    expect(kind(), usesEn.itemKindProduct);
+    await usesTap(tester, 'stock-item-use-keep');
+    expect(kind(), usesEn.itemKindService);
+    expect(find.text(usesEn.stockItemUseOffKeep), findsOneWidget);
+  });
+
   testWidgets('sizes with stock are refused beside their switch', (tester) async {
     final shop = UsesShop()..refusesVariants = const StockConfigRefused('variants', StockRefusal.variantHasStock);
     await usesOpen(tester, shop, stored: usesStored());

@@ -107,7 +107,7 @@ class StockItemUsesSection extends StatelessWidget {
           key: ValueKey('stock-item-use-${use.name}'),
           contentPadding: EdgeInsets.zero,
           title: Text(stockItemUseName(l10n, use)),
-          subtitle: !on && uses.holds(use) ? Text(_offText(l10n, use)) : null,
+          subtitle: _said(l10n, use),
           value: on,
           // what could not be read is unknown: it is not switched before it was
           onChanged: !enabled || fixed || uses.unread(use) != null ? null : (v) => uses.turn(use, on: v, refresh: refresh),
@@ -118,6 +118,17 @@ class StockItemUsesSection extends StatelessWidget {
         if (use == StockItemUse.lots && !on) ?uses.lineUnder?.call(context, ItemGroupParam.tracking.wire),
       ],
     );
+  }
+
+  /// Under the name of [use]: what switching it off does to what is stored, and for the stock whether that makes the item a
+  /// product or a service; null for nothing.
+  Widget? _said(AppLocalizations l10n, StockItemUse use) {
+    final on = uses.isOn(use);
+    final said = [
+      if (use == StockItemUse.keep) Text(on ? l10n.itemKindProduct : l10n.itemKindService, key: const ValueKey('stock-item-kind')),
+      if (!on && uses.holds(use)) Text(_offText(l10n, use)),
+    ];
+    return said.isEmpty ? null : Column(crossAxisAlignment: CrossAxisAlignment.start, children: said);
   }
 
   /// The fields of [use] while it is on, or that something of it could not be read.
@@ -142,9 +153,7 @@ class StockItemUsesSection extends StatelessWidget {
       StockItemUse.variants => [
         const FormGap.small(),
         ...?uses.variants?.build(context, refresh),
-        for (final c in uses.settings.codes)
-          if (c.variantId case final id?)
-            Text([c.code.text, ?uses.stored.variants.where((v) => v.id == id).firstOrNull?.label].join(' · '), style: Theme.of(context).textTheme.bodySmall),
+        ...uses.settings.sizeCodeFields(context, refresh, sizeOf: (id) => uses.stored.variants.where((v) => v.id == id).firstOrNull?.label),
       ],
       StockItemUse.components => [const FormGap.small(), ...?uses.components?.build(context, refresh)],
     };

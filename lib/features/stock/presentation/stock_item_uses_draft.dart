@@ -281,11 +281,20 @@ class StockItemUsesDraft {
     final typed = settings.validate(l10n);
     return {
       for (final e in typed.entries)
-        if (isOn(_isTracking(e.key) ? StockItemUse.lots : StockItemUse.packs)) e.key: e.value,
+        if (isOn(_isTracking(e.key) ? StockItemUse.lots : _ofSize(e.key) ? StockItemUse.variants : StockItemUse.packs)) e.key: e.value,
       if (isOn(StockItemUse.variants)) ...?variants?.validate(l10n),
       if (isOn(StockItemUse.components)) ...?components?.validate(l10n),
     };
   }
+
+  /// Whether [field] is one of a code that names a size: it stands among the sizes, not with the packs.
+  bool _ofSize(String field) {
+    final n = int.tryParse(_codeField.firstMatch(field)?.group(1) ?? '');
+    return n != null && settings.codes.elementAtOrNull(n)?.variantId != null;
+  }
+
+  /// The name of a field of a code, with the number of its row.
+  static final _codeField = RegExp(r'^codes\[(\d+)\]');
 
   /// Whether the field [field] of the settings says how the goods are told apart.
   static bool _isTracking(String field) => switch (ItemGroupParam.of(field)) {
@@ -308,12 +317,12 @@ class StockItemUsesDraft {
   String? placeOf(StockItemPart part, String field, {required bool barcode}) {
     final use = _useOf(part, field);
     if (use == null) return part == StockItemPart.group || part == StockItemPart.groupValues ? groupField : null;
-    final code = RegExp(r'^codes\[(\d+)\]').firstMatch(field);
+    final code = _codeField.firstMatch(field);
     if (code != null) {
       final n = int.parse(code.group(1)!) - (barcode ? 1 : 0);
       final sent = _sentCodes(sizes: isOn(StockItemUse.variants));
       if (n < 0) return null;
-      if (n < sent.length && settings.codes[sent[n]].variantId == null) return stockCodeField(sent[n], 'code');
+      if (n < sent.length) return stockCodeField(sent[n], 'code');
     }
     return isOn(use) && field.contains('].') && code == null ? field : refusedKey(use);
   }

@@ -260,7 +260,7 @@ class ItemSettingsDraft {
   /// The packs and the codes. Without [variantCodes] a code that names a variant is not among them.
   List<Widget> packFields(BuildContext context, VoidCallback refresh, {bool variantCodes = true}) {
     final l10n = context.l10n;
-    final unitNames = [for (final u in units) u.unit.text.trim()].where((n) => n.isNotEmpty).toList();
+    final unitNames = _unitNames;
     return [
       const FormGap(),
       FormSection(
@@ -299,6 +299,21 @@ class ItemSettingsDraft {
       ),
     ];
   }
+
+  /// The codes that name one size, each under the words [sizeOf] has for it.
+  List<Widget> sizeCodeFields(BuildContext context, VoidCallback refresh, {required String? Function(String variantId) sizeOf}) {
+    final unitNames = _unitNames;
+    return [
+      for (final (i, c) in codes.indexed)
+        if (c.variantId case final id?) ...[
+          if (sizeOf(id) case final size?) Text(size, style: Theme.of(context).textTheme.titleSmall),
+          ..._codeRow(context, context.l10n, i, unitNames, refresh),
+        ],
+    ];
+  }
+
+  /// The units of the packs as they are typed, one of which a code may name.
+  List<String> get _unitNames => [for (final u in units) u.unit.text.trim()].where((n) => n.isNotEmpty).toList();
 
   /// How the item is followed, and its shelf life where that is asked for.
   List<Widget> trackingFields(BuildContext context, AppLocalizations l10n, VoidCallback refresh) => [
