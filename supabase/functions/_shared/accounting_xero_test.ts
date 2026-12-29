@@ -614,3 +614,41 @@ Deno.test("every entry of the till is a balanced journal in Xero", async () => {
     assertEquals((j.JournalLines as Row[]).reduce((sum, l) => sum + cents(l.LineAmount), 0), 0);
   }
 });
+
+/** Money brought from the till to the bank, and a bill paid from the drawer:
+ * the second lies on money in transit, never on the bank. */
+const deposit = posting("till_deposit", "66666666-6666-4666-8666-666666666666", "Z801", "2026-03-14", [
+  line("bank", null, 10000, 0),
+  line("clearing", "cash_deposit", 0, 10000),
+]);
+const drawerBill = posting("supplier_payment", "77777777-7777-4777-8777-777777777777", "B1101", "2026-03-14", [
+  line("suppliers", null, 3500, 0),
+  line("clearing", "supplier_bill", 0, 3500),
+]);
+const matchedMaps: AccountingMap[] = [
+  ...maps.filter((m) => m.key !== "bank"),
+  { kind: "account", key: "bank", remoteId: "", remoteCode: "095" },
+  { kind: "account", key: "clearing:cash_deposit", remoteId: "", remoteCode: "096" },
+  { kind: "account", key: "clearing:supplier_bill", remoteId: "", remoteCode: "096" },
+  { kind: "account", key: "suppliers", remoteId: "", remoteCode: "820" },
+];
+
+Deno.test("the till's money at the bank and a bill paid from the drawer reach Xero whole, or not at all", async () => {
+  const x = organisation();
+  const log = new Log();
+  assertEquals((await run(x, log, [deposit, drawerBill], { maps: matchedMaps })).statuses, ["acknowledged", "acknowledged"]);
+  assertEquals(x.held.ManualJournals.map((j) => (j.JournalLines as Row[]).map((l) => [l.AccountCode, l.LineAmount])), [
+    [["095", 100], ["096", -100]],
+    [["820", 35], ["096", -35]],
+  ]);
+  assertEquals(x.held.Payments, []);
+  // Xero takes no journal on a bank account: the entry waits with what to do, and the bill goes on.
+  const bank = organisation();
+  const held = new Log();
+  const onBank = matchedMaps.map((m) => m.key === "bank" ? { ...m, remoteCode: "090" } : m);
+  assertEquals((await run(bank, held, [deposit, drawerBill], { maps: onBank })).statuses, ["failed", "acknowledged"]);
+  const reason = [...held.rows.values()].map((r) => r.error).join(" ");
+  assert(reason.includes("Xero takes no journal on a bank account. Nothing was sent."), reason);
+  assert(reason.includes("clearing:cash_deposit"), reason);
+  assertEquals(bank.held.ManualJournals.length, 1);
+});

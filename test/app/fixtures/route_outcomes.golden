@@ -236,6 +236,7 @@ signed-out on  /task-workbench/storyboard -> /task-workbench
 signed-out on  /templates/compare -> /auth
 signed-out on  /templates/detail -> /auth
 signed-out on  /till -> /auth
+signed-out on  /till/bills -> /auth
 signed-out on  /till/categories -> /auth
 signed-out on  /till/day -> /auth
 signed-out on  /till/drawer -> /auth
@@ -490,6 +491,7 @@ signed-out off /task-workbench/storyboard -> /task-workbench
 signed-out off /templates/compare -> /auth
 signed-out off /templates/detail -> /auth
 signed-out off /till -> /auth
+signed-out off /till/bills -> /auth
 signed-out off /till/categories -> /auth
 signed-out off /till/day -> /auth
 signed-out off /till/drawer -> /auth
@@ -744,6 +746,7 @@ no-space on  /task-workbench/storyboard -> /task-workbench
 no-space on  /templates/compare -> /onboarding
 no-space on  /templates/detail -> /onboarding
 no-space on  /till -> /me
+no-space on  /till/bills -> /me
 no-space on  /till/categories -> /me
 no-space on  /till/day -> /me
 no-space on  /till/drawer -> /me
@@ -998,6 +1001,7 @@ no-space off /task-workbench/storyboard -> /task-workbench
 no-space off /templates/compare -> /onboarding
 no-space off /templates/detail -> /onboarding
 no-space off /till -> /me
+no-space off /till/bills -> /me
 no-space off /till/categories -> /me
 no-space off /till/day -> /me
 no-space off /till/drawer -> /me
@@ -1252,6 +1256,7 @@ member on  /task-workbench/storyboard -> /task-workbench
 member on  /templates/compare -> /onboarding
 member on  /templates/detail -> /onboarding
 member on  /till -> /reserve
+member on  /till/bills -> /reserve
 member on  /till/categories -> /reserve
 member on  /till/day -> /reserve
 member on  /till/drawer -> /reserve
@@ -1506,6 +1511,7 @@ member off /task-workbench/storyboard -> /task-workbench
 member off /templates/compare -> /onboarding
 member off /templates/detail -> /onboarding
 member off /till -> /messages
+member off /till/bills -> /messages
 member off /till/categories -> /messages
 member off /till/day -> /messages
 member off /till/drawer -> /messages
@@ -1760,6 +1766,7 @@ admin on  /task-workbench/storyboard -> /task-workbench
 admin on  /templates/compare -> /onboarding
 admin on  /templates/detail -> /onboarding
 admin on  /till -> /calendar
+admin on  /till/bills -> /calendar
 admin on  /till/categories -> /calendar
 admin on  /till/day -> /calendar
 admin on  /till/drawer -> /calendar
@@ -2015,6 +2022,7 @@ admin off /task-workbench/storyboard -> /task-workbench
 admin off /templates/compare -> /onboarding
 admin off /templates/detail -> /onboarding
 admin off /till -> /messages
+admin off /till/bills -> /messages
 admin off /till/categories -> /messages
 admin off /till/day -> /messages
 admin off /till/drawer -> /messages
@@ -2269,6 +2277,7 @@ owner on  /task-workbench/storyboard -> /task-workbench
 owner on  /templates/compare -> /onboarding
 owner on  /templates/detail -> /onboarding
 owner on  /till -> /money
+owner on  /till/bills -> /money
 owner on  /till/categories -> /money
 owner on  /till/day -> /money
 owner on  /till/drawer -> /money
@@ -2524,6 +2533,7 @@ owner off /task-workbench/storyboard -> /task-workbench
 owner off /templates/compare -> /onboarding
 owner off /templates/detail -> /onboarding
 owner off /till -> /messages
+owner off /till/bills -> /messages
 owner off /till/categories -> /messages
 owner off /till/day -> /messages
 owner off /till/drawer -> /messages

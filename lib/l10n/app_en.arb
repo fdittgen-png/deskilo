@@ -1257,6 +1257,10 @@
   "@acctKindTillDay": {
     "description": "Accounting: the posting kind of the sales of a closed day at the till."
   },
+  "acctKindTillDeposit": "Till money at the bank",
+  "@acctKindTillDeposit": {
+    "description": "Accounting: the posting kind of money brought from the till that a movement of the bank answers, or of its taking-back."
+  },
   "acctKindTillPayment": "Invoice paid at the till",
   "@acctKindTillPayment": {
     "description": "Accounting: the posting kind of the payment of an invoice at the till that was taken back later."
@@ -5654,6 +5658,10 @@
   "@bankMatchAsPayout": {
     "description": "#5136 4b Match task: the button that marks money in as the arrival of a payment provider's payout."
   },
+  "bankMatchAsTillDeposit": "Cash from a till arrived",
+  "@bankMatchAsTillDeposit": {
+    "description": "One of the ends of a bank movement that pays no invoice: it is the cash of a till."
+  },
   "bankMatchConfirm": "Confirm",
   "@bankMatchConfirm": {
     "description": "#2380 Match and reconcile dialogs: confirm."
@@ -6817,6 +6825,42 @@
   "@bankTakeBackTitle": {
     "description": "#5136 4a Undo dialog title: take back a customer's payment."
   },
+  "bankTillDeposit": "Cash from {till}, {day}",
+  "@bankTillDeposit": {
+    "description": "Offer and status of money in at the bank: the cash one closing of a till sent there. till is the name of the till, day the business day.",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillDepositBody": "Choose the closing of the till this money comes from. Matched, the movement clears the money in transit; it books no income and settles no invoice.",
+  "@bankTillDepositBody": {
+    "description": "Explains in that dialog what matching the movement to a closing of a till does."
+  },
+  "bankTillDepositRest": "Book the rest as income",
+  "@bankTillDepositRest": {
+    "description": "Button of a movement that brought cash of a till and more: what is left can only be booked as an income."
+  },
+  "bankTillDepositSuggested": "Suggested: the amount and the day fit",
+  "@bankTillDepositSuggested": {
+    "description": "Below the one closing of a till whose cash fits the movement by its amount and its day."
+  },
+  "bankTillDepositTitle": "Cash brought from a till?",
+  "@bankTillDepositTitle": {
+    "description": "Title of the dialog that asks which closing of a till a bank movement brings the cash of."
+  },
+  "bankTillDepositUndated": "Cash from the till",
+  "@bankTillDepositUndated": {
+    "description": "Status of money in that is cash of a till, where no day can be shown."
+  },
+  "bankTillDepositUndo": "Undo the match with the till",
+  "@bankTillDepositUndo": {
+    "description": "Button that takes back the match of a bank movement with the cash of a till."
+  },
   "bankUnattachedAssign": "Add to an account",
   "@bankUnattachedAssign": {
     "description": "#4496 the bank accounts of a business (Master data) and the account a statement is imported into"
@@ -6896,6 +6940,10 @@
   "bankUndoSupplierRefundBody": "The movement is open again and the supplier owes the amount again. The undoing stays on record.",
   "@bankUndoSupplierRefundBody": {
     "description": "Body of the undo dialog for a supplier refund, above the reason field."
+  },
+  "bankUndoTillDepositBody": "The movement is open again, and the cash is on its way to the bank again. The undoing stays on record.",
+  "@bankUndoTillDepositBody": {
+    "description": "Explains what happens when the match of a bank movement with the cash of a till is undone."
   },
   "bankUndoTitle": "Undo this reconciliation?",
   "@bankUndoTitle": {
@@ -29326,6 +29374,14 @@
   "exportSheetNameTaxExemptionCertificates": "Exemption certificates",
   "@exportSheetNameTaxExemptionCertificates": {
     "description": "#3485 exportSheetName: the label for case 'tax_exemption_certificates'."
+  },
+  "exportSheetNameTillBillPayments": "Bills paid from the drawer",
+  "@exportSheetNameTillBillPayments": {
+    "description": "exportSheetName: the label for case 'till_bill_payments'."
+  },
+  "exportSheetNameTillDepositMatches": "Till money at the bank",
+  "@exportSheetNameTillDepositMatches": {
+    "description": "exportSheetName: the label for case 'till_deposit_matches'."
   },
   "exportSheetNameUsageRecords": "Usage",
   "@exportSheetNameUsageRecords": {
@@ -60051,7 +60107,11 @@
       }
     }
   },
-  "periodCheckTillTransitDepositHelp": "It stays there: the app does not match it with the movement at the bank.",
+  "periodCheckTillTransitBillHelp": "Cash left the drawer for bills and is not recorded as their payment yet. Open the bills paid from the drawer.",
+  "@periodCheckTillTransitBillHelp": {
+    "description": "Check of a period: what to do about cash paid out for bills that is not recorded as their payment."
+  },
+  "periodCheckTillTransitDepositHelp": "Open the bank and match this cash with the movement that brought it.",
   "@periodCheckTillTransitDepositHelp": {
     "description": "period check: under cash brought to the bank that is on money in transit"
   },
@@ -71847,6 +71907,22 @@
   "refusalSupplierRefundClosedPeriod": "This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.",
   "@refusalSupplierRefundClosedPeriod": {
     "description": "Refusal DKB08 of a supplier refund: the value day of the movement lies inside a closed period of the books."
+  },
+  "refusalTillDepositClosedPeriod": "The movement is dated in a closed period of the books. The match can only change once the owner reopens that period.",
+  "@refusalTillDepositClosedPeriod": {
+    "description": "Refusal: the bank movement is dated in a closed period, so its match with a till deposit cannot change."
+  },
+  "refusalTillDepositDayNotInBooks": "This day lies in a closed period whose books hold no entries of the till. Whoever closed the period can reopen it, or you book the movement as something else.",
+  "@refusalTillDepositDayNotInBooks": {
+    "description": "Refusal: the day lies in a closed period filed without the entries of the till."
+  },
+  "refusalTillDepositDayOpen": "This day of the till is not closed yet, so what it sent to the bank may still change. Close the day first, then match the movement.",
+  "@refusalTillDepositDayOpen": {
+    "description": "Refusal: the day of this till closing is not closed yet."
+  },
+  "refusalTillDepositUsedUp": "Another movement already brought this cash to the bank. The list shows what is left.",
+  "@refusalTillDepositUsedUp": {
+    "description": "Refusal: the cash of this till closing is already matched with another bank movement."
   },
   "refusalTillEnforceByCommand": "Only the owner turns the enforcement on, from the till's commissioning.",
   "@refusalTillEnforceByCommand": {
@@ -99181,6 +99257,116 @@
   "@tillBasketTitle": {
     "description": "#4366 the till"
   },
+  "tillBillCurrency": "The bill is in another currency than the till. Record its payment by hand on the bill.",
+  "@tillBillCurrency": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: the bill has another currency than the till."
+  },
+  "tillBillHeld": "The bill is on hold. Someone who approves expenses releases it first.",
+  "@tillBillHeld": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: the bill is on hold."
+  },
+  "tillBillLine": "Paid from the drawer on {day}, {amount}, not yet recorded for this bill",
+  "@tillBillLine": {
+    "description": "One bill that waits: the day and the amount that left the drawer. The amounts arrive formatted, with their currency.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillBillLink": "This is the payment recorded on {day}, {amount}",
+  "@tillBillLink": {
+    "description": "Button: says that the money of the drawer is a payment recorded by hand before. The amounts arrive formatted, with their currency.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillBillNotAllowed": "Recording a payment needs the right to record outgoing payments. Someone with that right finds the bill on the page of purchases.",
+  "@tillBillNotAllowed": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: the person may not record outgoing payments."
+  },
+  "tillBillNotApproved": "The bill is not approved yet. Once it is approved, someone who may record outgoing payments records this money.",
+  "@tillBillNotApproved": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: the bill is not approved."
+  },
+  "tillBillNotOpen": "The bill is no longer open: it was withdrawn or cancelled. Ask the supplier for the money, or correct the bill.",
+  "@tillBillNotOpen": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: the bill was withdrawn or cancelled."
+  },
+  "tillBillNotThisMoney": "This payment is not the money from the drawer: its amount differs, or it was taken back. The list shows what fits now.",
+  "@tillBillNotThisMoney": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: the chosen payment is not the money of the drawer."
+  },
+  "tillBillOtherPerson": "Another person must record this payment, as the settings of this business ask.",
+  "@tillBillOtherPerson": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: another person must record it."
+  },
+  "tillBillPaid": "Nothing is left to pay of this bill. If its payment was recorded by hand, say which one it is.",
+  "@tillBillPaid": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: nothing is left to pay."
+  },
+  "tillBillPeriodClosed": "The money left the drawer in a closed period of the books. The owner can reopen that period.",
+  "@tillBillPeriodClosed": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: the period is closed."
+  },
+  "tillBillRecord": "Record as paid",
+  "@tillBillRecord": {
+    "description": "Button: records the money of the drawer as the payment of the bill."
+  },
+  "tillBillRecorded": "{amount} recorded as paid for the bill.",
+  "@tillBillRecorded": {
+    "description": "Notice after the payment of a bill from the drawer was recorded. The amounts arrive formatted, with their currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillBillRecordedRest": "{amount} recorded as paid for the bill. {left} is more than it owed and stays on money in transit.",
+  "@tillBillRecordedRest": {
+    "description": "Notice when more left the drawer than the bill owed. The amounts arrive formatted, with their currency.",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      },
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "tillBillRefused": "The payment could not be recorded. Try again from the bills paid from the drawer.",
+  "@tillBillRefused": {
+    "description": "Why a bill paid from the drawer is not recorded as paid: the server refused without a known reason."
+  },
+  "tillBillsIntro": "This money left a drawer for a bill and is not recorded as its payment yet.",
+  "@tillBillsIntro": {
+    "description": "Sentence above the bills paid from the drawer."
+  },
+  "tillBillsNone": "Every bill paid from a drawer is recorded as paid.",
+  "@tillBillsNone": {
+    "description": "The page of bills paid from the drawer when none waits."
+  },
+  "tillBillsTitle": "Bills paid from the drawer",
+  "@tillBillsTitle": {
+    "description": "Title of the page of bills paid with cash of a till that are not recorded as paid yet."
+  },
+  "tillBillsWait": "{count, plural, one{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}",
+  "@tillBillsWait": {
+    "description": "Line on the purchases page that leads to the bills paid from the drawer.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "tillCashExact": "Exact amount",
   "@tillCashExact": {
     "description": "#4366 the till"
@@ -99843,6 +100029,14 @@
   "tillDrawerBankedHelp": "The part of the counted cash taken to the bank. Leave empty if none.",
   "@tillDrawerBankedHelp": {
     "description": "#4367 till sessions: the cash drawer"
+  },
+  "tillDrawerBillWaits": "The cash entry is recorded: the money has left the drawer.",
+  "@tillDrawerBillWaits": {
+    "description": "First sentence of that message."
+  },
+  "tillDrawerBillWaitsTitle": "The bill is not recorded as paid",
+  "@tillDrawerBillWaitsTitle": {
+    "description": "Title of the message after a paid-out whose bill was not recorded as paid."
   },
   "tillDrawerBreakdown": "Float {float}, cash sales {sales}, paid in {paidIn}, paid out {paidOut}",
   "@tillDrawerBreakdown": {

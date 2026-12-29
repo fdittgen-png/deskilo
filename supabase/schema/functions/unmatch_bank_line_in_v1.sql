@@ -27,6 +27,9 @@ begin
   -- The order of the locks is fixed: the line, the invoice, its links.
   perform public.order_payment_hold((select l.payment_ledger_id from public.bank_statement_lines l where l.id = p_line_id));
   select * into v_line from public.bank_statement_lines where id = p_line_id for update;
+  if public.bank_line_deposited_cents(v_line.id) > 0 then
+    raise exception 'this movement carries money brought to the bank from the till: undo that first' using errcode = 'DKB01';
+  end if;
   -- The same request again answers what it answered and changes nothing.
   select * into v_done from public.bank_line_unmatches
    where workspace_id = v_ws and request_id = p_request_id;

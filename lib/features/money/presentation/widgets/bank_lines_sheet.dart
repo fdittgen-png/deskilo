@@ -161,17 +161,17 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
   Future<void> _carryOn(String lineId) async {
     final fresh = await ref.read(bankWorkListProvider(_statementId).future);
     if (!mounted || !widget.canReconcile) return;
-    final again = fresh.items.where((i) => i.line.id == lineId && (i.line.isPartlyMapped || i.line.supplierMoney.goesOn)).firstOrNull;
+    final again = fresh.items.where((i) => i.line.id == lineId && (i.line.isPartlyMapped || i.line.supplierMoney.goesOn || i.line.tillMoney.goesOn)).firstOrNull;
     if (again != null) await _decide(fresh, again);
   }
 
   /// Asks what becomes of [item] and writes it. Beside the movement at the desk the person chose an invoice ([proposed]),
-  /// a supplier's [credit] or the [ends] that are no invoice; [repeats]: the end of an equal movement last time.
+  /// other [money] (a supplier's credit, the cash of a till) or the [ends] that are no invoice; [repeats]: the end of an equal movement last time.
   Future<void> _decide(
     BankWorkList list,
     BankWorkItem item, {
     String? proposed,
-    SupplierRefund? credit,
+    ({SupplierRefund? credit, TillDeposit? deposit})? money,
     bool repeats = false,
     bool ends = false,
   }) async {
@@ -189,7 +189,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
           answerWait: widget.answerWait,
         ),
         proposed: proposed,
-        credit: credit,
+        credit: money?.credit,
+        deposit: money?.deposit,
         ends: ends,
         canMatch: widget.canMatch,
         names: ref.read(memberNamesProvider).value ?? const {}, // empty-ok: names are labels, never a figure
@@ -201,9 +202,12 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
     if (action == null) return;
     if (!mounted) return;
     final supplier = item.line.supplierMoney;
-    final saves = supplier.credits.isEmpty && supplier.refunds.isEmpty
-        ? null
-        : SavedTables(ref, const ['purchase_supplier_refunds']);
+    final till = item.line.tillMoney;
+    final changed = [
+      if (supplier.credits.isNotEmpty || supplier.refunds.isNotEmpty) 'purchase_supplier_refunds',
+      if (till.candidates.isNotEmpty || till.carries) 'till_deposit_matches',
+    ];
+    final saves = changed.isEmpty ? null : SavedTables(ref, changed);
     final ok = await _guarded('bank line decision failed', action);
     await saves?.readAgain();
     if (!ok || !mounted) return;
@@ -402,7 +406,8 @@ class _BankLinesViewState extends ConsumerState<BankLinesView> {
               : BankCandidatesPane(
                   item: item,
                   open: list.open,
-                  onDecide: _busy ? null : ({proposed, credit, ends = false}) => _decide(list, item, proposed: proposed, credit: credit, ends: ends),
+                  onDecide: _busy ? null : ({proposed, credit, deposit, ends = false}) =>
+                          _decide(list, item, proposed: proposed, money: (credit: credit, deposit: deposit), ends: ends),
                 ),
         ),
       ],

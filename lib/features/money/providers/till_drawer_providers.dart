@@ -3,10 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
+import '../data/supabase_till_bills.dart';
 import '../domain/till_commissioning.dart';
 import '../domain/till_day.dart';
 import '../domain/till_drawer.dart';
 import '../domain/tse_connection.dart';
+import 'credit_providers.dart' show moneyClientProvider;
 
 /// #4367 -- the cash drawer's server: tills, sessions, cash entries and the count. The app wires the live one
 /// (`tillDrawerPortFromApp`); the Demo and the tests replace it.
@@ -80,6 +82,16 @@ final tillCategoriesProvider = FutureProvider.autoDispose.family<List<TillCatego
 /// #4367 -- whether the business runs till sessions (a sale needs an open session on its till). Off until the app wires it from
 /// the business's features (`tillSessionsFromApp`): a business that does not run them sells as before, on no till.
 final tillSessionsEnabledProvider = Provider<bool>((ref) => false);
+
+/// Where the bills paid from the drawer live: the server's; the Demo its own.
+final tillBillsRepositoryProvider = Provider<TillBillsRepository>(
+  (ref) => SupabaseTillBills(ref.watch(moneyClientProvider)),
+  name: 'tillBillsRepositoryProvider',
+);
+
+/// Whether this person records the bills paid from the drawer (`tillBillsOfferedFromApp`): the business runs till
+/// sessions and keeps purchases, and the person records outgoing payments. Off, nothing leads to them.
+final tillBillsOfferedProvider = Provider<bool>((ref) => false, name: 'tillBillsOfferedProvider');
 
 /// Whether a till is given a selling place: the business keeps goods (`tillSellingPlaceFromApp`). Off, a till's sheet shows
 /// no place and saves the one the till has.

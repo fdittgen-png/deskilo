@@ -70,6 +70,9 @@ begin
     end if;
     return v_done.result || jsonb_build_object('replayed', true);
   end if;
+  if public.bank_line_deposited_cents(v_line.id) > 0 then
+    raise exception 'this movement carries money brought to the bank from the till: undo that first' using errcode = 'DKB01';
+  end if;
   if public.bank_line_refunded_cents(v_line.id) > 0 then
     raise exception 'this movement carries the refund of a supplier: undo that first' using errcode = 'DKB01';
   end if;

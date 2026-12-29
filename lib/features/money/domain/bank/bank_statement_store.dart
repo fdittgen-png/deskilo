@@ -264,6 +264,14 @@ abstract interface class BankStatementRepository {
     required String requestId,
   });
 
+  /// Money in is the cash the closing [sessionId] of a till sent to the bank: the smaller of what is left of the
+  /// movement and of that cash. The same [requestId] again changes nothing.
+  Future<BankLineStatus?> matchTillDeposit(String lineId, {required String sessionId, required String requestId});
+
+  /// Undoes every deposit of a till that money in carries, for [reason]: the movement is open again and the cash is on
+  /// its way again. The same [requestId] again changes nothing.
+  Future<BankLineStatus?> unmatchTillDeposit(String lineId, {required String reason, required String requestId});
+
   /// BK1 (#5204) -- undoes [reconcileRefund] for [reason]: the movement is open
   /// again and the refund stays recorded. The same [requestId] again changes
   /// nothing.

@@ -38,10 +38,16 @@ class _BankEntriesStep extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final money = appFormatOf(context).moneyIn(line.currency);
-    final left = line.isMoneyIn ? line.leftOnLineCents : line.leftCents;
+    final left = switch (line) {
+      _ when !line.isMoneyIn => line.leftCents,
+      _ when line.tillMoney.carries => line.leftBesideTillCents,
+      _ => line.leftOnLineCents,
+    };
     // Beside the entries stands something of its own to decide: a payment, or what is left.
     final goOn = left > 0
         ? l10n.bankReviewRemaining(money.formatMinor(left))
+        : line.tillMoney.carries
+        ? l10n.bankTillDepositUndo
         : line.payments.isNotEmpty || line.status == BankLineStatus.recorded
         ? l10n.bankOutUndoPayment
         : null;

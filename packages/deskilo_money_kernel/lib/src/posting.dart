@@ -142,7 +142,10 @@ enum PostingKind {
   tillCorrection('till_correction'),
   tillRefund('till_refund'),
   tillPayment('till_payment'),
-  tillPaymentReversed('till_payment_reversed');
+  tillPaymentReversed('till_payment_reversed'),
+
+  /// Money brought from the till that arrived at the bank, or its taking-back.
+  tillDeposit('till_deposit');
 
   const PostingKind(this.wire);
   final String wire;

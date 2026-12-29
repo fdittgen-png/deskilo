@@ -44,6 +44,7 @@ mixin DemoBankLineReturns on DemoBankLinePairs {
       l.status == BankLineStatus.open &&
       l.payments.isEmpty &&
       l.supplierMoney.refunds.isEmpty &&
+      !l.tillMoney.carries &&
       l.pairedLine == null;
 
   bool _fits(StoredBankLine out, StoredBankLine back) =>

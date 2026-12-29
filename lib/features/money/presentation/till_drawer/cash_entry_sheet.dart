@@ -42,12 +42,14 @@ class CashEntryInput {
 }
 
 /// Opens the sheet over [input]; true when the entry was recorded.
-Future<bool> showCashEntrySheet(BuildContext context, TillDrawerCommands commands, CashEntryInput input) =>
-    showAppFormSheet(context, _EntryForm(context, commands, input).sheet());
+Future<DrawerEntryMade?> showCashEntrySheet(BuildContext context, TillDrawerCommands commands, CashEntryInput input) async {
+  DrawerEntryMade? made;
+  return await showAppFormSheet(context, _EntryForm(context, commands, input, (entry) => made = entry).sheet()) ? made : null;
+}
 
 /// The state and the words of one entry: what is typed and chosen, and what the server answered.
 class _EntryForm {
-  _EntryForm(BuildContext context, this._commands, this._input)
+  _EntryForm(BuildContext context, this._commands, this._input, this._onMade)
     : _l10n = context.l10n,
       _format = appFormatOf(context);
 
@@ -60,6 +62,9 @@ class _EntryForm {
   CashReasonProcess _kind = CashReasonProcess.paidOut;
   String? _reason;
   String? _purchase;
+
+  /// Hears what the server recorded.
+  final void Function(DrawerEntryMade made) _onMade;
 
   bool get _paysOut => _kind == CashReasonProcess.paidOut;
   String get _currency => _input.currency;
@@ -79,11 +84,12 @@ class _EntryForm {
 
   Future<String?> _submit() async {
     try {
-      await _commands.cashEntry(
+      final made = await _commands.cashEntry(
         requestId: _intent.idFor('${_input.session.id}|${_kind.wire}|${_amount()}|$_reason|$_linked'),
         sessionId: _input.session.id,
         entry: DrawerEntry(kind: _kind.wire, amountMinor: _amount()!, reason: _reason!, purchaseDocumentId: _linked),
       );
+      _onMade(made);
       return null;
     } on Object catch (e, st) {
       TraceLogger.instance.warn('money', 'the till drawer refused', error: e, stackTrace: st);

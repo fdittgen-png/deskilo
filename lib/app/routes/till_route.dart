@@ -13,6 +13,7 @@ import '../../features/money/domain/service_item.dart';
 import '../../features/money/domain/till_category.dart';
 import '../../features/money/domain/till_drawer_transport.dart';
 import '../../features/money/presentation/till_drawer/cash_reasons_screen.dart';
+import '../../features/money/presentation/till_drawer/till_bills_screen.dart';
 import '../../features/money/presentation/till_drawer/till_categories_screen.dart';
 import '../../features/money/presentation/till_drawer/till_day_screen.dart';
 import '../../features/money/presentation/till_drawer/till_drawer_screen.dart';
@@ -179,6 +180,14 @@ class _CashReasonsRoute extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => CashReasonsScreen(workspaceId: ref.watch(currentWorkspaceProvider).value?.id);
 }
 
+/// The bills paid from the drawers of the open business that wait for their payment.
+class _TillBillsRoute extends ConsumerWidget {
+  const _TillBillsRoute();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => TillBillsScreen(workspaceId: ref.watch(currentWorkspaceProvider).value?.id);
+}
+
 /// #4530 — the till categories of the open business.
 class _TillCategoriesRoute extends ConsumerWidget {
   const _TillCategoriesRoute();
@@ -240,6 +249,14 @@ List<RouteBase> tillRoutes(RouteEnv env) => [
         const RouteAccess(features: [WorkspaceFeature.counterTillSessions, WorkspaceFeature.counterCashReasons], permission: WorkspacePermission.configureTill, to: '/till/drawer'),
       ),
       builder: (context, state) => const _CashReasonsRoute(),
+    ),
+    // The bills paid from the drawer: who records outgoing payments, where till sessions are on and purchases are kept.
+    GoRoute(
+      path: Routes.tillBills,
+      redirect: env.guard(
+        const RouteAccess(features: [WorkspaceFeature.counterTillSessions, WorkspaceFeature.purchases], permission: WorkspacePermission.recordOutgoingPayments, to: Routes.money),
+      ),
+      builder: (context, state) => const _TillBillsRoute(),
     ),
     // #4530 — the till categories: who configures the tills names and orders them, where till sessions and till categories are on.
     GoRoute(

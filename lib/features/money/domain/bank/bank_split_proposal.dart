@@ -52,7 +52,7 @@ class BankSplitProposal {
   factory BankSplitProposal.of(StoredBankLine line, List<OpenInvoice> open) {
     final empty = BankSplitPlan.of(line);
     final free = empty.freeCents;
-    if (!line.isMoneyIn || free <= 0) return BankSplitProposal(candidates: const [], plan: empty);
+    if (!line.isMoneyIn || line.tillMoney.carries || free <= 0) return BankSplitProposal(candidates: const [], plan: empty);
     final payable = _oldestFirst([
       for (final i in open)
         if (i.currency == line.currency) i,

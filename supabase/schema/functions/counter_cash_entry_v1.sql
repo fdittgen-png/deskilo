@@ -60,6 +60,9 @@ begin
   values (p_workspace_id, v_session.id, p_kind, p_amount_minor, btrim(p_reason), p_purchase_document_id, v_me, v_approved, p_request_id)
   returning * into v_entry;
   v_result := jsonb_build_object('entry_id', v_entry.id, 'session_id', v_session.id, 'kind', p_kind, 'amount_minor', p_amount_minor::text, 'replayed', false);
+  if v_entry.purchase_document_id is not null then
+    v_result := v_result || jsonb_build_object('bill', public.till_bill_settle_at_drawer(v_entry, v_me, p_request_id));
+  end if;
   return public.purchase_request_end(p_workspace_id, p_request_id, 'counter_cash_entry', v_digest, v_result);
 end;
 $function$

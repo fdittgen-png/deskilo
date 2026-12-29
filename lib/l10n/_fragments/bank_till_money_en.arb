@@ -1,0 +1,63 @@
+{
+  "@@locale": "en",
+  "bankTillDeposit": "Cash from {till}, {day}",
+  "@bankTillDeposit": {
+    "description": "Offer and status of money in at the bank: the cash one closing of a till sent there. till is the name of the till, day the business day.",
+    "placeholders": {
+      "till": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "bankTillDepositUndated": "Cash from the till",
+  "@bankTillDepositUndated": {
+    "description": "Status of money in that is cash of a till, where no day can be shown."
+  },
+  "bankTillDepositTitle": "Cash brought from a till?",
+  "@bankTillDepositTitle": {
+    "description": "Title of the dialog that asks which closing of a till a bank movement brings the cash of."
+  },
+  "bankTillDepositBody": "Choose the closing of the till this money comes from. Matched, the movement clears the money in transit; it books no income and settles no invoice.",
+  "@bankTillDepositBody": {
+    "description": "Explains in that dialog what matching the movement to a closing of a till does."
+  },
+  "bankTillDepositSuggested": "Suggested: the amount and the day fit",
+  "@bankTillDepositSuggested": {
+    "description": "Below the one closing of a till whose cash fits the movement by its amount and its day."
+  },
+  "bankTillDepositUndo": "Undo the match with the till",
+  "@bankTillDepositUndo": {
+    "description": "Button that takes back the match of a bank movement with the cash of a till."
+  },
+  "bankTillDepositRest": "Book the rest as income",
+  "@bankTillDepositRest": {
+    "description": "Button of a movement that brought cash of a till and more: what is left can only be booked as an income."
+  },
+  "bankUndoTillDepositBody": "The movement is open again, and the cash is on its way to the bank again. The undoing stays on record.",
+  "@bankUndoTillDepositBody": {
+    "description": "Explains what happens when the match of a bank movement with the cash of a till is undone."
+  },
+  "bankMatchAsTillDeposit": "Cash from a till arrived",
+  "@bankMatchAsTillDeposit": {
+    "description": "One of the ends of a bank movement that pays no invoice: it is the cash of a till."
+  },
+  "refusalTillDepositUsedUp": "Another movement already brought this cash to the bank. The list shows what is left.",
+  "@refusalTillDepositUsedUp": {
+    "description": "Refusal: the cash of this till closing is already matched with another bank movement."
+  },
+  "refusalTillDepositDayOpen": "This day of the till is not closed yet, so what it sent to the bank may still change. Close the day first, then match the movement.",
+  "@refusalTillDepositDayOpen": {
+    "description": "Refusal: the day of this till closing is not closed yet."
+  },
+  "refusalTillDepositDayNotInBooks": "This day lies in a closed period whose books hold no entries of the till. Whoever closed the period can reopen it, or you book the movement as something else.",
+  "@refusalTillDepositDayNotInBooks": {
+    "description": "Refusal: the day lies in a closed period filed without the entries of the till."
+  },
+  "refusalTillDepositClosedPeriod": "The movement is dated in a closed period of the books. The match can only change once the owner reopens that period.",
+  "@refusalTillDepositClosedPeriod": {
+    "description": "Refusal: the bank movement is dated in a closed period, so its match with a till deposit cannot change."
+  }
+}

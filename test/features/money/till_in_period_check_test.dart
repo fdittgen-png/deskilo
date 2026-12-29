@@ -119,6 +119,7 @@ void main() {
               transit(const {'cash_reason': 'withdrawal', 'name': "Owner's withdrawal", 'total_cents': 30000}),
               transit(const {'cash_reason': 'change', 'total_cents': -700}),
               transit(const {'waiting': 'cash_deposit', 'total_cents': 5000}),
+              transit(const {'waiting': 'supplier_bill', 'total_cents': 3500}),
               transit(const {'total_cents': 5000}),
             ])
               periodCheckLine(AppLocalizations.of(context)!, appFormatOf(context), f),
@@ -133,8 +134,9 @@ void main() {
     expect((lines[0].why, lines[0].path), (l.periodCheckTillTransitReasonHelp, Routes.tillCashReasons));
     expect(lines[1].text, allOf(startsWith(l.tillCashReasonChange), contains('7.00'), contains('put into the drawer')));
     expect(lines[2].text, startsWith(l.bookQualifierCashDeposit));
-    expect((lines[2].why, lines[2].path), (l.periodCheckTillTransitDepositHelp, null));
-    expect(lines[3].text, l.periodCheckUnknown);
+    expect((lines[2].why, lines[2].path), (l.periodCheckTillTransitDepositHelp, Routes.moneyBankToMatch));
+    expect((lines[3].why, lines[3].path), (l.periodCheckTillTransitBillHelp, Routes.tillBills));
+    expect(lines[4].text, l.periodCheckUnknown);
   });
 
   test('the check and the export ask for what the books leave out', () async {
