@@ -94,6 +94,24 @@ Deno.test("every record carries the provider's day and its one word, of each pro
   assertEquals(told.map((a) => a.reason), ["duplicate", "fraudulent", "dispute", null, "AC01", "REFUND", "UNAUTHORISED"]);
 });
 
+Deno.test("the exact amount, in currencies of two, no and three decimals, of each provider", () => {
+  const written: Array<[string, string, number]> = [["12.34", "EUR", 1234], ["1234", "JPY", 1234], ["1.234", "KWD", 1234]];
+  for (const [value, currency, minor] of written) {
+    const told = [
+      ...paypalRefund({ id: "R", amount: { value, currency_code: currency } }),
+      ...paypalDispute({ dispute_id: "PP-D-1", dispute_amount: { value, currency_code: currency } }),
+      ...mollieRefund({ id: "re_1", amount: { value, currency } }),
+      ...mollieChargeback({ id: "chb_1", amount: { value, currency } }),
+      // Stripe counts in the smallest unit already: nothing is converted.
+      ...stripeRefund({ id: "re_1", amount: minor, currency: currency.toLowerCase() }),
+      ...stripeDispute({ id: "dp_1", amount: minor, currency: currency.toLowerCase() }),
+    ];
+    assertEquals(told.map((a) => [a.amountCents, a.currency]), told.map(() => [minor, currency]));
+  }
+  const without = [...paypalRefund({ id: "R" }), ...mollieRefund({ id: "re_1" }), ...stripeRefund({ id: "re_1" })];
+  assertEquals(without.map((a) => [a.amountCents, a.currency]), without.map(() => [null, null]));
+});
+
 Deno.test("Mollie and PayPal: every word for the state of a refund", () => {
   assertEquals(["refunded", "failed", "canceled", "queued", "pending", "processing"].map((status) => mollieRefund({ id: "re_1", status })[0].state),
     ["done", "failed", "failed", "open", "open", "open"]);
