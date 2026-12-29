@@ -50782,6 +50782,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String get purchaseOrderUnitPrice => 'Stückpreis netto';
 
   @override
+  String get purchaseOrderVariantGone =>
+      'Diese Variante wird nicht mehr verwendet.';
+
+  @override
+  String get purchaseOrderVariantLater =>
+      'Bleibt sie offen, werden Sie beim Wareneingang nach der Variante gefragt.';
+
+  @override
+  String get purchaseOrderVariantOpen => 'Noch nicht gewählt';
+
+  @override
+  String get purchaseOrderVariantUnknown =>
+      'Diese Variante gehört nicht zum Artikel oder wird nicht mehr verwendet. Wählen Sie eine andere.';
+
+  @override
   String get purchaseOrderVatRate => 'USt-Satz (%)';
 
   @override
@@ -70557,6 +70572,34 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockItemGone =>
+      'Diesen Artikel gibt es in diesem Unternehmen nicht mehr.';
+
+  @override
+  String stockItemGroupFinances(String services, String finances) {
+    return 'Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „$services“ und „$finances“ darf, kann sie wählen.';
+  }
+
+  @override
+  String stockItemGroupMoved(String group) {
+    return '„$group“ wurde inzwischen geändert oder gelöscht. Es wurde nichts gespeichert. Ihre Eingaben sind noch da, die Werte der Gruppe wurden neu gelesen. Prüfen Sie sie und speichern Sie noch einmal.';
+  }
+
+  @override
+  String stockItemGroupOnly(String values) {
+    return 'Nur in der Gruppe festgelegt: $values';
+  }
+
+  @override
+  String get stockItemGroupRateGone =>
+      'Der Mehrwertsteuersatz, den dieser Artikel aus seiner Gruppe übernimmt, wird nicht mehr verwendet. Wählen Sie hier einen Satz oder ändern Sie ihn in der Gruppe.';
+
+  @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name bleibt in der Artikelliste, aber nicht im Verkauf. Öffnen Sie ihn dort, um ihn fertigzustellen.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Barcode (optional)';
 
   @override
@@ -70595,13 +70638,26 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemNoVariants => 'Dieser Artikel hat keine Varianten.';
 
   @override
+  String get stockItemNotOnSaleYet =>
+      'Er ist noch nicht im Verkauf. Speichern Sie noch einmal, um ihn fertigzustellen.';
+
+  @override
   String get stockItemNothingOnHand => 'Nichts davon ist auf Lager.';
+
+  @override
+  String get stockItemPartComponents => 'woraus er besteht';
+
+  @override
+  String get stockItemPartGroup => 'Gruppe';
 
   @override
   String get stockItemPartHome => 'Heimatort';
 
   @override
   String get stockItemPartItem => 'der neue Artikel';
+
+  @override
+  String get stockItemPartOnSale => 'dass er zum Verkauf steht';
 
   @override
   String get stockItemPartSaleUnit => 'Verkaufseinheit';
@@ -70612,6 +70668,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockItemPartSettings =>
       'Einheit, Barcode und ob Sie ihn verkaufen oder einkaufen';
+
+  @override
+  String get stockItemPartVariants => 'Größen und Farben';
 
   @override
   String get stockItemPlacesTitle => 'Wo er liegt';
@@ -70651,6 +70710,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'Der Bestand bewegt sich seit dem $date, deshalb bleibt die Einheit.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Aus anderen Artikeln gemacht';
+
+  @override
+  String get stockItemUseKeep => 'Ich halte ihn auf Lager';
+
+  @override
+  String get stockItemUseLots =>
+      'Er hat Chargen oder ein Mindesthaltbarkeitsdatum';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'Nach dem Speichern ist er wieder ein gewöhnlicher Artikel mit eigenem Bestand.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'Nach dem Speichern wird davon kein Bestand mehr geführt.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'Nach dem Speichern wird nicht mehr nach Charge und Datum gefragt.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'Beim Speichern werden die Packungen und ihre Codes entfernt.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'Beim Speichern werden die Größen und Farben entfernt. Was Bestand hat, kann nicht entfernt werden.';
+
+  @override
+  String get stockItemUsePacks => 'In Kisten oder Packungen';
+
+  @override
+  String get stockItemUseVariants => 'In Größen oder Farben';
+
+  @override
+  String get stockItemUsesTitle => 'Was machen Sie damit?';
 
   @override
   String get stockItemsEmpty =>
@@ -71214,6 +71312,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'Es ist nichts mehr einzulagern.';
+
+  @override
+  String stockPutAwayOrdered(String variant) {
+    return 'Bestellt: $variant';
+  }
 
   @override
   String get stockPutAwayOwnPlaces => 'Jeder Artikel an seinen eigenen Platz';

@@ -93,7 +93,7 @@ class PurchaseOrderLines extends ConsumerWidget {
 
   /// The words of the line [l] and, where the supplier's code is left out for being one of several, what to write into them.
   Widget _item(BuildContext context, PurchaseOrderLine l, {TextStyle? style}) {
-    final words = Text(l.description, style: style, textAlign: TextAlign.start);
+    final words = Text(l.text, style: style, textAlign: TextAlign.start);
     if (!l.severalCodes) return words;
     final theme = Theme.of(context);
     return Column(

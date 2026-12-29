@@ -74,6 +74,22 @@
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPartHome": "home place",
+  "stockItemPartGroup": "group",
+  "@stockItemPartGroup": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartVariants": "sizes and colours",
+  "@stockItemPartVariants": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartComponents": "what it is made of",
+  "@stockItemPartComponents": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartOnSale": "that it is for sale",
+  "@stockItemPartOnSale": {
+    "description": "A part of an item, in the list of what was saved"
+  },
   "@stockItemPartHome": {
     "description": "A part of an item, in the list of what was saved"
   },
@@ -103,5 +119,105 @@
   "stockItemSellInDetails": "Switch it on in the details of the item, where its price is asked for.",
   "@stockItemSellInDetails": {
     "description": "Under the switch \"I sell this\" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price"
+  },
+  "stockItemUsesTitle": "What do you do with it?",
+  "@stockItemUsesTitle": {
+    "description": "Heading over the uses of an item in its form."
+  },
+  "stockItemUseKeep": "I keep it in stock",
+  "@stockItemUseKeep": {
+    "description": "A use of an item: stock is kept of it."
+  },
+  "stockItemUseLots": "It has batches or a best-before date",
+  "@stockItemUseLots": {
+    "description": "A use of an item: it is followed by batch or by date."
+  },
+  "stockItemUsePacks": "In boxes or packs",
+  "@stockItemUsePacks": {
+    "description": "A use of an item: it comes in packs, each with its number of pieces and its code."
+  },
+  "stockItemUseVariants": "In sizes or colours",
+  "@stockItemUseVariants": {
+    "description": "A use of an item: it comes in variants."
+  },
+  "stockItemUseComponents": "Made of other items",
+  "@stockItemUseComponents": {
+    "description": "A use of an item: it is made of components."
+  },
+  "stockItemUseOffKeep": "When you save, no stock is kept of it any more.",
+  "@stockItemUseOffKeep": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffLots": "When you save, batches and dates are no longer asked for.",
+  "@stockItemUseOffLots": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffPacks": "When you save, its packs and their codes are removed.",
+  "@stockItemUseOffPacks": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffVariants": "When you save, its sizes and colours are removed. One that has stock cannot be removed.",
+  "@stockItemUseOffVariants": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffComponents": "When you save, it is an ordinary item again, with stock of its own.",
+  "@stockItemUseOffComponents": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemNotOnSaleYet": "It is not on sale yet. Save again to finish it.",
+  "@stockItemNotOnSaleYet": {
+    "description": "After a save that stored only some parts of a new item."
+  },
+  "stockItemKeptUnfinished": "{name} stays in the list of items, not on sale. Open it there to finish it.",
+  "@stockItemKeptUnfinished": {
+    "description": "Said when the form of a half-saved new item is closed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "T-shirt"
+      }
+    }
+  },
+  "stockItemGroupOnly": "Set in the group only: {values}",
+  "@stockItemGroupOnly": {
+    "description": "Under the group in the form of an item: the values the group gives that this form has no field for, as one list.",
+    "placeholders": {
+      "values": {
+        "type": "String",
+        "example": "Minimum age: 18"
+      }
+    }
+  },
+  "stockItemGroupMoved": "“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.",
+  "@stockItemGroupMoved": {
+    "description": "The chosen group was changed or deleted by somebody else while the form of an item was open.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "Drinks"
+      }
+    }
+  },
+  "stockItemGroupFinances": "This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.",
+  "@stockItemGroupFinances": {
+    "description": "Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.",
+    "placeholders": {
+      "services": {
+        "type": "String",
+        "example": "Manage services"
+      },
+      "finances": {
+        "type": "String",
+        "example": "View finances"
+      }
+    }
+  },
+  "stockItemGroupRateGone": "The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.",
+  "@stockItemGroupRateGone": {
+    "description": "Under the VAT rate in the form of an item: the item follows its group, whose rate the business has switched off."
+  },
+  "stockItemGone": "This item is no longer in this business.",
+  "@stockItemGone": {
+    "description": "Refusal in the form of an item: somebody else deleted the item while the form was open."
   }
 }

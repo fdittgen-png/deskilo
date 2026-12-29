@@ -2487,6 +2487,7 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li>Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.</li>
 <li>Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez <strong>Vérifier</strong> : la commande est relue.</li>
 <li>La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA, ou taxe comprise si l’entreprise n’est pas assujettie à la TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.</li>
+<li><strong>La variante commandée.</strong> Si un article existe en plusieurs couleurs ou tailles, la ligne demande laquelle vous voulez ; la commande, sa page imprimée et la réception l’indiquent. À l’arrivée, le formulaire part de la variante commandée ; choisissez-en une autre si autre chose est arrivé, la commande ne change pas. Avec une entreprise liée, la variante est transmise : si le fournisseur en choisit une autre, votre accord est demandé, et s’il n’a pas de code pour la vôtre, il la choisit avant de confirmer.</li>
 <li>Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.</li>
 <li>Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, <strong>Saisir la facture du fournisseur</strong> ouvre la facture avec le fournisseur et la commande choisis.</li>
 <li>Une facture enregistrée pour la commande figure sur sa page avec son numéro, son état et son montant, tout comme un avoir. Touchez-la pour l’ouvrir ; <strong>Retour</strong> ramène à la commande. Une facture retirée n’est pas nommée.</li>
@@ -3896,6 +3897,16 @@ Une réservation de place propose aussi <strong>Changer de place</strong> : touc
 <li><strong>J’achète cet article</strong> le propose sur un bon de commande et sur une facture fournisseur.</li>
 <li>Une ligne qui contient déjà l’article le garde et indique <strong>N’est plus vendu</strong> ou <strong>N’est plus acheté</strong>. Rien de ce que vous avez écrit ne change.</li>
 </ul>
+<p><strong>Qu’en faites-vous ?</strong> Sous ces champs, chaque usage de l’article a un interrupteur. Un usage que vous activez ouvre ses champs dans le même formulaire.</p>
+<ul>
+<li><strong>Je le garde en stock</strong> : sa place habituelle.</li>
+<li><strong>Il a des lots ou une date limite</strong> : par lot ou par date, et la durée de conservation.</li>
+<li><strong>En cartons ou en paquets</strong> : chaque paquet avec sa quantité, son prix et son code.</li>
+<li><strong>En tailles ou en couleurs</strong> : une ligne par taille ou couleur.</li>
+<li><strong>Composé d’autres articles</strong> : ce qui entre dedans, et combien.</li>
+</ul>
+<p><strong>Le groupe.</strong> Choisissez le <strong>Groupe</strong> de l’article : ce que dit le groupe va dans les champs, c’est-à-dire la façon de distinguer la marchandise, la durée de conservation, l’unité, le taux de TVA, l’unité de vente et, pour un nouvel article, son emplacement habituel. Si le groupe ne dit rien, le groupe au-dessus compte. Sous un tel champ figure <strong>Du groupe Boissons</strong>. Si vous changez la valeur, la ligne dit <strong>Valeur propre</strong> ; <strong>Utiliser la valeur du groupe</strong> y revient. Ce que vous avez saisi avant de choisir le groupe reste. Ce que le groupe apporte sans champ dans ce formulaire est indiqué sous lui.</p>
+<p><strong>Enregistrer</strong> enregistre le tout. Un nouvel article avec d’autres usages est mis en vente en dernier. Si une partie est refusée, le formulaire la nomme et dit ce qui est déjà enregistré ; <strong>Enregistrer</strong> reprend à cet endroit. Si vous fermez le formulaire avant, l’article reste dans la liste, sans être en vente. Un usage désactivé dit ce que l’enregistrement retire.</p>
 <p><strong>Le prix.</strong> Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : <em>Combien coûte-t-il ? Saisissez 0 s’il est gratuit.</em> Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent <strong>Gratuit</strong>. Une facture, un devis et un ticket affichent le montant.</p>
 <p><strong>Ce qui ne change plus.</strong> Dès que le stock a bougé, vous ne pouvez plus changer l’unité dans laquelle l’article est compté, ni son suivi. Le formulaire et <strong>Modifier les unités, les codes et le suivi</strong> disent depuis quand.</p>
 <p><strong>Un code déjà utilisé.</strong> Si un autre article a déjà ce code, le formulaire nomme cet article. <strong>L’ouvrir</strong> l’affiche par-dessus votre formulaire, qui garde ce que vous avez saisi.</p>

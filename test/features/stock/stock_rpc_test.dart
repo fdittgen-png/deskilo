@@ -9,8 +9,10 @@ import 'dart:convert';
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/failure/app_failure.dart';
+import 'package:deskilo/core/trace/refusal_text.dart' show refusalCodeOf;
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo/features/stock/data/stock_rpc.dart';
+import 'package:deskilo/features/stock/data/supabase_item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -19,17 +21,19 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../helpers/content_range.dart';
 
-StockRpc _rpc(http.Response Function(http.Request) answer) => StockRpc(
-  SupabaseClient(
-    'http://localhost',
-    'anon',
-    httpClient: MockClient((request) async {
-      final r = answer(request);
-      return http.Response(r.body, r.statusCode, headers: r.headers, request: request);
-    }),
-    authOptions: const AuthClientOptions(autoRefreshToken: false),
-  ),
+/// A client whose server answers with [answer].
+SupabaseClient _client(http.Response Function(http.Request) answer) => SupabaseClient(
+  'http://localhost',
+  'anon',
+  httpClient: MockClient((request) async {
+    final r = answer(request);
+    return http.Response(r.body, r.statusCode, headers: r.headers, request: request);
+  }),
+  authOptions: const AuthClientOptions(autoRefreshToken: false),
 );
+
+/// The helper over such a client.
+StockRpc _rpc(http.Response Function(http.Request) answer) => StockRpc(_client(answer));
 
 http.Response _json(int status, Object? body) =>
     http.Response(jsonEncode(body), status, headers: {'content-type': 'application/json'});
@@ -75,6 +79,12 @@ void main() {
       _rpc((_) => _refused(PgCode.insufficientPrivilege, 'permission denied')).run('f_v1', {}),
       throwsA(isA<Refusal>().having((e) => e.code, 'code', PgCode.insufficientPrivilege)),
     );
+  });
+
+  test('a group refused for a missing right arrives with the code the form of an item reads', () async {
+    final refused = SupabaseItemGroups(_client((_) => _refused(DkCode.dkn01, 'not allowed to change what an item costs or sells for')))
+        .assign('ws-1', requestId: 'r-1', itemId: 'i-1', expectedRevision: 1, groupId: 'g-1');
+    await expectLater(refused, throwsA(isA<Refusal>().having((e) => refusalCodeOf(e).code, 'code', DkCode.dkn01)));
   });
 
   test('guard maps a refusal of any read, a table included', () async {

@@ -16,11 +16,12 @@ AS $function$
     'closed_at', o.closed_at, 'close_reason', o.close_reason, 'created_at', o.created_datetime,
     'accepted_cents', public.purchase_order_expected_cents(o.id),
     'lines', coalesce((select jsonb_agg(jsonb_build_object(
-               'line_no', l.line_no, 'service_id', l.service_id, 'description', l.description,
+               'line_no', l.line_no, 'service_id', l.service_id, 'variant_id', l.variant_id, 'variant', public.stock_variant_label(l.variant_id), 'description', l.description,
                'quantity', l.quantity, 'unit', l.unit, 'unit_price_cents', l.unit_price_cents,
                'vat_rate_percent', l.vat_rate_percent, 'received_quantity', l.received_quantity,
                'rejected_quantity', l.rejected_quantity, 'replaced_quantity', l.replaced_quantity, 'seller_ships_on', l.seller_ships_on,
-               'several_codes', public.purchase_line_says_no_code(o, l.service_id))
+               -- the name of the variant goes with the order: nothing is left to say in the text
+               'several_codes', l.variant_id is null and public.purchase_line_says_no_code(o, l.service_id))
              order by l.line_no) from public.purchase_order_lines l where l.order_id = o.id), '[]'::jsonb),
     'project_id', o.project_id)
     -- the name of the project only for who reads the project book

@@ -11,6 +11,7 @@ import 'data/purchase_order_repository.dart';
 import 'demo_fixture.dart';
 import 'demo_project_records.dart' show demoNameProjects;
 import 'demo_space_pick.dart';
+import 'routing/demo_space_stock_ports.dart' show demoItemVariants;
 import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 
@@ -50,6 +51,7 @@ List<Override> demoPurchaseOrderOverrides(DemoFixture fixture, DemoPurchaseOrder
   purchaseOrderRepositoryProvider.overrideWith((ref) {
     final space = demoOpenSpace(ref);
     return demoNameProjects(fixture, ref, spaces.at(space))
-      ..mailGoesTo = (address) => fixture.workspaces.mailGoesTo(space.id, address, fixture.activeMemberId);
+      ..mailGoesTo = ((address) => fixture.workspaces.mailGoesTo(space.id, address, fixture.activeMemberId))
+      ..variantsOf = demoItemVariants(ref);
   }),
 ];
