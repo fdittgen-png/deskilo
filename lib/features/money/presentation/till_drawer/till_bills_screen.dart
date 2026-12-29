@@ -157,6 +157,8 @@ class _TillBillCardState extends ConsumerState<TillBillCard> {
                 for (final p in _bill.payments)
                   OutlinedButton(
                     key: ValueKey('till-bill-link-${p.paymentId}'),
+                    // the day and the amount take two lines on a phone
+                    style: OutlinedButton.styleFrom(padding: AppSpacing.mdAll),
                     onPressed: _sending ? null : () => _record(payment: p),
                     child: Text(l10n.tillBillLink(day(p.paidOn), amount(p.amountCents))),
                   ),

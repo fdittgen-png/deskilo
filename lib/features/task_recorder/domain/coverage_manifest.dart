@@ -245,6 +245,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage('/till/layout/:tillId', CoverageStatus.planned, owner: '#1884', record: RecordKind.till),
   RouteCoverage('/till/day', CoverageStatus.planned, owner: '#1884', title: 'tillDayTitle'), RouteCoverage('/till/journal', CoverageStatus.planned, owner: '#1884', title: 'tillDrawerJournal'), // #4371
   RouteCoverage('/till/reasons', CoverageStatus.planned, owner: '#1884', title: 'cashReasonsTitle'), RouteCoverage('/till/categories', CoverageStatus.planned, owner: '#1884', title: 'tillCategoriesTitle'),
+  RouteCoverage('/till/bills', CoverageStatus.planned, owner: '#1884', title: 'tillBillsTitle'),
   RouteCoverage('/till/receipts', CoverageStatus.planned, owner: '#1884', title: 'counterSaleReceiptsTitle'),
   RouteCoverage('/money/quotes', CoverageStatus.planned, owner: '#1884', title: 'quotesTitle'),
   RouteCoverage('/money/quotes/:id', CoverageStatus.planned, owner: '#1884', record: RecordKind.quote),
