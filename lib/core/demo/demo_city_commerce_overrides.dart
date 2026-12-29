@@ -219,21 +219,7 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
       return demoBillingPartyLinks(fixture);
     }),
     // an issued invoice of a linked customer goes straight to that business
-    linkedInvoiceRepositoryProvider.overrideWith(
-      (ref) => demoLinkedInvoices(
-        fixture,
-        workspaceId: () => ref.read(currentWorkspaceProvider).value?.id,
-        now: () => ref.read(clockProvider).now(),
-      ),
-    ),
-    // what the open business tells the suppliers that send it invoices by a link
-    supplierToldRepositoryProvider.overrideWith(
-      (ref) => demoSupplierTold(
-        fixture,
-        workspaceId: () => ref.read(currentWorkspaceProvider).value?.id,
-        now: () => ref.read(clockProvider).now(),
-      ),
-    ),
+    ..._linkedInvoiceOverrides(fixture),
     // a quote or an order of a linked business is proposed and answered between the two
     counterpartRepositoryProvider.overrideWith((ref) => demoCounterparts(fixture)),
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
@@ -533,6 +519,25 @@ DemoRecordJoinings _joiningsOf(Ref ref, DemoSpaces<DemoSpaceStores> stores) {
   return demoPickSpace(ref, demoMapSpaces(stores, (s) => s.recordJoinings))
     ..employees = employees;
 }
+
+/// The invoices linked businesses send each other: what the open business sent, and what it tells those that send it some.
+List<Override> _linkedInvoiceOverrides(DemoFixture fixture) => [
+  linkedInvoiceRepositoryProvider.overrideWith(
+    (ref) => demoLinkedInvoices(
+      fixture,
+      workspaceId: () => ref.read(currentWorkspaceProvider).value?.id,
+      now: () => ref.read(clockProvider).now(),
+    ),
+  ),
+  // what the open business tells the suppliers that send it invoices by a link
+  supplierToldRepositoryProvider.overrideWith(
+    (ref) => demoSupplierTold(
+      fixture,
+      workspaceId: () => ref.read(currentWorkspaceProvider).value?.id,
+      now: () => ref.read(clockProvider).now(),
+    ),
+  ),
+];
 
 /// The deposits asked of the space's orders, and the payments on those orders that have no document, through the same money.
 List<Override> _orderDepositOverrides(DemoFixture fixture) {
