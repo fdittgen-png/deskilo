@@ -333,15 +333,22 @@ begin
     for r in
       select 0::bigint as ord, v_inventory as unit, null::bigint as own, 1::bigint as num, 1::bigint as den
       union all
+      -- the unit it is sold in by its group, or by a conversion of the business, stands in no row of the form: it is the first pack
+      select 1, g.unit, case when v_own_price then g.price end, f.num, f.den
+        from (select v_followed #>> '{0,unit}' as unit, (v_followed #>> '{0,price}')::bigint as price) g
+       cross join lateral public.item_example_factor(p_workspace_id, v_draft, v_followed, g.unit) f
+       where v_kept and g.unit <> v_inventory
+         and not exists (select 1 from jsonb_array_elements(v_draft -> 'units') u (e) where u.e ->> 'unit' = g.unit)
+      union all
       -- a service, and goods not kept in stock, have one price; the unit it only arrives in is not offered as a pack
-      (select u.ord, u.e ->> 'unit', case when v_own_price then coalesce(public.item_example_whole(u.e -> 'price_cents'),
+      (select u.ord + 1, u.e ->> 'unit', case when v_own_price then coalesce(public.item_example_whole(u.e -> 'price_cents'),
                 case when u.e ->> 'unit' = v_followed #>> '{0,unit}' then (v_followed #>> '{0,price}')::bigint end) end,
               public.item_example_whole(u.e -> 'factor_num'), public.item_example_whole(u.e -> 'factor_den')
          from jsonb_array_elements(v_draft -> 'units') with ordinality u (e, ord)
         where v_kept and coalesce(u.e ->> 'unit', '') not in ('', v_inventory)
-          and (u.e ->> 'unit' is distinct from v_unit or u.e ->> 'price_cents' is not null)
+          and (u.e ->> 'unit' is distinct from v_unit or u.e ->> 'price_cents' is not null or u.e ->> 'unit' = v_followed #>> '{0,unit}')
         order by u.ord limit 3)
-      order by 1
+      order by 1 limit 4
     loop
       v_amount := case when r.ord = 0 then v_price else public.pack_price(v_price, r.own, r.num, r.den) end;
       v_took := public.stock_kept(public.unit_quantity(1, r.num, r.den));

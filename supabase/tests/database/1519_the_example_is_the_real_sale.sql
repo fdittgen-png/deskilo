@@ -3,7 +3,7 @@
 -- arrive and leave in earnest, at the prices an invoice line gets, and stock and amounts are compared. Then who may ask, the money only the finances see, the
 -- hints, and what a draft that cannot be read answers. Rolled back.
 begin;
-select plan(34);
+select plan(38);
 create or replace function pg_temp.u(n int) returns uuid language sql immutable strict as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
 $f$;
@@ -128,6 +128,22 @@ insert into public.item_composition_parts (workspace_id, composition_id, positio
   (pg_temp.u(101), pg_temp.u(701), 1, pg_temp.u(303), 3, 'carton', 10), (pg_temp.u(101), pg_temp.u(701), 2, pg_temp.u(301), 2, 'bottle', 0);
 select is((select string_agg(trim_scale(c.quantity)::text, ', ' order by c.item_id desc) from public.sold_components(pg_temp.u(304), null, 'piece', 1, public.workspace_today(pg_temp.u(101))) c),
   '1.1, 2', 'and the real sale takes the same');
+
+-- a stored item with no pack of its own: its group says that it is bought in boxes of 12 and sold in packs of 6 at 10.50
+insert into public.item_groups (id, workspace_id, name, default_purchase_unit, default_purchase_factor_num, default_purchase_factor_den,
+    default_sale_unit, default_sale_factor_num, default_sale_factor_den, default_sale_price_cents)
+values (pg_temp.u(412), pg_temp.u(101), 'Drinks', 'box', 12, 1, 'pack', 6, 1, 1050);
+insert into public.services (id, workspace_id, name, price_cents, active, stockable, sellable, inventory_unit, group_id) values
+  (pg_temp.u(306), pg_temp.u(101), 'Juice', 200, true, true, true, 'bottle', pg_temp.u(412)), (pg_temp.u(307), pg_temp.u(101), 'Loose', 200, true, true, true, 'bottle', null);
+select is(pg_temp.said(pg_temp.example(pg_temp.form(306) || jsonb_build_object('group_id', pg_temp.u(412)))), '24, 23 200, 17 1050',
+  'the pack an item is sold in by its group is one of its packs');
+select is(pg_temp.said(pg_temp.example(pg_temp.form(306) || jsonb_build_object('group_id', pg_temp.u(412)))), pg_temp.real(306, '2', 'box', array['bottle', 'pack']),
+  'and the real purchase and sale give the same');
+select is(pg_temp.said(pg_temp.example(pg_temp.form(307) || jsonb_build_object('group_id', pg_temp.u(412)))), '24, 23 200, 17 1050',
+  'a group that is only chosen in the form counts the same');
+select is(pg_temp.said(pg_temp.example(pg_temp.form(306) || jsonb_build_object('group_id', pg_temp.u(412),
+    'units', '[{"unit": "pack", "factor_num": 4, "factor_den": 1, "price_cents": 700}]'::jsonb))), '24, 23 200, 19 700',
+  'a pack of its own counts before that of the group, and stands there once');
 
 -- the money before VAT, and who sees it: a box of 12 is bought for 18.00
 select is((select string_agg(l.e ->> 'earned_minor', ', ' order by l.o) from jsonb_array_elements(pg_temp.example(pg_temp.form(301, 'box')
