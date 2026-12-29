@@ -561,7 +561,7 @@ alter function public.system_columns_stamp() cost 100;
 drop index public.session_notices_due;
 create index session_notices_due on public.session_notices ((coalesce(tried_at, due_at))) where state = 'queued';
 
--- restates 1493: 24 of 147 lines change
+-- restates 1493: 24 of 149 lines change
 create or replace function public.session_notices_dispatch(p_limit integer DEFAULT 200)
  RETURNS jsonb
  LANGUAGE plpgsql
