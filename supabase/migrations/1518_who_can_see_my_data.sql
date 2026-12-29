@@ -38,6 +38,7 @@ revoke execute on function public.member_may_manage_profile(public.members, publ
 comment on function public.member_may_manage_profile(public.members, public.members) is
   'Whether the first member may manage the profile of the second. For functions only: an app asks can_manage_managed_profile about the signed-in person.';
 
+-- restates 0161: the rule of the profile moved to member_may_manage_profile
 create or replace function public.can_manage_managed_profile(p_member_id uuid)
 returns boolean language sql stable security definer set search_path = public as $fn$
   select exists (
@@ -51,6 +52,7 @@ returns boolean language sql stable security definer set search_path = public as
        and public.member_may_manage_profile(me, target)
   );
 $fn$;
+revoke execute on function public.can_manage_managed_profile(uuid) from public, anon;
 comment on function public.can_manage_managed_profile(uuid) is
   'Whether the signed-in person may manage this member''s profile, by member_may_manage_profile.';
 
@@ -116,6 +118,7 @@ revoke execute on function public.client_record_access_of(uuid, uuid, uuid, text
 comment on function public.client_record_access_of(uuid, uuid, uuid, text, uuid) is
   'By which way a reader reaches a customer''s records of a category now, or null. For functions only: client_record_access asks it for the signed-in person and refuses an assistant.';
 
+-- restates 1366: the ways moved to client_record_access_of, in the same order
 create or replace function public.client_record_access(p_workspace_id uuid, p_member_id uuid, p_category text default 'operational', p_author_member_id uuid default null)
 returns text language plpgsql stable security definer set search_path = public as $fn$
 begin
@@ -125,6 +128,7 @@ begin
   return public.client_record_access_of(p_workspace_id, public.client_record_reader(p_workspace_id), p_member_id, p_category, p_author_member_id);
 end;
 $fn$;
+revoke execute on function public.client_record_access(uuid, uuid, text, uuid) from public, anon;
 comment on function public.client_record_access(uuid, uuid, text, uuid) is
   'By which way the signed-in person reaches a customer''s records of a category now, or null; an assistant never does.';
 
@@ -150,6 +154,7 @@ revoke execute on function public.members_permitted(uuid, text[]) from public, a
 comment on function public.members_permitted(uuid, text[]) is
   'The active members with an account who hold each of these rights now, by member_has_permission. For functions only.';
 
+-- restates 1034: every line but reservations and messages is read anew
 create or replace function public.who_can_access_me(p_workspace_id uuid)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
@@ -219,6 +224,7 @@ begin
   return v_answer || case when v_grants is null then '{}'::jsonb else jsonb_build_object('billing_documents', v_grants) end;
 end;
 $fn$;
+revoke execute on function public.who_can_access_me(uuid) from public, anon;
 comment on function public.who_can_access_me(uuid) is
   'For the signed-in member: who can see their data in this business now, by the rules of the rows. A line that does not apply is absent; an empty one means nobody else.';
 

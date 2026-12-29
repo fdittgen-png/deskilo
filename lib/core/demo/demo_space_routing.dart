@@ -20,6 +20,7 @@ import '../../app/business_icon_wiring.dart';
 import '../../app/country_coverage_wiring.dart';
 import '../../app/demo_business_start_wiring.dart';
 import '../../app/demo_configuration_wiring.dart';
+import '../../app/desk_members/demo_who_sees_me.dart';
 import '../../app/finance_hosts_wiring.dart';
 import '../../app/me_money_wiring.dart';
 import '../../app/member_roles_wiring.dart';
@@ -29,6 +30,7 @@ import '../../app/setup_step_values_wiring.dart';
 import '../../app/take_on_wiring.dart';
 import '../storage/resume_place_store.dart';
 import 'data/bank_statement_repository.dart';
+import 'data/calendar_repository.dart' show FakeCalendarRepository;
 import 'data/demo_booking_prices.dart';
 import 'data/demo_money.dart';
 import 'data/demo_sessions.dart' show demoMySessionsOverride;
@@ -53,7 +55,6 @@ import 'routing/demo_space_routing_rules.dart';
 import 'routing/demo_space_stock_kit.dart';
 import 'routing/demo_space_stock_ports.dart';
 import 'routing/demo_space_till_ports.dart';
-import 'routing/demo_who_sees_me.dart';
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
@@ -118,6 +119,25 @@ FakeWorkspaceRepository _workspacesOf(Ref ref, DemoSpaceParts space) =>
       ..keepBusinessStart = demoStartKeeper(ref, keepRates: space.money.keepRatesOfCreated)
       ..keepConfiguration = demoConfigurationKeeper(ref)
       ..readerLanguage = demoReaderLanguage(ref);
+
+/// The calendar of [space], which also answers who can see the data of the person looking, in any business of the Demo; of
+/// one the Demo does not hold it knows nothing.
+FakeCalendarRepository _calendarOf(Ref ref, DemoFixture fixture, DemoSpaceParts space) =>
+    space.calendar
+      ..whoSees = (id) {
+        final key = DemoSpaceKey.values.where((k) => k.id == id).firstOrNull;
+        final business = fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull;
+        if (key == null || business == null) return null;
+        final DemoSpaceParts(workspaces: people, :roles) = fixture.space(key);
+        return demoWhoSeesMe(
+          ref,
+          business: business,
+          me: people.myMember,
+          people: people.otherMembers,
+          holders: people.deciders(business, roles.grantedTo),
+          given: fixture.stores.home.billingAccess.holdersOf(id, people.myMember.id),
+        );
+      };
 
 /// The per-space overrides of a Demo scope over [fixture]. Each provider
 /// answers with the space being looked at, and that space is built when it is
@@ -201,7 +221,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
       (ref) => FakeSeriesPreviewer(open(ref).reservations),
     ),
     eventRepositoryProvider.overrideWith((ref) => open(ref).events),
-    calendarRepositoryProvider.overrideWith((ref) => open(ref).calendar..whoSees = ((id) => demoWhoSeesMe(ref, fixture, id))),
+    calendarRepositoryProvider.overrideWith((ref) => _calendarOf(ref, fixture, open(ref))),
     // #2591 / #4404 — each money port has its own demo adapter over the
     // space's one in-memory store; no provider serves the whole facade.
     // #2380 — the main space's last bank statement; the second has none yet.

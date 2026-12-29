@@ -22,8 +22,9 @@ class FakeCalendarRepository implements CalendarRepository {
   final List<CalendarQuery> queries = [];
   AccessMap accessMap = AccessMap.empty;
 
-  /// Who can see the data of whoever looks at the Demo, in the business of an id; null answers [accessMap].
-  Future<AccessMap> Function(String workspaceId)? whoSees;
+  /// Who can see the data of whoever looks at the Demo, in the business of an id; null, or an answer of null, stands for
+  /// [accessMap].
+  Future<AccessMap>? Function(String workspaceId)? whoSees;
   final List<DataAccessEntry> log = [];
   Map<String, dynamic> export = const {};
   bool erased = false;
