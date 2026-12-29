@@ -10987,6 +10987,34 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieser Server kann noch keinen Betrieb abgeben. Sein Betreiber muss ihn erst aktualisieren.';
 
   @override
+  String get businessMovedCopy => 'Adresse kopieren';
+
+  @override
+  String get businessMovedData => 'Meine Daten holen';
+
+  @override
+  String get businessMovedLook => 'Den Betrieb ansehen, wie er war';
+
+  @override
+  String get businessMovedMeans =>
+      'Hier lässt sich nichts mehr ändern. Was Sie hier sehen, ist der Stand dieses Tages.';
+
+  @override
+  String get businessMovedNot => 'Dieser Betrieb ist nicht umgezogen.';
+
+  @override
+  String get businessMovedSignIn =>
+      'Um mit dem Betrieb weiterzuarbeiten, melden Sie sich auf dem neuen Server mit seiner Adresse an.';
+
+  @override
+  String get businessMovedTitle => 'Dieser Betrieb ist umgezogen';
+
+  @override
+  String businessMovedTo(String name, String address, String date) {
+    return 'Dieser Betrieb ist seit dem $date bei $name, $address.';
+  }
+
+  @override
   String get businessRestAlready => 'Dieser Betrieb ruht schon.';
 
   @override

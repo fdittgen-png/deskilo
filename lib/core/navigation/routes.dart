@@ -55,6 +55,9 @@ abstract final class Routes {
 
   /// The move of the business to another server, for its owner.
   static const businessMove = '/settings/business-move';
+
+  /// Where a business is that this server has let go, for each of its members.
+  static const businessMoved = '/moved';
   static const bi = '/bi';
   // the figures of the sites side by side; outside the analytics, because rentals and goods ask for other rights
   static const siteFigures = '/site-figures';
@@ -88,6 +91,9 @@ abstract final class Routes {
   static const mePrivacy = '/me/account/privacy';
   static const meFormats = '/me/formats';
   static const me = '/me';
+
+  /// The download of what is stored about the person.
+  static const meDataProfile = '/me/data?view=profile';
   static const meTabMe = '/me?tab=me';
   static const meTabMessages = '/me?tab=messages';
   static const meSpaces = '/me/spaces';

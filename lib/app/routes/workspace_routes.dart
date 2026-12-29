@@ -10,6 +10,8 @@ import '../../core/navigation/routes.dart';
 import '../../core/ui/unsaved_changes_guard.dart' show LeaveGuards;
 import '../../core/ui/wizard_navigation.dart';
 import '../../features/auth/providers/auth_providers.dart';
+import '../../features/directory/presentation/account_portal_entry.dart';
+import '../../features/mcp/presentation/business_moved_screen.dart';
 import '../../features/money/presentation/screens/customer_links_screen.dart';
 import '../../features/money/presentation/screens/devices_screen.dart';
 import '../../features/plan/presentation/widgets/setup_places_step.dart';
@@ -75,6 +77,7 @@ List<RouteBase> _entryRoutes(RouteEnv env) {
       path: '/pending',
       builder: (context, state) => const PendingApprovalScreen(),
     ),
+    GoRoute(path: Routes.businessMoved, builder: (context, state) => const BusinessMovedScreen(actions: [AccountPortalEntry()])),
     GoRoute(
       path: '/onboarding',
       onExit: (_, _) => env.ref.read(authStateProvider).value == null

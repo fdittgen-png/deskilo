@@ -7240,6 +7240,18 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 
 **Véase también:** [Quién hace qué](help:setup.owner.move)
 
+### Cuando su negocio se ha mudado
+
+**Público:** Todos
+
+Un negocio puede mudarse a otro servidor DesKilo. Si después lo abre aquí, una página le dice primero dónde está ahora y desde cuándo. Aquí ya no se puede cambiar nada; lo que ve es el estado de ese día.
+
+1. Pulse **Copiar la dirección** e inicie sesión con ella en el nuevo servidor.
+2. Pulse **Obtener mis datos** para descargar lo que está guardado aquí sobre usted.
+3. Pulse **Ver el negocio como estaba** para consultarlo. Puede leer, no cambiar.
+
+El propietario encuentra allí también el acceso a la página de la mudanza.
+
 ### Página pública del espacio
 
 **Público:** Propietario

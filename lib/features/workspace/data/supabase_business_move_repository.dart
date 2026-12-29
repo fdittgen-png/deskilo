@@ -15,6 +15,10 @@ class SupabaseBusinessMoveRepository implements BusinessMoveRepository {
   Future<BusinessMove> move(String workspaceId) async =>
       BusinessMove.fromJson(await _client.rpc<Object?>('business_move_v1', params: {'p_workspace_id': workspaceId}));
 
+  @override
+  Future<BusinessMoved?> moved(String workspaceId) async =>
+      BusinessMoved.fromJson(await _client.rpc<Object?>('business_moved_v1', params: {'p_workspace_id': workspaceId}));
+
   // the answer holds the release once there is one, so it is dropped here: the page reads it by itself
   @override
   Future<void> agree(String workspaceId, NewServerPlace place) =>

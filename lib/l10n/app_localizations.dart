@@ -16165,6 +16165,54 @@ abstract class AppLocalizations {
   /// **'This server cannot let a business go yet. Its operator has to update it first.'**
   String get businessMoveUnknownHere;
 
+  /// The button that copies the address of the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the address'**
+  String get businessMovedCopy;
+
+  /// The button that opens the page on which a person downloads their own data.
+  ///
+  /// In en, this message translates to:
+  /// **'Get my data'**
+  String get businessMovedData;
+
+  /// The button that goes on into the business that has moved; it can only be read.
+  ///
+  /// In en, this message translates to:
+  /// **'See the business as it was'**
+  String get businessMovedLook;
+
+  /// What the move means for a member, in two sentences.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing can be changed here any more. What you see here is the state of that day.'**
+  String get businessMovedMeans;
+
+  /// Shown on the page of a moved business when it is back on this server.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has not moved.'**
+  String get businessMovedNot;
+
+  /// How a member goes on: there is no button that opens the new server yet.
+  ///
+  /// In en, this message translates to:
+  /// **'To go on with the business, sign in on the new server with its address.'**
+  String get businessMovedSignIn;
+
+  /// The title of the page a member meets first when the business has moved to another server.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has moved'**
+  String get businessMovedTitle;
+
+  /// Where the business is now: the name and the address of the new server, and the day it moved.
+  ///
+  /// In en, this message translates to:
+  /// **'This business is now at {name}, {address}, since {date}.'**
+  String businessMovedTo(String name, String address, String date);
+
   /// the business rests already
   ///
   /// In en, this message translates to:

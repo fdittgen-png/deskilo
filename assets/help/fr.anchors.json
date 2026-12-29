@@ -327,6 +327,7 @@
   "user.workspace.settings.branding": "Icône de l’entreprise",
   "user.workspace.settings.desk-transparency": "Transparence des tables",
   "user.workspace.settings.move": "Déménager une entreprise vers un autre serveur",
+  "user.workspace.moved": "Quand votre établissement a déménagé",
   "user.workspace.settings.public-page": "Page publique de l'espace",
   "user.roles.matrix": "La matrice des rôles",
   "user.roles.space": "Les rôles que cet espace définit",

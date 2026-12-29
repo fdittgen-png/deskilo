@@ -127,6 +127,9 @@ abstract final class HelpAnchor {
   /// The move of a business to another server: what its owner does.
   static const workspaceMove = 'user.workspace.settings.move';
 
+  /// Where a business is that has moved to another server.
+  static const workspaceMoved = 'user.workspace.moved';
+
   /// What an error report carries and where it goes (#4416).
   static const privacyErrorReports = 'user.privacy.error-reports';
 

@@ -10948,6 +10948,34 @@ class AppLocalizationsEs extends AppLocalizations {
       'Este servidor aún no puede dejar ir un negocio. Su operador debe actualizarlo antes.';
 
   @override
+  String get businessMovedCopy => 'Copiar la dirección';
+
+  @override
+  String get businessMovedData => 'Obtener mis datos';
+
+  @override
+  String get businessMovedLook => 'Ver el negocio como estaba';
+
+  @override
+  String get businessMovedMeans =>
+      'Aquí ya no se puede cambiar nada. Lo que ve aquí es el estado de ese día.';
+
+  @override
+  String get businessMovedNot => 'Este negocio no se ha mudado.';
+
+  @override
+  String get businessMovedSignIn =>
+      'Para seguir con el negocio, inicie sesión en el nuevo servidor con su dirección.';
+
+  @override
+  String get businessMovedTitle => 'Este negocio se ha mudado';
+
+  @override
+  String businessMovedTo(String name, String address, String date) {
+    return 'Este negocio está ahora en $name, $address, desde el $date.';
+  }
+
+  @override
   String get businessRestAlready => 'Esta empresa ya está en reposo.';
 
   @override

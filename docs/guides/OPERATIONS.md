@@ -268,6 +268,8 @@ Every step of the tool asks for a **pass**. Take it on the server you are workin
 | 6 | Operator, old server | `business_move.py release '<receipt>'` lets the business go, for good, and shows the release | nobody |
 | 7 | Operator, new server | `business_move.py start <place>` asks for the release. The business works, and its jobs go on from the last day they did | the new server |
 
+- **After step 6** each member who opens the business on the old server first reads where it is now, and gets one push that says it has
+  moved, without its name; its public card, its free places and its dates in the calendar feeds are no longer shown there.
 - **The answer was lost**: call the same step again. It writes nothing twice and shows the same.
 - **Step 4 refuses** while the business rests for less than the setting "Minutes a business rests before its last copy" (120), while
   a message waits for a partner, which it names, or while something is half done.
