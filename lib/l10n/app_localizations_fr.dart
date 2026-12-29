@@ -22032,6 +22032,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportSheetNameSettingValues => 'Paramètres';
 
   @override
+  String get exportSheetNameSmallBusinessTillTold =>
+      'Seuils dépassés par la caisse';
+
+  @override
   String get exportSheetNameTakeOnBatches => 'Fichiers repris';
 
   @override
@@ -66856,7 +66860,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String setupObligationThreshold(String effect, String limit) {
     String _temp0 = intl.Intl.selectLogic(effect, {
       'immediate':
-          'La franchise en base de TVA prend fin avec la prestation qui fait dépasser $limit au chiffre d’affaires net de l’année.',
+          'La franchise en base de TVA prend fin quand le chiffre d’affaires net de l’année dépasse $limit.',
+      'goods_immediate':
+          'Si votre entreprise vend des biens : la franchise en base de TVA prend fin quand le chiffre d’affaires net de l’année dépasse $limit.',
+      'goods_next_year':
+          'Si votre entreprise vend des biens : la franchise en base de TVA prend fin avec l’année dont le chiffre d’affaires net dépasse $limit.',
       'other':
           'La franchise en base de TVA prend fin avec l’année dont le chiffre d’affaires net dépasse $limit.',
     });
@@ -68134,28 +68142,145 @@ class AppLocalizationsFr extends AppLocalizations {
       'Adresses, étages de chaque site, et site de rattachement de chacun';
 
   @override
+  String smallBusinessEndedOnDay(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Votre chiffre d’affaires de services a été en $year de $turnover hors TVA. Le $day, il a dépassé la limite de $limit pour les services.',
+      'other':
+          'Votre chiffre d’affaires a été en $year de $turnover hors TVA. Le $day, il a dépassé la limite de $limit.',
+    });
+    return '$_temp0 La franchise en base de TVA a pris fin, mais votre entreprise est encore réglée ici comme exonérée.';
+  }
+
+  @override
+  String smallBusinessEndedWithYear(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Votre chiffre d’affaires de services a été en $year de $turnover hors TVA. Le $day, il a dépassé la limite de $limit pour les services.',
+      'other':
+          'Votre chiffre d’affaires a été en $year de $turnover hors TVA. Le $day, il a dépassé la limite de $limit.',
+    });
+    return '$_temp0 La franchise en base de TVA a pris fin avec cette année-là, mais votre entreprise est encore réglée ici comme exonérée.';
+  }
+
+  @override
+  String get smallBusinessHelpTitle => 'La limite des petites entreprises';
+
+  @override
   String smallBusinessMessageUnconfirmed(String message) {
     return '$message Ce seuil est le dernier vérifié : confirmez le montant en vigueur auprès de votre service des impôts.';
   }
 
   @override
-  String smallBusinessNearImmediate(String turnover, String limit) {
-    return 'Votre chiffre d\'affaires net de l\'année ($turnover) approche le seuil de $limit. Le dépasser met fin à la franchise dès l\'opération qui le dépasse.';
+  String smallBusinessNearImmediate(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Votre chiffre d’affaires de services est cette année de $turnover hors TVA, proche de la limite de $limit pour les services.',
+      'other':
+          'Votre chiffre d’affaires est cette année de $turnover hors TVA, proche de la limite de $limit.',
+    });
+    return '$_temp0 La franchise en base de TVA prend fin dès le jour où cette limite est dépassée.';
   }
 
   @override
-  String smallBusinessNearNextYear(String turnover, String limit) {
-    return 'Votre chiffre d\'affaires net de l\'année ($turnover) approche le seuil de la franchise de $limit. S\'il le dépasse à la fin de l\'année, la franchise cesse avec cette année.';
+  String smallBusinessNearNextYear(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Votre chiffre d’affaires de services est cette année de $turnover hors TVA, proche de la limite de $limit pour les services.',
+      'other':
+          'Votre chiffre d’affaires est cette année de $turnover hors TVA, proche de la limite de $limit.',
+    });
+    return '$_temp0 S’il la dépasse à la fin de l’année, la franchise en base de TVA prend fin avec cette année.';
   }
 
   @override
-  String smallBusinessPassedImmediate(String turnover, String limit) {
-    return 'Votre chiffre d\'affaires net de l\'année ($turnover) a dépassé le seuil de $limit : la franchise a pris fin, facturez la TVA dès l\'opération qui l\'a dépassé.';
+  String smallBusinessNotCounted(String year, String documents, int more) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' et $more autres',
+      one: ' et 1 autre',
+      zero: '',
+    );
+    return 'Hors de votre chiffre d’affaires de $year : $documents$_temp0. Ces documents sont dans une autre monnaie ou ne disent pas ce qui a été vendu.';
   }
 
   @override
-  String smallBusinessPassedNextYear(String turnover, String limit) {
-    return 'Votre chiffre d\'affaires net de l\'année ($turnover) a dépassé le seuil de la franchise de $limit : elle cesse avec cette année, facturez la TVA dès la nouvelle année.';
+  String smallBusinessPassedImmediate(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Votre chiffre d’affaires de services est cette année de $turnover hors TVA. Le $day, il a dépassé la limite de $limit pour les services.',
+      'other':
+          'Votre chiffre d’affaires est cette année de $turnover hors TVA. Le $day, il a dépassé la limite de $limit.',
+    });
+    return '$_temp0 La franchise en base de TVA a ainsi pris fin. Demandez à votre service des impôts à partir de quelle vente vous facturez la TVA.';
+  }
+
+  @override
+  String smallBusinessPassedNextYear(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Votre chiffre d’affaires de services est cette année de $turnover hors TVA. Le $day, il a dépassé la limite de $limit pour les services.',
+      'other':
+          'Votre chiffre d’affaires est cette année de $turnover hors TVA. Le $day, il a dépassé la limite de $limit.',
+    });
+    return '$_temp0 La franchise en base de TVA prend fin avec cette année : facturez la TVA dès la nouvelle année.';
+  }
+
+  @override
+  String smallBusinessTillNews(String limit, String day) {
+    return 'Les ventes de la caisse comptent maintenant pour la limite de la franchise. Avec elles, votre chiffre d’affaires a dépassé $limit le $day.';
+  }
+
+  @override
+  String get smallBusinessTillNewsRead => 'J’ai lu ceci';
+
+  @override
+  String get smallBusinessTillNotCounted =>
+      'Le chiffre d’affaires pour la limite de la franchise ne comprend pas encore les ventes de la caisse.';
+
+  @override
+  String smallBusinessTillPart(String amount) {
+    return 'Dont $amount viennent de la caisse.';
+  }
+
+  @override
+  String get smallBusinessUnknown =>
+      'Votre chiffre d’affaires pour la limite de la franchise n’est pas connu, car il n’a pas pu être lu.';
+
+  @override
+  String smallBusinessUnsaid(String amount) {
+    return '$amount comptent comme services, car les factures ne disent pas ce qui a été vendu.';
   }
 
   @override

@@ -8772,6 +8772,33 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 
 **Voir aussi:** [Numéro de TVA](help:user.money.vat.number) · [Numéro d'immatriculation](help:user.money.legal.legal-id)
 
+### La limite des petites entreprises
+
+**Public:** Propriétaire
+
+Une entreprise sous le seuil des petites entreprises ne facture pas la TVA. DesKilo compare votre chiffre d’affaires de l’année aux limites de votre pays et vous prévient quand il s’en approche ou en dépasse une.
+
+**Étapes**
+
+1. Ouvrez [Facturation](app:/invoices) et dépliez **Mentions légales**. Si vous vendez à une caisse, le même avis se trouve sur la page **Clôture de la journée**.
+2. Lisez votre chiffre d’affaires, la part de la caisse, la limite et le jour où elle a été dépassée.
+3. Si l’avis dit que les ventes de la caisse comptent maintenant, touchez **J’ai lu ceci**. Il ne revient plus pour cette limite et cette année.
+4. Quand votre franchise prend fin, changez votre réponse à **Facturez-vous la TVA ?** dans [Identité légale et facturation électronique](app:/legal-identity).
+
+**Bon à savoir**
+
+- Vos factures et les ventes de votre caisse comptent, hors TVA, selon les jours de votre entreprise. Les avoirs et les corrections à la caisse sont déduits. Une facture payée à la caisse compte une fois, comme facture.
+- L’avis apparaît pour les entreprises en Allemagne et en France. Un chiffre d’affaires exactement égal à la limite ne l’a pas dépassée.
+- En Allemagne, la première limite met fin à la franchise avec l’année, la seconde dès le jour où elle est dépassée.
+- En France, une entreprise qui vend des biens a deux paires de limites : tout ce qu’elle vend face aux limites des biens, et ses services seuls face aux limites des services. Sans vente de biens, seules les limites des services s’appliquent.
+- Les factures qui ne disent pas si elles portent sur des biens ou un service comptent comme services. Les repas pris sur place et l’hébergement comptent avec les biens en France, mais l’app ne les reconnaît pas.
+- Les factures et les tickets dans une autre monnaie sont nommés et ne comptent pas. La vente de matériel que vous utilisiez compte ici, alors que la loi française l’écarte : déduisez-la vous-même.
+- Le droit allemand compte selon le jour du paiement, alors que l’app compte les factures selon leur jour d’émission.
+- En France, l’année où vous commencez, les limites sont réduites aux jours restants de l’année. L’app ne connaît pas votre premier jour d’activité et montre les limites entières.
+- L’app ne change jamais votre réglage de TVA d’elle-même et ne décide pas quelle vente est la première avec TVA. Demandez à votre service des impôts.
+
+**Voir aussi:** [Motif de non-application de la TVA](help:user.money.vat.exemption-reason) · [Régime de TVA](help:user.money.vat.regime)
+
 ### Régime forfaitaire en Italie
 
 **Public:** Propriétaire

@@ -80,25 +80,13 @@ void main() {
     }
   });
 
-  test('the small-business alerts equal the old rows, for every country, currency and turnover', () {
+  test('the countries and currencies with a limit for small businesses are the ones they were', () {
+    // what each limit measures and when it is passed: small_business_turnover_test.dart
     final expected = golden['thresholds'] as Map<String, dynamic>;
     for (final MapEntry(key: k, value: byTurnover) in expected.entries) {
       final [country, currency] = k.split('/');
-      for (final MapEntry(key: t, value: want) in (byTurnover as Map<String, dynamic>).entries) {
-        final got = [
-          for (final a in smallBusinessAlerts(
-              country: country, currency: currency, turnoverCents: int.parse(t)))
-            '${a.threshold.country}|${a.threshold.cents}|${a.threshold.effect.name}|'
-                '${a.threshold.source}|${a.threshold.confirmed}|${a.level.name}',
-        ];
-        // The source names the row's origin now: compare everything but it.
-        String strip(String s) {
-          final parts = s.split('|');
-          return [...parts.take(3), ...parts.skip(4)].join('|');
-        }
-        expect(got.map(strip).toList(), (want as List).cast<String>().map(strip).toList(),
-            reason: '$k @ $t');
-      }
+      final had = (byTurnover as Map<String, dynamic>).values.any((alerts) => (alerts as List).isNotEmpty);
+      expect(smallBusinessThresholds(country: country, currency: currency).isNotEmpty, had, reason: k);
     }
   });
 
@@ -135,12 +123,11 @@ void main() {
     test('a new threshold from a day changes the alert from that day only', () {
       final set = _changed('threshold', 'DE', 'small_business_next_year', '2027-01-01',
           {'cents': 5000000, 'effect': 'next_year', 'currency': 'EUR'});
-      List<SmallBusinessAlert> at(String day) => smallBusinessAlerts(
-            country: 'DE', currency: 'EUR', turnoverCents: 3000000, asOf: day, reference: set);
-      expect(at('2026-12-31').single.level, ThresholdLevel.passed);
-      expect(at('2027-01-01'), isEmpty);
-      expect(smallBusinessAlerts(country: 'DE', currency: 'EUR', turnoverCents: 3000000)
-          .single.threshold.cents, 2500000);
+      int first(String day, [TaxReferenceSet? of]) =>
+          smallBusinessThresholds(country: 'DE', currency: 'EUR', asOf: day, reference: of).last.cents;
+      expect(first('2026-12-31', set), 2500000);
+      expect(first('2027-01-01', set), 5000000);
+      expect(first('2027-01-01'), 2500000);
     });
 
     test('a changed tax point policy applies from its day', () {

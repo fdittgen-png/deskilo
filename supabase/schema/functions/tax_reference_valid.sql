@@ -54,7 +54,7 @@ begin
     when 'threshold' then
       if exists (select 1 from jsonb_object_keys(p_value) k where k <> all (array['cents', 'effect', 'currency', 'charge_cents'])) then return false; end if;
       return coalesce(jsonb_typeof(p_value -> 'cents') = 'number' and (p_value ->> 'cents') ~ '^[1-9][0-9]*$'
-         and (p_value ->> 'effect') = any (array['next_year', 'immediate', 'annual_operations', 'simplified_invoice', 'stamp_duty'])
+         and (p_value ->> 'effect') = any (array['next_year', 'immediate', 'goods_next_year', 'goods_immediate', 'annual_operations', 'simplified_invoice', 'stamp_duty'])
          and jsonb_typeof(p_value -> 'currency') = 'string' and (p_value ->> 'currency') ~ '^[A-Z]{3}$'
          and (not p_value ? 'charge_cents'
               or (jsonb_typeof(p_value -> 'charge_cents') = 'number'

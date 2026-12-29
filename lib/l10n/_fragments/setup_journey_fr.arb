@@ -1,7 +1,7 @@
 {
   "@@locale": "fr",
   "setupObligationsTitle": "Ce que demande la loi : {country}",
-  "setupObligationThreshold": "{effect, select, immediate{La franchise en base de TVA prend fin avec la prestation qui fait dépasser {limit} au chiffre d’affaires net de l’année.} other{La franchise en base de TVA prend fin avec l’année dont le chiffre d’affaires net dépasse {limit}.}}",
+  "setupObligationThreshold": "{effect, select, immediate{La franchise en base de TVA prend fin quand le chiffre d’affaires net de l’année dépasse {limit}.} goods_immediate{Si votre entreprise vend des biens : la franchise en base de TVA prend fin quand le chiffre d’affaires net de l’année dépasse {limit}.} goods_next_year{Si votre entreprise vend des biens : la franchise en base de TVA prend fin avec l’année dont le chiffre d’affaires net dépasse {limit}.} other{La franchise en base de TVA prend fin avec l’année dont le chiffre d’affaires net dépasse {limit}.}}",
   "setupObligationUnconfirmed": "Non confirmé pour ce pays — demandez à votre comptable.",
   "setupObligationNone": "Les données fiscales vérifiées ne contiennent encore rien pour ce pays — demandez à votre comptable ce qui s’applique.",
   "setupObligationSource": "Source : {source}",

@@ -9,7 +9,7 @@
       }
     }
   },
-  "setupObligationThreshold": "{effect, select, immediate{The small-business VAT exemption ends on the supply that takes the net turnover of the year past {limit}.} other{The small-business VAT exemption ends with the year whose net turnover passes {limit}.}}",
+  "setupObligationThreshold": "{effect, select, immediate{The small-business VAT exemption ends when the net turnover of the year passes {limit}.} goods_immediate{If your business sells goods: the small-business VAT exemption ends when the net turnover of the year passes {limit}.} goods_next_year{If your business sells goods: the small-business VAT exemption ends with the year whose net turnover passes {limit}.} other{The small-business VAT exemption ends with the year whose net turnover passes {limit}.}}",
   "@setupObligationThreshold": {
     "description": "#2868 setup questions: a small-business VAT limit from the tax reference data",
     "placeholders": {

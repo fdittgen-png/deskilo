@@ -45,6 +45,7 @@ travels | bank_line_links, bank_line_pairs, bank_line_payment_reversals, bank_li
 travels | bank_line_receipts, bank_line_reopenings, bank_line_unlinks, bank_line_unmatches | its bank lines and payments
 travels | bank_line_unreconciliations, bank_statement_lines, bank_statements, outgoing_payments | its bank lines and payments
 travels | till_deposit_matches, till_bill_payments | which movement or payment the money of the till went into
+travels | small_business_till_told | which limits its people have read to be passed only by the till
 travels | payment_intents, payment_reconciliation_checks, payment_reconciliation_runs | its bank lines and payments
 travels | payment_term_profiles, provider_fee_kinds, provider_payouts, provider_settlement_costs | its bank lines and payments
 travels | provider_settlement_reviews | its bank lines and payments
@@ -224,6 +225,7 @@ travels | services.quick_key_colour, setting_values.key, stock_counts.reason_cod
 travels | stock_handling_units.code, stock_handling_units.label_code | a short name the business or the app gave
 travels | stock_locations.code, stock_locations.barcode, stock_lots.lot_code | a short name the business or the app gave
 travels | stock_lots.label_code, stock_tags.code, stock_tags.unit_code | a short name the business or the app gave
+travels | small_business_till_told.limit_key | a short name the business or the app gave
 travels | supplier_contact_roles.code, take_on_rows.key, till_categories.code | a short name the business or the app gave
 travels | vat_rates.group_key, workspace_field_definitions.key | a short name the business or the app gave
 travels | workspace_field_definitions.group_key, workspace_field_options.key | a short name the business or the app gave

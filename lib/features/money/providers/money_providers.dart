@@ -32,6 +32,7 @@ export 'recorded_invoices.dart' show shownInvoiceByIdProvider, shownInvoicesProv
 export 'remote_link_providers.dart'; // with a business on another server
 export 'remote_order_providers.dart';
 export 'rental_charge_providers.dart' show rentalChargeRepositoryProvider;
+export 'small_business_providers.dart' show smallBusinessTurnoverReaderProvider;
 export 'withdrawal_providers.dart';
 
 part 'money_providers.g.dart';
