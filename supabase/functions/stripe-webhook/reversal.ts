@@ -28,7 +28,7 @@ import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { toMajor } from "../_shared/money.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { tookLate } from "../_shared/late_payment.ts";
-import { INTENT_KEY, intentIdOf } from "../_shared/provisional_intent.ts";
+import { INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
 import { type Adjustment, keepReport, type KeptPayment, pageOf, readOver } from "../_shared/payment_adjustments.ts";
 import { readStripeAdjustments, stripeApi, stripeDispute, stripeRefund } from "../_shared/stripe_adjustments.ts";
 import { describeError, logLine } from "../_shared/log.ts";
@@ -178,10 +178,13 @@ export async function handleReversal(
   if (await tookLate(admin, FN, { provider: "stripe", number: session.id, kind })) return new Response("ok", { status: 200 });
   const byColumn = (column: string, value: string) =>
     admin.from("payment_intents").select("id, provider, order_id").eq("provider", "stripe").eq(column, value).maybeSingle<KeptPayment>();
-  const found = await byColumn("order_id", session.id);
+  let found = await byColumn("order_id", session.id);
   // An attempt whose order request got no certain answer does not know its
   // session yet: the payment's own notice places it, and this one comes again.
-  const waiting = !found.error && !found.data && session.intent ? await byColumn("id", session.intent) : null;
+  // One that knows its session is not this session's.
+  const waiting = !found.error && !found.data ? await provisionalIntent<{ id: string }>(admin, ["stripe"], session.intent, "id") : null;
+  // It may have got its session between the two reads: by the session once more.
+  if (waiting && !waiting.error && !waiting.data && session.intent) found = await byColumn("order_id", session.id);
   if (found.error || waiting?.error) {
     logLine("error", FN, "reversal_intent_lookup_failed");
     return new Response("not_ready", { status: 500 });

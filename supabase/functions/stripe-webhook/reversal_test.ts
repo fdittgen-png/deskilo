@@ -137,6 +137,9 @@ Deno.test("a session whose attempt does not know it yet asks for a redelivery; a
   assertEquals(await run(f, opened(), named), 200);
   f.rows[0].id = id;
   assertEquals(await run(f, opened(), named), 503);
+  // an attempt that knows its session already is not this session's
+  f.rows[0].order_id = "cs_other";
+  assertEquals(await run(f, opened(), named), 200);
   assertEquals(f.kept(), []);
 });
 
