@@ -329,6 +329,7 @@
   "user.workspace.settings.desk-transparency": "Tisch-Transparenz",
   "user.workspace.settings.move": "Einen Betrieb auf einen anderen Server umziehen",
   "user.workspace.moved": "Wenn Ihr Betrieb umgezogen ist",
+  "user.workspace.member-before": "Ich war schon Mitglied",
   "user.workspace.settings.public-page": "Öffentliche Workspace-Seite",
   "user.roles.matrix": "Die Rollenmatrix",
   "user.roles.space": "Rollen, die dieser Space festlegt",

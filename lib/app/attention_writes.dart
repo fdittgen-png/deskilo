@@ -13,7 +13,8 @@ const attentionWrites = <String, Set<String>>{
   'members': {
     'accept_counterpart_change_v1', 'accept_counterpart_v1', 'activate_co_owner',
     'appointment_book_for_client_v1', 'billing_customer_becomes_member_v1', 'billing_customer_create_once',
-    'billing_customer_create_v1', 'billing_party_save_v1', 'change_counterpart_v1', 'class_buy_v1',
+    'billing_customer_create_v1', 'billing_party_save_v1', 'business_move_confirm_v1',
+    'change_counterpart_v1', 'class_buy_v1',
     'class_reserve_v1', 'clear_sample_data', 'create_business_v1', 'create_managed_member',
     'create_organisation_house_once', 'create_sample_data', 'create_workspace', 'create_workspace_once',
     'create_workspace_twin', 'decide_billing_party_link_v1', 'decide_party_link_v1',
@@ -119,8 +120,21 @@ const attentionWrites = <String, Set<String>>{
   'linkRequests': {
     'billing_party_links', 'decide_billing_party_link_v1', 'decide_party_link_v1', 'link_new_record_by_code_v1',
     'party_links', 'request_billing_party_link_by_code_v1', 'request_party_link_v1',
-    'revoke_billing_party_link_v1', 'revoke_party_link_v1', 'set_counterpart_auto_v1',
+    'revoke_billing_party_link_v1', 'revoke_party_link_v1', 'set_counterpart_auto_v1', 'set_counterpart_limit_v1', 'confirm_counterpart_limit_v1',
     'share_party_link_hours_v1',
+  },
+  // a link of a supplier, its switch or its limit
+  'supplierLinkLimits': {
+    'confirm_counterpart_limit_v1', 'decide_billing_party_link_v1', 'decide_party_link_v1',
+    'link_new_record_by_code_v1', 'party_links', 'request_billing_party_link_by_code_v1', 'request_party_link_v1',
+    'revoke_billing_party_link_v1', 'revoke_party_link_v1', 'set_counterpart_auto_v1', 'set_counterpart_limit_v1',
+    'share_party_link_hours_v1',
+  },
+  // the same of a customer
+  'customerLinkLimits': {
+    'billing_party_links', 'confirm_counterpart_limit_v1', 'decide_billing_party_link_v1', 'decide_party_link_v1',
+    'link_new_record_by_code_v1', 'request_billing_party_link_by_code_v1', 'revoke_billing_party_link_v1',
+    'set_counterpart_auto_v1', 'set_counterpart_limit_v1',
   },
   // goods that move, a reorder point and what is on order; an answer to a payment and a payment taken back are here, since
   // they make or credit a deposit invoice with the issuer that also takes goods out

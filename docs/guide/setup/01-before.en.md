@@ -228,6 +228,7 @@ A business can go to another DesKilo server whole, with everything in it. The ow
 | **Operator of the new server** | Brings the copy in and hands back a receipt. |
 | **Operator of the old server** | Lets the business go with that receipt. |
 | **Owner** | Reads the code on the same page and gives it to the operator of the new server, who starts the business with it. |
+| **Members** | Each of them reads a code on the old server and types it on the new one under **I was a member before**. |
 
 A business with members is not moved yet.
 

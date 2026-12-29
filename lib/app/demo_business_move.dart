@@ -5,8 +5,10 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart';
 
+import '../core/codes/dk_code.dart';
 import '../features/mcp/providers/business_move_providers.dart';
 import '../features/workspace/domain/business_move.dart';
+import '../features/workspace/domain/business_move_people.dart';
 
 /// The line the made-up new server of the Demo gave out for the business [business].
 @visibleForTesting
@@ -41,6 +43,38 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
 
   @override
   Future<BusinessMoved?> moved(String workspaceId) async => unread == null ? gone : throw unread!;
+
+  /// The own code of the person, or what asking for it is refused with; and how often it was asked for.
+  String ownCode = '7f3a09c25be148d6a1902c4be87d53f0';
+  Exception? noCode;
+  int codesRead = 0;
+
+  @override
+  Future<String> code(String workspaceId) async {
+    codesRead++;
+    return noCode == null ? ownCode : throw noCode!;
+  }
+
+  /// What the new server says to each code, and what it was asked. Every other code is a wrong one.
+  Map<String, MoveAnswer> answers = {};
+  final List<String> confirmed = [];
+
+  @override
+  Future<MoveAnswer> confirm(String code) async {
+    confirmed.add(code);
+    return answers[code] ?? const MoveRefused(DkCode.dkr28, '{"reason": "unknown"}');
+  }
+
+  /// Who has come: the owner, one with their code, one without, and one who has not.
+  List<MovedPerson>? come = [
+    MovedPerson(memberId: 'demo-moved-1', name: 'Camille Laurent', arrival: MoveArrival.code, cameAt: DateTime.utc(2026, 11, 3, 9)),
+    MovedPerson(memberId: 'demo-moved-2', name: 'Jonas Weber', arrival: MoveArrival.withoutCode, cameAt: DateTime.utc(2026, 11, 4, 9), room: MoveRoom.live),
+    const MovedPerson(memberId: 'demo-moved-3', name: 'Marta Ruiz', arrival: MoveArrival.waiting),
+    MovedPerson(memberId: 'demo-moved-4', name: 'Olga Owner', arrival: MoveArrival.you, cameAt: DateTime.utc(2026, 11, 2, 9)),
+  ];
+
+  @override
+  Future<List<MovedPerson>?> people(String workspaceId) async => come;
 
   @override
   Future<void> agree(String workspaceId, NewServerPlace place) async {

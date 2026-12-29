@@ -19,6 +19,7 @@ import 'counterpart_send_back.dart';
 import 'counterpart_sync_words.dart';
 import 'counterpart_terms_view.dart';
 import 'counterpart_wish_sheet.dart';
+import 'link_limit_words.dart';
 
 /// The narrowest width at which the two documents stand side by side.
 // content-fit: two columns of a line's words, quantity and price
@@ -84,7 +85,7 @@ class _CounterpartSyncPartState extends ConsumerState<CounterpartSyncPart> {
         const SizedBox.shrink(),
         Text(words, key: const ValueKey('counterpart-sync')),
         if (held != null) Text(held),
-        if (byItself) Text(l10n.counterpartTakenByItself, key: const ValueKey('counterpart-by-itself')),
+        if (byItself) Text(_taken(sync), key: const ValueKey('counterpart-by-itself')),
         if (refused != null && sync.asks.isEmpty) Text(l10n.counterpartRefusedOurs(widget.name, refused.reason)),
         for (final ask in sync.asks) ..._asked(sync, ask),
         if (sync.state == CounterpartSyncState.diverged) ..._differs(sync),
@@ -104,6 +105,15 @@ class _CounterpartSyncPartState extends ConsumerState<CounterpartSyncPart> {
             ),
           ),
       ],
+    );
+  }
+
+  /// That the last change was taken over by itself, and within which limit where one was looked at.
+  String _taken(CounterpartSync sync) {
+    final limit = sync.answered.where((a) => a.automatic).firstOrNull?.weighed?.limit;
+    if (limit == null || limit.isEmpty) return context.l10n.counterpartTakenByItself;
+    return context.l10n.counterpartTakenWithin(
+      linkLimitWords(context.l10n, appFormatOf(context), limit, currency: widget.order.terms.currency),
     );
   }
 
@@ -127,6 +137,9 @@ class _CounterpartSyncPartState extends ConsumerState<CounterpartSyncPart> {
         Text(ours ? l10n.counterpartAskedCancel(name) : l10n.counterpartAsksCancel(name))
       else
         for (final words in _changes(sync, ask, ours: ours)) Text(words),
+      if (ask.weighed case final weighed? when ask.agreedAt == null)
+        if (limitReasonWords(l10n, appFormatOf(context), weighed, currency: widget.order.terms.currency) case final why?)
+          Text(why, key: const ValueKey('counterpart-why')),
       if (ask.reason.isNotEmpty) Text(ours ? l10n.counterpartAskReasonOurs(ask.reason) : l10n.counterpartAskReason(name, ask.reason)),
       if (ours && ask.agreedAt != null) Text(l10n.counterpartAgreedThere(name)),
       if (inDraft) Text(l10n.counterpartAgreedDraft, key: const ValueKey('counterpart-agreed')),

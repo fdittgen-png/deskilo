@@ -33,6 +33,7 @@ import 'package:deskilo/features/money/domain/accounting_target.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
+import 'package:deskilo/features/money/domain/counterpart.dart' show CounterpartSide;
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
@@ -50,6 +51,7 @@ import 'package:deskilo/features/money/providers/einvoice_arrival_providers.dart
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/goods_proof_providers.dart';
+import 'package:deskilo/features/money/providers/link_limit_notice_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
@@ -522,6 +524,36 @@ final _fixtures = <String, _Fixture>{
         (ref, id) async => [
           for (var i = 0; i < n; i++)
             (invoiceId: 'invoice-$i', number: 'F-$i', customer: 'Hafen GmbH', day: DateTime.utc(2026, 2, 10), due: true),
+        ],
+      ),
+    ],
+  ),
+  'supplierLinkLimits': _Fixture(
+    _Shape.perRecord,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      linkLimitNoticesProvider.overrideWith(
+        (ref, key) async => [
+          if (key.side == CounterpartSide.buyer)
+            for (var i = 0; i < n; i++) (linkId: 'link-$i', subjectId: 'subject-$i', business: 'Atelier $i'),
+        ],
+      ),
+    ],
+  ),
+  'customerLinkLimits': _Fixture(
+    _Shape.perRecord,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      linkLimitNoticesProvider.overrideWith(
+        (ref, key) async => [
+          if (key.side == CounterpartSide.seller)
+            for (var i = 0; i < n; i++) (linkId: 'link-$i', subjectId: 'subject-$i', business: 'Atelier $i'),
         ],
       ),
     ],
@@ -1112,6 +1144,8 @@ void main() {
       'otherServerCustomers',
       'otherServerOrders',
       'linkRequests',
+      'supplierLinkLimits',
+      'customerLinkLimits',
       'assistantAccess',
       'lostBookings',
     });

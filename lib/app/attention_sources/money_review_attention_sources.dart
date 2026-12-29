@@ -12,6 +12,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show InvoiceLi
 
 import '../../core/navigation/routes.dart';
 import '../../features/money/domain/bank/bank_records.dart' show BankStatementsToDo;
+import '../../features/money/domain/counterpart.dart' show CounterpartSide;
 import '../../features/money/domain/einvoice_inbox.dart';
 import '../../features/money/providers/accounting_connection_providers.dart';
 import '../../features/money/providers/bank_statement_providers.dart'
@@ -19,6 +20,7 @@ import '../../features/money/providers/bank_statement_providers.dart'
 import '../../features/money/providers/einvoice_arrival_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
 import '../../features/money/providers/goods_proof_providers.dart';
+import '../../features/money/providers/link_limit_notice_providers.dart';
 import '../../features/money/providers/money_providers.dart' show invoicesProvider;
 import '../../features/money/providers/purchase_approval_provider.dart';
 import '../../features/money/providers/settlement_review_providers.dart';
@@ -27,6 +29,7 @@ import '../../features/workspace/domain/attention.dart';
 import '../../features/workspace/domain/waiting_figures.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
+import '../../features/workspace/providers/attention_sources.dart' show AttentionSource;
 import '../../features/workspace/providers/figured_attention_source.dart';
 import '../../features/workspace/providers/workspace_providers.dart';
 
@@ -40,6 +43,8 @@ final moneyReviewAttentionSources = [
   _vatReturnsAttention,
   _accountingConnectionsAttention,
   _goodsProofsAttention,
+  _supplierLinkLimitsAttention,
+  _customerLinkLimitsAttention,
 ];
 
 /// One line counting [count] things of [subject], or none when nothing waits.
@@ -274,4 +279,52 @@ final _goodsProofsAttention = figuredAttentionSource(
     action: AttentionAction.invoicingTodo,
     route: Routes.goodsProofsWaiting,
   ),
+);
+
+/// The links of suppliers whose changes ask since the limit came, for whoever purchases; each line opens the supplier.
+final _supplierLinkLimitsAttention = _linkLimits(
+  id: 'supplierLinkLimits',
+  side: CounterpartSide.buyer,
+  permission: WorkspacePermission.managePurchases,
+  route: (supplier) => '${Routes.moneySuppliers}/${Uri.encodeComponent(supplier)}',
+);
+
+/// The same for the links of customers, for whoever issues invoices; each line opens the customer.
+final _customerLinkLimitsAttention = _linkLimits(
+  id: 'customerLinkLimits',
+  side: CounterpartSide.seller,
+  permission: WorkspacePermission.issueInvoices,
+  route: Routes.moneyCustomer,
+);
+
+/// The source [id]: a line for each link of [side] whose notice about the limit nobody confirmed, naming the business and
+/// opening the record of [route], where the limit is confirmed or set.
+AttentionSource _linkLimits({
+  required String id,
+  required CounterpartSide side,
+  required WorkspacePermission permission,
+  required String Function(String subject) route,
+}) => figuredAttentionSource(
+  id: id,
+  features: const [WorkspaceFeature.interWorkspaceOrders],
+  permissions: {permission},
+  reads: [linkLimitNoticesProvider],
+  single: (ref, workspaceId) async {
+    final notices = await ref.watch(linkLimitNoticesProvider((workspaceId: workspaceId, side: side)).future);
+    return WaitingFigure(
+      count: notices.length,
+      links: [for (final n in notices) (id: n.linkId, subject: n.subjectId, business: n.business)],
+    );
+  },
+  lines: (_) => (figure) => [
+    for (final link in figure.links)
+      Attention(
+        kind: AttentionKind.configuration,
+        subject: id,
+        action: AttentionAction.setLinkLimit,
+        record: link.id,
+        business: link.business,
+        route: route(link.subject),
+      ),
+  ],
 );

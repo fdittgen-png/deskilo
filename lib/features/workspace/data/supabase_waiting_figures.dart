@@ -79,6 +79,10 @@ WaitingFigure _figure(JsonReader r) {
       ),
       null => null,
     },
+    links: [
+      if (r.json.containsKey('links'))
+        ...r.objects('links', (l) => (id: l.string('id'), subject: l.string('subject'), business: l.stringOr('business'))),
+    ],
     days: [
       if (r.json.containsKey('days'))
         ...r.objects('days', (d) => (due: d.dateTime('due'), count: d.integer('count'), task: d.stringOrNull('task'))),

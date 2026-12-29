@@ -4654,19 +4654,22 @@ Una modifica è stata rifiutata, oppure uno dei due ordini non ha potuto ricever
 
 **Destinatari:** Amministratore · Proprietario
 
-Accetta comunque ogni ordine e ogni modifica di un’azienda collegata. Un interruttore nel collegamento lo fa senza che nessuno prema un pulsante.
+Accetta comunque gli ordini e le piccole modifiche di un’azienda collegata. Un interruttore nel collegamento lo fa senza che nessuno prema un pulsante, fino al limite che Lei stabilisce.
 
 **Passaggi**
 
 1. Apra il cliente o il fornitore e scelga **Gestire** in **Azienda collegata**.
 2. Attivi **Riprendere automaticamente ciò che … invia sugli ordini**. Sotto è scritto da quando è attivo e da chi è stato attivato.
-3. Lo disattivi nello stesso posto quando vuole.
+3. Scelga **Fissa il limite** e indichi fino a quale percentuale, fino a quale importo, o entrambi. Senza limite ogni modifica Le viene chiesta.
+4. Lo disattivi nello stesso posto quando vuole.
 
 **Da sapere**
 
 - **Chi può attivarlo.** All’inizio è disattivato. Per un cliente Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un fornitore il diritto **Registrare le fatture dei fornitori**.
-- **Che cosa viene ripreso.** Un ordine che arriva diventa la Sua bozza. La modifica di un fornitore entra nel Suo ordine di acquisto; quella di un cliente crea una bozza modificata del Suo ordine di vendita. Un annullamento viene seguito. La scheda dice allora **Ripreso automaticamente.**
-- **Che cosa aspetta Lei.** Un preventivo, sempre; e nulla viene confermato automaticamente. Aspetta anche ciò che non si può riprendere, per esempio una modifica di merce che figura su una fattura, e aspetta tutto quando la persona che l’ha attivato non c’è più o ha perso il diritto.
+- **Che cosa viene ripreso.** Un ordine che arriva diventa la Sua bozza. La modifica di un fornitore entro il limite entra nel Suo ordine di acquisto; quella di un cliente crea una bozza modificata del Suo ordine di vendita. Un annullamento viene seguito. La scheda dice allora **Ripreso automaticamente**, per una modifica con il limite entro cui era.
+- **Come si misura il limite.** Sempre rispetto all’ordine come è stato inviato la prima volta, in più e in meno: così molte piccole modifiche non si sommano senza essere viste. La percentuale vale per il totale e per quantità e prezzo di ogni riga. L’importo vale per il totale e, riga per riga, per quanto un nuovo prezzo e una nuova quantità costano in più o in meno. Un prezzo più alto con una quantità minore si vede quindi anche se il totale resta uguale.
+- **Che cosa aspetta Lei.** Un preventivo, sempre; e nulla viene confermato automaticamente. Una modifica oltre il limite aspetta, e la scheda dice perché. Un’altra valuta, un altro articolo, un’altra variante o unità, e una riga aggiunta o tolta aspettano sempre. Aspetta anche ciò che non si può riprendere, per esempio una modifica di merce che figura su una fattura, e aspetta tutto quando la persona che l’ha attivato non c’è più o ha perso il diritto.
+- **Attivato prima che esistesse il limite.** Il limite parte allora da 0 %, e le modifiche Le vengono chieste. Un avviso nel collegamento lo dice finché Lei non sceglie **Ho capito** o stabilisce un limite.
 - **Quando termina.** Termina con il collegamento.
 
 **Vedi anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Quando cambia un ordine condiviso](help:user.money.orders.changes)
@@ -7283,6 +7286,8 @@ Dalle impostazioni della sua attività lei la lascia trasferire su un altro serv
 - Dopo l’ultimo passo nessuno può più scrivere sul vecchio server.
 - Il codice apre la copia una sola volta. L’app lo mostra solo in questa pagina e non lo conserva sul suo dispositivo.
 
+Sul nuovo server la stessa pagina mostra al titolare **Chi è arrivato**: chi ha confermato con il suo codice, chi ha preso il suo posto senza codice e chi non è ancora arrivato.
+
 **Vedi anche:** [Chi fa che cosa](help:setup.owner.move)
 
 ### Quando la sua attività si è trasferita
@@ -7291,11 +7296,25 @@ Dalle impostazioni della sua attività lei la lascia trasferire su un altro serv
 
 Un’attività può trasferirsi su un altro server DesKilo. Se poi la apre qui, una pagina le dice prima dove si trova ora e da quando. Qui non si può più modificare nulla; ciò che vede è lo stato di quel giorno.
 
-1. Prema **Copia l’indirizzo** e acceda con esso al nuovo server.
-2. Prema **Ottieni i miei dati** per scaricare ciò che è conservato qui su di lei.
-3. Prema **Vedi l’attività com’era** per consultarla. Può leggere, non modificare.
+1. Prema **Mostra il mio codice**. La pagina mostra un codice che è solo suo. Lo copi o lo annoti.
+2. Prema **Vai lì** e acceda al nuovo server, oppure prema **Copia l’indirizzo** e lo scriva a mano.
+3. Sul nuovo server apra **Ero già membro** e scriva il codice.
+4. Prema **Ottieni i miei dati** per scaricare ciò che è conservato qui su di lei.
+5. Prema **Vedi l’attività com’era** per consultarla. Può leggere, non modificare.
 
 Il titolare vi trova anche l’accesso alla pagina del trasferimento.
+
+### Ero già membro
+
+**Destinatari:** Tutti
+
+La sua attività è arrivata su questo server da un altro. Con il codice del vecchio server riprende il suo posto, con le sue prenotazioni e i suoi documenti.
+
+1. Nella pagina in cui inserisce un invito, prema **Ero già membro**.
+2. Scriva il codice. Spazi, trattini, maiuscole e minuscole non contano.
+3. Prema **Conferma**, poi **Apri**.
+
+Se prima del trasferimento doveva ancora essere ammesso, continua ad attendere qui. Dopo dieci codici sbagliati in un’ora deve aspettare un’ora. Un’iscrizione in pausa non ha codice: chieda al titolare.
 
 ### Pagina pubblica dello spazio
 
@@ -11634,6 +11653,7 @@ Un’attività può andare tutta intera su un altro server DesKilo, con tutto ci
 | **Gestore del nuovo server** | Installa la copia e restituisce una ricevuta. |
 | **Gestore del vecchio server** | Lascia andare l’attività con quella ricevuta. |
 | **Proprietario** | Legge il codice nella stessa pagina e lo dà al gestore del nuovo server, che con esso avvia l’attività. |
+| **Membri** | Ciascuno legge un codice sul vecchio server e lo scrive sul nuovo in **Ero già membro**. |
 
 Un’attività con membri non viene ancora trasferita.
 

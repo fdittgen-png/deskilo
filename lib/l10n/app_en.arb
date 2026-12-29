@@ -3254,6 +3254,16 @@
   "@attentionKindYours": {
     "description": "What needs you: the heading of the person's own work in this business (a class place offered, a booking without an answer, documents to pay, message requests)"
   },
+  "attentionLinkLimit": "Set up to where changes from {business} are taken over by themselves",
+  "@attentionLinkLimit": {
+    "description": "Line of What needs you: since the limit came, changes of orders with this linked business ask; the line opens the record where the limit is set.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "Atelier Nord"
+      }
+    }
+  },
   "attentionLinkedCredit": "Credit note {number} from {seller} · {amount}",
   "@attentionLinkedCredit": {
     "description": "Line of What needs you: one delivered credit note (number: a reference; amount: arrives formatted)",
@@ -14401,6 +14411,27 @@
   "@businessMoveUnknownHere": {
     "description": "The server is older than the move."
   },
+  "businessMovedCodeCopy": "Copy the code",
+  "@businessMovedCodeCopy": {
+    "description": "The button that copies the own code."
+  },
+  "businessMovedCodeFailed": "The code could not be read. Check your connection and try again.",
+  "@businessMovedCodeFailed": {
+    "description": "Asking for the own code failed for another reason than a refusal."
+  },
+  "businessMovedCodeMeans": "With this code the new server knows that it is you. Sign in there, open \"{page}\" and type it.",
+  "@businessMovedCodeMeans": {
+    "description": "Under the own code: what to do with it. page is the name of the page on the new server.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMovedCodeShow": "Show my code",
+  "@businessMovedCodeShow": {
+    "description": "The button on the old server that asks for the own code."
+  },
   "businessMovedCopy": "Copy the address",
   "@businessMovedCopy": {
     "description": "The button that copies the address of the new server."
@@ -14408,6 +14439,28 @@
   "businessMovedData": "Get my data",
   "@businessMovedData": {
     "description": "The button that opens the page on which a person downloads their own data."
+  },
+  "businessMovedGo": "Go there",
+  "@businessMovedGo": {
+    "description": "The button that opens the new server of a moved business."
+  },
+  "businessMovedGoNoAnswer": "No DesKilo server answers at {address}. Check your connection and try again.",
+  "@businessMovedGoNoAnswer": {
+    "description": "The new server did not answer.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMovedGoOther": "At {address} another server answers than the one your business went to. Do not sign in there. Ask the owner of the business.",
+  "@businessMovedGoOther": {
+    "description": "The address answers as another installation than the one the business went to.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
   },
   "businessMovedLook": "See the business as it was",
   "@businessMovedLook": {
@@ -14423,7 +14476,7 @@
   },
   "businessMovedSignIn": "To go on with the business, sign in on the new server with its address.",
   "@businessMovedSignIn": {
-    "description": "How a member goes on: there is no button that opens the new server yet."
+    "description": "How a member goes on: with the button that opens the new server, or by hand with the address."
   },
   "businessMovedTitle": "This business has moved",
   "@businessMovedTitle": {
@@ -18788,6 +18841,16 @@
   "@counterpartTakenByItself": {
     "description": "how the two documents of an order shared with a linked business stand, and the answers to a change of it"
   },
+  "counterpartTakenWithin": "Taken over by itself, within your limit of {limit}.",
+  "@counterpartTakenWithin": {
+    "description": "On an order: the last change was within the limit.",
+    "placeholders": {
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
   "counterpartTitle": "With {business}",
   "@counterpartTitle": {
     "description": "the card of an order shared with a linked business, on its quote, sales order or purchase order",
@@ -18883,6 +18946,172 @@
         "type": "String"
       }
     }
+  },
+  "counterpartWhyCurrency": "The currency is another one. That always asks you.",
+  "@counterpartWhyCurrency": {
+    "description": "Why a change asks."
+  },
+  "counterpartWhyLineGone": "{line} is no longer on the order. That always asks you.",
+  "@counterpartWhyLineGone": {
+    "description": "Why a change asks.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      }
+    }
+  },
+  "counterpartWhyLineNew": "{line} is a new line. That always asks you.",
+  "@counterpartWhyLineNew": {
+    "description": "Why a change asks.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      }
+    }
+  },
+  "counterpartWhyNoLimit": "You have set no limit, so every change asks you.",
+  "@counterpartWhyNoLimit": {
+    "description": "Why a change asks: no limit is set."
+  },
+  "counterpartWhyPrice": "The price of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.",
+  "@counterpartWhyPrice": {
+    "description": "Why a change asks: the price of one line.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      },
+      "was": {
+        "type": "String",
+        "example": "€500.00"
+      },
+      "now": {
+        "type": "String",
+        "example": "€750.00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyPriceCost": "The price of {line} goes from {was} to {now}. For the quantity first sent, that comes to more than the {limit} you take over by yourself.",
+  "@counterpartWhyPriceCost": {
+    "description": "Why a change asks: what the new price of one line comes to, in money. The amounts arrive formatted.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      },
+      "was": {
+        "type": "String",
+        "example": "€500.00"
+      },
+      "now": {
+        "type": "String",
+        "example": "€750.00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "€100.00"
+      }
+    }
+  },
+  "counterpartWhyQuantity": "The quantity of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.",
+  "@counterpartWhyQuantity": {
+    "description": "Why a change asks: the quantity of one line.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      },
+      "was": {
+        "type": "String",
+        "example": "10"
+      },
+      "now": {
+        "type": "String",
+        "example": "15"
+      },
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyQuantityCost": "The quantity of {line} goes from {was} to {now}. At the price first sent, that comes to more than the {limit} you take over by yourself.",
+  "@counterpartWhyQuantityCost": {
+    "description": "Why a change asks: what the new quantity of one line comes to, in money. The amounts arrive formatted.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      },
+      "was": {
+        "type": "String",
+        "example": "10"
+      },
+      "now": {
+        "type": "String",
+        "example": "15"
+      },
+      "limit": {
+        "type": "String",
+        "example": "€100.00"
+      }
+    }
+  },
+  "counterpartWhyThing": "{line} is another item, variant or unit than before. That always asks you.",
+  "@counterpartWhyThing": {
+    "description": "Why a change asks: another item, variant or unit.",
+    "placeholders": {
+      "line": {
+        "type": "String",
+        "example": "Oak desk"
+      }
+    }
+  },
+  "counterpartWhyTotalDown": "The total falls from {was} to {now}. That is more than the {limit} you take over by yourself.",
+  "@counterpartWhyTotalDown": {
+    "description": "Why a change asks: the total.",
+    "placeholders": {
+      "was": {
+        "type": "String",
+        "example": "€500.00"
+      },
+      "now": {
+        "type": "String",
+        "example": "€750.00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyTotalUp": "The total rises from {was} to {now}. That is more than the {limit} you take over by yourself.",
+  "@counterpartWhyTotalUp": {
+    "description": "Why a change asks: the total.",
+    "placeholders": {
+      "was": {
+        "type": "String",
+        "example": "€500.00"
+      },
+      "now": {
+        "type": "String",
+        "example": "€750.00"
+      },
+      "limit": {
+        "type": "String",
+        "example": "5%"
+      }
+    }
+  },
+  "counterpartWhyUnknown": "Something changed that no limit measures. That always asks you.",
+  "@counterpartWhyUnknown": {
+    "description": "Why a change asks: it cannot be measured."
   },
   "counterpartWish": "Ask for a change",
   "@counterpartWish": {
@@ -47867,7 +48096,7 @@
       }
     }
   },
-  "linkAutoAcceptHint": "Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.",
+  "linkAutoAcceptHint": "Off at first. When it is on, an order from {business} is accepted without anyone pressing a button, and so is a change to one within the limit you set. You are asked about every other change. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.",
   "@linkAutoAcceptHint": {
     "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
     "placeholders": {
@@ -47898,6 +48127,70 @@
       },
       "person": {
         "type": "String"
+      }
+    }
+  },
+  "linkAutoLimitAmountField": "Up to which amount",
+  "@linkAutoLimitAmountField": {
+    "description": "Field for the amount."
+  },
+  "linkAutoLimitBoth": "{percent} and {amount}",
+  "@linkAutoLimitBoth": {
+    "description": "Two limits that both count: a percent and an amount, both arrive formatted.",
+    "placeholders": {
+      "percent": {
+        "type": "String",
+        "example": "5%"
+      },
+      "amount": {
+        "type": "String",
+        "example": "€50.00",
+        "description": "the amount, arrives formatted in the currency of the order"
+      }
+    }
+  },
+  "linkAutoLimitMeasure": "Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line. The amount counts for the total and, line by line, for what a new price and a new quantity cost or save. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.",
+  "@linkAutoLimitMeasure": {
+    "description": "How the limit is measured, above its two fields."
+  },
+  "linkAutoLimitNone": "No limit is set: every change of a line or a price asks you.",
+  "@linkAutoLimitNone": {
+    "description": "Below the switch: no limit is set."
+  },
+  "linkAutoLimitNotice": "New: changes to linked orders ask you now, because the limit starts at {limit}. Here you set what is taken over by itself.",
+  "@linkAutoLimitNotice": {
+    "description": "Shown until confirmed on a link that was switched on before the limit existed.",
+    "placeholders": {
+      "limit": {
+        "type": "String",
+        "example": "0%",
+        "description": "the percent it starts at, arrives formatted"
+      }
+    }
+  },
+  "linkAutoLimitPercentField": "Up to how many percent",
+  "@linkAutoLimitPercentField": {
+    "description": "Field for the percent."
+  },
+  "linkAutoLimitPercentWrong": "Enter a percent between 0 and 100 with at most one decimal.",
+  "@linkAutoLimitPercentWrong": {
+    "description": "Under the field for the percent."
+  },
+  "linkAutoLimitSeen": "Understood",
+  "@linkAutoLimitSeen": {
+    "description": "Confirms the notice about the limit."
+  },
+  "linkAutoLimitSet": "Set the limit",
+  "@linkAutoLimitSet": {
+    "description": "Button and title of the form for the limit."
+  },
+  "linkAutoLimitSome": "A change of up to {limit} is taken over by itself. A larger one asks you.",
+  "@linkAutoLimitSome": {
+    "description": "Below the switch: up to which limit a change is taken over.",
+    "placeholders": {
+      "limit": {
+        "type": "String",
+        "example": "5%"
       }
     }
   },
@@ -52366,6 +52659,60 @@
   "@memberBadgesTooltip": {
     "description": "Tooltip of the badge-manager button on a member row"
   },
+  "memberBeforeConfirm": "Confirm",
+  "@memberBeforeConfirm": {
+    "description": "The button that sends the code."
+  },
+  "memberBeforeConfirmed": "It is confirmed: you are a member of {name} again.",
+  "@memberBeforeConfirmed": {
+    "description": "The code was right.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberBeforeFailed": "That did not work. Check your connection and try again; you can use the same code.",
+  "@memberBeforeFailed": {
+    "description": "Sending the code or opening the business failed, for another reason than a refusal."
+  },
+  "memberBeforeField": "Code of the old server",
+  "@memberBeforeField": {
+    "description": "The field for the code."
+  },
+  "memberBeforeHelp": "Spaces, hyphens, small and large letters do not matter.",
+  "@memberBeforeHelp": {
+    "description": "Under the field: how exactly the code has to be typed."
+  },
+  "memberBeforeIntro": "Your business came here from another server. Open the business there, press \"{button}\" and type the code here.",
+  "@memberBeforeIntro": {
+    "description": "What the page is for. button is the name of the button on the old server.",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "memberBeforeMissing": "Type the code first.",
+  "@memberBeforeMissing": {
+    "description": "The field was left empty."
+  },
+  "memberBeforeOpen": "Open",
+  "@memberBeforeOpen": {
+    "description": "The button that opens the business."
+  },
+  "memberBeforeTitle": "I was a member before",
+  "@memberBeforeTitle": {
+    "description": "The page on the new server on which a person confirms with the code of the old one, and the way to it."
+  },
+  "memberBeforeTries": "After ten wrong codes in an hour you have to wait an hour.",
+  "@memberBeforeTries": {
+    "description": "After a wrong code: how the wrong ones are counted."
+  },
+  "memberBeforeWaits": "The business still has to admit you. Until then you wait here as you did before the move.",
+  "@memberBeforeWaits": {
+    "description": "Added when the person was still waiting for admission before the move."
+  },
   "memberBookingsNone": "No booking since {date}",
   "@memberBookingsNone": {
     "description": "#3618 members at the desk: bookings tab empty",
@@ -54145,6 +54492,100 @@
       },
       "total": {
         "type": "int"
+      }
+    }
+  },
+  "movePeopleCode": "Came on {date}",
+  "@movePeopleCode": {
+    "description": "A person who confirmed with the code.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleCount": "{came, plural, one{{came}} other{{came}}} of {all, plural, one{{all} person} other{{all} people}} came with their code",
+  "@movePeopleCount": {
+    "description": "How many of the people of the business have come with the code of the old server. The owner is not counted.",
+    "placeholders": {
+      "came": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "movePeopleCountWithout": "{count, plural, one{{count} person} other{{count} people}} without a code",
+  "@movePeopleCountWithout": {
+    "description": "Beside the count: how many took their place without a code.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "movePeopleNameless": "Without a name",
+  "@movePeopleNameless": {
+    "description": "A person of whom no name is known."
+  },
+  "movePeopleNone": "Nobody has this name.",
+  "@movePeopleNone": {
+    "description": "The search found nobody."
+  },
+  "movePeoplePaused": "Has not come yet. The membership is paused, so the old server shows no code.",
+  "@movePeoplePaused": {
+    "description": "A paused member who has not confirmed yet."
+  },
+  "movePeopleSearch": "Search by name",
+  "@movePeopleSearch": {
+    "description": "The search field of the list."
+  },
+  "movePeopleTitle": "Who has come",
+  "@movePeopleTitle": {
+    "description": "Heading of the list of the owner on the new server."
+  },
+  "movePeopleWaiting": "Has not come yet",
+  "@movePeopleWaiting": {
+    "description": "A person who has not confirmed yet."
+  },
+  "movePeopleWithout": "Came on {date} without a code",
+  "@movePeopleWithout": {
+    "description": "A person who took the place without the code of the old server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleWithoutBoth": "Came on {date} without a code, in both rooms",
+  "@movePeopleWithoutBoth": {
+    "description": "The same, in the live room and in the test room.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleWithoutLive": "Came on {date} without a code, in the live room",
+  "@movePeopleWithoutLive": {
+    "description": "The same, where only the record of the live room was taken so.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleWithoutMeans": "Without a code, nothing proves that it is the same person as on the old server. Ask them.",
+  "@movePeopleWithoutMeans": {
+    "description": "Explains what it means that somebody came without a code."
+  },
+  "movePeopleWithoutTest": "Came on {date} without a code, in the test room",
+  "@movePeopleWithoutTest": {
+    "description": "The same, where only the record of the test room was taken so.",
+    "placeholders": {
+      "date": {
+        "type": "String"
       }
     }
   },

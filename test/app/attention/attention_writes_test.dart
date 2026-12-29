@@ -22,6 +22,8 @@ const _records = {
   'goodsProofs': ['goods_proof_records', 'invoices'],
   'rightsRequests': ['rights_requests'],
   'linkRequests': ['billing_party_links', 'party_links'],
+  'supplierLinkLimits': ['party_links'],
+  'customerLinkLimits': ['billing_party_links'],
   // what is on order keeps goods from being low
   'stockLow': ['stock_movements', 'stock_reorder_points', 'purchase_orders'],
   'stockCounts': ['stock_counts'],

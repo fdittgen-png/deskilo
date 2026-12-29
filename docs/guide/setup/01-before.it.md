@@ -228,6 +228,7 @@ Un’attività può andare tutta intera su un altro server DesKilo, con tutto ci
 | **Gestore del nuovo server** | Installa la copia e restituisce una ricevuta. |
 | **Gestore del vecchio server** | Lascia andare l’attività con quella ricevuta. |
 | **Proprietario** | Legge il codice nella stessa pagina e lo dà al gestore del nuovo server, che con esso avvia l’attività. |
+| **Membri** | Ciascuno legge un codice sul vecchio server e lo scrive sul nuovo in **Ero già membro**. |
 
 Un’attività con membri non viene ancora trasferita.
 

@@ -127,7 +127,7 @@ class _Order {
   }
 
   /// Kessler Conseil changes its order to [quantity] pieces and confirms it.
-  Future<void> sellerSays(int quantity) async {
+  Future<void> sellerSays(num quantity) async {
     var order = await sale();
     if (order.draft == null) await sales.amend(_kessler, order.id);
     order = await sale();
@@ -200,7 +200,12 @@ class _Order {
   }
 
   /// The one who sells ([_kessler]) or buys switches on, in the name of whoever works there, that it takes over by itself.
-  Future<void> automatic(String business, {bool on = true}) async {
+  /// Within [limit]; null leaves the one the Demo's pair has.
+  Future<void> automatic(
+    String business, {
+    bool on = true,
+    LinkAutoLimit? limit = const LinkAutoLimit(percentTenths: 1000),
+  }) async {
     business == _atelier ? buyer() : seller();
     final link = business == _atelier
         ? (await demoPartyLinks(fixture, fixture.stores.at(DemoSpaceKey.home).buying.suppliers)
@@ -209,6 +214,7 @@ class _Order {
               .id
         : (await demoBillingPartyLinks(fixture).linksOf(_kessler)).firstWhere((l) => l.targetWorkspaceId == _atelier).id;
     await shared.setAutoAccept(business, link, on: on, requestId: request);
+    if (limit != null) await shared.setAutoLimit(business, link, limit, requestId: request);
   }
 }
 
@@ -545,6 +551,19 @@ void main() {
     expect((await o.sale()).draft!.lines.single.quantity, '15');
     await o.confirm();
     expect(o.purchase.lines.single.quantity, 15);
+  });
+
+  test('the pair of the Demo has 5 percent: a small change goes through and says so, a large one waits with its reason', () async {
+    final o = await _Order.joined(before: (o) => o.automatic(_atelier, limit: null));
+    await o.sellerSays(12.5);
+    expect(o.purchase.lines.single.quantity, 12.5);
+    final taken = (await o.sync(_atelier)).answered.single;
+    expect((taken.automatic, taken.weighed?.limit.percentTenths, taken.weighed?.asks), (true, 50, null));
+    await o.sellerSays(15);
+    expect(o.purchase.lines.single.quantity, 12.5);
+    final asked = (await o.sync(_atelier)).toAnswer!;
+    expect((asked.weighed?.asks, asked.weighed?.limit.percentTenths), (LimitReason.total, 50));
+    expect((await o.sync(_kessler)).asks.single.weighed, isNull, reason: 'the other side does not read the limit');
   });
 
   test('the buyer takes over a change by itself, and what its order cannot take waits for a person', () async {

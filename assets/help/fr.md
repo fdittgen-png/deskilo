@@ -4654,19 +4654,22 @@ Une modification a été refusée, ou l’une des deux commandes n’a pas pu la
 
 **Public:** Administrateur·rice · Propriétaire
 
-Vous acceptez de toute façon chaque commande et chaque modification d’une entreprise liée. Un interrupteur au lien le fait sans que personne n’appuie sur un bouton.
+Vous acceptez de toute façon les commandes et les petites modifications d’une entreprise liée. Un interrupteur au lien le fait sans que personne n’appuie sur un bouton, jusqu’à la limite que vous fixez.
 
 **Étapes**
 
 1. Ouvrez le client ou le fournisseur et choisissez **Gérer** sous **Entreprise liée**.
 2. Activez **Reprendre automatiquement ce que … envoie sur les commandes**. En dessous figure depuis quand c’est activé et par qui.
-3. Désactivez-le au même endroit quand vous le souhaitez.
+3. Choisissez **Fixer la limite** et indiquez jusqu’à quel pourcentage, jusqu’à quel montant, ou les deux. Sans limite, chaque modification vous est demandée.
+4. Désactivez-le au même endroit quand vous le souhaitez.
 
 **Bon à savoir**
 
 - **Qui peut l’activer.** C’est désactivé au départ. Pour un client, il vous faut le droit **Émettre les factures et rapprocher les paiements** ; pour un fournisseur, le droit **Saisir les factures fournisseur**.
-- **Ce qui est repris.** Une commande qui arrive devient votre brouillon. La modification d’un fournisseur entre dans votre bon de commande ; celle d’un client donne un brouillon modifié de votre commande client. Une annulation est suivie. La carte dit alors **Repris automatiquement.**
-- **Ce qui vous attend.** Un devis, toujours ; et rien n’est confirmé automatiquement. Ce qui ne peut pas être repris attend aussi, par exemple une modification de marchandises qui figurent sur une facture, et tout attend dès que la personne qui l’a activé est partie ou a perdu le droit.
+- **Ce qui est repris.** Une commande qui arrive devient votre brouillon. La modification d’un fournisseur dans la limite entre dans votre bon de commande ; celle d’un client donne un brouillon modifié de votre commande client. Une annulation est suivie. La carte dit alors **Repris automatiquement**, pour une modification avec la limite respectée.
+- **Comment la limite est mesurée.** Toujours par rapport à la commande telle qu’elle a été envoyée la première fois, en hausse et en baisse : beaucoup de petites modifications ne s’additionnent donc pas sans être vues. Le pourcentage vaut pour le total et pour la quantité et le prix de chaque ligne. Le montant vaut pour le total et, ligne par ligne, pour ce qu’un nouveau prix et une nouvelle quantité coûtent en plus ou en moins. Un prix plus élevé avec une quantité plus petite se voit donc même si le total ne change pas.
+- **Ce qui vous attend.** Un devis, toujours ; et rien n’est confirmé automatiquement. Une modification au-delà de la limite attend, et la carte dit pourquoi. Une autre monnaie, un autre article, une autre variante ou unité, et une ligne ajoutée ou retirée attendent toujours. Ce qui ne peut pas être repris attend aussi, par exemple une modification de marchandises qui figurent sur une facture, et tout attend dès que la personne qui l’a activé est partie ou a perdu le droit.
+- **Activé avant l’existence de la limite.** La limite commence alors à 0 %, et les modifications vous sont demandées. Un avis au lien le dit jusqu’à ce que vous choisissiez **Compris** ou fixiez une limite.
 - **Quand cela prend fin.** Avec le lien.
 
 **Voir aussi:** [Travailler avec une entreprise liée](help:user.money.customers.link) · [Quand une commande commune change](help:user.money.orders.changes)
@@ -7283,6 +7286,8 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 - Après la dernière étape, plus personne ne peut écrire sur l’ancien serveur.
 - Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
 
+Sur le nouveau serveur, la même page montre au propriétaire **Qui est arrivé** : qui a confirmé avec son code, qui a pris sa place sans code et qui n’est pas encore arrivé.
+
 **Voir aussi :** [Qui fait quoi](help:setup.owner.move)
 
 ### Quand votre établissement a déménagé
@@ -7291,11 +7296,25 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 
 Un établissement peut déménager vers un autre serveur DesKilo. Si vous l’ouvrez ensuite ici, une page vous dit d’abord où il est désormais et depuis quand. Plus rien ne peut être modifié ici ; ce que vous voyez est l’état de ce jour-là.
 
-1. Appuyez sur **Copier l’adresse** et connectez-vous au nouveau serveur avec elle.
-2. Appuyez sur **Obtenir mes données** pour télécharger ce qui est enregistré ici à votre sujet.
-3. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
+1. Appuyez sur **Afficher mon code**. La page affiche un code qui n’appartient qu’à vous. Copiez-le ou notez-le.
+2. Appuyez sur **Y aller** et connectez-vous au nouveau serveur, ou appuyez sur **Copier l’adresse** et saisissez-la à la main.
+3. Sur le nouveau serveur, ouvrez **J’étais déjà membre** et saisissez le code.
+4. Appuyez sur **Obtenir mes données** pour télécharger ce qui est enregistré ici à votre sujet.
+5. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
 
 Le propriétaire y trouve aussi l’accès à la page du déménagement.
+
+### J’étais déjà membre
+
+**Public:** Tout le monde
+
+Votre établissement est arrivé sur ce serveur depuis un autre. Avec le code de l’ancien serveur, vous y retrouvez votre place, avec vos réservations et vos documents.
+
+1. Sur la page où vous saisissez une invitation, appuyez sur **J’étais déjà membre**.
+2. Saisissez le code. Les espaces, les tirets, les minuscules et les majuscules ne comptent pas.
+3. Appuyez sur **Confirmer**, puis sur **Ouvrir**.
+
+Si vous deviez encore être admis avant le déménagement, vous continuez d’attendre ici. Après dix codes faux en une heure, vous devez attendre une heure. Une adhésion en pause n’a pas de code : demandez au propriétaire.
 
 ### Page publique de l'espace
 
@@ -11634,6 +11653,7 @@ Une entreprise peut aller tout entière sur un autre serveur DesKilo, avec tout 
 | **Opérateur du nouveau serveur** | Installe la copie et renvoie un reçu. |
 | **Opérateur de l’ancien serveur** | Laisse partir l’entreprise avec ce reçu. |
 | **Propriétaire** | Lit le code sur la même page et le donne à l’opérateur du nouveau serveur, qui démarre l’entreprise avec lui. |
+| **Membres** | Chacun lit un code sur l’ancien serveur et le saisit sur le nouveau sous **J’étais déjà membre**. |
 
 Une entreprise avec des membres ne déménage pas encore.
 

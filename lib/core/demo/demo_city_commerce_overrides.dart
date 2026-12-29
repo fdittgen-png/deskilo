@@ -261,6 +261,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     // what a person supplies about goods that cross a border
     goodsAbroadRepositoryProvider.overrideWith((ref) => demoGoodsAbroadOf(fixture, demoOpenSpace(ref))),
     goodsProofsRepositoryProvider.overrideWith((ref) => demoGoodsProofsOf(fixture, demoOpenSpace(ref))),
+    // the links whose changes ask since the limit came
+    linkLimitNoticesProvider.overrideWith(linkLimitNoticesOfLists),
     // the configured price of a line, from the space's own catalogue, deals and promotions
     linePriceReaderProvider.overrideWith(
       (ref) => demoLinePrices(ref, fixture.space(demoOpenSpace(ref)).money),
