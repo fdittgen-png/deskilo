@@ -168,7 +168,7 @@ SERVICE=files-of-the-check
 # storage NAME DATABASE: starts one and leaves its address in the file NAME.url.
 storage() {
   mkdir "$scratch/$1"
-  python3 -B test/tool/storage_stand_in.py "$scratch/$1" "$SERVICE" "$2" > "$scratch/$1.url" &
+  python3 -B scripts/lib/storage_stand_in.py "$scratch/$1" "$SERVICE" "$2" > "$scratch/$1.url" &
   servers+=($!)
   for _ in $(seq 50); do [[ ! -s "$scratch/$1.url" ]] || return 0; sleep 0.1; done
   fail "the storage service $1 did not start"

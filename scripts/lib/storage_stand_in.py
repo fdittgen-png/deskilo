@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """A small storage service for the tests of scripts/business_move.py: the few questions that script asks, answered from a folder.
 
-  python3 -B test/tool/storage_stand_in.py FOLDER KEY [DATABASE_URL]
+  python3 -B scripts/lib/storage_stand_in.py FOLDER KEY [DATABASE_URL]
 
 Prints its address. A file lies at FOLDER/<bucket>/<its path, percent-encoded>. FOLDER/faults.json says what goes wrong, by name; FOLDER/calls
 lists what was asked. With a database each file has its row in storage.objects, as in a real one."""

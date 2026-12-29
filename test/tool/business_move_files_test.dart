@@ -64,7 +64,7 @@ void main() {
     place = Directory.systemTemp.createTempSync('business_files_');
     for (final name in ['old', 'new']) {
       Directory('${place.path}/$name').createSync();
-      final server = await Process.start('python3', ['-B', 'test/tool/storage_stand_in.py', '${place.path}/$name', _key]);
+      final server = await Process.start('python3', ['-B', 'scripts/lib/storage_stand_in.py', '${place.path}/$name', _key]);
       servers.add(server);
       addresses.add(await server.stdout.transform(utf8.decoder).transform(const LineSplitter()).first);
     }

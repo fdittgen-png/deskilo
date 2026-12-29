@@ -134,7 +134,7 @@ void main() {
     File('${storage.path}/floor-plans/${Uri.encodeComponent('$_business/Plan Süd')}')
       ..createSync(recursive: true)
       ..writeAsStringSync('plan');
-    final server = await Process.start('python3', ['-B', 'test/tool/storage_stand_in.py', storage.path, 'a-service-key']);
+    final server = await Process.start('python3', ['-B', 'scripts/lib/storage_stand_in.py', storage.path, 'a-service-key']);
     addTearDown(server.kill);
     final address = await server.stdout.transform(utf8.decoder).transform(const LineSplitter()).first;
     final both = {'BUSINESS_MOVE_STORAGE_URL': address, 'BUSINESS_MOVE_SERVICE_KEY': 'a-service-key'};
