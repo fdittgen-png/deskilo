@@ -14204,7 +14204,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String counterpartTakenWithin(String limit) {
-    return 'Ripreso da solo, entro il Suo limite di $limit.';
+    return 'Ripreso automaticamente, entro il Suo limite di $limit.';
   }
 
   @override
@@ -14277,7 +14277,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String now,
     String limit,
   ) {
-    return 'Il prezzo di $line passa da $was a $now. È più del limite di $limit che riprende da solo.';
+    return 'Il prezzo di $line passa da $was a $now. È più del limite di $limit che riprende automaticamente.';
   }
 
   @override
@@ -14287,7 +14287,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String now,
     String limit,
   ) {
-    return 'Il prezzo di $line passa da $was a $now. Per la quantità inviata la prima volta supera il limite di $limit che riprende da solo.';
+    return 'Il prezzo di $line passa da $was a $now. Per la quantità inviata la prima volta supera il limite di $limit che riprende automaticamente.';
   }
 
   @override
@@ -14297,7 +14297,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String now,
     String limit,
   ) {
-    return 'La quantità di $line passa da $was a $now. È più del limite di $limit che riprende da solo.';
+    return 'La quantità di $line passa da $was a $now. È più del limite di $limit che riprende automaticamente.';
   }
 
   @override
@@ -14307,7 +14307,7 @@ class AppLocalizationsIt extends AppLocalizations {
     String now,
     String limit,
   ) {
-    return 'La quantità di $line passa da $was a $now. Al prezzo inviato la prima volta supera il limite di $limit che riprende da solo.';
+    return 'La quantità di $line passa da $was a $now. Al prezzo inviato la prima volta supera il limite di $limit che riprende automaticamente.';
   }
 
   @override
@@ -14317,12 +14317,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String counterpartWhyTotalDown(String was, String now, String limit) {
-    return 'Il totale scende da $was a $now. È più del limite di $limit che riprende da solo.';
+    return 'Il totale scende da $was a $now. È più del limite di $limit che riprende automaticamente.';
   }
 
   @override
   String counterpartWhyTotalUp(String was, String now, String limit) {
-    return 'Il totale sale da $was a $now. È più del limite di $limit che riprende da solo.';
+    return 'Il totale sale da $was a $now. È più del limite di $limit che riprende automaticamente.';
   }
 
   @override
@@ -36258,7 +36258,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String linkAutoLimitNotice(String limit) {
-    return 'Novità: ora le modifiche degli ordini collegati Le vengono chieste, perché il limite parte da $limit. Qui stabilisce che cosa viene ripreso da solo.';
+    return 'Novità: ora le modifiche degli ordini collegati Le vengono chieste, perché il limite parte da $limit. Qui stabilisce che cosa viene ripreso automaticamente.';
   }
 
   @override
@@ -36276,7 +36276,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String linkAutoLimitSome(String limit) {
-    return 'Una modifica fino a $limit viene ripresa da sola. Una maggiore Le viene chiesta.';
+    return 'Una modifica fino a $limit viene ripresa automaticamente. Una maggiore Le viene chiesta.';
   }
 
   @override

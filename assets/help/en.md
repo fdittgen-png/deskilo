@@ -4647,19 +4647,22 @@ A change was refused, or one of the two orders could not take it. The card then 
 
 **Audience:** Administrator · Owner
 
-You accept every order and every change of one linked business anyway. A switch at the link does it without anyone pressing a button.
+You accept the orders and the small changes of one linked business anyway. A switch at the link does it without anyone pressing a button, up to the limit you set.
 
 **Steps**
 
 1. Open the customer or the supplier and choose **Manage** under **Linked business**.
 2. Switch on **Take over by itself what … sends about orders**. Below it stands since when it is on and who switched it on.
-3. Switch it off in the same place whenever you like.
+3. Choose **Set the limit** and say up to how many percent, up to which amount, or both. Without a limit you are asked about every change.
+4. Switch it off in the same place whenever you like.
 
 **Good to know**
 
 - **Who may switch it.** It is off at first. For a customer you need the right **Issue invoices & match payments**, for a supplier the right **Capture supplier bills**.
-- **What is taken over.** An order that comes in becomes your draft. A supplier's change goes into your purchase order; a customer's change makes a changed draft of your sales order. A cancellation is followed. The card then says **Taken over by itself.**
-- **What waits for you.** A quote always does, and nothing is confirmed by itself. What cannot be taken over also waits, for example a change of goods that are on a bill, and everything once the person who switched it on has left or lost the right.
+- **What is taken over.** An order that comes in becomes your draft. A supplier's change within the limit goes into your purchase order; a customer's makes a changed draft of your sales order. A cancellation is followed. The card then says **Taken over by itself**, for a change with the limit it was within.
+- **How the limit is measured.** Always against the order as it was first sent, up and down, so many small changes do not add up unseen. The percent counts for the total and for the quantity and price of every line. The amount counts for the total and, line by line, for what a new price and a new quantity cost or save. So a higher price with a smaller quantity is seen even when the total stays.
+- **What waits for you.** A quote always does, and nothing is confirmed by itself. A change beyond the limit waits, and the card says why. Another currency, item, variant or unit, and a line that comes or goes, always wait. What cannot be taken over also waits, for example a change of goods that are on a bill, and everything once the person who switched it on has left or lost the right.
+- **Switched on before there was a limit.** The limit then starts at 0%, so changes ask you. A notice at the link says so until you choose **Understood** or set a limit.
 - **When it ends.** It ends with the link.
 
 **See also:** [Work with a linked business](help:user.money.customers.link) · [When a shared order changes](help:user.money.orders.changes)
