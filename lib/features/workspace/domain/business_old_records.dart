@@ -139,6 +139,9 @@ class OldRecordsFile {
 
 /// The question about the old records on the server a business has left.
 abstract interface class OldRecordsRepository {
+  /// The address of the server without its scheme, for the page to name it where the owner agrees.
+  String get serverName;
+
   /// What the owner of the business of [workspaceId] reads. A server from before the question refuses the call as unknown.
   Future<OldRecords> read(String workspaceId);
 

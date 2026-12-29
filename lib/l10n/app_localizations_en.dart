@@ -42428,6 +42428,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String oldRecordsHere(String business, String server) {
+    return '$business on the server $server';
+  }
+
+  @override
   String oldRecordsKept(String date) {
     return 'The old records stay. You are asked again on $date.';
   }
@@ -42727,6 +42732,87 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingWorkIntro =>
       'Filled in as usual for you. Change what is different.';
+
+  @override
+  String operatorRecordsAgreed(String date) {
+    return 'The owner agreed. The records are deleted from $date on.';
+  }
+
+  @override
+  String get operatorRecordsAsk => 'Ask the owner again';
+
+  @override
+  String operatorRecordsAsked(String date) {
+    return 'The owner has been asked since $date and has not answered yet.';
+  }
+
+  @override
+  String operatorRecordsAskedNow(String business) {
+    return 'The owner of $business is asked from now on.';
+  }
+
+  @override
+  String get operatorRecordsBusy =>
+      'The records were in use. The server tries again by itself.';
+
+  @override
+  String operatorRecordsDone(String date) {
+    return 'Everything was deleted on $date.';
+  }
+
+  @override
+  String get operatorRecordsEmpty =>
+      'No business has moved away from this server.';
+
+  @override
+  String get operatorRecordsFileLeft =>
+      'A file could not be deleted yet. The server tries again by itself.';
+
+  @override
+  String operatorRecordsFiles(String rows) {
+    return 'All $rows records are gone. The files are being deleted.';
+  }
+
+  @override
+  String operatorRecordsMoved(String address, String date) {
+    return 'At $address since $date.';
+  }
+
+  @override
+  String get operatorRecordsNotAsked =>
+      'The owner was not asked. Please try again.';
+
+  @override
+  String operatorRecordsRuns(String rows) {
+    return 'The records are being deleted: $rows are gone.';
+  }
+
+  @override
+  String operatorRecordsSize(String rows, String files) {
+    return 'Last copy: $rows records, $files files.';
+  }
+
+  @override
+  String operatorRecordsStopped(String what) {
+    return 'The deletion stopped. The server tries again by itself; if this stays, report this code: $what';
+  }
+
+  @override
+  String get operatorRecordsText =>
+      'Their old records stay on this server until the owner of the business agrees that they are deleted. Only the owner can say yes.';
+
+  @override
+  String get operatorRecordsTitle => 'Businesses that have moved away';
+
+  @override
+  String operatorRecordsUndecided(String what) {
+    return 'Nothing is deleted yet: this version of the server does not know what to do with $what. Update the server; if this stays, report these names.';
+  }
+
+  @override
+  String operatorRecordsWaits(String date) {
+    return 'The owner is asked on $date.';
+  }
 
   @override
   String get orderAddressRefused =>

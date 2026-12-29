@@ -39,8 +39,8 @@ class OldRecordsScreen extends ConsumerWidget {
       appBar: pageBar(context, title: l10n.oldRecordsTitle),
       body: id == null
           ? const LoadingView()
-          : AsyncReadBody<OldRecords?>(
-              value: ref.watch(oldRecordsProvider(id)),
+          : AsyncReadBody<OldRecordsRead>(
+              value: onlyOf(ref.watch(oldRecordsProvider(id)), server, id),
               onRetry: () => ref.read(oldRecordsCommandsProvider).readAgain(id),
               retryKey: const ValueKey('old-records-retry'),
               refusal: (error) => knownRefusalText(l10n, error),
@@ -49,11 +49,11 @@ class OldRecordsScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: AppSpacing.md,
-                  children: switch (read?.state) {
+                  children: switch (read.value?.state) {
                     null => [Text(l10n.oldRecordsUnknownHere, key: const ValueKey('old-records-unknown'))],
                     OldRecordsState.none => [Text(l10n.oldRecordsNone, key: const ValueKey('old-records-none'))],
-                    OldRecordsState.runs => [Text(l10n.oldRecordsGone(read!.address), key: const ValueKey('old-records-gone'))],
-                    _ => _question(context, server, id, read!),
+                    OldRecordsState.runs => [Text(l10n.oldRecordsGone(read.value!.address), key: const ValueKey('old-records-gone'))],
+                    _ => _question(context, read, read.value!),
                   },
                 ),
               ),
@@ -61,8 +61,8 @@ class OldRecordsScreen extends ConsumerWidget {
     );
   }
 
-  /// Everything the owner has to know, then how far the question is. Every step goes to the [server] that was read.
-  List<Widget> _question(BuildContext context, MoveServer server, String workspaceId, OldRecords read) {
+  /// Everything the owner has to know, then how far the question is. Every step acts on the read it stands under, [of].
+  List<Widget> _question(BuildContext context, OldRecordsRead of, OldRecords read) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     return [
@@ -84,18 +84,18 @@ class OldRecordsScreen extends ConsumerWidget {
       Text(l10n.oldRecordsPeople(format.number(read.people)), key: const ValueKey('old-records-people')),
       Text(l10n.oldRecordsGoes),
       Text(l10n.oldRecordsStays),
-      if (read.fileLines > 0) OldRecordsFileStep(server, workspaceId, read),
-      _Answer(server, workspaceId, read),
+      if (read.fileLines > 0) OldRecordsFileStep(of, read, key: of.keyOf('file')),
+      _Answer(of, read, key: of.keyOf('answer')),
     ];
   }
 }
 
 /// How far the question is, with the steps the owner can take now.
 class _Answer extends ConsumerStatefulWidget {
-  const _Answer(this.server, this.workspaceId, this.read);
+  const _Answer(this.of, this.read, {super.key});
 
-  final MoveServer server;
-  final String workspaceId;
+  /// The server and the business the answer goes to.
+  final OldRecordsRead of;
   final OldRecords read;
 
   @override
@@ -105,17 +105,17 @@ class _Answer extends ConsumerStatefulWidget {
 class _AnswerState extends ConsumerState<_Answer> {
   bool _sending = false;
 
-  /// Opens the form of the yes, which asks for the name and the second factor.
-  Future<void> _yes() => showTask<bool>(
-    context,
-    size: TaskSize.standard,
-    builder: (_) => OldRecordsYesForm(server: widget.server, workspaceId: widget.workspaceId, business: widget.read.name),
-  );
+  /// Opens the form of the yes, which asks for the name and the second factor. It keeps the read it was opened on.
+  Future<void> _yes() {
+    final (of, business) = (widget.of, widget.read.name);
+    return showTask<bool>(context, size: TaskSize.standard, builder: (_) => OldRecordsYesForm(of, business: business));
+  }
 
   /// Sends the no, with the second factor, and says when the question comes again.
   Future<void> _no() async {
     final l10n = context.l10n;
     final format = appFormatOf(context);
+    final of = widget.of;
     if (ref.read(moveAsksSecondFactorProvider) && !await SecondFactorSheet.ask(context, ref)) return;
     if (!mounted) return;
     setState(() => _sending = true);
@@ -123,7 +123,7 @@ class _AnswerState extends ConsumerState<_Answer> {
     final problem = await guardSave(
       domain: 'instance',
       message: 'no to the deletion of old records not sent',
-      action: () async => again = await ref.read(oldRecordsCommandsProvider).no(widget.server, widget.workspaceId),
+      action: () async => again = await ref.read(oldRecordsCommandsProvider).no(of),
       problem: (error) => knownRefusalText(l10n, error) ?? l10n.oldRecordsNotDone,
     );
     if (!mounted) return;
@@ -148,12 +148,14 @@ class _AnswerState extends ConsumerState<_Answer> {
           OldRecordsState.agreed => l10n.oldRecordsAgreed(format.date(read.goesAt!)),
           _ => l10n.oldRecordsWaits(format.date(read.asksAt!)),
         }, style: Theme.of(context).textTheme.titleMedium),
-        if (asks)
+        if (asks) ...[
+          Text(l10n.oldRecordsHere(read.name, shownServerName(ref, widget.of)), key: const ValueKey('old-records-here')),
           FilledButton(
             key: const ValueKey('old-records-yes'),
             onPressed: _sending || !read.fileReady ? null : _yes,
             child: Text(l10n.oldRecordsYes),
           ),
+        ],
         if (asks || read.state == OldRecordsState.agreed)
           OutlinedButton(
             key: const ValueKey('old-records-no'),

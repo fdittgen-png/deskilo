@@ -64980,6 +64980,12 @@ abstract class AppLocalizations {
   /// **'The old records on this server are being deleted, or are gone already. The business is at {address}.'**
   String oldRecordsGone(String address);
 
+  /// Names the business and the server whose old records the owner decides about
+  ///
+  /// In en, this message translates to:
+  /// **'{business} on the server {server}'**
+  String oldRecordsHere(String business, String server);
+
   /// Said after a no, or after a yes was taken back.
   ///
   /// In en, this message translates to:
@@ -65411,6 +65417,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Filled in as usual for you. Change what is different.'**
   String get onboardingWorkIntro;
+
+  /// The owner agreed
+  ///
+  /// In en, this message translates to:
+  /// **'The owner agreed. The records are deleted from {date} on.'**
+  String operatorRecordsAgreed(String date);
+
+  /// Button: let the question to the owner come now
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the owner again'**
+  String get operatorRecordsAsk;
+
+  /// The owner is asked and has not answered
+  ///
+  /// In en, this message translates to:
+  /// **'The owner has been asked since {date} and has not answered yet.'**
+  String operatorRecordsAsked(String date);
+
+  /// Said after the operator let the question come
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of {business} is asked from now on.'**
+  String operatorRecordsAskedNow(String business);
+
+  /// The records were in use
+  ///
+  /// In en, this message translates to:
+  /// **'The records were in use. The server tries again by itself.'**
+  String get operatorRecordsBusy;
+
+  /// Everything is deleted
+  ///
+  /// In en, this message translates to:
+  /// **'Everything was deleted on {date}.'**
+  String operatorRecordsDone(String date);
+
+  /// No business has moved away
+  ///
+  /// In en, this message translates to:
+  /// **'No business has moved away from this server.'**
+  String get operatorRecordsEmpty;
+
+  /// A file could not be deleted yet
+  ///
+  /// In en, this message translates to:
+  /// **'A file could not be deleted yet. The server tries again by itself.'**
+  String get operatorRecordsFileLeft;
+
+  /// The records are gone, the files go
+  ///
+  /// In en, this message translates to:
+  /// **'All {rows} records are gone. The files are being deleted.'**
+  String operatorRecordsFiles(String rows);
+
+  /// Where the business is now and since when
+  ///
+  /// In en, this message translates to:
+  /// **'At {address} since {date}.'**
+  String operatorRecordsMoved(String address, String date);
+
+  /// The question could not be sent
+  ///
+  /// In en, this message translates to:
+  /// **'The owner was not asked. Please try again.'**
+  String get operatorRecordsNotAsked;
+
+  /// The deletion runs
+  ///
+  /// In en, this message translates to:
+  /// **'The records are being deleted: {rows} are gone.'**
+  String operatorRecordsRuns(String rows);
+
+  /// Size of the last copy
+  ///
+  /// In en, this message translates to:
+  /// **'Last copy: {rows} records, {files} files.'**
+  String operatorRecordsSize(String rows, String files);
+
+  /// An unexpected error, with its code
+  ///
+  /// In en, this message translates to:
+  /// **'The deletion stopped. The server tries again by itself; if this stays, report this code: {what}'**
+  String operatorRecordsStopped(String what);
+
+  /// Says who decides about the old records
+  ///
+  /// In en, this message translates to:
+  /// **'Their old records stay on this server until the owner of the business agrees that they are deleted. Only the owner can say yes.'**
+  String get operatorRecordsText;
+
+  /// Heading of the list of businesses that moved away, on the operator page
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses that have moved away'**
+  String get operatorRecordsTitle;
+
+  /// Names of tables, stores or links nobody has decided about; the deletion waits
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is deleted yet: this version of the server does not know what to do with {what}. Update the server; if this stays, report these names.'**
+  String operatorRecordsUndecided(String what);
+
+  /// When the owner will be asked
+  ///
+  /// In en, this message translates to:
+  /// **'The owner is asked on {date}.'**
+  String operatorRecordsWaits(String date);
 
   /// The confirmation of an order was refused: its goods are delivered and it has no address.
   ///

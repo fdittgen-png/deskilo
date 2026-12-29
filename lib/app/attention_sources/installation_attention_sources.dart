@@ -34,8 +34,8 @@ final _oldRecordsAttention = AttentionSource(
     final workspace = await ref.watch(currentWorkspaceProvider.future);
     final me = await ref.watch(myMemberProvider.future);
     if (workspace == null || !(me?.isOwner ?? false)) return const [];
-    if (await ref.watch(businessMovedProvider(workspace.id).future) == null) return const [];
-    final read = await ref.watch(oldRecordsProvider(workspace.id).future);
+    if ((await ref.watch(businessMovedProvider(workspace.id).future)).value == null) return const [];
+    final read = (await ref.watch(oldRecordsProvider(workspace.id).future)).value;
     if (read == null || read.state != OldRecordsState.asks) return const [];
     return [
       Attention(

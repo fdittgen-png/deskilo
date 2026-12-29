@@ -4,8 +4,8 @@
 // handed down to every read and every step of the page: two connected servers can hold the same business, and each has its own answer.
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:meta/meta.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show SupabaseClient;
 
 import '../../../core/backend/connected_installation_providers.dart';
@@ -36,6 +36,32 @@ class MoveServer {
 
   final BusinessMoveRepository move;
   final OldRecordsRepository oldRecords;
+}
+
+/// An answer with the server and the business it belongs to. Every button of a page acts on exactly this, taken when it is pressed: the
+/// selection can change while a second factor or a file dialog is open.
+@immutable
+class ServerRead<T> {
+  const ServerRead(this.server, this.business, this.value);
+
+  final MoveServer server;
+  final String business;
+  final T value;
+
+  /// The key of the [step] for this business on this server, so that nothing typed or shown for one stays for another.
+  Key keyOf(String step) => ValueKey((server, business, step));
+
+  /// Whether it is the answer for [business] on [server].
+  bool isOf(MoveServer? server, String? business) => identical(this.server, server) && this.business == business;
+}
+
+/// [read] as far as it is the answer for [business] on [server]. Riverpod keeps the last answer while another one loads; the one of another
+/// server or business is no answer here, so the page waits, or says what failed, and shows nothing that acts.
+AsyncValue<ServerRead<T>> onlyOf<T>(AsyncValue<ServerRead<T>> read, MoveServer? server, String business) {
+  final last = read.value;
+  if (last == null || last.isOf(server, business)) return read;
+  if (read.hasError && !read.isLoading) return AsyncValue.error(read.error!, read.stackTrace!);
+  return const AsyncValue.loading();
 }
 
 /// This app reaches no server under the number a notice or a message names, so nobody can be asked where the business went.

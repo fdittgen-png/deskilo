@@ -10,9 +10,12 @@ import '../features/workspace/domain/business_old_records.dart';
 /// Answers as the old server does. It begins with a business that has not moved, as the one of the Demo.
 @visibleForTesting
 class FakeOldRecordsRepository implements OldRecordsRepository {
-  FakeOldRecordsRepository({this.current = const OldRecords(state: OldRecordsState.none), DateTime Function()? now}) : _now = now ?? DateTime.now;
+  FakeOldRecordsRepository({this.current = const OldRecords(state: OldRecordsState.none), this.serverName = 'old-server.example.com', DateTime Function()? now}) : _now = now ?? DateTime.now;
 
   final DateTime Function() _now;
+
+  @override
+  final String serverName;
 
   /// How far the question is.
   OldRecords current;

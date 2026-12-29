@@ -42891,6 +42891,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String oldRecordsHere(String business, String server) {
+    return '$business sur le serveur $server';
+  }
+
+  @override
   String oldRecordsKept(String date) {
     return 'Les anciennes données restent. La question vous sera reposée le $date.';
   }
@@ -43192,6 +43197,86 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get onboardingWorkIntro =>
       'Rempli comme d\'habitude. Changez ce qui est différent chez vous.';
+
+  @override
+  String operatorRecordsAgreed(String date) {
+    return 'Le propriétaire a accepté. Les données seront supprimées à partir du $date.';
+  }
+
+  @override
+  String get operatorRecordsAsk => 'Interroger de nouveau le propriétaire';
+
+  @override
+  String operatorRecordsAsked(String date) {
+    return 'Le propriétaire est interrogé depuis le $date et n’a pas encore répondu.';
+  }
+
+  @override
+  String operatorRecordsAskedNow(String business) {
+    return 'Le propriétaire de $business est interrogé dès maintenant.';
+  }
+
+  @override
+  String get operatorRecordsBusy =>
+      'Les données étaient en cours d’utilisation. Le serveur réessaie de lui-même.';
+
+  @override
+  String operatorRecordsDone(String date) {
+    return 'Tout a été supprimé le $date.';
+  }
+
+  @override
+  String get operatorRecordsEmpty => 'Aucune entreprise n’a quitté ce serveur.';
+
+  @override
+  String get operatorRecordsFileLeft =>
+      'Un fichier n’a pas encore pu être supprimé. Le serveur réessaie de lui-même.';
+
+  @override
+  String operatorRecordsFiles(String rows) {
+    return 'Les $rows enregistrements sont supprimés. Les fichiers sont en cours de suppression.';
+  }
+
+  @override
+  String operatorRecordsMoved(String address, String date) {
+    return 'Sur $address depuis le $date.';
+  }
+
+  @override
+  String get operatorRecordsNotAsked =>
+      'Le propriétaire n’a pas été interrogé. Veuillez réessayer.';
+
+  @override
+  String operatorRecordsRuns(String rows) {
+    return 'Les données sont en cours de suppression : $rows enregistrements supprimés.';
+  }
+
+  @override
+  String operatorRecordsSize(String rows, String files) {
+    return 'Dernière copie : $rows enregistrements, $files fichiers.';
+  }
+
+  @override
+  String operatorRecordsStopped(String what) {
+    return 'La suppression s’est arrêtée. Le serveur réessaie de lui-même ; si cela persiste, signalez ce code : $what';
+  }
+
+  @override
+  String get operatorRecordsText =>
+      'Leurs anciennes données restent sur ce serveur jusqu’à ce que le propriétaire de l’entreprise accepte leur suppression. Lui seul peut dire oui.';
+
+  @override
+  String get operatorRecordsTitle => 'Entreprises parties sur un autre serveur';
+
+  @override
+  String operatorRecordsUndecided(String what) {
+    return 'Rien n’est encore supprimé : cette version du serveur ne sait pas quoi faire de $what. Mettez le serveur à jour ; si cela persiste, signalez ces noms.';
+  }
+
+  @override
+  String operatorRecordsWaits(String date) {
+    return 'Le propriétaire sera interrogé le $date.';
+  }
 
   @override
   String get orderAddressRefused =>

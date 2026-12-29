@@ -35,5 +35,6 @@
   "refusalOldRecordsGo": "Die alten Daten werden schon gelöscht. Das lässt sich nicht zurücknehmen.",
   "refusalOldNotAsked": "Die Frage ist noch nicht gekommen. Öffnen Sie diese Seite an dem genannten Tag wieder.",
   "refusalOldName": "Das ist nicht der Name des Betriebs.",
-  "movedServerUnknown": "Die App kann nicht sagen, wo dieser Betrieb ist: Der Server, auf dem er war, ist nicht mit dieser App verbunden. Verbinden Sie den Server wieder oder fragen Sie den Inhaber des Betriebs."
+  "movedServerUnknown": "Die App kann nicht sagen, wo dieser Betrieb ist: Der Server, auf dem er war, ist nicht mit dieser App verbunden. Verbinden Sie den Server wieder oder fragen Sie den Inhaber des Betriebs.",
+  "oldRecordsHere": "{business} auf dem Server {server}"
 }

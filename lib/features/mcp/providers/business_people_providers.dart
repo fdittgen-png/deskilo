@@ -17,9 +17,9 @@ import '../../workspace/providers/move_server_providers.dart';
 import 'business_move_providers.dart';
 
 /// Reads the own code of the person for a business, when they ask for it. While the app is filmed it is an invented one.
-final readMoveCodeProvider = Provider<Future<String> Function(MoveServer server, String workspaceId)>(
-  (ref) => (server, workspaceId) async {
-    final code = await server.move.code(workspaceId);
+final readMoveCodeProvider = Provider<Future<String> Function(ServerRead<BusinessMoved?> of)>(
+  (ref) => (of) async {
+    final code = await of.server.move.code(of.business);
     return ref.read(recordingPrivacyProvider) ? recordingReference(code) : code;
   },
 );

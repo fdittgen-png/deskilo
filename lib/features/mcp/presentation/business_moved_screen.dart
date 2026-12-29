@@ -42,8 +42,8 @@ class BusinessMovedScreen extends ConsumerWidget {
   final List<Widget> actions;
 
   /// Goes on into what is left of the business here.
-  void _lookInto(BuildContext context, WidgetRef ref, String workspaceId) {
-    ref.read(lookedIntoProvider.notifier).add(workspaceId);
+  void _lookInto(BuildContext context, WidgetRef ref, ServerRead<BusinessMoved?> of) {
+    ref.read(lookedIntoProvider.notifier).add(of);
     context.go(kHomeAddress);
   }
 
@@ -58,18 +58,19 @@ class BusinessMovedScreen extends ConsumerWidget {
     final workspace = ref.watch(currentWorkspaceProvider).settled;
     final id = elsewhere?.business ?? workspace?.id;
     final here = elsewhere == null;
-    final read = switch ((elsewhere, id)) {
+    final last = switch ((elsewhere, id)) {
       (final asked?, _) => ref.watch(movedOnServerProvider(asked)),
       (_, final id?) => ref.watch(businessMovedProvider(id)),
       _ => null,
     };
-    // the one server of the page; none while it is not reached, and then nothing is offered that would need it
+    // the one server of the page; none while it is not reached, and then an answer of before is none
     final server = elsewhere == null
         ? ref.watch(selectedMoveServerProvider)
         : switch (ref.watch(moveServerProvider(elsewhere!.server))) {
             AsyncData(:final value, isLoading: false) => value,
             _ => null,
           };
+    final read = last == null || id == null ? null : onlyOf(last, server, id);
     return Scaffold(
       appBar: pageBar(context, title: l10n.businessMovedTitle, actions: actions),
       body: id == null || read == null
@@ -82,24 +83,28 @@ class BusinessMovedScreen extends ConsumerWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text((here ? workspace?.name : read.value?.business) ?? '', style: Theme.of(context).textTheme.titleLarge),
+                        child: Text((here ? workspace?.name : read.value?.value?.business) ?? '', style: Theme.of(context).textTheme.titleLarge),
                       ),
                       HelpDot(l10n.businessMovedTitle, anchor: HelpAnchor.workspaceMoved),
                     ],
                   ),
                   const SizedBox(height: AppSpacing.md),
-                  AsyncReadBody<BusinessMoved?>.part(
+                  AsyncReadBody<ServerRead<BusinessMoved?>>.part(
                     value: read,
                     onRetry: () => elsewhere == null ? ref.read(readMovedAgainProvider)(id) : _askAgain(ref, elsewhere!),
                     retryKey: const ValueKey('business-moved-retry'),
                     refusal: (error) => error is MoveServerUnknown ? l10n.movedServerUnknown : knownRefusalText(l10n, error),
-                    data: (moved) => moved == null ? Text(l10n.businessMovedNot) : _WhereNow(server, id, moved, here: here),
+                    data: (of) => switch (of.value) {
+                      null => Text(l10n.businessMovedNot),
+                      final moved => _WhereNow(of, moved, here: here),
+                    },
                   ),
-                  if (here && !(read.value?.gone ?? false)) ...[
+                  // only with the answer it goes on from
+                  if (read.value case final of? when here && !(of.value?.gone ?? false)) ...[
                     const SizedBox(height: AppSpacing.lg),
                     TextButton(
                       key: const ValueKey('business-moved-look'),
-                      onPressed: () => _lookInto(context, ref, id),
+                      onPressed: () => _lookInto(context, ref, of),
                       child: Text(l10n.businessMovedLook),
                     ),
                   ],
@@ -112,11 +117,10 @@ class BusinessMovedScreen extends ConsumerWidget {
 
 /// The new server of the business and what the person can do.
 class _WhereNow extends ConsumerWidget {
-  const _WhereNow(this.server, this.workspaceId, this.moved, {required this.here});
+  const _WhereNow(this.of, this.moved, {required this.here});
 
-  /// The server that answered; null while it is not reached any more.
-  final MoveServer? server;
-  final String workspaceId;
+  /// The answer with its server and its business.
+  final ServerRead<BusinessMoved?> of;
   final BusinessMoved moved;
 
   /// Whether it is the selected business: only then the own part in it is known.
@@ -168,11 +172,8 @@ class _WhereNow extends ConsumerWidget {
         Text(l10n.businessMovedSignIn),
         const SizedBox(height: AppSpacing.md),
         // another server starts without the code of the one before
-        if (server case final server? when !moved.gone) ...[
-          MovedCode(server, workspaceId, key: ObjectKey(server)),
-          const SizedBox(height: AppSpacing.md),
-        ],
-        if (moved.canOpen) ...[MovedGoThere(moved), const SizedBox(height: AppSpacing.sm)],
+        if (!moved.gone) ...[MovedCode(of, key: of.keyOf('code')), const SizedBox(height: AppSpacing.md)],
+        if (moved.canOpen) ...[MovedGoThere(moved, key: of.keyOf('go')), const SizedBox(height: AppSpacing.sm)],
         OutlinedButton.icon(
           key: const ValueKey('business-moved-copy'),
           onPressed: () => _copy(context),

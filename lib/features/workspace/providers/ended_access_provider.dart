@@ -31,12 +31,18 @@ final endedAccessProvider = FutureProvider.autoDispose<List<String>>(
 
 /// Where a business is that need not be the selected one, by the server the question belongs to. While the app is filmed the new server and
 /// its address are invented ones.
-final movedOnServerProvider = FutureProvider.autoDispose.family<BusinessMoved?, ({String server, String business})>(
+final movedOnServerProvider = FutureProvider.autoDispose.family<ServerRead<BusinessMoved?>, ({String server, String business})>(
   (ref, asked) async {
     final filmed = ref.watch(recordingPrivacyProvider);
-    final moved = await (await ref.watch(moveServerProvider(asked.server).future)).move.moved(asked.business);
-    if (!filmed || moved == null) return moved;
-    return moved.shownAs(name: recordingName(moved.address, moved.name), address: recordingReference(moved.address));
+    final server = await ref.watch(moveServerProvider(asked.server).future);
+    final moved = await server.move.moved(asked.business);
+    return ServerRead(
+      server,
+      asked.business,
+      !filmed || moved == null
+          ? moved
+          : moved.shownAs(name: recordingName(moved.address, moved.name), address: recordingReference(moved.address)),
+    );
   },
   retry: (_, _) => null,
   name: 'movedOnServerProvider',
@@ -57,7 +63,7 @@ final movedGoneProvider = FutureProvider.autoDispose<({String server, String id,
       // only businesses of the server the person is signed in to are kept as the last one
       final server = (await person)?.homeInstallationId;
       if (server == null || !ref.mounted) return null;
-      final moved = await ref.watch(movedOnServerProvider((server: server, business: last)).future);
+      final moved = (await ref.watch(movedOnServerProvider((server: server, business: last)).future)).value;
       return moved != null && moved.gone ? (server: server, id: last, business: moved.business) : null;
     } on Object catch (error, st) {
       TraceLogger.instance.log(TraceLevel.info, 'instance', 'last business not asked about', error: error, stackTrace: st);

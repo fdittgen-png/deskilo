@@ -35,5 +35,6 @@
   "refusalOldRecordsGo": "I vecchi dati si stanno già cancellando. Non si può più tornare indietro.",
   "refusalOldNotAsked": "La domanda non è ancora arrivata. Riapra questa pagina nel giorno indicato.",
   "refusalOldName": "Questo non è il nome dell’attività.",
-  "movedServerUnknown": "L’app non può dire dove si trova questa attività: il server su cui era non è collegato a questa app. Ricolleghi quel server o chieda al proprietario dell’attività."
+  "movedServerUnknown": "L’app non può dire dove si trova questa attività: il server su cui era non è collegato a questa app. Ricolleghi quel server o chieda al proprietario dell’attività.",
+  "oldRecordsHere": "{business} sul server {server}"
 }

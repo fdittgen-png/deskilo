@@ -56590,6 +56590,18 @@
       }
     }
   },
+  "oldRecordsHere": "{business} on the server {server}",
+  "@oldRecordsHere": {
+    "description": "Names the business and the server whose old records the owner decides about",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
+  },
   "oldRecordsKept": "The old records stay. You are asked again on {date}.",
   "@oldRecordsKept": {
     "description": "Said after a no, or after a yes was taken back.",
@@ -56958,6 +56970,139 @@
   "onboardingWorkIntro": "Filled in as usual for you. Change what is different.",
   "@onboardingWorkIntro": {
     "description": "Above the questions about the way of working"
+  },
+  "operatorRecordsAgreed": "The owner agreed. The records are deleted from {date} on.",
+  "@operatorRecordsAgreed": {
+    "description": "The owner agreed",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsAsk": "Ask the owner again",
+  "@operatorRecordsAsk": {
+    "description": "Button: let the question to the owner come now"
+  },
+  "operatorRecordsAsked": "The owner has been asked since {date} and has not answered yet.",
+  "@operatorRecordsAsked": {
+    "description": "The owner is asked and has not answered",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsAskedNow": "The owner of {business} is asked from now on.",
+  "@operatorRecordsAskedNow": {
+    "description": "Said after the operator let the question come",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsBusy": "The records were in use. The server tries again by itself.",
+  "@operatorRecordsBusy": {
+    "description": "The records were in use"
+  },
+  "operatorRecordsDone": "Everything was deleted on {date}.",
+  "@operatorRecordsDone": {
+    "description": "Everything is deleted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsEmpty": "No business has moved away from this server.",
+  "@operatorRecordsEmpty": {
+    "description": "No business has moved away"
+  },
+  "operatorRecordsFileLeft": "A file could not be deleted yet. The server tries again by itself.",
+  "@operatorRecordsFileLeft": {
+    "description": "A file could not be deleted yet"
+  },
+  "operatorRecordsFiles": "All {rows} records are gone. The files are being deleted.",
+  "@operatorRecordsFiles": {
+    "description": "The records are gone, the files go",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsMoved": "At {address} since {date}.",
+  "@operatorRecordsMoved": {
+    "description": "Where the business is now and since when",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsNotAsked": "The owner was not asked. Please try again.",
+  "@operatorRecordsNotAsked": {
+    "description": "The question could not be sent"
+  },
+  "operatorRecordsRuns": "The records are being deleted: {rows} are gone.",
+  "@operatorRecordsRuns": {
+    "description": "The deletion runs",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsSize": "Last copy: {rows} records, {files} files.",
+  "@operatorRecordsSize": {
+    "description": "Size of the last copy",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsStopped": "The deletion stopped. The server tries again by itself; if this stays, report this code: {what}",
+  "@operatorRecordsStopped": {
+    "description": "An unexpected error, with its code",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsText": "Their old records stay on this server until the owner of the business agrees that they are deleted. Only the owner can say yes.",
+  "@operatorRecordsText": {
+    "description": "Says who decides about the old records"
+  },
+  "operatorRecordsTitle": "Businesses that have moved away",
+  "@operatorRecordsTitle": {
+    "description": "Heading of the list of businesses that moved away, on the operator page"
+  },
+  "operatorRecordsUndecided": "Nothing is deleted yet: this version of the server does not know what to do with {what}. Update the server; if this stays, report these names.",
+  "@operatorRecordsUndecided": {
+    "description": "Names of tables, stores or links nobody has decided about; the deletion waits",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsWaits": "The owner is asked on {date}.",
+  "@operatorRecordsWaits": {
+    "description": "When the owner will be asked",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
   },
   "orderAddressRefused": "The goods are delivered, but the order has no delivery address. Choose one in the order, or another way to hand the goods over.",
   "@orderAddressRefused": {

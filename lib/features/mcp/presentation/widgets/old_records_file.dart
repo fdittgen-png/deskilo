@@ -18,11 +18,10 @@ import 'second_factor_sheet.dart';
 
 /// The file of [read] with its two buttons.
 class OldRecordsFileStep extends ConsumerStatefulWidget {
-  const OldRecordsFileStep(this.server, this.workspaceId, this.read, {super.key});
+  const OldRecordsFileStep(this.of, this.read, {super.key});
 
-  /// The server the question was read from: the file comes from it and is reported to it, whatever is selected meanwhile.
-  final MoveServer server;
-  final String workspaceId;
+  /// The question the step stands under: the file comes from its server and is reported to it, whatever is selected meanwhile.
+  final OldRecordsRead of;
   final OldRecords read;
 
   @override
@@ -33,8 +32,9 @@ class _OldRecordsFileStepState extends ConsumerState<OldRecordsFileStep> {
   bool _busy = false;
   String? _problem;
 
-  /// Runs [step] after the second factor and shows what went wrong.
-  Future<void> _run(Future<String?> Function() step) async {
+  /// Runs [step] on the read of this moment after the second factor, and shows what went wrong.
+  Future<void> _run(Future<String?> Function(OldRecordsRead of) step) async {
+    final of = widget.of;
     if (ref.read(moveAsksSecondFactorProvider) && !await SecondFactorSheet.ask(context, ref)) return;
     if (!mounted) return;
     setState(() => _busy = true);
@@ -43,7 +43,7 @@ class _OldRecordsFileStepState extends ConsumerState<OldRecordsFileStep> {
     final problem = await guardSave(
       domain: 'instance',
       message: 'file of the old records not settled',
-      action: () async => said = await step(),
+      action: () async => said = await step(of),
       problem: (error) => knownRefusalText(l10n, error) ?? l10n.oldRecordsNotDone,
     );
     if (!mounted) return;
@@ -54,20 +54,20 @@ class _OldRecordsFileStepState extends ConsumerState<OldRecordsFileStep> {
   }
 
   /// Hands the file out, and tells the server only when the person really has it.
-  Future<String?> _save() async {
+  Future<String?> _save(OldRecordsRead of) async {
     final l10n = context.l10n;
     final commands = ref.read(oldRecordsCommandsProvider);
-    final file = await commands.file(widget.server, widget.workspaceId);
+    final file = await commands.file(of);
     if (!mounted) return null;
     final delivery = await deliverFile(context, ref, bytes: file.bytes, fileName: OldRecordsFile.fileName(ref.read(clockProvider).now()));
     if (!fileHandedOut(delivery)) return l10n.oldRecordsFileFailed;
-    await commands.fileDone(widget.server, widget.workspaceId, file.lines);
+    await commands.fileDone(of, file.lines);
     return null;
   }
 
   /// Tells the server that the owner does not need the file.
-  Future<String?> _skip() async {
-    await ref.read(oldRecordsCommandsProvider).fileDone(widget.server, widget.workspaceId, null);
+  Future<String?> _skip(OldRecordsRead of) async {
+    await ref.read(oldRecordsCommandsProvider).fileDone(of, null);
     return null;
   }
 

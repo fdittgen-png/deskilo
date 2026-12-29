@@ -1,0 +1,135 @@
+{
+  "operatorRecordsTitle": "Businesses that have moved away",
+  "@operatorRecordsTitle": {
+    "description": "Heading of the list of businesses that moved away, on the operator page"
+  },
+  "operatorRecordsText": "Their old records stay on this server until the owner of the business agrees that they are deleted. Only the owner can say yes.",
+  "@operatorRecordsText": {
+    "description": "Says who decides about the old records"
+  },
+  "operatorRecordsEmpty": "No business has moved away from this server.",
+  "@operatorRecordsEmpty": {
+    "description": "No business has moved away"
+  },
+  "operatorRecordsMoved": "At {address} since {date}.",
+  "@operatorRecordsMoved": {
+    "description": "Where the business is now and since when",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsSize": "Last copy: {rows} records, {files} files.",
+  "@operatorRecordsSize": {
+    "description": "Size of the last copy",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      },
+      "files": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsWaits": "The owner is asked on {date}.",
+  "@operatorRecordsWaits": {
+    "description": "When the owner will be asked",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsAsked": "The owner has been asked since {date} and has not answered yet.",
+  "@operatorRecordsAsked": {
+    "description": "The owner is asked and has not answered",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsAgreed": "The owner agreed. The records are deleted from {date} on.",
+  "@operatorRecordsAgreed": {
+    "description": "The owner agreed",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsRuns": "The records are being deleted: {rows} are gone.",
+  "@operatorRecordsRuns": {
+    "description": "The deletion runs",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsFiles": "All {rows} records are gone. The files are being deleted.",
+  "@operatorRecordsFiles": {
+    "description": "The records are gone, the files go",
+    "placeholders": {
+      "rows": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsDone": "Everything was deleted on {date}.",
+  "@operatorRecordsDone": {
+    "description": "Everything is deleted",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsUndecided": "Nothing is deleted yet: this version of the server does not know what to do with {what}. Update the server; if this stays, report these names.",
+  "@operatorRecordsUndecided": {
+    "description": "Names of tables, stores or links nobody has decided about; the deletion waits",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsFileLeft": "A file could not be deleted yet. The server tries again by itself.",
+  "@operatorRecordsFileLeft": {
+    "description": "A file could not be deleted yet"
+  },
+  "operatorRecordsBusy": "The records were in use. The server tries again by itself.",
+  "@operatorRecordsBusy": {
+    "description": "The records were in use"
+  },
+  "operatorRecordsStopped": "The deletion stopped. The server tries again by itself; if this stays, report this code: {what}",
+  "@operatorRecordsStopped": {
+    "description": "An unexpected error, with its code",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsAsk": "Ask the owner again",
+  "@operatorRecordsAsk": {
+    "description": "Button: let the question to the owner come now"
+  },
+  "operatorRecordsAskedNow": "The owner of {business} is asked from now on.",
+  "@operatorRecordsAskedNow": {
+    "description": "Said after the operator let the question come",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "operatorRecordsNotAsked": "The owner was not asked. Please try again.",
+  "@operatorRecordsNotAsked": {
+    "description": "The question could not be sent"
+  }
+}

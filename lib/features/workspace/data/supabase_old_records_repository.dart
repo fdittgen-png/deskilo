@@ -12,6 +12,9 @@ class SupabaseOldRecordsRepository implements OldRecordsRepository {
   final SupabaseClient _client;
 
   @override
+  String get serverName => Uri.parse(_client.rest.url).authority;
+
+  @override
   Future<OldRecords> read(String workspaceId) async =>
       OldRecords.fromJson(await _client.rpc<Object?>('business_old_records_v1', params: {'p_workspace_id': workspaceId}));
 

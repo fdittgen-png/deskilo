@@ -21,7 +21,11 @@ class EndedAccess extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final names = ref.watch(endedAccessProvider).value ?? const <String>[]; // empty-ok: a notice that is not read yet holds up no page
-    final gone = ref.watch(movedGoneProvider).value;
+    // not while it is read again: the last answer can be another account's
+    final gone = switch (ref.watch(movedGoneProvider)) {
+      AsyncData(:final value, isLoading: false) => value,
+      _ => null,
+    };
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

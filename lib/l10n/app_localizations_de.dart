@@ -42847,6 +42847,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String oldRecordsHere(String business, String server) {
+    return '$business auf dem Server $server';
+  }
+
+  @override
   String oldRecordsKept(String date) {
     return 'Die alten Daten bleiben. Sie werden am $date wieder gefragt.';
   }
@@ -43147,6 +43152,87 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get onboardingWorkIntro =>
       'Wie üblich ausgefüllt. Ändern Sie, was bei Ihnen anders ist.';
+
+  @override
+  String operatorRecordsAgreed(String date) {
+    return 'Der Inhaber hat zugestimmt. Die Daten werden ab dem $date gelöscht.';
+  }
+
+  @override
+  String get operatorRecordsAsk => 'Den Inhaber erneut fragen';
+
+  @override
+  String operatorRecordsAsked(String date) {
+    return 'Der Inhaber ist seit dem $date gefragt und hat noch nicht geantwortet.';
+  }
+
+  @override
+  String operatorRecordsAskedNow(String business) {
+    return 'Der Inhaber von $business wird ab jetzt gefragt.';
+  }
+
+  @override
+  String get operatorRecordsBusy =>
+      'Die Daten waren gerade in Gebrauch. Der Server versucht es von selbst wieder.';
+
+  @override
+  String operatorRecordsDone(String date) {
+    return 'Am $date wurde alles gelöscht.';
+  }
+
+  @override
+  String get operatorRecordsEmpty =>
+      'Kein Betrieb ist von diesem Server weggezogen.';
+
+  @override
+  String get operatorRecordsFileLeft =>
+      'Eine Datei konnte noch nicht gelöscht werden. Der Server versucht es von selbst wieder.';
+
+  @override
+  String operatorRecordsFiles(String rows) {
+    return 'Alle $rows Datensätze sind weg. Die Dateien werden gelöscht.';
+  }
+
+  @override
+  String operatorRecordsMoved(String address, String date) {
+    return 'Seit $date auf $address.';
+  }
+
+  @override
+  String get operatorRecordsNotAsked =>
+      'Der Inhaber wurde nicht gefragt. Bitte versuchen Sie es erneut.';
+
+  @override
+  String operatorRecordsRuns(String rows) {
+    return 'Die Daten werden gelöscht: $rows Datensätze sind weg.';
+  }
+
+  @override
+  String operatorRecordsSize(String rows, String files) {
+    return 'Letzte Kopie: $rows Datensätze, $files Dateien.';
+  }
+
+  @override
+  String operatorRecordsStopped(String what) {
+    return 'Das Löschen ist stehen geblieben. Der Server versucht es von selbst wieder; bleibt es dabei, melden Sie diesen Code: $what';
+  }
+
+  @override
+  String get operatorRecordsText =>
+      'Ihre alten Daten bleiben auf diesem Server, bis der Inhaber des Betriebs dem Löschen zustimmt. Nur der Inhaber kann Ja sagen.';
+
+  @override
+  String get operatorRecordsTitle => 'Weggezogene Betriebe';
+
+  @override
+  String operatorRecordsUndecided(String what) {
+    return 'Noch wird nichts gelöscht: Diese Version des Servers weiß nicht, was mit $what geschehen soll. Aktualisieren Sie den Server; bleibt es dabei, melden Sie diese Namen.';
+  }
+
+  @override
+  String operatorRecordsWaits(String date) {
+    return 'Der Inhaber wird am $date gefragt.';
+  }
 
   @override
   String get orderAddressRefused =>

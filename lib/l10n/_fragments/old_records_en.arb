@@ -223,5 +223,17 @@
   "movedServerUnknown": "The app cannot say where this business is: the server it was on is not connected to this app. Connect that server again, or ask the owner of the business.",
   "@movedServerUnknown": {
     "description": "The page of a moved business, when the server that knows it is not connected"
+  },
+  "oldRecordsHere": "{business} on the server {server}",
+  "@oldRecordsHere": {
+    "description": "Names the business and the server whose old records the owner decides about",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "server": {
+        "type": "String"
+      }
+    }
   }
 }

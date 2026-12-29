@@ -17,11 +17,10 @@ const _nameField = 'name';
 
 /// Says yes to the deletion of the old records of the business called [business].
 class OldRecordsYesForm extends ConsumerStatefulWidget {
-  const OldRecordsYesForm({required this.server, required this.workspaceId, required this.business, super.key});
+  const OldRecordsYesForm(this.of, {required this.business, super.key});
 
-  /// The server the question was read from: the answer goes to it, whatever is selected meanwhile.
-  final MoveServer server;
-  final String workspaceId;
+  /// The question the form was opened on: the answer goes to its server and its business, whatever is selected meanwhile.
+  final OldRecordsRead of;
   final String business;
 
   @override
@@ -40,12 +39,13 @@ class _OldRecordsYesFormState extends ConsumerState<OldRecordsYesForm> {
   /// Asks for the second factor and sends the yes; the sentence to show when it was not taken.
   Future<String?> _send() async {
     final l10n = context.l10n;
+    final (of, name) = (widget.of, _fields.text(_nameField));
     if (ref.read(moveAsksSecondFactorProvider) && !await SecondFactorSheet.ask(context, ref)) return l10n.refusalMoveSecondFactor;
     if (!mounted) return null;
     return guardSave(
       domain: 'instance',
       message: 'yes to the deletion of old records not sent',
-      action: () => ref.read(oldRecordsCommandsProvider).yes(widget.server, widget.workspaceId, _fields.text(_nameField)),
+      action: () => ref.read(oldRecordsCommandsProvider).yes(of, name),
       problem: (error) => knownRefusalText(l10n, error) ?? l10n.oldRecordsNotDone,
     );
   }
@@ -63,6 +63,8 @@ class _OldRecordsYesFormState extends ConsumerState<OldRecordsYesForm> {
       onSubmit: _send,
       builder: (context, _) => [
         Text(l10n.oldRecordsYesText),
+        const FormGap(),
+        Text(l10n.oldRecordsHere(widget.business, shownServerName(ref, widget.of)), key: const ValueKey('old-records-form-here')),
         const FormGap(),
         Text(l10n.oldRecordsNameWrong(widget.business)),
         const FormGap(),

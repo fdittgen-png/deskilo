@@ -18,6 +18,7 @@ import 'package:deskilo/features/mcp/presentation/widgets/old_records_file.dart'
 import 'package:deskilo/features/mcp/presentation/widgets/old_records_yes_form.dart';
 import 'package:deskilo/features/mcp/providers/business_move_providers.dart';
 import 'package:deskilo/features/workspace/domain/business_move.dart';
+import 'package:deskilo/features/workspace/domain/business_old_records.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/ended_access.dart';
 import 'package:deskilo/features/workspace/providers/move_server_providers.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -200,11 +201,11 @@ void main() {
     final servers = _Servers();
     final asked = FakeOldRecordsRepository.asked(DateTime.utc(2026, 12, 29));
     final read = FakeOldRecordsRepository(current: asked);
-    final server = MoveServer(move: servers.connected, oldRecords: read);
-    await _show(tester, servers, Scaffold(body: SingleChildScrollView(child: OldRecordsFileStep(server, 'ws-gone', asked))));
+    final server = ServerRead<OldRecords?>(MoveServer(move: servers.connected, oldRecords: read), 'ws-gone', asked);
+    await _show(tester, servers, Scaffold(body: SingleChildScrollView(child: OldRecordsFileStep(server, asked))));
     await _tap(tester, 'old-records-file-save');
     expect((read.current.fileReady, servers.selectedRecords.current.fileReady), (true, false));
-    await _show(tester, servers, Scaffold(body: OldRecordsYesForm(server: server, workspaceId: 'ws-gone', business: 'Atelier Nord')));
+    await _show(tester, servers, Scaffold(body: OldRecordsYesForm(server, business: 'Atelier Nord')));
     await tester.enterText(find.descendant(of: find.byKey(const ValueKey('old-records-name')), matching: find.byType(EditableText)), 'Atelier Nord');
     await _tap(tester, 'old-records-yes-send');
     expect(read.answers, ['yes: Atelier Nord']);

@@ -13,22 +13,23 @@ import '../../workspace/domain/business_old_records.dart';
 import '../../workspace/providers/move_server_providers.dart';
 import 'business_moved_providers.dart';
 
-export '../../workspace/providers/move_server_providers.dart' show MoveServer, oldRecordsRepositoryProvider, selectedMoveServerProvider;
+export '../../workspace/providers/move_server_providers.dart' show MoveServer, ServerRead, oldRecordsRepositoryProvider, onlyOf, selectedMoveServerProvider;
 
 /// How far the question about the old records of a business is; null on a server from before it. Once the deletion runs the server knows
 /// no owner any more and refuses: then it is asked where the business went, so the page never ends in that refusal.
-final oldRecordsProvider = FutureProvider.autoDispose.family<OldRecords?, String>(
+final oldRecordsProvider = FutureProvider.autoDispose.family<ServerRead<OldRecords?>, String>(
   (ref, workspaceId) async {
     final filmed = ref.watch(recordingPrivacyProvider);
     final server = ref.watch(selectedMoveServerProvider);
-    OldRecords shown(OldRecords read) => filmed && read.address.isNotEmpty ? read.shownAt(recordingReference(read.address)) : read;
+    ServerRead<OldRecords?> shown(OldRecords? read) =>
+        ServerRead(server, workspaceId, filmed && read != null && read.address.isNotEmpty ? read.shownAt(recordingReference(read.address)) : read);
     try {
       return shown(await server.oldRecords.read(workspaceId));
     } on Object catch (error, st) {
       final code = serverErrorCode(error);
       if (code == PgCode.pgrstFunctionNotFound) {
         TraceLogger.instance.log(TraceLevel.info, 'instance', 'this server does not ask about old records', error: error, stackTrace: st);
-        return null;
+        return shown(null);
       }
       if (code != DkCode.dkr27) rethrow;
       final moved = await server.move.moved(workspaceId);
@@ -40,37 +41,42 @@ final oldRecordsProvider = FutureProvider.autoDispose.family<OldRecords?, String
   name: 'oldRecordsProvider',
 );
 
-/// What the page of the old records does, on the server the page was read from and no other. Done or not, the page and the one the members
-/// read ask again.
+/// The question of one business on one server, as every step of the owner takes it.
+typedef OldRecordsRead = ServerRead<OldRecords?>;
+
+/// The server of [of] by its address, an invented one while the app is filmed.
+String shownServerName(WidgetRef ref, OldRecordsRead of) {
+  final name = of.server.oldRecords.serverName;
+  return ref.watch(recordingPrivacyProvider) ? recordingReference(name) : name;
+}
+
+/// What the page of the old records does. Each step takes the read it was pressed on and speaks to its server about its business, never to
+/// what is selected by then. Done or not, the page and the one the members read ask again.
 class OldRecordsCommands {
   const OldRecordsCommands(this._ref);
 
   final Ref _ref;
 
-  /// Runs [step] and lets both pages read again.
-  Future<T> _then<T>(MoveServer server, String workspaceId, Future<T> Function(OldRecordsRepository repository) step) async {
+  /// Runs [step] on the server of [of] and lets both pages read again.
+  Future<T> _then<T>(OldRecordsRead of, Future<T> Function(OldRecordsRepository repository) step) async {
     try {
-      return await step(server.oldRecords);
+      return await step(of.server.oldRecords);
     } finally {
-      _ref
-        ..invalidate(oldRecordsProvider(workspaceId))
-        ..invalidate(businessMovedProvider(workspaceId));
+      readAgain(of.business);
     }
   }
 
-  /// The file of what only this server knows.
-  Future<OldRecordsFile> file(MoveServer server, String workspaceId) => server.oldRecords.file(workspaceId);
+  /// The file of what only the server of [of] knows.
+  Future<OldRecordsFile> file(OldRecordsRead of) => of.server.oldRecords.file(of.business);
 
   /// Says that the file was saved with so many [lines], or null: that it is not needed.
-  Future<void> fileDone(MoveServer server, String workspaceId, int? lines) => _then(server, workspaceId, (r) => r.fileDone(workspaceId, lines));
+  Future<void> fileDone(OldRecordsRead of, int? lines) => _then(of, (r) => r.fileDone(of.business, lines));
 
   /// The owner's yes, with the typed [name].
-  Future<void> yes(MoveServer server, String workspaceId, String name) =>
-      _then(server, workspaceId, (r) => r.answer(workspaceId, yes: true, name: name));
+  Future<void> yes(OldRecordsRead of, String name) => _then(of, (r) => r.answer(of.business, yes: true, name: name));
 
   /// The owner's no, which also takes a yes back; gives back when the question comes again.
-  Future<DateTime?> no(MoveServer server, String workspaceId) =>
-      _then(server, workspaceId, (r) async => (await r.answer(workspaceId, yes: false)).asksAt);
+  Future<DateTime?> no(OldRecordsRead of) => _then(of, (r) async => (await r.answer(of.business, yes: false)).asksAt);
 
   /// Reads how far the question is once more.
   void readAgain(String workspaceId) => _ref

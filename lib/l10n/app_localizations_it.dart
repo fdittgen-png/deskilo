@@ -42785,6 +42785,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String oldRecordsHere(String business, String server) {
+    return '$business sul server $server';
+  }
+
+  @override
   String oldRecordsKept(String date) {
     return 'I vecchi dati restano. Le verrà chiesto di nuovo il $date.';
   }
@@ -43085,6 +43090,87 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get onboardingWorkIntro =>
       'Compilato come di consueto. Modifichi ciò che per Lei è diverso.';
+
+  @override
+  String operatorRecordsAgreed(String date) {
+    return 'Il proprietario ha accettato. I dati vengono eliminati dal $date.';
+  }
+
+  @override
+  String get operatorRecordsAsk => 'Chiedere di nuovo al proprietario';
+
+  @override
+  String operatorRecordsAsked(String date) {
+    return 'Il proprietario ha la domanda dal $date e non ha ancora risposto.';
+  }
+
+  @override
+  String operatorRecordsAskedNow(String business) {
+    return 'Da ora il proprietario di $business riceve la domanda.';
+  }
+
+  @override
+  String get operatorRecordsBusy =>
+      'I dati erano in uso. Il server riprova da solo.';
+
+  @override
+  String operatorRecordsDone(String date) {
+    return 'Tutto è stato eliminato il $date.';
+  }
+
+  @override
+  String get operatorRecordsEmpty =>
+      'Nessuna attività ha lasciato questo server.';
+
+  @override
+  String get operatorRecordsFileLeft =>
+      'Un file non è ancora stato eliminato. Il server riprova da solo.';
+
+  @override
+  String operatorRecordsFiles(String rows) {
+    return 'Tutte le $rows registrazioni sono eliminate. I file sono in corso di eliminazione.';
+  }
+
+  @override
+  String operatorRecordsMoved(String address, String date) {
+    return 'Su $address dal $date.';
+  }
+
+  @override
+  String get operatorRecordsNotAsked =>
+      'Il proprietario non ha ricevuto la domanda. Riprovi.';
+
+  @override
+  String operatorRecordsRuns(String rows) {
+    return 'I dati vengono eliminati: $rows registrazioni eliminate.';
+  }
+
+  @override
+  String operatorRecordsSize(String rows, String files) {
+    return 'Ultima copia: $rows registrazioni, $files file.';
+  }
+
+  @override
+  String operatorRecordsStopped(String what) {
+    return 'L’eliminazione si è fermata. Il server riprova da solo; se resta così, segnali questo codice: $what';
+  }
+
+  @override
+  String get operatorRecordsText =>
+      'I loro vecchi dati restano su questo server finché il proprietario dell’attività non accetta che vengano eliminati. Solo il proprietario può dire di sì.';
+
+  @override
+  String get operatorRecordsTitle => 'Attività trasferite altrove';
+
+  @override
+  String operatorRecordsUndecided(String what) {
+    return 'Non viene ancora eliminato nulla: questa versione del server non sa che cosa fare con $what. Aggiorni il server; se resta così, segnali questi nomi.';
+  }
+
+  @override
+  String operatorRecordsWaits(String date) {
+    return 'Il proprietario riceverà la domanda il $date.';
+  }
 
   @override
   String get orderAddressRefused =>
