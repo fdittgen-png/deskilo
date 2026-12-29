@@ -871,4 +871,4 @@ end
 $function$;
 revoke execute on function public.standalone_invoice_goods_post(uuid, uuid, uuid) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1500);
+select public.set_deskilo_schema_version(1503);

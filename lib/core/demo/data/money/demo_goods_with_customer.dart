@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What the Demo's customers have of invoiced goods, as goods_with_customer_v1 lists it (1500): the question of a cancellation, the
+// What the Demo's customers have of invoiced goods, as goods_with_customer_v1 lists it (1503): the question of a cancellation, the
 // list "Delivered, not invoiced", and the draft that invoices what was kept again. The goods themselves move on the Demo's one
 // ledger, each return through its book of returns.
 import 'dart:convert';
