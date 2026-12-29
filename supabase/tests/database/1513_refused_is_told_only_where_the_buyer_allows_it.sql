@@ -3,7 +3,7 @@
 -- that on, before the refusal, and reads nothing more. Off, a refused invoice, an opened one and one nobody opened read alike. And two
 -- invoices with one number, date and total are one only when due date, lines and account do not differ. Rolled back.
 begin;
-select plan(63);
+select plan(64);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8001-%s', lpad(n::text, 12, '0'))::uuid
@@ -128,12 +128,25 @@ do $do$ begin
   perform pg_temp.deliver(1, n, n + 100) from generate_series(601, 604) n;
 end $do$;
 
--- off, from the start
+-- what the seller reads of an invoice that comes and is refused, with telling switched on or left as it is; everything is undone
+create or replace function pg_temp.refused_with(p_on boolean) returns text language plpgsql as $f$
+begin
+  if p_on then perform pg_temp.switch(2, true); end if;
+  perform pg_temp.deliver(1, 612, 712);
+  perform pg_temp.refuse(2, 612, 'Wrong price', p_on);
+  raise exception '%', coalesce(nullif(pg_temp.became(612), ''), 'nothing');
+exception when raise_exception then return sqlerrm;
+end $f$;
+select is(array[pg_temp.refused_with(false), pg_temp.refused_with(true)], array['handed_over', 'refused Wrong price'],
+  'refused is told only where the buyer allows it');
+
+-- off, from the start: the first two compare what the seller reads of one invoice with another, which a server that tells nothing
+-- passes too; the third says what is read
 do $do$ begin
   perform pg_temp.refuse(2, 601, 'Ordered twice', false);
   perform pg_temp.opens(2, 602);
 end $do$;
-select is(pg_temp.reads(601), pg_temp.reads(603), 'refused is told only where the buyer allows it: refused reads like one nobody opened');
+select is(pg_temp.reads(601), pg_temp.reads(603), 'off, refused reads like one nobody opened');
 select is(pg_temp.reads(602), pg_temp.reads(603), 'and so does one that was opened');
 select is(pg_temp.reads(603), jsonb_build_object('business', 'Atelier Plume', 'business_id', pg_temp.u(102), 'state', 'handed_over', 'refused_on', null,
   'refused_reason', null)::text, 'each of them was handed over, and that is all');
