@@ -7,5 +7,5 @@ CREATE OR REPLACE FUNCTION public.business_old_files(p_rooms uuid[])
  SET search_path TO ''
 AS $function$
   select o.bucket_id, o.name from storage.objects o
-   where o.bucket_id in ('floor-plans', 'bank-statements', 'invoice-originals') and split_part(o.name, '/', 1) = any (select x::text from unnest(p_rooms) x)
+   where o.bucket_id in (select j.bucket from public.business_buckets_judged() j where j.goes) and split_part(o.name, '/', 1) = any (select x::text from unnest(p_rooms) x)
 $function$

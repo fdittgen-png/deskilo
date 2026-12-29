@@ -201,6 +201,17 @@ select is((select count(*) from public.business_secrets_judged() j where not exi
 create function public.zz_new_secret() returns uuid language sql as $f$ select vault.create_secret('fixture-value', 'zz') $f$;
 select is(public.business_secrets_unjudged(), '{zz_new_secret}', 'a function that stores a new kind of secret is named');
 drop function public.zz_new_secret();
+select is(public.business_buckets_unjudged(), '{}', 'somebody decided about every place for files');
+insert into storage.buckets (id, name) values ('zz-new', 'zz-new');
+select is(public.business_buckets_unjudged(), '{zz-new}', 'a new place for files is named');
+delete from storage.buckets where id = 'zz-new';
+select is(public.business_keys_unjudged(), '{}', 'somebody decided about every key through which a partner or a person would lose something');
+alter table public.presence add column zz uuid references public.members (id) on delete set null;
+select is(public.business_keys_unjudged(), '{presence.zz}', 'a new key that would empty a row of a person is named');
+alter table public.presence drop column zz;
+select is((select count(*) from public.business_keys_judged() j where not exists (select 1 from pg_constraint c join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any (c.conkey)
+  where c.contype = 'f' and c.confdeltype in ('c', 'n', 'd') and c.conrelid = to_regclass('public.' || j.table_name) and a.attname = j.column_name)), 0::bigint, 'and the list names only keys that are there');
+create table public.zz_visits (workspace_id uuid, site_id uuid references public.sites (id) on delete set null);
 
 -- ── before the question ──
 select is(pg_temp.answer(1, true), 'ERR DKR27 not_moved', 'a business that has not moved is not asked about');
@@ -257,11 +268,28 @@ update public.business_old_records set goes_at = now();
 insert into public.business_late_payments (workspace_id, provider, number, kind, by_itself, arrived_on) values (pg_temp.u(101), 'stripe', 'fixture-later', 'refund', false, pg_temp.today());
 select public.business_old_records_go();
 select is((select began_at from public.business_old_records), null, 'something came after the file was saved: nothing begins');
+select is((select trouble from public.business_old_records), 'file', 'and the operator reads why');
 select pg_temp.asks(1, format('public.business_old_records_file_done_v1(%L, null)::text', pg_temp.u(101)));
+insert into storage.buckets (id, name) values ('zz-new', 'zz-new');
+select public.business_old_records_go();
+select is((select (began_at, trouble)::text from public.business_old_records), '(,"buckets: zz-new")', 'a place for files nobody judged: nothing begins');
+delete from storage.buckets where id = 'zz-new';
+insert into public.zz_visits values (pg_temp.u(105), pg_temp.u(701)), (pg_temp.u(101), pg_temp.u(701));
+select public.business_old_records_go();
+select is((select (began_at, trouble)::text from public.business_old_records), '(,"keys: zz_visits.site_id")', 'a row of another business would change without a word: nothing begins');
+delete from public.zz_visits where workspace_id = pg_temp.u(105);
+-- two people of the directory: one is named by nothing but this business, the other by a table that came later
+insert into public.directory_people (id) values (pg_temp.u(801)), (pg_temp.u(802));
+select set_config('deskilo.party_link', 'on', true), set_config('deskilo.rest_lets', pg_temp.u(101)::text, true);
+insert into public.suppliers (id, workspace_id, supplier_number, name, person_id) values (pg_temp.u(411), pg_temp.u(101), 'S8', 'Only here', pg_temp.u(801)), (pg_temp.u(412), pg_temp.u(101), 'S9', 'Also there', pg_temp.u(802));
+select set_config('deskilo.rest_lets', '', true);
+alter table public.presence add column zz_person uuid references public.directory_people (id) on delete set null;
+insert into public.presence (user_id, zz_person) values (pg_temp.u(2), pg_temp.u(802));
 
 -- ── it runs, in pieces ──
 create temp table before as select pg_temp.held(102) as buyer, pg_temp.held(105) as same_owner, pg_temp.held(101) as seller, pg_temp.partner() as partner;
-insert into storage.objects (bucket_id, name) values ('floor-plans', pg_temp.u(101) || '/plan.png'), ('floor-plans', pg_temp.u(102) || '/plan.png');
+insert into storage.objects (bucket_id, name) values ('floor-plans', pg_temp.u(101) || '/plan.png'), ('floor-plans', pg_temp.u(101) || '/second.png'),
+  ('invoice-originals', pg_temp.u(101) || '/third.pdf'), ('floor-plans', pg_temp.u(102) || '/plan.png'), ('avatars', pg_temp.u(1) || '/face.png');
 select ok((select count(*) from before, jsonb_object_keys(seller)) > 20, 'the business has rows in many tables');
 select is(pg_temp.secrets(101), 6::bigint, 'and six secrets in the vault');
 select is(public.business_old_records_go(40) ->> 'state', 'rows', 'a first piece');
@@ -278,11 +306,20 @@ select is(pg_temp.held(101), '{"interworkspace_orders": 1, "interworkspace_deliv
 select is((select trouble from public.business_old_records), null, 'nothing stood in the way');
 select is((select done_at from public.business_old_records), null, 'the files are still there: it is not done');
 create temp table claim as select * from public.business_old_files_claim_v1(900);
-select is((select files from claim), jsonb_build_array(jsonb_build_object('bucket', 'floor-plans', 'name', pg_temp.u(101) || '/plan.png')), 'the maintenance function is given its files and no other');
+select is((select files from claim), jsonb_build_array(jsonb_build_object('bucket', 'floor-plans', 'name', pg_temp.u(101) || '/plan.png'),
+  jsonb_build_object('bucket', 'floor-plans', 'name', pg_temp.u(101) || '/second.png'), jsonb_build_object('bucket', 'invoice-originals', 'name', pg_temp.u(101) || '/third.pdf')),
+  'the maintenance function is given its files and no other');
 select is((select count(*) from public.business_old_files_claim_v1(900)), 0::bigint, 'and no second run beside it');
 select is(public.business_old_records_go() ->> 'state', 'files', 'while a file is there, it goes on');
 select set_config('storage.allow_delete_query', 'true', true);
-delete from storage.objects where name = pg_temp.u(101) || '/plan.png';
+-- the store takes the first and the third, the second fails
+delete from storage.objects where name in (pg_temp.u(101) || '/plan.png', pg_temp.u(101) || '/third.pdf');
+select is(public.business_old_records_go() ->> 'state', 'files', 'the second of three files failed: it goes on');
+select is((select done_at from public.business_old_records), null, 'and is not called done');
+update public.maintenance_state set lease_until = now() - interval '1 minute' where job = 'old-records-files';
+select is((select files from public.business_old_files_claim_v1(900)), jsonb_build_array(jsonb_build_object('bucket', 'floor-plans', 'name', pg_temp.u(101) || '/second.png')),
+  'the next night it is given the one that is left');
+delete from storage.objects where name = pg_temp.u(101) || '/second.png';
 select is(public.business_old_records_go() ->> 'state', 'done', 'done with the last file');
 select is(public.business_old_records_go() ->> 'state', 'nothing', 'and nothing after that');
 
@@ -302,5 +339,44 @@ select is(pg_temp.as_user(3, format('select public.business_moved_v1(%L)::text',
 select is((select people from public.business_old_records), null, 'the server keeps no person of it');
 select lives_ok(format('delete from auth.users where id = %L', pg_temp.u(6)), 'a sign-in that belonged to it can be deleted');
 select is(pg_temp.asks(5, 'jsonb_build_object(''state'', public.operator_old_records_v1() #>> ''{0,name}'')::text'), 'Seller', 'the operator reads which business it was');
+select is((select array_agg(p.id) from public.directory_people p where p.id in (pg_temp.u(801), pg_temp.u(802))), array[pg_temp.u(802)], 'a person goes when no key of any table names them');
+select is((select p.zz_person from public.presence p where p.user_id = pg_temp.u(2)), pg_temp.u(802), 'and stays, with the row that names them, when one does');
+select is((select count(*) from storage.objects where bucket_id = 'avatars' and name like pg_temp.u(1) || '%'), 1::bigint, 'the picture of a person stays');
+
+-- ── an error nobody expected, for one business ──
+create function public.zz_breaks() returns trigger language plpgsql as $f$
+begin
+  if coalesce(to_jsonb(old) ->> 'workspace_id', to_jsonb(new) ->> 'business_id') in (pg_temp.u(103)::text, pg_temp.u(104)::text) then
+    raise exception 'name of a customer' using errcode = 'ZZ001';
+  end if;
+  return coalesce(old, new);
+end $f$;
+create trigger zz_breaks before insert on public.business_names_kept for each row execute function public.zz_breaks();
+insert into public.business_departures (id, business_id, business_name, place_id, to_server, to_address, to_label, to_country, to_key, hand_back_print, released_at, copy_print, copy_rows, copy_files, copied_at)
+select pg_temp.u(800 + n), pg_temp.u(n), 'Moved ' || n, pg_temp.u(810 + n), pg_temp.u(903), 'https://new.example.test', 'New server', 'FR', 'fixture-key',
+       public.business_move_print('fixture-back'), now() - interval '50 days', repeat('a', 64), 500, 2, now() - interval '50 days' from unnest(array[103, 104, 105]) n;
+insert into public.businesses_at_rest (workspace_id, rested_at, reason) select pg_temp.u(n), now() - interval '50 days', 'moved_away' from unnest(array[103, 104, 105]) n;
+select set_config('deskilo.at_rest', '', true);
+insert into public.business_old_records (departure_id, asks_at, told_at, agreed_at, goes_at, file_waived_at)
+select pg_temp.u(800 + n), now() - interval '9 days', now(), now() - interval '8 days', now() - interval '1 day' - n * interval '1 minute', now() from unnest(array[103, 104, 105]) n;
+create or replace function pg_temp.far(n int) returns text language sql as $f$
+  select (x.began_at is not null, x.rows_gone_at is not null, x.trouble)::text from public.business_old_records x where x.departure_id = pg_temp.u(800 + n)
+$f$;
+create temp table step as select public.business_old_records_go(400) as v;
+select is(pg_temp.far(103) || pg_temp.far(104), '(f,f,"error: ZZ001")(f,f,"error: ZZ001")', 'an error nobody expected is kept with its code, and with no word of a record');
+select is(pg_temp.far(105) like '(t,%', true, 'and the third business begins in the same call');
+drop trigger zz_breaks on public.business_names_kept;
+create trigger zz_breaks before delete on public.sites for each row execute function public.zz_breaks();
+alter table public.sites enable always trigger zz_breaks;
+select set_config('deskilo.rest_lets', pg_temp.u(103)::text, true);
+insert into public.sites (id, workspace_id, name) values (pg_temp.u(703), pg_temp.u(103), 'Breaks');
+do $do$ declare i int := 0; begin
+  perform public.business_old_records_go();
+  while i < 90 and exists (select 1 from public.business_old_records x where x.done_at is null and x.trouble is null) loop perform public.business_old_records_go(); i := i + 1; end loop;
+end $do$;
+select is(pg_temp.far(103), '(t,f,"error: sites ZZ001")', 'a table that refuses is named, the business is not done');
+select is(pg_temp.held(103), '{"sites": 1, "workspaces": 1}'::jsonb, 'and everything beside it went');
+select is(pg_temp.far(104) || pg_temp.far(105), '(t,t,)(t,t,)', 'the others go to their end');
+select is((select count(*) from pg_trigger t join pg_class c on c.oid = t.tgrelid where c.relnamespace = 'public'::regnamespace and t.tgenabled = 'D'), 0::bigint, 'and after an error every trigger is on again');
 select * from finish();
 rollback;

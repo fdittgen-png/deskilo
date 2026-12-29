@@ -46,10 +46,15 @@ begin
         set constraints all immediate;
         foreach v_do in array v_on loop execute v_do; end loop;
         v_gone := v_gone + v_n;
-      exception when foreign_key_violation or restrict_violation or not_null_violation or lock_not_available or deadlock_detected then
-        -- a later call finds its children gone, or its writers through
-        v_trouble := t.table_name || ': ' || sqlerrm;
-        exit;
+      exception
+        when foreign_key_violation or restrict_violation or not_null_violation or lock_not_available or deadlock_detected then
+          -- a later call finds its children gone, or its writers through
+          v_trouble := coalesce(v_trouble, 'wait: ' || t.table_name);
+          exit;
+        when others then
+          -- only the code: the words of an error can hold what stood in a record. The other tables go on
+          v_trouble := case when v_trouble like 'error: %' then v_trouble else 'error: ' || t.table_name || ' ' || sqlstate end;
+          exit;
       end;
       exit when v_n = 0;
     end loop;

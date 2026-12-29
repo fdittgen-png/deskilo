@@ -10,6 +10,7 @@ declare
   d public.business_departures;
   r public.business_old_records;
   v_rooms uuid[];
+  v_keys text[];
   v_on text[];
   v_do text;
 begin
@@ -22,23 +23,30 @@ begin
   if r.agreed_at is null or r.goes_at > now() or r.began_at is not null or (public.business_old_records_departure(d.business_id)).id is distinct from d.id
      or exists (select 1 from unnest(v_rooms) x where not public.business_moved_away(x)) then return false; end if;
   if public.business_records_unjudged() <> '{}' then
-    update public.business_old_records set trouble = 'tables nobody judged: ' || array_to_string(public.business_records_unjudged(), ', ') where departure_id = p_departure;
+    update public.business_old_records set trouble = 'tables: ' || array_to_string(public.business_records_unjudged(), ', ') where departure_id = p_departure;
     return false;
   end if;
   if public.business_secrets_unjudged() <> '{}' then
-    update public.business_old_records set trouble = 'secrets nobody judged: ' || array_to_string(public.business_secrets_unjudged(), ', ') where departure_id = p_departure;
+    update public.business_old_records set trouble = 'secrets: ' || array_to_string(public.business_secrets_unjudged(), ', ') where departure_id = p_departure;
+    return false;
+  end if;
+  if public.business_buckets_unjudged() <> '{}' then
+    update public.business_old_records set trouble = 'buckets: ' || array_to_string(public.business_buckets_unjudged(), ', ') where departure_id = p_departure;
+    return false;
+  end if;
+  v_keys := public.business_keys_unjudged() || public.business_keys_reached(v_rooms);
+  if v_keys <> '{}' then
+    update public.business_old_records set trouble = 'keys: ' || array_to_string(v_keys, ', ') where departure_id = p_departure;
     return false;
   end if;
   -- what came after the file was saved: the owner reads it first
   if r.file_waived_at is null and public.business_old_records_count(v_rooms) > coalesce(r.file_lines, 0) then
-    update public.business_old_records set trouble = 'more was noted since the owner saved the file' where departure_id = p_departure;
+    update public.business_old_records set trouble = 'file' where departure_id = p_departure;
     return false;
   end if;
   insert into public.business_names_kept (business_id, name) select w.id, w.name from public.workspaces w where w.id = any (v_rooms)
   on conflict (business_id) do update set name = excluded.name;
-  update public.business_old_records set began_at = now(), rooms = v_rooms, trouble = null, people = array(
-    select m.person_id from public.members m where m.workspace_id = any (v_rooms) and m.person_id is not null
-    union select s.person_id from public.suppliers s where s.workspace_id = any (v_rooms) and s.person_id is not null) where departure_id = p_departure;
+  update public.business_old_records set began_at = now(), rooms = v_rooms, trouble = null, people = public.business_people_of(v_rooms) where departure_id = p_departure;
   perform set_config('deskilo.rest_lets', array_to_string(v_rooms, ','), true);
   v_on := public.business_records_triggers_off('members', '{}');
   update public.members set user_id = null where workspace_id = any (v_rooms) and user_id is not null;

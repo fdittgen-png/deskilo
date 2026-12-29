@@ -52,6 +52,7 @@ comment on table public.business_old_records is
   'Old server: when the owner is asked about the old records of a business that moved, the answer, and how far the deletion is. It names no person once it is done.';
 comment on column public.business_old_records.file_lines is 'How many lines the file had that the owner saved: when more came since, it is saved again.';
 comment on column public.business_old_records.people is 'The people of the directory who may go with the business, only while it is being deleted.';
+comment on column public.business_old_records.trouble is 'What stands in the way, for the operator: tables, secrets, buckets or keys nobody judged, file (saved again first), busy, wait (a table) or error (a table and its code). Never a word of a record.';
 select public.ensure_system_columns('business_old_records');
 -- audience: no signed-in person
 select public.ensure_table_guards('public.business_old_records', array['workspaceSettings']);
@@ -128,7 +129,10 @@ returns table (table_name text, condition text, reason text) language sql immuta
     ('privacy_notices', 'space_id = any ($1)', 'names the business in another column'),
     ('trace_timings', 'space_id = any ($1)', 'names the business in another column'),
     ('workspace_templates', 'owner_workspace_id = any ($1)', 'names the business in another column'),
-    ('workspace_template_audiences', 'target_workspace_id = any ($1)', 'whom a template is offered to'),
+    ('workspace_template_audiences', 'target_workspace_id = any ($1) or template_id in (select id from public.workspace_templates where owner_workspace_id = any ($1))', 'whom a template is offered to: the offer goes with the template'),
+    ('workspace_template_grants', 'template_id in (select id from public.workspace_templates where owner_workspace_id = any ($1))', 'an offer to a person: it goes with the template'),
+    ('privacy_notice_acknowledgments', 'notice_id in (select id from public.privacy_notices where space_id = any ($1))', 'a person read a notice of this business: it goes with the notice, the new server has its own'),
+    ('push_endpoints', 'member_id in (select id from public.members where workspace_id = any ($1))', 'where a device is told about this business; the same device keeps its other rows'),
     ('badge_auth_attempts', 'workspace_id = any ($1) or kiosk_workspace_id = any ($1)', 'names the business in two columns'),
     ('conversation_participants', 'conversation_id in (select id from public.conversations where workspace_id = any ($1))', 'behind its parent'),
     ('member_employment', 'member_id in (select id from public.members where workspace_id = any ($1))', 'behind its parent'),
@@ -166,10 +170,10 @@ returns table (table_name text, condition text, reason text) language sql immuta
     'me_calendar_feeds', 'me_function_preferences', 'me_meeting_guests', 'me_meetings', 'member_column_decisions',
     'membership_fact_outbox', 'membership_fact_state', 'membership_facts', 'membership_snapshot_outbox',
     'membership_snapshot_pages', 'membership_snapshot_watermarks', 'payment_reconciliation_schedule', 'personal_export_tables',
-    'personal_invoice_group_items', 'personal_invoice_groups', 'platform_admins', 'presence', 'privacy_notice_acknowledgments',
-    'profile_birthdays', 'profiles', 'public_directory_sources', 'public_person_cards', 'push_config', 'push_endpoints',
+    'personal_invoice_group_items', 'personal_invoice_groups', 'platform_admins', 'presence',
+    'profile_birthdays', 'profiles', 'public_directory_sources', 'public_person_cards', 'push_config',
     'session_variants', 'setting_definitions', 'stock_location_kinds', 'stock_reasons', 'stock_units', 'tax_reference',
-    'template_field_entries', 'trace_reports', 'workspace_creation_requests', 'workspace_template_grants']) t
+    'template_field_entries', 'trace_reports', 'workspace_creation_requests']) t
 $fn$;
 -- The messages of the rooms [p_rooms], by kind and number.
 create function public.business_messages_of(p_rooms uuid[])
@@ -194,6 +198,103 @@ returns text[] language sql stable security definer set search_path = '' as $fn$
           or exists (select 1 from pg_catalog.pg_attribute a where a.attrelid = t.oid and a.attname like '%\_workspace\_id' and not a.attisdropped)
           or exists (select 1 from pg_catalog.pg_constraint c join pg_catalog.pg_attribute a on a.attrelid = c.conrelid and a.attnum = c.conkey[1]
                       where c.contype = 'f' and c.conrelid = t.oid and c.confrelid = 'public.workspaces'::regclass and a.attname <> 'workspace_id'))
+$fn$;
+-- The keys through which a row that stays changes when a row of the leaving business goes, each with the reason why that may be. Every other
+-- key that empties or deletes stays within one business, and business_keys_reached looks at the rows themselves.
+create function public.business_keys_judged()
+returns table (table_name text, column_name text, reason text) language sql immutable set search_path = '' as $fn$
+  values ('interworkspace_orders', 'proposed_by', 'the partner keeps the order; the person of the business that left goes with it'),
+    ('interworkspace_orders', 'answered_by', 'the partner keeps the order; the person of the business that left goes with it'),
+    ('interworkspace_orders', 'quote_id', 'the partner reads the lines in the order itself, not in the quote of the other'),
+    ('interworkspace_orders', 'sales_order_id', 'the partner keeps its own purchase order'),
+    ('interworkspace_orders', 'purchase_order_id', 'the partner keeps its own sales order'),
+    ('interworkspace_changes', 'made_by', 'the partner keeps the change; the person of the business that left goes with it'),
+    ('interworkspace_changes', 'answered_by', 'the partner keeps the change; the person of the business that left goes with it'),
+    ('interworkspace_changes', 'agreed_by', 'the partner keeps the change; the person of the business that left goes with it'),
+    ('billing_party_links', 'requested_by', 'the partner keeps its link; the person of the business that left goes with it'),
+    ('billing_party_links', 'revoked_by', 'the partner keeps its link; the person of the business that left goes with it'),
+    ('billing_party_links', 'auto_accept_by', 'the partner keeps its link; the person of the business that left goes with it'),
+    ('party_links', 'auto_accept_by', 'the partner keeps its link; the person of the business that left goes with it'),
+    ('billing_party_link_codes', 'link_id', 'a used code of the partner; the link it opened belonged to the business that left'),
+    ('billing_party_link_codes', 'party_link_id', 'a used code of the partner; the link it opened belonged to the business that left'),
+    ('workspace_template_applications', 'template_id', 'the business that used the template keeps its name and version as text'),
+    ('profiles', 'default_workspace_id', 'the app of the person opens another business of theirs'),
+    ('workspace_creation_requests', 'created_workspace_id', 'the request stays as it was decided, without the business')
+$fn$;
+-- The keys nobody judged by which a table that stays, or an order of two businesses, would lose something. While one is here, nothing goes.
+create function public.business_keys_unjudged()
+returns text[] language sql stable security definer set search_path = '' as $fn$
+  with judged as materialized (select * from public.business_records_judged())
+  select coalesce(array_agg(distinct a.relname || '.' || c.attname order by a.relname || '.' || c.attname), '{}')
+    from pg_catalog.pg_constraint k join pg_catalog.pg_class a on a.oid = k.conrelid join pg_catalog.pg_class b on b.oid = k.confrelid
+    join pg_catalog.pg_attribute c on c.attrelid = k.conrelid and c.attnum = any (coalesce(k.confdelsetcols, k.conkey))
+    join judged j on j.table_name = a.relname
+    left join judged p on p.table_name = b.relname
+   where k.contype = 'f' and k.confdeltype in ('c', 'n', 'd') and a.relnamespace = 'public'::regnamespace and b.relnamespace = 'public'::regnamespace
+     and (j.condition is null or j.condition like 'public.business_shared_left(%') and (p.table_name is null or p.condition is not null)
+     and not exists (select 1 from public.business_keys_judged() x where x.table_name = a.relname and x.column_name = c.attname)
+$fn$;
+-- The keys nobody judged by which a row that does not go with the rooms would be changed or deleted, found in the rows as they are.
+create function public.business_keys_reached(p_rooms uuid[])
+returns text[] language plpgsql stable security definer set search_path = '' as $fn$
+declare
+  k record;
+  v_has boolean;
+  v text[] := '{}';
+begin
+  for k in
+    with goes as materialized (select * from public.business_records_order())
+    select a.relname as child, b.relname as parent, g.condition as child_goes, p.condition as parent_goes, n.cols, n.refs, n.said
+      from pg_catalog.pg_constraint c join pg_catalog.pg_class a on a.oid = c.conrelid join pg_catalog.pg_class b on b.oid = c.confrelid
+      join goes g on g.table_name = a.relname join goes p on p.table_name = b.relname
+      cross join lateral (select string_agg(quote_ident(x.attname), ', ' order by u.n) as cols, string_agg(quote_ident(y.attname), ', ' order by u.n) as refs,
+                                 string_agg(x.attname, '+' order by u.n) as said, array_agg(x.attname::text) as names
+                            from unnest(c.conkey, c.confkey) with ordinality u(k, r, n) join pg_catalog.pg_attribute x on x.attrelid = c.conrelid and x.attnum = u.k
+                            join pg_catalog.pg_attribute y on y.attrelid = c.confrelid and y.attnum = u.r) n
+     where c.contype = 'f' and c.confdeltype in ('c', 'n', 'd') and a.relnamespace = 'public'::regnamespace and b.relnamespace = 'public'::regnamespace
+       and not ('workspace_id' = any (n.names))
+       and not exists (select 1 from public.business_keys_judged() x where x.table_name = a.relname and x.column_name = any (n.names))
+     order by a.relname, n.said
+  loop
+    execute format('select exists (select 1 from public.%I where (%s) in (select %s from public.%I where %s) and (%s) is not true)',
+                   k.child, k.cols, k.refs, k.parent, k.parent_goes, k.child_goes) into v_has using p_rooms;
+    if v_has then v := v || (k.child || '.' || k.said); end if;
+  end loop;
+  return v;
+end
+$fn$;
+-- The people of the directory whom a row of the rooms names, by any key.
+create function public.business_people_of(p_rooms uuid[])
+returns uuid[] language plpgsql stable security definer set search_path = '' as $fn$
+declare
+  k record;
+  v_some uuid[];
+  v uuid[] := '{}';
+begin
+  for k in select o.table_name, o.condition, a.attname from public.business_records_order() o
+             join pg_catalog.pg_constraint c on c.conrelid = format('public.%I', o.table_name)::regclass and c.contype = 'f' and c.confrelid = 'public.directory_people'::regclass
+             join pg_catalog.pg_attribute a on a.attrelid = c.conrelid and a.attnum = c.conkey[1] loop
+    execute format('select array_agg(distinct %1$I) from public.%2$I where %1$I is not null and (%3$s)', k.attname, k.table_name, k.condition) into v_some using p_rooms;
+    v := v || coalesce(v_some, '{}');
+  end loop;
+  return array(select distinct p from unnest(v) p order by p);
+end
+$fn$;
+-- Whether a row of any table still names this person of the directory: deleting them would empty or delete that row.
+create function public.business_person_named(p_person uuid)
+returns boolean language plpgsql stable security definer set search_path = '' as $fn$
+declare
+  k record;
+  v boolean;
+begin
+  for k in select c.conrelid::regclass as holder, a.attname from pg_catalog.pg_constraint c
+             join pg_catalog.pg_attribute a on a.attrelid = c.conrelid and a.attnum = c.conkey[1]
+            where c.contype = 'f' and c.confrelid = 'public.directory_people'::regclass loop
+    execute format('select exists (select 1 from %s where %I = $1)', k.holder, k.attname) into v using p_person;
+    if v then return true; end if;
+  end loop;
+  return false;
+end
 $fn$;
 -- The tables whose rows go, children before parents. Where keys run in a circle, the one with the fewest children left comes first.
 create function public.business_records_order()
@@ -321,10 +422,15 @@ begin
         set constraints all immediate;
         foreach v_do in array v_on loop execute v_do; end loop;
         v_gone := v_gone + v_n;
-      exception when foreign_key_violation or restrict_violation or not_null_violation or lock_not_available or deadlock_detected then
-        -- a later call finds its children gone, or its writers through
-        v_trouble := t.table_name || ': ' || sqlerrm;
-        exit;
+      exception
+        when foreign_key_violation or restrict_violation or not_null_violation or lock_not_available or deadlock_detected then
+          -- a later call finds its children gone, or its writers through
+          v_trouble := coalesce(v_trouble, 'wait: ' || t.table_name);
+          exit;
+        when others then
+          -- only the code: the words of an error can hold what stood in a record. The other tables go on
+          v_trouble := case when v_trouble like 'error: %' then v_trouble else 'error: ' || t.table_name || ' ' || sqlstate end;
+          exit;
       end;
       exit when v_n = 0;
     end loop;
@@ -592,6 +698,7 @@ declare
   d public.business_departures;
   r public.business_old_records;
   v_rooms uuid[];
+  v_keys text[];
   v_on text[];
   v_do text;
 begin
@@ -604,23 +711,30 @@ begin
   if r.agreed_at is null or r.goes_at > now() or r.began_at is not null or (public.business_old_records_departure(d.business_id)).id is distinct from d.id
      or exists (select 1 from unnest(v_rooms) x where not public.business_moved_away(x)) then return false; end if;
   if public.business_records_unjudged() <> '{}' then
-    update public.business_old_records set trouble = 'tables nobody judged: ' || array_to_string(public.business_records_unjudged(), ', ') where departure_id = p_departure;
+    update public.business_old_records set trouble = 'tables: ' || array_to_string(public.business_records_unjudged(), ', ') where departure_id = p_departure;
     return false;
   end if;
   if public.business_secrets_unjudged() <> '{}' then
-    update public.business_old_records set trouble = 'secrets nobody judged: ' || array_to_string(public.business_secrets_unjudged(), ', ') where departure_id = p_departure;
+    update public.business_old_records set trouble = 'secrets: ' || array_to_string(public.business_secrets_unjudged(), ', ') where departure_id = p_departure;
+    return false;
+  end if;
+  if public.business_buckets_unjudged() <> '{}' then
+    update public.business_old_records set trouble = 'buckets: ' || array_to_string(public.business_buckets_unjudged(), ', ') where departure_id = p_departure;
+    return false;
+  end if;
+  v_keys := public.business_keys_unjudged() || public.business_keys_reached(v_rooms);
+  if v_keys <> '{}' then
+    update public.business_old_records set trouble = 'keys: ' || array_to_string(v_keys, ', ') where departure_id = p_departure;
     return false;
   end if;
   -- what came after the file was saved: the owner reads it first
   if r.file_waived_at is null and public.business_old_records_count(v_rooms) > coalesce(r.file_lines, 0) then
-    update public.business_old_records set trouble = 'more was noted since the owner saved the file' where departure_id = p_departure;
+    update public.business_old_records set trouble = 'file' where departure_id = p_departure;
     return false;
   end if;
   insert into public.business_names_kept (business_id, name) select w.id, w.name from public.workspaces w where w.id = any (v_rooms)
   on conflict (business_id) do update set name = excluded.name;
-  update public.business_old_records set began_at = now(), rooms = v_rooms, trouble = null, people = array(
-    select m.person_id from public.members m where m.workspace_id = any (v_rooms) and m.person_id is not null
-    union select s.person_id from public.suppliers s where s.workspace_id = any (v_rooms) and s.person_id is not null) where departure_id = p_departure;
+  update public.business_old_records set began_at = now(), rooms = v_rooms, trouble = null, people = public.business_people_of(v_rooms) where departure_id = p_departure;
   perform set_config('deskilo.rest_lets', array_to_string(v_rooms, ','), true);
   v_on := public.business_records_triggers_off('members', '{}');
   update public.members set user_id = null where workspace_id = any (v_rooms) and user_id is not null;
@@ -633,11 +747,24 @@ begin
   return true;
 end
 $fn$;
+-- Every place for files, and whether a file in it goes with the business that the first part of its path names.
+create function public.business_buckets_judged()
+returns table (bucket text, goes boolean, reason text) language sql immutable set search_path = '' as $fn$
+  values ('floor-plans', true, 'plans, pictures and reports, by the business in the path'),
+    ('bank-statements', true, 'the files of the bank, by the business in the path'),
+    ('invoice-originals', true, 'invoices of suppliers, by the business in the path'),
+    ('avatars', false, 'belongs to a person, whose number starts the path')
+$fn$;
+-- The places for files that nobody judged. While one is here, nothing goes.
+create function public.business_buckets_unjudged()
+returns text[] language sql stable security definer set search_path = '' as $fn$
+  select coalesce(array_agg(b.id order by b.id), '{}') from storage.buckets b where b.id not in (select j.bucket from public.business_buckets_judged() j)
+$fn$;
 -- The files of the rooms [p_rooms] that are still in the store.
 create function public.business_old_files(p_rooms uuid[])
 returns table (bucket text, name text) language sql stable security definer set search_path = '' as $fn$
   select o.bucket_id, o.name from storage.objects o
-   where o.bucket_id in ('floor-plans', 'bank-statements', 'invoice-originals') and split_part(o.name, '/', 1) = any (select x::text from unnest(p_rooms) x)
+   where o.bucket_id in (select j.bucket from public.business_buckets_judged() j where j.goes) and split_part(o.name, '/', 1) = any (select x::text from unnest(p_rooms) x)
 $fn$;
 -- For the maintenance function: a lease, and up to a thousand files of businesses whose rows are gone. Nothing while another run holds it.
 create function public.business_old_files_claim_v1(p_lease_seconds integer)
@@ -656,35 +783,15 @@ begin
      where r.rows_gone_at is not null and r.done_at is null order by f.bucket, f.name limit 1000) x), '[]'::jsonb);
 end
 $fn$;
--- One short step: tells whoever has to be told, begins what is due, takes a piece of the rows, asks for the files, and says what is done.
-create function public.business_old_records_go(p_rows integer default 5000, p_seconds integer default 3)
+-- The next piece of one business whose deletion has begun: its rows, then its files, then the word that it is done.
+create function public.business_old_records_step(p_departure uuid, p_rows integer, p_seconds integer)
 returns jsonb language plpgsql security definer set search_path = '' as $fn$
 declare
-  r record;
+  r public.business_old_records;
   v jsonb;
   v_person uuid;
-  v_state text := 'nothing';
 begin
-  insert into public.business_old_records (departure_id, asks_at)
-  select d.id, public.business_old_records_after(d.released_at) from public.business_departures d
-   where d.released_at is not null and d.ended_at is null and (public.business_old_records_departure(d.business_id)).id = d.id
-     and public.business_old_records_after(d.released_at) - public.business_old_records_notice() <= now()
-  on conflict do nothing;
-  for r in select x.departure_id from public.business_old_records x
-            where x.told_at is null and x.agreed_at is null and x.asks_at - public.business_old_records_notice() <= now() loop
-    perform public.business_old_records_push(r.departure_id, 'question');
-  end loop;
-  for r in select x.departure_id from public.business_old_records x where x.goes_at <= now() and x.began_at is null order by x.goes_at loop
-    begin
-      if public.business_old_records_begin(r.departure_id) then v_state := 'began'; end if;
-    exception when sqlstate 'DKR25' or sqlstate 'DKR26' or lock_not_available or deadlock_detected or integrity_constraint_violation then
-      -- the server is busy: the next minute tries again, and the next business is not kept waiting
-      update public.business_old_records set trouble = sqlerrm where departure_id = r.departure_id;
-    end;
-  end loop;
-  select * into r from public.business_old_records x where x.began_at is not null and x.done_at is null
-   order by x.trouble is not null, x.modified_datetime, x.departure_id limit 1 for update skip locked;
-  if r.departure_id is null then return jsonb_build_object('state', v_state); end if;
+  select * into r from public.business_old_records x where x.departure_id = p_departure;
   if r.rows_gone_at is null then
     v := public.business_records_piece(r.rooms, p_rows, clock_timestamp() + make_interval(secs => p_seconds));
     update public.business_old_records set rows_gone = rows_gone + (v ->> 'gone')::bigint, trouble = case when (v ->> 'gone')::bigint = 0 then v ->> 'trouble' end,
@@ -693,8 +800,7 @@ begin
     -- a person of the directory goes when no account, no other business and nothing else names them any more
     foreach v_person in array coalesce(r.people, '{}') loop
       begin
-        delete from public.directory_people p where p.id = v_person and not exists (select 1 from public.members m where m.person_id = p.id)
-           and not exists (select 1 from public.suppliers s where s.person_id = p.id) and not exists (select 1 from public.profiles f where f.person_id = p.id);
+        if not public.business_person_named(v_person) then delete from public.directory_people p where p.id = v_person; end if;
       exception when foreign_key_violation then null;
       end;
     end loop;
@@ -710,6 +816,49 @@ begin
   update public.business_old_records set people = null, trouble = null, done_at = now() where departure_id = r.departure_id;
   perform public.business_move_note('old_records_gone', jsonb_build_object('departure', r.departure_id));
   return jsonb_build_object('state', 'done');
+end
+$fn$;
+-- One short call: tells whoever has to be told, begins what is due, and takes the next piece of one business. Each business stands in a
+-- block of its own: an error nobody expected undoes only its piece, the triggers it switched off included, and is noted by its code.
+create function public.business_old_records_go(p_rows integer default 5000, p_seconds integer default 3)
+returns jsonb language plpgsql security definer set search_path = '' as $fn$
+declare
+  r record;
+  v_state text := 'nothing';
+begin
+  insert into public.business_old_records (departure_id, asks_at)
+  select d.id, public.business_old_records_after(d.released_at) from public.business_departures d
+   where d.released_at is not null and d.ended_at is null and (public.business_old_records_departure(d.business_id)).id = d.id
+     and public.business_old_records_after(d.released_at) - public.business_old_records_notice() <= now()
+  on conflict do nothing;
+  for r in select x.departure_id from public.business_old_records x
+            where x.told_at is null and x.agreed_at is null and x.asks_at - public.business_old_records_notice() <= now() loop
+    begin
+      perform public.business_old_records_push(r.departure_id, 'question');
+    exception when others then
+      update public.business_old_records set trouble = 'error: ' || sqlstate where departure_id = r.departure_id;
+    end;
+  end loop;
+  for r in select x.departure_id from public.business_old_records x where x.goes_at <= now() and x.began_at is null order by x.goes_at loop
+    begin
+      if public.business_old_records_begin(r.departure_id) then v_state := 'began'; end if;
+    exception
+      when sqlstate 'DKR25' or sqlstate 'DKR26' or lock_not_available or deadlock_detected then
+        -- the server is busy: the next minute tries again, and the next business is not kept waiting
+        update public.business_old_records set trouble = 'busy' where departure_id = r.departure_id;
+      when others or query_canceled then
+        update public.business_old_records set trouble = 'error: ' || sqlstate where departure_id = r.departure_id;
+    end;
+  end loop;
+  select x.departure_id into r from public.business_old_records x where x.began_at is not null and x.done_at is null
+   order by x.trouble is not null, x.modified_datetime, x.departure_id limit 1 for update skip locked;
+  if r.departure_id is null then return jsonb_build_object('state', v_state); end if;
+  begin
+    return public.business_old_records_step(r.departure_id, p_rows, p_seconds);
+  exception when others or query_canceled then
+    update public.business_old_records set trouble = 'error: ' || sqlstate where departure_id = r.departure_id;
+    return jsonb_build_object('state', 'trouble');
+  end;
 end
 $fn$;
 -- a job of some hours of the night runs again after a day at the latest
@@ -742,6 +891,20 @@ revoke execute on function public.business_shared_left(uuid, uuid, uuid[]) from 
 comment on function public.business_shared_left(uuid, uuid, uuid[]) is 'Whether a record of two businesses goes: only when none of the two stays.';
 revoke execute on function public.business_records_unjudged() from public, anon, authenticated, service_role;
 comment on function public.business_records_unjudged() is 'The tables nobody decided about: while there is one, nothing is deleted.';
+revoke execute on function public.business_keys_judged() from public, anon, authenticated, service_role;
+comment on function public.business_keys_judged() is 'The keys through which a partner or a person loses something with a business that moved, each with the reason.';
+revoke execute on function public.business_keys_unjudged() from public, anon, authenticated, service_role;
+comment on function public.business_keys_unjudged() is 'The keys nobody decided about through which a table that stays would lose something: while there is one, nothing is deleted.';
+revoke execute on function public.business_keys_reached(uuid[]) from public, anon, authenticated, service_role;
+comment on function public.business_keys_reached(uuid[]) is 'The keys nobody decided about by which a row of another business would be changed: while there is one, nothing is deleted.';
+revoke execute on function public.business_people_of(uuid[]) from public, anon, authenticated, service_role;
+comment on function public.business_people_of(uuid[]) is 'The people of the directory whom the records of a business name.';
+revoke execute on function public.business_person_named(uuid) from public, anon, authenticated, service_role;
+comment on function public.business_person_named(uuid) is 'Whether any row still names a person of the directory.';
+revoke execute on function public.business_buckets_judged() from public, anon, authenticated, service_role;
+comment on function public.business_buckets_judged() is 'Every place for files, and whether its files go with a business that moved.';
+revoke execute on function public.business_buckets_unjudged() from public, anon, authenticated, service_role;
+comment on function public.business_buckets_unjudged() is 'The places for files nobody decided about: while there is one, nothing is deleted.';
 revoke execute on function public.business_records_order() from public, anon, authenticated, service_role;
 comment on function public.business_records_order() is 'The tables whose rows go, children before parents.';
 revoke execute on function public.business_records_triggers_off(text, text[]) from public, anon, authenticated, service_role;
@@ -802,6 +965,8 @@ comment on function public.business_old_files(uuid[]) is 'The stored files of a 
 revoke execute on function public.business_old_files_claim_v1(integer) from public, anon, authenticated;
 grant execute on function public.business_old_files_claim_v1(integer) to service_role;
 comment on function public.business_old_files_claim_v1(integer) is 'For the maintenance function alone: the files of a deleted business that are still in the store.';
+revoke execute on function public.business_old_records_step(uuid, integer, integer) from public, anon, authenticated, service_role;
+comment on function public.business_old_records_step(uuid, integer, integer) is 'The next piece of one business whose deletion has begun.';
 revoke execute on function public.business_old_records_go(integer, integer) from public, anon, authenticated;
 grant execute on function public.business_old_records_go(integer, integer) to service_role;
 comment on function public.business_old_records_go(integer, integer) is 'The nightly job: one short step of asking and deleting.';

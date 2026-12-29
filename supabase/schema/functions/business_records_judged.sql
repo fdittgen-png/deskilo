@@ -13,7 +13,10 @@ AS $function$
     ('privacy_notices', 'space_id = any ($1)', 'names the business in another column'),
     ('trace_timings', 'space_id = any ($1)', 'names the business in another column'),
     ('workspace_templates', 'owner_workspace_id = any ($1)', 'names the business in another column'),
-    ('workspace_template_audiences', 'target_workspace_id = any ($1)', 'whom a template is offered to'),
+    ('workspace_template_audiences', 'target_workspace_id = any ($1) or template_id in (select id from public.workspace_templates where owner_workspace_id = any ($1))', 'whom a template is offered to: the offer goes with the template'),
+    ('workspace_template_grants', 'template_id in (select id from public.workspace_templates where owner_workspace_id = any ($1))', 'an offer to a person: it goes with the template'),
+    ('privacy_notice_acknowledgments', 'notice_id in (select id from public.privacy_notices where space_id = any ($1))', 'a person read a notice of this business: it goes with the notice, the new server has its own'),
+    ('push_endpoints', 'member_id in (select id from public.members where workspace_id = any ($1))', 'where a device is told about this business; the same device keeps its other rows'),
     ('badge_auth_attempts', 'workspace_id = any ($1) or kiosk_workspace_id = any ($1)', 'names the business in two columns'),
     ('conversation_participants', 'conversation_id in (select id from public.conversations where workspace_id = any ($1))', 'behind its parent'),
     ('member_employment', 'member_id in (select id from public.members where workspace_id = any ($1))', 'behind its parent'),
@@ -51,8 +54,8 @@ AS $function$
     'me_calendar_feeds', 'me_function_preferences', 'me_meeting_guests', 'me_meetings', 'member_column_decisions',
     'membership_fact_outbox', 'membership_fact_state', 'membership_facts', 'membership_snapshot_outbox',
     'membership_snapshot_pages', 'membership_snapshot_watermarks', 'payment_reconciliation_schedule', 'personal_export_tables',
-    'personal_invoice_group_items', 'personal_invoice_groups', 'platform_admins', 'presence', 'privacy_notice_acknowledgments',
-    'profile_birthdays', 'profiles', 'public_directory_sources', 'public_person_cards', 'push_config', 'push_endpoints',
+    'personal_invoice_group_items', 'personal_invoice_groups', 'platform_admins', 'presence',
+    'profile_birthdays', 'profiles', 'public_directory_sources', 'public_person_cards', 'push_config',
     'session_variants', 'setting_definitions', 'stock_location_kinds', 'stock_reasons', 'stock_units', 'tax_reference',
-    'template_field_entries', 'trace_reports', 'workspace_creation_requests', 'workspace_template_grants']) t
+    'template_field_entries', 'trace_reports', 'workspace_creation_requests']) t
 $function$

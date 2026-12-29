@@ -214,6 +214,20 @@ Deno.test("the files of a deleted business go bucket by bucket, and one that fai
   assertEquals([body.candidates, body.removed, body.failures], [2, 1, 1]);
 });
 
+Deno.test("the second of three files fails: the third goes all the same, and one is left for the next night", async () => {
+  const fake = fakeService({
+    claim: [{
+      lease_token: "t",
+      files: [{ bucket: "bank-statements", name: "b/one.csv" }, { bucket: "floor-plans", name: "b/two.png" }, { bucket: "invoice-originals", name: "b/three.pdf" }],
+    }],
+    remove: (paths) => ({ data: [], error: paths[0].endsWith("two.png") ? "down" : null }),
+  });
+  const { body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
+  assertEquals(fake.removals.length, 3);
+  assertEquals([body.candidates, body.removed, body.failures], [3, 2, 1]);
+  assertEquals(finish(fake)!.p_failures, [{ item: "b/two.png", reason: "remove_failed" }]);
+});
+
 Deno.test("another run holds the files: nothing is removed", async () => {
   const fake = fakeService({ claim: [] });
   const { body } = await run(fake, { [MAINTENANCE_SECRET_HEADER]: SECRET }, "old-records-files");
