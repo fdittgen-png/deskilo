@@ -4,6 +4,7 @@
 // editor edits with the settings it keeps against its group, the dimensions and variants of an item, its supplier
 // articles, where it stands in its group, the variants a sheet offers, whether its pieces carry a tag each, and the
 // stock side of a put-away. The screens ask for what they show; the ports (Supabase or the Demo) are called here.
+import '../../../core/ids/request_id.dart';
 import '../../../core/trace/guarded.dart';
 import '../domain/group_unit_defaults.dart';
 import '../domain/item_groups.dart';
@@ -68,6 +69,13 @@ class StockReads {
   /// The settings of an item with where each comes from, as a list of one; empty where the business has no groups.
   Future<List<ItemEffective>> settingsInForce(String workspaceId, String itemId) async => [?await _groups?.effective(workspaceId, itemId)];
 
+  /// What moving the item to the group [to] (null: out of its group) would change; nothing is saved.
+  Future<GroupAssigned> groupMove(String workspaceId, String itemId, String? to) async {
+    final item = await _config.item(workspaceId, itemId) ?? (throw StateError('the item is not there any more'));
+    final groups = _groups ?? (throw StateError('the item groups are not wired for this read'));
+    return groups.assign(workspaceId, requestId: newRequestId(), itemId: itemId, expectedRevision: item.revision, groupId: to, apply: false);
+  }
+
   /// #4546 -- what the item's group gives it as sale and purchase unit; nothing without groups.
   Future<GroupUnitDefaults> groupUnits(String workspaceId, String itemId) async {
     final groups = _groups;
@@ -112,6 +120,12 @@ class StockReads {
       inheritedUnit: await _groupPurchaseUnit(workspaceId, itemId),
     );
   }
+
+  /// What the suppliers of the business sell the item as, each with its buying price.
+  Future<List<SupplierItemMapping>> articlesOf(String workspaceId, String itemId) async => [
+    for (final m in await _config.mappings(workspaceId))
+      if (m.itemId == itemId) m,
+  ];
 
   /// The unit goods of the item are received in, its own or its group's; none where there are no groups or none is named.
   Future<String?> _receiveUnit(String workspaceId, String itemId) async {

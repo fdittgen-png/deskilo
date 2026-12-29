@@ -131,6 +131,8 @@ class _OrderDepositsCardState extends ConsumerState<OrderDepositsCard> {
         ? l10n.quoteDepositAwaiting
         : deposit.unpaid
         ? l10n.orderDepositOpen(format.money(deposit.dueMinor))
+        : deposit.givenUpMinor > 0
+        ? l10n.quoteDepositGivenUp(format.money(deposit.givenUpMinor))
         : l10n.quoteDepositPaid;
     final invoices = credits ? ref.watch(shownInvoicesProvider).settled : null;
     final invoice = invoices?.where((i) => i.id == deposit.invoiceId).firstOrNull;

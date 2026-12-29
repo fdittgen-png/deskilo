@@ -1752,7 +1752,7 @@ The business owes a customer money on a credit note. You record how much is paid
 
 - The rest stays open. The credit note stays in **Pay out refunds** until everything is paid back. Its page lists each part with its amount, its day and its way.
 - DesKilo records the payout; it does not send the money. Make the transfer at your bank.
-- A second person may have to approve, as set for **Refund** in [Validation rules](help:user.validation.overview). The payout counts once it is approved, and until then no other one can be entered for this credit note.
+- A second person may have to approve, as set for **Refund** in [Validation rules](help:user.validation.overview). The payout counts once it is approved, and until then no other one can be entered for this credit note. While it waits, the credit note stays in the list of what customers owe, with the payout that waits; it leaves once everything is paid back.
 - The limit **Only above this amount** counts all parts of a credit note together. A small part therefore also needs the approval once the parts reach the limit.
 
 **See also:** [Credit notes](help:user.money.invoices.credit-note) · [Keep the amount as credit](help:user.money.invoices.keep-credit)
@@ -1827,6 +1827,8 @@ Your customer accepted a quote and pays a part before you begin. That part gets 
 **What the quote says.** The quote shows **Deposit** with its amount and its invoice, which opens from there. The order lists it under **Deposits**, with its VAT. Below it stands how it is paid: not paid yet and the day it is due, partly paid and what is still due, **A payment waits for approval.**, or the day it was paid.
 
 **When it is not paid.** The rest can be invoiced only once the deposit is paid in full. Until then **Check the invoice** says what is due and offers two ways: **Record a payment**, or **Cancel the deposit invoice** with a credit note. After that you invoice the whole, or ask for another deposit. While a payment waits for approval, it has to be approved first.
+
+**When the rest of it is given up.** The customer paid a part of the deposit, and **Write off the rest** on its invoice was approved. The order then names both amounts, for example "40.00 paid, 60.00 given up", nothing is asked for any more, and the rest of the order can be invoiced. The final invoice takes off the whole deposit, not only what was paid: the part given up is a loss of your business, and the customer does not owe it again.
 
 **Give it back.** Before the rest is invoiced, issue a credit note on the deposit invoice and pay the money back. Afterwards the final invoice is credited first: everything that came back in one credit note, together with the line that takes the deposit off. Then the deposit invoice can be credited.
 
@@ -2502,7 +2504,7 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 
 **What do you do with it?** Below these fields each use of the item has a switch, and a use you switch on opens its own fields in the same form.
 
-- **I keep it in stock**: its home place.
+- **I keep it in stock**: its home place, and when it is ordered again.
 - **It has batches or a best-before date**: by lot or by expiry date, and the shelf life.
 - **In boxes or packs**: each pack with the number it holds, its price and its code.
 - **In sizes or colours**: one line for each size or colour.
@@ -2513,6 +2515,10 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 **Save** stores all of it. A new item with further uses goes on sale last. If a part is refused, the form names it, says what is saved already, and **Save** goes on from there. If you close the form before that, the item stays in the list, not on sale. A use you switch off says what the save takes away.
 
 **The price.** An item you sell needs one. If you leave it empty, the form asks: *What does it cost? Enter 0 if it is free.* With 0 the item is free of charge: the list, the item's page, the till and your public page say **Free of charge**. An invoice, a quote and a receipt show the amount.
+
+**A price the form works out.** When the group of the item has a margin, the form asks **What do you pay for one?** and fills in the price: what you pay, the margin on top, rounded up as the group says. €4.00 with a margin of 50 % gives €6.00. The line under the price says how it came about. If your business charges VAT, type what you pay before VAT: the form adds the VAT, €7.20 at 20 %, because your price includes it. If it charges none, type what you pay with VAT, because you get none of it back. What you type here only serves to work out the price and is not saved. For an item you have already, the form takes the price of your supplier where it knows exactly one, and asks you otherwise. A price you typed yourself stays, whatever you change afterwards; **Use the proposal: €6.00** puts the other one in its place. You see all this only with the right to manage services and the right to see the finances.
+
+**When it is ordered again.** Under **I keep it in stock** stands the **Reorder point**: when this many or fewer are left, the item is on the page **Reorder**. **Quantity (empty: only flag)** says how many to order then. Both belong to one site. Where your business has one site, the fields stand there at once; where it has several, choose the **Site** first, none is chosen for you. A new item takes both numbers from its group, and you can type your own. An item you have already shows what is saved for each site. If this part cannot be saved, the item is saved all the same: the form says so, and **Save** sends only what is missing. You see these fields where your business uses reorder points and you have the right to manage the stock.
 
 **What stays as it is.** Once stock has moved, you can no longer change what the item is counted in, nor its tracking. The form says since when.
 

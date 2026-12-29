@@ -42,7 +42,8 @@ String buildSettledPgtap(Map<String, Object?> fixture) {
       if (paid != null) {
         rows.writeln(
           'select pg_temp.matched($invoice, ${paid['cents']}, ${_q(paid['as']! as String)}, '
-          '${_at(paid['day'])}, ${paid['waits'] == true}, ${paid['kept'] ?? 0});',
+          '${_at(paid['day'])}, ${paid['waits'] == true}, ${paid['kept'] ?? 0}'
+          '${paid['givenUp'] == null ? '' : ', ${_at(paid['givenUp'])}'});',
         );
       }
       plan += 2;
@@ -52,6 +53,14 @@ String buildSettledPgtap(Map<String, Object?> fixture) {
           'select is(public.invoice_settled_by_payment(pg_temp.u($invoice)), ${_settledEnds.contains(c['end'])}, '
           '${_q('$name: settled by its payment')});',
         );
+    }
+    // What each figure of the one balance says, where a case names them.
+    if (c['balance'] case final Map<String, Object?> b) {
+      plan++;
+      checks.writeln(
+        "select is((select concat_ws(' ', paid, given_up, waiting) from public.invoice_balance(pg_temp.u($invoice))), "
+        "'${b['paid']} ${b['givenUp']} ${b['waiting']}', ${_q('$name: paid, given up, waiting')});",
+      );
     }
     final refunds = (c['refunds']! as List).cast<int>();
     for (final (i, note) in notes.indexed) {
@@ -98,8 +107,9 @@ returns void language sql as \$f\$
           'Settled', 'Owner', 'sig', null, 'full', 'standalone', p_at::date, p_at::date + 30, p_at,
           case when p_credits is not null then pg_temp.u(p_credits) end, p_void)
 \$f\$;
--- the match of document p_n; p_kept of it became a credit on the account
-create or replace function pg_temp.matched(p_n int, p_cents int, p_as text, p_at timestamptz, p_waits boolean, p_kept int)
+-- the match of document p_n; p_kept of it became a credit on the account, its rest was given up at p_off
+create or replace function pg_temp.matched(p_n int, p_cents int, p_as text, p_at timestamptz, p_waits boolean, p_kept int,
+                                           p_off timestamptz default null)
 returns void language plpgsql as \$f\$
 declare v_credit uuid;
 begin
@@ -107,8 +117,8 @@ begin
     insert into public.ledger_entries (workspace_id, member_id, kind, category, amount_cents, description, period)
     values (pg_temp.u(101), pg_temp.u(203), 'credit', 'adjustment', p_kept, 'Kept', '2026-03') returning id into v_credit;
   end if;
-  insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, note, status, matched_at, credit_ledger_id, by_name)
-  values (pg_temp.u(101), pg_temp.u(p_n), p_cents, p_as, 'note', case when p_waits then 'pending' else 'confirmed' end, p_at, v_credit, 'Owner');
+  insert into public.invoice_matches (workspace_id, invoice_id, paid_cents, resolution, note, status, matched_at, credit_ledger_id, by_name, writeoff_at)
+  values (pg_temp.u(101), pg_temp.u(p_n), p_cents, p_as, 'note', case when p_waits then 'pending' else 'confirmed' end, p_at, v_credit, 'Owner', p_off);
 end
 \$f\$;
 

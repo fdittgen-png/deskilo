@@ -16246,6 +16246,11 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "Un altro pagamento attende l'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "Un pagamento attende l'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.",
   "invoicePageNowRefund": "L’attività deve questo rimborso",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -17247,6 +17252,7 @@
   "@itemGroupHomeZone": {
     "description": "#4361 G12 proposals: the home zone a group proposes to an item"
   },
+  "itemGroupItemUnnamed": "Un articolo",
   "itemGroupKeyColour": "Colore del tasto rapido (#rrggbb)",
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
@@ -17286,12 +17292,15 @@
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
   },
   "itemGroupReasonDepth": "Un sottogruppo non può avere sottogruppi.",
+  "itemGroupReasonDimension": "le sue confezioni si contano in un altro tipo di unità",
   "itemGroupReasonGroupUnknown": "Questo gruppo non esiste.",
   "itemGroupReasonHasMovements": "ha già movimenti",
   "itemGroupReasonHasSubgroups": "Questo gruppo ha sottogruppi: li elimini prima.",
   "itemGroupReasonInUse": "Questo gruppo è usato da articoli: li sposti prima.",
   "itemGroupReasonNeedsSerial": "I tag per pezzo richiedono il tracciamento per pezzo.",
   "itemGroupReasonNotOverridable": "Questa impostazione non può avere un valore proprio.",
+  "itemGroupReasonOther": "il server non ha dato un motivo noto a questa versione",
+  "itemGroupReasonTagPerPiece": "ha un tag per pezzo, che richiede il tracciamento per pezzo",
   "itemGroupReceiveFactor": "Un'unità ricevuta vale (dell'unità di magazzino)",
   "@itemGroupReceiveFactor": {
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
@@ -17316,6 +17325,12 @@
   "@itemGroupRoundingNone": {
     "description": "#4361 G12 finance parameters of an item group"
   },
+  "itemGroupRowCannot": "{subject} non può cambiare: {reason}",
+  "itemGroupRowChangesHidden": "{subject} cambia; il valore è visibile solo a chi può vedere le finanze",
+  "itemGroupRowKeeps": "{subject} mantiene il proprio valore: {value}",
+  "itemGroupRowKeepsHidden": "{subject} mantiene il proprio valore",
+  "itemGroupRowsMore": "{count, plural, one{e un altro} other{e altri {count}}}",
+  "itemGroupRowsShowAll": "{count, plural, one{Mostra 1} other{Mostra tutti e {count}}}",
   "itemGroupSaleFactor": "Quanto fa una unità dell'unità di magazzino (vendita)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
@@ -17340,8 +17355,6 @@
   "@itemGroupSetOwn": {
     "description": "#4479 an item takes its own unit against its group"
   },
-  "itemGroupSkippedLine": "{item}: {parameter} ({reason})",
-  "itemGroupSkippedTitle": "Non raggiunti",
   "itemGroupSoldByWeight": "Venduto a peso",
   "itemGroupSupply": "Tipo di operazione",
   "@itemGroupSupply": {
@@ -21296,6 +21309,7 @@
   "myBusinessPayablesRefused": "Ciò che questa attività deve pagare non è accessibile.",
   "myBusinessPayablesUnavailable": "Ciò che questa attività deve pagare non ha potuto essere letto. Non significa che non vi sia nulla da pagare.",
   "myBusinessReceived": "Ricevuto, non ancora abbinato",
+  "myBusinessRefundWaits": "Rimborso in attesa di approvazione",
   "myBusinessRefunds": "Rimborsi dovuti ai clienti",
   "myBusinessRetry": "Riprovare",
   "myBusinessStillOwed": "Ancora dovuto",
@@ -22070,6 +22084,18 @@
   "orderPageTitle": "Ordine {number}",
   "orderPaymentAlreadySent": "La risposta al primo pagamento inviato è andata persa, e potrebbe essere già registrato. Ora non è stato registrato altro. Torni all'ordine e guardi i suoi pagamenti prima di registrarne un altro.",
   "orderPaymentBack": "Torna all'ordine",
+  "orderPaymentGivenUp": "{paid} pagati, {givenUp} abbuonati",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
   "orderPaymentMethodFact": "il metodo di pagamento, che è uno dei metodi dell'elenco",
   "orderPaymentMethodField": "Metodo di pagamento",
   "orderPaymentMethodFromCustomer": "Il metodo abituale del cliente. Un nuovo ordine lo prende, salvo che ne scegliate un altro.",
@@ -24411,6 +24437,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profili",
+  "projectDocumentGivenUp": "Resto abbuonato",
   "projectMilestoneAccept": "Registra accettazione",
   "projectMilestoneAccepted": "Accettato",
   "projectMilestoneAcceptedBy": "Accettato da",
@@ -26017,6 +26044,15 @@
   "quoteDepositByShare": "Una percentuale",
   "quoteDepositCredited": "{amount} sono stati accreditati.",
   "quoteDepositDiffers": "Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.",
+  "quoteDepositGivenUp": "Pagata in parte, {amount} abbuonati",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "L'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.",
   "quoteDepositInvoiceRest": "Fatturare il resto",
   "quoteDepositPaid": "Pagato.",
@@ -27127,6 +27163,10 @@
   },
   "refusalWithdrawClosed": "L’ultimo giorno per inviare qui un avviso per questo acquisto è passato.",
   "refusalWithdrawEnded": "Questo acquisto è terminato senza pagamento: non c’è nulla da cui recedere.",
+  "refusalWriteoffPaymentWaits": "Un pagamento di questa fattura attende l'approvazione. Lo approvi o lo rifiuti prima, poi potrà abbuonare il resto.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
+  },
   "regionalClock": "Orologio",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -35033,6 +35073,10 @@
   "stockItemAttentionNoPrice": "Senza prezzo",
   "stockItemCodeCheckHint": "L’ultima cifra non corrisponde alle altre. Controlli il codice o lo salvi così com’è.",
   "stockItemCodeTakenBy": "«{name}» ha già questo codice.",
+  "stockItemCost": "Quanto paga per un pezzo?",
+  "stockItemCostHelp": "IVA inclusa. Serve solo a calcolare il prezzo e non viene salvato.",
+  "stockItemCostHelpNet": "IVA esclusa. Serve solo a calcolare il prezzo e non viene salvato.",
+  "stockItemCostSeveral": "Questo articolo ha più prezzi di acquisto. Inserisca quello da cui si calcola il prezzo.",
   "stockItemEditDetails": "Modifica l’articolo",
   "stockItemEditGroup": "Modifica il gruppo",
   "stockItemEditGroupValues": "Etichetta e valori del gruppo",
@@ -35054,6 +35098,8 @@
   "stockItemFormStockBy": "Unità, codice a barre, ubicazione, unità di vendita e se l’articolo si vende o si acquista sono modificati da chi ha il permesso «{permission}».",
   "stockItemGone": "Questo articolo non esiste più in questa azienda.",
   "stockItemGroupFinances": "Questo gruppo cambia il prezzo a cui si vende l’articolo. Può sceglierlo solo chi ha i permessi «{services}» e «{finances}».",
+  "stockItemGroupMoveChanges": "{count, plural, =0{Il cambio di gruppo non modifica alcuna impostazione.} one{Il cambio di gruppo modifica 1 impostazione.} other{Il cambio di gruppo modifica {count} impostazioni.}}",
+  "stockItemGroupMoveShow": "Mostra che cosa cambia",
   "stockItemGroupMoved": "«{group}» è stato modificato o eliminato nel frattempo. Non è stato salvato nulla. Ciò che ha scritto è ancora qui e i valori del gruppo sono stati riletti. Li controlli e salvi di nuovo.",
   "stockItemGroupOnly": "Impostato solo nel gruppo: {values}",
   "stockItemGroupRateGone": "L’aliquota IVA che questo articolo prende dal suo gruppo non è più in uso. Scelga un’aliquota qui o la cambi nel gruppo.",
@@ -35078,12 +35124,20 @@
   "stockItemPartItem": "il nuovo articolo",
   "stockItemPartOnSale": "la messa in vendita",
   "stockItemPartPurchaseUnit": "unità di acquisto",
+  "stockItemPartReorder": "punto di riordino",
   "stockItemPartSaleUnit": "unità di vendita",
   "stockItemPartService": "nome, prezzo, aliquota IVA e descrizione",
   "stockItemPartSettings": "unità, codice a barre e se si vende o si acquista",
   "stockItemPartVariants": "taglie e colori",
   "stockItemPlacesTitle": "Dove si trova",
   "stockItemPriceAsk": "Quanto costa? Inserisca 0 se è gratuito.",
+  "stockItemPriceEnding": "{sentence}, arrotondato per finire in {ending}",
+  "stockItemPriceFrom": "Da {cost} con un margine del {margin}",
+  "stockItemPriceFromNet": "Da {cost} IVA esclusa con un margine del {margin} e IVA del {rate}",
+  "stockItemPriceRounded": "{sentence}, arrotondato a {step}",
+  "stockItemPriceUse": "Usa la proposta: {price}",
+  "stockItemReorderHelp": "Quando ne restano tanti o meno, l'articolo è nell'elenco di ciò che va ordinato.",
+  "stockItemReorderNow": "Salvato ora: {quantity}",
   "stockItemSectionGroupTags": "Gruppo e tag",
   "stockItemSectionOverview": "Panoramica",
   "stockItemSectionStock": "Magazzino",

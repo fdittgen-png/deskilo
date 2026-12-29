@@ -40,5 +40,9 @@
   "refusalOrderDepositUnpaid": "A deposit invoice of this order is still unpaid. Record the payment on that invoice.",
   "@refusalOrderDepositUnpaid": {
     "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
+  },
+  "refusalWriteoffPaymentWaits": "A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
   }
 }

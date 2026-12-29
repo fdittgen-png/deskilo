@@ -91,7 +91,7 @@ void main() {
       _invoice('I2', 8000),
       _invoice('I3', 20000),
       _invoice('I4', 10000),
-      _invoice('I5', 10000, settledBy: 'id-SETTLEMENT'),
+      _invoice('I5', 10000),
     ]);
     bank = FakeBankStatementRepository(money: money, today: DateTime.utc(2026, 10, 26));
     commands = BankImportCommands(bank);
@@ -125,6 +125,8 @@ void main() {
     await match(4, 'I3', MatchResolution.underAccepted, 'second part');
     await match(5, 'I4', MatchResolution.exact);
     await match(6, 'I5', MatchResolution.exact);
+    // paid first and carried by a settlement afterwards: a settled invoice takes no payment
+    money.invoices[4] = _invoice('I5', 10000, settledBy: 'id-SETTLEMENT');
   });
 
   test('undone: the invoice is open again, the payment stays, and the '

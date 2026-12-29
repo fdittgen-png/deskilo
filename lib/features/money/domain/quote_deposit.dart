@@ -20,6 +20,9 @@ enum QuoteDepositState {
   awaitingApproval('awaiting_approval'),
   paid('paid'),
 
+  /// A part came in and [QuoteDeposit.givenUpCents], the rest, was given up.
+  givenUp('given_up'),
+
   /// A word of a newer server: the page then says nothing about the payment.
   unknown('');
 
@@ -47,6 +50,7 @@ class QuoteDeposit {
     required this.state,
     this.percent,
     this.creditedCents = 0,
+    this.givenUpCents = 0,
     this.askedOn,
     this.dueOn,
     this.paidOn,
@@ -61,6 +65,7 @@ class QuoteDeposit {
     vatCents: r.integer('vat_minor'),
     currency: r.stringOr('currency'),
     creditedCents: r.intOrNull('credited_minor') ?? 0,
+    givenUpCents: r.intOrNull('given_up_minor') ?? 0,
     dueCents: r.integer('due_minor'),
     state: QuoteDepositState.of(r.stringOr('state')),
     askedOn: r.dateTimeOrNull('asked_on'),
@@ -85,6 +90,9 @@ class QuoteDeposit {
 
   /// What credit notes gave back of it so far.
   final int creditedCents;
+
+  /// What of it was given up: neither paid nor asked for any more.
+  final int givenUpCents;
 
   /// What confirmed money still leaves open.
   final int dueCents;

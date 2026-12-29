@@ -36,11 +36,9 @@ begin
   union all
   -- the words of customer_order_payment, for an invoice of the work too
   select 'invoice',i.id,i.number,(i.issued_at at time zone zone_name)::date,coalesce(public.kpi_invoice_net(i.vat_totals),i.total_cents),i.currency,
-    case when i.voided_at is not null then 'void' when c.credited>0 and i.total_cents<=c.credited then 'credited' when i.total_cents<=c.credited then 'paid'
-     when m.status='confirmed' and (m.resolution<>'under_accepted' or m.writeoff_at is not null or m.paid_cents>=i.total_cents-c.credited) then 'paid'
-     when m.status='confirmed' and m.paid_cents>0 then 'partly' else 'unpaid' end,i.order_id,i.created_datetime,2
-   from issued i left join public.invoice_matches m on m.invoice_id=i.id
-    cross join lateral (select coalesce(-sum(n.total_cents),0) credited from public.invoices n where n.workspace_id=w and n.credit_of_invoice_id=i.id and n.voided_at is null) c
+    case when i.voided_at is not null then 'void' when b.total-b.paid-b.given_up>0 then case when b.paid>0 then 'partly' else 'unpaid' end
+     when b.credited>0 and b.total<=0 then 'credited' when b.given_up>0 then 'given_up' else 'paid' end,i.order_id,i.created_datetime,2
+   from issued i cross join lateral public.invoice_balance(i.id) b
   union all
   select 'credit_note',n.id,n.number,(n.issued_at at time zone zone_name)::date,coalesce(public.kpi_invoice_net(n.vat_totals),n.total_cents),n.currency,
     case when n.voided_at is not null then 'void' end,i.id,n.created_datetime,3

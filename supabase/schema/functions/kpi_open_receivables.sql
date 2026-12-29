@@ -12,19 +12,11 @@ begin
   perform public.require_overview_functions(p_workspace_id, array['invoicing']);
   return public.overview_money_figure('sales.open_receivables', p_from, p_to, v_scope, (
     select jsonb_agg(jsonb_build_object('currency', t.currency, 'amount_minor', t.amount::text, 'count', t.n))
-      -- The sum of the customers' page (still due, and what waits for a confirmation), without the rest that page asks
-      -- of every invoice for its lists: one question less for each of some thousand invoices.
+      -- The sum of the customers' page: what may still be collected and what waits, by the one rule of an invoice's balance.
       from (with o as materialized (
-                    select i.currency, public.invoice_still_due_cents(i.id) as still_due,
-                           coalesce(p.pending, 0) + case when m.status = 'pending' and not coalesce(p.of_match, false)
-                                                         then coalesce(m.paid_cents, 0) else 0 end as awaiting
+                    select i.currency, b.to_collect as still_due, b.waiting as awaiting
                       from public.invoices i
-                      left join lateral (select x.status, x.paid_cents, x.event_id from public.invoice_matches x
-                                          where x.invoice_id = i.id order by x.matched_at desc limit 1) m on true
-                      left join lateral (select sum(y.amount_cents) filter (where e.status = 'pending') as pending,
-                                                bool_or(y.event_id = m.event_id) as of_match
-                                           from public.invoice_match_payments y join public.events e on e.id = y.event_id
-                                          where y.invoice_id = i.id) p on true
+                     cross join lateral public.invoice_balance(i.id) b
                      where i.workspace_id = p_workspace_id and i.voided_at is null
                        and i.settled_by_invoice_id is null and i.total_cents >= 0)
             select o.currency, sum(o.still_due + o.awaiting) as amount, count(*) as n

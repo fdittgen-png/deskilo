@@ -2,7 +2,7 @@
 -- An order shows the state of its payment (1248), read from the payments applied to its invoice, never from a flag of
 -- its own: `none` while the order has no invoice, `unpaid` with what is open, `partly` with what was paid and what is
 -- open, `paid`; a payment undone takes the order back to the state before it. An issuer without the right to read the
--- finances reads the same state, and only it: the state, the invoice, what was paid and what is open, as the invoice
+-- finances reads the same state, and only it: the state, the invoice, what was paid, given up and is open, as the invoice
 -- list gives them. A coworker reads nothing. A cancelled invoice is `void` and owes nothing; a credit note that stands
 -- reduces what is owed, `credited` once it reaches the total; a cancelled credit note does not count. Rolled back.
 begin;
@@ -93,7 +93,7 @@ end $setup$;
 
 -- ── PM-5: no invoice, unpaid, partly, a payment undone, paid ──
 select is(pg_temp.payment(1, current_setting('op.order')),
-  '{"state": "none", "invoice_id": null, "paid_minor": 0, "open_minor": 0, "advance_minor": 0, "advance_pending_minor": 0,
+  '{"state": "none", "invoice_id": null, "paid_minor": 0, "open_minor": 0, "given_up_minor": 0, "advance_minor": 0, "advance_pending_minor": 0,
     "advances": [], "deposits": [], "deposits_apply": false, "deposits_missing": [], "deposits_none_reason": null}'::jsonb,
   'a draft order has no invoice: its payment is none');
 do $confirm$
@@ -150,8 +150,8 @@ select is((select count(*)::int from public.customer_orders o, public.customer_o
 select is(pg_temp.payment(2, current_setting('op.order')), pg_temp.payment(1, current_setting('op.order')),
   'an issuer who may not read the finances reads the same payment as the owner');
 select is((select string_agg(k, ',' order by k) from jsonb_object_keys(pg_temp.payment(2, current_setting('op.order'))) k),
-  'advance_minor,advance_pending_minor,advances,deposits,deposits_apply,deposits_missing,deposits_none_reason,invoice_id,open_minor,paid_minor,state',
-  'and only the state, the invoice, the two amounts and what was paid in advance');
+  'advance_minor,advance_pending_minor,advances,deposits,deposits_apply,deposits_missing,deposits_none_reason,given_up_minor,invoice_id,open_minor,paid_minor,state',
+  'and only the state, the invoice, the three amounts and what was paid in advance');
 select is((pg_temp.run_as(2, format($s$select count(*)::text from public.invoice_matches where invoice_id = %L$s$,
   current_setting('op.invoice')))), '1', 'what the invoice list reads to that issuer: the invoice''s match');
 select alike(pg_temp.payment(3, current_setting('op.order')) #>> '{}', 'ERR %', 'a coworker reads no order and no payment');

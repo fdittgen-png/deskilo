@@ -31878,6 +31878,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'On hold: no reminder goes out until you release it';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.';
+
+  @override
   String get invoicePageNowRefund => 'The business owes this refund';
 
   @override
@@ -33171,6 +33179,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupHomeZone => 'Default home zone';
 
   @override
+  String get itemGroupItemUnnamed => 'An item';
+
+  @override
   String get itemGroupKeyColour => 'Quick-key colour (#rrggbb)';
 
   @override
@@ -33251,6 +33262,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupReasonDepth => 'A sub-group cannot have sub-groups.';
 
   @override
+  String get itemGroupReasonDimension =>
+      'its packs are counted in another kind of unit';
+
+  @override
   String get itemGroupReasonGroupUnknown => 'This group does not exist.';
 
   @override
@@ -33273,6 +33288,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'This setting cannot be given its own value.';
 
   @override
+  String get itemGroupReasonOther =>
+      'the server gave no reason this version knows';
+
+  @override
+  String get itemGroupReasonTagPerPiece =>
+      'it has a tag per piece, which needs tracking by piece';
+
+  @override
   String get itemGroupReceiveFactor =>
       'One received unit makes (of the inventory unit)';
 
@@ -33292,6 +33315,48 @@ class AppLocalizationsEn extends AppLocalizations {
   String get itemGroupRoundingNone => 'No rounding';
 
   @override
+  String itemGroupRowCannot(String subject, String reason) {
+    return '$subject cannot change: $reason';
+  }
+
+  @override
+  String itemGroupRowChangesHidden(String subject) {
+    return '$subject changes; the value is shown only to people who may see the finances';
+  }
+
+  @override
+  String itemGroupRowKeeps(String subject, String value) {
+    return '$subject keeps its own: $value';
+  }
+
+  @override
+  String itemGroupRowKeepsHidden(String subject) {
+    return '$subject keeps its own value';
+  }
+
+  @override
+  String itemGroupRowsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'and $count more',
+      one: 'and 1 more',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemGroupRowsShowAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show all $count',
+      one: 'Show 1',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get itemGroupSaleFactor =>
       'What one of it makes of the inventory unit (sale)';
 
@@ -33309,14 +33374,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get itemGroupSetOwn => 'Set its own';
-
-  @override
-  String itemGroupSkippedLine(String item, String parameter, String reason) {
-    return '$item: $parameter ($reason)';
-  }
-
-  @override
-  String get itemGroupSkippedTitle => 'Not reached';
 
   @override
   String get itemGroupSoldByWeight => 'Sold by weight';
@@ -41361,6 +41418,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myBusinessReceived => 'Received, not yet matched';
 
   @override
+  String get myBusinessRefundWaits => 'Payout waits for approval';
+
+  @override
   String get myBusinessRefunds => 'Refunds due to customers';
 
   @override
@@ -43040,6 +43100,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Back to the order';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid paid, $givenUp given up';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -48637,6 +48702,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesTitle => 'Profiles';
 
   @override
+  String get projectDocumentGivenUp => 'Rest given up';
+
+  @override
   String get projectMilestoneAccept => 'Record acceptance';
 
   @override
@@ -51930,6 +51998,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Paid in part, $amount given up';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -55583,6 +55656,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'This purchase ended unpaid: there is nothing to withdraw from.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.';
 
   @override
   String get regionalClock => 'Clock';
@@ -70511,6 +70588,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => 'What do you pay for one?';
+
+  @override
+  String get stockItemCostHelp =>
+      'With VAT. This only serves to work out the price and is not saved.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'Before VAT. This only serves to work out the price and is not saved.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'This item has several buying prices. Type the one the price is worked out from.';
+
+  @override
   String get stockItemEditDetails => 'Edit item';
 
   @override
@@ -70586,6 +70678,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String stockItemGroupFinances(String services, String finances) {
     return 'This group changes what the item is sold for. Only someone who may “$services” and “$finances” can choose it.';
   }
+
+  @override
+  String stockItemGroupMoveChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Changing the group changes $count settings.',
+      one: 'Changing the group changes 1 setting.',
+      zero: 'Changing the group changes no setting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockItemGroupMoveShow => 'Show what changes';
 
   @override
   String stockItemGroupMoved(String group) {
@@ -70669,6 +70776,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemPartPurchaseUnit => 'purchase unit';
 
   @override
+  String get stockItemPartReorder => 'reorder point';
+
+  @override
   String get stockItemPartSaleUnit => 'sale unit';
 
   @override
@@ -70686,6 +70796,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemPriceAsk => 'What does it cost? Enter 0 if it is free.';
+
+  @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, rounded to end in $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'From $cost with $margin margin';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'From $cost before VAT with $margin margin and $rate VAT';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, rounded to $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Use the proposal: $price';
+  }
+
+  @override
+  String get stockItemReorderHelp =>
+      'When this many or fewer are left, the item is on the list of what to order.';
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Stored now: $quantity';
+  }
 
   @override
   String get stockItemSectionGroupTags => 'Group and tags';

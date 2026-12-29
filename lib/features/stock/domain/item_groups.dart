@@ -8,7 +8,10 @@
 // applies, with one request id per sheet and the revision it read.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import 'item_group_preview.dart';
+
 export 'item_group_params.dart';
+export 'item_group_preview.dart';
 
 /// The parameters this version edits, in the order a sheet shows them.
 const itemGroupEditable = [
@@ -126,7 +129,7 @@ class SkippedItem {
 
 /// The answer to a group save (or its preview).
 class GroupSaved {
-  const GroupSaved({required this.groupId, required this.revision, required this.created, required this.applied, required this.items, required this.impact, required this.skipped});
+  const GroupSaved({required this.groupId, required this.revision, required this.created, required this.applied, required this.items, required this.impact, required this.skipped, this.rows = const []});
 
   final String groupId;
   final int revision;
@@ -135,6 +138,9 @@ class GroupSaved {
   final int items;
   final Map<String, GroupImpact> impact;
   final List<SkippedItem> skipped;
+
+  /// The items by name, where this is a preview: at most two hundred lines.
+  final List<GroupPreviewRow> rows;
 
   factory GroupSaved.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'item_group_save');
@@ -159,6 +165,7 @@ class GroupSaved {
       items: r.intOrNull('items') ?? 0,
       impact: impact,
       skipped: skipped,
+      rows: groupPreviewRows(json),
     );
   }
 }
@@ -238,12 +245,15 @@ class ItemEffective {
 
 /// The answer to moving an item into or out of a group (or its preview).
 class GroupAssigned {
-  const GroupAssigned({required this.applied, required this.affected, required this.skipped, required this.unchanged});
+  const GroupAssigned({required this.applied, required this.affected, required this.skipped, required this.unchanged, this.rows = const []});
 
   final bool applied;
   final int affected;
   final List<SkippedItem> skipped;
   final bool unchanged;
+
+  /// What happens to each setting of the item, where this is a preview.
+  final List<GroupPreviewRow> rows;
 
   factory GroupAssigned.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'item_group_assign');
@@ -256,6 +266,7 @@ class GroupAssigned {
       affected: r.intOrNull('affected') ?? 0,
       skipped: skipped,
       unchanged: r.boolOr('unchanged', fallback: false),
+      rows: groupPreviewRows(json),
     );
   }
 }

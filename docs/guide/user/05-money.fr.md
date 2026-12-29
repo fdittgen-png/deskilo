@@ -1752,7 +1752,7 @@ L'entreprise doit de l'argent à un client sur un avoir. Vous enregistrez combie
 
 - Le reste demeure ouvert. L'avoir reste dans **Rembourser les avoirs** jusqu'à ce que tout soit remboursé. Sa page cite chaque partie avec son montant, son jour et son mode.
 - DesKilo enregistre le remboursement, mais n'envoie pas l'argent. Faites le virement auprès de votre banque.
-- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](help:user.validation.overview). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir.
+- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](help:user.validation.overview). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir. En attendant, l'avoir reste dans la liste de ce que doivent les clients, avec le remboursement qui attend ; il la quitte une fois tout remboursé.
 - Le seuil **Seulement au-delà de ce montant** compte toutes les parties d'un avoir ensemble. Même une petite partie demande donc la validation dès que les parties atteignent le seuil.
 
 **Voir aussi:** [Avoirs](help:user.money.invoices.credit-note) · [Garder le montant en crédit](help:user.money.invoices.keep-credit)
@@ -1827,6 +1827,8 @@ Votre client a accepté un devis et règle une partie avant que vous commenciez.
 **Ce que dit le devis.** Le devis montre **Acompte** avec son montant et sa facture, qui s'ouvre de là. La commande le liste sous **Acomptes**, avec sa TVA. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, **Un paiement attend une validation.** ou le jour du paiement.
 
 **S'il n'est pas payé.** Le reste ne peut être facturé qu'une fois l'acompte entièrement payé. D'ici là, **Vérifier la facture** dit ce qui reste dû et propose deux issues : **Enregistrer un paiement**, ou **Annuler la facture d’acompte** par un avoir. Ensuite vous facturez le tout, ou vous demandez un nouvel acompte. Si un paiement attend une validation, il doit d'abord être validé.
+
+**Quand son reste est abandonné.** Le client a payé une partie de l'acompte, et **Passer le reste en perte** sur sa facture a été validé. La commande nomme alors les deux montants, par exemple « 40,00 payés, 60,00 abandonnés », plus rien n'est réclamé et le reste de la commande peut être facturé. La facture finale déduit l'acompte entier, pas seulement ce qui a été payé : la part abandonnée est une perte de votre entreprise, le client ne la doit plus.
 
 **Le rendre.** Tant que le reste n'est pas facturé, émettez un avoir sur la facture d'acompte et remboursez l'argent. Ensuite, la facture finale est créditée d'abord : tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l'acompte. La facture d'acompte peut alors être créditée.
 
@@ -2502,7 +2504,7 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 
 **Qu’en faites-vous ?** Sous ces champs, chaque usage de l’article a un interrupteur. Un usage que vous activez ouvre ses champs dans le même formulaire.
 
-- **Je le garde en stock** : sa place habituelle.
+- **Je le garde en stock** : sa place habituelle, et quand il est commandé de nouveau.
 - **Il a des lots ou une date limite** : par lot ou par date, et la durée de conservation.
 - **En cartons ou en paquets** : chaque paquet avec sa quantité, son prix et son code.
 - **En tailles ou en couleurs** : une ligne par taille ou couleur.
@@ -2513,6 +2515,10 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 **Enregistrer** enregistre le tout. Un nouvel article avec d’autres usages est mis en vente en dernier. Si une partie est refusée, le formulaire la nomme et dit ce qui est déjà enregistré ; **Enregistrer** reprend à cet endroit. Si vous fermez le formulaire avant, l’article reste dans la liste, sans être en vente. Un usage désactivé dit ce que l’enregistrement retire.
 
 **Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.
+
+**Un prix calculé par le formulaire.** Quand le groupe de l’article a une marge, le formulaire demande **Combien payez-vous pour une unité ?** et remplit le prix : ce que vous payez, plus la marge, arrondi vers le haut comme le dit le groupe. 4,00 € avec une marge de 50 % donnent 6,00 €. La ligne sous le prix dit d’où il vient. Si votre entreprise facture la TVA, saisissez ce que vous payez hors TVA : le formulaire ajoute la TVA, soit 7,20 € à 20 %, car votre prix la comprend. Si elle n’en facture pas, saisissez ce que vous payez TVA comprise, car vous n’en récupérez rien. Ce que vous saisissez ici sert uniquement à calculer le prix et n’est pas enregistré. Pour un article que vous avez déjà, le formulaire prend le prix de votre fournisseur quand il en connaît un seul, sinon il vous le demande. Un prix que vous avez saisi vous-même reste, quoi que vous changiez ensuite ; **Utiliser la proposition : 6,00 €** met l’autre à sa place. Vous ne voyez tout cela qu’avec le droit de gérer les services et le droit de voir les finances.
+
+**Quand il est commandé de nouveau.** Sous **Je le garde en stock** se trouve le **Seuil de réapprovisionnement** : quand il en reste autant ou moins, l’article est sur la page **Réapprovisionnement**. **Quantité (vide : signaler seulement)** dit combien en commander alors. Les deux valent pour un site. Si votre entreprise n’en a qu’un, les champs sont là tout de suite ; si elle en a plusieurs, choisissez d’abord le **Site**, aucun n’est choisi pour vous. Un nouvel article prend les deux nombres de son groupe, et vous pouvez saisir les vôtres. Un article que vous avez déjà montre ce qui est enregistré pour chaque site. Si cette partie ne peut pas être enregistrée, l’article l’est quand même : le formulaire le dit, et **Enregistrer** n’envoie que ce qui manque. Vous voyez ces champs si votre entreprise utilise les seuils de réapprovisionnement et si vous avez le droit de gérer le stock.
 
 **Ce qui ne change plus.** Dès que le stock a bougé, vous ne pouvez plus changer l’unité dans laquelle l’article est compté, ni son suivi. Le formulaire dit depuis quand.
 

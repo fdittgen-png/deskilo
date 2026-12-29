@@ -13,9 +13,9 @@ begin
     select 1 from public.invoice_match_payments jr
      where jr.event_id = new.id
        and ((jr.resolution = 'exact'
-             and jr.amount_cents <> public.invoice_still_due_cents(jr.invoice_id))
+             and jr.amount_cents <> (select b.to_collect + b.given_up from public.invoice_balance(jr.invoice_id) b))
          or (jr.resolution = 'under_accepted'
-             and jr.amount_cents >= public.invoice_still_due_cents(jr.invoice_id)))) then
+             and jr.amount_cents >= (select b.to_collect + b.given_up from public.invoice_balance(jr.invoice_id) b)))) then
     raise exception 'the invoice changed while this part waited for approval'
       using errcode = '22023';
   end if;

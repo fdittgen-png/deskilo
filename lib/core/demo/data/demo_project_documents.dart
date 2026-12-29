@@ -8,7 +8,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show Invoice;
 import '../seed/purchasing/demo_purchasing_domain.dart';
 import 'demo_money.dart';
 import 'demo_orders_domain.dart' show CustomerOrder, OrderStatus;
-import 'money/demo_payment_apply.dart' show demoStillDue;
+import 'money/demo_payment_apply.dart' show demoInvoiceBalance, demoStillDue;
 
 /// The orders and bills of a business, as far as the person who looks may see them. [namesOrders] says whether they may
 /// see the purchase orders too, which their bills are found by.
@@ -303,13 +303,12 @@ bool _stands(DemoMoney money, Invoice invoice) {
   return !invoice.isVoided && invoice.settledByInvoiceId == null && (credited == 0 || credited < invoice.totalCents);
 }
 
-/// How far [invoice] is paid, in the server's word; a payment that waits for its confirmation pays nothing yet.
+/// How far [invoice] is paid, in the server's word, which is the word of its order: a payment that waits for its approval
+/// pays nothing yet, and a rest that was given up was never paid.
 String _paymentOf(DemoMoney money, Invoice invoice) {
   if (invoice.isVoided) return 'void';
-  final credited = _creditedOn(money, invoice.id), left = invoice.totalCents - credited;
-  if (left <= 0) return credited > 0 ? 'credited' : 'paid';
-  final match = money.invoiceMatchesStore[invoice.id];
-  if (match == null || match.pending) return 'unpaid';
-  if (match.resolution != 'under_accepted' || match.paidCents >= left) return 'paid';
-  return match.paidCents > 0 ? 'partly' : 'unpaid';
+  final balance = demoInvoiceBalance(money, invoice);
+  if (balance.total - balance.paid - balance.givenUp > 0) return balance.paid > 0 ? 'partly' : 'unpaid';
+  if (balance.total <= 0 && _creditedOn(money, invoice.id) > 0) return 'credited';
+  return balance.givenUp > 0 ? 'given_up' : 'paid';
 }

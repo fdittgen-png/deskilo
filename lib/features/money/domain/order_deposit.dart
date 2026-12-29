@@ -13,6 +13,7 @@ class OrderDeposit {
     required this.amountMinor,
     this.vatMinor = 0,
     this.dueMinor = 0,
+    this.givenUpMinor = 0,
     this.fromPayment = false,
     this.askedOn,
   });
@@ -24,6 +25,7 @@ class OrderDeposit {
     amountMinor: r.integer('amount_minor'),
     vatMinor: r.intOrNull('vat_minor') ?? 0,
     dueMinor: r.intOrNull('due_minor') ?? 0,
+    givenUpMinor: r.intOrNull('given_up_minor') ?? 0,
     fromPayment: r.isTrue('from_payment'),
     askedOn: r.dateTimeOrNull('asked_on'),
   );
@@ -37,6 +39,9 @@ class OrderDeposit {
 
   /// What is still open on the invoice.
   final int dueMinor;
+
+  /// What of the invoice was given up: nobody asks for it any more.
+  final int givenUpMinor;
 
   /// Whether a payment made it; otherwise it was asked before the money.
   final bool fromPayment;

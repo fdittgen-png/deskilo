@@ -1238,5 +1238,9 @@
         "type": "String"
       }
     }
+  },
+  "projectDocumentGivenUp": "Rest given up",
+  "@projectDocumentGivenUp": {
+    "description": "state of an invoice in the list of a project: a part was paid and the rest was given up"
   }
 }

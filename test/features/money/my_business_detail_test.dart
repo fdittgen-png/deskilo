@@ -13,6 +13,7 @@ import 'package:deskilo/features/money/domain/supplier_balance.dart';
 import 'package:deskilo/features/money/domain/supplier_payables_page.dart';
 import 'package:deskilo/features/money/presentation/widgets/business_detail_sheet.dart';
 import 'package:deskilo/features/money/providers/business_receivables_providers.dart';
+import 'package:deskilo/features/money/providers/recorded_purchases.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -201,5 +202,58 @@ void main() {
     // an answered empty page is "no rows", not a failure
     expect(find.byKey(const ValueKey('business-detail-failed')), findsNothing);
     expect(find.text('No rows.'), findsOneWidget);
+  });
+
+  /// A credit note of 50.00 with 20.00 still to pay back and a payout of 30.00 that waits.
+  ReceivableInvoiceRow note({int due = 2000}) => ReceivableInvoiceRow(
+    invoiceId: 'n',
+    number: 'GS-1',
+    issuedAt: DateTime.utc(2026, 10),
+    dueOn: null,
+    memberName: 'Customer n',
+    memberId: 'm-n',
+    currency: 'EUR',
+    totalCents: -5000,
+    stillDueCents: due,
+    awaitingCents: 0,
+    refundWaitingCents: 3000,
+    state: ReceivableState.refundDue,
+  );
+
+  for (final filming in [false, true]) {
+    testWidgets('the row of a credit note names the payout that waits, in German with large text on a phone'
+        '${filming ? ', also while the app is being filmed' : ''}', (tester) async {
+      final repo = _Receivables([
+        ReceivablesPage(rows: [note(due: 0), _row('a', 100)], next: null),
+      ]);
+      await pumpApp(
+        tester,
+        Scaffold(
+          body: BusinessDetailSheet(detail: ReceivablesDetail(_target, 'Studio A', 'EUR', ReceivableState.refundDue)),
+        ),
+        overrides: [
+          businessReceivablesRepositoryProvider.overrideWithValue(repo),
+          recordingSwitch(start: filming).override,
+        ],
+        locale: const Locale('de'),
+        size: const Size(390, 900),
+        textScale: 2,
+      );
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: 'nothing runs over the edge');
+      final waits = find.textContaining('Auszahlung wartet auf Freigabe');
+      expect(waits, findsOneWidget, reason: 'the other row has none that waits');
+      expect(tester.widget<Text>(waits).data, contains('30.00'));
+    });
+  }
+
+  test('the filmed row keeps every figure of the row it stands for', () {
+    final row = note(), filmed = recordingReceivable(row);
+    expect(filmed.refundWaitingCents, 3000);
+    expect(
+      (filmed.invoiceId, filmed.number, filmed.totalCents, filmed.stillDueCents, filmed.awaitingCents, filmed.state),
+      (row.invoiceId, row.number, row.totalCents, row.stillDueCents, row.awaitingCents, row.state),
+    );
+    expect(filmed.memberName, isNot(row.memberName));
   });
 }
