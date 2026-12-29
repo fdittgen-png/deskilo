@@ -427,6 +427,15 @@ On the page **Move to another server** the owner sees the people of the business
 
 **Somebody else has the code of this person** at a name means that another account typed the right code of the old server. Ask who came, and end the membership if it was the wrong person.
 
+**The old records on the old server**
+
+After the move the records stay on the old server until the owner agrees that they are deleted. Under **Diagnostics**, **Businesses** its operator finds the list **Businesses that have moved away**: when each one moved, how large the last copy was, how far the question is and what is in the way. **Ask the owner again** lets the question come now. Only the owner can say yes, and no button here deletes anything.
+
+**When you restore a backup of the old server**
+
+- A business that moved can be here again. **Run the security check** then says **A business that moved is here again** and names the address where it lives now. The server puts it to rest in the following night and asks its owner anew. The list names it too.
+- A backup from before the move knows nothing of the move. Put the business to rest yourself before you let people in.
+
 **See also:** [The steps of the owner](User-Guide#move-a-business-to-another-server)
 
 <!-- anchor: setup.place.overview -->

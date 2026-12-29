@@ -76,7 +76,7 @@ class OldRecordsScreen extends ConsumerWidget {
               style: Theme.of(context).textTheme.titleMedium,
             ),
           ),
-          HelpDot(l10n.oldRecordsTitle, anchor: HelpAnchor.workspaceMoved),
+          HelpDot(l10n.oldRecordsTitle, anchor: HelpAnchor.workspaceOldRecords),
         ],
       ),
       if (read.copiedAt case final copied?)

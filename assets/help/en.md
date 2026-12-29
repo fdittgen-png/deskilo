@@ -7309,6 +7309,29 @@ A business can move to another DesKilo server. When you open it here afterwards,
 
 The owner also finds the way to **Move to another server** there.
 
+When the owner agrees that the old records are deleted, the page names the day. Go to the new server before that day: afterwards your code does not work any more.
+
+### Old records on this server
+
+**Audience:** Owner
+
+Your business has moved, and its old records are still on the old server. You decide whether they are deleted. Without your yes they stay.
+
+1. On the old server open **What needs you** and press the line about the old records. It comes some days before the server asks you.
+2. If the page offers a file, press **Save the file** or **I do not need it**. The file holds what only the old server knows: who read which record, and payments that came late.
+3. Read what goes and what stays. The page names the server beside your business. Press **Yes, delete them** or **No, keep them**.
+4. For a yes, type the name of the business and confirm with your second factor.
+
+**Good to know**
+
+- The operator of the server sets after how many days you are asked. At first it is 30.
+- The old records are deleted seven days after your yes, during the night. Until then **Take my yes back** keeps them.
+- After a no they stay, and you are asked again later.
+- What is deleted cannot be brought back. The old server keeps the name of the business, where it is now and the day it moved. Partners there keep the orders they share with you.
+- Once the deletion begins, the codes of the old server do not work any more. Before you say yes, look on the new server who has not come yet.
+
+**See also:** [When your business has moved](help:user.workspace.moved)
+
 ### I was a member before
 
 **Audience:** Everyone
@@ -11678,6 +11701,15 @@ On the page **Move to another server** the owner sees the people of the business
 4. Make a new code for the right person. The old codes of this member record never work again, and what is personal from the old server never comes back.
 
 **Somebody else has the code of this person** at a name means that another account typed the right code of the old server. Ask who came, and end the membership if it was the wrong person.
+
+**The old records on the old server**
+
+After the move the records stay on the old server until the owner agrees that they are deleted. Under **Diagnostics**, **Businesses** its operator finds the list **Businesses that have moved away**: when each one moved, how large the last copy was, how far the question is and what is in the way. **Ask the owner again** lets the question come now. Only the owner can say yes, and no button here deletes anything.
+
+**When you restore a backup of the old server**
+
+- A business that moved can be here again. **Run the security check** then says **A business that moved is here again** and names the address where it lives now. The server puts it to rest in the following night and asks its owner anew. The list names it too.
+- A backup from before the move knows nothing of the move. Put the business to rest yourself before you let people in.
 
 **See also:** [The steps of the owner](help:user.workspace.settings.move)
 

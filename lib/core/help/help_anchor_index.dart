@@ -9,6 +9,7 @@ const helpAnchorIndex = <String>{
   HelpAnchor.workspacePublicPage,
   HelpAnchor.workspaceMove,
   HelpAnchor.workspaceMoved,
+  HelpAnchor.workspaceOldRecords,
   HelpAnchor.memberBefore,
   HelpAnchor.privacyBusinessSees,
   HelpAnchor.privacyErrorReports,

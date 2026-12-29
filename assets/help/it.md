@@ -7309,6 +7309,29 @@ Un’attività può trasferirsi su un altro server DesKilo. Se poi la apre qui, 
 
 Il titolare vi trova anche l’accesso alla pagina del trasferimento.
 
+Quando il proprietario accetta che i vecchi dati vengano cancellati, la pagina indica il giorno. Vada sul nuovo server prima di quel giorno: dopo, il suo codice non vale più.
+
+### Vecchi dati su questo server
+
+**Destinatari:** Proprietario
+
+La sua attività si è trasferita e i suoi vecchi dati sono ancora sul vecchio server. Lei decide se vengono cancellati. Senza il suo sì restano.
+
+1. Sul vecchio server apra **Cosa la aspetta** e prema la riga dei vecchi dati. Compare alcuni giorni prima che il server glielo chieda.
+2. Se la pagina offre un file, prema **Salvare il file** o **Non mi serve**. Contiene ciò che sa solo il vecchio server: chi ha letto quale registrazione e i pagamenti arrivati tardi.
+3. Legga che cosa se ne va e che cosa resta. La pagina nomina il server accanto alla sua attività. Prema **Sì, cancellarli** o **No, conservarli**.
+4. Per un sì scriva il nome dell’attività e confermi con il suo secondo fattore.
+
+**Da sapere**
+
+- L’operatore del server stabilisce dopo quanti giorni riceve la domanda. All’inizio sono 30.
+- I vecchi dati vengono cancellati sette giorni dopo il suo sì, durante la notte. Fino ad allora **Ritirare il mio sì** li conserva.
+- Dopo un no restano, e la domanda torna più avanti.
+- Ciò che è cancellato non si può recuperare. Il vecchio server conserva il nome dell’attività, dove si trova ora e il giorno del trasferimento. I partner lì conservano gli ordini che condividono con lei.
+- Appena comincia la cancellazione, i codici del vecchio server non valgono più. Prima di dire sì guardi sul nuovo server chi non è ancora arrivato.
+
+**Vedi anche:** [Quando la sua attività si è trasferita](help:user.workspace.moved)
+
 ### Ero già membro
 
 **Destinatari:** Tutti
@@ -11678,6 +11701,15 @@ Nella pagina **Trasferire su un altro server** il titolare vede le persone dell�
 4. Crei un nuovo codice per la persona giusta. I vecchi codici di questa scheda non valgono mai più, e ciò che è personale sul vecchio server non tornerà più.
 
 **Qualcun altro ha il codice di questa persona** accanto a un nome significa che un altro account ha scritto il codice giusto del vecchio server. Chieda chi è arrivato e termini l’iscrizione se era la persona sbagliata.
+
+**I vecchi dati sul vecchio server**
+
+Dopo il trasferimento i dati restano sul vecchio server finché il proprietario non accetta che vengano cancellati. In **Diagnostica**, **Aziende** l’operatore trova l’elenco **Attività trasferite altrove**: quando ciascuna si è trasferita, quanto era grande l’ultima copia, a che punto è la domanda e che cosa la blocca. **Chiedere di nuovo al proprietario** fa arrivare la domanda adesso. Solo il proprietario può dire sì, e qui nessun pulsante cancella qualcosa.
+
+**Quando ripristina un backup del vecchio server**
+
+- Un’attività trasferita può essere di nuovo qui. **Avvia il controllo di sicurezza** dice allora **Un’attività trasferita è di nuovo qui** e indica l’indirizzo dove si trova ora. Il server la mette a riposo la notte seguente e chiede di nuovo al suo proprietario. Anche l’elenco lo dice.
+- Un backup precedente al trasferimento non ne sa nulla. Metta lei stesso l’attività a riposo prima di far entrare qualcuno.
 
 **Vedi anche:** [I passi del proprietario](help:user.workspace.settings.move)
 

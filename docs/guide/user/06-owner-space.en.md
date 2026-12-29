@@ -1862,6 +1862,30 @@ A business can move to another DesKilo server. When you open it here afterwards,
 
 The owner also finds the way to **Move to another server** there.
 
+When the owner agrees that the old records are deleted, the page names the day. Go to the new server before that day: afterwards your code does not work any more.
+
+<!-- anchor: user.workspace.old-records -->
+### Old records on this server
+
+**Audience:** Owner
+
+Your business has moved, and its old records are still on the old server. You decide whether they are deleted. Without your yes they stay.
+
+1. On the old server open **What needs you** and press the line about the old records. It comes some days before the server asks you.
+2. If the page offers a file, press **Save the file** or **I do not need it**. The file holds what only the old server knows: who read which record, and payments that came late.
+3. Read what goes and what stays. The page names the server beside your business. Press **Yes, delete them** or **No, keep them**.
+4. For a yes, type the name of the business and confirm with your second factor.
+
+**Good to know**
+
+- The operator of the server sets after how many days you are asked. At first it is 30.
+- The old records are deleted seven days after your yes, during the night. Until then **Take my yes back** keeps them.
+- After a no they stay, and you are asked again later.
+- What is deleted cannot be brought back. The old server keeps the name of the business, where it is now and the day it moved. Partners there keep the orders they share with you.
+- Once the deletion begins, the codes of the old server do not work any more. Before you say yes, look on the new server who has not come yet.
+
+**See also:** [When your business has moved](#when-your-business-has-moved)
+
 <!-- anchor: user.workspace.member-before -->
 ### I was a member before
 

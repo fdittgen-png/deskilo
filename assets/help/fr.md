@@ -7309,6 +7309,29 @@ Un établissement peut déménager vers un autre serveur DesKilo. Si vous l’ou
 
 Le propriétaire y trouve aussi l’accès à la page du déménagement.
 
+Quand le propriétaire accepte la suppression des anciennes données, la page indique le jour. Allez sur le nouveau serveur avant ce jour : ensuite, votre code ne fonctionne plus.
+
+### Anciennes données sur ce serveur
+
+**Public:** Propriétaire
+
+Votre établissement a déménagé, et ses anciennes données sont encore sur l’ancien serveur. Vous décidez si elles sont supprimées. Sans votre accord, elles restent.
+
+1. Sur l’ancien serveur, ouvrez **Ce qui vous attend** et appuyez sur la ligne des anciennes données. Elle apparaît quelques jours avant la question du serveur.
+2. Si la page propose un fichier, appuyez sur **Enregistrer le fichier** ou **Je n’en ai pas besoin**. Il contient ce que seul l’ancien serveur sait : qui a lu quel enregistrement, et les paiements arrivés tard.
+3. Lisez ce qui part et ce qui reste. La page nomme le serveur à côté de votre établissement. Appuyez sur **Oui, les supprimer** ou **Non, les garder**.
+4. Pour un oui, saisissez le nom de l’établissement et confirmez avec votre second facteur.
+
+**Bon à savoir**
+
+- L’opérateur du serveur fixe après combien de jours vous êtes interrogé. Au départ, c’est 30.
+- Les anciennes données sont supprimées sept jours après votre oui, pendant la nuit. Jusque-là, **Retirer mon accord** les garde.
+- Après un non, elles restent, et la question revient plus tard.
+- Ce qui est supprimé ne peut pas être récupéré. L’ancien serveur garde le nom de l’établissement, où il est désormais et le jour du déménagement. Les partenaires y gardent les commandes qu’ils partagent avec vous.
+- Dès que la suppression commence, les codes de l’ancien serveur ne fonctionnent plus. Avant de dire oui, regardez sur le nouveau serveur qui n’est pas encore venu.
+
+**Voir aussi :** [Quand votre établissement a déménagé](help:user.workspace.moved)
+
 ### J’étais déjà membre
 
 **Public:** Tout le monde
@@ -11678,6 +11701,15 @@ Sur la page **Déménager vers un autre serveur**, le propriétaire voit les per
 4. Créez un nouveau code pour la bonne personne. Les anciens codes de cette fiche ne servent plus jamais, et ce qui est personnel sur l’ancien serveur ne reviendra jamais.
 
 **Quelqu’un d’autre a le code de cette personne** à côté d’un nom signifie qu’un autre compte a saisi le bon code de l’ancien serveur. Demandez qui est venu, et mettez fin à l’adhésion si c’était la mauvaise personne.
+
+**Les anciennes données sur l’ancien serveur**
+
+Après le déménagement, les données restent sur l’ancien serveur jusqu’à ce que le propriétaire accepte leur suppression. Sous **Diagnostic**, **Entreprises**, l’opérateur trouve la liste **Entreprises parties sur un autre serveur** : quand chacune a déménagé, la taille de la dernière copie, où en est la question et ce qui bloque. **Interroger de nouveau le propriétaire** fait venir la question maintenant. Seul le propriétaire peut dire oui, et aucun bouton ne supprime quoi que ce soit ici.
+
+**Quand vous restaurez une sauvegarde de l’ancien serveur**
+
+- Une entreprise déménagée peut être de nouveau ici. **Lancer le contrôle de sécurité** indique alors **Une entreprise déménagée est de nouveau ici** et l’adresse où elle se trouve maintenant. Le serveur la met au repos la nuit suivante et interroge de nouveau son propriétaire. La liste l’indique aussi.
+- Une sauvegarde d’avant le déménagement ne sait rien de celui-ci. Mettez vous-même l’entreprise au repos avant de laisser entrer quelqu’un.
 
 **Voir aussi :** [Les étapes du propriétaire](help:user.workspace.settings.move)
 
