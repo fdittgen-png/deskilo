@@ -659,4 +659,4 @@ revoke execute on function public.order_deposit_unpaid_refused(customer_orders) 
 revoke execute on function public.invoice_match_writeoff_amount() from public, anon;
 revoke execute on function public.invoice_dunning_state_core(uuid, timestamp with time zone) from public, anon;
 
-select public.set_deskilo_schema_version(1513);
+select public.set_deskilo_schema_version(1514);
