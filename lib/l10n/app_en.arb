@@ -54525,6 +54525,209 @@
       }
     }
   },
+  "moveConnAccounting": "Accounting program",
+  "@moveConnAccounting": {
+    "description": "The list of what a moved business connects again: moveConnAccounting."
+  },
+  "moveConnAccountingDo": "The books come along. You sign in to the program again.",
+  "@moveConnAccountingDo": {
+    "description": "The list of what a moved business connects again: moveConnAccountingDo."
+  },
+  "moveConnAgain": "Connected again",
+  "@moveConnAgain": {
+    "description": "The list of what a moved business connects again: moveConnAgain."
+  },
+  "moveConnAssistantsDo": "Each person allows their assistant again on the new server.",
+  "@moveConnAssistantsDo": {
+    "description": "The list of what a moved business connects again: moveConnAssistantsDo."
+  },
+  "moveConnAtRest": "Nothing can be connected until the business has started here.",
+  "@moveConnAtRest": {
+    "description": "The list of what a moved business connects again: moveConnAtRest."
+  },
+  "moveConnBadges": "Cards of the members",
+  "@moveConnBadges": {
+    "description": "The list of what a moved business connects again: moveConnBadges."
+  },
+  "moveConnBadgesDo": "Printed codes stay good. Each card is read in once more.",
+  "@moveConnBadgesDo": {
+    "description": "The list of what a moved business connects again: moveConnBadgesDo."
+  },
+  "moveConnBoards": "Boards for badges",
+  "@moveConnBoards": {
+    "description": "The list of what a moved business connects again: moveConnBoards."
+  },
+  "moveConnBoardsDo": "What they show comes along. You set up each board again with a new code.",
+  "@moveConnBoardsDo": {
+    "description": "The list of what a moved business connects again: moveConnBoardsDo."
+  },
+  "moveConnCalendars": "Calendars people subscribed to",
+  "@moveConnCalendars": {
+    "description": "The list of what a moved business connects again: moveConnCalendars."
+  },
+  "moveConnCalendarsDo": "The appointments come along. Each person adds their calendar address again.",
+  "@moveConnCalendarsDo": {
+    "description": "The list of what a moved business connects again: moveConnCalendarsDo."
+  },
+  "moveConnEinvoices": "Account for electronic invoices",
+  "@moveConnEinvoices": {
+    "description": "The list of what a moved business connects again: moveConnEinvoices."
+  },
+  "moveConnEinvoicesDo": "Invoices and what became of them come along. You enter the key of the account.",
+  "@moveConnEinvoicesDo": {
+    "description": "The list of what a moved business connects again: moveConnEinvoicesDo."
+  },
+  "moveConnGroupAssistants": "Assistants and calendars",
+  "@moveConnGroupAssistants": {
+    "description": "The list of what a moved business connects again: moveConnGroupAssistants."
+  },
+  "moveConnGroupEinvoices": "Electronic invoices",
+  "@moveConnGroupEinvoices": {
+    "description": "The list of what a moved business connects again: moveConnGroupEinvoices."
+  },
+  "moveConnGroupOthers": "Partners and invitations",
+  "@moveConnGroupOthers": {
+    "description": "The list of what a moved business connects again: moveConnGroupOthers."
+  },
+  "moveConnGroupTills": "Tills and boards",
+  "@moveConnGroupTills": {
+    "description": "The list of what a moved business connects again: moveConnGroupTills."
+  },
+  "moveConnIntroArrived": "Keys, codes and devices stayed on the old server. A line changes by itself once the connection is there.",
+  "@moveConnIntroArrived": {
+    "description": "The list of what a moved business connects again: moveConnIntroArrived."
+  },
+  "moveConnIntroLeaving": "Keys, codes and devices do not move with the business. After the move you connect this again on the new server.",
+  "@moveConnIntroLeaving": {
+    "description": "The list of what a moved business connects again: moveConnIntroLeaving."
+  },
+  "moveConnInvitations": "Open invitations",
+  "@moveConnInvitations": {
+    "description": "The list of what a moved business connects again: moveConnInvitations."
+  },
+  "moveConnInvitationsDo": "Codes that were given out are no longer good. You invite these people again.",
+  "@moveConnInvitationsDo": {
+    "description": "The list of what a moved business connects again: moveConnInvitationsDo."
+  },
+  "moveConnNone": "Nothing has to be connected again.",
+  "@moveConnNone": {
+    "description": "The list of what a moved business connects again: moveConnNone."
+  },
+  "moveConnOpen": "Open: {name}",
+  "@moveConnOpen": {
+    "description": "The list of what a moved business connects again: moveConnOpen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveConnPart": "{now, plural, one{{now}} other{{now}}} of {had, plural, one{{had}} other{{had}}} connected again",
+  "@moveConnPart": {
+    "description": "The list of what a moved business connects again: moveConnPart.",
+    "placeholders": {
+      "now": {
+        "type": "int"
+      },
+      "had": {
+        "type": "int"
+      }
+    }
+  },
+  "moveConnPartners": "Businesses on other servers",
+  "@moveConnPartners": {
+    "description": "The list of what a moved business connects again: moveConnPartners."
+  },
+  "moveConnPartnersDo": "Orders come along. You send each partner a new invitation, and they agree to the new server.",
+  "@moveConnPartnersDo": {
+    "description": "The list of what a moved business connects again: moveConnPartnersDo."
+  },
+  "moveConnPayments": "Payment account",
+  "@moveConnPayments": {
+    "description": "The list of what a moved business connects again: moveConnPayments."
+  },
+  "moveConnPaymentsDo": "Payments already made and open ones come along. You enter the keys and, at Stripe and PayPal, the new address for notices.",
+  "@moveConnPaymentsDo": {
+    "description": "The list of what a moved business connects again: moveConnPaymentsDo."
+  },
+  "moveConnPublicPageDo": "The text comes along. You publish the page here, and point an address of your own to this server.",
+  "@moveConnPublicPageDo": {
+    "description": "The list of what a moved business connects again: moveConnPublicPageDo."
+  },
+  "moveConnTerminals": "Till displays",
+  "@moveConnTerminals": {
+    "description": "The list of what a moved business connects again: moveConnTerminals."
+  },
+  "moveConnTerminalsDo": "Receipts and the journal come along. You pair each device with a new code. Ask your tax adviser what else has to be done.",
+  "@moveConnTerminalsDo": {
+    "description": "The list of what a moved business connects again: moveConnTerminalsDo."
+  },
+  "moveConnTitleArrived": "Connected again",
+  "@moveConnTitleArrived": {
+    "description": "The list of what a moved business connects again: moveConnTitleArrived."
+  },
+  "moveConnTitleLeaving": "What you will connect again",
+  "@moveConnTitleLeaving": {
+    "description": "The list of what a moved business connects again: moveConnTitleLeaving."
+  },
+  "moveConnTse": "Security device of the till (TSE)",
+  "@moveConnTse": {
+    "description": "The list of what a moved business connects again: moveConnTse."
+  },
+  "moveConnTseDo": "The journal and its signatures come along. You connect the device again. Ask your tax adviser what else has to be done.",
+  "@moveConnTseDo": {
+    "description": "The list of what a moved business connects again: moveConnTseDo."
+  },
+  "moveConnUnknown": "The copy does not say what the business was connected to. Look at payments, electronic invoices and tills yourself.",
+  "@moveConnUnknown": {
+    "description": "The list of what a moved business connects again: moveConnUnknown."
+  },
+  "moveConnWaits": "Waits",
+  "@moveConnWaits": {
+    "description": "The list of what a moved business connects again: moveConnWaits."
+  },
+  "moveLateByItself": "The new server books it by itself.",
+  "@moveLateByItself": {
+    "description": "The list of what a moved business connects again: moveLateByItself."
+  },
+  "moveLateChargeback": "Chargeback",
+  "@moveLateChargeback": {
+    "description": "The list of what a moved business connects again: moveLateChargeback."
+  },
+  "moveLateCompare": "Compare it by hand with the books on the new server.",
+  "@moveLateCompare": {
+    "description": "The list of what a moved business connects again: moveLateCompare."
+  },
+  "moveLateIntro": "A payment provider still reported this here after the business had left.",
+  "@moveLateIntro": {
+    "description": "The list of what a moved business connects again: moveLateIntro."
+  },
+  "moveLateLine": "{kind} {number}, {provider}, {day}",
+  "@moveLateLine": {
+    "description": "One notice that arrived late: what it is, the number of the payment (a reference of the provider), the provider and the formatted day.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "provider": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveLatePayout": "Payout to your bank",
+  "@moveLatePayout": {
+    "description": "The list of what a moved business connects again: moveLatePayout."
+  },
+  "moveLateTitle": "Arrived late",
+  "@moveLateTitle": {
+    "description": "The list of what a moved business connects again: moveLateTitle."
+  },
   "movePeopleCode": "Came on {date}",
   "@movePeopleCode": {
     "description": "A person who confirmed with the code.",
@@ -54714,6 +54917,34 @@
     "description": "The same, where only the record of the test room was taken so.",
     "placeholders": {
       "date": {
+        "type": "String"
+      }
+    }
+  },
+  "moveRunCounts": "When the business starts here, these are due. Invoices: {invoices, plural, one{{invoices}} other{{invoices}}}. Reminders: {reminders, plural, one{{reminders}} other{{reminders}}}. Recurring entries: {entries, plural, one{{entries}} other{{entries}}}.",
+  "@moveRunCounts": {
+    "description": "The list of what a moved business connects again: moveRunCounts.",
+    "placeholders": {
+      "invoices": {
+        "type": "int"
+      },
+      "reminders": {
+        "type": "int"
+      },
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
+  "moveRunTitle": "What the first run does",
+  "@moveRunTitle": {
+    "description": "The list of what a moved business connects again: moveRunTitle."
+  },
+  "moveRunWaits": "This waits until it is connected again: {names}.",
+  "@moveRunWaits": {
+    "description": "The list of what a moved business connects again: moveRunWaits.",
+    "placeholders": {
+      "names": {
         "type": "String"
       }
     }

@@ -23,6 +23,7 @@ import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/business_move.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/business_move_providers.dart';
+import 'widgets/business_connections_list.dart';
 import 'widgets/business_move_form.dart';
 import 'widgets/business_move_people.dart';
 import 'widgets/second_factor_sheet.dart';
@@ -93,7 +94,7 @@ class BusinessMoveScreen extends ConsumerWidget {
                 child: Text(l10n.businessMoveShow),
               ),
             ],
-            BusinessMoveSeen(:final move?) => [_MoveNow(workspaceId: workspaceId, move: move), BusinessMovePeople(workspaceId)],
+            BusinessMoveSeen(:final move?) => [_MoveNow(workspaceId: workspaceId, move: move), BusinessConnectionsList(workspaceId), BusinessMovePeople(workspaceId)],
             _ => [Text(l10n.businessMoveUnknownHere, key: const ValueKey('business-move-unknown'))],
           },
         ),

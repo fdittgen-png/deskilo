@@ -11,6 +11,7 @@ import { stripeFeeOf } from "../_shared/provider_settlement.ts";
 import { attachOrder, INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
 import { handlePayout, isPayoutEvent } from "./payout.ts";
 import { handleReversal, ignoresTestEvent, isReversalEvent } from "./reversal.ts";
+import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { guard } from "../_shared/serve.ts";
 
@@ -290,20 +291,7 @@ export async function handle(
     logLine("info", FN, "test_event_ignored");
     return new Response("ok", { status: 200 });
   }
-  if (attach) {
-    const { error, outcome } = await attachOrder(admin, attach, sessionId);
-    if (error) {
-      logLine("error", FN, "order_attach_failed");
-      return new Response(NOT_READY, { status: 500 });
-    }
-    if (outcome === "other") {
-      logLine("info", FN, "intent_holds_another_session");
-      return new Response("ok", { status: 200 });
-    }
-    logLine("info", FN, "session_attached_to_its_intent", { session: sessionId, outcome });
-  }
-
-  // #1554 — `completed` means the checkout finished, NOT that the money
+  // `completed` means the checkout finished, NOT that the money
   // arrived. A delayed method — SEPA direct debit, Bacs, konbini — ends
   // the session with `payment_status: "unpaid"` and settles days later,
   // or fails. Crediting on `completed` alone posts a ledger entry for
@@ -319,6 +307,21 @@ export async function handle(
     object.payment_status === "no_payment_required";
   const settles = (event.type === "checkout.session.completed" && paid) ||
     event.type === "checkout.session.async_payment_succeeded";
+  if (
+    await tookLate(admin, FN, { provider: "stripe", number: sessionId, kind: settles ? "payment" : "none", intent: attach })
+  ) return new Response("ok", { status: 200 });
+  if (attach) {
+    const { error, outcome } = await attachOrder(admin, attach, sessionId);
+    if (error) {
+      logLine("error", FN, "order_attach_failed");
+      return new Response(NOT_READY, { status: 500 });
+    }
+    if (outcome === "other") {
+      logLine("info", FN, "intent_holds_another_session");
+      return new Response("ok", { status: 200 });
+    }
+    logLine("info", FN, "session_attached_to_its_intent", { session: sessionId, outcome });
+  }
 
   if (event.type === "checkout.session.completed" && !paid) {
     logLine("info", FN, "session_not_paid_yet", { session: sessionId,

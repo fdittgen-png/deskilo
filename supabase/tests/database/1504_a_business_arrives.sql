@@ -106,7 +106,7 @@ select is(pg_temp.as_user(1, format('select public.operator_wake_business_v1(%L)
 -- The reason is looked at by the calls of the operator and by what tells it, and by nothing that lets a business work.
 -- business_move_people_v1 asks for no reason: the word is the name of a line in its answer.
 select is((select string_agg(p.proname, ', ' order by p.proname collate "C") from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc ~ '''arrived'''),
-  'business_move_people_v1, business_move_start, operator_rest_business_v1, operator_wake_business_v1', 'only the start of its move and the calls of the operator treat a business that arrived otherwise than one that rests for another reason');
+  'business_connections_v1, business_move_people_v1, business_move_start, operator_rest_business_v1, operator_wake_business_v1', 'only the start of its move and the calls of the operator treat a business that arrived otherwise than one that rests for another reason');
 select is(pg_temp.writes(format('update public.levels set name = ''First'' where workspace_id = %L', pg_temp.shop('Other shop'))), '0', 'the other business works on');
 select * from finish();
 rollback;

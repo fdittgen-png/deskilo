@@ -62466,6 +62466,270 @@ abstract class AppLocalizations {
   /// **'{name}: The business has ended this membership. If that is a mistake, ask the business.'**
   String moveAccessEnded(String name);
 
+  /// The list of what a moved business connects again: moveConnAccounting.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounting program'**
+  String get moveConnAccounting;
+
+  /// The list of what a moved business connects again: moveConnAccountingDo.
+  ///
+  /// In en, this message translates to:
+  /// **'The books come along. You sign in to the program again.'**
+  String get moveConnAccountingDo;
+
+  /// The list of what a moved business connects again: moveConnAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected again'**
+  String get moveConnAgain;
+
+  /// The list of what a moved business connects again: moveConnAssistantsDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Each person allows their assistant again on the new server.'**
+  String get moveConnAssistantsDo;
+
+  /// The list of what a moved business connects again: moveConnAtRest.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing can be connected until the business has started here.'**
+  String get moveConnAtRest;
+
+  /// The list of what a moved business connects again: moveConnBadges.
+  ///
+  /// In en, this message translates to:
+  /// **'Cards of the members'**
+  String get moveConnBadges;
+
+  /// The list of what a moved business connects again: moveConnBadgesDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Printed codes stay good. Each card is read in once more.'**
+  String get moveConnBadgesDo;
+
+  /// The list of what a moved business connects again: moveConnBoards.
+  ///
+  /// In en, this message translates to:
+  /// **'Boards for badges'**
+  String get moveConnBoards;
+
+  /// The list of what a moved business connects again: moveConnBoardsDo.
+  ///
+  /// In en, this message translates to:
+  /// **'What they show comes along. You set up each board again with a new code.'**
+  String get moveConnBoardsDo;
+
+  /// The list of what a moved business connects again: moveConnCalendars.
+  ///
+  /// In en, this message translates to:
+  /// **'Calendars people subscribed to'**
+  String get moveConnCalendars;
+
+  /// The list of what a moved business connects again: moveConnCalendarsDo.
+  ///
+  /// In en, this message translates to:
+  /// **'The appointments come along. Each person adds their calendar address again.'**
+  String get moveConnCalendarsDo;
+
+  /// The list of what a moved business connects again: moveConnEinvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Account for electronic invoices'**
+  String get moveConnEinvoices;
+
+  /// The list of what a moved business connects again: moveConnEinvoicesDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices and what became of them come along. You enter the key of the account.'**
+  String get moveConnEinvoicesDo;
+
+  /// The list of what a moved business connects again: moveConnGroupAssistants.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistants and calendars'**
+  String get moveConnGroupAssistants;
+
+  /// The list of what a moved business connects again: moveConnGroupEinvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Electronic invoices'**
+  String get moveConnGroupEinvoices;
+
+  /// The list of what a moved business connects again: moveConnGroupOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Partners and invitations'**
+  String get moveConnGroupOthers;
+
+  /// The list of what a moved business connects again: moveConnGroupTills.
+  ///
+  /// In en, this message translates to:
+  /// **'Tills and boards'**
+  String get moveConnGroupTills;
+
+  /// The list of what a moved business connects again: moveConnIntroArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys, codes and devices stayed on the old server. A line changes by itself once the connection is there.'**
+  String get moveConnIntroArrived;
+
+  /// The list of what a moved business connects again: moveConnIntroLeaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Keys, codes and devices do not move with the business. After the move you connect this again on the new server.'**
+  String get moveConnIntroLeaving;
+
+  /// The list of what a moved business connects again: moveConnInvitations.
+  ///
+  /// In en, this message translates to:
+  /// **'Open invitations'**
+  String get moveConnInvitations;
+
+  /// The list of what a moved business connects again: moveConnInvitationsDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Codes that were given out are no longer good. You invite these people again.'**
+  String get moveConnInvitationsDo;
+
+  /// The list of what a moved business connects again: moveConnNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has to be connected again.'**
+  String get moveConnNone;
+
+  /// The list of what a moved business connects again: moveConnOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open: {name}'**
+  String moveConnOpen(String name);
+
+  /// The list of what a moved business connects again: moveConnPart.
+  ///
+  /// In en, this message translates to:
+  /// **'{now, plural, one{{now}} other{{now}}} of {had, plural, one{{had}} other{{had}}} connected again'**
+  String moveConnPart(int now, int had);
+
+  /// The list of what a moved business connects again: moveConnPartners.
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses on other servers'**
+  String get moveConnPartners;
+
+  /// The list of what a moved business connects again: moveConnPartnersDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Orders come along. You send each partner a new invitation, and they agree to the new server.'**
+  String get moveConnPartnersDo;
+
+  /// The list of what a moved business connects again: moveConnPayments.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment account'**
+  String get moveConnPayments;
+
+  /// The list of what a moved business connects again: moveConnPaymentsDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments already made and open ones come along. You enter the keys and, at Stripe and PayPal, the new address for notices.'**
+  String get moveConnPaymentsDo;
+
+  /// The list of what a moved business connects again: moveConnPublicPageDo.
+  ///
+  /// In en, this message translates to:
+  /// **'The text comes along. You publish the page here, and point an address of your own to this server.'**
+  String get moveConnPublicPageDo;
+
+  /// The list of what a moved business connects again: moveConnTerminals.
+  ///
+  /// In en, this message translates to:
+  /// **'Till displays'**
+  String get moveConnTerminals;
+
+  /// The list of what a moved business connects again: moveConnTerminalsDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipts and the journal come along. You pair each device with a new code. Ask your tax adviser what else has to be done.'**
+  String get moveConnTerminalsDo;
+
+  /// The list of what a moved business connects again: moveConnTitleArrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Connected again'**
+  String get moveConnTitleArrived;
+
+  /// The list of what a moved business connects again: moveConnTitleLeaving.
+  ///
+  /// In en, this message translates to:
+  /// **'What you will connect again'**
+  String get moveConnTitleLeaving;
+
+  /// The list of what a moved business connects again: moveConnTse.
+  ///
+  /// In en, this message translates to:
+  /// **'Security device of the till (TSE)'**
+  String get moveConnTse;
+
+  /// The list of what a moved business connects again: moveConnTseDo.
+  ///
+  /// In en, this message translates to:
+  /// **'The journal and its signatures come along. You connect the device again. Ask your tax adviser what else has to be done.'**
+  String get moveConnTseDo;
+
+  /// The list of what a moved business connects again: moveConnUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy does not say what the business was connected to. Look at payments, electronic invoices and tills yourself.'**
+  String get moveConnUnknown;
+
+  /// The list of what a moved business connects again: moveConnWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'Waits'**
+  String get moveConnWaits;
+
+  /// The list of what a moved business connects again: moveLateByItself.
+  ///
+  /// In en, this message translates to:
+  /// **'The new server books it by itself.'**
+  String get moveLateByItself;
+
+  /// The list of what a moved business connects again: moveLateChargeback.
+  ///
+  /// In en, this message translates to:
+  /// **'Chargeback'**
+  String get moveLateChargeback;
+
+  /// The list of what a moved business connects again: moveLateCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare it by hand with the books on the new server.'**
+  String get moveLateCompare;
+
+  /// The list of what a moved business connects again: moveLateIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'A payment provider still reported this here after the business had left.'**
+  String get moveLateIntro;
+
+  /// One notice that arrived late: what it is, the number of the payment (a reference of the provider), the provider and the formatted day.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} {number}, {provider}, {day}'**
+  String moveLateLine(String kind, String number, String provider, String day);
+
+  /// The list of what a moved business connects again: moveLatePayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout to your bank'**
+  String get moveLatePayout;
+
+  /// The list of what a moved business connects again: moveLateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived late'**
+  String get moveLateTitle;
+
   /// A person who confirmed with the code.
   ///
   /// In en, this message translates to:
@@ -62651,6 +62915,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Came on {date} without a code, in the test room'**
   String movePeopleWithoutTest(String date);
+
+  /// The list of what a moved business connects again: moveRunCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'When the business starts here, these are due. Invoices: {invoices, plural, one{{invoices}} other{{invoices}}}. Reminders: {reminders, plural, one{{reminders}} other{{reminders}}}. Recurring entries: {entries, plural, one{{entries}} other{{entries}}}.'**
+  String moveRunCounts(int invoices, int reminders, int entries);
+
+  /// The list of what a moved business connects again: moveRunTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What the first run does'**
+  String get moveRunTitle;
+
+  /// The list of what a moved business connects again: moveRunWaits.
+  ///
+  /// In en, this message translates to:
+  /// **'This waits until it is connected again: {names}.'**
+  String moveRunWaits(String names);
 
   /// In movedValueSentence: whether the item is active.
   ///

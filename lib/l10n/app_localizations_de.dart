@@ -41247,6 +41247,174 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get moveConnAccounting => 'Buchhaltungsprogramm';
+
+  @override
+  String get moveConnAccountingDo =>
+      'Die Bücher ziehen mit um. Sie melden sich beim Programm neu an.';
+
+  @override
+  String get moveConnAgain => 'Wieder verbunden';
+
+  @override
+  String get moveConnAssistantsDo =>
+      'Jede Person erlaubt ihren Assistenten auf dem neuen Server neu.';
+
+  @override
+  String get moveConnAtRest =>
+      'Verbinden können Sie erst, wenn der Betrieb hier gestartet ist.';
+
+  @override
+  String get moveConnBadges => 'Karten der Mitglieder';
+
+  @override
+  String get moveConnBadgesDo =>
+      'Gedruckte Codes gelten weiter. Jede Karte wird einmal neu eingelesen.';
+
+  @override
+  String get moveConnBoards => 'Tafeln für Ausweise';
+
+  @override
+  String get moveConnBoardsDo =>
+      'Was sie zeigen, zieht mit um. Sie richten jede Tafel mit einem neuen Code neu ein.';
+
+  @override
+  String get moveConnCalendars => 'Abonnierte Kalender';
+
+  @override
+  String get moveConnCalendarsDo =>
+      'Die Termine ziehen mit um. Jede Person trägt ihre Kalenderadresse neu ein.';
+
+  @override
+  String get moveConnEinvoices => 'Konto für E-Rechnungen';
+
+  @override
+  String get moveConnEinvoicesDo =>
+      'Rechnungen und ihr Stand ziehen mit um. Sie tragen den Schlüssel des Kontos ein.';
+
+  @override
+  String get moveConnGroupAssistants => 'Assistenten und Kalender';
+
+  @override
+  String get moveConnGroupEinvoices => 'E-Rechnungen';
+
+  @override
+  String get moveConnGroupOthers => 'Partner und Einladungen';
+
+  @override
+  String get moveConnGroupTills => 'Kassen und Tafeln';
+
+  @override
+  String get moveConnIntroArrived =>
+      'Schlüssel, Codes und Geräte sind auf dem alten Server geblieben. Eine Zeile ändert sich von selbst, sobald die Verbindung da ist.';
+
+  @override
+  String get moveConnIntroLeaving =>
+      'Schlüssel, Codes und Geräte ziehen nicht mit um. Nach dem Umzug verbinden Sie das hier auf dem neuen Server neu.';
+
+  @override
+  String get moveConnInvitations => 'Offene Einladungen';
+
+  @override
+  String get moveConnInvitationsDo =>
+      'Ausgegebene Codes gelten nicht mehr. Sie laden diese Personen neu ein.';
+
+  @override
+  String get moveConnNone => 'Es muss nichts neu verbunden werden.';
+
+  @override
+  String moveConnOpen(String name) {
+    return 'Öffnen: $name';
+  }
+
+  @override
+  String moveConnPart(int now, int had) {
+    String _temp0 = intl.Intl.pluralLogic(
+      now,
+      locale: localeName,
+      other: '$now',
+      one: '$now',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      had,
+      locale: localeName,
+      other: '$had',
+      one: '$had',
+    );
+    return '$_temp0 von $_temp1 wieder verbunden';
+  }
+
+  @override
+  String get moveConnPartners => 'Betriebe auf anderen Servern';
+
+  @override
+  String get moveConnPartnersDo =>
+      'Bestellungen ziehen mit um. Sie senden jedem Partner eine neue Einladung, und er stimmt dem neuen Server zu.';
+
+  @override
+  String get moveConnPayments => 'Zahlungskonto';
+
+  @override
+  String get moveConnPaymentsDo =>
+      'Gezahlte und offene Zahlungen ziehen mit um. Sie tragen die Schlüssel ein und bei Stripe und PayPal die neue Adresse für Meldungen.';
+
+  @override
+  String get moveConnPublicPageDo =>
+      'Der Inhalt zieht mit um. Sie veröffentlichen die Seite hier und leiten eine eigene Adresse auf diesen Server.';
+
+  @override
+  String get moveConnTerminals => 'Kassengeräte';
+
+  @override
+  String get moveConnTerminalsDo =>
+      'Belege und Journal ziehen mit um. Sie koppeln jedes Gerät mit einem neuen Code. Fragen Sie Ihre Steuerberatung, was sonst zu tun ist.';
+
+  @override
+  String get moveConnTitleArrived => 'Neu verbinden';
+
+  @override
+  String get moveConnTitleLeaving => 'Was Sie neu verbinden';
+
+  @override
+  String get moveConnTse => 'Sicherheitseinrichtung der Kasse (TSE)';
+
+  @override
+  String get moveConnTseDo =>
+      'Das Kassenjournal und seine Signaturen ziehen mit um. Sie verbinden die Einrichtung neu. Fragen Sie Ihre Steuerberatung, was sonst zu tun ist.';
+
+  @override
+  String get moveConnUnknown =>
+      'Die Kopie sagt nicht, womit der Betrieb verbunden war. Sehen Sie selbst bei Zahlungen, E-Rechnungen und Kassen nach.';
+
+  @override
+  String get moveConnWaits => 'Wartet';
+
+  @override
+  String get moveLateByItself => 'Der neue Server bucht das von selbst.';
+
+  @override
+  String get moveLateChargeback => 'Rückbuchung';
+
+  @override
+  String get moveLateCompare =>
+      'Vergleichen Sie das von Hand mit den Büchern auf dem neuen Server.';
+
+  @override
+  String get moveLateIntro =>
+      'Das hat ein Zahlungsanbieter noch hier gemeldet, nachdem der Betrieb umgezogen war.';
+
+  @override
+  String moveLateLine(String kind, String number, String provider, String day) {
+    return '$kind $number, $provider, $day';
+  }
+
+  @override
+  String get moveLatePayout => 'Auszahlung an Ihre Bank';
+
+  @override
+  String get moveLateTitle => 'Spät angekommen';
+
+  @override
   String movePeopleCode(String date) {
     return 'Gekommen am $date';
   }
@@ -41388,6 +41556,37 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String movePeopleWithoutTest(String date) {
     return 'Gekommen am $date, ohne Code, im Testraum';
+  }
+
+  @override
+  String moveRunCounts(int invoices, int reminders, int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      invoices,
+      locale: localeName,
+      other: '$invoices',
+      one: '$invoices',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      reminders,
+      locale: localeName,
+      other: '$reminders',
+      one: '$reminders',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: '$entries',
+      one: '$entries',
+    );
+    return 'Wenn der Betrieb hier startet, sind fällig: Rechnungen: $_temp0. Mahnungen: $_temp1. Wiederkehrende Einträge: $_temp2.';
+  }
+
+  @override
+  String get moveRunTitle => 'Was der erste Lauf macht';
+
+  @override
+  String moveRunWaits(String names) {
+    return 'Das wartet, bis es wieder verbunden ist: $names.';
   }
 
   @override
