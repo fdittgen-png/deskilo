@@ -134,7 +134,7 @@ class _SentDeliveryView extends StatelessWidget {
         for (final sent in delivery.lines)
           // a line the page has not read yet comes with the next reading of the order
           if (lines[sent.lineNo] case final line?) ...[
-            Text(l10n.labelWithValue(line.description, purchaseQuantityInUnit(l10n, format, sent.quantity, line.unit))),
+            Text(l10n.labelWithValue(line.text, purchaseQuantityInUnit(l10n, format, sent.quantity, line.unit))),
             if (!delivery.takenBack && !sent.takenBack.isZero)
               Text(l10n.purchaseOrderSentBack(purchaseQuantityInUnit(l10n, format, sent.takenBack, line.unit))),
           ],

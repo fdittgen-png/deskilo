@@ -10,6 +10,7 @@ import 'package:deskilo/core/demo/data/supplier_repository.dart';
 import 'package:deskilo/features/money/domain/line_unit.dart';
 import 'package:deskilo/features/money/domain/line_variant.dart';
 import 'package:deskilo/features/money/domain/purchase_order.dart';
+import 'package:deskilo/features/money/domain/purchase_order_report.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/domain/supplier_billed.dart';
 import 'package:deskilo/features/money/domain/supplier_item_terms.dart';
@@ -184,6 +185,38 @@ void main() {
     expect(plain.toJson().containsKey('variant_id'), isFalse);
     const open = PurchaseOrderLineDraft(quantity: 1, unitPriceCents: 1, description: 'x', saysVariant: true);
     expect(open.toJson(), containsPair('variant_id', null));
+  });
+
+  test('the paper names the variant beside the item, and a line without one is printed as before', () {
+    PurchaseOrderLine line(int no, {String variant = '', String unit = ''}) => PurchaseOrderLine(
+      lineNo: no,
+      description: 'Shirt',
+      variant: variant,
+      unit: unit,
+      quantity: 2,
+      unitPriceCents: 900,
+    );
+    final data = purchaseOrderReportData(
+      PurchaseOrder(
+        id: 'o',
+        reference: 'PO-1',
+        supplierId: 's',
+        supplierName: 'Metro',
+        state: PurchaseOrderState.sent,
+        currency: 'EUR',
+        revision: 1,
+        lines: [line(1, variant: 'Colour: Red', unit: 'piece'), line(2, variant: 'Colour: Blue'), line(3, unit: 'piece'), line(4)],
+      ),
+      supplier: null,
+      format: (money: (m) => '$m', date: (d) => '$d', quantity: (q) => '$q'),
+      issued: (on: DateTime(2026, 11, 4), by: 'Bar', chargesVat: true),
+    );
+    expect([for (final l in data['lines']! as List) (l as Map)['label']], [
+      'Shirt · Colour: Red (piece)',
+      'Shirt · Colour: Blue',
+      'Shirt (piece)',
+      'Shirt',
+    ]);
   });
 
   test('a refused variant is said at the field of its line', () {
