@@ -3,7 +3,7 @@
 -- orders between them; after every step the shelf and the customer are together what was bought, and the stock is worth its
 -- cost (pg_temp.good). Rolled back.
 begin;
-select plan(22);
+select plan(33);
 
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
@@ -270,6 +270,39 @@ select is(pg_temp.ships('c here', '3') || '; ' || pg_temp.ships('c here', '2') |
 select is((select string_agg(pg_temp.undo(k || ' note', case when k = 'c gone' then pg_temp.says(k || ' note', 'gone') end) || ' ' || pg_temp.at(k) || ' ' || (select (o.closed_at is not null)::text from public.customer_orders o where o.id = pg_temp.order_of(k)) || ' ' || pg_temp.ships(k, '1'), '; ' order by k) from unnest(array['c gone', 'c none']) k),
   'ok 5 out, 0 left, good true ERR DKJ03 line:0; ok 3 out, 0 left, good true ERR DKJ03 line:0', 'with gone and without an answer it stays closed');
 
+-- ── a line sent in parcels, and an item made of others ──
+do $do$ begin perform pg_temp.ordered('many', '5'); perform pg_temp.ships('many', '3'); perform pg_temp.ships('many', '2'); perform pg_temp.bills('many'); perform pg_temp.credits('many', 'many note', '4'); end $do$;
+select is(pg_temp.asks('many note') || '; ' || pg_temp.undo('many note', pg_temp.says('many note', 'here')) || '; ' || pg_temp.at('many'), '4 piece placed again; ok; 1 out, 4 left, good', 'sent in two parcels, the four that came back out of both can be sent');
+select is(pg_temp.ships('many', '5') || '; ' || pg_temp.ships('many', '4') || '; ' || pg_temp.at('many'), 'ERR DKJ03 line:4; ok; 5 out, 0 left, good', 'and they are sent, not one more');
+do $do$ begin perform pg_temp.ordered('lamp', '3', 424); perform pg_temp.ships('lamp', '3'); perform pg_temp.bills('lamp'); perform pg_temp.credits('lamp', 'lamp note', '1'); end $do$;
+select is(pg_temp.asks('lamp note') || '; ' || pg_temp.at('lamp') || '; ' || pg_temp.undo('lamp note', pg_temp.says('lamp note', 'here')) || '; ' || pg_temp.at('lamp'),
+  '1 piece placed again; 6 out, 0 left, good; ok; 6 out, 1 left, good', 'an item made of three pieces stays as one: one lamp is open, and none of its parts moved');
+select is(pg_temp.ships('lamp', '1') || '; ' || pg_temp.at('lamp'), 'ok; 9 out, 0 left, good', 'and it is sent with all its parts');
+
+-- ── what a linked business hears of an order that is opened again ──
+-- its order and the row between the two, without who touched them last, and how many events it has
+create function pg_temp.told(p_k text) returns jsonb language sql as $f$
+  select jsonb_build_object('between', to_jsonb(r) - array['modified_by_user', 'modified_datetime'], 'purchase', to_jsonb(p) - array['modified_by_user', 'modified_datetime'],
+      'events', (select count(*) from public.events e where e.workspace_id = pg_temp.u(102)))
+    from pg_temp.row_of(p_k) r, pg_temp.purchase(p_k) p
+$f$;
+do $do$ begin perform pg_temp.closed('told'); end $do$;
+create temp table heard as select pg_temp.told('told') as before, pg_temp.stands('told') as stood;
+select is((select stood from heard) || ' | ' || pg_temp.undo('told note', pg_temp.says('told note', 'here')) || ' | ' || pg_temp.stands('told'),
+  'A 5, left 0; B 0 in, 0 refused, 0 again, sent; 3/3/3 | ok | A 3, left 2; B 0 in, 0 refused, 0 again, sent; 3/3/3', 'the linked business sees three of five on the way, before the order is opened again and after');
+select is(pg_temp.told('told'), (select before from heard), 'and is asked nothing: its order, its terms and its events are what they were');
+
+-- ── closed and opened, then closed or cancelled by hand ──
+create function pg_temp.drops(p_k text) returns text language sql as $f$
+  select left(pg_temp.as_user(1, format('select public.cancel_customer_order_v1(%L, %L, ''Not wanted'')::text', pg_temp.u(101), pg_temp.order_of(p_k))), 60)
+$f$;
+create function pg_temp.story(p_k text) returns text language sql as $f$
+  select string_agg(e.kind, ' ' order by e.at, e.rank) from public.customer_orders o, public.customer_order_events(o) e where o.id = pg_temp.order_of(p_k) and e.kind in ('closed', 'reopened', 'cancelled')
+$f$;
+select is(pg_temp.closes('told') || '; ' || pg_temp.drops('told') || '; ' || pg_temp.at('told') || '; ' || pg_temp.story('told'), 'ERR DKQ16 invoiced; ERR DKQ03; 3 out, 2 left, good; closed reopened',
+  'opened again it is an invoiced order like any other: neither closed nor cancelled by hand, its goods are sent or credited');
+select is(pg_temp.ships('told', '2') || '; ' || pg_temp.stands('told') || '; ' || pg_temp.good(), 'ok; A 5, left 0; B 0 in, 0 refused, 0 again, sent; 5/5/5; good', 'once they are sent the linked business sees all five');
+
 -- ── what cannot be sent again ──
 do $do$ begin perform pg_temp.sent('taken'); perform pg_temp.books('taken', '5'); end $do$;
 select is(pg_temp.asks('taken note') || '; ' || pg_temp.undo('taken note', pg_temp.says('taken note', 'here')) || '; ' || pg_temp.at('taken'), '2 piece placed not again; ok; 3 out, 0 left, good', 'goods the buyer accepted stay here and are not open');
@@ -278,6 +311,10 @@ select is(pg_temp.asks('taken note') || '; ' || pg_temp.undo('taken note', pg_te
 do $do$ begin perform pg_temp.sent('who'); end $do$;
 select is(left(pg_temp.undo('who note', pg_temp.says('who note', 'here'), 2), 9) || '; ' || left(pg_temp.as_user(2, format('select public.credit_note_goods_v1(%L, %L)::text', pg_temp.u(101), (select id from t where k = 'who note'))), 4) || '; ' || pg_temp.at('who'),
   'ERR DKK28; ERR ; 3 out, 0 left, good', 'another business neither reads nor cancels');
+
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values (pg_temp.u(206), pg_temp.u(101), pg_temp.u(4), false, false, 'active', '2026-01-01');
+select is(left(pg_temp.undo('who note', pg_temp.says('who note', 'here'), 4), 9) || '; ' || left(pg_temp.as_user(4, format('select public.credit_note_goods_v1(%L, %L)::text', pg_temp.u(101), (select id from t where k = 'who note'))), 9) || '; ' || pg_temp.at('who')
+  || '; ' || (select i.voided_at is null from public.invoices i where i.id = (select id from t where k = 'who note')), 'ERR DKN01; ERR DKN01; 3 out, 0 left, good; true', 'nor does a member of the business who may not issue invoices');
 
 -- ── a recorded return takes one change ──
 create function pg_temp.writes(p_set text, p_on boolean default false) returns text language plpgsql as $f$
@@ -292,6 +329,27 @@ select is((select string_agg(pg_temp.writes(s, true), ' ') from unnest(array['qu
 do $do$ begin perform set_config('deskilo.goods_go_again', 'off', true); perform public.stock_reversals_go_again(pg_temp.u(101), array(select r.id from public.stock_reversals r where r.return_id = md5('invoice_credit_return:' || (select id from t where k = 'who note')::text)::uuid)); end $do$;
 select is((select bool_and(r.goods_again)::text from public.stock_reversals r where r.return_id = md5('invoice_credit_return:' || (select id from t where k = 'who note')::text)::uuid)
   || ' ' || pg_temp.writes('goods_again = false', true) || ' ' || pg_temp.writes('goods_again = null', true), 'true DKG08 DKG08', 'the function marks, and nobody takes the mark back');
+-- one return for each word: said to go again, said to stay, nothing said
+do $do$ begin perform pg_temp.ordered('three', '5'); perform pg_temp.ships('three', '5'); perform pg_temp.takes('three', 1, '{1}', x) from unnest(array[true, false, null]) x; end $do$;
+create function pg_temp.tries(p_from boolean, p_do text, p_on boolean) returns text language plpgsql as $f$
+declare n int;
+begin
+  perform set_config('deskilo.goods_go_again', case when p_on then 'on' else 'off' end, true);
+  execute format(p_do, format('public.stock_reversals r'), format('r.source_movement_id = %L and r.goods_again is not distinct from %L', (pg_temp.sold('three', 1))[1], p_from));
+  get diagnostics n = row_count;
+  return n || ' written';
+exception when others then return sqlstate;
+end $f$;
+select is((select string_agg(x.name || ': ' || pg_temp.tries(x.old, x.act, x.allowed), ', ' order by x.n) from (values
+    (1, 'true to false', true, 'update %s set goods_again = false where %s', true), (2, 'true to nothing', true, 'update %s set goods_again = null where %s', true),
+    (3, 'nothing to false', null, 'update %s set goods_again = false where %s', true), (4, 'false to true', false, 'update %s set goods_again = true where %s', true),
+    (5, 'false to nothing', false, 'update %s set goods_again = null where %s', true), (6, 'another column', null, 'update %s set quantity = 2 where %s', true),
+    (7, 'another column beside it', null, 'update %s set goods_again = true, quantity = 2 where %s', true), (8, 'removed', null, 'delete from %s where %s', true),
+    (9, 'nothing to true by anybody else', null, 'update %s set goods_again = true where %s', false), (10, 'nothing to true', null, 'update %s set goods_again = true where %s', true)) x(n, name, old, act, allowed)),
+  'true to false: DKG08, true to nothing: DKG08, nothing to false: DKG08, false to true: DKG08, false to nothing: DKG08, another column: DKG08, another column beside it: DKG08, removed: DKG08, nothing to true by anybody else: DKG08, nothing to true: 1 written',
+  'of all changes of a recorded return one is taken, and only while its function says so');
+do $do$ begin perform set_config('deskilo.goods_go_again', '', true); perform public.stock_reversals_go_again(pg_temp.u(101), '{}'); end $do$;
+select is(current_setting('deskilo.goods_go_again'), 'off', 'the function closes the door behind it');
 create function pg_temp.removes() returns text language plpgsql as $f$
 begin delete from public.stock_reversals; return 'removed'; exception when others then return sqlstate; end $f$;
 select is(pg_temp.removes() || ' ' || has_function_privilege('authenticated', 'public.stock_reversals_go_again(uuid, uuid[])', 'execute'), 'DKG08 false', 'no row is removed, and no app calls the function');

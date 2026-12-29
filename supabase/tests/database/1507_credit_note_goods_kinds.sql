@@ -1,9 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Cancelling a credit note says where its goods are, for every kind of goods: lots, named pieces, a variant, an item made of
--- others, goods in another place, goods moved away since, goods that left with the invoice, and an approval that waits. After
--- every step the shelf and the customer are together what was bought. Rolled back.
+-- others, goods in another place, goods moved away since, goods that left with the invoice, goods delivered on their own and sent
+-- again, and an approval that waits. After every step the shelf and the customer are together what was bought, and the
+-- shelf is worth what its goods cost. Rolled back.
 begin;
-select plan(14);
+select plan(21);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
@@ -158,7 +159,7 @@ select ok(pg_temp.run_as(1, format('select public.stock_move_v1(%L, %L, %L::json
   jsonb_build_object('item_id', pg_temp.u(401), 'quantity', '10', 'from', pg_temp.place('supplier'), 'to', pg_temp.loc('MAIN')),
   jsonb_build_object('item_id', pg_temp.u(402), 'quantity', '10', 'from', pg_temp.place('supplier'), 'to', pg_temp.loc('MAIN')),
   jsonb_build_object('item_id', pg_temp.u(403), 'quantity', '10', 'from', pg_temp.place('supplier'), 'to', pg_temp.loc('MAIN')),
-  jsonb_build_object('item_id', pg_temp.u(407), 'variant_id', pg_temp.u(451), 'quantity', '10', 'from', pg_temp.place('supplier'), 'to', pg_temp.loc('MAIN')),
+  jsonb_build_object('item_id', pg_temp.u(407), 'variant_id', pg_temp.u(451), 'quantity', '10', 'from', pg_temp.place('supplier'), 'to', pg_temp.loc('MAIN'), 'new_lot', '{"total_cost_minor": 5000}'::jsonb),
   jsonb_build_object('item_id', pg_temp.u(405), 'quantity', '10', 'from', pg_temp.place('supplier'), 'to', pg_temp.loc('MAIN')),
   jsonb_build_object('item_id', pg_temp.u(404), 'quantity', '5', 'from', pg_temp.place('supplier'), 'to', pg_temp.loc('MAIN'),
                      'new_lot', jsonb_build_object('code', 'LATE', 'expires_on', pg_temp.today() + 90, 'total_cost_minor', 1500)),
@@ -176,6 +177,11 @@ create or replace function pg_temp.sum(p_item int, p_bought int default 10) retu
     from (select pg_temp.on_hand(p_item) as h, (select trim_scale(coalesce(sum(case when m.to_location_id = pg_temp.place('customer') then m.quantity
              when m.from_location_id = pg_temp.place('customer') then -m.quantity end), 0))::text
             from public.stock_movements m where m.workspace_id = pg_temp.u(101) and m.item_id = pg_temp.u(p_item)) as c) x
+$f$;
+-- what the shelf is worth: a jar of honey 3.00, a basket 30.00, a red shirt 5.00, and nothing else has a cost
+create or replace function pg_temp.worth() returns text language sql as $f$
+  select case when v::numeric = w then 'worth its goods' else 'worth ' || v || ' and not ' || w end
+    from (select pg_temp.stock_value() as v, pg_temp.on_hand(404)::numeric * 300 + pg_temp.on_hand(406)::numeric * 3000 + pg_temp.on_hand(407)::numeric * 500 as w) x
 $f$;
 -- the goods lines of an invoice, each answered with p_goods
 create or replace function pg_temp.answers(p_invoice uuid, p_goods text) returns jsonb language sql as $f$
@@ -215,11 +221,11 @@ select is(pg_temp.cancel(pg_temp.inv('n.a'), pg_temp.answers(pg_temp.inv('n.a'),
 
 -- ── lots, pieces, a variant, an item made of others ──
 do $d$ begin perform set_config('i.value', pg_temp.stock_value(), false); perform set_config('i.l', pg_temp.invoice(711, 404, '7'), false); perform set_config('i.lots', pg_temp.lots(404), false); end $d$;
-select is(pg_temp.credit(pg_temp.inv('i.l'), '6', 'n.l') || '|' || pg_temp.sum(404) || '|' || pg_temp.cancel(pg_temp.inv('n.l'), pg_temp.answers(pg_temp.inv('n.l'), 'gone')) || '|' || pg_temp.sum(404) || '|' || (pg_temp.lots(404) = current_setting('i.lots')),
-  'ok|9+1|{"pending": false}|3+7|true', 'each jar goes back out of its lot');
+select is(pg_temp.credit(pg_temp.inv('i.l'), '6', 'n.l') || '|' || pg_temp.sum(404) || '|' || pg_temp.cancel(pg_temp.inv('n.l'), pg_temp.answers(pg_temp.inv('n.l'), 'gone')) || '|' || pg_temp.sum(404) || '|' || (pg_temp.lots(404) = current_setting('i.lots')) || '|' || pg_temp.worth(),
+  'ok|9+1|{"pending": false}|3+7|true|worth its goods', 'each jar goes back out of its lot');
 do $d$ begin perform set_config('i.p', pg_temp.invoice(721, 406, '2', 'piece', jsonb_build_array(jsonb_build_object('tag', 'E28068940000401561D6A001'), jsonb_build_object('tag', 'E28068940000401561D6A002'))), false); end $d$;
-select is(pg_temp.credit(pg_temp.inv('i.p'), '1', 'n.p') || '|' || pg_temp.pieces(406) || '|' || pg_temp.cancel(pg_temp.inv('n.p'), pg_temp.answers(pg_temp.inv('n.p'), 'gone')) || '|' || pg_temp.pieces(406),
-  'ok|2 at MAIN, 1 at the customer|{"pending": false}|1 at MAIN, 2 at the customer', 'the named piece goes out again');
+select is(pg_temp.credit(pg_temp.inv('i.p'), '1', 'n.p') || '|' || pg_temp.pieces(406) || '|' || pg_temp.cancel(pg_temp.inv('n.p'), pg_temp.answers(pg_temp.inv('n.p'), 'gone')) || '|' || pg_temp.pieces(406) || '|' || pg_temp.worth(),
+  'ok|2 at MAIN, 1 at the customer|{"pending": false}|1 at MAIN, 2 at the customer|worth its goods', 'the named piece goes out again');
 select is(pg_temp.credit(pg_temp.inv('i.p'), '1', 'n.p2') || '|' || pg_temp.pieces(406) || '|' || pg_temp.sum(406, 3) || '|' || pg_temp.cancel(pg_temp.inv('n.p2'), pg_temp.answers(pg_temp.inv('n.p2'), 'gone')) || '|' || pg_temp.sum(406, 3),
   'ok|2 at MAIN, 1 at the customer|2+1|{"pending": false}|1+2', 'credited anew, one piece comes back, once');
 select is(pg_temp.cancel(pg_temp.inv('i.p'), pg_temp.answers(pg_temp.inv('i.p'), 'back')) || '|' || pg_temp.pieces(406) || '|' || pg_temp.sum(406, 3), '{"pending": false}|3 at MAIN, 0 at the customer|3+0', 'and the invoice cancelled brings both back');
@@ -227,7 +233,7 @@ do $d$ begin perform set_config('i.v', (select pg_temp.run_as(1, format('select 
   from pg_temp.run_as(1, format('select public.save_standalone_invoice_draft_v1(%L, null, null, %L, %L, %L, '''', '''', %L)::text', pg_temp.u(101), pg_temp.u(203), pg_temp.today(), pg_temp.today() + 30,
     jsonb_build_array(pg_temp.goods(407, '4') || jsonb_build_object('variant_id', pg_temp.u(451))))) d), false); end $d$;
 select is(pg_temp.credit(pg_temp.inv('i.v'), '3', 'n.v') || '|' || pg_temp.sum(407) || '|' || pg_temp.cancel(pg_temp.inv('n.v'), pg_temp.answers(pg_temp.inv('n.v'), 'gone')) || '|' || pg_temp.sum(407) || '|' ||
-  pg_temp.red_shirts(), 'ok|9+1|{"pending": false}|6+4|1', 'a variant goes out as the variant');
+  pg_temp.red_shirts() || '|' || pg_temp.worth(), 'ok|9+1|{"pending": false}|6+4|1|worth its goods', 'a variant goes out as the variant');
 do $d$ begin perform set_config('i.s', pg_temp.invoice(731, 408, '3'), false); end $d$;
 select is(pg_temp.credit(pg_temp.inv('i.s'), '1', 'n.s') || '|' || pg_temp.sum(403) || '|' || pg_temp.sum(402) || '|' || pg_temp.asks(pg_temp.inv('n.s')), 'ok|6+4|8+2|Set 1 MAIN false', 'an item made of others is asked about as the one set it is');
 select is(pg_temp.cancel(pg_temp.inv('n.s'), pg_temp.answers(pg_temp.inv('n.s'), 'gone')) || '|' || pg_temp.sum(403) || '|' || pg_temp.sum(402), '{"pending": false}|4+6|7+3', 'and all its parts go out again');
@@ -238,6 +244,47 @@ select is(pg_temp.credit(pg_temp.inv('i.o'), '2', 'n.o', jsonb_build_object('to'
   || '|' || pg_temp.sum(405) || '|' || (select trim_scale(coalesce(sum(b.quantity), 0)) from public.stock_balances b where b.item_id = pg_temp.u(405) and b.location_id = pg_temp.u(471)), 'ok|Glasses 2 Cellar false|{"pending": false}|5+5|0', 'they leave from the place they came to');
 select is(pg_temp.credit(pg_temp.inv('i.o'), '2', 'n.o2') || '|' || pg_temp.moved(405, '6') || '|' || pg_temp.on_hand(405) || '|' || pg_temp.cancel(pg_temp.inv('n.o2'), pg_temp.answers(pg_temp.inv('n.o2'), 'gone')) || '|' || pg_temp.on_hand(405)
   || '|' || pg_temp.live('n.o2'), 'ok|sold|1|ERR DKI04 {"goods": "Glasses", "place": "MAIN", "reason": "g|1|true', 'too few are there: refused with the goods named, nothing moved, nothing cancelled');
+
+-- ── delivered on their own: what stays here is sent again ──
+update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": true}' where id = pg_temp.u(101);
+-- this many of the only line of an invoice delivered, the pieces named where p_picks says so
+create or replace function pg_temp.sends(p_invoice uuid, p_qty text, p_picks jsonb default null) returns text language sql as $f$
+  select case when v like '{%' then 'sent' else left(v, 9) end from (select pg_temp.run_as(1, format('select public.deliver_goods_v1(%L, ''invoice'', %L, %L, gen_random_uuid())::text', pg_temp.u(101), p_invoice,
+    (select jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('line_id', i.lines #>> '{0,commercial,line_id}', 'quantity', p_qty, 'picks', p_picks))) from public.invoices i where i.id = p_invoice))) as v) x
+$f$;
+-- how much of an invoice is still to be sent
+create or replace function pg_temp.to_send(p_invoice uuid) returns text language sql as $f$
+  select trim_scale((i.lines #>> '{0,commercial,quantity}')::numeric - coalesce((select sum(g.delivered) from public.goods_delivered(pg_temp.u(101), 'invoice', i.id) g), 0)) || ' to send' from public.invoices i where i.id = p_invoice
+$f$;
+-- the named pieces of the baskets that are with the customer
+create or replace function pg_temp.away() returns text language sql as $f$
+  select coalesce(string_agg(right(g.code, 1), '' order by g.code), 'none') from public.stock_tagged_units u join public.stock_tags g on g.piece_id = u.id where u.item_id = pg_temp.u(406) and u.location_id = pg_temp.place('customer')
+$f$;
+create or replace function pg_temp.stays(p_note uuid) returns text language sql as $f$ select pg_temp.cancel(p_note, pg_temp.answers(p_note, 'here')) $f$;
+grant execute on all functions in schema pg_temp to authenticated, anon;
+do $d$ begin perform set_config('i.p3', pg_temp.invoice(761, 406, '2', 'piece', jsonb_build_array(jsonb_build_object('tag', 'E28068940000401561D6A001'), jsonb_build_object('tag', 'E28068940000401561D6A002'))), false); end $d$;
+select is(pg_temp.sends(pg_temp.inv('i.p3'), '2') || '|' || pg_temp.away() || '|' || pg_temp.credit(pg_temp.inv('i.p3'), '2', 'n.p3') || '|' || pg_temp.asks(pg_temp.inv('n.p3')) || '|' || pg_temp.stays(pg_temp.inv('n.p3'))
+  || '|' || pg_temp.away() || '|' || pg_temp.to_send(pg_temp.inv('i.p3')) || '|' || pg_temp.worth(), 'sent|12|ok|Baskets 2 MAIN true|{"pending": false}|none|2 to send|worth its goods', 'both pieces the invoice names came back: the whole line can be sent again');
+select is(pg_temp.sends(pg_temp.inv('i.p3'), '1') || '|' || pg_temp.sends(pg_temp.inv('i.p3'), '2') || '|' || pg_temp.away() || '|' || pg_temp.sum(406, 3) || '|' || pg_temp.to_send(pg_temp.inv('i.p3')) || '|' || pg_temp.worth(),
+  'ERR DKJ04|sent|12|1+2|0 to send|worth its goods', 'and is sent whole, the same two pieces');
+select is(pg_temp.credit(pg_temp.inv('i.p3'), '1', 'n.p4') || '|' || pg_temp.asks(pg_temp.inv('n.p4')) || '|' || pg_temp.stays(pg_temp.inv('n.p4')) || '|' || pg_temp.sum(406, 3) || '|' || pg_temp.to_send(pg_temp.inv('i.p3')),
+  'ok|Baskets 1 MAIN false|{"pending": false}|2+1|0 to send', 'only one of the two came back: it stays here and is not open');
+do $d$ begin perform set_config('i.p5', pg_temp.invoice(762, 406, '2'), false); end $d$;
+select is(pg_temp.sends(pg_temp.inv('i.p5'), '2', (select jsonb_agg(jsonb_build_object('piece_id', u.id) order by u.id) from public.stock_tagged_units u where u.item_id = pg_temp.u(406) and u.location_id = pg_temp.loc('MAIN'))) || '|' || pg_temp.away()
+  || '|' || pg_temp.credit(pg_temp.inv('i.p5'), '1', 'n.p5') || '|' || pg_temp.asks(pg_temp.inv('n.p5')) || '|' || pg_temp.stays(pg_temp.inv('n.p5')) || '|' || pg_temp.sum(406, 3) || '|' || pg_temp.to_send(pg_temp.inv('i.p5')),
+  'sent|123|ok|Baskets 1 MAIN true|{"pending": false}|1+2|1 to send', 'pieces named only when they were sent: one of them can go again by itself');
+select is(pg_temp.sends(pg_temp.inv('i.p5'), '1', (select jsonb_agg(jsonb_build_object('piece_id', u.id)) from public.stock_tagged_units u where u.item_id = pg_temp.u(406) and u.location_id = pg_temp.loc('MAIN'))) || '|' || pg_temp.away() || '|' || pg_temp.sum(406, 3) || '|' || pg_temp.worth(),
+  'sent|123|0+3|worth its goods', 'and does');
+do $d$ begin perform set_config('i.l2', pg_temp.invoice(763, 404, '3'), false); perform pg_temp.sends(pg_temp.inv('i.l2'), '3'); perform set_config('i.lots', coalesce(pg_temp.lots(404), 'none'), false); end $d$;
+select is(pg_temp.sum(404) || '|' || pg_temp.credit(pg_temp.inv('i.l2'), '2', 'n.l2') || '|' || pg_temp.stays(pg_temp.inv('n.l2')) || '|' || pg_temp.sum(404) || '|' || pg_temp.to_send(pg_temp.inv('i.l2')) || '|' || pg_temp.worth()
+  || '|' || pg_temp.sends(pg_temp.inv('i.l2'), '2') || '|' || pg_temp.sum(404) || '|' || (coalesce(pg_temp.lots(404), 'none') = current_setting('i.lots')) || '|' || pg_temp.worth(),
+  '0+10|ok|{"pending": false}|2+8|2 to send|worth its goods|sent|0+10|true|worth its goods', 'jars of a lot stay here, are worth what they cost, and are sent again out of it');
+do $d$ begin perform set_config('i.v2', (select pg_temp.run_as(1, format('select public.issue_standalone_invoice_v1(%L, %L, 1, gen_random_uuid()) ->> ''invoice_id''', pg_temp.u(101), d::jsonb ->> 'draft_id'))
+  from pg_temp.run_as(1, format('select public.save_standalone_invoice_draft_v1(%L, null, null, %L, %L, %L, '''', '''', %L)::text', pg_temp.u(101), pg_temp.u(203), pg_temp.today(), pg_temp.today() + 30,
+    jsonb_build_array(pg_temp.goods(407, '4') || jsonb_build_object('variant_id', pg_temp.u(451))))) d), false); end $d$;
+select is(pg_temp.sends(pg_temp.inv('i.v2'), '4') || '|' || pg_temp.credit(pg_temp.inv('i.v2'), '3', 'n.v2') || '|' || pg_temp.stays(pg_temp.inv('n.v2')) || '|' || pg_temp.sum(407) || '|' || pg_temp.to_send(pg_temp.inv('i.v2')) || '|' || pg_temp.worth()
+  || '|' || pg_temp.sends(pg_temp.inv('i.v2'), '3') || '|' || pg_temp.sum(407) || '|' || pg_temp.worth(), 'sent|ok|{"pending": false}|5+5|3 to send|worth its goods|sent|2+8|worth its goods', 'a variant stays and goes again as the variant');
+update public.workspaces set feature_flags = feature_flags - 'goodsDelivery' where id = pg_temp.u(101);
 
 -- ── an approval that waits ──
 insert into public.validation_policies (workspace_id, event_type, required_count, admins_may_validate) values (pg_temp.u(101), 'invoice_void', 1, true);
