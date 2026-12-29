@@ -71651,23 +71651,19 @@
   },
   "refusalTillDepositClosedPeriod": "The movement is dated in a closed period of the books. The match can only change once the owner reopens that period.",
   "@refusalTillDepositClosedPeriod": {
-    "description": "Refusal: the bank movement is dated in a closed period, so its match with a till deposit cannot change.",
-    "placeholders": {}
+    "description": "Refusal: the bank movement is dated in a closed period, so its match with a till deposit cannot change."
   },
   "refusalTillDepositDayNotInBooks": "This day lies in a closed period whose books hold no entries of the till. Whoever closed the period can reopen it, or you book the movement as something else.",
   "@refusalTillDepositDayNotInBooks": {
-    "description": "Refusal: the day lies in a closed period filed without the entries of the till.",
-    "placeholders": {}
+    "description": "Refusal: the day lies in a closed period filed without the entries of the till."
   },
   "refusalTillDepositDayOpen": "This day of the till is not closed yet, so what it sent to the bank may still change. Close the day first, then match the movement.",
   "@refusalTillDepositDayOpen": {
-    "description": "Refusal: the day of this till closing is not closed yet.",
-    "placeholders": {}
+    "description": "Refusal: the day of this till closing is not closed yet."
   },
   "refusalTillDepositUsedUp": "Another movement already brought this cash to the bank. The list shows what is left.",
   "@refusalTillDepositUsedUp": {
-    "description": "Refusal: the cash of this till closing is already matched with another bank movement.",
-    "placeholders": {}
+    "description": "Refusal: the cash of this till closing is already matched with another bank movement."
   },
   "refusalTillEnforceByCommand": "Only the owner turns the enforcement on, from the till's commissioning.",
   "@refusalTillEnforceByCommand": {
