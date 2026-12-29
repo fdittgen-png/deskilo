@@ -9,6 +9,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -105,7 +106,7 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
   Widget build(BuildContext context) {
     if (!mayReadRemoteOrders(ref, purchaseManagePermission)) return const SizedBox.shrink();
     final l10n = context.l10n;
-    final read = ref.watch(remoteOrderProvider(_key));
+    final read = ref.watch(remoteOrderProvider(_key)).settledRead;
     final linksRead = ref.watch(remoteLinksProvider(widget.workspaceId));
     if (read.error ?? linksRead.error case final error?) {
       return ReadFailureBanner(

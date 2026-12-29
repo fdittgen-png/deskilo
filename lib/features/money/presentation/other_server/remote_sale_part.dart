@@ -13,7 +13,10 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/ids/request_id.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/privacy/recording_banner.dart' show refusedWhileRecording;
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -71,6 +74,7 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
 
   /// Confirms exactly the terms of [order], or says what the draft still lacks.
   Future<void> _confirm(RemoteOrder order) async {
+    if (refusedWhileRecording(context, ref)) return;
     final l10n = context.l10n;
     final missing = widget.draft?.missing ?? const <String>[]; // empty-ok: without a draft nothing is lacking in it
     if (missing.isNotEmpty) {
@@ -88,6 +92,7 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
 
   /// Asks for the reason and declines. The draft is gone then, so the page is left for the list.
   Future<void> _decline() async {
+    if (refusedWhileRecording(context, ref)) return;
     final l10n = context.l10n;
     final saves = SavedTables(ref, remoteSaleTables);
     final reason = FormControllers();
@@ -100,6 +105,8 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
         onDispose: reason.dispose,
         validate: () => reason.values['reason']!.trim().isEmpty ? {'reason': l10n.otherOrderDeclineMissing} : const {},
         onSubmit: () async {
+          // filming may have begun with the form open
+          if (ref.read(recordingPrivacyProvider)) return l10n.recordingPrivacyWriteRefused;
           final outcome = await ref
               .read(remoteOrderCommandProvider)
               .decline(widget.orderId, reason.values['reason']!, _declining ??= newRequestId());
@@ -128,7 +135,7 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
   Widget build(BuildContext context) {
     if (!mayReadRemoteOrders(ref, remoteSaleRight)) return const SizedBox.shrink();
     final l10n = context.l10n;
-    final read = ref.watch(remoteOrderProvider(_key));
+    final read = ref.watch(remoteOrderProvider(_key)).settledRead;
     if (read.error case final error?) {
       return ReadFailureBanner(
         error: error,
@@ -212,7 +219,7 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
           key: ValueKey('remote-line-choose-${line.id}'),
           onPressed: _busy
               ? null
-              : () => showRemoteLineSheet(context, workspaceId: widget.workspaceId, salesOrderId: widget.orderId, line: line),
+              : () => showRemoteLineSheet(context, workspaceId: widget.workspaceId, salesOrderId: widget.orderId, lineId: line.id),
           child: Text(l10n.otherOrderChoose),
         ),
       ),

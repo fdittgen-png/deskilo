@@ -12,6 +12,7 @@ import '../../../../core/failure/app_failure.dart';
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -44,7 +45,13 @@ Future<bool> showEndRemoteLink(BuildContext context, RemoteLink link) async {
     builder: (ask) => AlertDialog(
       key: const ValueKey('remote-link-end-ask'),
       title: Text(l10n.otherServerEnd),
-      content: Text(l10n.otherServerEndAsk(link.business.name ?? link.business.serverName)),
+      // the question names the business: it closes when the filming of the app begins or ends, and is asked again
+      content: Consumer(
+        builder: (_, ref, _) {
+          ref.listen(recordingPrivacyProvider, (_, _) => Navigator.of(ask).pop(false));
+          return Text(l10n.otherServerEndAsk(link.business.name ?? link.business.serverName));
+        },
+      ),
       actions: [
         TextButton(
           key: const ValueKey('remote-link-end-cancel'),

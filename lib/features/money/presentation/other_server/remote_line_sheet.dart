@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/refusal_text.dart';
@@ -25,25 +26,25 @@ import 'remote_order_words.dart';
 /// How many items the search shows at once; a longer list is searched, not scrolled.
 const _shownItems = 8;
 
-/// Asks what [line] of the sales order [salesOrderId] means, and tells the server.
+/// Asks what the line [lineId] of the sales order [salesOrderId] means, and tells the server.
 Future<void> showRemoteLineSheet(
   BuildContext context, {
   required String workspaceId,
   required String salesOrderId,
-  required RemoteOrderLine line,
+  required String lineId,
 }) => showTask<bool>(
   context,
   size: TaskSize.standard,
-  builder: (_) => RemoteLineSheet(workspaceId: workspaceId, salesOrderId: salesOrderId, line: line),
+  builder: (_) => RemoteLineSheet(workspaceId: workspaceId, salesOrderId: salesOrderId, lineId: lineId),
 );
 
 /// The sheet while it is open.
 class RemoteLineSheet extends ConsumerStatefulWidget {
-  const RemoteLineSheet({super.key, required this.workspaceId, required this.salesOrderId, required this.line});
+  const RemoteLineSheet({super.key, required this.workspaceId, required this.salesOrderId, required this.lineId});
 
   final String workspaceId;
   final String salesOrderId;
-  final RemoteOrderLine line;
+  final String lineId;
 
   @override
   ConsumerState<RemoteLineSheet> createState() => _RemoteLineSheetState();
@@ -71,9 +72,11 @@ class _RemoteLineSheetState extends ConsumerState<RemoteLineSheet> {
 
   /// Tells the server; what it refuses is said in the sheet.
   Future<String?> _save() async {
+    // the words of the line are invented while the app is filmed: nothing is chosen for them
+    if (ref.read(recordingPrivacyProvider)) return context.l10n.recordingPrivacyWriteRefused;
     final outcome = await ref
         .read(remoteOrderCommandProvider)
-        .choose(widget.salesOrderId, widget.line.id, itemId: _item?.id, variantId: _variant);
+        .choose(widget.salesOrderId, widget.lineId, itemId: _item?.id, variantId: _variant);
     if (!mounted) return null;
     final problem = remoteOrderProblem(context.l10n, outcome);
     if (outcome is CommandDone<void>) await _saves.readAgain();
@@ -93,6 +96,13 @@ class _RemoteLineSheetState extends ConsumerState<RemoteLineSheet> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    // read with the order and never held here, so that its words change with the filming of the app
+    final line = ref
+        .watch(remoteOrderProvider((workspaceId: widget.workspaceId, documentId: widget.salesOrderId)))
+        .settled
+        ?.lines
+        .where((l) => l.id == widget.lineId)
+        .firstOrNull;
     final items = ref.watch(allServicesProvider);
     final item = _item;
     final variants = item == null
@@ -110,8 +120,10 @@ class _RemoteLineSheetState extends ConsumerState<RemoteLineSheet> {
       validate: _missing,
       onSubmit: _save,
       builder: (context, refresh) => [
-        Text(widget.line.description, style: Theme.of(context).textTheme.titleMedium),
-        for (final doubt in widget.line.doubts) Text(remoteLineDoubtText(l10n, doubt)),
+        if (line != null) ...[
+          Text(line.description, style: Theme.of(context).textTheme.titleMedium),
+          for (final doubt in line.doubts) Text(remoteLineDoubtText(l10n, doubt)),
+        ],
         const FormGap.small(),
         _option('remote-line-as-written', l10n.otherOrderAsWritten, chosen: _asWritten, onTap: () => _choose(refresh)),
         const FormGap.small(),
