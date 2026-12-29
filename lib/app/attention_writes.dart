@@ -119,7 +119,7 @@ const attentionWrites = <String, Set<String>>{
   'linkRequests': {
     'billing_party_links', 'decide_billing_party_link_v1', 'decide_party_link_v1', 'link_new_record_by_code_v1',
     'party_links', 'request_billing_party_link_by_code_v1', 'request_party_link_v1',
-    'revoke_billing_party_link_v1', 'revoke_party_link_v1', 'set_counterpart_auto_v1',
+    'revoke_billing_party_link_v1', 'revoke_party_link_v1', 'set_counterpart_auto_v1', 'set_counterpart_limit_v1', 'confirm_counterpart_limit_v1',
     'share_party_link_hours_v1',
   },
   // goods that move, a reorder point and what is on order; an answer to a payment and a payment taken back are here, since

@@ -20932,6 +20932,12 @@ abstract class AppLocalizations {
   /// **'Taken over by itself.'**
   String get counterpartTakenByItself;
 
+  /// On an order: the last change was within the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken over by itself, within your limit of {limit}.'**
+  String counterpartTakenWithin(String limit);
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
@@ -20991,6 +20997,71 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wanted on {now}, was {before}'**
   String counterpartWantedChanged(String now, String before);
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency is another one. That always asks you.'**
+  String get counterpartWhyCurrency;
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is no longer on the order. That always asks you.'**
+  String counterpartWhyLineGone(String line);
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is a new line. That always asks you.'**
+  String counterpartWhyLineNew(String line);
+
+  /// Why a change asks: no limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'You have set no limit, so every change asks you.'**
+  String get counterpartWhyNoLimit;
+
+  /// Why a change asks: the price of one line.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyPrice(String line, String was, String now, String limit);
+
+  /// Why a change asks: the quantity of one line.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
+  /// Why a change asks: another item, variant or unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is another item, variant or unit than before. That always asks you.'**
+  String counterpartWhyThing(String line);
+
+  /// Why a change asks: the total.
+  ///
+  /// In en, this message translates to:
+  /// **'The total falls from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyTotalDown(String was, String now, String limit);
+
+  /// Why a change asks: the total.
+  ///
+  /// In en, this message translates to:
+  /// **'The total rises from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyTotalUp(String was, String now, String limit);
+
+  /// Why a change asks: it cannot be measured.
+  ///
+  /// In en, this message translates to:
+  /// **'Something changed that no limit measures. That always asks you.'**
+  String get counterpartWhyUnknown;
 
   /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
   ///
@@ -54662,6 +54733,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On since {date}, switched on by {person}.'**
   String linkAutoAcceptSinceBy(String date, String person);
+
+  /// Field for the amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to which amount'**
+  String get linkAutoLimitAmountField;
+
+  /// Two limits that both count: a percent and an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} and {amount}'**
+  String linkAutoLimitBoth(String percent, String amount);
+
+  /// How the limit is measured, above its two fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line; the amount counts for the total alone. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.'**
+  String get linkAutoLimitMeasure;
+
+  /// Below the switch: no limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit is set: every change of a line or a price asks you.'**
+  String get linkAutoLimitNone;
+
+  /// Shown until confirmed on a link that was switched on before the limit existed.
+  ///
+  /// In en, this message translates to:
+  /// **'New: changes to linked orders ask you now, because the limit starts at 0 %. Here you set what is taken over by itself.'**
+  String get linkAutoLimitNotice;
+
+  /// Field for the percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to how many percent'**
+  String get linkAutoLimitPercentField;
+
+  /// A percent, such as 5 %.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} %'**
+  String linkAutoLimitPercentValue(String percent);
+
+  /// Under the field for the percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percent between 0 and 100 with at most one decimal.'**
+  String get linkAutoLimitPercentWrong;
+
+  /// Confirms the notice about the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Understood'**
+  String get linkAutoLimitSeen;
+
+  /// Button and title of the form for the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the limit'**
+  String get linkAutoLimitSet;
+
+  /// Below the switch: up to which limit a change is taken over.
+  ///
+  /// In en, this message translates to:
+  /// **'A change of up to {limit} is taken over by itself. A larger one asks you.'**
+  String linkAutoLimitSome(String limit);
 
   /// Snack: a link to a web page, an e-mail or a telephone number was not opened by the system
   ///

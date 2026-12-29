@@ -14098,6 +14098,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get counterpartTakenByItself => 'Taken over by itself.';
 
   @override
+  String counterpartTakenWithin(String limit) {
+    return 'Taken over by itself, within your limit of $limit.';
+  }
+
+  @override
   String counterpartTitle(String business) {
     return 'With $business';
   }
@@ -14141,6 +14146,63 @@ class AppLocalizationsEn extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Wanted on $now, was $before';
   }
+
+  @override
+  String get counterpartWhyCurrency =>
+      'The currency is another one. That always asks you.';
+
+  @override
+  String counterpartWhyLineGone(String line) {
+    return '$line is no longer on the order. That always asks you.';
+  }
+
+  @override
+  String counterpartWhyLineNew(String line) {
+    return '$line is a new line. That always asks you.';
+  }
+
+  @override
+  String get counterpartWhyNoLimit =>
+      'You have set no limit, so every change asks you.';
+
+  @override
+  String counterpartWhyPrice(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'The price of $line goes from $was to $now. That is more than the $limit you take over by yourself.';
+  }
+
+  @override
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'The quantity of $line goes from $was to $now. That is more than the $limit you take over by yourself.';
+  }
+
+  @override
+  String counterpartWhyThing(String line) {
+    return '$line is another item, variant or unit than before. That always asks you.';
+  }
+
+  @override
+  String counterpartWhyTotalDown(String was, String now, String limit) {
+    return 'The total falls from $was to $now. That is more than the $limit you take over by yourself.';
+  }
+
+  @override
+  String counterpartWhyTotalUp(String was, String now, String limit) {
+    return 'The total rises from $was to $now. That is more than the $limit you take over by yourself.';
+  }
+
+  @override
+  String get counterpartWhyUnknown =>
+      'Something changed that no limit measures. That always asks you.';
 
   @override
   String get counterpartWish => 'Ask for a change';
@@ -35861,6 +35923,49 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String linkAutoAcceptSinceBy(String date, String person) {
     return 'On since $date, switched on by $person.';
+  }
+
+  @override
+  String get linkAutoLimitAmountField => 'Up to which amount';
+
+  @override
+  String linkAutoLimitBoth(String percent, String amount) {
+    return '$percent and $amount';
+  }
+
+  @override
+  String get linkAutoLimitMeasure =>
+      'Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line; the amount counts for the total alone. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.';
+
+  @override
+  String get linkAutoLimitNone =>
+      'No limit is set: every change of a line or a price asks you.';
+
+  @override
+  String get linkAutoLimitNotice =>
+      'New: changes to linked orders ask you now, because the limit starts at 0 %. Here you set what is taken over by itself.';
+
+  @override
+  String get linkAutoLimitPercentField => 'Up to how many percent';
+
+  @override
+  String linkAutoLimitPercentValue(String percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get linkAutoLimitPercentWrong =>
+      'Enter a percent between 0 and 100 with at most one decimal.';
+
+  @override
+  String get linkAutoLimitSeen => 'Understood';
+
+  @override
+  String get linkAutoLimitSet => 'Set the limit';
+
+  @override
+  String linkAutoLimitSome(String limit) {
+    return 'A change of up to $limit is taken over by itself. A larger one asks you.';
   }
 
   @override

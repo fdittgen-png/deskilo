@@ -14203,6 +14203,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get counterpartTakenByItself => 'Ripreso automaticamente.';
 
   @override
+  String counterpartTakenWithin(String limit) {
+    return 'Ripreso da solo, entro il Suo limite di $limit.';
+  }
+
+  @override
   String counterpartTitle(String business) {
     return 'Con $business';
   }
@@ -14246,6 +14251,63 @@ class AppLocalizationsIt extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Richiesto per il $now, prima $before';
   }
+
+  @override
+  String get counterpartWhyCurrency =>
+      'La valuta è un’altra. Questo Le viene sempre chiesto.';
+
+  @override
+  String counterpartWhyLineGone(String line) {
+    return '$line non è più nell’ordine. Questo Le viene sempre chiesto.';
+  }
+
+  @override
+  String counterpartWhyLineNew(String line) {
+    return '$line è una riga nuova. Questo Le viene sempre chiesto.';
+  }
+
+  @override
+  String get counterpartWhyNoLimit =>
+      'Non ha fissato alcun limite, quindi ogni modifica Le viene chiesta.';
+
+  @override
+  String counterpartWhyPrice(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Il prezzo di $line passa da $was a $now. È più del limite di $limit che riprende da solo.';
+  }
+
+  @override
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'La quantità di $line passa da $was a $now. È più del limite di $limit che riprende da solo.';
+  }
+
+  @override
+  String counterpartWhyThing(String line) {
+    return '$line è un altro articolo, un’altra variante o un’altra unità rispetto a prima. Questo Le viene sempre chiesto.';
+  }
+
+  @override
+  String counterpartWhyTotalDown(String was, String now, String limit) {
+    return 'Il totale scende da $was a $now. È più del limite di $limit che riprende da solo.';
+  }
+
+  @override
+  String counterpartWhyTotalUp(String was, String now, String limit) {
+    return 'Il totale sale da $was a $now. È più del limite di $limit che riprende da solo.';
+  }
+
+  @override
+  String get counterpartWhyUnknown =>
+      'È cambiato qualcosa che nessun limite misura. Questo Le viene sempre chiesto.';
 
   @override
   String get counterpartWish => 'Chiedi una modifica';
@@ -36156,6 +36218,49 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String linkAutoAcceptSinceBy(String date, String person) {
     return 'Attivo dal $date, attivato da $person.';
+  }
+
+  @override
+  String get linkAutoLimitAmountField => 'Fino a quale importo';
+
+  @override
+  String linkAutoLimitBoth(String percent, String amount) {
+    return '$percent e $amount';
+  }
+
+  @override
+  String get linkAutoLimitMeasure =>
+      'Si misura rispetto all’ordine come è stato inviato la prima volta, in più e in meno. La percentuale vale per il totale e per quantità e prezzo di ogni riga; l’importo vale solo per il totale. Lasci vuoti entrambi perché ogni modifica Le venga chiesta. Un’altra valuta, un altro articolo, un’altra variante o unità, e una riga aggiunta o tolta Le vengono sempre chiesti.';
+
+  @override
+  String get linkAutoLimitNone =>
+      'Non è fissato alcun limite: ogni modifica di una riga o di un prezzo Le viene chiesta.';
+
+  @override
+  String get linkAutoLimitNotice =>
+      'Novità: ora le modifiche degli ordini collegati Le vengono chieste, perché il limite parte da 0 %. Qui stabilisce che cosa viene ripreso da solo.';
+
+  @override
+  String get linkAutoLimitPercentField => 'Fino a quale percentuale';
+
+  @override
+  String linkAutoLimitPercentValue(String percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get linkAutoLimitPercentWrong =>
+      'Inserisca una percentuale tra 0 e 100 con al massimo un decimale.';
+
+  @override
+  String get linkAutoLimitSeen => 'Ho capito';
+
+  @override
+  String get linkAutoLimitSet => 'Fissa il limite';
+
+  @override
+  String linkAutoLimitSome(String limit) {
+    return 'Una modifica fino a $limit viene ripresa da sola. Una maggiore Le viene chiesta.';
   }
 
   @override

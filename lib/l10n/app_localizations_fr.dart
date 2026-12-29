@@ -14243,6 +14243,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get counterpartTakenByItself => 'Repris automatiquement.';
 
   @override
+  String counterpartTakenWithin(String limit) {
+    return 'Repris automatiquement, dans votre limite de $limit.';
+  }
+
+  @override
   String counterpartTitle(String business) {
     return 'Avec $business';
   }
@@ -14286,6 +14291,63 @@ class AppLocalizationsFr extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Souhaité le $now, avant $before';
   }
+
+  @override
+  String get counterpartWhyCurrency =>
+      'La monnaie est différente. Cela vous est toujours demandé.';
+
+  @override
+  String counterpartWhyLineGone(String line) {
+    return '$line ne figure plus sur la commande. Cela vous est toujours demandé.';
+  }
+
+  @override
+  String counterpartWhyLineNew(String line) {
+    return '$line est une nouvelle ligne. Cela vous est toujours demandé.';
+  }
+
+  @override
+  String get counterpartWhyNoLimit =>
+      'Vous n’avez fixé aucune limite : chaque changement vous est donc demandé.';
+
+  @override
+  String counterpartWhyPrice(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'Le prix de $line passe de $was à $now. C’est plus que les $limit que vous reprenez automatiquement.';
+  }
+
+  @override
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'La quantité de $line passe de $was à $now. C’est plus que les $limit que vous reprenez automatiquement.';
+  }
+
+  @override
+  String counterpartWhyThing(String line) {
+    return '$line est un autre article, une autre variante ou une autre unité qu’avant. Cela vous est toujours demandé.';
+  }
+
+  @override
+  String counterpartWhyTotalDown(String was, String now, String limit) {
+    return 'Le total passe de $was à $now, en baisse. C’est plus que les $limit que vous reprenez automatiquement.';
+  }
+
+  @override
+  String counterpartWhyTotalUp(String was, String now, String limit) {
+    return 'Le total passe de $was à $now, en hausse. C’est plus que les $limit que vous reprenez automatiquement.';
+  }
+
+  @override
+  String get counterpartWhyUnknown =>
+      'Quelque chose a changé qu’aucune limite ne mesure. Cela vous est toujours demandé.';
 
   @override
   String get counterpartWish => 'Demander une modification';
@@ -36251,6 +36313,49 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String linkAutoAcceptSinceBy(String date, String person) {
     return 'Activé depuis le $date par $person.';
+  }
+
+  @override
+  String get linkAutoLimitAmountField => 'Jusqu’à quel montant';
+
+  @override
+  String linkAutoLimitBoth(String percent, String amount) {
+    return '$percent et $amount';
+  }
+
+  @override
+  String get linkAutoLimitMeasure =>
+      'La mesure se fait par rapport à la commande telle qu’elle a été envoyée la première fois, en hausse et en baisse. Le pourcentage vaut pour le total et pour la quantité et le prix de chaque ligne ; le montant vaut pour le total seul. Laissez les deux vides pour que chaque changement vous soit demandé. Une autre monnaie, un autre article, une autre variante ou unité, et une ligne ajoutée ou retirée vous sont toujours demandés.';
+
+  @override
+  String get linkAutoLimitNone =>
+      'Aucune limite n’est fixée : chaque changement d’une ligne ou d’un prix vous est demandé.';
+
+  @override
+  String get linkAutoLimitNotice =>
+      'Nouveau : les changements des commandes liées vous sont maintenant demandés, car la limite commence à 0 %. Vous fixez ici ce qui est repris automatiquement.';
+
+  @override
+  String get linkAutoLimitPercentField => 'Jusqu’à quel pourcentage';
+
+  @override
+  String linkAutoLimitPercentValue(String percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get linkAutoLimitPercentWrong =>
+      'Saisissez un pourcentage entre 0 et 100 avec une décimale au plus.';
+
+  @override
+  String get linkAutoLimitSeen => 'Compris';
+
+  @override
+  String get linkAutoLimitSet => 'Fixer la limite';
+
+  @override
+  String linkAutoLimitSome(String limit) {
+    return 'Un changement jusqu’à $limit est repris automatiquement. Au-delà, il vous est demandé.';
   }
 
   @override

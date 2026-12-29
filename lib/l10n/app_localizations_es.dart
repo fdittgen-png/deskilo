@@ -14182,6 +14182,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get counterpartTakenByItself => 'Incorporado automáticamente.';
 
   @override
+  String counterpartTakenWithin(String limit) {
+    return 'Aceptado por sí solo, dentro de su límite de $limit.';
+  }
+
+  @override
   String counterpartTitle(String business) {
     return 'Con $business';
   }
@@ -14225,6 +14230,63 @@ class AppLocalizationsEs extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Deseado para el $now, antes $before';
   }
+
+  @override
+  String get counterpartWhyCurrency =>
+      'La moneda es otra. Eso siempre se le pregunta.';
+
+  @override
+  String counterpartWhyLineGone(String line) {
+    return '$line ya no está en el pedido. Eso siempre se le pregunta.';
+  }
+
+  @override
+  String counterpartWhyLineNew(String line) {
+    return '$line es una línea nueva. Eso siempre se le pregunta.';
+  }
+
+  @override
+  String get counterpartWhyNoLimit =>
+      'No ha fijado ningún límite, por eso se le pregunta por cada cambio.';
+
+  @override
+  String counterpartWhyPrice(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'El precio de $line pasa de $was a $now. Es más que el $limit que acepta por sí solo.';
+  }
+
+  @override
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'La cantidad de $line pasa de $was a $now. Es más que el $limit que acepta por sí solo.';
+  }
+
+  @override
+  String counterpartWhyThing(String line) {
+    return '$line es otro artículo, otra variante u otra unidad que antes. Eso siempre se le pregunta.';
+  }
+
+  @override
+  String counterpartWhyTotalDown(String was, String now, String limit) {
+    return 'El total baja de $was a $now. Es más que el $limit que acepta por sí solo.';
+  }
+
+  @override
+  String counterpartWhyTotalUp(String was, String now, String limit) {
+    return 'El total sube de $was a $now. Es más que el $limit que acepta por sí solo.';
+  }
+
+  @override
+  String get counterpartWhyUnknown =>
+      'Ha cambiado algo que ningún límite mide. Eso siempre se le pregunta.';
 
   @override
   String get counterpartWish => 'Pedir un cambio';
@@ -36100,6 +36162,49 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String linkAutoAcceptSinceBy(String date, String person) {
     return 'Activado desde el $date por $person.';
+  }
+
+  @override
+  String get linkAutoLimitAmountField => 'Hasta qué importe';
+
+  @override
+  String linkAutoLimitBoth(String percent, String amount) {
+    return '$percent y $amount';
+  }
+
+  @override
+  String get linkAutoLimitMeasure =>
+      'Se mide con respecto al pedido tal como se envió por primera vez, hacia arriba y hacia abajo. El porcentaje vale para el total y para la cantidad y el precio de cada línea; el importe, solo para el total. Deje ambos vacíos para que se le pregunte por cada cambio. Otra moneda, otro artículo, otra variante o unidad, y una línea que se añade o se quita, siempre se le preguntan.';
+
+  @override
+  String get linkAutoLimitNone =>
+      'No hay ningún límite: se le pregunta por cada cambio de una línea o de un precio.';
+
+  @override
+  String get linkAutoLimitNotice =>
+      'Nuevo: ahora se le pregunta por los cambios de los pedidos vinculados, porque el límite empieza en 0 %. Aquí fija usted lo que se acepta por sí solo.';
+
+  @override
+  String get linkAutoLimitPercentField => 'Hasta qué porcentaje';
+
+  @override
+  String linkAutoLimitPercentValue(String percent) {
+    return '$percent %';
+  }
+
+  @override
+  String get linkAutoLimitPercentWrong =>
+      'Introduzca un porcentaje entre 0 y 100 con un decimal como máximo.';
+
+  @override
+  String get linkAutoLimitSeen => 'Entendido';
+
+  @override
+  String get linkAutoLimitSet => 'Fijar el límite';
+
+  @override
+  String linkAutoLimitSome(String limit) {
+    return 'Un cambio de hasta $limit se acepta por sí solo. Si es mayor, se le pregunta.';
   }
 
   @override
