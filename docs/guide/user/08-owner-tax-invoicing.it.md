@@ -335,9 +335,9 @@ Un’impresa sotto il limite delle piccole imprese non applica l’IVA. DesKilo 
 - In Germania il primo limite fa terminare il regime con l’anno, il secondo dal giorno in cui viene superato.
 - In Francia un’impresa che vende beni ha due coppie di limiti: tutto ciò che vende rispetto ai limiti per i beni, e i soli servizi rispetto ai limiti per i servizi. Senza beni valgono solo i limiti per i servizi.
 - Le fatture che non dicono se hanno venduto beni o un servizio contano come servizi. I pasti consumati sul posto e l’alloggio contano con i beni in Francia, ma l’app non li riconosce.
-- Le fatture e gli scontrini in un’altra valuta sono nominati e non contano. La vendita di attrezzature che Lei utilizzava conta qui, anche se la legge la esclude: la sottragga Lei.
+- Le fatture e gli scontrini in un’altra valuta sono nominati e non contano. La vendita di attrezzature che Lei utilizzava conta qui, anche se la legge francese la esclude: la sottragga Lei.
 - La legge tedesca conta secondo il giorno del pagamento, mentre l’app conta le fatture secondo il giorno di emissione.
-- Nell’anno in cui inizia, i limiti sono ridotti ai giorni che restano dell’anno. L’app non conosce il Suo primo giorno di attività e mostra i limiti interi.
+- In Francia, nell’anno in cui inizia, i limiti sono ridotti ai giorni che restano dell’anno. L’app non conosce il Suo primo giorno di attività e mostra i limiti interi.
 - L’app non cambia mai da sola la Sua impostazione dell’IVA e non decide quale vendita sia la prima con l’IVA. Chieda all’ufficio delle imposte.
 
 **Vedi anche:** [Motivo del mancato addebito dell'IVA](help:user.money.vat.exemption-reason) · [Regime IVA](help:user.money.vat.regime)

@@ -335,9 +335,9 @@ Una empresa por debajo del límite de las pequeñas empresas no cobra IVA. DesKi
 - En Alemania, el primer límite termina la franquicia con el año y el segundo desde el día en que se supera.
 - En Francia, una empresa que vende bienes tiene dos pares de límites: todo lo que vende frente a los límites de bienes, y solo sus servicios frente a los límites de servicios. Sin bienes, solo valen los límites de servicios.
 - Las facturas que no dicen si vendieron bienes o un servicio cuentan como servicios. La comida consumida en el local y el alojamiento cuentan con los bienes en Francia, pero la aplicación no los reconoce.
-- Las facturas y los tiques en otra moneda se nombran y no cuentan. La venta de equipo que usted utilizaba cuenta aquí, aunque la ley la excluye: réstela usted.
+- Las facturas y los tiques en otra moneda se nombran y no cuentan. La venta de equipo que usted utilizaba cuenta aquí, aunque la ley francesa la excluye: réstela usted.
 - La ley alemana cuenta por el día del pago, mientras que la aplicación cuenta las facturas por su día de emisión.
-- En el año en que empieza, los límites se reducen a los días que quedan del año. La aplicación no conoce su primer día de actividad y muestra los límites completos.
+- En Francia, en el año en que empieza, los límites se reducen a los días que quedan del año. La aplicación no conoce su primer día de actividad y muestra los límites completos.
 - La aplicación nunca cambia por sí misma su ajuste de IVA y no decide qué venta es la primera con IVA. Pregunte a su oficina de impuestos.
 
 **Véase también:** [Motivo por el que no se cobra IVA](help:user.money.vat.exemption-reason) · [Régimen de IVA](help:user.money.vat.regime)

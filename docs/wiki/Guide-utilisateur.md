@@ -9218,9 +9218,9 @@ Une entreprise sous le seuil des petites entreprises ne facture pas la TVA. DesK
 - En Allemagne, la première limite met fin à la franchise avec l’année, la seconde dès le jour où elle est dépassée.
 - En France, une entreprise qui vend des biens a deux paires de limites : tout ce qu’elle vend face aux limites des biens, et ses services seuls face aux limites des services. Sans vente de biens, seules les limites des services s’appliquent.
 - Les factures qui ne disent pas si elles portent sur des biens ou un service comptent comme services. Les repas pris sur place et l’hébergement comptent avec les biens en France, mais l’app ne les reconnaît pas.
-- Les factures et les tickets dans une autre monnaie sont nommés et ne comptent pas. La vente de matériel que vous utilisiez compte ici, alors que la loi l’écarte : déduisez-la vous-même.
+- Les factures et les tickets dans une autre monnaie sont nommés et ne comptent pas. La vente de matériel que vous utilisiez compte ici, alors que la loi française l’écarte : déduisez-la vous-même.
 - Le droit allemand compte selon le jour du paiement, alors que l’app compte les factures selon leur jour d’émission.
-- L’année où vous commencez, les limites sont réduites aux jours restants de l’année. L’app ne connaît pas votre premier jour d’activité et montre les limites entières.
+- En France, l’année où vous commencez, les limites sont réduites aux jours restants de l’année. L’app ne connaît pas votre premier jour d’activité et montre les limites entières.
 - L’app ne change jamais votre réglage de TVA d’elle-même et ne décide pas quelle vente est la première avec TVA. Demandez à votre service des impôts.
 
 **Voir aussi:** [Motif de non-application de la TVA](#motif-de-non-application-de-la-tva) · [Régime de TVA](#régime-de-tva)

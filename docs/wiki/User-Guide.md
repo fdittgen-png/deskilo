@@ -9218,9 +9218,9 @@ A business below the limit for small businesses charges no VAT. DesKilo compares
 - In Germany the first limit ends the exemption with the year, the second one from the day it is passed.
 - In France a business that sells goods has two pairs of limits: everything it sells against the limits for goods, and its services alone against the limits for services. A business without goods has the limits for services only.
 - Invoices that do not say whether they sold goods or a service count as services. Food eaten on your premises and lodging belong to the goods in France, but the app does not recognise them.
-- Invoices and receipts in another currency are named and not counted. The sale of equipment you used yourself counts here, though the law leaves it out: take it off yourself.
+- Invoices and receipts in another currency are named and not counted. The sale of equipment you used yourself counts here, though French law leaves it out: take it off yourself.
 - German law counts by the day of payment, while the app counts invoices by their day of issue.
-- In the year you start, the limits are reduced to the days left in the year. The app does not know your first day of business and shows the full limits.
+- In France, in the year you start, the limits are reduced to the days left in the year. The app does not know your first day of business and shows the full limits.
 - The app never changes your VAT setting by itself, and it does not decide which sale is the first with VAT. Ask your tax office.
 
 **See also:** [Reason no VAT is charged](#reason-no-vat-is-charged) · [VAT regime](#vat-regime)
