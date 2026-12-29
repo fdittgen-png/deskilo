@@ -127,13 +127,21 @@ class OldRecords {
 class OldRecordsFile {
   const OldRecordsFile(this.bytes, {required this.lines});
 
-  /// The answer of `business_old_records_file_v1`, kept word for word and set out so that a person can read it.
+  /// The answer of `business_old_records_file_v1`, its lines kept word for word and set out so that a person can read them. An answer
+  /// without one of the two lists is no file: what is not in it would be deleted unread.
   factory OldRecordsFile.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'business_old_records_file_v1');
-    return OldRecordsFile(
-      utf8.encode(const JsonEncoder.withIndent('  ').convert(json)),
-      lines: r.list('reads').length + r.list('late_payments').length,
-    );
+    final reads = r.requiredList('reads');
+    final latePayments = r.requiredList('late_payments');
+    final content = {
+      'format': r.integer('format'),
+      'business': r.string('business'),
+      'name': r.string('name'),
+      'made_at': r.string('made_at'),
+      'reads': reads,
+      'late_payments': latePayments,
+    };
+    return OldRecordsFile(utf8.encode(const JsonEncoder.withIndent('  ').convert(content)), lines: reads.length + latePayments.length);
   }
 
   final Uint8List bytes;

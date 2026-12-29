@@ -53,6 +53,9 @@ class FakeOldRecordsRepository implements OldRecordsRepository {
   Future<OldRecordsFile> file(String workspaceId) => _say(
     () => OldRecordsFile.fromJson(const {
       'format': 1,
+      'business': 'demo-business',
+      'name': 'Demo',
+      'made_at': '2026-12-29T09:00:00Z',
       'reads': [
         {'record': 'data_access_log', 'at': '2026-12-02T09:00:00Z'},
       ],
