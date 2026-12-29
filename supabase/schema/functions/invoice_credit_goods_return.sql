@@ -39,10 +39,10 @@ begin
   perform 1 from public.services s
    where s.workspace_id = p_workspace_id
      and s.id in (select x.item_id from public.stock_movements x
-                   where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm))
+                   where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_goods_out(p_workspace_id, p_invoice_id) sm))
    order by s.id for update;
   perform 1 from public.stock_movements x
-   where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm)
+   where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_goods_out(p_workspace_id, p_invoice_id) sm)
    order by x.id for update;
   for c in select e from jsonb_array_elements(v_credit.lines) e where e ->> 'supply' = 'goods' loop
     v_line := c #>> '{commercial,credits_line_id}';
@@ -66,8 +66,8 @@ begin
        group by x.item_id, x.variant_id order by x.item_id, x.variant_id nulls first
     loop
     select coalesce(sum(x.quantity), 0),
-           coalesce(sum((select sum(r.quantity) from public.stock_reversals r
-                          where r.workspace_id = p_workspace_id and r.source_movement_id = x.id)), 0)
+           -- what came back and was not put back with the customer since
+           coalesce(sum((select sum(b.quantity) from public.goods_movement_back(p_workspace_id, x.id) b)), 0)
       into v_sold, v_reversed
       from public.stock_movements x
      where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
@@ -84,7 +84,7 @@ begin
       select x.*, x.quantity - coalesce((select sum(r.quantity) from public.stock_reversals r
                                           where r.workspace_id = p_workspace_id and r.source_movement_id = x.id), 0) as still_out
         from public.stock_movements x
-       where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm
+       where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_goods_out(p_workspace_id, p_invoice_id) sm
                  where sm.invoice_line_id::text = v_line)
          and x.item_id = k.item_id and x.variant_id is not distinct from k.variant_id
        order by x.request_id, x.line_no, x.part
@@ -98,9 +98,7 @@ begin
         v_take := floor(v_take);
         continue when v_take <= 0;
         select jsonb_agg(jsonb_build_object('piece_id', u.unit_id) order by u.unit_id) into v_units
-          from (select mu.unit_id from public.stock_movement_units mu
-                  join public.stock_tagged_units tu on tu.workspace_id = p_workspace_id and tu.id = mu.unit_id
-                 where mu.movement_id = m.id and tu.location_id = m.to_location_id
+          from (select mu.unit_id from public.stock_movement_pieces_left(p_workspace_id, m.id) mu
                  order by mu.unit_id limit v_take::integer) u;
         continue when v_units is null;
         v_take := jsonb_array_length(v_units);

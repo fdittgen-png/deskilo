@@ -27,8 +27,8 @@ begin
   if v_rest > 0 then
     -- what the credit notes reach, less what came back for good; of an item made of others, the part of which most came back decides
     select round(least(v_rest, greatest(min(least(p_credited / p_quantity, 1) * v_due - (c.back * v_gone / c.sold - v_again)), 0)), 6) into v_take
-      from (select sum(m.quantity) as sold, sum((select coalesce(sum(b.quantity), 0) from public.stock_reversals b
-                     where b.workspace_id = p_workspace_id and b.source_movement_id = m.id)) as back
+      from (select sum(m.quantity) as sold, sum((select coalesce(sum(b.quantity), 0)
+                     from public.goods_movement_back(p_workspace_id, m.id) b)) as back
               from public.stock_movements m
              where m.workspace_id = p_workspace_id and m.id in (
                select sm.movement_id from public.invoice_sale_movements(p_workspace_id, p_invoice_id) sm where sm.invoice_line_id::text = p_line)

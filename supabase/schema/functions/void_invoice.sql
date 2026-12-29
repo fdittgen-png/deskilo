@@ -44,7 +44,12 @@ begin
                 and c.voided_at is null) then
     raise exception 'invoice is credited' using errcode = 'DKI04', detail = '{"reason": "credited"}';
   end if;
-  perform public.invoice_goods_answers_check(v_invoice.workspace_id, p_invoice_id, p_goods);
+  if v_invoice.credit_of_invoice_id is not null and p_goods is not null then
+    -- the goods a credit note brought in: out again, or here and open on their delivery
+    perform public.credit_note_goods_settle(v_invoice.workspace_id, v_actor.id, p_invoice_id, p_goods);
+  else
+    perform public.invoice_goods_answers_check(v_invoice.workspace_id, p_invoice_id, p_goods);
+  end if;
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
   update public.invoices
@@ -57,9 +62,10 @@ begin
   -- the goods it sold come back to the place they left; where a person said which line's goods the customer keeps, those stay out
   perform public.invoice_goods_return(v_invoice.workspace_id, v_actor.id, p_invoice_id, case when p_goods is not null then
     array(select g ->> 'line_id' from jsonb_array_elements(p_goods) g where g ->> 'goods' = 'back') end);
-  if exists (select 1 from public.stock_reversals r where r.workspace_id = v_invoice.workspace_id and r.goods_again
-       and r.source_movement_id in (select sm.movement_id
-         from public.invoice_sale_movements(v_invoice.workspace_id, coalesce(v_invoice.credit_of_invoice_id, p_invoice_id)) sm)) then
+  if v_invoice.credit_of_invoice_id is not null and p_goods is not null
+     or exists (select 1 from public.stock_reversals r where r.workspace_id = v_invoice.workspace_id and r.goods_again
+       and r.source_movement_id in (select o.movement_id
+         from public.invoice_goods_out(v_invoice.workspace_id, coalesce(v_invoice.credit_of_invoice_id, p_invoice_id)) o)) then
     perform public.interworkspace_tell_source(v_invoice.workspace_id, 'invoice', coalesce(v_invoice.credit_of_invoice_id, p_invoice_id));
   end if;
 end;
