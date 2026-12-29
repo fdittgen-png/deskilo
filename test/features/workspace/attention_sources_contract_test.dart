@@ -33,6 +33,7 @@ import 'package:deskilo/features/money/domain/accounting_target.dart';
 import 'package:deskilo/features/money/domain/bank/bank_records.dart';
 import 'package:deskilo/features/money/domain/bank/bank_statement.dart';
 import 'package:deskilo/features/money/domain/billing_party_link.dart';
+import 'package:deskilo/features/money/domain/counterpart.dart' show CounterpartSide;
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/finance_overview.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
@@ -41,8 +42,6 @@ import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/domain/rental_charges.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
-import 'package:deskilo/features/money/domain/counterpart.dart' show CounterpartSide;
-import 'package:deskilo/features/money/providers/link_limit_notice_providers.dart';
 import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
@@ -52,6 +51,7 @@ import 'package:deskilo/features/money/providers/einvoice_arrival_providers.dart
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
 import 'package:deskilo/features/money/providers/goods_proof_providers.dart';
+import 'package:deskilo/features/money/providers/link_limit_notice_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
