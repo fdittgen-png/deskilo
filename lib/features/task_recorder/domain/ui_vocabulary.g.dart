@@ -9937,6 +9937,7 @@ const List<String> uiKeyPatterns = [
   'me-money-receive-{}',
   'me-needs-business-open-{}',
   'me-needs-business-{}',
+  'me-needs-business-{}-{}',
   'me-other-house-{}',
   'me-other-houses-{}',
   'me-overview-action-{}',

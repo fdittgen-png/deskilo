@@ -4,6 +4,8 @@
 // bookings of each business on the Demo's day, what is owed to it from that business's own overview figure (the one
 // the organisation overview shows, so the two never differ), in its own currency, and why figures are withheld. Beside
 // it, what waits for the persona in each business, as Me lists it.
+import 'package:deskilo/features/money/domain/remote_link.dart' show RemoteSide;
+import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/businesses_summary_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -16,8 +18,11 @@ import 'data/fake_counterparts.dart' show Counterpart;
 import 'dataset/demo_dataset_domain.dart' show Member, MemberStatus, eventsAwaitingDecisionBy, mayDecideAlone;
 import 'demo_fixture.dart';
 import 'demo_spaces.dart';
-import 'routing/demo_routing_features.dart' show BusinessWaiting, MyWaitingPort, myWaitingPortProvider;
+import 'routing/demo_routing_features.dart'
+    show BusinessWaiting, MyWaitingPort, OtherServersPart, OtherServersSide, OtherServersWaiting, myWaitingPortProvider;
 import 'seed/demo_counterpart_seed.dart' show demoCounterparts;
+import 'seed/demo_remote_link_seed.dart' show demoRemoteLinks;
+import 'seed/demo_remote_order_seed.dart' show demoRemoteOrders;
 
 /// The Demo's summary in place of the server's.
 List<Override> demoBusinessesSummaryOverrides(DemoFixture fixture) => [
@@ -57,8 +62,58 @@ class DemoMyWaiting implements MyWaitingPort {
         // what was proposed, or a change of an order both have; one the seller took into its draft was answered
         if (c.sync?.toAnswer case final ask? when ask.agreedAt == null) ask.madeAt else if (c.canAnswer) c.proposedAt,
     ];
-    final times = [for (final e in waiting) e.createdAt, ...orders]..sort();
-    return BusinessWaiting(workspaceId: id, count: waiting.length + orders.length, since: times.firstOrNull);
+    final rest = [for (final e in waiting) e.createdAt, ...orders]..sort();
+    final servers = await _otherServers(member);
+    final times = [...rest, for (final part in servers) ?part.since]..sort();
+    return BusinessWaiting(
+      workspaceId: id,
+      count: servers.fold(waiting.length + orders.length, (sum, part) => sum + part.count),
+      since: times.firstOrNull,
+      otherServers: servers,
+      restSince: rest.firstOrNull,
+    );
+  }
+
+  /// What the business of [member] has to do for those on other servers, by the parts the server names; for whoever runs it.
+  Future<List<OtherServersWaiting>> _otherServers(Member member) async {
+    final id = member.workspaceId;
+    final workspace = _fixture.workspaces.workspaces.where((w) => w.id == id).firstOrNull;
+    if (workspace == null || businessesRunBy([member], [workspace]) == 0) return const [];
+    final on = effectiveFeatures(resolveEnabledFeatures(workspace.featureFlags), country: workspace.countryCode);
+    if (!on.contains(WorkspaceFeature.businessesOnOtherServers)) return const [];
+    DateTime now() => _fixture.seededAt;
+    final links = await demoRemoteLinks(_fixture, now).of(id);
+    final orders = await demoRemoteOrders(_fixture).of(id);
+    return [
+      ?_part(OtherServersPart.agree, [
+        for (final l in links.waiting)
+          if (l.waitsForUs && links.mayAgree || links.asksForInvitation(l)) (side: l.side, record: l.partyId, since: null),
+      ]),
+      ?_part(OtherServersPart.messages, [
+        for (final l in links.waiting)
+          if (l.attention != null && l.movedTo == null)
+            (side: l.side, record: l.partyId, since: l.attentionAt)
+          else if (links.asksWhereItIs(l))
+            (side: l.side, record: l.partyId, since: l.movedSaidAt),
+      ]),
+      ?_part(OtherServersPart.orders, [
+        for (final o in orders)
+          if (o.waitsForUs) (side: o.side, record: o.documentId, since: o.since),
+      ]),
+    ];
+  }
+
+  /// One [part] with [waits]: its side and its record where there is only one; null when nothing waits.
+  static OtherServersWaiting? _part(OtherServersPart part, List<({RemoteSide side, String? record, DateTime? since})> waits) {
+    if (waits.isEmpty) return null;
+    final sides = {for (final w in waits) w.side}, records = {for (final w in waits) w.record};
+    return OtherServersWaiting(
+      part: part,
+      count: waits.length,
+      since: ([for (final w in waits) ?w.since]..sort()).firstOrNull,
+      side: sides.length == 1 ? OtherServersSide.values.byName(sides.single.name) : null,
+      record: records.length == 1 ? records.single : null,
+    );
   }
 }
 

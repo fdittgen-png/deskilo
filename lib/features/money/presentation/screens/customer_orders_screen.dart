@@ -204,7 +204,7 @@ class _BodyState extends ConsumerState<_Body> {
         state: orders.hasValue ? RecordsState.ready : RecordsState.loading,
         names: names,
         deliveriesOn: deliveriesOn,
-        remote: remoteOrdersListed(ref, workspaceId, remoteSaleRight),
+        remote: remoteOrdersListed(ref, workspaceId, remoteSaleRight, [for (final o in orders.value?.orders ?? const <CustomerOrder>[]) o.id]), // empty-ok: nothing is shown yet
       ),
     };
   }

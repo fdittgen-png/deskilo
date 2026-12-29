@@ -59,6 +59,12 @@ class FakeRemoteOrders implements RemoteOrderRepository {
         if (documentId == null || o.documentId == documentId) o,
   ];
 
+  @override
+  Future<List<RemoteOrder>> ofDocuments(String workspaceId, List<String> documentIds) async => [
+    for (final o in await of(workspaceId))
+      if (documentIds.contains(o.documentId)) o,
+  ];
+
   /// Refuses once when [refuseNext] says so.
   void _check() {
     final refusal = refuseNext;

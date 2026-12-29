@@ -59652,6 +59652,24 @@ abstract class AppLocalizations {
   /// **'since yesterday'**
   String get meNeedsBusinessesYesterday;
 
+  /// a line of a business on Me, under Needs you: connections with businesses on other servers the person has to agree to; opens the customer, the supplier or their list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} connection with another server to agree to} other{{count} connections with other servers to agree to}}'**
+  String meNeedsServersAgree(int count);
+
+  /// a line of a business on Me, under Needs you: connections with businesses on other servers to look at: a message did not arrive, or the business moved; opens the customer, the supplier or their list
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} connection with another server to look at} other{{count} connections with other servers to look at}}'**
+  String meNeedsServersMessages(int count);
+
+  /// a line of a business on Me, under Needs you: orders with businesses on other servers to answer or to look at; opens the order or the list of orders
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} order with another server to answer or look at} other{{count} orders with other servers to answer or look at}}'**
+  String meNeedsServersOrders(int count);
+
   /// The button on a Needs-you row for a business in which something waits: opens that business on its list of what needs the person.
   ///
   /// In en, this message translates to:

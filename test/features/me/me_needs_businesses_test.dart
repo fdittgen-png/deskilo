@@ -10,10 +10,13 @@ import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/me/data/supabase_my_waiting.dart';
 import 'package:deskilo/features/me/domain/my_waiting.dart';
+import 'package:deskilo/features/me/presentation/me_needs_businesses.dart' show otherServersAddress;
+import 'package:deskilo/features/me/providers/my_waiting_provider.dart' show myWaitingProvider;
 import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonShapeException;
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -58,6 +61,18 @@ List<BusinessWaiting> _rows() => [
   BusinessWaiting(workspaceId: 'ws-2', count: 2, since: kTestNow.subtract(const Duration(days: 1))),
   const BusinessWaiting(workspaceId: 'ws-3', partial: true),
 ];
+
+/// A business in which only connections and orders with other servers wait, the orders on both sides.
+BusinessWaiting _servers() => BusinessWaiting(
+  workspaceId: 'ws-2',
+  count: 6,
+  since: kTestNow.subtract(const Duration(days: 1)),
+  otherServers: [
+    const OtherServersWaiting(part: OtherServersPart.agree, count: 1, side: OtherServersSide.seller, record: 'c-1'),
+    const OtherServersWaiting(part: OtherServersPart.messages, count: 2, side: OtherServersSide.buyer),
+    OtherServersWaiting(part: OtherServersPart.orders, count: 3, since: kTestNow.subtract(const Duration(days: 1))),
+  ],
+);
 
 Future<GoRouter> _pump(
   WidgetTester tester,
@@ -109,6 +124,52 @@ void main() {
     await tester.pumpAndSettle();
     expect(router.state.uri.path, Routes.attention);
     expect(repo.serverDefaultWorkspaceId, 'ws-2-test');
+  });
+
+  testWidgets('each part of other servers has its line, in German at twice the text; it goes with the right', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('de')];
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final waiting = FakeMyWaiting([_servers()]);
+    await _pump(tester, waiting, size: const Size(390, 5200));
+    expect(find.textContaining('1 Verbindung mit einem anderen Server zustimmen'), findsOneWidget);
+    expect(find.textContaining('2 Verbindungen mit anderen Servern prüfen'), findsOneWidget);
+    expect(find.textContaining('3 Bestellungen mit anderen Servern beantworten oder prüfen · seit gestern'), findsOneWidget);
+    for (final part in OtherServersPart.values) {
+      final line = tester.getRect(_key('me-needs-business-${part.name}-ws-2'));
+      expect(line.left >= 0 && line.right <= 390, isTrue, reason: '$part stands at $line');
+    }
+    expect(tester.takeException(), isNull);
+
+    waiting.rows = const [BusinessWaiting(workspaceId: 'ws-2')];
+    ProviderScope.containerOf(tester.element(find.byType(Navigator).first)).invalidate(myWaitingProvider);
+    await tester.pumpAndSettle();
+    expect(_key('me-needs-business-ws-2'), findsNothing, reason: 'the right is gone, and so is the count');
+  });
+
+  testWidgets('a part on both sides opens what needs the person there', (tester) async {
+    final repo = _businesses();
+    final router = await _pump(tester, FakeMyWaiting([_servers()]), workspace: repo);
+    await tester.tap(_key('me-needs-business-orders-ws-2'));
+    await tester.pumpAndSettle();
+    expect((router.state.uri.path, repo.serverDefaultWorkspaceId), (Routes.attention, 'ws-2'));
+  });
+
+  test('a part of one side leads to its list, and to the record it is about', () {
+    String? to(OtherServersPart part, OtherServersSide? side, [String? record]) =>
+        otherServersAddress(OtherServersWaiting(part: part, count: 1, side: side, record: record));
+    for (final part in [OtherServersPart.agree, OtherServersPart.messages]) {
+      expect(to(part, OtherServersSide.seller), Routes.moneyCustomers);
+      expect(to(part, OtherServersSide.seller, 'c-1'), Routes.moneyCustomer('c-1'));
+      expect(to(part, OtherServersSide.buyer), '/money/suppliers');
+      expect(to(part, OtherServersSide.buyer, 's-1'), '/money/suppliers/s-1');
+    }
+    expect(to(OtherServersPart.orders, OtherServersSide.seller), Routes.moneyOrders);
+    expect(to(OtherServersPart.orders, OtherServersSide.seller, 'o-1'), Routes.moneyOrder('o-1'));
+    expect(to(OtherServersPart.orders, OtherServersSide.buyer), '/money/purchase-orders');
+    expect(to(OtherServersPart.orders, OtherServersSide.buyer, 'p-1'), Routes.purchaseOrder('p-1'));
+    expect(to(OtherServersPart.orders, null), isNull);
   });
 
   testWidgets('a read that failed is said, and Try again reads it', (tester) async {
@@ -186,6 +247,40 @@ void main() {
       expect(rows.single.count, 3);
       expect(rows.single.since, DateTime.utc(2026, 5, 10, 8));
       expect(rows.single.partial, isTrue, reason: 'the links could not be read');
+    });
+
+    test('what waits of other servers keeps its one count and is told by its parts', () async {
+      final row = (await reader(200, [
+        {
+          'workspace_id': 'ws-2',
+          'failed': <String>[],
+          'requests': {'count': 2, 'since': '2026-05-12T08:00:00Z'},
+          'other_servers': {
+            'count': 4,
+            'since': '2026-05-08T08:00:00Z',
+            'agree': {'count': 0},
+            'messages': {'count': 1, 'since': '2026-05-08T08:00:00Z', 'side': 'buyer', 'record': 's-1'},
+            'orders': {'count': 3, 'since': '2026-05-09T08:00:00Z', 'side': 'seller'},
+          },
+        },
+      ]).read()).single;
+      expect((row.count, row.since), (6, DateTime.utc(2026, 5, 8, 8)));
+      expect((row.rest, row.restSince), (2, DateTime.utc(2026, 5, 12, 8)));
+      expect([for (final p in row.otherServers) (p.part, p.count, p.side, p.record)], [
+        (OtherServersPart.messages, 1, OtherServersSide.buyer, 's-1'),
+        (OtherServersPart.orders, 3, OtherServersSide.seller, null),
+      ]);
+    });
+
+    test('a server from before the parts gives the one count', () async {
+      final row = (await reader(200, [
+        {
+          'workspace_id': 'ws-2',
+          'failed': <String>[],
+          'other_servers': {'count': 4, 'since': '2026-05-08T08:00:00Z'},
+        },
+      ]).read()).single;
+      expect((row.rest, row.restSince, row.otherServers.length), (4, DateTime.utc(2026, 5, 8, 8), 0));
     });
 
     test('a server without the function says nothing; any other refusal is a failure', () async {

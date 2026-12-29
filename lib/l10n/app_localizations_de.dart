@@ -39414,6 +39414,39 @@ class AppLocalizationsDe extends AppLocalizations {
   String get meNeedsBusinessesYesterday => 'seit gestern';
 
   @override
+  String meNeedsServersAgree(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verbindungen mit anderen Servern zustimmen',
+      one: '$count Verbindung mit einem anderen Server zustimmen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsServersMessages(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Verbindungen mit anderen Servern prüfen',
+      one: '$count Verbindung mit einem anderen Server prüfen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String meNeedsServersOrders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Bestellungen mit anderen Servern beantworten oder prüfen',
+      one: '$count Bestellung mit einem anderen Server beantworten oder prüfen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get meNeedsVerbOpen => 'Öffnen';
 
   @override

@@ -14,9 +14,13 @@ final meInvalidations = [
     [personalWorkspaceRefsProvider, businessCapacitiesProvider],
     scope: InvalidationScope.account,
   ),
-  // an answer to a linked business takes its quote or order from what waits for the person
+  // an answer to a linked business takes its quote or order from what waits for the person; so does what was done for one on
+  // another server, and a right that was given or taken away changes what is counted at all
   InvalidationContribution(
-    const ['customer_quotes', 'customer_orders', 'purchase_orders'],
+    const [
+      'customer_quotes', 'customer_orders', 'purchase_orders', 'remote_orders', 'remote_business_links',
+      'remote_link_invitations', 'members', 'workspaces',
+    ],
     [myWaitingProvider],
     scope: InvalidationScope.account,
   ),

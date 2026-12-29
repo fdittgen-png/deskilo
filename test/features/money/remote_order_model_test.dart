@@ -35,6 +35,18 @@ Map<String, Object?> _json(String state, {String side = 'buyer', Map<String, Obj
 };
 
 void main() {
+  test('the status is asked for the documents shown, two hundred at a time; an older server gives its list', () async {
+    final asked = <Map<String, Object?>>[];
+    final orders = await _ofDocuments([for (var n = 0; n < 250; n++) 'd-$n'], asked);
+    expect([for (final q in asked) (q['p_documents']! as List).length], [200, 50]);
+    expect(orders, hasLength(2));
+    asked.clear();
+    expect(await _ofDocuments(const [], asked), isEmpty);
+    expect(asked, isEmpty, reason: 'no document, no question');
+    expect(await _ofDocuments(const ['o'], asked, older: true), hasLength(1));
+    expect(asked.last.containsKey('p_documents'), isFalse);
+  });
+
   test('the buyer reads what the supplier chose, line by line', () {
     final order = RemoteOrder.fromJson(_json('confirmed', more: {
       'acted_at': '2026-12-02T09:00:00Z',
@@ -112,6 +124,32 @@ Future<List<RemoteOrder>> _read(Object body, {int status = 200}) => SupabaseRemo
     ),
   ),
 ).of('ws');
+
+/// The orders of the documents [ids], from a server that keeps what it was [asked] and does not know the question when [older].
+Future<List<RemoteOrder>> _ofDocuments(List<String> ids, List<Map<String, Object?>> asked, {bool older = false}) =>
+    SupabaseRemoteOrderRepository(
+      SupabaseClient(
+        'http://localhost',
+        'anon',
+        httpClient: MockClient((request) async {
+          final question = jsonDecode(request.body) as Map<String, Object?>;
+          asked.add(question);
+          final refused = older && question.containsKey('p_documents');
+          return http.Response(
+            jsonEncode(
+              refused
+                  ? {'code': PgCode.pgrstFunctionNotFound, 'message': 'no such function'}
+                  : [
+                      {'id': 'r-${asked.length}', 'side': 'seller', 'state': 'open', 'sent_at': '2026-12-01T10:00:00Z', 'sales_order_id': 'o'},
+                    ],
+            ),
+            refused ? 404 : 200,
+            headers: {'content-type': 'application/json'},
+            request: request,
+          );
+        }),
+      ),
+    ).ofDocuments('ws', ids);
 
 /// A server whose answer to a sent order is lost.
 class _Lost implements RemoteOrderRepository {

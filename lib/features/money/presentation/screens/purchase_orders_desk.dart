@@ -79,7 +79,7 @@ class PurchaseOrdersDesk extends ConsumerWidget {
     final orders = ref.watch(purchaseOrdersProvider(workspaceId));
     return _OrdersTable(
       orders: orders.value ?? const <PurchaseOrder>[], // empty-ok: the table shows loading or failed while it is not read
-      remote: remoteOrdersListed(ref, workspaceId, 'managePurchases'),
+      remote: remoteOrdersListed(ref, workspaceId, 'managePurchases', [for (final o in orders.value ?? const <PurchaseOrder>[]) o.id]), // empty-ok: nothing is shown yet
       state: switch (orders) {
         AsyncData() => RecordsState.ready,
         AsyncError() => RecordsState.failed,
