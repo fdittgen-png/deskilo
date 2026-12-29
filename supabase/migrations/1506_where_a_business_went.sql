@@ -1,21 +1,22 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (two new functions and a column of the server; an app of the last release does not ask, and reads the moved business as one at rest)
+-- (new functions and a column of the server; the policy of the public cards leaves out a business that moved away; an app of the last release does not ask, and reads the moved business as one at rest)
 --
 -- What this server says of a business it has let go: its members read where it is now, by their own sign-in, and are told once by push.
 -- From the release on strangers see nothing of it any more: neither its public card, nor its free places, nor its dates in the calendar
 -- feeds of its members. No row is taken away for that: the reads ask how the business rests, so a hand-back shows everything again.
 
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text) returns text language sql as $fn$
+  select case when (length(p_def) - length(replace(p_def, p_old, ''))) = length(p_old) then replace(p_def, p_old, p_new) end
+$fn$;
 create or replace function pg_temp.patch(p_function text, p_pairs text[]) returns void language plpgsql as $fn$
 declare
   v text := pg_get_functiondef(p_function::regprocedure);
 begin
   for i in 1 .. array_length(p_pairs, 1) loop
-    if (length(v) - length(replace(v, p_pairs[i][1], ''))) <> length(p_pairs[i][1]) then
-      raise exception '%: anchor % is not there exactly once', p_function, i using errcode = 'DK409';
-    end if;
-    v := replace(v, p_pairs[i][1], p_pairs[i][2]);
+    v := pg_temp.anchor_replace(v, p_pairs[i][1], p_pairs[i][2]);
+    if v is null then raise exception '%: anchor % is not there exactly once', p_function, i using errcode = 'DK409'; end if;
   end loop;
   execute v;
 end
@@ -59,14 +60,32 @@ comment on function public.business_moved_v1(uuid) is
   'For members: whether this server has let their business go, and on which server it is since when.';
 
 -- ── 2. what strangers no longer read ────────────────────────────────────────────────────────────────────────────────
+-- The one gate for whoever reads a card: the table is read directly too, without a sign-in, so its policy asks. Everybody may call it, so
+-- it says no more than the table shows: no for a business that has no card, that moved, or that nobody has.
+create function public.public_card_shown(p_workspace_id uuid)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.public_workspace_cards c where c.workspace_id = p_workspace_id)
+     and not public.business_moved_away(p_workspace_id)
+$fn$;
+revoke execute on function public.public_card_shown(uuid) from public;
+grant execute on function public.public_card_shown(uuid) to anon, authenticated;
+comment on function public.public_card_shown(uuid) is
+  'Whether strangers see a public card of this business here: the gate of every read of a card.';
+alter policy published_cards on public.public_workspace_cards using (public.public_card_shown(workspace_id));
+
 select pg_temp.patch('public.public_workspace_listing()', array[
   [$a$   where not public.mcp_is_delegated()$a$,
   $a$   where not public.mcp_is_delegated()
-     and not public.business_moved_away(w.id)$a$]]);
+     and public.public_card_shown(w.id)$a$]]);
 select pg_temp.patch('public.space_host_roster(uuid)', array[
   [$a$     or not exists (select 1 from public.public_workspace_cards where workspace_id = p_workspace) then$a$,
-  $a$     or public.business_moved_away(p_workspace)
-     or not exists (select 1 from public.public_workspace_cards where workspace_id = p_workspace) then$a$]]);
+  $a$     or not public.public_card_shown(p_workspace) then$a$]]);
+select pg_temp.patch('public.request_public_workspace_profile(uuid)', array[
+  [$a$not exists(select 1 from public.public_workspace_cards where workspace_id=p_workspace)$a$, $a$not public.public_card_shown(p_workspace)$a$]]);
+select pg_temp.patch('public.start_space_inquiry_v1(uuid, text, uuid)', array[
+  [$a$not exists (select 1 from public.public_workspace_cards where workspace_id = p_workspace)$a$, $a$not public.public_card_shown(p_workspace)$a$]]);
+select pg_temp.patch('public.order_contact_suggestions_v1(uuid, uuid)', array[
+  [$a$w.workspace_id = l.target_workspace_id$a$, $a$w.workspace_id = l.target_workspace_id and public.public_card_shown(w.workspace_id)$a$]]);
 select pg_temp.patch('public.public_availability_read(uuid, timestamp with time zone, timestamp with time zone, text, integer)', array[
   [$a$public.feature_effective(w.id, 'publicListings');$a$,
   $a$public.feature_effective(w.id, 'publicListings') and not public.business_moved_away(w.id);$a$]]);
@@ -79,6 +98,7 @@ $a$]]);
 
 -- ── 3. told once ────────────────────────────────────────────────────────────────────────────────────────────────────
 alter table public.business_departures add column told_at timestamptz;
+revoke select (told_at) on public.business_departures from public, anon, authenticated;
 comment on column public.business_departures.told_at is 'When the members were told by push that the business has moved: once, never again.';
 
 -- Hands the message to the push function. Letting go never fails because of it: without push nothing is sent.
@@ -91,7 +111,8 @@ begin
   if v_cfg.functions_url is null then return; end if;
   perform net.http_post(url := v_cfg.functions_url || '/send-push', headers := public.push_delivery_headers(v_cfg.anon_key),
                         body := jsonb_build_object('departure_id', p_departure), timeout_milliseconds := 5000);
-exception when others then
+-- the request could not be queued: pg_net is missing or refuses it
+exception when undefined_function or invalid_schema_name or raise_exception or invalid_parameter_value or insufficient_privilege then
   raise warning 'the members could not be told that their business has moved: %', sqlstate;
 end
 $fn$;

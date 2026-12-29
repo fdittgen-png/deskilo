@@ -22,7 +22,7 @@ begin
             select 1, 0, l.target_workspace_id::text || lpad(x.pos::text, 6, '0'),
                    jsonb_build_object('source', 'card', 'name', btrim(x.person ->> 'name'))
               from public.billing_party_links l
-              join public.public_workspace_cards w on w.workspace_id = l.target_workspace_id
+              join public.public_workspace_cards w on w.workspace_id = l.target_workspace_id and public.public_card_shown(w.workspace_id)
              cross join lateral jsonb_array_elements(case when jsonb_typeof(w.document -> 'contacts') = 'array'
                                                           then w.document -> 'contacts' else '[]'::jsonb end)
                         with ordinality x(person, pos)

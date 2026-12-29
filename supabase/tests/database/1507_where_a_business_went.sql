@@ -94,6 +94,24 @@ select is(pg_temp.moved(4, pg_temp.shop('Left shop')), '{"moved": false}', 'at r
 select is(pg_temp.outside(pg_temp.shop('Left shop')), 'card places dates', 'and all of it is still read from outside');
 select is(pg_temp.pushes(), 0, 'nobody was told yet');
 
+-- the table of the cards itself, read by somebody without a sign-in and by a stranger who is signed in
+create or replace function pg_temp.cards(p_role text) returns text language plpgsql as $f$
+declare v text;
+begin
+  perform set_config('request.jwt.claims', case p_role when 'anon' then '{"role": "anon"}'
+    else jsonb_build_object('sub', pg_temp.u(3), 'role', 'authenticated')::text end, true);
+  execute format('set local role %I', p_role);
+  select string_agg(c.name, ', ' order by c.name) into v from public.public_workspace_cards c where c.name in ('Left shop', 'Stays shop');
+  reset role;
+  perform set_config('request.jwt.claims', '', true);
+  return v;
+end $f$;
+select is(pg_temp.cards('anon'), 'Left shop, Stays shop', 'the table of the cards shows both without a sign-in');
+-- a stranger asks to join by the card, and asks its hosts
+create or replace function pg_temp.knocks() returns text language sql as $f$
+  select pg_temp.as_user(3, format('select public.request_public_workspace_profile(%L)::text', pg_temp.shop('Left shop')))
+$f$;
+
 -- let go
 create or replace function pg_temp.go() returns text language sql as $f$
   select public.business_move_let_go(pg_temp.kept('pass'), jsonb_build_object('format', 1, 'business', pg_temp.shop('Left shop'), 'place', pg_temp.u(70),
@@ -117,6 +135,9 @@ select is(pg_temp.moved(3, pg_temp.shop('Left shop')), 'ERR DKN01', 'a stranger 
 select is(pg_temp.moved(3, pg_temp.u(99)), 'ERR DKN01', 'and gets the same answer for a number nobody has');
 select is(has_function_privilege('anon', 'public.business_moved_v1(uuid)', 'execute'), false, 'without a sign-in nobody asks');
 select is(pg_temp.outside(pg_temp.shop('Left shop')), '', 'from outside nothing of it is read any more');
+select is(pg_temp.cards('anon'), 'Stays shop', 'nor in the table of the cards, without a sign-in');
+select is(pg_temp.cards('authenticated'), 'Stays shop', 'or with one');
+select is(pg_temp.knocks(), 'ERR P0001', 'whoever asks to join by the card is told that there is none, not that the business rests');
 select is((select count(*)::int from public.public_workspace_cards c where c.workspace_id = pg_temp.shop('Left shop')), 1, 'the row of its card is untouched');
 select is(pg_temp.outside(pg_temp.shop('Stays shop')), 'card places', 'another business is read as before');
 
@@ -133,6 +154,7 @@ select is(pg_temp.told(), null, 'once');
 select is(public.business_move_wake(pg_temp.kept('pass'), pg_temp.shop('Left shop'), pg_temp.u(70), 'the way back') ->> 'again', 'false', 'the business goes on here');
 select is(pg_temp.moved(4, pg_temp.shop('Left shop')), '{"moved": false}', 'it is here again');
 select is(pg_temp.outside(pg_temp.shop('Left shop')), 'card places dates', 'and is read from outside again');
+select is(pg_temp.cards('anon'), 'Left shop, Stays shop', 'the table of the cards shows it again');
 select is(pg_temp.pushes(), 1, 'no second message');
 
 select * from finish();

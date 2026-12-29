@@ -41,6 +41,12 @@ end;
 $fn$;
 ''';
 
+/// The conditions of row policies that somebody without a sign-in has to be able to call, each with its reason. They are no reads of the
+/// catalogue: each answers yes or no, writes nothing, and says no more than the table whose policy asks it.
+const Map<String, String> _policyConditions = {
+  'public_card_shown': 'the policy of the public cards asks it, so a business that has moved away shows no card to anybody',
+};
+
 /// #2833 (ADR 0055) -- an anonymous public read has no caller to check: anyone may ask it. Only the RPC of an operation
 /// the public network catalogue marks both anonymous and a read is exempt; public_network_contract_test pins each such
 /// operation as a read executable by anon, and the test below pins that its function writes no table but its own
@@ -94,6 +100,13 @@ void main() {
     expect(listed, isNotNull, reason: '00_schema_guarantees test 3 names the published anonymous reads');
     final names = {for (final m in RegExp("'([a-z_]+)'").allMatches(listed!.group(1)!)) m.group(1)!};
     expect(names, _anonymousCatalogueReads());
+    // what the guarantee excepts beside the catalogue is exactly the listed conditions of policies, and none of them writes
+    final beside = {for (final m in RegExp(r"p\.proname <> '([a-z_]+)'").allMatches(sql)) m.group(1)!};
+    expect(beside, _policyConditions.keys.toSet());
+    final migrations = repositoryMigrations(sqlFiles('supabase/migrations'));
+    for (final condition in _policyConditions.keys) {
+      expect(_writtenTables(migrations, condition), isEmpty, reason: condition);
+    }
   });
 
   group('the scanner', () {
@@ -200,7 +213,7 @@ returns int language sql security definer as $$ select public.one(p_workspace_id
     final anonymous = _anonymousCatalogueReads();
     final found = unguardedExposedDefiners(
       repositoryMigrations(sqlFiles('supabase/migrations')),
-    ).where((f) => !anonymous.contains(f.split('/').first)).toList();
+    ).where((f) => !anonymous.contains(f.split('/').first) && !_policyConditions.containsKey(f.split('/').first)).toList();
     final listed = <String>{
       for (final line in File2.lines('test/lint/definer_unreviewed.txt'))
         if (line.trim().isNotEmpty && !line.trim().startsWith('#'))
