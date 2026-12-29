@@ -119,6 +119,52 @@ final class WorkspaceRolesProvider
 
 String _$workspaceRolesHash() => r'e3080a551c796de0ef11a8a36fcfba35bced40ea';
 
+/// The rights the signed-in person may give a role; none for whoever does not manage the roles, who asks the server nothing.
+
+@ProviderFor(rightsIMayGive)
+final rightsIMayGiveProvider = RightsIMayGiveProvider._();
+
+/// The rights the signed-in person may give a role; none for whoever does not manage the roles, who asks the server nothing.
+
+final class RightsIMayGiveProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Set<WorkspacePermission>>,
+          Set<WorkspacePermission>,
+          FutureOr<Set<WorkspacePermission>>
+        >
+    with
+        $FutureModifier<Set<WorkspacePermission>>,
+        $FutureProvider<Set<WorkspacePermission>> {
+  /// The rights the signed-in person may give a role; none for whoever does not manage the roles, who asks the server nothing.
+  RightsIMayGiveProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'rightsIMayGiveProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$rightsIMayGiveHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Set<WorkspacePermission>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Set<WorkspacePermission>> create(Ref ref) {
+    return rightsIMayGive(ref);
+  }
+}
+
+String _$rightsIMayGiveHash() => r'467f40bf665c18ea4bbd8a6e9da37ce47682ad13';
+
 /// Who holds one role.
 
 @ProviderFor(roleMembers)

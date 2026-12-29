@@ -12508,7 +12508,9 @@ Ein Administrator hat nicht **Rollen & Berechtigungen verwalten**, **Validierung
 - Standardmäßig kann ein Administrator alle Finanzen und die persönlichen Daten jedes Mitglieds lesen. Sind Ihre Administratoren Ehrenamtliche, überlegen Sie, ob sie das sollen.
 - **Admins stellen Rechnungen aus** (eine Funktion, standardmäßig aus, unter **Rechnungen**) gibt Administratoren **Rechnungen ausstellen & Zahlungen zuordnen**, was auch immer die Matrix sagt. Besser ist der Haken in der Matrix oder eine eigene Rolle, was genauer ist.
 - Entfernen Sie eine Berechtigung, verschwindet sie überall zugleich; der Server prüft sie, nicht nur das Menü.
-- Jede Änderung der Matrix wird als Ereignis festgehalten. Die Funktion **Rollenverwaltung** zeigt nur den Bildschirm; ist sie aus, gilt die gespeicherte Matrix weiter, Sie können sie nur nicht bearbeiten.
+- Jede Änderung der Matrix und dessen, was eine eigene Rolle darf, wird festgehalten: wer welche Rolle geändert hat, was dazukam und was weggenommen wurde. Die Funktion **Rollenverwaltung** zeigt nur den Bildschirm; ist sie aus, gilt die gespeicherte Matrix weiter, Sie können sie nur nicht bearbeiten.
+- Ein Inhaber oder Mitinhaber kann einer Rolle jedes Recht geben. Wer sonst die Rollen verwaltet, gibt nur, was er selbst hat, und nie das Recht, Rollen zu verwalten. Ein Recht, das er nicht hat, ist gesperrt und sagt warum; ist es gesetzt, kann er es wegnehmen, aber nicht zurückgeben.
+- Soll zuerst eine zweite Person zustimmen, fügen Sie bei den Freigaberegeln eine Regel für **Änderung der Berechtigungsmatrix** hinzu. Eine Änderung wartet dann, auch eine aus einer importierten Einrichtung.
 
 **Ergebnis** Eine Matrix, die Sie pro Rolle in einem Satz erklären können.
 

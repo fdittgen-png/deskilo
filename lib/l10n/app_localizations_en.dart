@@ -13191,6 +13191,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'This business has no such tax rate; choose one here:';
 
   @override
+  String get configurationLeftWaits => 'Waits for a second person to agree:';
+
+  @override
   String configurationNamesAPerson(String part, String field) {
     return '$part, $field: a text names a person or holds an address, a number or an account. Take it out there, then save again.';
   }
@@ -20817,6 +20820,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventRoleDefined(String actor, String role) {
+    return '$actor sets up the role $role';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor asks to take back the Administrator role';
   }
@@ -20827,8 +20835,29 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get eventRoleInUse => 'The role is in use again.';
+
+  @override
   String eventRolePromote(String actor) {
     return '$actor asks to give the Administrator role';
+  }
+
+  @override
+  String get eventRolePutAside => 'The role is no longer in use.';
+
+  @override
+  String eventRoleRightsAdded(String rights) {
+    return 'Added: $rights';
+  }
+
+  @override
+  String eventRoleRightsChanged(String actor, String role) {
+    return '$actor changes what the role $role may do';
+  }
+
+  @override
+  String eventRoleRightsTaken(String rights) {
+    return 'Taken away: $rights';
   }
 
   @override
@@ -54660,6 +54689,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'This hold was not placed: its issuer, its class of record or its reason was refused.';
 
   @override
+  String get refusalRightsNotHandedOn =>
+      'You can only give a role the permissions you hold yourself. Nothing was changed.';
+
+  @override
+  String get refusalRoleAskerMayNoLonger =>
+      'Whoever asked for this may no longer give these permissions. Nothing was changed; you can refuse the request.';
+
+  @override
+  String get refusalRoleChangedSince =>
+      'The role has changed since this was asked for. Nothing was changed; refuse the request and ask again.';
+
+  @override
   String get refusalRosterNothingOpen => 'This place owes nothing.';
 
   @override
@@ -58158,6 +58199,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get roleActiveLocked =>
+      'This role holds permissions you do not hold yourself, so you cannot put it in use.';
+
+  @override
   String get roleAdmin => 'Administrator';
 
   @override
@@ -58201,6 +58246,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleEditorNotYourself => 'You cannot give a role to yourself.';
+
+  @override
+  String get roleEditorOwnersOnly =>
+      'Only an owner or a co-owner changes this role. Here you see what it adds and who holds it.';
 
   @override
   String get roleEditorPermissions => 'What it adds';
@@ -58257,6 +58306,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get roleRenameAdministrator => 'Rename';
+
+  @override
+  String get roleRightLockedOff =>
+      'You do not hold this permission yourself, so you cannot give it to a role.';
+
+  @override
+  String get roleRightLockedOn =>
+      'You do not hold this permission yourself. You can take it away, but you cannot put it back.';
+
+  @override
+  String get roleRightTakeAway => 'Take away';
+
+  @override
+  String get roleRightTakeAwayBody =>
+      'You do not hold this permission yourself, so you cannot put it back. An owner can.';
+
+  @override
+  String roleRightTakeAwayTitle(String right) {
+    return 'Take away “$right”?';
+  }
 
   @override
   String get roleTakeBackFailed => 'The role was not taken back.';

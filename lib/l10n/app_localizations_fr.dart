@@ -13332,6 +13332,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette entreprise n\'a pas ce taux de taxe ; choisissez-en un ici :';
 
   @override
+  String get configurationLeftWaits =>
+      'Attend l\'accord d\'une deuxième personne :';
+
+  @override
   String configurationNamesAPerson(String part, String field) {
     return '$part, $field : un texte nomme une personne ou contient une adresse, un numéro ou un compte. Retirez-le à cet endroit, puis enregistrez à nouveau.';
   }
@@ -21039,6 +21043,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String eventRoleDefined(String actor, String role) {
+    return '$actor crée le rôle $role';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor demande à retirer le rôle Administrateur·rice';
   }
@@ -21049,8 +21058,29 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get eventRoleInUse => 'Le rôle est de nouveau en usage.';
+
+  @override
   String eventRolePromote(String actor) {
     return '$actor demande à attribuer le rôle Administrateur·rice';
+  }
+
+  @override
+  String get eventRolePutAside => 'Le rôle n\'est plus en usage.';
+
+  @override
+  String eventRoleRightsAdded(String rights) {
+    return 'Ajouté : $rights';
+  }
+
+  @override
+  String eventRoleRightsChanged(String actor, String role) {
+    return '$actor modifie ce que le rôle $role peut faire';
+  }
+
+  @override
+  String eventRoleRightsTaken(String rights) {
+    return 'Retiré : $rights';
   }
 
   @override
@@ -55250,6 +55280,18 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce gel n\'a pas été posé : son émetteur, sa catégorie de documents ou son motif a été refusé.';
 
   @override
+  String get refusalRightsNotHandedOn =>
+      'Vous ne pouvez donner à un rôle que les permissions que vous avez vous-même. Rien n\'a été modifié.';
+
+  @override
+  String get refusalRoleAskerMayNoLonger =>
+      'La personne qui a fait cette demande ne peut plus donner ces permissions. Rien n\'a été modifié ; vous pouvez refuser la demande.';
+
+  @override
+  String get refusalRoleChangedSince =>
+      'Le rôle a changé depuis cette demande. Rien n\'a été modifié ; refusez la demande et refaites-la.';
+
+  @override
   String get refusalRosterNothingOpen => 'Rien n\'est dû pour cette place.';
 
   @override
@@ -58787,6 +58829,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get roleActiveLocked =>
+      'Ce rôle contient des permissions que vous n\'avez pas : vous ne pouvez pas le remettre en usage.';
+
+  @override
   String get roleAdmin => 'Administrateur·rice';
 
   @override
@@ -58832,6 +58878,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get roleEditorNotYourself =>
       'Vous ne pouvez pas vous attribuer un rôle.';
+
+  @override
+  String get roleEditorOwnersOnly =>
+      'Seul un propriétaire ou un copropriétaire modifie ce rôle. Vous voyez ici ce qu\'il ajoute et qui le détient.';
 
   @override
   String get roleEditorPermissions => 'Ce qu\'il ajoute';
@@ -58888,6 +58938,26 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get roleRenameAdministrator => 'Renommer';
+
+  @override
+  String get roleRightLockedOff =>
+      'Vous n\'avez pas vous-même cette permission : vous ne pouvez pas la donner à un rôle.';
+
+  @override
+  String get roleRightLockedOn =>
+      'Vous n\'avez pas vous-même cette permission. Vous pouvez la retirer, mais pas la remettre.';
+
+  @override
+  String get roleRightTakeAway => 'Retirer';
+
+  @override
+  String get roleRightTakeAwayBody =>
+      'Vous n\'avez pas vous-même cette permission : vous ne pourrez pas la remettre. Un propriétaire le peut.';
+
+  @override
+  String roleRightTakeAwayTitle(String right) {
+    return 'Retirer « $right » ?';
+  }
 
   @override
   String get roleTakeBackFailed => 'Le rôle n\'a pas été retiré.';

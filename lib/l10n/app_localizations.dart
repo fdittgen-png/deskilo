@@ -19552,6 +19552,12 @@ abstract class AppLocalizations {
   /// **'This business has no such tax rate; choose one here:'**
   String get configurationLeftVatRate;
 
+  /// Over the parts of a setup that wait for a second person
+  ///
+  /// In en, this message translates to:
+  /// **'Waits for a second person to agree:'**
+  String get configurationLeftWaits;
+
   /// A save is refused because a text of a part names a person
   ///
   /// In en, this message translates to:
@@ -31597,6 +31603,12 @@ abstract class AppLocalizations {
   /// **'{actor} changed a booking: {before} is now {after}'**
   String eventReservationMovedBy(String actor, String before, String after);
 
+  /// An entry: a new role of the business
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} sets up the role {role}'**
+  String eventRoleDefined(String actor, String role);
+
   /// Feed line of a role-change event that removes admin
   ///
   /// In en, this message translates to:
@@ -31609,11 +31621,41 @@ abstract class AppLocalizations {
   /// **'{actor} gives the role {role} to {member}'**
   String eventRoleGiven(String actor, String role, String member);
 
+  /// Under the entry of a role that was put aside and is used again
+  ///
+  /// In en, this message translates to:
+  /// **'The role is in use again.'**
+  String get eventRoleInUse;
+
   /// Feed line of a role-change event that grants admin
   ///
   /// In en, this message translates to:
   /// **'{actor} asks to give the Administrator role'**
   String eventRolePromote(String actor);
+
+  /// Under the entry of a role that was put aside
+  ///
+  /// In en, this message translates to:
+  /// **'The role is no longer in use.'**
+  String get eventRolePutAside;
+
+  /// Under the entry of a role: the permissions added, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Added: {rights}'**
+  String eventRoleRightsAdded(String rights);
+
+  /// An entry: the rights of a role
+  ///
+  /// In en, this message translates to:
+  /// **'{actor} changes what the role {role} may do'**
+  String eventRoleRightsChanged(String actor, String role);
+
+  /// Under the entry of a role: the permissions taken away, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Taken away: {rights}'**
+  String eventRoleRightsTaken(String rights);
 
   /// #3855/#4690 the events feed: the supplier records left without their person (a count: the names are for those who manage purchases)
   ///
@@ -83131,6 +83173,24 @@ abstract class AppLocalizations {
   /// **'This hold was not placed: its issuer, its class of record or its reason was refused.'**
   String get refusalRetentionHold;
 
+  /// The server refuses a change of a role that adds a permission the person does not hold
+  ///
+  /// In en, this message translates to:
+  /// **'You can only give a role the permissions you hold yourself. Nothing was changed.'**
+  String get refusalRightsNotHandedOn;
+
+  /// A waiting change of a role is not agreed to: the person who asked may no longer make it
+  ///
+  /// In en, this message translates to:
+  /// **'Whoever asked for this may no longer give these permissions. Nothing was changed; you can refuse the request.'**
+  String get refusalRoleAskerMayNoLonger;
+
+  /// A waiting change of a role is not agreed to: the role has changed since
+  ///
+  /// In en, this message translates to:
+  /// **'The role has changed since this was asked for. Nothing was changed; refuse the request and ask again.'**
+  String get refusalRoleChangedSince;
+
   /// refusal DKO14 nothing_open
   ///
   /// In en, this message translates to:
@@ -88451,6 +88511,12 @@ abstract class AppLocalizations {
   /// **'Refused: {reason}'**
   String rightsStatusRefused(String reason);
 
+  /// Under the switch of a role that the reader may not put in use
+  ///
+  /// In en, this message translates to:
+  /// **'This role holds permissions you do not hold yourself, so you cannot put it in use.'**
+  String get roleActiveLocked;
+
   /// Role label (#513)
   ///
   /// In en, this message translates to:
@@ -88528,6 +88594,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You cannot give a role to yourself.'**
   String get roleEditorNotYourself;
+
+  /// Over a role of the business opened by somebody who may give it but not change it
+  ///
+  /// In en, this message translates to:
+  /// **'Only an owner or a co-owner changes this role. Here you see what it adds and who holds it.'**
+  String get roleEditorOwnersOnly;
 
   /// #1528 the roles of a space: roleEditorPermissions
   ///
@@ -88618,6 +88690,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rename'**
   String get roleRenameAdministrator;
+
+  /// Under a permission that is off and that the reader may not give to a role
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself, so you cannot give it to a role.'**
+  String get roleRightLockedOff;
+
+  /// Under a permission that is on and that the reader may only take away
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself. You can take it away, but you cannot put it back.'**
+  String get roleRightLockedOn;
+
+  /// The button that takes the permission away
+  ///
+  /// In en, this message translates to:
+  /// **'Take away'**
+  String get roleRightTakeAway;
+
+  /// Why it is asked
+  ///
+  /// In en, this message translates to:
+  /// **'You do not hold this permission yourself, so you cannot put it back. An owner can.'**
+  String get roleRightTakeAwayBody;
+
+  /// Asked before a permission is taken away that the reader cannot put back
+  ///
+  /// In en, this message translates to:
+  /// **'Take away “{right}”?'**
+  String roleRightTakeAwayTitle(String right);
 
   /// #2085 giving roles: roleTakeBackFailed
   ///

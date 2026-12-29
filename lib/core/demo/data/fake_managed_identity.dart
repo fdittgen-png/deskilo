@@ -6,7 +6,6 @@ import 'dart:async';
 
 import 'package:deskilo/features/profile/domain/personal_info.dart';
 import 'package:deskilo/features/workspace/domain/managed_identity_repository.dart';
-import 'package:deskilo/features/workspace/domain/member.dart';
 
 import 'demo_feature_gate.dart';
 import 'demo_workspace_domain.dart';

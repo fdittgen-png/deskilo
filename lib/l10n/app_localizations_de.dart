@@ -13322,6 +13322,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieses Unternehmen hat diesen Steuersatz nicht; wählen Sie hier einen:';
 
   @override
+  String get configurationLeftWaits =>
+      'Wartet auf die Zustimmung einer zweiten Person:';
+
+  @override
   String configurationNamesAPerson(String part, String field) {
     return '$part, $field: Ein Text nennt eine Person oder enthält eine Adresse, eine Nummer oder ein Konto. Nehmen Sie es dort heraus und speichern Sie dann noch einmal.';
   }
@@ -21020,6 +21024,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String eventRoleDefined(String actor, String role) {
+    return '$actor legt die Rolle $role an';
+  }
+
+  @override
   String eventRoleDemote(String actor) {
     return '$actor beantragt, die Rolle Administrator:in zu entziehen';
   }
@@ -21030,8 +21039,29 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get eventRoleInUse => 'Die Rolle ist wieder in Gebrauch.';
+
+  @override
   String eventRolePromote(String actor) {
     return '$actor beantragt die Rolle Administrator:in';
+  }
+
+  @override
+  String get eventRolePutAside => 'Die Rolle ist nicht mehr in Gebrauch.';
+
+  @override
+  String eventRoleRightsAdded(String rights) {
+    return 'Hinzugefügt: $rights';
+  }
+
+  @override
+  String eventRoleRightsChanged(String actor, String role) {
+    return '$actor ändert, was die Rolle $role darf';
+  }
+
+  @override
+  String eventRoleRightsTaken(String rights) {
+    return 'Weggenommen: $rights';
   }
 
   @override
@@ -55187,6 +55217,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Sperre wurde nicht gesetzt: Ihr Aussteller, ihre Belegart oder ihr Grund wurde abgelehnt.';
 
   @override
+  String get refusalRightsNotHandedOn =>
+      'Sie können einer Rolle nur Rechte geben, die Sie selbst haben. Es wurde nichts geändert.';
+
+  @override
+  String get refusalRoleAskerMayNoLonger =>
+      'Wer das beantragt hat, darf diese Rechte nicht mehr vergeben. Es wurde nichts geändert; Sie können den Antrag ablehnen.';
+
+  @override
+  String get refusalRoleChangedSince =>
+      'Die Rolle hat sich seit diesem Antrag geändert. Es wurde nichts geändert; lehnen Sie den Antrag ab und stellen Sie ihn neu.';
+
+  @override
   String get refusalRosterNothingOpen => 'Für diesen Platz ist nichts offen.';
 
   @override
@@ -58719,6 +58761,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get roleActiveLocked =>
+      'Diese Rolle enthält Rechte, die Sie selbst nicht haben. Sie können sie deshalb nicht in Gebrauch nehmen.';
+
+  @override
   String get roleAdmin => 'Administrator:in';
 
   @override
@@ -58764,6 +58810,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get roleEditorNotYourself =>
       'Sie können sich selbst keine Rolle geben.';
+
+  @override
+  String get roleEditorOwnersOnly =>
+      'Nur ein Inhaber oder Mitinhaber ändert diese Rolle. Sie sehen hier, was sie ergänzt und wer sie hat.';
 
   @override
   String get roleEditorPermissions => 'Was sie ergänzt';
@@ -58821,6 +58871,26 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get roleRenameAdministrator => 'Umbenennen';
+
+  @override
+  String get roleRightLockedOff =>
+      'Sie haben dieses Recht selbst nicht, deshalb können Sie es keiner Rolle geben.';
+
+  @override
+  String get roleRightLockedOn =>
+      'Sie haben dieses Recht selbst nicht. Sie können es wegnehmen, aber nicht zurückgeben.';
+
+  @override
+  String get roleRightTakeAway => 'Wegnehmen';
+
+  @override
+  String get roleRightTakeAwayBody =>
+      'Sie haben dieses Recht selbst nicht und können es deshalb nicht zurückgeben. Ein Inhaber kann es.';
+
+  @override
+  String roleRightTakeAwayTitle(String right) {
+    return '„$right“ wegnehmen?';
+  }
 
   @override
   String get roleTakeBackFailed => 'Die Rolle wurde nicht entzogen.';
