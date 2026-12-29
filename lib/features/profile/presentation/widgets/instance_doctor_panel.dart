@@ -216,8 +216,7 @@ String _title(AppLocalizations l10n, DoctorFinding f) {
     DoctorWords.guardAnonView => l10n.instanceDoctorGuardAnonViewTitle,
     DoctorWords.guardSecretGrants => l10n.instanceDoctorGuardSecretGrantsTitle,
     DoctorWords.guardPublicBucket => l10n.instanceDoctorGuardPublicBucketTitle,
-    DoctorWords.rolesUndeclared => l10n.instanceDoctorRolesUndeclaredTitle,
-    DoctorWords.rolesUnknown => l10n.instanceDoctorRolesUnknownTitle,
+    DoctorWords.rolesUndeclared || DoctorWords.rolesUnknown => _rolesTitle(l10n, f.words!),
     DoctorWords.jobs => doctorJobsTitle(l10n, f),
     DoctorWords.factBacklog ||
     DoctorWords.pushOwn ||
@@ -231,6 +230,16 @@ String _title(AppLocalizations l10n, DoctorFinding f) {
     DoctorWords.authReauthOff => l10n.instanceDoctorAuthReauthOffTitle,
   };
 }
+
+/// The title of a finding about the roles of the installation: not declared, or one this app does not know.
+String _rolesTitle(AppLocalizations l10n, DoctorWords words) => words == DoctorWords.rolesUnknown
+    ? l10n.instanceDoctorRolesUnknownTitle
+    : l10n.instanceDoctorRolesUndeclaredTitle;
+
+/// What such a finding says, from its [facts].
+String _rolesDetail(AppLocalizations l10n, DoctorWords words, List<Object> facts) => words == DoctorWords.rolesUnknown
+    ? l10n.instanceDoctorRolesUnknownDetail('${facts[0]}')
+    : l10n.instanceDoctorRolesUndeclaredDetail(l10n.instanceDoctorHeld(facts[0] as int, facts[1] as int));
 
 /// The title of a finding about what this host sends: its push calls, its membership facts.
 String _hostTitle(AppLocalizations l10n, DoctorWords words) => switch (words) {
@@ -284,11 +293,7 @@ String _detail(AppLocalizations l10n, DoctorFinding f, AppFormat format) {
       l10n.instanceDoctorGuardSecretGrantsDetail('${facts[0]}'),
     DoctorWords.guardPublicBucket =>
       l10n.instanceDoctorGuardPublicBucketDetail('${facts[0]}'),
-    DoctorWords.rolesUndeclared => l10n.instanceDoctorRolesUndeclaredDetail(
-      l10n.instanceDoctorHeld(facts[0] as int, facts[1] as int),
-    ),
-    DoctorWords.rolesUnknown =>
-      l10n.instanceDoctorRolesUnknownDetail('${facts[0]}'),
+    DoctorWords.rolesUndeclared || DoctorWords.rolesUnknown => _rolesDetail(l10n, f.words!, facts),
     DoctorWords.factBacklog => l10n.instanceDoctorFactBacklogDetail('${facts[0]}', '${facts[1]}', '${facts[2]}', '${facts[3]}'),
     DoctorWords.jobs => doctorJobsDetail(l10n, f, format),
     DoctorWords.pushOwn => l10n.instanceDoctorPushOwnDetail('${facts[0]}'),

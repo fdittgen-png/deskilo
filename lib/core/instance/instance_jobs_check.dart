@@ -51,27 +51,29 @@ List<DoctorFinding> checkJobs(List<Map<String, Object?>> rows) {
   if (!answer.scheduler) {
     return [_finding(DoctorLevel.warn, JobCheck.noScheduler, [for (final j in answer.jobs) if (j.byApp) j], answer.jobs.length)];
   }
-  // a job can be late or have failed and hold stuck records too: those are named beside it
-  final stuck = [for (final j in answer.jobs) if (j.stuck > 0) j];
   final found = [
-    for (final (state, check) in const [
-      (JobState.failed, JobCheck.failed),
-      (JobState.late, JobCheck.late),
-      (JobState.missing, JobCheck.missing),
-      (JobState.off, JobCheck.off),
-    ])
-      if ([for (final j in answer.jobs) if (j.state == state) j] case final jobs when jobs.isNotEmpty)
-        _finding(DoctorLevel.warn, check, jobs, jobs.length),
-    if (stuck.isNotEmpty)
-      _finding(
-        DoctorLevel.warn,
-        JobCheck.stuck,
-        stuck,
-        stuck.fold(0, (n, j) => n + j.stuck),
-        since: [for (final j in stuck) ?j.stuckSince].fold<DateTime?>(null, (a, b) => a == null || b.isBefore(a) ? b : a),
-      ),
+    ..._inState(answer, JobState.failed, JobCheck.failed),
+    ..._inState(answer, JobState.late, JobCheck.late),
+    ..._inState(answer, JobState.missing, JobCheck.missing),
+    ..._inState(answer, JobState.off, JobCheck.off),
+    ..._stuck(answer),
   ];
   return found.isEmpty ? [_finding(DoctorLevel.ok, JobCheck.fine, const [], answer.jobs.length)] : found;
+}
+
+/// The finding [check] about the jobs that are in [state]; none when no job is.
+List<DoctorFinding> _inState(InstallationJobs answer, JobState state, JobCheck check) {
+  final jobs = answer.jobs.where((j) => j.state == state).toList();
+  return [if (jobs.isNotEmpty) _finding(DoctorLevel.warn, check, jobs, jobs.length)];
+}
+
+/// The finding about the stuck records of all jobs, with how many and since when the first of them. A job that is late or
+/// has failed can hold some too.
+List<DoctorFinding> _stuck(InstallationJobs answer) {
+  final jobs = answer.jobs.where((j) => j.stuck > 0).toList();
+  if (jobs.isEmpty) return const [];
+  final since = [for (final j in jobs) ?j.stuckSince]..sort();
+  return [_finding(DoctorLevel.warn, JobCheck.stuck, jobs, jobs.fold(0, (n, j) => n + j.stuck), since: since.firstOrNull)];
 }
 
 /// A finding about [jobs]. Its number is published where the names are not.

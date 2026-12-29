@@ -144,6 +144,16 @@ String _authFix(List<Object> facts) =>
   };
 }
 
+/// The title and detail of a finding about where the push and settlement calls go: [url] is this project or another one.
+({String title, String detail}) _pushEnglish(DoctorWords words, Object url) => words == DoctorWords.pushOwn
+    ? (title: 'Push configuration', detail: 'push and settlement calls go to this project ($url)')
+    : (
+        title: 'Push and settlement calls go to another project',
+        detail:
+            '$url${_pad}Fix: dart run tool/instance.dart push --ref <ref>, '
+            'or set push_config to this project.',
+      );
+
 /// The title and detail of a typed [finding].
 ({String title, String detail}) doctorEnglish(DoctorFinding finding) {
   final f = finding.facts;
@@ -242,16 +252,7 @@ String _authFix(List<Object> facts) =>
           'so that batch x period / 60 exceeds the live relationships.',
     ),
     DoctorWords.jobs => _jobsEnglish(f),
-    DoctorWords.pushOwn => (
-      title: 'Push configuration',
-      detail: 'push and settlement calls go to this project (${s(0)})',
-    ),
-    DoctorWords.pushForeign => (
-      title: 'Push and settlement calls go to another project',
-      detail:
-          '${s(0)}${_pad}Fix: dart run tool/instance.dart push --ref <ref>, '
-          'or set push_config to this project.',
-    ),
+    DoctorWords.pushOwn || DoctorWords.pushForeign => _pushEnglish(finding.words!, f[0]),
     DoctorWords.appUrlMissing ||
     DoctorWords.appUrlForeign => _appUrlEnglish(finding.words!, f[0]),
     DoctorWords.authBaseline => (
