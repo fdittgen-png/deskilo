@@ -55,7 +55,7 @@ begin
     (pg_temp.u(b + 3), pg_temp.u(b), pg_temp.u(3), false, false, 'active');
   insert into public.sites (id, workspace_id, name, legal_id, country_code, is_default) values (pg_temp.u(b + 9), pg_temp.u(b), 'Main', '111', 'FR', true);
   delete from public.validation_policies where workspace_id = pg_temp.u(b);
-  for r in select * from (values ('customers', '411', 'asset'), ('bank', '512', 'asset'), ('revenue', '706', 'income'), ('write_off', '654', 'expense'),
+  for r in select * from (values ('customers', '411', 'asset'), ('bank', '512', 'asset'), ('cash', '530', 'asset'), ('card_receipts', '511', 'asset'), ('revenue', '706', 'income'), ('write_off', '654', 'expense'),
                                  ('vat_output', '44571', 'liability'), ('vat_pending', '44574', 'liability')) x(role, code, kind) loop
     perform pg_temp.must(1, format('select public.save_book_mapping(%1$L, %2$L, %3$L, (public.save_book_account(%1$L, %2$L, null, %4$L, %4$L, %5$L, true, ''manual'', 0) ->> ''id'')::uuid, ''2020-01-01'', 0)::text',
       pg_temp.u(b), pg_temp.u(b + 9), r.role, r.code, r.kind));
