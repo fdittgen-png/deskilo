@@ -5826,7 +5826,7 @@
   "cashHubInOut": "Entradas y salidas por mes",
   "cashHubToPay": "Por pagar",
   "cashReasonsAccount": "Cuenta en la contabilidad",
-  "cashReasonsAccountClosed": "Este día está en un período cerrado o antes de uno. Elija un día posterior al último período cerrado.",
+  "cashReasonsAccountClosed": "Este día está en un periodo cerrado o antes de uno. Elija un día posterior al último periodo cerrado.",
   "cashReasonsAccountDefault": "Dinero en tránsito",
   "cashReasonsAccountHelp": "Sin una cuenta propia, el dinero espera en la cuenta de dinero en tránsito. No se ofrecen cuentas de ingresos: este dinero no es una venta.",
   "cashReasonsAccountHelpExpense": "Sin una cuenta propia, el dinero se contabiliza como gasto. No se ofrecen cuentas de ingresos: este dinero no es una venta.",

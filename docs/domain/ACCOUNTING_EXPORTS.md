@@ -77,6 +77,13 @@ receipts, cash difference. The suggested charts name them where the sources of a
 country's chart agree on a number (rows `coa/30` to `coa/33`, unconfirmed). Where
 they do not, the person chooses the account, and an export that needs it names it.
 
+Cash put into or taken out of the drawer goes to the account of its cash reason
+(role `cash_reason:<code>`, any type but revenue), which is never asked for:
+without one the line stands on `clearing` with the reason as its qualifier, and
+an expense on `expenses`. Every format writes the line by its account. A SAF-T
+file that states official accounts has no place for a reason's account and names
+it.
+
 | format | how it takes the till |
 |---|---|
 | a format written from the invoices: the accountant's CSV, and DATEV or Sage 50 where the app keeps no book | the sales at the till are not in it. The export window says how many and how much, and the accountant's folder holds the same sentence in `till-sales.txt` |

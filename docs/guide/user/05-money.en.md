@@ -2360,6 +2360,8 @@ A count that differs from the expected cash is closed only with its reason, whic
 
 **Cash reasons**. The reasons are kept on **Master data** › **Cash reasons**, where someone who may configure the tills edits them. Every business has **Change**, **Expense**, **Counting error** and **Other**, named by the app in every language. **Add a reason** gives one of your own with its **Name** (as you type it) and what it is **Used for**: **Paid in**, **Paid out** or a **Count difference**. A reason marked **Archived** is no longer offered; the entries recorded with it keep it. The reasons a business used to type as one list became its reasons once, its own words as it typed them. With the **Cash reasons** feature off, the till still offers the reasons as they are, and none is edited. A reason may also be used for a **Changed price** or a **Stock count difference**: **Goodwill** and **Damaged** come for a changed price, and **Counting error** and **Other** serve a stock count too. With **Stock count reasons** on, a count that differs names one in **Reason** beside its words.
 
+**Where the money goes in the books.** Who sets the accounts of the books sees the field **Account in the books** in the sheet of a reason for cash in or out. It says **Money in transit** until you choose an account, and with several sites that keep books each one is asked. Revenue accounts are not offered, because this money is no sale. A change holds from the day you set, which lies after the last closed period.
+
 <!-- anchor: user.money.till-drawer.day-close -->
 #### Day close
 

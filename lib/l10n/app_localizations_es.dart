@@ -11460,7 +11460,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cashReasonsAccountClosed =>
-      'Este día está en un período cerrado o antes de uno. Elija un día posterior al último período cerrado.';
+      'Este día está en un periodo cerrado o antes de uno. Elija un día posterior al último periodo cerrado.';
 
   @override
   String get cashReasonsAccountDefault => 'Dinero en tránsito';

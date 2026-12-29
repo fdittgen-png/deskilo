@@ -1884,6 +1884,19 @@ Manche Länder schreiben vor, wo ein Unternehmen seine Bücher aufbewahrt, und S
 - Kanada verlangt die Bücher in Kanada, außer die CRA genehmigt einen anderen Ort; Deutschland verlangt elektronische Bücher in der EU. Die Kachel warnt, wenn das angegebene Land nicht passt.
 - Ein britisches, irisches, kanadisches oder US-Archiv enthält seine Tabellen mit einer `tables/README.txt`, die jede Tabelle und Spalte auf Englisch beschreibt und sagt, wo die Aufzeichnungen aufbewahrt werden.
 
+**Die Kasse in den Büchern**
+
+- Ein Tag an der Kasse steht in den Büchern, sobald es seinen Tagesbericht gibt: eine Buchung mit dem Bargeld, den Kartenzahlungen, den Verkäufen, ihrer Steuer und einer Differenz beim Zählen. Eine Kasse ohne Sitzungen hat keinen Tagesbericht: Ihre Verkäufe werden gebucht, wenn der Tag vorbei ist. **Ein Tag, der nicht abgeschlossen ist, steht nicht in den Büchern**; **Geht der Zeitraum auf?** nennt ihn mit seiner Kasse.
+- Ein Verkauf wird an seinem eigenen Tag gebucht, auch wenn die Sitzung nach Mitternacht geschlossen wird. Eine Korrektur und Geld, das anders als bar aus der Kasse zurückgegeben wird, sind eigene Buchungen an dem Tag, an dem sie geschehen sind.
+- **Die Konten.** Die Kasse braucht bis zu drei, und nur wenn eine Buchung sie verwendet: **Kasse**, **Kartenzahlungen unterwegs** und **Kassendifferenzen**. Der vorgeschlagene Kontenplan trägt die Nummern ein, über die sich die Quellen Ihres Landes einig sind. Selbst wählen Sie das Konto in Italien und Kanada für alle drei, in Spanien und den Niederlanden für die Kartenzahlungen, in Belgien für die Kassendifferenzen, in Luxemburg und Portugal für Kartenzahlungen und Kassendifferenzen. Ein Export, der ein nicht gewähltes Konto braucht, nennt es.
+- **Kartenzahlungen** bleiben auf ihrem Konto, bis die Auszahlung des Anbieters gebucht ist.
+- **Eine an der Kasse bezahlte Rechnung** wird auf die Kasse oder die Kartenzahlungen gebucht, nicht auf die Bank. Die Ausnahme ist DATEV ohne Buch in der App: Dort wird eine solche Rechnung auf die Bank gebucht.
+- **Bargeld, das eingelegt oder entnommen wird,** geht auf das Konto seines Bargeldgrunds. Legen Sie es unter **Stammdaten** › **Bargeldgründe** im Feld **Konto in den Büchern** fest, mit dem Tag, ab dem es gilt. Jedes Konto außer einem Erlöskonto ist möglich, eine Privatentnahme kann also auf das Eigenkapital gehen. Ohne Konto wartet das Geld auf dem Konto für Geld unterwegs; eine Ausgabe ohne Konto wird als Aufwand gebucht.
+- **Geld unterwegs** enthält auch das zur Bank gebrachte Geld, einen mit Beleg aus der Kasse bezahlten Einkauf und das Bargeld eines abgelehnten Verkaufs. Zur Bank gebrachtes Geld bleibt dort: Es lässt sich der Bewegung bei der Bank nicht zuordnen. Auch eine aus der Kasse bezahlte Eingangsrechnung bleibt offen. **Geht der Zeitraum auf?** nennt mit Grund und Summe, was dort übrig ist.
+- **In den Dateien.** Sage 50 erhält den Tag als Journalzeilen ohne Steuerschlüssel; die Umsatzsteuererklärung von Sage enthält die Steuer der Kasse deshalb nicht. SAF-T für Luxemburg lehnt einen Zeitraum mit Kartenzahlungen oder einer Kassendifferenz an der Kasse ab und sagt, welches Konto in der amtlichen Liste keinen Platz hat.
+- **Über eine Verbindung** wird eine Zahlung ganz oder gar nicht gesendet. Eine Rechnung, die teils bar und teils mit Karte bezahlt wurde, wird nicht gesendet: Die App sagt, dass Sie sie von Hand eintragen.
+- **Die Umsatzsteuererklärung und die französische Umsatzmeldung lassen die Verkäufe an der Kasse aus.** Sie sagen, wie viele es sind und welche Summe sie ergeben.
+
 **Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](help:user.invoicing.transfers)
 
 <!-- anchor: user.invoicing.accounting-state -->
