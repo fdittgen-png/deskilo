@@ -1649,4 +1649,4 @@ begin
 end $notice$;
 
 notify pgrst, 'reload schema';
-select public.set_deskilo_schema_version(1490);
+select public.set_deskilo_schema_version(1491);

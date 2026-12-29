@@ -33,7 +33,7 @@ void main() {
     String rowsOf(String text) =>
         text.substring(text.indexOf('-- BEGIN MEMBER COLUMN ROWS'), text.indexOf('-- END MEMBER COLUMN ROWS'));
     // the connections with businesses on other servers came later, with rows of their own
-    final rows = rowsOf(sql) + rowsOf(File('supabase/migrations/1490_links_across_servers.sql').readAsStringSync());
+    final rows = rowsOf(sql) + rowsOf(File('supabase/migrations/1491_links_across_servers.sql').readAsStringSync());
     Set<String> found(String text, String pattern) => {for (final m in RegExp(pattern).allMatches(text)) m[1]!};
     final reasons = {
       ...found(sql, r"v_no := v_no \|\| '([a-z_]+)'"),
