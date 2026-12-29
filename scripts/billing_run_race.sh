@@ -5,7 +5,9 @@
 # invoice of the business takes, then finds the invoice and issues none. Exactly one invoice is there and nothing stands in
 # the list of what was not issued. A holder that issued nothing, or a contender that never waited, fails the script: nothing
 # here can pass empty. Then the last month of somebody who left: the run issues their use and holds, a person issues the same
-# month by hand, waits, and is told it is invoiced already. A single pgTAP transaction cannot show a race, so each run is its own psql process on CI's disposable
+# month by hand, waits, and is told it is invoiced already. Then a change of a member's terms that is due while somebody else
+# holds the member: the run that is not given the row in time leaves the change planned and invoices nothing, and the next one
+# makes the change and the invoice. A single pgTAP transaction cannot show a race, so each run is its own psql process on CI's disposable
 # database. Fresh ids per run; the cleanup removes the business.
 set -euo pipefail
 url=${1:?usage: billing_run_race.sh DATABASE_URL}
@@ -153,4 +155,45 @@ expect "the run issued the last month of who left" "$(grep '^issued ' "$scratch/
 expect "whoever issues it by hand is told it is invoiced" "$(grep -o 'DKI07\|by hand' "$scratch/contender")" "DKI07"
 expect "one invoice of that month" "$(q "select count(*) || ' ' || sum(total_cents) from public.invoices where member_id = '$left_member'")" "1 1500"
 expect "and nothing that was not issued" "$(refusals)" "none"
-echo "billing run race: the second waits for the first and nobody is invoiced twice, also after they left"
+
+# a member whose share changes this month; the month that has begun is due for them
+changing=$(uid)
+changing_member=$(psql "$url" -X -qAt -v ON_ERROR_STOP=1 <<SQL | tail -1
+insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
+values ('$changing', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '$changing@billing-race.test', '', now(), now(), now());
+update public.profiles set first_name = 'Synthetic', last_name = 'Changer', country_code = 'FR', street = '4 Synthetic Street',
+       city = 'Capital', postal_code = '1000', legal_id = 'REG-CUSTOMER' where id = '$changing';
+insert into public.members (workspace_id, user_id, status, subscription_pct, overage_policy, joined_at, customer_capacity)
+values ('$ws', '$changing', 'active', 100, 'blocked', now() - interval '1 year', 'business') returning id as member \gset
+delete from public.member_term_changes where member_id = :'member';
+insert into public.member_term_changes (workspace_id, member_id, kind, to_pct, due_on, state, source)
+values ('$ws', :'member', 'share', 50, date_trunc('month', public.workspace_today('$ws'))::date, 'scheduled', 'scheduled');
+update public.billing_runs set looked_through = public.workspace_today('$ws') - 40 where workspace_id = '$ws';
+\echo :member
+SQL
+)
+[[ "$changing_member" =~ ^[0-9a-f-]{36}$ ]] || { echo "::error::fixture of who changes incomplete: '$changing_member'" >&2; exit 1; }
+change() {
+  q "select c.state || ' ' || m.subscription_pct || ' ' || (select count(*) from public.invoices i where i.member_id = m.id)
+       from public.members m join public.member_term_changes c on c.member_id = m.id where m.id = '$changing_member'"
+}
+expect "the fixture: a change that is due, and no invoice" "$(change)" "scheduled 100 0"
+rm -f "$scratch/ready"
+psql "$url" -X -qAt -v ON_ERROR_STOP=1 >"$scratch/holder" 2>&1 <<SQL &
+begin;
+select 'held ' || count(*) from (select 1 from public.members where id = '$changing_member' for update) m;
+\! touch '$scratch/ready'
+select pg_sleep(8);
+commit;
+SQL
+holder=$!
+wait_marker "$scratch/ready"
+q "set lock_timeout = '500ms'; select public.apply_due_member_term_changes();" >/dev/null
+expect "the run over every business leaves the change planned" "$(change)" "scheduled 100 0"
+issued=$(q "set lock_timeout = '500ms'; select 'issued ' || public.sweep_billing_invoices('$ws');" | tail -1)
+expect "the run that makes the invoices makes none before the change" "$issued/$(change)" "issued 0/scheduled 100 0"
+expect "while the member was held all the time" "$(q "select count(*) from pg_stat_activity where query like 'select pg_sleep(8)%' and state = 'active'")" "1"
+wait "$holder" || { echo "::error::who held the member failed" >&2; cat "$scratch/holder" >&2; exit 1; }
+expect "the next run makes the change and the invoice" "$(q "select 'issued ' || public.sweep_billing_invoices('$ws')")/$(change)" "issued 1/applied 50 1"
+expect "and meeting it was no failure" "$(refusals)" "none"
+echo "billing run race: the second waits for the first, nobody is invoiced twice, also after they left, and none before a change that waits"
