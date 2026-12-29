@@ -47,7 +47,12 @@ class InstanceDoctor {
   /// Storage buckets the schema's policies are written against. A
   /// missing one is not a slow avatar: the upload fails and the member
   /// is told nothing useful (0036, 0043).
-  static const Set<String> expectedBuckets = {'avatars', 'floor-plans'};
+  static const Set<String> expectedBuckets = {
+    'avatars',
+    'floor-plans',
+    'bank-statements',
+    'invoice-originals',
+  };
 
   /// Every question on its own, so one that fails never silences the
   /// others (#1314): the install used to be asked in ONE statement with

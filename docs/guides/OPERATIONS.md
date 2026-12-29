@@ -27,7 +27,7 @@ It answers, in one pass:
 | Row-level security | on for every table, or which ones it is off for |
 | Closed tables | a table with no policy that still grants to `anon` |
 | Definer functions | any callable without signing in |
-| Storage buckets | `avatars` and `floor-plans` present; look for `bank-statements` and `invoice-originals` yourself |
+| Storage buckets | `avatars`, `floor-plans`, `bank-statements` and `invoice-originals` present |
 | Site URL | the link every confirmation mail carries |
 | Redirect allow-list | every callback the app uses |
 | Confirmation e-mail | whether anybody has to click anything |
