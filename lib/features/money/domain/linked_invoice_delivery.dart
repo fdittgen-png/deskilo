@@ -37,10 +37,22 @@ enum LinkedDeliveryState {
 /// What the server says of one delivery, and the business it names with it: where the invoice belongs, or whose link has ended.
 typedef LinkedAnswer = ({LinkedDeliveryState state, String business});
 
+/// What became of a delivered invoice at the other business. None of these says that it was booked or paid.
+enum LinkedBecame {
+  /// It was handed over, and no more is told.
+  handedOver,
+
+  /// Nobody there has opened it yet.
+  unopened,
+
+  /// It was refused there, on a day and for a reason.
+  refused,
+}
+
 /// The first delivery of one invoice: when it went, and to which business.
 class LinkedInvoiceDelivery {
   /// The delivery [at] this moment to [business], whose id is [businessId].
-  const LinkedInvoiceDelivery(this.at, {this.businessId, this.business = ''});
+  const LinkedInvoiceDelivery(this.at, {this.businessId, this.business = '', this.became, this.refusedOn, this.refusedReason = ''});
 
   final DateTime at;
 
@@ -49,6 +61,13 @@ class LinkedInvoiceDelivery {
 
   /// Its name; empty on a server that does not say it.
   final String business;
+
+  /// What became of it; null on a server that does not say it.
+  final LinkedBecame? became;
+
+  /// The day it was refused, in the seller's calendar, and the reason as plain text; null and empty otherwise.
+  final DateTime? refusedOn;
+  final String refusedReason;
 }
 
 /// The confirmed links by which something made out to one customer can go, and the business whose link has [ended], which

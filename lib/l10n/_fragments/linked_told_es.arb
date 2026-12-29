@@ -1,0 +1,20 @@
+{
+  "supplierToldSwitch": "Avisar a {business} cuando rechace una factura",
+  "supplierToldHint": "{business} lee entonces el motivo que usted da y el día, y si una factura se ha abierto. No se dice nada más: ni quién la rechazó, ni si una factura está contabilizada o pagada. Vale desde que lo activa.",
+  "supplierToldNotYours": "Lo ajusta quien atiende la bandeja de facturas.",
+  "supplierToldBefore": "El proveedor leerá este motivo.",
+  "supplierToldChanged": "No se ha rechazado nada: acaba de cambiar si el proveedor lee el motivo. Elija Rechazar otra vez.",
+  "linkedBecameHandedOver": "Entregada",
+  "linkedBecameHandedOverHint": "{business} tiene la factura. Aquí no se dice más.",
+  "linkedBecameUnopened": "Nadie la ha abierto todavía",
+  "linkedBecameUnopenedHint": "La factura está en la bandeja de {business} y nadie la ha abierto allí hasta ahora.",
+  "linkedBecameRefused": "Rechazada",
+  "linkedBecameRefusedOn": "Rechazada · {day}",
+  "linkedBecameRefusedHint": "{business} no acepta esta factura y da este motivo:",
+  "eInvoiceSameNumberBut": "El mismo número que la factura del {day}, pero {differences}",
+  "eInvoiceDiffersDue": "con vencimiento el {day} en lugar del {before}",
+  "eInvoiceDiffersDueOther": "con otro vencimiento",
+  "eInvoiceDiffersLines": "con otras líneas",
+  "eInvoiceDiffersPayTo": "con otros datos bancarios",
+  "organisationOverviewBetween": "Incluye lo que estas empresas se han facturado entre sí."
+}

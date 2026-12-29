@@ -1,0 +1,20 @@
+{
+  "supplierToldSwitch": "Avvisare {business} quando rifiuta una fattura",
+  "supplierToldHint": "{business} legge allora il motivo che Lei indica e il giorno, e se una fattura è stata aperta. Non si dice altro: né chi ha rifiutato, né se una fattura è registrata o pagata. Vale da quando lo attiva.",
+  "supplierToldNotYours": "Lo imposta chi gestisce le fatture ricevute.",
+  "supplierToldBefore": "Il fornitore leggerà questo motivo.",
+  "supplierToldChanged": "Nulla è stato rifiutato: è appena cambiato se il fornitore legge il motivo. Scelga di nuovo Rifiuta.",
+  "linkedBecameHandedOver": "Consegnata",
+  "linkedBecameHandedOverHint": "{business} ha la fattura. Qui non si dice altro.",
+  "linkedBecameUnopened": "Non ancora aperta da nessuno",
+  "linkedBecameUnopenedHint": "La fattura è tra quelle ricevute da {business} e lì finora nessuno l'ha aperta.",
+  "linkedBecameRefused": "Rifiutata",
+  "linkedBecameRefusedOn": "Rifiutata · {day}",
+  "linkedBecameRefusedHint": "{business} non accetta questa fattura e indica questo motivo:",
+  "eInvoiceSameNumberBut": "Stesso numero della fattura del {day}, ma {differences}",
+  "eInvoiceDiffersDue": "con scadenza il {day} invece del {before}",
+  "eInvoiceDiffersDueOther": "con un'altra scadenza",
+  "eInvoiceDiffersLines": "con altre righe",
+  "eInvoiceDiffersPayTo": "con altre coordinate bancarie",
+  "organisationOverviewBetween": "Comprende ciò che queste aziende si sono fatturate tra loro."
+}

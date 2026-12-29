@@ -4,6 +4,7 @@
 // the host asks with the link code the business gave it, an admin of the business confirms or refuses, either side
 // ends the link. The states, the code and the refusals are those of the billing customers' links (1048, 1059).
 import 'billing_party_link.dart';
+import 'supplier_told.dart';
 
 export 'billing_party_link.dart'
     show
@@ -58,6 +59,7 @@ class PartyLink {
     this.hoursSharedFrom,
     this.hoursMissing,
     this.autoAccept,
+    this.told,
   });
 
   final String id;
@@ -86,6 +88,9 @@ class PartyLink {
   /// Whether the open business takes over by itself what the linked supplier sends about orders; null when it is off.
   final LinkAutoAccept? autoAccept;
 
+  /// Whether the linked supplier is told of a refused invoice; null for a teacher, and on a server that tells nothing.
+  final SupplierTold? told;
+
   /// Asked or confirmed: the link that stands.
   bool get isLive => state == BillingPartyLinkState.requested || state == BillingPartyLinkState.confirmed;
 
@@ -101,6 +106,7 @@ class PartyLink {
     business: next == BillingPartyLinkState.confirmed ? business : this.business,
     hoursShared: next == BillingPartyLinkState.confirmed && hoursShared,
     hoursSharedFrom: next == BillingPartyLinkState.confirmed ? hoursSharedFrom : null,
+    told: told,
   );
 
   /// The same link with [setting] as what is taken over by itself; null is off.
@@ -118,6 +124,25 @@ class PartyLink {
     hoursSharedFrom: hoursSharedFrom,
     hoursMissing: hoursMissing,
     autoAccept: setting,
+    told: told,
+  );
+
+  /// The same link with [setting] as what its supplier is told.
+  PartyLink withTold(SupplierTold? setting) => PartyLink(
+    id: id,
+    kind: kind,
+    subjectId: subjectId,
+    targetWorkspaceId: targetWorkspaceId,
+    state: state,
+    requestedAt: requestedAt,
+    decidedAt: decidedAt,
+    revokedAt: revokedAt,
+    business: business,
+    hoursShared: hoursShared,
+    hoursSharedFrom: hoursSharedFrom,
+    hoursMissing: hoursMissing,
+    autoAccept: autoAccept,
+    told: setting,
   );
 
   /// The same link with its hours [shared] since [from], and what is [missing] for them.
@@ -135,6 +160,7 @@ class PartyLink {
     hoursSharedFrom: shared ? from : null,
     hoursMissing: shared ? missing : null,
     autoAccept: autoAccept,
+    told: told,
   );
 }
 

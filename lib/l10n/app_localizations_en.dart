@@ -18466,6 +18466,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eInvoiceContactPhoneField => 'Invoicing contact telephone';
 
   @override
+  String eInvoiceDiffersDue(String day, String before) {
+    return 'due on $day instead of $before';
+  }
+
+  @override
+  String get eInvoiceDiffersDueOther => 'with another due date';
+
+  @override
+  String get eInvoiceDiffersLines => 'with other lines';
+
+  @override
+  String get eInvoiceDiffersPayTo => 'with other bank details';
+
+  @override
   String get eInvoiceDocumentUnconfirmed =>
       'The platform has not confirmed this document yet. Ask it again later.';
 
@@ -18818,6 +18832,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eInvoiceResolveTitle => 'Settle this submission';
+
+  @override
+  String eInvoiceSameNumberBut(String day, String differences) {
+    return 'Same number as the invoice of $day, but $differences';
+  }
 
   @override
   String get eInvoiceSendTodayAccount => 'the business\'s bank account';
@@ -36111,6 +36130,35 @@ class AppLocalizationsEn extends AppLocalizations {
   String get linkedAccountsUnlink => 'Unlink';
 
   @override
+  String get linkedBecameHandedOver => 'Handed over';
+
+  @override
+  String linkedBecameHandedOverHint(String business) {
+    return '$business has the invoice. More is not told here.';
+  }
+
+  @override
+  String get linkedBecameRefused => 'Refused';
+
+  @override
+  String linkedBecameRefusedHint(String business) {
+    return '$business does not take this invoice and gives this reason:';
+  }
+
+  @override
+  String linkedBecameRefusedOn(String day) {
+    return 'Refused · $day';
+  }
+
+  @override
+  String get linkedBecameUnopened => 'Opened by nobody yet';
+
+  @override
+  String linkedBecameUnopenedHint(String business) {
+    return 'The invoice is in the inbox of $business, and nobody there has opened it so far.';
+  }
+
+  @override
   String get linkedBusinessAgain => 'Confirm again';
 
   @override
@@ -36277,7 +36325,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String linkedDeliveryEnded(String business) {
-    return 'Does not go to $business: the link has ended';
+    return 'Does not go to $business: the link has ended. Send it another way, for example as a PDF.';
   }
 
   @override
@@ -43193,6 +43241,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String organisationOverviewAsOf(String amount, String time) {
     return '$amount, as of $time';
   }
+
+  @override
+  String get organisationOverviewBetween =>
+      'Includes what these businesses invoiced to each other.';
 
   @override
   String organisationOverviewCardLine(String label, String amount) {
@@ -73112,6 +73164,27 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get supplierTermsTitle => 'Terms agreed with this supplier';
+
+  @override
+  String get supplierToldBefore => 'The supplier will read this reason.';
+
+  @override
+  String get supplierToldChanged =>
+      'Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.';
+
+  @override
+  String supplierToldHint(String business) {
+    return '$business then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.';
+  }
+
+  @override
+  String get supplierToldNotYours =>
+      'Whoever answers the inbox of bills sets this.';
+
+  @override
+  String supplierToldSwitch(String business) {
+    return 'Tell $business when you refuse an invoice';
+  }
 
   @override
   String get suppliersAdd => 'Add supplier';

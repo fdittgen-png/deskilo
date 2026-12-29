@@ -1,0 +1,20 @@
+{
+  "supplierToldSwitch": "{business} sagen, wenn Sie eine Rechnung ablehnen",
+  "supplierToldHint": "{business} liest dann Ihren Grund und den Tag, und ob eine Rechnung geöffnet wurde. Sonst wird nichts gesagt: nicht, wer abgelehnt hat, und nicht, ob eine Rechnung gebucht oder bezahlt ist. Es gilt ab dem Einschalten.",
+  "supplierToldNotYours": "Das stellt ein, wer den Rechnungseingang bearbeitet.",
+  "supplierToldBefore": "Der Lieferant wird diesen Grund lesen.",
+  "supplierToldChanged": "Nichts wurde abgelehnt: Ob der Lieferant den Grund liest, hat sich gerade geändert. Wählen Sie noch einmal Ablehnen.",
+  "linkedBecameHandedOver": "Übergeben",
+  "linkedBecameHandedOverHint": "{business} hat die Rechnung. Mehr wird hier nicht gesagt.",
+  "linkedBecameUnopened": "Noch von niemandem geöffnet",
+  "linkedBecameUnopenedHint": "Die Rechnung liegt im Eingang von {business}, und dort hat sie bisher niemand geöffnet.",
+  "linkedBecameRefused": "Abgelehnt",
+  "linkedBecameRefusedOn": "Abgelehnt · {day}",
+  "linkedBecameRefusedHint": "{business} nimmt diese Rechnung nicht an und nennt diesen Grund:",
+  "eInvoiceSameNumberBut": "Gleiche Nummer wie die Rechnung vom {day}, aber {differences}",
+  "eInvoiceDiffersDue": "fällig am {day} statt am {before}",
+  "eInvoiceDiffersDueOther": "mit anderer Fälligkeit",
+  "eInvoiceDiffersLines": "mit anderen Positionen",
+  "eInvoiceDiffersPayTo": "mit anderer Bankverbindung",
+  "organisationOverviewBetween": "Enthält, was diese Unternehmen einander berechnet haben."
+}

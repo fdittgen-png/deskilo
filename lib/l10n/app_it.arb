@@ -9184,6 +9184,10 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "con scadenza il {day} invece del {before}",
+  "eInvoiceDiffersDueOther": "con un'altra scadenza",
+  "eInvoiceDiffersLines": "con altre righe",
+  "eInvoiceDiffersPayTo": "con altre coordinate bancarie",
   "eInvoiceDocumentUnconfirmed": "La piattaforma non ha ancora confermato questo documento. Lo chieda di nuovo più tardi.",
   "eInvoiceDraftAct": "Crea l'acquisto",
   "eInvoiceDraftAlreadyLinked": "Questa fattura è già il giustificativo di un altro acquisto.",
@@ -9521,6 +9525,7 @@
   "eInvoiceResolveRejected": "La piattaforma ha rifiutato l'invio",
   "eInvoiceResolveSubmit": "Registra",
   "eInvoiceResolveTitle": "Definire questo invio",
+  "eInvoiceSameNumberBut": "Stesso numero della fattura del {day}, ma {differences}",
   "eInvoiceSendTodayAccount": "il conto bancario dell'attività",
   "@eInvoiceSendTodayAccount": {
     "description": "#4120 a value sent as today’s: the bank account"
@@ -19147,6 +19152,13 @@
   "linkedAccountsSectionLinked": "Accessi collegati",
   "linkedAccountsTitle": "Account collegati",
   "linkedAccountsUnlink": "Scollega",
+  "linkedBecameHandedOver": "Consegnata",
+  "linkedBecameHandedOverHint": "{business} ha la fattura. Qui non si dice altro.",
+  "linkedBecameRefused": "Rifiutata",
+  "linkedBecameRefusedHint": "{business} non accetta questa fattura e indica questo motivo:",
+  "linkedBecameRefusedOn": "Rifiutata · {day}",
+  "linkedBecameUnopened": "Non ancora aperta da nessuno",
+  "linkedBecameUnopenedHint": "La fattura è tra quelle ricevute da {business} e lì finora nessuno l'ha aperta.",
   "linkedBusinessAgain": "Conferma di nuovo",
   "linkedBusinessAskCustomer": "{business} desidera aggiungerLa come fornitore. Questa azienda acquista da Lei: aggiungerla ai Suoi clienti?",
   "linkedBusinessAskSupplier": "{business} desidera aggiungerLa come cliente. Lei acquista da questa azienda: aggiungerla ai Suoi fornitori?",
@@ -19186,7 +19198,7 @@
   "linkedDeliveryChoose": "Non consegnata: scelga nella fattura a quale azienda va",
   "linkedDeliveryCopy": "Non consegnata: un’azienda reale e un’azienda di prova non si scambiano fatture",
   "linkedDeliveryCount": "{done, plural, =0{Nessuna fattura consegnata} one{{done} fattura consegnata} other{{done} fatture consegnate}}",
-  "linkedDeliveryEnded": "Non va a {business}: il collegamento è terminato",
+  "linkedDeliveryEnded": "Non va a {business}: il collegamento è terminato. La invii in altro modo, per esempio come PDF.",
   "linkedDeliveryNoLink": "Non consegnata: le due aziende non sono collegate in entrambe le direzioni",
   "linkedDeliveryNoPurchases": "{business} non riceve fatture qui",
   "linkedDeliveryNotDelivered": "Non consegnata",
@@ -22150,6 +22162,7 @@
   "organisationName": "Nome dell’organizzazione",
   "organisationNone": "Questa attività non fa parte di alcuna organizzazione. Un’attività in un altro paese o in un’altra valuta è una casa a sé nell’organizzazione della sua sede.",
   "organisationOverviewAsOf": "{amount}, alle {time}",
+  "organisationOverviewBetween": "Comprende ciò che queste aziende si sono fatturate tra loro.",
   "organisationOverviewCardLine": "{label}: {amount}",
   "organisationOverviewCountry": "Paese",
   "organisationOverviewCurrency": "Valuta",
@@ -36862,6 +36875,11 @@
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
   },
+  "supplierToldBefore": "Il fornitore leggerà questo motivo.",
+  "supplierToldChanged": "Nulla è stato rifiutato: è appena cambiato se il fornitore legge il motivo. Scelga di nuovo Rifiuta.",
+  "supplierToldHint": "{business} legge allora il motivo che Lei indica e il giorno, e se una fattura è stata aperta. Non si dice altro: né chi ha rifiutato, né se una fattura è registrata o pagata. Vale da quando lo attiva.",
+  "supplierToldNotYours": "Lo imposta chi gestisce le fatture ricevute.",
+  "supplierToldSwitch": "Avvisare {business} quando rifiuta una fattura",
   "suppliersAdd": "Aggiungi fornitore",
   "@suppliersAdd": {
     "description": "#2567 suppliers"

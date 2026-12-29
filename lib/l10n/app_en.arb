@@ -24828,6 +24828,30 @@
   "@eInvoiceContactPhoneField": {
     "description": "#2358 field: seller contact telephone"
   },
+  "eInvoiceDiffersDue": "due on {day} instead of {before}",
+  "@eInvoiceDiffersDue": {
+    "description": "A part of eInvoiceSameNumberBut.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceDiffersDueOther": "with another due date",
+  "@eInvoiceDiffersDueOther": {
+    "description": "A part of eInvoiceSameNumberBut, where one of the two names no due date."
+  },
+  "eInvoiceDiffersLines": "with other lines",
+  "@eInvoiceDiffersLines": {
+    "description": "A part of eInvoiceSameNumberBut: other positions or quantities."
+  },
+  "eInvoiceDiffersPayTo": "with other bank details",
+  "@eInvoiceDiffersPayTo": {
+    "description": "A part of eInvoiceSameNumberBut: another account to pay to."
+  },
   "eInvoiceDocumentUnconfirmed": "The platform has not confirmed this document yet. Ask it again later.",
   "@eInvoiceDocumentUnconfirmed": {
     "description": "#3881 under a document the national platform took but has not confirmed yet"
@@ -25291,6 +25315,18 @@
   "eInvoiceResolveTitle": "Settle this submission",
   "@eInvoiceResolveTitle": {
     "description": "#3335 - settling an uncertain e-invoice submission by hand"
+  },
+  "eInvoiceSameNumberBut": "Same number as the invoice of {day}, but {differences}",
+  "@eInvoiceSameNumberBut": {
+    "description": "In the inbox: a second invoice with one number, date and total; differences is a list of the texts eInvoiceDiffers…, joined by commas.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "differences": {
+        "type": "String"
+      }
+    }
   },
   "eInvoiceSendTodayAccount": "the business's bank account",
   "@eInvoiceSendTodayAccount": {
@@ -48204,6 +48240,54 @@
   "@linkedAccountsUnlink": {
     "description": "Shown as the text in linked accounts screen (auth)."
   },
+  "linkedBecameHandedOver": "Handed over",
+  "@linkedBecameHandedOver": {
+    "description": "What became of a delivered invoice, for the seller: no more is told. Never says paid."
+  },
+  "linkedBecameHandedOverHint": "{business} has the invoice. More is not told here.",
+  "@linkedBecameHandedOverHint": {
+    "description": "Explains Handed over.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameRefused": "Refused",
+  "@linkedBecameRefused": {
+    "description": "What became of a delivered invoice, for the seller, without a day."
+  },
+  "linkedBecameRefusedHint": "{business} does not take this invoice and gives this reason:",
+  "@linkedBecameRefusedHint": {
+    "description": "Above the reason, which the other business wrote.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameRefusedOn": "Refused · {day}",
+  "@linkedBecameRefusedOn": {
+    "description": "The same with the day of the refusal.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameUnopened": "Opened by nobody yet",
+  "@linkedBecameUnopened": {
+    "description": "What became of a delivered invoice, for the seller."
+  },
+  "linkedBecameUnopenedHint": "The invoice is in the inbox of {business}, and nobody there has opened it so far.",
+  "@linkedBecameUnopenedHint": {
+    "description": "Explains Opened by nobody yet.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "linkedBusinessAgain": "Confirm again",
   "@linkedBusinessAgain": {
     "description": "Button after a record was not made: tries with the choice shown."
@@ -48441,7 +48525,7 @@
       }
     }
   },
-  "linkedDeliveryEnded": "Does not go to {business}: the link has ended",
+  "linkedDeliveryEnded": "Does not go to {business}: the link has ended. Send it another way, for example as a PDF.",
   "@linkedDeliveryEnded": {
     "description": "Of a credit note: its invoice is at this business, and the two are linked no more.",
     "placeholders": {
@@ -57718,6 +57802,10 @@
         "type": "String"
       }
     }
+  },
+  "organisationOverviewBetween": "Includes what these businesses invoiced to each other.",
+  "@organisationOverviewBetween": {
+    "description": "Below the totals of an organisation with more than one business."
   },
   "organisationOverviewCardLine": "{label}: {amount}",
   "@organisationOverviewCardLine": {
@@ -95994,6 +96082,36 @@
   "supplierTermsTitle": "Terms agreed with this supplier",
   "@supplierTermsTitle": {
     "description": "#4518 supplier contacts: supplierTermsTitle"
+  },
+  "supplierToldBefore": "The supplier will read this reason.",
+  "@supplierToldBefore": {
+    "description": "In the dialog that rejects an invoice of a linked supplier, before the button."
+  },
+  "supplierToldChanged": "Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.",
+  "@supplierToldChanged": {
+    "description": "The setting changed between opening the dialog and pressing the button; nothing happened."
+  },
+  "supplierToldHint": "{business} then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.",
+  "@supplierToldHint": {
+    "description": "Below the switch: what the supplier reads and what it never reads.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierToldNotYours": "Whoever answers the inbox of bills sets this.",
+  "@supplierToldNotYours": {
+    "description": "Below the switch, for a person who may read but not set it."
+  },
+  "supplierToldSwitch": "Tell {business} when you refuse an invoice",
+  "@supplierToldSwitch": {
+    "description": "The switch at the link with a supplier; off from the start.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
   },
   "suppliersAdd": "Add supplier",
   "@suppliersAdd": {

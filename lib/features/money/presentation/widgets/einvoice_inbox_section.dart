@@ -13,6 +13,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -21,9 +22,11 @@ import '../../application/einvoice_inbox.dart';
 import '../../domain/einvoice_inbox.dart';
 import '../../domain/einvoice_purchase_draft.dart';
 import '../../domain/inbound_einvoice.dart';
+import '../../domain/supplier_told.dart';
 import '../../providers/einvoice_arrival_providers.dart';
 import '../../providers/einvoice_inbox_providers.dart';
 import '../../providers/expense_schedule_providers.dart';
+import '../../providers/supplier_told_providers.dart';
 import 'arrived_einvoices.dart';
 import 'einvoice_pdf_upload.dart';
 import 'einvoice_purchase_draft_dialog.dart';
@@ -171,27 +174,41 @@ class EInvoiceInboxSection extends ConsumerWidget {
     // whether it came through the platform is read now; a read that fails must not keep anybody from rejecting
     final arrived = await ref.read(eInvoiceArrivedByPlatformProvider)(workspaceId, doc.id);
     if (!context.mounted) return;
+    // not known: it is refused as by an app of before, which the server tells no supplier
+    bool? supplierReads;
+    if (doc.isDelivered) {
+      try {
+        supplierReads = await ref.read(supplierToldRepositoryProvider).readsRefusal(doc.id);
+      } on Object catch (e, st) {
+        TraceLogger.instance.warn('money', 'whether the supplier reads a refusal is not known', error: e, stackTrace: st);
+      }
+      if (!context.mounted) return;
+    }
     final text = await showAppDialog<String>(
       context: context,
-      builder: (_) => _RejectDialog(arrived: arrived),
+      builder: (_) => _RejectDialog(arrived: arrived, supplierReads: supplierReads ?? false),
     );
     if (text == null || !context.mounted) return;
-    var done = false;
+    var ended = InboxRefusal.needsReason;
     final ok = await runGuarded(
       context,
       domain: 'money',
       message: 'supplier e-invoice reject failed',
       errorText: l10n.eInvoiceInboxRefused,
-      action: () async => done = await ref
-          .read(eInvoiceInboxCommandProvider)
-          .reject(doc.id, text),
+      action: () async => ended = supplierReads == null
+          ? await ref.read(eInvoiceInboxCommandProvider).reject(doc.id, text)
+                ? InboxRefusal.done
+                : InboxRefusal.needsReason
+          : await ref.read(supplierToldCommandProvider).refuse(doc.id, text, supplierReads: supplierReads),
     );
-    if (!context.mounted) return;
-    if (ok && !done) {
-      AppSnack.error(context, l10n.eInvoiceInboxReasonNeeded);
+    if (!context.mounted || !ok) return;
+    if (ended != InboxRefusal.done) {
+      AppSnack.error(
+        context,
+        ended == InboxRefusal.changed ? l10n.supplierToldChanged : l10n.eInvoiceInboxReasonNeeded,
+      );
       return;
     }
-    if (!ok) return;
     ref.invalidate(eInvoiceInboxProvider(workspaceId));
     AppSnack.success(context, l10n.eInvoiceInboxRejected);
   }
@@ -350,10 +367,13 @@ class EInvoiceInboxSection extends ConsumerWidget {
 /// Owns the reason's controller, so it is disposed with the dialog and not
 /// while the dialog is still animating out.
 class _RejectDialog extends StatefulWidget {
-  const _RejectDialog({required this.arrived});
+  const _RejectDialog({required this.arrived, required this.supplierReads});
 
   /// Whether the invoice came through the platform: its supplier hears of the rejection only there.
   final bool arrived;
+
+  /// Whether the linked supplier reads the reason, which is said before the button.
+  final bool supplierReads;
 
   @override
   State<_RejectDialog> createState() => _RejectDialogState();
@@ -385,6 +405,7 @@ class _RejectDialogState extends State<_RejectDialog> {
             autofocus: true,
             maxLength: TextLimits.einvoiceRejectReason,
           ),
+          if (widget.supplierReads) Text(l10n.supplierToldBefore, key: const ValueKey('inbox-reject-supplier-reads')),
           if (widget.arrived) const RejectOnPlatformNote(),
         ],
       ),

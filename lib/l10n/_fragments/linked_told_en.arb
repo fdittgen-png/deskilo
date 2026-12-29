@@ -1,0 +1,120 @@
+{
+  "supplierToldSwitch": "Tell {business} when you refuse an invoice",
+  "@supplierToldSwitch": {
+    "description": "The switch at the link with a supplier; off from the start.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierToldHint": "{business} then reads the reason you give and the day, and whether an invoice was opened. Nothing else is told: not who refused, nor whether an invoice is booked or paid. It counts from the moment you switch it on.",
+  "@supplierToldHint": {
+    "description": "Below the switch: what the supplier reads and what it never reads.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "supplierToldNotYours": "Whoever answers the inbox of bills sets this.",
+  "@supplierToldNotYours": {
+    "description": "Below the switch, for a person who may read but not set it."
+  },
+  "supplierToldBefore": "The supplier will read this reason.",
+  "@supplierToldBefore": {
+    "description": "In the dialog that rejects an invoice of a linked supplier, before the button."
+  },
+  "supplierToldChanged": "Nothing was refused: whether the supplier reads the reason has just changed. Choose Reject again.",
+  "@supplierToldChanged": {
+    "description": "The setting changed between opening the dialog and pressing the button; nothing happened."
+  },
+  "linkedBecameHandedOver": "Handed over",
+  "@linkedBecameHandedOver": {
+    "description": "What became of a delivered invoice, for the seller: no more is told. Never says paid."
+  },
+  "linkedBecameHandedOverHint": "{business} has the invoice. More is not told here.",
+  "@linkedBecameHandedOverHint": {
+    "description": "Explains Handed over.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameUnopened": "Opened by nobody yet",
+  "@linkedBecameUnopened": {
+    "description": "What became of a delivered invoice, for the seller."
+  },
+  "linkedBecameUnopenedHint": "The invoice is in the inbox of {business}, and nobody there has opened it so far.",
+  "@linkedBecameUnopenedHint": {
+    "description": "Explains Opened by nobody yet.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameRefused": "Refused",
+  "@linkedBecameRefused": {
+    "description": "What became of a delivered invoice, for the seller, without a day."
+  },
+  "linkedBecameRefusedOn": "Refused · {day}",
+  "@linkedBecameRefusedOn": {
+    "description": "The same with the day of the refusal.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedBecameRefusedHint": "{business} does not take this invoice and gives this reason:",
+  "@linkedBecameRefusedHint": {
+    "description": "Above the reason, which the other business wrote.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceSameNumberBut": "Same number as the invoice of {day}, but {differences}",
+  "@eInvoiceSameNumberBut": {
+    "description": "In the inbox: a second invoice with one number, date and total; differences is a list of the texts eInvoiceDiffers…, joined by commas.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "differences": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceDiffersDue": "due on {day} instead of {before}",
+  "@eInvoiceDiffersDue": {
+    "description": "A part of eInvoiceSameNumberBut.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "before": {
+        "type": "String"
+      }
+    }
+  },
+  "eInvoiceDiffersDueOther": "with another due date",
+  "@eInvoiceDiffersDueOther": {
+    "description": "A part of eInvoiceSameNumberBut, where one of the two names no due date."
+  },
+  "eInvoiceDiffersLines": "with other lines",
+  "@eInvoiceDiffersLines": {
+    "description": "A part of eInvoiceSameNumberBut: other positions or quantities."
+  },
+  "eInvoiceDiffersPayTo": "with other bank details",
+  "@eInvoiceDiffersPayTo": {
+    "description": "A part of eInvoiceSameNumberBut: another account to pay to."
+  },
+  "organisationOverviewBetween": "Includes what these businesses invoiced to each other.",
+  "@organisationOverviewBetween": {
+    "description": "Below the totals of an organisation with more than one business."
+  }
+}
