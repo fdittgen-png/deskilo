@@ -11192,6 +11192,7 @@
   "exportSheetNameServiceCatalog": "Precios de servicios",
   "exportSheetNameServices": "Servicios usados",
   "exportSheetNameSettingValues": "Ajustes",
+  "exportSheetNameSmallBusinessTillTold": "Límites superados por la caja",
   "exportSheetNameTakeOnBatches": "Archivos traídos",
   "exportSheetNameTakeOnRows": "Líneas traídas",
   "exportSheetNameTaxExemptionCertificates": "Certificados de exención",
@@ -33177,7 +33178,7 @@
   "setupNotificationsWho": "Quién se entera de qué",
   "setupObligationNone": "Los datos fiscales revisados aún no contienen nada para este país — consulte a su asesor contable qué se aplica.",
   "setupObligationSource": "Fuente: {source}",
-  "setupObligationThreshold": "{effect, select, immediate{La franquicia de IVA para pequeñas empresas termina con la operación que lleva el volumen de negocio neto del año por encima de {limit}.} other{La franquicia de IVA para pequeñas empresas termina con el año cuyo volumen de negocio neto supera {limit}.}}",
+  "setupObligationThreshold": "{effect, select, immediate{La franquicia de IVA para pequeñas empresas termina cuando el volumen de negocio neto del año supera {limit}.} goods_immediate{Si su empresa vende bienes: la franquicia de IVA para pequeñas empresas termina cuando el volumen de negocio neto del año supera {limit}.} goods_next_year{Si su empresa vende bienes: la franquicia de IVA para pequeñas empresas termina con el año cuyo volumen de negocio neto supera {limit}.} other{La franquicia de IVA para pequeñas empresas termina con el año cuyo volumen de negocio neto supera {limit}.}}",
   "setupObligationUnconfirmed": "No confirmado para este país — consulte a su asesor contable.",
   "setupObligationsTitle": "Lo que exige la ley en {country}",
   "setupOnlineKeyInstallation": "Definida por la instalación, que esta prueba no puede leer",
@@ -33572,55 +33573,21 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessEndedOnDay": "{measures, select, services{Su volumen de negocio de servicios en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas ha terminado, pero su empresa sigue configurada aquí como exenta.",
+  "smallBusinessEndedWithYear": "{measures, select, services{Su volumen de negocio de servicios en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio en {year} fue de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas terminó con ese año, pero su empresa sigue configurada aquí como exenta.",
+  "smallBusinessHelpTitle": "El límite de las pequeñas empresas",
   "smallBusinessMessageUnconfirmed": "{message} Este límite es el último verificado: confirme la cifra vigente con su administración tributaria.",
-  "smallBusinessNearImmediate": "Su facturación neta de este año ({turnover}) se acerca al límite de {limit}. Superarlo pone fin a la exención en la propia operación que lo supera.",
-  "@smallBusinessNearImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessNearImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessNearNextYear": "Su facturación neta de este año ({turnover}) se acerca al límite del régimen de franquicia de {limit}. Si el año termina por encima, la exención acaba con este año.",
-  "@smallBusinessNearNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessNearNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedImmediate": "Su facturación neta de este año ({turnover}) ha superado el límite de {limit}: la exención ha terminado, repercuta el IVA desde la operación que lo superó.",
-  "@smallBusinessPassedImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessPassedImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedNextYear": "Su facturación neta de este año ({turnover}) ha superado el límite de franquicia de {limit}: la exención acaba con este año, repercuta el IVA desde el año nuevo.",
-  "@smallBusinessPassedNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessPassedNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
+  "smallBusinessNearImmediate": "{measures, select, services{Su volumen de negocio de servicios este año es de {turnover} sin IVA, cerca del límite de {limit} para servicios.} other{Su volumen de negocio este año es de {turnover} sin IVA, cerca del límite de {limit}.}} La franquicia para pequeñas empresas termina desde el día en que se supera este límite.",
+  "smallBusinessNearNextYear": "{measures, select, services{Su volumen de negocio de servicios este año es de {turnover} sin IVA, cerca del límite de {limit} para servicios.} other{Su volumen de negocio este año es de {turnover} sin IVA, cerca del límite de {limit}.}} Si al final del año lo supera, la franquicia para pequeñas empresas termina con este año.",
+  "smallBusinessNotCounted": "Fuera de su volumen de negocio de {year}: {documents}{more, plural, =0{} one{ y 1 más} other{ y {more} más}}. Estos documentos están en otra moneda o no dicen qué se vendió.",
+  "smallBusinessPassedImmediate": "{measures, select, services{Su volumen de negocio de servicios este año es de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio este año es de {turnover} sin IVA. El {day} superó el límite de {limit}.}} Con ello terminó la franquicia para pequeñas empresas. Pregunte a su oficina de impuestos desde qué venta cobra el IVA.",
+  "smallBusinessPassedNextYear": "{measures, select, services{Su volumen de negocio de servicios este año es de {turnover} sin IVA. El {day} superó el límite de {limit} para servicios.} other{Su volumen de negocio este año es de {turnover} sin IVA. El {day} superó el límite de {limit}.}} La franquicia para pequeñas empresas termina con este año: cobre el IVA desde el año nuevo.",
+  "smallBusinessTillNews": "Las ventas de la caja cuentan ahora para el límite de pequeñas empresas. Con ellas, su volumen de negocio superó {limit} el {day}.",
+  "smallBusinessTillNewsRead": "He leído esto",
+  "smallBusinessTillNotCounted": "El volumen de negocio para el límite de pequeñas empresas aún no incluye las ventas de la caja.",
+  "smallBusinessTillPart": "De ello, {amount} vienen de la caja.",
+  "smallBusinessUnknown": "Su volumen de negocio para el límite de pequeñas empresas no se conoce, porque no se pudo leer.",
+  "smallBusinessUnsaid": "{amount} cuentan como servicios porque las facturas no dicen qué se vendió.",
   "soleDecisionWhat": "{what, select, billApproved{Factura aprobada} billRejected{Factura rechazada} holdReleased{Factura retenida liberada} creditApplied{Nota de crédito aplicada} billWithdrawn{Documento retirado en favor de la factura} claimOffset{Reembolso propio compensado} claimPaid{Reembolso propio pagado} paymentReversed{Pago del reembolso propio anulado} billPaid{Factura pagada} billTaxStated{IVA de una factura indicado} requestAccepted{Solicitud propia aceptada} requestDeclined{Solicitud propia rechazada} tillRefund{Dinero devuelto en la caja} cashDifference{Caja cerrada con una diferencia} other{Decidido}}",
   "spaceAlreadyCheckedInHere": "Ya ha fichado aquí. Elija « Fichar la salida » para dejar la plaza.",
   "spaceBackToMe": "Volver a Yo",

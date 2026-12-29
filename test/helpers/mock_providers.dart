@@ -61,6 +61,7 @@ import 'package:deskilo/core/demo/data/messenger_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_credit_moves.dart';
 import 'package:deskilo/core/demo/data/money/demo_invoice_original_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_settlement_reviews.dart';
+import 'package:deskilo/core/demo/data/money/demo_small_business_turnover.dart';
 import 'package:deskilo/core/demo/data/oauth_consent_repository.dart';
 import 'package:deskilo/core/demo/data/offline_identity_connector.dart';
 import 'package:deskilo/core/demo/data/personal_message_directory_repository.dart';
@@ -168,6 +169,7 @@ import 'package:deskilo/features/money/providers/recorded_payments_providers.dar
     show recordedPaymentsRepositoryProvider;
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
+import 'package:deskilo/features/money/providers/small_business_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart';
 import 'package:deskilo/features/money/providers/usage_read_providers.dart';
 import 'package:deskilo/features/money/providers/use_catalogue_providers.dart';
@@ -372,6 +374,8 @@ List<Override> standardTestOverrides({
   CreditMoveRepository? creditMoves,
   // the receipted acts on invoices, for a test of what the server answers them; else the Demo's.
   InvoiceActionCommands? invoiceActions,
+  // the turnover of a small business as a test's server answers it; else the Demo's
+  SmallBusinessTurnoverReader? smallBusinessTurnover,
   // #3510 — no settlement report waits for review unless a test brings one.
   SettlementReviews? settlementReviews,
   FakeMeRepository? me,
@@ -769,7 +773,7 @@ List<Override> standardTestOverrides({
         .overrideWithValue(events ?? FakeEventRepository()),
     calendarRepositoryProvider
         .overrideWithValue(calendar ?? FakeCalendarRepository()),
-    ..._moneyOverrides(moneyRepo, creditMoves, invoiceActions),
+    ..._moneyOverrides(moneyRepo, creditMoves, invoiceActions, smallBusinessTurnover),
     settlementReviewsRepositoryProvider.overrideWithValue(
       settlementReviews ?? DemoSettlementReviews.empty(),
     ),
@@ -1051,6 +1055,7 @@ List<Override> _moneyOverrides(
   DemoMoney money,
   CreditMoveRepository? creditMoves,
   InvoiceActionCommands? invoiceActions,
+  SmallBusinessTurnoverReader? smallBusinessTurnover,
 ) => [
       invoiceQueriesProvider.overrideWithValue(money.invoiceQueries),
       invoiceIssueDraftsProvider.overrideWithValue(ReadinessOnlyIssueDrafts(money.invoiceQueries)),
@@ -1064,6 +1069,7 @@ List<Override> _moneyOverrides(
       expenseRepositoryProvider.overrideWithValue(money.expenses),
       memberAccountCommandsProvider.overrideWithValue(money.accountCommands),
       dunningRepositoryProvider.overrideWithValue(money.dunning),
+      smallBusinessTurnoverReaderProvider.overrideWithValue(smallBusinessTurnover ?? DemoSmallBusinessTurnover.of(money)),
       billingRulesRepositoryProvider.overrideWithValue(money.billing),
       documentNumberingProvider.overrideWithValue(money.numbering),
       paymentGatewayRepositoryProvider.overrideWithValue(money.paymentGateway),

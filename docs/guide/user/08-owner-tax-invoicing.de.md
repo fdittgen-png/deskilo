@@ -314,6 +314,34 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 
 **Siehe auch:** [Umsatzsteuer-ID](help:user.money.vat.number) · [Registernummer](help:user.money.legal.legal-id)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### Die Grenze für Kleinunternehmer
+
+**Zielgruppe:** Inhaber
+
+Ein Betrieb unter der Grenze für Kleinunternehmer berechnet keine Umsatzsteuer. DesKilo vergleicht Ihren Umsatz des Jahres mit den Grenzen Ihres Landes und sagt Ihnen, wenn er sich einer nähert oder sie überschreitet.
+
+**Schritte**
+
+1. Öffnen Sie [Rechnungsstellung](app:/invoices) und klappen Sie **Rechtliche Hinweise** auf. Wenn Sie an einer Kasse verkaufen, steht derselbe Hinweis auf der Seite **Tagesabschluss**.
+2. Lesen Sie Ihren Umsatz, den Anteil der Kasse, die Grenze und den Tag, an dem sie überschritten wurde.
+3. Sagt der Hinweis, dass die Verkäufe der Kasse jetzt mitzählen, tippen Sie auf **Ich habe das gelesen**. Für diese Grenze und dieses Jahr kommt er nicht wieder.
+4. Endet Ihre Befreiung, ändern Sie Ihre Antwort auf **Berechnen Sie Umsatzsteuer?** in [Rechtliche Identität & E-Rechnung](app:/legal-identity).
+
+**Gut zu wissen**
+
+- Es zählen Ihre Rechnungen und die Verkäufe Ihrer Kasse, ohne Umsatzsteuer, nach den Tagen Ihres Betriebs. Gutschriften und Korrekturen an der Kasse werden abgezogen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.
+- Der Hinweis erscheint für Betriebe in Deutschland und in Frankreich. Ein Umsatz genau in Höhe der Grenze hat sie nicht überschritten.
+- In Deutschland endet die Befreiung bei der ersten Grenze mit dem Jahr, bei der zweiten ab dem Tag, an dem sie überschritten wird.
+- In Frankreich gelten für einen Betrieb, der Waren verkauft, zwei Paare von Grenzen: alles, was er verkauft, gegen die Grenzen für Waren, und seine Dienstleistungen allein gegen die Grenzen für Dienstleistungen. Ohne Waren gelten nur die Grenzen für Dienstleistungen.
+- Rechnungen, die nicht sagen, ob Waren oder eine Dienstleistung verkauft wurden, zählen als Dienstleistungen. Vor Ort verzehrte Speisen und Beherbergung gehören in Frankreich zu den Waren, die App erkennt sie aber nicht.
+- Rechnungen und Belege in einer anderen Währung werden genannt und nicht mitgezählt. Der Verkauf von Betriebsausstattung zählt hier mit, obwohl das französische Recht ihn ausnimmt: Ziehen Sie ihn selbst ab.
+- Das deutsche Recht zählt nach dem Tag der Zahlung, die App zählt Rechnungen nach dem Tag der Ausstellung.
+- In Frankreich sind die Grenzen im Jahr der Gründung auf die restlichen Tage des Jahres gekürzt. Die App kennt Ihren ersten Geschäftstag nicht und zeigt die vollen Grenzen.
+- Die App ändert Ihre Einstellung zur Umsatzsteuer nie von selbst und entscheidet nicht, welcher Verkauf der erste mit Umsatzsteuer ist. Fragen Sie Ihr Finanzamt.
+
+**Siehe auch:** [Grund der Steuerbefreiung](help:user.money.vat.exemption-reason) · [Steuerregime](help:user.money.vat.regime)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Pauschalregelung in Italien
 

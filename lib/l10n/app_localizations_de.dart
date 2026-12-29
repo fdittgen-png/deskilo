@@ -22040,6 +22040,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get exportSheetNameSettingValues => 'Einstellungen';
 
   @override
+  String get exportSheetNameSmallBusinessTillTold =>
+      'Durch die Kasse überschrittene Grenzen';
+
+  @override
   String get exportSheetNameTakeOnBatches => 'Übernommene Dateien';
 
   @override
@@ -66817,7 +66821,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String setupObligationThreshold(String effect, String limit) {
     String _temp0 = intl.Intl.selectLogic(effect, {
       'immediate':
-          'Die Kleinunternehmerregelung endet mit dem Umsatz, der den Nettoumsatz des Jahres über $limit bringt.',
+          'Die Kleinunternehmerregelung endet, wenn der Nettoumsatz des Jahres $limit übersteigt.',
+      'goods_immediate':
+          'Wenn Ihr Betrieb Waren verkauft: Die Kleinunternehmerregelung endet, wenn der Nettoumsatz des Jahres $limit übersteigt.',
+      'goods_next_year':
+          'Wenn Ihr Betrieb Waren verkauft: Die Kleinunternehmerregelung endet mit dem Jahr, dessen Nettoumsatz $limit übersteigt.',
       'other':
           'Die Kleinunternehmerregelung endet mit dem Jahr, dessen Nettoumsatz $limit übersteigt.',
     });
@@ -68086,28 +68094,145 @@ class AppLocalizationsDe extends AppLocalizations {
       'Adressen, die Ebenen je Standort, und wer wo zu Hause ist';
 
   @override
+  String smallBusinessEndedOnDay(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Ihr Umsatz mit Dienstleistungen betrug $year $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit für Dienstleistungen überschritten.',
+      'other':
+          'Ihr Umsatz betrug $year $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit überschritten.',
+    });
+    return '$_temp0 Die Befreiung für Kleinunternehmer ist beendet, Ihr Betrieb ist hier aber noch als befreit eingestellt.';
+  }
+
+  @override
+  String smallBusinessEndedWithYear(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Ihr Umsatz mit Dienstleistungen betrug $year $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit für Dienstleistungen überschritten.',
+      'other':
+          'Ihr Umsatz betrug $year $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit überschritten.',
+    });
+    return '$_temp0 Die Befreiung für Kleinunternehmer endete mit jenem Jahr, Ihr Betrieb ist hier aber noch als befreit eingestellt.';
+  }
+
+  @override
+  String get smallBusinessHelpTitle => 'Die Grenze für Kleinunternehmer';
+
+  @override
   String smallBusinessMessageUnconfirmed(String message) {
     return '$message Diese Grenze ist die zuletzt geprüfte: Bitte den geltenden Betrag beim Finanzamt bestätigen lassen.';
   }
 
   @override
-  String smallBusinessNearImmediate(String turnover, String limit) {
-    return 'Ihr Nettoumsatz in diesem Jahr ($turnover) nähert sich der Grenze von $limit. Mit dem Umsatz, der sie überschreitet, endet die Befreiung sofort.';
+  String smallBusinessNearImmediate(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Ihr Umsatz mit Dienstleistungen beträgt in diesem Jahr $turnover ohne Umsatzsteuer und liegt nahe an der Grenze von $limit für Dienstleistungen.',
+      'other':
+          'Ihr Umsatz beträgt in diesem Jahr $turnover ohne Umsatzsteuer und liegt nahe an der Grenze von $limit.',
+    });
+    return '$_temp0 Die Befreiung für Kleinunternehmer endet ab dem Tag, an dem diese Grenze überschritten wird.';
   }
 
   @override
-  String smallBusinessNearNextYear(String turnover, String limit) {
-    return 'Ihr Nettoumsatz in diesem Jahr ($turnover) nähert sich der Kleinunternehmergrenze von $limit. Liegt das Jahr am Ende darüber, endet die Befreiung mit diesem Jahr.';
+  String smallBusinessNearNextYear(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Ihr Umsatz mit Dienstleistungen beträgt in diesem Jahr $turnover ohne Umsatzsteuer und liegt nahe an der Grenze von $limit für Dienstleistungen.',
+      'other':
+          'Ihr Umsatz beträgt in diesem Jahr $turnover ohne Umsatzsteuer und liegt nahe an der Grenze von $limit.',
+    });
+    return '$_temp0 Liegt er am Jahresende darüber, endet die Befreiung für Kleinunternehmer mit diesem Jahr.';
   }
 
   @override
-  String smallBusinessPassedImmediate(String turnover, String limit) {
-    return 'Ihr Nettoumsatz in diesem Jahr ($turnover) hat die Grenze von $limit überschritten: Die Befreiung ist beendet, weisen Sie ab dem Umsatz, der sie überschritten hat, Umsatzsteuer aus.';
+  String smallBusinessNotCounted(String year, String documents, int more) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' und $more weitere Belege',
+      one: ' und 1 weiterer Beleg',
+      zero: '',
+    );
+    return 'Nicht in Ihrem Umsatz $year: $documents$_temp0. Sie sind in einer anderen Währung oder sagen nicht, was verkauft wurde.';
   }
 
   @override
-  String smallBusinessPassedNextYear(String turnover, String limit) {
-    return 'Ihr Nettoumsatz in diesem Jahr ($turnover) hat die Kleinunternehmergrenze von $limit überschritten: Die Befreiung endet mit diesem Jahr, weisen Sie ab dem neuen Jahr Umsatzsteuer aus.';
+  String smallBusinessPassedImmediate(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Ihr Umsatz mit Dienstleistungen beträgt in diesem Jahr $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit für Dienstleistungen überschritten.',
+      'other':
+          'Ihr Umsatz beträgt in diesem Jahr $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit überschritten.',
+    });
+    return '$_temp0 Damit ist die Befreiung für Kleinunternehmer beendet. Fragen Sie Ihr Finanzamt, ab welchem Verkauf Sie Umsatzsteuer berechnen.';
+  }
+
+  @override
+  String smallBusinessPassedNextYear(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Ihr Umsatz mit Dienstleistungen beträgt in diesem Jahr $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit für Dienstleistungen überschritten.',
+      'other':
+          'Ihr Umsatz beträgt in diesem Jahr $turnover ohne Umsatzsteuer. Am $day hat er die Grenze von $limit überschritten.',
+    });
+    return '$_temp0 Die Befreiung für Kleinunternehmer endet mit diesem Jahr: Berechnen Sie ab dem neuen Jahr Umsatzsteuer.';
+  }
+
+  @override
+  String smallBusinessTillNews(String limit, String day) {
+    return 'Die Verkäufe der Kasse zählen jetzt für die Kleinunternehmergrenze mit. Mit ihnen hat Ihr Umsatz am $day die Grenze von $limit überschritten.';
+  }
+
+  @override
+  String get smallBusinessTillNewsRead => 'Ich habe das gelesen';
+
+  @override
+  String get smallBusinessTillNotCounted =>
+      'Im Umsatz für die Kleinunternehmergrenze fehlen noch die Verkäufe der Kasse.';
+
+  @override
+  String smallBusinessTillPart(String amount) {
+    return 'Davon kommen $amount aus der Kasse.';
+  }
+
+  @override
+  String get smallBusinessUnknown =>
+      'Ihr Umsatz für die Kleinunternehmergrenze ist nicht bekannt, weil er nicht gelesen werden konnte.';
+
+  @override
+  String smallBusinessUnsaid(String amount) {
+    return '$amount zählen als Dienstleistungen, weil die Rechnungen nicht sagen, was verkauft wurde.';
   }
 
   @override

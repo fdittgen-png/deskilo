@@ -9,7 +9,7 @@
 -- A print (hash) of something short counts as the thing itself: it can be guessed back.
 -- When in doubt, stays or anew: a row that is missing can be fetched later, a key that travelled cannot be called back.
 begin;
-select plan(21);
+select plan(24);
 
 create temp table tables_listed as
 select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as decision, btrim(split_part(line, ' | ', 3)) as reason
@@ -45,6 +45,7 @@ travels | bank_line_links, bank_line_pairs, bank_line_payment_reversals, bank_li
 travels | bank_line_receipts, bank_line_reopenings, bank_line_unlinks, bank_line_unmatches | its bank lines and payments
 travels | bank_line_unreconciliations, bank_statement_lines, bank_statements, outgoing_payments | its bank lines and payments
 travels | till_deposit_matches, till_bill_payments | which movement or payment the money of the till went into
+travels | small_business_till_told | which limits its people have read to be passed only by the till
 travels | payment_intents, payment_reconciliation_checks, payment_reconciliation_runs | its bank lines and payments
 travels | payment_term_profiles, provider_fee_kinds, provider_payouts, provider_settlement_costs | its bank lines and payments
 travels | provider_settlement_reviews | its bank lines and payments
@@ -224,6 +225,7 @@ travels | services.quick_key_colour, setting_values.key, stock_counts.reason_cod
 travels | stock_handling_units.code, stock_handling_units.label_code | a short name the business or the app gave
 travels | stock_locations.code, stock_locations.barcode, stock_lots.lot_code | a short name the business or the app gave
 travels | stock_lots.label_code, stock_tags.code, stock_tags.unit_code | a short name the business or the app gave
+travels | small_business_till_told.limit_key | a short name the business or the app gave
 travels | supplier_contact_roles.code, take_on_rows.key, till_categories.code | a short name the business or the app gave
 travels | vat_rates.group_key, workspace_field_definitions.key | a short name the business or the app gave
 travels | workspace_field_definitions.group_key, workspace_field_options.key | a short name the business or the app gave
@@ -338,6 +340,7 @@ owner | workspaces.created_by | a business is made by a sign-in of its server: t
 people | members.person_id, suppliers.person_id | one person across the businesses of a server, a new one for each old one
 name | members.managed_name | the name came from the sign-in, which stays behind
 taken | workspaces.invite_code | the code to join is one of the whole server
+empty | conversations.avatar_path | the picture lies in the folder of the person who put it there, and stays with that person
 anew | workspaces.network_id, workspace_favorites.workspace_network_id, account_field_audience_spaces.workspace_network_id | it names the server
 anew | guest_participation_audit.id | counted by the server
 agree | remote_business_links.state | the partner agrees to the new server with new keys, until then nothing is sent
@@ -373,6 +376,22 @@ $parents$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 2), ',') na
 
 -- The counters of the whole server. "lifted" goes above the value of the old server, so that no number a record of the business has
 -- is given again; "stays" counts something that does not travel or gets a new number.
+-- Which columns name a stored file. "path": the whole path in the bucket. "print": the file lies under the business and this print.
+-- "person": the file lies in the folder of a person and stays. "none": a word, no file. The files below the folder of the business
+-- travel whether a row names them or not; a design names its pictures inside its text, and they lie in that folder as well.
+create temp table paths_listed as
+select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as how, btrim(split_part(line, ' | ', 3)) as bucket, btrim(split_part(line, ' | ', 4)) as reason
+  from regexp_split_to_table($paths$
+path | levels.background_path, plan_images.storage_path | floor-plans | the picture under a plan or on it
+path | invoice_originals.path | invoice-originals | the invoice as it was issued
+path | tax_exemption_certificates.file_path | documents | a bucket no server has; the app leaves the column empty
+print | bank_statements.source_sha256 | bank-statements | the file the bank gave; one imported long ago has none
+person | conversations.avatar_path | avatars | the picture of a group lies in the folder of the person who put it there
+none | bank_statements.file_name, einvoice_deliveries.file_name, take_on_batches.file_name | - | the name a file had when it was read
+none | einvoice_deliveries.file_type, invoice_transmission_artifacts.file_name | - | the bytes stand in the row itself
+none | workspace_documents.url | - | an address on the web, no file of this server
+none | invoice_match_history.image, stock_locations.address_path | - | the row as it was, and the way to a shelf
+$paths$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 2), ',') name where btrim(line) <> '';
 create temp table counters as
 select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as decision, btrim(split_part(line, ' | ', 3)) as reason
   from regexp_split_to_table($counters$
@@ -467,6 +486,26 @@ create function pg_temp.parents_open() returns setof text language sql stable as
 $$;
 select is_empty('select * from pg_temp.parents_open()', 'each table outside the business that a key of the copy leads to has its line');
 select is_empty('select * from pg_temp.people_open()', 'each key to a sign-in or a person says what becomes of it on the way, and no line is left over');
+-- The columns of the copy whose name says that they may name a stored file, against their lines, and those the app lists with a bucket.
+create function pg_temp.paths_open() returns setof text language sql stable as $$
+  with there as (
+    select c.relname || '.' || a.attname as name
+      from pg_catalog.pg_class c join pg_catalog.pg_attribute a on a.attrelid = c.oid and a.attnum > 0 and not a.attisdropped
+      join tables_listed t on t.name = c.relname and t.decision in ('travels', 'waits')
+     where c.relnamespace = 'public'::regnamespace and a.atttypid in ('text'::regtype, 'varchar'::regtype, 'text[]'::regtype, 'jsonb'::regtype)
+       and a.attname ~ '(^|_)(paths?|files?|avatars?|photos?|pictures?|images?|logos?|buckets?|objects?|urls?|uri|thumbnail|media|attachments?|storage)(_|$)'),
+  said as (select name from paths_listed where how <> 'print'),
+  app as (select c.table_name || '.' || c.column_name as name, c.bucket from public.storage_path_columns() c
+            join tables_listed t on t.name = c.table_name and t.decision in ('travels', 'waits'))
+  select n collate "default" from (
+    (select name from there except select name from said) union (select name from said except select name from there)
+    union select a.name from app a where not exists (select 1 from paths_listed p where p.name = a.name and p.bucket = a.bucket and p.how in ('path', 'person'))) x(n)
+  order by n collate "C"
+$$;
+select is_empty('select * from pg_temp.paths_open()', 'each column that may name a stored file says in which bucket, and no line is left over');
+select is_empty($$select name from paths_listed l where how not in ('path', 'print', 'person', 'none') or length(reason) < 12 or not exists (
+  select 1 from pg_catalog.pg_attribute a where a.attrelid = to_regclass('public.' || split_part(l.name, '.', 1)) and a.attname = split_part(l.name, '.', 2) and not a.attisdropped)$$,
+  'each of these lines names a column that is there, and its reason');
 select is_empty('select * from pg_temp.counters_open()', 'each counter of the server says whether it is lifted');
 select is_empty($$select name from (select name, reason from changed union all select name, reason from keeps_person union all select name, reason from counters) l
                    where split_part(name, '.', 1) <> '*' and position('.' in name) > 0
@@ -475,6 +514,11 @@ select is_empty($$select name from (select name, reason from changed union all s
 create sequence public.move_added_on_purpose_seq;
 select results_eq('select * from pg_temp.counters_open()', array['move_added_on_purpose_seq'], 'a counter of the server nobody decided about is named');
 drop sequence public.move_added_on_purpose_seq;
+create table public.move_file_on_purpose (workspace_id uuid, photo_path text, title text);
+insert into tables_listed values ('move_file_on_purpose', 'travels', 'added on purpose');
+select results_eq('select * from pg_temp.paths_open()', array['move_file_on_purpose.photo_path'], 'a new column that may name a stored file is named');
+delete from tables_listed where name = 'move_file_on_purpose';
+drop table public.move_file_on_purpose;
 create table public.move_person_on_purpose (workspace_id uuid, seen_by uuid references auth.users(id), of_admin uuid references public.account_groups(id));
 insert into tables_listed values ('move_person_on_purpose', 'travels', 'added on purpose');
 select results_eq('select * from pg_temp.people_open()', array['move_person_on_purpose.seen_by'], 'and so is a new key to a sign-in');

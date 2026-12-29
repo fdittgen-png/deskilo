@@ -11192,6 +11192,7 @@
   "exportSheetNameServiceCatalog": "Tarifs des services",
   "exportSheetNameServices": "Services consommés",
   "exportSheetNameSettingValues": "Paramètres",
+  "exportSheetNameSmallBusinessTillTold": "Seuils dépassés par la caisse",
   "exportSheetNameTakeOnBatches": "Fichiers repris",
   "exportSheetNameTakeOnRows": "Lignes reprises",
   "exportSheetNameTaxExemptionCertificates": "Attestations d'exonération",
@@ -33177,7 +33178,7 @@
   "setupNotificationsWho": "Qui est prévenu de quoi",
   "setupObligationNone": "Les données fiscales vérifiées ne contiennent encore rien pour ce pays — demandez à votre comptable ce qui s’applique.",
   "setupObligationSource": "Source : {source}",
-  "setupObligationThreshold": "{effect, select, immediate{La franchise en base de TVA prend fin avec la prestation qui fait dépasser {limit} au chiffre d’affaires net de l’année.} other{La franchise en base de TVA prend fin avec l’année dont le chiffre d’affaires net dépasse {limit}.}}",
+  "setupObligationThreshold": "{effect, select, immediate{La franchise en base de TVA prend fin quand le chiffre d’affaires net de l’année dépasse {limit}.} goods_immediate{Si votre entreprise vend des biens : la franchise en base de TVA prend fin quand le chiffre d’affaires net de l’année dépasse {limit}.} goods_next_year{Si votre entreprise vend des biens : la franchise en base de TVA prend fin avec l’année dont le chiffre d’affaires net dépasse {limit}.} other{La franchise en base de TVA prend fin avec l’année dont le chiffre d’affaires net dépasse {limit}.}}",
   "setupObligationUnconfirmed": "Non confirmé pour ce pays — demandez à votre comptable.",
   "setupObligationsTitle": "Ce que demande la loi : {country}",
   "setupOnlineKeyInstallation": "Défini par l’installation, que ce test ne peut pas lire",
@@ -33572,55 +33573,21 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessEndedOnDay": "{measures, select, services{Votre chiffre d’affaires de services a été en {year} de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit} pour les services.} other{Votre chiffre d’affaires a été en {year} de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit}.}} La franchise en base de TVA a pris fin, mais votre entreprise est encore réglée ici comme exonérée.",
+  "smallBusinessEndedWithYear": "{measures, select, services{Votre chiffre d’affaires de services a été en {year} de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit} pour les services.} other{Votre chiffre d’affaires a été en {year} de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit}.}} La franchise en base de TVA a pris fin avec cette année-là, mais votre entreprise est encore réglée ici comme exonérée.",
+  "smallBusinessHelpTitle": "La limite des petites entreprises",
   "smallBusinessMessageUnconfirmed": "{message} Ce seuil est le dernier vérifié : confirmez le montant en vigueur auprès de votre service des impôts.",
-  "smallBusinessNearImmediate": "Votre chiffre d'affaires net de l'année ({turnover}) approche le seuil de {limit}. Le dépasser met fin à la franchise dès l'opération qui le dépasse.",
-  "@smallBusinessNearImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessNearImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessNearNextYear": "Votre chiffre d'affaires net de l'année ({turnover}) approche le seuil de la franchise de {limit}. S'il le dépasse à la fin de l'année, la franchise cesse avec cette année.",
-  "@smallBusinessNearNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessNearNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedImmediate": "Votre chiffre d'affaires net de l'année ({turnover}) a dépassé le seuil de {limit} : la franchise a pris fin, facturez la TVA dès l'opération qui l'a dépassé.",
-  "@smallBusinessPassedImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessPassedImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedNextYear": "Votre chiffre d'affaires net de l'année ({turnover}) a dépassé le seuil de la franchise de {limit} : elle cesse avec cette année, facturez la TVA dès la nouvelle année.",
-  "@smallBusinessPassedNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessPassedNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
+  "smallBusinessNearImmediate": "{measures, select, services{Votre chiffre d’affaires de services est cette année de {turnover} hors TVA, proche de la limite de {limit} pour les services.} other{Votre chiffre d’affaires est cette année de {turnover} hors TVA, proche de la limite de {limit}.}} La franchise en base de TVA prend fin dès le jour où cette limite est dépassée.",
+  "smallBusinessNearNextYear": "{measures, select, services{Votre chiffre d’affaires de services est cette année de {turnover} hors TVA, proche de la limite de {limit} pour les services.} other{Votre chiffre d’affaires est cette année de {turnover} hors TVA, proche de la limite de {limit}.}} S’il la dépasse à la fin de l’année, la franchise en base de TVA prend fin avec cette année.",
+  "smallBusinessNotCounted": "Hors de votre chiffre d’affaires de {year} : {documents}{more, plural, =0{} one{ et 1 autre} other{ et {more} autres}}. Ces documents sont dans une autre monnaie ou ne disent pas ce qui a été vendu.",
+  "smallBusinessPassedImmediate": "{measures, select, services{Votre chiffre d’affaires de services est cette année de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit} pour les services.} other{Votre chiffre d’affaires est cette année de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit}.}} La franchise en base de TVA a ainsi pris fin. Demandez à votre service des impôts à partir de quelle vente vous facturez la TVA.",
+  "smallBusinessPassedNextYear": "{measures, select, services{Votre chiffre d’affaires de services est cette année de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit} pour les services.} other{Votre chiffre d’affaires est cette année de {turnover} hors TVA. Le {day}, il a dépassé la limite de {limit}.}} La franchise en base de TVA prend fin avec cette année : facturez la TVA dès la nouvelle année.",
+  "smallBusinessTillNews": "Les ventes de la caisse comptent maintenant pour la limite de la franchise. Avec elles, votre chiffre d’affaires a dépassé {limit} le {day}.",
+  "smallBusinessTillNewsRead": "J’ai lu ceci",
+  "smallBusinessTillNotCounted": "Le chiffre d’affaires pour la limite de la franchise ne comprend pas encore les ventes de la caisse.",
+  "smallBusinessTillPart": "Dont {amount} viennent de la caisse.",
+  "smallBusinessUnknown": "Votre chiffre d’affaires pour la limite de la franchise n’est pas connu, car il n’a pas pu être lu.",
+  "smallBusinessUnsaid": "{amount} comptent comme services, car les factures ne disent pas ce qui a été vendu.",
   "soleDecisionWhat": "{what, select, billApproved{Facture approuvée} billRejected{Facture refusée} holdReleased{Facture débloquée} creditApplied{Avoir appliqué} billWithdrawn{Pièce retirée au profit de la facture} claimOffset{Propre remboursement compensé} claimPaid{Propre remboursement payé} paymentReversed{Paiement de son propre remboursement annulé} billPaid{Facture payée} billTaxStated{TVA de la facture indiquée} requestAccepted{Propre demande acceptée} requestDeclined{Propre demande refusée} tillRefund{Argent rendu à la caisse} cashDifference{Caisse clôturée avec un écart} other{Décidé}}",
   "spaceAlreadyCheckedInHere": "Vous êtes déjà pointé ici. Choisissez « Pointer la sortie » pour libérer la place.",
   "spaceBackToMe": "Retour à Moi",

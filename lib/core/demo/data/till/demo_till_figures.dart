@@ -63,6 +63,24 @@ class DemoTillFigures {
     ];
   }
 
+  /// Every finished sale and correction, net and below zero for a correction, as the limit for small businesses takes them.
+  List<({DateTime at, DateTime day, bool sale, String number, String currency, int goods, int services})> get soldNet {
+    int net(DemoTillReceipt r, {required bool goods}) =>
+        _soldOn(r).where((s) => s.goods == goods).fold(0, (a, s) => a + s.gross - s.tax);
+    return [
+      for (final r in _finished)
+        (
+          at: r.finalizedAt!,
+          day: _dayOf(r),
+          sale: r.kind == 'sale',
+          number: r.number,
+          currency: _t.currency,
+          goods: net(r, goods: true),
+          services: net(r, goods: false),
+        ),
+    ];
+  }
+
   /// One amount for each day and rate, as the return takes them; the id names the day and never a receipt.
   List<VatTaxPointAmount> get taxPoints {
     final sums = <(DateTime, num), ({int gross, int tax})>{};
