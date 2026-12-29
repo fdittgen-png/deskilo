@@ -129,6 +129,7 @@ returns uuid[] language plpgsql stable security definer set search_path = public
 declare
   v_main uuid; v_rooms uuid[]; v_reason text;
 begin
+  if auth.uid() is null then perform public.refuse('DKN01', null, 'sign in first'); end if;
   -- an assistant acts for the owner and is not the owner
   if public.mcp_is_delegated() then
     perform public.refuse('DKR27', jsonb_build_object('reason', 'not_owner'), 'only the owner lets people in and ends a membership');
@@ -464,7 +465,8 @@ comment on function public.business_move_undo_v1(uuid, uuid, text) is
 create function public.business_access_ended_v1()
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 begin
-  if auth.uid() is null or public.mcp_is_delegated() then perform public.refuse('DKN01', null, 'sign in first'); end if;
+  -- without a sign-in there is nothing to find below; an assistant does not read it for the person
+  if public.mcp_is_delegated() then perform public.refuse('DKN01', null, 'sign in first'); end if;
   return (select coalesce(jsonb_agg(jsonb_build_object('id', u.id, 'name', w.name, 'ended_at', u.ended_at) order by u.ended_at desc), '[]')
             from public.business_move_undone u join public.workspaces w on w.id = u.workspace_id
            where u.user_id = auth.uid() and u.ended_at > now() - make_interval(days => 30)
@@ -531,6 +533,7 @@ select pg_temp.patch('public.member_records_erase(uuid, uuid)', array[
 revoke execute on function public.business_move_records(uuid) from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_let_in(uuid[], uuid) from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_lines(uuid[]) from public, anon, authenticated, service_role;
+revoke execute on function public.business_move_member_taken() from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_owner_step(uuid) from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_keep_before(uuid, uuid[]) from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_came(uuid[]) from public, anon, authenticated, service_role;

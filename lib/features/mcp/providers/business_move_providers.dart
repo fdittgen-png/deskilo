@@ -13,14 +13,10 @@ import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../../workspace/data/new_server_line.dart';
-import '../../workspace/data/supabase_business_move_repository.dart';
 import '../../workspace/domain/business_move.dart';
-import '../../workspace/providers/operation_context_providers.dart';
+import '../../workspace/providers/ended_access_provider.dart';
 
-/// The move on the server the selected business is on.
-final businessMoveRepositoryProvider = Provider<BusinessMoveRepository>(
-  (ref) => SupabaseBusinessMoveRepository(ref.watch(selectedWorkspaceClientProvider)),
-);
+export '../../workspace/providers/ended_access_provider.dart' show businessMoveRepositoryProvider;
 
 /// Reads the line a new server gave out: the place it names, or why it names none.
 final readPlaceLineProvider = Provider<({NewServerPlace? place, PlaceTextProblem? problem}) Function(String text)>(

@@ -7292,6 +7292,10 @@ Votre établissement est arrivé sur ce serveur depuis un autre. Avec le code de
 
 Si vous deviez encore être admis avant le déménagement, vous continuez d’attendre ici. Après dix codes faux en une heure, vous devez attendre une heure. Une adhésion en pause n’a pas de code : demandez au propriétaire.
 
+**Si l’établissement vous a donné lui-même un code,** saisissez-le au même endroit. Il est valable sept jours. Vous êtes alors de nouveau membre, mais vos étoiles, vos favoris et le reste de ce qui est personnel attendent : saisissez ici aussi votre code de l’ancien serveur, et ils arrivent à leur tour.
+
+Si une page dit que l’établissement a mis fin à cette adhésion et que vous pensez que c’est une erreur, adressez-vous à l’établissement.
+
 ### Page publique de l'espace
 
 **Public:** Propriétaire
@@ -11632,6 +11636,19 @@ Une entreprise peut aller tout entière sur un autre serveur DesKilo, avec tout 
 | **Membres** | Chacun lit un code sur l’ancien serveur et le saisit sur le nouveau sous **J’étais déjà membre**. |
 
 Une entreprise avec des membres ne déménage pas encore.
+
+**Quand quelqu’un ne peut pas lire de code sur l’ancien serveur**
+
+Sur la page **Déménager vers un autre serveur**, le propriétaire voit les personnes de l’entreprise et qui est venu. À côté de chaque personne qui n’est pas venue se trouve **Nouveau code**. Ce code sert une seule fois, pour cette personne seulement et pendant sept jours ; un code plus récent y met fin. L’application ne l’affiche qu’une fois : remettez-le vous-même à la personne, pas dans un groupe. La personne le saisit sur la même page **J’étais déjà membre**. La liste indique qu’elle est venue sans code de l’ancien serveur. Les étoiles, les favoris et le reste de ce qui est personnel attendent que la personne saisisse aussi son code de l’ancien serveur.
+
+**Quand la mauvaise personne est venue**
+
+1. Appuyez sur **Mettre fin à l’adhésion** à côté de cette personne. C’est possible pendant trente jours après son arrivée.
+2. Lisez ce qui se passe : le compte perd aussitôt l’entreprise, sur chaque appareil et pour chaque assistant. Ce qu’il avait relié prend fin aussi, comme les appareils, les invitations envoyées et les badges de la fiche du membre. Créez de nouveaux badges pour la bonne personne.
+3. Écrivez le motif. Il figure dans l’historique sous la liste.
+4. Créez un nouveau code pour la bonne personne. Les anciens codes de cette fiche ne servent plus jamais, et ce qui est personnel sur l’ancien serveur ne reviendra jamais.
+
+**Quelqu’un d’autre a le code de cette personne** à côté d’un nom signifie qu’un autre compte a saisi le bon code de l’ancien serveur. Demandez qui est venu, et mettez fin à l’adhésion si c’était la mauvaise personne.
 
 **Voir aussi :** [Les étapes du propriétaire](help:user.workspace.settings.move)
 

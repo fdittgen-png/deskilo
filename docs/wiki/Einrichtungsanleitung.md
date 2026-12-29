@@ -414,6 +414,19 @@ Ein Betrieb kann ganz auf einen anderen DesKilo-Server gehen, mit allem, was dar
 
 Ein Betrieb mit Mitgliedern zieht noch nicht um.
 
+**Wenn jemand auf dem alten Server keinen Code lesen kann**
+
+Auf der Seite **Umzug auf einen anderen Server** sieht der Inhaber die Personen des Betriebs und wer gekommen ist. Bei jeder Person, die noch nicht gekommen ist, steht **Neuer Code**. Dieser Code gilt einmal, nur für diese Person und sieben Tage lang; ein neuerer beendet ihn. Die App zeigt ihn nur einmal: Geben Sie ihn der Person selbst, nicht in einer Gruppe. Die Person gibt ihn auf derselben Seite **Ich war schon Mitglied** ein. In der Liste steht bei ihr, dass sie ohne einen Code des alten Servers gekommen ist. Sterne, Favoriten und anderes Persönliches warten, bis die Person auch ihren Code des alten Servers eingibt.
+
+**Wenn die falsche Person gekommen ist**
+
+1. Drücken Sie bei dieser Person **Mitgliedschaft beenden**. Das geht dreißig Tage lang, nachdem sie gekommen ist.
+2. Lesen Sie, was geschieht: Das Konto verliert den Betrieb sofort, auf jedem Gerät und für jeden Assistenten. Auch was es verbunden hatte, endet, etwa Geräte, verschickte Einladungen und die Ausweise des Mitgliedseintrags. Erstellen Sie neue Ausweise für die richtige Person.
+3. Schreiben Sie den Grund. Er steht im Verlauf unter der Liste.
+4. Erstellen Sie einen neuen Code für die richtige Person. Die alten Codes dieses Mitgliedseintrags gelten nie wieder, und das Persönliche vom alten Server kommt nie mehr.
+
+**Jemand anderes hat den Code dieser Person** bei einem Namen heißt: Ein anderes Konto hat den richtigen Code des alten Servers eingegeben. Fragen Sie nach, wer gekommen ist, und beenden Sie die Mitgliedschaft, wenn es die falsche Person war.
+
 **Siehe auch:** [Die Schritte des Inhabers](Benutzerhandbuch#einen-betrieb-auf-einen-anderen-server-umziehen)
 
 <!-- anchor: setup.place.overview -->

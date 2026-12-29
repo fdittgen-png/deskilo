@@ -5883,7 +5883,7 @@ routine public.booking_place_hidden(p_member uuid, p_seat uuid, p_desk uuid, p_o
 routine public.booking_prices(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(reservation_id uuid, member_id uuid, kind text, amount_cents integer, currency text) | function | definer | stable | exec:authenticated,service_role | body:c711f5263cb7
 routine public.branding_clean(p_incoming jsonb, p_strict boolean) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:d4ef2aaa9fd9
 routine public.building_vat_category(p_treatment text, p_seller_regime text, p_seller_country text, p_place_country text, p_place_known boolean, p_place_reviewed boolean, p_buyer_capacity text) -> text | function | invoker | stable | exec:service_role | body:287f556d3770
-routine public.business_access_ended_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7ca0083d0246
+routine public.business_access_ended_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f2562118c6cd
 routine public.business_at_rest(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:755addfb0e46
 routine public.business_card_follows_the_move() -> trigger | function | definer | volatile | exec:service_role | body:13d9a1975eb7
 routine public.business_card_of(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:d83818e7b557
@@ -5941,7 +5941,7 @@ routine public.business_move_note(p_action text, p_detail jsonb) -> void | funct
 routine public.business_move_note_other(p_code text) -> void | function | definer | volatile | exec: | body:43159e9d0ea1
 routine public.business_move_owner_code_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:85d3d5470a11
 routine public.business_move_owner_require(p_workspace_id uuid) -> uuid | function | definer | stable | exec: | body:1a92638a16ec
-routine public.business_move_owner_step(p_workspace_id uuid) -> uuid[] | function | definer | stable | exec: | body:3116506f29b1
+routine public.business_move_owner_step(p_workspace_id uuid) -> uuid[] | function | definer | stable | exec: | body:564fcf2108bd
 routine public.business_move_pass_good(p_pass text) -> boolean | function | definer | volatile | exec: | body:5766958db666
 routine public.business_move_people_columns() -> TABLE(table_name text, column_name text, how text, key_name text, columns text[], behind text, behind_column text, belongs text) | function | invoker | immutable | exec: | body:82291f1e18b4
 routine public.business_move_people_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fdca8b06448c

@@ -30,10 +30,17 @@ class BusinessMovePerson extends ConsumerWidget {
   final MovedPerson person;
   final String how;
 
-  /// Opens [dialog] and reads the list again once it is closed, however that was: a code may have been made, or a membership ended.
-  Future<void> _open(BuildContext context, WidgetRef ref, Widget dialog) async {
+  /// Offers a new code, and reads the list again once the dialog is closed, however that was: a code may have been made.
+  Future<void> _newCode(BuildContext context, WidgetRef ref, String name) async {
     final again = ref.read(readMovePeopleAgainProvider);
-    await showAppDialog<void>(context: context, builder: (_) => dialog);
+    await showAppDialog<void>(context: context, builder: (_) => MoveNewCodeDialog(workspaceId, person, name));
+    again(workspaceId);
+  }
+
+  /// Offers to end the membership, and reads the list again afterwards.
+  Future<void> _end(BuildContext context, WidgetRef ref, String name) async {
+    final again = ref.read(readMovePeopleAgainProvider);
+    await showAppDialog<void>(context: context, builder: (_) => MoveEndDialog(workspaceId, person, name));
     again(workspaceId);
   }
 
@@ -57,13 +64,13 @@ class BusinessMovePerson extends ConsumerWidget {
           if (person.arrival == MoveArrival.waiting)
             TextButton(
               key: ValueKey('move-person-new-code-$id'),
-              onPressed: () => _open(context, ref, _NewCode(workspaceId, person, name)),
+              onPressed: () => _newCode(context, ref, name),
               child: Text(l10n.movePeopleNewCode),
             ),
           if (person.endUntil != null)
             TextButton(
               key: ValueKey('move-person-end-$id'),
-              onPressed: () => _open(context, ref, _End(workspaceId, person, name)),
+              onPressed: () => _end(context, ref, name),
               child: Text(l10n.movePeopleEnd),
             ),
         ],
@@ -72,23 +79,19 @@ class BusinessMovePerson extends ConsumerWidget {
   }
 }
 
-/// Whether the owner gave the second factor, or the Demo has none to ask for.
-Future<bool> _secondFactor(BuildContext context, WidgetRef ref) async =>
-    !ref.read(moveAsksSecondFactorProvider) || await SecondFactorSheet.ask(context, ref);
-
 /// Says what a new code gives, makes it when the owner agrees, and shows it once.
-class _NewCode extends ConsumerStatefulWidget {
-  const _NewCode(this.workspaceId, this.person, this.name);
+class MoveNewCodeDialog extends ConsumerStatefulWidget {
+  const MoveNewCodeDialog(this.workspaceId, this.person, this.name, {super.key});
 
   final String workspaceId;
   final MovedPerson person;
   final String name;
 
   @override
-  ConsumerState<_NewCode> createState() => _NewCodeState();
+  ConsumerState<MoveNewCodeDialog> createState() => _MoveNewCodeDialogState();
 }
 
-class _NewCodeState extends ConsumerState<_NewCode> {
+class _MoveNewCodeDialogState extends ConsumerState<MoveNewCodeDialog> {
   OwnerCode? _made;
   String? _problem;
   bool _busy = false;
@@ -98,7 +101,9 @@ class _NewCodeState extends ConsumerState<_NewCode> {
     final l10n = context.l10n;
     setState(() => _busy = true);
     OwnerCode? made;
-    final problem = !await _secondFactor(context, ref) ? l10n.refusalMoveSecondFactor : await guardSave(
+    final problem = ref.read(moveAsksSecondFactorProvider) && !await SecondFactorSheet.ask(context, ref)
+        ? l10n.refusalMoveSecondFactor
+        : await guardSave(
       domain: 'instance',
       message: 'code of the owner not made',
       action: () async => made = await ref.read(makeOwnerCodeProvider)(widget.workspaceId, widget.person.memberId),
@@ -144,7 +149,7 @@ class _NewCodeState extends ConsumerState<_NewCode> {
       ),
       actions: made == null
           ? [
-              TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.commonCancel)),
+              TextButton(key: const ValueKey('move-code-cancel'), onPressed: () => Navigator.of(context).pop(), child: Text(l10n.commonCancel)),
               FilledButton(key: const ValueKey('move-code-make'), onPressed: _busy ? null : _make, child: Text(l10n.movePeopleNewCodeMake)),
             ]
           : [
@@ -156,18 +161,18 @@ class _NewCodeState extends ConsumerState<_NewCode> {
 }
 
 /// Says what ending the membership does, asks for the reason, and ends it.
-class _End extends ConsumerStatefulWidget {
-  const _End(this.workspaceId, this.person, this.name);
+class MoveEndDialog extends ConsumerStatefulWidget {
+  const MoveEndDialog(this.workspaceId, this.person, this.name, {super.key});
 
   final String workspaceId;
   final MovedPerson person;
   final String name;
 
   @override
-  ConsumerState<_End> createState() => _EndState();
+  ConsumerState<MoveEndDialog> createState() => _MoveEndDialogState();
 }
 
-class _EndState extends ConsumerState<_End> {
+class _MoveEndDialogState extends ConsumerState<MoveEndDialog> {
   final _reason = TextEditingController();
   String? _problem;
   bool _busy = false;
@@ -182,7 +187,9 @@ class _EndState extends ConsumerState<_End> {
   Future<void> _end() async {
     final l10n = context.l10n;
     setState(() => _busy = true);
-    final problem = !await _secondFactor(context, ref) ? l10n.refusalMoveSecondFactor : await guardSave(
+    final problem = ref.read(moveAsksSecondFactorProvider) && !await SecondFactorSheet.ask(context, ref)
+        ? l10n.refusalMoveSecondFactor
+        : await guardSave(
       domain: 'instance',
       message: 'membership of a wrong person not ended',
       action: () => ref.read(endMovedMembershipProvider)(widget.workspaceId, widget.person.memberId, _reason.text.trim()),
@@ -222,7 +229,7 @@ class _EndState extends ConsumerState<_End> {
         ],
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(l10n.commonCancel)),
+        TextButton(key: const ValueKey('move-end-cancel'), onPressed: () => Navigator.of(context).pop(), child: Text(l10n.commonCancel)),
         FilledButton(key: const ValueKey('move-end-submit'), onPressed: _busy ? null : _end, child: Text(l10n.movePeopleEnd)),
       ],
     );

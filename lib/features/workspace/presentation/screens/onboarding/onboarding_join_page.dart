@@ -10,7 +10,7 @@ import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../../core/ui/kit/page_bar.dart';
 import '../../../../../core/ui/wizard_navigation.dart';
-import '../../../../mcp/presentation/widgets/ended_access.dart';
+import '../../widgets/ended_access.dart';
 import '../../widgets/invitation_join_panel.dart';
 
 /// The page of a person who joins.

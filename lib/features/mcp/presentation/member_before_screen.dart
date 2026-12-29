@@ -21,8 +21,8 @@ import '../../../core/ui/kit/page_bar.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../workspace/domain/business_move_people.dart';
 import '../../workspace/presentation/onboarding_handoff.dart';
+import '../../workspace/presentation/widgets/ended_access.dart';
 import '../providers/business_people_providers.dart';
-import 'widgets/ended_access.dart';
 
 /// "I was a member before": takes the own member record with the code of the old server.
 class MemberBeforeScreen extends ConsumerStatefulWidget {

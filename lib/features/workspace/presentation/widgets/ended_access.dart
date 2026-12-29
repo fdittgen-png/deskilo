@@ -6,7 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../providers/business_people_providers.dart';
+import '../../providers/ended_access_provider.dart';
 
 /// One line for each business that ended a membership of the reader; nothing at all otherwise.
 class EndedAccess extends ConsumerWidget {
@@ -14,7 +14,7 @@ class EndedAccess extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final names = ref.watch(endedAccessProvider).value ?? const <String>[];
+    final names = ref.watch(endedAccessProvider).value ?? const <String>[]; // empty-ok: a notice that is not read yet holds up no page
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

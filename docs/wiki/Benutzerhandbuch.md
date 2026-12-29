@@ -7632,6 +7632,10 @@ Ihr Betrieb kam von einem anderen Server hierher. Mit dem Code vom alten Server 
 
 Mussten Sie vor dem Umzug noch aufgenommen werden, warten Sie hier weiter. Nach zehn falschen Codes in einer Stunde müssen Sie eine Stunde warten. Eine pausierte Mitgliedschaft hat keinen Code: Fragen Sie den Inhaber.
 
+**Wenn der Betrieb Ihnen selbst einen Code gegeben hat,** geben Sie ihn an derselben Stelle ein. Er gilt sieben Tage. Damit sind Sie wieder Mitglied, aber Ihre Sterne, Favoriten und anderes Persönliches warten: Geben Sie hier auch Ihren Code des alten Servers ein, dann kommen sie dazu.
+
+Wenn eine Seite sagt, dass der Betrieb diese Mitgliedschaft beendet hat, und Sie das für einen Irrtum halten, fragen Sie den Betrieb.
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Öffentliche Workspace-Seite
 

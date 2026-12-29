@@ -7632,6 +7632,10 @@ La sua attività è arrivata su questo server da un altro. Con il codice del vec
 
 Se prima del trasferimento doveva ancora essere ammesso, continua ad attendere qui. Dopo dieci codici sbagliati in un’ora deve aspettare un’ora. Un’iscrizione in pausa non ha codice: chieda al titolare.
 
+**Se è l’attività stessa ad averle dato un codice,** lo scriva nello stesso punto. Vale sette giorni. Con esso è di nuovo membro, ma le sue stelle, i suoi preferiti e altre cose personali attendono: scriva qui anche il suo codice del vecchio server, e arrivano anche loro.
+
+Se una pagina dice che l’attività ha terminato questa iscrizione e pensa che sia un errore, chieda all’attività.
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Pagina pubblica dello spazio
 

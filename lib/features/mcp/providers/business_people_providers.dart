@@ -75,18 +75,3 @@ final makeOwnerCodeProvider = Provider<Future<OwnerCode> Function(String workspa
 final endMovedMembershipProvider = Provider<Future<void> Function(String workspaceId, String memberId, String reason)>(
   (ref) => (workspaceId, memberId, reason) => ref.read(businessMoveRepositoryProvider).endMembership(workspaceId, memberId, reason),
 );
-
-/// The businesses that ended a membership of the signed-in person after a move. Nothing when this server cannot say it: the notice is
-/// no reason to hold up a page.
-final endedAccessProvider = FutureProvider.autoDispose<List<String>>(
-  (ref) async {
-    try {
-      return await ref.watch(businessMoveRepositoryProvider).endedAccess();
-    } on Object catch (error, st) {
-      TraceLogger.instance.log(TraceLevel.info, 'instance', 'ended memberships not read', error: error, stackTrace: st);
-      return const [];
-    }
-  },
-  retry: (_, _) => null,
-  name: 'endedAccessProvider',
-);

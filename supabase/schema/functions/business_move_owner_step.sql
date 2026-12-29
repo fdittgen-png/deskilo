@@ -9,6 +9,7 @@ AS $function$
 declare
   v_main uuid; v_rooms uuid[]; v_reason text;
 begin
+  if auth.uid() is null then perform public.refuse('DKN01', null, 'sign in first'); end if;
   -- an assistant acts for the owner and is not the owner
   if public.mcp_is_delegated() then
     perform public.refuse('DKR27', jsonb_build_object('reason', 'not_owner'), 'only the owner lets people in and ends a membership');

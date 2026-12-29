@@ -414,6 +414,19 @@ Un negocio puede ir entero a otro servidor DesKilo, con todo lo que contiene. El
 
 Un negocio con miembros aún no se traslada.
 
+**Cuando alguien no puede leer un código en el servidor anterior**
+
+En la página **Trasladar a otro servidor** el propietario ve a las personas del negocio y quién ha venido. Junto a cada persona que no ha venido está **Código nuevo**. Este código sirve una sola vez, solo para esa persona y durante siete días; uno más reciente lo anula. La aplicación lo muestra una sola vez: entrégueselo usted mismo a la persona, no en un grupo. La persona lo escribe en la misma página **Ya era miembro**. La lista indica que ha venido sin un código del servidor anterior. Las estrellas, los favoritos y otras cosas personales esperan hasta que la persona escriba también su código del servidor anterior.
+
+**Cuando ha venido la persona equivocada**
+
+1. Pulse **Terminar la afiliación** junto a esa persona. Es posible durante treinta días después de su llegada.
+2. Lea lo que ocurre: la cuenta pierde el negocio de inmediato, en todos los dispositivos y para todos los asistentes. También termina lo que había conectado, como dispositivos, invitaciones enviadas y las credenciales de la ficha del miembro. Cree credenciales nuevas para la persona correcta.
+3. Escriba el motivo. Queda en el historial debajo de la lista.
+4. Cree un código nuevo para la persona correcta. Los códigos anteriores de esta ficha no vuelven a servir, y lo personal del servidor anterior no volverá nunca.
+
+**Otra persona tiene el código de esta persona** junto a un nombre significa que otra cuenta ha escrito el código correcto del servidor anterior. Pregunte quién ha venido y termine la afiliación si era la persona equivocada.
+
 **Véase también:** [Los pasos del propietario](Guia-de-usuario#trasladar-un-negocio-a-otro-servidor)
 
 <!-- anchor: setup.place.overview -->
