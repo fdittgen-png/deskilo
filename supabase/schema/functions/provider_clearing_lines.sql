@@ -13,7 +13,7 @@ declare
 begin
   if p_paid > 0 then
     for e in select * from jsonb_array_elements(coalesce(p_split, '[]'::jsonb)) loop
-      v_clearing := v_clearing || public.posting_line(p_issuer_site_id, 'clearing', e ->> 'provider', p_day,
+      v_clearing := v_clearing || public.posting_line(p_issuer_site_id, coalesce(e ->> 'role', 'clearing'), e ->> 'provider', p_day,
                                                       (e ->> 'cents')::bigint, true);
       v_rest := v_rest - (e ->> 'cents')::bigint;
     end loop;

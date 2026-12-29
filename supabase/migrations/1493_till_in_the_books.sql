@@ -1,0 +1,407 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
+-- risk: transforming
+-- apps: additive
+-- (one column on book_periods; one new function for apps, till_sales_not_in_books_v1; helpers; compute_postings,
+--  invoice_receipts, provider_clearing_lines, period_check_v1 and book_role_account_type patched)
+--
+-- What is sold at the till stands in the books.
+--   * A closed day at the till is one entry per day it holds receipts of, numbered with the day close. A till without
+--     sessions has no close: its sales are posted once the day is over in the business's own time.
+--   * A correction and money given back another way than cash are entries of their own, on the day they were made.
+--   * The cash of an invoice paid at the till is posted to cash and the rest to the card receipts, no longer to the bank.
+--   * Three roles: cash, card_receipts and cash_difference. Each is asked for only by an entry that needs it.
+--   * A period that is closed when this file runs keeps what was filed: no till in it, and its invoices on the bank.
+-- compute_postings: 1 declaration and 2 statements are added around the block of the documents without an issuer.
+
+create or replace function pg_temp.anchor_replace(p_def text, p_old text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if p_def is null or (length(p_def) - length(replace(p_def, p_old, ''))) <> length(p_old) then
+    raise exception 'anchor not found once: %', left(p_old, 80) using errcode = 'DKN02';
+  end if;
+  return replace(p_def, p_old, p_new);
+end;
+$f$;
+
+-- ── the mark on the periods closed before the till stood in the books ────
+do $mark$
+begin
+  if not exists (select 1 from information_schema.columns c
+                  where c.table_schema = 'public' and c.table_name = 'book_periods' and c.column_name = 'till_left_out') then
+    -- audience: all row readers (what a closed period leaves out is as readable as the period)
+    alter table public.book_periods add column till_left_out boolean not null default false;
+    -- The stamp of the system columns rests meanwhile: nobody changed these periods.
+    alter table public.book_periods disable trigger zz_system_columns_stamp;
+    update public.book_periods set till_left_out = true where reopened_at is null;
+    alter table public.book_periods enable trigger zz_system_columns_stamp;
+  end if;
+end
+$mark$;
+comment on column public.book_periods.till_left_out is
+  'True for a period closed while the books knew nothing of the till: its sales stay out of the books and its invoices paid in cash stay on the bank, until it is reopened. Never set on a period closed later.';
+
+-- ── the three roles ──────────────────────────────────────────────────────
+alter table public.book_mappings drop constraint book_mappings_role_check;
+alter table public.book_mappings add constraint book_mappings_role_check check (role ~
+  '^(customers|suppliers|revenue|revenue_goods|other_income|bank|cash|card_receipts|cash_difference|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$');
+do $patch$
+begin
+  execute pg_temp.anchor_replace(pg_get_functiondef('public.book_role_account_type(text)'::regprocedure),
+    $a$      when 'bank' then 'asset'
+$a$, $n$      when 'bank' then 'asset'
+      when 'cash' then 'asset'
+      when 'card_receipts' then 'asset'
+      when 'cash_difference' then 'expense'
+$n$);
+end
+$patch$;
+
+-- ── days ─────────────────────────────────────────────────────────────────
+-- Whether a day lies in a period that was closed before the till stood in the books and was not reopened since.
+create or replace function public.till_day_left_out(p_workspace_id uuid, p_day date)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select exists (select 1 from public.book_periods bp
+                  where bp.workspace_id = p_workspace_id and bp.till_left_out and bp.reopened_at is null
+                    and p_day between bp.period_from and bp.period_to);
+$fn$;
+
+-- The day an entry of the till is booked on: its own day, or, where the books of that day were closed before the entry
+-- became final, the day it became final. A closed period never changes, and a later closing moves nothing.
+create or replace function public.till_book_day(p_workspace_id uuid, p_day date, p_final_at timestamptz, p_tz text)
+returns date language sql stable security definer set search_path = public as $fn$
+  with shut as (
+    select bp.period_from, bp.period_to from public.book_periods bp
+     where bp.workspace_id = p_workspace_id and bp.reopened_at is null and bp.closed_at < p_final_at
+  ), late as (select greatest((p_final_at at time zone p_tz)::date, p_day) as day)
+  select case when not exists (select 1 from shut where p_day between period_from and period_to) then p_day
+              else coalesce((select max(s.period_to) + 1 from shut s where late.day between s.period_from and s.period_to), late.day) end
+    from late;
+$fn$;
+
+-- The sales and corrections of the till, each with its own day, the till it belongs to and the moment it became final for
+-- the books: the close of its day, or the end of the day for a till without sessions. No moment: not final yet.
+create or replace function public.till_book_receipts(p_workspace_id uuid, p_tz text)
+returns table (id uuid, kind text, number text, currency text, finalized_at timestamptz, day date, total_minor bigint, sale_id uuid,
+               session_id uuid, till_name text, site_id uuid, close_id uuid, final_at timestamptz, left_out boolean)
+language sql stable security definer set search_path = public as $fn$
+  select r.id, r.kind, r.number, r.currency, r.finalized_at, d.day, r.total_minor, coalesce(o.id, r.id), s.id, t.name, t.site_id, c.id,
+         case when f.at is not null then greatest(f.at, r.finalized_at) end,
+         f.at is null or public.till_day_left_out(p_workspace_id, d.day)
+    from public.counter_receipts r
+    left join public.counter_receipts o on o.workspace_id = r.workspace_id and o.id = r.corrects_receipt_id
+    left join public.counter_till_sessions s on s.workspace_id = r.workspace_id and s.id = coalesce(r.till_session_id, o.till_session_id)
+    left join public.counter_tills t on t.workspace_id = r.workspace_id and t.id = s.till_id
+    left join public.counter_day_closes c on c.workspace_id = r.workspace_id and c.id = s.day_close_id
+    cross join lateral (select (r.finalized_at at time zone p_tz)::date as day,
+                               ((coalesce(o.finalized_at, r.finalized_at) at time zone p_tz)::date + 1)::timestamp at time zone p_tz as over) d
+    cross join lateral (select case when s.id is not null then c.created_datetime when d.over <= now() then d.over end as at) f
+   where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind in ('sale', 'correction');
+$fn$;
+
+-- ── an invoice paid at the till ──────────────────────────────────────────
+-- Whose card receipts a tender belongs to: the provider that took the card, other for any other way, nothing for cash.
+create or replace function public.till_tender_qualifier(p_kind text, p_provider text)
+returns text language sql immutable set search_path = public as $fn$
+  select case when p_kind = 'other' then 'other' when p_kind = 'card' then nullif(p_provider, '') end;
+$fn$;
+
+-- What of one share of a payment was cash and what came another way, as parts provider_clearing_lines takes. The tenders
+-- are laid end to end and the share takes its stretch of them, so the shares of a grouping add up to the cent.
+create or replace function public.till_receipt_split(p_workspace_id uuid, p_payer_id uuid, p_ledger_id uuid, p_day date, p_from bigint, p_cents bigint)
+returns jsonb language sql stable security definer set search_path = public as $fn$
+  select coalesce(jsonb_agg(jsonb_build_object('role', case when x.kind = 'cash' then 'cash' else 'card_receipts' end,
+                                               'provider', x.qualifier, 'cents', x.cents) order by x.part), '[]'::jsonb)
+    from (select t.part, t.kind, public.till_tender_qualifier(t.kind, t.provider_key) as qualifier,
+                 least(p_from + p_cents, sum(t.amount_minor) over w) - greatest(p_from, sum(t.amount_minor) over w - t.amount_minor) as cents
+            from public.counter_receipts r
+            join public.counter_tenders t on t.workspace_id = r.workspace_id and t.receipt_id = r.id and t.state = 'accepted'
+           where r.workspace_id = p_workspace_id and r.kind = 'payment' and r.state = 'finalized' and r.corrects_receipt_id is null
+             and r.source_ref = p_payer_id::text and r.frozen #>> '{settles,ledger_id}' = p_ledger_id::text
+          window w as (order by t.part)) x
+   where x.cents > 0 and not public.till_day_left_out(p_workspace_id, p_day);
+$fn$;
+
+do $patch$
+begin
+  execute pg_temp.anchor_replace(pg_get_functiondef('public.provider_clearing_lines(uuid, date, bigint, jsonb)'::regprocedure),
+    $a$public.posting_line(p_issuer_site_id, 'clearing', e ->> 'provider'$a$,
+    $n$public.posting_line(p_issuer_site_id, coalesce(e ->> 'role', 'clearing'), e ->> 'provider'$n$);
+  execute pg_temp.anchor_replace(pg_get_functiondef('public.invoice_receipts(uuid, date, date)'::regprocedure),
+    $a$'cents', h.cents)) else '[]'::jsonb end as clearing,$a$,
+    $n$'cents', h.cents))
+                -- paid at the till: the cash and the card receipts, also for a grouping
+                when s.payment_ledger_id is not null then public.till_receipt_split(p_workspace_id, h.payer_id, s.payment_ledger_id, s.day,
+                  (sum(h.cents + h.over_cents) over (partition by h.payer_id, h."position" order by h.invoice_id) - h.cents - h.over_cents)::bigint,
+                  h.cents + h.over_cents)
+                else '[]'::jsonb end as clearing,$n$);
+end
+$patch$;
+
+-- ── the entries of the till ──────────────────────────────────────────────
+-- The entries of one issuer between two days. 'entries' are the issuer's own; 'unissued' are those of a till without a
+-- site on the days on which nobody answers for documents without one: compute_postings counts and names them.
+create or replace function public.till_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_country text,
+                                                p_tz text, p_currency text, p_unassigned boolean, p_unissued datemultirange)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  e record;
+  a record;
+  v_lines jsonb;
+  v_entry jsonb;
+  v_grp text;
+  v_entries jsonb[] := '{}';
+  v_loose jsonb[] := '{}';
+begin
+  if not exists (select 1 from public.counter_receipts r where r.workspace_id = p_workspace_id)
+     and not exists (select 1 from public.counter_day_closes c where c.workspace_id = p_workspace_id) then
+    return '{"entries": [], "unissued": []}'::jsonb;
+  end if;
+  for e in
+    with receipts as materialized (
+      select r.*, r.site_id is null as loose from public.till_book_receipts(p_workspace_id, p_tz) r
+       where not r.left_out and (r.site_id = p_issuer_site_id or (r.site_id is null and p_unassigned))
+    ), sessions as materialized (
+      select s.*, t.site_id is null as loose, c.id as close_id, c.number, c.business_date, c.created_datetime as final_at
+        from public.counter_till_sessions s
+        join public.counter_tills t on t.workspace_id = s.workspace_id and t.id = s.till_id
+        join public.counter_day_closes c on c.workspace_id = s.workspace_id and c.id = s.day_close_id
+       where s.workspace_id = p_workspace_id and (t.site_id = p_issuer_site_id or (t.site_id is null and p_unassigned))
+    ), sales as materialized (
+      -- the document of a till without sessions is the first receipt of its day
+      select r.*, coalesce(r.close_id, first_value(r.id) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc,
+             coalesce(c.number, first_value(r.number) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc_number
+        from receipts r left join public.counter_day_closes c on c.id = r.close_id where r.kind = 'sale'
+    ), moves (doc, number, final_at, loose, day, currency, n, role, qualifier, amount) as (
+      -- money of the drawer: debit above zero
+      select x.doc, x.doc_number, x.final_at, x.loose, x.day, x.currency, case when t.kind = 'cash' then 1 else 2 end,
+             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, public.till_tender_qualifier(t.kind, t.provider_key), t.amount_minor
+        from sales x join public.counter_tenders t on t.workspace_id = p_workspace_id and t.receipt_id = x.id and t.state = 'accepted'
+      union all
+      select s.close_id, s.number, s.final_at, s.loose, m.day, p_currency, m.n, v.role, v.qualifier, v.amount
+        from sessions s
+        cross join lateral (
+          select (f.created_datetime at time zone p_tz)::date as day, 4 as n, 'customers' as role, null::text as qualifier, f.amount_minor as amount
+            from public.counter_refunds f where f.workspace_id = p_workspace_id and f.till_session_id = s.id and f.kind = 'cash'
+          union all
+          select (k.created_datetime at time zone p_tz)::date, 5,
+                 case when k.kind = 'paid_out' and pd.id is not null then case when pd.kind = 'member_receipt' then 'customers' else 'suppliers' end
+                      when k.kind = 'paid_out' and k.reason = 'expense' then 'expenses' else 'clearing' end,
+                 case when pd.id is null and not (k.kind = 'paid_out' and k.reason = 'expense') then k.reason end,
+                 case when k.kind = 'paid_out' then k.amount_minor else -k.amount_minor end
+            from public.counter_cash_entries k left join public.purchase_documents pd on pd.workspace_id = k.workspace_id and pd.id = k.purchase_document_id
+           where k.workspace_id = p_workspace_id and k.session_id = s.id
+          union all
+          select s.business_date, 6, 'clearing', 'refused_sale', -(o.cash_given_minor - o.change_minor)
+            from public.counter_offline_sales o where o.workspace_id = p_workspace_id and o.till_session_id = s.id and o.state = 'refused'
+          union all select s.business_date, 7, 'cash_difference', null, -s.difference_minor
+          union all select s.business_date, 8, 'clearing', 'cash_deposit', s.banked_minor) m
+        -- every such movement has its other side in the drawer
+        cross join lateral (values (m.role, m.qualifier, m.amount), ('cash', null, -m.amount)) v(role, qualifier, amount)
+       where m.amount <> 0
+    ), sold as (
+      select x.doc, x.doc_number as number, x.final_at, x.loose, x.day, x.currency, (l.frozen ->> 'vat_percent')::numeric as percent,
+             coalesce(nullif(l.frozen ->> 'vat_category', ''), 'S') as category, l.net_minor as net, l.tax_minor as vat,
+             coalesce(l.frozen #>> '{commercial,supply}', l.frozen ->> 'supply') = 'goods' as goods
+        from sales x join public.counter_receipt_lines l on l.workspace_id = p_workspace_id and l.receipt_id = x.id
+    ), parts (doc, number, final_at, loose, day, currency, part) as (
+      select g.doc, g.number, g.final_at, g.loose, g.day, g.currency,
+             jsonb_build_object('n', g.n, 'role', g.role, 'qualifier', g.qualifier, 'amount', sum(g.amount))
+        from moves g group by g.doc, g.number, g.final_at, g.loose, g.day, g.currency, g.n, g.role, g.qualifier having sum(g.amount) <> 0
+      union all
+      select g.doc, g.number, g.final_at, g.loose, g.day, g.currency,
+             jsonb_build_object('n', 3, 'percent', g.percent, 'category', g.category, 'net', sum(g.net), 'vat', sum(g.vat),
+                                'goods_net', coalesce(sum(g.net) filter (where g.goods), 0), 'goods_vat', coalesce(sum(g.vat) filter (where g.goods), 0))
+        from sold g group by g.doc, g.number, g.final_at, g.loose, g.day, g.currency, g.percent, g.category
+      union all
+      -- a sale whose tenders do not reach its total leaves the rest owed
+      select g.doc, g.number, g.final_at, g.loose, g.day, g.currency, jsonb_build_object('n', 9, 'role', 'customers', 'amount', sum(g.amount))
+        from (select s.doc, s.number, s.final_at, s.loose, s.day, s.currency, s.net + s.vat as amount from sold s
+              union all select m.doc, m.number, m.final_at, m.loose, m.day, m.currency, -m.amount from moves m) g
+       group by g.doc, g.number, g.final_at, g.loose, g.day, g.currency having sum(g.amount) <> 0
+    ), days as (
+      select p.doc, p.number, p.loose, p.day, p.currency, max(p.final_at) as final_at,
+             jsonb_agg(p.part order by (p.part ->> 'n')::int, (p.part ->> 'percent')::numeric desc nulls last, p.part ->> 'category' collate "C",
+                       p.part ->> 'role' collate "C" = 'cash', p.part ->> 'role' collate "C", p.part ->> 'qualifier' collate "C") as parts
+        from parts p group by p.doc, p.number, p.loose, p.day, p.currency
+    )
+    select 'till_day' as kind, d.doc, d.number, d.loose, d.day, public.till_book_day(p_workspace_id, d.day, d.final_at, p_tz) as book_day, d.currency, d.parts,
+           row_number() over (partition by d.doc order by d.day, d.currency, d.loose) as part,
+           (select jsonb_build_object('first', (array_agg(x.number order by x.finalized_at, x.number collate "C"))[1],
+                                      'last', (array_agg(x.number order by x.finalized_at desc, x.number collate "C" desc))[1], 'count', count(*))
+              from sales x where x.doc = d.doc and x.day = d.day and x.currency = d.currency and x.loose = d.loose having count(*) > 0) as receipts
+      from days d
+    union all
+    -- a correction lowers revenue and tax and leaves the money owed, on the day it was made
+    select 'till_correction', r.id, r.number, r.loose, r.day, public.till_book_day(p_workspace_id, r.day, r.final_at, p_tz), r.currency,
+           (select jsonb_agg(g.part order by g.percent desc nulls last, g.category collate "C")
+              from (select (l.frozen ->> 'vat_percent')::numeric as percent, coalesce(nullif(l.frozen ->> 'vat_category', ''), 'S') as category,
+                           jsonb_build_object('percent', (l.frozen ->> 'vat_percent')::numeric, 'category', coalesce(nullif(l.frozen ->> 'vat_category', ''), 'S'),
+                             'net', -sum(l.net_minor), 'vat', -sum(l.tax_minor),
+                             'goods_net', -coalesce(sum(l.net_minor) filter (where coalesce(l.frozen #>> '{commercial,supply}', l.frozen ->> 'supply') = 'goods'), 0),
+                             'goods_vat', -coalesce(sum(l.tax_minor) filter (where coalesce(l.frozen #>> '{commercial,supply}', l.frozen ->> 'supply') = 'goods'), 0)) as part
+                      from public.counter_receipt_lines l where l.workspace_id = p_workspace_id and l.receipt_id = r.id group by 1, 2) g)
+             || jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', -r.total_minor)), 1, null
+      from receipts r where r.kind = 'correction'
+    union all
+    -- money given back outside a session: another way than cash, or from a drawer that is not counted
+    select 'till_refund', f.id, k.number, t.site_id is null, y.day, public.till_book_day(p_workspace_id, y.day, f.created_datetime, p_tz), k.currency,
+           jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', f.amount_minor),
+             jsonb_build_object('role', case when f.kind = 'cash' then 'cash' else 'card_receipts' end, 'amount', -f.amount_minor,
+               'qualifier', case when f.kind <> 'cash' then coalesce((select public.till_tender_qualifier(x.kind, x.provider_key) from public.counter_tenders x
+                  where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card' order by x.part limit 1), 'other') end)), 1, null
+      from public.counter_refunds f
+      join public.counter_receipts k on k.workspace_id = f.workspace_id and k.id = f.receipt_id
+      join public.counter_receipts o on o.workspace_id = k.workspace_id and o.id = k.corrects_receipt_id
+      left join public.counter_till_sessions s on s.workspace_id = o.workspace_id and s.id = o.till_session_id
+      left join public.counter_tills t on t.workspace_id = s.workspace_id and t.id = s.till_id
+      cross join lateral (select (f.created_datetime at time zone p_tz)::date as day) y
+     where f.workspace_id = p_workspace_id and (f.kind <> 'cash' or f.till_session_id is null)
+       and (t.site_id = p_issuer_site_id or (t.site_id is null and p_unassigned))
+    union all
+    -- An invoice paid at the till and paid back there stands nowhere among the payments any more: the money came in on
+    -- the one day and left on the other. A payment that stands is an entry of the invoice's receipts.
+    select case when y.back then 'till_payment_reversed' else 'till_payment' end, i.id, y.number, i.site_id is null, y.day, y.day, i.currency,
+           (select jsonb_agg(jsonb_build_object('role', case when x.kind = 'cash' then 'cash' else 'card_receipts' end, 'qualifier',
+                               public.till_tender_qualifier(x.kind, x.provider_key), 'amount', case when y.back then -x.amount_minor else x.amount_minor end) order by x.part)
+              from public.counter_tenders x where x.workspace_id = p_workspace_id and x.receipt_id = v.payment_receipt_id and x.state = 'accepted')
+             || jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', case when y.back then v.amount_minor else -v.amount_minor end)), 1, null
+      from public.counter_payment_reversals v
+      join public.invoices i on i.id = v.invoice_id
+      join public.counter_receipts p on p.id = v.payment_receipt_id
+      join public.counter_receipts b on b.id = v.reversal_receipt_id
+      cross join lateral (values (false, p.number, (p.finalized_at at time zone p_tz)::date), (true, b.number, (b.finalized_at at time zone p_tz)::date)) y(back, number, day)
+     where v.workspace_id = p_workspace_id and i.voided_at is null and (i.site_id = p_issuer_site_id or (i.site_id is null and p_unassigned))
+       and not public.till_day_left_out(p_workspace_id, (p.finalized_at at time zone p_tz)::date)
+     order by 6, 1, 3, 9
+  loop
+    if e.book_day not between p_from and p_to or public.till_day_left_out(p_workspace_id, e.day) then continue; end if;
+    v_lines := '[]'::jsonb;
+    for a in select x.p from jsonb_array_elements(e.parts) with ordinality x(p, n) order by x.n loop
+      if a.p ? 'net' then
+        v_grp := nullif(public.posting_rate_group(p_country, (a.p ->> 'percent')::numeric, a.p ->> 'category', e.day), '');
+        v_lines := v_lines || public.posting_sale_lines(p_issuer_site_id, e.book_day, v_grp, (a.p ->> 'net')::bigint, (a.p ->> 'vat')::bigint, 'vat_output',
+          jsonb_build_object('net', a.p -> 'goods_net', 'vat', a.p -> 'goods_vat'));
+      else
+        v_lines := v_lines || public.posting_line(p_issuer_site_id, a.p ->> 'role', a.p ->> 'qualifier', e.book_day, (a.p ->> 'amount')::bigint, true);
+      end if;
+    end loop;
+    if v_lines = '[]'::jsonb then continue; end if;
+    v_entry := public.posting_entry(case when e.kind like 'till_payment%' then 'bank' else 'other' end, e.kind, e.book_day, e.doc, e.number, e.currency, v_lines) -> 0;
+    if e.part > 1 then v_entry := v_entry || jsonb_build_object('part', e.part); end if;
+    if e.receipts is not null then v_entry := v_entry || jsonb_build_object('receipts', e.receipts); end if;
+    -- booked later than it was sold: the entry says when that was
+    if e.book_day <> e.day then v_entry := v_entry || jsonb_build_object('sold_on', e.day); end if;
+    if e.loose and e.book_day <@ p_unissued then v_loose := array_append(v_loose, v_entry); else v_entries := array_append(v_entries, v_entry); end if;
+  end loop;
+  return jsonb_build_object('entries', to_jsonb(v_entries), 'unissued', to_jsonb(v_loose));
+end;
+$fn$;
+
+do $patch$
+declare
+  v_def text := pg_get_functiondef('public.compute_postings(uuid, uuid, date, date)'::regprocedure);
+begin
+  v_def := pg_temp.anchor_replace(v_def, $a$  v_unissued datemultirange := '{}';
+begin$a$, $n$  v_unissued datemultirange := '{}';
+  v_till jsonb; -- the entries of the till, the issuer's own and those without an issuer
+begin$n$);
+  v_def := pg_temp.anchor_replace(v_def, $a$  if not isempty(v_unissued) then
+    select coalesce(array_agg(e.p$a$, $n$  v_till := public.till_postings(p_workspace_id, p_issuer_site_id, p_from, p_to, v_country, v_tz, v_space, v_default, v_unissued);
+  v_postings := v_postings || array(select x.e from jsonb_array_elements(v_till -> 'unissued') with ordinality x(e, n) order by x.n);
+  if not isempty(v_unissued) then
+    select coalesce(array_agg(e.p$n$);
+  v_def := pg_temp.anchor_replace(v_def, $a$  v_converted := '{}';
+  for v_entry in$a$, $n$  v_postings := v_postings || array(select x.e from jsonb_array_elements(v_till -> 'entries') with ordinality x(e, n) order by x.n);
+  v_converted := '{}';
+  for v_entry in$n$);
+  execute v_def;
+end
+$patch$;
+
+-- ── what the books still leave out ───────────────────────────────────────
+-- The till's sales and corrections of a period that stand in no entry: days not closed yet, and periods closed before the
+-- till stood in the books. till_sales_left_out_v1 goes on counting all of them, for the returns and for installed apps.
+create or replace function public.till_sales_not_in_books_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid default null)
+returns table (currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint)
+language plpgsql stable security definer set search_path = public as $fn$
+#variable_conflict use_column
+declare
+  v_tz text;
+  v_unassigned boolean;
+begin
+  -- one of the two rights is enough; without the one, the refusal is about the other
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'exportData') then 'exportData' else 'viewFinances' end,
+    null, 'you may not read the books');
+  if p_from is null or p_to is null or p_to < p_from then
+    raise exception 'a period runs from a day to a later one' using errcode = 'DKN02', detail = 'period';
+  end if;
+  if p_issuer_site_id is not null and not exists (select 1 from public.sites s where s.id = p_issuer_site_id and s.workspace_id = p_workspace_id) then
+    raise exception 'unknown issuer' using errcode = 'DKA03', detail = 'issuer_unknown';
+  end if;
+  select coalesce(nullif(w.timezone, ''), 'UTC') into v_tz from public.workspaces w where w.id = p_workspace_id;
+  v_unassigned := p_issuer_site_id is not null and public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
+  return query
+    select r.currency,
+           count(*) filter (where r.kind = 'sale'), coalesce(sum(r.total_minor) filter (where r.kind = 'sale'), 0)::bigint,
+           count(*) filter (where r.kind = 'correction'), coalesce(sum(r.total_minor) filter (where r.kind = 'correction'), 0)::bigint
+      from public.till_book_receipts(p_workspace_id, v_tz) r
+     where r.left_out and r.day between p_from and p_to
+       and (p_issuer_site_id is null or r.site_id = p_issuer_site_id or (r.site_id is null and v_unassigned))
+     group by r.currency
+     order by r.currency;
+end;
+$fn$;
+
+-- ── the check of a period ────────────────────────────────────────────────
+-- The days at a till that are not closed, as differences, and the entries of a session over midnight, whose close bears
+-- another date than their sales, as known points.
+create or replace function public.period_check_till(p_section jsonb, p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_tz text)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_unassigned boolean := public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
+  v_open jsonb;
+  v_two jsonb;
+begin
+  with mine as materialized (
+    select r.* from public.till_book_receipts(p_workspace_id, p_tz) r
+     where r.kind = 'sale' and r.session_id is not null and r.day between p_from and p_to
+       and (r.site_id = p_issuer_site_id or (r.site_id is null and v_unassigned))
+  )
+  select (select jsonb_agg(jsonb_build_object('reason', 'till_day_open', 'day', g.day, 'till', g.till_name, 'count', g.n, 'currency', g.currency, 'total_cents', g.total)
+                           order by g.day, g.till_name collate "C", g.currency)
+            from (select m.day, m.till_name, m.currency, count(*) as n, sum(m.total_minor)::bigint as total from mine m
+                   where m.close_id is null and not public.till_day_left_out(p_workspace_id, m.day) group by 1, 2, 3) g),
+         (select jsonb_agg(jsonb_build_object('reason', 'till_day_other_date', 'number', g.number, 'day', g.day, 'close_day', g.business_date) order by g.day, g.number collate "C")
+            from (select distinct c.number, m.day, c.business_date from mine m join public.counter_day_closes c on c.id = m.close_id
+                   where c.business_date <> m.day and not m.left_out) g)
+    into v_open, v_two;
+  if v_open is not null then
+    p_section := p_section || jsonb_build_object('state', 'differences', 'differences', (p_section -> 'differences') || v_open);
+  end if;
+  if v_two is not null then
+    p_section := p_section || jsonb_build_object('known', (p_section -> 'known') || v_two);
+  end if;
+  return p_section;
+end;
+$fn$;
+do $patch$
+begin
+  execute pg_temp.anchor_replace(pg_get_functiondef('public.period_check_v1(uuid, uuid, date, date)'::regprocedure),
+    $a$public.period_check_postings(p_workspace_id, p_issuer_site_id, p_from, p_to, v_tz, v_utc_days)$a$,
+    $n$public.period_check_till(public.period_check_postings(p_workspace_id, p_issuer_site_id, p_from, p_to, v_tz, v_utc_days),
+                                                          p_workspace_id, p_issuer_site_id, p_from, p_to, v_tz)$n$);
+end
+$patch$;
+
+revoke all on function public.till_day_left_out(uuid, date) from public, anon, authenticated;
+revoke all on function public.till_book_day(uuid, date, timestamptz, text) from public, anon, authenticated;
+revoke all on function public.till_book_receipts(uuid, text) from public, anon, authenticated;
+revoke all on function public.till_receipt_split(uuid, uuid, uuid, date, bigint, bigint) from public, anon, authenticated;
+revoke all on function public.till_tender_qualifier(text, text) from public, anon, authenticated;
+revoke all on function public.till_postings(uuid, uuid, date, date, text, text, text, boolean, datemultirange) from public, anon, authenticated;
+revoke all on function public.period_check_till(jsonb, uuid, uuid, date, date, text) from public, anon, authenticated;
+revoke all on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) from public, anon;
+grant execute on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) to authenticated;
+
+select public.set_deskilo_schema_version(1493);
