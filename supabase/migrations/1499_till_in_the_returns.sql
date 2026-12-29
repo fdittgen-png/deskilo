@@ -183,10 +183,11 @@ begin
 end;
 $fn$;
 
--- restates 1425: the question of an app of the last release, which does not say whether it asks for its VAT return or for its French sales
+-- The question of an app of the last release, which does not say whether it asks for its VAT return or for its French sales
 -- report. The answer is the one for the return, which holds the till now: naming those sales as missing would have them added twice. The French
 -- report that app writes holds none of them and is made for one whole month of the business, so for such a month with sales at the till the
 -- question is refused, and the app says that it does not know how many are missing instead of saying nothing.
+-- restates 1425
 create or replace function public.till_sales_left_out_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid default null)
 returns table(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint)
 language plpgsql stable security definer set search_path = public as $fn$
