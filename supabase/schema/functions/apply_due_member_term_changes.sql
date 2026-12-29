@@ -15,7 +15,7 @@ begin
   for v_id in
     select c.id from public.member_term_changes c
      where c.state = 'scheduled' and c.due_on <= public.workspace_today(c.workspace_id)
-       and (p_workspace_id is null or c.workspace_id = p_workspace_id)
+       and ((p_workspace_id is null and not public.business_at_rest(c.workspace_id)) or c.workspace_id = p_workspace_id)
      order by c.workspace_id, c.due_on, c.released_at, c.seq
   loop
     begin

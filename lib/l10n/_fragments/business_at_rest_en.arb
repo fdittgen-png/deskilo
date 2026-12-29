@@ -1,0 +1,262 @@
+{
+  "eventTypeBusinessRest": "Business at rest",
+  "@eventTypeBusinessRest": {
+    "description": "The type name of the notice in the feed that a business was put to rest or goes on."
+  },
+  "refusalBusinessAtRest": "This business is at rest. Nothing is lost, and nothing can be changed until it goes on. Ask the operator of the server.",
+  "@refusalBusinessAtRest": {
+    "description": "Told to a person whose change is refused because the business is at rest."
+  },
+  "eventBusinessRested": "The operator of the server put this business to rest: everything can be read, nothing can be changed until it goes on.",
+  "@eventBusinessRested": {
+    "description": "The notice to those who manage the settings: the operator of the server put the business to rest."
+  },
+  "eventBusinessWoken": "This business goes on again: everything can be changed as before.",
+  "@eventBusinessWoken": {
+    "description": "The notice that the business at rest goes on again."
+  },
+  "@@locale": "en",
+  "businessRestTitle": "At rest",
+  "@businessRestTitle": {
+    "description": "heading of the businesses at rest on the page of the operator"
+  },
+  "businessRestEmpty": "No business is at rest.",
+  "@businessRestEmpty": {
+    "description": "no business is at rest"
+  },
+  "businessRestShow": "Show what is at rest",
+  "@businessRestShow": {
+    "description": "the button that asks for the second factor and then shows the list"
+  },
+  "businessRestLocked": "You see this list after a code from your authenticator app.",
+  "@businessRestLocked": {
+    "description": "why the list is not shown yet"
+  },
+  "businessRestPut": "Put to rest",
+  "@businessRestPut": {
+    "description": "the button and title of the form that puts a business to rest"
+  },
+  "businessRestPutHint": "Everything in it can be read, and nothing can be changed until you wake it.",
+  "@businessRestPutHint": {
+    "description": "what putting a business to rest means"
+  },
+  "businessRestWake": "Wake",
+  "@businessRestWake": {
+    "description": "the button that wakes a business"
+  },
+  "businessRestWakeAsk": "{business} goes on at once, with its test room: people can change things again, and what waited is sent.",
+  "@businessRestWakeAsk": {
+    "description": "asked before a business is woken",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "businessRestSince": "At rest since {date}",
+  "@businessRestSince": {
+    "description": "since when a business rests",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessRestMoving": "It moves to another server",
+  "@businessRestMoving": {
+    "description": "reason: the business moves to another server"
+  },
+  "businessRestArrived": "It arrived from another server",
+  "@businessRestArrived": {
+    "description": "reason: a copy came from another server"
+  },
+  "businessRestOther": "Another reason",
+  "@businessRestOther": {
+    "description": "reason: another one, the note says it"
+  },
+  "businessRestArrivedWhy": "This copy came from another server and has not started. It starts when its move is finished, not by waking it.",
+  "@businessRestArrivedWhy": {
+    "description": "why a copy that arrived cannot be woken"
+  },
+  "businessRestRights": "{count, plural, one{Once somebody left or had data erased meanwhile, on {date}} other{{count} times somebody left or had data erased meanwhile, last on {date}}}",
+  "@businessRestRights": {
+    "description": "how often a person left or was erased meanwhile",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessRestNumber": "Number of the business",
+  "@businessRestNumber": {
+    "description": "the number (id) by which the operator finds a business"
+  },
+  "businessRestNumberHelp": "An owner finds it in the app under Workspace, Business, and copies it for you.",
+  "@businessRestNumberHelp": {
+    "description": "where the number of a business is found"
+  },
+  "businessRestNumberHint": "The operator of your server asks for it, for example before a move to another server.",
+  "@businessRestNumberHint": {
+    "description": "under the number of the business in its settings"
+  },
+  "businessRestLook": "Show business",
+  "@businessRestLook": {
+    "description": "the button that shows the business of the number"
+  },
+  "businessRestWithTest": "Its test room rests with it.",
+  "@businessRestWithTest": {
+    "description": "the business has a test room"
+  },
+  "businessRestNoTest": "It has no test room.",
+  "@businessRestNoTest": {
+    "description": "the business has no test room"
+  },
+  "businessRestAlready": "This business is at rest already.",
+  "@businessRestAlready": {
+    "description": "the business rests already"
+  },
+  "businessRestLeft": "This has to end first. Then show the business again.",
+  "@businessRestLeft": {
+    "description": "heads what is half done"
+  },
+  "businessRestReason": "Why does it rest?",
+  "@businessRestReason": {
+    "description": "heads the choice of a reason"
+  },
+  "businessRestNote": "Note",
+  "@businessRestNote": {
+    "description": "the field of the note"
+  },
+  "businessRestNoteHelp": "Only the operator of the server reads it.",
+  "@businessRestNoteHelp": {
+    "description": "who reads the note"
+  },
+  "businessRestNotDone": "It is not certain that this was done. Look at the list, then try again.",
+  "@businessRestNotDone": {
+    "description": "an act failed for an unknown reason"
+  },
+  "businessRestNotRead": "The business could not be read. Try again.",
+  "@businessRestNotRead": {
+    "description": "the business could not be read"
+  },
+  "businessRestLeftMessage": "{count, plural, one{{count} message is on its way to another server} other{{count} messages are on their way to another server}}",
+  "@businessRestLeftMessage": {
+    "description": "half done: messages to another server",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftEinvoice": "{count, plural, one{{count} e-invoice is handed over and not answered yet} other{{count} e-invoices are handed over and not answered yet}}",
+  "@businessRestLeftEinvoice": {
+    "description": "half done: e-invoices handed over",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftPurchase": "{count, plural, one{{count} purchase order is being sent} other{{count} purchase orders are being sent}}",
+  "@businessRestLeftPurchase": {
+    "description": "half done: purchase orders being sent",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftInvoice": "{count, plural, one{{count} invoice is being sent by e-mail} other{{count} invoices are being sent by e-mail}}",
+  "@businessRestLeftInvoice": {
+    "description": "half done: invoices being sent",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftReminder": "{count, plural, one{{count} reminder is being sent} other{{count} reminders are being sent}}",
+  "@businessRestLeftReminder": {
+    "description": "half done: reminders being sent",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftImport": "{count, plural, one{{count} import is running} other{{count} imports are running}}",
+  "@businessRestLeftImport": {
+    "description": "half done: imports",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftCard": "{count, plural, one{{count} card payment at the till is not finished} other{{count} card payments at the till are not finished}}",
+  "@businessRestLeftCard": {
+    "description": "half done: card payments at the till",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftTill": "{count, plural, one{{count} till is open} other{{count} tills are open}}",
+  "@businessRestLeftTill": {
+    "description": "half done: open tills",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftFetchInvoices": "E-invoices from suppliers are being fetched",
+  "@businessRestLeftFetchInvoices": {
+    "description": "half done: e-invoices being fetched; no number, it says little"
+  },
+  "businessRestLeftCompare": "Payments are being compared with the payment provider",
+  "@businessRestLeftCompare": {
+    "description": "half done: payments being compared with the provider"
+  },
+  "businessRestLeftPayouts": "Payouts of the payment provider are being fetched",
+  "@businessRestLeftPayouts": {
+    "description": "half done: payouts being fetched"
+  },
+  "businessRestLeftUnknown": "{count, plural, one{{count} more thing is not finished. Update the app to read what it is} other{{count} more things are not finished. Update the app to read what they are}}",
+  "@businessRestLeftUnknown": {
+    "description": "half done: a kind this app does not know",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "refusalRestBusy": "The server is busy just now. Nothing was changed. Try again in a moment.",
+  "@refusalRestBusy": {
+    "description": "DKR25, reason busy: somebody was writing for more than two seconds"
+  },
+  "refusalRestUnknown": "There is no business with this number on this server. Paste the whole number.",
+  "@refusalRestUnknown": {
+    "description": "DKR26, reason unknown_business"
+  },
+  "refusalRestHalfDone": "Something of this business is half done and has to end first.",
+  "@refusalRestHalfDone": {
+    "description": "DKR26, reason half_done"
+  },
+  "refusalRestNotAtRest": "This business is not at rest any more.",
+  "@refusalRestNotAtRest": {
+    "description": "DKR26, reason not_at_rest"
+  },
+  "refusalRestNote": "The note is too long. It holds 500 characters.",
+  "@refusalRestNote": {
+    "description": "DKR26, reason note_too_long"
+  },
+  "refusalRestReason": "Say why the business rests.",
+  "@refusalRestReason": {
+    "description": "DKR26, reason reason_missing"
+  }
+}

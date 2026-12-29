@@ -112,6 +112,9 @@ extension EventPayloadValues on WorkspaceEvent {
   /// #4325 -- the e-invoice was prepared and never sent.
   bool get einvoicePreparedOnly => payload['phase'] == 'prepared';
 
+  /// Whether the business goes on again; false when it was put to rest.
+  bool get businessWoken => payload['change'] == 'woken';
+
   /// The WhatsApp group whose link does not work.
   String get whatsappGroupName => payload['name'] as String? ?? '';
 

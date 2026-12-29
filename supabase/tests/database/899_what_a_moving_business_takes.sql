@@ -147,6 +147,7 @@ stays | business_inbox, business_outbox, realtime_deletions, public_availability
 stays | public_workspace_cards, provider_settlement_polls, payment_reconciliation_state | a queue, a limit or a mark of this server
 stays | einvoice_receive_states, workspace_licences, readiness_acknowledgements | a queue, a limit or a mark of this server
 stays | push_endpoints | the address of a device that signed in here
+stays | businesses_at_rest | says who rests on this server; the copy names the state in its manifest
 stays | account_about, account_badge_pins, account_blocks | belongs to a person or an operator, not to one business
 stays | account_contact_settings, account_conversations | belongs to a person or an operator, not to one business
 stays | account_field_audience, account_group_members | belongs to a person or an operator, not to one business

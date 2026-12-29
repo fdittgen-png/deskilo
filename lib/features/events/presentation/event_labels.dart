@@ -19,6 +19,7 @@ String eventTypeLabel(AppLocalizations l10n, EventType type) {
     EventType.stockLow: l10n.eventTypeStockLow,
     EventType.einvoiceOutcomeUnknown: l10n.eventTypeEinvoiceOutcomeUnknown,
     EventType.whatsappLinkBroken: l10n.eventTypeWhatsappLinkBroken,
+    EventType.businessRest: l10n.eventTypeBusinessRest,
     EventType.billingPartyLinkRequested:
         l10n.eventTypeBillingPartyLinkRequested,
     EventType.supplierPartyLink: l10n.eventTypeSupplierPartyLink,

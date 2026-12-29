@@ -52,6 +52,8 @@ export const STATUS: Record<string, number> = {
   unknown_order: 422,
   too_many_lines: 422,
   order_refused: 422,
+  // nothing was taken and nothing is refused: a sender that hears 5xx brings the same message again
+  at_rest: 503,
 };
 
 export interface Deps {

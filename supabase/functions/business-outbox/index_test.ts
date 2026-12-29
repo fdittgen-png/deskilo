@@ -169,3 +169,14 @@ Deno.test("a person agrees: told at once, kept when the answer is lost, refused 
   assertEquals(await agree(() => Promise.resolve(Response.json({ outcome: "environment_differs" })),
     { state: "refused", outcome: "environment_differs", link: "ended" }), [409, { error: "environment_differs", code: "DKR09" }]);
 });
+
+Deno.test("an order for a business at rest on another server waits, and arrives when that business goes on", async () => {
+  let resting = true;
+  const there = () => Promise.resolve(Response.json({ outcome: resting ? "at_rest" : "applied" }, { status: resting ? 503 : 200 }));
+  const first = outbox([message("order")]);
+  assertEquals((await (await handle(post({}, asJob), deps(first.db, there))).json()).sent, { pending: 1 });
+  assertEquals(first.answers.order, { outcome: "no_answer" }, "never a refusal, which would end the order");
+  resting = false;
+  const again = outbox([message("order")]);
+  assertEquals((await (await handle(post({}, asJob), deps(again.db, there))).json()).sent, { delivered: 1 });
+});

@@ -9,12 +9,14 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../../core/instance/instance_jobs.dart';
+import 'business_rest.dart';
 import 'instance_capacity.dart';
 import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
 import 'linked_servers.dart';
 
 export '../../../core/instance/instance_jobs.dart';
+export 'business_rest.dart';
 export 'instance_capacity.dart';
 export 'linked_servers.dart';
 
@@ -164,4 +166,16 @@ abstract interface class InstanceRepository {
 
   /// Stores [servers] as the whole list; only the operator with the second factor may.
   Future<LinkedServers?> setLinkedServers(List<String> servers);
+
+  /// The businesses at rest, for the operator with the second factor only; null from a server that does not say it yet.
+  Future<List<BusinessAtRest>?> businessesAtRest();
+
+  /// The business with the number [business] before it is put to rest; null from a server that does not know this yet.
+  Future<BusinessLook?> lookAtBusiness(String business);
+
+  /// Puts the business [id] and its test room to rest: nobody writes to it until it is woken. [note] is for the operator.
+  Future<void> restBusiness(String id, {required RestReason reason, required String note});
+
+  /// Wakes the business [id] and its test room.
+  Future<void> wakeBusiness(String id);
 }

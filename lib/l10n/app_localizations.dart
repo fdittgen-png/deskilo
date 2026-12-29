@@ -15979,6 +15979,240 @@ abstract class AppLocalizations {
   /// **'E-mail sending, in the business settings'**
   String get businessMailSenderWhere;
 
+  /// the business rests already
+  ///
+  /// In en, this message translates to:
+  /// **'This business is at rest already.'**
+  String get businessRestAlready;
+
+  /// reason: a copy came from another server
+  ///
+  /// In en, this message translates to:
+  /// **'It arrived from another server'**
+  String get businessRestArrived;
+
+  /// why a copy that arrived cannot be woken
+  ///
+  /// In en, this message translates to:
+  /// **'This copy came from another server and has not started. It starts when its move is finished, not by waking it.'**
+  String get businessRestArrivedWhy;
+
+  /// no business is at rest
+  ///
+  /// In en, this message translates to:
+  /// **'No business is at rest.'**
+  String get businessRestEmpty;
+
+  /// heads what is half done
+  ///
+  /// In en, this message translates to:
+  /// **'This has to end first. Then show the business again.'**
+  String get businessRestLeft;
+
+  /// half done: card payments at the till
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} card payment at the till is not finished} other{{count} card payments at the till are not finished}}'**
+  String businessRestLeftCard(int count);
+
+  /// half done: payments being compared with the provider
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are being compared with the payment provider'**
+  String get businessRestLeftCompare;
+
+  /// half done: e-invoices handed over
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} e-invoice is handed over and not answered yet} other{{count} e-invoices are handed over and not answered yet}}'**
+  String businessRestLeftEinvoice(int count);
+
+  /// half done: e-invoices being fetched; no number, it says little
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoices from suppliers are being fetched'**
+  String get businessRestLeftFetchInvoices;
+
+  /// half done: imports
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} import is running} other{{count} imports are running}}'**
+  String businessRestLeftImport(int count);
+
+  /// half done: invoices being sent
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice is being sent by e-mail} other{{count} invoices are being sent by e-mail}}'**
+  String businessRestLeftInvoice(int count);
+
+  /// half done: messages to another server
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} message is on its way to another server} other{{count} messages are on their way to another server}}'**
+  String businessRestLeftMessage(int count);
+
+  /// half done: payouts being fetched
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts of the payment provider are being fetched'**
+  String get businessRestLeftPayouts;
+
+  /// half done: purchase orders being sent
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} purchase order is being sent} other{{count} purchase orders are being sent}}'**
+  String businessRestLeftPurchase(int count);
+
+  /// half done: reminders being sent
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} reminder is being sent} other{{count} reminders are being sent}}'**
+  String businessRestLeftReminder(int count);
+
+  /// half done: open tills
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} till is open} other{{count} tills are open}}'**
+  String businessRestLeftTill(int count);
+
+  /// half done: a kind this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} more thing is not finished. Update the app to read what it is} other{{count} more things are not finished. Update the app to read what they are}}'**
+  String businessRestLeftUnknown(int count);
+
+  /// why the list is not shown yet
+  ///
+  /// In en, this message translates to:
+  /// **'You see this list after a code from your authenticator app.'**
+  String get businessRestLocked;
+
+  /// the button that shows the business of the number
+  ///
+  /// In en, this message translates to:
+  /// **'Show business'**
+  String get businessRestLook;
+
+  /// reason: the business moves to another server
+  ///
+  /// In en, this message translates to:
+  /// **'It moves to another server'**
+  String get businessRestMoving;
+
+  /// the business has no test room
+  ///
+  /// In en, this message translates to:
+  /// **'It has no test room.'**
+  String get businessRestNoTest;
+
+  /// an act failed for an unknown reason
+  ///
+  /// In en, this message translates to:
+  /// **'It is not certain that this was done. Look at the list, then try again.'**
+  String get businessRestNotDone;
+
+  /// the business could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The business could not be read. Try again.'**
+  String get businessRestNotRead;
+
+  /// the field of the note
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get businessRestNote;
+
+  /// who reads the note
+  ///
+  /// In en, this message translates to:
+  /// **'Only the operator of the server reads it.'**
+  String get businessRestNoteHelp;
+
+  /// the number (id) by which the operator finds a business
+  ///
+  /// In en, this message translates to:
+  /// **'Number of the business'**
+  String get businessRestNumber;
+
+  /// where the number of a business is found
+  ///
+  /// In en, this message translates to:
+  /// **'An owner finds it in the app under Workspace, Business, and copies it for you.'**
+  String get businessRestNumberHelp;
+
+  /// under the number of the business in its settings
+  ///
+  /// In en, this message translates to:
+  /// **'The operator of your server asks for it, for example before a move to another server.'**
+  String get businessRestNumberHint;
+
+  /// reason: another one, the note says it
+  ///
+  /// In en, this message translates to:
+  /// **'Another reason'**
+  String get businessRestOther;
+
+  /// the button and title of the form that puts a business to rest
+  ///
+  /// In en, this message translates to:
+  /// **'Put to rest'**
+  String get businessRestPut;
+
+  /// what putting a business to rest means
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in it can be read, and nothing can be changed until you wake it.'**
+  String get businessRestPutHint;
+
+  /// heads the choice of a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Why does it rest?'**
+  String get businessRestReason;
+
+  /// how often a person left or was erased meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Once somebody left or had data erased meanwhile, on {date}} other{{count} times somebody left or had data erased meanwhile, last on {date}}}'**
+  String businessRestRights(int count, String date);
+
+  /// the button that asks for the second factor and then shows the list
+  ///
+  /// In en, this message translates to:
+  /// **'Show what is at rest'**
+  String get businessRestShow;
+
+  /// since when a business rests
+  ///
+  /// In en, this message translates to:
+  /// **'At rest since {date}'**
+  String businessRestSince(String date);
+
+  /// heading of the businesses at rest on the page of the operator
+  ///
+  /// In en, this message translates to:
+  /// **'At rest'**
+  String get businessRestTitle;
+
+  /// the button that wakes a business
+  ///
+  /// In en, this message translates to:
+  /// **'Wake'**
+  String get businessRestWake;
+
+  /// asked before a business is woken
+  ///
+  /// In en, this message translates to:
+  /// **'{business} goes on at once, with its test room: people can change things again, and what waited is sent.'**
+  String businessRestWakeAsk(String business);
+
+  /// the business has a test room
+  ///
+  /// In en, this message translates to:
+  /// **'Its test room rests with it.'**
+  String get businessRestWithTest;
+
   /// #4621 the summary of my businesses
   ///
   /// In en, this message translates to:
@@ -30441,6 +30675,18 @@ abstract class AppLocalizations {
   /// **'A business that bills you asks to confirm that one of its customers is this business.'**
   String get eventBillingPartyLinkRequested;
 
+  /// The notice to those who manage the settings: the operator of the server put the business to rest.
+  ///
+  /// In en, this message translates to:
+  /// **'The operator of the server put this business to rest: everything can be read, nothing can be changed until it goes on.'**
+  String get eventBusinessRested;
+
+  /// The notice that the business at rest goes on again.
+  ///
+  /// In en, this message translates to:
+  /// **'This business goes on again: everything can be changed as before.'**
+  String get eventBusinessWoken;
+
   /// Events feed (#2575): what the validators decide on
   ///
   /// In en, this message translates to:
@@ -31143,6 +31389,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customer link request'**
   String get eventTypeBillingPartyLinkRequested;
+
+  /// The type name of the notice in the feed that a business was put to rest or goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Business at rest'**
+  String get eventTypeBusinessRest;
 
   /// Validation domain (#2575): a bill above the rent a contract expects
   ///
@@ -80608,6 +80860,12 @@ abstract class AppLocalizations {
   /// **'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.'**
   String get refusalBooksClosedPeriodDated;
 
+  /// Told to a person whose change is refused because the business is at rest.
+  ///
+  /// In en, this message translates to:
+  /// **'This business is at rest. Nothing is lost, and nothing can be changed until it goes on. Ask the operator of the server.'**
+  String get refusalBusinessAtRest;
+
   /// #5203 Refusal DKX13: the server refused a value of a contract of the business.
   ///
   /// In en, this message translates to:
@@ -81261,6 +81519,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This request was sent by someone else. Nothing was changed; start it again yourself.'**
   String get refusalRequestOfAnother;
+
+  /// DKR25, reason busy: somebody was writing for more than two seconds
+  ///
+  /// In en, this message translates to:
+  /// **'The server is busy just now. Nothing was changed. Try again in a moment.'**
+  String get refusalRestBusy;
+
+  /// DKR26, reason half_done
+  ///
+  /// In en, this message translates to:
+  /// **'Something of this business is half done and has to end first.'**
+  String get refusalRestHalfDone;
+
+  /// DKR26, reason not_at_rest
+  ///
+  /// In en, this message translates to:
+  /// **'This business is not at rest any more.'**
+  String get refusalRestNotAtRest;
+
+  /// DKR26, reason note_too_long
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long. It holds 500 characters.'**
+  String get refusalRestNote;
+
+  /// DKR26, reason reason_missing
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the business rests.'**
+  String get refusalRestReason;
+
+  /// DKR26, reason unknown_business
+  ///
+  /// In en, this message translates to:
+  /// **'There is no business with this number on this server. Paste the whole number.'**
+  String get refusalRestUnknown;
 
   /// #4534 privacy records: refusalRetentionHold
   ///

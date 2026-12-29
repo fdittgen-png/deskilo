@@ -98,6 +98,16 @@ grep -rq 'qr-print-of-the-check' "$scratch/copy" || fail 'the badge with a rando
 ! grep -rq 'nfc-print-of-the-check' "$scratch/copy" || fail 'the print of a card is in the copy'
 [[ -z "$(find "$scratch/copy" -perm +077 2> /dev/null || find "$scratch/copy" -perm /077)" ]] || fail 'others can read the copy'
 
+# A business at rest is copied like any other, and its copy says that it rested. The first copy says that it did not.
+rests() { python3 -c "import json, sys; m = json.load(open(sys.argv[1])); print([(r['business'], r['reason']) for r in m['at_rest']], 'data_access_log' in m['written_at_rest'])" "$1/manifest.json"; }
+[[ "$(rests "$scratch/copy")" == '[] True' ]] || fail "the first copy says $(rests "$scratch/copy")"
+sql "$a" "insert into public.businesses_at_rest (workspace_id, reason) values ('$business', 'moving_away');"
+move "$a" out "$business" "$scratch/resting"
+ends 'a business at rest is copied' 0 'member_badges: 1 rows stay behind'
+[[ "$(rests "$scratch/resting")" == "[('$business', 'moving_away')] True" ]] || fail "the copy says $(rests "$scratch/resting")"
+sql "$a" "delete from public.businesses_at_rest where workspace_id = '$business';"
+rm -r "$scratch/resting"
+
 # It fits, and looking changes nothing. Every table is counted, before and after.
 all_rows="select md5(string_agg(c.relname || (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from public.%I', c.relname), false, true, '')))[1]::text, ',' order by c.relname))
   from pg_class c where c.relnamespace = 'public'::regnamespace and c.relkind = 'r';"

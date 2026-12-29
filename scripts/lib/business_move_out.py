@@ -45,6 +45,9 @@ def facts(rule, business):
   'columns', {COLUMNS},
   'flagged', (select coalesce(jsonb_agg(f.name order by f.name), '[]') from ({rule.flagged}) f(name)),
   'businesses', to_jsonb({businesses}),
+  'at_rest', (select coalesce(jsonb_agg(jsonb_build_object('business', r.workspace_id, 'since', r.rested_at, 'reason', r.reason, 'rights_used', r.rights_used)
+                                        order by r.workspace_id), '[]') from public.businesses_at_rest r where r.workspace_id = any({businesses})),
+  'written_at_rest', to_jsonb(public.records_of_access_at_rest()),
   'stops', (select coalesce(jsonb_agg(s.said order by s.n), '[]') from ({stops}) s),
   'left', jsonb_build_object({left}),
   'sequences', (select coalesce(jsonb_object_agg(sequencename, coalesce(last_value, 0)), '{{}}') from pg_catalog.pg_sequences where schemaname = 'public'),
@@ -175,6 +178,9 @@ def out(db, business, path):
             'format': 1, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
             'fingerprint': fingerprint(now['columns']), 'columns': now['columns'], 'businesses': now['businesses'],
             'sequences': now['sequences'], 'files_not_here': now['files'], 'left_behind': now['left'], 'tables': held,
+            # Who rested when this was read, and the tables that grow at rest all the same: a comparison of two copies expects
+            # no other difference. A copy of a business that did not rest is a rehearsal: what is written afterwards is missing in it.
+            'at_rest': now['at_rest'], 'written_at_rest': now['written_at_rest'],
         }
         with open(folder / 'manifest.json', 'x') as file:
             json.dump(manifest, file, indent=1, sort_keys=True)

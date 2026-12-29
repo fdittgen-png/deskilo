@@ -59,7 +59,7 @@ Future<StandInRun> _run(List<String> arguments, {String level = 'Ground', Map<St
         'FACTS': jsonEncode({
           'schema': 1493, 'server': _business, 'columns': _columns(), 'flagged': <String>[], 'businesses': [_business],
           'stops': <String>[], 'sequences': <String, int>{}, 'files': <String, int>{},
-          'left': {'member_badges': 2}, ...facts,
+          'left': {'member_badges': 2}, 'at_rest': <Object>[], 'written_at_rest': ['data_access_log'], ...facts,
         }),
         'SECRETS': jsonEncode([_secret]),
         'LEVEL': level,
@@ -88,6 +88,8 @@ void main() {
     }
     final manifest = jsonDecode(File('${copy()}/manifest.json').readAsStringSync()) as Map<String, dynamic>;
     expect((manifest['tables'] as Map)['levels'], containsPair('rows', 1));
+    expect(manifest['at_rest'], isEmpty, reason: 'it did not rest, and the copy says so');
+    expect(manifest['written_at_rest'], ['data_access_log']);
   });
 
   test('a folder that is there, and one in a git working tree, are refused and stay as they are', () async {

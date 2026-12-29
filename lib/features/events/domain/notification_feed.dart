@@ -151,6 +151,7 @@ const _moneyEvents = <EventType>{
   // #4168 — a customer link asked by a business that bills this one
   EventType.billingPartyLinkRequested,
   EventType.whatsappLinkBroken,
+  EventType.businessRest,
   // #3855, #4690 — a supplier linked to a member; roles left without their person
   EventType.supplierPartyLink,
   EventType.soleDecision,

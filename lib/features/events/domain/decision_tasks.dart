@@ -79,6 +79,7 @@ const Set<String> validationRuleKeys = {
   'einvoice_outcome_unknown',
   'billing_party_link_requested',
   'whatsapp_link_broken',
+  'business_rest',
   'supplier_party_link',
   'member_roles_left',
   'party_link_requested',

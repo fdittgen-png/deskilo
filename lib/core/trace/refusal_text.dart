@@ -9,6 +9,7 @@ import '../codes/pg_code.dart';
 import '../data/app_failure_from.dart';
 import '../data/server_error.dart';
 import '../failure/app_failure.dart';
+import 'business_rest_refusals.dart';
 import 'feature_refusals.dart';
 import 'named_component.dart';
 import 'other_server_refusals.dart';
@@ -150,6 +151,9 @@ enum KnownRefusal {
 
   /// DKU25: a further VAT number of a customer that names no country, or the country of the first number.
   vatNumberCountry,
+
+  /// The business is at rest: nobody writes to it until the operator of the server lets it go on.
+  businessAtRest,
 }
 
 /// Substrings of server refusals that mean "you may not".
@@ -219,6 +223,9 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkr21: KnownRefusal.otherServer,
   DkCode.dkr22: KnownRefusal.otherServer,
   DkCode.dkr23: KnownRefusal.otherServer,
+  // a write to a business at rest, and one of a view older than its rest or its waking
+  DkCode.dkr24: KnownRefusal.businessAtRest,
+  DkCode.dkr25: KnownRefusal.changedMeanwhile,
   // #3636 — the calendar's range (DKO12), and a member of another business (DKO13): this person may not read it.
   DkCode.dko12: KnownRefusal.calendarRange,
   DkCode.dko13: KnownRefusal.permission,
@@ -317,6 +324,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
     _tooSlowText(l10n, error) ??
     componentRefusalText(l10n, error) ??
     otherServerRefusalText(l10n, error) ??
+    businessRestRefusalText(l10n, error) ??
     _featureText(l10n, error, filming: filming) ??
     switch (knownRefusalOf(error)) {
       KnownRefusal.permission => l10n.refusalPermission,
@@ -333,6 +341,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       KnownRefusal.creditAwaitsApproval => l10n.refusalCreditAwaitsApproval,
       KnownRefusal.einvoiceAccountTaken => l10n.refusalEinvoiceAccountTaken,
+      KnownRefusal.businessAtRest => l10n.refusalBusinessAtRest,
       final KnownRefusal other =>
         _detailedRefusalText(l10n, other, error) ??
             _newBusinessRefusalText(l10n, other) ??
