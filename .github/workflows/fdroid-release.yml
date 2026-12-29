@@ -227,6 +227,13 @@ jobs:
             fi
           done
 
+      - name: Check the file that sets up a server in this package
+        # An older commit has no such script.
+        if: hashFiles('tool/check_packaged_bundle.dart') != ''
+        run: |
+          export PUB_CACHE="$PWD/.pub-cache"
+          dart run tool/check_packaged_bundle.dart "$RUNNER_TEMP"/assets/*.apk
+
       - name: Publish them on the release
         env:
           GH_TOKEN: ${{ github.token }}

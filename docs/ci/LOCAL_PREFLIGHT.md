@@ -14,8 +14,7 @@ Every generated tree in this repository has a drift gate, and every drift
 gate runs in CI. A generator forgotten locally therefore costs a full
 round trip — twenty minutes and a runner — to learn something the working
 tree already knew: that `lib/l10n/app_en.arb` lacks the string just added
-to a fragment, or that `assets/instance/bundle.json` is one migration
-behind the folder next to it.
+to a fragment.
 
 The preflight reads the changed paths, selects the generators that own
 the outputs those paths invalidate, runs them in dependency order, and
@@ -36,13 +35,16 @@ says which generated files it had to rewrite.
 | `workspace_feature.dart` | `build_feature_registry_sql.dart`, `build_builtin_templates.dart` |
 | `workspace_process.dart` | `build_process_catalogue.dart`, `build_process_labels.dart` |
 | `docs/wiki/**` | `build_help.dart` |
-| `supabase/migrations/**` | `record_applied_migrations.dart`, then `build_instance.dart` |
-| `supabase/functions/**`, `supabase/restore/**` | `build_instance.dart` |
+| `supabase/migrations/**` | `build_business_kinds.dart`, `build_dk_codes.dart`, `record_applied_migrations.dart` |
 | any hand-written `lib/**.dart` | `l10n_audit.dart` |
 
 The order in `tool/preflight/preflight.dart` is the dependency order: the
-ARB aggregate is built before `build_l10n.dart` reads it, and the applied
-baseline is recorded before the instance bundle reads it.
+ARB aggregate is built before `build_l10n.dart` reads it.
+
+The file that sets up a server is not in this table. Each build of the app
+makes it from `supabase/` (`packages/deskilo_asset_gzip`); the repository
+holds a small fixed file at `assets/instance/bundle.json`. To read the whole
+file: `dart run tool/build_instance.dart` writes `build/instance/bundle.json`.
 
 ## What it deliberately does not do
 

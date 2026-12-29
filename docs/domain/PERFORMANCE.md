@@ -356,7 +356,7 @@ The plan is unchanged (`events_workspace_created_idx`, hashed SubPlan 1). Only t
 
 ### The instance bundle shipped gzipped (#3102)
 
-`assets/instance/bundle.json` holds every migration's SQL and the edge functions' sources for the instance wizard. A build-time asset transformer (`packages/deskilo_asset_gzip`, deterministic: no time stamp, no platform byte) gzips it. The repository keeps the plain file the tools read.
+`assets/instance/bundle.json` holds every migration's SQL and the edge functions' sources for the instance wizard. A build-time asset transformer (`packages/deskilo_asset_gzip`, deterministic: no time stamp, no platform byte) gzips it. When this was measured the repository kept the plain file; since December 2026 the transformer makes the file itself, see below.
 
 | measured 2026-10-31, at 0616 | before | after |
 |---|---|---|
@@ -364,5 +364,15 @@ The plan is unchanged (`events_workspace_created_idx`, hashed SubPlan 1). Only t
 | release APK, arm64 (`--split-per-abi`) | 90,007,388 B | 89,980,604 B |
 
 The APK barely moves because an APK already deflates its JSON assets. The 14 MB is won where assets sit uncompressed: the iOS app bundle once installed, the web build, its service-worker cache, and any web host without transport compression. The loader reads either form and decodes off the UI isolate.
+
+Since December 2026 the transformer makes the file from `supabase/` instead of reading a committed copy. The packed file is byte for byte the same. Measured on 29 December 2026 at migration 1499, on a Mac:
+
+| | committed file | made by the build |
+|---|---|---|
+| the transformer alone | 1.0 s, 304 MB | 2.2 s, 370 MB |
+| files of a checkout | 451 MB | 398 MB |
+| the packed file in the app | 9,559,806 B | 9,559,806 B |
+
+The bytes are gathered in large pieces: the first version gathered small ones and took 1.5 GB beside the compiler.
 
 The transformer must be a regular `dependency`, not a `dev_dependency`. As a dev dependency, a release Android build re-registered the dev-only `integration_test` plugin and failed to compile (`GeneratedPluginRegistrant`). The package is pure Dart and the app imports none of it.

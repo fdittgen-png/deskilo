@@ -43706,6 +43706,12 @@ abstract class AppLocalizations {
   /// **'Still missing: {blockers}'**
   String instanceBlockersList(String blockers);
 
+  /// Shown when a server is set up or checked and the file inside the app belongs to another version of the app
+  ///
+  /// In en, this message translates to:
+  /// **'This installation of the app is incomplete: the file it sets up and checks a server with belongs to another version. Install the newest version of the app, then try again.'**
+  String get instanceBundleUnusable;
+
   /// Diagnostics page: the operator closed the server to new businesses
   ///
   /// In en, this message translates to:

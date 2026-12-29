@@ -19,21 +19,28 @@ import 'schema_compatibility.dart';
 
 part 'instance_bundle_asset.g.dart';
 
-/// The bundled schema and functions, read from the app's assets (#977).
-/// #3102 — the build gzips the asset; a run without the transformer (a test
-/// reading the plain file) gets the JSON as it is. Decoded and parsed off
-/// the UI isolate.
+/// The bundled schema and functions, read from the app's assets, where the
+/// build put them packed. Decoded and parsed off the UI isolate.
+///
+/// Every set-up and every check of a server reads the bundle here, so this is
+/// where one of another version is refused.
 Future<InstanceBundle> _loadInstanceBundleAsset() async {
   final data = await rootBundle.load(InstanceBundle.assetPath);
-  return tracedCompute(
+  final bundle = await tracedCompute(
     decodeInstanceBundleAsset,
     data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
     area: 'instance',
     what: 'the instance bundle decoding',
   );
+  if (int.tryParse(bundle.schemaVersion) != requiredSchemaVersion) {
+    throw InstanceBundleUnusable(
+      'the bundle ends at migration ${bundle.schemaVersion}, the app needs $requiredSchemaVersion',
+    );
+  }
+  return bundle;
 }
 
-/// The bundle from the asset's bytes, gzipped (a build) or plain.
+/// The bundle from the asset's bytes, packed as a build writes them or plain.
 @visibleForTesting
 InstanceBundle decodeInstanceBundleAsset(Uint8List bytes) {
   final gzipped = bytes.length > 2 && bytes[0] == 0x1f && bytes[1] == 0x8b;
