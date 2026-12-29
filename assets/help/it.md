@@ -4893,6 +4893,16 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 - **Acquisto questo articolo** lo propone in un ordine di acquisto e in una fattura fornitore.
 - Una riga che ha già l’articolo lo mantiene e dice **Non più venduto** o **Non più acquistato**. Nulla di ciò che ha scritto cambia.
 
+**Che cosa ne fa Lei?** Sotto questi campi ogni uso dell’articolo ha un interruttore. L’uso che Lei attiva apre i suoi campi nello stesso modulo.
+
+- **Lo tengo a magazzino**: il suo posto fisso.
+- **Ha lotti o una data di scadenza**: per lotto o per data, e la durata.
+- **In scatole o confezioni**: ogni confezione con la sua quantità, il suo prezzo e il suo codice.
+- **In taglie o colori**: una riga per ogni taglia o colore.
+- **Fatto di altri articoli**: che cosa contiene e quanto.
+
+**Salva** salva tutto. Un articolo nuovo con altri usi va in vendita per ultimo. Se una parte è rifiutata, il modulo la nomina e dice che cosa è già salvato; **Salva** riprende da lì. Se Lei chiude il modulo prima, l’articolo resta nell’elenco, non in vendita. Un uso disattivato dice che cosa il salvataggio toglie.
+
 **Il prezzo.** Un articolo che Lei vende ne ha bisogno. Se lo lascia vuoto, il modulo chiede: *Quanto costa? Inserisca 0 se è gratuito.* Con 0 l’articolo è gratuito: la lista, la pagina dell’articolo, la cassa e la Sua pagina pubblica dicono **Gratuito**. Una fattura, un preventivo e una ricevuta mostrano l’importo.
 
 **Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo e **Modifica unità, codici e tracciamento** dicono da quando.

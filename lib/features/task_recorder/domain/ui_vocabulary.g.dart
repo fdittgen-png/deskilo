@@ -10868,6 +10868,8 @@ const List<String> uiKeyPatterns = [
   'stock-item-sections-{}',
   'stock-item-stock-{}',
   'stock-item-supplier-{}',
+  'stock-item-use-{}',
+  'stock-item-use-{}-refused',
   'stock-item-variant-{}',
   'stock-item-vat-{}',
   'stock-item-where-{}',

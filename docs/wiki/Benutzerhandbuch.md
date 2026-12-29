@@ -5103,6 +5103,16 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 - **Ich kaufe das ein** bietet den Artikel in einer Bestellung und in einer Lieferantenrechnung an.
 - Eine Zeile, die den Artikel schon hat, behält ihn und sagt **Wird nicht mehr verkauft** oder **Wird nicht mehr eingekauft**. An dem, was Sie geschrieben haben, ändert sich nichts.
 
+**Was machen Sie damit?** Unter diesen Feldern hat jede Verwendung des Artikels einen Schalter. Was Sie einschalten, öffnet seine Felder im selben Formular.
+
+- **Ich halte ihn auf Lager**: sein fester Platz.
+- **Er hat Chargen oder ein Mindesthaltbarkeitsdatum**: nach Charge oder nach Ablaufdatum, und die Haltbarkeit.
+- **In Kisten oder Packungen**: jede Packung mit ihrer Menge, ihrem Preis und ihrem Code.
+- **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
+- **Aus anderen Artikeln gemacht**: was hineinkommt und wie viel.
+
+**Speichern** sichert alles zusammen. Ein neuer Artikel mit weiteren Verwendungen kommt zuletzt in den Verkauf. Wird ein Teil abgelehnt, nennt ihn das Formular und sagt, was schon gespeichert ist; **Speichern** macht dort weiter. Schließen Sie das Formular vorher, bleibt der Artikel in der Liste, aber nicht im Verkauf. Eine ausgeschaltete Verwendung sagt, was beim Speichern entfernt wird.
+
 **Der Preis.** Ein Artikel, den Sie verkaufen, braucht einen. Lassen Sie ihn leer, fragt das Formular: *Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.* Mit 0 ist der Artikel kostenlos: Die Liste, die Seite des Artikels, die Kasse und Ihre öffentliche Seite sagen **Kostenlos**. Eine Rechnung, ein Angebot und ein Beleg zeigen den Betrag.
 
 **Was bleibt, wie es ist.** Sobald sich der Bestand bewegt hat, können Sie nicht mehr ändern, worin der Artikel gezählt wird, und auch seine Nachverfolgung nicht. Das Formular und **Einheiten, Codes und Verfolgung bearbeiten** sagen, seit wann.

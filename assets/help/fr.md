@@ -4893,6 +4893,16 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 - **J’achète cet article** le propose sur un bon de commande et sur une facture fournisseur.
 - Une ligne qui contient déjà l’article le garde et indique **N’est plus vendu** ou **N’est plus acheté**. Rien de ce que vous avez écrit ne change.
 
+**Qu’en faites-vous ?** Sous ces champs, chaque usage de l’article a un interrupteur. Un usage que vous activez ouvre ses champs dans le même formulaire.
+
+- **Je le garde en stock** : sa place habituelle.
+- **Il a des lots ou une date limite** : par lot ou par date, et la durée de conservation.
+- **En cartons ou en paquets** : chaque paquet avec sa quantité, son prix et son code.
+- **En tailles ou en couleurs** : une ligne par taille ou couleur.
+- **Composé d’autres articles** : ce qui entre dedans, et combien.
+
+**Enregistrer** enregistre le tout. Un nouvel article avec d’autres usages est mis en vente en dernier. Si une partie est refusée, le formulaire la nomme et dit ce qui est déjà enregistré ; **Enregistrer** reprend à cet endroit. Si vous fermez le formulaire avant, l’article reste dans la liste, sans être en vente. Un usage désactivé dit ce que l’enregistrement retire.
+
 **Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.
 
 **Ce qui ne change plus.** Dès que le stock a bougé, vous ne pouvez plus changer l’unité dans laquelle l’article est compté, ni son suivi. Le formulaire et **Modifier les unités, les codes et le suivi** disent depuis quand.
