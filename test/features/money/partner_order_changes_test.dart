@@ -351,4 +351,79 @@ void main() {
       expect(part, findsNothing);
     }
   });
+
+  testWidgets('a change that waits says why, in the words of its reason', (tester) async {
+    const five = LinkAutoLimit(percentTenths: 50), hundred = LinkAutoLimit(cents: 10000);
+    WeighedChange total(int now) => WeighedChange(limit: five, asks: LimitReason.total, was: 50000, now: now);
+    WeighedChange line(LimitReason why, num was, num now, [LinkAutoLimit limit = five]) =>
+        WeighedChange(limit: limit, asks: why, line: 'Mats', was: was, now: now, overAmount: limit.cents != null);
+    final words = <(WeighedChange, String)>[
+      (total(75000), 'The total rises from €500.00 to €750.00. That is more than the 5% you take over by yourself.'),
+      (total(25000), 'The total falls from €500.00 to €250.00. That is more than the 5% you take over by yourself.'),
+      (
+        line(LimitReason.price, 1000, 1200),
+        'The price of Mats goes from €10.00 to €12.00. That is more than the 5% you take over by yourself.',
+      ),
+      (
+        line(LimitReason.price, 5000, 10000, hundred),
+        'The price of Mats goes from €50.00 to €100.00. For the quantity first sent, that comes to more than the €100.00 you take over by yourself.',
+      ),
+      (
+        line(LimitReason.quantity, 3, 5),
+        'The quantity of Mats goes from 3 to 5. That is more than the 5% you take over by yourself.',
+      ),
+      (
+        line(LimitReason.quantity, 10, 15, hundred),
+        'The quantity of Mats goes from 10 to 15. At the price first sent, that comes to more than the €100.00 you take over by yourself.',
+      ),
+      (line(LimitReason.lineNew, 0, 0), 'Mats is a new line. That always asks you.'),
+      (line(LimitReason.lineGone, 0, 0), 'Mats is no longer on the order. That always asks you.'),
+      (line(LimitReason.thing, 0, 0), 'Mats is another item, variant or unit than before. That always asks you.'),
+      (line(LimitReason.currency, 0, 0), 'The currency is another one. That always asks you.'),
+      (line(LimitReason.unknown, 0, 0), 'Something changed that no limit measures. That always asks you.'),
+      (
+        const WeighedChange(limit: LinkAutoLimit(), asks: LimitReason.noLimit),
+        'You have set no limit, so every change asks you.',
+      ),
+    ];
+    expect({for (final (weighed, _) in words) weighed.asks}, LimitReason.values.toSet(), reason: 'no reason is left out');
+    for (final (weighed, said) in words) {
+      final ask = CounterpartAsk(
+        id: 'a1',
+        number: 2,
+        side: CounterpartSide.seller,
+        kind: CounterpartAskKind.revise,
+        madeAt: DateTime(2026, 12, 23),
+        terms: _terms(5, match: 'l1'),
+        weighed: weighed,
+        canAnswer: true,
+      );
+      await _open(
+        tester,
+        _Server(CounterpartSync(state: CounterpartSyncState.diverged, mine: _mine, theirs: _theirs, asks: [ask])),
+      );
+      expect(tester.widget<Text>(_key('counterpart-why')).data, said);
+    }
+  });
+
+  testWidgets('the history of a change taken over by itself says within which limit', (tester) async {
+    for (final (limit, said) in const [
+      (LinkAutoLimit(percentTenths: 50), 'within your limit of 5%'),
+      (LinkAutoLimit(cents: 10000), 'within your limit of €100.00'),
+    ]) {
+      final answered = CounterpartAnswered(
+        side: CounterpartSide.seller,
+        kind: CounterpartAskKind.revise,
+        applied: true,
+        answeredAt: DateTime(2026, 12, 24),
+        automatic: true,
+        weighed: WeighedChange(limit: limit),
+      );
+      await _open(
+        tester,
+        _Server(CounterpartSync(state: CounterpartSyncState.inSync, mine: _mine, theirs: _mine, answered: [answered])),
+      );
+      expect(tester.widget<Text>(_key('counterpart-by-itself')).data, contains(said));
+    }
+  });
 }

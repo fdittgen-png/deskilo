@@ -128,7 +128,7 @@
   "counterpartWishNoLines": "Mindestens eine Position bleibt. Wenn Sie die ganze Bestellung nicht mehr wollen, stornieren Sie sie.",
   "counterpartReasonShown": "{business} liest den Grund, den Sie hier eingeben.",
   "linkAutoAccept": "Von selbst übernehmen, was {business} zu Bestellungen sendet",
-  "linkAutoAcceptHint": "Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von {business} oder eine Änderung daran angenommen, ohne dass jemand eine Taste drückt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.",
+  "linkAutoAcceptHint": "Anfangs ausgeschaltet. Ist es eingeschaltet, wird eine Bestellung von {business} angenommen, ohne dass jemand eine Taste drückt, ebenso eine Änderung daran innerhalb der Grenze, die Sie festlegen. Bei jeder anderen Änderung werden Sie gefragt. Ein Angebot wartet immer auf einen Menschen. Nichts wird von selbst bestätigt. Was nicht übernommen werden kann, wartet auf Sie.",
   "linkAutoAcceptResting": "Verknüpfte Bestellungen sind hier ausgeschaltet, daher wird jetzt nichts übernommen. Ausschalten können Sie dies trotzdem.",
   "linkAutoAcceptSince": "Eingeschaltet seit {date}.",
   "linkAutoAcceptSinceBy": "Eingeschaltet seit {date} von {person}.",

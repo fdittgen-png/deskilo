@@ -80,6 +80,9 @@ final Map<String, _Row> _inventory = {
     'not inquiries without an answer',
   ),
   'P3': _in('linkRequests'),
+  // The links whose changes ask since taking over by itself has a limit.
+  'P3-limits': _in('supplierLinkLimits'),
+  'P3-limits-customers': _in('customerLinkLimits'),
   // Somebody a WhatsApp group is no longer meant for.
   'P3-whatsapp': _in('whatsappLeavers'),
   // A connection with a business on another server that needs this side.

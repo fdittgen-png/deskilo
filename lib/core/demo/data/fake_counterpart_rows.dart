@@ -59,6 +59,9 @@ class SharedOrderChange {
   final int? revision;
   SharedOrderChangeState state = SharedOrderChangeState.waiting;
 
+  /// The limit it was weighed by where the side that answers takes over by itself, and why it asks.
+  WeighedChange? weighed;
+
   /// When the other side agreed; the seller's draft may still wait to be confirmed then.
   DateTime? agreedAt;
   DateTime? answeredAt;

@@ -860,7 +860,7 @@
       }
     }
   },
-  "linkAutoAcceptHint": "Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.",
+  "linkAutoAcceptHint": "Off at first. When it is on, an order from {business} is accepted without anyone pressing a button, and so is a change to one within the limit you set. You are asked about every other change. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.",
   "@linkAutoAcceptHint": {
     "description": "the switch at a link: what the linked business sends about orders is taken over by itself",
     "placeholders": {

@@ -461,6 +461,11 @@ as_person "$owner" "select public.set_counterpart_auto_v1('$seller', l.id, true,
   where l.workspace_id = '$seller' and l.target_workspace_id = '$buyer' and l.state = 'confirmed'" >/dev/null
 as_person "$clerk" "select public.set_counterpart_auto_v1('$buyer', l.id, true, gen_random_uuid()) from public.party_links l
   where l.workspace_id = '$buyer' and l.target_workspace_id = '$seller' and l.state = 'confirmed'" >/dev/null
+# a limit that no change here goes beyond: up to where is tested in pgTAP
+as_person "$owner" "select public.set_counterpart_limit_v1('$seller', l.id, 100, null, gen_random_uuid()) from public.billing_party_links l
+  where l.workspace_id = '$seller' and l.target_workspace_id = '$buyer' and l.state = 'confirmed'" >/dev/null
+as_person "$clerk" "select public.set_counterpart_limit_v1('$buyer', l.id, 100, null, gen_random_uuid()) from public.party_links l
+  where l.workspace_id = '$buyer' and l.target_workspace_id = '$seller' and l.state = 'confirmed'" >/dev/null
 for ((i = 0; i < n / 2; i++)); do
   order=$(joined)
   reprice "$order" 90

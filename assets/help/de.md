@@ -4654,19 +4654,22 @@ Eine Änderung wurde abgelehnt, oder eines der beiden Dokumente konnte sie nicht
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Sie nehmen ohnehin jede Bestellung und jede Änderung eines verbundenen Betriebs an. Ein Schalter an der Verknüpfung erledigt das, ohne dass jemand eine Taste drückt.
+Sie nehmen die Bestellungen und die kleinen Änderungen eines verbundenen Betriebs ohnehin an. Ein Schalter an der Verknüpfung erledigt das, ohne dass jemand eine Taste drückt, bis zu der Grenze, die Sie festlegen.
 
 **Schritte**
 
 1. Öffnen Sie den Kunden oder den Lieferanten und wählen Sie **Verwalten** unter **Verknüpftes Unternehmen**.
 2. Schalten Sie **Von selbst übernehmen, was … zu Bestellungen sendet** ein. Darunter steht, seit wann es eingeschaltet ist und von wem.
-3. Schalten Sie es an derselben Stelle aus, wann immer Sie möchten.
+3. Wählen Sie **Grenze festlegen** und geben Sie an, bis zu wie viel Prozent, bis zu welchem Betrag oder beides. Ohne Grenze werden Sie bei jeder Änderung gefragt.
+4. Schalten Sie es an derselben Stelle aus, wann immer Sie möchten.
 
 **Gut zu wissen**
 
 - **Wer es schalten darf.** Es ist anfangs ausgeschaltet. Bei einem Kunden brauchen Sie das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, bei einem Lieferanten das Recht **Lieferantenrechnungen erfassen**.
-- **Was übernommen wird.** Eine Bestellung oder ein Auftrag, der ankommt, wird Ihr Entwurf. Die Änderung eines Lieferanten kommt in Ihre Bestellung; aus der Änderung eines Kunden wird ein geänderter Entwurf Ihres Auftrags. Einer Stornierung wird gefolgt. Die Karte sagt dann **Von selbst übernommen.**
-- **Was auf Sie wartet.** Ein Angebot immer, und nichts wird von selbst bestätigt. Auch was nicht übernommen werden kann, wartet, zum Beispiel eine Änderung an Ware, die auf einer Rechnung steht, und alles, sobald die Person, die es eingeschaltet hat, nicht mehr da ist oder das Recht verloren hat.
+- **Was übernommen wird.** Eine Bestellung oder ein Auftrag, der ankommt, wird Ihr Entwurf. Die Änderung eines Lieferanten innerhalb der Grenze kommt in Ihre Bestellung; aus der Änderung eines Kunden wird ein geänderter Entwurf Ihres Auftrags. Einer Stornierung wird gefolgt. Die Karte sagt dann **Von selbst übernommen**, bei einer Änderung mit der Grenze, innerhalb der sie lag.
+- **Wie die Grenze gemessen wird.** Immer an der Bestellung, wie sie zuerst gesendet wurde, nach oben und nach unten; viele kleine Änderungen summieren sich also nicht unbemerkt. Die Prozente gelten für die Summe und für Menge und Preis jeder Zeile. Der Betrag gilt für die Summe und Zeile für Zeile für das, was ein neuer Preis und eine neue Menge mehr oder weniger kosten. So fällt ein höherer Preis bei kleinerer Menge auch auf, wenn die Summe gleich bleibt.
+- **Was auf Sie wartet.** Ein Angebot immer, und nichts wird von selbst bestätigt. Eine Änderung über die Grenze hinaus wartet, und die Karte sagt, warum. Eine andere Währung, ein anderer Artikel, eine andere Variante oder Einheit und eine Zeile, die dazukommt oder wegfällt, warten immer. Auch was nicht übernommen werden kann, wartet, zum Beispiel eine Änderung an Ware, die auf einer Rechnung steht, und alles, sobald die Person, die es eingeschaltet hat, nicht mehr da ist oder das Recht verloren hat.
+- **Eingeschaltet, bevor es eine Grenze gab.** Die Grenze beginnt dann bei 0 %, bei Änderungen werden Sie also gefragt. Ein Hinweis an der Verknüpfung sagt das, bis Sie **Verstanden** wählen oder eine Grenze festlegen.
 - **Wann es endet.** Es endet mit der Verknüpfung.
 
 **Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes)

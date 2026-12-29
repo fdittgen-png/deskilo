@@ -49,6 +49,6 @@ begin
     update public.party_links l set auto_accept = p_on, auto_accept_since = v_since, auto_accept_by = v_by
      where l.id = p_link_id and (l.auto_accept, l.auto_accept_since, l.auto_accept_by) is distinct from (p_on, v_since, v_by);
   end if;
-  return jsonb_build_object('link_id', p_link_id, 'side', v_side) || public.interworkspace_auto_said(p_on, v_since, v_by);
+  return jsonb_build_object('link_id', p_link_id, 'side', v_side) || public.interworkspace_auto_said(p_on, v_since, v_by) || public.interworkspace_limit_at(p_link_id);
 end;
 $function$

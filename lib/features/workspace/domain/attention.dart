@@ -161,6 +161,9 @@ enum AttentionAction {
   /// Look at an order between two servers about which the two may not agree; [Attention.business] names the other side.
   checkOtherServerOrder,
 
+  /// Confirm or set up to where changes of the orders with a linked business are taken over; [Attention.business] names it.
+  setLinkLimit,
+
   /// Renew my assistant access before it ends.
   renewAssistantAccess,
 
@@ -272,7 +275,7 @@ class Attention {
   /// The one person who is to be taken out of a group; null for every other line.
   final AttentionLeaver? leaver;
 
-  /// The business on another server whose order the line is about; empty for every other line.
+  /// The linked business, or the one on another server whose order the line is about; empty for every other line.
   final String business;
 
   /// Says that the work of the line is done, for a line the person ends here with one tap; null for a line that ends elsewhere.

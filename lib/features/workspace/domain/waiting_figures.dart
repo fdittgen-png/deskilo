@@ -12,6 +12,7 @@ class WaitingFigure {
     this.waits = const {},
     this.document,
     this.days = const [],
+    this.links = const [],
   });
 
   /// Nothing waits.
@@ -34,7 +35,13 @@ class WaitingFigure {
 
   /// The tasks by the day they are due, for a source whose reader decides which days have come.
   final List<WaitingDay> days;
+
+  /// The links with other businesses that wait, for a source with a line for each.
+  final List<WaitingLink> links;
 }
+
+/// A link with [business] that waits; [subject] is the id of the supplier or the customer it stands on.
+typedef WaitingLink = ({String id, String subject, String business});
 
 /// The tasks due on one day; [task] is the id of the task when the day has one only.
 typedef WaitingDay = ({DateTime due, int count, String? task});

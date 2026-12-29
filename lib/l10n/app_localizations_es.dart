@@ -2462,6 +2462,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get attentionKindYours => 'Para usted';
 
   @override
+  String attentionLinkLimit(String business) {
+    return 'Fijar hasta dónde se aceptan solos los cambios de $business';
+  }
+
+  @override
   String attentionLinkedCredit(String number, String seller, String amount) {
     return 'Nota de abono $number de $seller · $amount';
   }
@@ -14238,6 +14243,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get counterpartTakenByItself => 'Incorporado automáticamente.';
 
   @override
+  String counterpartTakenWithin(String limit) {
+    return 'Incorporado automáticamente, dentro de su límite de $limit.';
+  }
+
+  @override
   String counterpartTitle(String business) {
     return 'Con $business';
   }
@@ -14281,6 +14291,83 @@ class AppLocalizationsEs extends AppLocalizations {
   String counterpartWantedChanged(String now, String before) {
     return 'Deseado para el $now, antes $before';
   }
+
+  @override
+  String get counterpartWhyCurrency =>
+      'La moneda es otra. Eso siempre se le pregunta.';
+
+  @override
+  String counterpartWhyLineGone(String line) {
+    return '$line ya no está en el pedido. Eso siempre se le pregunta.';
+  }
+
+  @override
+  String counterpartWhyLineNew(String line) {
+    return '$line es una línea nueva. Eso siempre se le pregunta.';
+  }
+
+  @override
+  String get counterpartWhyNoLimit =>
+      'No ha fijado ningún límite, por eso se le pregunta por cada cambio.';
+
+  @override
+  String counterpartWhyPrice(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'El precio de $line pasa de $was a $now. Es más que el $limit que incorpora automáticamente.';
+  }
+
+  @override
+  String counterpartWhyPriceCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'El precio de $line pasa de $was a $now. Con la cantidad enviada por primera vez, eso supera el $limit que incorpora automáticamente.';
+  }
+
+  @override
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'La cantidad de $line pasa de $was a $now. Es más que el $limit que incorpora automáticamente.';
+  }
+
+  @override
+  String counterpartWhyQuantityCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  ) {
+    return 'La cantidad de $line pasa de $was a $now. Al precio enviado por primera vez, eso supera el $limit que incorpora automáticamente.';
+  }
+
+  @override
+  String counterpartWhyThing(String line) {
+    return '$line es otro artículo, otra variante u otra unidad que antes. Eso siempre se le pregunta.';
+  }
+
+  @override
+  String counterpartWhyTotalDown(String was, String now, String limit) {
+    return 'El total baja de $was a $now. Es más que el $limit que incorpora automáticamente.';
+  }
+
+  @override
+  String counterpartWhyTotalUp(String was, String now, String limit) {
+    return 'El total sube de $was a $now. Es más que el $limit que incorpora automáticamente.';
+  }
+
+  @override
+  String get counterpartWhyUnknown =>
+      'Ha cambiado algo que ningún límite mide. Eso siempre se le pregunta.';
 
   @override
   String get counterpartWish => 'Pedir un cambio';
@@ -36205,7 +36292,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String linkAutoAcceptHint(String business) {
-    return 'Desactivado al principio. Cuando está activado, un pedido de $business o un cambio en él se acepta sin que nadie pulse un botón. Un presupuesto siempre espera a una persona. Nada se confirma automáticamente. Lo que no se puede incorporar le espera a usted.';
+    return 'Desactivado al principio. Cuando está activado, un pedido de $business se acepta sin que nadie pulse un botón, y también un cambio en él dentro del límite que usted fija. Por cualquier otro cambio se le pregunta. Un presupuesto siempre espera a una persona. Nada se confirma automáticamente. Lo que no se puede incorporar le espera a usted.';
   }
 
   @override
@@ -36220,6 +36307,45 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String linkAutoAcceptSinceBy(String date, String person) {
     return 'Activado desde el $date por $person.';
+  }
+
+  @override
+  String get linkAutoLimitAmountField => 'Hasta qué importe';
+
+  @override
+  String linkAutoLimitBoth(String percent, String amount) {
+    return '$percent y $amount';
+  }
+
+  @override
+  String get linkAutoLimitMeasure =>
+      'Se mide con respecto al pedido tal como se envió por primera vez, hacia arriba y hacia abajo. El porcentaje vale para el total y para la cantidad y el precio de cada línea. El importe vale para el total y, línea por línea, para lo que un precio nuevo y una cantidad nueva cuestan de más o de menos. Deje ambos vacíos para que se le pregunte por cada cambio. Otra moneda, otro artículo, otra variante o unidad, y una línea que se añade o se quita, siempre se le preguntan.';
+
+  @override
+  String get linkAutoLimitNone =>
+      'No hay ningún límite: se le pregunta por cada cambio de una línea o de un precio.';
+
+  @override
+  String linkAutoLimitNotice(String limit) {
+    return 'Nuevo: ahora se le pregunta por los cambios de los pedidos vinculados, porque el límite empieza en $limit. Aquí fija usted lo que se incorpora automáticamente.';
+  }
+
+  @override
+  String get linkAutoLimitPercentField => 'Hasta qué porcentaje';
+
+  @override
+  String get linkAutoLimitPercentWrong =>
+      'Introduzca un porcentaje entre 0 y 100 con un decimal como máximo.';
+
+  @override
+  String get linkAutoLimitSeen => 'Entendido';
+
+  @override
+  String get linkAutoLimitSet => 'Fijar el límite';
+
+  @override
+  String linkAutoLimitSome(String limit) {
+    return 'Un cambio de hasta $limit se incorpora automáticamente. Si es mayor, se le pregunta.';
   }
 
   @override

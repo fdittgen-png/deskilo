@@ -48,7 +48,12 @@ class FakeCounterpartRepository implements CounterpartRepository {
     this.documents,
     this.shipments,
     this.onLinked,
-  });
+    this.startLimit = const LinkAutoLimit(),
+    Set<String> noticed = const {},
+  }) : _noticed = {...noticed};
+
+  /// The limit of a link nobody has set one at, so that the Demo's pair has one from the start.
+  final LinkAutoLimit startLimit;
 
   final String Function(String workspaceId) names;
   final DateTime Function() clock;
@@ -91,6 +96,12 @@ class FakeCounterpartRepository implements CounterpartRepository {
 
   /// What takes over by itself, by the link it is switched on at, with the business and the link it belongs to.
   final Map<String, ({String workspaceId, OwnLink link, LinkAutoAccept setting, String? memberId})> _auto = {};
+
+  /// The limit of each link that has one; it outlasts the switch.
+  final Map<String, LinkAutoLimit> _limits = {};
+
+  /// The links switched on before there was a limit whose notice nobody confirmed.
+  final Set<String> _noticed;
 
   /// The requests that were answered yes, in order; a test counts them.
   final List<String> accepted = [];
@@ -346,7 +357,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
   /// Accepts [row] by itself where the business that received it has that switched on. What is refused waits for a person,
   /// and the business that sent it hears nothing of it. A quote never comes here: accepting it places an order.
   Future<void> _takeOver(SharedOrderRow row) async {
-    if (!await _takesOver(row, row.receiver)) return;
+    if (await _takesOver(row, row.receiver) == null) return;
     try {
       final seen = await _seen(row, row.receiver, adds: false);
       await _accept(row, seen, version: seen.version, requestId: '${row.id}:auto');
@@ -358,15 +369,15 @@ class FakeCounterpartRepository implements CounterpartRepository {
 
   /// Whether [side] of [row] takes over by itself what comes in: it is switched on at its own link to the other business,
   /// and whoever switched it on still stands for it there.
-  Future<bool> _takesOver(SharedOrderRow row, CounterpartSide side) async {
+  Future<LinkAutoAccept?> _takesOver(SharedOrderRow row, CounterpartSide side) async {
     final mine = row.businessOf(side), theirs = row.businessOf(otherSide(side));
     for (final MapEntry(key: linkId, value: set) in _auto.entries.toList()) {
       if (set.workspaceId != mine || set.link.side != side || set.link.partnerId != theirs) continue;
       // the setting ends with its link: a later link of the same two starts with it off
       if (!((await linkOf?.call(mine, linkId))?.confirmed ?? false)) continue;
-      if (await mayTakeOver?.call(mine, side, set.memberId) ?? true) return true;
+      if (await mayTakeOver?.call(mine, side, set.memberId) ?? true) return autoAcceptOf(linkId);
     }
-    return false;
+    return null;
   }
 
   @override
@@ -385,7 +396,7 @@ class FakeCounterpartRepository implements CounterpartRepository {
     if (!link.confirmed) throw _refused(DkCode.dkq22, 'no_link');
     if (_auto[linkId] case final had?) {
       // it stays with whoever switched it on, unless they no longer stand for it
-      if (await mayTakeOver?.call(workspaceId, link.side, had.memberId) ?? true) return had.setting;
+      if (await mayTakeOver?.call(workspaceId, link.side, had.memberId) ?? true) return autoAcceptOf(linkId);
     }
     final setting = LinkAutoAccept(since: clock(), by: await me?.call(workspaceId) ?? '');
     _auto[linkId] = (
@@ -394,7 +405,19 @@ class FakeCounterpartRepository implements CounterpartRepository {
       setting: setting,
       memberId: await memberId?.call(workspaceId),
     );
-    return setting;
+    return autoAcceptOf(linkId);
+  }
+
+  @override
+  Future<void> setAutoLimit(String workspaceId, String linkId, LinkAutoLimit limit, {required String requestId}) async {
+    if (!((await linkOf?.call(workspaceId, linkId))?.confirmed ?? false)) throw _refused(DkCode.dkq22, 'no_link');
+    _limits[linkId] = limit;
+    _noticed.remove(linkId);
+  }
+
+  @override
+  Future<void> confirmAutoLimit(String workspaceId, String linkId, {required String requestId}) async {
+    _noticed.remove(linkId);
   }
 
   /// The joined order [workspaceId] writes its side of, found by [test], with that side and what changes it.
@@ -496,7 +519,15 @@ class FakeCounterpartRepository implements CounterpartRepository {
   }
 
   /// The setting of a link, for the list of a business's own links; null when it is off.
-  LinkAutoAccept? autoAcceptOf(String linkId) => _auto[linkId]?.setting;
+  LinkAutoAccept? autoAcceptOf(String linkId) => switch (_auto[linkId]?.setting) {
+    final set? when _noticed.contains(linkId) || !identical(_limits[linkId] ?? startLimit, set.limit) => LinkAutoAccept(
+      since: set.since,
+      by: set.by,
+      limit: _limits[linkId] ?? startLimit,
+      notice: _noticed.contains(linkId),
+    ),
+    final set => set,
+  };
 
   @override
   Future<MadeCounterpart> accept(

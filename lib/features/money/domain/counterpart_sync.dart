@@ -170,6 +170,7 @@ class CounterpartAsk {
     this.terms,
     this.agreedAt,
     this.automatic = false,
+    this.weighed,
     this.canAnswer = false,
   });
 
@@ -187,6 +188,7 @@ class CounterpartAsk {
       terms: r.objectOrNull('terms') == null ? null : CounterpartTerms.fromJson(r.raw('terms')),
       agreedAt: r.dateTimeOrNull('agreed_at'),
       automatic: r.isTrue('automatic'),
+      weighed: WeighedChange.of(r.objectOrNull('limits')),
       canAnswer: r.isTrue('can_answer') && kind != CounterpartAskKind.unknown,
     );
   }
@@ -213,6 +215,9 @@ class CounterpartAsk {
   /// Whether the open business took it over by itself.
   final bool automatic;
 
+  /// The limit it was weighed by, and why it asks; null where none was looked at.
+  final WeighedChange? weighed;
+
   /// Whether the open business can answer it now.
   final bool canAnswer;
 }
@@ -228,6 +233,7 @@ class CounterpartAnswered {
     this.reason = '',
     this.refusal,
     this.automatic = false,
+    this.weighed,
   });
 
   /// Reads one entry of a row's answers.
@@ -241,6 +247,7 @@ class CounterpartAnswered {
       reason: r.stringOr('reason'),
       refusal: CounterpartSyncReason.of(r.stringOrNull('refusal')),
       automatic: r.isTrue('automatic'),
+      weighed: WeighedChange.of(r.objectOrNull('limits')),
     );
   }
 
@@ -260,6 +267,9 @@ class CounterpartAnswered {
 
   /// Whether the open business took it over by itself.
   final bool automatic;
+
+  /// The limit it was weighed by, and why it asks; null where none was looked at.
+  final WeighedChange? weighed;
 }
 
 /// How a joined order stands, as one of its two businesses reads it.

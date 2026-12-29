@@ -2163,19 +2163,22 @@ Se rechazó un cambio, o uno de los dos pedidos no pudo recibirlo. La tarjeta mu
 
 **Público:** Administrador/a · Propietario
 
-De todos modos acepta cada pedido y cada cambio de una empresa vinculada. Un interruptor en el vínculo lo hace sin que nadie pulse un botón.
+De todos modos acepta los pedidos y los cambios pequeños de una empresa vinculada. Un interruptor en el vínculo lo hace sin que nadie pulse un botón, hasta el límite que usted fija.
 
 **Pasos**
 
 1. Abra el cliente o el proveedor y elija **Gestionar** en **Empresa vinculada**.
 2. Active **Incorporar automáticamente lo que … envía sobre pedidos**. Debajo figura desde cuándo está activado y por quién.
-3. Desactívelo en el mismo sitio cuando quiera.
+3. Elija **Fijar el límite** e indique hasta qué porcentaje, hasta qué importe, o ambos. Sin límite se le pregunta por cada cambio.
+4. Desactívelo en el mismo sitio cuando quiera.
 
 **Conviene saber**
 
 - **Quién puede activarlo.** Está desactivado al principio. Para un cliente necesita el derecho **Emitir facturas y conciliar pagos**; para un proveedor, el derecho **Registrar facturas de proveedor**.
-- **Qué se incorpora.** Un pedido que llega pasa a ser su borrador. El cambio de un proveedor entra en su pedido de compra; el de un cliente crea un borrador cambiado de su pedido de venta. Una anulación se sigue. La tarjeta dice entonces **Incorporado automáticamente.**
-- **Lo que le espera a usted.** Un presupuesto, siempre; y nada se confirma automáticamente. Lo que no se puede incorporar también espera, por ejemplo un cambio de mercancía que figura en una factura, y espera todo en cuanto la persona que lo activó ya no está o ha perdido el derecho.
+- **Qué se incorpora.** Un pedido que llega pasa a ser su borrador. El cambio de un proveedor dentro del límite entra en su pedido de compra; el de un cliente crea un borrador cambiado de su pedido de venta. Una anulación se sigue. La tarjeta dice entonces **Incorporado automáticamente**, y en un cambio, dentro de qué límite estaba.
+- **Cómo se mide el límite.** Siempre con respecto al pedido tal como se envió por primera vez, hacia arriba y hacia abajo; así, muchos cambios pequeños no se suman sin que se vean. El porcentaje vale para el total y para la cantidad y el precio de cada línea. El importe vale para el total y, línea por línea, para lo que un precio nuevo y una cantidad nueva cuestan de más o de menos. Un precio más alto con una cantidad menor se ve, por tanto, aunque el total no cambie.
+- **Lo que le espera a usted.** Un presupuesto, siempre; y nada se confirma automáticamente. Un cambio que supera el límite espera, y la tarjeta dice por qué. Otra moneda, otro artículo, otra variante o unidad, y una línea que se añade o se quita esperan siempre. Lo que no se puede incorporar también espera, por ejemplo un cambio de mercancía que figura en una factura, y espera todo en cuanto la persona que lo activó ya no está o ha perdido el derecho.
+- **Activado antes de que existiera el límite.** El límite empieza entonces en 0 %, y se le pregunta por los cambios. Un aviso en el vínculo lo dice hasta que elija **Entendido** o fije un límite.
 - **Cuándo termina.** Termina con el vínculo.
 
 **Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Cuando cambia un pedido compartido](help:user.money.orders.changes)
