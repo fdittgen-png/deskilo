@@ -24367,6 +24367,13 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'Il titolare di un’attività di prova sceglie la data e l’ora, avanza giorno per giorno con le operazioni di ogni giorno e torna all’ora reale. Un’attività che ha avuto una data scelta resta un’attività di prova.';
+
+  @override
+  String get featureSystemDateTitle => 'Data e ora di un’attività di prova';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Consente di registrare i passaggi di un\'attività sulle schermate di questo spazio, sul proprio dispositivo, rivederli ed esportare un file senza alcun valore digitato. Nulla viene inviato. Disattivato: qui nessuno registra.';
 

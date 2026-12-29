@@ -24163,6 +24163,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'The owner of a test business chooses the date and time it stands on, goes on day by day with the jobs of each day, and goes back to real time. A business that ever had a chosen date stays a test business.';
+
+  @override
+  String get featureSystemDateTitle => 'Date and time of a test business';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Lets a person record the steps of a task on this workspace\'s screens, on their own device, review them and export a file without any value they typed. Nothing is uploaded. Off: nobody records here.';
 

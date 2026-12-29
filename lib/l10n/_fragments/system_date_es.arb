@@ -1,0 +1,5 @@
+{
+  "@@locale": "es",
+  "featureSystemDateTitle": "Fecha y hora de un negocio de prueba",
+  "featureSystemDateDesc": "El propietario de un negocio de prueba elige la fecha y la hora, avanza día a día con las tareas de cada día y vuelve a la hora real. Un negocio que tuvo una fecha elegida sigue siendo un negocio de prueba."
+}

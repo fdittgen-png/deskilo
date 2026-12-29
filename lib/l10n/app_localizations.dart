@@ -37170,6 +37170,18 @@ abstract class AppLocalizations {
   /// **'Switch on {feature}?'**
   String featureSwitchOnTitle(String feature);
 
+  /// what the feature switch systemDate does, on the features page
+  ///
+  /// In en, this message translates to:
+  /// **'The owner of a test business chooses the date and time it stands on, goes on day by day with the jobs of each day, and goes back to real time. A business that ever had a chosen date stays a test business.'**
+  String get featureSystemDateDesc;
+
+  /// the name of the feature switch systemDate
+  ///
+  /// In en, this message translates to:
+  /// **'Date and time of a test business'**
+  String get featureSystemDateTitle;
+
   /// #1865 task recorder: the feature's description
   ///
   /// In en, this message translates to:

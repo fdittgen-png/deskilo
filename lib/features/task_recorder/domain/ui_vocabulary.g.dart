@@ -17156,6 +17156,8 @@ const Set<String> uiLabelKeys = {
   'featureSwitchOffBack',
   'featureSwitchOffStays',
   'featureSwitchOffUnread',
+  'featureSystemDateDesc',
+  'featureSystemDateTitle',
   'featureTaskRecorderDesc',
   'featureTaskRecorderTitle',
   'featureTierPlatform',

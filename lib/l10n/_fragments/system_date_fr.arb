@@ -1,0 +1,5 @@
+{
+  "@@locale": "fr",
+  "featureSystemDateTitle": "Date et heure d’une entreprise de test",
+  "featureSystemDateDesc": "Le propriétaire d’une entreprise de test choisit la date et l’heure, avance jour par jour avec les tâches de chaque jour, puis revient à l’heure réelle. Une entreprise qui a eu une date choisie reste une entreprise de test."
+}

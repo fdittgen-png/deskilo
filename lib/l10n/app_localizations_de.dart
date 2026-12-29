@@ -24405,6 +24405,13 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'Der Inhaber eines Testbetriebs wählt Datum und Uhrzeit, geht Tag für Tag mit den Aufgaben jedes Tages weiter und kehrt zur echten Zeit zurück. Ein Betrieb, der einmal ein gewähltes Datum hatte, bleibt ein Testbetrieb.';
+
+  @override
+  String get featureSystemDateTitle => 'Datum und Uhrzeit eines Testbetriebs';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.';
 

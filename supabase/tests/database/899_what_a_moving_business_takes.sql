@@ -125,6 +125,7 @@ travels | reservation_target_history, reservations, take_on_batches, take_on_row
 travels | usage_records | its bookings, events and what was taken over
 travels | retired_invite_codes, workspace_documents, workspace_public_pages | a document or a page of the business
 travels | privacy_notices, trace_timings, workspace_templates | names the business in another column
+travels | workspace_clocks, workspace_clock_changes, workspace_clock_days | its chosen date and what was run for it: the mark that it stays a test arrives too
 travels | conversation_participants, member_employment, member_public_contact | belongs to a member of the business
 travels | member_preference_overrides | belongs to a member of the business
 travels | space_inquiry_messages, message_events, message_reactions, message_stars | belongs to a message of the business
@@ -235,6 +236,7 @@ travels | vat_rates.group_key, workspace_field_definitions.key | a short name th
 travels | workspace_field_definitions.group_key, workspace_field_options.key | a short name the business or the app gave
 travels | workspace_roles.key, workspace_template_applications.template_key | a short name the business or the app gave
 travels | workspace_templates.key, workspace_units.code | a short name the business or the app gave
+travels | workspace_clock_days.code | a short name the business or the app gave
 stays | einvoice_deliveries.account_hash | the print of an account name, short enough to guess; made again from the new connection
 travels | member_badges.token_hash | the print of a long random code; its member switches the badge on again there
 travels | seats.nfc_uid | the number of a tag on a desk, readable by anybody who sits there
@@ -351,6 +353,7 @@ person | space_inquiries.requester_user_id, space_inquiry_messages.author_user_i
 person | take_on_row_remarks.reader_id, workspace_application_messages.author_user_id | the sign-in is one of the old server
 person | workspace_applications.applicant_user_id, workspace_favorites.user_id, workspace_ratings.user_id | the sign-in is one of the old server
 person | workspace_recovery_evidence.recorded_by, workspace_setup_journeys.updated_by, workspace_template_applications.applied_by | the sign-in is one of the old server
+person | workspace_clocks.set_by, workspace_clock_changes.changed_by | the sign-in is one of the old server
 owner | workspaces.created_by | a business is made by a sign-in of its server: the owner's, who starts the move
 people | members.person_id, suppliers.person_id | one person across the businesses of a server, a new one for each old one
 name | members.managed_name | the name came from the sign-in, which stays behind
@@ -372,6 +375,7 @@ configuration_choice_events.actor_user_id, deployments.actor_user_id, setting_va
 guest_participation_audit.actor_user_id, platform_access_log.user_id | who did it then
 employee_bank_revisions.changed_by, employment_terms.changed_by, stock_repacks.made_by | who did it then
 guest_passes.sold_by, guest_passes.revoked_by, session_practitioner_accounts.linked_by | who did it then
+workspace_clocks.set_by, workspace_clock_changes.changed_by | who did it then
 session_teacher_placements.placed_by, invoice_transmissions.requested_by, invoice_transmissions.resolved_by | who did it then
 session_withdrawal_notices.account_id, session_withdrawal_steps.account_id | the proof of a withdrawal
 moved_people.old_user_id, moved_people.new_user_id, moved_people_places.old_user_id | who the people were

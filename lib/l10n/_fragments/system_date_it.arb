@@ -1,0 +1,5 @@
+{
+  "@@locale": "it",
+  "featureSystemDateTitle": "Data e ora di un’attività di prova",
+  "featureSystemDateDesc": "Il titolare di un’attività di prova sceglie la data e l’ora, avanza giorno per giorno con le operazioni di ogni giorno e torna all’ora reale. Un’attività che ha avuto una data scelta resta un’attività di prova."
+}

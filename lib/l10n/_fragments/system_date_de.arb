@@ -1,0 +1,5 @@
+{
+  "@@locale": "de",
+  "featureSystemDateTitle": "Datum und Uhrzeit eines Testbetriebs",
+  "featureSystemDateDesc": "Der Inhaber eines Testbetriebs wählt Datum und Uhrzeit, geht Tag für Tag mit den Aufgaben jedes Tages weiter und kehrt zur echten Zeit zurück. Ein Betrieb, der einmal ein gewähltes Datum hatte, bleibt ein Testbetrieb."
+}

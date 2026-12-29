@@ -12431,6 +12431,8 @@
   "featureSwitchOffUnread": "Was erfasst wurde, bleibt gespeichert. Wie viel es ist, konnte nicht gelesen werden.",
   "featureSwitchOnNeeds": "Gebraucht für {features}: {needs}. {count, plural, one{{count} Funktion wird eingeschaltet.} other{{count} Funktionen werden eingeschaltet.}}",
   "featureSwitchOnTitle": "{feature} einschalten?",
+  "featureSystemDateDesc": "Der Inhaber eines Testbetriebs wählt Datum und Uhrzeit, geht Tag für Tag mit den Aufgaben jedes Tages weiter und kehrt zur echten Zeit zurück. Ein Betrieb, der einmal ein gewähltes Datum hatte, bleibt ein Testbetrieb.",
+  "featureSystemDateTitle": "Datum und Uhrzeit eines Testbetriebs",
   "featureTaskRecorderDesc": "Erlaubt, die Schritte einer Aufgabe auf den Bildschirmen dieses Arbeitsbereichs auf dem eigenen Gerät aufzuzeichnen, sie zu prüfen und eine Datei ohne eingegebene Werte zu exportieren. Nichts wird hochgeladen. Aus: Hier zeichnet niemand auf.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"

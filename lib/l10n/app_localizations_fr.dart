@@ -24433,6 +24433,13 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'Le propriétaire d’une entreprise de test choisit la date et l’heure, avance jour par jour avec les tâches de chaque jour, puis revient à l’heure réelle. Une entreprise qui a eu une date choisie reste une entreprise de test.';
+
+  @override
+  String get featureSystemDateTitle => 'Date et heure d’une entreprise de test';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Permet d\'enregistrer les étapes d\'une tâche sur les écrans de cet espace, sur son propre appareil, de les relire et d\'exporter un fichier sans aucune valeur saisie. Rien n\'est envoyé. Désactivé : personne n\'enregistre ici.';
 

@@ -12431,6 +12431,8 @@
   "featureSwitchOffUnread": "Lo registrado se conserva. No se ha podido leer cuánto es.",
   "featureSwitchOnNeeds": "Necesario para {features}: {needs}. {count, plural, one{Se activará {count} función.} other{Se activarán {count} funciones.}}",
   "featureSwitchOnTitle": "¿Activar {feature}?",
+  "featureSystemDateDesc": "El propietario de un negocio de prueba elige la fecha y la hora, avanza día a día con las tareas de cada día y vuelve a la hora real. Un negocio que tuvo una fecha elegida sigue siendo un negocio de prueba.",
+  "featureSystemDateTitle": "Fecha y hora de un negocio de prueba",
   "featureTaskRecorderDesc": "Permite grabar los pasos de una tarea en las pantallas de este espacio, en el propio dispositivo, revisarlos y exportar un archivo sin ningún valor escrito. No se envía nada. Desactivado: nadie graba aquí.",
   "@featureTaskRecorderDesc": {
     "description": "#1865 task recorder: the feature's description"

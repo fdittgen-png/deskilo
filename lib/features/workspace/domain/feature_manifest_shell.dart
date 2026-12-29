@@ -16,4 +16,13 @@ const Map<WorkspaceFeature, FeatureManifestEntry> shellFeatureManifest = {
     tier: FeatureTier.platform,
     defaultOn: false,
   ),
+  // The owner of a test business chooses the date and time it stands on, goes on day by day with the jobs of each day,
+  // and goes back to real time. A business that ever had a chosen date stays a test business. Asked for.
+  WorkspaceFeature.systemDate: FeatureManifestEntry(
+    feature: WorkspaceFeature.systemDate,
+    surface: FeatureSurface.settings,
+    tier: FeatureTier.platform,
+    defaultOn: false,
+    since: 1521,
+  ),
 };

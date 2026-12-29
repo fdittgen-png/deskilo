@@ -24325,6 +24325,13 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get featureSystemDateDesc =>
+      'El propietario de un negocio de prueba elige la fecha y la hora, avanza día a día con las tareas de cada día y vuelve a la hora real. Un negocio que tuvo una fecha elegida sigue siendo un negocio de prueba.';
+
+  @override
+  String get featureSystemDateTitle => 'Fecha y hora de un negocio de prueba';
+
+  @override
   String get featureTaskRecorderDesc =>
       'Permite grabar los pasos de una tarea en las pantallas de este espacio, en el propio dispositivo, revisarlos y exportar un archivo sin ningún valor escrito. No se envía nada. Desactivado: nadie graba aquí.';
 

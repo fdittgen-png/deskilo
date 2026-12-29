@@ -395,6 +395,7 @@ const workspaceProcesses = <WorkspaceProcess>[
       WorkspaceFeature.setupGuide,
       // #4731 — where each form's time goes, for the installation's operator.
       WorkspaceFeature.performanceTraces,
+      WorkspaceFeature.systemDate,
     ]),
     WorkspaceSubprocess('experience', [
       // #1247 — what needs a person, ranked. Under operations because
