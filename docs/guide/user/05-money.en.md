@@ -568,6 +568,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
 - The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT, or including the tax in a business that is not registered for VAT. Tap the quantity in stock to see where the goods went.
+- **The variant you order.** If an item comes in several colours or sizes, the line asks which one you want, and the order, its printed page and the receipt say it. When the goods arrive, the form starts with the ordered variant; choose another one if something else came, and the order stays as it was. With a linked business the variant goes along: if the supplier picks another one, you are asked first, and what the supplier has no code for the supplier chooses before it confirms.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
 - A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.

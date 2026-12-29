@@ -568,6 +568,7 @@ La mercancía de un pedido ha llegado y quiere anotar lo que llegó y tenerlo en
 - Un pedido en otra moneda no tiene coste conocido: introduzca el total en su moneda, o déjelo.
 - Si se corta la conexión al guardar, el formulario dice que la entrega puede estar guardada. Toque **Comprobar**: el pedido se lee de nuevo.
 - La página del pedido muestra cada artículo una vez: lo pedido, lo recibido, lo rechazado y lo que está en existencias, su precio y su total sin IVA, o con impuestos si la empresa no está registrada a efectos del IVA. Toque la cantidad en existencias para ver adónde fue la mercancía.
+- **La variante que pide.** Si un artículo existe en varios colores o tallas, la línea pregunta cuál quiere; el pedido, su página impresa y la recepción la indican. Al llegar la mercancía, el formulario empieza con la variante pedida; elija otra si llegó algo distinto, y el pedido queda como estaba. Con una empresa vinculada la variante también se envía: si el proveedor elige otra, se le pregunta antes a usted, y si no tiene código para la suya, la elige antes de confirmar.
 - Un borrador aún no tiene número. Indica el día en que se empezó, sus líneas y su total, para distinguir dos borradores.
 - Cuando se ha aceptado mercancía y ninguna factura nombra el pedido, **Registrar la factura del proveedor** abre la factura con el proveedor y el pedido elegidos.
 - Una factura registrada para el pedido figura en su página con su número, su estado y su importe, igual que un abono. Tóquela para abrirla; **Atrás** vuelve al pedido. Una factura retirada no se nombra.
