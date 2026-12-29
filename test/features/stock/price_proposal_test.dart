@@ -25,6 +25,18 @@ void main() {
     ('a very large cost is still exact', cost: 3000000000000001, pack: one, margin: 10000, vat: 20, rounding: null, major: 100, price: 7200000000000002),
     ('an amount too large to say', cost: 9007199254740991, pack: one, margin: 10000, vat: 20, rounding: null, major: 100, price: null),
   ];
+  for (final (name, net, vat, paid) in const <(String, int, num?, int?)>[
+    ('with the VAT of the article', 2400, 20, 2880),
+    ('rounded to the cent, half up', 1010, 5.5, 1066),
+    ('a rate of 0 adds nothing', 2400, 0, 2400),
+    ('a rate nobody knows gives no cost', 2400, null, null),
+    ('an amount too large to say', 9007199254740991, 20, null),
+  ]) {
+    test('what a business pays that gets no VAT back: $name', () {
+      final cost = costWithVat((minor: net, num: twelve, den: one), vat);
+      expect(cost, paid == null ? null : (minor: paid, num: twelve, den: one));
+    });
+  }
   for (final (name, :cost, :pack, :margin, :vat, :rounding, :major, :price) in rows) {
     test(name, () {
       expect(proposedPriceMinor(cost: (minor: cost, num: pack, den: 1), marginBps: margin, vatPercent: vat, rounding: rounding, minorPerMajor: major), price);

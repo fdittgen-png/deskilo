@@ -70323,7 +70323,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockItemCostHelp =>
-      'Solo sirve para calcular el precio y no se guarda.';
+      'Con IVA. Solo sirve para calcular el precio y no se guarda.';
 
   @override
   String get stockItemCostHelpNet =>

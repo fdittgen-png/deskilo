@@ -34874,7 +34874,7 @@
   "stockItemCodeCheckHint": "Die letzte Ziffer passt nicht zu den anderen. Prüfen Sie den Code oder speichern Sie ihn so.",
   "stockItemCodeTakenBy": "„{name}“ hat diesen Code bereits.",
   "stockItemCost": "Was zahlen Sie für eins?",
-  "stockItemCostHelp": "Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.",
+  "stockItemCostHelp": "Mit MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.",
   "stockItemCostHelpNet": "Ohne MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.",
   "stockItemCostSeveral": "Dieser Artikel hat mehrere Einkaufspreise. Geben Sie den ein, aus dem der Preis berechnet wird.",
   "stockItemEditDetails": "Artikel bearbeiten",

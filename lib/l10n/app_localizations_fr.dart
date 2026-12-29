@@ -70646,7 +70646,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemCostHelp =>
-      'Sert uniquement à calculer le prix et n\'est pas enregistré.';
+      'TVA comprise. Sert uniquement à calculer le prix et n\'est pas enregistré.';
 
   @override
   String get stockItemCostHelpNet =>

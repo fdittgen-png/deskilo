@@ -40,7 +40,7 @@
   "stockItemGroupRateGone": "L’aliquota IVA che questo articolo prende dal suo gruppo non è più in uso. Scelga un’aliquota qui o la cambi nel gruppo.",
   "stockItemGone": "Questo articolo non esiste più in questa azienda.",
   "stockItemCost": "Quanto paga per un pezzo?",
-  "stockItemCostHelp": "Serve solo a calcolare il prezzo e non viene salvato.",
+  "stockItemCostHelp": "IVA inclusa. Serve solo a calcolare il prezzo e non viene salvato.",
   "stockItemCostHelpNet": "IVA esclusa. Serve solo a calcolare il prezzo e non viene salvato.",
   "stockItemCostSeveral": "Questo articolo ha più prezzi di acquisto. Inserisca quello da cui si calcola il prezzo.",
   "stockItemPriceFrom": "Da {cost} con un margine del {margin}",

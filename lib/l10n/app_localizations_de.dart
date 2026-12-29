@@ -70529,7 +70529,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemCostHelp =>
-      'Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.';
+      'Mit MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.';
 
   @override
   String get stockItemCostHelpNet =>

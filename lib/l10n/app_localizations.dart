@@ -106437,7 +106437,7 @@ abstract class AppLocalizations {
   /// Under the field for the cost of an item, in a business that charges no VAT.
   ///
   /// In en, this message translates to:
-  /// **'This only serves to work out the price. It is not saved.'**
+  /// **'With VAT. This only serves to work out the price and is not saved.'**
   String get stockItemCostHelp;
 
   /// Under the field for the cost of an item, in a business that charges VAT.

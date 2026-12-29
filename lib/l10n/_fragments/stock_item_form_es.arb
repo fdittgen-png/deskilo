@@ -40,7 +40,7 @@
   "stockItemGroupRateGone": "El tipo de IVA que este artículo toma de su grupo ya no se utiliza. Elija un tipo aquí o cámbielo en el grupo.",
   "stockItemGone": "Este artículo ya no existe en esta empresa.",
   "stockItemCost": "¿Cuánto paga por una unidad?",
-  "stockItemCostHelp": "Solo sirve para calcular el precio y no se guarda.",
+  "stockItemCostHelp": "Con IVA. Solo sirve para calcular el precio y no se guarda.",
   "stockItemCostHelpNet": "Sin IVA. Solo sirve para calcular el precio y no se guarda.",
   "stockItemCostSeveral": "Este artículo tiene varios precios de compra. Escriba el que sirve para calcular el precio.",
   "stockItemPriceFrom": "A partir de {cost} con un margen de {margin}",

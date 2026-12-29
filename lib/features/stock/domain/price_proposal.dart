@@ -13,6 +13,14 @@ final _most = BigInt.from(9007199254740991);
 /// [n] / [d] as a whole number, half up.
 BigInt _halfUp(BigInt n, BigInt d) => (n * BigInt.two + d) ~/ (d * BigInt.two);
 
+/// What [net] costs a business that gets no VAT back: with [vatPercent] on it, rounded to the cent as an invoice says it. Null
+/// while the rate is not known, because the price before VAT is then less than what is paid.
+ItemCost? costWithVat(ItemCost net, num? vatPercent) {
+  if (vatPercent == null) return null;
+  final paid = _halfUp(BigInt.from(net.minor) * BigInt.from(10000 + (vatPercent * 100).round()), BigInt.from(10000));
+  return paid > _most ? null : (minor: paid.toInt(), num: net.num, den: net.den);
+}
+
 /// What one unit costs in minor units, for a person to read; null where that is too large to say.
 int? unitCostMinor(ItemCost cost) {
   final one = _halfUp(BigInt.from(cost.minor) * BigInt.from(cost.den), BigInt.from(cost.num));

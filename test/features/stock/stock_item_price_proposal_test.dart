@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The price the form for goods proposes from what an item costs, the margin of its group and its rounding.
+import 'package:deskilo/features/stock/domain/item_groups.dart' show EffectiveParam;
 import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:flutter/material.dart';
@@ -105,16 +106,50 @@ void main() {
     expect(shop.articlesRead, 0);
   });
 
+  testWidgets('a business without VAT registration pays the VAT of its supplier too: it is part of the cost', (tester) async {
+    final shop = UsesShop()
+      ..drinks = usesDrinks(_half)
+      ..effectiveOf = const {'default_purchase_vat_rate_id': EffectiveParam(value: 'r-20', source: 'item')}
+      ..articles = [_article()];
+    await usesOpen(tester, shop, stored: usesStored(), rates: _rates, chargesVat: false);
+    expect(usesKey('stock-item-cost'), findsNothing);
+    expect(_said(tester), allOf(contains('4.80'), isNot(contains('before VAT'))), reason: 'a box of six for 24.00 and 4.80 VAT');
+    await usesTap(tester, 'stock-item-price-use');
+    expect(_typed(tester, 'stock-new-item-price'), '7.20');
+  });
+
+  testWidgets('the VAT of the supplier is the one the group names, until another group is chosen', (tester) async {
+    final shop = UsesShop()
+      ..drinks = usesDrinks({..._half, 'default_purchase_vat_rate_id': 'r-20'})
+      ..articles = [_article()];
+    await usesOpen(tester, shop, stored: usesStored(), rates: _rates, chargesVat: false);
+    expect(_said(tester), contains('4.80'));
+  });
+
+  testWidgets('without a known VAT rate of the article the supplier price is not used, and the field asks for it with VAT', (tester) async {
+    for (final rate in const [null, 'r-gone']) {
+      final shop = UsesShop()
+        ..drinks = usesDrinks(_half)
+        ..effectiveOf = {if (rate != null) 'default_purchase_vat_rate_id': EffectiveParam(value: rate, source: 'item')}
+        ..articles = [_article()];
+      await usesOpen(tester, shop, stored: usesStored(), rates: _rates, chargesVat: false);
+      expect(_typed(tester, 'stock-item-cost'), isEmpty);
+      expect(find.textContaining('With VAT.'), findsOneWidget);
+      expect(_said(tester), isNull);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
   testWidgets('a stored item takes the one buying price that is known, and keeps its price until the proposal is taken', (tester) async {
     final shop = UsesShop()
       ..drinks = usesDrinks(_half)
       ..articles = [_article()];
-    await usesOpen(tester, shop, stored: usesStored());
+    await usesOpen(tester, shop, stored: usesStored(), rates: _rates);
     expect(usesKey('stock-item-cost'), findsNothing);
     expect(_typed(tester, 'stock-new-item-price'), '15.00');
     expect(_said(tester), contains('4.00'), reason: 'a box of six for 24.00');
     await usesTap(tester, 'stock-item-price-use');
-    expect(_typed(tester, 'stock-new-item-price'), '6.00');
+    expect(_typed(tester, 'stock-new-item-price'), '7.20');
   });
 
   final unknown = <String, List<SupplierItemMapping>>{

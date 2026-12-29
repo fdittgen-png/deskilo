@@ -34874,7 +34874,7 @@
   "stockItemCodeCheckHint": "La última cifra no encaja con las demás. Revise el código o guárdelo tal cual.",
   "stockItemCodeTakenBy": "«{name}» ya tiene este código.",
   "stockItemCost": "¿Cuánto paga por una unidad?",
-  "stockItemCostHelp": "Solo sirve para calcular el precio y no se guarda.",
+  "stockItemCostHelp": "Con IVA. Solo sirve para calcular el precio y no se guarda.",
   "stockItemCostHelpNet": "Sin IVA. Solo sirve para calcular el precio y no se guarda.",
   "stockItemCostSeveral": "Este artículo tiene varios precios de compra. Escriba el que sirve para calcular el precio.",
   "stockItemEditDetails": "Editar el artículo",

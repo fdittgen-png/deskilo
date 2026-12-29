@@ -68,7 +68,8 @@ class StockItemFormDraft {
         final pricing = this.pricing = StockItemPriceDraft(
           group,
           fields[StockItemFormField.price],
-          (unit: () => unit, vatPercent: () => setup.chargesVat ? rate?.percent : 0),
+          (unit: () => unit, vatPercent: () => setup.chargesVat ? rate?.percent : 0, percentOf: (id) => rates.where((r) => r.id == id).firstOrNull?.percent),
+          chargesVat: setup.chargesVat,
           currency: setup.currency,
           format: format,
           units: setup.units,

@@ -15,13 +15,13 @@ import '../domain/unit_conversions.dart';
 import '../domain/workspace_units.dart';
 import 'stock_item_group_draft.dart';
 
-/// What the proposal reads of the form around it: the unit the stock is counted in, and the VAT rate, 0 where none is charged
-/// and null while it is not known.
-typedef StockItemPriceInput = ({String Function() unit, num? Function() vatPercent});
+/// What the proposal reads of the form around it: the unit the stock is counted in, the VAT rate it is sold at, 0 where none is
+/// charged and null while it is not known, and what a rate of the business is in percent, null for one it does not know.
+typedef StockItemPriceInput = ({String Function() unit, num? Function() vatPercent, num? Function(String rate) percentOf});
 
 /// The proposed price of one open form.
 class StockItemPriceDraft {
-  StockItemPriceDraft(this.group, this.price, this.input, {required this.currency, required this.format, required this.units, this.config})
+  StockItemPriceDraft(this.group, this.price, this.input, {required this.currency, required this.format, required this.units, required this.chargesVat, this.config})
     : _typed = price.text.isNotEmpty;
 
   final StockItemGroupDraft group;
@@ -34,6 +34,9 @@ class StockItemPriceDraft {
 
   /// The units of the business, whose sizes turn a buying price into the price of one.
   final List<WorkspaceUnit> units;
+
+  /// Whether the business charges VAT today, and so gets back what it pays; else that VAT is a part of the cost.
+  final bool chargesVat;
 
   /// The stock settings of the stored item; null for a new one.
   final StockItemConfig? config;
@@ -60,7 +63,8 @@ class StockItemPriceDraft {
   bool get several => _known.length > 1;
 
   /// The one buying price of the stored item, for the unit it is counted in; null without exactly one, for the price of a size,
-  /// in another currency, and for a pack nobody said the content of.
+  /// in another currency, for a pack nobody said the content of, and where a business that gets no VAT back does not know the
+  /// rate of the article.
   ItemCost? get known {
     final m = _known.length == 1 ? _known.single : null;
     final stored = config?.inventoryUnit;
@@ -76,7 +80,18 @@ class StockItemPriceDraft {
       itemUnits: unit == stored ? [...config!.units, ?followed] : const [],
       general: linkedConversions(units),
     );
-    return factor == null ? null : (minor: m.terms.netPriceCents!, num: factor.num, den: factor.den);
+    if (factor == null) return null;
+    final net = (minor: m.terms.netPriceCents!, num: factor.num, den: factor.den);
+    return chargesVat ? net : costWithVat(net, _boughtPercent);
+  }
+
+  /// The VAT the stored item is bought with, in percent: its own rate, else that of the group chosen, else the one it follows
+  /// without a group. Null where none is named, and for a rate the business does not know.
+  num? get _boughtPercent {
+    final stored = group.setup.effective?.value?.firstOrNull?.params[groupParamPurchaseVat];
+    final ownOrBusiness = stored == null || const {'group', 'subgroup'}.contains(stored.source) ? null : stored.value;
+    final rate = stored?.own ?? false ? ownOrBusiness : group.given(groupParamPurchaseVat)?.value ?? ownOrBusiness;
+    return rate is String ? input.percentOf(rate) : null;
   }
 
   /// The unit the stored item is bought in, its own or its group's, with its content; null where neither names one.

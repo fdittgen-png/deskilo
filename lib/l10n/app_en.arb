@@ -91496,7 +91496,7 @@
   "@stockItemCost": {
     "description": "Label of a field in the form of an item: what the business pays for one unit of it. The price is worked out from it."
   },
-  "stockItemCostHelp": "This only serves to work out the price. It is not saved.",
+  "stockItemCostHelp": "With VAT. This only serves to work out the price and is not saved.",
   "@stockItemCostHelp": {
     "description": "Under the field for the cost of an item, in a business that charges no VAT."
   },

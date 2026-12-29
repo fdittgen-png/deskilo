@@ -69816,7 +69816,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemCostHelp =>
-      'This only serves to work out the price. It is not saved.';
+      'With VAT. This only serves to work out the price and is not saved.';
 
   @override
   String get stockItemCostHelpNet =>

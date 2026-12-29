@@ -124,8 +124,8 @@ String? usesSource(WidgetTester tester, String parameter) {
 /// Whether the switch for batches and dates is on.
 bool usesFollowed(WidgetTester tester) => tester.widget<SwitchListTile>(usesKey('stock-item-use-lots')).value;
 
-/// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT; [homes] are its places.
-Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
+/// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT, unless [chargesVat] says it does not; [homes] are its places.
+Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
   final vat = StockFormRead<StockVatChoice>(() async => rates ?? const []);
   final places = StockFormRead<StockPlaceConfig>(() async => homes);
   await Future.wait([vat.read(), places.read()]);
@@ -158,7 +158,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
             context,
             StockItemSave(services: shop, commands: shop, registry: shop, groups: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
             StockItemFormSetup(
-              vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', chargesVat: rates != null, lastRate: lastRate,
+              vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', chargesVat: chargesVat ?? rates != null, lastRate: lastRate,
               units: pickableUnits(const [...builtInUnits, _box], unitsOn: false),
               uses: StockItemUsesSetup(
                 container: ProviderScope.containerOf(context, listen: false), commands: shop, workspaceId: 'ws-1', lots: lots, components: recipes,

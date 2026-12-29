@@ -40,7 +40,7 @@
   "stockItemGroupRateGone": "Der Mehrwertsteuersatz, den dieser Artikel aus seiner Gruppe übernimmt, wird nicht mehr verwendet. Wählen Sie hier einen Satz oder ändern Sie ihn in der Gruppe.",
   "stockItemGone": "Diesen Artikel gibt es in diesem Unternehmen nicht mehr.",
   "stockItemCost": "Was zahlen Sie für eins?",
-  "stockItemCostHelp": "Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.",
+  "stockItemCostHelp": "Mit MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.",
   "stockItemCostHelpNet": "Ohne MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.",
   "stockItemCostSeveral": "Dieser Artikel hat mehrere Einkaufspreise. Geben Sie den ein, aus dem der Preis berechnet wird.",
   "stockItemPriceFrom": "Aus {cost} mit {margin} Aufschlag",
