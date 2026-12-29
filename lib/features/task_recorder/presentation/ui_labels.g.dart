@@ -15309,6 +15309,7 @@ Map<String, _Getter> _part21() => {
   'houseWelcomeSwitch': (l) => l.houseWelcomeSwitch,
   'identityConnectDifferentAuthority': (l) => l.identityConnectDifferentAuthority,
   'inboxEarlier': (l) => l.inboxEarlier,
+  'instanceBundleUnusable': (l) => l.instanceBundleUnusable,
   'instanceDelegateNoAccount': (l) => l.instanceDelegateNoAccount,
   'instanceDoctorGuardDefinerTitle': (l) => l.instanceDoctorGuardDefinerTitle,
   'instanceJobKindSession': (l) => l.instanceJobKindSession,

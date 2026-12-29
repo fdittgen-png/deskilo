@@ -155,7 +155,6 @@ void main() {
       'lib/features/workspace/domain/workspace_feature.dart',
       'lib/features/workspace/domain/workspace_permission.dart',
       'supabase/templates/association_fr.json',
-      'assets/instance/bundle.json',
       'supabase/migrations/0245_feature_flags_expected.sql',
       'supabase/functions/create-payment-order/index.ts',
       'lib/core/instance/instance_builder.dart',

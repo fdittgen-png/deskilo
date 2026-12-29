@@ -56,7 +56,7 @@
 12 lib/core/instance/installation_enrolment.dart
 8 lib/core/instance/instance_auth_check.dart
 4 lib/core/instance/instance_builder.dart
-8 lib/core/instance/instance_bundle.dart
+6 lib/core/instance/instance_bundle.dart
 1 lib/core/instance/instance_bundle_asset.dart
 1 lib/core/instance/instance_doctor.dart
 3 lib/core/instance/instance_readiness.dart

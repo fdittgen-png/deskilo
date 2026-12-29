@@ -343,6 +343,14 @@ Each release leg checks its checkout through [the source-identity action](https:
 | [Tools · Add iOS TestFlight tester](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/ios-testers.yml) | Manual tester/group inputs | Invites testers or creates an external group through App Store Connect; resend can replace a pending invitation. This changes tester access and can send invitation email. Timeout 15 min. |
 | [Tools · Dev APK (sideload)](https://github.com/fdittgen-png/deskilo/blob/master/.github/workflows/dev-apk.yml) | Manual ref | Builds an arm64 **debug APK** and retains it for 14 days. It is a sideload/testing utility, not evidence of the signed store build. Timeout 30 min. |
 
+### The file that sets up a server
+
+Every app carries one file with all migrations and server functions; the app sets up and checks a server with it. No job prepares it and nobody commits it. `flutter build` and `flutter test` run the package `packages/deskilo_asset_gzip` for the asset `assets/instance/bundle.json`: it makes the file from `supabase/` and packs it. In the repository a small fixed file stands at that place.
+
+- **The build ends with an error**, and a sentence that says what to do, when `supabase/migrations` or `supabase/functions` is missing or empty, when the newest migration is not `requiredSchemaVersion`, and when anything but the small file stands in the repository.
+- **A second build in the same folder is never stale.** The package names every file it read and the folders it listed. Flutter finds no file under the name of a folder and therefore makes the assets again each time; a new migration or a new file of a function is taken up.
+- **Each job that hands on an app checks the finished package** before it uploads: `dart run tool/check_packaged_bundle.dart <package>` compares the file in it with one made from the sources. It opens `.aab`, `.apk` and `.ipa` files and folders. The disk image of macOS and the installer of Windows are not opened; the app folder they are packed from is checked. `test/lint/packaged_bundle_check_test.dart` names a job that builds an app and leaves the check out.
+
 ### Web builds side by side
 
 Every web build of this workflow lies in a folder named after its commit, `b/<commit>/`: the program with its parts, the assets and the engine; `index.html` and the pages beside the app stay at the root. A Pages deployment reads `builds.json` from the live site, fetches the artifacts of its two newest builds from the runs named there and publishes their folders beside the new one, so a tab that was open before finds the parts of its own build. The new `builds.json` lists each build with its commit, run, time and first-load bytes. An artifact that is gone (after 14 days) is skipped and named in the job summary, and a live site that does not answer means that the new build is published alone. The browser walk keeps the plain layout, and the tools that read a build accept both.
@@ -409,6 +417,7 @@ Common failure signatures:
 | Analyzer info treated as fatal | Correct the reported source issue; the command is intentionally `dart analyze --fatal-infos` |
 | Missing/mismatched shard or attempt | Inspect all four current-attempt artifacts and producer outcomes; whole-workflow rerun only if transient and unchanged |
 | Shard hits its timeout | Find its last test/timing evidence and reproduce the affected test; increasing the cap alone does not fix a stuck or slow test |
+| "User-defined transformation of asset assets/instance/bundle.json failed" | Read the sentence under `stderr:`; it names the folder, the migration number or the command that puts the small file back |
 | Coverage absent or malformed | Repair the producer/merge evidence before interpreting percentages; do not lower the floor |
 | GHCR login or image pull failure | Inspect job `packages: read`, registry login, and actual image registry; distinguish infrastructure failure from migration SQL failure |
 | Contract/catalogue mismatch | Reconcile the merged migrations and operations, regenerate the applicable contract/bundle/catalogue outputs, and verify the resulting candidate |
