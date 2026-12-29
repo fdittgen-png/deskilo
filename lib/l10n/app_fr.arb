@@ -107,7 +107,40 @@
   "absenceWithdraw": "Retirer",
   "absenceWithdrawLead": "Vous n’êtes plus absent ces jours-là.",
   "absenceWithdrawn": "C’est retiré.",
+  "accessAssistants": "Assistants et applications connectées",
+  "@accessAssistants": {
+    "description": "a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected"
+  },
+  "accessAssistantsHint": "Voyez ceux que vous avez connectés.",
+  "@accessAssistantsHint": {
+    "description": "under the line that opens the page of assistants and connected apps"
+  },
+  "accessBesidesYou": "En dehors de vous : {people}.",
+  "@accessBesidesYou": {
+    "description": "under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKindClientRecords": "Dossiers clients",
+  "@accessKindClientRecords": {
+    "description": "title of a line in the panel Who can see my data: the records kept about the reader as a client"
+  },
   "accessKindNegotiations": "Négociations tarifaires",
+  "accessKindOutside": "Documents de facturation : accès accordés",
+  "@accessKindOutside": {
+    "description": "title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own"
+  },
+  "accessKindPay": "Emploi et rémunération",
+  "@accessKindPay": {
+    "description": "title of a line in the panel Who can see my data: employment and pay"
+  },
+  "accessKindPersonal": "Informations personnelles",
+  "@accessKindPersonal": {
+    "description": "title of a line in the panel Who can see my data: address, contact details, birthday"
+  },
   "accessKindProfile": "votre fiche",
   "@accessKindProfile": {
     "description": "#914 managed profile access: accessKindProfile"
@@ -135,22 +168,22 @@
   "@accessLogTitle": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessNobodyElse": "personne d'autre",
-  "@accessNobodyElse": {
-    "description": "#718/#719 - calendar hub"
+  "accessOnlyYou": "Vous seulement.",
+  "@accessOnlyYou": {
+    "description": "under a kind of data in the panel Who can see my data: nobody but the reader can read it"
+  },
+  "accessRuleClientRecords": "Les dossiers tenus à votre sujet en tant que client. {who} Un rendez-vous ultérieur peut ajouter quelqu'un.",
+  "@accessRuleClientRecords": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleEvents": "Vous, le membre qui a agi, et les admins.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
-  },
-  "accessRuleFinances": "Vous, et ceux qui ont la permission finances : {people}.",
-  "@accessRuleFinances": {
-    "description": "#718/#719 - calendar hub",
-    "placeholders": {
-      "people": {
-        "type": "String"
-      }
-    }
   },
   "accessRuleManagedProfile": "Tant que ce profil était géré pour vous : {people}. Chaque consultation ou modification par l'un d'eux figure ci-dessous.",
   "@accessRuleManagedProfile": {
@@ -165,10 +198,33 @@
   "@accessRuleMessages": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessRuleNegotiations": "Vous, les propriétaires et les admins finances : {people}. Chaque consultation par quelqu'un d'autre est journalisée ci-dessous.",
-  "accessRuleReminders": "Vous seulement.",
-  "@accessRuleReminders": {
-    "description": "#718/#719 - calendar hub"
+  "accessRuleNegotiations": "{who} Chaque consultation par quelqu'un d'autre est journalisée ci-dessous.",
+  "accessRuleOutside": "Ont reçu un accès à vos documents de facturation : {people}.",
+  "@accessRuleOutside": {
+    "description": "the people who were given access to the reader's billing documents, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePay": "Les conditions de votre emploi et votre rémunération. {who}",
+  "@accessRulePay": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePersonal": "Votre adresse, vos coordonnées ou votre anniversaire. {who}",
+  "@accessRulePersonal": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleReservations": "Tous les membres de l'espace — le plan montre l'occupation à tout le monde.",
   "@accessRuleReservations": {

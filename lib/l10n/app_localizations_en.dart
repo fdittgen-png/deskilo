@@ -290,7 +290,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get absenceWithdrawn => 'It is withdrawn.';
 
   @override
+  String get accessAssistants => 'Assistants and connected apps';
+
+  @override
+  String get accessAssistantsHint => 'See the ones you have connected.';
+
+  @override
+  String accessBesidesYou(String people) {
+    return 'Besides you: $people.';
+  }
+
+  @override
+  String get accessKindClientRecords => 'Client records';
+
+  @override
   String get accessKindNegotiations => 'Price negotiations';
+
+  @override
+  String get accessKindOutside => 'Billing documents: access given';
+
+  @override
+  String get accessKindPay => 'Employment and pay';
+
+  @override
+  String get accessKindPersonal => 'Personal details';
 
   @override
   String get accessKindProfile => 'your profile';
@@ -308,15 +331,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accessLogTitle => 'Who accessed your data';
 
   @override
-  String get accessNobodyElse => 'nobody else';
+  String get accessOnlyYou => 'Only you.';
+
+  @override
+  String accessRuleClientRecords(String who) {
+    return 'The records kept about you as a client. $who A later appointment can add somebody.';
+  }
 
   @override
   String get accessRuleEvents => 'You, the member who acted, and the admins.';
-
-  @override
-  String accessRuleFinances(String people) {
-    return 'You, and those with the finance permission: $people.';
-  }
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -328,12 +351,24 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only the people in the conversation — no role can read a conversation it is not part of.';
 
   @override
-  String accessRuleNegotiations(String people) {
-    return 'You, the owners and the finance admins: $people. Every read by someone else is on the record below.';
+  String accessRuleNegotiations(String who) {
+    return '$who Every read by someone else is on the record below.';
   }
 
   @override
-  String get accessRuleReminders => 'Only you.';
+  String accessRuleOutside(String people) {
+    return 'Given access to your billing documents: $people.';
+  }
+
+  @override
+  String accessRulePay(String who) {
+    return 'The terms of your employment and your pay. $who';
+  }
+
+  @override
+  String accessRulePersonal(String who) {
+    return 'Your address, contact details or birthday. $who';
+  }
 
   @override
   String get accessRuleReservations =>

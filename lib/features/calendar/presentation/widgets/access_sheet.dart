@@ -1,11 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/calendar/calendar_item.dart';
 import '../../../../core/calendar/calendar_kind_labels.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/navigation/routes.dart';
+import '../../../../core/privacy/recording_privacy.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -90,6 +96,7 @@ class _AccessSheet extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _Rules(id: id, names: names, negotiations: on.contains(WorkspaceFeature.priceNegotiations)),
+                    if (on.contains(WorkspaceFeature.mcpAccess)) const _AssistantsLine(),
                     if (on.contains(WorkspaceFeature.dataAccessLog)) _Log(id: id, names: names),
                   ],
                 ),
@@ -118,18 +125,32 @@ class _Rules extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
+    final recording = ref.watch(recordingPrivacyProvider);
 
-    /// The people of [ids] by name; those without one are counted, so that nobody who may look is left out.
-    String people(List<String> ids) {
-      if (ids.isEmpty) return l10n.accessNobodyElse;
-      final named = [for (final id in ids) names[id] ?? ''].where((n) => n.isNotEmpty).toList();
-      final others = ids.length - named.length;
+    /// [all] in one line; those without a name are counted, so that nobody who may look is left out.
+    String listed(Iterable<String> all) {
+      final named = all.where((n) => n.isNotEmpty).toList();
+      final others = all.length - named.length;
       return [...named, if (others > 0) l10n.decidePeopleUnnamed(others)].join(', ');
     }
+
+    /// The people of [ids] by name.
+    String people(List<String> ids) => listed([for (final id in ids) names[id] ?? '']);
+
+    /// The sentence that says who can read it: the people of [ids], or nobody but the reader.
+    String who(List<String> ids) => ids.isEmpty ? l10n.accessOnlyYou : l10n.accessBesidesYou(people(ids));
 
     Widget rule(CalendarKind kind, String text) => ListTile(
           leading: Icon(calendarKindIcon(kind)),
           title: Text(calendarKindLabel(l10n, kind)),
+          subtitle: Text(text),
+        );
+
+    /// A line for a kind of data the calendar does not have, found again as `access-rule-[key]`.
+    Widget line(String key, IconData icon, String title, String text) => ListTile(
+          key: ValueKey('access-rule-$key'),
+          leading: Icon(icon),
+          title: Text(title),
           subtitle: Text(text),
         );
 
@@ -140,28 +161,71 @@ class _Rules extends ConsumerWidget {
         rule(CalendarKind.reservation, l10n.accessRuleReservations),
         rule(CalendarKind.event, l10n.accessRuleEvents),
         rule(CalendarKind.message, l10n.accessRuleMessages),
-        rule(CalendarKind.invoice, l10n.accessRuleFinances(people(access.finances))),
+        ListTile(
+          key: const ValueKey('access-rule-finances'),
+          leading: Icon(calendarKindIcon(CalendarKind.invoice)),
+          title: Text(calendarKindLabel(l10n, CalendarKind.invoice)),
+          subtitle: Text(who(access.finances)),
+        ),
+        // the server sends these names itself: such a person need not be a member, so the list of members has none
+        if (access.billingDocuments case final outside?)
+          line(
+            'outside',
+            Icons.folder_shared_outlined,
+            l10n.accessKindOutside,
+            l10n.accessRuleOutside(listed(recording ? outside.map((n) => recordingName(n, n)) : outside)),
+          ),
+        if (access.personal case final ids?)
+          line('personal', Icons.badge_outlined, l10n.accessKindPersonal, l10n.accessRulePersonal(who(ids))),
+        if (access.pay case final ids?)
+          line('pay', Icons.work_outline, l10n.accessKindPay, l10n.accessRulePay(who(ids))),
+        if (access.clientRecords case final ids?)
+          line(
+            'client-records',
+            Icons.folder_outlined,
+            l10n.accessKindClientRecords,
+            l10n.accessRuleClientRecords(who(ids)),
+          ),
         // #914 — who administers my profile, while it is
         // still a managed one. Once it is mine the list is
         // empty and the row says so, which is the answer.
         if (access.profile.isNotEmpty)
-          ListTile(
-            key: const ValueKey('access-rule-profile'),
-            leading: const Icon(Icons.contact_mail_outlined),
-            title: Text(l10n.accessKindProfile),
-            subtitle: Text(l10n.accessRuleManagedProfile(people(access.profile))),
+          line(
+            'profile',
+            Icons.contact_mail_outlined,
+            l10n.accessKindProfile,
+            l10n.accessRuleManagedProfile(people(access.profile)),
           ),
         if (negotiations)
-          ListTile(
-            key: const ValueKey('access-rule-negotiations'),
-            leading: const Icon(Icons.handshake_outlined),
-            title: Text(l10n.accessKindNegotiations),
-            subtitle: Text(l10n.accessRuleNegotiations(people(access.negotiations))),
+          line(
+            'negotiations',
+            Icons.handshake_outlined,
+            l10n.accessKindNegotiations,
+            l10n.accessRuleNegotiations(who(access.negotiations)),
           ),
-        rule(CalendarKind.reminder, l10n.accessRuleReminders),
+        rule(CalendarKind.reminder, l10n.accessOnlyYou),
       ]),
     );
   }
+}
+
+/// The way to the page of the assistants and apps the person connected: what those read is kept there, not here.
+class _AssistantsLine extends StatelessWidget {
+  const _AssistantsLine();
+
+  @override
+  Widget build(BuildContext context) => ListTile(
+        key: const ValueKey('access-assistants'),
+        leading: const Icon(Icons.smart_toy_outlined),
+        title: Text(context.l10n.accessAssistants),
+        subtitle: Text(context.l10n.accessAssistantsHint),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () {
+          final router = GoRouter.of(context);
+          Navigator.of(context).pop();
+          unawaited(router.push<void>(Routes.assistants));
+        },
+      );
 }
 
 /// Who did look, newest first.
