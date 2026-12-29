@@ -29,30 +29,50 @@ begin
       union all
       select l.move_id, l.old_user_id, m.id, m.joined_into, l.step + 1
         from led l join public.members m on m.id = l.joined_into and m.workspace_id = any (v_rooms) where l.step < 20),
+    -- each record that stands today, with every old sign-in that leads to it
+    ids as (
+      select distinct l.move_id, l.old_user_id, l.id from led l join public.members m on m.id = l.id where l.joined_into is null and m.status <> 'exited'),
+    -- who holds a record. A code proves the person it was made for: only a line of an old sign-in that leads to this record counts,
+    -- and not another one the same account confirmed
     records as (
-      select distinct l.move_id, l.old_user_id, m.id, m.workspace_id, m.user_id, m.status, m.managed_name, m.claimed_at
-        from led l join public.members m on m.id = l.id where l.joined_into is null and m.status <> 'exited'),
-    -- whoever is in both rooms is one person: the record of the main room stands for them
-    people as (
-      select distinct on (r.id) r.* from records r
-       where r.workspace_id = v_main
-          or not exists (select 1 from records o where o.workspace_id = v_main and o.move_id = r.move_id and o.old_user_id = r.old_user_id)
-       order by r.id),
+      select m.id, m.workspace_id, m.user_id, m.status, m.managed_name, coalesce(c.came_at, m.claimed_at) as came_at,
+             c.came_at is not null as known, coalesce(c.proved, false) as proved
+        from public.members m
+        cross join lateral (
+          select max(p.confirmed_at) as came_at, bool_or(p.used_code is not null) as proved
+            from ids i join public.moved_people p on p.move_id = i.move_id and p.old_user_id = i.old_user_id and p.workspace_id = any (v_rooms)
+           where i.id = m.id and p.new_user_id = m.user_id) c
+       where m.id in (select i.id from ids i)),
+    -- the records of one person hang together by an old sign-in, in both rooms; the smallest number stands for the person
+    together(id, other) as (
+      select i.id, i.id from ids i
+      union
+      select t.id, b.id from together t join ids a on a.id = t.other join ids b on b.move_id = a.move_id and b.old_user_id = a.old_user_id),
+    persons as (
+      select t.id, min(t.other::text) as person from together t group by t.id),
+    states as (
+      select p.person,
+             (array_agg(r.id order by (r.workspace_id = v_main) desc, r.id))[1] as shown,
+             count(r.user_id) as taken, count(distinct r.user_id) as holders,
+             count(*) filter (where r.user_id is not null and not r.proved) as unproved,
+             coalesce(bool_and(r.user_id = auth.uid() and r.known) filter (where r.user_id is not null), false) as you,
+             max(r.came_at) filter (where r.user_id is not null) as came_at,
+             max(r.came_at) filter (where r.user_id is not null and not r.proved) as unproved_at,
+             array_agg(distinct case when r.workspace_id = v_main then 'live' else 'test' end) filter (where r.user_id is not null and not r.proved) as unproved_in
+        from records r join persons p on p.id = r.id group by p.person),
     told as (
-      select r.id, r.status, r.user_id, r.claimed_at,
+      select r.id, r.status, s.came_at, s.unproved_at, s.unproved_in,
+             case when s.taken = 0 then 'waiting' when s.holders > 1 then 'without_code' when s.you then 'you'
+                  when s.unproved > 0 then 'without_code' else 'code' end as how,
              coalesce(nullif(public.account_display_name(r.user_id), ''), nullif(r.managed_name, ''),
                       (select nullif(btrim(concat_ws(' ', i.identity ->> 'first_name', i.identity ->> 'last_name')), '')
-                         from public.managed_identities i where i.member_id = r.id), '') as name,
-             c.came_at, c.proved
-        from people r
-        -- every line of the business that this account confirmed: it may have come in the test room
-        cross join lateral (select max(p.confirmed_at) as came_at, coalesce(bool_or(p.used_code is not null), false) as proved from public.moved_people p
-                             where p.workspace_id = any (v_rooms) and p.new_user_id = r.user_id) c)
+                         from public.managed_identities i where i.member_id = r.id), '') as name
+        from states s join records r on r.id = s.shown)
     select jsonb_build_object('arrived', true, 'people', coalesce(jsonb_agg(jsonb_build_object(
-             'member_id', t.id, 'name', t.name, 'status', t.status,
-             'how', case when t.user_id is null then 'waiting' when t.user_id = auth.uid() then 'you'
-                         when t.proved then 'code' else 'without_code' end,
-             'came_at', case when t.user_id is not null then coalesce(t.came_at, t.claimed_at) end)
+             'member_id', t.id, 'name', t.name, 'status', t.status, 'how', t.how,
+             -- in which room somebody took the place without the code; a business with one room has nothing to tell apart
+             'rooms', case when t.how = 'without_code' and cardinality(v_rooms) > 1 then to_jsonb(t.unproved_in) end,
+             'came_at', case when t.how = 'without_code' then coalesce(t.unproved_at, t.came_at) else t.came_at end)
              order by lower(t.name), t.id), '[]'))
       from told t);
 end

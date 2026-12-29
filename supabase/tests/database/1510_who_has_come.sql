@@ -35,9 +35,9 @@ $f$;
 create or replace function pg_temp.list(n int, p_shop text default 'New live', p_aal text default 'aal2') returns text language sql as $f$
   select pg_temp.as_user(n, format('select public.business_move_people_v1(%L)::text', pg_temp.shop(p_shop)), p_aal)
 $f$;
--- the same, a word for each person: name, how, membership
+-- the same, a word for each person: name, how, in which room, membership
 create or replace function pg_temp.short(n int, p_shop text default 'New live') returns text language sql as $f$
-  select string_agg(concat_ws('/', p ->> 'name', p ->> 'how', p ->> 'status', case when p ->> 'came_at' is not null then 'day' end), ', ')
+  select string_agg(concat_ws('/', p ->> 'name', p ->> 'how', (select string_agg(r, '+') from jsonb_array_elements_text(case when jsonb_typeof(p -> 'rooms') = 'array' then p -> 'rooms' else '[]' end) r), p ->> 'status', case when p ->> 'came_at' is not null then 'day' end), ', ')
     from jsonb_array_elements(pg_temp.list(n, p_shop)::jsonb -> 'people') p
 $f$;
 
@@ -52,8 +52,8 @@ begin
     r := pg_temp.as_user(p[1]::int, format('select public.create_workspace_once(%L, %L, ''FR'', ''EUR'', ''Europe/Paris'', ''dev'', false, ''{}'')::text', pg_temp.u(p[3]::int), p[2]));
     if r like 'ERR%' then raise exception 'fixture: %', r; end if;
   end loop;
-  update public.profiles set display_name = case id when pg_temp.u(3) then 'Olga Owner' when pg_temp.u(14) then 'Anna New' when pg_temp.u(15) then 'Ben New' else 'Rita Right' end
-   where id in (pg_temp.u(3), pg_temp.u(14), pg_temp.u(15), pg_temp.u(16));
+  update public.profiles set display_name = case id when pg_temp.u(3) then 'Olga Owner' when pg_temp.u(14) then 'Anna New' when pg_temp.u(15) then 'Cleo New' when pg_temp.u(17) then 'Theo Taker' else 'Rita Right' end
+   where id in (pg_temp.u(3), pg_temp.u(14), pg_temp.u(15), pg_temp.u(16), pg_temp.u(17));
 end $$;
 set local session_replication_role = replica;
 update public.workspaces set environment = 'prod', pair_id = pg_temp.u(50) where id = pg_temp.shop('New live');
@@ -83,12 +83,28 @@ select pg_temp.u(41), m.workspace_id, pg_temp.u(53), m.id, public.business_move_
 select is(pg_temp.short(3), 'Anna Old/waiting/active, Ben Old/waiting/active, Cleo Old/waiting/pending, Dan Old/waiting/paused, Olga Owner/you/active/day',
   'before anybody came: each person once, though Anna is in both rooms; who has left and who never came from there are not on it');
 select is(pg_temp.short(3, 'New shop'), pg_temp.short(3), 'asked from the test room it is the same list');
+-- person n takes the member record m as an invitation gives it: without the code of the old server
+create or replace function pg_temp.takes(n int, m int) returns void language plpgsql as $f$
+begin
+  set local session_replication_role = replica;
+  update public.members set user_id = pg_temp.u(n), claimed_at = now() where id = pg_temp.u(m);
+  set local session_replication_role = origin;
+end $f$;
+savepoint one_room_alone;
+select pg_temp.takes(17, 114);
+select is(pg_temp.short(3), 'Anna Old/without_code/test/active/day, Ben Old/waiting/active, Cleo Old/waiting/pending, Dan Old/waiting/paused, Olga Owner/you/active/day',
+  'somebody took only the record of the test room: the person reads as come without a code, and the entry names the room');
+rollback to savepoint one_room_alone;
 select is(pg_temp.conf(14, 'code4'), 'yes New live', 'Anna confirms with her code');
-set local session_replication_role = replica;
-update public.members set user_id = pg_temp.u(15), claimed_at = now() where id = pg_temp.u(105);
-set local session_replication_role = origin;
-select is(pg_temp.short(3), 'Anna New/code/active/day, Ben New/without_code/active/day, Cleo Old/waiting/pending, Dan Old/waiting/paused, Olga Owner/you/active/day',
-  'Anna came with her code, Ben without one, and the list says so under the names they have here');
+savepoint two_accounts;
+select pg_temp.takes(17, 114);
+select is(pg_temp.short(3), 'Anna New/without_code/test/active/day, Ben Old/waiting/active, Cleo Old/waiting/pending, Dan Old/waiting/paused, Olga Owner/you/active/day',
+  'her two records are held by two accounts: she does not read as come with a code');
+rollback to savepoint two_accounts;
+select is(pg_temp.conf(15, 'code6'), 'yes New shop', 'Cleo confirms with the own code, in the test room');
+select pg_temp.takes(15, 105);
+select is(pg_temp.short(3), 'Anna New/code/active/day, Cleo New/without_code/live/active/day, Cleo New/code/pending/day, Dan Old/waiting/paused, Olga Owner/you/active/day',
+  'a code proves the record it was made for: the record of Ben, which Cleo took by an invitation, reads as taken without one');
 
 -- ── who reads it, and what is never in it ───────────────────────────────────────────────────────────────────────────
 select is(pg_temp.list(16), 'ERR DKR27 not_owner', 'an administrator who does not own the business reads no list');

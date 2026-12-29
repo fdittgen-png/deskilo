@@ -5909,7 +5909,7 @@ routine public.business_move_note(p_action text, p_detail jsonb) -> void | funct
 routine public.business_move_owner_require(p_workspace_id uuid) -> uuid | function | definer | stable | exec: | body:1a92638a16ec
 routine public.business_move_pass_good(p_pass text) -> boolean | function | definer | volatile | exec: | body:5766958db666
 routine public.business_move_people_columns() -> TABLE(table_name text, column_name text, how text, key_name text, columns text[], behind text, behind_column text, belongs text) | function | invoker | immutable | exec: | body:82291f1e18b4
-routine public.business_move_people_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dfc880293a58
+routine public.business_move_people_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5a5003f4744e
 routine public.business_move_person(p_rooms uuid[], p_old uuid, OUT account uuid, OUT last_move uuid, OUT last_old uuid) -> record | function | definer | stable | exec: | body:20d4570bdbf9
 routine public.business_move_place(p_pass text, p_business uuid, p_label text, p_country text, p_key text) -> jsonb | function | definer | volatile | exec: | body:d099354dc22a
 routine public.business_move_place_problem(p_place uuid, p_server uuid, p_rooms uuid[]) -> text | function | definer | stable | exec: | body:a693df9bcf4f
