@@ -14,6 +14,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/radio_row.dart';
 import '../../domain/book_chart.dart';
 import '../../providers/book_profile_providers.dart';
+import 'book_cash_reasons.dart';
 import 'book_chart_words.dart';
 
 /// The entry kind of one row of the page: a role, and the rate group it is for.
@@ -90,7 +91,12 @@ class _BookMappingTaskState extends ConsumerState<BookMappingTask> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
-    final label = bookKindLabel(l10n, widget.kind.role, widget.kind.qualifier);
+    final label = bookKindLabel(
+      l10n,
+      widget.kind.role,
+      widget.kind.qualifier,
+      reasons: bookCashReasons(ref, widget.mappings),
+    );
     final history = bookMappingHistory(
       widget.mappings,
       widget.issuerSiteId,

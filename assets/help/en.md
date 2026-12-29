@@ -9114,7 +9114,9 @@ A rate changes from a given date. Old supplies keep the old value; the new one a
 
 You want the VAT of a period computed from your invoices and payments, ready to file with the tax office or hand to your accountant. Whoever reads the finances may open the page, read the returns and export their files; only the owner prepares and files a return.
 
-What you sell at the till is not in the figures of the return yet. The page says how many sales and corrections of the period are missing and their total, and **Open the day reports** shows the figures for your books.
+What you sell at the till is in the figures of the return, each sale and correction on its own day and at the rate its receipt has. Money given back changes nothing in the tax: the correction before it does. An invoice paid at the till counts once, as the invoice it is. A day nobody closed counts too, and the page names it with its till and its amount, because your books do not hold it yet. A box that holds sales at the till says so; when its invoices come to another amount today than when you declared, both amounts stand under it.
+
+A return you declared before the till was in it does not change. The page says how many of its sales and corrections are not in it and their total. If you have not declared them another way, an owner taps **Take them into the next return**: the next return then holds them as a correction. A sale that reaches the server after the return was declared goes into the next return by itself.
 
 ![](assets/help/images/user-money-vat-declaration.en.b8fa17aa9.jpg)
 
@@ -10245,7 +10247,7 @@ Some countries say where a business keeps its books, and you want to know what t
 - **Money in transit** also holds the money brought to the bank, a purchase paid from the drawer with its document, and the cash of a refused sale. Each leaves it once it is matched: the money brought to the bank with its movement on **Bank**, the bill with its payment under **Bills paid from the drawer**. A till of a site that issues its own invoices posts its deposits and its drawer in the books of that site, while the bills of suppliers stand in the main books: both sums then stay on money in transit, one in each. **Does the period add up?** names what is left there, with its reason and sum.
 - **In the files.** Sage 50 gets the day as journal lines without a tax code, so Sage's own VAT return does not hold the tax of the till. SAF-T for Luxembourg refuses a period with card receipts or a cash difference at the till, and says which account has no place in the official list.
 - **Over a connection** a payment is sent whole or not at all. An invoice paid part in cash and part by card is not sent: the app says to enter it by hand. Until the operator has updated the server part of the connection, the entries of the till and the payments through the till or a payment provider wait: **Transfers** says so on each of them, and you deliver the period again afterwards.
-- **The VAT return and the French sales report leave the sales at the till out.** They say how many there are and what they come to.
+- **The VAT return and the French sales report hold the sales at the till**, also of a day nobody closed. The French report gives them by day, by goods or services and by rate, with the number of receipts, and the money taken for services. A receipt for a business stops the report and is named: take the sale back at the till and make an invoice for it. The sales tax return of the United States has nothing of the till and says so.
 
 **See also:** [Transfers: the digital link to your accounting system](help:user.invoicing.transfers)
 
@@ -10291,6 +10293,7 @@ You look at how the workspace performs.
 
 - You only see analyses you are allowed to read.
 - Collected is payments matched to invoices. It is not a profit: no costs are in the figure.
+- What you sold at the till stands on a line of its own under **Invoiced**, with corrections taken off, and what the till took in under **Collected**. Neither is added to the figure. An invoice paid at the till is in **Collected** and not in the line.
 - The current period is partial; its figures still change.
 - Under a figure stands at most one line: the one that changes its meaning, for example that the period is not over or that something is left out.
 - **How this is counted**, at the end of the page, opens everything else: what the figures share first, once, then each figure's own notes under its name. The PDF prints the notes with each figure.

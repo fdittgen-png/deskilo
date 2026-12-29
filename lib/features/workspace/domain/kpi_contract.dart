@@ -15,14 +15,18 @@ library;
 
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
 import 'kpi_business_figures.dart';
 import 'kpi_descriptor.dart';
+import 'kpi_finance_till.dart';
 import 'kpi_overview.dart';
 import 'kpi_purchases.dart';
 
 export 'kpi_descriptor.dart';
+export 'kpi_finance_till.dart' show FinanceTillKpi;
+export 'kpi_refusals.dart';
 
 /// #1921 — what a KPI discloses, and so who may read it.
 enum KpiDisclosure {
@@ -376,7 +380,11 @@ class FinanceSummaryKpi {
     required this.reasons,
     required this.computedAt,
     this.lastChangeAt,
+    this.till,
   });
+
+  /// What the till sold and took in; null for a business that never sold at one, and from an older server.
+  final FinanceTillKpi? till;
 
   final String fromMonth;
   final String toMonth;
@@ -432,6 +440,7 @@ FinanceSummaryKpi financeSummaryFromJson(Map<String, dynamic> json) {
     invoicedMinor: invoiced,
     creditNotesMinor: credit,
     collectedMinor: collected,
+    till: financeTillFrom(JsonReader(json, context: 'kpi_finance_summary')),
     invoices: _count(json['invoices']),
     matches: _count(json['matches']),
     quality: {
@@ -457,28 +466,6 @@ abstract interface class FinanceKpiRepository {
     required String fromMonth,
     required String toMonth,
   });
-}
-
-/// The server refused: the reader may not see this KPI here.
-class KpiForbidden implements Exception {
-  const KpiForbidden();
-}
-
-/// The KPI could not be computed (no backend, the demonstration, an
-/// error). Never a zero in disguise.
-class KpiUnavailable implements Exception {
-  const KpiUnavailable(this.reason);
-
-  final String reason;
-
-  @override
-  String toString() => 'KpiUnavailable: $reason';
-}
-
-/// The server answered another version, unit, date basis or coverage of
-/// the metric: the figure would mean something else. Never retried.
-class KpiIncompatible extends KpiUnavailable {
-  const KpiIncompatible() : super('incompatible_metric');
 }
 
 /// #1921 — the server's copy of the catalogue: per KPI its version, what it

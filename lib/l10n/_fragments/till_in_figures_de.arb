@@ -1,0 +1,5 @@
+{
+  "@@locale": "de",
+  "biFinanceTillSales": "{count, plural, =0{Verkäufe an der Kasse, nicht in dieser Zahl: {amount}, Korrekturen über {corrections} abgezogen} one{Verkäufe an der Kasse, nicht in dieser Zahl: {amount} aus 1 Verkauf, Korrekturen über {corrections} abgezogen} other{Verkäufe an der Kasse, nicht in dieser Zahl: {amount} aus {count} Verkäufen, Korrekturen über {corrections} abgezogen}}",
+  "biFinanceTillReceived": "Für Verkäufe an der Kasse eingenommen, nicht in dieser Zahl: {amount}. Eine an der Kasse bezahlte Rechnung ist in dieser Zahl."
+}

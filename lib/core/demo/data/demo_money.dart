@@ -49,6 +49,7 @@ import 'money/demo_standalone_invoice_commands.dart';
 import 'money/demo_tax_reporting_repository.dart';
 import 'money/demo_use_catalogue.dart';
 import 'money/standalone/demo_deposit_rate_pairs.dart' show DemoFormerPercent;
+import 'till/demo_till_figures.dart';
 
 // #4569 -- the port adapters a test narrows to serve one port its own way.
 export 'money/demo_accounting_source_queries.dart';
@@ -273,6 +274,9 @@ class DemoMoney with DemoClaimsStore, DemoConsumedGoodsStore {
 
   /// The input VAT of the space's expenses and bills, for the return; none until its purchases are joined.
   Iterable<VatInputAmount> Function() inputVat = () => const [];
+
+  /// The figures of the space's till; null while none is joined.
+  DemoTillFigures? Function() till = () => null;
 
   /// #2357 (0406) — what each filed return declared (`vat_return_entries`).
   final List<VatDeclaredAmount> vatDeclared = [];

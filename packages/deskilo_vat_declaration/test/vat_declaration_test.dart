@@ -25,4 +25,12 @@ void main() {
       );
     },
   );
+
+  test('what the till sold is kept with a line and written only where there is some', () {
+    const line = VatDeclarationLine(percent: 20, grossCents: 1200, netCents: 1000, vatCents: 200, invoiceCount: 0, tillGrossCents: 1200);
+    expect(VatDeclarationLine.fromJson(line.toJson()).tillGrossCents, 1200);
+    expect(line.inGroup('standard').tillGrossCents, 1200);
+    const none = VatDeclarationLine(percent: 20, grossCents: 1200, netCents: 1000, vatCents: 200, invoiceCount: 1);
+    expect(none.toJson().containsKey('till_gross_cents'), isFalse);
+  });
 }

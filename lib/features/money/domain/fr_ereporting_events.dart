@@ -44,7 +44,10 @@ typedef _OpenDocument = ({
 
 /// The events of the report over all time.
 class FrReportEvents {
-  const FrReportEvents._(this._documents, this._sales, this._money, this._open);
+  const FrReportEvents._(this._documents, this._sales, this._money, this._open, {required this.onReceipts});
+
+  /// Whether the VAT of services falls due with the money, so that their payments are reported.
+  final bool onReceipts;
 
   /// Reads the events from the accounting view's [invoices], [matches] and [instalments], the arguments of
   /// [vatTaxPointLedger].
@@ -106,7 +109,7 @@ class FrReportEvents {
     return FrReportEvents._(documents, [...plainSales, ...lineSales], money, [
       for (final o in open)
         if (o.always.isNotEmpty || o.withMoney.isNotEmpty) o,
-    ]);
+    ], onReceipts: basis.onReceipts);
   }
 
   /// Each invoice that is reported, with how its buyer was sorted.

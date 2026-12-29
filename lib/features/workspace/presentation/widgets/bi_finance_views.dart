@@ -10,6 +10,20 @@ import 'bi_notes.dart';
 
 FinanceSummaryKpi? _finance(BiMeasure m) => m.detail as FinanceSummaryKpi?;
 
+/// [line] with the till's own line under it: never added to what was invoiced or collected. A business that never sold at a
+/// till reads [line] alone.
+String _withTill(String line, FinanceSummaryKpi k, AppLocalizations l10n, String locale, {required bool invoiced}) {
+  final till = k.till;
+  if (till == null) return line;
+  if (!invoiced) return '$line\n${l10n.biFinanceTillReceived(biMoneyCell(till.receivedMinor, locale, k.currency))}';
+  final sold = l10n.biFinanceTillSales(
+    till.sales,
+    biMoneyCell(till.salesMinor, locale, k.currency),
+    biMoneyCell(till.correctionsMinor, locale, k.currency),
+  );
+  return '$line\n$sold';
+}
+
 /// How the figure is counted: what its one line had no room for, and that a zero was measured.
 List<String> _financeCounted(BiMeasure m, AppLocalizations l10n, bool invoiced) => [
   ...biMeaning(m, l10n).skip(1),
@@ -46,10 +60,13 @@ final financeModuleViews = <String, BiModuleView>{
     value: biMoneyCell,
     basis: (m, l10n, locale) => m.unknown ? '' : switch (_finance(m)) {
       final k? =>
-        l10n.biFinanceInvoicedBasis(
-              k.invoices,
-              biMoneyCell(k.creditNotesMinor, locale, k.currency),
-            ),
+        _withTill(
+          l10n.biFinanceInvoicedBasis(
+            k.invoices,
+            biMoneyCell(k.creditNotesMinor, locale, k.currency),
+          ),
+          k, l10n, locale, invoiced: true,
+        ),
       null => '',
     },
     note: (m, l10n, locale) => biMeaning(m, l10n).firstOrNull,
@@ -61,7 +78,7 @@ final financeModuleViews = <String, BiModuleView>{
     value: biMoneyCell,
     basis: (m, l10n, locale) => m.unknown ? '' : switch (_finance(m)) {
       final k? =>
-        l10n.biFinanceCollectedBasis(k.matches),
+        _withTill(l10n.biFinanceCollectedBasis(k.matches), k, l10n, locale, invoiced: false),
       null => '',
     },
     note: (m, l10n, locale) => biMeaning(m, l10n).firstOrNull,

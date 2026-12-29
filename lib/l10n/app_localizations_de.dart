@@ -6767,6 +6767,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieselben Regeln wie der Statusbericht des Arbeitsbereichs, einmal auf dem Server berechnet.';
 
   @override
+  String biFinanceTillReceived(String amount) {
+    return 'Für Verkäufe an der Kasse eingenommen, nicht in dieser Zahl: $amount. Eine an der Kasse bezahlte Rechnung ist in dieser Zahl.';
+  }
+
+  @override
+  String biFinanceTillSales(int count, String amount, String corrections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Verkäufe an der Kasse, nicht in dieser Zahl: $amount aus $count Verkäufen, Korrekturen über $corrections abgezogen',
+      one:
+          'Verkäufe an der Kasse, nicht in dieser Zahl: $amount aus 1 Verkauf, Korrekturen über $corrections abgezogen',
+      zero:
+          'Verkäufe an der Kasse, nicht in dieser Zahl: $amount, Korrekturen über $corrections abgezogen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biForbidden =>
       'Sie dürfen diese Analyse in diesem Arbeitsbereich nicht lesen.';
 
@@ -25321,6 +25341,16 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String frEReportingDocumentUnsupportedCommercialLine(String number) {
     return '$number: eine Position, die diese Version nicht lesen kann';
+  }
+
+  @override
+  String frEReportingReceiptBusiness(String number) {
+    return '$number: ein Kassenbeleg für ein Unternehmen; nehmen Sie den Verkauf an der Kasse zurück und stellen Sie dafür eine Rechnung aus';
+  }
+
+  @override
+  String frEReportingReceiptCustomerUnknown(String number) {
+    return '$number: ein Kassenbeleg für einen Kunden, der weder als Unternehmen noch als Privatperson erfasst ist; tragen Sie es beim Kunden ein';
   }
 
   @override
@@ -77235,6 +77265,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tillDayNone => 'Es wurde noch kein Tag abgeschlossen.';
 
   @override
+  String tillDayNotClosed(String day, String till, String amount) {
+    return '$day, $till: nicht abgeschlossen. Der Verkauf dieses Tages, $amount, ist hier enthalten und noch nicht in den Büchern.';
+  }
+
+  @override
   String get tillDayOpen => 'Tag abschließen';
 
   @override
@@ -77921,6 +77956,40 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillGapUnknown => 'nicht anerkannt';
+
+  @override
+  String tillInReturnCorrections(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Korrekturen an der Kasse, die zusammen $amount zurücknahmen, sind hier enthalten.',
+      one:
+          '$count Korrektur an der Kasse, die $amount zurücknahm, ist hier enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillInReturnSales(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Verkäufe an der Kasse, zusammen $amount, sind hier enthalten.',
+      one: '$count Verkauf an der Kasse über $amount ist hier enthalten.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillInReturnStored(String amount) {
+    return '$amount dieser Voranmeldung wurden an der Kasse verkauft, Umsatzsteuer eingeschlossen.';
+  }
+
+  @override
+  String get tillInReturnUnread =>
+      'Was die Kasse hier beiträgt, konnte nicht gelesen werden.';
 
   @override
   String tillItemsCanBeSold(int count) {
@@ -79153,6 +79222,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tillSoldTitle => 'Verkauft';
+
+  @override
+  String get tillTakeIn => 'In die nächste Voranmeldung aufnehmen';
+
+  @override
+  String get tillTakeInBody =>
+      'Diese Voranmeldung wurde ohne diese Verkäufe abgegeben und bleibt, wie sie abgegeben wurde. Die nächste Voranmeldung enthält sie als Berichtigung. Tun Sie das nur, wenn Sie die Verkäufe nicht auf anderem Weg erklärt haben, zum Beispiel aus den Tagesberichten. Es lässt sich nicht rückgängig machen.';
+
+  @override
+  String get tillTakeInTitle =>
+      'Die Verkäufe an der Kasse in die nächste Voranmeldung aufnehmen?';
+
+  @override
+  String get tillTakenIn =>
+      'Die nächste Voranmeldung enthält die Verkäufe an der Kasse als Berichtigung.';
 
   @override
   String tillTaxIncluded(String amount) {
@@ -81421,11 +81505,29 @@ class AppLocalizationsDe extends AppLocalizations {
       'Belege dieses Zeitraums zu diesem Satz';
 
   @override
+  String get vatReturnHoldsTill =>
+      'Dieses Feld enthält auch Verkäufe an der Kasse, zu denen hier kein Beleg steht. Darunter stehen nur seine Rechnungen, sie ergeben zusammen nicht den Betrag des Feldes.';
+
+  @override
   String get vatReturnNotCompared =>
       'Dieses Feld besteht aus Einkäufen, einer Kategorie oder einer Berichtigung: seine Belege werden hier nicht addiert.';
 
   @override
   String get vatReturnOpen => 'Erklärung öffnen';
+
+  @override
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'more': 'mehr',
+      'other': 'weniger',
+    });
+    return 'Die Rechnungen mit Steuer: erklärt $declared · heute $today · $difference $_temp0 seit der Erklärung.';
+  }
 
   @override
   String get vatSaved => 'Steuersätze gespeichert.';

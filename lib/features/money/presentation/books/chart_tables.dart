@@ -17,7 +17,9 @@ import '../../../../core/ui/kit/records_table.dart';
 import '../../../../core/ui/kit/status_chip.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../domain/book_chart.dart';
+import '../../domain/cash_reason.dart';
 import 'book_account_task.dart';
+import 'book_cash_reasons.dart';
 import 'book_chart_words.dart';
 import 'book_mapping_task.dart';
 import 'suggested_chart_task.dart';
@@ -77,8 +79,9 @@ class ChartAccounts extends ConsumerWidget {
       );
     }
     final startedSuggested = accounts.any((a) => a.origin == AccountOrigin.suggested);
+    final reasons = bookCashReasons(ref, mappings);
     String usedBy(BookAccount a) =>
-        bookMappingsUsing(a, mappings, today).map((m) => bookKindLabel(l10n, m.role, m.qualifier)).join(', ');
+        bookMappingsUsing(a, mappings, today).map((m) => bookKindLabel(l10n, m.role, m.qualifier, reasons: reasons)).join(', ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -220,12 +223,13 @@ class ChartEntries extends ConsumerWidget {
     unawaited(BookMappingTask(issuerSiteId: siteId, kind: k, accounts: accounts, mappings: mappings, today: today).open(context));
   }
 
-  Widget _kindCell(AppLocalizations l10n, BookKind k) => Row(
+  /// The name of the kind [k], with the mark of one the books need.
+  Widget _kindCell(AppLocalizations l10n, BookKind k, List<CashReason> reasons) => Row(
     children: [
       Flexible(
         child: Padding(
           padding: k.qualifier == null ? EdgeInsetsDirectional.zero : const EdgeInsetsDirectional.only(start: AppSpacing.lg),
-          child: Text(bookKindLabel(l10n, k.role, k.qualifier), overflow: TextOverflow.ellipsis),
+          child: Text(bookKindLabel(l10n, k.role, k.qualifier, reasons: reasons), overflow: TextOverflow.ellipsis),
         ),
       ),
       if (k.qualifier == null && bookRoleRequired(k.role)) ...[
@@ -247,21 +251,22 @@ class ChartEntries extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
+    final reasons = bookCashReasons(ref, mappings);
     return RecordsTable<BookKind>(
       tableId: 'book-entry-kinds',
       rows: _kinds(),
       keyOf: _wire,
-      searchText: (k) => bookKindLabel(l10n, k.role, k.qualifier),
+      searchText: (k) => bookKindLabel(l10n, k.role, k.qualifier, reasons: reasons),
       onOpen: (k) => _change(context, k),
       empty: const SizedBox.shrink(),
       cardBuilder: (context, k) => ListTile(
         contentPadding: EdgeInsets.zero,
-        title: _kindCell(l10n, k),
+        title: _kindCell(l10n, k, reasons),
         subtitle: Text(_accountOf(l10n, k)),
         trailing: _changeCell(context, ref, k),
       ),
       columns: [
-        RecordColumn(id: 'kind', label: l10n.bookMappingsTitle, flex: 4, hideable: false, cell: (_, k) => _kindCell(l10n, k)),
+        RecordColumn(id: 'kind', label: l10n.bookMappingsTitle, flex: 4, hideable: false, cell: (_, k) => _kindCell(l10n, k, reasons)),
         RecordColumn(
           id: 'account',
           label: l10n.bookMappingColumnAccount,
