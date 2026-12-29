@@ -6616,7 +6616,7 @@ routine public.interworkspace_purchase_sent() -> trigger | function | definer | 
 routine public.interworkspace_purchase_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:944626fda147
 routine public.interworkspace_received(p_workspace_id uuid, p_id uuid, OUT me uuid, OUT found_order interworkspace_orders) -> record | function | definer | volatile | exec:service_role | body:45cf0b9fa4a5
 routine public.interworkspace_refused_back(p_order interworkspace_orders) -> TABLE(line_id uuid, shipped numeric, refused_back numeric, refused_again numeric, booked_back numeric) | function | definer | stable | exec:service_role | body:cde473c68aee
-routine public.interworkspace_replaced_settle(p_order interworkspace_orders) -> void | function | definer | volatile | exec:service_role | body:bed29edd14c5
+routine public.interworkspace_replaced_settle(p_order interworkspace_orders) -> void | function | definer | volatile | exec:service_role | body:61cdcde9c791
 routine public.interworkspace_request(p_request_id uuid) -> void | function | definer | stable | exec:service_role | body:96c6144b62cd
 routine public.interworkspace_rights(p_workspace_id uuid, OUT sells boolean, OUT buys boolean, OUT adds boolean) -> record | function | definer | stable | exec:service_role | body:0c5250071572
 routine public.interworkspace_sale_changed() -> trigger | function | definer | volatile | exec:service_role | body:da0b9b3e0962
