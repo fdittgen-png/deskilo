@@ -1,12 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// What the check of the installation found about the jobs of the database, in the reader's language. The jobs are named as
-// the page Diagnostics names them.
+// What the check of the installation found about the jobs of the database, and about a business that moved and is here again, in the
+// reader's language. The jobs are named as the page Diagnostics names them.
 import '../../../../core/i18n/app_format.dart';
 import '../../../../core/instance/doctor_finding.dart';
 import '../../../../core/instance/installation_job_words.dart';
 import '../../../../core/instance/instance_jobs_check.dart';
 import '../../../../l10n/app_localizations.dart';
+
+/// The title of a finding about what the database says of itself: its jobs, or a business that a restored backup brought back.
+String doctorDatabaseTitle(AppLocalizations l10n, DoctorFinding finding) =>
+    finding.words == DoctorWords.jobs ? doctorJobsTitle(l10n, finding) : l10n.instanceDoctorMovedBackTitle;
+
+/// What such a finding says. A business that came back is named with its address now, and whether it is at rest here already.
+String doctorDatabaseDetail(AppLocalizations l10n, DoctorFinding finding, AppFormat format) {
+  if (finding.words == DoctorWords.jobs) return doctorJobsDetail(l10n, finding, format);
+  final [name, address, atRest] = finding.facts;
+  return atRest == true ? l10n.instanceDoctorMovedBackDetail('$name', '$address') : l10n.instanceDoctorMovedBackOpenDetail('$name', '$address');
+}
 
 /// The title of a finding about the jobs.
 String doctorJobsTitle(AppLocalizations l10n, DoctorFinding finding) {

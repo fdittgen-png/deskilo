@@ -426,5 +426,37 @@
         "type": "String"
       }
     }
+  },
+  "instanceDoctorProbeMovedBack": "Businesses that moved",
+  "@instanceDoctorProbeMovedBack": {
+    "description": "Instance doctor: the name of the question whether a business that moved is here again."
+  },
+  "instanceDoctorMovedBackTitle": "A business that moved is here again",
+  "@instanceDoctorMovedBackTitle": {
+    "description": "Instance doctor: a restored backup brought back a business that lives on another server."
+  },
+  "instanceDoctorMovedBackDetail": "{business} lives at {address} now. A restored backup brought its old records back. It stays at rest here, and its owner is asked again before they are deleted.",
+  "@instanceDoctorMovedBackDetail": {
+    "description": "Instance doctor: the business is at rest here already.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorMovedBackOpenDetail": "{business} lives at {address} now. A restored backup brought its old records back. It is put to rest here in the coming night. Until then, what is entered here is missing on the new server.",
+  "@instanceDoctorMovedBackOpenDetail": {
+    "description": "Instance doctor: the business is not at rest here yet.",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
   }
 }

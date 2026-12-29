@@ -44626,6 +44626,24 @@ abstract class AppLocalizations {
   /// **'The jobs of the database not checked'**
   String get instanceDoctorJobsUnansweredTitle;
 
+  /// Instance doctor: the business is at rest here already.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} lives at {address} now. A restored backup brought its old records back. It stays at rest here, and its owner is asked again before they are deleted.'**
+  String instanceDoctorMovedBackDetail(String business, String address);
+
+  /// Instance doctor: the business is not at rest here yet.
+  ///
+  /// In en, this message translates to:
+  /// **'{business} lives at {address} now. A restored backup brought its old records back. It is put to rest here in the coming night. Until then, what is entered here is missing on the new server.'**
+  String instanceDoctorMovedBackOpenDetail(String business, String address);
+
+  /// Instance doctor: a restored backup brought back a business that lives on another server.
+  ///
+  /// In en, this message translates to:
+  /// **'A business that moved is here again'**
+  String get instanceDoctorMovedBackTitle;
+
   /// #3489 Instance doctor report footer: how many findings are problems.
   ///
   /// In en, this message translates to:
@@ -44709,6 +44727,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Jobs of the database'**
   String get instanceDoctorProbeJobs;
+
+  /// Instance doctor: the name of the question whether a business that moved is here again.
+  ///
+  /// In en, this message translates to:
+  /// **'Businesses that moved'**
+  String get instanceDoctorProbeMovedBack;
 
   /// #3489 Doctor probe name: policies.
   ///

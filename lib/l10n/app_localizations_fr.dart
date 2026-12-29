@@ -29594,6 +29594,20 @@ class AppLocalizationsFr extends AppLocalizations {
       'Tâches de la base de données non vérifiées';
 
   @override
+  String instanceDoctorMovedBackDetail(String business, String address) {
+    return '$business se trouve maintenant à l’adresse $address. Une sauvegarde restaurée a ramené ses anciennes données. Elle reste au repos ici, et son propriétaire est interrogé de nouveau avant leur suppression.';
+  }
+
+  @override
+  String instanceDoctorMovedBackOpenDetail(String business, String address) {
+    return '$business se trouve maintenant à l’adresse $address. Une sauvegarde restaurée a ramené ses anciennes données. Elle est mise au repos ici la nuit prochaine. D’ici là, ce qui est saisi ici manque sur le nouveau serveur.';
+  }
+
+  @override
+  String get instanceDoctorMovedBackTitle =>
+      'Une entreprise déménagée est de nouveau ici';
+
+  @override
   String instanceDoctorNeedsHuman(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -29666,6 +29680,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get instanceDoctorProbeJobs => 'Tâches de la base de données';
+
+  @override
+  String get instanceDoctorProbeMovedBack => 'Entreprises déménagées';
 
   @override
   String get instanceDoctorProbePolicies => 'Politiques';

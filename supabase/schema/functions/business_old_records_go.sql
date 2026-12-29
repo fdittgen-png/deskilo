@@ -10,6 +10,14 @@ declare
   r record;
   v_state text := 'nothing';
 begin
+  for r in select b.departure_id from public.businesses_back() b where b.gone or not b.at_rest loop
+    begin
+      perform public.business_back_rest(r.departure_id);
+    exception when others then
+      -- busy, most of the time: the next minute tries again, and until then Diagnostics says that it is open
+      raise log 'a business that came back is not at rest yet: %', sqlstate;
+    end;
+  end loop;
   insert into public.business_old_records (departure_id, asks_at)
   select d.id, public.business_old_records_after(d.released_at) from public.business_departures d
    where d.released_at is not null and d.ended_at is null and (public.business_old_records_departure(d.business_id)).id = d.id

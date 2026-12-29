@@ -43,6 +43,7 @@ create table public.business_old_records (
   rows_gone_at timestamptz,
   trouble text,
   done_at timestamptz,
+  back_at timestamptz,
   constraint business_old_records_yes check ((agreed_at is null) = (goes_at is null)),
   constraint business_old_records_began check (began_at is null or (agreed_at is not null and rooms is not null)),
   constraint business_old_records_order check (rows_gone_at is null or began_at is not null),
@@ -53,6 +54,7 @@ comment on table public.business_old_records is
 comment on column public.business_old_records.file_lines is 'How many lines the file had that the owner saved: when more came since, it is saved again.';
 comment on column public.business_old_records.people is 'The people of the directory who may go with the business, only while it is being deleted.';
 comment on column public.business_old_records.trouble is 'What stands in the way, for the operator: tables, secrets, buckets or keys nobody judged, file (saved again first), busy, wait (a table) or error (a table and its code). Never a word of a record.';
+comment on column public.business_old_records.back_at is 'When the server found the business here again, with a restored backup, and put it to rest once more.';
 select public.ensure_system_columns('business_old_records');
 -- audience: no signed-in person
 select public.ensure_table_guards('public.business_old_records', array['workspaceSettings']);
@@ -818,6 +820,40 @@ begin
   return jsonb_build_object('state', 'done');
 end
 $fn$;
+-- The businesses that are here although their departure says they moved: a restored backup brought them back. Their records had been
+-- deleted, or they are not at rest any more. One whose deletion runs just now is not back: its rest goes with its other rows. A business that came back as a move of its own has a place here, and is none of them.
+create function public.businesses_back()
+returns table (departure_id uuid, business_id uuid, name text, address text, at_rest boolean, gone boolean)
+language sql stable security definer set search_path = '' as $fn$
+  select * from (
+    select d.id as departure, w.id as business, w.name as named, d.to_address as lives,
+           not exists (select 1 from unnest(public.business_rest_rooms(w.id)) x where not public.business_moved_away(x)) as at_rest, r.rows_gone_at is not null as gone
+      from public.business_departures d join public.workspaces w on w.id = d.business_id left join public.business_old_records r on r.departure_id = d.id
+     where d.released_at is not null and d.ended_at is null
+       and (r.began_at is null or r.rows_gone_at is not null)
+       and not exists (select 1 from public.businesses_at_rest a where a.workspace_id = w.id and a.reason = 'arrived')
+       and not exists (select 1 from public.business_places p where p.business_id = w.id and p.arrived_at > d.released_at and p.handed_back_at is null)) b
+   where b.gone or not b.at_rest or exists (select 1 from public.business_old_records r where r.departure_id = b.departure and r.back_at is not null)
+$fn$;
+-- Puts such a business to rest again. A yes from before does not count for what came back: its owner is asked anew.
+create function public.business_back_rest(p_departure uuid)
+returns void language plpgsql security definer set search_path = '' as $fn$
+declare
+  v_main uuid := (select b.business_id from public.businesses_back() b where b.departure_id = p_departure);
+  v_rooms uuid[] := public.business_rest_rooms(v_main);
+  v_asks timestamptz := public.business_old_records_after(now());
+begin
+  if v_main is null then return; end if;
+  perform public.business_rest_lock(v_rooms);
+  perform 1 from public.business_departures d where d.id = p_departure for update;
+  insert into public.businesses_at_rest as x (workspace_id, reason) select w, 'moved_away' from unnest(v_rooms) w
+  on conflict (workspace_id) do update set reason = 'moved_away' where x.reason <> 'moved_away';
+  perform set_config('deskilo.at_rest', '', true);
+  delete from public.business_old_records where departure_id = p_departure;
+  insert into public.business_old_records (departure_id, asks_at, back_at) values (p_departure, v_asks, now());
+  perform public.business_move_note('came_back', jsonb_build_object('business', v_main, 'departure', p_departure));
+end
+$fn$;
 -- One short call: tells whoever has to be told, begins what is due, and takes the next piece of one business. Each business stands in a
 -- block of its own: an error nobody expected undoes only its piece, the triggers it switched off included, and is noted by its code.
 create function public.business_old_records_go(p_rows integer default 5000, p_seconds integer default 3)
@@ -826,6 +862,14 @@ declare
   r record;
   v_state text := 'nothing';
 begin
+  for r in select b.departure_id from public.businesses_back() b where b.gone or not b.at_rest loop
+    begin
+      perform public.business_back_rest(r.departure_id);
+    exception when others then
+      -- busy, most of the time: the next minute tries again, and until then Diagnostics says that it is open
+      raise log 'a business that came back is not at rest yet: %', sqlstate;
+    end;
+  end loop;
   insert into public.business_old_records (departure_id, asks_at)
   select d.id, public.business_old_records_after(d.released_at) from public.business_departures d
    where d.released_at is not null and d.ended_at is null and (public.business_old_records_departure(d.business_id)).id = d.id
@@ -967,6 +1011,10 @@ grant execute on function public.business_old_files_claim_v1(integer) to service
 comment on function public.business_old_files_claim_v1(integer) is 'For the maintenance function alone: the files of a deleted business that are still in the store.';
 revoke execute on function public.business_old_records_step(uuid, integer, integer) from public, anon, authenticated, service_role;
 comment on function public.business_old_records_step(uuid, integer, integer) is 'The next piece of one business whose deletion has begun.';
+revoke execute on function public.businesses_back() from public, anon, authenticated, service_role;
+comment on function public.businesses_back() is 'The businesses that moved and are here again with a restored backup, for the check of the installation.';
+revoke execute on function public.business_back_rest(uuid) from public, anon, authenticated, service_role;
+comment on function public.business_back_rest(uuid) is 'Puts a business that a restored backup brought back to rest again.';
 revoke execute on function public.business_old_records_go(integer, integer) from public, anon, authenticated;
 grant execute on function public.business_old_records_go(integer, integer) to service_role;
 comment on function public.business_old_records_go(integer, integer) is 'The nightly job: one short step of asking and deleting.';

@@ -378,5 +378,35 @@ select is(pg_temp.far(103), '(t,f,"error: sites ZZ001")', 'a table that refuses 
 select is(pg_temp.held(103), '{"sites": 1, "workspaces": 1}'::jsonb, 'and everything beside it went');
 select is(pg_temp.far(104) || pg_temp.far(105), '(t,t,)(t,t,)', 'the others go to their end');
 select is((select count(*) from pg_trigger t join pg_class c on c.oid = t.tgrelid where c.relnamespace = 'public'::regnamespace and t.tgenabled = 'D'), 0::bigint, 'and after an error every trigger is on again');
+
+-- ── a restored backup brings a business back ──
+-- 104: deleted for good, its rows are here again and open. 105: deleted for good, and it has moved back the proper way since. 101 stays gone.
+create or replace function pg_temp.back() returns text language sql as $f$
+  select coalesce(string_agg(b.name || ' ' || b.address || ' ' || b.at_rest, ', ' order by b.name), 'none') from public.businesses_back() b
+$f$;
+select is(pg_temp.back(), 'none', 'a business at rest, or one whose records are gone, did not come back');
+update public.business_old_records set done_at = now(), trouble = null where departure_id in (pg_temp.u(904), pg_temp.u(905));
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by)
+select pg_temp.u(n), t, 'FR', 'EUR', 'Europe/Paris', pg_temp.u(o) from (values (104, 'Fourth & Co', 4), (105, 'Same owner', 1)) x(n, t, o);
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at) values
+  (pg_temp.u(214), pg_temp.u(104), pg_temp.u(4), true, true, 'active', '2026-01-01');
+insert into public.business_places (business_id, server, address, label, country, publishable_key, hand_back, move_id, copy_print, release_print, arrived_at, started_at)
+values (pg_temp.u(105), public.installation_id(), 'https://old.example.test', 'Old server', 'FR', 'fixture-key', 'fixture-back', pg_temp.u(995), repeat('b', 64), repeat('c', 64), now(), now());
+select is(pg_temp.back(), 'Fourth & Co https://new.example.test false', 'the restored one is named with its new server; the one that moved back is not');
+select public.business_old_records_go();
+select is(pg_temp.back(), 'Fourth & Co https://new.example.test true', 'the server puts it to rest again, and still names it');
+select is((select reason from public.businesses_at_rest where workspace_id = pg_temp.u(104)), 'moved_away', 'as a business that lives elsewhere');
+select is(exists (select 1 from public.businesses_at_rest where workspace_id = pg_temp.u(105)), false, 'the one that moved back stays open');
+select is((select (x.agreed_at, x.began_at, x.rows_gone_at, x.done_at, x.rows_gone, x.asks_at > now())::text from public.business_old_records x where x.departure_id = pg_temp.u(904)),
+          '(,,,,0,t)', 'the old yes does not count for it: its owner is asked again before anything goes');
+select is(pg_temp.as_user(4, format('select public.business_moved_v1(%L) ->> ''address''', pg_temp.u(104))), 'https://new.example.test', 'its people read where it lives');
+select public.business_old_records_go();
+select is((select count(*) from public.database_authority_audit where action = 'business_came_back'), 1::bigint, 'noted once');
+-- a yes that was given, and then the rest was lost: the yes falls
+update public.business_old_records set agreed_at = now(), goes_at = now() + interval '7 days', file_waived_at = now() where departure_id = pg_temp.u(904);
+delete from public.businesses_at_rest where workspace_id = pg_temp.u(104);
+select set_config('deskilo.at_rest', '', true);
+select public.business_old_records_go();
+select is((select (x.agreed_at, x.goes_at, x.file_waived_at)::text from public.business_old_records x where x.departure_id = pg_temp.u(904)), '(,,)', 'somebody could work in it meanwhile: the owner decides anew');
 select * from finish();
 rollback;

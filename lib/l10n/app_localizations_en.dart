@@ -29273,6 +29273,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'The jobs of the database not checked';
 
   @override
+  String instanceDoctorMovedBackDetail(String business, String address) {
+    return '$business lives at $address now. A restored backup brought its old records back. It stays at rest here, and its owner is asked again before they are deleted.';
+  }
+
+  @override
+  String instanceDoctorMovedBackOpenDetail(String business, String address) {
+    return '$business lives at $address now. A restored backup brought its old records back. It is put to rest here in the coming night. Until then, what is entered here is missing on the new server.';
+  }
+
+  @override
+  String get instanceDoctorMovedBackTitle =>
+      'A business that moved is here again';
+
+  @override
   String instanceDoctorNeedsHuman(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -29344,6 +29358,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get instanceDoctorProbeJobs => 'Jobs of the database';
+
+  @override
+  String get instanceDoctorProbeMovedBack => 'Businesses that moved';
 
   @override
   String get instanceDoctorProbePolicies => 'Policies';

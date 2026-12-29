@@ -29573,6 +29573,20 @@ class AppLocalizationsDe extends AppLocalizations {
       'Aufträge der Datenbank nicht geprüft';
 
   @override
+  String instanceDoctorMovedBackDetail(String business, String address) {
+    return '$business ist jetzt unter $address zu Hause. Eine zurückgespielte Sicherung hat die alten Daten wieder hergebracht. Hier bleibt er in Ruhe, und sein Inhaber wird noch einmal gefragt, bevor sie gelöscht werden.';
+  }
+
+  @override
+  String instanceDoctorMovedBackOpenDetail(String business, String address) {
+    return '$business ist jetzt unter $address zu Hause. Eine zurückgespielte Sicherung hat die alten Daten wieder hergebracht. In der kommenden Nacht wird er hier zur Ruhe gelegt. Bis dahin fehlt auf dem neuen Server, was hier eingegeben wird.';
+  }
+
+  @override
+  String get instanceDoctorMovedBackTitle =>
+      'Ein weggezogener Betrieb ist wieder hier';
+
+  @override
   String instanceDoctorNeedsHuman(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -29645,6 +29659,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instanceDoctorProbeJobs => 'Aufträge der Datenbank';
+
+  @override
+  String get instanceDoctorProbeMovedBack => 'Weggezogene Betriebe';
 
   @override
   String get instanceDoctorProbePolicies => 'Richtlinien';
