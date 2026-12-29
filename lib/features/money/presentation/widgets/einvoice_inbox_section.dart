@@ -179,29 +179,41 @@ class EInvoiceInboxSection extends ConsumerWidget {
       supplierReads = await ref.read(supplierToldCommandProvider).readsRefusal(doc.id);
       if (!context.mounted) return;
     }
-    final text = await showAppDialog<String>(
-      context: context,
-      builder: (_) => _RejectDialog(arrived: arrived, supplierReads: supplierReads ?? false),
-    );
-    if (text == null || !context.mounted) return;
+    var typed = '';
     var ended = InboxRefusal.needsReason;
-    final ok = await runGuarded(
-      context,
-      domain: 'money',
-      message: 'supplier e-invoice reject failed',
-      errorText: l10n.eInvoiceInboxRefused,
-      action: () async => ended = supplierReads == null
-          ? await ref.read(eInvoiceInboxCommandProvider).reject(doc.id, text)
-                ? InboxRefusal.done
-                : InboxRefusal.needsReason
-          : await ref.read(supplierToldCommandProvider).refuse(doc.id, text, supplierReads: supplierReads),
-    );
-    if (!context.mounted || !ok) return;
-    if (ended != InboxRefusal.done) {
-      AppSnack.error(
-        context,
-        ended == InboxRefusal.changed ? l10n.supplierToldChanged : l10n.eInvoiceInboxReasonNeeded,
+    // asked again with the reason that was typed, as long as what the supplier reads changes in between
+    do {
+      if (ended == InboxRefusal.changed) {
+        supplierReads = await ref.read(supplierToldCommandProvider).readsRefusal(doc.id);
+        if (!context.mounted) return;
+      }
+      final text = await showAppDialog<String>(
+        context: context,
+        builder: (_) => _RejectDialog(
+          arrived: arrived,
+          supplierReads: supplierReads ?? false,
+          typed: typed,
+          changed: ended == InboxRefusal.changed,
+        ),
       );
+      if (text == null || !context.mounted) return;
+      typed = text;
+      ended = InboxRefusal.needsReason;
+      final ok = await runGuarded(
+        context,
+        domain: 'money',
+        message: 'supplier e-invoice reject failed',
+        errorText: l10n.eInvoiceInboxRefused,
+        action: () async => ended = supplierReads == null
+            ? await ref.read(eInvoiceInboxCommandProvider).reject(doc.id, typed)
+                  ? InboxRefusal.done
+                  : InboxRefusal.needsReason
+            : await ref.read(supplierToldCommandProvider).refuse(doc.id, typed, supplierReads: supplierReads),
+      );
+      if (!context.mounted || !ok) return;
+    } while (ended == InboxRefusal.changed);
+    if (ended != InboxRefusal.done) {
+      AppSnack.error(context, l10n.eInvoiceInboxReasonNeeded);
       return;
     }
     ref.invalidate(eInvoiceInboxProvider(workspaceId));
@@ -362,7 +374,12 @@ class EInvoiceInboxSection extends ConsumerWidget {
 /// Owns the reason's controller, so it is disposed with the dialog and not
 /// while the dialog is still animating out.
 class _RejectDialog extends StatefulWidget {
-  const _RejectDialog({required this.arrived, required this.supplierReads});
+  const _RejectDialog({
+    required this.arrived,
+    required this.supplierReads,
+    required this.typed,
+    required this.changed,
+  });
 
   /// Whether the invoice came through the platform: its supplier hears of the rejection only there.
   final bool arrived;
@@ -370,12 +387,18 @@ class _RejectDialog extends StatefulWidget {
   /// Whether the linked supplier reads the reason, which is said before the button.
   final bool supplierReads;
 
+  /// The reason that was typed before the person is asked again; empty the first time.
+  final String typed;
+
+  /// Whether the person is asked again because what the supplier reads has changed, which is said on top.
+  final bool changed;
+
   @override
   State<_RejectDialog> createState() => _RejectDialogState();
 }
 
 class _RejectDialogState extends State<_RejectDialog> {
-  final _reason = TextEditingController();
+  late final _reason = TextEditingController(text: widget.typed);
 
   @override
   void dispose() {
@@ -393,6 +416,11 @@ class _RejectDialogState extends State<_RejectDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (widget.changed)
+            Semantics(
+              liveRegion: true,
+              child: Text(l10n.supplierToldChanged, key: const ValueKey('inbox-reject-changed')),
+            ),
           AppTextField(
             key: const ValueKey('inbox-reject-reason'),
             controller: _reason,
