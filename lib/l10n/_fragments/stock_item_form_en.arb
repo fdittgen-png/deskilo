@@ -211,5 +211,9 @@
         "example": "View finances"
       }
     }
+  },
+  "stockItemGroupRateGone": "The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.",
+  "@stockItemGroupRateGone": {
+    "description": "Under the VAT rate in the form of an item: the item follows its group, whose rate the business has switched off."
   }
 }

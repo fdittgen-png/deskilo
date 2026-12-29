@@ -69420,6 +69420,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockItemGroupRateGone =>
+      'The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.';
+
+  @override
   String stockItemKeptUnfinished(String name) {
     return '$name stays in the list of items, not on sale. Open it there to finish it.';
   }

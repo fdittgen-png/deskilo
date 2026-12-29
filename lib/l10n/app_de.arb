@@ -34696,6 +34696,7 @@
   "stockItemGroupFinances": "Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „{services}“ und „{finances}“ darf, kann sie wählen.",
   "stockItemGroupMoved": "„{group}“ wurde inzwischen geändert oder gelöscht. Es wurde nichts gespeichert. Ihre Eingaben sind noch da, die Werte der Gruppe wurden neu gelesen. Prüfen Sie sie und speichern Sie noch einmal.",
   "stockItemGroupOnly": "Nur in der Gruppe festgelegt: {values}",
+  "stockItemGroupRateGone": "Der Mehrwertsteuersatz, den dieser Artikel aus seiner Gruppe übernimmt, wird nicht mehr verwendet. Wählen Sie hier einen Satz oder ändern Sie ihn in der Gruppe.",
   "stockItemKeptUnfinished": "{name} bleibt in der Artikelliste, aber nicht im Verkauf. Öffnen Sie ihn dort, um ihn fertigzustellen.",
   "stockItemNewBarcode": "Barcode (optional)",
   "stockItemNewHome": "Heimatort (optional)",

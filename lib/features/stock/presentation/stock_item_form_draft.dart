@@ -6,11 +6,12 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/widgets.dart';
 
-import '../../../core/backend/write_may_be_saved.dart';
+import '../../../core/codes/dk_code.dart';
 import '../../../core/failure/item_column.dart';
 import '../../../core/failure/moved_value.dart';
 import '../../../core/i18n/app_format.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/trace/refusal_text.dart' show refusalCodeOf;
 import '../../../core/ui/form_kit.dart';
 import '../../../core/ui/form_submit_keys.dart';
 import '../../../core/ui/moved_value_words.dart';
@@ -156,12 +157,17 @@ class StockItemFormDraft {
     return [...real, for (final p in read) if (p.id == start?.values.home && !real.contains(p)) p];
   }
 
-  /// The rate the item is taxed at as the form stands: the one chosen, else its group's, else that of the item made last,
+  /// Whether the item follows a rate of its group that the business no longer uses. The server goes on counting that rate,
+  /// so no other one is shown in its place.
+  bool get groupRateGone => (chosenRate ?? '').isEmpty && _groupRate != null && setup.vat.value != null && !rates.any((v) => v.id == _groupRate);
+
+  /// The rate the item is taxed at as the form stands; null while that of its group is gone. It is the one chosen, else its group's, else that of the item made last,
   /// else the standard one.
   StockVatChoice? get rate {
     StockVatChoice? of(String? id) => rates.where((v) => v.id == id).firstOrNull;
     final chosen = chosenRate;
     if (chosen != null && chosen.isNotEmpty) return of(chosen);
+    if (groupRateGone) return null;
     return of(_groupRate) ?? (chosen == null ? of(setup.lastRate) : null) ?? rates.firstOrNull;
   }
 
@@ -239,6 +245,7 @@ class StockItemFormDraft {
     final (before, now) = (moved.settings.before.more, moved.settings.now.more);
     if (before == null || now == null) return;
     _theirs = await uses?.takeOver(before, now, made: moved.made) ?? const [];
+    if (moved.effective case final effective?) await uses?.group?.takeOver(effective, before: before.groupId);
   }
 
   /// What the refusal [e] of a save says; empty when it stands under the fields somebody else changed.
@@ -258,9 +265,10 @@ class StockItemFormDraft {
     return reason;
   }
 
-  /// Whether the group was refused with [e] because it changes what the item is sold for, which this person may not see.
+  /// Whether the group was refused with [e] because it changes what the item is sold for, which this person may not see: only
+  /// the server's own code for a missing right says so.
   bool _groupNeedsFinances(Object e) =>
-      e is! StockConfigFailure && !(uses?.group?.setup.mayPrices ?? true) && !writeMayBeSaved(e) && save.itemId != null && save.open(values).firstOrNull == StockItemPart.group;
+      refusalCodeOf(e).code == DkCode.dkn01 && !(uses?.group?.setup.mayPrices ?? true) && save.itemId != null && save.open(values).firstOrNull == StockItemPart.group;
 
   /// Why a save was refused with [e], in one sentence.
   String _reason(AppLocalizations l10n, Object e) {
@@ -366,6 +374,8 @@ class StockItemFormDraft {
         l10n.labelWithValue(l10n.stockEditSaleUnit, named(now.saleUnit.isEmpty ? (uses?.group == null ? setup.groupSaleUnit : followedSaleUnit) ?? now.unit : now.saleUnit)),
         if (now.sellable != before.sellable) l10n.labelWithValue(l10n.stockEditSellable, yesNo(on: now.sellable)),
         if (now.purchasable != before.purchasable) l10n.labelWithValue(l10n.stockEditPurchasable, yesNo(on: now.purchasable)),
+        if (uses?.group case final group? when now.more?.groupId != before.more?.groupId)
+          l10n.labelWithValue(l10n.taxRefGroup, now.more?.groupId == null ? l10n.itemGroupAssignNone : group.nameOf(now.more?.groupId) ?? '–'),
         for (final t in theirs) l10n.labelWithValue(stockItemUseName(l10n, t.use), t.now.isEmpty ? '–' : t.now),
       ].join(', '),
     );

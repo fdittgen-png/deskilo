@@ -70247,6 +70247,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get stockItemGroupRateGone =>
+      'Le taux de TVA que cet article reprend de son groupe n’est plus utilisé. Choisissez un taux ici ou modifiez-le dans le groupe.';
+
+  @override
   String stockItemKeptUnfinished(String name) {
     return '$name reste dans la liste des articles, sans être en vente. Ouvrez-le là pour le terminer.';
   }

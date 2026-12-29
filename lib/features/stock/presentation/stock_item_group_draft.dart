@@ -59,23 +59,35 @@ class StockItemGroupDraft {
   /// The settings the person gave back to the group.
   final Set<String> _given = {};
 
+  /// What a refused save read of an item that somebody else changed; null while the form knows it as it was opened.
+  ItemEffective? _changed;
+
+  /// The settings in force of the stored item, as they were read last; null for a new item.
+  ItemEffective? get _inForce => _changed ?? setup.effective?.value?.firstOrNull;
+
   /// The group the stored item is in.
-  String? get storedGroup => setup.effective?.value?.firstOrNull?.groupId;
+  String? get storedGroup => _inForce?.groupId;
 
   /// The stored settings with where each comes from; none for a new item.
-  Map<String, EffectiveParam> get _stored => setup.effective?.value?.firstOrNull?.params ?? const {};
+  Map<String, EffectiveParam> get _stored => _inForce?.params ?? const {};
 
   /// Starts from the group of the stored item and the values it keeps as its own.
   void _takeStored() {
     groupId = storedGroup;
+    _takeOwn();
+  }
+
+  /// Remembers which values the stored item keeps as its own.
+  void _takeOwn() {
     _own
       ..clear()
-      ..addAll([if (groupId != null) for (final e in _stored.entries) if (e.value.own) e.key]);
+      ..addAll([if (storedGroup != null) for (final e in _stored.entries) if (e.value.own) e.key]);
   }
 
   /// Reads the groups again after they could not be read.
   Future<void> readAgain() async {
     await setup.read();
+    if (setup.effective != null && setup.error == null) _changed = null;
     if (setup.error == null && groupId == null) _takeStored();
   }
 
@@ -165,6 +177,28 @@ class StockItemGroupDraft {
 
   /// The values that say what an item is sold for: only for whoever may see that.
   static const _priced = {ItemGroupParam.priceRounding, ItemGroupParam.targetMargin};
+
+  /// Somebody else changed the item while the form was open: [now] is in force. An item they moved out of the group
+  /// [before] is shown in its new one, unless another group was chosen here. A field is then the item's own only where it
+  /// holds something else than what is stored now.
+  Future<void> takeOver(ItemEffective now, {required String? before}) async {
+    final chosenHere = groupId != before;
+    _changed = now;
+    // the new group may have been made, or given other values, after the form was opened
+    if (now.groupId != before) await setup.groups.read();
+    _takeOwn();
+    if (chosenHere) return;
+    groupId = now.groupId;
+    for (final e in _fields.entries.toList()) {
+      final f = e.value, stored = now.params[e.key];
+      if (f.live || stored == null) continue;
+      _put[e.key] = stored.value;
+      _fields[e.key] = (read: f.read, put: f.put, fixed: f.fixed, live: f.live, base: stored.value);
+    }
+  }
+
+  /// What the group [id] is called; null where it is not known.
+  String? nameOf(String? id) => groups.where((g) => g.id == id).firstOrNull?.name;
 
   /// Reads the groups again before the chosen one is sent. When it is not the one the form showed, its values are taken in
   /// anew, what was typed stays, and the save is refused with its name in [moved].

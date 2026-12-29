@@ -70131,6 +70131,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockItemGroupRateGone =>
+      'Der Mehrwertsteuersatz, den dieser Artikel aus seiner Gruppe übernimmt, wird nicht mehr verwendet. Wählen Sie hier einen Satz oder ändern Sie ihn in der Gruppe.';
+
+  @override
   String stockItemKeptUnfinished(String name) {
     return '$name bleibt in der Artikelliste, aber nicht im Verkauf. Öffnen Sie ihn dort, um ihn fertigzustellen.';
   }

@@ -105948,6 +105948,12 @@ abstract class AppLocalizations {
   /// **'Set in the group only: {values}'**
   String stockItemGroupOnly(String values);
 
+  /// Under the VAT rate in the form of an item: the item follows its group, whose rate the business has switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.'**
+  String get stockItemGroupRateGone;
+
   /// Said when the form of a half-saved new item is closed.
   ///
   /// In en, this message translates to:

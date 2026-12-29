@@ -36,5 +36,6 @@
   "stockItemKeptUnfinished": "{name} reste dans la liste des articles, sans être en vente. Ouvrez-le là pour le terminer.",
   "stockItemGroupOnly": "Défini uniquement dans le groupe : {values}",
   "stockItemGroupMoved": "« {group} » a été modifié ou supprimé entre-temps. Rien n’a été enregistré. Votre saisie est toujours là et les valeurs du groupe ont été relues. Vérifiez-les et enregistrez à nouveau.",
-  "stockItemGroupFinances": "Ce groupe change le prix de vente de l’article. Seule une personne ayant les droits « {services} » et « {finances} » peut le choisir."
+  "stockItemGroupFinances": "Ce groupe change le prix de vente de l’article. Seule une personne ayant les droits « {services} » et « {finances} » peut le choisir.",
+  "stockItemGroupRateGone": "Le taux de TVA que cet article reprend de son groupe n’est plus utilisé. Choisissez un taux ici ou modifiez-le dans le groupe."
 }

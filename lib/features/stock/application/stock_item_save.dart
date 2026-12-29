@@ -23,7 +23,7 @@ export 'stock_item_values.dart';
 /// Somebody else changed the stock settings of the item since the form read them, so nothing of them was saved. The
 /// next save starts from [config], what is stored now.
 class StockItemMoved {
-  const StockItemMoved(this.settings, this.config, {this.made});
+  const StockItemMoved(this.settings, this.config, {this.made, this.effective});
 
   /// The item as the form had read it, and with the settings stored now.
   final ({StockItemValues before, StockItemValues now}) settings;
@@ -31,6 +31,9 @@ class StockItemMoved {
 
   /// What the item is made of now, with the names of its components; null for nothing, and where it was not read.
   final ItemComposition? made;
+
+  /// The group the item is in now, with where each of its settings comes from; null where the form carries no group.
+  final ItemEffective? effective;
 }
 
 /// The code the form shows as the item's barcode: the first one of the item itself in the unit it is counted in.
@@ -166,13 +169,15 @@ class StockItemSave {
   Future<StockItemMoved?> _readMoved(StockItemPart part) async {
     final whole = await _wholeNow();
     if (whole == null && part == StockItemPart.components) return null;
-    final read = await guardRead<({StockItemConfig? config, List<StockVariant>? variants})?>(
+    final read = await guardRead<({StockItemConfig? config, List<StockVariant>? variants, ItemEffective? effective})?>(
       domain: 'stock',
       message: 'the changed settings of an item could not be read again',
       read: () async => (
         config: await commands.item(workspaceId, itemId!),
         // a variant that somebody else changed moves the revision of the item too: it is never written over unseen
         variants: _stored?.more == null ? null : await commands.variants(workspaceId, itemId!),
+        // moving the item to another group moves that revision as well: the item is not moved back unseen
+        effective: _stored?.more == null ? null : await groups?.effective(workspaceId, itemId!),
       ),
       fallback: (_) => null,
     );
@@ -182,11 +187,11 @@ class StockItemSave {
     var now = _withSettings(before, config);
     if (whole != null) _compositionRevision = whole.made?.revision ?? 0;
     if (now.more case final more?) {
-      now = now.withMore(more.copyWith(variants: read.variants, components: whole == null ? null : componentDrafts(whole.made)));
+      now = now.withMore(more.copyWith(group: read.effective == null ? null : (id: read.effective!.groupId), variants: read.variants, components: whole == null ? null : componentDrafts(whole.made)));
     }
     _config = config;
     _stored = now;
-    return StockItemMoved((before: before, now: now), config, made: whole?.made);
+    return StockItemMoved((before: before, now: now), config, made: whole?.made, effective: read.effective);
   }
 
   /// What the whole item is made of by now; null where the form carries no components or they could not be read.

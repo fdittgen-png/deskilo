@@ -34696,6 +34696,7 @@
   "stockItemGroupFinances": "Este grupo cambia el precio al que se vende el artículo. Solo puede elegirlo quien tenga los permisos «{services}» y «{finances}».",
   "stockItemGroupMoved": "«{group}» se ha modificado o eliminado entretanto. No se ha guardado nada. Lo que ha escrito sigue aquí y los valores del grupo se han vuelto a leer. Compruébelos y guarde de nuevo.",
   "stockItemGroupOnly": "Definido solo en el grupo: {values}",
+  "stockItemGroupRateGone": "El tipo de IVA que este artículo toma de su grupo ya no se utiliza. Elija un tipo aquí o cámbielo en el grupo.",
   "stockItemKeptUnfinished": "{name} queda en la lista de artículos, sin estar a la venta. Ábralo allí para terminarlo.",
   "stockItemNewBarcode": "Código de barras (opcional)",
   "stockItemNewHome": "Ubicación habitual (opcional)",

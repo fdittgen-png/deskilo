@@ -70021,6 +70021,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get stockItemGroupRateGone =>
+      'L’aliquota IVA che questo articolo prende dal suo gruppo non è più in uso. Scelga un’aliquota qui o la cambi nel gruppo.';
+
+  @override
   String stockItemKeptUnfinished(String name) {
     return '$name resta nell’elenco degli articoli, non in vendita. Lo apra lì per completarlo.';
   }

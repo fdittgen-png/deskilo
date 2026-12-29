@@ -21,6 +21,12 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
   StockItemConfig? held;
   List<StockVariant> kept = const [];
   final log = <String>[];
+
+  /// The group the item is in; null for none.
+  String? group;
+
+  /// The new item as it was sent.
+  NewStockItemDraft? asked;
   final _done = <String, String>{};
 
   /// The code that belongs to another item.
@@ -64,6 +70,7 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
   Future<StockSaved> createItem(String workspaceId, NewStockItemDraft item, String requestId) async =>
       _once('create sellable=${item.sellable} ${item.priceCents}', requestId, '${item.toJson()}', null, () {
         made++;
+        asked = item;
         price = item.sellable ? item.priceCents! : 0;
         _put(from: StockItemConfig(itemId: 'i-1', revision: 0, stockable: true, purchasable: item.purchasable, sellable: item.sellable, inventoryUnit: item.inventoryUnit, tracking: 'none', shelfLifeDays: null, units: const [], codes: const []));
       });
@@ -105,9 +112,15 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
 
   @override
   Future<GroupAssigned> assign(String workspaceId, {required String requestId, required String itemId, required int expectedRevision, required String? groupId, bool apply = true}) async {
-    _once('group', requestId, '$groupId', expectedRevision, () => _put(tracking: groupId == null ? null : 'lot'));
+    _once('group', requestId, '$groupId', expectedRevision, () {
+      group = groupId;
+      _put(tracking: groupId == null ? null : 'lot');
+    });
     return const GroupAssigned(applied: true, affected: 1, skipped: [], unchanged: false);
   }
+
+  @override
+  Future<ItemEffective> effective(String workspaceId, String itemId) async => ItemEffective(itemId: itemId, groupId: group, params: const {}, problems: const []);
 
   /// Gives a setting back to the group, which tracks lots.
   @override

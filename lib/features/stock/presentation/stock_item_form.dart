@@ -130,6 +130,7 @@ extension _ItemFormFields on StockItemFormDraft {
         // one place for both: beside each other they leave a sentence with two buttons no room on a phone
         MovedValuePlace(columns: const {ItemColumn.price, ItemColumn.vatRate}, child: _priceAndRate(context, l10n, refresh)),
         if (setup.chargesVat) ?_line(context, ItemGroupParam.saleVat.wire),
+        if (setup.chargesVat && groupRateGone) Text(l10n.stockItemGroupRateGone, key: const ValueKey('stock-item-form-rate-gone'), style: small),
       ],
       if (showStock) ...[
         if (uses case final uses? when uses.group != null) ...[

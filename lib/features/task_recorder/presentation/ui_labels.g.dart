@@ -6286,6 +6286,7 @@ Map<String, _Getter> _part8() => {
   'stockEditUnitsNotSaved': (l) => l.stockEditUnitsNotSaved,
   'stockExpiryTitle': (l) => l.stockExpiryTitle,
   'stockItemFactBarcode': (l) => l.stockItemFactBarcode,
+  'stockItemGroupRateGone': (l) => l.stockItemGroupRateGone,
   'stockItemPartItem': (l) => l.stockItemPartItem,
   'stockLossCauseDamaged': (l) => l.stockLossCauseDamaged,
   'stockMappingUseAgain': (l) => l.stockMappingUseAgain,
