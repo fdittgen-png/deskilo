@@ -161,4 +161,4 @@ grant execute on function public.record_by_origin(uuid, text, uuid) to authentic
 comment on function public.record_by_origin(uuid, text, uuid) is
   'The record a reference of another server means, with the caller''s rights: not there and not for the caller get the same answer.';
 
-select public.set_deskilo_schema_version(1499);
+select public.set_deskilo_schema_version(1500);
