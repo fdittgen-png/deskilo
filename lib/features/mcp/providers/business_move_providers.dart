@@ -82,6 +82,11 @@ final businessMoveProvider = FutureProvider.autoDispose.family<BusinessMoveSeen,
   name: 'businessMoveProvider',
 );
 
+/// Reads the move of a business once more.
+final readMoveAgainProvider = Provider<void Function(String workspaceId)>(
+  (ref) => (workspaceId) => ref.invalidate(businessMoveProvider(workspaceId)),
+);
+
 /// Sends the owner's yes to a place. Done or not, the page reads the move again.
 final agreeToMoveProvider = Provider<Future<void> Function(String workspaceId, NewServerPlace place)>(
   (ref) => (workspaceId, place) async {

@@ -80,6 +80,7 @@ import 'package:deskilo/features/workspace/providers/workspace_application_provi
 import 'package:flutter_riverpod/flutter_riverpod.dart' show Ref;
 import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../../app/demo_business_move.dart' show demoMoveOverrides;
 import '../../app/demo_configuration_wiring.dart' show demoReaderLanguage;
 import '../../app/feature_sheets_wiring.dart';
 import '../../app/me_dates_wiring.dart';
@@ -174,7 +175,6 @@ import 'demo_fixture.dart';
 import 'demo_guest_pass_overrides.dart';
 import 'demo_house_join.dart';
 import 'demo_house_reveal.dart';
-import 'demo_move_overrides.dart';
 import 'demo_organisation_overview.dart';
 import 'demo_receipt_printer_overrides.dart';
 import 'demo_space_goods_abroad.dart' show demoViesRepository;

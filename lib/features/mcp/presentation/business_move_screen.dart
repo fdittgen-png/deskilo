@@ -62,7 +62,7 @@ class BusinessMoveScreen extends ConsumerWidget {
   /// What the owner reads: what to do, then how far the move is.
   List<Widget> _ofOwner(BuildContext context, WidgetRef ref, String workspaceId) {
     final l10n = context.l10n;
-    void readAgain() => ref.invalidate(businessMoveProvider(workspaceId));
+    void readAgain() => ref.read(readMoveAgainProvider)(workspaceId);
     return [
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,

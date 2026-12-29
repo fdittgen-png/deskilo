@@ -6,10 +6,11 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/app/demo_business_move.dart';
 import 'package:deskilo/core/backend/backend_settings.dart';
 import 'package:deskilo/core/backend/connection_outcome.dart';
 import 'package:deskilo/core/codes/dk_code.dart';
-import 'package:deskilo/core/demo/data/business_move_repository.dart';
+import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
 import 'package:deskilo/core/trace/trace_logger.dart';
 import 'package:deskilo/features/mcp/presentation/business_move_screen.dart';
@@ -262,7 +263,7 @@ void main() {
     expect(find.byType(SecondFactorSheet), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
-    await _open(tester, _Server()..readFailure = const PostgrestException(message: 'no', code: 'PGRST202'));
+    await _open(tester, _Server()..readFailure = const PostgrestException(message: 'no', code: PgCode.pgrstFunctionNotFound));
     expect(find.text(l10n.businessMoveUnknownHere), findsOneWidget);
   });
 

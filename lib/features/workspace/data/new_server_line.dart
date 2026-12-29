@@ -3,6 +3,8 @@
 // Reads the line of text a new server gave out for one business, by the rules of the server that will be told of it.
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 import '../../../core/backend/backend_endpoint.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/business_move.dart';
@@ -15,20 +17,15 @@ final _country = RegExp(r'^[A-Z]{2}$');
 /// The place named in the pasted [text], or why it names none.
 ({NewServerPlace? place, PlaceTextProblem? problem}) readNewServerLine(String text) {
   const refused = (place: null, problem: PlaceTextProblem.notAPlace);
-  final Object? json;
+  final Map<String, String> fields;
   try {
-    json = jsonDecode(text.trim());
-  } on FormatException catch (_, st) {
-    // without the error, which repeats the pasted text
-    TraceLogger.instance.log(TraceLevel.info, 'instance', 'the pasted line of a new server is not JSON', stackTrace: st);
+    final line = JsonReader.of(jsonDecode(text.trim()), context: 'line of a new server');
+    if (line.integer('format') != 1) return refused;
+    fields = {for (final name in _names) name: line.string(name)};
+  } on Exception catch (_, st) {
+    // without the error, which can repeat the pasted text
+    TraceLogger.instance.log(TraceLevel.info, 'instance', 'the pasted text is not the line of a new server', stackTrace: st);
     return refused;
-  }
-  if (json is! Map || json['format'] != 1) return refused;
-  final fields = <String, String>{};
-  for (final name in _names) {
-    final value = json[name];
-    if (value is! String) return refused;
-    fields[name] = value;
   }
   final address = fields['address']!;
   final key = fields['key']!;

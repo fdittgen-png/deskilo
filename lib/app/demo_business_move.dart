@@ -1,7 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// The move of a business in the Demo and in tests: a made-up new server, and a yes that is kept as long as the visit.
-import '../../../features/workspace/domain/business_move.dart';
+// The move of a business in the Demo and in tests: a made-up new server that answers as itself, its line in the form, a yes that is
+// kept as long as the visit, and no account to ask a second factor of.
+import 'package:flutter_riverpod/misc.dart' show Override;
+
+import '../features/mcp/providers/business_move_providers.dart';
+import '../features/workspace/domain/business_move.dart';
 
 /// The line the made-up new server of the Demo gave out for the business [business].
 String demoPlaceLine(String business) =>
@@ -30,3 +34,12 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
     current = BusinessMove(agreedAt: _now(), name: place.name, address: place.address, country: place.country);
   }
 }
+
+/// The move of a business in the Demo.
+List<Override> demoMoveOverrides() => [
+  businessMoveRepositoryProvider.overrideWithValue(FakeBusinessMoveRepository()),
+  installationAtProvider.overrideWithValue((_) async => demoNewServer),
+  // the businesses of the Demo have names for numbers, which no server would take: the line carries an invented one
+  offeredPlaceLineProvider.overrideWithValue((_) => demoPlaceLine('0d9c7a44-2b63-4e19-8c5d-6a7e21b3f402')),
+  moveAsksSecondFactorProvider.overrideWithValue(false),
+];

@@ -4,6 +4,7 @@ import 'dart:ui' show Locale;
 
 import 'package:deskilo/app/attention_wiring.dart';
 import 'package:deskilo/app/country_coverage_wiring.dart';
+import 'package:deskilo/app/demo_business_move.dart';
 import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/member_roles_wiring.dart';
 import 'package:deskilo/app/opening_route.dart';
@@ -35,7 +36,6 @@ import 'package:deskilo/core/capture/capture_providers.dart';
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/demo/data/action_confirmation_repository.dart';
 import 'package:deskilo/core/demo/data/auth_repository.dart';
-import 'package:deskilo/core/demo/data/business_move_repository.dart';
 import 'package:deskilo/core/demo/data/company_lookup_repository.dart';
 import 'package:deskilo/core/demo/data/connected_installations.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
