@@ -220,6 +220,7 @@ begin
   return public.payment_follows_adjustments(v_intent.id, p_reason);
 end;
 $fn$;
+revoke execute on function public.mark_payment_reversed(text, text, text) from public, anon, authenticated;
 
 -- ── 4. the payment that comes after its refund ───────────────────────────
 -- Settled whole and once, as always, and only then set to what its records say: both are visible.
@@ -290,6 +291,7 @@ as $fn$
                then public.payment_reconcile_backoff(0)
                else public.payment_reconcile_backoff(c.checks) end);
 $fn$;
+revoke execute on function public.payment_reconciliation_due(uuid) from public, anon, authenticated;
 
 -- The claim also takes a business that has only an open refund or dispute, and says of each payment what is asked: the payment itself, or its
 -- refunds and disputes by the number the provider gave the payment. The end of a run keeps the time of the last question while one is open.
