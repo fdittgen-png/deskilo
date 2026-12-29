@@ -1271,7 +1271,9 @@ Un administrador no tiene **Gestionar roles y permisos**, **Configurar reglas de
 - Por defecto, un administrador puede leer todas las finanzas y los datos personales de todos los miembros. Si sus administradores son voluntarios, piense si deberían poder.
 - **Los admins emiten facturas** (una función, desactivada por defecto, bajo **Facturas**) da a los administradores **Emitir facturas y conciliar pagos** diga lo que diga la matriz. Es preferible la marca en la matriz, o un rol propio, que es más preciso.
 - Desmarcar un permiso lo retira en todas partes a la vez; lo comprueba el servidor, no solo el menú.
-- Cada cambio de la matriz queda registrado como un evento. La función **Gestión de roles** solo muestra la pantalla; desactivada, la matriz que guardó sigue aplicándose, solo que no se puede editar.
+- Cada cambio de la matriz, y de lo que puede hacer un rol propio, queda registrado: quién cambió qué rol, qué se añadió y qué se quitó. La función **Gestión de roles** solo muestra la pantalla; desactivada, la matriz que guardó sigue aplicándose, solo que no se puede editar.
+- Un propietario o copropietario puede dar a un rol todos los permisos. Cualquier otra persona que gestione los roles da solo lo que ella misma tiene, y nunca el derecho a gestionar roles. Un permiso que no tiene está bloqueado y dice por qué; si está marcado, puede quitarlo, pero no volver a ponerlo.
+- Si antes debe estar de acuerdo una segunda persona, añada una regla para **Cambio de la matriz de permisos** en las reglas de validación. El cambio espera entonces, también el que llega con una configuración importada.
 
 **Resultado** Una matriz que puede explicar en una frase por rol.
 

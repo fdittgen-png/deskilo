@@ -45,6 +45,16 @@ Future<List<WorkspaceRole>> workspaceRoles(Ref ref) async {
   ]);
 }
 
+/// The rights the signed-in person may give a role; none for whoever does not manage the roles, who asks the server nothing.
+@riverpod
+Future<Set<WorkspacePermission>> rightsIMayGive(Ref ref) async {
+  if (!ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageRoles)) return const {};
+  final pending = currentWorkspaceId(ref);
+  final repository = ref.watch(workspaceRolesRepositoryProvider);
+  final workspaceId = await pending;
+  return workspaceId == null ? const {} : repository.fetchRightsIMayGive(workspaceId);
+}
+
 /// Who holds one role.
 @riverpod
 Future<List<String>> roleMembers(Ref ref, String roleId) async {

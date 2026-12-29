@@ -1,0 +1,21 @@
+{
+  "helpTopicSupplierTold": "Ce qu’un fournisseur apprend",
+  "supplierToldSwitch": "Prévenir {business} quand vous refusez une facture",
+  "supplierToldHint": "{business} lit alors le motif que vous donnez et le jour, et si une facture a été ouverte. Rien d’autre n’est dit : ni qui a refusé, ni si une facture est comptabilisée ou payée. Cela vaut à partir de l’activation.",
+  "supplierToldNotYours": "C’est réglé par la personne qui traite les factures reçues.",
+  "supplierToldBefore": "Le fournisseur lira ce motif.",
+  "supplierToldChanged": "Rien n’a été refusé : le fait que le fournisseur lise le motif vient de changer. Choisissez de nouveau Rejeter.",
+  "linkedBecameHandedOver": "Remise",
+  "linkedBecameHandedOverHint": "{business} a la facture. Rien de plus n’est dit ici.",
+  "linkedBecameUnopened": "Ouverte par personne pour l’instant",
+  "linkedBecameUnopenedHint": "La facture est dans la boîte de réception de {business} et personne ne l’y a ouverte jusqu’ici.",
+  "linkedBecameRefused": "Refusée",
+  "linkedBecameRefusedOn": "Refusée · {day}",
+  "linkedBecameRefusedHint": "{business} n’accepte pas cette facture et donne ce motif :",
+  "eInvoiceSameNumberBut": "Même numéro que la facture du {day}, mais {differences}",
+  "eInvoiceDiffersDue": "à payer le {day} au lieu du {before}",
+  "eInvoiceDiffersDueOther": "avec une autre échéance",
+  "eInvoiceDiffersLines": "avec d’autres lignes",
+  "eInvoiceDiffersPayTo": "avec d’autres coordonnées bancaires",
+  "organisationOverviewBetween": "Comprend ce que ces entreprises se sont facturé entre elles."
+}

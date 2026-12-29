@@ -6,11 +6,9 @@ import 'dart:async';
 
 import 'package:deskilo/features/workspace/domain/invitation_answer.dart';
 import 'package:deskilo/features/workspace/domain/invite_uri.dart';
-import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo/features/workspace/domain/membership_repository.dart';
 import 'package:deskilo/features/workspace/domain/new_member_defaults.dart';
 import 'package:deskilo/features/workspace/domain/overage_policy.dart';
-import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show easAddressRefusal;
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 

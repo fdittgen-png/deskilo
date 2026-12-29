@@ -1007,10 +1007,11 @@ Encuentra las facturas electrónicas de sus proveedores en un solo lugar y decid
 
 **Conviene saber**
 
-- Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: el mismo proveedor, el mismo número. Espera ahí hasta que una persona decida.
+- Una factura dirigida a otra empresa se aparta, igual que una que ya está aquí: la misma otra vez, o una cuyo número registró usted mismo con una factura de este proveedor. Espera ahí hasta que una persona decida.
+- **El mismo número, pero no la misma.** Dos facturas pueden tener el mismo número, el mismo día y el mismo total y aun así ser distintas, por ejemplo en el vencimiento, las líneas o los datos bancarios. La segunda dice entonces **El mismo número que la factura del …, pero …** y nombra lo que difiere. No se ha apartado nada: las dos están aquí, y una persona decide cuál vale.
 - Un archivo que no se puede leer se queda ahí con su motivo: un PDF sin datos de factura, un archivo dañado, totales que no cuadran. Guarde el archivo e introduzca la factura a mano.
 - Un PDF puede ocupar 10 MB como máximo. Si añade otra vez el mismo PDF, no se guarda dos veces.
-- Su proveedor no sabe por DesKilo que usted ha rechazado una factura. Rechácela también en su plataforma.
+- Un proveedor que es una empresa vinculada solo se entera de su rechazo si usted lo ha activado: vea [Rechazar una factura y avisar al proveedor](help:user.money.purchases.refusal). Cualquier otro proveedor no se entera por DesKilo. Rechace la factura también en su plataforma.
 - Quien ve las finanzas puede leer esta página sin ocuparse de las conexiones. Para archivar, conciliar y rechazar hace falta también el permiso **Aprobar gastos**: lo que ha llegado espera hasta que alguien con los dos abra la página.
 
 **Véase también:** [Recibir las facturas electrónicas de sus proveedores](help:user.money.einvoice.receive) · [La plataforma de facturación electrónica](help:user.money.einvoice.overview)

@@ -30,6 +30,7 @@ begin
   end if;
   select e.* into v_linked from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null) e
    where e.source_xml is null and public.einvoice_inbox_same_content(e, p_parsed)
+     and not public.einvoice_inbox_differs(e, nullif(p_parsed ->> 'due_date', '')::date, p_xml, null, null, false) && '{due_date,lines}'
      and public.supplier_record_has_tax_number(p_workspace_id, e.supplier_id, p_parsed ->> 'supplier_vat_id')
    order by e.id limit 1;
   if v_linked.id is not null then
@@ -40,6 +41,8 @@ begin
   end if;
   if p_compare then
     outcome := public.einvoice_aside_reason(p_workspace_id, p_parsed);
+    -- the same number alone makes no copy: what differs in anything waits for a person
+    if outcome = 'already_here' and not public.einvoice_file_is_copy(p_workspace_id, p_xml, p_parsed) then outcome := null; end if;
     -- here already as the linked business's own delivery: this file is its original
     if outcome is not null and not (outcome = 'already_here' and v_linked.id is not null) then return; end if;
   end if;
@@ -55,13 +58,14 @@ begin
   end if;
   insert into public.einvoice_inbox
     (workspace_id, syntax, document_hash, source_xml, document_type, invoice_number, issue_date, due_date, currency,
-     supplier_name, supplier_vat_id, supplier_endpoint, net_cents, tax_cents, gross_cents, check_reasons)
+     supplier_name, supplier_vat_id, supplier_endpoint, net_cents, tax_cents, gross_cents, same_number_as, check_reasons)
   values
     (p_workspace_id, p_syntax, v_hash, p_xml, coalesce(nullif(p_parsed ->> 'document_type', ''), '380'),
      p_parsed ->> 'number', (p_parsed ->> 'issue_date')::date, nullif(p_parsed ->> 'due_date', '')::date,
      p_parsed ->> 'currency', p_parsed ->> 'supplier_name', coalesce(p_parsed ->> 'supplier_vat_id', ''),
      coalesce(p_parsed ->> 'supplier_endpoint', ''), (p_parsed ->> 'net_cents')::bigint,
      (p_parsed ->> 'tax_cents')::bigint, (p_parsed ->> 'gross_cents')::bigint,
+     public.einvoice_same_number_as(p_workspace_id, p_parsed, null, nullif(p_parsed ->> 'due_date', '')::date, p_xml, null, null),
      array_remove(array[
        case when exists (select 1 from public.einvoice_inbox_same_number(p_workspace_id, p_parsed, null)) then 'same_number' end,
        case when not v_agrees then 'pay_to' end], null))

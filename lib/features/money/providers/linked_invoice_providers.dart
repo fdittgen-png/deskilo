@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/privacy/recording_privacy.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../application/linked_delivery_commands.dart';
 import '../data/supabase_linked_invoice_repository.dart';
 import '../domain/billing_party_link.dart';
@@ -21,9 +23,15 @@ final linkedDeliveryCommandProvider = Provider<LinkedDeliveryCommands>(
 /// The customers who were unticked when an invoice was issued whose answer did not come, by the document it was made from.
 final keptUnticksProvider = outstandingAttemptsProvider<Set<String>>();
 
-/// The day each delivered invoice of a business went; null on a server that knows no deliveries.
+/// Where each delivered invoice of a business went and what became of it; null on a server that knows no deliveries. While
+/// the app is being filmed the reason of a refusal, which the other business wrote, is a reference.
 final linkedInvoiceDeliveriesProvider = FutureProvider.autoDispose.family<Map<String, LinkedInvoiceDelivery>?, String>(
-  (ref, workspaceId) => ref.watch(linkedInvoiceRepositoryProvider).deliveriesOf(workspaceId),
+  (ref, workspaceId) async {
+    final filming = ref.watch(recordingPrivacyProvider);
+    final read = await ref.watch(linkedInvoiceRepositoryProvider).deliveriesOf(workspaceId);
+    if (!filming || read == null) return read;
+    return {for (final MapEntry(:key, :value) in read.entries) key: value.withReason(recordingReference(value.refusedReason))};
+  },
   retry: (_, _) => null,
   name: 'linkedInvoiceDeliveriesProvider',
 );

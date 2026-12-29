@@ -369,13 +369,23 @@ void seedFreelancerPurchaseOrder(FakePurchaseOrderRepository orders, DateTime no
 }
 
 /// The invoices the business already issued, each a single net line at 20 %: A2 (EUR 60.00, nothing paid), A3
-/// (EUR 108.00) and A4 (EUR 1,800.00), the one of the project's order; both are paid in full.
+/// (EUR 108.00) and A4 (EUR 1,800.00), the one of the project's order; both are paid in full. A5 (EUR 15.00) was refused by
+/// its customer and is not paid.
 void seedFreelancerInvoices(DemoMoney money, DateTime today) {
   // the business's one rate: what its invoices and the quote's conversion read
   money.vatRates = const [VatRate(id: 'kessler-vat-20', label: 'Standard', percent: 20, isDefault: true)];
   money.invoiceQueries.buyers.of = (id) =>
       (name: _customerName(id), address: _customerAddress(id));
-  void issue(String id, String number, String subject, String what, int net, {required int daysAgo, bool paid = false}) {
+  void issue(
+    String id,
+    String number,
+    String subject,
+    String what,
+    int net, {
+    required int daysAgo,
+    bool paid = false,
+    int? dueIn,
+  }) {
     final issued = today.subtract(Duration(days: daysAgo));
     final gross = net + net ~/ 5;
     money.invoices.add(
@@ -385,6 +395,7 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
         memberId: subject,
         number: number,
         issuedAt: issued,
+        dueOn: dueIn == null ? null : addCalendarDays(issued, dueIn),
         title: what,
         lines: [
           InvoiceLine(
@@ -454,6 +465,15 @@ void seedFreelancerInvoices(DemoMoney money, DateTime today) {
     150000,
     daysAgo: _websiteInvoiceDaysAgo,
     paid: true,
+  );
+  issue(
+    demoLindnerRefusedInvoiceId,
+    'KC-2026-0005',
+    demoKesslerLindnerId,
+    'Workshop handouts',
+    1250,
+    daysAgo: demoLindnerRefusedInvoiceDaysAgo,
+    dueIn: _lindnerRefusedDueIn,
   );
   // Chiara declared her payment of the EUR 60.00 invoice; Bruno has not
   // confirmed it yet: a pending payment event of hers (what the invoicing home
@@ -557,6 +577,15 @@ const demoLindnerLinkId = 'demo-link-lindner';
 /// The invoice Kessler Conseil delivered to Lindner Beratung on the day it was issued, since the link was confirmed.
 const demoLindnerInvoiceId = 'kessler-a3';
 const demoLindnerInvoiceDaysAgo = 9;
+
+/// The invoice Lindner Beratung refused, how many days after it was issued it is due, and the days it was issued and refused.
+const demoLindnerRefusedInvoiceId = 'kessler-a5';
+const _lindnerRefusedDueIn = 14;
+const demoLindnerRefusedInvoiceDaysAgo = 4, demoLindnerRefusedDaysAgo = 2;
+
+/// Why it was refused, and the days to pay the practice asked for: the invoice came again with them.
+const demoLindnerRefusedReason = 'We agreed on 30 days to pay. Please send it again with that date.';
+const demoLindnerAgreedDueIn = 30;
 
 /// How many days ago Bruno asked, and how many days Ada took to confirm.
 const demoLindnerAskedDaysAgo = 20;

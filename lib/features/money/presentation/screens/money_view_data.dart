@@ -251,6 +251,9 @@ class MoneyViewData {
   /// Quotes and orders go to linked businesses, and theirs come here.
   bool get linkedOrdersOn => features.contains(WorkspaceFeature.interWorkspaceOrders);
 
+  /// The page of received e-invoices, the only place where an invoice of a supplier is refused; its route asks for the same two.
+  bool get invoiceInboxOn => _on(WorkspaceFeature.invoicing) && _on(WorkspaceFeature.einvoiceCustomerDelivery);
+
   /// One-time customers: an order may be written for a customer met once, entered on the order itself.
   bool get oneTimeCustomersOn => features.contains(WorkspaceFeature.oneTimeCustomers);
 
