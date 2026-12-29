@@ -212,6 +212,8 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   }) => PurchaseOrderLine(
     lineNo: l.lineNo,
     serviceId: l.serviceId,
+    variantId: l.variantId,
+    variant: l.variant,
     description: l.description,
     quantity: l.quantity,
     unit: l.unit,

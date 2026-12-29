@@ -52,7 +52,7 @@ CounterpartTerms demoPurchaseTerms(PurchaseOrder order) => demoSharedTerms(
       if (order.state != PurchaseOrderState.closed || !l.receivedQuantity.isZero)
         CounterpartLine(
           id: '${l.lineNo}',
-          description: l.description,
+          description: l.text,
           quantity: order.state == PurchaseOrderState.closed ? num.parse(l.receivedQuantity.text) : _whole(l.quantity),
           unit: l.unit,
           unitPriceCents: l.unitPriceCents,
@@ -230,7 +230,10 @@ class DemoSharedDocuments implements SharedOrderDocuments {
         PurchaseOrderLine(
           lineNo: lineNo,
           serviceId: other ? null : was?.serviceId,
-          description: sale.description,
+          // the same words are the same variant, and the line goes on saying it beside its text
+          variantId: other ? null : was?.variantId,
+          variant: other ? '' : was?.variant ?? '',
+          description: other ? sale.description : was?.description ?? sale.description,
           quantity: sale.quantity.toDouble(),
           unit: sale.unit,
           unitPriceCents: sale.unitPriceCents,

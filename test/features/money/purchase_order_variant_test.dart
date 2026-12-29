@@ -59,7 +59,7 @@ Future<FakePurchaseOrderRepository> _open(WidgetTester tester, {PurchaseOrderLin
   await tester.pumpWidget(
     purchaseOrdersApp([
       currentWorkspaceProvider.overrideWith(
-        (ref) async => const Workspace(id: 'ws', name: 'Bar', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x', vatRegime: 'not_subject'),
+        (ref) async => const Workspace(id: 'ws', name: 'Bar', countryCode: 'FR', currencyCode: 'EUR', timezone: 'Europe/Paris', inviteCode: 'x'),
       ),
       myMemberProvider.overrideWith((ref) async => null),
       myPermissionsProvider.overrideWithValue({WorkspacePermission.managePurchases}),
