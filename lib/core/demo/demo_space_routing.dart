@@ -53,6 +53,7 @@ import 'routing/demo_space_routing_rules.dart';
 import 'routing/demo_space_stock_kit.dart';
 import 'routing/demo_space_stock_ports.dart';
 import 'routing/demo_space_till_ports.dart';
+import 'routing/demo_who_sees_me.dart';
 
 /// Demo's one fictional installation: nothing is verified against a server, and every client borrows the fakes (#1625).
 const kDemoInstallationId = '00000000-0000-4000-8000-00000000de30';
@@ -200,7 +201,7 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
       (ref) => FakeSeriesPreviewer(open(ref).reservations),
     ),
     eventRepositoryProvider.overrideWith((ref) => open(ref).events),
-    calendarRepositoryProvider.overrideWith((ref) => open(ref).calendar),
+    calendarRepositoryProvider.overrideWith((ref) => open(ref).calendar..whoSees = ((id) => demoWhoSeesMe(ref, fixture, id))),
     // #2591 / #4404 — each money port has its own demo adapter over the
     // space's one in-memory store; no provider serves the whole facade.
     // #2380 — the main space's last bank statement; the second has none yet.

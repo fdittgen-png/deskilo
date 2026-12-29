@@ -21,6 +21,9 @@ class FakeCalendarRepository implements CalendarRepository {
   Set<CalendarKind> locked = {};
   final List<CalendarQuery> queries = [];
   AccessMap accessMap = AccessMap.empty;
+
+  /// Who can see the data of whoever looks at the Demo, in the business of an id; null answers [accessMap].
+  Future<AccessMap> Function(String workspaceId)? whoSees;
   final List<DataAccessEntry> log = [];
   Map<String, dynamic> export = const {};
   bool erased = false;
@@ -56,7 +59,7 @@ class FakeCalendarRepository implements CalendarRepository {
   }
 
   @override
-  Future<AccessMap> whoCanAccessMe(String workspaceId) async => accessMap;
+  Future<AccessMap> whoCanAccessMe(String workspaceId) async => await whoSees?.call(workspaceId) ?? accessMap;
 
   @override
   Future<List<DataAccessEntry>> fetchAccessLog(String workspaceId) async =>

@@ -42,7 +42,6 @@ import 'demo_space_seed.dart';
 const demoStudioNord = 'member-6';
 
 /// The newcomer whose month is a credit note.
-@visibleForTesting
 const demoFaridHaddad = 'member-7';
 
 /// Who left last month and still owes that month.
