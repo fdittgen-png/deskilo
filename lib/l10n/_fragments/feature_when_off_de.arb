@@ -27,5 +27,5 @@
   "featureWhenOffPaymentReminders": "Keine Mahnung geht mehr von selbst hinaus; von Hand senden Sie weiterhin eine. Was gesendet wurde, bleibt erhalten.",
   "featureWhenOffCaptureProtection": "Bildschirmfotos einer Unterhaltung sind wieder möglich, und niemand erfährt davon.",
   "featureWhenOffAdminInvoicing": "Admins dürfen keine Rechnungen mehr ausstellen; der Inhaber darf es weiterhin. Was gespeichert ist, bleibt erhalten.",
-  "featureWhenOffBusinessesOnOtherServers": "Bestehende Verbindungen bleiben, wie sie sind, und lassen sich anhalten oder beenden; nur neue sind nicht möglich."
+  "featureWhenOffBusinessesOnOtherServers": "Verbindungen bleiben und lassen sich anhalten oder beenden; neue sind nicht möglich. Bestellungen lassen sich nicht mehr darüber senden, aber eine, die unterwegs ist, lässt sich auf ihrer Seite noch beantworten oder zurücknehmen."
 }

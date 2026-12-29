@@ -3342,6 +3342,24 @@
   "@attentionOtherServerMessage": {
     "description": "a message to a business on another server did not arrive"
   },
+  "attentionOtherServerOrder": "Answer the order from {business}",
+  "@attentionOtherServerOrder": {
+    "description": "what needs you: an order from another server waits for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionOtherServerOrderCheck": "Check the order with {business}",
+  "@attentionOtherServerOrderCheck": {
+    "description": "what needs you: an order with another server has to be looked at",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "attentionOtherServersUnread": "The connections with businesses on other servers could not be read",
   "@attentionOtherServersUnread": {
     "description": "Needs you: the connections with businesses on other servers could not be read"
@@ -31702,7 +31720,7 @@
   "@featureWhenOffBookingPolicies": {
     "description": "what the feature bookingPolicies does when it is off, under \"When it is off\" and in the list of features"
   },
-  "featureWhenOffBusinessesOnOtherServers": "Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.",
+  "featureWhenOffBusinessesOnOtherServers": "Connections stay and can be paused or ended; new ones cannot be made. Orders cannot be sent over them any more, but one that is under way can still be answered or taken back on its page.",
   "@featureWhenOffBusinessesOnOtherServers": {
     "description": "what the feature businessesOnOtherServers does when it is off, under \"When it is off\" and in the list of features"
   },
@@ -37947,6 +37965,136 @@
   "@instanceDoctorIntro": {
     "description": "#1308 instance wizard doctor and token"
   },
+  "instanceDoctorJobsFailedDetail": "{names}. The whole run was undone. The log of the database has the error; Diagnostics, Jobs says when and why.",
+  "@instanceDoctorJobsFailedDetail": {
+    "description": "Doctor panel: which jobs failed and where the error stands. names: the jobs in words.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsFailedTitle": "{count, plural, one{{count} job of the database failed at its last run} other{{count} jobs of the database failed at their last run}}",
+  "@instanceDoctorJobsFailedTitle": {
+    "description": "Doctor panel: jobs whose last run failed as a whole.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsFineDetail": "{count, plural, one{{count} job: not late, failed, switched off or stuck} other{{count} jobs, none late, failed, switched off or stuck}}",
+  "@instanceDoctorJobsFineDetail": {
+    "description": "Doctor panel: nothing is wrong with the jobs; how many there are.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsFineTitle": "The jobs of the database run",
+  "@instanceDoctorJobsFineTitle": {
+    "description": "Doctor panel: nothing is wrong with the jobs."
+  },
+  "instanceDoctorJobsLateDetail": "{names}. Check that the scheduler (pg_cron) is running. Diagnostics, Jobs shows when each ran last.",
+  "@instanceDoctorJobsLateDetail": {
+    "description": "Doctor panel: which jobs are late and what to look at. names: the jobs in words.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsLateTitle": "{count, plural, one{{count} job of the database is late} other{{count} jobs of the database are late}}",
+  "@instanceDoctorJobsLateTitle": {
+    "description": "Doctor panel: jobs that did not run for twice the time between two runs.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsMissingDetail": "{names}. The help of Diagnostics, Jobs has the line that schedules what is missing.",
+  "@instanceDoctorJobsMissingDetail": {
+    "description": "Doctor panel: which jobs are not scheduled and where the line stands that schedules them. names: the jobs in words.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsMissingTitle": "{count, plural, one{{count} job of the database is not scheduled} other{{count} jobs of the database are not scheduled}}",
+  "@instanceDoctorJobsMissingTitle": {
+    "description": "Doctor panel: jobs the scheduler does not know.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsNoSchedulerDetail": "{count, plural, one{Its {count} job does not run by itself.} other{None of its {count} jobs runs by itself.}} When somebody opens Finances, the app does this work: {names}. Nothing does the rest. The help of Diagnostics, Jobs says how to switch the scheduler (pg_cron) on.",
+  "@instanceDoctorJobsNoSchedulerDetail": {
+    "description": "Doctor panel: what does not run then. count: all jobs; names: the jobs whose work the app does.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsNoSchedulerTitle": "The database has no scheduler",
+  "@instanceDoctorJobsNoSchedulerTitle": {
+    "description": "Doctor panel: the database has no scheduler (pg_cron)."
+  },
+  "instanceDoctorJobsOffDetail": "{names}. Switch it on again in the scheduler, unless you meant it.",
+  "@instanceDoctorJobsOffDetail": {
+    "description": "Doctor panel: which jobs are switched off. names: the jobs in words.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsOffTitle": "{count, plural, one{{count} job of the database is switched off} other{{count} jobs of the database are switched off}}",
+  "@instanceDoctorJobsOffTitle": {
+    "description": "Doctor panel: jobs that are switched off in the scheduler.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsStuckDetail": "Since {when}: {names}. The jobs try again at every run. Diagnostics, Jobs names each one and the reason.",
+  "@instanceDoctorJobsStuckDetail": {
+    "description": "Doctor panel: in which jobs records are stuck and since when. names: the jobs in words; when: date and time.",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceDoctorJobsStuckTitle": "{count, plural, one{{count} record is stuck in a job of the database} other{{count} records are stuck in jobs of the database}}",
+  "@instanceDoctorJobsStuckTitle": {
+    "description": "Doctor panel: records the jobs cannot do.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceDoctorJobsUnansweredDetail": "This server is older than the question. Update it, and the check says how its jobs run.",
+  "@instanceDoctorJobsUnansweredDetail": {
+    "description": "Doctor panel: what to do about it."
+  },
+  "instanceDoctorJobsUnansweredTitle": "The jobs of the database not checked",
+  "@instanceDoctorJobsUnansweredTitle": {
+    "description": "Doctor panel: the installation is older than the question about its jobs."
+  },
   "instanceDoctorNeedsHuman": "{count, plural, one{1 finding needs a human.} other{{count} findings need a human.}}",
   "@instanceDoctorNeedsHuman": {
     "description": "#3489 Instance doctor report footer: how many findings are problems.",
@@ -38026,6 +38174,10 @@
   "instanceDoctorProbeHardening": "Hardening",
   "@instanceDoctorProbeHardening": {
     "description": "#3489 Doctor probe name: hardening."
+  },
+  "instanceDoctorProbeJobs": "Jobs of the database",
+  "@instanceDoctorProbeJobs": {
+    "description": "The doctor panel: the name of the check of the jobs, in the sentence that it could not be asked."
   },
   "instanceDoctorProbePolicies": "Policies",
   "@instanceDoctorProbePolicies": {
@@ -38342,6 +38494,399 @@
   "instanceIntro": "Switches for every workspace of this installation. Only the instance operator sees this page; every change needs your second factor and is recorded.",
   "@instanceIntro": {
     "description": "#1827 B — instance operator console for the installation's assistants"
+  },
+  "instanceJobByApp": "Done when somebody opens Finances.",
+  "@instanceJobByApp": {
+    "description": "Diagnostics, Jobs, without a scheduler: the app does this work instead."
+  },
+  "instanceJobDone": "{count, plural, one{{count} done since {when}} other{{count} done since {when}}}",
+  "@instanceJobDone": {
+    "description": "Diagnostics, Jobs: how many records the job did since a time. when: date and time.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobFailed": "The run of {when} failed and undid everything. {reason}",
+  "@instanceJobFailed": {
+    "description": "Diagnostics, Jobs: the last run of the job failed as a whole. when: date and time; reason: a sentence without its full stop.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobFound": "{count, plural, one{{count} file found, nothing removed} other{{count} files found, nothing removed}}",
+  "@instanceJobFound": {
+    "description": "Diagnostics, Jobs: how many files the clean-up found and left in place, because it is set to report only.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceJobKindBooking": "Class booking",
+  "@instanceJobKindBooking": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record booking."
+  },
+  "instanceJobKindBusiness": "Business",
+  "@instanceJobKindBusiness": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record business."
+  },
+  "instanceJobKindCountPlan": "Plan of a stock count",
+  "@instanceJobKindCountPlan": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record count_plan."
+  },
+  "instanceJobKindDeposit": "Deposit",
+  "@instanceJobKindDeposit": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record deposit."
+  },
+  "instanceJobKindFile": "Invoice file",
+  "@instanceJobKindFile": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record file."
+  },
+  "instanceJobKindIdentityStatus": "Message about an account",
+  "@instanceJobKindIdentityStatus": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record identity_status."
+  },
+  "instanceJobKindInvoice": "Invoice",
+  "@instanceJobKindInvoice": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record invoice."
+  },
+  "instanceJobKindJoinRequest": "Request to join a class",
+  "@instanceJobKindJoinRequest": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record join_request."
+  },
+  "instanceJobKindMembership": "Membership",
+  "@instanceJobKindMembership": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record membership."
+  },
+  "instanceJobKindMembershipFact": "Message about a membership",
+  "@instanceJobKindMembershipFact": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record membership_fact."
+  },
+  "instanceJobKindMembershipSnapshot": "List of memberships for another server",
+  "@instanceJobKindMembershipSnapshot": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record membership_snapshot."
+  },
+  "instanceJobKindNotice": "Message about a class",
+  "@instanceJobKindNotice": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record notice."
+  },
+  "instanceJobKindNoticeDelivery": "Delivery of a message about a class",
+  "@instanceJobKindNoticeDelivery": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record notice_delivery."
+  },
+  "instanceJobKindPerson": "Account",
+  "@instanceJobKindPerson": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record person."
+  },
+  "instanceJobKindPlacePurchase": "Purchase of a class place",
+  "@instanceJobKindPlacePurchase": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record place_purchase."
+  },
+  "instanceJobKindReminderAttempt": "Payment reminder",
+  "@instanceJobKindReminderAttempt": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record reminder_attempt."
+  },
+  "instanceJobKindSession": "Class",
+  "@instanceJobKindSession": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record session."
+  },
+  "instanceJobKindStep": "Part of the run",
+  "@instanceJobKindStep": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record step."
+  },
+  "instanceJobKindTransmission": "Sending of an e-invoice",
+  "@instanceJobKindTransmission": {
+    "description": "Diagnostics, Jobs, one stuck record: the kind of record transmission."
+  },
+  "instanceJobLastRun": "Last run: {when}",
+  "@instanceJobLastRun": {
+    "description": "Diagnostics, Jobs: when the job last began. when: date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobLastSuccess": "Last went well: {when}",
+  "@instanceJobLastSuccess": {
+    "description": "Diagnostics, Jobs: when the job last went well, shown when that was another run than the last. when: date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobLate": "Late: it should have run at least twice since.",
+  "@instanceJobLate": {
+    "description": "Diagnostics, Jobs: the job did not run for twice the time between two runs."
+  },
+  "instanceJobMissing": "Not scheduled: the scheduler does not know this job.",
+  "@instanceJobMissing": {
+    "description": "Diagnostics, Jobs: the scheduler does not know the job."
+  },
+  "instanceJobNameBillingInvoices": "Make the invoices that are due",
+  "@instanceJobNameBillingInvoices": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job billing-invoices does, as the name of its row."
+  },
+  "instanceJobNameBusinessOutbox": "Send messages to businesses on other servers",
+  "@instanceJobNameBusinessOutbox": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job business-outbox does, as the name of its row."
+  },
+  "instanceJobNameClassPurchaseHolds": "Free class places that were not paid",
+  "@instanceJobNameClassPurchaseHolds": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job class-purchase-holds does, as the name of its row."
+  },
+  "instanceJobNameCounterJournalSign": "Sign the entries of the till journal",
+  "@instanceJobNameCounterJournalSign": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job counter-journal-sign does, as the name of its row."
+  },
+  "instanceJobNameEinvoiceReceive": "Fetch the e-invoices of suppliers",
+  "@instanceJobNameEinvoiceReceive": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job einvoice-receive does, as the name of its row."
+  },
+  "instanceJobNameEinvoiceSweep": "Report e-invoices whose sending stopped half-way",
+  "@instanceJobNameEinvoiceSweep": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job einvoice-sweep does, as the name of its row."
+  },
+  "instanceJobNameExpenseSchedules": "Enter the scheduled expenses",
+  "@instanceJobNameExpenseSchedules": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job expense-schedules does, as the name of its row."
+  },
+  "instanceJobNameFederationRetention": "Delete old messages between servers",
+  "@instanceJobNameFederationRetention": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job federation-retention does, as the name of its row."
+  },
+  "instanceJobNameFieldAnswerHolds": "Delete answers of former members when their time is over",
+  "@instanceJobNameFieldAnswerHolds": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job field-answer-holds does, as the name of its row."
+  },
+  "instanceJobNameIdentityStatusDrain": "Tell other servers that an account was blocked or deleted",
+  "@instanceJobNameIdentityStatusDrain": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job identity-status-drain does, as the name of its row."
+  },
+  "instanceJobNameIdentityStatusReissue": "Repeat to other servers that an account is blocked or deleted",
+  "@instanceJobNameIdentityStatusReissue": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job identity-status-reissue does, as the name of its row."
+  },
+  "instanceJobNameInvoiceOriginalsSweep": "Clean up invoice files that belong to no invoice",
+  "@instanceJobNameInvoiceOriginalsSweep": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job invoice-originals-sweep does, as the name of its row."
+  },
+  "instanceJobNameMemberTerms": "Apply agreed changes of subscriptions on their day",
+  "@instanceJobNameMemberTerms": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job member-terms does, as the name of its row."
+  },
+  "instanceJobNameMembershipFactTick": "Tell people's home servers about their memberships",
+  "@instanceJobNameMembershipFactTick": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job membership-fact-tick does, as the name of its row."
+  },
+  "instanceJobNameMembershipSnapshotTick": "Compare the memberships with people's home servers",
+  "@instanceJobNameMembershipSnapshotTick": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job membership-snapshot-tick does, as the name of its row."
+  },
+  "instanceJobNamePaymentReconcile": "Find out what became of open online payments",
+  "@instanceJobNamePaymentReconcile": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row."
+  },
+  "instanceJobNamePaymentReminders": "Send payment reminders",
+  "@instanceJobNamePaymentReminders": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job payment-reminders does, as the name of its row."
+  },
+  "instanceJobNameReminderReconcile": "Find out whether payment reminders arrived",
+  "@instanceJobNameReminderReconcile": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job reminder-reconcile does, as the name of its row."
+  },
+  "instanceJobNameRemoteLinkSecrets": "Delete the keys of ended connections with other servers",
+  "@instanceJobNameRemoteLinkSecrets": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job remote-link-secrets does, as the name of its row."
+  },
+  "instanceJobNameSessionAttendance": "Close the attendance of past classes",
+  "@instanceJobNameSessionAttendance": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-attendance does, as the name of its row."
+  },
+  "instanceJobNameSessionDepositHolds": "Free appointments whose deposit was not paid",
+  "@instanceJobNameSessionDepositHolds": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-deposit-holds does, as the name of its row."
+  },
+  "instanceJobNameSessionJoinRequests": "Close class requests nobody answered in time",
+  "@instanceJobNameSessionJoinRequests": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-join-requests does, as the name of its row."
+  },
+  "instanceJobNameSessionNotices": "Send the messages about booked classes",
+  "@instanceJobNameSessionNotices": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-notices does, as the name of its row."
+  },
+  "instanceJobNameSessionOffers": "Offer free class places to the waiting list",
+  "@instanceJobNameSessionOffers": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-offers does, as the name of its row."
+  },
+  "instanceJobNameSessionRoomHire": "Invoice the rooms that practitioners hired",
+  "@instanceJobNameSessionRoomHire": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job session-room-hire does, as the name of its row."
+  },
+  "instanceJobNameSessionsAhead": "Put the coming classes into the timetable",
+  "@instanceJobNameSessionsAhead": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job sessions-ahead does, as the name of its row."
+  },
+  "instanceJobNameSettlementPoll": "Fetch the payouts of online payments",
+  "@instanceJobNameSettlementPoll": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job settlement-poll does, as the name of its row."
+  },
+  "instanceJobNameStockCycleCounts": "Plan the stock counts that are due",
+  "@instanceJobNameStockCycleCounts": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job stock-cycle-counts does, as the name of its row."
+  },
+  "instanceJobNameTakeOnValues": "Empty old files brought from another system",
+  "@instanceJobNameTakeOnValues": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job take-on-values does, as the name of its row."
+  },
+  "instanceJobNameTraceTimingsRetention": "Delete old form timings",
+  "@instanceJobNameTraceTimingsRetention": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job trace-timings-retention does, as the name of its row."
+  },
+  "instanceJobNameWhatsappGroupMarks": "Delete WhatsApp group notes of people who left",
+  "@instanceJobNameWhatsappGroupMarks": {
+    "description": "Diagnostics, Jobs, and the check of the installation: what the job whatsapp-group-marks does, as the name of its row."
+  },
+  "instanceJobNeverRan": "No run on record yet.",
+  "@instanceJobNeverRan": {
+    "description": "Diagnostics, Jobs: no run of the job is on record, and none is overdue."
+  },
+  "instanceJobNotDone": "Not done.",
+  "@instanceJobNotDone": {
+    "description": "Diagnostics, Jobs, without a scheduler: nothing does this work."
+  },
+  "instanceJobNotSetUp": "Not set up on this server: the address of its function or its secret is missing.",
+  "@instanceJobNotSetUp": {
+    "description": "Diagnostics, Jobs: the job calls a function whose address or secret the installation did not set. A choice, no fault."
+  },
+  "instanceJobOff": "Switched off in the scheduler.",
+  "@instanceJobOff": {
+    "description": "Diagnostics, Jobs: somebody switched the job off in the scheduler."
+  },
+  "instanceJobReasonBadValue": "A stored value cannot be used.",
+  "@instanceJobReasonBadValue": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is bad_value."
+  },
+  "instanceJobReasonBrokenRule": "It would break a rule of the stored data, for example a number used twice.",
+  "@instanceJobReasonBrokenRule": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is broken_rule."
+  },
+  "instanceJobReasonCutOff": "It took too long or was stopped.",
+  "@instanceJobReasonCutOff": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is cut_off."
+  },
+  "instanceJobReasonMetAnotherRun": "It met another run; the next one tries again.",
+  "@instanceJobReasonMetAnotherRun": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is met_another_run."
+  },
+  "instanceJobReasonNotAllowed": "The job lacks a right in the database.",
+  "@instanceJobReasonNotAllowed": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_allowed."
+  },
+  "instanceJobReasonNotRemoved": "The file store did not remove it.",
+  "@instanceJobReasonNotRemoved": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_removed."
+  },
+  "instanceJobReasonNotStarted": "The database could not start the run.",
+  "@instanceJobReasonNotStarted": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is not_started."
+  },
+  "instanceJobReasonOther": "The log of the database has the error.",
+  "@instanceJobReasonOther": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is other."
+  },
+  "instanceJobReasonRefused": "A rule of the app does not allow it.",
+  "@instanceJobReasonRefused": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is refused."
+  },
+  "instanceJobReasonRemoveFailed": "The file store did not answer.",
+  "@instanceJobReasonRemoveFailed": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is remove_failed."
+  },
+  "instanceJobReasonServerRestarted": "The database was restarted during the run.",
+  "@instanceJobReasonServerRestarted": {
+    "description": "Diagnostics, Jobs: why a record is stuck or a run failed, as a sentence. The server's word is server_restarted."
+  },
+  "instanceJobStuck": "{count, plural, one{{count} stuck since {when}} other{{count} stuck, the first since {when}}}",
+  "@instanceJobStuck": {
+    "description": "Diagnostics, Jobs: how many records the job cannot do, and since when the first of them. when: date and time.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobStuckMore": "{shown, plural, one{The first {shown} is listed.} other{The first {shown} are listed.}}",
+  "@instanceJobStuckMore": {
+    "description": "Diagnostics, Jobs: under a list of stuck records that names only the first ones.",
+    "placeholders": {
+      "shown": {
+        "type": "int"
+      }
+    }
+  },
+  "instanceJobStuckSince": "Since {when}",
+  "@instanceJobStuckSince": {
+    "description": "Diagnostics, Jobs, one stuck record: since when it is stuck. when: date and time.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "instanceJobsIntro": "What the server does by itself for every business, and what is stuck.",
+  "@instanceJobsIntro": {
+    "description": "Diagnostics, Jobs: what the list is, under its heading."
+  },
+  "instanceJobsNeedYou": "Needs a look",
+  "@instanceJobsNeedYou": {
+    "description": "Diagnostics, Jobs: the heading over the jobs somebody has to look at."
+  },
+  "instanceJobsNoHistory": "No run is on record yet. A new server needs a few minutes; one that stays like this has a scheduler that stands still or keeps no history.",
+  "@instanceJobsNoHistory": {
+    "description": "Diagnostics, Jobs: the scheduler has no run on record at all."
+  },
+  "instanceJobsNoScheduler": "This server does nothing by itself",
+  "@instanceJobsNoScheduler": {
+    "description": "Diagnostics, Jobs: the title of the notice where the database has no scheduler (pg_cron)."
+  },
+  "instanceJobsNoSchedulerText": "Its database has no scheduler (pg_cron). Some of this work is done when somebody opens Finances; the rest is not done at all. The help says how to switch the scheduler on.",
+  "@instanceJobsNoSchedulerText": {
+    "description": "Diagnostics, Jobs: what a database without a scheduler means, under the notice title."
+  },
+  "instanceJobsNone": "This server has no jobs.",
+  "@instanceJobsNone": {
+    "description": "Diagnostics, Jobs: the server named no job."
+  },
+  "instanceJobsNotRunning": "What does not run by itself",
+  "@instanceJobsNotRunning": {
+    "description": "Diagnostics, Jobs: the heading over the jobs of a database without a scheduler."
+  },
+  "instanceJobsRunning": "Nothing to do",
+  "@instanceJobsRunning": {
+    "description": "Diagnostics, Jobs: the heading over the jobs nobody has to look at."
+  },
+  "instanceJobsTab": "Jobs",
+  "@instanceJobsTab": {
+    "description": "Diagnostics page of the installation: the tab with the jobs of the database, and its heading."
+  },
+  "instanceJobsUnknown": "This server does not say yet how its jobs run. Update it first.",
+  "@instanceJobsUnknown": {
+    "description": "Diagnostics, Jobs: the server is older than this list."
   },
   "instanceLargestTables": "Largest tables",
   "@instanceLargestTables": {
@@ -56400,6 +56945,278 @@
       }
     }
   },
+  "otherOrderAsWritten": "Sell it as written",
+  "@otherOrderAsWritten": {
+    "description": "choice: the line is sold as the buyer wrote it"
+  },
+  "otherOrderCheck": "Please check",
+  "@otherOrderCheck": {
+    "description": "state: a person has to look"
+  },
+  "otherOrderCheckAnswer": "An answer came that does not fit this order, so nothing was changed. Ask the other business what stands on their side.",
+  "@otherOrderCheckAnswer": {
+    "description": "please check: an answer does not fit"
+  },
+  "otherOrderCheckCancelled": "This order was confirmed and then cancelled here. The other business does not learn it by itself: tell them.",
+  "@otherOrderCheckCancelled": {
+    "description": "please check: a confirmed order was cancelled on this side"
+  },
+  "otherOrderCheckCurrency": "The supplier takes orders in another currency. Change the currency, or send the order another way.",
+  "@otherOrderCheckCurrency": {
+    "description": "please check: another currency"
+  },
+  "otherOrderCheckEnded": "The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.",
+  "@otherOrderCheckEnded": {
+    "description": "please check: the connection ended"
+  },
+  "otherOrderCheckLines": "The other server takes fewer lines in one order. Split it into several orders.",
+  "@otherOrderCheckLines": {
+    "description": "please check: too many lines for the other server"
+  },
+  "otherOrderCheckMessage": "The other server could not read the message. Ask both operators to compare their versions, and settle the order with the other business meanwhile.",
+  "@otherOrderCheckMessage": {
+    "description": "please check: the other server could not read the message"
+  },
+  "otherOrderCheckNotTaken": "The other business takes no orders from other servers at the moment. Ask them to switch that on, or send the order another way.",
+  "@otherOrderCheckNotTaken": {
+    "description": "please check: the supplier takes no such orders"
+  },
+  "otherOrderCheckRefused": "The supplier's server could not make a draft of this order. Ask the supplier what is missing there, then send it again.",
+  "@otherOrderCheckRefused": {
+    "description": "please check: no draft could be made of the order there"
+  },
+  "otherOrderCheckTerms": "The two servers hold different orders under the same name. Compare the lines with the other business and agree which order counts.",
+  "@otherOrderCheckTerms": {
+    "description": "please check: both servers hold something else"
+  },
+  "otherOrderCheckTest": "One side is a live business and the other a test business. They exchange nothing: connect with the right side of the other business.",
+  "@otherOrderCheckTest": {
+    "description": "please check: a live and a test business"
+  },
+  "otherOrderChoose": "Choose",
+  "@otherOrderChoose": {
+    "description": "button on a marked line, and of the sheet"
+  },
+  "otherOrderChooseItem": "Search for an item",
+  "@otherOrderChooseItem": {
+    "description": "search field in the sheet"
+  },
+  "otherOrderChooseMissing": "Choose an item, or sell it as written.",
+  "@otherOrderChooseMissing": {
+    "description": "nothing was chosen in the sheet"
+  },
+  "otherOrderChooseTitle": "What is meant?",
+  "@otherOrderChooseTitle": {
+    "description": "title of the sheet for a marked line"
+  },
+  "otherOrderChooseVariantMissing": "This item has several variants. Choose one.",
+  "@otherOrderChooseVariantMissing": {
+    "description": "the variant is missing"
+  },
+  "otherOrderChosenItem": "{line}: {item}",
+  "@otherOrderChosenItem": {
+    "description": "a line of the order and the item it became",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderChosenTitle": "What was chosen",
+  "@otherOrderChosenTitle": {
+    "description": "heading over the lines something was chosen for"
+  },
+  "otherOrderChosenWritten": "{line}: sold as written",
+  "@otherOrderChosenWritten": {
+    "description": "a line of the order that is sold as it was written",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderConfirm": "Confirm the order",
+  "@otherOrderConfirm": {
+    "description": "button: the supplier confirms the order"
+  },
+  "otherOrderConfirmed": "Confirmed",
+  "@otherOrderConfirmed": {
+    "description": "state: the supplier confirmed"
+  },
+  "otherOrderDecline": "Decline",
+  "@otherOrderDecline": {
+    "description": "button and title: the supplier declines the order"
+  },
+  "otherOrderDeclineHint": "The buyer reads this. The draft here goes away.",
+  "@otherOrderDeclineHint": {
+    "description": "under the field with the reason"
+  },
+  "otherOrderDeclineMissing": "Say why, so that the buyer knows what to do.",
+  "@otherOrderDeclineMissing": {
+    "description": "the reason is missing"
+  },
+  "otherOrderDeclineReason": "Why you decline",
+  "@otherOrderDeclineReason": {
+    "description": "field: why the order is declined"
+  },
+  "otherOrderDeclined": "Declined",
+  "@otherOrderDeclined": {
+    "description": "state: the supplier declined, in a list"
+  },
+  "otherOrderDeclinedBecause": "Declined: {reason}",
+  "@otherOrderDeclinedBecause": {
+    "description": "state with the supplier's reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderDeliverTo": "Deliver to: {address}",
+  "@otherOrderDeliverTo": {
+    "description": "on the sales order that came from another server: where the buyer wants the goods, in one line",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderDoubtNoItem": "No item here has this code.",
+  "@otherOrderDoubtNoItem": {
+    "description": "why a line is marked"
+  },
+  "otherOrderDoubtOther": "The line cannot be told exactly.",
+  "@otherOrderDoubtOther": {
+    "description": "why a line is marked, for a reason this app does not know"
+  },
+  "otherOrderDoubtSeveral": "The code fits several items.",
+  "@otherOrderDoubtSeveral": {
+    "description": "why a line is marked"
+  },
+  "otherOrderDoubtUnit": "The unit is not known here.",
+  "@otherOrderDoubtUnit": {
+    "description": "why a line is marked"
+  },
+  "otherOrderDoubtVariant": "The item has several variants, and the order names none.",
+  "@otherOrderDoubtVariant": {
+    "description": "why a line is marked"
+  },
+  "otherOrderDraftAgain": "The order is a draft again. You can change it and send it once more.",
+  "@otherOrderDraftAgain": {
+    "description": "under a declined or taken back order"
+  },
+  "otherOrderEmailUnderWay": "An e-mail of this order may be on its way. Say first whether it arrived.",
+  "@otherOrderEmailUnderWay": {
+    "description": "DKR19 while an e-mail of the same order has no outcome"
+  },
+  "otherOrderFrom": "From {business}, received {time}",
+  "@otherOrderFrom": {
+    "description": "who sent the sales order from another server, and when it came",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderLinesOpen": "{count, plural, one{One line needs your choice before you can confirm.} other{{count} lines need your choice before you can confirm.}}",
+  "@otherOrderLinesOpen": {
+    "description": "how many lines keep the order from being confirmed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "otherOrderNotAccepted": "Received does not mean accepted: the order counts once the supplier confirms it.",
+  "@otherOrderNotAccepted": {
+    "description": "while the buyer waits: received is not accepted"
+  },
+  "otherOrderOpen": "Waits for your answer",
+  "@otherOrderOpen": {
+    "description": "state on the supplier's side: nobody answered yet"
+  },
+  "otherOrderReceived": "Received",
+  "@otherOrderReceived": {
+    "description": "state: the supplier's server has the order, nobody confirmed it"
+  },
+  "otherOrderSeen": "I have looked at it",
+  "@otherOrderSeen": {
+    "description": "button on an order that has to be checked"
+  },
+  "otherOrderSend": "Send to the supplier's server",
+  "@otherOrderSend": {
+    "description": "the first way to send a draft purchase order to a supplier on another server"
+  },
+  "otherOrderSendHint": "{business} gets the order on their own server and answers there.",
+  "@otherOrderSendHint": {
+    "description": "under the button that sends",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderSending": "Waiting to be delivered",
+  "@otherOrderSending": {
+    "description": "state of an order that has not arrived yet"
+  },
+  "otherOrderStateAt": "{state} · {time}",
+  "@otherOrderStateAt": {
+    "description": "where an order stands and since when",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderTakeBack": "Take the order back",
+  "@otherOrderTakeBack": {
+    "description": "button and title: take an order back nobody confirmed"
+  },
+  "otherOrderTakeBackAsk": "{business} may confirm the order before this reaches them. Then the order stands, and you read that here.",
+  "@otherOrderTakeBackAsk": {
+    "description": "the question before an order is taken back",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderWayPaused": "The connection with {business} is paused, so the order cannot go to their server now.",
+  "@otherOrderWayPaused": {
+    "description": "why an order cannot go to the server now",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderWayWaits": "The order can go to the server of {business} once both sides have agreed to the connection.",
+  "@otherOrderWayWaits": {
+    "description": "why an order cannot go to the server yet",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderWithdrawing": "Being taken back",
+  "@otherOrderWithdrawing": {
+    "description": "state: the buyer asked for the order back"
+  },
+  "otherOrderWithdrawn": "Taken back",
+  "@otherOrderWithdrawn": {
+    "description": "state: the order was taken back"
+  },
   "otherServerAccepted": "Agreed. The other business agrees next.",
   "@otherServerAccepted": {
     "description": "this side agreed to an invitation"
@@ -56474,6 +57291,10 @@
   "otherServerInvitation": "Invitation",
   "@otherServerInvitation": {
     "description": "title of a page about an invitation"
+  },
+  "otherServerInvitationFilmed": "The invitation is not shown while the app is filmed. You can still copy it.",
+  "@otherServerInvitationFilmed": {
+    "description": "in place of an invitation while the app is filmed"
   },
   "otherServerInvitationNew": "Make a new one",
   "@otherServerInvitationNew": {
@@ -69692,6 +70513,34 @@
   "@refusalOrderDepositUnpaid": {
     "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   },
+  "refusalOtherOrderChoice": "This cannot be chosen for the line. Choose an item of this business, with its variant if it has any.",
+  "@refusalOtherOrderChoice": {
+    "description": "DKR23: the item or variant cannot be chosen for the line"
+  },
+  "refusalOtherOrderCurrency": "The supplier takes orders in another currency. Change the currency, or send the order another way.",
+  "@refusalOtherOrderCurrency": {
+    "description": "DKR17: the supplier takes another currency"
+  },
+  "refusalOtherOrderLinesOpen": "The order has lines that cannot be told exactly. Choose what is meant on each of them, then confirm.",
+  "@refusalOtherOrderLinesOpen": {
+    "description": "DKR20: lines of the order still have to be chosen"
+  },
+  "refusalOtherOrderSize": "An order to another server has 1 to 100 lines and fits into one message. Split it into several orders.",
+  "@refusalOtherOrderSize": {
+    "description": "DKR18: too many lines or too large for one message"
+  },
+  "refusalOtherOrderState": "This order was already answered, sent or taken back. Open it again to see how it stands.",
+  "@refusalOtherOrderState": {
+    "description": "DKR22: the order is not in a state for this"
+  },
+  "refusalOtherOrderTerms": "Only the order as it was sent can be confirmed, and the draft says something else. Put the draft right, or decline with a reason.",
+  "@refusalOtherOrderTerms": {
+    "description": "DKR21: the draft or the fingerprint is not that of the order as sent"
+  },
+  "refusalOtherOrderUnderWay": "This order is under way with a business on another server. Wait for the answer, or take the order back.",
+  "@refusalOtherOrderUnderWay": {
+    "description": "DKR19: the order is under way with another server, so no second way"
+  },
   "refusalOtherServerCardChanged": "What the other business says about itself has changed. Look at it again before you agree.",
   "@refusalOtherServerCardChanged": {
     "description": "DKR14: what the other business says of itself changed since it was shown"
@@ -75788,7 +76637,7 @@
   "@searchWordsFunctionBillingCustomers": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Billing customers\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation",
+  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order",
   "@searchWordsFunctionBusinessesOnOtherServers": {
     "description": "search words of the function businessesOnOtherServers"
   },

@@ -121,6 +121,12 @@ final moneyInvalidations = [
   InvalidationContribution(const ['party_links'], [partyLinksProvider]),
   // The connections with businesses on other servers, and the invitations to them.
   InvalidationContribution(const ['remote_business_links', 'remote_link_invitations'], [remoteLinksProvider]),
+  // The orders with them. The states on the pages change with a message of the other server, so they are also read again after
+  // a change of the document itself.
+  InvalidationContribution(
+    const ['remote_orders', 'remote_business_links', 'purchase_orders', 'customer_orders'],
+    [remoteOrdersProvider, remoteOrderProvider],
+  ),
   InvalidationContribution(const ['number_sequences'], [numberSequencesProvider]),
   InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),
   // A contract of the business shows its price, its state and its periods with the bills matched to them.

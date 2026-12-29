@@ -3799,7 +3799,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 
 Un proveedor o un cliente suyo también usa DesKilo, pero en otro servidor. Usted conecta las dos empresas: cada una confirma quién es la otra y en qué servidor trabaja.
 
-> **Atención** Está en pruebas. Los pedidos todavía no pasan entre las dos: eso llega con la próxima parte. Hasta entonces, envíelos como hoy.
+> **Atención** Está en pruebas. Los pedidos y sus respuestas pasan entre los dos servidores, vea [Qué pasa entre dos servidores](help:user.money.customers.other-server.exchange). Las entregas, las facturas y los pagos todavía no: hágalos como hoy.
 
 **Pasos**
 
@@ -3811,11 +3811,11 @@ Un proveedor o un cliente suyo también usa DesKilo, pero en otro servidor. Uste
 **Conviene saber**
 
 - **Quién puede hacerlo.** Crear y abrir una invitación requiere el derecho **Registrar facturas de proveedor** para un proveedor y **Gestionar clientes facturados** para un cliente. Solo un administrador de la empresa puede aceptar.
-- **Qué ve la otra empresa.** El nombre, el país y el número fiscal de su empresa, la dirección de su servidor y si es una empresa real o de prueba. Nada más de su empresa.
+- **Qué ve la otra empresa.** El nombre, el país y el número fiscal de su empresa, la dirección de su servidor y si es una empresa real o de prueba. Mientras no le envíe un pedido, nada más de su empresa.
 - Una empresa real solo se conecta con una empresa real, y una de prueba solo con una de prueba.
 - Para una empresa en su propio servidor, elija **En este servidor** y [trabaje con una empresa vinculada](help:user.money.customers.link).
 
-**Véase también:** [Invitar a una empresa en otro servidor](help:user.money.customers.other-server.invite) · [Abrir una invitación](help:user.money.customers.other-server.open) · [Ver y aceptar](help:user.money.customers.other-server.agree) · [Pausar, renovar o terminar una conexión](help:user.money.customers.other-server.state)
+**Véase también:** [Invitar a una empresa en otro servidor](help:user.money.customers.other-server.invite) · [Abrir una invitación](help:user.money.customers.other-server.open) · [Ver y aceptar](help:user.money.customers.other-server.agree) · [Pausar, renovar o terminar una conexión](help:user.money.customers.other-server.state) · [Pedir a un proveedor en otro servidor](help:user.money.customers.other-server.order) · [Responder a un pedido de otro servidor](help:user.money.customers.other-server.order-answer)
 
 ### Invitar a una empresa en otro servidor
 
@@ -3899,7 +3899,7 @@ El proveedor o el cliente muestra en qué punto está la conexión con el otro s
 
 1. Para parar un tiempo, elija **Pausar**. **Reanudar** la pone de nuevo en marcha.
 2. Para tener claves nuevas, elija **Renovar las claves** y envíe la nueva invitación como la primera. La otra empresa la abre y las dos aceptan otra vez. Hasta entonces siguen valiendo las claves anteriores.
-3. Para acabar del todo, elija **Terminar la conexión** y confirme. La otra empresa recibe el aviso. Su proveedor o cliente y todos los documentos se quedan.
+3. Para acabar del todo, elija **Terminar la conexión** y confirme. La otra empresa recibe el aviso. Su proveedor o cliente y todos los documentos se quedan. Qué ocurre con los pedidos en camino: [Qué pasa entre dos servidores](help:user.money.customers.other-server.exchange).
 
 **Conviene saber**
 
@@ -3908,7 +3908,140 @@ El proveedor o el cliente muestra en qué punto está la conexión con el otro s
 - **Un mensaje no ha llegado.** Si el otro servidor calla mucho tiempo, el mensaje se envía de nuevo solo: pregunte a la empresa si su servidor funciona. Si el otro servidor no aceptó el mensaje, pida a la empresa que lo mire con su operador; unas claves nuevas suelen ayudar.
 - **Pausar** y **Terminar la conexión** también funcionan después de desactivar **Empresas en otros servidores**.
 
-**Véase también:** [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server)
+**Véase también:** [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server) · [Qué pasa entre dos servidores](help:user.money.customers.other-server.exchange)
+
+### Pedir a un proveedor en otro servidor
+
+**Público:** Administrador/a · Propietario
+
+Usted envía un pedido directamente al servidor de su proveedor. Allí llega como pedido, y nadie lo teclea por segunda vez.
+
+El proveedor está [conectado](help:user.money.customers.other-server), y las dos empresas han activado **Empresas en otros servidores** en [Funciones](app:/features). Usted usa además **Pedir a los proveedores**, y el proveedor **Pedidos de clientes**. Necesita el derecho **Registrar facturas de proveedor**.
+
+**Pasos**
+
+1. Escriba el pedido como siempre y abra el borrador en [Pedidos de compra](app:/money/purchase-orders).
+2. Elija **Enviar al servidor del proveedor**. El pedido queda **Enviado**, y su contenido ya no cambia.
+3. Lea en el pedido cómo sigue: primero **Pendiente de entrega**, después **Recibido**.
+4. Espere a que diga **Confirmado**. Recibido no significa aceptado: el pedido vale cuando el proveedor lo confirma.
+
+**Conviene saber**
+
+- **Qué recibe el otro servidor.** El número del pedido y el día para el que lo quiere, cada línea con su texto, código de artículo, cantidad, unidad, precio neto y tipo de IVA, y el nombre y la dirección de su empresa. Nada de sus existencias ni de sus notas.
+- **Un solo camino a la vez.** Un pedido que fue al servidor del proveedor no va también por correo. Si puede que un correo del pedido esté en camino, diga primero si llegó. Si se rechazó o se retiró, usted elige de nuevo el camino.
+- **Cuando no puede enviar.** Las dos partes deben haber aceptado la conexión, y no debe estar en pausa; la página lo dice. Un pedido tiene de 1 a 100 líneas, en la moneda en la que el proveedor acepta pedidos.
+
+**Véase también:** [En qué punto está un pedido a otro servidor](help:user.money.customers.other-server.order-state) · [Cuando un pedido dice Revisar](help:user.money.customers.other-server.order-check) · [Qué pasa entre dos servidores](help:user.money.customers.other-server.exchange)
+
+### En qué punto está un pedido a otro servidor
+
+**Público:** Administrador/a · Propietario
+
+Su pedido dice en qué punto está en el servidor del proveedor y desde cuándo. En la lista de pedidos de compra lo lee en **Servidor**.
+
+| Pone | Qué significa |
+|---|---|
+| **Pendiente de entrega** | El pedido está en camino al servidor del proveedor. |
+| **Recibido** | El servidor del proveedor lo tiene. Nadie lo ha aceptado todavía. |
+| **Confirmado** | El proveedor acepta el pedido tal como usted lo envió. El pedido vale. |
+| **Rechazado** | El proveedor no lo acepta; el motivo está al lado. El pedido vuelve a ser un borrador. |
+| **Se está retirando** | Usted lo retira, y el servidor del proveedor aún no ha respondido. |
+| **Retirado** | El proveedor ya no tiene el pedido. Vuelve a ser un borrador. |
+| **Revisar** | Alguien tiene que mirarlo, vea [Cuando un pedido dice Revisar](help:user.money.customers.other-server.order-check). |
+
+**Pasos**
+
+1. Para retirar un pedido que nadie ha confirmado, elija **Retirar el pedido** y confirme. El proveedor puede confirmarlo antes de que eso le llegue: entonces el pedido vale y dice **Confirmado**.
+2. Si el proveedor lo rechazó, lea el motivo, cambie el borrador y elija otra vez **Enviar al servidor del proveedor**. También puede enviarlo de otra forma.
+3. Si el proveedor lo confirmó, mire en **Lo que se eligió**: por cada línea que el servidor del proveedor no pudo reconocer, dice qué artículo eligió el proveedor, o que se vende como está escrita.
+
+**Conviene saber**
+
+- **Lo que se eligió** no aparece cuando todas las líneas estaban claras.
+- Un pedido confirmado ya no se puede retirar. Si lo anula, avise usted mismo al proveedor.
+- **En la demo,** con la mirada de **Propietario**, los pedidos de compra al tostador de café muestran la mayoría de estos estados.
+
+**Véase también:** [Pedir a un proveedor en otro servidor](help:user.money.customers.other-server.order) · [Responder a un pedido de otro servidor](help:user.money.customers.other-server.order-answer) · [Cuando un pedido dice Revisar](help:user.money.customers.other-server.order-check)
+
+### Responder a un pedido de otro servidor
+
+**Público:** Administrador/a · Propietario
+
+Un cliente en otro servidor le ha hecho un pedido. Ya está como borrador entre sus pedidos de clientes; usted lo confirma o lo rechaza.
+
+Necesita el derecho **Emitir facturas y conciliar pagos**, y tener activados **Pedidos de clientes** y **Empresas en otros servidores** en [Funciones](app:/features).
+
+**Pasos**
+
+1. Abra el pedido desde [Lo que le espera](app:/attention), donde pone **Responder al pedido de …**, o desde [Pedidos de clientes](app:/money/orders), donde pone **Espera su respuesta**. Dice quién lo envió y cuándo.
+2. Una línea que su servidor no pudo reconocer dice por qué: ningún artículo tiene el código, encajan varios, falta la variante o la unidad no se conoce aquí. Elija **Elegir** junto a ella.
+3. Busque el artículo que se pide e indique su variante si tiene, o elija **Vender como está escrito**.
+4. Cuando no quede ninguna línea abierta, elija **Confirmar el pedido**. El comprador lee que vale y qué ha elegido usted.
+5. Si no acepta el pedido, elija **Rechazar** y escriba **Por qué rechaza**. El comprador lee el motivo, y el borrador de aquí desaparece.
+
+**Conviene saber**
+
+- **Adónde va la mercancía.** El pedido dice **Entregar en** con la dirección del comprador. El borrador no la toma por sí solo: introdúzcala allí si hace la entrega.
+- **Usted confirma lo que se pidió.** El texto, la cantidad y el precio quedan como los envió el comprador, sin descuento y sin los cargos que DesKilo añade otras veces por sí solo. Si debe valer otra cosa, rechace y diga qué puede ofrecer.
+- **Vender como está escrito** no une la línea a ningún artículo suyo; por eso sus existencias no la cuentan.
+- **Retirado.** Si el comprador retira el pedido antes de que usted responda, el borrador desaparece solo. Una vez confirmado, ninguna de las dos partes puede cambiar el pedido mientras dure la conexión.
+- **En la demo,** con la mirada de **Propietario**, un pedido de Atelier Lumi espera entre los pedidos de clientes, con una línea por elegir.
+
+**Véase también:** [En qué punto está un pedido a otro servidor](help:user.money.customers.other-server.order-state) · [Cuando un pedido dice Revisar](help:user.money.customers.other-server.order-check) · [Qué pasa entre dos servidores](help:user.money.customers.other-server.exchange)
+
+### Cuando un pedido dice Revisar
+
+**Público:** Administrador/a · Propietario
+
+Ha ocurrido algo que ningún servidor puede decidir por usted. El pedido dice por qué, y [Lo que le espera](app:/attention) lo muestra como **Revisar el pedido con …**.
+
+| Qué ha ocurrido | Qué hace usted |
+|---|---|
+| Los dos servidores tienen pedidos distintos con el mismo nombre. | Compare las líneas con la otra empresa y acuerden cuál vale. |
+| Llegó una respuesta que no encaja con el pedido. No se cambió nada. | Pregunte a la otra empresa qué consta allí. |
+| La conexión terminó mientras el pedido estaba en camino. | Pregunte a la otra empresa si tiene el pedido antes de enviar algo de nuevo. |
+| El pedido estaba confirmado y después se anuló aquí. | Avise a la otra empresa: no se entera por sí sola. |
+| La otra empresa no acepta ahora pedidos de otros servidores. | Pídale que lo active o envíe el pedido de otra forma. |
+| El proveedor acepta pedidos en otra moneda. | Cambie la moneda o envíe el pedido de otra forma. |
+| El otro servidor acepta menos líneas. | Divida el pedido en varios. |
+| El servidor del proveedor no pudo hacer un borrador. | Pregunte al proveedor qué falta allí y envíelo de nuevo. |
+| Una parte es una empresa real y la otra una de prueba. | Conéctese con la parte correcta de la otra empresa. |
+| El otro servidor no pudo leer el mensaje. | Pida a ambos operadores que comparen sus versiones y, mientras tanto, aclare el pedido directamente. |
+
+**Pasos**
+
+1. Abra el pedido y lea la frase debajo de **Revisar**.
+2. Resuélvalo como dice la tabla.
+3. Elija **Ya lo he revisado**. El pedido sale entonces de **Lo que le espera**; nada más cambia en él.
+
+**Conviene saber**
+
+- **El servidor del proveedor no lo aceptó.** El pedido vuelve entonces a ser un borrador: cámbielo y envíelo de nuevo, o envíelo de otra forma.
+- **La conexión ha terminado.** Un pedido que nunca salió vuelve a ser un borrador; uno que ya había salido queda **Enviado**. En el proveedor, el borrador se queda: se puede confirmar o descartar como siempre, pero el comprador no se entera por sí solo.
+
+**Véase también:** [En qué punto está un pedido a otro servidor](help:user.money.customers.other-server.order-state) · [Responder a un pedido de otro servidor](help:user.money.customers.other-server.order-answer) · [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server)
+
+### Qué pasa entre dos servidores
+
+**Público:** Administrador/a · Propietario
+
+Dos empresas conectadas en servidores distintos intercambian pedidos, pero todavía no todo lo que viene después. Lo demás lo hace usted como hasta ahora.
+
+| Qué | Entre dos servidores |
+|---|---|
+| Un pedido de compra | Va al proveedor; el comprador puede retirarlo hasta que se confirma. |
+| La respuesta del proveedor | Va al comprador: confirmado, o rechazado con el motivo. |
+| El cambio o la anulación de un pedido confirmado | No pasa. Acuérdenlo directamente; quien anula avisa a la otra parte. |
+| Presupuestos, entregas, facturas, abonos y pagos | Todavía no pasan. Envíelos y regístrelos como hoy. |
+
+**Conviene saber**
+
+- **En pausa.** No pasa nada en ningún sentido. Un pedido o una respuesta que estaba en camino espera y sale después de **Reanudar**. Mientras tanto, un pedido nuevo puede ir por correo.
+- **Terminada.** Los pedidos que nadie había contestado dicen **Revisar** en las dos partes. Los pedidos confirmados se quedan como están.
+- **El otro servidor calla.** El mensaje se envía de nuevo solo. No hace falta que envíe el pedido por segunda vez.
+- **Desactivado.** Sin **Empresas en otros servidores** ya no se envía ni se acepta ningún pedido. Un pedido en camino aún se puede responder o retirar en su página.
+
+**Véase también:** [Pedir a un proveedor en otro servidor](help:user.money.customers.other-server.order) · [Responder a un pedido de otro servidor](help:user.money.customers.other-server.order-answer) · [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server)
 
 ### Enviar una factura directamente a una empresa vinculada
 
@@ -4371,7 +4504,7 @@ Las dos empresas están vinculadas en ambos sentidos: una es el cliente, la otra
 - **Una empresa real y una empresa de prueba** no intercambian nada, en ningún sentido: ni presupuestos ni pedidos. La aplicación dice **Una empresa real y una empresa de prueba no intercambian pedidos.**
 - **Cuando termina el vínculo,** los documentos de las dos empresas quedan como están. Lo que aún esperaba ya no se puede aceptar.
 
-**Véase también:** [Enviado por empresas vinculadas](help:user.money.orders.received) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Presupuestos](help:user.money.quotes)
+**Véase también:** [Enviado por empresas vinculadas](help:user.money.orders.received) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Presupuestos](help:user.money.quotes) · [Pedir a un proveedor en otro servidor](help:user.money.customers.other-server.order)
 
 ### Enviado por empresas vinculadas
 
@@ -10581,6 +10714,7 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 3. **Rendimiento** lista los formularios abiertos en el periodo elegido (el último día, la última semana o las dos últimas), primero los más lentos: cuántas veces se abrió cada uno, cuánto tardó normalmente en mostrarse y cuánto tardaron las aperturas lentas.
 4. Toque un formulario para ver en qué se fue su tiempo: los datos que cargó, las llamadas al servidor, las tareas como un PDF y los fotogramas lentos, cada uno con su total, su caso lento y el más largo, y luego las esperas más largas del formulario.
 5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor. Debajo, **Otros servidores con los que trabaja este servidor** nombra los servidores cuyas empresas pueden conectarse con las de aquí: **Añadir servidor** y **Quitar servidor** cambian la lista.
+6. **Tareas** muestra lo que el servidor hace por sí mismo, cuándo se ejecutó cada tarea por última vez y qué está atascado: [Las tareas de la instalación](help:user.advanced.jobs).
 
 **Conviene saber**
 
@@ -10590,6 +10724,41 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 - Un servidor admite 50 empresas mientras usted no cambie el número; una empresa y su copia de prueba cuentan como una. Recibe un aviso al 80 por ciento y cuando el servidor está lleno. Un número menor o un servidor cerrado solo impide nuevas empresas: las que existen siguen funcionando.
 
 **Véase también:** [Informes de error](help:user.advanced.error-reports)
+
+### Las tareas de la instalación
+
+**Público:** Operador/a
+
+Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatorios de pago, facturas pendientes, plazas libres para la lista de espera. Usted quiere ver que lo hace y saber qué hacer cuando no.
+
+**Pasos**
+
+1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho.
+2. Busque en esta tabla lo que dice la tarea:
+
+| Lo que dice | Lo que significa | Qué hacer |
+|---|---|---|
+| **Este servidor no hace nada por sí mismo** | La base de datos no tiene planificador, la parte que inicia las tareas a su hora. Se llama pg_cron. | Actívelo (paso 3) y luego registre las tareas (paso 4). |
+| **Sin programar** | El planificador no conoce esta tarea, por ejemplo porque se activó después de instalar el servidor. | Registre las tareas que faltan (paso 4). |
+| **Desactivada en el planificador** | Alguien puso la tarea en pausa. | Actívela de nuevo (paso 5), salvo que sea intencionado. |
+| **Con retraso** | Durante el doble del intervalo previsto no empezó ninguna ejecución. | Una sola tarea: quizá sigue en marcha una ejecución larga, vuelva a mirar una hora más tarde. Varias tareas: el planificador está parado, reinicie la base de datos en su panel. |
+| **falló y lo deshizo todo** | La última ejecución se interrumpió y no quedó nada de lo que había empezado. | La siguiente ejecución lo intenta de nuevo. Si también falla, lea el registro de la base de datos a la hora indicada (panel de Supabase, Logs, Postgres): allí está el error completo. |
+| **atascado** o **atascados** | La tarea hizo todo lo demás. Estos registros los intenta de nuevo en cada ejecución. | Toque la tarea: cada registro muestra su tipo, el motivo y un identificador para copiar. Diga a la empresa qué hay que corregir. Si el motivo remite al registro de la base de datos, mire allí a la hora de la última ejecución. |
+| **Sin configurar en este servidor** | La tarea llama a una función de su servidor, y falta su dirección o su secreto. No es un fallo mientras nadie la use. | Para usarla, siga [los pasos para operadores](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (en inglés). |
+
+3. Para activar el planificador: panel de Supabase, Database, Extensions, pg_cron. Todos los proyectos de Supabase lo tienen. En un servidor Postgres propio, pg_cron debe estar instalado antes e iniciarse con el servidor. Las siguientes ejecuciones hacen entonces lo pendiente: salen los recordatorios y las facturas que esperaban.
+4. Para registrar las tareas que faltan, ejecute esto en el editor SQL. Las tareas que ya están quedan como están: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Para activar de nuevo las tareas en pausa, ejecute esto en el editor SQL: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Conviene saber**
+
+- La página no nombra ninguna empresa ni persona, solo identificadores. El servidor la niega a todos menos a su operador.
+- Sin planificador, una parte del trabajo se hace cuando alguien abre Finanzas; la tarea dice entonces **Se hace cuando alguien abre Finanzas**. Las demás esperan.
+- **archivos encontrados, nada eliminado** no es un fallo: la limpieza solo informa de los archivos que no pertenecen a ninguna factura.
+- Una tarea con un nombre técnico en lugar de una frase viene de un servidor más nuevo que su aplicación. Actualice la aplicación.
+- La comprobación del servidor informa de lo mismo: **Ejecutar la comprobación de seguridad** en la aplicación, o `dart run tool/instance.dart doctor` en un terminal.
+
+**Véase también:** [Diagnóstico](help:user.advanced.diagnostics) · [Quién hace qué](help:setup.before.who)
 
 ### El grabador de tareas y las visitas guiadas
 
@@ -11340,6 +11509,7 @@ Usted quiere saber a quién acudir para cada cosa. Pueden intervenir tres person
 - Los administradores actúan dentro de los permisos que les dio el propietario en la [matriz de roles](help:user.roles.matrix).
 - Si una sección dice **El operador del servidor**, la aplicación no puede hacerlo desde su pantalla.
 - Si usted tiene su propio servidor y una empresa de allí quiere conectarse con una empresa en otro servidor, su servidor necesita primero un secreto y dos funciones: [los pasos para operadores](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (en inglés). Después, el operador de cada servidor indica el otro en [Diagnóstico](help:user.advanced.diagnostics), en **Empresas**. Lo que hacen luego las empresas está en [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server).
+- Si el servidor hace su trabajo habitual, como los recordatorios y las facturas, se ve en Diagnóstico, en **Tareas**: [Las tareas de la instalación](help:user.advanced.jobs).
 
 **Véase también:** [Decida quién puede hacer qué](help:user.roles.matrix) · [Permisos de despliegue](help:user.advanced.deploy-permissions)
 
@@ -12033,7 +12203,7 @@ Usted quiere un lugar que diga, para las funciones principales, qué obtienen lo
 | **Declaraciones de IVA** | La declaración periódica. | **Gestión del IVA** | Administrador/a de facturación |
 | **Grupos de IVA**, **Versiones de los tipos de IVA**, **IVA según el cliente** | Un tratamiento del IVA más fino. | **Gestión del IVA** | Administrador/a de facturación |
 | **Pedidos con empresas vinculadas** | Un presupuesto o un pedido va a una empresa vinculada, que lo acepta y tiene su propio pedido (Beta). | **Pedidos de clientes** en el vendedor, **Pedir a los proveedores** en el comprador, un vínculo entre ambos | Propietario |
-| **Empresas en otros servidores** | Un proveedor o un cliente se conecta con su empresa en otro servidor DesKilo (Beta). | **Pedidos con empresas vinculadas**, el otro servidor indicado por el operador | Propietario |
+| **Empresas en otros servidores** | Un proveedor o un cliente se conecta con su empresa en otro servidor DesKilo; los pedidos van allí y allí se responden (Beta). | **Pedidos con empresas vinculadas**, el otro servidor indicado por el operador | Propietario |
 
 *Documentos e información, Operaciones, Integraciones*
 

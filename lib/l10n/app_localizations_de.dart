@@ -2539,6 +2539,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Nachricht an ein Unternehmen auf einem anderen Server kam nicht an';
 
   @override
+  String attentionOtherServerOrder(String business) {
+    return 'Bestellung von $business beantworten';
+  }
+
+  @override
+  String attentionOtherServerOrderCheck(String business) {
+    return 'Bestellung mit $business prüfen';
+  }
+
+  @override
   String get attentionOtherServersUnread =>
       'Die Verbindungen mit Unternehmen auf anderen Servern konnten nicht gelesen werden';
 
@@ -23932,7 +23942,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get featureWhenOffBusinessesOnOtherServers =>
-      'Bestehende Verbindungen bleiben, wie sie sind, und lassen sich anhalten oder beenden; nur neue sind nicht möglich.';
+      'Verbindungen bleiben und lassen sich anhalten oder beenden; neue sind nicht möglich. Bestellungen lassen sich nicht mehr darüber senden, aber eine, die unterwegs ist, lässt sich auf ihrer Seite noch beantworten oder zurücknehmen.';
 
   @override
   String get featureWhenOffCaptureProtection =>
@@ -28772,6 +28782,125 @@ class AppLocalizationsDe extends AppLocalizations {
       'Bevor dieses Gerät sie nutzt, muss die Sicherheitsprüfung bestehen: ein Alarm hält die Schaltfläche gesperrt, bis er behoben ist.';
 
   @override
+  String instanceDoctorJobsFailedDetail(String names) {
+    return '$names. Der ganze Lauf wurde zurückgenommen. Der Fehler steht im Protokoll der Datenbank; Diagnose, Aufträge sagt, wann und warum.';
+  }
+
+  @override
+  String instanceDoctorJobsFailedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufträge der Datenbank sind beim letzten Lauf gescheitert',
+      one: '$count Auftrag der Datenbank ist beim letzten Lauf gescheitert',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsFineDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Aufträge, keiner überfällig, gescheitert, ausgeschaltet oder hängend',
+      one:
+          '$count Auftrag: nicht überfällig, gescheitert, ausgeschaltet oder hängend',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorJobsFineTitle => 'Die Aufträge der Datenbank laufen';
+
+  @override
+  String instanceDoctorJobsLateDetail(String names) {
+    return '$names. Prüfen Sie, ob der Zeitplaner (pg_cron) läuft. Diagnose, Aufträge zeigt, wann jeder zuletzt lief.';
+  }
+
+  @override
+  String instanceDoctorJobsLateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufträge der Datenbank sind überfällig',
+      one: '$count Auftrag der Datenbank ist überfällig',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsMissingDetail(String names) {
+    return '$names. Die Hilfe unter Diagnose, Aufträge hat die Zeile, die das Fehlende einplant.';
+  }
+
+  @override
+  String instanceDoctorJobsMissingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufträge der Datenbank sind nicht eingeplant',
+      one: '$count Auftrag der Datenbank ist nicht eingeplant',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsNoSchedulerDetail(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Keiner der $count Aufträge läuft von selbst.',
+      one: 'Der $count Auftrag läuft nicht von selbst.',
+    );
+    return '$_temp0 Wenn jemand die Finanzen öffnet, erledigt die App: $names. Den Rest erledigt niemand. Die Hilfe unter Diagnose, Aufträge sagt, wie man den Zeitplaner (pg_cron) einschaltet.';
+  }
+
+  @override
+  String get instanceDoctorJobsNoSchedulerTitle =>
+      'Die Datenbank hat keinen Zeitplaner';
+
+  @override
+  String instanceDoctorJobsOffDetail(String names) {
+    return '$names. Schalten Sie ihn im Zeitplaner wieder ein, außer es ist gewollt.';
+  }
+
+  @override
+  String instanceDoctorJobsOffTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Aufträge der Datenbank sind ausgeschaltet',
+      one: '$count Auftrag der Datenbank ist ausgeschaltet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsStuckDetail(String names, String when) {
+    return 'Seit $when: $names. Die Aufträge versuchen es bei jedem Lauf erneut. Diagnose, Aufträge nennt jeden Eintrag und den Grund.';
+  }
+
+  @override
+  String instanceDoctorJobsStuckTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Einträge hängen in Aufträgen der Datenbank',
+      one: '$count Eintrag hängt in einem Auftrag der Datenbank',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorJobsUnansweredDetail =>
+      'Dieser Server ist älter als die Frage. Aktualisieren Sie ihn, dann sagt die Prüfung, wie seine Aufträge laufen.';
+
+  @override
+  String get instanceDoctorJobsUnansweredTitle =>
+      'Aufträge der Datenbank nicht geprüft';
+
+  @override
   String instanceDoctorNeedsHuman(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -28841,6 +28970,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get instanceDoctorProbeHardening => 'Härtung';
+
+  @override
+  String get instanceDoctorProbeJobs => 'Aufträge der Datenbank';
 
   @override
   String get instanceDoctorProbePolicies => 'Richtlinien';
@@ -29101,6 +29233,354 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get instanceIntro =>
       'Einstellungen für alle Arbeitsbereiche dieser Installation. Nur der Instanzbetreiber sieht diese Seite; jede Änderung erfordert Ihren zweiten Faktor und wird protokolliert.';
+
+  @override
+  String get instanceJobByApp => 'Geschieht, wenn jemand die Finanzen öffnet.';
+
+  @override
+  String instanceJobDone(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count erledigt seit $when',
+      one: '$count erledigt seit $when',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobFailed(String when, String reason) {
+    return 'Der Lauf vom $when ist gescheitert und hat alles zurückgenommen. $reason';
+  }
+
+  @override
+  String instanceJobFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count Dateien gefunden, nichts gelöscht',
+      one: '$count Datei gefunden, nichts gelöscht',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceJobKindBooking => 'Kursbuchung';
+
+  @override
+  String get instanceJobKindBusiness => 'Betrieb';
+
+  @override
+  String get instanceJobKindCountPlan => 'Plan einer Lagerzählung';
+
+  @override
+  String get instanceJobKindDeposit => 'Anzahlung';
+
+  @override
+  String get instanceJobKindFile => 'Rechnungsdatei';
+
+  @override
+  String get instanceJobKindIdentityStatus => 'Nachricht über ein Konto';
+
+  @override
+  String get instanceJobKindInvoice => 'Rechnung';
+
+  @override
+  String get instanceJobKindJoinRequest => 'Anfrage für einen Kurs';
+
+  @override
+  String get instanceJobKindMembership => 'Mitgliedschaft';
+
+  @override
+  String get instanceJobKindMembershipFact =>
+      'Nachricht über eine Mitgliedschaft';
+
+  @override
+  String get instanceJobKindMembershipSnapshot =>
+      'Liste der Mitgliedschaften für einen anderen Server';
+
+  @override
+  String get instanceJobKindNotice => 'Nachricht zu einem Kurs';
+
+  @override
+  String get instanceJobKindNoticeDelivery =>
+      'Zustellung einer Nachricht zu einem Kurs';
+
+  @override
+  String get instanceJobKindPerson => 'Konto';
+
+  @override
+  String get instanceJobKindPlacePurchase => 'Kauf eines Kursplatzes';
+
+  @override
+  String get instanceJobKindReminderAttempt => 'Zahlungserinnerung';
+
+  @override
+  String get instanceJobKindSession => 'Kurs';
+
+  @override
+  String get instanceJobKindStep => 'Teil des Laufs';
+
+  @override
+  String get instanceJobKindTransmission => 'Versand einer E-Rechnung';
+
+  @override
+  String instanceJobLastRun(String when) {
+    return 'Letzter Lauf: $when';
+  }
+
+  @override
+  String instanceJobLastSuccess(String when) {
+    return 'Zuletzt gelungen: $when';
+  }
+
+  @override
+  String get instanceJobLate =>
+      'Überfällig: Er hätte seither mindestens zweimal laufen müssen.';
+
+  @override
+  String get instanceJobMissing =>
+      'Nicht eingeplant: Der Zeitplaner kennt diesen Auftrag nicht.';
+
+  @override
+  String get instanceJobNameBillingInvoices => 'Fällige Rechnungen erstellen';
+
+  @override
+  String get instanceJobNameBusinessOutbox =>
+      'Nachrichten an Betriebe auf anderen Servern senden';
+
+  @override
+  String get instanceJobNameClassPurchaseHolds =>
+      'Kursplätze freigeben, die nicht bezahlt wurden';
+
+  @override
+  String get instanceJobNameCounterJournalSign =>
+      'Einträge des Kassenjournals signieren';
+
+  @override
+  String get instanceJobNameEinvoiceReceive =>
+      'E-Rechnungen der Lieferanten abholen';
+
+  @override
+  String get instanceJobNameEinvoiceSweep =>
+      'E-Rechnungen melden, deren Versand stecken blieb';
+
+  @override
+  String get instanceJobNameExpenseSchedules => 'Geplante Ausgaben eintragen';
+
+  @override
+  String get instanceJobNameFederationRetention =>
+      'Alte Nachrichten zwischen Servern löschen';
+
+  @override
+  String get instanceJobNameFieldAnswerHolds =>
+      'Antworten früherer Mitglieder nach Ablauf der Frist löschen';
+
+  @override
+  String get instanceJobNameIdentityStatusDrain =>
+      'Anderen Servern melden, dass ein Konto gesperrt oder gelöscht ist';
+
+  @override
+  String get instanceJobNameIdentityStatusReissue =>
+      'Anderen Servern erneut melden, dass ein Konto gesperrt oder gelöscht ist';
+
+  @override
+  String get instanceJobNameInvoiceOriginalsSweep =>
+      'Rechnungsdateien aufräumen, die zu keiner Rechnung gehören';
+
+  @override
+  String get instanceJobNameMemberTerms =>
+      'Vereinbarte Änderungen der Abos an ihrem Tag anwenden';
+
+  @override
+  String get instanceJobNameMembershipFactTick =>
+      'Den Heimatservern der Personen ihre Mitgliedschaften melden';
+
+  @override
+  String get instanceJobNameMembershipSnapshotTick =>
+      'Mitgliedschaften mit den Heimatservern der Personen abgleichen';
+
+  @override
+  String get instanceJobNamePaymentReconcile =>
+      'Klären, was aus offenen Online-Zahlungen wurde';
+
+  @override
+  String get instanceJobNamePaymentReminders => 'Zahlungserinnerungen senden';
+
+  @override
+  String get instanceJobNameReminderReconcile =>
+      'Klären, ob Zahlungserinnerungen angekommen sind';
+
+  @override
+  String get instanceJobNameRemoteLinkSecrets =>
+      'Schlüssel beendeter Verbindungen mit anderen Servern löschen';
+
+  @override
+  String get instanceJobNameSessionAttendance =>
+      'Anwesenheit vergangener Kurse abschließen';
+
+  @override
+  String get instanceJobNameSessionDepositHolds =>
+      'Termine freigeben, deren Anzahlung nicht bezahlt wurde';
+
+  @override
+  String get instanceJobNameSessionJoinRequests =>
+      'Kursanfragen schließen, die niemand rechtzeitig beantwortet hat';
+
+  @override
+  String get instanceJobNameSessionNotices =>
+      'Nachrichten zu gebuchten Kursen senden';
+
+  @override
+  String get instanceJobNameSessionOffers =>
+      'Freie Kursplätze der Warteliste anbieten';
+
+  @override
+  String get instanceJobNameSessionRoomHire =>
+      'Von Kursleitern gemietete Räume abrechnen';
+
+  @override
+  String get instanceJobNameSessionsAhead =>
+      'Kommende Kurse in den Stundenplan eintragen';
+
+  @override
+  String get instanceJobNameSettlementPoll =>
+      'Auszahlungen der Online-Zahlungen abholen';
+
+  @override
+  String get instanceJobNameStockCycleCounts =>
+      'Fällige Zählungen des Lagers ansetzen';
+
+  @override
+  String get instanceJobNameTakeOnValues =>
+      'Alte Dateien leeren, die aus einem anderen System kamen';
+
+  @override
+  String get instanceJobNameTraceTimingsRetention =>
+      'Alte Formularzeiten löschen';
+
+  @override
+  String get instanceJobNameWhatsappGroupMarks =>
+      'WhatsApp-Gruppenvermerke von Personen löschen, die gegangen sind';
+
+  @override
+  String get instanceJobNeverRan => 'Noch kein Lauf verzeichnet.';
+
+  @override
+  String get instanceJobNotDone => 'Geschieht nicht.';
+
+  @override
+  String get instanceJobNotSetUp =>
+      'Auf diesem Server nicht eingerichtet: Die Adresse seiner Funktion oder sein Geheimnis fehlt.';
+
+  @override
+  String get instanceJobOff => 'Im Zeitplaner ausgeschaltet.';
+
+  @override
+  String get instanceJobReasonBadValue =>
+      'Ein gespeicherter Wert ist unbrauchbar.';
+
+  @override
+  String get instanceJobReasonBrokenRule =>
+      'Es würde eine Regel der gespeicherten Daten verletzen, etwa eine doppelte Nummer.';
+
+  @override
+  String get instanceJobReasonCutOff =>
+      'Er dauerte zu lange oder wurde abgebrochen.';
+
+  @override
+  String get instanceJobReasonMetAnotherRun =>
+      'Er traf auf einen anderen Lauf; der nächste versucht es erneut.';
+
+  @override
+  String get instanceJobReasonNotAllowed =>
+      'Dem Auftrag fehlt ein Recht in der Datenbank.';
+
+  @override
+  String get instanceJobReasonNotRemoved =>
+      'Der Dateispeicher hat sie nicht gelöscht.';
+
+  @override
+  String get instanceJobReasonNotStarted =>
+      'Die Datenbank konnte den Lauf nicht beginnen.';
+
+  @override
+  String get instanceJobReasonOther =>
+      'Der Fehler steht im Protokoll der Datenbank.';
+
+  @override
+  String get instanceJobReasonRefused =>
+      'Eine Regel der App lässt es nicht zu.';
+
+  @override
+  String get instanceJobReasonRemoveFailed =>
+      'Der Dateispeicher hat nicht geantwortet.';
+
+  @override
+  String get instanceJobReasonServerRestarted =>
+      'Die Datenbank wurde während des Laufs neu gestartet.';
+
+  @override
+  String instanceJobStuck(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hängen, der erste seit $when',
+      one: '$count hängt seit $when',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobStuckMore(int shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: 'Die ersten $shown stehen hier.',
+      one: 'Der erste $shown steht hier.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobStuckSince(String when) {
+    return 'Seit $when';
+  }
+
+  @override
+  String get instanceJobsIntro =>
+      'Was der Server für jeden Betrieb von selbst erledigt, und was hängt.';
+
+  @override
+  String get instanceJobsNeedYou => 'Bitte ansehen';
+
+  @override
+  String get instanceJobsNoHistory =>
+      'Noch ist kein Lauf verzeichnet. Ein neuer Server braucht einige Minuten; bleibt es so, steht der Zeitplaner still oder er führt kein Verzeichnis.';
+
+  @override
+  String get instanceJobsNoScheduler =>
+      'Dieser Server erledigt nichts von selbst';
+
+  @override
+  String get instanceJobsNoSchedulerText =>
+      'Seine Datenbank hat keinen Zeitplaner (pg_cron). Ein Teil dieser Arbeit geschieht, wenn jemand die Finanzen öffnet; der Rest geschieht gar nicht. Die Hilfe sagt, wie man den Zeitplaner einschaltet.';
+
+  @override
+  String get instanceJobsNone => 'Dieser Server hat keine Aufträge.';
+
+  @override
+  String get instanceJobsNotRunning => 'Was nicht von selbst läuft';
+
+  @override
+  String get instanceJobsRunning => 'Nichts zu tun';
+
+  @override
+  String get instanceJobsTab => 'Aufträge';
+
+  @override
+  String get instanceJobsUnknown =>
+      'Dieser Server sagt noch nicht, wie seine Aufträge laufen. Aktualisieren Sie ihn zuerst.';
 
   @override
   String get instanceLargestTables => 'Größte Tabellen';
@@ -42586,6 +43066,209 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get otherOrderAsWritten => 'So verkaufen, wie es dasteht';
+
+  @override
+  String get otherOrderCheck => 'Bitte prüfen';
+
+  @override
+  String get otherOrderCheckAnswer =>
+      'Es kam eine Antwort, die nicht zu dieser Bestellung passt. Deshalb wurde nichts geändert. Fragen Sie das andere Unternehmen, was dort steht.';
+
+  @override
+  String get otherOrderCheckCancelled =>
+      'Diese Bestellung war bestätigt und wurde dann hier storniert. Das andere Unternehmen erfährt das nicht von selbst: Sagen Sie es ihm.';
+
+  @override
+  String get otherOrderCheckCurrency =>
+      'Der Lieferant nimmt Bestellungen in einer anderen Währung an. Ändern Sie die Währung, oder senden Sie die Bestellung anders.';
+
+  @override
+  String get otherOrderCheckEnded =>
+      'Die Verbindung endete, während die Bestellung unterwegs war. Fragen Sie das andere Unternehmen, ob es die Bestellung hat, bevor noch etwas gesendet wird.';
+
+  @override
+  String get otherOrderCheckLines =>
+      'Der andere Server nimmt weniger Positionen in einer Bestellung an. Teilen Sie sie in mehrere Bestellungen auf.';
+
+  @override
+  String get otherOrderCheckMessage =>
+      'Der andere Server konnte die Nachricht nicht lesen. Bitten Sie beide Betreiber, ihre Versionen zu vergleichen, und klären Sie die Bestellung solange direkt mit dem anderen Unternehmen.';
+
+  @override
+  String get otherOrderCheckNotTaken =>
+      'Das andere Unternehmen nimmt zurzeit keine Bestellungen von anderen Servern an. Bitten Sie es, das einzuschalten, oder senden Sie die Bestellung anders.';
+
+  @override
+  String get otherOrderCheckRefused =>
+      'Der Server des Lieferanten konnte aus dieser Bestellung keinen Entwurf machen. Fragen Sie den Lieferanten, was dort fehlt, und senden Sie sie dann noch einmal.';
+
+  @override
+  String get otherOrderCheckTerms =>
+      'Die beiden Server haben verschiedene Bestellungen unter demselben Namen. Vergleichen Sie die Positionen mit dem anderen Unternehmen und klären Sie, welche gilt.';
+
+  @override
+  String get otherOrderCheckTest =>
+      'Die eine Seite ist ein echtes Unternehmen, die andere ein Testunternehmen. Sie tauschen nichts aus: Verbinden Sie sich mit der passenden Seite des anderen Unternehmens.';
+
+  @override
+  String get otherOrderChoose => 'Auswählen';
+
+  @override
+  String get otherOrderChooseItem => 'Artikel suchen';
+
+  @override
+  String get otherOrderChooseMissing =>
+      'Wählen Sie einen Artikel, oder verkaufen Sie es wie geschrieben.';
+
+  @override
+  String get otherOrderChooseTitle => 'Was ist gemeint?';
+
+  @override
+  String get otherOrderChooseVariantMissing =>
+      'Dieser Artikel hat mehrere Varianten. Wählen Sie eine.';
+
+  @override
+  String otherOrderChosenItem(String line, String item) {
+    return '$line: $item';
+  }
+
+  @override
+  String get otherOrderChosenTitle => 'Was gewählt wurde';
+
+  @override
+  String otherOrderChosenWritten(String line) {
+    return '$line: wird verkauft wie geschrieben';
+  }
+
+  @override
+  String get otherOrderConfirm => 'Bestellung bestätigen';
+
+  @override
+  String get otherOrderConfirmed => 'Bestätigt';
+
+  @override
+  String get otherOrderDecline => 'Ablehnen';
+
+  @override
+  String get otherOrderDeclineHint =>
+      'Der Käufer liest das. Der Entwurf hier verschwindet.';
+
+  @override
+  String get otherOrderDeclineMissing =>
+      'Sagen Sie warum, damit der Käufer weiß, was zu tun ist.';
+
+  @override
+  String get otherOrderDeclineReason => 'Warum Sie ablehnen';
+
+  @override
+  String get otherOrderDeclined => 'Abgelehnt';
+
+  @override
+  String otherOrderDeclinedBecause(String reason) {
+    return 'Abgelehnt: $reason';
+  }
+
+  @override
+  String otherOrderDeliverTo(String address) {
+    return 'Liefern an: $address';
+  }
+
+  @override
+  String get otherOrderDoubtNoItem => 'Kein Artikel hier hat diesen Code.';
+
+  @override
+  String get otherOrderDoubtOther => 'Die Position ist nicht eindeutig.';
+
+  @override
+  String get otherOrderDoubtSeveral => 'Der Code passt zu mehreren Artikeln.';
+
+  @override
+  String get otherOrderDoubtUnit => 'Die Einheit ist hier nicht bekannt.';
+
+  @override
+  String get otherOrderDoubtVariant =>
+      'Der Artikel hat mehrere Varianten, und die Bestellung nennt keine.';
+
+  @override
+  String get otherOrderDraftAgain =>
+      'Die Bestellung ist wieder ein Entwurf. Sie können sie ändern und noch einmal senden.';
+
+  @override
+  String get otherOrderEmailUnderWay =>
+      'Eine E-Mail mit dieser Bestellung ist vielleicht noch unterwegs. Sagen Sie zuerst, ob sie angekommen ist.';
+
+  @override
+  String otherOrderFrom(String business, String time) {
+    return 'Von $business, eingegangen $time';
+  }
+
+  @override
+  String otherOrderLinesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count Positionen brauchen Ihre Wahl, bevor Sie bestätigen können.',
+      one: 'Eine Position braucht Ihre Wahl, bevor Sie bestätigen können.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherOrderNotAccepted =>
+      'Angekommen heißt nicht angenommen: Die Bestellung gilt, sobald der Lieferant sie bestätigt.';
+
+  @override
+  String get otherOrderOpen => 'Wartet auf Ihre Antwort';
+
+  @override
+  String get otherOrderReceived => 'Angekommen';
+
+  @override
+  String get otherOrderSeen => 'Ich habe es angesehen';
+
+  @override
+  String get otherOrderSend => 'An den Server des Lieferanten senden';
+
+  @override
+  String otherOrderSendHint(String business) {
+    return '$business erhält die Bestellung auf dem eigenen Server und antwortet dort.';
+  }
+
+  @override
+  String get otherOrderSending => 'Wartet auf Zustellung';
+
+  @override
+  String otherOrderStateAt(String state, String time) {
+    return '$state · $time';
+  }
+
+  @override
+  String get otherOrderTakeBack => 'Bestellung zurücknehmen';
+
+  @override
+  String otherOrderTakeBackAsk(String business) {
+    return '$business kann die Bestellung noch bestätigen, bevor dies dort ankommt. Dann gilt die Bestellung, und Sie lesen es hier.';
+  }
+
+  @override
+  String otherOrderWayPaused(String business) {
+    return 'Die Verbindung mit $business ist angehalten. Die Bestellung kann deshalb jetzt nicht an den Server gehen.';
+  }
+
+  @override
+  String otherOrderWayWaits(String business) {
+    return 'Die Bestellung kann an den Server von $business gehen, sobald beide Seiten der Verbindung zugestimmt haben.';
+  }
+
+  @override
+  String get otherOrderWithdrawing => 'Wird zurückgenommen';
+
+  @override
+  String get otherOrderWithdrawn => 'Zurückgenommen';
+
+  @override
   String get otherServerAccepted =>
       'Zugestimmt. Als Nächstes stimmt das andere Unternehmen zu.';
 
@@ -42638,6 +43321,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get otherServerInvitation => 'Einladung';
+
+  @override
+  String get otherServerInvitationFilmed =>
+      'Die Einladung wird nicht gezeigt, während die App gefilmt wird. Sie können sie trotzdem kopieren.';
 
   @override
   String get otherServerInvitationNew => 'Neue erstellen';
@@ -52937,6 +53624,34 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Anzahlungsrechnung zu diesem Auftrag ist noch offen. Erfassen Sie die Zahlung bei dieser Rechnung.';
 
   @override
+  String get refusalOtherOrderChoice =>
+      'Das lässt sich für die Zeile nicht wählen. Wählen Sie einen Artikel dieses Betriebs, mit seiner Variante, falls er welche hat.';
+
+  @override
+  String get refusalOtherOrderCurrency =>
+      'Der Lieferant nimmt Bestellungen in einer anderen Währung an. Ändern Sie die Währung oder senden Sie die Bestellung auf einem anderen Weg.';
+
+  @override
+  String get refusalOtherOrderLinesOpen =>
+      'Die Bestellung hat Zeilen, die nicht eindeutig sind. Wählen Sie in jeder aus, was gemeint ist, und bestätigen Sie dann.';
+
+  @override
+  String get refusalOtherOrderSize =>
+      'Eine Bestellung an einen anderen Server hat 1 bis 100 Zeilen und passt in eine Nachricht. Teilen Sie sie in mehrere Bestellungen auf.';
+
+  @override
+  String get refusalOtherOrderState =>
+      'Diese Bestellung wurde schon beantwortet, gesendet oder zurückgenommen. Öffnen Sie sie erneut, um den Stand zu sehen.';
+
+  @override
+  String get refusalOtherOrderTerms =>
+      'Nur die Bestellung, wie sie gesendet wurde, lässt sich bestätigen, und der Entwurf sagt etwas anderes. Berichtigen Sie den Entwurf oder lehnen Sie mit einem Grund ab.';
+
+  @override
+  String get refusalOtherOrderUnderWay =>
+      'Diese Bestellung ist zu einem Betrieb auf einem anderen Server unterwegs. Warten Sie die Antwort ab oder nehmen Sie die Bestellung zurück.';
+
+  @override
   String get refusalOtherServerCardChanged =>
       'Die Angaben des anderen Betriebs haben sich geändert. Sehen Sie sie noch einmal an, bevor Sie zustimmen.';
 
@@ -57876,7 +58591,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung';
+      'anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung, Bestellung';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

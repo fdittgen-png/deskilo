@@ -169,6 +169,10 @@ defined,public.book_periods,reopened_by_member_id,public.members,id,book_periods
 defined,public.book_periods,workspace_id,public.workspaces,id,book_periods_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.book_profiles,issuer_site_id,public.sites,id,book_profiles_issuer_site_id_fkey,RESTRICT,NO ACTION,true
 defined,public.book_profiles,workspace_id,public.workspaces,id,book_profiles_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_inbox,workspace_id,public.workspaces,id,business_inbox_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_inbox,workspace_id link_id,public.remote_business_links,workspace_id link_id,business_inbox_workspace_id_link_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_outbox,workspace_id,public.workspaces,id,business_outbox_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.business_outbox,workspace_id link_id,public.remote_business_links,workspace_id link_id,business_outbox_workspace_id_link_id_fkey,CASCADE,NO ACTION,true
 defined,public.capability_states,workspace_id,public.workspaces,id,capability_states_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.capability_states,workspace_id changed_by_member_id,public.members,workspace_id id,capability_states_changed_by_member_id_same_workspace,NO ACTION,NO ACTION,true
 defined,public.cash_denominations,currency,public.currency_reference,code,cash_denominations_currency_fkey,NO ACTION,NO ACTION,true
@@ -350,6 +354,8 @@ defined,public.customer_quote_revisions,payment_term_profile_id,public.payment_t
 defined,public.customer_quote_revisions,workspace_id quote_id,public.customer_quotes,workspace_id id,customer_quote_revisions_workspace_id_quote_id_fkey,CASCADE,NO ACTION,true
 defined,public.customer_quotes,workspace_id,public.workspaces,id,customer_quotes_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.customer_quotes,workspace_id subject_member_id,public.members,workspace_id id,customer_quotes_workspace_id_subject_member_id_fkey,RESTRICT,NO ACTION,true
+defined,public.customer_vat_numbers,workspace_id,public.workspaces,id,customer_vat_numbers_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.customer_vat_numbers,workspace_id member_id,public.members,workspace_id id,customer_vat_numbers_workspace_id_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.data_access_log,actor_member_id,public.members,id,data_access_log_actor_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.data_access_log,subject_member_id,public.members,id,data_access_log_subject_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.data_access_log,workspace_id,public.workspaces,id,data_access_log_workspace_id_fkey,CASCADE,NO ACTION,true
@@ -428,6 +434,8 @@ defined,public.goods_delivery_movements,workspace_id delivery_line_id,public.goo
 defined,public.goods_home_vat_records,workspace_id,public.workspaces,id,goods_home_vat_records_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.goods_home_vat_records,workspace_id order_id,public.customer_orders,workspace_id id,goods_home_vat_records_workspace_id_order_id_fkey,CASCADE,NO ACTION,true
 defined,public.goods_home_vat_records,workspace_id quote_id,public.customer_quotes,workspace_id id,goods_home_vat_records_workspace_id_quote_id_fkey,CASCADE,NO ACTION,true
+defined,public.goods_proof_records,workspace_id,public.workspaces,id,goods_proof_records_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.goods_proof_records,workspace_id invoice_id,public.invoices,workspace_id id,goods_proof_records_workspace_id_invoice_id_fkey,CASCADE,NO ACTION,true
 defined,public.guest_participation_audit,participation_id,public.guest_participations,id,guest_participation_audit_participation_id_fkey,CASCADE,NO ACTION,true
 defined,public.guest_participations,decided_by,auth.users,id,guest_participations_decided_by_fkey,SET NULL,NO ACTION,true
 defined,public.guest_participations,guest_user_id,auth.users,id,guest_participations_guest_user_id_fkey,CASCADE,NO ACTION,true
@@ -854,6 +862,16 @@ defined,public.reminder_email_sends,workspace_id actor_member_id,public.members,
 defined,public.reminder_intents,invoice_id,public.invoices,id,reminder_intents_invoice_id_fkey,CASCADE,NO ACTION,true
 defined,public.reminder_intents,reminder_id,public.invoice_reminders,id,reminder_intents_reminder_id_fkey,CASCADE,NO ACTION,true
 defined,public.reminder_intents,workspace_id,public.workspaces,id,reminder_intents_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_business_links,workspace_id,public.workspaces,id,remote_business_links_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_business_links,workspace_id agreed_by,public.members,workspace_id id,remote_business_links_workspace_id_agreed_by_fkey,SET NULL (agreed_by),NO ACTION,true
+defined,public.remote_business_links,workspace_id member_id,public.members,workspace_id id,remote_business_links_workspace_id_member_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_business_links,workspace_id supplier_id,public.suppliers,workspace_id id,remote_business_links_workspace_id_supplier_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_link_handshakes,workspace_id,public.workspaces,id,remote_link_handshakes_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_link_handshakes,workspace_id link_id,public.remote_business_links,workspace_id link_id,remote_link_handshakes_workspace_id_link_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_link_invitations,workspace_id,public.workspaces,id,remote_link_invitations_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_link_invitations,workspace_id created_by,public.members,workspace_id id,remote_link_invitations_workspace_id_created_by_fkey,SET NULL (created_by),NO ACTION,true
+defined,public.remote_link_invitations,workspace_id member_id,public.members,workspace_id id,remote_link_invitations_workspace_id_member_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_link_invitations,workspace_id supplier_id,public.suppliers,workspace_id id,remote_link_invitations_workspace_id_supplier_id_fkey,CASCADE,NO ACTION,true
 defined,public.reservation_charges,invoice_id,public.invoices,id,reservation_charges_invoice_id_fkey,NO ACTION,NO ACTION,true
 defined,public.reservation_charges,price_line_id,public.price_rule_lines,id,reservation_charges_price_line_id_fkey,SET NULL,NO ACTION,true
 defined,public.reservation_charges,rental_id,public.room_rentals,id,reservation_charges_rental_id_fkey,SET NULL,NO ACTION,true
@@ -1312,6 +1330,7 @@ defined,public.till_terminals,workspace_id,public.workspaces,id,till_terminals_w
 defined,public.till_terminals,workspace_id tag_item_id,public.services,workspace_id id,till_terminals_tag_item,SET NULL (tag_item_id),NO ACTION,true
 defined,public.till_terminals,workspace_id till_id,public.counter_tills,workspace_id id,till_terminals_workspace_id_till_id_fkey,CASCADE,NO ACTION,true
 defined,public.trace_timings,space_id,public.workspaces,id,trace_timings_space_id_fkey,CASCADE,NO ACTION,true
+defined,public.trade_businesses,workspace_id,public.workspaces,id,trade_businesses_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.unit_conversions,workspace_id,public.workspaces,id,unit_conversions_workspace_id_fkey,CASCADE,NO ACTION,true
 defined,public.unit_conversions,workspace_id from_unit,public.workspace_units,workspace_id code,unit_conversions_workspace_id_from_unit_fkey,NO ACTION,NO ACTION,true
 defined,public.unit_conversions,workspace_id to_unit,public.workspace_units,workspace_id code,unit_conversions_workspace_id_to_unit_fkey,NO ACTION,NO ACTION,true
@@ -1402,6 +1421,8 @@ defined,public.workspace_whatsapp_links_replaced,workspace_id,public.workspaces,
 defined,public.workspaces,created_by,auth.users,id,workspaces_created_by_fkey,NO ACTION,NO ACTION,true
 defined,public.workspaces,organisation_id,public.organisations,id,workspaces_organisation_id_fkey,SET NULL,NO ACTION,true
 defined,public.workspaces,subscription_vat_rate_id,public.vat_rates,id,workspaces_subscription_vat_rate_id_fkey,SET NULL,NO ACTION,true
+inferred,public.business_inbox,event_id,public.events,id,,,,
+inferred,public.business_outbox,event_id,public.events,id,,,,
 inferred,public.class_listings,service_id,public.services,id,,,,
 inferred,public.client_record_note_revisions,member_id,public.members,id,,,,
 inferred,public.federation_inbox_receipts,event_id,public.events,id,,,,

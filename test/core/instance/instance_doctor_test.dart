@@ -203,7 +203,7 @@ void _installChecks() {
     String noRls = '',
     String openPolicyless = '',
     String anonDefiners = '',
-    String buckets = 'avatars, floor-plans',
+    String buckets = 'avatars, floor-plans, bank-statements, invoice-originals',
   }) =>
       {
         'marker': marker,
@@ -348,7 +348,7 @@ void _probeIsolation() {
                 'tables_without_rls': 'invoices',
                 'open_policyless': '',
                 'anon_definers': '',
-                'buckets': 'avatars, floor-plans',
+                'buckets': 'avatars, floor-plans, bank-statements, invoice-originals',
               },
             ]
           : counts(created7d: 1, confirmed7d: 1);

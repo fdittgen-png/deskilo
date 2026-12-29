@@ -19,6 +19,7 @@ begin
   select * into v_order from public.purchase_orders
    where id = p_order_id and workspace_id = p_workspace_id for update;
   if v_order.id is null then raise exception 'unknown purchase order' using errcode = '22023'; end if;
+  perform public.remote_order_no_other_way(v_order.id);
   if v_order.state <> 'draft' then
     raise exception 'only a draft purchase order is sent' using errcode = '22023';
   end if;

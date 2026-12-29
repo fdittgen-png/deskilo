@@ -3799,7 +3799,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 
 A supplier or a customer of yours also uses DesKilo, but on another server. You connect the two businesses: each confirms who the other is and on which server it works.
 
-> **Careful** This is being tried out. Orders do not travel between the two yet: that comes with the next part. Until then, send them the way you do today.
+> **Careful** This is being tried out. Purchase orders and their answers go between the two servers, see [What goes between two servers](help:user.money.customers.other-server.exchange). Deliveries, invoices and payments do not yet: do them the way you do today.
 
 **Steps**
 
@@ -3811,11 +3811,11 @@ A supplier or a customer of yours also uses DesKilo, but on another server. You 
 **Good to know**
 
 - **Who may.** Making and opening an invitation needs the right **Capture supplier bills** for a supplier and **Manage billing customers** for a customer. Only an admin of the business can agree.
-- **What the other business sees.** The name, the country and the tax number of your business, the address of your server, and whether it is a live or a test business. Nothing else of your business.
+- **What the other business sees.** The name, the country and the tax number of your business, the address of your server, and whether it is a live or a test business. Until you send it an order, nothing else of your business.
 - A live business connects only with a live business, and a test business only with a test business.
 - For a business on your own server, choose **On this server** and [work with a linked business](help:user.money.customers.link).
 
-**See also:** [Invite a business on another server](help:user.money.customers.other-server.invite) · [Open an invitation](help:user.money.customers.other-server.open) · [Look and agree](help:user.money.customers.other-server.agree) · [Pause, renew or end a connection](help:user.money.customers.other-server.state)
+**See also:** [Invite a business on another server](help:user.money.customers.other-server.invite) · [Open an invitation](help:user.money.customers.other-server.open) · [Look and agree](help:user.money.customers.other-server.agree) · [Pause, renew or end a connection](help:user.money.customers.other-server.state) · [Order from a supplier on another server](help:user.money.customers.other-server.order) · [Answer an order from another server](help:user.money.customers.other-server.order-answer)
 
 ### Invite a business on another server
 
@@ -3899,7 +3899,7 @@ The supplier or the customer shows where the connection with the other server st
 
 1. To stop for a while, choose **Pause**. **Go on** takes it up again.
 2. For new keys, choose **Renew keys** and send the new invitation like the first one. The other business opens it, and both agree once more. Until then the old keys go on.
-3. To stop for good, choose **End connection** and confirm. The other business is told. Your supplier or customer and all documents stay.
+3. To stop for good, choose **End connection** and confirm. The other business is told. Your supplier or customer and all documents stay. What becomes of orders under way: [What goes between two servers](help:user.money.customers.other-server.exchange).
 
 **Good to know**
 
@@ -3908,7 +3908,140 @@ The supplier or the customer shows where the connection with the other server st
 - **A message did not arrive.** When the other server is silent for a long time, the message is sent again by itself: ask the business whether its server is running. When the other server did not take the message, ask the business to look at it with its operator; new keys often help.
 - **Pause** and **End connection** also work after **Businesses on other servers** was switched off.
 
-**See also:** [Connect with a business on another server](help:user.money.customers.other-server)
+**See also:** [Connect with a business on another server](help:user.money.customers.other-server) · [What goes between two servers](help:user.money.customers.other-server.exchange)
+
+### Order from a supplier on another server
+
+**Audience:** Administrator · Owner
+
+You send a purchase order straight to the server of your supplier. It arrives there as an order, and nobody types it a second time.
+
+The supplier is [connected](help:user.money.customers.other-server), and both businesses have switched on **Businesses on other servers** in [Features](app:/features). You also use **Order from suppliers**, the supplier **Sales orders**. You need the right **Capture supplier bills**.
+
+**Steps**
+
+1. Write the purchase order as ever, and open the draft in [Purchase orders](app:/money/purchase-orders).
+2. Choose **Send to the supplier's server**. The order is now **Sent**, and what stands in it is fixed.
+3. Read on the order how it goes on: first **Waiting to be delivered**, then **Received**.
+4. Wait for **Confirmed**. Received does not mean accepted: the order counts once the supplier confirms it.
+
+**Good to know**
+
+- **What the other server receives.** The number of the order and the day you want it by, each line with its text, article code, quantity, unit, net price and VAT rate, and the name and address of your business. Nothing of your stock or your notes.
+- **One way at a time.** An order that went to the supplier's server does not go by e-mail as well. If an e-mail of it may still be on its way, say first whether it arrived. After it was declined or taken back, you choose the way again.
+- **When you cannot send.** Both sides must have agreed to the connection, and it must not be paused; the page says so. An order has 1 to 100 lines, in the currency the supplier takes orders in.
+
+**See also:** [Where an order to another server stands](help:user.money.customers.other-server.order-state) · [When an order says Please check](help:user.money.customers.other-server.order-check) · [What goes between two servers](help:user.money.customers.other-server.exchange)
+
+### Where an order to another server stands
+
+**Audience:** Administrator · Owner
+
+Your purchase order says where it stands on the supplier's server and since when. In the list of purchase orders you read it under **Server**.
+
+| It says | What it means |
+|---|---|
+| **Waiting to be delivered** | The order is on its way to the supplier's server. |
+| **Received** | The supplier's server has it. Nobody has accepted it yet. |
+| **Confirmed** | The supplier accepts the order as you sent it. It counts. |
+| **Declined** | The supplier does not take it; the reason stands beside it. The order is a draft again. |
+| **Being taken back** | You take it back, and the supplier's server has not answered yet. |
+| **Taken back** | The supplier does not have the order any more. It is a draft again. |
+| **Please check** | Somebody has to look, see [When an order says Please check](help:user.money.customers.other-server.order-check). |
+
+**Steps**
+
+1. To take back an order nobody has confirmed, choose **Take the order back** and confirm. The supplier may confirm before that arrives: then the order stands and reads **Confirmed**.
+2. When the supplier declined, read the reason, change the draft and choose **Send to the supplier's server** once more. You can also send it another way.
+3. When the supplier confirmed, look under **What was chosen**: it names, for each line the supplier's server could not tell, the item the supplier chose, or that the line is sold as written.
+
+**Good to know**
+
+- **What was chosen** is missing when every line was clear.
+- A confirmed order can no longer be taken back. If you cancel it, tell the supplier yourself.
+- **In the demo,** looking through **The owner**, the purchase orders to the coffee roaster show most of these states.
+
+**See also:** [Order from a supplier on another server](help:user.money.customers.other-server.order) · [Answer an order from another server](help:user.money.customers.other-server.order-answer) · [When an order says Please check](help:user.money.customers.other-server.order-check)
+
+### Answer an order from another server
+
+**Audience:** Administrator · Owner
+
+A customer on another server ordered from you. The order is already a draft among your sales orders; you confirm or decline it.
+
+You need the right **Issue invoices & match payments**, and **Sales orders** and **Businesses on other servers** switched on in [Features](app:/features).
+
+**Steps**
+
+1. Open the order from [What needs you](app:/attention), where it reads **Answer the order from …**, or from [Sales orders](app:/money/orders), where it reads **Waits for your answer**. It says who sent it and when.
+2. A line your server could not tell says why: no item has the code, several items fit, the variant is missing, or the unit is not known here. Choose **Choose** beside it.
+3. Search for the item that is meant and name its variant if it has some, or choose **Sell it as written**.
+4. When no line is open any more, choose **Confirm the order**. The buyer reads that it counts and what you chose.
+5. If you do not take the order, choose **Decline** and write **Why you decline**. The buyer reads the reason, and the draft here goes away.
+
+**Good to know**
+
+- **Where the goods go.** The order says **Deliver to** with the address of the buyer's business. The draft does not take it over by itself: enter it there when you deliver.
+- **You confirm what was ordered.** Text, quantity and price stay as the buyer sent them, without a discount and without the charges DesKilo otherwise adds by itself. If something else is to apply, decline and say what you can offer.
+- **Sell it as written** ties the line to no item of yours, so your stock does not count it.
+- **Taken back.** If the buyer takes the order back before you answer, the draft goes away by itself. After you confirmed, neither side can change the order as long as the connection lasts.
+- **In the demo,** looking through **The owner**, an order of Atelier Lumi waits among the sales orders, with one line to choose for.
+
+**See also:** [Where an order to another server stands](help:user.money.customers.other-server.order-state) · [When an order says Please check](help:user.money.customers.other-server.order-check) · [What goes between two servers](help:user.money.customers.other-server.exchange)
+
+### When an order says Please check
+
+**Audience:** Administrator · Owner
+
+Something happened that no server may decide for you. The order says why, and [What needs you](app:/attention) lists it as **Check the order with …**.
+
+| What happened | What you do |
+|---|---|
+| The two servers hold different orders under one name. | Compare the lines with the other business and agree which order counts. |
+| An answer came that does not fit the order. Nothing was changed. | Ask the other business what stands on their side. |
+| The connection ended while the order was under way. | Ask whether the other business has the order before you send anything again. |
+| The order was confirmed and then cancelled here. | Tell the other business: it does not learn it by itself. |
+| The other business takes no orders from other servers now. | Ask them to switch that on, or send the order another way. |
+| The supplier takes orders in another currency. | Change the currency, or send the order another way. |
+| The other server takes fewer lines. | Split the order into several. |
+| The supplier's server could not make a draft of it. | Ask the supplier what is missing there, then send it again. |
+| One side is a live business, the other a test business. | Connect with the right side of the other business. |
+| The other server could not read the message. | Ask both operators to compare their versions, and settle the order directly meanwhile. |
+
+**Steps**
+
+1. Open the order and read the sentence under **Please check**.
+2. Settle it as the table says.
+3. Choose **I have looked at it**. The order then leaves **What needs you**; nothing else about it changes.
+
+**Good to know**
+
+- **The supplier's server did not take it.** The purchase order is then a draft again: change it and send it once more, or send it another way.
+- **The connection ended.** A purchase order that never left is a draft again; one that had left stays **Sent**. At the supplier the draft stays: it can be confirmed or discarded as ever, but the buyer does not learn it by itself.
+
+**See also:** [Where an order to another server stands](help:user.money.customers.other-server.order-state) · [Answer an order from another server](help:user.money.customers.other-server.order-answer) · [Connect with a business on another server](help:user.money.customers.other-server)
+
+### What goes between two servers
+
+**Audience:** Administrator · Owner
+
+Two connected businesses on different servers exchange orders, and not yet everything that follows from them. The rest you do as before.
+
+| What | Between two servers |
+|---|---|
+| A purchase order | Goes to the supplier; the buyer can take it back until it is confirmed. |
+| The supplier's answer | Goes to the buyer: confirmed, or declined with the reason. |
+| A change to a confirmed order, or cancelling it | Does not go. Agree on it directly; whoever cancels tells the other. |
+| Quotes, deliveries, invoices, credit notes and payments | Do not go yet. Send and record them the way you do today. |
+
+**Good to know**
+
+- **Paused.** Nothing goes either way. An order or an answer that was under way waits and goes out after **Go on**. A new order can go by e-mail meanwhile.
+- **Ended.** Orders nobody had answered read **Please check** on both sides. Confirmed orders stay as they are.
+- **The other server is silent.** The message is sent again by itself. You do not need to send the order a second time.
+- **Switched off.** Without **Businesses on other servers** no order is sent or taken any more. An order that is under way can still be answered or taken back on its page.
+
+**See also:** [Order from a supplier on another server](help:user.money.customers.other-server.order) · [Answer an order from another server](help:user.money.customers.other-server.order-answer) · [Connect with a business on another server](help:user.money.customers.other-server)
 
 ### Send an invoice straight to a linked business
 
@@ -4371,7 +4504,7 @@ The two businesses are linked both ways: one is the customer, the other the supp
 - **A real business and a test business** exchange nothing, in neither direction: no quote and no order. The app says **A real business and a test business exchange no orders.**
 - **When the link ends,** the documents of both businesses stay as they are. What was still waiting can no longer be accepted.
 
-**See also:** [Sent by linked businesses](help:user.money.orders.received) · [Work with a linked business](help:user.money.customers.link) · [Quotes](help:user.money.quotes)
+**See also:** [Sent by linked businesses](help:user.money.orders.received) · [Work with a linked business](help:user.money.customers.link) · [Quotes](help:user.money.quotes) · [Order from a supplier on another server](help:user.money.customers.other-server.order)
 
 ### Sent by linked businesses
 
@@ -10581,6 +10714,7 @@ You run the installation and want to see, in one place, what went wrong in the a
 3. **Performance** lists the forms opened in the chosen window (the last day, week or two weeks), the slowest first: how often each was opened, how long it usually took to show and how long the slow openings took.
 4. Tap a form to see where its time went: the data it loaded, the server calls, the tasks such as a PDF, and the slow frames, each with its total, its slow case and its longest, then the form's longest waits.
 5. **Businesses** shows how full the server is: how many businesses it holds of how many it takes, the size of the database, the people with an account and the largest tables. **Change the limit** sets the number and, with **Take new businesses**, closes or opens the server. It asks for your second factor. Below that, **Other servers this server works with** names the servers whose businesses may connect with those here: **Add server** and **Remove server** change the list.
+6. **Jobs** shows what the server does by itself, when each job last ran and what is stuck: [The jobs of the installation](help:user.advanced.jobs).
 
 **Good to know**
 
@@ -10590,6 +10724,41 @@ You run the installation and want to see, in one place, what went wrong in the a
 - A server takes 50 businesses until you change the number; a business and its test copy count as one. You get a notice at 80 percent and when the server is full. A lower number or a closed server only stops new businesses: those that are there go on.
 
 **See also:** [Error reports](help:user.advanced.error-reports)
+
+### The jobs of the installation
+
+**Audience:** Operator
+
+Your server does part of the work by itself, at set times: payment reminders, invoices that are due, free class places for the waiting list. You want to see that it does, and to know what to do when it does not.
+
+**Steps**
+
+1. Open **Diagnostics**, then **Jobs**. The jobs somebody has to look at stand under **Needs a look**, the others under **Nothing to do**. Each says what it does, when it last ran and, where it keeps count, how many it did.
+2. Find what the job says in this table:
+
+| What it says | What it means | What to do |
+|---|---|---|
+| **This server does nothing by itself** | The database has no scheduler, the part that starts the jobs at their time. It is called pg_cron. | Switch it on (step 3), then enter the jobs (step 4). |
+| **Not scheduled** | The scheduler does not know this job, for example because it was switched on after the server was set up. | Enter the missing jobs (step 4). |
+| **Switched off in the scheduler** | Somebody paused the job. | Switch it on again (step 5), unless it was meant. |
+| **Late** | No run began for twice the time between two runs. | One job alone: a long run may still be going, look again an hour later. Several jobs: the scheduler stands still, restart the database in its dashboard. |
+| **failed and undid everything** | The last run broke off, and nothing it had begun was kept. | The next run tries again. If that one fails too, read the log of the database at the time shown (Supabase dashboard, Logs, Postgres): the full error stands there. |
+| **stuck** | The job did all the rest. It tries these records again at every run. | Tap the job: each record shows its kind, the reason and an id to copy. Tell the business what has to be put right. If the reason points to the log, look there at the time of the last run. |
+| **Not set up on this server** | The job calls a function of your server, and the address of that function or its secret is missing. This is no fault while nobody uses it. | To use it, follow [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation). |
+
+3. To switch the scheduler on: Supabase dashboard, Database, Extensions, pg_cron. Every Supabase project has it. On a Postgres server of your own, pg_cron has to be installed and started with the server first. The next runs then do what is due, so reminders and invoices that waited go out.
+4. To enter the missing jobs, run this in the SQL editor. It leaves the jobs that are there as they are: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. To switch paused jobs on again, run this in the SQL editor: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Good to know**
+
+- The page names no business and no person, only ids. The server refuses it to everybody but its operator.
+- Without a scheduler, some of the work is done when somebody opens Finances; the job then says **Done when somebody opens Finances**. The others wait.
+- **files found, nothing removed** is no fault: the clean-up only reports the files that belong to no invoice.
+- A job with a technical name instead of a sentence comes from a server that is newer than your app. Update the app.
+- The check of the server reports the same: **Run the security check** in the app, or `dart run tool/instance.dart doctor` in a terminal.
+
+**See also:** [Diagnostics](help:user.advanced.diagnostics) · [Who does what](help:setup.before.who)
 
 ### The task recorder and guided tours
 
@@ -11340,6 +11509,7 @@ You want to know whom to call for what. Three people can be involved, and the re
 - Administrators act within the permissions the owner gave them in the [role matrix](help:user.roles.matrix).
 - If a section says **The server operator**, the app cannot do it from your screen.
 - If you run your own server and a business on it wants to connect with a business on another server, your server first needs one secret and two functions: [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers). Then the operator of each server names the other one in [Diagnostics](help:user.advanced.diagnostics), under **Businesses**. What the businesses do after that stands in [Connect with a business on another server](help:user.money.customers.other-server).
+- Whether the server does its regular work, such as reminders and invoices, stands in Diagnostics under **Jobs**: [The jobs of the installation](help:user.advanced.jobs).
 
 **See also:** [Decide who may do what](help:user.roles.matrix) · [Deploy permissions](help:user.advanced.deploy-permissions)
 
@@ -12033,7 +12203,7 @@ You want one place that says, for the main features, what members get, what it n
 | **VAT declarations** | The periodic return. | **VAT management** | Billing administrator |
 | **VAT groups**, **VAT rate versions**, **VAT by counterparty** | Finer VAT handling. | **VAT management** | Billing administrator |
 | **Orders with linked businesses** | A quote or an order goes to a linked business, which accepts it and has its own order (Beta). | **Sales orders** at the seller, **Order from suppliers** at the buyer, a link between the two | Owner |
-| **Businesses on other servers** | A supplier or a customer is connected with its business on another DesKilo server (Beta). | **Orders with linked businesses**, the other server named by the operator | Owner |
+| **Businesses on other servers** | A supplier or a customer is connected with its business on another DesKilo server; purchase orders go there and are answered there (Beta). | **Orders with linked businesses**, the other server named by the operator | Owner |
 
 *Documents & information, Operations, Integrations*
 
