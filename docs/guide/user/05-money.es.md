@@ -2412,6 +2412,16 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 - **Compro este artículo** lo ofrece en un pedido de compra y en una factura de proveedor.
 - Una línea que ya tiene el artículo lo conserva y dice **Ya no se vende** o **Ya no se compra**. Nada de lo que ha escrito cambia.
 
+**¿Qué hace usted con él?** Debajo de estos campos, cada uso del artículo tiene un interruptor. El uso que usted activa abre sus campos en el mismo formulario.
+
+- **Lo tengo en existencias**: su lugar fijo.
+- **Tiene lotes o fecha de caducidad**: por lote o por fecha, y la duración.
+- **En cajas o paquetes**: cada paquete con su cantidad, su precio y su código.
+- **En tallas o colores**: una línea para cada talla o color.
+- **Hecho de otros artículos**: qué lleva y cuánto.
+
+**Guardar** lo guarda todo. Un artículo nuevo con más usos sale a la venta al final. Si se rechaza una parte, el formulario la nombra y dice qué está ya guardado; **Guardar** sigue desde ahí. Si usted cierra el formulario antes, el artículo queda en la lista, sin estar a la venta. Un uso desactivado dice qué se quita al guardar.
+
 **El precio.** Un artículo que usted vende necesita uno. Si lo deja vacío, el formulario pregunta: *¿Cuánto cuesta? Introduzca 0 si es gratuito.* Con 0, el artículo es gratuito: la lista, la página del artículo, la caja y su página pública dicen **Gratuito**. Una factura, un presupuesto y un recibo muestran el importe.
 
 **Lo que ya no cambia.** Una vez que el stock se ha movido, ya no puede cambiar la unidad en que se cuenta el artículo ni su seguimiento. El formulario y **Editar unidades, códigos y seguimiento** dicen desde cuándo.

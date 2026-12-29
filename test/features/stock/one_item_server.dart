@@ -62,8 +62,19 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
   Future<StockSaved> createItem(String workspaceId, NewStockItemDraft item, String requestId) async =>
       _once('create sellable=${item.sellable} ${item.priceCents}', requestId, '${item.toJson()}', null, () {
         made++;
+        price = item.sellable ? item.priceCents! : 0;
         _put(from: StockItemConfig(itemId: 'i-1', revision: 0, stockable: true, purchasable: item.purchasable, sellable: item.sellable, inventoryUnit: item.inventoryUnit, tracking: 'none', shelfLifeDays: null, units: const [], codes: const []));
       });
+
+  /// The price of the item as it is stored: 0 until it is sold or named.
+  int price = 0;
+
+  @override
+  Future<void> change(String itemId, StockServiceChange change, {required StockServiceFacts seen}) async {
+    expect(seen.priceCents, price, reason: 'the form starts from the price that is stored');
+    price = change.priceCents ?? price;
+    log.add('service $price');
+  }
 
   @override
   Future<StockSaved> saveItem(String workspaceId, StockItemConfig config, String requestId) async {

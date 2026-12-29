@@ -139,7 +139,7 @@ void main() {
     await _tap(tester, 'stock-item-use-lots');
     expect(_key('stock-item-tracking'), findsOneWidget);
     await _tap(tester, 'stock-new-item-save');
-    expect(shop.log, ['create sellable=false 1500', 'variants', 'settings sellable=false', 'settings sellable=true']);
+    expect(shop.log, ['create sellable=false 1500', 'service 1500', 'variants', 'settings sellable=false', 'settings sellable=true']);
     expect(shop.kept.single.values, {'d-size': 'm'});
     expect(shop.held!.tracking, 'lot');
     expect(_key('stock-new-item-save'), findsNothing);

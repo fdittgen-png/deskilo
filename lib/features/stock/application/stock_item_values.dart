@@ -61,7 +61,7 @@ class StockItemValues {
   /// What one command makes of a new item: everything but the description and the sale unit.
   NewStockItemDraft get draft => NewStockItemDraft(
     name: name,
-    priceCents: sellable ? priceCents : null, // named although the item is held back: it goes on sale at this price
+    priceCents: sellable ? priceCents : null, // the server keeps it only for an item that is sold at once
     vatRateId: vatRateId,
     inventoryUnit: unit,
     barcode: barcode.isEmpty ? null : barcode,

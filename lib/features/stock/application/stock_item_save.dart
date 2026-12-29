@@ -217,7 +217,8 @@ class StockItemSave {
     final made = sent.values;
     _stored = StockItemValues(
       name: made.name,
-      priceCents: made.priceCents,
+      // an item held back is made without its price: that follows as a part of its own, before it goes on sale
+      priceCents: made.draft.sellable ? made.priceCents : 0,
       vatRateId: made.vatRateId,
       unit: made.unit,
       barcode: made.barcode,

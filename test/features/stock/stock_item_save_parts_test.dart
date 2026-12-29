@@ -33,7 +33,7 @@ void main() {
   test('an item with further parts is made not on sale, with its price, and goes on sale last', () async {
     final s = OneItemServer();
     await _save(s).save(_shirt());
-    expect(s.log, ['create sellable=false 1000', 'group', 'variants', 'settings sellable=false', 'settings sellable=true']);
+    expect(s.log, ['create sellable=false 1000', 'group', 'service 1000', 'variants', 'settings sellable=false', 'settings sellable=true']);
     expect(s.held!.tracking, 'lot');
     expect(s.held!.codes.map((c) => c.code), ['B-1', 'S-1']);
   });
@@ -42,7 +42,7 @@ void main() {
     final s = OneItemServer()..takenCode = 'S-1';
     final save = _save(s);
     await expectLater(save.save(_shirt()), throwsA(isA<StockConfigRefused>()));
-    expect(save.saved, [StockItemPart.item, StockItemPart.group, StockItemPart.variants]);
+    expect(save.saved, [StockItemPart.item, StockItemPart.group, StockItemPart.service, StockItemPart.variants]);
     expect(save.open(_shirt()), [StockItemPart.settings, StockItemPart.onSale]);
     expect(s.held!.sellable, isFalse);
     s
