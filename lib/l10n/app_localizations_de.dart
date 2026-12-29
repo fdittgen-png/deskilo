@@ -293,7 +293,30 @@ class AppLocalizationsDe extends AppLocalizations {
   String get absenceWithdrawn => 'Es ist zurückgezogen.';
 
   @override
+  String get accessAssistants => 'Assistenten und verbundene Apps';
+
+  @override
+  String get accessAssistantsHint => 'Sehen Sie, welche Sie verbunden haben.';
+
+  @override
+  String accessBesidesYou(String people) {
+    return 'Außer Ihnen: $people.';
+  }
+
+  @override
+  String get accessKindClientRecords => 'Kundenakten';
+
+  @override
   String get accessKindNegotiations => 'Preisverhandlungen';
+
+  @override
+  String get accessKindOutside => 'Abrechnungsunterlagen: erteilter Zugang';
+
+  @override
+  String get accessKindPay => 'Beschäftigung und Vergütung';
+
+  @override
+  String get accessKindPersonal => 'Persönliche Angaben';
 
   @override
   String get accessKindProfile => 'Ihr Profil';
@@ -311,15 +334,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get accessLogTitle => 'Wer auf Ihre Daten zugegriffen hat';
 
   @override
-  String get accessNobodyElse => 'niemand sonst';
+  String get accessOnlyYou => 'Nur Sie.';
+
+  @override
+  String accessRuleClientRecords(String who) {
+    return 'Die Akten, die über Sie als Kunde geführt werden. $who Ein späterer Termin kann jemanden hinzufügen.';
+  }
 
   @override
   String get accessRuleEvents => 'Sie, das handelnde Mitglied und die Admins.';
-
-  @override
-  String accessRuleFinances(String people) {
-    return 'Sie und die mit der Finanz-Berechtigung: $people.';
-  }
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -331,12 +354,24 @@ class AppLocalizationsDe extends AppLocalizations {
       'Nur die Personen in der Unterhaltung — keine Rolle liest eine Unterhaltung, an der sie nicht teilnimmt.';
 
   @override
-  String accessRuleNegotiations(String people) {
-    return 'Sie, die Inhaber und die Finanz-Admins: $people. Jeder Zugriff durch jemand anderen steht unten im Protokoll.';
+  String accessRuleNegotiations(String who) {
+    return '$who Jeder Zugriff durch jemand anderen steht unten im Protokoll.';
   }
 
   @override
-  String get accessRuleReminders => 'Nur Sie.';
+  String accessRuleOutside(String people) {
+    return 'Zugang zu Ihren Abrechnungsunterlagen haben erhalten: $people.';
+  }
+
+  @override
+  String accessRulePay(String who) {
+    return 'Die Bedingungen Ihrer Beschäftigung und Ihre Vergütung. $who';
+  }
+
+  @override
+  String accessRulePersonal(String who) {
+    return 'Ihre Adresse, Ihre Kontaktdaten oder Ihr Geburtstag. $who';
+  }
 
   @override
   String get accessRuleReservations =>
@@ -33530,6 +33565,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupHomeZone => 'Standard-Lagerzone';
 
   @override
+  String get itemGroupItemUnnamed => 'Ein Artikel';
+
+  @override
   String get itemGroupKeyColour => 'Farbe der Schnelltaste (#rrggbb)';
 
   @override
@@ -33611,6 +33649,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Untergruppe kann keine Untergruppen haben.';
 
   @override
+  String get itemGroupReasonDimension =>
+      'seine Packungen zählen in einer anderen Art von Einheit';
+
+  @override
   String get itemGroupReasonGroupUnknown => 'Diese Gruppe gibt es nicht.';
 
   @override
@@ -33633,6 +33675,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für diese Einstellung gibt es keinen eigenen Wert.';
 
   @override
+  String get itemGroupReasonOther =>
+      'der Server nennt keinen Grund, den diese Version kennt';
+
+  @override
+  String get itemGroupReasonTagPerPiece =>
+      'er hat ein Tag je Stück und braucht dafür die Verfolgung je Stück';
+
+  @override
   String get itemGroupReceiveFactor =>
       'Eine Wareneingangseinheit ergibt (der Lagereinheit)';
 
@@ -33652,6 +33702,48 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupRoundingNone => 'Keine Rundung';
 
   @override
+  String itemGroupRowCannot(String subject, String reason) {
+    return '$subject kann sich nicht ändern: $reason';
+  }
+
+  @override
+  String itemGroupRowChangesHidden(String subject) {
+    return '$subject ändert sich; den Wert sieht nur, wer die Finanzen sehen darf';
+  }
+
+  @override
+  String itemGroupRowKeeps(String subject, String value) {
+    return '$subject behält den eigenen Wert: $value';
+  }
+
+  @override
+  String itemGroupRowKeepsHidden(String subject) {
+    return '$subject behält den eigenen Wert';
+  }
+
+  @override
+  String itemGroupRowsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'und $count weitere',
+      one: 'und 1 weiterer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemGroupRowsShowAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $count anzeigen',
+      one: '1 anzeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get itemGroupSaleFactor =>
       'Was eine davon in der Lagereinheit ergibt (Verkauf)';
 
@@ -33669,14 +33761,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupSetOwn => 'Eigene festlegen';
-
-  @override
-  String itemGroupSkippedLine(String item, String parameter, String reason) {
-    return '$item: $parameter ($reason)';
-  }
-
-  @override
-  String get itemGroupSkippedTitle => 'Nicht erreicht';
 
   @override
   String get itemGroupSoldByWeight => 'Nach Gewicht verkauft';
@@ -71359,6 +71443,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String stockItemGroupFinances(String services, String finances) {
     return 'Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „$services“ und „$finances“ darf, kann sie wählen.';
   }
+
+  @override
+  String stockItemGroupMoveChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Der Wechsel der Gruppe ändert $count Einstellungen.',
+      one: 'Der Wechsel der Gruppe ändert 1 Einstellung.',
+      zero: 'Der Wechsel der Gruppe ändert keine Einstellung.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockItemGroupMoveShow => 'Zeigen, was sich ändert';
 
   @override
   String stockItemGroupMoved(String group) {

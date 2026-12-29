@@ -116,8 +116,12 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
         _put();
       });
 
+  /// What the preview of a move to a group answers; null changes nothing.
+  GroupAssigned Function(String? groupId)? moveOf;
+
   @override
   Future<GroupAssigned> assign(String workspaceId, {required String requestId, required String itemId, required int expectedRevision, required String? groupId, bool apply = true}) async {
+    if (!apply) return moveOf?.call(groupId) ?? const GroupAssigned(applied: false, affected: 0, skipped: [], unchanged: false);
     _once('group', requestId, '$groupId', expectedRevision, () {
       group = groupId;
       _put(tracking: groupId == null ? null : 'lot');

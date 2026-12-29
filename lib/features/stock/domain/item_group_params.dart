@@ -90,8 +90,10 @@ const itemPriceRoundingNone = 'none';
 /// Why an item was skipped by a group's move (`item_group_assign_v1`).
 enum ItemGroupSkipReason {
   hasMovements('has_movements'),
+  tagsNeedSerial('per_unit_needs_serial'),
+  otherDimension('dimension_mismatch'),
 
-  /// A reason a newer server sent: shown as it was sent.
+  /// A reason a newer server sent.
   unknown('');
 
   const ItemGroupSkipReason(this.wire);

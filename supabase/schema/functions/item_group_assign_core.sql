@@ -24,6 +24,7 @@ declare
   v_skipped jsonb := '[]'::jsonb;
   v_result jsonb;
   v_pre_group uuid;
+  v_rows jsonb[] := array[]::jsonb[];
 begin
   select s.group_id into v_pre_group from public.services s where s.id = p_item_id and s.workspace_id = p_workspace_id;
   perform public.item_group_lock(array[v_pre_group, p_group_id], false);
@@ -71,15 +72,25 @@ begin
         -- a move that would write what an item sells for needs the finances, as setting it does
         perform public.item_group_finance_guard(p_workspace_id, array[v_param]);
         v_reason := public.item_apply_stored(i.id, v_param, v_after);
+        if p_dry then
+          v_rows := v_rows || public.item_group_preview_row(i, v_param, case when v_reason is null then 'changes' else 'cannot' end,
+                                                            array[to_jsonb(i)], v_lv_after, v_reason);
+        end if;
         if v_reason is null then
           v_aff := v_aff + 1;
         else
           v_skip := v_skip + 1;
-          v_skipped := v_skipped || jsonb_build_object('item_id', i.id, 'parameter', v_param, 'reason', v_reason);
+          v_skipped := v_skipped || (jsonb_build_object('item_id', i.id, 'parameter', v_param, 'reason', v_reason)
+            || case when p_dry then jsonb_build_object('item', i.name) else '{}'::jsonb end);
         end if;
+      elsif p_dry and v_param = any (i.group_overrides) and v_after is not null and v_after is distinct from v_before then
+        v_rows := v_rows || public.item_group_preview_row(i, v_param, 'keeps_own', array[to_jsonb(i)], v_lv_after, null);
       end if;
     elsif (to_jsonb(i) -> v_param is null or to_jsonb(i) -> v_param = 'null'::jsonb) and v_after is distinct from v_before then
+      if p_dry then v_rows := v_rows || public.item_group_preview_row(i, v_param, 'changes', v_lv_before, v_lv_after, null); end if;
       v_aff := v_aff + 1;
+    elsif p_dry and v_after is distinct from v_before then
+      v_rows := v_rows || public.item_group_preview_row(i, v_param, 'keeps_own', array[to_jsonb(i)], v_lv_after, null);
     end if;
   end loop;
   update public.services set group_id = p_group_id, stock_revision = stock_revision + 1,
@@ -91,6 +102,7 @@ begin
   v_result := jsonb_build_object('item_id', i.id, 'revision', i.stock_revision, 'group_id', p_group_id,
     'applied', not p_dry, 'affected', v_aff, 'skipped', v_skipped);
   if p_dry then
+    v_result := v_result || public.item_group_preview_rows(p_workspace_id, v_rows);
     raise exception 'preview' using errcode = 'DKGZZ', detail = v_result::text;
   end if;
   return v_result;

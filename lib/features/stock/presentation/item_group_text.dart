@@ -91,5 +91,7 @@ String _proposalText(AppLocalizations l10n, ItemGroup g, String p) => switch (p)
 /// What a skipped item's reason says.
 String itemGroupReasonText(AppLocalizations l10n, String reason) => switch (ItemGroupSkipReason.of(reason)) {
   ItemGroupSkipReason.hasMovements => l10n.itemGroupReasonHasMovements,
-  ItemGroupSkipReason.unknown => reason,
+  ItemGroupSkipReason.tagsNeedSerial => l10n.itemGroupReasonTagPerPiece,
+  ItemGroupSkipReason.otherDimension => l10n.itemGroupReasonDimension,
+  ItemGroupSkipReason.unknown => l10n.itemGroupReasonOther,
 };

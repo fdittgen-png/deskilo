@@ -107,7 +107,40 @@
   "absenceWithdraw": "Zurückziehen",
   "absenceWithdrawLead": "Sie fehlen an diesen Tagen nicht mehr.",
   "absenceWithdrawn": "Es ist zurückgezogen.",
+  "accessAssistants": "Assistenten und verbundene Apps",
+  "@accessAssistants": {
+    "description": "a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected"
+  },
+  "accessAssistantsHint": "Sehen Sie, welche Sie verbunden haben.",
+  "@accessAssistantsHint": {
+    "description": "under the line that opens the page of assistants and connected apps"
+  },
+  "accessBesidesYou": "Außer Ihnen: {people}.",
+  "@accessBesidesYou": {
+    "description": "under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKindClientRecords": "Kundenakten",
+  "@accessKindClientRecords": {
+    "description": "title of a line in the panel Who can see my data: the records kept about the reader as a client"
+  },
   "accessKindNegotiations": "Preisverhandlungen",
+  "accessKindOutside": "Abrechnungsunterlagen: erteilter Zugang",
+  "@accessKindOutside": {
+    "description": "title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own"
+  },
+  "accessKindPay": "Beschäftigung und Vergütung",
+  "@accessKindPay": {
+    "description": "title of a line in the panel Who can see my data: employment and pay"
+  },
+  "accessKindPersonal": "Persönliche Angaben",
+  "@accessKindPersonal": {
+    "description": "title of a line in the panel Who can see my data: address, contact details, birthday"
+  },
   "accessKindProfile": "Ihr Profil",
   "@accessKindProfile": {
     "description": "#914 managed profile access: accessKindProfile"
@@ -135,22 +168,22 @@
   "@accessLogTitle": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessNobodyElse": "niemand sonst",
-  "@accessNobodyElse": {
-    "description": "#718/#719 - calendar hub"
+  "accessOnlyYou": "Nur Sie.",
+  "@accessOnlyYou": {
+    "description": "under a kind of data in the panel Who can see my data: nobody but the reader can read it"
+  },
+  "accessRuleClientRecords": "Die Akten, die über Sie als Kunde geführt werden. {who} Ein späterer Termin kann jemanden hinzufügen.",
+  "@accessRuleClientRecords": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleEvents": "Sie, das handelnde Mitglied und die Admins.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
-  },
-  "accessRuleFinances": "Sie und die mit der Finanz-Berechtigung: {people}.",
-  "@accessRuleFinances": {
-    "description": "#718/#719 - calendar hub",
-    "placeholders": {
-      "people": {
-        "type": "String"
-      }
-    }
   },
   "accessRuleManagedProfile": "Solange dieses Profil für Sie verwaltet wurde: {people}. Jede Einsicht und jede Änderung durch eine dieser Personen steht unten.",
   "@accessRuleManagedProfile": {
@@ -165,10 +198,33 @@
   "@accessRuleMessages": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessRuleNegotiations": "Sie, die Inhaber und die Finanz-Admins: {people}. Jeder Zugriff durch jemand anderen steht unten im Protokoll.",
-  "accessRuleReminders": "Nur Sie.",
-  "@accessRuleReminders": {
-    "description": "#718/#719 - calendar hub"
+  "accessRuleNegotiations": "{who} Jeder Zugriff durch jemand anderen steht unten im Protokoll.",
+  "accessRuleOutside": "Zugang zu Ihren Abrechnungsunterlagen haben erhalten: {people}.",
+  "@accessRuleOutside": {
+    "description": "the people who were given access to the reader's billing documents, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePay": "Die Bedingungen Ihrer Beschäftigung und Ihre Vergütung. {who}",
+  "@accessRulePay": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePersonal": "Ihre Adresse, Ihre Kontaktdaten oder Ihr Geburtstag. {who}",
+  "@accessRulePersonal": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleReservations": "Jedes Mitglied des Bereichs — der Plan zeigt allen die Belegung.",
   "@accessRuleReservations": {
@@ -17253,6 +17309,7 @@
   "@itemGroupHomeZone": {
     "description": "#4361 G12 proposals: the home zone a group proposes to an item"
   },
+  "itemGroupItemUnnamed": "Ein Artikel",
   "itemGroupKeyColour": "Farbe der Schnelltaste (#rrggbb)",
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
@@ -17292,12 +17349,15 @@
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
   },
   "itemGroupReasonDepth": "Eine Untergruppe kann keine Untergruppen haben.",
+  "itemGroupReasonDimension": "seine Packungen zählen in einer anderen Art von Einheit",
   "itemGroupReasonGroupUnknown": "Diese Gruppe gibt es nicht.",
   "itemGroupReasonHasMovements": "es hat schon Bewegungen",
   "itemGroupReasonHasSubgroups": "Diese Gruppe hat Untergruppen: Löschen Sie sie zuerst.",
   "itemGroupReasonInUse": "Diese Gruppe wird von Artikeln verwendet: Verschieben Sie sie zuerst.",
   "itemGroupReasonNeedsSerial": "Tags pro Stück brauchen Nachverfolgung pro Stück.",
   "itemGroupReasonNotOverridable": "Für diese Einstellung gibt es keinen eigenen Wert.",
+  "itemGroupReasonOther": "der Server nennt keinen Grund, den diese Version kennt",
+  "itemGroupReasonTagPerPiece": "er hat ein Tag je Stück und braucht dafür die Verfolgung je Stück",
   "itemGroupReceiveFactor": "Eine Wareneingangseinheit ergibt (der Lagereinheit)",
   "@itemGroupReceiveFactor": {
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
@@ -17322,6 +17382,12 @@
   "@itemGroupRoundingNone": {
     "description": "#4361 G12 finance parameters of an item group"
   },
+  "itemGroupRowCannot": "{subject} kann sich nicht ändern: {reason}",
+  "itemGroupRowChangesHidden": "{subject} ändert sich; den Wert sieht nur, wer die Finanzen sehen darf",
+  "itemGroupRowKeeps": "{subject} behält den eigenen Wert: {value}",
+  "itemGroupRowKeepsHidden": "{subject} behält den eigenen Wert",
+  "itemGroupRowsMore": "{count, plural, one{und 1 weiterer} other{und {count} weitere}}",
+  "itemGroupRowsShowAll": "{count, plural, one{1 anzeigen} other{Alle {count} anzeigen}}",
   "itemGroupSaleFactor": "Was eine davon in der Lagereinheit ergibt (Verkauf)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
@@ -17346,8 +17412,6 @@
   "@itemGroupSetOwn": {
     "description": "#4479 an item takes its own unit against its group"
   },
-  "itemGroupSkippedLine": "{item}: {parameter} ({reason})",
-  "itemGroupSkippedTitle": "Nicht erreicht",
   "itemGroupSoldByWeight": "Nach Gewicht verkauft",
   "itemGroupSupply": "Leistungsart",
   "@itemGroupSupply": {
@@ -35093,6 +35157,8 @@
   "stockItemFormStockBy": "Einheit, Barcode, Heimatort, Verkaufseinheit und ob Sie ihn verkaufen oder einkaufen, ändert, wer die Berechtigung „{permission}“ hat.",
   "stockItemGone": "Diesen Artikel gibt es in diesem Unternehmen nicht mehr.",
   "stockItemGroupFinances": "Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „{services}“ und „{finances}“ darf, kann sie wählen.",
+  "stockItemGroupMoveChanges": "{count, plural, =0{Der Wechsel der Gruppe ändert keine Einstellung.} one{Der Wechsel der Gruppe ändert 1 Einstellung.} other{Der Wechsel der Gruppe ändert {count} Einstellungen.}}",
+  "stockItemGroupMoveShow": "Zeigen, was sich ändert",
   "stockItemGroupMoved": "„{group}“ wurde inzwischen geändert oder gelöscht. Es wurde nichts gespeichert. Ihre Eingaben sind noch da, die Werte der Gruppe wurden neu gelesen. Prüfen Sie sie und speichern Sie noch einmal.",
   "stockItemGroupOnly": "Nur in der Gruppe festgelegt: {values}",
   "stockItemGroupRateGone": "Der Mehrwertsteuersatz, den dieser Artikel aus seiner Gruppe übernimmt, wird nicht mehr verwendet. Wählen Sie hier einen Satz oder ändern Sie ihn in der Gruppe.",

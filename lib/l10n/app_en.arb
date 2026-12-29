@@ -385,9 +385,42 @@
   "@absenceWithdrawn": {
     "description": "after withdrawing"
   },
+  "accessAssistants": "Assistants and connected apps",
+  "@accessAssistants": {
+    "description": "a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected"
+  },
+  "accessAssistantsHint": "See the ones you have connected.",
+  "@accessAssistantsHint": {
+    "description": "under the line that opens the page of assistants and connected apps"
+  },
+  "accessBesidesYou": "Besides you: {people}.",
+  "@accessBesidesYou": {
+    "description": "under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name",
+    "placeholders": {
+      "people": {
+        "type": "String"
+      }
+    }
+  },
+  "accessKindClientRecords": "Client records",
+  "@accessKindClientRecords": {
+    "description": "title of a line in the panel Who can see my data: the records kept about the reader as a client"
+  },
   "accessKindNegotiations": "Price negotiations",
   "@accessKindNegotiations": {
     "description": "Shown as a title in access sheet (calendar), and 1 other place."
+  },
+  "accessKindOutside": "Billing documents: access given",
+  "@accessKindOutside": {
+    "description": "title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own"
+  },
+  "accessKindPay": "Employment and pay",
+  "@accessKindPay": {
+    "description": "title of a line in the panel Who can see my data: employment and pay"
+  },
+  "accessKindPersonal": "Personal details",
+  "@accessKindPersonal": {
+    "description": "title of a line in the panel Who can see my data: address, contact details, birthday"
   },
   "accessKindProfile": "your profile",
   "@accessKindProfile": {
@@ -416,22 +449,22 @@
   "@accessLogTitle": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessNobodyElse": "nobody else",
-  "@accessNobodyElse": {
-    "description": "#718/#719 - calendar hub"
+  "accessOnlyYou": "Only you.",
+  "@accessOnlyYou": {
+    "description": "under a kind of data in the panel Who can see my data: nobody but the reader can read it"
+  },
+  "accessRuleClientRecords": "The records kept about you as a client. {who} A later appointment can add somebody.",
+  "@accessRuleClientRecords": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleEvents": "You, the member who acted, and the admins.",
   "@accessRuleEvents": {
     "description": "#718/#719 - calendar hub"
-  },
-  "accessRuleFinances": "You, and those with the finance permission: {people}.",
-  "@accessRuleFinances": {
-    "description": "#718/#719 - calendar hub",
-    "placeholders": {
-      "people": {
-        "type": "String"
-      }
-    }
   },
   "accessRuleManagedProfile": "While this profile was managed for you: {people}. Every time one of them opened or changed it is on the record below.",
   "@accessRuleManagedProfile": {
@@ -446,18 +479,41 @@
   "@accessRuleMessages": {
     "description": "#718/#719 - calendar hub"
   },
-  "accessRuleNegotiations": "You, the owners and the finance admins: {people}. Every read by someone else is on the record below.",
+  "accessRuleNegotiations": "{who} Every read by someone else is on the record below.",
   "@accessRuleNegotiations": {
     "description": "Shown as the line under a title in access sheet (calendar). Placeholders: {people} (String).",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRuleOutside": "Given access to your billing documents: {people}.",
+  "@accessRuleOutside": {
+    "description": "the people who were given access to the reader's billing documents, by name",
     "placeholders": {
       "people": {
         "type": "String"
       }
     }
   },
-  "accessRuleReminders": "Only you.",
-  "@accessRuleReminders": {
-    "description": "#718/#719 - calendar hub"
+  "accessRulePay": "The terms of your employment and your pay. {who}",
+  "@accessRulePay": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "accessRulePersonal": "Your address, contact details or birthday. {who}",
+  "@accessRulePersonal": {
+    "description": "what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)",
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
   },
   "accessRuleReservations": "Every member of the workspace — the floor plan shows occupancy to everyone.",
   "@accessRuleReservations": {
@@ -44048,6 +44104,10 @@
   "@itemGroupHomeZone": {
     "description": "#4361 G12 proposals: the home zone a group proposes to an item"
   },
+  "itemGroupItemUnnamed": "An item",
+  "@itemGroupItemUnnamed": {
+    "description": "An item whose name the server did not send."
+  },
   "itemGroupKeyColour": "Quick-key colour (#rrggbb)",
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
@@ -44134,6 +44194,10 @@
   "@itemGroupReasonDepth": {
     "description": "#4361 G12 item groups: itemGroupReasonDepth"
   },
+  "itemGroupReasonDimension": "its packs are counted in another kind of unit",
+  "@itemGroupReasonDimension": {
+    "description": "Why an item cannot change: stands after a colon."
+  },
   "itemGroupReasonGroupUnknown": "This group does not exist.",
   "@itemGroupReasonGroupUnknown": {
     "description": "#4361 G12 item groups: itemGroupReasonGroupUnknown"
@@ -44157,6 +44221,14 @@
   "itemGroupReasonNotOverridable": "This setting cannot be given its own value.",
   "@itemGroupReasonNotOverridable": {
     "description": "#4361 G12 item groups: itemGroupReasonNotOverridable"
+  },
+  "itemGroupReasonOther": "the server gave no reason this version knows",
+  "@itemGroupReasonOther": {
+    "description": "Why an item cannot change, for a reason of a newer server: stands after a colon."
+  },
+  "itemGroupReasonTagPerPiece": "it has a tag per piece, which needs tracking by piece",
+  "@itemGroupReasonTagPerPiece": {
+    "description": "Why an item cannot change: stands after a colon."
   },
   "itemGroupReceiveFactor": "One received unit makes (of the inventory unit)",
   "@itemGroupReceiveFactor": {
@@ -44182,6 +44254,66 @@
   "@itemGroupRoundingNone": {
     "description": "#4361 G12 finance parameters of an item group"
   },
+  "itemGroupRowCannot": "{subject} cannot change: {reason}",
+  "@itemGroupRowCannot": {
+    "description": "An item (or a setting) the change cannot reach, and why.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowChangesHidden": "{subject} changes; the value is shown only to people who may see the finances",
+  "@itemGroupRowChangesHidden": {
+    "description": "An item (or a setting) that changes, without the values, for whoever may not see the finances.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowKeeps": "{subject} keeps its own: {value}",
+  "@itemGroupRowKeeps": {
+    "description": "An item (or a setting) that keeps its own value although the group changes.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowKeepsHidden": "{subject} keeps its own value",
+  "@itemGroupRowKeepsHidden": {
+    "description": "The same without the value, for whoever may not see the finances.",
+    "placeholders": {
+      "subject": {
+        "type": "String"
+      }
+    }
+  },
+  "itemGroupRowsMore": "{count, plural, one{and 1 more} other{and {count} more}}",
+  "@itemGroupRowsMore": {
+    "description": "How many items a long list does not name.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "itemGroupRowsShowAll": "{count, plural, one{Show 1} other{Show all {count}}}",
+  "@itemGroupRowsShowAll": {
+    "description": "The button that opens the whole list of items of one setting.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "itemGroupSaleFactor": "What one of it makes of the inventory unit (sale)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
@@ -44205,25 +44337,6 @@
   "itemGroupSetOwn": "Set its own",
   "@itemGroupSetOwn": {
     "description": "#4479 an item takes its own unit against its group"
-  },
-  "itemGroupSkippedLine": "{item}: {parameter} ({reason})",
-  "@itemGroupSkippedLine": {
-    "description": "#4361 G12 item groups: itemGroupSkippedLine",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      },
-      "parameter": {
-        "type": "String"
-      },
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
-  "itemGroupSkippedTitle": "Not reached",
-  "@itemGroupSkippedTitle": {
-    "description": "#4361 G12 item groups: itemGroupSkippedTitle"
   },
   "itemGroupSoldByWeight": "Sold by weight",
   "@itemGroupSoldByWeight": {
@@ -92688,6 +92801,19 @@
         "example": "View finances"
       }
     }
+  },
+  "stockItemGroupMoveChanges": "{count, plural, =0{Changing the group changes no setting.} one{Changing the group changes 1 setting.} other{Changing the group changes {count} settings.}}",
+  "@stockItemGroupMoveChanges": {
+    "description": "In the form of a stored item, under the group: how many settings the change of its group changes.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "stockItemGroupMoveShow": "Show what changes",
+  "@stockItemGroupMoveShow": {
+    "description": "Opens the list of the settings the move to another group changes."
   },
   "stockItemGroupMoved": "“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.",
   "@stockItemGroupMoved": {

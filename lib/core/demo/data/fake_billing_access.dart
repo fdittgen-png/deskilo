@@ -128,6 +128,16 @@ class FakeBillingAccessRepository implements BillingAccessRepository {
         (workspaceId: r.workspaceId, subjectId: r.subjectId),
   ];
 
+  /// The names of the accounts other than the one looking that read the billing documents of [subjectId] now.
+  List<String> holdersOf(String workspaceId, String subjectId) => [
+    for (final id in {
+      for (final r in _rows)
+        if (r.workspaceId == workspaceId && r.subjectId == subjectId && r.revokedAt == null && r.principal != account)
+          ?r.principal,
+    })
+      accountNameOf(id),
+  ]..sort();
+
   /// Every grant the account [userId] accepted, given back or not, with the business it belongs to.
   List<({String workspaceId, BillingAccessGrant grant})> acceptedBy(String userId) => [
     for (final r in _rows)
