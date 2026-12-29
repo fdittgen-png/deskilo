@@ -28864,6 +28864,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get instanceBundleUnusable =>
+      'Cette installation de l’application est incomplète : le fichier avec lequel elle installe et contrôle un serveur appartient à une autre version. Installez la version la plus récente de l’application, puis réessayez.';
+
+  @override
   String get instanceBusinessesClosed =>
       'Le serveur est fermé : personne ne peut y créer une entreprise.';
 

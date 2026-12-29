@@ -14552,6 +14552,7 @@
   "instanceBlock": "Bloquear",
   "instanceBlockerNoAdmin": "un administrador de la base",
   "instanceBlockersList": "Todavía falta: {blockers}",
+  "instanceBundleUnusable": "Esta instalación de la aplicación está incompleta: el archivo con el que configura y comprueba un servidor pertenece a otra versión. Instale la versión más reciente de la aplicación y vuelva a intentarlo.",
   "instanceBusinessesClosed": "El servidor está cerrado: nadie puede crear una empresa aquí.",
   "instanceBusinessesFull": "El servidor está lleno: nadie puede crear una empresa aquí.",
   "instanceBusinessesOf": "{businesses} de {limit, plural, one{{limit} empresa} other{{limit} empresas}}",

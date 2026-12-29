@@ -250,6 +250,10 @@ platform :ios do
       include_symbols: true,
       include_bitcode: false,
     )
+
+    # No upload of an app without the file that sets up a server, or with an
+    # old one. `sh` works in ios/fastlane, the check in the root.
+    sh("cd ../.. && dart run tool/check_packaged_bundle.dart build/ios/ipa/Runner.ipa")
   end
 
   desc "Upload build/ios/ipa/Runner.ipa to TestFlight (internal testers,"

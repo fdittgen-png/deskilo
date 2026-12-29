@@ -256,6 +256,11 @@ jobs:
           fi
           node tool/web/demo_smoke.mjs
 
+      - name: Check the file that sets up a server in this package
+        # An older commit has no such script.
+        if: env.WEB_REQUIRED == 'true' && hashFiles('tool/check_packaged_bundle.dart') != ''
+        run: dart run tool/check_packaged_bundle.dart build/web
+
       - uses: actions/upload-artifact@v7
         if: env.WEB_REQUIRED == 'true'
         with:

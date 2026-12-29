@@ -192,5 +192,6 @@
   "instanceDoctorRun": "Lancer le contrôle de sécurité",
   "instanceDoctorProtected": "Protégé",
   "instanceDoctorAttention": "Attention requise",
-  "instanceDoctorPassed": "{count, plural, one{{count} contrôle réussi} other{{count} contrôles réussis}}"
+  "instanceDoctorPassed": "{count, plural, one{{count} contrôle réussi} other{{count} contrôles réussis}}",
+  "instanceBundleUnusable": "Cette installation de l’application est incomplète : le fichier avec lequel elle installe et contrôle un serveur appartient à une autre version. Installez la version la plus récente de l’application, puis réessayez."
 }

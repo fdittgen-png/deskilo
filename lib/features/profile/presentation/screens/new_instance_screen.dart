@@ -27,6 +27,7 @@ import '../../../../core/ui/wizard_scaffold.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../auth/providers/sign_out.dart';
 import '../../../workspace/providers/workspace_providers.dart';
+import '../instance_failure_text.dart';
 import '../widgets/instance_done_step.dart';
 import '../widgets/instance_enrol_step.dart';
 import '../widgets/instance_existing_projects.dart';
@@ -133,7 +134,7 @@ class _NewInstanceScreenState extends ConsumerState<NewInstanceScreen> {
       }
     } on Object catch (e, st) {
       TraceLogger.instance.error('instance', '$what failed', error: e, stackTrace: st);
-      if (mounted) setState(() => _error = '$e');
+      if (mounted) setState(() => _error = instanceFailureText(context.l10n, e));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

@@ -1,7 +1,7 @@
 name: deskilo_asset_gzip
 description: >-
-  A Flutter asset transformer that gzips an asset at build time,
-  deterministically (#3102). The repository keeps the plain file.
+  A Flutter asset transformer that makes the file that sets up a server from
+  supabase/ and packs it, with the same bytes on every system.
 publish_to: none
 version: 1.0.0
 
