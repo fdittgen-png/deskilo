@@ -83,8 +83,8 @@ returns jsonb language sql stable security definer set search_path to 'public' a
                             'rows_left', greatest(coalesce(array_length(p_rows, 1), 0) - 200, 0));
 $fn$;
 
-revoke all on function public.item_group_preview_row(public.services, text, text, jsonb[], jsonb[], text) from public, anon, authenticated;
-revoke all on function public.item_group_preview_rows(uuid, jsonb[]) from public, anon, authenticated;
+revoke execute on function public.item_group_preview_row(public.services, text, text, jsonb[], jsonb[], text) from public, anon, authenticated;
+revoke execute on function public.item_group_preview_rows(uuid, jsonb[]) from public, anon, authenticated;
 
 select pg_temp.patch('public.item_group_save_core(uuid, uuid, uuid, uuid, integer, jsonb, jsonb, boolean)', array[
   array['  v_pre_parent uuid;
@@ -114,10 +114,12 @@ select pg_temp.patch('public.item_group_save_core(uuid, uuid, uuid, uuid, intege
 ', '        elsif v_after is distinct from v_before then
           if p_dry then v_rows := v_rows || public.item_group_preview_row(i, v_param, ''changes'', v_lv_before, v_lv_after, null); end if;
 '],
-  array['  if p_dry then
-    raise exception ''preview''', '  if p_dry then
+  array['''skipped'', v_skipped);
+  if p_dry then
+', '''skipped'', v_skipped);
+  if p_dry then
     v_result := v_result || public.item_group_preview_rows(p_workspace_id, v_rows);
-    raise exception ''preview''']
+']
 ]);
 
 select pg_temp.patch('public.item_group_assign_core(uuid, uuid, uuid, uuid, integer, uuid, boolean)', array[
@@ -149,8 +151,12 @@ select pg_temp.patch('public.item_group_assign_core(uuid, uuid, uuid, uuid, inte
     elsif p_dry and v_after is distinct from v_before then
       v_rows := v_rows || public.item_group_preview_row(i, v_param, ''keeps_own'', array[to_jsonb(i)], v_lv_after, null);
 '],
-  array['  if p_dry then
-    raise exception ''preview''', '  if p_dry then
+  array['''skipped'', v_skipped);
+  if p_dry then
+', '''skipped'', v_skipped);
+  if p_dry then
     v_result := v_result || public.item_group_preview_rows(p_workspace_id, v_rows);
-    raise exception ''preview''']
+']
 ]);
+
+select public.set_deskilo_schema_version(1519);

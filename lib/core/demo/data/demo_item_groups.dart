@@ -100,7 +100,11 @@ class DemoItemGroups implements ItemGroups {
     final change = _checked(groupId, expectedRevision, body.toJson(), old);
     final reached = old == null ? const <String>[] : _itemsOf(groupId);
     final effect = await _effectOf(old, change.parentId, change.changes, change.next, reached);
-    final skipped = [for (final r in effect.rows) if (r.effect == ItemGroupEffect.cannot) SkippedItem(itemId: r.itemId, parameter: r.parameter, reason: r.reason!)];
+    final skipped = [
+      for (final r in effect.rows)
+        if (r.effect == ItemGroupEffect.cannot)
+          SkippedItem(itemId: r.itemId, parameter: r.parameter, reason: r.reason!),
+    ];
     final revision = (old?.revision ?? 0) + 1;
     final result = GroupSaved(groupId: groupId, revision: revision, created: old == null, applied: apply, items: reached.length, impact: effect.impact, skipped: skipped, rows: apply ? const [] : effect.rows);
     if (!apply) return result;
@@ -148,37 +152,59 @@ class DemoItemGroups implements ItemGroups {
 
   /// What the change of the group reaches, per changed setting, counted from its lines as the server counts them. A group
   /// that moves under another parent may change every setting.
-  Future<({Map<String, GroupImpact> impact, List<GroupPreviewRow> rows})> _effectOf(_Group? old, String? parentId, Map<String, Object?> changes, Map<String, Object?> next, List<String> reached) async {
+  Future<({Map<String, GroupImpact> impact, List<GroupPreviewRow> rows})> _effectOf(
+    _Group? old,
+    String? parentId,
+    Map<String, Object?> changes,
+    Map<String, Object?> next,
+    List<String> reached,
+  ) async {
     final moved = old != null && old.parentId != parentId;
     // a proposal reaches no item: it is copied into a new one, never inherited
-    final params = [for (final k in _params) if (moved || (changes.containsKey(k) && old?.params[k] != changes[k])) k];
+    bool said(String k) => changes.containsKey(k) && old?.params[k] != changes[k];
+    final params = [for (final k in _params) if (moved || said(k)) k];
     final saved = (parent: old?.parentId, params: Map<String, Object?>.of(old?.params ?? const {}));
     final rows = await _linesOf(reached, params, change: () => old
       ?..parentId = parentId
       ..setParams(next), undo: () => old
       ?..parentId = saved.parent
       ..setParams(saved.params));
-    int count(String parameter, ItemGroupEffect effect) => rows.where((r) => r.parameter == parameter && r.effect == effect).length;
-    return (
-      impact: {for (final k in params) k: GroupImpact(affected: count(k, ItemGroupEffect.changes), keptOwn: count(k, ItemGroupEffect.keepsOwn), skipped: count(k, ItemGroupEffect.cannot))},
-      rows: rows,
+    int count(String k, ItemGroupEffect effect) =>
+        rows.where((r) => r.parameter == k && r.effect == effect).length;
+    GroupImpact counted(String k) => GroupImpact(
+      affected: count(k, ItemGroupEffect.changes),
+      keptOwn: count(k, ItemGroupEffect.keepsOwn),
+      skipped: count(k, ItemGroupEffect.cannot),
     );
+    return (impact: {for (final k in params) k: counted(k)}, rows: rows);
   }
 
   /// The settings a group writes into its items; the others are read through it.
   static const _stored = {'tracking', 'shelf_life_days', 'inventory_unit', 'supply_class'};
 
-  /// What a [change] does to the [params] of [items], a line for each that is concerned, in the order the server names them:
-  /// what cannot change, what changes, what keeps its own, each by the item's name. The change is taken back by [undo].
-  Future<List<GroupPreviewRow>> _linesOf(List<String> items, Iterable<String> params, {required void Function() change, required void Function() undo}) async {
+  /// What a [change] does to the [params] of [items], a line for each that is concerned, in the order the server names
+  /// them: what cannot change, what changes, what keeps its own, each by the item's name. [undo] takes the change back.
+  Future<List<GroupPreviewRow>> _linesOf(
+    List<String> items,
+    Iterable<String> params, {
+    required void Function() change,
+    required void Function() undo,
+  }) async {
     final configs = {for (final item in items) item: await _config.item(_workspaceId, item)};
     final names = await _namesOf?.call() ?? const <String, String>{};
-    Map<(String, String), Object?> given() => {for (final item in items) for (final p in params) (item, p): _shown(p, (q) => _fromGroup(item, q)?.value, names)};
+    Map<(String, String), Object?> given() => {
+      for (final item in items)
+        for (final p in params) (item, p): _shown(p, (q) => _fromGroup(item, q)?.value, names),
+    };
     final before = given();
     change();
     final after = given();
     undo();
-    final rows = [for (final item in items) for (final p in params) ?_lineOf((item: item, config: configs[item], names: names), p, before[(item, p)], after[(item, p)])];
+    final rows = [
+      for (final item in items)
+        for (final p in params)
+          ?_lineOf((item: item, config: configs[item], names: names), p, before[(item, p)], after[(item, p)]),
+    ];
     const order = [ItemGroupEffect.cannot, ItemGroupEffect.changes, ItemGroupEffect.keepsOwn];
     final place = {for (final (n, r) in rows.indexed) r: n};
     return rows..sort((a, b) {
@@ -189,13 +215,27 @@ class DemoItemGroups implements ItemGroups {
   }
 
   /// What happens to [parameter] of one item whose group gives [now] instead of [was]; null where nothing does.
-  GroupPreviewRow? _lineOf(({String item, StockItemConfig? config, Map<String, String> names}) of, String parameter, Object? was, Object? now) {
+  GroupPreviewRow? _lineOf(
+    ({String item, StockItemConfig? config, Map<String, String> names}) of,
+    String parameter,
+    Object? was,
+    Object? now,
+  ) {
     // what a group no longer says stays in the item where it was written into it
     if ('$was' == '$now' || (now == null && _stored.contains(parameter))) return null;
-    GroupPreviewRow line(ItemGroupEffect effect, Object? held, [String? reason]) =>
-        GroupPreviewRow(itemId: of.item, item: of.names[of.item], parameter: parameter, effect: effect, oldValue: held, newValue: now, reason: reason);
+    GroupPreviewRow line(ItemGroupEffect effect, Object? held, [String? reason]) => GroupPreviewRow(
+      itemId: of.item,
+      item: of.names[of.item],
+      parameter: parameter,
+      effect: effect,
+      oldValue: held,
+      newValue: now,
+      reason: reason,
+    );
     final own = _own[of.item];
-    if (own?.containsKey(parameter) ?? false) return line(ItemGroupEffect.keepsOwn, _shown(parameter, (q) => own?[q], of.names));
+    if (own?.containsKey(parameter) ?? false) {
+      return line(ItemGroupEffect.keepsOwn, _shown(parameter, (q) => own?[q], of.names));
+    }
     final held = switch (parameter) {
       'tracking' => of.config?.tracking,
       'inventory_unit' => of.config?.inventoryUnit,
@@ -204,7 +244,9 @@ class DemoItemGroups implements ItemGroups {
     };
     if (!_countsGoods.contains(parameter)) return line(ItemGroupEffect.changes, was ?? held);
     if ('$held' == '$now') return null;
-    return _hasMoved(of.item, of.config) ? line(ItemGroupEffect.cannot, held, ItemGroupSkipReason.hasMovements.wire) : line(ItemGroupEffect.changes, was ?? held);
+    return _hasMoved(of.item, of.config)
+        ? line(ItemGroupEffect.cannot, held, ItemGroupSkipReason.hasMovements.wire)
+        : line(ItemGroupEffect.changes, was ?? held);
   }
 
   /// How goods are counted and told apart: fixed once they moved.
@@ -216,7 +258,8 @@ class DemoItemGroups implements ItemGroups {
     return (config?.hasMovements ?? false) || (commands is DemoStockConfigCommands && commands.isFixed(item));
   }
 
-  /// The value [read] gives for [parameter] as the server sends it in a preview: an id with its name, a factor as one number.
+  /// The value [read] gives for [parameter] as the server sends it in a preview: an id with its name, a factor as one
+  /// number.
   static Object? _shown(String parameter, Object? Function(String parameter) read, Map<String, String> names) {
     final value = read(parameter);
     final half = RegExp(r'^(.*_factor)_(num|den)$').firstMatch(parameter);
@@ -281,7 +324,13 @@ class DemoItemGroups implements ItemGroups {
     if (apply) put(groupId);
     if (apply && groupId == null) _own.remove(itemId);
     if (apply && groupId != null) await _store(itemId);
-    return GroupAssigned(applied: apply, affected: rows.where((r) => r.effect == ItemGroupEffect.changes).length, skipped: const [], unchanged: false, rows: apply ? const [] : rows);
+    return GroupAssigned(
+      applied: apply,
+      affected: rows.where((r) => r.effect == ItemGroupEffect.changes).length,
+      skipped: const [],
+      unchanged: false,
+      rows: apply ? const [] : rows,
+    );
   }
 
   @override

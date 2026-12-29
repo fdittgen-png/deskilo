@@ -25,8 +25,8 @@ String _shownParameter(String parameter) => parameter.endsWith(_factorDen) ? par
 
 /// The [value] of [parameter] in a preview as a person reads it. An id or a unit arrives with its name; one without a name is
 /// said to be set, never shown as an id.
-String itemGroupPreviewValueText(AppLocalizations l10n, AppFormat format, String parameter, Object? value) => switch ((ItemGroupParam.of(parameter), value)) {
-  (_, {'code': final String code}) => lineUnitName(l10n, code: code, label: (value! as Map)['name'] as String?),
+String _valueText(AppLocalizations l10n, AppFormat format, String parameter, Object? value) => switch ((ItemGroupParam.of(parameter), value)) {
+  (_, {'code': final String code, 'name': final String? name}) => lineUnitName(l10n, code: code, label: name),
   (_, {'name': final String name, 'percent': final num percent}) => '$name (${ratePercentText(percent, locale: l10n.localeName)})',
   (_, {'name': final String name}) => name,
   (ItemGroupParam.tillCategory, _?) || (_, Map()) => l10n.itemGroupSet,
@@ -39,7 +39,7 @@ String itemGroupPreviewValueText(AppLocalizations l10n, AppFormat format, String
 
 /// One line of a preview in words; [subject] is the item, or the setting where only one item is meant.
 String itemGroupPreviewRowText(AppLocalizations l10n, AppFormat format, GroupPreviewRow row, String subject) {
-  String of(Object? value) => itemGroupPreviewValueText(l10n, format, row.parameter, value);
+  String of(Object? value) => _valueText(l10n, format, row.parameter, value);
   return switch (row.effect) {
     ItemGroupEffect.cannot => l10n.itemGroupRowCannot(subject, itemGroupReasonText(l10n, row.reason ?? '')),
     ItemGroupEffect.changes when row.hidden => l10n.itemGroupRowChangesHidden(subject),

@@ -2,9 +2,9 @@
 //
 // The form for goods with its uses and its group, opened over a server of one item: for the tests of the uses and of the group.
 import 'package:deskilo/features/stock/application/stock_item_save.dart';
+import 'package:deskilo/features/stock/application/stock_reads.dart';
 import 'package:deskilo/features/stock/data/stock_refusals.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
-import 'package:deskilo/features/stock/application/stock_reads.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';

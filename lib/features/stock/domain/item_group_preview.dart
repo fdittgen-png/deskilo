@@ -48,19 +48,23 @@ class GroupPreviewRow {
 
 /// The lines of the answer [json], in the server's order. A server from before the lines names those it could not reach.
 List<GroupPreviewRow> groupPreviewRows(Object? json) {
-  final answer = json! as Map;
-  final rows = answer['rows'] as List?;
+  final (named, raws) = switch (json) {
+    {'rows': final List<Object?> rows} => (true, rows),
+    {'skipped': final List<Object?> skipped} => (false, skipped),
+    _ => (true, const <Object?>[]),
+  };
+  Object? value(Object? raw, String key) => raw is Map ? raw[key] : null;
   return [
-    for (final raw in rows ?? answer['skipped'] as List? ?? const [])
+    for (final raw in raws)
       if (JsonReader.of(raw, context: 'item_group_preview') case final r)
-        if (rows == null ? ItemGroupEffect.cannot : ItemGroupEffect.of(r.stringOrNull('what')) case final effect?)
+        if (named ? ItemGroupEffect.of(r.stringOrNull('what')) : ItemGroupEffect.cannot case final effect?)
           GroupPreviewRow(
             itemId: r.stringOr('item_id'),
             item: r.stringOrNull('item'),
             parameter: r.string('parameter'),
             effect: effect,
-            oldValue: (raw as Map)['old'],
-            newValue: raw['new'],
+            oldValue: value(raw, 'old'),
+            newValue: value(raw, 'new'),
             reason: r.stringOrNull('reason'),
             hidden: r.boolOr('hidden', fallback: false),
           ),
