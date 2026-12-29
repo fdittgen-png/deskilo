@@ -21,6 +21,7 @@ begin
   exception when others then
     raise exception 'only admins may cancel outstanding amounts' using errcode = 'DKN01';
   end;
+  perform public.invoice_writeoff_waiting_refused(p_invoice_id);
   select * into v_match from public.invoice_matches
     where invoice_id = p_invoice_id;
   if v_match.invoice_id is null or v_match.status <> 'confirmed'

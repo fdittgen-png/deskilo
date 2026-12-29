@@ -57,7 +57,7 @@ begin
   if (v_state ->> 'collectible_cents')::int = 0 then
     raise exception 'nothing is outstanding on this invoice' using errcode = '22023';
   end if;
-  if v_state ->> 'hold' in ('dispute', 'identity_error', 'insolvency', 'other', 'mixed_currency') then
+  if v_state ->> 'hold' in ('dispute', 'identity_error', 'insolvency', 'other', 'mixed_currency', 'pending_payment') then
     raise exception 'this invoice is on hold: %', v_state ->> 'hold' using errcode = '22023';
   end if;
   v_level := least((v_state ->> 'reminders_sent')::int + 1, (v_state ->> 'levels')::int);

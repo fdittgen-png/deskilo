@@ -38,7 +38,7 @@ begin
            'invoice_id', id, 'number', number, 'issued_at', issued_at, 'due_on', due_on,
            'member_id', member_id, 'member_name', member_name, 'currency', currency,
            'total_cents', total_cents, 'still_due_cents', still_due_cents,
-           'awaiting_cents', awaiting_cents, 'state', bucket) order by rn), '[]'::jsonb),
+           'awaiting_cents', awaiting_cents, 'refund_waiting_cents', payout_waiting_cents, 'state', bucket) order by rn), '[]'::jsonb),
          count(*), (array_agg(issued_at order by rn desc))[1], (array_agg(id order by rn desc))[1]
     into v_rows, v_count, v_last_issued, v_last_id
     from page;
