@@ -17,8 +17,7 @@ begin
   v_country := upper(btrim(coalesce(v ->> 'country_code', '')));
   if not public.country_known(v_country, 'postal') then v_country := ''; end if;
   update public.profiles p set
-    display_name = coalesce(nullif(p.display_name, ''), v_name, ''),
-    courtesy     = coalesce(nullif(p.courtesy, ''), v ->> 'courtesy', p.courtesy),
+    display_name = coalesce(nullif(p.display_name, ''), v_name, ''), courtesy = coalesce(nullif(p.courtesy, ''), v ->> 'courtesy', p.courtesy),
     first_name   = coalesce(nullif(p.first_name, ''), v ->> 'first_name', ''), last_name = coalesce(nullif(p.last_name, ''), v ->> 'last_name', ''),
     company      = coalesce(nullif(p.company, ''), v ->> 'company', '')
    where p.id = p_who;

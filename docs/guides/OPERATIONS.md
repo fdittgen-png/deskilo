@@ -303,6 +303,10 @@ before. An invoice that came over the link keeps the number it has at the seller
 - **Back, after step 6 and before step 7**: `business_move.py hand-back <place> --folder <folder>` on the new server takes the copy
   away, closes the place for good and shows a code. `business_move.py wake <business id> <place>` on the old server asks for it.
 - **After step 7** only a new move leads back.
+- **The old server keeps its rows**, closed. Nothing deletes them yet.
+- **Your own file.** Step 6 writes the business, the place and the day to `~/.deskilo/businesses-that-left.json` on your machine
+  (`BUSINESS_MOVE_LEFT_FILE` names another one). Keep it apart from the database: a restored backup from before step 6 has the
+  business awake, and only this file knows better. See "What a restore does not undo".
 
 **What to tell the members after step 7.** The business now works on the new server, and everybody signs in there with a new account.
 To get the own membership back, each member first signs in on the old server once more and reads the own code there; the new server asks
@@ -312,10 +316,8 @@ there, has no code and turns to the owner.
 
 The new server refuses a code that was used already and says on which day, a code of an older last copy, and after ten wrong codes in an
 hour every further one for the rest of that hour. A code stays good when the business moves on to a third server before its member came.
-- **The old server keeps its rows**, closed. Nothing deletes them yet.
-- **Your own file.** Step 6 writes the business, the place and the day to `~/.deskilo/businesses-that-left.json` on your machine
-  (`BUSINESS_MOVE_LEFT_FILE` names another one). Keep it apart from the database: a restored backup from before step 6 has the
-  business awake, and only this file knows better. See "What a restore does not undo".
+The owner should invite nobody to a membership whose member still has a code: as soon as an account takes a membership another way, by an
+invitation for example, the code for it ends for good, on every later server too.
 
 ## Rollback
 

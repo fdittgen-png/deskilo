@@ -9,10 +9,7 @@ AS $function$
 declare
   v_list record;
   v_record jsonb := p_row.record;
-  v_other record;
-  v_person record;
-  v_names text; v_values text; v_key text;
-  v_placed jsonb;
+  v_other record; v_person record; v_names text; v_values text; v_key text; v_placed jsonb;
   v_good boolean;
   v_how text := 'refused';
   v_child public.moved_rows_waiting;

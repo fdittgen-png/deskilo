@@ -7,9 +7,7 @@ CREATE OR REPLACE FUNCTION public.business_move_places_fill(p_move uuid, p_old u
  SET search_path TO 'public'
 AS $function$
 declare
-  v record;
-  v_one record;
-  v_sql text;
+  v record; v_one record; v_sql text;
 begin
   for v in select l.table_name, l.column_name, l.key_name, l.belongs, x.workspace_id
              from public.business_move_people_columns() l

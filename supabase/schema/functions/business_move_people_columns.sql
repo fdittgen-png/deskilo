@@ -34,26 +34,21 @@ AS $function$
   union all
   select f.t, f.c, 'fills', coalesce(f.key_name, 'id'), null, null, null, coalesce(f.belongs, 't.workspace_id = $1')
     from asks, lateral (values
-      ('guest_participations', 'decided_by', null, null),
-      ('invoice_dunning_holds', 'placed_by', null, null),
-      ('invoice_dunning_holds', 'released_by', null, null),
-      ('members', 'managed_by', null, null),
+      ('guest_participations', 'decided_by', null, null), ('invoice_dunning_holds', 'placed_by', null, null),
+      ('invoice_dunning_holds', 'released_by', null, null), ('members', 'managed_by', null, null),
       ('message_events', 'actor_user_id', null, message),
       ('national_channel_authorisations', 'recorded_by', null, null),
       ('privacy_notices', 'published_by', null, 't.space_id = $1'),
-      ('provider_settlement_reviews', 'handled_by', null, null),
-      ('retention_holds', 'placed_by', null, null),
+      ('provider_settlement_reviews', 'handled_by', null, null), ('retention_holds', 'placed_by', null, null),
       ('retention_holds', 'released_by', null, null),
       -- a closed request takes no change
       ('rights_requests', 'requester_user_id', null, $q$t.workspace_id = $1 and t.status not in ('completed', 'refused')$q$),
-      ('sample_data_batches', 'created_by', null, null),
-      ('setup_step_drafts', 'updated_by', null, null),
+      ('sample_data_batches', 'created_by', null, null), ('setup_step_drafts', 'updated_by', null, null),
       ('space_inquiries', 'requester_user_id', null, null),
       ('space_inquiry_messages', 'author_user_id', null, inquiry),
       ('workspace_application_messages', 'author_user_id', null, null),
       ('workspace_applications', 'applicant_user_id', 'event_id', null),
-      ('workspace_recovery_evidence', 'recorded_by', null, null),
-      ('workspace_setup_journeys', 'updated_by', null, null),
+      ('workspace_recovery_evidence', 'recorded_by', null, null), ('workspace_setup_journeys', 'updated_by', null, null),
       ('workspace_template_applications', 'applied_by', null, null)
     ) f(t, c, key_name, belongs)
 $function$

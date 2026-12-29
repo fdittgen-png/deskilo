@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- The people of a business that moved confirm who they are. One database plays both servers: "Go shop" leaves it and makes the codes,
--- "New shop" with its live room "New live" came from another one and takes them. What two calls at once do is counted in
--- and the whole way over two servers, in scripts/business_move_switch_check.sh. Rolled back.
+-- "New shop" with its live room "New live" came from another one and takes them. What two calls at once do, and the whole
+-- way over two servers, is in scripts/business_move_switch_check.sh. Rolled back.
 begin;
 select no_plan();
 
@@ -259,6 +259,12 @@ select is(has_function_privilege('anon', 'public.business_move_confirm_v1(text)'
 -- the person comes
 update public.profiles set city = '', street = '', postal_code = '', country_code = '', first_name = 'Annie', last_name = '' where id = pg_temp.u(14);
 create temp table before_it as select id, status, is_admin, is_owner, co_owner, plan_id, subscription_pct from public.members where id in (pg_temp.u(104), pg_temp.u(114));
+-- the place of a person in one of the two rooms is given away: their one code opens neither
+savepoint before_one_room;
+insert into keep values ('invited to one', pg_temp.as_user(3, format('select public.create_invitation(%L, false, '''', '''', %L)', pg_temp.shop('New shop'), pg_temp.u(114))));
+select is(pg_temp.as_user(18, format('select public.join_workspace(%L)::text', pg_temp.kept('invited to one'))) like 'ERR%', false, 'one of two rooms is given away');
+select is((select count(*)::int from public.moved_people where old_user_id = pg_temp.u(54) and code_print is not null), 0, 'the code is void in both');
+rollback to savepoint before_one_room;
 insert into keep values ('answer', pg_temp.as_user(14, 'select public.business_move_confirm_v1(''Code 4'')::text'));
 select is((pg_temp.kept('answer')::jsonb) - 'confirmed_at', jsonb_build_object('confirmed', true, 'workspace_id', pg_temp.shop('New live'), 'name', 'New live', 'status', 'active'), 'the member confirms with the own code');
 select is((select count(*)::int from public.members where user_id = pg_temp.u(14) and claimed_at = now() and managed_name = '' and id in (pg_temp.u(104), pg_temp.u(114))), 2, 'and has the member record of both rooms');
@@ -328,8 +334,28 @@ insert into keep values ('invited', pg_temp.as_user(3, format('select public.cre
 select is(pg_temp.as_user(18, format('select public.join_workspace(%L)::text', pg_temp.kept('invited'))) like 'ERR%', false, 'an invitation of the owner gives the place to somebody');
 select is((select user_id from public.members where id = pg_temp.u(107)), pg_temp.u(18), 'who has it now');
 select is(pg_temp.conf(17, 'code7'), 'DKR29 taken ' || to_char(now() at time zone 'Europe/Paris', 'YYYY-MM-DD'), 'the person with the code is told that it was taken, and when');
-select is(pg_temp.conf(18, 'code7'), 'yes New shop', 'and when it was that person, their code proves it');
+select is(pg_temp.conf(18, 'code7'), 'DKR30 member_already', 'and whoever has it is told that they are a member');
+select is((select count(*)::int from public.moved_people where code_print = public.business_move_print('code7')), 0, 'the code went with the place');
+-- the business moves on: the record is empty again on the third server, and only the code of the second one leads to it
+set local session_replication_role = replica;
+update public.members set user_id = null, claimed_at = null where user_id = pg_temp.u(18);
+set local session_replication_role = origin;
+insert into public.business_moves (id, workspace_id, from_server, copy_fingerprint) values (pg_temp.u(43), pg_temp.shop('New shop'), pg_temp.u(82), repeat('c', 64));
+insert into public.moved_people (move_id, workspace_id, old_user_id, member_id, code_print) values (pg_temp.u(43), pg_temp.shop('New shop'), pg_temp.u(92), pg_temp.u(107), public.business_move_print('code7again'));
+insert into keep values ('emptied', pg_temp.all_of_it());
+select is(pg_temp.conf(17, 'code7'), 'DKR29 taken ' || to_char(now() at time zone 'Europe/Paris', 'YYYY-MM-DD'), 'on the third server the code of the first one is still refused');
+select is(pg_temp.all_of_it(), pg_temp.kept('emptied'), 'and writes nothing');
+select is(pg_temp.conf(18, 'code7again'), 'yes New shop', 'the code of the second one works');
 rollback to savepoint before_an_invitation;
+savepoint before_a_last_copy;
+-- a place that was given away past every trigger: the next last copy finds it
+set local session_replication_role = replica;
+update public.members set user_id = pg_temp.u(18), claimed_at = now() where id = pg_temp.u(107);
+set local session_replication_role = origin;
+select is((select public.business_move_codes_make(d.id, array[pg_temp.shop('New shop')]) ? pg_temp.u(107)::text from public.business_departures d limit 1), true, 'who has a sign-in here gets a new code');
+select is((select array_agg(old_user_id order by old_user_id) from public.moved_people where workspace_id = pg_temp.shop('New shop') and code_print is not null and confirmed_at is null and member_id in (pg_temp.u(105), pg_temp.u(107))),
+          array[pg_temp.u(55)], 'and no unused code of an earlier server goes along for them; who has not come keeps theirs');
+rollback to savepoint before_a_last_copy;
 savepoint before_joining;
 set local session_replication_role = replica;
 update public.members set joined_into = pg_temp.u(105), status = 'exited' where id = pg_temp.u(107);
@@ -337,10 +363,23 @@ set local session_replication_role = origin;
 select is(pg_temp.conf(17, 'code7'), 'yes New shop', 'a record that was joined with another');
 select is((select user_id from public.members where id = pg_temp.u(105)), pg_temp.u(17), 'leads to that one');
 rollback to savepoint before_joining;
+set local session_replication_role = replica;
+update public.members set joined_into = pg_temp.u(105), status = 'exited' where id = pg_temp.u(107);
+set local session_replication_role = origin;
+insert into keep values ('invited to both', pg_temp.as_user(3, format('select public.create_invitation(%L, false, '''', '''', %L)', pg_temp.shop('New shop'), pg_temp.u(105))));
+select is(pg_temp.as_user(18, format('select public.join_workspace(%L)::text', pg_temp.kept('invited to both'))) like 'ERR%', false, 'the record two were joined to is given away');
+select is(array[pg_temp.conf(15, 'code5'), pg_temp.conf(17, 'code7')], array_fill('DKR29 taken ' || to_char(now() at time zone 'Europe/Paris', 'YYYY-MM-DD'), array[2]), 'and neither of the two codes opens it');
+select is((select count(*)::int from public.moved_people where member_id in (pg_temp.u(105), pg_temp.u(107)) and code_print is not null), 0, 'now or later');
+rollback to savepoint before_joining;
+select set_config('deskilo.records_joining', 'on', true);
+update public.members set status = 'exited', joined_into = (select m.id from public.members m where m.workspace_id = pg_temp.shop('New shop') and m.user_id = pg_temp.u(14)) where id = pg_temp.u(107);
+select is((select count(*)::int from public.moved_people where member_id = pg_temp.u(107) and code_print is not null), 0, 'a record joined with one that has its person loses its code too');
+rollback to savepoint before_joining;
 
 -- on to a third server: the account of the second one is none here, and who has not come still can
 savepoint before_the_next_move;
-select is(pg_temp.conf(17, 'code7'), 'yes New shop', 'the lines of an earlier move are as good as those of the last');
+insert into public.business_moves (id, workspace_id, from_server, copy_fingerprint) values (pg_temp.u(43), pg_temp.shop('New shop'), pg_temp.u(82), repeat('c', 64));
+select is(pg_temp.conf(17, 'code7'), 'yes New shop', 'where nobody took the place on the second server, the code of the first one works on the third');
 rollback to savepoint before_the_next_move;
 insert into public.business_moves (id, workspace_id, from_server, copy_fingerprint) values (pg_temp.u(43), pg_temp.shop('New shop'), pg_temp.u(82), repeat('c', 64));
 update public.moved_people set new_user_id = pg_temp.u(91), confirmed_at = now(), used_code = 'code7' where old_user_id = pg_temp.u(57);

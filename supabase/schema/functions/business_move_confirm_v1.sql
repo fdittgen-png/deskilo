@@ -8,10 +8,7 @@ CREATE OR REPLACE FUNCTION public.business_move_confirm_v1(p_code text)
 AS $function$
 declare
   v_who uuid := auth.uid();
-  v_tries integer;
-  v_state text;
-  v_said text;
-  v_detail text;
+  v_tries integer; v_state text; v_said text; v_detail text;
 begin
   -- nobody is a member here yet, so command_actor has nobody to look up
   if v_who is null or public.mcp_is_delegated() then perform public.refuse('DKN01', null, 'sign in first'); end if;

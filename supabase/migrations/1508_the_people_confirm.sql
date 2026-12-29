@@ -29,23 +29,18 @@ $fn$;
 
 -- ── 1. the old server: the codes ────────────────────────────────────────────────────────────────────────────────────
 create table public.business_move_codes (
-  departure_id uuid not null references public.business_departures(id) on delete cascade,
-  user_id uuid not null references auth.users(id) on delete cascade,
+  departure_id uuid not null references public.business_departures(id) on delete cascade, user_id uuid not null references auth.users(id) on delete cascade,
   code text not null check (code ~ '^[0-9a-f]{32}$'),
   primary key (departure_id, user_id)
 );
 create index business_move_codes_user on public.business_move_codes (user_id);
-comment on table public.business_move_codes is
-  'Old server: the code with which each person of a business that leaves confirms on the new server. One for a person, whatever rooms they are in. It belongs to the server and is never copied.';
+comment on table public.business_move_codes is 'Old server: the code with which each person of a business that leaves confirms on the new server. One for a person, whatever rooms they are in. It belongs to the server and is never copied.';
 select public.ensure_system_columns('business_move_codes');
 
 create table public.business_move_tries (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  tries integer not null,
-  since timestamptz not null
+  user_id uuid primary key references auth.users(id) on delete cascade, tries integer not null, since timestamptz not null
 );
-comment on table public.business_move_tries is
-  'New server: how many wrong codes an account gave, and since when that hour runs. A good code does not clear it. It belongs to the server.';
+comment on table public.business_move_tries is 'New server: how many wrong codes an account gave, and since when that hour runs. A good code does not clear it. It belongs to the server.';
 select public.ensure_system_columns('business_move_tries');
 
 -- audience: no signed-in person
@@ -59,6 +54,8 @@ revoke all on public.business_move_tries from public, anon, authenticated, servi
 create function public.business_move_codes_make(p_departure uuid, p_rooms uuid[])
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 begin
+  -- whoever has a sign-in here goes on with a new code: no unused one of an earlier server travels for their record
+  perform public.business_move_codes_void(array(select m.id from public.members m where m.workspace_id = any (p_rooms) and m.user_id is not null));
   delete from public.business_move_codes where departure_id = p_departure;
   insert into public.business_move_codes (departure_id, user_id, code)
   select p_departure, u.user_id, encode(extensions.gen_random_bytes(16), 'hex')
@@ -108,26 +105,25 @@ begin
   return jsonb_build_object('code', v_code);
 end
 $fn$;
-comment on function public.business_move_code_v1(uuid) is
-  'For members of a business this server has let go: the own code with which they confirm on the new server.';
+comment on function public.business_move_code_v1(uuid) is 'For members of a business this server has let go: the own code with which they confirm on the new server.';
 
 -- ── 2. the new server: what it keeps ────────────────────────────────────────────────────────────────────────────────
 alter table public.moved_people
   add column code_print text check (code_print ~ '^[0-9a-f]{64}$'),
-  add column used_code text,
-  add constraint moved_people_used check (used_code is null or confirmed_at is not null);
+  add column used_code text, add column void_print text, add column voided_at timestamptz,
+  add constraint moved_people_used check (used_code is null or confirmed_at is not null),
+  add constraint moved_people_void check ((void_print is null) = (voided_at is null) and (void_print is null or code_print is null and confirmed_at is null));
 -- the two rooms of a person have the same one
 create unique index moved_people_code on public.moved_people (code_print, workspace_id) where code_print is not null;
-comment on column public.moved_people.code_print is
-  'The SHA-256 of the code the old server made for this person; empty when the copy brought none.';
-comment on column public.moved_people.used_code is
-  'The code itself, once used: whoever has the copy can check it. Confirmed without it means admitted without this proof.';
+create index moved_people_void_print on public.moved_people (void_print) where void_print is not null;
+create index moved_people_member on public.moved_people (member_id);
+comment on column public.moved_people.code_print is 'The SHA-256 of the code the old server made for this person; empty when the copy brought none.';
+comment on column public.moved_people.void_print is 'What code_print was, once somebody took the member record without this code: it opens nothing any more, on no later server either, and whoever shows the code is told.';
+comment on column public.moved_people.used_code is 'The code itself, once used: whoever has the copy can check it. Confirmed without it means admitted without this proof.';
 alter table public.moved_rows_waiting
-  add column done_at timestamptz,
-  add column done_how text check (done_how in ('placed', 'theirs', 'refused')),
+  add column done_at timestamptz, add column done_how text check (done_how in ('placed', 'theirs', 'refused')),
   add constraint moved_rows_waiting_done check ((done_at is null) = (done_how is null));
-comment on column public.moved_rows_waiting.done_how is
-  'placed: it lies in its table, and record keeps only its key. theirs: the person had such a row here, which stays. refused: a rule or a list does not take it. Empty: it still waits.';
+comment on column public.moved_rows_waiting.done_how is 'placed: it lies in its table, and record keeps only its key. theirs: the person had such a row here, which stays. refused: a rule or a list does not take it. Empty: it still waits.';
 
 -- Which columns of a person the confirmation writes, and nothing else ever: what a copy says about tables is not trusted. pgTAP 899
 -- compares this with its lists. "waits": the row lies in moved_rows_waiting and goes to its table, with these columns. "fills": the
@@ -163,26 +159,21 @@ language sql immutable set search_path = public as $fn$
   union all
   select f.t, f.c, 'fills', coalesce(f.key_name, 'id'), null, null, null, coalesce(f.belongs, 't.workspace_id = $1')
     from asks, lateral (values
-      ('guest_participations', 'decided_by', null, null),
-      ('invoice_dunning_holds', 'placed_by', null, null),
-      ('invoice_dunning_holds', 'released_by', null, null),
-      ('members', 'managed_by', null, null),
+      ('guest_participations', 'decided_by', null, null), ('invoice_dunning_holds', 'placed_by', null, null),
+      ('invoice_dunning_holds', 'released_by', null, null), ('members', 'managed_by', null, null),
       ('message_events', 'actor_user_id', null, message),
       ('national_channel_authorisations', 'recorded_by', null, null),
       ('privacy_notices', 'published_by', null, 't.space_id = $1'),
-      ('provider_settlement_reviews', 'handled_by', null, null),
-      ('retention_holds', 'placed_by', null, null),
+      ('provider_settlement_reviews', 'handled_by', null, null), ('retention_holds', 'placed_by', null, null),
       ('retention_holds', 'released_by', null, null),
       -- a closed request takes no change
       ('rights_requests', 'requester_user_id', null, $q$t.workspace_id = $1 and t.status not in ('completed', 'refused')$q$),
-      ('sample_data_batches', 'created_by', null, null),
-      ('setup_step_drafts', 'updated_by', null, null),
+      ('sample_data_batches', 'created_by', null, null), ('setup_step_drafts', 'updated_by', null, null),
       ('space_inquiries', 'requester_user_id', null, null),
       ('space_inquiry_messages', 'author_user_id', null, inquiry),
       ('workspace_application_messages', 'author_user_id', null, null),
       ('workspace_applications', 'applicant_user_id', 'event_id', null),
-      ('workspace_recovery_evidence', 'recorded_by', null, null),
-      ('workspace_setup_journeys', 'updated_by', null, null),
+      ('workspace_recovery_evidence', 'recorded_by', null, null), ('workspace_setup_journeys', 'updated_by', null, null),
       ('workspace_template_applications', 'applied_by', null, null)
     ) f(t, c, key_name, belongs)
 $fn$;
@@ -195,6 +186,33 @@ returns text language sql stable security definer set search_path = public as $f
                   where a.workspace_id = any (p_rooms)
                     and (b.workspace_id <> all (p_rooms) or (b.move_id, b.old_user_id) <> (a.move_id, a.old_user_id)))
 $fn$;
+
+-- Ends every unused code that leads to these members, for good. The codes of a record that was joined with one of them lead there too,
+-- and the one code of a person ends in both rooms.
+create function public.business_move_codes_void(p_members uuid[])
+returns void language sql security definer set search_path = public as $fn$
+  with recursive led(id) as (
+    select unnest(p_members)
+    union
+    select m.id from public.members m join led on m.joined_into = led.id)
+  update public.moved_people p set void_print = p.code_print, voided_at = now(), code_print = null
+   where p.confirmed_at is null and p.code_print in (select q.code_print from public.moved_people q join led on led.id = q.member_id where q.confirmed_at is null)
+$fn$;
+
+-- The one place every way to a member record passes: an invitation, a joining, the owner, any later one. Only the confirmation with the
+-- own code has marked its lines before, so that they stay.
+create function public.business_move_member_taken()
+returns trigger language plpgsql security definer set search_path = public as $fn$
+begin
+  if new.user_id is not null or exists (select 1 from public.members m where m.id = new.joined_into and m.user_id is not null) then
+    perform public.business_move_codes_void(array[new.id]);
+  end if;
+  return null;
+end
+$fn$;
+create trigger business_move_member_taken after update on public.members
+  for each row when (old.user_id is distinct from new.user_id or old.joined_into is distinct from new.joined_into)
+  execute function public.business_move_member_taken();
 
 -- ── 3. the new server: a person confirms ────────────────────────────────────────────────────────────────────────────
 -- Who the sign-in [p_old] of an earlier server is here, over every move since. Without an account here: the last line known of them.
@@ -226,10 +244,7 @@ returns text language plpgsql security definer set search_path = public as $fn$
 declare
   v_list record;
   v_record jsonb := p_row.record;
-  v_other record;
-  v_person record;
-  v_names text; v_values text; v_key text;
-  v_placed jsonb;
+  v_other record; v_person record; v_names text; v_values text; v_key text; v_placed jsonb;
   v_good boolean;
   v_how text := 'refused';
   v_child public.moved_rows_waiting;
@@ -292,9 +307,7 @@ $fn$;
 create function public.business_move_places_fill(p_move uuid, p_old uuid, p_who uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
-  v record;
-  v_one record;
-  v_sql text;
+  v record; v_one record; v_sql text;
 begin
   for v in select l.table_name, l.column_name, l.key_name, l.belongs, x.workspace_id
              from public.business_move_people_columns() l
@@ -336,8 +349,7 @@ begin
   v_country := upper(btrim(coalesce(v ->> 'country_code', '')));
   if not public.country_known(v_country, 'postal') then v_country := ''; end if;
   update public.profiles p set
-    display_name = coalesce(nullif(p.display_name, ''), v_name, ''),
-    courtesy     = coalesce(nullif(p.courtesy, ''), v ->> 'courtesy', p.courtesy),
+    display_name = coalesce(nullif(p.display_name, ''), v_name, ''), courtesy = coalesce(nullif(p.courtesy, ''), v ->> 'courtesy', p.courtesy),
     first_name   = coalesce(nullif(p.first_name, ''), v ->> 'first_name', ''), last_name = coalesce(nullif(p.last_name, ''), v ->> 'last_name', ''),
     company      = coalesce(nullif(p.company, ''), v ->> 'company', '')
    where p.id = p_who;
@@ -364,19 +376,17 @@ declare
   v_who uuid := auth.uid();
   v_code text := lower(regexp_replace(coalesce(p_code, ''), '[\s-]', '', 'g'));
   v_print text := public.business_move_print(v_code);
-  v_line public.moved_people;
-  v_rooms uuid[];
-  v_members uuid[];
-  v_reason text;
-  v_taken timestamptz;
-  v_row public.moved_rows_waiting;
+  v_line public.moved_people; v_rooms uuid[]; v_members uuid[]; v_here boolean; v_reason text;
+  v_taken timestamptz; v_row public.moved_rows_waiting;
   -- the day as the business writes it
   c_day constant text := 'YYYY-MM-DD';
   v_zone text;
 begin
-  -- held until the end: of two who give the same code at once, the second one reads here what the first one did
+  -- held until the end: of two who give the same code at once, the second one reads here what the first one did. The members come first,
+  -- as for whoever takes the record another way and ends the code behind it.
+  perform 1 from public.members m where m.id in (select p.member_id from public.moved_people p where p.code_print = v_print) order by m.id for update;
   perform 1 from public.moved_people p where p.code_print = v_print order by p.workspace_id for update;
-  select p.* into v_line from public.moved_people p where p.code_print = v_print order by p.workspace_id limit 1;
+  select p.* into v_line from public.moved_people p where p.code_print = v_print or p.void_print = v_print order by p.void_print nulls last, p.workspace_id limit 1;
   if v_line.move_id is null then
     perform public.refuse('DKR28', jsonb_build_object('reason', 'unknown'), 'nobody waits here with this code');
   end if;
@@ -387,6 +397,11 @@ begin
     perform public.refuse('DKR31', jsonb_build_object('reason', v_reason), 'the business rests here: it has not started yet, or it moves on');
   end if;
   select w.timezone into v_zone from public.workspaces w where w.id = v_line.workspace_id;
+  v_here := exists (select 1 from public.members m where m.workspace_id = any (v_rooms) and m.user_id = v_who);
+  if v_line.void_print is not null then
+    if v_here then perform public.refuse('DKR30', jsonb_build_object('reason', 'member_already'), 'this account is a member of the business already'); end if;
+    perform public.refuse('DKR29', jsonb_build_object('reason', 'taken', 'day', to_char(v_line.voided_at at time zone v_zone, c_day)), 'somebody took this place already');
+  end if;
   if v_line.confirmed_at is not null then
     if v_line.new_user_id = v_who then
       -- the owner came with the business, without a code: theirs is the proof now
@@ -411,15 +426,12 @@ begin
   if found then
     perform public.refuse('DKR29', jsonb_build_object('reason', 'taken', 'day', to_char(v_taken at time zone v_zone, c_day)), 'somebody took this place already');
   end if;
-  -- who holds one of these records already, by an invitation, may prove it; a second record in the same room is the owner's to join
-  if exists (select 1 from public.members m where m.workspace_id = any (v_rooms) and m.user_id = v_who and m.id <> all (v_members)
-                and (exists (select 1 from public.members x where x.id = any (v_members) and x.workspace_id = m.workspace_id and x.user_id is null)
-                     or not exists (select 1 from public.members x where x.id = any (v_members) and x.user_id = v_who))) then
-    perform public.refuse('DKR30', jsonb_build_object('reason', 'member_already'), 'this account is a member of the business already');
-  end if;
+  if v_here then perform public.refuse('DKR30', jsonb_build_object('reason', 'member_already'), 'this account is a member of the business already'); end if;
 
   perform public.business_move_profile_fill(v_who, v_members);
   delete from public.managed_identities where member_id = any (v_members);
+  -- before the member record, which ends every code that is not marked as used
+  update public.moved_people set new_user_id = v_who, confirmed_at = now(), used_code = v_code where code_print = v_print;
   begin
     -- both rooms in one statement: after the first alone, the rule of the pair would make a second member in the other room
     update public.members set user_id = v_who, claimed_at = now(), managed_identity = '{}', managed_name = '', managed_access = '{}'
@@ -427,7 +439,6 @@ begin
   exception when sqlstate '22000' or sqlstate '23000' or sqlstate 'P0000' or sqlstate 'DK000' then
     perform public.refuse('DKR35', jsonb_build_object('reason', 'rules', 'rule', sqlstate), 'a rule of the business does not let this member in: ' || sqlerrm);
   end;
-  update public.moved_people set new_user_id = v_who, confirmed_at = now(), used_code = v_code where code_print = v_print;
   for v_row in select w.* from public.moved_rows_waiting w
                 where w.move_id = v_line.move_id and w.old_user_id = v_line.old_user_id and w.done_at is null order by w.id loop
     perform public.business_move_row_place(v_row, v_who);
@@ -442,10 +453,7 @@ create function public.business_move_confirm_v1(p_code text)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_who uuid := auth.uid();
-  v_tries integer;
-  v_state text;
-  v_said text;
-  v_detail text;
+  v_tries integer; v_state text; v_said text; v_detail text;
 begin
   -- nobody is a member here yet, so command_actor has nobody to look up
   if v_who is null or public.mcp_is_delegated() then perform public.refuse('DKN01', null, 'sign in first'); end if;
@@ -468,16 +476,17 @@ begin
   return v_detail::jsonb || jsonb_build_object('refused', v_state, 'said', v_said);
 end
 $fn$;
-comment on function public.business_move_confirm_v1(text) is
-  'For whoever was a member on the old server: takes the own member record here, with the code of the old server. A refusal is an answer, not an error.';
+comment on function public.business_move_confirm_v1(text) is 'For whoever was a member on the old server: takes the own member record here, with the code of the old server. A refusal is an answer, not an error.';
 
 -- ── 4. who may read and call ─────────────────────────────────────────────────────────────────────────────────────────────────
-revoke select (code_print, used_code) on public.moved_people from public, anon, authenticated, service_role;
+revoke select (code_print, used_code, void_print, voided_at) on public.moved_people from public, anon, authenticated, service_role;
 revoke select (done_at, done_how) on public.moved_rows_waiting from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_codes_make(uuid, uuid[]) from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_code_v1(uuid) from public, anon;
 grant execute on function public.business_move_code_v1(uuid) to authenticated;
 revoke execute on function public.business_move_people_columns() from public, anon, authenticated, service_role;
+revoke execute on function public.business_move_codes_void(uuid[]) from public, anon, authenticated, service_role;
+revoke execute on function public.business_move_member_taken() from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_codes_problem(uuid[]) from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_person(p_rooms uuid[], p_old uuid, out account uuid, out last_move uuid, out last_old uuid) from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_row_place(public.moved_rows_waiting, uuid) from public, anon, authenticated, service_role;
@@ -487,14 +496,5 @@ revoke execute on function public.business_move_confirmed(text) from public, ano
 revoke execute on function public.business_move_confirm(text) from public, anon, authenticated, service_role;
 revoke execute on function public.business_move_confirm_v1(text) from public, anon;
 grant execute on function public.business_move_confirm_v1(text) to authenticated;
-comment on function public.business_move_codes_make(uuid, uuid[]) is 'Old server: new codes for the people of a last copy; answers their SHA-256.';
-comment on function public.business_move_people_columns() is 'What the confirmation of a person may write: the rows that wait and the columns that were emptied.';
-comment on function public.business_move_codes_problem(uuid[]) is 'Why the codes of a copy cannot come in, or null.';
-comment on function public.business_move_person(uuid[], uuid) is 'Who a sign-in of an earlier server is here.';
-comment on function public.business_move_row_place(public.moved_rows_waiting, uuid) is 'Puts one row that waited into its table.';
-comment on function public.business_move_places_fill(uuid, uuid, uuid) is 'Gives a person back the columns that named them.';
-comment on function public.business_move_profile_fill(uuid, uuid[]) is 'Fills the empty fields of a profile from a member record.';
-comment on function public.business_move_confirmed(text) is 'What a confirmed person is told.';
-comment on function public.business_move_confirm(text) is 'Confirms the signed-in person, or raises why not.';
 
 select public.set_deskilo_schema_version(1508);
