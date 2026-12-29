@@ -13,6 +13,12 @@ begin
   if p_order.order_type = 'return' then
     raise exception 'a return order is not paid' using errcode = 'DKQ11';
   end if;
+  if exists (select 1 from public.customer_order_invoicings i cross join lateral public.invoice_standing(i.invoice_id) s
+              where i.order_id = p_order.id and s.collector_id is not null) then
+    perform public.refuse('DKQ03', (select jsonb_build_object('reason', 'collected') || public.invoice_collective_json(i.invoice_id)
+                                      from public.customer_order_invoicings i where i.order_id = p_order.id),
+      'the invoice of this order is in a collective invoice: record the payment there');
+  end if;
   if p_order.status <> 'confirmed' or exists (select 1 from public.customer_order_invoicings i where i.order_id = p_order.id) then
     raise exception 'only a confirmed order without an invoice takes a payment in advance' using errcode = 'DKQ03';
   end if;
