@@ -872,6 +872,12 @@ defined,public.remote_link_invitations,workspace_id,public.workspaces,id,remote_
 defined,public.remote_link_invitations,workspace_id created_by,public.members,workspace_id id,remote_link_invitations_workspace_id_created_by_fkey,SET NULL (created_by),NO ACTION,true
 defined,public.remote_link_invitations,workspace_id member_id,public.members,workspace_id id,remote_link_invitations_workspace_id_member_id_fkey,CASCADE,NO ACTION,true
 defined,public.remote_link_invitations,workspace_id supplier_id,public.suppliers,workspace_id id,remote_link_invitations_workspace_id_supplier_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_orders,workspace_id,public.workspaces,id,remote_orders_workspace_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_orders,workspace_id acted_by,public.members,workspace_id id,remote_orders_workspace_id_acted_by_fkey,SET NULL (acted_by),NO ACTION,true
+defined,public.remote_orders,workspace_id link_id,public.remote_business_links,workspace_id link_id,remote_orders_workspace_id_link_id_fkey,CASCADE,NO ACTION,true
+defined,public.remote_orders,workspace_id purchase_order_id,public.purchase_orders,workspace_id id,remote_orders_workspace_id_purchase_order_id_fkey,SET NULL (purchase_order_id),NO ACTION,true
+defined,public.remote_orders,workspace_id sales_order_id,public.customer_orders,workspace_id id,remote_orders_workspace_id_sales_order_id_fkey,SET NULL (sales_order_id),NO ACTION,true
+defined,public.remote_orders,workspace_id seen_by,public.members,workspace_id id,remote_orders_workspace_id_seen_by_fkey,SET NULL (seen_by),NO ACTION,true
 defined,public.reservation_charges,invoice_id,public.invoices,id,reservation_charges_invoice_id_fkey,NO ACTION,NO ACTION,true
 defined,public.reservation_charges,price_line_id,public.price_rule_lines,id,reservation_charges_price_line_id_fkey,SET NULL,NO ACTION,true
 defined,public.reservation_charges,rental_id,public.room_rentals,id,reservation_charges_rental_id_fkey,SET NULL,NO ACTION,true

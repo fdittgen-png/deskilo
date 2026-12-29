@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 512,
-            "columns": 8309,
+            "tables": 513,
+            "columns": 8341,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1422
+            "foreignKeys": 1428
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "0f8888c7224cb66d6bd43d71b8fbf90d172fe2ed0244017b32e36a2de2bf2420",
+        "checksum": "7373fcdfdab496123761d22b35438a1af313367d7a39f3c5c92cd04d21669fa3",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1492,
+        "schemaMarker": 1496,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -14819,7 +14819,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((role ~ '^(customers|suppliers|revenue|revenue_goods|other_income|bank|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$'::text))"
+                    "definition": "CHECK (((role ~ '^(customers|suppliers|revenue|revenue_goods|other_income|bank|cash|card_receipts|cash_difference|vat_output|vat_input|vat_pending|expenses|purchases_goods|write_off|cash_discount|clearing|fees|fixed_assets|stock|prepayments|deposits)(:[A-Za-z0-9_.-]{1,40})?$'::text) OR (role ~ '^cash_reason:[A-Za-z0-9_.-]{1,40}$'::text)))"
                 },
                 {
                     "name": "book_mappings_workspace_id_fkey",
@@ -15006,6 +15006,14 @@
                     "default": "false",
                     "notNull": true,
                     "position": 20
+                },
+                {
+                    "name": "till_left_out",
+                    "type": "boolean",
+                    "comment": "True for a period closed while the books knew nothing of the till: its sales stay out of the books and its invoices paid in cash stay on the bank, until it is reopened. Never set on a period closed later.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 21
                 }
             ],
             "indexes": [
@@ -26454,11 +26462,25 @@
                     "definition": "CREATE INDEX counter_receipts_corrected ON public.counter_receipts USING btree (workspace_id, corrects_receipt_id) WHERE (corrects_receipt_id IS NOT NULL)"
                 },
                 {
+                    "name": "counter_receipts_finalized",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX counter_receipts_finalized ON public.counter_receipts USING btree (workspace_id, finalized_at) WHERE (state = 'finalized'::text)"
+                },
+                {
                     "name": "counter_receipts_number",
                     "valid": true,
                     "unique": true,
                     "primary": false,
                     "definition": "CREATE UNIQUE INDEX counter_receipts_number ON public.counter_receipts USING btree (workspace_id, number) WHERE (number IS NOT NULL)"
+                },
+                {
+                    "name": "counter_receipts_payment_of",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX counter_receipts_payment_of ON public.counter_receipts USING btree (workspace_id, source_ref) WHERE ((kind = 'payment'::text) AND (state = 'finalized'::text))"
                 },
                 {
                     "name": "counter_receipts_pkey",
@@ -61238,9 +61260,17 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 12
+                },
+                {
+                    "name": "repeats",
+                    "type": "integer",
+                    "comment": "How many later runs found the same records stuck, or none again: they renew this row and write no other.",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 13
                 }
             ],
-            "comment": "#3985 -- the installation's maintenance record: one row per run of an installation-wide job, its counts and what it could not do with the reason. Written by the service role through maintenance_finish_v1 only; no client reads it.",
+            "comment": "What the jobs of the installation did, one row per job and set of stuck records, as the page of the installation shows it. job: the name of the job without deskilo-. started_at: when the first run of the row began. finished_at: when the last run that did something or found something stuck ended. repeats: how many further runs the row stands for. counts: done, over all runs of the row, and failed, at the last one (the sweep of invoice originals counts candidates and removed, one row per run). failures: [{item, reason, since}], the kind and the id of each record that is stuck, a reason word and the start of the run that found it first; [] when nothing is stuck. A run with nothing to do and nothing stuck writes nothing, so the time of a quiet run and a run that failed as a whole stand in cron.job_run_details alone. No client reads the table.",
             "indexes": [
                 {
                     "name": "maintenance_runs_job_idx",
@@ -61301,6 +61331,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "maintenance_runs_repeats_check",
+                    "type": "check",
+                    "columns": [
+                        "repeats"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((repeats >= 0))"
                 },
                 {
                     "name": "system_columns_order",
@@ -61382,9 +61423,37 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 10
+                },
+                {
+                    "name": "place_created_at",
+                    "type": "timestamp with time zone",
+                    "comment": "With place_name: the last item the last finished run looked at, done or not. The next run goes on after it; empty, it begins with the oldest.",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "place_name",
+                    "type": "text",
+                    "comment": "The name that goes with place_created_at: items of the same moment are told apart by it.",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "handed_created_at",
+                    "type": "timestamp with time zone",
+                    "comment": "With handed_name: the last item given to the run that holds the lease. It becomes the place when that run finishes, and only then.",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "handed_name",
+                    "type": "text",
+                    "comment": "The name that goes with handed_created_at.",
+                    "notNull": false,
+                    "position": 14
                 }
             ],
-            "comment": "#3985 -- the lease of each installation-wide maintenance job and its last attempt. Written by the service role only.",
+            "comment": "The lease of each installation-wide maintenance job, its last attempt, and the place where its next run goes on. Written by the service role only.",
             "indexes": [
                 {
                     "name": "maintenance_state_pkey",
@@ -61395,6 +61464,18 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "maintenance_state_handed_whole",
+                    "type": "check",
+                    "columns": [
+                        "handed_created_at",
+                        "handed_name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((handed_created_at IS NULL) = (handed_name IS NULL)))"
+                },
                 {
                     "name": "maintenance_state_job_check",
                     "type": "check",
@@ -61416,6 +61497,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "PRIMARY KEY (job)"
+                },
+                {
+                    "name": "maintenance_state_place_whole",
+                    "type": "check",
+                    "columns": [
+                        "place_created_at",
+                        "place_name"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((place_created_at IS NULL) = (place_name IS NULL)))"
                 },
                 {
                     "name": "system_columns_order",
@@ -88186,6 +88279,13 @@
                     "definition": "CREATE INDEX purchase_orders_workspace ON public.purchase_orders USING btree (workspace_id, state)"
                 },
                 {
+                    "name": "purchase_orders_workspace_id_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX purchase_orders_workspace_id_id_key ON public.purchase_orders USING btree (workspace_id, id)"
+                },
+                {
                     "name": "purchase_orders_workspace_id_year_number_key",
                     "valid": true,
                     "unique": true,
@@ -88460,6 +88560,18 @@
                     },
                     "onDeleteColumns": [
                     ]
+                },
+                {
+                    "name": "purchase_orders_workspace_id_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, id)"
                 },
                 {
                     "name": "purchase_orders_workspace_id_year_number_key",
@@ -93298,6 +93410,484 @@
                         ]
                     },
                     "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "remote_orders",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "link_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "order_ref",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "generation",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "side",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "purchase_order_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "sales_order_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "state",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "reason",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "terms",
+                    "type": "jsonb",
+                    "default": "'{}'::jsonb",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "fingerprint",
+                    "type": "text",
+                    "default": "''::text",
+                    "notNull": true,
+                    "position": 12
+                },
+                {
+                    "name": "lines",
+                    "type": "jsonb",
+                    "comment": "The supplier's side: for each line of the terms the item it was found to be, why it cannot be told (why) and what a person chose (choice).",
+                    "default": "'[]'::jsonb",
+                    "notNull": true,
+                    "position": 13
+                },
+                {
+                    "name": "answer",
+                    "type": "jsonb",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "request_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "place_event_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "acted_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "acted_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "seen_by",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "seen_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 21
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 22
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 23
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 24
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 25
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 26
+                }
+            ],
+            "comment": "A purchase order sent to a business on another server, or received from one, with the terms as sent and the answer; the other server holds its own row under the same order_ref.",
+            "indexes": [
+                {
+                    "name": "remote_orders_link",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX remote_orders_link ON public.remote_orders USING btree (link_id, state)"
+                },
+                {
+                    "name": "remote_orders_one_draft",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_orders_one_draft ON public.remote_orders USING btree (sales_order_id) WHERE (sales_order_id IS NOT NULL)"
+                },
+                {
+                    "name": "remote_orders_one_under_way",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_orders_one_under_way ON public.remote_orders USING btree (purchase_order_id) WHERE (state = ANY (ARRAY['sending'::text, 'received'::text, 'confirmed'::text, 'withdrawing'::text]))"
+                },
+                {
+                    "name": "remote_orders_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX remote_orders_pkey ON public.remote_orders USING btree (id)"
+                },
+                {
+                    "name": "remote_orders_workspace_id_link_id_order_ref_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_orders_workspace_id_link_id_order_ref_key ON public.remote_orders USING btree (workspace_id, link_id, order_ref)"
+                },
+                {
+                    "name": "remote_orders_workspace_id_request_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX remote_orders_workspace_id_request_id_key ON public.remote_orders USING btree (workspace_id, request_id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "remote_orders_check",
+                    "type": "check",
+                    "columns": [
+                        "side",
+                        "state",
+                        "sales_order_id",
+                        "purchase_order_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (\nCASE side\n    WHEN 'buyer'::text THEN ((state = ANY (ARRAY['sending'::text, 'received'::text, 'confirmed'::text, 'declined'::text, 'withdrawing'::text, 'withdrawn'::text, 'check'::text])) AND (sales_order_id IS NULL))\n    ELSE ((state = ANY (ARRAY['open'::text, 'confirmed'::text, 'declined'::text, 'withdrawn'::text, 'check'::text])) AND (purchase_order_id IS NULL))\nEND)"
+                },
+                {
+                    "name": "remote_orders_check1",
+                    "type": "check",
+                    "columns": [
+                        "state",
+                        "reason"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((state = 'check'::text) = (reason IS NOT NULL)))"
+                },
+                {
+                    "name": "remote_orders_generation_check",
+                    "type": "check",
+                    "columns": [
+                        "generation"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((generation >= 1))"
+                },
+                {
+                    "name": "remote_orders_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "remote_orders_side_check",
+                    "type": "check",
+                    "columns": [
+                        "side"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((side = ANY (ARRAY['buyer'::text, 'seller'::text])))"
+                },
+                {
+                    "name": "remote_orders_workspace_id_acted_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "acted_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, acted_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (acted_by)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "acted_by"
+                    ]
+                },
+                {
+                    "name": "remote_orders_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "remote_orders_workspace_id_link_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "link_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, link_id) REFERENCES remote_business_links(workspace_id, link_id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "remote_business_links",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "link_id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "remote_orders_workspace_id_link_id_order_ref_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "link_id",
+                        "order_ref"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, link_id, order_ref)"
+                },
+                {
+                    "name": "remote_orders_workspace_id_purchase_order_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "purchase_order_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, purchase_order_id) REFERENCES purchase_orders(workspace_id, id) ON DELETE SET NULL (purchase_order_id)",
+                    "references": {
+                        "table": "purchase_orders",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "purchase_order_id"
+                    ]
+                },
+                {
+                    "name": "remote_orders_workspace_id_request_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "request_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, request_id)"
+                },
+                {
+                    "name": "remote_orders_workspace_id_sales_order_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "sales_order_id"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, sales_order_id) REFERENCES customer_orders(workspace_id, id) ON DELETE SET NULL (sales_order_id)",
+                    "references": {
+                        "table": "customer_orders",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "sales_order_id"
+                    ]
+                },
+                {
+                    "name": "remote_orders_workspace_id_seen_by_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "seen_by"
+                    ],
+                    "onDelete": "SET NULL",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, seen_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (seen_by)",
+                    "references": {
+                        "table": "members",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                        "seen_by"
                     ]
                 },
                 {
