@@ -90,7 +90,7 @@ const _mirrors = <Mirror>[
   // #4420 -- a text field's width is the server's cap on the same text.
   Mirror('TextLimits.addressRegion (0785)', _text, 'addressRegion', r"subdivision ~ '\^\[A-Z0-9-\]\{0,(\d+)\}\$'", migration: '0785'),
   Mirror('TextLimits.profileAddress (0060)', _text, 'profileAddress', r'check \(char_length\(address\) <= (\d+)\)', migration: '0060'),
-  Mirror('TextLimits.moveEndReason (1511)', _text, 'moveEndReason', r'char_length\(v_reason\) not between 3 and (\d+) then', migration: '1511'),
+  Mirror('TextLimits.moveEndReason (1513)', _text, 'moveEndReason', r'char_length\(v_reason\) not between 3 and (\d+) then', migration: '1513'),
   Mirror('TextLimits.reservationDeletionReason (0121)', _text, 'reservationDeletionReason', r"'reason', left\(coalesce\(p_reason, ''\), (\d+)\)", migration: '0121'),
   Mirror('TextLimits.instanceGrantReason (0360)', _text, 'instanceGrantReason', r'length\(v_reason\) > (\d+) then', migration: '0360'),
   Mirror('TextLimits.rightsRequestDetails (0327)', _text, 'rightsRequestDetails', r"details text not null default '' check \(char_length\(details\) <= (\d+)\)", migration: '0327'),

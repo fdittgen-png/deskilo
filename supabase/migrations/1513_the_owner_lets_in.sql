@@ -560,4 +560,4 @@ grant execute on function public.business_move_undo_v1(uuid, uuid, text) to auth
 revoke execute on function public.business_access_ended_v1() from public, anon;
 grant execute on function public.business_access_ended_v1() to authenticated;
 
-select public.set_deskilo_schema_version(1511);
+select public.set_deskilo_schema_version(1513);
