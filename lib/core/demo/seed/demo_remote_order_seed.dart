@@ -101,7 +101,7 @@ FakeRemoteOrders _seed(DemoFixture fixture) {
           street: '4 rue des Tilleuls',
           postalCode: '34120',
           city: 'Pézenas',
-          country: 'FR',
+          country: demoOtherServersCountry,
         ),
         lines: [
           for (final line in asked.lines)
