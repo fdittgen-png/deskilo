@@ -31,6 +31,8 @@ import 'stock_item_form_draft.dart';
 import 'stock_item_form_fields.dart';
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_field.dart';
+import 'stock_item_price_proposal.dart';
+import 'stock_item_reorder_fields.dart';
 import 'stock_item_uses_draft.dart' show StockItemUse;
 import 'stock_item_uses_section.dart';
 
@@ -83,7 +85,14 @@ abstract final class StockItemForm {
 /// The fields that show what the form holds.
 extension _ItemFormFields on StockItemFormDraft {
   /// The fields, with the notes about what somebody else changed meanwhile.
-  List<Widget> build(BuildContext context, VoidCallback refresh, Future<void> Function()? onServiceSettings) {
+  List<Widget> build(BuildContext context, VoidCallback redraw, Future<void> Function()? onServiceSettings) {
+    // whatever changed, the cost, the group, the rate or the unit, the proposed price follows it before it is drawn
+    void refresh() {
+      pricing?.sync();
+      uses?.reorder?.sync();
+      redraw();
+    }
+
     this.refresh = refresh;
     if (uses case final uses?) {
       if (uses.group case final group?) {
@@ -139,6 +148,7 @@ extension _ItemFormFields on StockItemFormDraft {
           opening: opening,
           child: MovedValuePlace(columns: const {ItemColumn.price, ItemColumn.vatRate}, child: _priceAndRate(context, l10n, refresh)),
         ),
+        if (pricing case final pricing? when pricing.marginBps != null) StockItemPriceProposal(draft: pricing, chargesVat: setup.chargesVat, refresh: refresh),
         if (setup.chargesVat) ?_line(context, ItemGroupParam.saleVat.wire),
         if (setup.chargesVat && groupRateGone) Text(l10n.stockItemGroupRateGone, key: const ValueKey('stock-item-form-rate-gone'), style: small),
       ],
@@ -156,7 +166,7 @@ extension _ItemFormFields on StockItemFormDraft {
         ?_line(context, ItemGroupParam.inventoryUnit.wire),
         if (uses case final uses?) ...[
           const FormGap(),
-          StockItemUsesSection(uses: uses, trade: _uses(context, refresh), home: _home(l10n, refresh), enabled: setup.mayStock, refresh: refresh, opening: opening),
+          StockItemUsesSection(uses: uses, trade: _uses(context, refresh), home: [..._home(l10n, refresh), if (uses.reorder case final reorder?) StockItemReorderFields(draft: reorder, separator: setup.separator, enabled: setup.mayStock, refresh: refresh)], enabled: setup.mayStock, refresh: refresh, opening: opening),
         ] else
           ..._home(l10n, refresh),
       ],
@@ -251,7 +261,10 @@ extension _ItemFormFields on StockItemFormDraft {
       enabled: setup.mayServices,
       keyboardType: const TextInputType.numberWithOptions(decimal: true),
       inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]'))],
-      onChanged: (_) => refresh(),
+      onChanged: (_) {
+        pricing?.typed();
+        refresh();
+      },
     );
     if (!setup.chargesVat) return price;
     if (setup.vat.error case final error?) {

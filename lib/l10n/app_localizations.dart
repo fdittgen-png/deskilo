@@ -107361,6 +107361,30 @@ abstract class AppLocalizations {
   /// **'“{name}” already has this code.'**
   String stockItemCodeTakenBy(String name);
 
+  /// Label of a field in the form of an item: what the business pays for one unit of it. The price is worked out from it.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you pay for one?'**
+  String get stockItemCost;
+
+  /// Under the field for the cost of an item, in a business that charges no VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'With VAT. This only serves to work out the price and is not saved.'**
+  String get stockItemCostHelp;
+
+  /// Under the field for the cost of an item, in a business that charges VAT.
+  ///
+  /// In en, this message translates to:
+  /// **'Before VAT. This only serves to work out the price and is not saved.'**
+  String get stockItemCostHelpNet;
+
+  /// Above the field for the cost of an item: suppliers sell it at more than one price, so the app takes none by itself.
+  ///
+  /// In en, this message translates to:
+  /// **'This item has several buying prices. Type the one the price is worked out from.'**
+  String get stockItemCostSeveral;
+
   /// #4470 Stock items: tooltip of the button that opens the service editor for the item
   ///
   /// In en, this message translates to:
@@ -107631,6 +107655,12 @@ abstract class AppLocalizations {
   /// **'purchase unit'**
   String get stockItemPartPurchaseUnit;
 
+  /// One part of an item that a save stored or did not: the reorder point
+  ///
+  /// In en, this message translates to:
+  /// **'reorder point'**
+  String get stockItemPartReorder;
+
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
@@ -107666,6 +107696,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What does it cost? Enter 0 if it is free.'**
   String get stockItemPriceAsk;
+
+  /// What a proposed price was worked out from, with what it is rounded to end in.
+  ///
+  /// In en, this message translates to:
+  /// **'{sentence}, rounded to end in {ending}'**
+  String stockItemPriceEnding(String sentence, String ending);
+
+  /// Under the price of an item: what the proposed price was worked out from.
+  ///
+  /// In en, this message translates to:
+  /// **'From {cost} with {margin} margin'**
+  String stockItemPriceFrom(String cost, String margin);
+
+  /// Under the price with VAT of an item: what the proposed price was worked out from.
+  ///
+  /// In en, this message translates to:
+  /// **'From {cost} before VAT with {margin} margin and {rate} VAT'**
+  String stockItemPriceFromNet(String cost, String margin, String rate);
+
+  /// What a proposed price was worked out from, with the step it is rounded to.
+  ///
+  /// In en, this message translates to:
+  /// **'{sentence}, rounded to {step}'**
+  String stockItemPriceRounded(String sentence, String step);
+
+  /// Button under the price of an item: puts the proposed price in the place of the one typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the proposal: {price}'**
+  String stockItemPriceUse(String price);
+
+  /// Help under the reorder point of a site in the form of an item.
+  ///
+  /// In en, this message translates to:
+  /// **'When this many or fewer are left, the item is on the list of what to order.'**
+  String get stockItemReorderHelp;
+
+  /// Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Stored now: {quantity}'**
+  String stockItemReorderNow(String quantity);
 
   /// #4480 the page of one stock item: the title of one of its sections
   ///

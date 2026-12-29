@@ -4934,7 +4934,7 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 
 **¿Qué hace usted con él?** Debajo de estos campos, cada uso del artículo tiene un interruptor. El uso que usted activa abre sus campos en el mismo formulario.
 
-- **Lo tengo en existencias**: su lugar fijo.
+- **Lo tengo en existencias**: su lugar fijo, y cuándo se vuelve a pedir.
 - **Tiene lotes o fecha de caducidad**: por lote o por fecha, y la duración.
 - **En cajas o paquetes**: cada paquete con su cantidad, su precio y su código.
 - **En tallas o colores**: una línea para cada talla o color.
@@ -4945,6 +4945,10 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 **Guardar** lo guarda todo. Un artículo nuevo con más usos sale a la venta al final. Si se rechaza una parte, el formulario la nombra y dice qué está ya guardado; **Guardar** sigue desde ahí. Si usted cierra el formulario antes, el artículo queda en la lista, sin estar a la venta. Un uso desactivado dice qué se quita al guardar.
 
 **El precio.** Un artículo que usted vende necesita uno. Si lo deja vacío, el formulario pregunta: *¿Cuánto cuesta? Introduzca 0 si es gratuito.* Con 0, el artículo es gratuito: la lista, la página del artículo, la caja y su página pública dicen **Gratuito**. Una factura, un presupuesto y un recibo muestran el importe.
+
+**Un precio que calcula el formulario.** Cuando el grupo del artículo tiene un margen, el formulario pregunta **¿Cuánto paga por una unidad?** y rellena el precio: lo que usted paga, más el margen, redondeado hacia arriba como dice el grupo. 4,00 € con un margen del 50 % dan 6,00 €. La línea debajo del precio dice de dónde sale. Si su empresa cobra IVA, escriba lo que paga sin IVA: el formulario añade el IVA, 7,20 € con el 20 %, porque su precio lo incluye. Si no lo cobra, escriba lo que paga con IVA, porque no recupera nada de él. Lo que escribe aquí solo sirve para calcular el precio y no se guarda. En un artículo que ya tiene, el formulario toma el precio de su proveedor cuando conoce exactamente uno; si no, se lo pregunta. Un precio que usted escribió se queda, cambie lo que cambie después; **Usar la propuesta: 6,00 €** pone el otro en su lugar. Todo esto solo lo ve con el derecho a gestionar los servicios y el derecho a ver las finanzas.
+
+**Cuándo se vuelve a pedir.** Debajo de **Lo tengo en existencias** está el **Punto de reposición**: cuando quedan esos o menos, el artículo está en la página **Reposición**. **Cantidad (vacío: solo avisar)** dice cuántos se piden entonces. Las dos cosas valen para una sede. Si su empresa tiene una sola, los campos están ahí enseguida; si tiene varias, elija primero la **Sede**, ninguna está elegida por usted. Un artículo nuevo toma los dos números de su grupo, y usted puede escribir los suyos. Un artículo que ya tiene muestra lo guardado para cada sede. Si esta parte no se puede guardar, el artículo se guarda igualmente: el formulario lo dice, y **Guardar** envía solo lo que falta. Usted ve estos campos si su empresa usa puntos de reposición y tiene el derecho a gestionar las existencias.
 
 **Lo que ya no cambia.** Una vez que el stock se ha movido, ya no puede cambiar la unidad en que se cuenta el artículo ni su seguimiento. El formulario dice desde cuándo.
 

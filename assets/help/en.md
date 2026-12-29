@@ -4934,7 +4934,7 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 
 **What do you do with it?** Below these fields each use of the item has a switch, and a use you switch on opens its own fields in the same form.
 
-- **I keep it in stock**: its home place.
+- **I keep it in stock**: its home place, and when it is ordered again.
 - **It has batches or a best-before date**: by lot or by expiry date, and the shelf life.
 - **In boxes or packs**: each pack with the number it holds, its price and its code.
 - **In sizes or colours**: one line for each size or colour.
@@ -4945,6 +4945,10 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 **Save** stores all of it. A new item with further uses goes on sale last. If a part is refused, the form names it, says what is saved already, and **Save** goes on from there. If you close the form before that, the item stays in the list, not on sale. A use you switch off says what the save takes away.
 
 **The price.** An item you sell needs one. If you leave it empty, the form asks: *What does it cost? Enter 0 if it is free.* With 0 the item is free of charge: the list, the item's page, the till and your public page say **Free of charge**. An invoice, a quote and a receipt show the amount.
+
+**A price the form works out.** When the group of the item has a margin, the form asks **What do you pay for one?** and fills in the price: what you pay, the margin on top, rounded up as the group says. €4.00 with a margin of 50 % gives €6.00. The line under the price says how it came about. If your business charges VAT, type what you pay before VAT: the form adds the VAT, €7.20 at 20 %, because your price includes it. If it charges none, type what you pay with VAT, because you get none of it back. What you type here only serves to work out the price and is not saved. For an item you have already, the form takes the price of your supplier where it knows exactly one, and asks you otherwise. A price you typed yourself stays, whatever you change afterwards; **Use the proposal: €6.00** puts the other one in its place. You see all this only with the right to manage services and the right to see the finances.
+
+**When it is ordered again.** Under **I keep it in stock** stands the **Reorder point**: when this many or fewer are left, the item is on the page **Reorder**. **Quantity (empty: only flag)** says how many to order then. Both belong to one site. Where your business has one site, the fields stand there at once; where it has several, choose the **Site** first, none is chosen for you. A new item takes both numbers from its group, and you can type your own. An item you have already shows what is saved for each site. If this part cannot be saved, the item is saved all the same: the form says so, and **Save** sends only what is missing. You see these fields where your business uses reorder points and you have the right to manage the stock.
 
 **What stays as it is.** Once stock has moved, you can no longer change what the item is counted in, nor its tracking. The form says since when.
 

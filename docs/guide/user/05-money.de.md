@@ -2454,7 +2454,7 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 
 **Was machen Sie damit?** Unter diesen Feldern hat jede Verwendung des Artikels einen Schalter. Was Sie einschalten, öffnet seine Felder im selben Formular.
 
-- **Ich halte ihn auf Lager**: sein fester Platz.
+- **Ich halte ihn auf Lager**: sein fester Platz, und wann er nachbestellt wird.
 - **Er hat Chargen oder ein Mindesthaltbarkeitsdatum**: nach Charge oder nach Ablaufdatum, und die Haltbarkeit.
 - **In Kisten oder Packungen**: jede Packung mit ihrer Menge, ihrem Preis und ihrem Code.
 - **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
@@ -2465,6 +2465,10 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 **Speichern** sichert alles zusammen. Ein neuer Artikel mit weiteren Verwendungen kommt zuletzt in den Verkauf. Wird ein Teil abgelehnt, nennt ihn das Formular und sagt, was schon gespeichert ist; **Speichern** macht dort weiter. Schließen Sie das Formular vorher, bleibt der Artikel in der Liste, aber nicht im Verkauf. Eine ausgeschaltete Verwendung sagt, was beim Speichern entfernt wird.
 
 **Der Preis.** Ein Artikel, den Sie verkaufen, braucht einen. Lassen Sie ihn leer, fragt das Formular: *Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.* Mit 0 ist der Artikel kostenlos: Die Liste, die Seite des Artikels, die Kasse und Ihre öffentliche Seite sagen **Kostenlos**. Eine Rechnung, ein Angebot und ein Beleg zeigen den Betrag.
+
+**Ein Preis, den das Formular berechnet.** Hat die Gruppe des Artikels einen Aufschlag, fragt das Formular **Was zahlen Sie für eins?** und trägt den Preis ein: was Sie zahlen, dazu der Aufschlag, aufgerundet, wie es die Gruppe sagt. 4,00 € mit 50 % Aufschlag ergeben 6,00 €. Die Zeile unter dem Preis sagt, wie er zustande kommt. Berechnet Ihr Betrieb MwSt., geben Sie ein, was Sie ohne MwSt. zahlen: Das Formular rechnet die MwSt. dazu, bei 20 % sind es 7,20 €, denn Ihr Preis enthält sie. Berechnet er keine, geben Sie ein, was Sie mit MwSt. zahlen, denn Sie bekommen davon nichts zurück. Was Sie hier eingeben, dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert. Bei einem Artikel, den Sie schon haben, nimmt das Formular den Preis Ihres Lieferanten, wenn es genau einen kennt; sonst fragt es Sie. Ein Preis, den Sie selbst eingegeben haben, bleibt, was immer Sie danach ändern; **Vorschlag übernehmen: 6,00 €** setzt den anderen an seine Stelle. Das alles sehen Sie nur mit dem Recht, Leistungen zu verwalten, und dem Recht, die Finanzen zu sehen.
+
+**Wann er nachbestellt wird.** Unter **Ich halte ihn auf Lager** steht der **Meldebestand**: Sind nur noch so viele da oder weniger, steht der Artikel auf der Seite **Nachbestellen**. **Menge (leer: nur melden)** sagt, wie viele dann bestellt werden. Beides gilt für einen Standort. Hat Ihr Betrieb nur einen, stehen die Felder gleich da; hat er mehrere, wählen Sie zuerst den **Standort**, keiner ist vorausgewählt. Ein neuer Artikel übernimmt beide Zahlen von seiner Gruppe, und Sie können eigene eingeben. Ein Artikel, den Sie schon haben, zeigt, was für jeden Standort gespeichert ist. Lässt sich dieser Teil nicht speichern, ist der Artikel trotzdem gespeichert: Das Formular sagt es, und **Speichern** sendet nur, was fehlt. Sie sehen diese Felder, wenn Ihr Betrieb Meldebestände nutzt und Sie das Recht haben, den Bestand zu verwalten.
 
 **Was bleibt, wie es ist.** Sobald sich der Bestand bewegt hat, können Sie nicht mehr ändern, worin der Artikel gezählt wird, und auch seine Nachverfolgung nicht. Das Formular sagt, seit wann.
 

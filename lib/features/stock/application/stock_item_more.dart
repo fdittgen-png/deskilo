@@ -8,6 +8,9 @@ import 'dart:convert';
 import '../domain/item_composition.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_variants.dart';
+import 'stock_item_reorder.dart';
+
+export 'stock_item_reorder.dart';
 
 /// The further parts of an item as its form holds them.
 class StockItemMore {
@@ -21,10 +24,11 @@ class StockItemMore {
     this.codes = const [],
     this.variants = const [],
     this.components = const [],
+    this.reorder = const {},
   });
 
   /// The parts of a stored item: its settings as [config] has them, without the code the form shows as its barcode.
-  StockItemMore.of(StockItemConfig config, {this.groupId, this.inherited = const {}, this.variants = const [], this.components = const [], StockCodeDraft? barcode})
+  StockItemMore.of(StockItemConfig config, {this.groupId, this.inherited = const {}, this.variants = const [], this.components = const [], this.reorder = const {}, StockCodeDraft? barcode})
     : stockable = config.stockable,
       tracking = config.tracking,
       shelfLifeDays = config.shelfLifeDays,
@@ -47,6 +51,9 @@ class StockItemMore {
   final List<StockVariant> variants;
   final List<CompositionPartDraft> components;
 
+  /// When it is ordered again, by site. A new item is made without: it goes on sale also while this is not stored.
+  final Map<String, StockReorderValues> reorder;
+
   /// What the settings command says of these parts, as one text to compare.
   String get settingsWords => jsonEncode([
     if (!stockable) 'no stock',
@@ -68,7 +75,7 @@ class StockItemMore {
   bool get isEmpty => groupId == null && settingsWords == const StockItemMore().settingsWords && variants.isEmpty && components.isEmpty;
 
   /// These parts with some of them as given.
-  StockItemMore copyWith({({String? id})? group, Set<String>? inherited, StockItemMore? settings, List<StockVariant>? variants, List<CompositionPartDraft>? components}) => StockItemMore(
+  StockItemMore copyWith({({String? id})? group, Set<String>? inherited, StockItemMore? settings, List<StockVariant>? variants, List<CompositionPartDraft>? components, Map<String, StockReorderValues>? reorder}) => StockItemMore(
     groupId: group == null ? groupId : group.id,
     inherited: inherited ?? this.inherited,
     stockable: (settings ?? this).stockable,
@@ -78,6 +85,7 @@ class StockItemMore {
     codes: (settings ?? this).codes,
     variants: variants ?? this.variants,
     components: components ?? this.components,
+    reorder: reorder ?? this.reorder,
   );
 }
 
