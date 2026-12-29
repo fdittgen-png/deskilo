@@ -7623,6 +7623,8 @@ Dalle impostazioni della sua attività lei la lascia trasferire su un altro serv
 - Dopo l’ultimo passo nessuno può più scrivere sul vecchio server.
 - Il codice apre la copia una sola volta. L’app lo mostra solo in questa pagina e non lo conserva sul suo dispositivo.
 
+Sul nuovo server la stessa pagina mostra al titolare **Chi è arrivato**: chi ha confermato con il suo codice, chi ha preso il suo posto senza codice e chi non è ancora arrivato.
+
 **Vedi anche:** [Chi fa che cosa](Guida-di-avvio#trasferire-unattività-su-un-altro-server)
 
 <!-- anchor: user.workspace.moved -->
@@ -7632,11 +7634,26 @@ Dalle impostazioni della sua attività lei la lascia trasferire su un altro serv
 
 Un’attività può trasferirsi su un altro server DesKilo. Se poi la apre qui, una pagina le dice prima dove si trova ora e da quando. Qui non si può più modificare nulla; ciò che vede è lo stato di quel giorno.
 
-1. Prema **Copia l’indirizzo** e acceda con esso al nuovo server.
-2. Prema **Ottieni i miei dati** per scaricare ciò che è conservato qui su di lei.
-3. Prema **Vedi l’attività com’era** per consultarla. Può leggere, non modificare.
+1. Prema **Mostra il mio codice**. La pagina mostra un codice che è solo suo. Lo copi o lo annoti.
+2. Prema **Vai lì** e acceda al nuovo server, oppure prema **Copia l’indirizzo** e lo scriva a mano.
+3. Sul nuovo server apra **Ero già membro** e scriva il codice.
+4. Prema **Ottieni i miei dati** per scaricare ciò che è conservato qui su di lei.
+5. Prema **Vedi l’attività com’era** per consultarla. Può leggere, non modificare.
 
 Il titolare vi trova anche l’accesso alla pagina del trasferimento.
+
+<!-- anchor: user.workspace.member-before -->
+### Ero già membro
+
+**Destinatari:** Tutti
+
+La sua attività è arrivata su questo server da un altro. Con il codice del vecchio server riprende il suo posto, con le sue prenotazioni e i suoi documenti.
+
+1. Nella pagina in cui inserisce un invito, prema **Ero già membro**.
+2. Scriva il codice. Spazi, trattini, maiuscole e minuscole non contano.
+3. Prema **Conferma**, poi **Apri**.
+
+Se prima del trasferimento doveva ancora essere ammesso, continua ad attendere qui. Dopo dieci codici sbagliati in un’ora deve aspettare un’ora. Un’iscrizione in pausa non ha codice: chieda al titolare.
 
 <!-- anchor: user.workspace.settings.public-page -->
 ### Pagina pubblica dello spazio

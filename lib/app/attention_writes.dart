@@ -13,7 +13,8 @@ const attentionWrites = <String, Set<String>>{
   'members': {
     'accept_counterpart_change_v1', 'accept_counterpart_v1', 'activate_co_owner',
     'appointment_book_for_client_v1', 'billing_customer_becomes_member_v1', 'billing_customer_create_once',
-    'billing_customer_create_v1', 'billing_party_save_v1', 'change_counterpart_v1', 'class_buy_v1',
+    'billing_customer_create_v1', 'billing_party_save_v1', 'business_move_confirm_v1',
+    'change_counterpart_v1', 'class_buy_v1',
     'class_reserve_v1', 'clear_sample_data', 'create_business_v1', 'create_managed_member',
     'create_organisation_house_once', 'create_sample_data', 'create_workspace', 'create_workspace_once',
     'create_workspace_twin', 'decide_billing_party_link_v1', 'decide_party_link_v1',

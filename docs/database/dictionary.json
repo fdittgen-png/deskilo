@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 521,
-            "columns": 8445,
+            "tables": 525,
+            "columns": 8516,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1447
+            "foreignKeys": 1450
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "a0c1cd6e23cebbfd4fb811eae169595d1b89563724ac6aaa2cbcd545fe7e74c4",
+        "checksum": "0f47c1f5f7ed4f0d2189093e57c061bd9852d6ba4235277c377e678b5137c3bd",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1501,
+        "schemaMarker": 1505,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -15544,6 +15544,338 @@
         },
         {
             "kind": "table",
+            "name": "business_departures",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "business_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "business_name",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "place_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "to_server",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "to_address",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "to_label",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "to_country",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "to_key",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "hand_back_print",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 10
+                },
+                {
+                    "name": "agreed_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 11
+                },
+                {
+                    "name": "rest_state",
+                    "type": "jsonb",
+                    "comment": "How the rest stood when the last copy began: compared before this server lets go.",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "release",
+                    "type": "text",
+                    "comment": "What starts the last copy on the new server; shown only after this server has let go, gone when the business is woken.",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "copy_print",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "copy_rows",
+                    "type": "bigint",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "copy_files",
+                    "type": "bigint",
+                    "notNull": false,
+                    "position": 16
+                },
+                {
+                    "name": "copied_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "released_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 18
+                },
+                {
+                    "name": "ended_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 19
+                },
+                {
+                    "name": "ended_how",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "tries",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 21
+                },
+                {
+                    "name": "last_try_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 23
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 24
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 25
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 26
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 27
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 28
+                }
+            ],
+            "comment": "Old server: where a business goes, agreed by its owner, and whether this server has let go. It belongs to the server and stays when the business is gone.",
+            "indexes": [
+                {
+                    "name": "business_departures_open",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX business_departures_open ON public.business_departures USING btree (business_id) WHERE (ended_at IS NULL)"
+                },
+                {
+                    "name": "business_departures_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_departures_pkey ON public.business_departures USING btree (id)"
+                },
+                {
+                    "name": "business_departures_place",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX business_departures_place ON public.business_departures USING btree (place_id) WHERE ((ended_at IS NULL) OR (released_at IS NOT NULL))"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_departures_copy_print_check",
+                    "type": "check",
+                    "columns": [
+                        "copy_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((copy_print ~ '^[0-9a-f]{64}$'::text))"
+                },
+                {
+                    "name": "business_departures_ended",
+                    "type": "check",
+                    "columns": [
+                        "ended_at",
+                        "ended_how"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((ended_at IS NULL) = (ended_how IS NULL)))"
+                },
+                {
+                    "name": "business_departures_ended_how_check",
+                    "type": "check",
+                    "columns": [
+                        "ended_how"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((ended_how = ANY (ARRAY['replaced'::text, 'handed_back'::text])))"
+                },
+                {
+                    "name": "business_departures_hand_back_print_check",
+                    "type": "check",
+                    "columns": [
+                        "hand_back_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((hand_back_print ~ '^[0-9a-f]{64}$'::text))"
+                },
+                {
+                    "name": "business_departures_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "business_departures_released",
+                    "type": "check",
+                    "columns": [
+                        "released_at",
+                        "copy_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((released_at IS NULL) OR (copy_print IS NOT NULL)))"
+                },
+                {
+                    "name": "business_departures_to_address_check",
+                    "type": "check",
+                    "columns": [
+                        "to_address"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (server_origin_valid(to_address))"
+                },
+                {
+                    "name": "business_departures_to_country_check",
+                    "type": "check",
+                    "columns": [
+                        "to_country"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (country_code_ok(to_country, false))"
+                },
+                {
+                    "name": "business_departures_to_key_check",
+                    "type": "check",
+                    "columns": [
+                        "to_key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(to_key) >= 1) AND (char_length(to_key) <= 2000)))"
+                },
+                {
+                    "name": "business_departures_to_label_check",
+                    "type": "check",
+                    "columns": [
+                        "to_label"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(to_label) >= 1) AND (char_length(to_label) <= 200)))"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "business_inbox",
             "schema": "public",
             "columns": [
@@ -15891,6 +16223,145 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((profile_version >= 1))"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
+            "name": "business_move_passes",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "operator",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "pass_print",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "until",
+                    "type": "timestamp with time zone",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 6
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                }
+            ],
+            "comment": "The SHA-256 of the pass an operator took for the tool, one a person, good for 15 minutes. It belongs to the server.",
+            "indexes": [
+                {
+                    "name": "business_move_passes_pass_print_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX business_move_passes_pass_print_key ON public.business_move_passes USING btree (pass_print)"
+                },
+                {
+                    "name": "business_move_passes_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_move_passes_pkey ON public.business_move_passes USING btree (operator)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_move_passes_operator_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "operator"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (operator) REFERENCES auth.users(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "users",
+                        "schema": "auth",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "business_move_passes_pass_print_key",
+                    "type": "unique",
+                    "columns": [
+                        "pass_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (pass_print)"
+                },
+                {
+                    "name": "business_move_passes_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "operator"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (operator)"
                 },
                 {
                     "name": "system_columns_order",
@@ -16387,6 +16858,303 @@
         },
         {
             "kind": "table",
+            "name": "business_places",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "business_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "server",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "address",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "label",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "country",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "publishable_key",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "hand_back",
+                    "type": "text",
+                    "comment": "The code that lets the old server go on; shown only after the copy was given back.",
+                    "notNull": true,
+                    "position": 8
+                },
+                {
+                    "name": "made_at",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 9
+                },
+                {
+                    "name": "move_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "copy_print",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 11
+                },
+                {
+                    "name": "release_print",
+                    "type": "text",
+                    "notNull": false,
+                    "position": 12
+                },
+                {
+                    "name": "arrived_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 13
+                },
+                {
+                    "name": "started_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 14
+                },
+                {
+                    "name": "handed_back_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 15
+                },
+                {
+                    "name": "tries",
+                    "type": "integer",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 16
+                },
+                {
+                    "name": "last_try_at",
+                    "type": "timestamp with time zone",
+                    "notNull": false,
+                    "position": 17
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 18
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 19
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 20
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 23
+                }
+            ],
+            "comment": "New server: a place for one business of another server, used once. It belongs to the server and stays when the business is gone.",
+            "indexes": [
+                {
+                    "name": "business_places_open",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX business_places_open ON public.business_places USING btree (business_id) WHERE ((started_at IS NULL) AND (handed_back_at IS NULL))"
+                },
+                {
+                    "name": "business_places_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX business_places_pkey ON public.business_places USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "business_places_address_check",
+                    "type": "check",
+                    "columns": [
+                        "address"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (server_origin_valid(address))"
+                },
+                {
+                    "name": "business_places_arrived",
+                    "type": "check",
+                    "columns": [
+                        "arrived_at",
+                        "move_id",
+                        "copy_print",
+                        "release_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((arrived_at IS NULL) = ((move_id IS NULL) OR (copy_print IS NULL) OR (release_print IS NULL))))"
+                },
+                {
+                    "name": "business_places_copy_print_check",
+                    "type": "check",
+                    "columns": [
+                        "copy_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((copy_print ~ '^[0-9a-f]{64}$'::text))"
+                },
+                {
+                    "name": "business_places_country_check",
+                    "type": "check",
+                    "columns": [
+                        "country"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (country_code_ok(country, false))"
+                },
+                {
+                    "name": "business_places_label_check",
+                    "type": "check",
+                    "columns": [
+                        "label"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(label) >= 1) AND (char_length(label) <= 200)))"
+                },
+                {
+                    "name": "business_places_one_end",
+                    "type": "check",
+                    "columns": [
+                        "started_at",
+                        "handed_back_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((started_at IS NULL) OR (handed_back_at IS NULL)))"
+                },
+                {
+                    "name": "business_places_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "business_places_publishable_key_check",
+                    "type": "check",
+                    "columns": [
+                        "publishable_key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((char_length(publishable_key) >= 1) AND (char_length(publishable_key) <= 2000)))"
+                },
+                {
+                    "name": "business_places_release_print_check",
+                    "type": "check",
+                    "columns": [
+                        "release_print"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((release_print ~ '^[0-9a-f]{64}$'::text))"
+                },
+                {
+                    "name": "business_places_start",
+                    "type": "check",
+                    "columns": [
+                        "started_at",
+                        "arrived_at"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((started_at IS NULL) OR (arrived_at IS NOT NULL)))"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "businesses_at_rest",
             "schema": "public",
             "columns": [
@@ -16412,7 +17180,7 @@
                 {
                     "name": "reason",
                     "type": "text",
-                    "comment": "moving_away: it is on its way to another server. arrived: a copy from another server that has not started. other: the note says it.",
+                    "comment": "moving_away: it is on its way to another server. moved_away: that server may start it, and only its hand-back wakes it here. arrived: a copy from another server that has not started. other: the note says it.",
                     "notNull": true,
                     "position": 4
                 },
@@ -16518,7 +17286,7 @@
                     "inherited": false,
                     "validated": true,
                     "deferrable": false,
-                    "definition": "CHECK ((reason = ANY (ARRAY['moving_away'::text, 'arrived'::text, 'other'::text])))"
+                    "definition": "CHECK ((reason = ANY (ARRAY['moving_away'::text, 'arrived'::text, 'other'::text, 'moved_away'::text])))"
                 },
                 {
                     "name": "businesses_at_rest_rights_used_check",
@@ -123350,6 +124118,187 @@
         },
         {
             "kind": "table",
+            "name": "small_business_till_told",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "year",
+                    "type": "integer",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "limit_key",
+                    "type": "text",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 7
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                }
+            ],
+            "comment": "The limits for small businesses, by year, of which a person with manageBilling has confirmed that they were passed only because the sales at the till count. Written by small_business_till_told_v1 alone.",
+            "indexes": [
+                {
+                    "name": "small_business_till_told_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX small_business_till_told_pkey ON public.small_business_till_told USING btree (id)"
+                },
+                {
+                    "name": "small_business_till_told_workspace_id_year_limit_key_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX small_business_till_told_workspace_id_year_limit_key_key ON public.small_business_till_told USING btree (workspace_id, year, limit_key)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "small_business_till_told_limit_key_check",
+                    "type": "check",
+                    "columns": [
+                        "limit_key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((limit_key ~ '^[a-z_]{1,64}$'::text))"
+                },
+                {
+                    "name": "small_business_till_told_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "small_business_till_told_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "small_business_till_told_workspace_id_year_limit_key_key",
+                    "type": "unique",
+                    "columns": [
+                        "workspace_id",
+                        "year",
+                        "limit_key"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (workspace_id, year, limit_key)"
+                },
+                {
+                    "name": "small_business_till_told_year_check",
+                    "type": "check",
+                    "columns": [
+                        "year"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((year >= 2000) AND (year <= 9998)))"
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "space_inquiries",
             "schema": "public",
             "columns": [
@@ -124197,9 +125146,23 @@
                     "comment": "The order this draft asks a deposit of.",
                     "notNull": false,
                     "position": 23
+                },
+                {
+                    "name": "goods_of_invoice_id",
+                    "type": "uuid",
+                    "comment": "The cancelled invoice whose goods the customer kept and this draft invoices again; its lines keep their line ids.",
+                    "notNull": false,
+                    "position": 24
                 }
             ],
             "indexes": [
+                {
+                    "name": "standalone_invoice_drafts_goods_of_idx",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX standalone_invoice_drafts_goods_of_idx ON public.standalone_invoice_drafts USING btree (goods_of_invoice_id) WHERE (goods_of_invoice_id IS NOT NULL)"
+                },
                 {
                     "name": "standalone_invoice_drafts_one_invoice",
                     "valid": true,
@@ -124314,6 +125277,31 @@
                         "table": "customer_quotes",
                         "schema": "public",
                         "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "standalone_invoice_drafts_goods_of",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "goods_of_invoice_id"
+                    ],
+                    "onDelete": "RESTRICT",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, goods_of_invoice_id) REFERENCES invoices(workspace_id, id) ON DELETE RESTRICT",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
                             "id"
                         ]
                     },

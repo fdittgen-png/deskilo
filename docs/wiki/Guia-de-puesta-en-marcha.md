@@ -410,6 +410,7 @@ Un negocio puede ir entero a otro servidor DesKilo, con todo lo que contiene. El
 | **Operador del nuevo servidor** | Instala la copia y devuelve un recibo. |
 | **Operador del servidor antiguo** | Deja ir el negocio con ese recibo. |
 | **Propietario** | Lee el código en la misma página y lo da al operador del nuevo servidor, que inicia el negocio con él. |
+| **Miembros** | Cada uno lee un código en el servidor anterior y lo escribe en el nuevo en **Ya era miembro**. |
 
 Un negocio con miembros aún no se traslada.
 

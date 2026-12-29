@@ -10971,10 +10971,38 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.';
 
   @override
+  String get businessMovedCodeCopy => 'Copia il codice';
+
+  @override
+  String get businessMovedCodeFailed =>
+      'Non è stato possibile leggere il codice. Controlli la connessione e riprovi.';
+
+  @override
+  String businessMovedCodeMeans(String page) {
+    return 'Con questo codice il nuovo server la riconosce. Acceda lì, apra «$page» e lo scriva.';
+  }
+
+  @override
+  String get businessMovedCodeShow => 'Mostra il mio codice';
+
+  @override
   String get businessMovedCopy => 'Copia l’indirizzo';
 
   @override
   String get businessMovedData => 'Ottieni i miei dati';
+
+  @override
+  String get businessMovedGo => 'Vai lì';
+
+  @override
+  String businessMovedGoNoAnswer(String address) {
+    return 'Nessun server DesKilo risponde a $address. Controlli la connessione e riprovi.';
+  }
+
+  @override
+  String businessMovedGoOther(String address) {
+    return 'A $address risponde un server diverso da quello in cui è andata la sua attività. Non acceda lì. Chieda al titolare dell’attività.';
+  }
 
   @override
   String get businessMovedLook => 'Vedi l’attività com’era';
@@ -39821,6 +39849,47 @@ class AppLocalizationsIt extends AppLocalizations {
   String get memberBadgesTooltip => 'Badge';
 
   @override
+  String get memberBeforeConfirm => 'Conferma';
+
+  @override
+  String memberBeforeConfirmed(String name) {
+    return 'Confermato: è di nuovo membro di $name.';
+  }
+
+  @override
+  String get memberBeforeFailed =>
+      'Non ha funzionato. Controlli la connessione e riprovi; lo stesso codice resta valido.';
+
+  @override
+  String get memberBeforeField => 'Codice del vecchio server';
+
+  @override
+  String get memberBeforeHelp =>
+      'Spazi, trattini, maiuscole e minuscole non contano.';
+
+  @override
+  String memberBeforeIntro(String button) {
+    return 'La sua attività è arrivata qui da un altro server. La apra lì, prema «$button» e scriva qui il codice.';
+  }
+
+  @override
+  String get memberBeforeMissing => 'Scriva prima il codice.';
+
+  @override
+  String get memberBeforeOpen => 'Apri';
+
+  @override
+  String get memberBeforeTitle => 'Ero già membro';
+
+  @override
+  String get memberBeforeTries =>
+      'Dopo dieci codici sbagliati in un’ora deve aspettare un’ora.';
+
+  @override
+  String get memberBeforeWaits =>
+      'L’attività deve ancora ammetterla. Fino ad allora attende qui come prima del trasferimento.';
+
+  @override
   String memberBookingsNone(String date) {
     return 'Nessuna prenotazione dal $date';
   }
@@ -41147,6 +41216,82 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String monthFreeCount(int free, int total) {
     return '$free/$total';
+  }
+
+  @override
+  String movePeopleCode(String date) {
+    return 'Arrivato il $date';
+  }
+
+  @override
+  String movePeopleCount(int came, int all) {
+    String _temp0 = intl.Intl.pluralLogic(
+      came,
+      locale: localeName,
+      other: '$came',
+      one: '$came',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      all,
+      locale: localeName,
+      other: '$all persone',
+      one: '$all persona',
+    );
+    return 'Con il loro codice: $_temp0 su $_temp1';
+  }
+
+  @override
+  String movePeopleCountWithout(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count persone',
+      one: '$count persona',
+    );
+    return '$_temp0 senza codice';
+  }
+
+  @override
+  String get movePeopleNameless => 'Senza nome';
+
+  @override
+  String get movePeopleNone => 'Nessuno ha questo nome.';
+
+  @override
+  String get movePeoplePaused =>
+      'Non è ancora arrivato. L’iscrizione è in pausa, quindi il vecchio server non mostra alcun codice.';
+
+  @override
+  String get movePeopleSearch => 'Cerca per nome';
+
+  @override
+  String get movePeopleTitle => 'Chi è arrivato';
+
+  @override
+  String get movePeopleWaiting => 'Non è ancora arrivato';
+
+  @override
+  String movePeopleWithout(String date) {
+    return 'Arrivato il $date senza codice';
+  }
+
+  @override
+  String movePeopleWithoutBoth(String date) {
+    return 'Arrivato il $date senza codice, in entrambi gli spazi';
+  }
+
+  @override
+  String movePeopleWithoutLive(String date) {
+    return 'Arrivato il $date senza codice, nello spazio reale';
+  }
+
+  @override
+  String get movePeopleWithoutMeans =>
+      'Senza codice nulla prova che sia la stessa persona del vecchio server. Glielo chieda.';
+
+  @override
+  String movePeopleWithoutTest(String date) {
+    return 'Arrivato il $date senza codice, nello spazio di prova';
   }
 
   @override

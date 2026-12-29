@@ -12,11 +12,13 @@
 //
 // Lower the number when you fix one; never raise it.
 //
-// And one rule without a count: a run of tests whose log is searched for their
-// names takes one file at a time.
+// And two rules without a count: a run of tests whose log is searched for their
+// names takes one file at a time, and a checkout that brings the file contents
+// late and may be given up for its speed is done a second time.
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yaml/yaml.dart';
 
 import 'lint_sources.dart';
 
@@ -135,5 +137,32 @@ void main() {
       for (final r in runs)
         if (!r.contains(' --concurrency=1 ')) r,
     ], isEmpty);
+  });
+
+  test('a checkout without file contents that git may give up is done again', () {
+    // with a filter git brings the contents during the checkout, which the action does not repeat as it does its fetch
+    var seen = 0;
+    final once = <String>[];
+    for (final f in _workflowFiles()) {
+      final text = f.readAsStringSync();
+      if (!text.contains('GIT_HTTP_LOW_SPEED_TIME')) continue;
+      final jobs = (loadYaml(text) as YamlMap)['jobs'] as YamlMap;
+      for (final MapEntry(key: name, value: job) in jobs.entries) {
+        final steps = ((job as YamlMap)['steps'] as YamlList? ?? const []).cast<YamlMap>().toList();
+        for (final (i, step) in steps.indexed) {
+          if ((step['with'] as YamlMap?)?['filter'] == null || step['if'] != null) continue;
+          seen++;
+          final next = i + 1 < steps.length ? steps[i + 1] : YamlMap();
+          final again =
+              step['continue-on-error'] == true &&
+              next['uses'] == step['uses'] &&
+              next['if'] == "steps.${step['id']}.outcome == 'failure'" &&
+              next['continue-on-error'] == null;
+          if (!again) once.add('${f.path}: $name');
+        }
+      }
+    }
+    expect(seen, isPositive, reason: 'no such checkout is left: this rule goes with it');
+    expect(once, isEmpty);
   });
 }

@@ -7623,6 +7623,8 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 - Después del último paso, nadie puede escribir en el servidor antiguo.
 - El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
 
+En el nuevo servidor la misma página muestra al propietario **Quién ha venido**: quién confirmó con su código, quién ocupó su lugar sin él y quién todavía no ha venido.
+
 **Véase también:** [Quién hace qué](Guia-de-puesta-en-marcha#trasladar-un-negocio-a-otro-servidor)
 
 <!-- anchor: user.workspace.moved -->
@@ -7632,11 +7634,26 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 
 Un negocio puede mudarse a otro servidor DesKilo. Si después lo abre aquí, una página le dice primero dónde está ahora y desde cuándo. Aquí ya no se puede cambiar nada; lo que ve es el estado de ese día.
 
-1. Pulse **Copiar la dirección** e inicie sesión con ella en el nuevo servidor.
-2. Pulse **Obtener mis datos** para descargar lo que está guardado aquí sobre usted.
-3. Pulse **Ver el negocio como estaba** para consultarlo. Puede leer, no cambiar.
+1. Pulse **Mostrar mi código**. La página muestra un código que es solo suyo. Cópielo o anótelo.
+2. Pulse **Ir allí** e inicie sesión en el nuevo servidor, o pulse **Copiar la dirección** y escríbala a mano.
+3. En el nuevo servidor abra **Ya era miembro** y escriba el código.
+4. Pulse **Obtener mis datos** para descargar lo que está guardado aquí sobre usted.
+5. Pulse **Ver el negocio como estaba** para consultarlo. Puede leer, no cambiar.
 
 El propietario encuentra allí también el acceso a la página de la mudanza.
+
+<!-- anchor: user.workspace.member-before -->
+### Ya era miembro
+
+**Público:** Todos
+
+Su negocio llegó a este servidor desde otro. Con el código del servidor anterior recupera su lugar en él, con sus reservas y documentos.
+
+1. En la página en la que introduce una invitación, pulse **Ya era miembro**.
+2. Escriba el código. No importan los espacios, los guiones ni las mayúsculas y minúsculas.
+3. Pulse **Confirmar** y luego **Abrir**.
+
+Si antes de la mudanza todavía tenían que admitirle, sigue esperando aquí. Después de diez códigos erróneos en una hora tiene que esperar una hora. Una membresía en pausa no tiene código: pregunte al propietario.
 
 <!-- anchor: user.workspace.settings.public-page -->
 ### Página pública del espacio

@@ -7285,6 +7285,8 @@ You let your business move to another DesKilo server from the settings of the bu
 - After the last step nobody can write on the old server.
 - The code opens the copy once. The app shows it on this page only and keeps it nowhere on your device.
 
+On the new server the same page shows the owner **Who has come**: who confirmed with their code, who took their place without one, and who has not come yet.
+
 **See also:** [Who does what](help:setup.owner.move)
 
 ### When your business has moved
@@ -7293,11 +7295,25 @@ You let your business move to another DesKilo server from the settings of the bu
 
 A business can move to another DesKilo server. When you open it here afterwards, a page tells you first where it is now and since when. Nothing can be changed here any more; what you see is the state of that day.
 
-1. Press **Copy the address** and sign in on the new server with it.
-2. Press **Get my data** to download what is stored about you here.
-3. Press **See the business as it was** to look at it. You can read, not change.
+1. Press **Show my code**. The page shows a code that is yours alone. Copy it, or write it down.
+2. Press **Go there** and sign in on the new server, or press **Copy the address** and enter it by hand.
+3. On the new server open **I was a member before** and type the code.
+4. Press **Get my data** to download what is stored about you here.
+5. Press **See the business as it was** to look at it. You can read, not change.
 
 The owner also finds the way to **Move to another server** there.
+
+### I was a member before
+
+**Audience:** Everyone
+
+Your business came to this server from another one. With the code of the old server you take your place in it again, with your bookings and documents.
+
+1. On the page on which you enter an invitation, press **I was a member before**.
+2. Type the code. Spaces, hyphens, small and large letters do not matter.
+3. Press **Confirm**, then **Open**.
+
+If you still had to be admitted before the move, you go on waiting here. After ten wrong codes in an hour you have to wait an hour. A paused membership has no code: ask the owner.
 
 ### Public workspace page
 
@@ -11636,6 +11652,7 @@ A business can go to another DesKilo server whole, with everything in it. The ow
 | **Operator of the new server** | Brings the copy in and hands back a receipt. |
 | **Operator of the old server** | Lets the business go with that receipt. |
 | **Owner** | Reads the code on the same page and gives it to the operator of the new server, who starts the business with it. |
+| **Members** | Each of them reads a code on the old server and types it on the new one under **I was a member before**. |
 
 A business with members is not moved yet.
 
