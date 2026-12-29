@@ -37,6 +37,9 @@ again it compares and writes nothing. The files go first and the rows last: a ru
 owns, and the next one goes on with them. clear takes such a business away again, after its name was typed, and no other; then its
 files. A copy that was made for a place is handed back by that, and the place is closed for good. clear-files takes away the files of a copy whose rows never came.
 
+out and in each write a sheet for the owner into the folder, a page of counts, sums and last numbers without a name of a person:
+owner-sheet-old-server.txt and owner-sheet-new-server.txt. in stops when a figure on it is not that of the old server.
+
 Exit 0: the copy is made, it fits, or it is in. 1: no, and the lines say why. 2: it could not look, so nothing is proven.
 The steps stand in scripts/lib/business_move_out.py, business_move_look.py, business_move_in.py,
 business_move_clear.py and business_move_switch.py, the files in business_move_files.py and business_files.py.
