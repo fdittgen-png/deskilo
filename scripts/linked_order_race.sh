@@ -21,7 +21,8 @@
 #       stands in the end is what the buyer was told;
 #   (G) refused goods come back to be sent again: while the seller sends others, which leave once the goods are back and not before,
 #       and while the buyer enters that it refused them, all or some: the order is open again for just these goods on both sides,
-#       whichever comes first.
+#       whichever comes first. The three orders in which the two miss each other are not left to chance: one of them is held open
+#       until the other waits for it.
 # Nothing waits for a length of time: which of the two comes first is left to the database, and either is right. A deadlock or
 # any other error fails the script. Fresh ids per run; the database is disposable: nothing is cleaned up.
 set -euo pipefail
@@ -358,6 +359,52 @@ open_on_both() { # ORDER
       (select trim_scale(sum(l.quantity - l.received_quantity - l.rejected_quantity + l.replaced_quantity)) from public.purchase_order_lines l where l.order_id = o.purchase_order_id))
     from public.interworkspace_orders o where o.id = '$1'"
 }
+# Two commands of which the first is still open when the second comes: the first is written and not committed, the second starts, and
+# only once it waits for the first, or has ended by itself, the first is committed. Each command is one function of this script with
+# its arguments in one word.
+one_held_open() { # NAME FIRST SECOND
+  local go="$scratch/$1.go" first="$scratch/$1.first" second="$scratch/$1.second" runs
+  mkfifo "$go"
+  (
+    # the same command as ever, but its transaction ends when something is written to the pipe
+    as_person() {
+      { echo "begin; select set_config('request.jwt.claim.sub', '$1', true), set_config('request.jwt.claims', '{\"sub\": \"$1\", \"role\": \"authenticated\", \"aal\": \"aal2\"}', true);"
+        echo "$2;"; echo '\echo held open'; cat "$go"; echo 'commit;'; } | psql "$url" -X -qAt -v ON_ERROR_STOP=1
+    }
+    $2
+  ) >"$first" 2>&1 & pids+=($!)
+  until grep -q 'held open' "$first"; do
+    ! grep -q 'ERROR' "$first" || { cat "$first" >&2; exit 1; }
+    sleep 0.05
+  done
+  PGAPPNAME="$1" $3 >"$second" 2>&1 & runs=$!; pids+=("$runs")
+  while kill -0 "$runs" 2>/dev/null && [[ $(q "select count(*) from pg_stat_activity a where a.application_name = '$1' and cardinality(pg_blocking_pids(a.pid)) > 0") == 0 ]]; do
+    sleep 0.05
+  done
+  echo >"$go"
+  all_ended
+  no_deadlock "$first" "$second"
+}
+# (G)
+order=$(joined)
+deliver "$order" >/dev/null
+one_held_open receipt-open "arrives $order 0 1" "back_again $order"
+expect "(G) the return comes while the receipt is open" "$(told "$order") / $(arrived "$order")" '1 1 none / partly_received 0 1 1'
+deliver "$order" >/dev/null
+expect "(G) and what is sent again is accepted" "$(arrives "$order" 1 0) $(arrived "$order")" 'received received 1 1 1'
+
+order=$(joined)
+deliver "$order" >/dev/null
+one_held_open return-open "back_again $order" "arrives $order 0 1"
+expect "(G) the receipt comes while the return is open" "$(told "$order") / $(arrived "$order")" '1 1 none / partly_received 0 1 1'
+
+# the return was a mistake: the refused desk is not sent again, and the buyer waits for nothing
+order=$(joined)
+deliver "$order" >/dev/null
+back_again "$order" >/dev/null
+one_held_open receipt-open-2 "arrives $order 0 1" "corrects $order"
+expect "(G) the return is corrected while the receipt is open" "$(told "$order") / $(arrived "$order")" '1 0 none / received 0 1 0'
+
 early=0
 for ((i = 0; i < n / 2; i++)); do
   # (G)
