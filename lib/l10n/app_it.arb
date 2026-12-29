@@ -1079,6 +1079,7 @@
   "attentionKindSpoken": "{kind}, {count, plural, one{1 riga} other{{count} righe}}",
   "attentionKindWork": "Lavoro che aspetta",
   "attentionKindYours": "Per lei",
+  "attentionLinkLimit": "Stabilire fino a dove le modifiche di {business} sono accettate da sole",
   "attentionLinkedCredit": "Nota di credito {number} di {seller} · {amount}",
   "attentionLinkedInvoice": "Fattura {number} di {seller} · {amount}",
   "attentionLinkedInvoiceDue": "Fattura {number} di {seller} · {amount} · scade il {day}",

@@ -18,6 +18,7 @@ import '../orders/link_limit_sheet.dart';
 import '../orders/link_limit_words.dart';
 import '../screens/money_view_data.dart';
 import 'billing_party_link_texts.dart';
+import 'link_limit_seen_button.dart';
 
 /// The switch at a confirmed link: what the linked business sends about orders is taken over by itself. Shown to
 /// whoever writes these orders. Where linked orders are switched off it shows only while it is on, to switch it off.
@@ -119,10 +120,8 @@ class LinkAutoAcceptRow extends ConsumerWidget {
             child: Text(l10n.linkAutoLimitSet),
           ),
           if (notice)
-            TextButton(
-              key: const ValueKey('link-limit-seen'),
-              onPressed: () => _run(context, ref, (commands) => commands.confirmAutoLimit(workspaceId, linkId)),
-              child: Text(l10n.linkAutoLimitSeen),
+            LinkLimitSeenButton(
+              onConfirm: () => _run(context, ref, (commands) => commands.confirmAutoLimit(workspaceId, linkId)),
             ),
         ],
       ),

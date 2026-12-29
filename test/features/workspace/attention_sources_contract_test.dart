@@ -41,6 +41,8 @@ import 'package:deskilo/features/money/domain/price_units.dart';
 import 'package:deskilo/features/money/domain/purchase_approval_reads.dart';
 import 'package:deskilo/features/money/domain/rental_charges.dart';
 import 'package:deskilo/features/money/domain/settlement_fetch.dart';
+import 'package:deskilo/features/money/domain/counterpart.dart' show CounterpartSide;
+import 'package:deskilo/features/money/providers/link_limit_notice_providers.dart';
 import 'package:deskilo/features/money/providers/accounting_connection_providers.dart';
 import 'package:deskilo/features/money/providers/bank_statement_providers.dart'
     show bankStatementsProvider;
@@ -522,6 +524,36 @@ final _fixtures = <String, _Fixture>{
         (ref, id) async => [
           for (var i = 0; i < n; i++)
             (invoiceId: 'invoice-$i', number: 'F-$i', customer: 'Hafen GmbH', day: DateTime.utc(2026, 2, 10), due: true),
+        ],
+      ),
+    ],
+  ),
+  'supplierLinkLimits': _Fixture(
+    _Shape.perRecord,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      linkLimitNoticesProvider.overrideWith(
+        (ref, key) async => [
+          if (key.side == CounterpartSide.buyer)
+            for (var i = 0; i < n; i++) (linkId: 'link-$i', subjectId: 'subject-$i', business: 'Atelier $i'),
+        ],
+      ),
+    ],
+  ),
+  'customerLinkLimits': _Fixture(
+    _Shape.perRecord,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      linkLimitNoticesProvider.overrideWith(
+        (ref, key) async => [
+          if (key.side == CounterpartSide.seller)
+            for (var i = 0; i < n; i++) (linkId: 'link-$i', subjectId: 'subject-$i', business: 'Atelier $i'),
         ],
       ),
     ],
@@ -1112,6 +1144,8 @@ void main() {
       'otherServerCustomers',
       'otherServerOrders',
       'linkRequests',
+      'supplierLinkLimits',
+      'customerLinkLimits',
       'assistantAccess',
       'lostBookings',
     });

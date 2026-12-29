@@ -302,6 +302,7 @@ void main() {
     await tester.tap(_key('link-limit-seen'));
     await _settle(tester);
     expect(_key('link-limit-notice'), findsOneWidget);
+    expect(_key('link-limit-seen-refused'), findsOneWidget, reason: 'why it is refused stands at the button');
     server.refusal = null;
     await tester.tap(_key('link-limit-seen'));
     await _settle(tester);

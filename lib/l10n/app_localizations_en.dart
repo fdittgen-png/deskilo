@@ -2445,6 +2445,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get attentionKindYours => 'Yours';
 
   @override
+  String attentionLinkLimit(String business) {
+    return 'Set up to where changes from $business are taken over by themselves';
+  }
+
+  @override
   String attentionLinkedCredit(String number, String seller, String amount) {
     return 'Credit note $number from $seller · $amount';
   }

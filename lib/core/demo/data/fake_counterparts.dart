@@ -49,7 +49,8 @@ class FakeCounterpartRepository implements CounterpartRepository {
     this.shipments,
     this.onLinked,
     this.startLimit = const LinkAutoLimit(),
-  });
+    Set<String> noticed = const {},
+  }) : _noticed = {...noticed};
 
   /// The limit of a link nobody has set one at, so that the Demo's pair has one from the start.
   final LinkAutoLimit startLimit;
@@ -98,6 +99,9 @@ class FakeCounterpartRepository implements CounterpartRepository {
 
   /// The limit of each link that has one; it outlasts the switch.
   final Map<String, LinkAutoLimit> _limits = {};
+
+  /// The links switched on before there was a limit whose notice nobody confirmed.
+  final Set<String> _noticed;
 
   /// The requests that were answered yes, in order; a test counts them.
   final List<String> accepted = [];
@@ -408,10 +412,11 @@ class FakeCounterpartRepository implements CounterpartRepository {
   Future<void> setAutoLimit(String workspaceId, String linkId, LinkAutoLimit limit, {required String requestId}) async {
     if (!((await linkOf?.call(workspaceId, linkId))?.confirmed ?? false)) throw _refused(DkCode.dkq22, 'no_link');
     _limits[linkId] = limit;
+    _noticed.remove(linkId);
   }
 
   @override
-  Future<void> confirmAutoLimit(String workspaceId, String linkId, {required String requestId}) async {}
+  Future<void> confirmAutoLimit(String workspaceId, String linkId, {required String requestId}) async => _noticed.remove(linkId);
 
   /// The joined order [workspaceId] writes its side of, found by [test], with that side and what changes it.
   Future<(SharedOrderRow, CounterpartSide, FakeCounterpartChanges)> _own(
@@ -513,10 +518,11 @@ class FakeCounterpartRepository implements CounterpartRepository {
 
   /// The setting of a link, for the list of a business's own links; null when it is off.
   LinkAutoAccept? autoAcceptOf(String linkId) => switch (_auto[linkId]?.setting) {
-    final set? when !identical(_limits[linkId] ?? startLimit, set.limit) => LinkAutoAccept(
+    final set? when _noticed.contains(linkId) || !identical(_limits[linkId] ?? startLimit, set.limit) => LinkAutoAccept(
       since: set.since,
       by: set.by,
       limit: _limits[linkId] ?? startLimit,
+      notice: _noticed.contains(linkId),
     ),
     final set => set,
   };

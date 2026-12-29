@@ -1079,6 +1079,7 @@
   "attentionKindSpoken": "{kind}, {count, plural, one{1 Zeile} other{{count} Zeilen}}",
   "attentionKindWork": "Arbeit, die wartet",
   "attentionKindYours": "Für Sie",
+  "attentionLinkLimit": "Festlegen, bis wohin Änderungen von {business} von selbst übernommen werden",
   "attentionLinkedCredit": "Gutschrift {number} von {seller} · {amount}",
   "attentionLinkedInvoice": "Rechnung {number} von {seller} · {amount}",
   "attentionLinkedInvoiceDue": "Rechnung {number} von {seller} · {amount} · fällig {day}",

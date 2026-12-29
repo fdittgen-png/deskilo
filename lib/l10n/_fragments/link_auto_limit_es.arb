@@ -21,5 +21,6 @@
   "counterpartWhyQuantity": "La cantidad de {line} pasa de {was} a {now}. Es más que el {limit} que incorpora automáticamente.",
   "counterpartWhyPriceCost": "El precio de {line} pasa de {was} a {now}. Con la cantidad enviada por primera vez, eso supera el {limit} que incorpora automáticamente.",
   "counterpartWhyQuantityCost": "La cantidad de {line} pasa de {was} a {now}. Al precio enviado por primera vez, eso supera el {limit} que incorpora automáticamente.",
-  "counterpartWhyUnknown": "Ha cambiado algo que ningún límite mide. Eso siempre se le pregunta."
+  "counterpartWhyUnknown": "Ha cambiado algo que ningún límite mide. Eso siempre se le pregunta.",
+  "attentionLinkLimit": "Fijar hasta dónde se aceptan solos los cambios de {business}"
 }

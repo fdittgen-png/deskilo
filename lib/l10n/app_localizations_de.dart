@@ -2470,6 +2470,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get attentionKindYours => 'Für Sie';
 
   @override
+  String attentionLinkLimit(String business) {
+    return 'Festlegen, bis wohin Änderungen von $business von selbst übernommen werden';
+  }
+
+  @override
   String attentionLinkedCredit(String number, String seller, String amount) {
     return 'Gutschrift $number von $seller · $amount';
   }

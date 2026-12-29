@@ -3254,6 +3254,16 @@
   "@attentionKindYours": {
     "description": "What needs you: the heading of the person's own work in this business (a class place offered, a booking without an answer, documents to pay, message requests)"
   },
+  "attentionLinkLimit": "Set up to where changes from {business} are taken over by themselves",
+  "@attentionLinkLimit": {
+    "description": "Line of What needs you: since the limit came, changes of orders with this linked business ask; the line opens the record where the limit is set.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "Atelier Nord"
+      }
+    }
+  },
   "attentionLinkedCredit": "Credit note {number} from {seller} · {amount}",
   "@attentionLinkedCredit": {
     "description": "Line of What needs you: one delivered credit note (number: a reference; amount: arrives formatted)",

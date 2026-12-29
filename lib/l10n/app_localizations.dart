@@ -3797,6 +3797,12 @@ abstract class AppLocalizations {
   /// **'Yours'**
   String get attentionKindYours;
 
+  /// Line of What needs you: since the limit came, changes of orders with this linked business ask; the line opens the record where the limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up to where changes from {business} are taken over by themselves'**
+  String attentionLinkLimit(String business);
+
   /// Line of What needs you: one delivered credit note (number: a reference; amount: arrives formatted)
   ///
   /// In en, this message translates to:

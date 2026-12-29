@@ -113,6 +113,8 @@ read stands above everything.
 | S4 | `stockTransfers` | Receive n transfers on their way | work | `stockManagement` | `manageStock` | `/stock/transfers` |
 | P1 | `rightsRequests` | Answer n personal data requests | person | `memberDataExport` | `managePrivacy`, `manageMembers` | `/members/privacy` |
 | P3 | `linkRequests` | Confirm or refuse n links other businesses asked for | person | — | `manageMembers` | `/settings/customer-links` |
+| P3 | `supplierLinkLimits` | Confirm or set up to where changes of the orders with a linked supplier are taken over by themselves, since the limit came; one line per link, gone once confirmed or set | configuration | `interWorkspaceOrders` | `managePurchases` | the supplier |
+| P3 | `customerLinkLimits` | The same for a linked customer | configuration | `interWorkspaceOrders` | `issueInvoices` | the customer |
 | P3 | `whatsappLeavers` | Take one person out of a WhatsApp group no longer meant for them; done with one tap on the line | person | `whatsappIntegration` | `workspaceSettings` | `/workspace-settings` |
 | P3 | `otherServers` | Agree to a connection with a supplier on another server, or look at a message that did not arrive or at an order the two sides may not agree about; one line each, leading to the supplier or the purchase order | person | `businessesOnOtherServers` | `managePurchases` | `/money/suppliers/:id` |
 | P3 | `otherServerCustomers` | The same connection for a customer on another server, leading to the customer | person | `businessesOnOtherServers` | `manageBillingCustomers` | `/money/customers` |

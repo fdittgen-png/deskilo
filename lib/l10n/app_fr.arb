@@ -1079,6 +1079,7 @@
   "attentionKindSpoken": "{kind}, {count, plural, one{{count} ligne} other{{count} lignes}}",
   "attentionKindWork": "Le travail qui attend",
   "attentionKindYours": "Pour vous",
+  "attentionLinkLimit": "Fixer jusqu’où les changements de {business} sont repris automatiquement",
   "attentionLinkedCredit": "Avoir {number} de {seller} · {amount}",
   "attentionLinkedInvoice": "Facture {number} de {seller} · {amount}",
   "attentionLinkedInvoiceDue": "Facture {number} de {seller} · {amount} · échéance {day}",

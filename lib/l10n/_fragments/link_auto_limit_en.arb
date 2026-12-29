@@ -238,5 +238,15 @@
   "counterpartWhyUnknown": "Something changed that no limit measures. That always asks you.",
   "@counterpartWhyUnknown": {
     "description": "Why a change asks: it cannot be measured."
+  },
+  "attentionLinkLimit": "Set up to where changes from {business} are taken over by themselves",
+  "@attentionLinkLimit": {
+    "description": "Line of What needs you: since the limit came, changes of orders with this linked business ask; the line opens the record where the limit is set.",
+    "placeholders": {
+      "business": {
+        "type": "String",
+        "example": "Atelier Nord"
+      }
+    }
   }
 }
