@@ -140,6 +140,22 @@ class ItemSettingsDraft {
     }
   }
 
+  /// Puts the stored [units] and [codes] in the place of the rows.
+  void takeRows(List<StockUnitDraft> units, List<StockCodeDraft> codes) {
+    for (final u in this.units) {
+      u.dispose();
+    }
+    for (final c in this.codes) {
+      c.dispose();
+    }
+    this.units
+      ..clear()
+      ..addAll([for (final u in units) ItemPackRow(u, money)]);
+    this.codes
+      ..clear()
+      ..addAll([for (final c in codes) ItemCodeRow(c)]);
+  }
+
   StockItemConfig get current => StockItemConfig(
     itemId: config.itemId,
     revision: config.revision,

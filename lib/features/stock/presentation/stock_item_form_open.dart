@@ -9,15 +9,19 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/realtime/saved_to.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
+import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_item_save.dart';
 import '../application/stock_reads.dart';
 import '../domain/group_unit_defaults.dart';
+import '../domain/item_composition.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_service_creator.dart';
+import '../domain/stock_variants.dart';
 import '../domain/workspace_units.dart';
+import '../providers/item_composition_providers.dart';
 import '../providers/stock_providers.dart';
 import '../providers/workspace_units_providers.dart';
 import 'stock_item_form.dart';
@@ -38,15 +42,40 @@ Future<({StockFormRead<StockVatChoice> vat, StockFormRead<StockPlaceConfig> plac
 }
 
 /// The saves of one form, over the ports of the business.
-StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspaceId, {String? itemId, StockItemFormStart? start}) => StockItemSave(
+StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspaceId, {String? itemId, StockItemFormStart? start, int revision = 0}) => StockItemSave(
   services: services,
   commands: ref.read(stockConfigCommandsProvider),
   registry: ref.read(stockRegistryProvider),
   workspaceId: workspaceId,
   itemId: itemId,
+  compositions: ref.read(itemCompositionsProvider),
+  compositionRevision: revision,
   stored: start?.values,
   config: start?.config,
 );
+
+/// What the uses of an item need; for the stored item [itemId] with its variants and components, read or said to be unread.
+Future<StockItemUsesSetup> _usesOf(BuildContext context, WidgetRef ref, String workspaceId, {String? itemId}) async {
+  final container = ProviderScope.containerOf(context, listen: false);
+  final commands = ref.read(stockConfigCommandsProvider);
+  final features = ref.read(enabledFeaturesSyncProvider);
+  final recipes = features.contains(WorkspaceFeature.stockRecipes);
+  final compositions = ref.read(itemCompositionsProvider);
+  final variants = itemId == null ? null : StockFormRead<StockVariant>(() => commands.variants(workspaceId, itemId));
+  final made = itemId == null || !recipes ? null : StockFormRead<ItemComposition>(() => compositions.compositions(workspaceId, itemId));
+  await Future.wait([?variants?.read(), ?made?.read()]);
+  return StockItemUsesSetup(
+    container: container,
+    commands: commands,
+    workspaceId: workspaceId,
+    lots: features.contains(WorkspaceFeature.stockLots),
+    components: recipes,
+    dimensions: StockFormRead(() => StockReads(commands).dimensions(workspaceId)),
+    items: StockFormRead(() => container.read(stockItemsProvider(workspaceId).future)),
+    variants: variants,
+    compositions: made,
+  );
+}
 
 /// The way from a form to the item that has a barcode already: its own form over this one, which keeps what was typed.
 Future<void> Function(String itemId) _holderOf(BuildContext context, WidgetRef ref, String workspaceId) => (itemId) async {
@@ -79,6 +108,8 @@ abstract final class StockItemForms {
           fallback: (_) => null,
         );
         if (!context.mounted) return null;
+        final uses = await _usesOf(context, ref, workspaceId);
+        if (!context.mounted) return null;
         final saves = _saves(ref, services, workspaceId);
         final made = await StockItemForm.show(
           context,
@@ -92,6 +123,7 @@ abstract final class StockItemForms {
             unit: ref.read(stockWeighedGoodsProvider) ? 'kg' : 'piece',
             chargesVat: chargesVat,
             lastRate: lastRate,
+            uses: uses,
           ),
           onOpenItem: _holderOf(context, ref, workspaceId),
         );
@@ -145,6 +177,9 @@ abstract final class StockItemForms {
           }
         }
         if (!context.mounted) return false;
+        final uses = mayStock ? await _usesOf(context, ref, workspaceId, itemId: itemId) : null;
+        if (!context.mounted) return false;
+        final whole = uses?.compositions?.value?.where((c) => c.variantId == null).firstOrNull;
         final StockItemFormStart start = (
           values: StockItemValues(
             name: facts.name,
@@ -157,12 +192,15 @@ abstract final class StockItemForms {
             saleUnit: config?.ownSale?.unit ?? '',
             sellable: config?.sellable ?? true,
             purchasable: config?.purchasable ?? true,
+            more: uses == null || config == null
+                ? null
+                : StockItemMore.of(config, barcode: itemBarcode(config), variants: uses.variants?.value ?? const [], components: componentDrafts(whole)), // empty-ok: the form says itself that they were not read
           ),
           config: config,
         );
         final saved = await StockItemForm.show(
           context,
-          _saves(ref, services, workspaceId, itemId: itemId, start: start),
+          _saves(ref, services, workspaceId, itemId: itemId, start: start, revision: whole?.revision ?? 0),
           StockItemFormSetup(
             vat: lists.vat,
             places: lists.places,
@@ -174,6 +212,7 @@ abstract final class StockItemForms {
             groupSaleUnit: group.saleUnit,
             mayServices: held.contains(WorkspacePermission.manageServices),
             mayStock: mayStock,
+            uses: uses,
           ),
           start: start,
           onServiceSettings: onServiceSettings,

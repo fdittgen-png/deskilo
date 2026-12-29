@@ -81,6 +81,14 @@ class VariantsDraft {
         'variants[$i].price_cents': amountInputProblemText(l10n, problem, currency: format.currencyCode),
   };
 
+  /// Puts the [stored] variants in the place of the rows.
+  void takeRows(List<StockVariant> stored) {
+    dispose();
+    rows
+      ..clear()
+      ..addAll([for (final v in stored) VariantRow(format: format, id: v.id, values: v.values, price: v.priceCents, active: v.active)]);
+  }
+
   /// The variants as they are typed.
   List<StockVariant> get variants => [
     for (final r in rows) StockVariant(id: r.id, values: r.values, priceCents: r.priceCents, active: r.active, label: ''),

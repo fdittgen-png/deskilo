@@ -20,5 +20,18 @@
   "stockItemTrackingStays": "El stock se ha movido desde el {date}, por eso el seguimiento se mantiene.",
   "stockItemCodeTakenBy": "«{name}» ya tiene este código.",
   "stockItemCodeCheckHint": "La última cifra no encaja con las demás. Revise el código o guárdelo tal cual.",
-  "stockItemSellInDetails": "Actívelo en los detalles del artículo, donde se pide el precio."
+  "stockItemSellInDetails": "Actívelo en los detalles del artículo, donde se pide el precio.",
+  "stockItemUsesTitle": "¿Qué hace usted con él?",
+  "stockItemUseKeep": "Lo tengo en existencias",
+  "stockItemUseLots": "Tiene lotes o fecha de caducidad",
+  "stockItemUsePacks": "En cajas o paquetes",
+  "stockItemUseVariants": "En tallas o colores",
+  "stockItemUseComponents": "Hecho de otros artículos",
+  "stockItemUseOffKeep": "Al guardar, ya no se llevan existencias de él.",
+  "stockItemUseOffLots": "Al guardar, ya no se piden lotes ni fechas.",
+  "stockItemUseOffPacks": "Al guardar, se quitan sus paquetes y los códigos de estos.",
+  "stockItemUseOffVariants": "Al guardar, se quitan sus tallas y colores. Lo que tiene existencias no se puede quitar.",
+  "stockItemUseOffComponents": "Al guardar, vuelve a ser un artículo corriente, con existencias propias.",
+  "stockItemNotOnSaleYet": "Todavía no está a la venta. Guarde otra vez para terminarlo.",
+  "stockItemKeptUnfinished": "{name} queda en la lista de artículos, sin estar a la venta. Ábralo allí para terminarlo."
 }

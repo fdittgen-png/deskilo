@@ -103,6 +103,17 @@ class StockItemSave {
   /// is stored, as the price of an item that is not sold.
   void tell(Map<String, Object?> told) => _stored = _stored?.told(told);
 
+  /// Takes in what was read of the variants or the components after the form was opened: they are changed from that.
+  void learn({List<StockVariant>? variants, ItemComposition? made}) {
+    final stored = _stored, more = stored?.more;
+    if (stored == null || more == null) return;
+    if (made != null) _compositionRevision = made.revision;
+    _stored = stored.withMore(more.copyWith(variants: variants, components: made == null ? null : componentDrafts(made)));
+  }
+
+  /// Whether the item is there, is meant to be sold by [values], and is not on sale yet.
+  bool waitsForSale(StockItemValues values) => values.sellable && !(_stored?.sellable ?? true);
+
   /// Saves [values]. Ends when everything is stored; a refusal is thrown as it came, and [saved] and [open] then say
   /// what went through before it and what did not.
   Future<void> save(StockItemValues values) async {
@@ -117,7 +128,7 @@ class StockItemSave {
         await _send(part, sending);
       } on StockConfigStale {
         _requests.remove(part);
-        moved = await _readMoved();
+        moved = await _readMoved(part);
         rethrow;
       } on StockConfigFailure {
         // a refusal is an answer: the next try is a new request
@@ -145,16 +156,28 @@ class StockItemSave {
 
   /// What somebody else made of the settings, read again and from now on what the item is changed from; null when they
   /// cannot be read, and then the next save is refused as this one was.
-  Future<StockItemMoved?> _readMoved() async {
-    final config = await guardRead<StockItemConfig?>(
+  Future<StockItemMoved?> _readMoved(StockItemPart part) async {
+    final read = await guardRead<({StockItemConfig? config, List<StockVariant>? variants, ItemComposition? made})?>(
       domain: 'stock',
       message: 'the changed settings of an item could not be read again',
-      read: () => commands.item(workspaceId, itemId!),
+      read: () async => (
+        config: await commands.item(workspaceId, itemId!),
+        // a variant that somebody else changed moves the revision of the item too: it is never written over unseen
+        variants: _stored?.more == null ? null : await commands.variants(workspaceId, itemId!),
+        made: part != StockItemPart.components
+            ? null
+            : (await _port(compositions).compositions(workspaceId, itemId!)).where((c) => c.variantId == null).firstOrNull,
+      ),
       fallback: (_) => null,
     );
-    if (config == null) return null;
+    final config = read?.config;
+    if (read == null || config == null) return null;
     final before = _stored!;
-    final now = _withSettings(before, config);
+    var now = _withSettings(before, config);
+    if (part == StockItemPart.components) _compositionRevision = read.made?.revision ?? 0;
+    if (now.more case final more?) {
+      now = now.withMore(more.copyWith(variants: read.variants, components: part == StockItemPart.components ? componentDrafts(read.made) : null));
+    }
     _config = config;
     _stored = now;
     return StockItemMoved((before: before, now: now), config);
@@ -302,7 +325,7 @@ class StockItemSave {
     return StockItemConfig(
       itemId: config.itemId,
       revision: config.revision,
-      stockable: config.stockable,
+      stockable: more?.stockable ?? config.stockable,
       purchasable: values.purchasable,
       sellable: values.sellable,
       inventoryUnit: values.unit,

@@ -70116,6 +70116,11 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name bleibt in der Artikelliste, aber nicht im Verkauf. Öffnen Sie ihn dort, um ihn fertigzustellen.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Barcode (optional)';
 
   @override
@@ -70152,6 +70157,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemNoVariants => 'Dieser Artikel hat keine Varianten.';
+
+  @override
+  String get stockItemNotOnSaleYet =>
+      'Er ist noch nicht im Verkauf. Speichern Sie noch einmal, um ihn fertigzustellen.';
 
   @override
   String get stockItemNothingOnHand => 'Nichts davon ist auf Lager.';
@@ -70222,6 +70231,45 @@ class AppLocalizationsDe extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'Der Bestand bewegt sich seit dem $date, deshalb bleibt die Einheit.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Aus anderen Artikeln gemacht';
+
+  @override
+  String get stockItemUseKeep => 'Ich halte ihn auf Lager';
+
+  @override
+  String get stockItemUseLots =>
+      'Er hat Chargen oder ein Mindesthaltbarkeitsdatum';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'Nach dem Speichern ist er wieder ein gewöhnlicher Artikel mit eigenem Bestand.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'Nach dem Speichern wird davon kein Bestand mehr geführt.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'Nach dem Speichern wird nicht mehr nach Charge und Datum gefragt.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'Beim Speichern werden die Packungen und ihre Codes entfernt.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'Beim Speichern werden die Größen und Farben entfernt. Was Bestand hat, kann nicht entfernt werden.';
+
+  @override
+  String get stockItemUsePacks => 'In Kisten oder Packungen';
+
+  @override
+  String get stockItemUseVariants => 'In Größen oder Farben';
+
+  @override
+  String get stockItemUsesTitle => 'Was machen Sie damit?';
 
   @override
   String get stockItemsEmpty =>

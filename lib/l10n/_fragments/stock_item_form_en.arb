@@ -119,5 +119,63 @@
   "stockItemSellInDetails": "Switch it on in the details of the item, where its price is asked for.",
   "@stockItemSellInDetails": {
     "description": "Under the switch \"I sell this\" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price"
+  },
+  "stockItemUsesTitle": "What do you do with it?",
+  "@stockItemUsesTitle": {
+    "description": "Heading over the uses of an item in its form."
+  },
+  "stockItemUseKeep": "I keep it in stock",
+  "@stockItemUseKeep": {
+    "description": "A use of an item: stock is kept of it."
+  },
+  "stockItemUseLots": "It has batches or a best-before date",
+  "@stockItemUseLots": {
+    "description": "A use of an item: it is followed by batch or by date."
+  },
+  "stockItemUsePacks": "In boxes or packs",
+  "@stockItemUsePacks": {
+    "description": "A use of an item: it comes in packs, each with its number of pieces and its code."
+  },
+  "stockItemUseVariants": "In sizes or colours",
+  "@stockItemUseVariants": {
+    "description": "A use of an item: it comes in variants."
+  },
+  "stockItemUseComponents": "Made of other items",
+  "@stockItemUseComponents": {
+    "description": "A use of an item: it is made of components."
+  },
+  "stockItemUseOffKeep": "When you save, no stock is kept of it any more.",
+  "@stockItemUseOffKeep": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffLots": "When you save, batches and dates are no longer asked for.",
+  "@stockItemUseOffLots": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffPacks": "When you save, its packs and their codes are removed.",
+  "@stockItemUseOffPacks": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffVariants": "When you save, its sizes and colours are removed. One that has stock cannot be removed.",
+  "@stockItemUseOffVariants": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffComponents": "When you save, it is an ordinary item again, with stock of its own.",
+  "@stockItemUseOffComponents": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemNotOnSaleYet": "It is not on sale yet. Save again to finish it.",
+  "@stockItemNotOnSaleYet": {
+    "description": "After a save that stored only some parts of a new item."
+  },
+  "stockItemKeptUnfinished": "{name} stays in the list of items, not on sale. Open it there to finish it.",
+  "@stockItemKeptUnfinished": {
+    "description": "Said when the form of a half-saved new item is closed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "T-shirt"
+      }
+    }
   }
 }

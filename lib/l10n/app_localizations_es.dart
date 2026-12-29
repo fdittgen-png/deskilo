@@ -69910,6 +69910,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name queda en la lista de artículos, sin estar a la venta. Ábralo allí para terminarlo.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Código de barras (opcional)';
 
   @override
@@ -69946,6 +69951,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockItemNoVariants => 'Este artículo no tiene variantes.';
+
+  @override
+  String get stockItemNotOnSaleYet =>
+      'Todavía no está a la venta. Guarde otra vez para terminarlo.';
 
   @override
   String get stockItemNothingOnHand => 'No hay nada en existencias.';
@@ -70017,6 +70026,44 @@ class AppLocalizationsEs extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'El stock se ha movido desde el $date, por eso la unidad se mantiene.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Hecho de otros artículos';
+
+  @override
+  String get stockItemUseKeep => 'Lo tengo en existencias';
+
+  @override
+  String get stockItemUseLots => 'Tiene lotes o fecha de caducidad';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'Al guardar, vuelve a ser un artículo corriente, con existencias propias.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'Al guardar, ya no se llevan existencias de él.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'Al guardar, ya no se piden lotes ni fechas.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'Al guardar, se quitan sus paquetes y los códigos de estos.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'Al guardar, se quitan sus tallas y colores. Lo que tiene existencias no se puede quitar.';
+
+  @override
+  String get stockItemUsePacks => 'En cajas o paquetes';
+
+  @override
+  String get stockItemUseVariants => 'En tallas o colores';
+
+  @override
+  String get stockItemUsesTitle => '¿Qué hace usted con él?';
 
   @override
   String get stockItemsEmpty =>

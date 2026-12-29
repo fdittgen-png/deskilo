@@ -128,9 +128,15 @@ class StockItemValues {
   bool _otherComponents(StockItemValues stored) => more != null && more!.componentWords != (stored.more ?? const StockItemMore()).componentWords;
 
   /// These values, not on sale yet.
-  StockItemValues get heldBack => StockItemValues(
+  StockItemValues get heldBack => _copy(sellable: false, more: more);
+
+  /// These values with [more] as their further parts.
+  StockItemValues withMore(StockItemMore more) => _copy(sellable: sellable, more: more);
+
+  /// These values with another word about the sale and other further parts.
+  StockItemValues _copy({required bool sellable, required StockItemMore? more}) => StockItemValues(
     name: name, priceCents: priceCents, vatRateId: vatRateId, unit: unit, barcode: barcode, home: home,
-    description: description, saleUnit: saleUnit, sellable: false, purchasable: purchasable, more: more,
+    description: description, saleUnit: saleUnit, sellable: sellable, purchasable: purchasable, more: more,
   );
 
   /// These values with [part] as [other] has it.

@@ -69405,6 +69405,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name stays in the list of items, not on sale. Open it there to finish it.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Barcode (optional)';
 
   @override
@@ -69440,6 +69445,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemNoVariants => 'This item has no variants.';
+
+  @override
+  String get stockItemNotOnSaleYet =>
+      'It is not on sale yet. Save again to finish it.';
 
   @override
   String get stockItemNothingOnHand => 'None of it is in stock.';
@@ -69509,6 +69518,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'Stock has moved since $date, so the unit stays.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Made of other items';
+
+  @override
+  String get stockItemUseKeep => 'I keep it in stock';
+
+  @override
+  String get stockItemUseLots => 'It has batches or a best-before date';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'When you save, it is an ordinary item again, with stock of its own.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'When you save, no stock is kept of it any more.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'When you save, batches and dates are no longer asked for.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'When you save, its packs and their codes are removed.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'When you save, its sizes and colours are removed. One that has stock cannot be removed.';
+
+  @override
+  String get stockItemUsePacks => 'In boxes or packs';
+
+  @override
+  String get stockItemUseVariants => 'In sizes or colours';
+
+  @override
+  String get stockItemUsesTitle => 'What do you do with it?';
 
   @override
   String get stockItemsEmpty =>

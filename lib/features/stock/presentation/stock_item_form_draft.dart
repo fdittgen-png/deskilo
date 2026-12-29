@@ -22,6 +22,8 @@ import '../domain/stock_sites.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
 import 'stock_item_form_setup.dart';
+import 'stock_item_uses_draft.dart';
+import 'stock_item_uses_section.dart' show stockItemUseName;
 
 /// The fields of the form, as its controllers and its errors name them.
 abstract final class StockItemFormField {
@@ -49,7 +51,20 @@ class StockItemFormDraft {
         StockItemFormField.description: start?.values.description ?? '',
       }) {
     presetHome();
+    if (setup.uses case final given?) {
+      uses = StockItemUsesDraft(
+        given, save, format,
+        itemId: save.itemId ?? '', unit: unit, unitCodes: {for (final u in setup.units) u.code}, currency: setup.currency,
+        config: start?.config, stored: start?.values.more,
+      );
+    }
   }
+
+  /// What is done with the item beside selling and buying it; null where that is not shown.
+  StockItemUsesDraft? uses;
+
+  /// Whether the last save stored only some parts of a new item, which is not on sale since.
+  bool unfinished = false;
 
   /// A new item goes to the only place there is, unless a place was chosen.
   void presetHome() {
@@ -131,6 +146,7 @@ class StockItemFormDraft {
   FieldErrors validate(AppLocalizations l10n) => {
     if (fields.text(StockItemFormField.name).trim().isEmpty) StockItemFormField.name: l10n.stockItemNewNameRequired,
     if (sold && setup.mayServices && price == null) StockItemFormField.price: _unpriced ? l10n.stockItemPriceAsk : l10n.stockItemNewPriceInvalid,
+    ...?uses?.validate(l10n),
   };
 
   /// The price a save stores: the one typed while the item is sold. While it is not, and for whoever may not change
@@ -149,21 +165,32 @@ class StockItemFormDraft {
     home: home,
     description: fields.text(StockItemFormField.description).trim(),
     saleUnit: saleUnit,
+    more: uses?.more,
   );
 
   /// Saves; null when all of it is stored, else what is not and why.
   Future<String?> submit(AppLocalizations l10n) async {
     refused = const {};
     taken = null;
+    unfinished = false;
     // a new item is not made at a rate nobody could see
     if (start == null && sold && setup.chargesVat && setup.vat.value == null) return l10n.stockReadFailed;
+    List<({StockItemUse use, String now})> theirs = const [];
     return guardSave(
       domain: 'stock',
       message: 'an item was not saved',
-      action: () {
+      action: () async {
         // first, because the values read next take from what is stored what the person does not see or may not change
         save.tell(movedValues.handOver());
-        return save.save(values);
+        try {
+          await save.save(values);
+        } catch (_) {
+          unfinished = start == null && save.itemId != null && save.waitsForSale(values);
+          // the rows somebody else changed are taken over here, because new ones may have to be read first
+          final (before, now) = (save.moved?.settings.before.more, save.moved?.settings.now.more);
+          if (before != null && now != null) theirs = await uses?.takeOver(before, now) ?? const [];
+          rethrow;
+        }
       },
       problem: (e) {
         final partly = save.saved.isNotEmpty;
@@ -175,18 +202,24 @@ class StockItemFormDraft {
         }
         final moved = save.moved;
         final reason = moved != null
-            ? _takeOver(l10n, moved)
+            ? _takeOver(l10n, moved, theirs)
             : e is StockServiceMoved
             ? l10n.refusalChangedMeanwhile
             : stockProblemText(l10n, e, notDone: partly ? '' : null);
-        final field = _refusedField(e);
         final open = save.open(values);
+        final field = _refusedField(e, open.firstOrNull);
         if (!partly || open.isEmpty) {
           // said under its field where the form shows it; after a part was saved the whole sentence stands above the buttons
           if (field != null) refused = {field: reason};
           return reason;
         }
-        return l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim();
+        final said = [
+          l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim(),
+          if (unfinished) l10n.stockItemNotOnSaleYet,
+        ].join(' ');
+        // the form shows either a field's words or those above its buttons: at a use the whole sentence stands there
+        if (field != null && field.startsWith(RegExp(r'use\.|units|codes|variants|parts'))) refused = {field: said};
+        return said;
       },
     );
   }
@@ -238,12 +271,17 @@ class StockItemFormDraft {
   /// Lets go of the controllers and of the values.
   void dispose() {
     fields.dispose();
+    uses?.dispose();
     movedValues.dispose();
   }
 
   /// The field the refusal [e] is about, where the form has one; remembers the item that holds the code.
-  String? _refusedField(Object e) {
+  String? _refusedField(Object e, StockItemPart? part) {
     if (e is! StockConfigRefused) return null;
+    final barcode = fields.text(StockItemFormField.barcode).trim().isNotEmpty;
+    if (part != null) {
+      if (uses?.placeOf(part, e.field, barcode: barcode) case final place?) return place;
+    }
     if (e.reason == StockRefusal.priceMissing) return StockItemFormField.price;
     if (e.reason != StockRefusal.codeDuplicate) return null;
     if (e.holder case final item?) taken = (code: fields.text(StockItemFormField.barcode).trim(), item: item);
@@ -252,7 +290,7 @@ class StockItemFormDraft {
 
   /// Somebody else changed the item's settings: a field nobody touched here takes what is stored now, one that was
   /// changed here stays, and the answer says what is stored now, so that nothing is written over unseen.
-  String _takeOver(AppLocalizations l10n, StockItemMoved moved) {
+  String _takeOver(AppLocalizations l10n, StockItemMoved moved, List<({StockItemUse use, String now})> theirs) {
     final (:before, :now) = moved.settings;
     if (unit == before.unit) unit = now.unit;
     if (saleUnit == before.saleUnit) saleUnit = now.saleUnit;
@@ -269,6 +307,7 @@ class StockItemFormDraft {
         l10n.labelWithValue(l10n.stockEditSaleUnit, named(now.saleUnit.isEmpty ? setup.groupSaleUnit ?? now.unit : now.saleUnit)),
         if (now.sellable != before.sellable) l10n.labelWithValue(l10n.stockEditSellable, yesNo(on: now.sellable)),
         if (now.purchasable != before.purchasable) l10n.labelWithValue(l10n.stockEditPurchasable, yesNo(on: now.purchasable)),
+        for (final t in theirs) l10n.labelWithValue(stockItemUseName(l10n, t.use), t.now.isEmpty ? '–' : t.now),
       ].join(', '),
     );
   }

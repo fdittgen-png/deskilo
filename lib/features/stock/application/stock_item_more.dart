@@ -13,6 +13,7 @@ import '../domain/stock_variants.dart';
 class StockItemMore {
   const StockItemMore({
     this.groupId,
+    this.stockable = true,
     this.tracking = 'none',
     this.shelfLifeDays,
     this.units = const [],
@@ -23,12 +24,16 @@ class StockItemMore {
 
   /// The parts of a stored item: its settings as [config] has them, without the code the form shows as its barcode.
   StockItemMore.of(StockItemConfig config, {this.groupId, this.variants = const [], this.components = const [], StockCodeDraft? barcode})
-    : tracking = config.tracking,
+    : stockable = config.stockable,
+      tracking = config.tracking,
       shelfLifeDays = config.shelfLifeDays,
       units = config.units,
       codes = [for (final c in config.codes) if (!identical(c, barcode)) c];
 
   final String? groupId;
+
+  /// Whether stock is kept of it.
+  final bool stockable;
   final String tracking;
   final int? shelfLifeDays;
   final List<StockUnitDraft> units;
@@ -40,6 +45,7 @@ class StockItemMore {
 
   /// What the settings command says of these parts, as one text to compare.
   String get settingsWords => jsonEncode([
+    if (!stockable) 'no stock',
     tracking,
     shelfLifeDays,
     for (final u in units) [u.unit, u.factorNum, u.factorDen, u.defaultPurchase, u.defaultSale, u.priceCents],
@@ -60,6 +66,7 @@ class StockItemMore {
   /// These parts with some of them as given.
   StockItemMore copyWith({({String? id})? group, StockItemMore? settings, List<StockVariant>? variants, List<CompositionPartDraft>? components}) => StockItemMore(
     groupId: group == null ? groupId : group.id,
+    stockable: (settings ?? this).stockable,
     tracking: (settings ?? this).tracking,
     shelfLifeDays: (settings ?? this).shelfLifeDays,
     units: (settings ?? this).units,
@@ -71,3 +78,9 @@ class StockItemMore {
 
 /// What names the variant [v] among those of its item: its value of each dimension, in one order.
 String variantKey(StockVariant v) => ([for (final e in v.values.entries) '${e.key}=${e.value}']..sort()).join('&');
+
+/// The components of [read] as a form sends them; none where nothing is stored.
+List<CompositionPartDraft> componentDrafts(ItemComposition? read) => [
+  for (final p in read?.parts ?? const <CompositionPart>[])
+    CompositionPartDraft(itemId: p.itemId, variantId: p.variantId, quantity: p.quantity, unit: p.unit, wastePercent: p.wastePercent),
+];

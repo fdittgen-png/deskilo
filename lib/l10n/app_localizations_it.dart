@@ -70006,6 +70006,11 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name resta nell’elenco degli articoli, non in vendita. Lo apra lì per completarlo.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Codice a barre (facoltativo)';
 
   @override
@@ -70042,6 +70047,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockItemNoVariants => 'Questo articolo non ha varianti.';
+
+  @override
+  String get stockItemNotOnSaleYet =>
+      'Non è ancora in vendita. Salvi di nuovo per completarlo.';
 
   @override
   String get stockItemNothingOnHand => 'Non ce n’è nulla in magazzino.';
@@ -70111,6 +70120,44 @@ class AppLocalizationsIt extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'La giacenza si è mossa dal $date, perciò l’unità resta la stessa.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Fatto di altri articoli';
+
+  @override
+  String get stockItemUseKeep => 'Lo tengo a magazzino';
+
+  @override
+  String get stockItemUseLots => 'Ha lotti o una data di scadenza';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'Al salvataggio torna un articolo normale, con scorte proprie.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'Al salvataggio non se ne tengono più scorte.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'Al salvataggio non si chiedono più lotti e date.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'Al salvataggio le confezioni e i loro codici sono tolti.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'Al salvataggio le taglie e i colori sono tolti. Ciò che ha scorte non si può togliere.';
+
+  @override
+  String get stockItemUsePacks => 'In scatole o confezioni';
+
+  @override
+  String get stockItemUseVariants => 'In taglie o colori';
+
+  @override
+  String get stockItemUsesTitle => 'Che cosa ne fa Lei?';
 
   @override
   String get stockItemsEmpty =>
