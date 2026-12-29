@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Copies one business to a folder, and says whether that copy would fit on another server. It moves nothing yet.
+"""Copies one business to a folder, says whether that copy fits on another server, and writes it in there, at rest.
 
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py out BUSINESS_ID FOLDER
   BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py look FOLDER [--owner USER_ID]
+  BUSINESS_MOVE_DATABASE_URL=... python3 -B scripts/business_move.py in FOLDER --owner USER_ID
 
 The address of the database is read from the environment only and never said. For a database in a container beside it:
   --psql 'docker exec -i NAME psql -U postgres -d DATABASE'
@@ -13,14 +14,19 @@ scripts/lib/business_copy.py names; keys, codes and devices do not. The folder t
 run is stopped or breaks off, it removes the folder; a copy without its manifest is not one.
 look writes nothing anywhere, and trusts nothing in the folder: it may come from somebody else. --owner is the user id of the owner's sign-in on the server looked at.
 
-Exit 0: the copy is made, or it fits. 1: no, and the lines say why. 2: it could not look, so nothing is proven.
-The steps stand in scripts/lib/business_move_out.py and scripts/lib/business_move_look.py.
+in writes the copy in one transaction, or nothing. Afterwards the business lies there complete and at rest: no person and no job writes
+to it and nothing is sent in its name. The old server is not touched and goes on: until the switch exists this is a rehearsal. Called
+again it compares and writes nothing.
+
+Exit 0: the copy is made, it fits, or it is in. 1: no, and the lines say why. 2: it could not look, so nothing is proven.
+The steps stand in scripts/lib/business_move_out.py, business_move_look.py and business_move_in.py.
 """
 import argparse
 import sys
 import uuid
 
 from lib.business_copy import CannotLook, Database, Interrupted, Refused, plain, stop_cleanly
+from lib.business_move_in import bring
 from lib.business_move_look import look
 from lib.business_move_out import out
 
@@ -35,7 +41,10 @@ def main():
     second = steps.add_parser('look', help='say whether a copy fits on the server')
     second.add_argument('folder')
     second.add_argument('--owner', type=uuid.UUID, help="the user id of the owner's sign-in there")
-    for step in (first, second):
+    third = steps.add_parser('in', help='write a copy into the server, at rest')
+    third.add_argument('folder')
+    third.add_argument('--owner', type=uuid.UUID, required=True, help="the user id of the owner's sign-in there")
+    for step in (first, second, third):
         step.add_argument('--psql', help='the whole command that reaches a database beside this script, instead of the address')
     args = parser.parse_args()
     stop_cleanly()
@@ -44,6 +53,8 @@ def main():
         if args.step == 'out':
             out(db, str(args.business), args.folder)
             return 0
+        if args.step == 'in':
+            return bring(db, args.folder, str(args.owner))
         return look(db, args.folder, args.owner and str(args.owner))
     except Refused as e:
         for line in e.args:

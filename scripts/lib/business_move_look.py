@@ -83,10 +83,11 @@ class Copy:
             raise CannotLook('the manifest is longer than any this script writes')
         try:
             m = json.loads(file.read_text(encoding='utf-8'))
-            if m['format'] != 1:
+            if m['format'] != 2:
                 raise CannotLook('the copy was made by another version of this script')
             counts = [m['schema'], *m['sequences'].values(), *m['files_not_here'].values(), *m['left_behind'].values(), *(t['rows'] for t in m['tables'].values())]
             whole = all(map(number, counts)) and all(str(uuid.UUID(b)) == b for b in m['businesses']) and m['businesses']
+            whole = whole and (m['owner'] is None or str(uuid.UUID(m['owner'])) == m['owner']) and set(m['answers']) == {'signatures', 'books', 'computed'}
             same = fingerprint(m['columns']) == m['fingerprint']
         except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
             raise CannotLook('the manifest is not one this script writes: make a new copy') from None
@@ -235,11 +236,10 @@ def inside(db, copy):
     return missing, notes
 
 
-def look(db, path, owner):
-    """Compares the copy with the server and prints what is missing. Returns the exit: 0 fits, 1 does not."""
-    copy = Copy(path, lists())
+def asked(db, copy, owner):
+    """All that keeps the copy from fitting on the server that [db] asks, and what is good to know. Returns the server's facts as well."""
     there = json.loads(db.ask(f"select jsonb_build_object('schema', (select max(version) from public.deskilo_schema_version), 'columns', {COLUMNS}, "
-                              "'sequences', (select coalesce(jsonb_agg(sequencename), '[]') from pg_catalog.pg_sequences where schemaname = 'public'), "
+                              "'server', public.installation_id(), 'sequences', (select coalesce(jsonb_agg(sequencename), '[]') from pg_catalog.pg_sequences where schemaname = 'public'), "
                               "'owner', exists (select 1 from auth.users u where u.id::text = " + literal(owner or '') +
                               " and u.email_confirmed_at is not null and to_jsonb(u) ->> 'deleted_at' is null))::text;")[0])
     missing, notes = list(versions(copy, there)), []
@@ -253,6 +253,12 @@ def look(db, path, owner):
                        "the owner's sign-in on the server is not named: the owner signs up there, then --owner USER_ID")
     if copy.files:
         notes.append(f'{copy.files} files of the business are not in the copy')
+    return missing, notes, there
+
+
+def look(db, path, owner):
+    """Compares the copy with the server and prints what is missing. Returns the exit: 0 fits, 1 does not."""
+    missing, notes, _ = asked(db, Copy(path, lists()), owner)
     for line in missing:
         print(f'- {plain(line)}')
     for line in notes:
