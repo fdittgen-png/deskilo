@@ -32186,6 +32186,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine weitere Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
 
   @override
+  String get invoicePageNowPaymentWaits =>
+      'Eine Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
+
+  @override
   String get invoicePageNowRefund => 'Der Betrieb schuldet diese Erstattung';
 
   @override
@@ -41426,6 +41430,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myBusinessReceived => 'Eingegangen, noch nicht zugeordnet';
 
   @override
+  String get myBusinessRefundWaits => 'Auszahlung wartet auf Freigabe';
+
+  @override
   String get myBusinessRefunds => 'Rückerstattungen an Kunden';
 
   @override
@@ -48741,6 +48748,9 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Profile';
+
+  @override
+  String get projectDocumentGivenUp => 'Rest erlassen';
 
   @override
   String get projectMilestoneAccept => 'Abnahme eintragen';

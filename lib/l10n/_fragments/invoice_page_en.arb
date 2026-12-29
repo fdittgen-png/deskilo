@@ -434,5 +434,9 @@
   "invoicePageNowPartWaits": "A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
   "@invoicePageNowPartWaits": {
     "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
+  "@invoicePageNowPaymentWaits": {
+    "description": "the invoice page's line on what is awaited now: the first payment of an invoice waits for its approval"
   }
 }

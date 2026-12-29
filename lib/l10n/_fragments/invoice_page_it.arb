@@ -339,5 +339,6 @@
   "invoicePageNowPartWaits": "Un altro pagamento attende l'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.",
   "@invoicePageNowPartWaits": {
     "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
-  }
+  },
+  "invoicePageNowPaymentWaits": "Un pagamento attende l'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato."
 }

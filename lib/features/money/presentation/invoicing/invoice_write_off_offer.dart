@@ -6,7 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../application/receivables.dart';
+import '../../providers/money_providers.dart';
 import '../../providers/pay_back_providers.dart';
 import '../invoice_actions.dart';
 
@@ -38,3 +40,11 @@ List<(String, String?, VoidCallback?)> writeOffEntries(
 /// Whether a further payment of [invoice] is known to wait for its approval.
 bool furtherPaymentWaits(WidgetRef ref, Invoice invoice) =>
     ref.watch(furtherPaymentsKnownProvider).contains(invoice.id);
+
+/// Whether the first payment of [invoice] is known to wait for its approval: its match stands and counts for nothing yet.
+bool firstPaymentWaits(WidgetRef ref, Invoice invoice) =>
+    invoice.totalCents > 0 && (ref.watch(invoiceMatchesProvider).settled?[invoice.id]?.pending ?? false);
+
+/// Whether a payment of [invoice], the first or a further one, waits: the server then sends no reminder.
+bool waitingPaymentHolds(WidgetRef ref, Invoice invoice) =>
+    firstPaymentWaits(ref, invoice) || furtherPaymentWaits(ref, invoice);

@@ -32119,6 +32119,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un altro pagamento attende l\'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.';
 
   @override
+  String get invoicePageNowPaymentWaits =>
+      'Un pagamento attende l\'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.';
+
+  @override
   String get invoicePageNowRefund => 'L’attività deve questo rimborso';
 
   @override
@@ -41364,6 +41368,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get myBusinessReceived => 'Ricevuto, non ancora abbinato';
 
   @override
+  String get myBusinessRefundWaits => 'Rimborso in attesa di approvazione';
+
+  @override
   String get myBusinessRefunds => 'Rimborsi dovuti ai clienti';
 
   @override
@@ -48672,6 +48679,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Profili';
+
+  @override
+  String get projectDocumentGivenUp => 'Resto abbuonato';
 
   @override
   String get projectMilestoneAccept => 'Registra accettazione';

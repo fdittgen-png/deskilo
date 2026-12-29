@@ -6,7 +6,7 @@
 -- figure of the overview, on the customer's own page and for the reminders. Three orders of 100.00: one credited whole of
 -- which 40.00 were paid back, one whose last 60.00 were given up, one whose last 60.00 wait for their approval. Rolled back.
 begin;
-select plan(96);
+select plan(98);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00574200' || lpad(n::text, 4, '0'))::uuid;
@@ -346,6 +346,20 @@ begin
   update public.customer_orders set project_id = v_p, order_type = 'project' where id = current_setting('ob.ob')::uuid;
 end $s$;
 select is(public.project_overview(pg_temp.u(101), pg_temp.u(601)) ->> 'unpaid', '6000', 'the 60.00 given up stay unpaid in the project');
+
+select is((select d ->> 'state' from jsonb_array_elements(public.project_documents(pg_temp.u(101), pg_temp.u(601)) -> 'documents') d where d ->> 'id' = pg_temp.inv('b')::text),
+  'given_up', 'the list of the project says so of its invoice, as the order does');
+-- every state of an order's invoice is said by both in the same word: open, a part paid, paid whole
+create function pg_temp.same_word() returns text language sql as $f$
+  select string_agg(distinct coalesce(d ->> 'state', '-') || ' ' || (public.customer_order_payment(o) ->> 'state'), ', ')
+    from public.customer_orders o
+    join public.customer_order_invoicings i on i.order_id = o.id
+    cross join lateral jsonb_array_elements(public.project_documents(o.workspace_id, o.project_id) -> 'documents') d
+   where o.workspace_id = pg_temp.u(101) and d ->> 'id' = i.invoice_id::text and d ->> 'state' <> public.customer_order_payment(o) ->> 'state'
+$f$;
+update public.customer_orders o set project_id = pg_temp.u(601), order_type = 'project'
+ where o.workspace_id = pg_temp.u(101) and exists (select 1 from public.customer_order_invoicings i where i.order_id = o.id);
+select is(pg_temp.same_word(), null, 'and of the invoice of every other order it says the word of that order');
 
 -- ── the list and the overview agree ──────────────────────────────────────
 select is((select string_agg(c || ' ' || pg_temp.figure(c), ', ' order by c) from unnest(array['EUR', 'USD']) c),

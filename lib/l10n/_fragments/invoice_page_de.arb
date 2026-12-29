@@ -339,5 +339,6 @@
   "invoicePageNowPartWaits": "Eine weitere Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.",
   "@invoicePageNowPartWaits": {
     "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
-  }
+  },
+  "invoicePageNowPaymentWaits": "Eine Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden."
 }

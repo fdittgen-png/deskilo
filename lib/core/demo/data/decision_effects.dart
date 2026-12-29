@@ -10,6 +10,7 @@
 // A payout of a credit note is paid when it is approved, and can be asked
 // for again when it is refused. A payment matched to an invoice counts when it
 // is approved, and goes with the credit it kept when it is refused.
+// The rest of an invoice is given up when that is approved.
 // A decided price deal applies or ends, and one taken back ends (0137).
 // Effects the Demo does not hold a store for stay the request's status,
 // named in the audit.
@@ -30,6 +31,7 @@ import 'event_repository.dart';
 import 'money/demo_credit_note_refund.dart';
 import 'money/demo_payment_apply.dart' show demoStillDue;
 import 'money/demo_waiting_match.dart';
+import 'money/demo_write_off.dart';
 import 'reservation_repository.dart';
 import 'workspace_repository.dart';
 
@@ -107,7 +109,10 @@ void wireDecisionEffects(
 
   events
     ..beforeRejecting = ((e) => demoRefuseTakenCredit(money, e))
-    ..beforeConfirming = ((e) => demoRefuseClosedPayment(money, e))
+    ..beforeConfirming = ((e) {
+      demoRefuseClosedPayment(money, e);
+      demoRefuseWaitingWriteOff(money, e);
+    })
     ..onDecided = (e, {required accepted}) async {
     endDemoDeal(e, money, accepted: accepted);
     _refundDecided(money, e, accepted: accepted);
@@ -135,6 +140,8 @@ void wireDecisionEffects(
             note, occurredOn: DateTime.tryParse(e.payload['paid_on'] as String? ?? ''));
         await _applyDeclared(money, e, credit, note, intOf(e.payload['amount_cents']));
         await money.onPaymentCredited?.call(e.id, credit);
+      case EventType.invoiceWriteoff:
+        demoWriteOffApproved(money, e);
       case EventType.expense:
         ledger(e, LedgerKind.credit, LedgerCategory.expense, intOf(e.payload['amount_cents']), _expenseNote(e));
       case EventType.quota:

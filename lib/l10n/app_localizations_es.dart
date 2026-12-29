@@ -32072,6 +32072,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Otro pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.';
 
   @override
+  String get invoicePageNowPaymentWaits =>
+      'Un pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.';
+
+  @override
   String get invoicePageNowRefund => 'La empresa debe este reembolso';
 
   @override
@@ -41289,6 +41293,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get myBusinessReceived => 'Recibido, aún sin conciliar';
 
   @override
+  String get myBusinessRefundWaits => 'Devolución a la espera de aprobación';
+
+  @override
   String get myBusinessRefunds => 'Reembolsos debidos a clientes';
 
   @override
@@ -48586,6 +48593,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Perfiles';
+
+  @override
+  String get projectDocumentGivenUp => 'Resto condonado';
 
   @override
   String get projectMilestoneAccept => 'Registrar la aceptación';

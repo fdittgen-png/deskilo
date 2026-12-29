@@ -31851,6 +31851,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.';
 
   @override
+  String get invoicePageNowPaymentWaits =>
+      'A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.';
+
+  @override
   String get invoicePageNowRefund => 'The business owes this refund';
 
   @override
@@ -41016,6 +41020,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myBusinessReceived => 'Received, not yet matched';
 
   @override
+  String get myBusinessRefundWaits => 'Payout waits for approval';
+
+  @override
   String get myBusinessRefunds => 'Refunds due to customers';
 
   @override
@@ -48270,6 +48277,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Profiles';
+
+  @override
+  String get projectDocumentGivenUp => 'Rest given up';
 
   @override
   String get projectMilestoneAccept => 'Record acceptance';

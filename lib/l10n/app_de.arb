@@ -16242,6 +16242,7 @@
   "@invoicePageNowPartWaits": {
     "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
   },
+  "invoicePageNowPaymentWaits": "Eine Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.",
   "invoicePageNowRefund": "Der Betrieb schuldet diese Erstattung",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -21214,6 +21215,7 @@
   "myBusinessPayablesRefused": "Was dieser Betrieb zu zahlen hat, ist für Sie nicht einsehbar.",
   "myBusinessPayablesUnavailable": "Was dieser Betrieb zu zahlen hat, konnte nicht gelesen werden. Das heißt nicht, dass nichts zu zahlen ist.",
   "myBusinessReceived": "Eingegangen, noch nicht zugeordnet",
+  "myBusinessRefundWaits": "Auszahlung wartet auf Freigabe",
   "myBusinessRefunds": "Rückerstattungen an Kunden",
   "myBusinessRetry": "Erneut versuchen",
   "myBusinessStillOwed": "Noch offen",
@@ -24335,6 +24337,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profile",
+  "projectDocumentGivenUp": "Rest erlassen",
   "projectMilestoneAccept": "Abnahme eintragen",
   "projectMilestoneAccepted": "Abgenommen",
   "projectMilestoneAcceptedBy": "Abgenommen von",

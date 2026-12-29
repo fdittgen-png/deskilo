@@ -352,6 +352,61 @@ void main() {
     expect(find.text(AppLocalizationsEn().invoicePageNowApproval), findsNothing);
   });
 
+  testWidgets('the first payment of an invoice that waits holds the reminder too: the page says why and offers none', (
+    tester,
+  ) async {
+    final waiting = InvoiceMatch(
+      invoiceId: '0064',
+      paidCents: 4000,
+      resolution: MatchResolution.underAccepted.wire,
+      matchedAt: DateTime(2026, 9, 10),
+      status: MatchStatus.pending.wire,
+      eventId: 'first',
+    );
+    // read as the page reads it, not told
+    final read = ReceivablesReader(
+      matches: {'0064': waiting},
+      reminders: const {},
+      rules: const DunningRules(),
+      now: DateTime(2026, 10, 25),
+      dayOf: (d) => DateTime(d.year, d.month, d.day),
+    ).read([_invoice('0064')]).single;
+    expect(read.isOutstanding, isTrue);
+    expect(reminderToShare(read, ReminderMode.byHand), isFalse);
+    Future<void> story(Map<String, InvoiceMatch> matches) async {
+      await tester.pumpWidget(const SizedBox());
+      await pumpApp(
+        tester,
+        Scaffold(
+          body: InvoiceStory(invoice: _invoice('0064'), receivable: read, today: DateTime(2026, 10, 25)),
+        ),
+        overrides: [
+          ...standardTestOverrides(),
+          eventsProvider.overrideWith((ref) async => const []),
+          invoiceMatchesProvider.overrideWith((ref) async => matches),
+        ],
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await story({'0064': waiting});
+    expect(
+      find.text(
+        'A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.',
+      ),
+      findsOneWidget,
+    );
+    expect(find.text(AppLocalizationsEn().invoicePageNowApproval), findsNothing);
+    await tester.pumpWidget(const SizedBox());
+    await _pump(tester, _invoice('0064'), read, matches: {'0064': waiting});
+    expect(_entry('invoice-more-remind'), findsNothing);
+    expect(_entry('invoice-more-writeoff'), findsNothing);
+    // the payment of another invoice holds nothing here
+    await tester.pumpWidget(const SizedBox());
+    await _pump(tester, _invoice('0064'), _receivable('0064'), matches: {'0099': waiting});
+    expect(_entry('invoice-more-remind'), findsOneWidget);
+  });
+
   test('a further payment that waits stops the reminder, and the page says it waits for approval', () {
     final event = WorkspaceEvent(
       id: 'part',

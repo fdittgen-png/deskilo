@@ -185,6 +185,19 @@ void main() {
     );
     final invoice = money.invoices.singleWhere((i) => i.id == issued.invoiceId);
     expect(_listed(await door('w', 'documents', {'project': 'p-1'})), [('invoice', invoice.id, 8000, 'unpaid')]);
+    money.invoiceMatchesStore[invoice.id] = InvoiceMatch(
+      invoiceId: invoice.id,
+      paidCents: 4000,
+      resolution: 'under_accepted',
+      matchedAt: DateTime.utc(2026, 5, 20),
+    );
+    expect(_listed(await door('w', 'documents', {'project': 'p-1'})), [('invoice', invoice.id, 8000, 'partly')]);
+    money.invoiceMatchesStore[invoice.id] = money.invoiceMatchesStore[invoice.id]!.copyWith(
+      writeoffAt: DateTime.utc(2026, 5, 30),
+    );
+    expect(_listed(await door('w', 'documents', {'project': 'p-1'})), [
+      ('invoice', invoice.id, 8000, 'given_up'),
+    ], reason: 'its rest was given up: it was never paid');
     await expectLater(door('w', 'documents', {'project': 'p-9'}), throwsA(predicate((e) => projectGone(e!))));
   });
 }

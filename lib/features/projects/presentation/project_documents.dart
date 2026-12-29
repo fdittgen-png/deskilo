@@ -118,7 +118,7 @@ class _DocumentLine extends StatelessWidget {
         [
           format.dates(DateShape.date).format(DateTime.parse(document.day)),
           if (document.netMinor case final net?) format.moneyIn(document.currency).formatMinor(net),
-          ?_stateText(l10n, document),
+          ?projectDocumentStateLabel(l10n, document),
         ].join(' · '),
       ),
       trailing: onOpen == null ? null : const Icon(Icons.chevron_right),
@@ -138,7 +138,7 @@ String _kindText(AppLocalizations l10n, ProjectDocument document) => switch (doc
 };
 
 /// Where [document] stands, in the words its own page has for it; null when nothing is said of it.
-String? _stateText(AppLocalizations l10n, ProjectDocument document) {
+String? projectDocumentStateLabel(AppLocalizations l10n, ProjectDocument document) {
   final state = document.state;
   if (state == null) return null;
   return switch (document.kind) {
@@ -152,6 +152,7 @@ String? _stateText(AppLocalizations l10n, ProjectDocument document) {
       ProjectInvoiceState.paid => l10n.invoicingStatusPaidUndated,
       ProjectInvoiceState.partlyPaid => l10n.financesPartlyPaid,
       ProjectInvoiceState.unpaid => l10n.purchaseSettlementUnpaid,
+      ProjectInvoiceState.givenUp => l10n.projectDocumentGivenUp,
       ProjectInvoiceState.unknown => l10n.unknownWireValue(state),
     },
     ProjectDocumentKind.purchaseOrder => purchaseOrderStateLabel(l10n, PurchaseOrderState.of(state), wire: state),

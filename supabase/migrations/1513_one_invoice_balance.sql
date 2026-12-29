@@ -130,7 +130,7 @@ $c$What may still be collected on an invoice (to_collect of invoice_balance). It
 - a deposit holds its order, or takes a part of an advance (order_deposit_unpaid_refused, customer_order_prepaid_minor): collected; the
   final invoice takes off the whole deposit, given up or not.
 - the rest is given up (request_invoice_writeoff, invoice_match_writeoff_amount): collected, read before the row says it was given up.
-What was not paid, or several figures, is asked of invoice_balance: project_overview, recheck_invoice_payment_part, quote_deposit_json,
+What was not paid, or several figures, is asked of invoice_balance: project_overview, project_documents, recheck_invoice_payment_part, quote_deposit_json,
 order_deposits_json, standalone_invoice_deposit_lines, customer_order_payment, invoice_dunning_state_core, business_receivable_rows,
 kpi_open_receivables.$c$;
 
@@ -357,6 +357,17 @@ select pg_temp.patch('public.standalone_invoice_deposit_lines(public.standalone_
 select pg_temp.patch('public.project_overview(uuid,uuid)', array[array[
   $a$public.invoice_still_due_cents(i.id) due$a$,
   $a$(select b.to_collect+b.given_up from public.invoice_balance(i.id) b) due$a$]]);
+
+-- The invoices in the list of a project: the word of the order, by the same figures.
+select pg_temp.patch('public.project_documents(uuid,uuid)', array[array[
+  $a$    case when i.voided_at is not null then 'void' when c.credited>0 and i.total_cents<=c.credited then 'credited' when i.total_cents<=c.credited then 'paid'
+     when m.status='confirmed' and (m.resolution<>'under_accepted' or m.writeoff_at is not null or m.paid_cents>=i.total_cents-c.credited) then 'paid'
+     when m.status='confirmed' and m.paid_cents>0 then 'partly' else 'unpaid' end,i.order_id,i.created_datetime,2
+   from issued i left join public.invoice_matches m on m.invoice_id=i.id
+    cross join lateral (select coalesce(-sum(n.total_cents),0) credited from public.invoices n where n.workspace_id=w and n.credit_of_invoice_id=i.id and n.voided_at is null) c$a$,
+  $a$    case when i.voided_at is not null then 'void' when b.total-b.paid-b.given_up>0 then case when b.paid>0 then 'partly' else 'unpaid' end
+     when b.credited>0 and b.total<=0 then 'credited' when b.given_up>0 then 'given_up' else 'paid' end,i.order_id,i.created_datetime,2
+   from issued i cross join lateral public.invoice_balance(i.id) b$a$]]);
 
 -- ── 4. giving up and a payment that waits ────────────────────────────────
 -- Refuses to give up the rest of an invoice while a payment of it waits for its approval: that is decided first.

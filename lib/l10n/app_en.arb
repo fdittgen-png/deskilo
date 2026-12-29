@@ -42190,6 +42190,10 @@
   "@invoicePageNowPartWaits": {
     "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
   },
+  "invoicePageNowPaymentWaits": "A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
+  "@invoicePageNowPaymentWaits": {
+    "description": "the invoice page's line on what is awaited now: the first payment of an invoice waits for its approval"
+  },
   "invoicePageNowRefund": "The business owes this refund",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -54762,6 +54766,10 @@
   "@myBusinessReceived": {
     "description": "Me › My businesses: the receivables of each business (#4167)"
   },
+  "myBusinessRefundWaits": "Payout waits for approval",
+  "@myBusinessRefundWaits": {
+    "description": "Me › My businesses: what the business pays back to its customers and what still waits for its approval, beside its amount"
+  },
   "myBusinessRefunds": "Refunds due to customers",
   "@myBusinessRefunds": {
     "description": "Me › My businesses: the receivables of each business (#4167)"
@@ -64311,6 +64319,10 @@
   "profilesTitle": "Profiles",
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
+  },
+  "projectDocumentGivenUp": "Rest given up",
+  "@projectDocumentGivenUp": {
+    "description": "state of an invoice in the list of a project: a part was paid and the rest was given up"
   },
   "projectMilestoneAccept": "Record acceptance",
   "@projectMilestoneAccept": {

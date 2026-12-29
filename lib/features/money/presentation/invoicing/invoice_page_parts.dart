@@ -357,8 +357,8 @@ class InvoiceMoreMenu extends ConsumerWidget {
     if (!(r?.isOutstanding ?? false)) return const [];
     return [
       ('invoice-more-reminders', l.invoicePageMoreReminders, null),
-      // the server holds the reminder while a further payment waits, and the page's line says so
-      if (invoice.totalCents > 0 && !furtherPaymentWaits(ref, invoice))
+      // the server holds the reminder while a payment waits, and the page's line says so
+      if (invoice.totalCents > 0 && !waitingPaymentHolds(ref, invoice))
         (
           'invoice-more-remind',
           l.invoicePageMoreRemind,

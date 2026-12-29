@@ -339,5 +339,6 @@
   "invoicePageNowPartWaits": "Un autre paiement attend sa validation. Tant qu'il n'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné.",
   "@invoicePageNowPartWaits": {
     "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
-  }
+  },
+  "invoicePageNowPaymentWaits": "Un paiement attend sa validation. Tant qu'il n'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné."
 }

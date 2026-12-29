@@ -16242,6 +16242,7 @@
   "@invoicePageNowPartWaits": {
     "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
   },
+  "invoicePageNowPaymentWaits": "Un pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.",
   "invoicePageNowRefund": "La empresa debe este reembolso",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -21214,6 +21215,7 @@
   "myBusinessPayablesRefused": "Lo que este negocio debe pagar no está disponible para usted.",
   "myBusinessPayablesUnavailable": "No se pudo leer lo que este negocio debe pagar. Eso no significa que no haya nada que pagar.",
   "myBusinessReceived": "Recibido, aún sin conciliar",
+  "myBusinessRefundWaits": "Devolución a la espera de aprobación",
   "myBusinessRefunds": "Reembolsos debidos a clientes",
   "myBusinessRetry": "Reintentar",
   "myBusinessStillOwed": "Aún pendiente",
@@ -24335,6 +24337,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Perfiles",
+  "projectDocumentGivenUp": "Resto condonado",
   "projectMilestoneAccept": "Registrar la aceptación",
   "projectMilestoneAccepted": "Aceptado",
   "projectMilestoneAcceptedBy": "Aceptado por",

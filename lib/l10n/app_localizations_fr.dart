@@ -32210,6 +32210,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un autre paiement attend sa validation. Tant qu\'il n\'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné.';
 
   @override
+  String get invoicePageNowPaymentWaits =>
+      'Un paiement attend sa validation. Tant qu\'il n\'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné.';
+
+  @override
   String get invoicePageNowRefund => 'L’entreprise doit ce remboursement';
 
   @override
@@ -41468,6 +41472,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myBusinessReceived => 'Reçu, pas encore rapproché';
 
   @override
+  String get myBusinessRefundWaits => 'Remboursement en attente de validation';
+
+  @override
   String get myBusinessRefunds => 'Remboursements dus aux clients';
 
   @override
@@ -48800,6 +48807,9 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get profilesTitle => 'Profils';
+
+  @override
+  String get projectDocumentGivenUp => 'Reste abandonné';
 
   @override
   String get projectMilestoneAccept => 'Enregistrer l\'acceptation';

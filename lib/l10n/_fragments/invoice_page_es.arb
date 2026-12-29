@@ -339,5 +339,6 @@
   "invoicePageNowPartWaits": "Otro pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.",
   "@invoicePageNowPartWaits": {
     "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
-  }
+  },
+  "invoicePageNowPaymentWaits": "Un pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar."
 }

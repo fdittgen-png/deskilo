@@ -48424,6 +48424,12 @@ abstract class AppLocalizations {
   /// **'A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.'**
   String get invoicePageNowPartWaits;
 
+  /// the invoice page's line on what is awaited now: the first payment of an invoice waits for its approval
+  ///
+  /// In en, this message translates to:
+  /// **'A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.'**
+  String get invoicePageNowPaymentWaits;
+
   /// #3587 R1-d story's now line
   ///
   /// In en, this message translates to:
@@ -62694,6 +62700,12 @@ abstract class AppLocalizations {
   /// **'Received, not yet matched'**
   String get myBusinessReceived;
 
+  /// Me › My businesses: what the business pays back to its customers and what still waits for its approval, beside its amount
+  ///
+  /// In en, this message translates to:
+  /// **'Payout waits for approval'**
+  String get myBusinessRefundWaits;
+
   /// Me › My businesses: the receivables of each business (#4167)
   ///
   /// In en, this message translates to:
@@ -73717,6 +73729,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profiles'**
   String get profilesTitle;
+
+  /// state of an invoice in the list of a project: a part was paid and the rest was given up
+  ///
+  /// In en, this message translates to:
+  /// **'Rest given up'**
+  String get projectDocumentGivenUp;
 
   /// button and form title
   ///
