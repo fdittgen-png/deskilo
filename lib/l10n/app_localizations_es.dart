@@ -70431,7 +70431,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemUseLots => 'Tiene lotes o fecha de caducidad';
 
   @override
-  String get stockItemUseNoReorder => 'Sin punto de pedido';
+  String get stockItemUseNoReorder => 'Sin punto de reposición';
 
   @override
   String get stockItemUseOffComponents =>
@@ -70452,9 +70452,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockItemUseOffVariants =>
       'Al guardar, se quitan sus tallas y colores. Lo que tiene existencias no se puede quitar.';
-
-  @override
-  String get stockItemUseOffWord => 'No';
 
   @override
   String stockItemUsePackHolds(String unit, String factor, String base) {

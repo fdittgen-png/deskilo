@@ -2063,7 +2063,6 @@ Map<String, _Getter> _part2() => {
   'stockItemPartService': (l) => l.stockItemPartService,
   'stockItemUseOffComponents': (l) => l.stockItemUseOffComponents,
   'stockItemUseOffLots': (l) => l.stockItemUseOffLots,
-  'stockItemUseOffWord': (l) => l.stockItemUseOffWord,
   'stockMappingNoLongerUsed': (l) => l.stockMappingNoLongerUsed,
   'stockReasonCompositionDepth': (l) => l.stockReasonCompositionDepth,
   'stockReasonCompositionInsideItself': (l) => l.stockReasonCompositionInsideItself,

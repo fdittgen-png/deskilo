@@ -131,7 +131,7 @@ void main() {
   testWidgets('every use says its values, or in one word that it is not on', (tester) async {
     await _page(tester, _PageShop()..held = _packed);
     expect(_said(tester, 'sell'), contains('15'));
-    expect(_said(tester, 'buy'), contains(usesEn.stockItemUseOffWord));
+    expect(_said(tester, 'buy'), contains(usesEn.itemGroupNo));
     expect(_said(tester, 'keep'), allOf(contains(usesEn.stockRegistryHomeNone), contains('4')));
     expect(_said(tester, 'lots'), allOf(contains(usesEn.stockEditTrackingLot), contains('30')));
   });

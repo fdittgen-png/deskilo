@@ -106692,12 +106692,6 @@ abstract class AppLocalizations {
   /// **'When you save, its sizes and colours are removed. One that has stock cannot be removed.'**
   String get stockItemUseOffVariants;
 
-  /// Page of an item: in one word, the item is not used in this way
-  ///
-  /// In en, this message translates to:
-  /// **'No'**
-  String get stockItemUseOffWord;
-
   /// Page of an item: how much a pack holds, e.g. 1 box = 6 piece
   ///
   /// In en, this message translates to:
@@ -106713,7 +106707,7 @@ abstract class AppLocalizations {
   /// Page of an item: how many sizes or colours it has
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 size or colour} other{{count} sizes or colours}}'**
+  /// **'{count, plural, one{1 size or colour} other{{count} sizes or colours}}'**
   String stockItemUseVariantCount(int count);
 
   /// A use of an item: it comes in variants.

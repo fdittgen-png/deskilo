@@ -128,7 +128,7 @@ class StockItemVariantsSection extends ConsumerWidget {
       lines: [
         if (read.settled case final held? when held.isNotEmpty) Text(l10n.stockItemUseVariantCount(held.length)),
         switch (read) {
-          AsyncValue(hasValue: true, :final value?) when value.isEmpty => Text(l10n.stockItemUseOffWord),
+          AsyncValue(hasValue: true, :final value?) when value.isEmpty => Text(l10n.itemGroupNo),
           AsyncValue(hasValue: true, :final value?) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -151,6 +151,14 @@ class StockItemVariantsSection extends ConsumerWidget {
         },
       ],
       actions: [
+        if (mayManage)
+          KitActionButton(
+            key: stockItemActionKey(StockItemActionKind.variants, row),
+            label: l10n.stockItemEditVariants,
+            tonal: true,
+            showProgress: false,
+            onPressed: () => StockItemActions(context, ref, workspaceId: workspaceId, services: services).editVariants(row),
+          ),
         if (mayManage)
           StockItemChangeButton(
             place: StockItemFormPlace.variants,

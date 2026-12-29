@@ -203,9 +203,9 @@ abstract final class StockItemForms {
             mayServices: held.contains(WorkspacePermission.manageServices),
             mayStock: mayStock,
             uses: uses,
+            at: at,
           ),
           start: start,
-          at: at,
           onServiceSettings: onServiceSettings,
           onOpenItem: _holderOf(context, ref, workspaceId),
         );

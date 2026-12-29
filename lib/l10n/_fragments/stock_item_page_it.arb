@@ -25,8 +25,7 @@
   "stockItemFilterNoHome": "Senza ubicazione abituale",
   "stockItemsSelectHint": "Spunti un articolo per agire su di esso",
   "stockItemUseChange": "Modifica",
-  "stockItemUseOffWord": "No",
   "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
   "stockItemUseNoReorder": "Nessun punto di riordino",
-  "stockItemUseVariantCount": "{count, plural, =1{1 taglia o colore} other{{count} taglie o colori}}"
+  "stockItemUseVariantCount": "{count, plural, one{1 taglia o colore} other{{count} taglie o colori}}"
 }

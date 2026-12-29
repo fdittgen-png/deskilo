@@ -70662,9 +70662,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Beim Speichern werden die Größen und Farben entfernt. Was Bestand hat, kann nicht entfernt werden.';
 
   @override
-  String get stockItemUseOffWord => 'Nein';
-
-  @override
   String stockItemUsePackHolds(String unit, String factor, String base) {
     return '1 $unit = $factor $base';
   }

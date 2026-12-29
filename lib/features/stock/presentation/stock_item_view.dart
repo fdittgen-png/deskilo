@@ -244,8 +244,7 @@ class StockItemView extends ConsumerWidget {
             subtitle: r.variantLabel == null
                 ? home(r)
                 : [onHand(r), ?home(r)].join(' · '),
-            // the form holds the home place of the item; one size has its own here
-            action: !mayManage || r.variantId == null
+            action: !mayManage
                 ? null
                 : TextButton.icon(
                     key: stockItemActionKey(StockItemActionKind.home, r),

@@ -7,6 +7,7 @@ import '../application/stock_item_save.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_service_creator.dart';
 import '../domain/workspace_units.dart';
+import 'stock_item_form_at.dart';
 import 'stock_item_uses_draft.dart';
 
 export 'stock_item_uses_draft.dart' show StockItemUsesSetup;
@@ -48,6 +49,7 @@ class StockItemFormSetup {
     this.mayServices = true,
     this.mayStock = true,
     this.uses,
+    this.at,
   });
 
   /// The rates, the business's standard one first.
@@ -73,6 +75,9 @@ class StockItemFormSetup {
 
   /// What the uses of the item need; null for a person who may not change the stock: only selling and buying is shown then.
   final StockItemUsesSetup? uses;
+
+  /// The place the form opens at; null for its start.
+  final StockItemFormPlace? at;
 }
 
 /// The item a change starts from: its values as they are stored and its stock settings; [config] is null where the

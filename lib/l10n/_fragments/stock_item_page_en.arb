@@ -103,10 +103,6 @@
   "@stockItemUseChange": {
     "description": "Page of an item: the button of a use that opens the form at that use"
   },
-  "stockItemUseOffWord": "No",
-  "@stockItemUseOffWord": {
-    "description": "Page of an item: in one word, the item is not used in this way"
-  },
   "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
   "@stockItemUsePackHolds": {
     "description": "Page of an item: how much a pack holds, e.g. 1 box = 6 piece",
@@ -126,7 +122,7 @@
   "@stockItemUseNoReorder": {
     "description": "Page of an item: no reorder point is set for it"
   },
-  "stockItemUseVariantCount": "{count, plural, =1{1 size or colour} other{{count} sizes or colours}}",
+  "stockItemUseVariantCount": "{count, plural, one{1 size or colour} other{{count} sizes or colours}}",
   "@stockItemUseVariantCount": {
     "description": "Page of an item: how many sizes or colours it has",
     "placeholders": {

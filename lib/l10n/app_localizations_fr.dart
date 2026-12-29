@@ -70779,9 +70779,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'À l’enregistrement, ses tailles et couleurs sont retirées. Ce qui a du stock ne peut pas être retiré.';
 
   @override
-  String get stockItemUseOffWord => 'Non';
-
-  @override
   String stockItemUsePackHolds(String unit, String factor, String base) {
     return '1 $unit = $factor $base';
   }
@@ -70795,7 +70792,7 @@ class AppLocalizationsFr extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count tailles ou couleurs',
-      one: '1 taille ou couleur',
+      one: '$count taille ou couleur',
     );
     return '$_temp0';
   }

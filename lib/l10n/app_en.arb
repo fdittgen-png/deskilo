@@ -91684,10 +91684,6 @@
   "@stockItemUseOffVariants": {
     "description": "Under a use that was switched off: what the save does."
   },
-  "stockItemUseOffWord": "No",
-  "@stockItemUseOffWord": {
-    "description": "Page of an item: in one word, the item is not used in this way"
-  },
   "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
   "@stockItemUsePackHolds": {
     "description": "Page of an item: how much a pack holds, e.g. 1 box = 6 piece",
@@ -91707,7 +91703,7 @@
   "@stockItemUsePacks": {
     "description": "A use of an item: it comes in packs, each with its number of pieces and its code."
   },
-  "stockItemUseVariantCount": "{count, plural, =1{1 size or colour} other{{count} sizes or colours}}",
+  "stockItemUseVariantCount": "{count, plural, one{1 size or colour} other{{count} sizes or colours}}",
   "@stockItemUseVariantCount": {
     "description": "Page of an item: how many sizes or colours it has",
     "placeholders": {

@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/presentation/widgets/service_sheet.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -19,7 +20,6 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_registry.dart';
 import '../domain/stock_tags.dart';
-import '../providers/item_composition_providers.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
 import 'item_group_assign_dialog.dart';
@@ -212,7 +212,7 @@ class StockItemActions {
 
   /// The item in the form for goods, opened at the place [at]. What the item's page says of it is read again.
   Future<void> editAt(String itemId, [StockItemFormPlace? at]) async {
-    await StockItemForms.openItem(
+    final saved = await StockItemForms.openItem(
       context,
       ref,
       workspaceId: workspaceId,
@@ -225,14 +225,7 @@ class StockItemActions {
         serviceId: itemId,
       ),
     );
-    if (!context.mounted) return;
-    final key = (workspaceId: workspaceId, itemId: itemId);
-    ref
-      ..invalidate(stockItemSettingsProvider(key))
-      ..invalidate(stockItemVariantsProvider(key))
-      ..invalidate(itemCompositionListProvider(key))
-      ..invalidate(stockItemGroupNameProvider(key));
-    _reloadStockRegistry(ref);
+    if (saved && context.mounted) await savedTo(ref, const ['item_codes', 'item_compositions']);
   }
 
   /// The page of the opening stock, at the item of [row]. What it books it reads again itself.

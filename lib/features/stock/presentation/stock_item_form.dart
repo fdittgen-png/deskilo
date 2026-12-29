@@ -39,7 +39,7 @@ export 'stock_item_form_setup.dart';
 abstract final class StockItemForm {
   /// Opens it for a new item, or for the item [start] is; true when something was saved, also when the form was
 /// left after a refusal of the rest. [onServiceSettings] opens what else its service holds, [onOpenItem] another item
-/// (the one that has the barcode already), both over the form. [at] is the place it opens at.
+/// (the one that has the barcode already), both over the form.
   static Future<bool> show(
     BuildContext context,
     StockItemSave save,
@@ -47,14 +47,13 @@ abstract final class StockItemForm {
     StockItemFormStart? start,
     Future<void> Function()? onServiceSettings,
     Future<void> Function(String itemId)? onOpenItem,
-    StockItemFormPlace? at,
   }) async {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final draft = StockItemFormDraft(save, setup, start, format, onOpenItem)
-      ..opening = at == null ? null : StockItemOpening(at)
+      ..opening = StockItemOpening(setup.at)
       // the unit an item is sold in stands under "More"
-      ..more = at == StockItemFormPlace.sell;
+      ..more = setup.at == StockItemFormPlace.sell;
     await draft.uses?.openStored();
     if (!context.mounted) {
       draft.dispose();

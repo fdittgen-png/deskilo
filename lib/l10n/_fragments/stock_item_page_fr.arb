@@ -25,8 +25,7 @@
   "stockItemFilterNoHome": "Sans emplacement de rangement",
   "stockItemsSelectHint": "Cochez un article pour agir dessus",
   "stockItemUseChange": "Modifier",
-  "stockItemUseOffWord": "Non",
   "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
   "stockItemUseNoReorder": "Aucun seuil de réapprovisionnement",
-  "stockItemUseVariantCount": "{count, plural, =1{1 taille ou couleur} other{{count} tailles ou couleurs}}"
+  "stockItemUseVariantCount": "{count, plural, one{{count} taille ou couleur} other{{count} tailles ou couleurs}}"
 }

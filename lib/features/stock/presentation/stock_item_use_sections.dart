@@ -27,7 +27,7 @@ import 'stock_read_failed.dart';
 
 /// "Change" of one use on the item's page; it opens the form at [place].
 class StockItemChangeButton extends StatelessWidget {
-  StockItemChangeButton({required this.place, required this.of, required this.onChange}) : super(key: ValueKey('stock-item-change-${place.name}'));
+  const StockItemChangeButton({super.key, required this.place, required this.of, required this.onChange});
 
   final StockItemFormPlace place;
 
@@ -38,7 +38,7 @@ class StockItemChangeButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     hint: of,
-    child: KitActionButton(label: context.l10n.stockItemUseChange, tonal: true, showProgress: false, onPressed: () async => onChange(place)),
+    child: KitActionButton(key: ValueKey('stock-item-change-${place.name}'), label: context.l10n.stockItemUseChange, tonal: true, showProgress: false, onPressed: () async => onChange(place)),
   );
 }
 
@@ -103,23 +103,23 @@ class StockItemUseSections extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        _use(context, StockItemFormPlace.sell, l10n.stockEditSellable, onSell, on: config.sellable, facts: [
+        _use(context, StockItemFormPlace.sell, l10n.stockEditSellable, on: config.sellable, facts: [
           StockItemFact(label: price.label, value: price.value),
           _fact(context, inForce, groupParamSaleUnit, l10n.stockEditSaleUnit, sale == null ? inForceUnit(groupParamSaleUnit) : unit(sale)),
         ]),
-        _use(context, StockItemFormPlace.buy, l10n.stockEditPurchasable, onStock, on: config.purchasable, facts: [
+        _use(context, StockItemFormPlace.buy, l10n.stockEditPurchasable, on: config.purchasable, facts: [
           _fact(context, inForce, groupParamPurchaseUnit, l10n.stockEditPurchaseUnit, purchase == null ? inForceUnit(groupParamPurchaseUnit) : unit(purchase)),
         ]),
-        _use(context, StockItemFormPlace.keep, stockItemUseName(l10n, StockItemUse.keep), onStock, on: config.stockable, facts: [
+        _use(context, StockItemFormPlace.keep, stockItemUseName(l10n, StockItemUse.keep), on: config.stockable, facts: [
           _fact(context, inForce, ItemGroupParam.inventoryUnit.wire, l10n.stockEditInventoryUnit, unit(config.inventoryUnit)),
           _fact(context, inForce, ItemGroupParam.homeZone.wire, l10n.stockRegistryHomePlace, home ?? l10n.stockRegistryHomeNone),
         ], more: [if (features.contains(WorkspaceFeature.stockReorder)) _ReorderPoints(workspaceId: workspaceId, itemId: itemId, rows: rows, unit: config.inventoryUnit)]),
         if (lots)
-          _use(context, StockItemFormPlace.lots, stockItemUseName(l10n, StockItemUse.lots), onStock, on: tracking != ItemTracking.none, facts: [
+          _use(context, StockItemFormPlace.lots, stockItemUseName(l10n, StockItemUse.lots), on: tracking != ItemTracking.none, facts: [
             _fact(context, inForce, ItemGroupParam.tracking.wire, l10n.stockEditTracking, tracking == ItemTracking.lot ? l10n.stockEditTrackingLot : l10n.stockEditTrackingExpiry),
             if (days != null) _fact(context, inForce, ItemGroupParam.shelfLifeDays.wire, l10n.stockEditShelfLife, '$days'),
           ]),
-        _use(context, StockItemFormPlace.packs, stockItemUseName(l10n, StockItemUse.packs), onStock, on: packs.isNotEmpty || codes.isNotEmpty, more: [
+        _use(context, StockItemFormPlace.packs, stockItemUseName(l10n, StockItemUse.packs), on: packs.isNotEmpty || codes.isNotEmpty, more: [
           for (final u in packs)
             StockItemLine(
               key: ValueKey('stock-item-pack-${u.unit}'),
@@ -141,8 +141,7 @@ class StockItemUseSections extends ConsumerWidget {
   Widget _use(
     BuildContext context,
     StockItemFormPlace place,
-    String title,
-    void Function(StockItemFormPlace place)? onChange, {
+    String title, {
     required bool on,
     List<Widget> facts = const [],
     List<Widget> more = const [],
@@ -151,9 +150,11 @@ class StockItemUseSections extends ConsumerWidget {
     title: title,
     helpAnchor: MoneyHelpAnchor.moneyStockItemForm,
     lines: [
-      if (!on) Text(context.l10n.stockItemUseOffWord) else ...[if (facts.isNotEmpty) StockItemFacts(facts: facts), ...more],
+      if (!on) Text(context.l10n.itemGroupNo) else ...[if (facts.isNotEmpty) StockItemFacts(facts: facts), ...more],
     ],
-    actions: [if (onChange != null) StockItemChangeButton(place: place, of: title, onChange: onChange)],
+    actions: [
+      if (place == StockItemFormPlace.sell ? onSell : onStock case final change?) StockItemChangeButton(place: place, of: title, onChange: change),
+    ],
   );
 
   /// A value with where it comes from: the item's group, or the item itself; nothing in an item without a group.

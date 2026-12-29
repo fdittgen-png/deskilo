@@ -68,9 +68,10 @@ void main() {
 
       expect(enough(mugsEach: 1), isNot(enough(mugsEach: 2)), reason: 'the mugs decide, not the beans');
 
-      await tapItemAction(tester, 'item-composition-edit');
+      await tapItemAction(tester, 'stock-item-change-components');
       await typeInto(tester, 'parts[0].quantity', '1');
-      await saveComposition(tester);
+      await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
+      await settleStock(tester);
       expect(onCard(enough(mugsEach: 1)), findsOneWidget);
     });
   }

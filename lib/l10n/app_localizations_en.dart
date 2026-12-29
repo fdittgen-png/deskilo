@@ -69945,9 +69945,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'When you save, its sizes and colours are removed. One that has stock cannot be removed.';
 
   @override
-  String get stockItemUseOffWord => 'No';
-
-  @override
   String stockItemUsePackHolds(String unit, String factor, String base) {
     return '1 $unit = $factor $base';
   }

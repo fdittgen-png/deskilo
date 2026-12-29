@@ -70551,9 +70551,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Al salvataggio le taglie e i colori sono tolti. Ciò che ha scorte non si può togliere.';
 
   @override
-  String get stockItemUseOffWord => 'No';
-
-  @override
   String stockItemUsePackHolds(String unit, String factor, String base) {
     return '1 $unit = $factor $base';
   }
