@@ -1640,6 +1640,13 @@ Vous annulez une facture dont la marchandise est déjà partie. Vous dites où e
 - Vous avez répondu **Est revenue** par erreur ? Corrigez ce retour dans **Stock → Mouvements** : la marchandise est alors de nouveau chez le client et figure dans la liste. **Voir la liste** vous y mène.
 - **Facturer à nouveau** demande le droit d'émettre des factures. **Reçu en retour** demande le droit de déplacer du stock et la fonction *Retours et corrections*.
 
+**Un avoir.** Vous annulez un avoir dont la marchandise se trouve dans votre stock. La même question se pose pour chaque ligne, avec le lieu où se trouve la marchandise :
+
+- **Reste ici** : rien ne bouge. Ce qui est parti avec une livraison peut être renvoyé ou faire l’objet d’un nouvel avoir ; le reste ne peut faire l’objet que d’un nouvel avoir, et la fenêtre l’indique.
+- **Est repartie** : la marchandise est transférée de ce lieu vers le client. Si elle ne s’y trouve plus, rien n’est annulé, et le message nomme la marchandise et le lieu.
+
+Si la commande de cette marchandise est soldée, la fenêtre la nomme : **Reste ici** la rouvre. Son historique montre la clôture et la réouverture.
+
 **Voir aussi:** [Des biens sur une facture](help:user.money.invoices.goods) · [Retours, corrections et comptages](help:user.money.stock.reversals) · [La page d'un client et son relevé](help:user.invoicing.customer)
 
 <!-- anchor: user.money.invoices.credit-note -->

@@ -4331,6 +4331,13 @@ Annulla una fattura la cui merce è già uscita. Lei dice dove si trova, e nulla
 - Ha risposto **È tornata** per errore? Corregga quel reso in **Magazzino → Movimenti**: la merce è allora di nuovo dal cliente ed è nell'elenco. **Mostra l’elenco** lo apre.
 - **Fattura di nuovo** richiede il diritto di emettere fatture. **Ricevuto indietro** richiede il diritto di muovere il magazzino e la funzione *Resi e correzioni*.
 
+**Una nota di credito.** Lei annulla una nota di credito la cui merce si trova nel Suo magazzino. La stessa domanda compare per ogni riga, con il luogo in cui si trova la merce:
+
+- **Resta qui**: non si sposta nulla. Ciò che è uscito con una consegna può essere rispedito o inserito in una nuova nota di credito; il resto può solo essere inserito in una nuova nota di credito, e la finestra lo dice.
+- **È uscita di nuovo**: la merce passa da quel luogo al cliente. Se non è più lì, non viene annullato nulla, e il messaggio indica la merce e il luogo.
+
+Se l’ordine di questa merce è chiuso, la finestra lo nomina: **Resta qui** lo riapre. La sua cronologia mostra la chiusura e la riapertura.
+
 **Vedere anche:** [Beni su una fattura](#beni-su-una-fattura) · [Resi, correzioni e conteggi](#resi-correzioni-e-conteggi) · [La pagina di un cliente e il suo estratto conto](#la-pagina-di-un-cliente-e-il-suo-estratto-conto)
 
 <!-- anchor: user.money.invoices.credit-note -->
