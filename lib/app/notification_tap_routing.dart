@@ -21,6 +21,7 @@ import '../core/push/notification_reference.dart';
 import '../core/trace/trace_logger.dart';
 import '../features/directory/domain/conversation_link.dart';
 import '../features/directory/domain/messenger.dart';
+import '../features/mcp/providers/business_moved_providers.dart';
 import '../features/me/presentation/me_shell.dart';
 import '../features/workspace/providers/connected_space_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
@@ -120,6 +121,8 @@ void notificationTapRouting(Ref ref) {
   final opener = NotificationTapOpener(
     facts: () => _facts(ref),
     selectLocal: (workspaceId) {
+      // the message may be the one that this business has moved: an app that is open asks where it is now
+      ref.read(readMovedAgainProvider)(workspaceId);
       final current = ref.read(activeWorkspaceIdProvider).value;
       final connected = ref.read(selectedWorkspaceHostProvider);
       if (current == workspaceId && connected == null) return;

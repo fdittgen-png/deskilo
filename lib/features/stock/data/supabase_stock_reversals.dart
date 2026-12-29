@@ -62,8 +62,9 @@ class SupabaseStockReversals implements StockReversals {
     String returnId,
     StockReturnKind kind,
     List<StockReturnLineDraft> lines,
-    String requestId,
-  ) async {
+    String requestId, {
+    DateTime? occurredAt,
+  }) async {
     final answer = await _call('stock_return_v1', {
       'p_workspace_id': workspaceId,
       'p_request_id': requestId,
@@ -80,6 +81,7 @@ class SupabaseStockReversals implements StockReversals {
             'again': ?l.again,
           },
       ],
+      'p_occurred_at': ?occurredAt?.toUtc().toIso8601String(),
     });
     final r = JsonReader.of(answer, context: 'stock_return_v1');
     final written = [for (final x in r.list('lines')) JsonReader.of(x, context: 'stock_return_v1.lines')];

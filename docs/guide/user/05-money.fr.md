@@ -1611,11 +1611,36 @@ Une ligne marquée **Vendu depuis le stock** sur une facture sans mois (ou sur u
 
 - L'émission fait sortir les biens. Quand vous choisissez **Émettre la facture**, les biens partent du lieu nommé dans **Réglages du stock** → **Règles du stock** → **Lieu d’où partent les biens vendus sur facture**, dans la même étape que la numérotation de la facture. Un article suivi par lot part du lot que la ligne nomme, sinon de la date de péremption la plus proche ; un article suivi pièce par pièce part avec les pièces que la ligne nomme.
 - Un manque est signalé avant l'émission. **Vérifier la facture** nomme la ligne dont les biens ne sont pas disponibles. Son émission est refusée, et rien n'est numéroté, sauf si l'entreprise autorise **Le stock peut passer sous zéro**. Même alors, un article suivi par lot ou pièce par pièce ne passe jamais sous zéro.
-- Marquer la facture comme erronée fait revenir les biens. **Marquer comme erronée** les ramène au lieu d'où ils sont partis, avec leur lot et leurs pièces, enregistrés comme un retour client de cette facture. Les biens que le client a déjà rendus par le stock ne reviennent pas une seconde fois.
+- Annuler la facture demande où sont ses biens. Ce qui est revenu retourne au lieu d'où il est parti, avec son lot et ses pièces, enregistré comme un retour client de cette facture ; ce que le client garde figure sur sa page. Rien n'est demandé pour les biens déjà rendus par le stock. Voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 - Une facture mensuelle ne porte aucun article en stock, et son stock n'est pas touché.
 - La marchandise qui part dans un autre pays, ou chez un client sans pays, est vérifiée avant l’émission. [Commandes clients](help:user.money.orders) dit ce qui est demandé et qui peut répondre.
 
 **Voir aussi:** [Une facture client sans mois](help:user.money.invoices.standalone) · [Choisir une ligne parmi vos services](help:user.money.lines.service)
+
+<!-- anchor: user.money.invoices.goods-cancelled -->
+### La marchandise d'une facture annulée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous annulez une facture dont la marchandise est déjà partie. Vous dites où elle se trouve, et rien de ce que le client garde n'est oublié.
+
+**Étapes**
+
+1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Annuler cette facture, émise par erreur**.
+2. Répondez à **Où est la marchandise ?** pour chaque ligne : **Est revenue** ou **Encore chez le client**. Si la marchandise est partie avec la facture, **Est revenue** est déjà choisi. Si elle est partie avec une livraison, rien n'est choisi d'avance.
+3. Touchez **Marquer comme erronée**. Ce n'est possible qu'une fois chaque ligne renseignée. Ce qui est revenu retourne au lieu d'où il est parti, avec son lot et ses pièces.
+4. Ouvrez le client dans [Facturation](app:/invoices). Ce qu'il garde figure sous **Livré, non facturé**, avec le jour du départ et le numéro de la facture annulée.
+5. Si le client garde la marchandise, touchez **Facturer à nouveau** : un brouillon avec cette marchandise s'ouvre, et vous l'émettez comme d'habitude.
+6. Si la marchandise revient plus tard, touchez **Reçu en retour**. Choisissez le lieu sous **Les marchandises reviennent à** et le **Jour du retour**, décrivez l'**État de la marchandise (facultatif)** et touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- Facturer la marchandise à nouveau ne la sort pas du stock une seconde fois. Laissez l'article, l'unité et la quantité de ces lignes tels quels, sinon la facture ne peut pas être émise. Jusqu'à son émission, la marchandise reste dans la liste.
+- Si une annulation doit être approuvée, la personne qui l'approuve lit pour combien de lignes la marchandise est revenue et pour combien elle est encore chez le client.
+- Vous avez répondu **Est revenue** par erreur ? Corrigez ce retour dans **Stock → Mouvements** : la marchandise est alors de nouveau chez le client et figure dans la liste. **Voir la liste** vous y mène.
+- **Facturer à nouveau** demande le droit d'émettre des factures. **Reçu en retour** demande le droit de déplacer du stock et la fonction *Retours et corrections*.
+
+**Voir aussi:** [Des biens sur une facture](help:user.money.invoices.goods) · [Retours, corrections et comptages](help:user.money.stock.reversals) · [La page d'un client et son relevé](help:user.invoicing.customer)
 
 <!-- anchor: user.money.invoices.credit-note -->
 ### Avoirs
@@ -2170,7 +2195,7 @@ Sur un devis et sur une facture sans mois, chaque ligne peut être choisie dans 
 
 Vous facturez des marchandises maintenant et les remettez plus tard, en une fois ou en plusieurs, ou vous les livrez sur un devis accepté avant de le facturer.
 
-Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Annuler la facture ou avoir une ligne ne fait revenir que ce qui a été livré.
+Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Un avoir sur une ligne ne fait revenir que ce qui a été livré. Quand vous annulez la facture, vous dites pour chaque ligne livrée si sa marchandise est revenue : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 
 Certains clients veulent un code à eux sur chaque unité reçue. Cela s’active sur le code du client pour l’article : sur la page de l’article sous **Codes des clients** ou dans la fiche du client sous **Codes propres**, ouvrez le code, activez **Code préféré** puis **Un code sur chaque unité**. À la livraison, sous une telle ligne figurent alors **Code de chaque unité** et le nombre déjà saisi, par exemple 2 sur 3 : scannez ou tapez un code et appuyez sur Entrée, puis le suivant, ou collez une liste entière. Ces codes sont la numérotation du client et ne sont pas cherchés parmi les vôtres ; chacun figure une seule fois dans une livraison, et il en faut autant que d’unités qui partent. Ensuite, la ligne de la liste des **Livraisons** indique par exemple 3 codes ; ouvrez-les pour les copier ensemble ou choisissez **Imprimer des étiquettes** : une étiquette par unité avec le nom de l’article et le code en code-barres, aux formats d’étiquette que vous utilisez déjà, sans prix. Un code qui ne tient dans aucun code-barres s’imprime en texte, et la fenêtre le dit avant. Dans la démo, Atelier Lumi veut un code sur chaque tasse.
 
@@ -2871,7 +2896,7 @@ Ouvrez un mouvement (**Stock → Mouvements**) et lisez **D’où cela vient** :
 
 Vous voulez reprendre des marchandises, annuler un mouvement ou corriger un chiffre faux sur l’étagère, sans réécrire l’historique.
 
-Ouvrez un mouvement dans **Stock → Mouvements**. Là où la fonction *Retours et corrections* est activée et où votre rôle peut déplacer du stock, la page dit combien de ce mouvement peut encore être annulé et propose : **Retour du client** (pour une vente), **Retour au fournisseur** (pour une livraison) ou **Corriger ce mouvement** (pour les autres). Le formulaire montre ce qui a bougé et ce qui reste avant de confirmer. Un retour au fournisseur part du lieu où se trouvent les marchandises ; celles qui reviennent d’un client rentrent au lieu que vous choisissez. Une correction est un mouvement inverse, et une correction peut elle-même être corrigée.
+Ouvrez un mouvement dans **Stock → Mouvements**. Là où la fonction *Retours et corrections* est activée et où votre rôle peut déplacer du stock, la page dit combien de ce mouvement peut encore être annulé et propose : **Retour du client** (pour une vente), **Retour au fournisseur** (pour une livraison) ou **Corriger ce mouvement** (pour les autres). Le formulaire montre ce qui a bougé et ce qui reste avant de confirmer. Un retour au fournisseur part du lieu où se trouvent les marchandises ; celles qui reviennent d’un client rentrent au lieu que vous choisissez, au jour que vous indiquez, et vous pouvez noter leur état. Une correction est un mouvement inverse, et une correction peut elle-même être corrigée. Si vous corrigez le retour de la marchandise d’une facture annulée, le client l’a de nouveau : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 
 Si les marchandises sont parties avec une livraison d'une commande qui accepte encore des livraisons, un retour du client demande aussi **Que deviennent ces marchandises ?** Avec **Elles sont livrées de nouveau**, la quantité est de nouveau ouverte sur la commande ; avec **L'affaire est close**, non. Le mouvement liste chaque retour et dit quelles marchandises sont livrées de nouveau. Le même formulaire s'ouvre depuis la commande : voir [Commandes clients](help:user.money.orders).
 

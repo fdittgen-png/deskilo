@@ -2,6 +2,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import 'command_receipt.dart';
+import 'goods_with_customer.dart';
 
 /// #2585 C2 — the two acts on an EXISTING invoice that answer no new id,
 /// sent under the attempt's own request id (RPCs `request_invoice_void_v1`
@@ -13,11 +14,13 @@ import 'command_receipt.dart';
 /// exception when a policy holds the act.
 abstract interface class InvoiceActionCommands {
   /// Tags [invoiceId] erroneous, the sole one-way change on an issued
-  /// invoice.
+  /// invoice. [goods] says for each line whose goods are out where they are;
+  /// null says nothing, and all of them come back.
   Future<void> voidInvoice(
     String invoiceId, {
     required String requestId,
     String reason = '',
+    GoodsAnswers? goods,
   });
 
   /// Settles the NEGATIVE invoice [invoiceId] — a credit note the business

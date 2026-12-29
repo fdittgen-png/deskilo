@@ -1429,7 +1429,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 - Si la página dice que el cliente no tiene dirección, o que una dirección no está completa, **Introducir la dirección de correo** abre la ficha donde se introduce. Un cliente con cuenta mantiene él mismo su dirección.
 - Desde el lado de prueba la factura le llega a usted, no al cliente, y la página lo dice antes de enviar: véase [Para qué sirve un espacio de prueba](help:user.advanced.test-space).
 - En pausa, no sale ningún recordatorio hasta que la reanude.
-- La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
+- La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita. Si su mercancía ha salido, la anulación pregunta dónde está: consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
 - Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**. Solo quien puede decidirlo ahora tiene estos botones; los demás leen **Espera una segunda aprobación**.
 - **Reglas fiscales aplicadas**, plegado bajo los importes, nombra las reglas fiscales fechadas con las que se hizo la factura o la nota de crédito: la regla, el día en que empieza su versión y el día para el que se leyó. Una nota de crédito nombra las de la factura que corrige. Un documento más antiguo no tiene esta parte. Para imprimir las líneas, ponga el campo `tax_rules` en su diseño de factura; ningún diseño incluido las imprime.
 
@@ -1566,7 +1566,7 @@ Quiere todo sobre un cliente: lo que debe, sus facturas y un estado de cuenta pa
 **Pasos**
 
 1. En [Facturación](app:/invoices), pulse el cliente.
-2. Lea lo que **Debe**, o **Nada pendiente**, y su saldo a favor si lo hay: pagos que ninguna factura ha tomado aún.
+2. Lea lo que **Debe**, o **Nada pendiente**, y su saldo a favor si lo hay: pagos que ninguna factura ha tomado aún. Lo que se queda de una factura anulada figura ahí como **Entregado, sin facturar**: consulte [La mercancía de una factura anulada](help:user.money.invoices.goods-cancelled).
 3. Lea las **Facturas** y el **Historial**: emisiones, pagos, recordatorios compartidos, pagos declarados.
 4. Pulse **Estado de cuenta** para las partidas abiertas a fecha de hoy, o **Extracto de un periodo** para los movimientos entre dos fechas con el saldo inicial y final.
 

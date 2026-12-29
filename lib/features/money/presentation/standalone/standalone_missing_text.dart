@@ -66,6 +66,7 @@ String? _goodsFact(AppLocalizations l, StandaloneLineFact fact) => switch (fact)
   StandaloneLineFact.goodsHomeVat => l.goodsAbroadFactHomeVat,
   StandaloneLineFact.goodsDeliveryCountry => l.goodsAbroadFactDeliveryCountry,
   StandaloneLineFact.stockNotEnough => l.standaloneFieldStockShort,
+  StandaloneLineFact.goodsOut => l.standaloneFieldGoodsOut,
   StandaloneLineFact.stockPieces => l.standaloneFieldStockPieces,
   StandaloneLineFact.stockLot => l.standaloneFieldStockLot,
   StandaloneLineFact.stockLotExpired => l.standaloneFieldStockExpired,

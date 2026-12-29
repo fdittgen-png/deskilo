@@ -227,8 +227,8 @@ const List<RouteRule> routeRules = [
   // #3603 — workspace routes for authorization, the kiosk's own chrome.
   RouteRule('/kiosk-gate', RouteClass.workspace, chrome: RouteChrome.kiosk, measure: PageMeasure.work),
   RouteRule('/kiosk', RouteClass.workspace, chrome: RouteChrome.kiosk, measure: PageMeasure.work),
-  // A membership still pending reaches no destination: no desk.
-  RouteRule('/pending', RouteClass.workspace, chrome: RouteChrome.account, measure: PageMeasure.reading),
+  // A membership still pending, or a business that has moved, reaches no destination: no desk.
+  RouteRule('/pending', RouteClass.workspace, chrome: RouteChrome.account, measure: PageMeasure.reading), RouteRule('/moved', RouteClass.workspace, chrome: RouteChrome.account, measure: PageMeasure.reading),
   RouteRule('/messages', RouteClass.workspace, place: 'drawer-tab-${ShellBranch.messages}', measure: PageMeasure.work),
   RouteRule(
     '/calendar',

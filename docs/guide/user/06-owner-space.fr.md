@@ -1840,6 +1840,19 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 
 **Voir aussi :** [Qui fait quoi](Guide-de-demarrage#déménager-une-entreprise-vers-un-autre-serveur)
 
+<!-- anchor: user.workspace.moved -->
+### Quand votre établissement a déménagé
+
+**Public:** Tout le monde
+
+Un établissement peut déménager vers un autre serveur DesKilo. Si vous l’ouvrez ensuite ici, une page vous dit d’abord où il est désormais et depuis quand. Plus rien ne peut être modifié ici ; ce que vous voyez est l’état de ce jour-là.
+
+1. Appuyez sur **Copier l’adresse** et connectez-vous au nouveau serveur avec elle.
+2. Appuyez sur **Obtenir mes données** pour télécharger ce qui est enregistré ici à votre sujet.
+3. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
+
+Le propriétaire y trouve aussi l’accès à la page du déménagement.
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Page publique de l'espace
 

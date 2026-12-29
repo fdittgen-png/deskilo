@@ -8,6 +8,7 @@ import 'help_anchors.dart';
 const helpAnchorIndex = <String>{
   HelpAnchor.workspacePublicPage,
   HelpAnchor.workspaceMove,
+  HelpAnchor.workspaceMoved,
   HelpAnchor.privacyBusinessSees,
   HelpAnchor.privacyErrorReports,
   HelpAnchor.advancedErrorReports,
@@ -42,6 +43,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyStandaloneInvoice,
   MoneyHelpAnchor.moneyStandalonePayment,
   MoneyHelpAnchor.moneyInvoiceCreditNote,
+  MoneyHelpAnchor.moneyInvoiceGoodsCancelled,
   MoneyHelpAnchor.moneyPayBack,
   MoneyHelpAnchor.moneyQuotes,
   MoneyHelpAnchor.moneyQuoteDeposit,

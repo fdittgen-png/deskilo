@@ -283,6 +283,8 @@ What is finished stops nothing. The business takes its own orders, invoices, goo
 shared (the link, the linked order, what was said of a delivery) stays on the old server with the one that stays, which reads it as
 before. An invoice that came over the link keeps the number it has at the seller, but nothing there can be opened from the new server.
 
+- **After step 6** each member who opens the business on the old server first reads where it is now, and gets one push that says it has
+  moved, without its name; its public card, its free places and its dates in the calendar feeds are no longer shown there.
 - **The answer was lost**: call the same step again. It writes nothing twice and shows the same.
 - **Step 4 refuses** while the business rests for less than the setting "Minutes a business rests before its last copy" (120), while
   a message waits for a partner, which it names, or while something is half done.

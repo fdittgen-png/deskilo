@@ -31,7 +31,9 @@ import 'package:meta/meta.dart';
 import '../core/demo/demo_link.dart';
 import '../core/instance/app_compatibility.dart';
 import '../core/instance/schema_compatibility.dart';
+import '../features/mcp/providers/business_moved_providers.dart' show MovedFact;
 import '../features/workspace/domain/workspace_feature.dart';
+import 'moved_gate.dart';
 import 'route_classes.dart';
 import 'schema_gate.dart';
 
@@ -130,6 +132,7 @@ class RouteFacts {
     this.kiosk = KioskFact.notKiosk,
     this.featureEnabled = _everythingOn,
     this.home = kDefaultHome,
+    this.moved = MovedFact.unknown,
   });
 
   final AuthFact auth;
@@ -153,6 +156,9 @@ class RouteFacts {
   final MembershipFact membership;
   final SpaceFact space;
   final KioskFact kiosk;
+
+  /// Whether the current business has moved to another server.
+  final MovedFact moved;
   final bool Function(WorkspaceFeature) featureEnabled;
 
   /// The validated destination a signed-in person returns to: the
@@ -201,6 +207,10 @@ enum RouteReason {
   noSpaceChosen,
   firstRunDone,
   membershipPending,
+
+  /// The business has moved to another server: the page that says so comes before anything else of it.
+  businessMoved,
+  notMoved,
   notPending,
   featureOff,
   unknownRoute,
@@ -439,16 +449,7 @@ RouteDecision resolveDestination(RouteRequest request, RouteFacts facts) {
       break;
   }
 
-  // Pending membership (0052): the waiting room until the validators
-  // approve. Account pages stay reachable above — the person may be
-  // active in another workspace and switch to it.
-  final atPending = path == '/pending';
-  if (facts.membership == MembershipFact.pending) {
-    return atPending
-        ? const RouteDecision.stay()
-        : const RouteDecision.go('/pending', RouteReason.membershipPending);
-  }
-  if (atPending) return RouteDecision.go(home, RouteReason.notPending);
+  if (_beforeBusiness(facts, path) case final hop?) return hop;
   // #1823 — a space is entered, never assumed: without one of THIS
   // person's to return to, the account's own home opens instead.
   switch (facts.space) {
@@ -458,6 +459,19 @@ RouteDecision resolveDestination(RouteRequest request, RouteFacts facts) {
     case SpaceFact.none:
       return const RouteDecision.go(kMeHome, RouteReason.noSpaceChosen);
   }
+}
+
+/// What comes before every page of the business: where it is now when it has moved, then the waiting room (0052) until the validators
+/// approve. Account pages stay reachable, the person may be active in another workspace and switch to it. Null: the business opens.
+RouteDecision? _beforeBusiness(RouteFacts facts, String path) {
+  if (movedGate(facts, path) case final moved?) return moved;
+  final atPending = path == '/pending';
+  if (facts.membership == MembershipFact.pending) {
+    return atPending
+        ? const RouteDecision.stay()
+        : const RouteDecision.go('/pending', RouteReason.membershipPending);
+  }
+  return atPending ? RouteDecision.go(facts.home, RouteReason.notPending) : null;
 }
 
 /// Follows [resolveDestination] to its fixed point. The router calls this

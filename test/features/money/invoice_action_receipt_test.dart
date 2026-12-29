@@ -8,6 +8,7 @@ import 'package:deskilo/core/failure/app_failure.dart';
 import 'package:deskilo/core/validation/pending_validation.dart';
 import 'package:deskilo/features/money/application/invoice_action.dart';
 import 'package:deskilo/features/money/domain/command_receipt.dart';
+import 'package:deskilo/features/money/domain/goods_with_customer.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,9 +33,10 @@ class _Commands extends FakeInvoiceActionCommands {
     String invoiceId, {
     required String requestId,
     String reason = '',
+    GoodsAnswers? goods,
   }) async {
     sends++;
-    await super.voidInvoice(invoiceId, requestId: requestId, reason: reason);
+    await super.voidInvoice(invoiceId, requestId: requestId, reason: reason, goods: goods);
     final a = answer;
     if (a is Error) throw a;
     if (a is Exception) throw a;

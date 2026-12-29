@@ -100,10 +100,42 @@ class BusinessMove {
   String toString() => 'BusinessMove(agreed: ${agreedAt != null}, released: ${releasedAt != null})';
 }
 
-/// What the owner of a business reads and does about its move. Both ask for the second factor.
+/// Where a business is that this server has let go, as each of its members reads it.
+@immutable
+class BusinessMoved {
+  const BusinessMoved({required this.name, required this.address, required this.country, required this.movedAt});
+
+  /// The answer of `business_moved_v1`: null when the business has not moved.
+  static BusinessMoved? fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'business_moved_v1');
+    if (r.stringOrNull('moved_at') == null) {
+      // an answer without a yes or a no is a failed read, never "not moved"
+      if (r.boolOr('moved', fallback: true)) throw const FormatException('business_moved_v1 did not say whether the business moved');
+      return null;
+    }
+    return BusinessMoved(name: r.string('name'), address: r.string('address'), country: r.string('country'), movedAt: r.dateTime('moved_at'));
+  }
+
+  /// The new server: its name, its address and its country.
+  final String name;
+  final String address;
+  final String country;
+
+  /// When this server let the business go.
+  final DateTime movedAt;
+
+  /// The same under another [name] and [address], for a page that is filmed.
+  BusinessMoved shownAs({required String name, required String address}) =>
+      BusinessMoved(name: name, address: address, country: country, movedAt: movedAt);
+}
+
+/// What the owner of a business reads and does about its move, with the second factor, and what each member reads after it.
 abstract interface class BusinessMoveRepository {
   /// How far the move of the business of [workspaceId] is. A server from before the move refuses the call as unknown.
   Future<BusinessMove> move(String workspaceId);
+
+  /// Where the business of [workspaceId] is now, for each of its members; null when it has not moved.
+  Future<BusinessMoved?> moved(String workspaceId);
 
   /// Agrees that this business goes to [place].
   Future<void> agree(String workspaceId, NewServerPlace place);

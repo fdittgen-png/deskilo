@@ -1,0 +1,10 @@
+{
+  "businessMovedTitle": "Este negocio se ha mudado",
+  "businessMovedTo": "Este negocio está ahora en {name}, {address}, desde el {date}.",
+  "businessMovedMeans": "Aquí ya no se puede cambiar nada. Lo que ve aquí es el estado de ese día.",
+  "businessMovedSignIn": "Para seguir con el negocio, inicie sesión en el nuevo servidor con su dirección.",
+  "businessMovedCopy": "Copiar la dirección",
+  "businessMovedData": "Obtener mis datos",
+  "businessMovedLook": "Ver el negocio como estaba",
+  "businessMovedNot": "Este negocio no se ha mudado."
+}

@@ -70,6 +70,11 @@ void main() {
     expect(sent['p_return_id'], 'ret-1');
     expect(sent['p_request_id'], 'req-1');
     expect(sent['p_kind'], 'customer');
+    expect(sent.containsKey('p_occurred_at'), isFalse, reason: 'the server dates it itself');
+    await h.port.makeReturn(_ws, 'ret-2', StockReturnKind.customer, const [
+      (lineId: 'l-2', sourceMovementId: 'mv-1', quantity: '3', locationId: 'place-main', note: '', again: null),
+    ], 'req-2', occurredAt: DateTime.utc(2026, 12, 20, 11));
+    expect(_body(h.sent.last)['p_occurred_at'], '2026-12-20T11:00:00.000Z');
     expect((sent['p_lines']! as List).single, {
       'return_line_id': 'l-1',
       'source_movement_id': 'mv-1',

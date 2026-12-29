@@ -10882,6 +10882,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'This server cannot let a business go yet. Its operator has to update it first.';
 
   @override
+  String get businessMovedCopy => 'Copy the address';
+
+  @override
+  String get businessMovedData => 'Get my data';
+
+  @override
+  String get businessMovedLook => 'See the business as it was';
+
+  @override
+  String get businessMovedMeans =>
+      'Nothing can be changed here any more. What you see here is the state of that day.';
+
+  @override
+  String get businessMovedNot => 'This business has not moved.';
+
+  @override
+  String get businessMovedSignIn =>
+      'To go on with the business, sign in on the new server with its address.';
+
+  @override
+  String get businessMovedTitle => 'This business has moved';
+
+  @override
+  String businessMovedTo(String name, String address, String date) {
+    return 'This business is now at $name, $address, since $date.';
+  }
+
+  @override
   String get businessRestAlready => 'This business is at rest already.';
 
   @override
@@ -21044,6 +21072,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventVoidGoodsBack(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: are back',
+      one: 'Goods of one line: are back',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsOut(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: still with the customer',
+      one: 'Goods of one line: still with the customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventWhatsappLinkBroken(String name) {
     return 'People say that the link of the WhatsApp group $name does not work. Copy a new one in WhatsApp and replace it in the settings.';
   }
@@ -25814,6 +25864,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.';
 
   @override
+  String get goodsAgainFailed =>
+      'The goods could not be invoiced again. Nothing was changed; please try again.';
+
+  @override
   String get goodsBackAction => 'Take goods back';
 
   @override
@@ -26183,6 +26237,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get goodsInvoiceAgain => 'Invoice again';
+
+  @override
   String goodsLineAgain(String quantity) {
     return '$quantity came back and are sent again';
   }
@@ -26199,6 +26256,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String goodsLineWhole(String source) {
     return 'delivered whole ($source)';
   }
+
+  @override
+  String get goodsNotOut =>
+      'These goods are no longer with the customer. The list is read again.';
+
+  @override
+  String goodsOutAgain(String number) {
+    return 'The goods of cancelled invoice $number are with the customer again.';
+  }
+
+  @override
+  String get goodsOutAgainShow => 'Show the list';
 
   @override
   String get goodsProofAdd => 'Add a paper';
@@ -26409,6 +26478,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsProofsWaitingTitle => 'Invoices without all transport papers';
 
   @override
+  String get goodsReceivedBack => 'Received back';
+
+  @override
   String get goodsToDeliverTitle => 'To deliver';
 
   @override
@@ -26427,6 +26499,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goodsUnitCodesTitle => 'Codes of the units';
+
+  @override
+  String goodsWithCustomerOf(String number) {
+    return 'From cancelled invoice $number';
+  }
+
+  @override
+  String goodsWithCustomerSince(String day, String number) {
+    return 'Since $day, from cancelled invoice $number';
+  }
+
+  @override
+  String get goodsWithCustomerTitle => 'Delivered, not invoiced';
 
   @override
   String get groupAnnounceOnly => 'Only admins can post';
@@ -32219,6 +32304,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoiceVoidDepositDeducted(String number) {
     return 'Invoice $number takes this deposit off, so this one cannot be marked erroneous. Credit invoice $number first.';
   }
+
+  @override
+  String get invoiceVoidGoodsBack => 'Are back';
+
+  @override
+  String get invoiceVoidGoodsHint =>
+      'What stays with the customer is listed on the customer’s page as “Delivered, not invoiced”.';
+
+  @override
+  String get invoiceVoidGoodsOut => 'Still with the customer';
+
+  @override
+  String get invoiceVoidGoodsTitle => 'Where are the goods?';
+
+  @override
+  String get invoiceVoidGoodsUnanswered =>
+      'Please say for each line where its goods are.';
 
   @override
   String get invoiceVoided => 'Invoice marked as erroneous.';
@@ -58631,7 +58733,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventory, warehouse, products, cupboard, storage room';
+      'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -68263,6 +68365,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'the goods ledger, which is off in this business';
 
   @override
+  String get standaloneFieldGoodsOut =>
+      'the goods still with the customer, whole and unchanged';
+
+  @override
   String get standaloneFieldItem => 'an item kept in stock and on sale';
 
   @override
@@ -71189,6 +71295,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockReversalBackTo => 'Goods come back to';
 
   @override
+  String get stockReversalCondition => 'Condition of the goods (optional)';
+
+  @override
   String get stockReversalCorrectionOpen => 'Correct this movement';
 
   @override
@@ -71199,6 +71308,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReversalCustomerTitle => 'Return from the customer';
+
+  @override
+  String get stockReversalDay => 'Day the goods came back';
+
+  @override
+  String stockReversalDayRange(String first) {
+    return 'Choose a day from $first to today: the goods left on $first.';
+  }
 
   @override
   String stockReversalEntry(String kind, String quantity, String unit) {

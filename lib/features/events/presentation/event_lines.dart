@@ -6,6 +6,7 @@ import '../../../core/i18n/money_format.dart';
 import '../../../core/i18n/rate_format.dart';
 import '../../../core/l10n/payment_instructions_labels.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/domain/goods_with_customer.dart' show goodsAnswered;
 import '../../money/domain/usage_record.dart';
 import '../domain/event_decision.dart';
 import '../domain/event_payload_from_json.dart';
@@ -40,6 +41,13 @@ String roleNameIn(Object? names, String locale, String fallback) {
     if (own is String && own.trim().isNotEmpty) return own;
   }
   return fallback;
+}
+
+/// What was said of the goods of an invoice to cancel, as whoever approves it reads it; empty where nobody was asked.
+List<String> _goodsAnswered(AppLocalizations l10n, WorkspaceEvent event) {
+  if (event.type != EventType.invoiceVoid) return const [];
+  final (:back, :out) = goodsAnswered(event.payload);
+  return [if (back > 0) l10n.eventVoidGoodsBack(back), if (out > 0) l10n.eventVoidGoodsOut(out)];
 }
 
 String eventLine(
@@ -192,7 +200,7 @@ String eventLine(
     final subject = eventPersonName(l10n, names, event.subjectMemberId);
     line = l10n.eventLineForSubject(line, subject);
   }
-  return line;
+  return [line, ..._goodsAnswered(l10n, event)].join('\n');
 }
 
 /// The line of the two types that need more than a one-liner: an admin
