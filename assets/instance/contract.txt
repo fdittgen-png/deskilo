@@ -7979,7 +7979,7 @@ routine public.remote_order_line_here(p_workspace_id uuid, p_customer uuid, p_li
 routine public.remote_order_max_lines() -> integer | function | invoker | immutable | exec:service_role | body:34b3fa664e6f
 routine public.remote_order_mine(p_document_id uuid) -> remote_orders | function | definer | volatile | exec:service_role | body:369a71f74639
 routine public.remote_order_no_other_way(p_purchase_order_id uuid) -> void | function | definer | stable | exec:service_role | body:e062f416727b
-routine public.remote_order_placed(l remote_business_links, p_ref uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:3c8c7e30f881
+routine public.remote_order_placed(l remote_business_links, p_ref uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:532bf50772b2
 routine public.remote_order_reopen(p_id uuid) -> void | function | definer | volatile | exec:service_role | body:bd4231a7e663
 routine public.remote_order_seen_v1(p_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4d879540a032
 routine public.remote_order_send_v1(p_purchase_order_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:47405acfb80b

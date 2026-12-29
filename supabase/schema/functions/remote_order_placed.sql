@@ -17,8 +17,8 @@ begin
   end if;
   select * into r from public.remote_orders o where o.workspace_id = l.workspace_id and o.link_id = l.link_id and o.order_ref = p_ref for update;
   if r.id is not null and r.fingerprint = '' then
-    -- it was taken back before it arrived
-    update public.remote_orders o set terms = v_terms, fingerprint = p_body ->> 'fingerprint' where o.id = r.id returning * into r;
+    -- it was taken back before it arrived: nobody reads its terms any more, so none that nobody checked are kept
+    update public.remote_orders o set fingerprint = p_body ->> 'fingerprint' where o.id = r.id returning * into r;
   end if;
   if r.id is not null then
     if r.fingerprint <> p_body ->> 'fingerprint' then

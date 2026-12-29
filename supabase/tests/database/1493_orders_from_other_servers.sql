@@ -2,7 +2,7 @@
 -- An order from a customer on another server, seen from the supplier; the buyer's server is imitated. One draft for one order however
 -- often it is told, the lines a person has to choose, the confirmation of exactly the terms, the refusal, the way back. Rolled back.
 begin;
-select plan(65);
+select plan(66);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8492-%s', lpad(n::text, 12, '0'))::uuid
@@ -187,6 +187,7 @@ select is(pg_temp.told('order.withdraw', 12, jsonb_build_object('order_ref', pg_
 select is(pg_temp.place(103, 13, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 'outcome' || ' ' || (pg_temp.told('order.withdraw', 14, jsonb_build_object('order_ref', pg_temp.u(103))) ->> 'outcome') || ' ' || pg_temp.stands(103), 'applied applied withdrawn none', 'an open order is taken back');
 select is(pg_temp.told('order.withdraw', 14, jsonb_build_object('order_ref', pg_temp.u(103))) ->> 'outcome', 'duplicate', 'and the same again');
 select is(pg_temp.told('order.withdraw', 15, jsonb_build_object('order_ref', pg_temp.u(104))) ->> 'outcome' || ' ' || (pg_temp.place(104, 16, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 'outcome') || ' ' || pg_temp.stands(104), 'applied applied withdrawn none', 'a withdrawal before its order: no draft');
+select is(pg_temp.told('order.withdraw', 25, jsonb_build_object('order_ref', pg_temp.u(114))) ->> 'outcome' || ' ' || (pg_temp.place(114, 26, jsonb_build_array(pg_temp.line(1, 'ONE')), '{"delivery": 7}') ->> 'outcome') || ' ' || (pg_temp.row_of(114)).terms::text, 'applied applied {}', 'and of one taken back before it came nothing unchecked is kept');
 
 -- the answer nobody knows, the pause, the end
 select is(pg_temp.place(105, 17, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 'outcome' || ' ' || pg_temp.confirmed(105), 'applied confirmed', 'one more');
