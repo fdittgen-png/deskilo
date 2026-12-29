@@ -50373,6 +50373,12 @@ abstract class AppLocalizations {
   /// **'Default home zone'**
   String get itemGroupHomeZone;
 
+  /// An item whose name the server did not send.
+  ///
+  /// In en, this message translates to:
+  /// **'An item'**
+  String get itemGroupItemUnnamed;
+
   /// #4366 item groups: the till parameters
   ///
   /// In en, this message translates to:
@@ -50486,6 +50492,12 @@ abstract class AppLocalizations {
   /// **'A sub-group cannot have sub-groups.'**
   String get itemGroupReasonDepth;
 
+  /// Why an item cannot change: stands after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'its packs are counted in another kind of unit'**
+  String get itemGroupReasonDimension;
+
   /// #4361 G12 item groups: itemGroupReasonGroupUnknown
   ///
   /// In en, this message translates to:
@@ -50521,6 +50533,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This setting cannot be given its own value.'**
   String get itemGroupReasonNotOverridable;
+
+  /// Why an item cannot change, for a reason of a newer server: stands after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'the server gave no reason this version knows'**
+  String get itemGroupReasonOther;
+
+  /// Why an item cannot change: stands after a colon.
+  ///
+  /// In en, this message translates to:
+  /// **'it has a tag per piece, which needs tracking by piece'**
+  String get itemGroupReasonTagPerPiece;
 
   /// #4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)
   ///
@@ -50558,6 +50582,42 @@ abstract class AppLocalizations {
   /// **'No rounding'**
   String get itemGroupRoundingNone;
 
+  /// An item (or a setting) the change cannot reach, and why.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} cannot change: {reason}'**
+  String itemGroupRowCannot(String subject, String reason);
+
+  /// An item (or a setting) that changes, without the values, for whoever may not see the finances.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} changes; the value is shown only to people who may see the finances'**
+  String itemGroupRowChangesHidden(String subject);
+
+  /// An item (or a setting) that keeps its own value although the group changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} keeps its own: {value}'**
+  String itemGroupRowKeeps(String subject, String value);
+
+  /// The same without the value, for whoever may not see the finances.
+  ///
+  /// In en, this message translates to:
+  /// **'{subject} keeps its own value'**
+  String itemGroupRowKeepsHidden(String subject);
+
+  /// How many items a long list does not name.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{and 1 more} other{and {count} more}}'**
+  String itemGroupRowsMore(int count);
+
+  /// The button that opens the whole list of items of one setting.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Show 1} other{Show all {count}}}'**
+  String itemGroupRowsShowAll(int count);
+
   /// #4479 what one sale unit makes of the inventory unit
   ///
   /// In en, this message translates to:
@@ -50593,18 +50653,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set its own'**
   String get itemGroupSetOwn;
-
-  /// #4361 G12 item groups: itemGroupSkippedLine
-  ///
-  /// In en, this message translates to:
-  /// **'{item}: {parameter} ({reason})'**
-  String itemGroupSkippedLine(String item, String parameter, String reason);
-
-  /// #4361 G12 item groups: itemGroupSkippedTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Not reached'**
-  String get itemGroupSkippedTitle;
 
   /// #4361 G12 item groups: itemGroupSoldByWeight
   ///
@@ -107510,6 +107558,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.'**
   String stockItemGroupFinances(String services, String finances);
+
+  /// In the form of a stored item, under the group: how many settings the change of its group changes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Changing the group changes no setting.} one{Changing the group changes 1 setting.} other{Changing the group changes {count} settings.}}'**
+  String stockItemGroupMoveChanges(int count);
+
+  /// Opens the list of the settings the move to another group changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Show what changes'**
+  String get stockItemGroupMoveShow;
 
   /// The chosen group was changed or deleted by somebody else while the form of an item was open.
   ///

@@ -16,7 +16,6 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/dropdown_field.dart';
@@ -28,6 +27,8 @@ import '../domain/stock_config.dart';
 import '../domain/stock_page.dart' show StockItem;
 import '../domain/stock_service_creator.dart';
 import '../domain/workspace_units.dart';
+import 'item_group_history.dart';
+import 'item_group_preview.dart';
 import 'item_group_text.dart';
 import 'item_group_units.dart';
 import 'label_format_field.dart';
@@ -431,10 +432,10 @@ class _GroupDraft {
   ];
 
   List<Widget> _footer(BuildContext context, AppLocalizations l10n) => [
-      if (_preview != null) _PreviewCard(preview: _preview!),
+      if (_preview != null) ItemGroupPreviewCard(preview: _preview!),
       if (group != null) ...[
         const FormGap(),
-        _HistoryBlock(port: port, workspaceId: workspaceId, groupId: group!.id),
+        ItemGroupHistoryBlock(port: port, workspaceId: workspaceId, groupId: group!.id),
         if (group!.items == 0)
           Align(
             alignment: Alignment.centerLeft,
@@ -461,79 +462,5 @@ class _GroupDraft {
       problem: (e) => stockProblemText(l10n, e, subject: StockSubject.group),
     );
     if (problem != null && context.mounted) AppSnack.error(context, problem);
-  }
-}
-
-/// What the change would reach: a line per changed setting, and the items that cannot be reached.
-class _PreviewCard extends StatelessWidget {
-  const _PreviewCard({required this.preview});
-
-  final GroupSaved preview;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return Card(
-      key: const ValueKey('item-group-preview'),
-      margin: const EdgeInsets.only(top: AppSpacing.md),
-      child: Padding(
-        padding: AppSpacing.mdAll,
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.itemGroupPreviewTitle, style: Theme.of(context).textTheme.titleSmall),
-            const FormGap.small(),
-            if (preview.impact.isEmpty) Text(l10n.itemGroupPreviewNothing),
-            for (final e in preview.impact.entries)
-              Text(
-                l10n.itemGroupPreviewLine(itemGroupParamLabel(l10n, e.key), e.value.affected, e.value.keptOwn, e.value.skipped),
-                key: ValueKey('item-group-preview-${e.key}'),
-              ),
-            if (preview.skipped.isNotEmpty) ...[
-              const FormGap.small(),
-              Text(l10n.itemGroupSkippedTitle, style: Theme.of(context).textTheme.labelLarge),
-              for (final s in preview.skipped) Text(l10n.itemGroupSkippedLine(s.itemId, itemGroupParamLabel(l10n, s.parameter), itemGroupReasonText(l10n, s.reason))),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// The recorded changes of a group, newest first.
-class _HistoryBlock extends StatelessWidget {
-  const _HistoryBlock({required this.port, required this.workspaceId, required this.groupId});
-
-  final ItemGroups port;
-  final String workspaceId;
-  final String groupId;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    return FutureBuilder<List<GroupHistoryRow>>(
-      future: port.history(workspaceId, groupId: groupId),
-      builder: (context, snapshot) {
-        final rows = snapshot.data;
-        return Column(
-          key: const ValueKey('item-group-history'),
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(l10n.itemGroupHistory, style: Theme.of(context).textTheme.titleSmall),
-            if (rows != null && rows.isEmpty) Text(l10n.itemGroupHistoryNone),
-            for (final r in rows ?? const <GroupHistoryRow>[])
-              Text(
-                l10n.itemGroupHistoryLine(
-                  itemGroupParamLabel(l10n, r.parameter),
-                  itemGroupValueText(l10n, r.parameter, r.oldValue),
-                  itemGroupValueText(l10n, r.parameter, r.newValue),
-                  r.affected,
-                ),
-              ),
-          ],
-        );
-      },
-    );
   }
 }

@@ -17246,6 +17246,7 @@
   "@itemGroupHomeZone": {
     "description": "#4361 G12 proposals: the home zone a group proposes to an item"
   },
+  "itemGroupItemUnnamed": "Ein Artikel",
   "itemGroupKeyColour": "Farbe der Schnelltaste (#rrggbb)",
   "@itemGroupKeyColour": {
     "description": "#4366 item groups: the till parameters"
@@ -17285,12 +17286,15 @@
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupPurchaseVat)"
   },
   "itemGroupReasonDepth": "Eine Untergruppe kann keine Untergruppen haben.",
+  "itemGroupReasonDimension": "seine Packungen zählen in einer anderen Art von Einheit",
   "itemGroupReasonGroupUnknown": "Diese Gruppe gibt es nicht.",
   "itemGroupReasonHasMovements": "es hat schon Bewegungen",
   "itemGroupReasonHasSubgroups": "Diese Gruppe hat Untergruppen: Löschen Sie sie zuerst.",
   "itemGroupReasonInUse": "Diese Gruppe wird von Artikeln verwendet: Verschieben Sie sie zuerst.",
   "itemGroupReasonNeedsSerial": "Tags pro Stück brauchen Nachverfolgung pro Stück.",
   "itemGroupReasonNotOverridable": "Für diese Einstellung gibt es keinen eigenen Wert.",
+  "itemGroupReasonOther": "der Server nennt keinen Grund, den diese Version kennt",
+  "itemGroupReasonTagPerPiece": "er hat ein Tag je Stück und braucht dafür die Verfolgung je Stück",
   "itemGroupReceiveFactor": "Eine Wareneingangseinheit ergibt (der Lagereinheit)",
   "@itemGroupReceiveFactor": {
     "description": "#4479 an item group: the tax and the receive unit its items follow (itemGroupReceiveFactor)"
@@ -17315,6 +17319,12 @@
   "@itemGroupRoundingNone": {
     "description": "#4361 G12 finance parameters of an item group"
   },
+  "itemGroupRowCannot": "{subject} kann sich nicht ändern: {reason}",
+  "itemGroupRowChangesHidden": "{subject} ändert sich; den Wert sieht nur, wer die Finanzen sehen darf",
+  "itemGroupRowKeeps": "{subject} behält den eigenen Wert: {value}",
+  "itemGroupRowKeepsHidden": "{subject} behält den eigenen Wert",
+  "itemGroupRowsMore": "{count, plural, one{und 1 weiterer} other{und {count} weitere}}",
+  "itemGroupRowsShowAll": "{count, plural, one{1 anzeigen} other{Alle {count} anzeigen}}",
   "itemGroupSaleFactor": "Was eine davon in der Lagereinheit ergibt (Verkauf)",
   "@itemGroupSaleFactor": {
     "description": "#4479 what one sale unit makes of the inventory unit"
@@ -17339,8 +17349,6 @@
   "@itemGroupSetOwn": {
     "description": "#4479 an item takes its own unit against its group"
   },
-  "itemGroupSkippedLine": "{item}: {parameter} ({reason})",
-  "itemGroupSkippedTitle": "Nicht erreicht",
   "itemGroupSoldByWeight": "Nach Gewicht verkauft",
   "itemGroupSupply": "Leistungsart",
   "@itemGroupSupply": {
@@ -35076,6 +35084,8 @@
   "stockItemFormStockBy": "Einheit, Barcode, Heimatort, Verkaufseinheit und ob Sie ihn verkaufen oder einkaufen, ändert, wer die Berechtigung „{permission}“ hat.",
   "stockItemGone": "Diesen Artikel gibt es in diesem Unternehmen nicht mehr.",
   "stockItemGroupFinances": "Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „{services}“ und „{finances}“ darf, kann sie wählen.",
+  "stockItemGroupMoveChanges": "{count, plural, =0{Der Wechsel der Gruppe ändert keine Einstellung.} one{Der Wechsel der Gruppe ändert 1 Einstellung.} other{Der Wechsel der Gruppe ändert {count} Einstellungen.}}",
+  "stockItemGroupMoveShow": "Zeigen, was sich ändert",
   "stockItemGroupMoved": "„{group}“ wurde inzwischen geändert oder gelöscht. Es wurde nichts gespeichert. Ihre Eingaben sind noch da, die Werte der Gruppe wurden neu gelesen. Prüfen Sie sie und speichern Sie noch einmal.",
   "stockItemGroupOnly": "Nur in der Gruppe festgelegt: {values}",
   "stockItemGroupRateGone": "Der Mehrwertsteuersatz, den dieser Artikel aus seiner Gruppe übernimmt, wird nicht mehr verwendet. Wählen Sie hier einen Satz oder ändern Sie ihn in der Gruppe.",

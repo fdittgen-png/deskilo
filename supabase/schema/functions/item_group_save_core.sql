@@ -37,6 +37,7 @@ declare
   v_newj jsonb;
   v_parent_changed boolean;
   v_pre_parent uuid;
+  v_rows jsonb[] := array[]::jsonb[];
 begin
   begin
     v_pre_parent := nullif(p_body ->> 'parent_id', '')::uuid;
@@ -171,20 +172,32 @@ begin
       v_after := public.item_chain_pick(v_lv_after, v_param);
       if v_kind = 'stored' then
         if v_param = any (i.group_overrides) then
-          if v_after is not null and v_after is distinct from v_before then v_keep[v_idx] := v_keep[v_idx] + 1; end if;
+          if v_after is not null and v_after is distinct from v_before then
+            v_keep[v_idx] := v_keep[v_idx] + 1;
+            if p_dry then v_rows := v_rows || public.item_group_preview_row(i, v_param, 'keeps_own', array[to_jsonb(i)], v_lv_after, null); end if;
+          end if;
         elsif v_after is not null and to_jsonb(i) -> v_param is distinct from v_after then
           v_reason := public.item_apply_stored(i.id, v_param, v_after);
+          if p_dry then
+            v_rows := v_rows || public.item_group_preview_row(i, v_param, case when v_reason is null then 'changes' else 'cannot' end,
+                                                              array[to_jsonb(i)], v_lv_after, v_reason);
+          end if;
           if v_reason is null then
             v_aff[v_idx] := v_aff[v_idx] + 1;
           else
             v_skip[v_idx] := v_skip[v_idx] + 1;
-            v_skipped := v_skipped || jsonb_build_object('item_id', i.id, 'parameter', v_param, 'reason', v_reason);
+            v_skipped := v_skipped || (jsonb_build_object('item_id', i.id, 'parameter', v_param, 'reason', v_reason)
+              || case when p_dry then jsonb_build_object('item', i.name) else '{}'::jsonb end);
           end if;
         end if;
       else
         if to_jsonb(i) -> v_param is not null and to_jsonb(i) -> v_param <> 'null'::jsonb then
-          if v_after is distinct from v_before then v_keep[v_idx] := v_keep[v_idx] + 1; end if;
+          if v_after is distinct from v_before then
+            v_keep[v_idx] := v_keep[v_idx] + 1;
+            if p_dry then v_rows := v_rows || public.item_group_preview_row(i, v_param, 'keeps_own', array[to_jsonb(i)], v_lv_after, null); end if;
+          end if;
         elsif v_after is distinct from v_before then
+          if p_dry then v_rows := v_rows || public.item_group_preview_row(i, v_param, 'changes', v_lv_before, v_lv_after, null); end if;
           v_aff[v_idx] := v_aff[v_idx] + 1;
         end if;
       end if;
@@ -209,6 +222,7 @@ begin
   v_result := jsonb_build_object('group_id', p_group_id, 'revision', v_new.revision, 'created', v_creating,
     'applied', not p_dry, 'items', v_items, 'parameters', v_params_out, 'skipped', v_skipped);
   if p_dry then
+    v_result := v_result || public.item_group_preview_rows(p_workspace_id, v_rows);
     raise exception 'preview' using errcode = 'DKGZZ', detail = v_result::text;
   end if;
   return v_result;

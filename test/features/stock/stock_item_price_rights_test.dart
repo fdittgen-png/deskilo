@@ -77,8 +77,8 @@ String _from(WidgetTester tester) => tester.widget<Text>(usesKey('stock-item-pri
 /// Opens the form of the wine as its page does, for a person who holds [more] beside the rights to the stock, or beside the one
 /// to look at it where they may not [changeStock]. With [reorder] the business says when it
 /// orders again; [boughtWithVat] names the rate its goods are bought at. A
-/// [newItem] opens the form for one that is not stored yet.
-Future<_Priced> _open(WidgetTester tester, Set<WorkspacePermission> more, {bool changeStock = true, _Points? reorder, FakeWorkspaceRepository? of, bool boughtWithVat = false, bool newItem = false}) async {
+/// [newItem] opens the form for one that is not stored yet; [groups] stands for the groups of the shop.
+Future<_Priced> _open(WidgetTester tester, Set<WorkspacePermission> more, {bool changeStock = true, _Points? reorder, FakeWorkspaceRepository? of, bool boughtWithVat = false, bool newItem = false, _Groups? groups}) async {
   final money = DemoMoney()..services.add(const ServiceItem(id: 'i-Wine', workspaceId: 'ws-1', name: 'Wine', priceCents: 1500, active: true, stockable: true));
   final config = _Priced();
   final workspace = of ?? _shop('vat_registered');
@@ -104,7 +104,7 @@ Future<_Priced> _open(WidgetTester tester, Set<WorkspacePermission> more, {bool 
       vatRatesProvider.overrideWith((ref) async => const [VatRate(id: 'r-std', label: 'Standard', percent: 20, isDefault: true)]),
       stockConfigCommandsProvider.overrideWithValue(config),
       stockRegistryProvider.overrideWithValue(FakeItemRegistry(money: money)),
-      itemGroupsProvider.overrideWithValue(_Groups(boughtWithVat: boughtWithVat)),
+      itemGroupsProvider.overrideWithValue(groups ?? _Groups(boughtWithVat: boughtWithVat)),
       if (reorder != null) stockReorderProvider.overrideWithValue(reorder),
       myPermissionsProvider.overrideWithValue({WorkspacePermission.viewStock, if (changeStock) WorkspacePermission.manageStock, ...more}),
       enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.stockManagement, WorkspaceFeature.stockItemGroups, if (reorder != null) WorkspaceFeature.stockReorder}),
@@ -156,6 +156,17 @@ void main() {
       expect(usesKey('stock-item-form-reorder-point-p-MAIN'), may ? findsOneWidget : findsNothing);
       await tester.pumpWidget(const SizedBox());
     }
+  });
+
+  testWidgets('another group chosen in the form its page opens says what the move changes', (tester) async {
+    final shop = _Groups()
+      ..moveOf = (_) => const GroupAssigned(applied: false, affected: 1, skipped: [], unchanged: false, rows: [
+        GroupPreviewRow(itemId: 'i-Wine', item: 'Wine', parameter: 'min_age', effect: ItemGroupEffect.changes, oldValue: 18),
+      ]);
+    await _open(tester, {WorkspacePermission.manageServices}, groups: shop);
+    expect(usesKey('stock-item-form-group-move'), findsNothing);
+    await usesChoose(tester, 'stock-item-form-group', usesEn.itemGroupAssignNone);
+    expect(find.text(usesEn.stockItemGroupMoveChanges(1)), findsOneWidget);
   });
 
   testWidgets('a business that becomes registered for VAT is proposed a price by what it is now', (tester) async {

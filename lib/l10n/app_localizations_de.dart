@@ -33500,6 +33500,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupHomeZone => 'Standard-Lagerzone';
 
   @override
+  String get itemGroupItemUnnamed => 'Ein Artikel';
+
+  @override
   String get itemGroupKeyColour => 'Farbe der Schnelltaste (#rrggbb)';
 
   @override
@@ -33581,6 +33584,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Untergruppe kann keine Untergruppen haben.';
 
   @override
+  String get itemGroupReasonDimension =>
+      'seine Packungen zählen in einer anderen Art von Einheit';
+
+  @override
   String get itemGroupReasonGroupUnknown => 'Diese Gruppe gibt es nicht.';
 
   @override
@@ -33603,6 +33610,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Für diese Einstellung gibt es keinen eigenen Wert.';
 
   @override
+  String get itemGroupReasonOther =>
+      'der Server nennt keinen Grund, den diese Version kennt';
+
+  @override
+  String get itemGroupReasonTagPerPiece =>
+      'er hat ein Tag je Stück und braucht dafür die Verfolgung je Stück';
+
+  @override
   String get itemGroupReceiveFactor =>
       'Eine Wareneingangseinheit ergibt (der Lagereinheit)';
 
@@ -33622,6 +33637,48 @@ class AppLocalizationsDe extends AppLocalizations {
   String get itemGroupRoundingNone => 'Keine Rundung';
 
   @override
+  String itemGroupRowCannot(String subject, String reason) {
+    return '$subject kann sich nicht ändern: $reason';
+  }
+
+  @override
+  String itemGroupRowChangesHidden(String subject) {
+    return '$subject ändert sich; den Wert sieht nur, wer die Finanzen sehen darf';
+  }
+
+  @override
+  String itemGroupRowKeeps(String subject, String value) {
+    return '$subject behält den eigenen Wert: $value';
+  }
+
+  @override
+  String itemGroupRowKeepsHidden(String subject) {
+    return '$subject behält den eigenen Wert';
+  }
+
+  @override
+  String itemGroupRowsMore(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'und $count weitere',
+      one: 'und 1 weiterer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String itemGroupRowsShowAll(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Alle $count anzeigen',
+      one: '1 anzeigen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get itemGroupSaleFactor =>
       'Was eine davon in der Lagereinheit ergibt (Verkauf)';
 
@@ -33639,14 +33696,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get itemGroupSetOwn => 'Eigene festlegen';
-
-  @override
-  String itemGroupSkippedLine(String item, String parameter, String reason) {
-    return '$item: $parameter ($reason)';
-  }
-
-  @override
-  String get itemGroupSkippedTitle => 'Nicht erreicht';
 
   @override
   String get itemGroupSoldByWeight => 'Nach Gewicht verkauft';
@@ -71289,6 +71338,21 @@ class AppLocalizationsDe extends AppLocalizations {
   String stockItemGroupFinances(String services, String finances) {
     return 'Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „$services“ und „$finances“ darf, kann sie wählen.';
   }
+
+  @override
+  String stockItemGroupMoveChanges(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Der Wechsel der Gruppe ändert $count Einstellungen.',
+      one: 'Der Wechsel der Gruppe ändert 1 Einstellung.',
+      zero: 'Der Wechsel der Gruppe ändert keine Einstellung.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stockItemGroupMoveShow => 'Zeigen, was sich ändert';
 
   @override
   String stockItemGroupMoved(String group) {

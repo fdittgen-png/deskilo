@@ -82,6 +82,7 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
           effective: itemId == null ? null : StockFormRead(() => StockReads(commands, groups: groups).settingsInForce(workspaceId, itemId)),
           costs: itemId == null || !mayPrices ? null : StockFormRead(() => StockReads(commands).articlesOf(workspaceId, itemId)),
           mayPrices: mayPrices,
+          move: itemId == null ? null : (to) => StockReads(commands, groups: groups).groupMove(workspaceId, itemId, to),
         );
   // the server takes a reorder point only from whoever may change the stock
   final reorder = !features.contains(WorkspaceFeature.stockReorder) || !held.contains(WorkspacePermission.manageStock)
