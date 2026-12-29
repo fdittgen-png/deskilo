@@ -62,9 +62,33 @@ class PendingInvitations {
     );
   }
 
-  /// The kept invitation, when it is for [active] and still fresh. A
-  /// stale or unreadable one is dropped; one for another server stays.
+  /// Keeps that the person goes to [target], the new server of a business. No code is in it: the person types that one there.
+  Future<void> keepMoved(BackendEndpoint target) async {
+    final origin = canonicalBackendUrl(target.url);
+    if (origin == null) return;
+    await _store.write(
+      jsonEncode({
+        'v': 1,
+        'origin': origin,
+        'text': '',
+        'moved': true,
+        'expires': _clock.now().add(lifetime).toUtc().toIso8601String(),
+      }),
+    );
+  }
+
+  /// Whether the person came to [active] because their business did.
+  Future<bool> movedTo(BackendEndpoint? active) async => (await _keptFor(active))?['moved'] == true;
+
+  /// The kept invitation, when it is for [active] and still fresh.
   Future<String?> offeredOn(BackendEndpoint? active) async {
+    final kept = await _keptFor(active);
+    return kept == null || kept['moved'] == true ? null : kept['text'] as String;
+  }
+
+  /// What is kept, when it is for [active] and still fresh. A
+  /// stale or unreadable one is dropped; one for another server stays.
+  Future<Map<String, dynamic>?> _keptFor(BackendEndpoint? active) async {
     final Object? json;
     try {
       json = jsonDecode(await _store.read() ?? 'null');
@@ -86,7 +110,7 @@ class PendingInvitations {
     if (active == null || canonicalBackendUrl(active.url) != json['origin']) {
       return null;
     }
-    return text;
+    return json;
   }
 
   /// Joined, or set aside: nothing is kept.

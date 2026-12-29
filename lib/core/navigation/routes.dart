@@ -58,6 +58,9 @@ abstract final class Routes {
 
   /// Where a business is that this server has let go, for each of its members.
   static const businessMoved = '/moved';
+
+  /// Where somebody confirms with the code of the old server that they were a member of a business that came here.
+  static const memberBefore = '/member-before';
   static const bi = '/bi';
   // the figures of the sites side by side; outside the analytics, because rentals and goods ask for other rights
   static const siteFigures = '/site-figures';

@@ -9,6 +9,7 @@ import '../../core/settings/settings.dart';
 import '../../features/directory/presentation/account_portal_entry.dart';
 import '../../features/mcp/presentation/business_move_screen.dart';
 import '../../features/mcp/presentation/business_moved_screen.dart';
+import '../../features/mcp/presentation/member_before_screen.dart';
 import '../../features/workspace/domain/workspace_feature.dart';
 import '../../features/workspace/domain/workspace_permission.dart';
 import '../../features/workspace/presentation/screens/settings_values_screen.dart';
@@ -31,6 +32,8 @@ List<GoRoute> settingsValuesRoutes(RouteEnv env) => [
   ),
   // no function closes it: the server let the business go, so its page shows whatever is switched on
   GoRoute(path: Routes.businessMoved, builder: (context, state) => const BusinessMovedScreen(actions: [AccountPortalEntry()])),
+  // open to whoever is signed in: they are a member of nothing here yet
+  GoRoute(path: Routes.memberBefore, builder: (context, state) => const MemberBeforeScreen()),
   GoRoute(
     path: Routes.settingsValues,
     redirect: env.guard(

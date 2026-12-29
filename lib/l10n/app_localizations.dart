@@ -16165,6 +16165,24 @@ abstract class AppLocalizations {
   /// **'This server cannot let a business go yet. Its operator has to update it first.'**
   String get businessMoveUnknownHere;
 
+  /// The button that copies the own code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get businessMovedCodeCopy;
+
+  /// Under the own code: what to do with it. page is the name of the page on the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'With this code the new server knows that it is you. Sign in there, open \"{page}\" and type it.'**
+  String businessMovedCodeMeans(String page);
+
+  /// The button on the old server that asks for the own code.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my code'**
+  String get businessMovedCodeShow;
+
   /// The button that copies the address of the new server.
   ///
   /// In en, this message translates to:
@@ -16176,6 +16194,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get my data'**
   String get businessMovedData;
+
+  /// The button that opens the new server of a moved business.
+  ///
+  /// In en, this message translates to:
+  /// **'Go there'**
+  String get businessMovedGo;
+
+  /// The new server did not answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No DesKilo server answers at {address}. Check your connection and try again.'**
+  String businessMovedGoNoAnswer(String address);
+
+  /// The address answers as another installation than the one the business went to.
+  ///
+  /// In en, this message translates to:
+  /// **'At {address} another server answers than the one your business went to. Do not sign in there. Ask the owner of the business.'**
+  String businessMovedGoOther(String address);
 
   /// The button that goes on into the business that has moved; it can only be read.
   ///
@@ -16195,7 +16231,7 @@ abstract class AppLocalizations {
   /// **'This business has not moved.'**
   String get businessMovedNot;
 
-  /// How a member goes on: there is no button that opens the new server yet.
+  /// How a member goes on: with the button that opens the new server, or by hand with the address.
   ///
   /// In en, this message translates to:
   /// **'To go on with the business, sign in on the new server with its address.'**
@@ -60099,6 +60135,66 @@ abstract class AppLocalizations {
   /// **'Badges'**
   String get memberBadgesTooltip;
 
+  /// The button that sends the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get memberBeforeConfirm;
+
+  /// The code was right.
+  ///
+  /// In en, this message translates to:
+  /// **'It is confirmed: you are a member of {name} again.'**
+  String memberBeforeConfirmed(String name);
+
+  /// The field for the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Code of the old server'**
+  String get memberBeforeField;
+
+  /// Under the field: how exactly the code has to be typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces, hyphens, small and large letters do not matter.'**
+  String get memberBeforeHelp;
+
+  /// What the page is for. button is the name of the button on the old server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business came here from another server. Open the business there, press \"{button}\" and type the code here.'**
+  String memberBeforeIntro(String button);
+
+  /// The field was left empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code first.'**
+  String get memberBeforeMissing;
+
+  /// The button that opens the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get memberBeforeOpen;
+
+  /// The page on the new server on which a person confirms with the code of the old one, and the way to it.
+  ///
+  /// In en, this message translates to:
+  /// **'I was a member before'**
+  String get memberBeforeTitle;
+
+  /// After a wrong code: how the wrong ones are counted.
+  ///
+  /// In en, this message translates to:
+  /// **'After ten wrong codes in an hour you have to wait an hour.'**
+  String get memberBeforeTries;
+
+  /// Added when the person was still waiting for admission before the move.
+  ///
+  /// In en, this message translates to:
+  /// **'The business still has to admit you. Until then you wait here as you did before the move.'**
+  String get memberBeforeWaits;
+
   /// #3618 members at the desk: bookings tab empty
   ///
   /// In en, this message translates to:
@@ -62114,6 +62210,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{free}/{total}'**
   String monthFreeCount(int free, int total);
+
+  /// A person who confirmed with the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date}'**
+  String movePeopleCode(String date);
+
+  /// How many of the people of the business have come with the code of the old server. The owner is not counted.
+  ///
+  /// In en, this message translates to:
+  /// **'{came} of {all} have come with their code'**
+  String movePeopleCount(int came, int all);
+
+  /// Beside the count: how many took their place without a code.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} without a code'**
+  String movePeopleCountWithout(int count);
+
+  /// A person of whom no name is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a name'**
+  String get movePeopleNameless;
+
+  /// The search found nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has this name.'**
+  String get movePeopleNone;
+
+  /// A paused member who has not confirmed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not come yet. The membership is paused, so the old server shows no code.'**
+  String get movePeoplePaused;
+
+  /// The search field of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get movePeopleSearch;
+
+  /// Heading of the list of the owner on the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has come'**
+  String get movePeopleTitle;
+
+  /// A person who has not confirmed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not come yet'**
+  String get movePeopleWaiting;
+
+  /// A person who took the place without the code of the old server.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code'**
+  String movePeopleWithout(String date);
+
+  /// The same, in the live room and in the test room.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in both rooms'**
+  String movePeopleWithoutBoth(String date);
+
+  /// The same, where only the record of the live room was taken so.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in the live room'**
+  String movePeopleWithoutLive(String date);
+
+  /// Explains what it means that somebody came without a code.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a code, nothing proves that it is the same person as on the old server. Ask them.'**
+  String get movePeopleWithoutMeans;
+
+  /// The same, where only the record of the test room was taken so.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in the test room'**
+  String movePeopleWithoutTest(String date);
+
+  /// The owner who reads the list.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get movePeopleYou;
 
   /// In movedValueSentence: whether the item is active.
   ///
