@@ -5,10 +5,15 @@ it is called.
 Only the business of the named move, only while it still rests as "arrived", and only after its name was typed. The triggers are off for
 this one transaction, because posted records refuse a delete and nothing of them ever counted here. Before the commit the tool asks that
 every other row of every table is still there and that no key anywhere leads to something that is gone. It holds the locks of a writer on
-the rows it takes away and none on a table: nobody waits. The counters of the server stay as high as they are."""
-from lib.business_copy import CannotLook, Refused, lists, literal, quoted
+the rows it takes away and none on a table: nobody waits. The counters of the server stay as high as they are.
+
+The files go after the rows, by the list of the copy that this move brought. A break in between leaves files below a folder nobody owns;
+the same call again, or clear-files, takes them away."""
+from lib.business_copy import CannotLook, Refused, fingerprint, lists, literal, quoted
 from lib.business_ids import ids
+from lib.business_move_files import clear_files, files_of, service_for
 from lib.business_move_in import WRITE, switch_triggers_off
+from lib.business_move_look import Copy
 
 # Every key to a table of the business that lies in a table which does not travel, and what the key does when its record goes.
 KEPT_KEYS = """select t.relname, a.attname, c.confdeltype::text
@@ -73,13 +78,34 @@ def counts(talk):
     return dict(zip(tables, map(int, answers)))
 
 
-def clear(db, move):
-    """Takes the business of the move [move] away, once its name was typed. Returns the exit."""
+def files_away(db, folder):
+    """clear-files: takes away the files of the copy in [folder] that lie on the server without their business. Returns the exit."""
+    copy = Copy(folder, lists())
+    return clear_files(db, service_for(copy.held), copy)
+
+
+def of_this_move(talk, move, rooms, copy, leave):
+    """Refuses when the files of the business would stay behind unsaid, or when [copy] is not the one this move brought."""
+    if copy and talk.ask(f'select distinct copy_fingerprint from public.business_moves where id = {literal(move)};') != [fingerprint(copy.manifest)]:
+        raise Refused('this move did not bring the copy in that folder: nothing was taken away')
+    left = files_of(talk, rooms)
+    if left and not copy and not leave:
+        raise Refused(f'{left} file(s) of it lie on this server: name the folder of its copy with --folder, or say --leave-files')
+
+
+def clear(db, move, folder=None, leave=False):
+    """Takes the business of the move [move] away, once its name was typed, and then the files of its copy in [folder]. Returns the exit."""
     rule = lists()
+    copy = Copy(folder, rule) if folder else None
+    service = service_for(copy.held) if copy else None
+    if copy and not db.ask(f'select 1 from public.business_moves where id = {literal(move)};'):
+        print('the rows of this move are gone already')
+        return clear_files(db, service, copy)
     with db.talk() as talk:
         # One view of the data for the whole run: what others write meanwhile is not counted, and not touched.
         talk.ask(WRITE.replace('read committed', 'repeatable read'))
         rooms = rooms_of(talk, move)
+        of_this_move(talk, move, rooms, copy, leave)
         name = talk.ask(f"select name from public.workspaces where id = any({ids(rooms)}) order by (environment = 'prod') desc, id limit 1 for update;")[0]
         try:
             typed = input('This takes the arrived business away from this server. Type its name: ')
@@ -103,4 +129,4 @@ def clear(db, move):
         except CannotLook as e:
             raise CannotLook(f'{e}, at the very end: call it again, it says whether the move is still there') from None
     print(f'taken away: {sum(gone.values())} rows; every other row of the server is there, and no key leads to one that is gone')
-    return 0
+    return clear_files(db, service, copy) if copy else 0

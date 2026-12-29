@@ -36,6 +36,7 @@ begin
     if t.its_own then execute format('delete from public.%I where workspace_id = any(\$1)', t.name) using gone;
     else execute format('delete from public.%I where member_id = any(\$1)', t.name) using members; end if;
   end loop;
+  delete from storage.objects where split_part(name, '/', 1) = any(gone::text[]);
   delete from public.organisations where head_workspace_id = any(gone);
   delete from public.workspaces where id = any(gone);
   delete from public.profiles where id = any(people);
