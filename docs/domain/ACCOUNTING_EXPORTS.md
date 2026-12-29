@@ -52,6 +52,7 @@ the tax reference store, format `saf_t`, edited on the tax reference screen:
 | `saf_t/<role>` (or `saf_t/<role>:<qualifier>`, which wins) | NO | `account`, `label` | the GroupingCode and its GroupingCategory (næringsspesifikasjon) of the accounts that role books to |
 | `saf_t/tax:<output\|input>:<group>` | NO | `tax_code` | the StandardTaxCode of that rate group, output or input |
 | `saf_t/<role>` | LU | `account` | the StandardAccountID (PCN 2020) |
+| `saf_t/<role>` | AT, RO | `account` | the account of the BMF's Kontenrahmen für SAF-T, and of ANAF's chart for D406 |
 
 Migration 9999 (renumbered at push) seeds them unconfirmed, with their
 source: Norway for every posting role and the three rate groups, Luxembourg
@@ -62,6 +63,69 @@ and the OECD file read against the FAIA schema) also requires the postal
 address of the company and of every party, and the contact's telephone;
 every field is checked against its schema length and refused, never cut,
 when longer.
+
+## The till in every format
+
+A closed day at the till is one entry of the books: the cash and the card
+receipts against the sales and their tax, with the first and the last receipt
+number in its text. A correction, and money given back on another day or in
+another way, are entries of their own. An invoice that is paid at the till is
+settled against the cash or the card receipts, not against the bank.
+
+Three accounts are asked for, and only when an entry needs one: cash, card
+receipts, cash difference. The suggested charts name them where the sources of a
+country's chart agree on a number (rows `coa/30` to `coa/33`, unconfirmed). Where
+they do not, the person chooses the account, and an export that needs it names it.
+
+| format | how it takes the till |
+|---|---|
+| a format written from the invoices: the accountant's CSV, and DATEV or Sage 50 where the app keeps no book | the sales at the till are not in it. The export window says how many and how much, and the accountant's folder holds the same sentence in `till-sales.txt` |
+| DATEV with a book in the app | the day gross on the accounts of its rates; the counter-entry is one customer, "Kassenkunden", whose balance is zero after each day |
+| DATEV without a book in the app | an invoice paid at the till is booked to the **bank**, because no account for cash is known there. The accountant moves it to the cash account |
+| FEC | the day as one balanced entry; the customer lines carry one customer, "Clients de la caisse", with the number `TILL` behind the account |
+| the journal as CSV, the Swiss journal, Business Central's workbook, Sage 50 Canada | the day as one balanced entry; the customer lines name the till's customers |
+| Sage 50 (UK) | the day as journal lines (`JD`, `JC`) **without a tax code** (T9, outside VAT). The tax stands on its account, but Sage's own VAT return is made from tax codes and therefore does **not** contain the tax of the till: take the return from the app, or enter that tax in Sage's return by hand |
+| SAF-T | one customer with the number `TILL` and the address of the business; every account under its number in the country's official list, see below |
+
+A SAF-T file that states an official account for each account of the books is made
+only when the list has one:
+
+| country | cash | card receipts | cash difference | official list |
+|---|---|---|---|---|
+| Austria | 2700 Kassa | 2885 Schwebende Geldbewegungen | 7840 Verschiedene betriebliche Aufwendungen | BMF, Kontenrahmen für SAF-T. A suggestion: the person confirms each account at the export |
+| Norway | 1900 Kontanter | 1570 Andre kortsiktige krav/fordringer | 7700 Andre kostnader | Skatteetaten, næringsspesifikasjon 2025-2026 |
+| Romania | 5311 Casa în lei | 5125 Sume în curs de decontare | 6588 Alte cheltuieli de exploatare | ANAF, chart of accounts for D406 |
+| Luxembourg | 516 Caisse | none | none | Plan comptable normalisé 2020. A period with a card payment or a cash difference is refused |
+| Denmark, Poland, the OECD file | not asked for | not asked for | not asked for | Poland asks the person for its own marks of each account |
+
+A refusal names every account that has no place in the list. It says what the
+person can do: give the accountant the journal as CSV for that period, or report
+it so that the account is added.
+
+### The till and the connections
+
+A connection sends the entries of the books, so it asks for the same accounts,
+each mapped to an account of the target. An account that is not mapped stops the
+entry and is named; nothing is sent.
+
+A payment of an invoice goes to the account its money is mapped to. A payment the
+target cannot hold on that account is refused whole, with the sentence "Enter this
+payment in ... by hand": never sent in part, and never to another account.
+
+| target | a payment in cash or by card at the till | the day, the correction, the money given back |
+|---|---|---|
+| Sage Business Cloud | to the Sage bank account that stands on the mapped account; refused when there is none | a journal. Its lines carry **no tax rate**, so Sage's own VAT return does not contain the tax of the till |
+| Business Central | through the one customer payment journal that balances to the mapped account; refused when there is none, or more than one | a general journal; refused when it needs a customer line |
+| Xero | to the mapped account when it is a bank account or accepts payments; refused otherwise | a manual journal. Xero can refuse one on its own receivables or on a bank account, and its words are shown |
+| QuickBooks Online | to the mapped account when it is of the type Bank or Other Current Asset; refused otherwise | a journal entry; refused when it needs a customer line |
+| Pennylane | a whole entry of the ledger, every line on its mapped account | the same |
+| bexio | nothing is sent, see Switzerland | nothing is sent |
+
+An invoice paid in two ways, part in cash and part by card, is refused by every
+target except Pennylane, which takes the entry as it is. Business Central and
+QuickBooks keep what is owed per customer. The till names none, so an entry with a
+customer line (a correction, money given back, a day on which cash went back) is
+refused there with that reason, and the person enters it in the target.
 
 ## The FEC as an import contract (#2376)
 
