@@ -20,6 +20,11 @@
 // notification still credits it once, #3917);
 // one that cannot be read is left too and named with its reason in the run's
 // record (payment_reconciliation_finish_v1).
+//
+// A payment that was refunded or disputed before anybody told of it is settled
+// too, and each refund and dispute is kept by its own number. And a payment
+// whose refund or dispute is still open is asked for again
+// (open_adjustments.ts); it counts as left, for nothing is settled or ended.
 
 import { env as readEnv, KEYS } from "../_shared/config.ts";
 import { refuseDelegated } from "../_shared/delegated.ts";
@@ -32,6 +37,8 @@ import {
   readerOf,
   type UnreadableReason,
 } from "./readers.ts";
+import { readOpenAdjustments } from "./open_adjustments.ts";
+import { keepReport } from "../_shared/payment_adjustments.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { ok, refuse } from "../_shared/respond.ts";
 import { guard } from "../_shared/serve.ts";
@@ -46,8 +53,9 @@ export const MAX_INTENTS = 50; // not-mirrored: a run's own batch size
 export const CALL_TIMEOUT_MS = PROVIDER_CALL_TIMEOUT_MS;
 /** No business is claimed once a run has lasted this long. */
 export const RUN_BUDGET_MS = 60_000;
-/** A lease outlives the longest read it covers (a PayPal read is two calls). */
-export const LEASE_SECONDS = (MAX_INTENTS * CALL_TIMEOUT_MS * 2) / 1000;
+/** A lease outlives the longest read it covers: a PayPal read is a token, the
+ * order, its disputes and each dispute, one after the other. */
+export const LEASE_SECONDS = (MAX_INTENTS * CALL_TIMEOUT_MS * 4) / 1000;
 
 type Row = Record<string, unknown>;
 
@@ -138,6 +146,14 @@ async function apply(
   intent: OpenIntent,
   decision: Decision,
 ): Promise<Decision> {
+  if (decision.kind === "settle" || decision.kind === "adjustments") {
+    // Kept before the payment is settled: it is reversed at that moment. The
+    // other way round a record that fails would never be asked for again.
+    const { back } = decision;
+    if (back && !(await keepReport(service, FN, intent, back.reading, back.sums))) {
+      return { kind: "unreadable", reason: "record_failed" };
+    }
+  }
   if (decision.kind === "settle") {
     const { error } = await service.rpc("settle_online_payment", {
       p_provider: intent.provider,
@@ -179,7 +195,7 @@ async function apply(
     if (after.error) return { kind: "unreadable", reason: "record_failed" };
     const status = (after.data as Row | null)?.status;
     if (status === "failed") return decision;
-    if (status === "captured") return { kind: "left" };
+    if (status === "captured" || status === "reversed") return { kind: "left" };
     return { kind: "unreadable", reason: "record_failed" };
   }
   return decision;
@@ -208,7 +224,8 @@ export async function reconcileBusiness(
     // The budget is the run's, checked per attempt: a run that stops early
     // finishes with what it has, and the rest is claimed again later.
     if (deps.now() >= deadline) break;
-    const reader = readerOf(intent.provider);
+    const adjustments = intent.ask === "adjustments";
+    const reader = adjustments ? readOpenAdjustments : readerOf(intent.provider);
     if (!reader) continue;
     const item: RunResult["read_items"][number] = { intent: intent.id };
     result.read_items.push(item);
@@ -260,6 +277,7 @@ export async function reconcileBusiness(
       case "end":
         result.ended++;
         break;
+      case "adjustments":
       case "left":
         result.left++;
         break;
@@ -302,6 +320,7 @@ export async function handle(
       p_lease_seconds: LEASE_SECONDS,
       p_run_started: runStarted,
       p_limit: MAX_INTENTS,
+      p_with_adjustments: true,
     });
     if (claimed.error) {
       logLine("error", FN, "claim_failed", { error: describeError(claimed.error) });

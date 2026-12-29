@@ -5,8 +5,13 @@
 // through the notifications' own paths: settle (exactly once), end, or leave
 // while the provider still calls it pending. Anything else is "unreadable"
 // with a reason word, and the attempt is left as it is: an attempt is never
-// ended on silence.
+// ended on silence. Money that went back since is no reason to leave a payment:
+// its refunds and disputes are read with it, kept, and the payment settled.
 import { mollieApi, paypalApi } from "../_shared/providers.ts";
+import { AdjustmentsUnread, type Reading, type Unnumbered } from "../_shared/payment_adjustments.ts";
+import { readMollieAdjustments } from "../_shared/mollie_adjustments.ts";
+import { readPaypalAdjustments } from "../_shared/paypal_adjustments.ts";
+import { readStripeAdjustments, stripeApi } from "../_shared/stripe_adjustments.ts";
 import {
   paypalFeeOf,
   type ProviderFee,
@@ -40,7 +45,16 @@ export type OpenIntent = {
   /** An approval is captured by the job only inside the provider's
    * lifetime (payment_open_lifetime). */
   may_capture?: boolean;
+  /** What is asked: the payment, or only its refunds and disputes, one of
+   * which is still open (open_adjustments.ts). */
+  ask?: "payment" | "adjustments";
+  /** The number the provider gave the payment, once it is recorded. */
+  capture_id?: string | null;
 };
+
+/** What went back of a payment: its refunds and disputes as they were read, and
+ * the sums the provider names of them beside its lists. */
+export type WentBack = { reading: Reading; sums: Unnumbered[] };
 
 /** The reason words the record keeps (payment_reconciliation_finish_v1). */
 export type UnreadableReason =
@@ -60,7 +74,10 @@ export type Decision =
     captureId: string;
     fee?: ProviderFee | null;
     feeFailed?: boolean;
+    back?: WentBack;
   }
+  /** Only the refunds and disputes of a payment that is recorded already. */
+  | { kind: "adjustments"; back: WentBack }
   | { kind: "end" }
   | { kind: "left" }
   | { kind: "unreadable"; reason: UnreadableReason };
@@ -93,7 +110,7 @@ export async function clientFingerprint(
   ).join("");
 }
 
-const unreadable = (reason: UnreadableReason): Decision => ({
+export const unreadable = (reason: UnreadableReason): Decision => ({
   kind: "unreadable",
   reason,
 });
@@ -106,6 +123,31 @@ export function failureOf(status: number): Decision {
     return unreadable("unreachable");
   }
   return unreadable("unexpected_answer");
+}
+
+/** What refunds and disputes that could not be read mean for the record. */
+export function unreadOf(e: unknown): Decision {
+  if (!(e instanceof AdjustmentsUnread)) throw e;
+  return e.status === null ? unreadable("unreachable") : failureOf(e.status);
+}
+
+/** The settlement [decided] with what went back of the payment, [read] from the
+ * provider's lists beside the [sums] it names. When they cannot be read now the
+ * payment waits with them: once settled it would not be asked for again. */
+async function withWhatWentBack(
+  decided: Decision,
+  read: () => Promise<Reading>,
+  sums: Unnumbered[],
+): Promise<Decision> {
+  if (decided.kind !== "settle") return decided;
+  try {
+    const reading = await read();
+    return reading.list.length + sums.length === 0
+      ? decided
+      : { ...decided, back: { reading, sums } };
+  } catch (e) {
+    return unreadOf(e);
+  }
 }
 
 async function getJson(
@@ -142,7 +184,7 @@ export async function readStripe(
 ): Promise<Decision> {
   const key = String(cfg.secret_key ?? deps.env("STRIPE_SECRET_KEY") ?? "");
   if (!key) return unreadable("not_configured");
-  const base = deps.env("STRIPE_API_BASE") ?? "https://api.stripe.com";
+  const base = stripeApi(deps.env);
   const read = await getJson(
     deps,
     `${base}/v1/checkout/sessions/${encodeURIComponent(intent.order_id)}`,
@@ -185,18 +227,23 @@ export async function readStripe(
       : { kind: "left" };
   }
   const charge = (payment.latest_charge ?? {}) as Row;
-  if (
-    charge.refunded === true || Number(charge.amount_refunded ?? 0) > 0 ||
-    charge.disputed === true
-  ) {
-    // Paid, then refunded or disputed: for a person to look at, never a
-    // plain payment.
-    return unreadable("unexpected_answer");
+  const settles = settleStripe(intent, session, piId);
+  const decided: Decision = settles.kind === "settle"
+    ? { ...settles, fee: stripeFeeOf(charge.balance_transaction) }
+    : settles;
+  // Paid, then disputed or refunded: the charge says only that it was.
+  const sums: Unnumbered[] = [];
+  if (charge.disputed === true) {
+    sums.push({ kind: "dispute", reason: "charge.dispute.created" });
   }
-  const decided = settleStripe(intent, session, piId);
-  return decided.kind === "settle"
-    ? { ...decided, fee: stripeFeeOf(charge.balance_transaction) }
-    : decided;
+  if (charge.refunded === true || Number(charge.amount_refunded ?? 0) > 0) {
+    sums.push({ kind: "refund", reason: "charge.refunded" });
+  }
+  return sums.length === 0 ? decided : await withWhatWentBack(
+    decided,
+    () => readStripeAdjustments(deps.fetch, base, key, piId),
+    sums,
+  );
 }
 
 function settleStripe(
@@ -241,19 +288,21 @@ export async function readMollie(
   if (mismatch({ ...intent, workspace_id: "" }, payment, key, deps.allowTest)) {
     return unreadable("mismatch");
   }
-  // A payment already charged back or refunded is for a person to look at.
-  if (reversalsOf(payment).length > 0) return unreadable("unexpected_answer");
-  return { kind: "settle", captureId: intent.order_id };
+  const decided: Decision = { kind: "settle", captureId: intent.order_id };
+  const sums = reversalsOf(payment);
+  return sums.length === 0 ? decided : await withWhatWentBack(
+    decided,
+    () => readMollieAdjustments(deps.fetch, key, intent.order_id),
+    sums,
+  );
 }
 
-/** PayPal: the order. Completed with a completed capture of the attempt's
- * amount settles; voided ends; created, approved or waiting on the payer is
- * left. */
-export async function readPaypal(
-  intent: OpenIntent,
+/** The business's PayPal account with a token of it, or why there is none; an
+ * account of the sandbox is left where the installation takes no test payments. */
+export async function paypalAccount(
   cfg: Row,
   deps: ReadDeps,
-): Promise<Decision> {
+): Promise<{ token: string; clientId: string; env: string } | Decision> {
   const clientId = String(cfg.client_id ?? deps.env("PAYPAL_CLIENT_ID") ?? "");
   const secret = String(cfg.secret ?? deps.env("PAYPAL_SECRET") ?? "");
   const env = String(cfg.env ?? deps.env("PAYPAL_ENV") ?? "sandbox");
@@ -279,6 +328,23 @@ export async function readPaypal(
     return unreadable("unreachable");
   }
   if (!token) return unreadable("unexpected_answer");
+  return { token, clientId, env };
+}
+
+/** A capture in one of these words is money that came, whatever went back since. */
+const CAPTURED = ["COMPLETED", "PARTIALLY_REFUNDED", "REFUNDED"];
+
+/** PayPal: the order. Completed with a completed capture of the attempt's
+ * amount settles; voided ends; created, approved or waiting on the payer is
+ * left. */
+export async function readPaypal(
+  intent: OpenIntent,
+  cfg: Row,
+  deps: ReadDeps,
+): Promise<Decision> {
+  const account = await paypalAccount(cfg, deps);
+  if ("kind" in account) return account;
+  const { token, clientId, env } = account;
   const read = await getJson(
     deps,
     `${paypalApi(env)}/v2/checkout/orders/${
@@ -346,7 +412,7 @@ export async function readPaypal(
   const unit = ((order.purchase_units ?? []) as Row[])[0];
   const captures =
     ((unit?.payments as Row | undefined)?.captures ?? []) as Row[];
-  const capture = captures.find((c) => c.status === "COMPLETED");
+  const capture = captures.find((c) => CAPTURED.includes(String(c.status)));
   if (!capture) return { kind: "left" };
   const amount = (capture.amount ?? {}) as Row;
   const currency = String(amount.currency_code ?? "").toUpperCase();
@@ -357,11 +423,23 @@ export async function readPaypal(
   ) {
     return unreadable("mismatch");
   }
-  return {
-    kind: "settle",
-    captureId: String(capture.id),
-    fee: paypalFeeOf(capture),
-  };
+  const captureId = String(capture.id);
+  // An order names its refunds but not its disputes, and a dispute that came
+  // before this settlement named a capture nobody here knew: always asked.
+  return await withWhatWentBack(
+    { kind: "settle", captureId, fee: paypalFeeOf(capture) },
+    () =>
+      readPaypalAdjustments(
+        deps.fetch,
+        paypalApi(env),
+        token,
+        intent.order_id,
+        captureId,
+      ),
+    capture.status === "COMPLETED"
+      ? []
+      : [{ kind: "refund", reason: "PAYMENT.CAPTURE.REFUNDED" }],
+  );
 }
 
 /** The reader of [provider]; null for one the reconciliation does not ask. */
