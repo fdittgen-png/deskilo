@@ -257,7 +257,10 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
         : leftInLine.scaled(lineFactor.num * unitFactor.den, lineFactor.den * unitFactor.num, round: true).value ?? leftInLine;
     // the variant the order names stands where the put-away names none
     final variant = a.variantId ?? line.variantId;
-    final variants = item != null && variant == null && (await _config.variants(workspaceId, item.itemId)).any((v) => v.active);
+    final variants =
+        item != null &&
+        variant == null &&
+        (await _config.variants(workspaceId, item.itemId)).any((v) => v.active);
     final (entered: qty, :inventory) = _ledger.core.putAwayPart(
       i,
       item: item,

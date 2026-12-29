@@ -6,12 +6,12 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 
 import '../../features/money/providers/purchase_order_providers.dart';
-import '../../features/stock/providers/stock_providers.dart';
 import 'data/demo_money.dart';
 import 'data/purchase_order_repository.dart';
 import 'demo_fixture.dart';
 import 'demo_project_records.dart' show demoNameProjects;
 import 'demo_space_pick.dart';
+import 'routing/demo_space_stock_ports.dart' show demoItemVariants;
 import 'seed/demo_purchase_order_seed.dart';
 import 'seed/demo_purchase_seed.dart';
 
@@ -52,9 +52,6 @@ List<Override> demoPurchaseOrderOverrides(DemoFixture fixture, DemoPurchaseOrder
     final space = demoOpenSpace(ref);
     return demoNameProjects(fixture, ref, spaces.at(space))
       ..mailGoesTo = ((address) => fixture.workspaces.mailGoesTo(space.id, address, fixture.activeMemberId))
-      ..variantsOf = (workspaceId, itemId) async => [
-        for (final v in await ref.read(stockConfigCommandsProvider).variants(workspaceId, itemId))
-          if (v.id case final id?) (id: id, label: v.label, active: v.active),
-      ];
+      ..variantsOf = demoItemVariants(ref);
   }),
 ];

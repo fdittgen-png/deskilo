@@ -44,6 +44,10 @@ typedef DemoReplenishedLine = ({
   int unitPriceCents,
 });
 
+/// How the variants of an item are read: their names and whether they are in use.
+typedef DemoVariantsOf =
+    Future<List<({String id, String label, bool active})>> Function(String workspaceId, String itemId);
+
 class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   FakePurchaseOrderRepository({
     required this.suppliers,
@@ -63,7 +67,7 @@ class FakePurchaseOrderRepository implements PurchaseOrderRepository {
   String Function(String address)? mailGoesTo;
 
   /// The variants of an item with their names and whether they are in use. Unset, a line keeps the variant it names, without a name.
-  Future<List<({String id, String label, bool active})>> Function(String workspaceId, String itemId)? variantsOf;
+  DemoVariantsOf? variantsOf;
 
   /// Whether a project of the business is closed, by its id; null for one it does not have. Unset, there are no projects.
   bool? Function(String workspaceId, String projectId)? projectClosed;
