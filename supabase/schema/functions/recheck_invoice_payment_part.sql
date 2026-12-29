@@ -6,20 +6,16 @@ CREATE OR REPLACE FUNCTION public.recheck_invoice_payment_part()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-declare
-  v_unpaid bigint;
 begin
   perform 1 from public.invoices
     where id = (new.payload ->> 'invoice_id')::uuid for update;
-  -- what was not paid, given up or not: a part that waited when the rest was given up is still money that came in
-  select b.to_collect + b.given_up into v_unpaid from public.invoice_balance((new.payload ->> 'invoice_id')::uuid) b;
   if coalesce(new.payload ->> 'additional', 'false') = 'true' and exists (
     select 1 from public.invoice_match_payments jr
      where jr.event_id = new.id
        and ((jr.resolution = 'exact'
-             and jr.amount_cents <> v_unpaid)
+             and jr.amount_cents <> (select b.to_collect + b.given_up from public.invoice_balance(jr.invoice_id) b))
          or (jr.resolution = 'under_accepted'
-             and jr.amount_cents >= v_unpaid))) then
+             and jr.amount_cents >= (select b.to_collect + b.given_up from public.invoice_balance(jr.invoice_id) b)))) then
     raise exception 'the invoice changed while this part waited for approval'
       using errcode = '22023';
   end if;

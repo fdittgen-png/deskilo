@@ -216,7 +216,7 @@ select is(pg_temp.summed(), '0 6000 6000 | 0 0', '... so does its sum');
 select is(pg_temp.figure(), '6000', '... and the overview');
 select is(pg_temp.own('c'), 'partially_paid 0 6000 |', 'the customer reads that 60.00 wait');
 select is(pg_temp.reminder('c'), 'overdue pending_payment 6000 6000 none', 'the payment that waits holds the reminder');
-select is(pg_temp.as_user(1, format('select public.record_invoice_reminder(%L)::text', pg_temp.inv('c'))), 'ERR P0001', 'none is written by hand either');
+select is(pg_temp.as_user(1, format('select public.record_invoice_reminder(%L)::text', pg_temp.inv('c'))), 'ERR DKI06 {"hold": "pending_payment", "reason": "held"}', 'none is written by hand either');
 select is(pg_temp.as_user(1, format('select public.begin_reminder_email_v1(%L, %L, 1, %L, %L)::text', pg_temp.u(101), pg_temp.inv('c'), 'en', pg_temp.u(901))),
   'ERR 22023', '... nor sent');
 select is(pg_temp.answer('c', 'invoice_payment', false), 'ok', 'the payment is refused');

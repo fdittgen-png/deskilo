@@ -17,13 +17,13 @@ declare
   v_intent_id uuid;
 begin
   select * into v_invoice from public.invoices where id = p_invoice_id;
-  if v_invoice.id is null then raise exception 'not a member'; end if;
+  if v_invoice.id is null then perform public.refuse('DKN04', null, 'not a member'); end if;
   v_actor := public.issuing_member(v_invoice.workspace_id);
   if v_invoice.voided_at is not null then
     raise exception 'invoice is voided' using errcode = 'DKI03';
   end if;
   if v_invoice.settled_by_invoice_id is not null then
-    raise exception 'invoice is settled';
+    perform public.refuse('DKI04', null, 'invoice is settled');
   end if;
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
@@ -33,10 +33,10 @@ begin
   perform 1 from public.invoices where id = p_invoice_id for update;
   v_state := public.invoice_dunning_state_core(p_invoice_id, now());
   if (v_state ->> 'collectible_cents')::int = 0 then
-    raise exception 'nothing is outstanding on this invoice';
+    perform public.refuse('DKI06', '{"reason": "nothing_due"}'::jsonb, 'nothing is outstanding on this invoice');
   end if;
   if v_state ->> 'hold' in ('dispute', 'identity_error', 'insolvency', 'other', 'mixed_currency', 'pending_payment') then
-    raise exception 'this invoice is on hold: %', v_state ->> 'hold';
+    perform public.refuse('DKI06', jsonb_build_object('reason', 'held', 'hold', v_state ->> 'hold'), 'this invoice is on hold');
   end if;
   v_level := least((v_state ->> 'reminders_sent')::int + 1, (v_state ->> 'levels')::int);
   insert into public.invoice_reminders
