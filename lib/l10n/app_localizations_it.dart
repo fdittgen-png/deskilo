@@ -21692,6 +21692,12 @@ class AppLocalizationsIt extends AppLocalizations {
       'Certificati di esenzione';
 
   @override
+  String get exportSheetNameTillBillPayments => 'Fatture pagate dalla cassa';
+
+  @override
+  String get exportSheetNameTillDepositMatches => 'Denaro della cassa in banca';
+
+  @override
   String get exportSheetNameUsageRecords => 'Utilizzo';
 
   @override

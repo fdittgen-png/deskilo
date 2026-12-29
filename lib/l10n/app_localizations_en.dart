@@ -21510,6 +21510,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Exemption certificates';
 
   @override
+  String get exportSheetNameTillBillPayments => 'Bills paid from the drawer';
+
+  @override
+  String get exportSheetNameTillDepositMatches => 'Till money at the bank';
+
+  @override
   String get exportSheetNameUsageRecords => 'Usage';
 
   @override

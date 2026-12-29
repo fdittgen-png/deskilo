@@ -33070,6 +33070,18 @@ abstract class AppLocalizations {
   /// **'Exemption certificates'**
   String get exportSheetNameTaxExemptionCertificates;
 
+  /// exportSheetName: the label for case 'till_bill_payments'.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills paid from the drawer'**
+  String get exportSheetNameTillBillPayments;
+
+  /// exportSheetName: the label for case 'till_deposit_matches'.
+  ///
+  /// In en, this message translates to:
+  /// **'Till money at the bank'**
+  String get exportSheetNameTillDepositMatches;
+
   /// #3485 exportSheetName: the label for case 'usage_records'.
   ///
   /// In en, this message translates to:

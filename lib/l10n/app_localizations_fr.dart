@@ -21748,6 +21748,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Attestations d\'exonération';
 
   @override
+  String get exportSheetNameTillBillPayments => 'Factures payées par la caisse';
+
+  @override
+  String get exportSheetNameTillDepositMatches =>
+      'Argent de la caisse en banque';
+
+  @override
   String get exportSheetNameUsageRecords => 'Utilisation';
 
   @override

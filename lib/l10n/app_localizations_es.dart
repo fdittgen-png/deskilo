@@ -21648,6 +21648,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Certificados de exención';
 
   @override
+  String get exportSheetNameTillBillPayments =>
+      'Facturas pagadas desde la caja';
+
+  @override
+  String get exportSheetNameTillDepositMatches =>
+      'Dinero de la caja en el banco';
+
+  @override
   String get exportSheetNameUsageRecords => 'Uso';
 
   @override

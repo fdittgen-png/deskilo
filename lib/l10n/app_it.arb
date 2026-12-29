@@ -11121,6 +11121,8 @@
   "exportSheetNameTakeOnBatches": "File importati",
   "exportSheetNameTakeOnRows": "Righe importate",
   "exportSheetNameTaxExemptionCertificates": "Certificati di esenzione",
+  "exportSheetNameTillBillPayments": "Fatture pagate dalla cassa",
+  "exportSheetNameTillDepositMatches": "Denaro della cassa in banca",
   "exportSheetNameUsageRecords": "Utilizzo",
   "exportSheetNameUsers": "Membri",
   "exportSheetNameValidationPolicies": "Regole di approvazione",

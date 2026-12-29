@@ -21737,6 +21737,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Freistellungsbescheinigungen';
 
   @override
+  String get exportSheetNameTillBillPayments =>
+      'Aus der Kasse bezahlte Rechnungen';
+
+  @override
+  String get exportSheetNameTillDepositMatches => 'Kassengeld auf der Bank';
+
+  @override
   String get exportSheetNameUsageRecords => 'Nutzung';
 
   @override

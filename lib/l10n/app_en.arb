@@ -29078,6 +29078,14 @@
   "@exportSheetNameTaxExemptionCertificates": {
     "description": "#3485 exportSheetName: the label for case 'tax_exemption_certificates'."
   },
+  "exportSheetNameTillBillPayments": "Bills paid from the drawer",
+  "@exportSheetNameTillBillPayments": {
+    "description": "exportSheetName: the label for case 'till_bill_payments'."
+  },
+  "exportSheetNameTillDepositMatches": "Till money at the bank",
+  "@exportSheetNameTillDepositMatches": {
+    "description": "exportSheetName: the label for case 'till_deposit_matches'."
+  },
   "exportSheetNameUsageRecords": "Usage",
   "@exportSheetNameUsageRecords": {
     "description": "#3485 exportSheetName: the label for case 'usage_records'."

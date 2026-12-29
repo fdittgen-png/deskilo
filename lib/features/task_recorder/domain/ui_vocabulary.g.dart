@@ -16271,6 +16271,8 @@ const Set<String> uiLabelKeys = {
   'exportSheetNameTakeOnBatches',
   'exportSheetNameTakeOnRows',
   'exportSheetNameTaxExemptionCertificates',
+  'exportSheetNameTillBillPayments',
+  'exportSheetNameTillDepositMatches',
   'exportSheetNameUsageRecords',
   'exportSheetNameUsers',
   'exportSheetNameValidationPolicies',

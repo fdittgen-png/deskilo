@@ -32,6 +32,9 @@ begin
   v_done := public.purchase_request_begin(v_ws, p_request_id, 'match_refund', v_digest);
   if v_done is not null then return v_done || '{"replayed": true}'::jsonb; end if;
 
+  if public.bank_line_deposited_cents(v_line.id) > 0 then
+    raise exception 'this movement carries money brought to the bank from the till: undo that first' using errcode = 'DKB01';
+  end if;
   if v_line.amount_cents <= 0 then
     perform public.refuse('DKB02', '{"field": "line", "reason": "money_out"}'::jsonb, 'money out is no refund of a supplier');
   end if;

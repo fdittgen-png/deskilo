@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.bank_line_left_cents(l bank_statement_lines)
 AS $function$
   select case when l.amount_cents > 0 then
     -- Money in: less what a supplier paid back with it and less every customer's payment made from it.
-    l.amount_cents::bigint - public.bank_line_refunded_cents(l.id)
+    l.amount_cents::bigint - public.bank_line_refunded_cents(l.id) - public.bank_line_deposited_cents(l.id)
       - coalesce((select sum(le.amount_cents) from public.bank_line_receipts_of(l) r
                     join public.ledger_entries le on le.id = r.ledger_id), 0) else
     -l.amount_cents::bigint

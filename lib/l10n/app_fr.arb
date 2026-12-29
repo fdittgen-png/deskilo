@@ -11121,6 +11121,8 @@
   "exportSheetNameTakeOnBatches": "Fichiers repris",
   "exportSheetNameTakeOnRows": "Lignes reprises",
   "exportSheetNameTaxExemptionCertificates": "Attestations d'exonération",
+  "exportSheetNameTillBillPayments": "Factures payées par la caisse",
+  "exportSheetNameTillDepositMatches": "Argent de la caisse en banque",
   "exportSheetNameUsageRecords": "Utilisation",
   "exportSheetNameUsers": "Membres",
   "exportSheetNameValidationPolicies": "Règles de validation",

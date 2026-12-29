@@ -11121,6 +11121,8 @@
   "exportSheetNameTakeOnBatches": "Übernommene Dateien",
   "exportSheetNameTakeOnRows": "Übernommene Zeilen",
   "exportSheetNameTaxExemptionCertificates": "Freistellungsbescheinigungen",
+  "exportSheetNameTillBillPayments": "Aus der Kasse bezahlte Rechnungen",
+  "exportSheetNameTillDepositMatches": "Kassengeld auf der Bank",
   "exportSheetNameUsageRecords": "Nutzung",
   "exportSheetNameUsers": "Mitglieder",
   "exportSheetNameValidationPolicies": "Freigaberegeln",
