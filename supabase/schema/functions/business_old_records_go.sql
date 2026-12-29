@@ -42,7 +42,11 @@ begin
         update public.business_old_records set trouble = 'error: ' || sqlstate where departure_id = r.departure_id;
     end;
   end loop;
+  -- one that is here again waits with its word, and takes no turn from the others
+  update public.business_old_records x set trouble = 'back'
+   where x.rows_gone_at is not null and x.done_at is null and x.trouble is distinct from 'back' and public.business_here_again(x.rooms);
   select x.departure_id into r from public.business_old_records x where x.began_at is not null and x.done_at is null
+     and (x.rows_gone_at is null or not public.business_here_again(x.rooms))
    order by x.trouble is not null, x.modified_datetime, x.departure_id limit 1 for update skip locked;
   if r.departure_id is null then return jsonb_build_object('state', v_state); end if;
   begin

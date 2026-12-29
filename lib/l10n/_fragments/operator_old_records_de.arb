@@ -16,5 +16,6 @@
   "operatorRecordsStopped": "Das Löschen ist stehen geblieben. Der Server versucht es von selbst wieder; bleibt es dabei, melden Sie diesen Code: {what}",
   "operatorRecordsAsk": "Den Inhaber erneut fragen",
   "operatorRecordsAskedNow": "Der Inhaber von {business} wird ab jetzt gefragt.",
-  "operatorRecordsNotAsked": "Der Inhaber wurde nicht gefragt. Bitte versuchen Sie es erneut."
+  "operatorRecordsNotAsked": "Der Inhaber wurde nicht gefragt. Bitte versuchen Sie es erneut.",
+  "operatorRecordsBack": "Der Betrieb ist wieder hier. Es wird nichts mehr von ihm gelöscht, und seine Dateien bleiben."
 }

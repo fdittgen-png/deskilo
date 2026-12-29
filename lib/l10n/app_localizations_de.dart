@@ -43189,6 +43189,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get operatorRecordsBack =>
+      'Der Betrieb ist wieder hier. Es wird nichts mehr von ihm gelöscht, und seine Dateien bleiben.';
+
+  @override
   String get operatorRecordsBusy =>
       'Die Daten waren gerade in Gebrauch. Der Server versucht es von selbst wieder.';
 

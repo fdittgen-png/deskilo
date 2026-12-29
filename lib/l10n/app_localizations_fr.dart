@@ -43234,6 +43234,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get operatorRecordsBack =>
+      'L’entreprise est de nouveau ici. Plus rien d’elle n’est supprimé, et ses fichiers restent.';
+
+  @override
   String get operatorRecordsBusy =>
       'Les données étaient en cours d’utilisation. Le serveur réessaie de lui-même.';
 

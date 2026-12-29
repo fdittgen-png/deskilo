@@ -16,5 +16,6 @@
   "operatorRecordsStopped": "La suppression s’est arrêtée. Le serveur réessaie de lui-même ; si cela persiste, signalez ce code : {what}",
   "operatorRecordsAsk": "Interroger de nouveau le propriétaire",
   "operatorRecordsAskedNow": "Le propriétaire de {business} est interrogé dès maintenant.",
-  "operatorRecordsNotAsked": "Le propriétaire n’a pas été interrogé. Veuillez réessayer."
+  "operatorRecordsNotAsked": "Le propriétaire n’a pas été interrogé. Veuillez réessayer.",
+  "operatorRecordsBack": "L’entreprise est de nouveau ici. Plus rien d’elle n’est supprimé, et ses fichiers restent."
 }

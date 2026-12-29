@@ -384,6 +384,9 @@ select is((select count(*) from pg_trigger t join pg_class c on c.oid = t.tgreli
 create or replace function pg_temp.back() returns text language sql as $f$
   select coalesce(string_agg(b.name || ' ' || b.address || ' ' || b.at_rest, ', ' order by b.name), 'none') from public.businesses_back() b
 $f$;
+create or replace function pg_temp.listed() returns text language sql as $f$
+  select pg_temp.as_user(5, 'select string_agg(coalesce(x ->> ''back'', ''-''), '' '' order by x ->> ''name'') from jsonb_array_elements(public.operator_old_records_v1()) x')
+$f$;
 select is(pg_temp.back(), 'none', 'a business at rest, or one whose records are gone, did not come back');
 update public.business_old_records set done_at = now(), trouble = null where departure_id in (pg_temp.u(904), pg_temp.u(905));
 insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by)
@@ -393,8 +396,10 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 insert into public.business_places (business_id, server, address, label, country, publishable_key, hand_back, move_id, copy_print, release_print, arrived_at, started_at)
 values (pg_temp.u(105), public.installation_id(), 'https://old.example.test', 'Old server', 'FR', 'fixture-key', 'fixture-back', pg_temp.u(995), repeat('b', 64), repeat('c', 64), now(), now());
 select is(pg_temp.back(), 'Fourth & Co https://new.example.test false', 'the restored one is named with its new server; the one that moved back is not');
+select is(pg_temp.listed(), '- false - -', 'and the operator reads beside it that it is open');
 select public.business_old_records_go();
 select is(pg_temp.back(), 'Fourth & Co https://new.example.test true', 'the server puts it to rest again, and still names it');
+select is(pg_temp.listed(), '- true - -', 'the operator reads that it is at rest');
 select is((select reason from public.businesses_at_rest where workspace_id = pg_temp.u(104)), 'moved_away', 'as a business that lives elsewhere');
 select is(exists (select 1 from public.businesses_at_rest where workspace_id = pg_temp.u(105)), false, 'the one that moved back stays open');
 select is((select (x.agreed_at, x.began_at, x.rows_gone_at, x.done_at, x.rows_gone, x.asks_at > now())::text from public.business_old_records x where x.departure_id = pg_temp.u(904)),
@@ -408,5 +413,59 @@ delete from public.businesses_at_rest where workspace_id = pg_temp.u(104);
 select set_config('deskilo.at_rest', '', true);
 select public.business_old_records_go();
 select is((select (x.agreed_at, x.goes_at, x.file_waived_at)::text from public.business_old_records x where x.departure_id = pg_temp.u(904)), '(,,)', 'somebody could work in it meanwhile: the owner decides anew');
+
+-- ── it is here again before its files went, and it cannot be put to rest ──
+-- 104 came back with a backup, 105 by a move of its own; 103 is another one of the same night, whose rows can go now.
+drop trigger zz_breaks on public.sites;
+create function public.zz_no_rest() returns trigger language plpgsql as $f$ begin raise exception 'busy' using errcode = '55P03'; end $f$;
+delete from public.businesses_at_rest where workspace_id = pg_temp.u(104);
+select set_config('deskilo.at_rest', '', true);
+create trigger zz_no_rest before insert on public.businesses_at_rest for each row execute function public.zz_no_rest();
+update public.business_old_records set agreed_at = now(), goes_at = now(), began_at = now(), rows_gone_at = now(), done_at = null, trouble = null, back_at = null,
+       rooms = array[case departure_id when pg_temp.u(904) then pg_temp.u(104) else pg_temp.u(105) end] where departure_id in (pg_temp.u(904), pg_temp.u(905));
+insert into storage.objects (bucket_id, name) values ('floor-plans', pg_temp.u(104) || '/kept.png'), ('floor-plans', pg_temp.u(105) || '/kept.png');
+create or replace function pg_temp.claimed() returns table (token uuid, n bigint) language plpgsql as $f$
+begin
+  update public.maintenance_state set lease_until = now() - interval '1 minute' where job = 'old-records-files';
+  return query select c.lease_token, (select count(*) from jsonb_array_elements(c.files) x where x ->> 'name' like '%/kept.png') from public.business_old_files_claim_v1(900) c;
+end $f$;
+select is((select n from pg_temp.claimed()), 0::bigint, 'no file of a business that is here again is given out');
+do $do$ declare i int := 0; begin
+  while i < 90 and exists (select 1 from public.business_old_records x where x.departure_id = pg_temp.u(903) and x.done_at is null) loop perform public.business_old_records_go(); i := i + 1; end loop;
+end $do$;
+select isnt((select done_at from public.business_old_records where departure_id = pg_temp.u(903)), null, 'another business of the same night goes to its end');
+select is((select count(*) from public.businesses_at_rest where workspace_id = pg_temp.u(104)), 0::bigint, 'the rest did not succeed');
+select is((select string_agg(coalesce(x.trouble, '-') || ' ' || (x.done_at is null), ', ' order by x.departure_id) from public.business_old_records x where x.departure_id in (pg_temp.u(904), pg_temp.u(905))),
+          'back true, back true', 'the operator reads what is in the way, and neither is called done');
+select is(public.business_old_records_step(pg_temp.u(904), 400, 3) ->> 'state', 'back', 'its next piece deletes nothing');
+delete from storage.objects where name = pg_temp.u(105) || '/kept.png';
+select is(public.business_old_records_step(pg_temp.u(905), 400, 3) ->> 'state', 'back', 'without a file it is not called done either');
+-- gone again: the files go, but not one that was given out before the business came back once more
+create or replace function pg_temp.away() returns void language plpgsql as $f$
+begin
+  -- as a restore does it: no trigger and no key looks
+  set local session_replication_role = replica;
+  delete from public.members where workspace_id = pg_temp.u(104);
+  delete from public.workspaces where id = pg_temp.u(104);
+  set local session_replication_role = origin;
+end $f$;
+create temp table was as select * from public.workspaces where id = pg_temp.u(104);
+select pg_temp.away();
+create temp table given as select * from pg_temp.claimed();
+select is((select n from given), 1::bigint, 'the business is gone again: its file is given out');
+select is(public.business_old_files_still_v1((select token from given), 'floor-plans', array[pg_temp.u(104) || '/kept.png', pg_temp.u(102) || '/kept.png']),
+          array[pg_temp.u(104) || '/kept.png'], 'asked just before it is deleted: it may go, a file of another business may not');
+select is(public.business_old_files_still_v1(gen_random_uuid(), 'floor-plans', array[pg_temp.u(104) || '/kept.png']), '{}'::text[], 'not for a run without the lease');
+do $do$ declare v text := (select string_agg(quote_ident(a.attname), ', ') from pg_attribute a
+  where a.attrelid = 'public.workspaces'::regclass and a.attnum > 0 and not a.attisdropped and a.attgenerated = ''); begin
+  set local session_replication_role = replica;
+  execute format('insert into public.workspaces (%s) select %s from was', v, v);
+  set local session_replication_role = origin;
+end $do$;
+select is(public.business_old_files_still_v1((select token from given), 'floor-plans', array[pg_temp.u(104) || '/kept.png']), '{}'::text[], 'it came back between the claim and the batch: the file stays');
+select pg_temp.away();
+delete from storage.objects where name = pg_temp.u(104) || '/kept.png';
+do $do$ begin perform public.business_old_records_go(); end $do$;
+select is((select (x.done_at is not null, x.trouble)::text from public.business_old_records x where x.departure_id = pg_temp.u(904)), '(t,)', 'and then it is done');
 select * from finish();
 rollback;

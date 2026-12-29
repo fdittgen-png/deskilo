@@ -21903,6 +21903,7 @@
   "operatorRecordsAsk": "Chiedere di nuovo al proprietario",
   "operatorRecordsAsked": "Il proprietario ha la domanda dal {date} e non ha ancora risposto.",
   "operatorRecordsAskedNow": "Da ora il proprietario di {business} riceve la domanda.",
+  "operatorRecordsBack": "L’attività è di nuovo qui. Non ne viene cancellato altro e i suoi file restano.",
   "operatorRecordsBusy": "I dati erano in uso. Il server riprova da solo.",
   "operatorRecordsDone": "Tutto è stato eliminato il {date}.",
   "operatorRecordsEmpty": "Nessuna attività ha lasciato questo server.",

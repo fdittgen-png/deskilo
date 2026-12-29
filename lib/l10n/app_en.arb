@@ -57034,6 +57034,10 @@
       }
     }
   },
+  "operatorRecordsBack": "The business is here again. Nothing more of it is deleted, and its files stay.",
+  "@operatorRecordsBack": {
+    "description": "What holds the deletion up: the business stands on this server again"
+  },
   "operatorRecordsBusy": "The records were in use. The server tries again by itself.",
   "@operatorRecordsBusy": {
     "description": "The records were in use"

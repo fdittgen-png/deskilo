@@ -53,7 +53,7 @@ comment on table public.business_old_records is
   'Old server: when the owner is asked about the old records of a business that moved, the answer, and how far the deletion is. It names no person once it is done.';
 comment on column public.business_old_records.file_lines is 'How many lines the file had that the owner saved: when more came since, it is saved again.';
 comment on column public.business_old_records.people is 'The people of the directory who may go with the business, only while it is being deleted.';
-comment on column public.business_old_records.trouble is 'What stands in the way, for the operator: tables, secrets, buckets or keys nobody judged, file (saved again first), busy, wait (a table) or error (a table and its code). Never a word of a record.';
+comment on column public.business_old_records.trouble is 'What stands in the way, for the operator: tables, secrets, buckets or keys nobody judged, file (saved again first), busy, wait (a table), back (it is here again, its files stay) or error (a table and its code). Never a word of a record.';
 comment on column public.business_old_records.back_at is 'When the server found the business here again, with a restored backup, and put it to rest once more.';
 select public.ensure_system_columns('business_old_records');
 -- audience: no signed-in person
@@ -611,7 +611,9 @@ begin
   perform public.instance_operator_require(false);
   return (select coalesce(jsonb_agg(jsonb_build_object('business', d.business_id, 'name', d.business_name, 'address', d.to_address, 'moved_at', d.released_at,
       'rows', d.copy_rows, 'files', d.copy_files, 'asks_at', coalesce(r.asks_at, public.business_old_records_after(d.released_at)), 'goes_at', r.goes_at,
-      'began_at', r.began_at, 'rows_gone', r.rows_gone, 'rows_gone_at', r.rows_gone_at, 'trouble', r.trouble, 'done_at', r.done_at) order by d.released_at, d.id), '[]')
+      'began_at', r.began_at, 'rows_gone', r.rows_gone, 'rows_gone_at', r.rows_gone_at, 'trouble', r.trouble, 'done_at', r.done_at,
+      -- here again with a restored backup: whether it is at rest; null when it did not come back
+      'back', (select b.at_rest from public.businesses_back() b where b.departure_id = d.id)) order by d.released_at, d.id), '[]')
     from public.business_departures d left join public.business_old_records r on r.departure_id = d.id where d.released_at is not null and d.ended_at is null);
 end
 $fn$;
@@ -768,6 +770,11 @@ returns table (bucket text, name text) language sql stable security definer set 
   select o.bucket_id, o.name from storage.objects o
    where o.bucket_id in (select j.bucket from public.business_buckets_judged() j where j.goes) and split_part(o.name, '/', 1) = any (select x::text from unnest(p_rooms) x)
 $fn$;
+-- Whether one of [p_rooms] stands here again, however it came: a restored backup, or a move back. Then nothing of it may go any more.
+create function public.business_here_again(p_rooms uuid[])
+returns boolean language sql stable security definer set search_path = '' as $fn$
+  select exists (select 1 from public.workspaces w where w.id = any (p_rooms))
+$fn$;
 -- For the maintenance function: a lease, and up to a thousand files of businesses whose rows are gone. Nothing while another run holds it.
 create function public.business_old_files_claim_v1(p_lease_seconds integer)
 returns table (lease_token uuid, files jsonb) language plpgsql security definer set search_path = '' as $fn$
@@ -782,8 +789,17 @@ begin
   if not found then return; end if;
   return query select v_token, coalesce((select jsonb_agg(jsonb_build_object('bucket', x.bucket, 'name', x.name)) from (
     select f.bucket, f.name from public.business_old_records r cross join lateral public.business_old_files(r.rooms) f
-     where r.rows_gone_at is not null and r.done_at is null order by f.bucket, f.name limit 1000) x), '[]'::jsonb);
+     where r.rows_gone_at is not null and r.done_at is null and not public.business_here_again(r.rooms) order by f.bucket, f.name limit 1000) x), '[]'::jsonb);
 end
+$fn$;
+-- For the maintenance function, right before each batch: which of these files may still go. Time passes after the claim, and the business
+-- can be here again by then. None without the lease that was given out with them.
+create function public.business_old_files_still_v1(p_lease uuid, p_bucket text, p_names text[])
+returns text[] language sql stable security definer set search_path = '' as $fn$
+  select coalesce(array_agg(distinct f.name order by f.name), '{}')
+    from public.business_old_records r cross join lateral public.business_old_files(r.rooms) f
+   where r.rows_gone_at is not null and r.done_at is null and not public.business_here_again(r.rooms) and f.bucket = p_bucket and f.name = any (p_names)
+     and exists (select 1 from public.maintenance_state s where s.job = 'old-records-files' and s.lease_token = p_lease and s.lease_until > now())
 $fn$;
 -- The next piece of one business whose deletion has begun: its rows, then its files, then the word that it is done.
 create function public.business_old_records_step(p_departure uuid, p_rows integer, p_seconds integer)
@@ -810,9 +826,14 @@ begin
       where k.business_id in (o.workspace_id, o.buyer_workspace_id)) and not exists (select 1 from public.party_links l where l.target_workspace_id = k.business_id)
       and not exists (select 1 from public.billing_party_links l where l.target_workspace_id = k.business_id);
   end if;
+  -- here again before its files went: they stay, and it is not called done
+  if public.business_here_again(r.rooms) then
+    update public.business_old_records set trouble = 'back' where departure_id = r.departure_id;
+    return jsonb_build_object('state', 'back');
+  end if;
   if exists (select 1 from public.business_old_files(r.rooms)) then
     perform public.maintenance_tick('old-records-files');
-    update public.business_old_records set people = null where departure_id = r.departure_id;
+    update public.business_old_records set people = null, trouble = null where departure_id = r.departure_id;
     return jsonb_build_object('state', 'files');
   end if;
   update public.business_old_records set people = null, trouble = null, done_at = now() where departure_id = r.departure_id;
@@ -894,7 +915,11 @@ begin
         update public.business_old_records set trouble = 'error: ' || sqlstate where departure_id = r.departure_id;
     end;
   end loop;
+  -- one that is here again waits with its word, and takes no turn from the others
+  update public.business_old_records x set trouble = 'back'
+   where x.rows_gone_at is not null and x.done_at is null and x.trouble is distinct from 'back' and public.business_here_again(x.rooms);
   select x.departure_id into r from public.business_old_records x where x.began_at is not null and x.done_at is null
+     and (x.rows_gone_at is null or not public.business_here_again(x.rooms))
    order by x.trouble is not null, x.modified_datetime, x.departure_id limit 1 for update skip locked;
   if r.departure_id is null then return jsonb_build_object('state', v_state); end if;
   begin
@@ -1006,6 +1031,11 @@ revoke execute on function public.business_old_records_begin(uuid) from public, 
 comment on function public.business_old_records_begin(uuid) is 'Begins the deletion a week after the yes.';
 revoke execute on function public.business_old_files(uuid[]) from public, anon, authenticated, service_role;
 comment on function public.business_old_files(uuid[]) is 'The stored files of a business that are still here.';
+revoke execute on function public.business_here_again(uuid[]) from public, anon, authenticated, service_role;
+comment on function public.business_here_again(uuid[]) is 'Whether a business whose records were deleted stands on this server again.';
+revoke execute on function public.business_old_files_still_v1(uuid, text, text[]) from public, anon, authenticated;
+grant execute on function public.business_old_files_still_v1(uuid, text, text[]) to service_role;
+comment on function public.business_old_files_still_v1(uuid, text, text[]) is 'For the maintenance function alone, before each batch: which of the files it was given may still go.';
 revoke execute on function public.business_old_files_claim_v1(integer) from public, anon, authenticated;
 grant execute on function public.business_old_files_claim_v1(integer) to service_role;
 comment on function public.business_old_files_claim_v1(integer) is 'For the maintenance function alone: the files of a deleted business that are still in the store.';

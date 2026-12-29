@@ -7607,6 +7607,7 @@ Map<String, _Getter> _part10() => {
   'onboardingConfirmIntro': (l) => l.onboardingConfirmIntro,
   'onboardingStartBlank': (l) => l.onboardingStartBlank,
   'onboardingStepConfirm': (l) => l.onboardingStepConfirm,
+  'operatorRecordsBack': (l) => l.operatorRecordsBack,
   'orderContactName': (l) => l.orderContactName,
   'orderCurrencyFact': (l) => l.orderCurrencyFact,
   'orderDepositCompleteBusiness': (l) => l.orderDepositCompleteBusiness,

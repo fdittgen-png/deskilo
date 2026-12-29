@@ -5920,6 +5920,7 @@ routine public.business_day(p_workspace_id uuid, p_at timestamp with time zone) 
 routine public.business_document_language(p_locale text, p_country text, p_on date) -> text | function | definer | stable | exec:service_role | body:aa4b68900fc1
 routine public.business_environment(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:edf4da75a15c
 routine public.business_first_run(p_workspace_id uuid) -> jsonb | function | definer | stable | exec: | body:16921f3d8b48
+routine public.business_here_again(p_rooms uuid[]) -> boolean | function | definer | stable | exec: | body:d476de358be6
 routine public.business_inbox_accept(p_method text, p_path text, p_headers jsonb, p_body_b64 text) -> jsonb | function | definer | volatile | exec:service_role | body:791784f845a0
 routine public.business_keys_judged() -> TABLE(table_name text, column_name text, reason text) | function | invoker | immutable | exec: | body:52128178c25d
 routine public.business_keys_reached(p_rooms uuid[]) -> text[] | function | definer | stable | exec: | body:4b129453c6a8
@@ -6007,7 +6008,8 @@ routine public.business_moved_tell(p_rooms uuid[], p_address text) -> void | fun
 routine public.business_moved_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a42925c73a0d
 routine public.business_name_kept(p_business uuid) -> text | function | definer | stable | exec: | body:75583b605a21
 routine public.business_old_files(p_rooms uuid[]) -> TABLE(bucket text, name text) | function | definer | stable | exec: | body:423fd38b5491
-routine public.business_old_files_claim_v1(p_lease_seconds integer) -> TABLE(lease_token uuid, files jsonb) | function | definer | volatile | exec:service_role | body:863310f596c4
+routine public.business_old_files_claim_v1(p_lease_seconds integer) -> TABLE(lease_token uuid, files jsonb) | function | definer | volatile | exec:service_role | body:df3c3da3ae1f
+routine public.business_old_files_still_v1(p_lease uuid, p_bucket text, p_names text[]) -> text[] | function | definer | stable | exec:service_role | body:ed5c262912c8
 routine public.business_old_records_after(p_from timestamp with time zone, p_least integer) -> timestamp with time zone | function | definer | stable | exec: | body:640147b0522a
 routine public.business_old_records_answer_v1(p_workspace_id uuid, p_yes boolean, p_name text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:84c66adc3d93
 routine public.business_old_records_begin(p_departure uuid) -> boolean | function | definer | volatile | exec: | body:c419da74027d
@@ -6015,13 +6017,13 @@ routine public.business_old_records_count(p_rooms uuid[]) -> bigint | function |
 routine public.business_old_records_departure(p_main uuid) -> business_departures | function | definer | stable | exec: | body:0d261212c7bc
 routine public.business_old_records_file_done_v1(p_workspace_id uuid, p_lines bigint) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9364efb8de65
 routine public.business_old_records_file_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:edcfdf4b3912
-routine public.business_old_records_go(p_rows integer, p_seconds integer) -> jsonb | function | definer | volatile | exec:service_role | body:fb18a0f43448
+routine public.business_old_records_go(p_rows integer, p_seconds integer) -> jsonb | function | definer | volatile | exec:service_role | body:c2f83e526d7b
 routine public.business_old_records_lines(p_rooms uuid[]) -> jsonb | function | definer | stable | exec: | body:1e7e086e0db3
 routine public.business_old_records_notice() -> interval | function | invoker | immutable | exec: | body:be4d66605094
 routine public.business_old_records_owner(p_workspace_id uuid) -> uuid | function | definer | stable | exec: | body:594ea54ca665
 routine public.business_old_records_push(p_departure uuid, p_about text) -> void | function | definer | volatile | exec: | body:217cd31c9395
 routine public.business_old_records_recipients_v1(p_departure uuid, p_about text) -> jsonb | function | definer | volatile | exec:service_role | body:1e0399d87fc0
-routine public.business_old_records_step(p_departure uuid, p_rows integer, p_seconds integer) -> jsonb | function | definer | volatile | exec: | body:30f66a1ac7cd
+routine public.business_old_records_step(p_departure uuid, p_rows integer, p_seconds integer) -> jsonb | function | definer | volatile | exec: | body:8167f0bc8448
 routine public.business_old_records_take(p_workspace_id uuid) -> business_old_records | function | definer | volatile | exec: | body:af1d4669c16b
 routine public.business_old_records_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:76d124d213a9
 routine public.business_outbox_may_go(p_workspace_id uuid, p_kind text) -> boolean | function | definer | stable | exec: | body:309c14158f88
@@ -7787,7 +7789,7 @@ routine public.operator_mcp_readiness() -> jsonb | function | definer | stable |
 routine public.operator_mcp_runtime_status() -> jsonb | function | definer | stable | exec:service_role | body:0a6576898c96
 routine public.operator_move_pass_v1() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:eebfc79adacc
 routine public.operator_old_records_ask_v1(p_business uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:295c07f2781b
-routine public.operator_old_records_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bf4f0f20aff8
+routine public.operator_old_records_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:a0d5b98d40e5
 routine public.operator_record_instance_owner_claim(p_email text) -> void | function | definer | volatile | exec:service_role | body:ae45adf23e44
 routine public.operator_register_identity_federation_client(p_client_id uuid, p_target_installation_id uuid, p_target_auth_url text) -> void | function | definer | volatile | exec: | body:e7964eef61e4
 routine public.operator_reset_mcp_authority(p_installation_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:service_role | body:22d43b34dfd3

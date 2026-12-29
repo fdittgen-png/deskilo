@@ -29,6 +29,7 @@ String oldRecordsTroubleText(AppLocalizations l10n, OldRecordsTrouble trouble) =
   OldRecordsTroubleKind.keys => l10n.operatorRecordsUndecided(trouble.what),
   OldRecordsTroubleKind.file => l10n.operatorRecordsFileLeft,
   OldRecordsTroubleKind.busy || OldRecordsTroubleKind.wait => l10n.operatorRecordsBusy,
+  OldRecordsTroubleKind.back => l10n.operatorRecordsBack,
   OldRecordsTroubleKind.error => l10n.operatorRecordsStopped(trouble.what),
 };
 
@@ -114,6 +115,14 @@ class _Moved extends StatelessWidget {
           if ((business.rows, business.files) case (final rows?, final files?))
             Text(l10n.operatorRecordsSize(format.number(rows), format.number(files))),
           Text(_stage(context)),
+          if (business.backAtRest case final atRest?)
+            InlineBanner(
+              key: ValueKey('operator-records-back-${business.id}'),
+              icon: Icons.settings_backup_restore,
+              text: atRest
+                  ? l10n.instanceDoctorMovedBackDetail(business.name, business.address)
+                  : l10n.instanceDoctorMovedBackOpenDetail(business.name, business.address),
+            ),
           if (business.trouble case final trouble?)
             InlineBanner(
               key: ValueKey('operator-records-trouble-${business.id}'),

@@ -42769,6 +42769,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get operatorRecordsBack =>
+      'The business is here again. Nothing more of it is deleted, and its files stay.';
+
+  @override
   String get operatorRecordsBusy =>
       'The records were in use. The server tries again by itself.';
 

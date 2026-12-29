@@ -20,6 +20,9 @@ enum OldRecordsTroubleKind {
   busy,
   wait,
 
+  /// The business is here again: its files stay.
+  back,
+
   /// Anything else, with the code of the database.
   error,
 }
@@ -80,6 +83,7 @@ class OperatorOldRecords {
     this.rowsGoneAt,
     this.trouble,
     this.doneAt,
+    this.backAtRest,
   });
 
   /// One row of `operator_old_records_v1`.
@@ -100,6 +104,7 @@ class OperatorOldRecords {
       rowsGoneAt: r.dateTimeOrNull('rows_gone_at'),
       trouble: trouble == null ? null : OldRecordsTrouble.fromWire(trouble),
       doneAt: r.dateTimeOrNull('done_at'),
+      backAtRest: r.json['back'] == null ? null : r.boolOr('back', fallback: false),
     );
   }
 
@@ -121,6 +126,9 @@ class OperatorOldRecords {
   final DateTime? rowsGoneAt;
   final OldRecordsTrouble? trouble;
   final DateTime? doneAt;
+
+  /// Whether it is at rest, when a restored backup brought it back here; null when it did not come back.
+  final bool? backAtRest;
 
   /// How far it is at [now].
   OldRecordsStage stageAt(DateTime now) => switch (this) {

@@ -30,6 +30,9 @@ export const MAINTENANCE_SECRET_HEADER = "x-deskilo-maintenance-secret";
 export const LEASE_SECONDS = 900;
 /** How many files one Storage API call removes. */
 export const REMOVE_BATCH = 100;
+
+/** Files of a moved business go in smaller batches: the database is asked before each one whether they may still go. */
+const OLD_RECORDS_BATCH = 20;
 const BUCKET = "invoice-originals";
 
 type Row = Record<string, unknown>;
@@ -133,6 +136,29 @@ export async function sweepInvoiceOriginals(
   };
 }
 
+/**
+ * Which files of [batch] may still go. A restored backup can bring the business back after the claim, so this is asked
+ * right before each batch; no answer means none.
+ */
+async function stillToGo(
+  service: Db,
+  lease: string,
+  bucket: string,
+  batch: string[],
+): Promise<string[]> {
+  try {
+    const answer = await service.rpc("business_old_files_still_v1", {
+      p_lease: lease,
+      p_bucket: bucket,
+      p_names: batch,
+    });
+    const names = answer.error ? [] : ((answer.data ?? []) as string[]);
+    return batch.filter((name) => names.includes(name));
+  } catch {
+    return [];
+  }
+}
+
 /** The stored files of businesses that moved and whose rows are gone: up to a thousand a run, null when another run holds the lease. */
 export async function removeOldRecordsFiles(
   service: Db,
@@ -152,8 +178,13 @@ export async function removeOldRecordsFiles(
   const failures: Failure[] = [];
   let removed = 0;
   for (const [bucket, names] of byBucket) {
-    for (let i = 0; i < names.length; i += REMOVE_BATCH) {
-      const batch = names.slice(i, i + REMOVE_BATCH);
+    for (let i = 0; i < names.length; i += OLD_RECORDS_BATCH) {
+      const asked = names.slice(i, i + OLD_RECORDS_BATCH);
+      const batch = await stillToGo(service, one.lease_token, bucket, asked);
+      for (const item of asked) {
+        if (!batch.includes(item)) failures.push({ item, reason: "kept" });
+      }
+      if (batch.length === 0) continue;
       let error: unknown = "unreachable";
       try {
         error = (await service.storage.from(bucket).remove(batch)).error;

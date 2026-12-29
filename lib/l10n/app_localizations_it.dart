@@ -43127,6 +43127,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get operatorRecordsBack =>
+      'L’attività è di nuovo qui. Non ne viene cancellato altro e i suoi file restano.';
+
+  @override
   String get operatorRecordsBusy =>
       'I dati erano in uso. Il server riprova da solo.';
 

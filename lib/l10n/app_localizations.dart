@@ -65466,6 +65466,12 @@ abstract class AppLocalizations {
   /// **'The owner of {business} is asked from now on.'**
   String operatorRecordsAskedNow(String business);
 
+  /// What holds the deletion up: the business stands on this server again
+  ///
+  /// In en, this message translates to:
+  /// **'The business is here again. Nothing more of it is deleted, and its files stay.'**
+  String get operatorRecordsBack;
+
   /// The records were in use
   ///
   /// In en, this message translates to:

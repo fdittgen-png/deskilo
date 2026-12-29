@@ -21903,6 +21903,7 @@
   "operatorRecordsAsk": "Interroger de nouveau le propriétaire",
   "operatorRecordsAsked": "Le propriétaire est interrogé depuis le {date} et n’a pas encore répondu.",
   "operatorRecordsAskedNow": "Le propriétaire de {business} est interrogé dès maintenant.",
+  "operatorRecordsBack": "L’entreprise est de nouveau ici. Plus rien d’elle n’est supprimé, et ses fichiers restent.",
   "operatorRecordsBusy": "Les données étaient en cours d’utilisation. Le serveur réessaie de lui-même.",
   "operatorRecordsDone": "Tout a été supprimé le {date}.",
   "operatorRecordsEmpty": "Aucune entreprise n’a quitté ce serveur.",

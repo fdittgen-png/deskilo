@@ -17,6 +17,6 @@ begin
   if not found then return; end if;
   return query select v_token, coalesce((select jsonb_agg(jsonb_build_object('bucket', x.bucket, 'name', x.name)) from (
     select f.bucket, f.name from public.business_old_records r cross join lateral public.business_old_files(r.rooms) f
-     where r.rows_gone_at is not null and r.done_at is null order by f.bucket, f.name limit 1000) x), '[]'::jsonb);
+     where r.rows_gone_at is not null and r.done_at is null and not public.business_here_again(r.rooms) order by f.bucket, f.name limit 1000) x), '[]'::jsonb);
 end
 $function$

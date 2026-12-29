@@ -28,9 +28,14 @@ begin
       where k.business_id in (o.workspace_id, o.buyer_workspace_id)) and not exists (select 1 from public.party_links l where l.target_workspace_id = k.business_id)
       and not exists (select 1 from public.billing_party_links l where l.target_workspace_id = k.business_id);
   end if;
+  -- here again before its files went: they stay, and it is not called done
+  if public.business_here_again(r.rooms) then
+    update public.business_old_records set trouble = 'back' where departure_id = r.departure_id;
+    return jsonb_build_object('state', 'back');
+  end if;
   if exists (select 1 from public.business_old_files(r.rooms)) then
     perform public.maintenance_tick('old-records-files');
-    update public.business_old_records set people = null where departure_id = r.departure_id;
+    update public.business_old_records set people = null, trouble = null where departure_id = r.departure_id;
     return jsonb_build_object('state', 'files');
   end if;
   update public.business_old_records set people = null, trouble = null, done_at = now() where departure_id = r.departure_id;

@@ -21903,6 +21903,7 @@
   "operatorRecordsAsk": "Den Inhaber erneut fragen",
   "operatorRecordsAsked": "Der Inhaber ist seit dem {date} gefragt und hat noch nicht geantwortet.",
   "operatorRecordsAskedNow": "Der Inhaber von {business} wird ab jetzt gefragt.",
+  "operatorRecordsBack": "Der Betrieb ist wieder hier. Es wird nichts mehr von ihm gelöscht, und seine Dateien bleiben.",
   "operatorRecordsBusy": "Die Daten waren gerade in Gebrauch. Der Server versucht es von selbst wieder.",
   "operatorRecordsDone": "Am {date} wurde alles gelöscht.",
   "operatorRecordsEmpty": "Kein Betrieb ist von diesem Server weggezogen.",

@@ -16,5 +16,6 @@
   "operatorRecordsStopped": "L’eliminazione si è fermata. Il server riprova da solo; se resta così, segnali questo codice: {what}",
   "operatorRecordsAsk": "Chiedere di nuovo al proprietario",
   "operatorRecordsAskedNow": "Da ora il proprietario di {business} riceve la domanda.",
-  "operatorRecordsNotAsked": "Il proprietario non ha ricevuto la domanda. Riprovi."
+  "operatorRecordsNotAsked": "Il proprietario non ha ricevuto la domanda. Riprovi.",
+  "operatorRecordsBack": "L’attività è di nuovo qui. Non ne viene cancellato altro e i suoi file restano."
 }

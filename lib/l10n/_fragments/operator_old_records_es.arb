@@ -16,5 +16,6 @@
   "operatorRecordsStopped": "El borrado se ha detenido. El servidor lo intenta de nuevo por sí solo; si sigue igual, comunique este código: {what}",
   "operatorRecordsAsk": "Preguntar de nuevo al propietario",
   "operatorRecordsAskedNow": "Desde ahora se pregunta al propietario de {business}.",
-  "operatorRecordsNotAsked": "No se ha preguntado al propietario. Inténtelo de nuevo."
+  "operatorRecordsNotAsked": "No se ha preguntado al propietario. Inténtelo de nuevo.",
+  "operatorRecordsBack": "El negocio está de nuevo aquí. No se borra nada más de él y sus archivos se quedan."
 }

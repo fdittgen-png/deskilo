@@ -131,5 +131,9 @@
   "operatorRecordsNotAsked": "The owner was not asked. Please try again.",
   "@operatorRecordsNotAsked": {
     "description": "The question could not be sent"
+  },
+  "operatorRecordsBack": "The business is here again. Nothing more of it is deleted, and its files stay.",
+  "@operatorRecordsBack": {
+    "description": "What holds the deletion up: the business stands on this server again"
   }
 }

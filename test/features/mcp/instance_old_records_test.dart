@@ -71,6 +71,16 @@ void main() {
     expect(find.byKey(const ValueKey('operator-records-ask-$id')), findsNothing);
   });
 
+  testWidgets('a business that a restored backup brought back is named with its address, at rest or open', (tester) async {
+    final server = _Server()..moved = [_row('rests', {'back': true}), _row('open', {'back': false}), _row('gone', {'back': null})];
+    await _open(tester, server, locale: const Locale('en'));
+    expect(find.textContaining('Studio rests lives at https://new-server.example.com now.'), findsOneWidget);
+    expect(find.textContaining('It stays at rest here'), findsOneWidget);
+    expect(find.textContaining('Studio open lives at https://new-server.example.com now.'), findsOneWidget);
+    expect(find.textContaining('missing on the new server'), findsOneWidget);
+    expect(find.byKey(const ValueKey('operator-records-back-gone')), findsNothing);
+  });
+
   testWidgets('a refused question is said, and the list stays', (tester) async {
     final server = _Server()..refusal = const PostgrestException(message: 'no', code: 'DKR27', details: '{"reason": "not_moved"}');
     await _open(tester, server, locale: const Locale('en'));
@@ -100,6 +110,7 @@ void main() {
   });
 
   test('trouble the app does not know is passed on as it is', () {
+    expect(oldRecordsTroubleText(l10n, OldRecordsTrouble.fromWire('back')), 'The business is here again. Nothing more of it is deleted, and its files stay.');
     final trouble = OldRecordsTrouble.fromWire('comet: tail');
     expect((trouble.kind, trouble.what), (OldRecordsTroubleKind.error, 'comet: tail'));
     expect(OldRecordsTrouble.fromWire('error: members 23503').what, 'members 23503');
