@@ -18,12 +18,12 @@ begin
   end if;
   insert into public.payment_reconciliation_state (workspace_id)
   select distinct i.workspace_id from public.payment_intents i
-   where i.status = 'created'
+   where i.status = 'created' and not public.business_at_rest(i.workspace_id)
   on conflict do nothing;
   select s.workspace_id into v_ws
     from public.payment_reconciliation_state s
    where (s.lease_until is null or s.lease_until < now())
-     and (s.last_attempt_at is null or s.last_attempt_at < p_run_started)
+     and (s.last_attempt_at is null or s.last_attempt_at < p_run_started) and not public.business_at_rest(s.workspace_id)
      and exists (select 1 from public.payment_reconciliation_due(s.workspace_id))
    order by s.last_attempt_at nulls first, s.workspace_id
    limit 1

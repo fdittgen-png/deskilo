@@ -6,6 +6,8 @@ CREATE OR REPLACE FUNCTION public.maintenance_failure(p_kind text, p_id text, p_
  SET search_path TO 'public'
 AS $function$
 begin
+  -- the business is at rest: the record waits, and that is no failure
+  if p_sqlstate = 'DKR24' then return '[]'::jsonb; end if;
   raise log 'a job could not do % % (%)', p_kind, p_id, p_sqlstate;
   return jsonb_build_object('item', p_kind || ':' || p_id, 'reason', public.maintenance_reason(p_sqlstate));
 end;

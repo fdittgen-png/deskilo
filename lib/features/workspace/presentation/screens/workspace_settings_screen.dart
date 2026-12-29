@@ -32,6 +32,7 @@ import '../../domain/workspace_xml.dart';
 import '../../providers/workspace_providers.dart';
 import '../country_change_confirm.dart';
 import '../excel_export.dart';
+import '../widgets/business_number_row.dart';
 import '../widgets/workspace_business_rows.dart';
 import '../widgets/workspace_form_group.dart';
 import '../widgets/workspace_reports.dart';
@@ -137,6 +138,7 @@ class _WorkspaceSettingsScreenState
     return [
       WorkspaceFormGroup(id: 'business', title: l10n.uxWorkspaceBusiness, icon: Icons.storefront_outlined, children: [
         WorkspaceBusinessRows(workspace: workspace, helpTopic: helpTopic),
+        BusinessNumberRow(id: workspace.id),
       ]),
       ...WorkspaceParameterTiles(this, _form, _update,
           helpTopic: helpTopic,

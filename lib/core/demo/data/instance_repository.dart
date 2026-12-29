@@ -1,8 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
+
 import '../../../features/workspace/domain/instance_responsibles.dart';
 import '../../../features/workspace/domain/instance_trace_report.dart';
 import '../../../features/workspace/domain/instance_trace_timings.dart';
+import '../../codes/dk_code.dart';
 import '../../settings/setting_defaults.g.dart';
 import 'demo_installation_jobs.dart';
 
@@ -106,6 +109,48 @@ class FakeInstanceRepository implements InstanceRepository {
   @override
   Future<LinkedServers?> setLinkedServers(List<String> servers) async =>
       linked = LinkedServers(ownAddress: linked?.ownAddress, servers: [...{...servers}]..sort());
+
+  /// What rests on the Demo's server; null stands for a server that does not say it yet.
+  List<BusinessAtRest>? resting = [
+    BusinessAtRest(
+      id: '5b1e0c52-8f0a-4f6e-9a35-3d1f0f6a7c11',
+      name: 'Atelier Nordlicht',
+      since: DateTime.utc(2026, 12, 1, 9),
+      reason: RestReason.movingAway,
+      note: 'Last copy on Friday',
+      rightsUsed: 1,
+      rightLastAt: DateTime.utc(2026, 12, 3, 15),
+    ),
+  ];
+
+  /// The businesses the Demo's server holds beside those at rest, found by their number.
+  List<BusinessLook> known = const [
+    BusinessLook(id: '0d9c7a44-2b63-4e19-8c5d-6a7e21b3f402', name: 'Studio Seeblick', hasTestRoom: true),
+  ];
+
+  @override
+  Future<List<BusinessAtRest>?> businessesAtRest() async => resting;
+
+  @override
+  Future<BusinessLook?> lookAtBusiness(String business) async {
+    for (final look in known) {
+      if (look.id == business.trim().toLowerCase()) return look;
+    }
+    throw const PostgrestException(message: 'unknown', code: DkCode.dkr26, details: '{"reason": "unknown_business"}');
+  }
+
+  @override
+  Future<void> restBusiness(String id, {required RestReason reason, required String note}) async {
+    final look = (await lookAtBusiness(id))!;
+    resting = [
+      ...?resting,
+      BusinessAtRest(id: look.id, name: look.name, since: DateTime.utc(2026, 12, 4, 9), reason: reason, note: note),
+    ];
+  }
+
+  @override
+  Future<void> wakeBusiness(String id) async =>
+      resting = [for (final business in resting ?? const <BusinessAtRest>[]) if (business.id != id) business];
 
   @override
   Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew}) async {

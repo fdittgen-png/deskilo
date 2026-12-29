@@ -11,7 +11,7 @@ declare
   v_count int := 0;
 begin
   for v_ws in select w.id from public.workspaces w
-               where exists (select 1 from public.session_room_hires h where h.workspace_id = w.id)
+               where exists (select 1 from public.session_room_hires h where h.workspace_id = w.id) and not public.business_at_rest(w.id)
                order by w.id loop
     -- each business on its own: one that fails is written down and stops no other
     begin

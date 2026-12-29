@@ -118,6 +118,26 @@ class SupabaseInstanceRepository implements InstanceRepository {
   Future<LinkedServers?> setLinkedServers(List<String> servers) =>
       _call('instance_linked_servers_set_v1', LinkedServers.fromJson, null, params: {'p_origins': servers});
 
+  @override
+  Future<List<BusinessAtRest>?> businessesAtRest() => _call(
+    'operator_businesses_at_rest_v1',
+    (j) => [for (final row in (j as List?) ?? const []) BusinessAtRest.fromJson(row)],
+    null,
+  );
+
+  @override
+  Future<BusinessLook?> lookAtBusiness(String business) =>
+      _call('operator_business_look_v1', BusinessLook.fromJson, null, params: {'p_business': business});
+
+  // both acts are called without the way out for a server that lacks them: the page then has no button for them
+  @override
+  Future<void> restBusiness(String id, {required RestReason reason, required String note}) =>
+      _client.rpc<Object?>('operator_rest_business_v1', params: {'p_workspace_id': id, 'p_reason': reason.wire, 'p_note': note});
+
+  @override
+  Future<void> wakeBusiness(String id) =>
+      _client.rpc<Object?>('operator_wake_business_v1', params: {'p_workspace_id': id});
+
   // the window's end: far enough ahead that what arrives while the page is open is read too
   static String _until() => DateTime.utc(9999).toIso8601String();
 }

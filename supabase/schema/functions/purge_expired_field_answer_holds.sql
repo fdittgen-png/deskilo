@@ -10,7 +10,7 @@ declare
   v_count int;
 begin
   delete from public.workspace_field_values
-   where held_until is not null and held_until <= now();
+   where held_until is not null and held_until <= now() and not public.business_at_rest(workspace_id);
   get diagnostics v_count = row_count;
   return v_count;
 end $function$

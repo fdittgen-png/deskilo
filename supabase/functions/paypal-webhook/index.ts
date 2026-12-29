@@ -366,10 +366,15 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   if (type === "PAYMENT.CAPTURE.DENIED" || type === "CHECKOUT.ORDER.VOIDED") {
     // Only an intent still `created` becomes failed: a captured one keeps
     // its money (mark_payment_failed, 0045).
-    await admin.rpc("mark_payment_failed", {
+    const { error: failedError } = await admin.rpc("mark_payment_failed", {
       p_provider: "paypal",
       p_order_id: orderId,
     });
+    // Not kept, so not "fine": PayPal sends it again, for instance until a business at rest goes on.
+    if (failedError) {
+      logLine("error", FN, "mark_failed_failed", { error: describeError(failedError) });
+      return respond("mark_failed_failed", 500);
+    }
     logLine("info", FN, "payment_marked_failed", { orderId, type });
     return respond("ok", 200);
   }
