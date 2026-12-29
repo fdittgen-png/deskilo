@@ -2,7 +2,7 @@
 -- The till in the turnover that a limit for small businesses is measured against. Berlin sells at the till and by invoice, Rennes goods and
 -- services under the French limits, Kiel sells by invoice alone, Lyon sells services alone.
 begin;
-select plan(41);
+select plan(42);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -166,6 +166,12 @@ select is(pg_temp.lim(101, 'next_year'), '1501051 2026-03-02 -', 'and what the l
 set local role authenticated;
 select throws_ok($$insert into public.small_business_till_told(workspace_id, year, limit_key) values (pg_temp.u(101), 2026, 'x')$$, '42501', null, 'nobody writes the table itself');
 reset role;
+
+select is(
+  (select string_agg(coalesce(public.sold_line_kind(l), '-'), ' ' order by n)
+     from jsonb_array_elements('[{"sells": "goods"}, {"sells": "service"}, {"commercial": {"sells": "goods"}},
+                                 {"commercial": {"deposit": {"for": "goods"}}}, {"commercial": {"supply": "general"}}, {}]') with ordinality x(l, n)),
+  'goods service goods goods general -', 'what a line says it sold, wherever it says it');
 
 select * from finish();
 rollback;
