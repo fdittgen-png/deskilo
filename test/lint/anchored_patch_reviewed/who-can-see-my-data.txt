@@ -3,5 +3,5 @@
 # records stand in client_record_access_of in the same order, with the reader in place of the signed-in person; who_can_access_me
 # keeps its six keys, reads four of them by the rights the rows ask for and adds four. pgTAP 899_who_can_see_my_data runs both, and
 # 899_client_record_disposal, _holds and _lifecycle the earlier rules.
-client_record_access@1518
-who_can_access_me@1518
+client_record_access@1519
+who_can_access_me@1519
