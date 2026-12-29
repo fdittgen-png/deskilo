@@ -14,4 +14,13 @@ void main() {
     expect(waiting.count, 3);
     expect(waiting.since, DateTime.utc(2026, 12, 18, 9));
   });
+
+  test('a connection with a business on another server is counted, also without a day', () {
+    final waiting = BusinessWaiting.fromJson(const {
+      'workspace_id': 'ws',
+      'other_servers': {'count': 2, 'since': null},
+    });
+    expect(waiting.count, 2);
+    expect(waiting.since, isNull);
+  });
 }

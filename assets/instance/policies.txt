@@ -109,9 +109,11 @@ public.book_mappings.mcp_delegated_deny
 public.book_periods.book_periods_select
 public.book_periods.mcp_delegated_deny
 public.book_profiles.mcp_delegated_deny
+public.business_inbox.mcp_delegated_deny
 public.business_kinds.business_kinds_select
 public.business_kinds.mcp_delegated_deny
 public.business_kinds.personal_native_session
+public.business_outbox.mcp_delegated_deny
 public.capability_states.capability_states_select
 public.capability_states.mcp_delegated_deny
 public.cash_denominations.cash_denominations_select
@@ -711,6 +713,9 @@ public.reminder_email_sends.mcp_delegated_deny
 public.reminder_email_sends.reminder_email_sends_select
 public.reminder_intents.mcp_delegated_deny
 public.reminder_intents.reminder_intents_select
+public.remote_business_links.mcp_delegated_deny
+public.remote_link_handshakes.mcp_delegated_deny
+public.remote_link_invitations.mcp_delegated_deny
 public.reservation_charges.mcp_delegated_deny
 public.reservation_charges.reservation_charges_select
 public.reservation_origins.mcp_delegated_deny
@@ -1031,6 +1036,7 @@ public.trace_reports.mcp_delegated_deny
 public.trace_reports.personal_native_session
 public.trace_timings.mcp_delegated_deny
 public.trace_timings.personal_native_session
+public.trade_businesses.mcp_delegated_deny
 public.unit_conversions.mcp_delegated_deny
 public.unit_conversions.unit_conversions_select
 public.usage_records.mcp_delegated_deny

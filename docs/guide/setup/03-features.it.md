@@ -554,6 +554,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Dichiarazioni IVA** | La dichiarazione periodica. | **Gestione IVA** | Amministratore fatturazione |
 | **Gruppi IVA**, **Versioni delle aliquote IVA**, **IVA secondo il cliente** | Una gestione dell’IVA più fine. | **Gestione IVA** | Amministratore fatturazione |
 | **Ordini con aziende collegate** | Un preventivo o un ordine va a un’azienda collegata, che lo accetta e ha il proprio ordine (Beta). | **Ordini clienti** presso il venditore, **Ordinare ai fornitori** presso l’acquirente, un collegamento tra i due | Proprietario |
+| **Aziende su altri server** | Un fornitore o un cliente viene collegato alla sua azienda su un altro server DesKilo (Beta). | **Ordini con aziende collegate**, l’altro server indicato dall’operatore | Proprietario |
 
 *Documenti e informazioni, Operazioni, Integrazioni*
 

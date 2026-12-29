@@ -85,6 +85,14 @@
       "class": "user_facing",
       "authority": "the person's calendar address in the path, known to me_calendar_feed_read_v1 as a hash only; only the service role in this function may call it"
     },
+    "business-inbox": {
+      "class": "webhook",
+      "authority": "the envelope of a business on another server: HMAC-SHA256 with the key of one link, or of the invitation before there is one, verified in the database"
+    },
+    "business-outbox": {
+      "class": "system",
+      "authority": "the database job (business_outbox_tick) with the Vault secret in x-deskilo-outbox-secret, or the exact service credential; a person's native session only to open an invitation (remote_link_open_v1) or agree to one (remote_link_accept_v1), which judge their rights"
+    },
     "federation-inbox": {
       "class": "webhook",
       "authority": "the backchannel envelope: HMAC-SHA256 with the key of one installation relationship and direction, verified in the database"

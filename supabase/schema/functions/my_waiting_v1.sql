@@ -12,6 +12,7 @@ declare
   v_links jsonb;
   v_invoices jsonb;
   v_orders jsonb;
+  v_servers jsonb;
 begin
   -- a personal read across businesses: no one, or an assistant acting for someone, reads nothing
   if auth.uid() is null then
@@ -116,23 +117,45 @@ begin
     v_orders := null;
   end;
 
+  -- connections with businesses on other servers: agree to one or to its new keys, or look at a message that did not arrive
+  begin
+    select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_servers
+      from (select me.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(w.since)) as said
+              from public.members me
+              join public.remote_business_links l on l.workspace_id = me.workspace_id and l.ended_at is null
+              left join public.remote_link_handshakes h on h.link_id = l.link_id and h.inviting and l.active_at is not null
+                   and h.generation > l.generation
+              cross join lateral (values (l.attention is not null, l.attention_at),
+                                         (l.state = 'waiting_us' and public.is_admin_of(l.workspace_id), l.created_datetime),
+                                         (h.link_id is not null and public.is_admin_of(l.workspace_id), null)) w(waits, since)
+             where me.user_id = auth.uid() and me.status = 'active' and w.waits
+               and public.feature_effective(me.workspace_id, 'businessesOnOtherServers')
+               and public.has_permission(me.workspace_id, case l.side when 'buyer' then 'managePurchases' else 'manageBillingCustomers' end)
+             group by 1) x;
+  exception when sqlstate 'P0001' or sqlstate '22023' or sqlstate '42501' then
+    v_servers := null;
+  end;
+
   -- the rights decide here, once per business, what of the above leaves the server
   return coalesce((
     with b as materialized (
       select me.workspace_id as id,
              (me.is_admin or me.is_owner) and public.has_permission(me.workspace_id, 'manageMembers') as links,
              (select r.files or r.linked from public.einvoice_inbox_rights(me.workspace_id) r) as invoices,
-             (select r.sells or r.buys from public.interworkspace_rights(me.workspace_id) r) as orders
+             (select r.sells or r.buys from public.interworkspace_rights(me.workspace_id) r) as orders,
+             public.has_permission(me.workspace_id, 'managePurchases') or public.has_permission(me.workspace_id, 'manageBillingCustomers') as servers
         from public.members me
        where me.user_id = auth.uid() and me.status = 'active')
     select jsonb_agg(jsonb_build_object('workspace_id', b.id, 'failed', (
                select coalesce(jsonb_agg(k.kind order by k.at), '[]'::jsonb)
                  from (values (1, 'requests', true, v_requests), (2, 'joins', true, v_joins),
-                              (3, 'links', b.links, v_links), (4, 'invoices', b.invoices, v_invoices), (5, 'orders', b.orders, v_orders)) k(at, kind, mine, read)
+                              (3, 'links', b.links, v_links), (4, 'invoices', b.invoices, v_invoices), (5, 'orders', b.orders, v_orders),
+                              (6, 'other_servers', b.servers, v_servers)) k(at, kind, mine, read)
                 where k.mine and k.read is null))
              || (select coalesce(jsonb_object_agg(k.kind, coalesce(k.read -> b.id::text, '{"count": 0}'::jsonb)), '{}'::jsonb)
                    from (values ('requests', true, v_requests), ('joins', true, v_joins),
-                                ('links', b.links, v_links), ('invoices', b.invoices, v_invoices), ('orders', b.orders, v_orders)) k(kind, mine, read)
+                                ('links', b.links, v_links), ('invoices', b.invoices, v_invoices), ('orders', b.orders, v_orders),
+                                ('other_servers', b.servers, v_servers)) k(kind, mine, read)
                   where k.mine and k.read is not null)
              order by b.id)
       from b), '[]'::jsonb);

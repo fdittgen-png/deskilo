@@ -203,6 +203,8 @@ const _switches = <WorkspaceFeature>{
   WorkspaceFeature.customerItemCodes,
   // Orders with linked businesses: the link itself is made on the customer and on the supplier.
   WorkspaceFeature.interWorkspaceOrders,
+  // Businesses on other servers: nothing to set up.
+  WorkspaceFeature.businessesOnOtherServers,
 };
 
 Set<WorkspaceFeature> _levelled() => {

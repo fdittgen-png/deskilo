@@ -27,28 +27,44 @@ class WithNewBillingCustomer extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) =>
       builder(MoneyViewData.mayAddBillingCustomer(ref) ? () => _add(context, ref) : null);
 
-  /// Opens the form of a new customer and hands on the one it made, if any.
+  /// Hands on the customer that was made, if any.
   Future<void> _add(BuildContext context, WidgetRef ref) async {
-    final before = await ref.read(billingCustomersProvider(workspaceId).future);
-    final commands = ref.read(billingCustomerCommandProvider);
+    final made = await NewBillingCustomerFlow(ref, workspaceId: workspaceId).add(context);
+    if (made != null && context.mounted) onMade(made);
+  }
+}
+
+/// Makes a new customer of the business [workspaceId], from wherever one is needed.
+class NewBillingCustomerFlow {
+  const NewBillingCustomerFlow(this._ref, {required this.workspaceId});
+
+  final WidgetRef _ref;
+  final String workspaceId;
+
+  /// Opens the form of a new customer of the business, filled in with [start] when the business is known from elsewhere, and
+  /// gives the customer that was made or was here already; null when the form was left.
+  Future<BillingParty?> add(BuildContext context, {BillingPartyDraft? start}) async {
+    final before = await _ref.read(billingCustomersProvider(workspaceId).future);
+    final commands = _ref.read(billingCustomerCommandProvider);
     final groups = await commands.groups.offered(workspaceId);
-    if (!context.mounted) return;
-    final gates = MoneyViewData.gates(ref);
-    final byCode = NewByCode(ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.customer);
+    if (!context.mounted) return null;
+    final gates = MoneyViewData.gates(_ref);
+    final byCode = NewByCode(_ref, workspaceId: workspaceId, kind: NewLinkedRecordKind.customer);
     NewLinkedRecord? linked;
     final here = CustomerHereAlready(
-      ref,
+      _ref,
       workspaceId: workspaceId,
       known: {for (final c in before) if (!c.archived) c.subjectId},
     );
     final saved = await showBillingCustomerSheet(
       context,
       commands: commands,
-      business: (id: workspaceId, country: MoneyViewData.homeCountry(ref), byCode: byCode.ask),
+      from: (kept: null, start: start),
+      business: (id: workspaceId, country: MoneyViewData.homeCountry(_ref), byCode: byCode.ask),
       may: (
         // a new customer is typed here, so there is nobody to hide while filming
         change: true,
-        capacity: MoneyViewData.mayIssueInvoices(ref),
+        capacity: MoneyViewData.mayIssueInvoices(_ref),
         vatLookup: gates.customerLookupOn,
         paymentMethod: gates.salesOrdersOn,
         policies: gates.salesPolicies,
@@ -56,12 +72,12 @@ class WithNewBillingCustomer extends ConsumerWidget {
       ),
       heard: (onStale: (_) {}, onSaved: (_) {}, onLinked: (record) => linked = record, take: here.take),
     );
-    if (!context.mounted) return;
+    if (!context.mounted) return null;
     final taken = saved ? null : await here.settled(context);
-    if ((!saved && taken == null) || !context.mounted) return;
-    ref.invalidate(billingCustomersProvider(workspaceId));
+    if ((!saved && taken == null) || !context.mounted) return null;
+    _ref.invalidate(billingCustomersProvider(workspaceId));
     final known = {for (final c in before) c.subjectId};
-    final after = await ref.read(billingCustomersProvider(workspaceId).future);
+    final after = await _ref.read(billingCustomersProvider(workspaceId).future);
     // the one of a code may have been here before
     final fromCode = linked;
     final made = after
@@ -71,6 +87,6 @@ class WithNewBillingCustomer extends ConsumerWidget {
         })
         .firstOrNull;
     if (fromCode != null && context.mounted) byCode.tell(context, fromCode);
-    if (made != null && context.mounted) onMade(made);
+    return made;
   }
 }

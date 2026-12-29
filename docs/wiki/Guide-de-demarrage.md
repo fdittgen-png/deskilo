@@ -390,6 +390,7 @@ Vous voulez savoir qui appeler pour quoi. Trois personnes peuvent intervenir, et
 - Sur une installation partagée, l’opérateur est en général celui de la plateforme, pas vous.
 - Les administrateurs agissent dans les limites des permissions que le propriétaire leur a données dans la [matrice des rôles](Guide-utilisateur#la-matrice-des-rôles).
 - Quand une section parle de **L’opérateur du serveur**, l’application ne peut pas le faire depuis votre écran.
+- Si vous avez votre propre serveur et qu’une entreprise y veut se connecter à une entreprise sur un autre serveur, il faut d’abord à votre serveur un secret et deux fonctions : [les étapes pour les opérateurs](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (en anglais). Ensuite, l’opérateur de chaque serveur indique l’autre dans [Diagnostic](Guide-utilisateur#diagnostic), sous **Entreprises**. Ce que font alors les entreprises se trouve sous [Se connecter à une entreprise sur un autre serveur](Guide-utilisateur#se-connecter-à-une-entreprise-sur-un-autre-serveur).
 
 **Voir aussi :** [Décider qui peut faire quoi](Guide-utilisateur#la-matrice-des-rôles) · [Permissions de déploiement](Guide-utilisateur#qui-peut-déployer-et-entrer-du-côté-réel)
 
@@ -1105,6 +1106,7 @@ Vous voulez un seul endroit qui dise, pour les principales fonctionnalités, ce 
 | **Déclarations de TVA** | La déclaration périodique. | **Gestion de la TVA** | Administrateur·rice facturation |
 | **Groupes de TVA**, **Versions des taux de TVA**, **TVA selon le client** | Un traitement plus fin de la TVA. | **Gestion de la TVA** | Administrateur·rice facturation |
 | **Commandes avec des entreprises liées** | Un devis ou une commande va à une entreprise liée, qui l’accepte et a sa propre commande (Bêta). | **Commandes clients** chez le vendeur, **Commander auprès des fournisseurs** chez l’acheteur, un lien entre les deux | Propriétaire |
+| **Entreprises sur d'autres serveurs** | Un fournisseur ou un client est connecté à son entreprise sur un autre serveur DesKilo (Bêta). | **Commandes avec des entreprises liées**, l’autre serveur indiqué par l’opérateur | Propriétaire |
 
 *Documents et informations, Exploitation, Intégrations*
 

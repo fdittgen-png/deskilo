@@ -390,6 +390,7 @@ You want to know whom to call for what. Three people can be involved, and the re
 - On a shared installation the operator is usually the platform's, not you.
 - Administrators act within the permissions the owner gave them in the [role matrix](User-Guide#the-role-matrix).
 - If a section says **The server operator**, the app cannot do it from your screen.
+- If you run your own server and a business on it wants to connect with a business on another server, your server first needs one secret and two functions: [the steps for operators](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers). Then the operator of each server names the other one in [Diagnostics](User-Guide#diagnostics), under **Businesses**. What the businesses do after that stands in [Connect with a business on another server](User-Guide#connect-with-a-business-on-another-server).
 
 **See also:** [Decide who may do what](User-Guide#the-role-matrix) · [Deploy permissions](User-Guide#who-may-deploy-and-enter-the-real-side)
 
@@ -1105,6 +1106,7 @@ You want one place that says, for the main features, what members get, what it n
 | **VAT declarations** | The periodic return. | **VAT management** | Billing administrator |
 | **VAT groups**, **VAT rate versions**, **VAT by counterparty** | Finer VAT handling. | **VAT management** | Billing administrator |
 | **Orders with linked businesses** | A quote or an order goes to a linked business, which accepts it and has its own order (Beta). | **Sales orders** at the seller, **Order from suppliers** at the buyer, a link between the two | Owner |
+| **Businesses on other servers** | A supplier or a customer is connected with its business on another DesKilo server (Beta). | **Orders with linked businesses**, the other server named by the operator | Owner |
 
 *Documents & information, Operations, Integrations*
 

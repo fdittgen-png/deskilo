@@ -14,6 +14,12 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 const _languages = ['en', 'fr', 'de', 'es', 'it'];
 
+/// The codes of a refused connection with a business on another server.
+const _otherServerCodes = {
+  DkCode.dkr06, DkCode.dkr07, DkCode.dkr08, DkCode.dkr09, DkCode.dkr10, DkCode.dkr11,
+  DkCode.dkr12, DkCode.dkr13, DkCode.dkr14, DkCode.dkr15, DkCode.dkr16, //
+};
+
 PostgrestException _refused(String code, {String? details}) =>
     PostgrestException(
       message: 'a sentence nobody pinned',
@@ -42,6 +48,21 @@ void main() {
     expect(knownRefusalOf(_refused(DkCode.dki11)), KnownRefusal.creditNoteNothingToRefund);
     // An e-invoicing account another business is connected with.
     expect(knownRefusalOf(_refused(DkCode.dki15)), KnownRefusal.einvoiceAccountTaken);
+  });
+
+  test('a refused connection with a business on another server has a sentence of its own for each reason', () {
+    for (final language in _languages) {
+      final l10n = lookupAppLocalizations(Locale(language));
+      final said = {for (final code in _otherServerCodes) code: knownRefusalText(l10n, _refused(code))};
+      expect(said.values, everyElement(isNotEmpty), reason: language);
+      expect(said.values.toSet(), hasLength(_otherServerCodes.length), reason: language);
+      String? list(String reason) => knownRefusalText(l10n, _refused(DkCode.dks02, details: '{"reason": "$reason"}'));
+      expect(list('server_address'), l10n.refusalLinkedServersAddress, reason: language);
+      expect(list('own_server'), l10n.refusalLinkedServersOwn, reason: language);
+      expect(list('too_many'), l10n.refusalLinkedServersTooMany, reason: language);
+      expect(list('preset'), l10n.refusalChangedMeanwhile, reason: language);
+    }
+    expect(_otherServerCodes.map((code) => knownRefusalOf(_refused(code))), everyElement(KnownRefusal.otherServer));
   });
 
   test('they say what they mean in the five languages', () {

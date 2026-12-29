@@ -714,6 +714,7 @@ Vuole rileggere ciò che ha accettato riguardo ai suoi dati.
 
 - Mostra la data e la versione che ha accettato; una modifica del testo richiede di nuovo la sua accettazione.
 - **Informativa sulla privacy**, subito sotto, apre l'informativa completa online.
+- Il testo dice anche che cosa riceve un altro server quando un’azienda si collega a una di lì: veda [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server).
 
 **Vedi anche:** [Chi può vedere i miei dati](help:user.privacy.visibility)
 

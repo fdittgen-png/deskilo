@@ -486,7 +486,10 @@ enum WorkspaceFeature {
   interWorkspaceOrders,
 
   /// An item says what it is made of, and its page how many can still be made.
-  stockRecipes;
+  stockRecipes,
+
+  /// A supplier or a customer is a business on another server: the two connect by an invitation.
+  businessesOnOtherServers;
 
   /// The key of this feature inside `workspaces.feature_flags`.
   String get dbKey => name;
@@ -525,19 +528,14 @@ Set<WorkspaceFeature> resolveEnabledFeatures(
 
 /// #1063 — the flags a NEW workspace is created with.
 ///
-/// EXPLICIT, every key, rather than an empty object. A stored value is
-/// never reinterpreted; a key absent from a stored map resolves the same
-/// way (#2566, [_unchosenFeatureIsOn]), so the two cannot disagree.
+/// EXPLICIT, every key, rather than an empty object. A stored value is never reinterpreted; a key absent from a stored map
+/// resolves the same way (#2566, [_unchosenFeatureIsOn]), so the two cannot disagree.
 ///
-/// A platform feature is written `false` rather than omitted, so that
-/// "nobody has chosen yet" and "chosen off" stay distinguishable, and so
-/// that a later change to a registry default cannot quietly switch
-/// something on in a space that never asked for it.
+/// A platform feature is written `false` rather than omitted, so that "nobody has chosen yet" and "chosen off" stay
+/// distinguishable, and a later change to a registry default cannot quietly switch something on in a space that never asked.
 ///
-/// #1550 — [withTwin] is the one exception: `environmentPairs` is the
-/// feature that SHOWS a pair, so creating the couple and switching off
-/// the only place it appears as one is the product contradicting
-/// itself. A space created alone still gets it off.
+/// #1550 — [withTwin] is the one exception: `environmentPairs` is the feature that SHOWS a pair, so creating the couple and
+/// switching off the only place it appears as one is the product contradicting itself. A space created alone still gets it off.
 Map<String, bool> defaultFeatureFlagsForNewWorkspace({
   bool withTwin = false,
 }) =>

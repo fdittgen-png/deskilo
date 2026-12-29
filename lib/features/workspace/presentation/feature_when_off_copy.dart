@@ -51,5 +51,6 @@ String? _unseenSentence(AppLocalizations l10n, WorkspaceFeature feature) => swit
       WorkspaceFeature.paymentReminders => l10n.featureWhenOffPaymentReminders,
       WorkspaceFeature.captureProtection => l10n.featureWhenOffCaptureProtection,
       WorkspaceFeature.adminInvoicing => l10n.featureWhenOffAdminInvoicing,
+      WorkspaceFeature.businessesOnOtherServers => l10n.featureWhenOffBusinessesOnOtherServers,
       _ => null,
     };

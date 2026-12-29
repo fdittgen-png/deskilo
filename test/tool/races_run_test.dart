@@ -26,11 +26,15 @@ const _nightly = 'scripts/take_on_volume_check.sh';
 
 /// Runs the runner with [names] in a folder where every script only says which
 /// database it was given; the one called [red] fails. [event] is what started
-/// the run on GitHub. `order` names the scripts as they started and ended.
+/// the run on GitHub. Those in [two] work on two databases, and a script fails
+/// when another holds its database. `order` names the scripts as they started
+/// and ended.
 Future<({StandInRun run, String outputs, List<String> order})> _races({
   List<String> names = const [],
   String red = '',
   String event = 'push',
+  List<String> two = const ['business_exchange_check.sh'],
+  int jobs = 6,
 }) async {
   final tree = Directory.systemTemp.createTempSync('races_');
   addTearDown(() => tree.deleteSync(recursive: true));
@@ -38,17 +42,30 @@ Future<({StandInRun run, String outputs, List<String> order})> _races({
   for (final f in ['races_run.sh', 'lib/db_copies.sh']) {
     File('scripts/$f').copySync('${tree.path}/scripts/$f');
   }
+  final runner = File('${tree.path}/scripts/races_run.sh');
+  runner.writeAsStringSync(
+    runner.readAsStringSync().replaceFirst(
+      RegExp(r"^TWO='.*'$", multiLine: true),
+      "TWO='${two.map((f) => 'scripts/$f').join(' ')}'",
+    ),
+  );
   for (final f in [..._listed(), _nightly]) {
     File('${tree.path}/$f').writeAsStringSync(
       'echo "start $f" >> order; trap \'echo "end $f" >> order\' EXIT; '
-      'echo "on \$1"; echo "${f.endsWith('/$red') ? 'both sessions won' : 'one won'}"; '
+      'for d in "\$@"; do mkdir "in_use_\${d##*/}" || exit 9; done; '
+      '${two.length > 1 ? 'sleep .1; ' : ''}for d in "\$@"; do rmdir "in_use_\${d##*/}"; done; '
+      'echo "on \$1"; echo "with \${2:-none}"; echo "${f.endsWith('/$red') ? 'both sessions won' : 'one won'}"; '
       'exit ${f.endsWith('/$red') ? 1 : 0}\n',
     );
   }
   final outputs = File('${tree.path}/outputs')..createSync();
   final run = await runWithStandIns(
     ['scripts/races_run.sh', localUrl, ...names],
-    environment: {'GITHUB_OUTPUT': outputs.path, 'GITHUB_EVENT_NAME': event},
+    environment: {
+      'GITHUB_OUTPUT': outputs.path,
+      'GITHUB_EVENT_NAME': event,
+      'RACE_JOBS': '$jobs',
+    },
     workingDirectory: tree.path,
   );
   final order = File('${tree.path}/order');
@@ -167,6 +184,38 @@ void main() {
     expect('::group::'.allMatches(run.output), hasLength(1));
     expect(outputs, isEmpty);
   });
+
+  test('a script with two databases gets two copies, also when it is alone', () async {
+    final (:run, outputs: _, order: _) = await _races(
+      names: ['business_exchange_check.sh'],
+    );
+    expect(run.exitCode, 0, reason: run.output);
+    expect(run.output, contains('/test_copy_1\nwith '));
+    expect(run.output, matches(RegExp(r'^with .*/test_copy_2$', multiLine: true)));
+    final (run: other, outputs: _, order: _) = await _races(
+      names: ['stock_transfer_race.sh'],
+    );
+    expect(other.output, contains('with none'));
+  });
+
+  test('scripts that each need two copies never wait for each other for ever', () async {
+    final two = [
+      for (final f in _listed().take(12)) f.split('/').last,
+    ];
+    final (:run, outputs: _, order: _) = await _races(
+      names: [
+        ...two,
+        for (final f in _listed().skip(12).take(6)) f.split('/').last,
+      ],
+      two: two,
+      jobs: 4,
+    );
+    expect(run.exitCode, 0, reason: run.output);
+    expect(
+      RegExp(r'^with .*/test_copy_[1-4]$', multiLine: true).allMatches(run.output),
+      hasLength(two.length),
+    );
+  }, timeout: const Timeout(Duration(seconds: 60)));
 
   test('a name that is no script is refused before anything runs', () async {
     for (final name in ['no_such_race.sh', '../x.sh']) {

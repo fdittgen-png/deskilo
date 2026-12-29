@@ -37,6 +37,18 @@ abstract final class MoneyHelpAnchor {
   /// business gives a supplier, the supplier's request, and the answer.
   static const moneyBillingLink = 'user.money.customers.link';
 
+  /// A supplier or a customer whose business is on another server: what the connection is, who may make it, what is seen.
+  static const moneyOtherServer = 'user.money.customers.other-server';
+
+  /// The invitation to a business on another server: how it is made, sent and taken back.
+  static const moneyOtherServerInvite = 'user.money.customers.other-server.invite';
+
+  /// An invitation from another server, opened: the business behind it, and the own supplier or customer it is.
+  static const moneyOtherServerOpen = 'user.money.customers.other-server.open';
+
+  /// What a person compares, and over which contact, before agreeing to a connection or to new keys.
+  static const moneyOtherServerAgree = 'user.money.customers.other-server.agree';
+
   /// An invoice of a linked business: where it waits, how it is taken over, and what its new account means.
   static const moneyPurchasesLinked = 'user.money.purchases.linked';
   static const moneyBilledToYou = 'user.money.finances.billed';

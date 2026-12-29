@@ -28,9 +28,12 @@ import '../../domain/business_link.dart' show NewLinkedRecordKind;
 import '../../domain/counterpart.dart' show CounterpartSide;
 import '../../domain/linked_details.dart';
 import '../../domain/party_link.dart';
+import '../../domain/remote_link.dart' show RemoteSide;
 import '../../domain/supplier_saved_values.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/supplier_providers.dart';
+import '../other_server/connect_business.dart';
+import '../other_server/remote_link_section.dart' show RemoteLinkSection, remoteLinkShown;
 import 'billing_party_link_texts.dart';
 import 'link_auto_accept_row.dart';
 import 'linked_business_details.dart';
@@ -67,6 +70,16 @@ class PartyLinkCard extends ConsumerWidget {
   /// The supplier the card stands on: its details are compared with those of the linked business. Null on a teacher.
   final Supplier? supplier;
 
+  /// Opens the link with a business on this server: its code, its state, its end.
+  void _manage(BuildContext context) => showTask<void>(
+    context,
+    size: TaskSize.short,
+    // asked again for the same teacher or supplier, the open task is the one shown
+    sessionKey: ('party-link', workspaceId, subjectId),
+    builder: (_) =>
+        _PartyLinkTask(workspaceId: workspaceId, kind: kind, subjectId: subjectId, subjectName: subjectName),
+  );
+
   /// Saves the details [taken] from the linked business in [seen]; the suppliers are read again either way.
   Future<String?> _useTheirs(BuildContext context, WidgetRef ref, Supplier seen, List<DetailDifference> taken) async {
     final l10n = context.l10n;
@@ -97,6 +110,7 @@ class PartyLinkCard extends ConsumerWidget {
     final l10n = context.l10n;
     final links = ref.watch(partyLinksProvider((workspaceId, kind)));
     final live = links.value?.where((l) => l.subjectId == subjectId && l.isLive).firstOrNull;
+    final elsewhere = kind == PartyLinkKind.supplier && remoteLinkShown(ref, workspaceId, subjectId);
     return Card(
       key: ValueKey('party-link-card-$subjectId'),
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [ListTile(
@@ -107,24 +121,32 @@ class PartyLinkCard extends ConsumerWidget {
           retryKey: const ValueKey('party-link-retry'),
           onRetry: () => ref.invalidate(partyLinksProvider((workspaceId, kind))),
           refusal: (error) => billingPartyLinkReadRefusalText(l10n, error),
-          data: (_) => Text(
-            live == null ? l10n.billingCustomerLinkNone : _liveText(context, ref, live),
-            key: const ValueKey('party-link-state'),
-          ),
+          data: (_) => live == null && elsewhere
+              ? const SizedBox.shrink()
+              : Text(
+                  live == null ? l10n.billingCustomerLinkNone : _liveText(context, ref, live),
+                  key: const ValueKey('party-link-state'),
+                ),
         ),
-        trailing: TextButton(
-          key: const ValueKey('party-link-open'),
-          onPressed: () => showTask<void>(
-            context,
-            size: TaskSize.short,
-            // asked again for the same teacher or supplier, the open task is the one shown
-            sessionKey: ('party-link', workspaceId, subjectId),
-            builder: (_) =>
-                _PartyLinkTask(workspaceId: workspaceId, kind: kind, subjectId: subjectId, subjectName: subjectName),
-          ),
-          child: Text(l10n.billingCustomerManage),
-        ),
+        trailing: kind == PartyLinkKind.supplier
+            ? ConnectBusinessButton(
+                key: const ValueKey('party-link-open'),
+                workspaceId: workspaceId,
+                party: (side: RemoteSide.buyer, id: subjectId),
+                linkedHere: live != null,
+                onHere: () => _manage(context),
+              )
+            : TextButton(
+                key: const ValueKey('party-link-open'),
+                onPressed: () => _manage(context),
+                child: Text(l10n.billingCustomerManage),
+              ),
       ),
+        if (kind == PartyLinkKind.supplier)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: RemoteLinkSection(workspaceId: workspaceId, party: (side: RemoteSide.buyer, id: subjectId)),
+          ),
         if ((live, supplier) case (PartyLink(state: BillingPartyLinkState.confirmed, :final id), final mine?))
           Padding(
             padding: const EdgeInsetsDirectional.only(start: AppSpacing.md, end: AppSpacing.md, bottom: AppSpacing.md),

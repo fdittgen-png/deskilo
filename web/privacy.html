@@ -29,7 +29,7 @@
 </head>
 <body>
 <h1>DesKilo Privacy Policy</h1>
-<p><em>Last updated: 2026-11-21 · Contact: fdittgen@gmail.com</em></p>
+<p><em>Last updated: 2026-12-29 · Contact: fdittgen@gmail.com</em></p>
 <p>DesKilo is a booking, community and ledger app for small self-organized spaces, published by Florian Dittgen (Germany). This page says, for each kind of data, what flows, to whom, when, and who decides. DesKilo is free software (AGPL-3.0-or-later): everything below can be checked in the code at <a href="https://github.com/fdittgen-png/deskilo">https://github.com/fdittgen-png/deskilo</a>.</p>
 
 <h2>Who is responsible</h2>
@@ -56,6 +56,7 @@
 <tr><td>Badge credentials (kiosk QR or RFID card)</td><td>Stored on the server <strong>only as SHA-256 hashes</strong>; the raw badge never persists there</td><td>When a badge is issued; checked at the wall tablet</td><td>The space's admins; revocable at any time</td></tr>
 <tr><td>Online payment (amount, provider order id)</td><td>The space's payment provider (PayPal, Stripe, Mollie or Wero), under its own terms. Card details are typed on the provider's pages, never in DesKilo.</td><td>Only when you choose to pay online</td><td>The owner chooses the providers; you choose to pay</td></tr>
 <tr><td>Electronic invoices</td><td>The destination the space configured: a government e-invoicing platform and, where enabled, the customer's own service</td><td>When the space issues an e-invoice</td><td>The space's owner</td></tr>
+<tr><td>A business connected with one on another server</td><td>That server receives the name, country and tax number of the business, the address of its server, whether it is a test business, and the technical ids of the business and its server; later also the orders the two exchange. Before both have agreed, only these details go out: whoever holds an invitation of the business can read them, and an admin who agrees to an invitation sends them to the server it came from. Looking at an invitation tells that server only the address and the technical id of the own server and whether the business is a test business.</td><td>When a business makes an invitation that somebody opens, or looks at or agrees to one itself</td><td>The business: an admin agrees to the connection and can end it at any time. The operators of both servers decide whether their servers work together at all</td></tr>
 <tr><td>Diagnostic trace</td><td>Stays on your device (512 KiB, oldest discarded)</td><td>Only in developer mode</td><td>You: shared only if you export it yourself</td></tr>
 </tbody></table>
 
@@ -93,7 +94,7 @@
 <p>DesKilo is a workplace tool intended for adults and is not directed at children under 16.</p>
 
 <h2>In-app consent</h2>
-<p>Every account accepts this policy inside the app before using it (version <code>2026-10-10</code>; the accepted version and date are stored on the account). A change of the text asks for acceptance again. The same text is readable anytime in <em>Settings → Privacy &amp; data → Your data, your rights</em>, in the in-app help (Privacy) and in the <a href="guide/en.html#user.privacy.consent">online user guide</a>.</p>
+<p>Every account accepts this policy inside the app before using it (version <code>2026-12-29</code>; the accepted version and date are stored on the account). A change of the text asks for acceptance again. The same text is readable anytime in <em>Settings → Privacy &amp; data → Your data, your rights</em>, in the in-app help (Privacy) and in the <a href="guide/en.html#user.privacy.consent">online user guide</a>.</p>
 
 <h2>Changes</h2>
 <p>Changes to this policy are published here (the file's git history is the change log).</p>
