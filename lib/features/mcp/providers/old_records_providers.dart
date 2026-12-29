@@ -22,7 +22,7 @@ final oldRecordsProvider = FutureProvider.autoDispose.family<ServerRead<OldRecor
     final filmed = ref.watch(recordingPrivacyProvider);
     final server = ref.watch(selectedMoveServerProvider);
     ServerRead<OldRecords?> shown(OldRecords? read) =>
-        ServerRead(server, workspaceId, filmed && read != null && read.address.isNotEmpty ? read.shownAt(recordingReference(read.address)) : read);
+        ServerRead(server, workspaceId, filmed ? read?.shownAs(name: recordingName(workspaceId, read.name), address: recordingReference(read.address)) : read);
     try {
       return shown(await server.oldRecords.read(workspaceId));
     } on Object catch (error, st) {
@@ -72,8 +72,9 @@ class OldRecordsCommands {
   /// Says that the file was saved with so many [lines], or null: that it is not needed.
   Future<void> fileDone(OldRecordsRead of, int? lines) => _then(of, (r) => r.fileDone(of.business, lines));
 
-  /// The owner's yes, with the typed [name].
-  Future<void> yes(OldRecordsRead of, String name) => _then(of, (r) => r.answer(of.business, yes: true, name: name));
+  /// The owner's yes, with the typed [name]. While the app is filmed they type the invented one, and the server gets the real one.
+  Future<void> yes(OldRecordsRead of, String name) =>
+      _then(of, (r) => r.answer(of.business, yes: true, name: of.value?.nameToSend(name) ?? name));
 
   /// The owner's no, which also takes a yes back; gives back when the question comes again.
   Future<DateTime?> no(OldRecordsRead of) => _then(of, (r) async => (await r.answer(of.business, yes: false)).asksAt);

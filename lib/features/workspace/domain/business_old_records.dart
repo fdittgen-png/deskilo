@@ -48,6 +48,7 @@ class OldRecords {
     this.people = 0,
     this.fileLines = 0,
     this.fileReady = false,
+    this.realName,
   });
 
   /// The deletion has begun: the server knows nobody of the business any more, only that it is at [address].
@@ -81,6 +82,9 @@ class OldRecords {
   final String address;
   final DateTime? movedAt;
 
+  /// What the server calls the business, where [name] is an invented one; never shown.
+  final String? realName;
+
   /// When the owner is asked, and when the deletion begins once they agreed.
   final DateTime? asksAt;
   final DateTime? goesAt;
@@ -97,8 +101,8 @@ class OldRecords {
   final int fileLines;
   final bool fileReady;
 
-  /// The same at another [address], for a page that is filmed.
-  OldRecords shownAt(String address) => OldRecords(
+  /// The same under another [name] and [address], for a page that is filmed. The real name is kept for the answer of the owner.
+  OldRecords shownAs({required String name, required String address}) => OldRecords(
     state: state,
     name: name,
     address: address,
@@ -111,7 +115,11 @@ class OldRecords {
     people: people,
     fileLines: fileLines,
     fileReady: fileReady,
+    realName: realName ?? this.name,
   );
+
+  /// The name to send for the [typed] one: the real one where the page showed an invented name and the owner typed that.
+  String nameToSend(String typed) => realName != null && typed.trim() == name.trim() ? realName! : typed;
 }
 
 /// The file of the owner: what the old server noted after the last copy.

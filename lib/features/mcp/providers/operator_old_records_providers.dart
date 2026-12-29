@@ -15,7 +15,7 @@ final operatorOldRecordsProvider = FutureProvider.autoDispose<List<OperatorOldRe
     final filmed = ref.watch(recordingPrivacyProvider);
     final moved = await ref.watch(instanceRepositoryProvider).oldRecords();
     if (moved == null || !filmed) return moved;
-    return [for (final m in moved) m.named(recordingName(m.id, m.name), recordingReference(m.livesAt))];
+    return [for (final m in moved) m.named(recordingName(m.id, m.name), recordingReference(m.livesAt), recordingReference)];
   },
   retry: (_, _) => null,
   name: 'operatorOldRecordsProvider',

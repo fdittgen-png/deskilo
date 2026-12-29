@@ -26,7 +26,11 @@ final businessMovedProvider = FutureProvider.family<ServerRead<BusinessMoved?>, 
     try {
       final moved = await server.move.moved(workspaceId);
       if (!filmed || moved == null) return read(moved);
-      return read(moved.shownAs(name: recordingName(moved.address, moved.name), address: recordingReference(moved.address)));
+      return read(moved.shownAs(
+        name: recordingName(moved.address, moved.name),
+        address: recordingReference(moved.address),
+        business: recordingName(workspaceId, moved.business),
+      ));
     } on Object catch (error, st) {
       if (serverErrorCode(error) != PgCode.pgrstFunctionNotFound) rethrow;
       TraceLogger.instance.log(TraceLevel.info, 'instance', 'this server does not tell of moves', error: error, stackTrace: st);

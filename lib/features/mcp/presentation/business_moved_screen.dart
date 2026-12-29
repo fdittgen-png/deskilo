@@ -14,6 +14,8 @@ import '../../../core/help/help_dot.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/privacy/recording_privacy.dart';
+import '../../../core/privacy/recording_providers.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/refusal_text.dart';
@@ -24,6 +26,7 @@ import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/business_move.dart';
 import '../../workspace/domain/move_server_unknown.dart';
+import '../../workspace/domain/workspace.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/ended_access_provider.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -47,6 +50,12 @@ class BusinessMovedScreen extends ConsumerWidget {
     ref.read(lookedIntoProvider.notifier).add(of);
     context.go(kHomeAddress);
   }
+
+  /// The name of the selected business, an invented one while the app is filmed.
+  String _shownName(WidgetRef ref, Workspace? workspace) => switch (workspace) {
+    null => '',
+    Workspace(:final id, :final name) => ref.watch(recordingPrivacyProvider) ? recordingName(id, name) : name,
+  };
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -79,7 +88,7 @@ class BusinessMovedScreen extends ConsumerWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text((here ? workspace?.name : read.value?.value?.business) ?? '', style: Theme.of(context).textTheme.titleLarge),
+                        child: Text(here ? _shownName(ref, workspace) : read.value?.value?.business ?? '', style: Theme.of(context).textTheme.titleLarge),
                       ),
                       HelpDot(l10n.businessMovedTitle, anchor: HelpAnchor.workspaceMoved),
                     ],

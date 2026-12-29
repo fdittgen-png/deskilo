@@ -30,19 +30,28 @@ enum OldRecordsTroubleKind {
 /// What the server noted, as a kind and the names of tables or a code; never words of a record.
 @immutable
 class OldRecordsTrouble {
-  const OldRecordsTrouble(this.kind, [this.what = '']);
+  const OldRecordsTrouble(this.kind, [this.what = '']) : known = true;
+
+  /// A [what] this app does not know: the whole note of the server.
+  const OldRecordsTrouble.unknown(this.what) : kind = OldRecordsTroubleKind.error, known = false;
 
   /// Reads `KIND` or `KIND: NAMES`. A kind this app does not know is an error with the whole note, so the operator can pass it on.
   factory OldRecordsTrouble.fromWire(String note) {
     final cut = note.indexOf(':');
     final kind = OldRecordsTroubleKind.values.asNameMap()[cut < 0 ? note : note.substring(0, cut)];
     return kind == null
-        ? OldRecordsTrouble(OldRecordsTroubleKind.error, note)
+        ? OldRecordsTrouble.unknown(note)
         : OldRecordsTrouble(kind, cut < 0 ? '' : note.substring(cut + 1).trim());
   }
 
   final OldRecordsTroubleKind kind;
   final String what;
+
+  /// Whether this app knows the note; anything can stand in one it does not know, also a name.
+  final bool known;
+
+  /// The same for a page that is filmed: a note this app does not know goes through [hide]. Names of tables and codes are nobody's.
+  OldRecordsTrouble shown(String Function(String text) hide) => known ? this : OldRecordsTrouble.unknown(hide(what));
 }
 
 /// How far the old records of one business are.
@@ -143,8 +152,8 @@ class OperatorOldRecords {
   OperatorOldRecords asked(DateTime at) =>
       OperatorOldRecords(id: id, name: name, livesAt: livesAt, movedAt: movedAt, asksAt: at, rows: rows, files: files);
 
-  /// The same under another [name] and [address], for a page that is filmed.
-  OperatorOldRecords named(String name, String address) => OperatorOldRecords(
+  /// The same under another [name] and at another address, [livesAt], for a page that is filmed; [hide] takes free text.
+  OperatorOldRecords named(String name, String livesAt, String Function(String text) hide) => OperatorOldRecords(
     id: id,
     name: name,
     livesAt: livesAt,
@@ -156,7 +165,8 @@ class OperatorOldRecords {
     beganAt: beganAt,
     rowsGone: rowsGone,
     rowsGoneAt: rowsGoneAt,
-    trouble: trouble,
+    trouble: trouble?.shown(hide),
     doneAt: doneAt,
+    backAtRest: backAtRest,
   );
 }

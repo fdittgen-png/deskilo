@@ -41,7 +41,11 @@ final movedOnServerProvider = FutureProvider.autoDispose.family<ServerRead<Busin
       asked.business,
       !filmed || moved == null
           ? moved
-          : moved.shownAs(name: recordingName(moved.address, moved.name), address: recordingReference(moved.address)),
+          : moved.shownAs(
+              name: recordingName(moved.address, moved.name),
+              address: recordingReference(moved.address),
+              business: recordingName(asked.business, moved.business),
+            ),
     );
   },
   retry: (_, _) => null,

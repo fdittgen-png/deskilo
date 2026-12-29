@@ -167,8 +167,8 @@ class BusinessMoved {
   /// Whether the app can go there by itself.
   bool get canOpen => key.isNotEmpty && server.isNotEmpty;
 
-  /// The same under another [name] and [address], for a page that is filmed: nobody goes to an invented address.
-  BusinessMoved shownAs({required String name, required String address}) => BusinessMoved(
+  /// The same under another [name], [address] and name of the [business], for a page that is filmed: nobody goes to an invented address.
+  BusinessMoved shownAs({required String name, required String address, required String business}) => BusinessMoved(
     name: name,
     address: address,
     country: country,

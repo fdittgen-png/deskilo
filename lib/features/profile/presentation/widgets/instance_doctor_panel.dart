@@ -9,6 +9,7 @@ import '../../../../core/instance/instance_doctor.dart';
 import '../../../../core/instance/instance_security_checks.dart' show heldInEnglish;
 import '../../../../core/instance/management_api.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/privacy/recording_providers.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -72,7 +73,8 @@ class _InstanceDoctorPanelState extends ConsumerState<InstanceDoctorPanel> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final findings = _findings;
+    final filmed = ref.watch(recordingPrivacyProvider);
+    final findings = filmed ? _findings?.map(filmedDoctorFinding).toList() : _findings;
     final problems = [
       ...?findings?.where((f) => f.level == DoctorLevel.alarm),
       ...?findings?.where((f) => f.level == DoctorLevel.warn),

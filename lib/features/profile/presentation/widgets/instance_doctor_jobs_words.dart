@@ -8,7 +8,15 @@ import '../../../../core/i18n/app_format.dart';
 import '../../../../core/instance/doctor_finding.dart';
 import '../../../../core/instance/installation_job_words.dart';
 import '../../../../core/instance/instance_jobs_check.dart';
+import '../../../../core/privacy/recording_privacy.dart';
 import '../../../../l10n/app_localizations.dart';
+
+/// [finding] for a page that is filmed: a business that came back is under an invented name and address. The others name no business.
+DoctorFinding filmedDoctorFinding(DoctorFinding finding) {
+  if (finding.words != DoctorWords.movedBack) return finding;
+  final [name, address, atRest] = finding.facts;
+  return DoctorFinding.typed(finding.level, DoctorWords.movedBack, facts: [recordingName('$name', '$name'), recordingReference('$address'), atRest]);
+}
 
 /// The title of a finding about what the database says of itself: its jobs, or a business that a restored backup brought back.
 String doctorDatabaseTitle(AppLocalizations l10n, DoctorFinding finding) =>
