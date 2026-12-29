@@ -5,7 +5,9 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/data/released_call.dart';
+import '../domain/till_in_returns.dart';
 import '../domain/till_sales_left_out.dart';
+import 'supabase_till_in_returns.dart';
 
 /// Counts the sales the returns leave out: of periods declared before the till stood in returns.
 const _notInReturns = 'till_sales_left_out_v1';
@@ -18,7 +20,7 @@ const _notInBooks = 'till_sales_not_in_books_v1';
 
 /// Reads the count from the server: for the returns, with [books] for a file or a check that reads the books, or with
 /// [documents] for one written from the documents.
-class SupabaseTillSalesLeftOut implements TillSalesLeftOutReader {
+class SupabaseTillSalesLeftOut implements TillSalesCounts {
   const SupabaseTillSalesLeftOut(this._client, {this.books = false, this.documents = false});
 
   final SupabaseClient _client;
@@ -30,10 +32,15 @@ class SupabaseTillSalesLeftOut implements TillSalesLeftOutReader {
   final bool documents;
 
   /// The same server asked about the books.
+  @override
   SupabaseTillSalesLeftOut get ofBooks => SupabaseTillSalesLeftOut(_client, books: true);
 
   /// The same server asked about the documents.
+  @override
   SupabaseTillSalesLeftOut get ofDocuments => SupabaseTillSalesLeftOut(_client, documents: true);
+
+  @override
+  SupabaseTillInReturns get inReturns => SupabaseTillInReturns(_client);
 
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {

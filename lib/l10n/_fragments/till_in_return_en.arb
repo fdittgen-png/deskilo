@@ -1,0 +1,89 @@
+{
+  "@@locale": "en",
+  "tillInReturnSales": "{count, plural, one{{count} sale at the till, {amount} in total, is in here.} other{{count} sales at the till, {amount} in total, are in here.}}",
+  "@tillInReturnSales": {
+    "description": "Beside a VAT return or the French sales report: the sales at the till these figures hold; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillInReturnCorrections": "{count, plural, one{{count} correction at the till, which took back {amount}, is in here.} other{{count} corrections at the till, which took back {amount} in total, are in here.}}",
+  "@tillInReturnCorrections": {
+    "description": "After the sentence about the sales at the till that are in the figures: the corrections that are in them; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillInReturnStored": "{amount} of this return was sold at the till, VAT included.",
+  "@tillInReturnStored": {
+    "description": "On a VAT return that was prepared or declared: how much of its sales came from the till; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillDayNotClosed": "{day}, {till}: not closed. What it sold, {amount}, is in here and not yet in the books.",
+  "@tillDayNotClosed": {
+    "description": "Beside a VAT return or the French sales report: a day of a till nobody closed; day arrives as a full date, till is the name of the till, amount arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "till": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillInReturnUnread": "What the till adds in here could not be read.",
+  "@tillInReturnUnread": {
+    "description": "Where the till's part of a return should stand when it could not be read"
+  },
+  "tillTakeIn": "Take them into the next return",
+  "@tillTakeIn": {
+    "description": "Button under the sentence about the sales at the till a declared VAT return does not hold: the next return corrects them"
+  },
+  "tillTakeInTitle": "Take the sales at the till into the next return?",
+  "@tillTakeInTitle": {
+    "description": "Title of the question before the sales at the till are taken into the next VAT return"
+  },
+  "tillTakeInBody": "This return was declared without these sales and stays as it was declared. The next return will hold them as a correction. Do this only if you have not declared them in another way, for example from the day reports. It cannot be undone.",
+  "@tillTakeInBody": {
+    "description": "What it means to take the sales at the till of a declared VAT return into the next one"
+  },
+  "tillTakenIn": "The next return will hold the sales at the till as a correction.",
+  "@tillTakenIn": {
+    "description": "Said after the sales at the till were taken into the next VAT return"
+  },
+  "frEReportingReceiptBusiness": "{number}: a receipt from the till for a business; take the sale back at the till and make an invoice for it",
+  "@frEReportingReceiptBusiness": {
+    "description": "One entry in the list of documents that stop the French sales report: a receipt of the till for a business",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "frEReportingReceiptCustomerUnknown": "{number}: a receipt from the till for a customer who is recorded neither as a business nor as a private person; record it with the customer",
+  "@frEReportingReceiptCustomerUnknown": {
+    "description": "One entry in the list of documents that stop the French sales report: a receipt of the till for a customer whose kind is not recorded",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  }
+}

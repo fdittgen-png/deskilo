@@ -24956,6 +24956,16 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String frEReportingReceiptBusiness(String number) {
+    return '$number: un recibo de caja para una empresa; anule la venta en caja y haga una factura';
+  }
+
+  @override
+  String frEReportingReceiptCustomerUnknown(String number) {
+    return '$number: un recibo de caja para un cliente que no consta ni como empresa ni como particular; indíquelo en la ficha del cliente';
+  }
+
+  @override
   String get frenchPlatformAddressMissing =>
       'Introduzca la dirección. Se la da su plataforma.';
 
@@ -75864,6 +75874,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillDayNone => 'Todavía no se ha cerrado ningún día.';
 
   @override
+  String tillDayNotClosed(String day, String till, String amount) {
+    return '$day, $till: sin cerrar. Lo vendido ese día, $amount, está incluido aquí y todavía no en los libros.';
+  }
+
+  @override
   String get tillDayOpen => 'Cerrar el día';
 
   @override
@@ -76538,6 +76553,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillGapUnknown => 'no aceptada';
+
+  @override
+  String tillInReturnCorrections(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count correcciones en caja, que devolvieron $amount en total, están incluidas aquí.',
+      one:
+          '$count corrección en caja, que devolvió $amount, está incluida aquí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillInReturnSales(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ventas en caja, $amount en total, están incluidas aquí.',
+      one: '$count venta en caja, $amount en total, está incluida aquí.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillInReturnStored(String amount) {
+    return '$amount de esta declaración se vendieron en caja, IVA incluido.';
+  }
+
+  @override
+  String get tillInReturnUnread =>
+      'No se ha podido leer lo que la caja aporta aquí.';
 
   @override
   String tillItemsCanBeSold(int count) {
@@ -77767,6 +77815,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tillSoldTitle => 'Vendido';
+
+  @override
+  String get tillTakeIn => 'Incluirlas en la próxima declaración';
+
+  @override
+  String get tillTakeInBody =>
+      'Esta declaración se presentó sin estas ventas y queda tal como se presentó. La próxima declaración las incluirá como rectificación. Hágalo solo si no las ha declarado de otra forma, por ejemplo a partir de los informes del día. No se puede deshacer.';
+
+  @override
+  String get tillTakeInTitle =>
+      '¿Incluir las ventas en caja en la próxima declaración?';
+
+  @override
+  String get tillTakenIn =>
+      'La próxima declaración incluirá las ventas en caja como rectificación.';
 
   @override
   String tillTaxIncluded(String amount) {

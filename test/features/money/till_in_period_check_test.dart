@@ -160,6 +160,16 @@ void main() {
     expect(older.asked, ['till_sales_not_in_documents_v1', 'till_sales_left_out_v1']);
   });
 
+  test('an older server has nothing of the till in its returns, and says so without an error', () async {
+    final older = _server({'till_sales_left_out_v1'});
+    expect(await older.returns.inReturns.read((workspaceId: 'w', from: DateTime(2026, 12), to: DateTime(2026, 12, 31))), isNull);
+    expect(await older.returns.inReturns.months('w'), isEmpty);
+    expect(older.asked, ['till_in_returns_v1', 'till_report_months_v1']);
+    final refused = _server({}, refusal: 403, code: 'DKN01');
+    await expectLater(refused.returns.inReturns.months('w'), throwsA(isA<PostgrestException>()));
+    await expectLater(older.returns.inReturns.takeIn('d1'), throwsA(isA<PostgrestException>()), reason: 'an act is never answered as done');
+  });
+
   test('a refusal stays a refusal and is not asked the old way', () async {
     final s = _server(const {}, refusal: 403, code: PgCode.insufficientPrivilege);
     await expectLater(s.reader.read(_december), throwsA(isA<PostgrestException>()));

@@ -1,0 +1,14 @@
+{
+  "@@locale": "es",
+  "tillInReturnSales": "{count, plural, one{{count} venta en caja, {amount} en total, está incluida aquí.} other{{count} ventas en caja, {amount} en total, están incluidas aquí.}}",
+  "tillInReturnCorrections": "{count, plural, one{{count} corrección en caja, que devolvió {amount}, está incluida aquí.} other{{count} correcciones en caja, que devolvieron {amount} en total, están incluidas aquí.}}",
+  "tillInReturnStored": "{amount} de esta declaración se vendieron en caja, IVA incluido.",
+  "tillDayNotClosed": "{day}, {till}: sin cerrar. Lo vendido ese día, {amount}, está incluido aquí y todavía no en los libros.",
+  "tillInReturnUnread": "No se ha podido leer lo que la caja aporta aquí.",
+  "tillTakeIn": "Incluirlas en la próxima declaración",
+  "tillTakeInTitle": "¿Incluir las ventas en caja en la próxima declaración?",
+  "tillTakeInBody": "Esta declaración se presentó sin estas ventas y queda tal como se presentó. La próxima declaración las incluirá como rectificación. Hágalo solo si no las ha declarado de otra forma, por ejemplo a partir de los informes del día. No se puede deshacer.",
+  "tillTakenIn": "La próxima declaración incluirá las ventas en caja como rectificación.",
+  "frEReportingReceiptBusiness": "{number}: un recibo de caja para una empresa; anule la venta en caja y haga una factura",
+  "frEReportingReceiptCustomerUnknown": "{number}: un recibo de caja para un cliente que no consta ni como empresa ni como particular; indíquelo en la ficha del cliente"
+}

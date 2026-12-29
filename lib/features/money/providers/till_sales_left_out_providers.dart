@@ -3,9 +3,11 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/supabase_till_sales_left_out.dart';
+import '../domain/till_in_returns.dart';
 import '../domain/till_sales_left_out.dart';
 import 'credit_providers.dart';
 
+export '../domain/till_in_returns.dart';
 export '../domain/till_sales_left_out.dart';
 
 /// Who counts the till's sales of a period; the Demo counts its own till's.
@@ -13,21 +15,19 @@ final tillSalesLeftOutReaderProvider = Provider<TillSalesLeftOutReader>(
   (ref) => SupabaseTillSalesLeftOut(ref.watch(moneyClientProvider)),
 );
 
-/// Who counts the sales the books do not hold. A reader that is not the server's, such as the Demo's, has no till in its
-/// books and counts every sale for both.
+/// Who counts the sales the books do not hold. A reader that knows one count only gives it for everything.
 @visibleForTesting
 final tillSalesNotInBooksReaderProvider = Provider<TillSalesLeftOutReader>(
   (ref) => switch (ref.watch(tillSalesLeftOutReaderProvider)) {
-    final SupabaseTillSalesLeftOut server => server.ofBooks,
+    final TillSalesCounts counts => counts.ofBooks,
     final other => other,
   },
 );
 
-/// Who counts the sales a file written from the documents does not hold: every one of them. A reader that is not the server's
-/// counts for all alike.
+/// Who counts the sales a file written from the documents does not hold: every one of them.
 final tillSalesNotInDocumentsReaderProvider = Provider<TillSalesLeftOutReader>(
   (ref) => switch (ref.watch(tillSalesLeftOutReaderProvider)) {
-    final SupabaseTillSalesLeftOut server => server.ofDocuments,
+    final TillSalesCounts counts => counts.ofDocuments,
     final other => other,
   },
 );
@@ -48,4 +48,18 @@ final tillSalesNotInBooksProvider = FutureProvider.autoDispose.family<List<TillS
 final tillSalesLeftOutProvider = FutureProvider.autoDispose.family<List<TillSalesLeftOut>, TillSalesPeriod>(
   (ref, period) => ref.watch(tillSalesLeftOutReaderProvider).read(period),
   name: 'tillSalesLeftOutProvider',
+);
+
+/// Who tells what the returns hold of the till; null where nobody does.
+final tillInReturnsReaderProvider = Provider<TillInReturnsReader?>(
+  (ref) => switch (ref.watch(tillSalesLeftOutReaderProvider)) {
+    final TillSalesCounts counts => counts.inReturns,
+    _ => null,
+  },
+);
+
+/// What the returns of a period hold of the till; without an answer where the server does not have it in returns yet.
+final tillInReturnsProvider = FutureProvider.autoDispose.family<({TillInReturns? till}), TillReturnPeriod>(
+  (ref, period) async => (till: await ref.watch(tillInReturnsReaderProvider)?.read(period)),
+  name: 'tillInReturnsProvider',
 );

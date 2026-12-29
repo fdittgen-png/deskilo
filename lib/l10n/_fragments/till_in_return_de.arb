@@ -1,0 +1,14 @@
+{
+  "@@locale": "de",
+  "tillInReturnSales": "{count, plural, one{{count} Verkauf an der Kasse über {amount} ist hier enthalten.} other{{count} Verkäufe an der Kasse, zusammen {amount}, sind hier enthalten.}}",
+  "tillInReturnCorrections": "{count, plural, one{{count} Korrektur an der Kasse, die {amount} zurücknahm, ist hier enthalten.} other{{count} Korrekturen an der Kasse, die zusammen {amount} zurücknahmen, sind hier enthalten.}}",
+  "tillInReturnStored": "{amount} dieser Voranmeldung wurden an der Kasse verkauft, Umsatzsteuer eingeschlossen.",
+  "tillDayNotClosed": "{day}, {till}: nicht abgeschlossen. Der Verkauf dieses Tages, {amount}, ist hier enthalten und noch nicht in den Büchern.",
+  "tillInReturnUnread": "Was die Kasse hier beiträgt, konnte nicht gelesen werden.",
+  "tillTakeIn": "In die nächste Voranmeldung aufnehmen",
+  "tillTakeInTitle": "Die Verkäufe an der Kasse in die nächste Voranmeldung aufnehmen?",
+  "tillTakeInBody": "Diese Voranmeldung wurde ohne diese Verkäufe abgegeben und bleibt, wie sie abgegeben wurde. Die nächste Voranmeldung enthält sie als Berichtigung. Tun Sie das nur, wenn Sie die Verkäufe nicht auf anderem Weg erklärt haben, zum Beispiel aus den Tagesberichten. Es lässt sich nicht rückgängig machen.",
+  "tillTakenIn": "Die nächste Voranmeldung enthält die Verkäufe an der Kasse als Berichtigung.",
+  "frEReportingReceiptBusiness": "{number}: ein Kassenbeleg für ein Unternehmen; nehmen Sie den Verkauf an der Kasse zurück und stellen Sie dafür eine Rechnung aus",
+  "frEReportingReceiptCustomerUnknown": "{number}: ein Kassenbeleg für einen Kunden, der weder als Unternehmen noch als Privatperson erfasst ist; tragen Sie es beim Kunden ein"
+}

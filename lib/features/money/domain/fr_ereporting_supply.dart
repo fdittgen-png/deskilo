@@ -22,6 +22,9 @@ const String _untaxedCategory = 'TNT1';
 /// The category of a service at [percent].
 String frServiceCategory(double percent) => percent > 0 ? _serviceCategory : _untaxedCategory;
 
+/// The category of what the till sold at [percent].
+String frTillCategory({required bool goods, required double percent}) => goods ? _goodsCategory : frServiceCategory(percent);
+
 /// The lines of an invoice that are money and no supply.
 const _moneyKinds = {'payment', 'expense'};
 

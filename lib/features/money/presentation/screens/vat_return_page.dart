@@ -10,6 +10,7 @@
 // a category or a correction lists no sum it cannot hold, and says so.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show Invoice, VatTaxPointAmount;
+import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -21,12 +22,16 @@ import '../../../../core/ui/adaptive/long_task_page.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../workspace/domain/member.dart';
+import '../../../workspace/providers/workspace_providers.dart';
 import '../../domain/vat_return_documents.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/recorded_invoices.dart';
+import '../../providers/till_sales_left_out_providers.dart';
 import '../../providers/vat_declaration_providers.dart';
 import '../vat_tax_point_labels.dart';
 import '../widgets/order_payments_left_out_section.dart';
+import '../widgets/till_in_return_section.dart';
 import '../widgets/till_sales_left_out_section.dart';
 import '../widgets/vat_left_out_section.dart';
 
@@ -43,6 +48,13 @@ class VatReturnPage extends ConsumerStatefulWidget {
 class _VatReturnPageState extends ConsumerState<VatReturnPage> {
   /// The box whose documents are shown.
   final ValueNotifier<String?> _chosen = ValueNotifier(null);
+
+  /// The days of [declaration], as the till is asked about them.
+  TillReturnPeriod _till(VatDeclaration declaration) =>
+      (workspaceId: ref.watch(invoicingBusinessProvider).id, from: declaration.periodStart, to: declaration.periodEnd);
+
+  /// Whether [me] is an owner, alone or with others: only they change what the next return corrects.
+  static bool _owns(Member? me) => me != null && (me.isOwner || me.coOwner == CoOwnerStatus.active);
 
   @override
   void dispose() {
@@ -79,6 +91,13 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
                 issuerSiteId: null,
               ),
             ),
+            TillInReturnSection(period: _till(r.declaration), storedMinor: r.declaration.tillGrossCents),
+            if (r.declaration.isFiled && r.declaration.tillLeftOut && _owns(ref.watch(myMemberProvider).value))
+              TillTakeInButton(
+                declarationId: r.declaration.id,
+                period: _till(r.declaration),
+                onTaken: () => ref.invalidate(vatDeclarationsProvider),
+              ),
             VatLeftOutSection(
               workspaceId: ref.watch(invoicingBusinessProvider).id,
               start: r.declaration.periodStart,

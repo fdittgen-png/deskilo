@@ -1,0 +1,14 @@
+{
+  "@@locale": "it",
+  "tillInReturnSales": "{count, plural, one{{count} vendita alla cassa, {amount} in totale, è compresa qui.} other{{count} vendite alla cassa, {amount} in totale, sono comprese qui.}}",
+  "tillInReturnCorrections": "{count, plural, one{{count} correzione alla cassa, che ha tolto {amount}, è compresa qui.} other{{count} correzioni alla cassa, che hanno tolto {amount} in totale, sono comprese qui.}}",
+  "tillInReturnStored": "{amount} di questa dichiarazione sono stati venduti alla cassa, IVA compresa.",
+  "tillDayNotClosed": "{day}, {till}: non chiusa. Il venduto di quel giorno, {amount}, è compreso qui e non ancora nei libri.",
+  "tillInReturnUnread": "Non è stato possibile leggere quanto la cassa apporta qui.",
+  "tillTakeIn": "Riprenderle nella prossima dichiarazione",
+  "tillTakeInTitle": "Riprendere le vendite alla cassa nella prossima dichiarazione?",
+  "tillTakeInBody": "Questa dichiarazione è stata presentata senza queste vendite e resta com’è. La prossima dichiarazione le conterrà come rettifica. Lo faccia solo se non le ha dichiarate in altro modo, per esempio dai rapporti di giornata. L’operazione non si può annullare.",
+  "tillTakenIn": "La prossima dichiarazione conterrà le vendite alla cassa come rettifica.",
+  "frEReportingReceiptBusiness": "{number}: uno scontrino della cassa per un’azienda; annulli la vendita alla cassa ed emetta una fattura",
+  "frEReportingReceiptCustomerUnknown": "{number}: uno scontrino della cassa per un cliente registrato né come azienda né come privato; lo indichi nella scheda del cliente"
+}
