@@ -50243,6 +50243,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get purchaseOrderUnitPrice => 'Unit price before VAT';
 
   @override
+  String get purchaseOrderVariantGone => 'This variant is no longer in use.';
+
+  @override
+  String get purchaseOrderVariantLater =>
+      'Left open, the variant is asked when the goods arrive.';
+
+  @override
+  String get purchaseOrderVariantOpen => 'Not chosen yet';
+
+  @override
+  String get purchaseOrderVariantUnknown =>
+      'This variant does not belong to the item, or it is no longer in use. Choose another one.';
+
+  @override
   String get purchaseOrderVatRate => 'VAT rate (%)';
 
   @override
@@ -69801,6 +69815,33 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockItemGone => 'This item is no longer in this business.';
+
+  @override
+  String stockItemGroupFinances(String services, String finances) {
+    return 'This group changes what the item is sold for. Only someone who may “$services” and “$finances” can choose it.';
+  }
+
+  @override
+  String stockItemGroupMoved(String group) {
+    return '“$group” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.';
+  }
+
+  @override
+  String stockItemGroupOnly(String values) {
+    return 'Set in the group only: $values';
+  }
+
+  @override
+  String get stockItemGroupRateGone =>
+      'The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.';
+
+  @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name stays in the list of items, not on sale. Open it there to finish it.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Barcode (optional)';
 
   @override
@@ -69838,13 +69879,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemNoVariants => 'This item has no variants.';
 
   @override
+  String get stockItemNotOnSaleYet =>
+      'It is not on sale yet. Save again to finish it.';
+
+  @override
   String get stockItemNothingOnHand => 'None of it is in stock.';
+
+  @override
+  String get stockItemPartComponents => 'what it is made of';
+
+  @override
+  String get stockItemPartGroup => 'group';
 
   @override
   String get stockItemPartHome => 'home place';
 
   @override
   String get stockItemPartItem => 'the new item';
+
+  @override
+  String get stockItemPartOnSale => 'that it is for sale';
 
   @override
   String get stockItemPartSaleUnit => 'sale unit';
@@ -69855,6 +69909,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stockItemPartSettings =>
       'unit, barcode, and whether you sell or buy it';
+
+  @override
+  String get stockItemPartVariants => 'sizes and colours';
 
   @override
   String get stockItemPlacesTitle => 'Where it is';
@@ -69893,6 +69950,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'Stock has moved since $date, so the unit stays.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Made of other items';
+
+  @override
+  String get stockItemUseKeep => 'I keep it in stock';
+
+  @override
+  String get stockItemUseLots => 'It has batches or a best-before date';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'When you save, it is an ordinary item again, with stock of its own.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'When you save, no stock is kept of it any more.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'When you save, batches and dates are no longer asked for.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'When you save, its packs and their codes are removed.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'When you save, its sizes and colours are removed. One that has stock cannot be removed.';
+
+  @override
+  String get stockItemUsePacks => 'In boxes or packs';
+
+  @override
+  String get stockItemUseVariants => 'In sizes or colours';
+
+  @override
+  String get stockItemUsesTitle => 'What do you do with it?';
 
   @override
   String get stockItemsEmpty =>
@@ -70448,6 +70543,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'Nothing is left to put away.';
+
+  @override
+  String stockPutAwayOrdered(String variant) {
+    return 'Ordered: $variant';
+  }
 
   @override
   String get stockPutAwayOwnPlaces => 'Each item into its own place';

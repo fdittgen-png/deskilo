@@ -3118,6 +3118,7 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 - Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
 - Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
 - La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA, ou taxe comprise si l’entreprise n’est pas assujettie à la TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
+- **La variante commandée.** Si un article existe en plusieurs couleurs ou tailles, la ligne demande laquelle vous voulez ; la commande, sa page imprimée et la réception l’indiquent. À l’arrivée, le formulaire part de la variante commandée ; choisissez-en une autre si autre chose est arrivé, la commande ne change pas. Avec une entreprise liée, la variante est transmise : si le fournisseur en choisit une autre, votre accord est demandé, et s’il n’a pas de code pour la vôtre, il la choisit avant de confirmer.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
 - Une facture enregistrée pour la commande figure sur sa page avec son numéro, son état et son montant, tout comme un avoir. Touchez-la pour l’ouvrir ; **Retour** ramène à la commande. Une facture retirée n’est pas nommée.
@@ -4916,6 +4917,18 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 - **Je vends cet article** le propose sur une facture, un devis et une commande client, et à la caisse. Désactivez-le pour ce que vous consommez vous-même : le formulaire ne demande alors aucun prix, et la liste indique **Non vendu**. Un prix déjà saisi est conservé et réapparaît quand vous le réactivez.
 - **J’achète cet article** le propose sur un bon de commande et sur une facture fournisseur.
 - Une ligne qui contient déjà l’article le garde et indique **N’est plus vendu** ou **N’est plus acheté**. Rien de ce que vous avez écrit ne change.
+
+**Qu’en faites-vous ?** Sous ces champs, chaque usage de l’article a un interrupteur. Un usage que vous activez ouvre ses champs dans le même formulaire.
+
+- **Je le garde en stock** : sa place habituelle.
+- **Il a des lots ou une date limite** : par lot ou par date, et la durée de conservation.
+- **En cartons ou en paquets** : chaque paquet avec sa quantité, son prix et son code.
+- **En tailles ou en couleurs** : une ligne par taille ou couleur.
+- **Composé d’autres articles** : ce qui entre dedans, et combien.
+
+**Le groupe.** Choisissez le **Groupe** de l’article : ce que dit le groupe va dans les champs, c’est-à-dire la façon de distinguer la marchandise, la durée de conservation, l’unité, le taux de TVA, l’unité de vente et, pour un nouvel article, son emplacement habituel. Si le groupe ne dit rien, le groupe au-dessus compte. Sous un tel champ figure **Du groupe Boissons**. Si vous changez la valeur, la ligne dit **Valeur propre** ; **Utiliser la valeur du groupe** y revient. Ce que vous avez saisi avant de choisir le groupe reste. Ce que le groupe apporte sans champ dans ce formulaire est indiqué sous lui.
+
+**Enregistrer** enregistre le tout. Un nouvel article avec d’autres usages est mis en vente en dernier. Si une partie est refusée, le formulaire la nomme et dit ce qui est déjà enregistré ; **Enregistrer** reprend à cet endroit. Si vous fermez le formulaire avant, l’article reste dans la liste, sans être en vente. Un usage désactivé dit ce que l’enregistrement retire.
 
 **Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.
 

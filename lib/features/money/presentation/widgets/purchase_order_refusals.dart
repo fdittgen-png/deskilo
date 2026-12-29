@@ -13,6 +13,7 @@ FieldErrors purchaseOrderRefusedFields(AppLocalizations l10n, Object error) {
   final i = refused?.line;
   return switch (refused?.field) {
     PurchaseOrderRefusedField.item => {'item-$i': l10n.masterDataUnlisted},
+    PurchaseOrderRefusedField.variant => {'variant-$i': l10n.purchaseOrderVariantUnknown},
     PurchaseOrderRefusedField.description => {'desc-$i': l10n.purchaseOrderNeedsDescription},
     PurchaseOrderRefusedField.quantity => {'qty-$i': l10n.purchaseOrderNeedsQuantity},
     PurchaseOrderRefusedField.price => {'price-$i': l10n.purchaseOrderNeedsPrice},

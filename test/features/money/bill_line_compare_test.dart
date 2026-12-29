@@ -72,6 +72,37 @@ void main() {
       expect(compared.matches, isTrue);
     });
 
+    test('two variants of one item: the bill names each, and each is compared with its own line', () {
+      PurchaseOrderLine shirt(int no, String variant, double quantity) => PurchaseOrderLine(
+        lineNo: no,
+        description: 'Shirt',
+        variant: variant,
+        serviceId: 'shirt',
+        quantity: quantity,
+        unitPriceCents: 1000,
+        receivedQuantity: orderQuantityOf(quantity),
+      );
+      final of = OrderBills(
+        order: PurchaseOrder(
+          id: 'o-1',
+          reference: 'PO-1',
+          supplierId: 'sup-1',
+          supplierName: 'Atelier Plume',
+          state: PurchaseOrderState.received,
+          currency: 'EUR',
+          revision: 1,
+          lines: [shirt(1, 'Colour: Red', 2), shirt(2, 'Colour: Blue', 3)],
+        ),
+        receipts: const [],
+        bills: const [],
+      );
+      final lines = billLinesOf(of, useOf: use);
+      expect([for (final l in lines) l.description], ['Shirt · Colour: Red', 'Shirt · Colour: Blue']);
+      final compared = compareBill(of: of, billCurrency: 'EUR', proposed: [for (final l in lines) MatchBillLine.ofDraft(l)]);
+      expect([for (final c in compared.lines) (c.line.lineNo, c.proposed.text)], [(1, '2'), (2, '3')]);
+      expect(compared.matches, isTrue);
+    });
+
     test('6 of 8 delivered at 25.00 starts at 150.00 net, and what did not arrive is left out', () {
       final lines = billLinesOf(_threeLines(received: const [6, 0, 0]), useOf: use);
       expect(lines.single.grossCents - lines.single.taxCents!, 15000);

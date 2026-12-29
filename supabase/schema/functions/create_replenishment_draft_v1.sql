@@ -71,6 +71,7 @@ begin
     v_lead := greatest(v_lead, v_m.lead_days);
     v_lines := v_lines || jsonb_build_array(jsonb_build_object(
       'service_id', v_item,
+      'variant_id', (select x.id from public.item_variants x where x.id = coalesce(v_variant, v_m.variant_id) and x.item_id = v_item and x.active),
       'description', coalesce(nullif(btrim(v_m.purchase_description), ''), v_m.article_ref || ' ' || v_name),
       'quantity', v_quantity::text,
       'unit', coalesce(public.supplier_mapping_unit(p_workspace_id, v_item, v_m.purchase_unit), v_unit),

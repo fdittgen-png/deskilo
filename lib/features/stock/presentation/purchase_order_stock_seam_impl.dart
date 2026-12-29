@@ -120,7 +120,7 @@ class StockPurchaseOrderSeam implements PurchaseOrderStockSeam {
         if (l.remaining > ExactQuantity.zero)
           DeliveredLineProgress(
             lineNo: l.lineNo,
-            description: l.description,
+            description: l.text,
             unit: l.unit,
             serviceId: l.serviceId,
             received: l.remaining,

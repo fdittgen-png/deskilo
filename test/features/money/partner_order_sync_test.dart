@@ -119,6 +119,15 @@ void main() {
     expect(CounterpartTerms.fromJson(const {'currency': 'EUR'}).lines, isEmpty);
   });
 
+  test('a line that names a variant is read with it, once', () {
+    String read(String text) => CounterpartTerms.fromJson({
+      'currency': 'EUR',
+      'lines': [{'id': '1', 'description': text, 'variant': 'Colour: Red', 'quantity': '2'}],
+    }).lines.single.description;
+    expect(read('Shirt'), 'Shirt · Colour: Red');
+    expect(read('Shirt · Colour: Red'), 'Shirt · Colour: Red');
+  });
+
   test('theirs is taken and mine is sent only where the server would do it', () {
     (bool, bool) offers(CounterpartSync s) => (s.canTake, s.canSend);
     expect(offers(_differs('terms')), (true, true));

@@ -8,6 +8,7 @@ import 'package:meta/meta.dart';
 import 'counterpart_shipment.dart';
 import 'counterpart_sync.dart';
 import 'link_auto_accept.dart';
+import 'order_line_variant.dart';
 
 export 'counterpart_shipment.dart';
 export 'counterpart_sync.dart';
@@ -85,7 +86,8 @@ class CounterpartLine {
     final r = JsonReader.of(json, context: 'counterparts_v1 line');
     return CounterpartLine(
       id: r.string('id'),
-      description: r.stringOr('description'),
+      // the variant stands beside the text: whoever reads the line reads both
+      description: withVariantName(r.stringOr('description'), r.stringOr('variant')),
       quantity: num.parse('${r.raw('quantity')}'),
       unitPriceCents: r.intOrNull('unit_price_cents') ?? 0,
       priced: r.intOrNull('unit_price_cents') != null,
