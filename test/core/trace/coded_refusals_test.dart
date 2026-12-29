@@ -17,7 +17,8 @@ const _languages = ['en', 'fr', 'de', 'es', 'it'];
 /// The codes of a refused connection with a business on another server.
 const _otherServerCodes = {
   DkCode.dkr06, DkCode.dkr07, DkCode.dkr08, DkCode.dkr09, DkCode.dkr10, DkCode.dkr11,
-  DkCode.dkr12, DkCode.dkr13, DkCode.dkr14, DkCode.dkr15, DkCode.dkr16, //
+  DkCode.dkr12, DkCode.dkr13, DkCode.dkr14, DkCode.dkr15, DkCode.dkr16, DkCode.dkr17,
+  DkCode.dkr18, DkCode.dkr19, DkCode.dkr20, DkCode.dkr21, DkCode.dkr22, DkCode.dkr23, //
 };
 
 PostgrestException _refused(String code, {String? details}) =>

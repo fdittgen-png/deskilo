@@ -321,13 +321,13 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
         l10n.attentionSessionsWithoutTeacher(item.count),
       AttentionAction.receiveTransfers =>
         l10n.attentionReceiveTransfers(item.count),
-      AttentionAction.answerRightsRequests =>
-        l10n.attentionAnswerRightsRequests(item.count),
-      AttentionAction.answerLinkRequests =>
-        l10n.attentionAnswerLinkRequests(item.count),
+      AttentionAction.answerRightsRequests => l10n.attentionAnswerRightsRequests(item.count),
+      AttentionAction.answerLinkRequests => l10n.attentionAnswerLinkRequests(item.count),
       AttentionAction.takeOutOfGroup => leaverSentence(l10n, item.leaver, ''),
       AttentionAction.agreeToOtherServer => l10n.attentionOtherServerAgree,
       AttentionAction.checkOtherServerMessage => l10n.attentionOtherServerMessage,
+      AttentionAction.answerOtherServerOrder => l10n.attentionOtherServerOrder(item.business),
+      AttentionAction.checkOtherServerOrder => l10n.attentionOtherServerOrderCheck(item.business),
       AttentionAction.renewAssistantAccess =>
         l10n.attentionRenewAssistantAccess,
       AttentionAction.takeOfferedPlaces =>
@@ -413,8 +413,8 @@ const _yourParts = {
 /// The rentals to invoice, which say what could not be read in a sentence of their own.
 const _rentalParts = {'rentals'};
 
-/// The connections with businesses on other servers, of suppliers and of customers: one sentence for both.
-const _otherServerParts = {'otherServers', 'otherServerCustomers'};
+/// What goes on with businesses on other servers, of suppliers, customers and orders: one sentence for all.
+const _otherServerParts = {'otherServers', 'otherServerCustomers', 'otherServerOrders'};
 
 /// The sentence of a row saying that [part] could not be read.
 String _unreadTitle(AppLocalizations l10n, String part) =>
@@ -486,6 +486,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.answerLinkRequests => '/settings/customer-links',
       AttentionAction.takeOutOfGroup => '/workspace-settings',
       AttentionAction.agreeToOtherServer || AttentionAction.checkOtherServerMessage => '/settings/customer-links',
+      AttentionAction.answerOtherServerOrder || AttentionAction.checkOtherServerOrder => Routes.moneyOrders,
       AttentionAction.renewAssistantAccess => '/assistants/connect',
       AttentionAction.takeOfferedPlaces => Routes.sessionBooking,
       AttentionAction.checkLostBookings => Routes.reserve,

@@ -3799,7 +3799,7 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 
 Un Suo fornitore o cliente usa anch’esso DesKilo, ma su un altro server. Lei collega le due aziende: ognuna conferma chi è l’altra e su quale server lavora.
 
-> **Attenzione** È in prova. Gli ordini non passano ancora tra le due: arriva con la prossima parte. Fino ad allora li invii come oggi.
+> **Attenzione** È in prova. Gli ordini e le loro risposte passano tra i due server, veda [Che cosa passa tra due server](help:user.money.customers.other-server.exchange). Consegne, fatture e pagamenti non ancora: li gestisca come oggi.
 
 **Passaggi**
 
@@ -3811,11 +3811,11 @@ Un Suo fornitore o cliente usa anch’esso DesKilo, ma su un altro server. Lei c
 **Da sapere**
 
 - **Chi può farlo.** Creare e aprire un invito richiede il diritto **Registrare le fatture dei fornitori** per un fornitore e **Gestire i clienti fatturati** per un cliente. Solo un admin dell’azienda può acconsentire.
-- **Che cosa vede l’altra azienda.** Il nome, il paese e il codice fiscale della Sua azienda, l’indirizzo del Suo server e se è un’azienda reale o di prova. Nient’altro della Sua azienda.
+- **Che cosa vede l’altra azienda.** Il nome, il paese e il codice fiscale della Sua azienda, l’indirizzo del Suo server e se è un’azienda reale o di prova. Finché Lei non le invia un ordine, nient’altro della Sua azienda.
 - Un’azienda reale si collega solo a un’azienda reale, una di prova solo a una di prova.
 - Per un’azienda sul Suo stesso server scelga **Su questo server** e [lavori con un’azienda collegata](help:user.money.customers.link).
 
-**Vedere anche:** [Invitare un’azienda su un altro server](help:user.money.customers.other-server.invite) · [Aprire un invito](help:user.money.customers.other-server.open) · [Guarda e acconsenti](help:user.money.customers.other-server.agree) · [Sospendere, rinnovare o terminare un collegamento](help:user.money.customers.other-server.state)
+**Vedere anche:** [Invitare un’azienda su un altro server](help:user.money.customers.other-server.invite) · [Aprire un invito](help:user.money.customers.other-server.open) · [Guarda e acconsenti](help:user.money.customers.other-server.agree) · [Sospendere, rinnovare o terminare un collegamento](help:user.money.customers.other-server.state) · [Ordinare a un fornitore su un altro server](help:user.money.customers.other-server.order) · [Rispondere a un ordine da un altro server](help:user.money.customers.other-server.order-answer)
 
 ### Invitare un’azienda su un altro server
 
@@ -3899,7 +3899,7 @@ Il fornitore o il cliente mostra a che punto è il collegamento con l’altro se
 
 1. Per fermarsi un po’, scelga **Sospendi**. **Riprendi** lo rimette in funzione.
 2. Per avere nuove chiavi, scelga **Rinnova le chiavi** e mandi il nuovo invito come il primo. L’altra azienda lo apre, ed entrambe acconsentono di nuovo. Fino ad allora valgono le chiavi di prima.
-3. Per chiudere del tutto, scelga **Termina il collegamento** e confermi. L’altra azienda viene avvisata. Il Suo fornitore o cliente e tutti i documenti restano.
+3. Per chiudere del tutto, scelga **Termina il collegamento** e confermi. L’altra azienda viene avvisata. Il Suo fornitore o cliente e tutti i documenti restano. Che cosa succede agli ordini in viaggio: [Che cosa passa tra due server](help:user.money.customers.other-server.exchange).
 
 **Da sapere**
 
@@ -3908,7 +3908,140 @@ Il fornitore o il cliente mostra a che punto è il collegamento con l’altro se
 - **Un messaggio non è arrivato.** Se l’altro server tace a lungo, il messaggio viene inviato di nuovo da solo: chieda all’azienda se il suo server funziona. Se l’altro server non ha accettato il messaggio, chieda all’azienda di guardarlo con il suo gestore; nuove chiavi spesso aiutano.
 - **Sospendi** e **Termina il collegamento** funzionano anche dopo che **Aziende su altri server** è stata disattivata.
 
-**Vedere anche:** [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server)
+**Vedere anche:** [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server) · [Che cosa passa tra due server](help:user.money.customers.other-server.exchange)
+
+### Ordinare a un fornitore su un altro server
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei invia un ordine direttamente al server del Suo fornitore. Lì arriva come ordine, e nessuno lo scrive una seconda volta.
+
+Il fornitore è [collegato](help:user.money.customers.other-server), ed entrambe le aziende hanno attivato **Aziende su altri server** in [Funzionalità](app:/features). Lei usa inoltre **Ordinare ai fornitori**, il fornitore **Ordini clienti**. Le serve il diritto **Registrare le fatture dei fornitori**.
+
+**Passaggi**
+
+1. Scriva l’ordine come sempre e apra la bozza in [Ordini di acquisto](app:/money/purchase-orders).
+2. Scelga **Invia al server del fornitore**. L’ordine ora è **Inviato**, e il suo contenuto è fissato.
+3. Legga sull’ordine come prosegue: prima **In attesa di consegna**, poi **Ricevuto**.
+4. Attenda che dica **Confermato**. Ricevuto non significa accettato: l’ordine vale quando il fornitore lo conferma.
+
+**Da sapere**
+
+- **Che cosa riceve l’altro server.** Il numero dell’ordine e il giorno per cui lo desidera, ogni riga con testo, codice articolo, quantità, unità, prezzo netto e aliquota IVA, e il nome e l’indirizzo della Sua azienda. Nulla del Suo magazzino né delle Sue note.
+- **Una sola strada alla volta.** Un ordine andato al server del fornitore non va anche per e-mail. Se un’e-mail dell’ordine potrebbe essere in viaggio, dica prima se è arrivata. Dopo un rifiuto o un ritiro sceglie di nuovo la strada.
+- **Quando non può inviare.** Entrambe le parti devono avere accettato il collegamento, che non deve essere sospeso; la pagina lo dice. Un ordine ha da 1 a 100 righe, nella valuta in cui il fornitore accetta ordini.
+
+**Vedere anche:** [A che punto è un ordine verso un altro server](help:user.money.customers.other-server.order-state) · [Quando un ordine dice Da controllare](help:user.money.customers.other-server.order-check) · [Che cosa passa tra due server](help:user.money.customers.other-server.exchange)
+
+### A che punto è un ordine verso un altro server
+
+**Destinatari:** Amministratore · Proprietario
+
+Il Suo ordine dice a che punto è sul server del fornitore e da quando. Nell’elenco degli ordini di acquisto lo legge sotto **Server**.
+
+| Dice | Che cosa significa |
+|---|---|
+| **In attesa di consegna** | L’ordine è in viaggio verso il server del fornitore. |
+| **Ricevuto** | Il server del fornitore lo ha. Nessuno lo ha ancora accettato. |
+| **Confermato** | Il fornitore accetta l’ordine così come Lei lo ha inviato. L’ordine vale. |
+| **Rifiutato** | Il fornitore non lo accetta; il motivo è scritto accanto. L’ordine è di nuovo una bozza. |
+| **Ritiro in corso** | Lei lo ritira, e il server del fornitore non ha ancora risposto. |
+| **Ritirato** | Il fornitore non ha più l’ordine. È di nuovo una bozza. |
+| **Da controllare** | Qualcuno deve guardarlo, veda [Quando un ordine dice Da controllare](help:user.money.customers.other-server.order-check). |
+
+**Passaggi**
+
+1. Per ritirare un ordine che nessuno ha confermato, scelga **Ritira l'ordine** e confermi. Il fornitore può confermarlo prima che questo arrivi: allora l’ordine vale e dice **Confermato**.
+2. Se il fornitore ha rifiutato, legga il motivo, modifichi la bozza e scelga ancora **Invia al server del fornitore**. Può anche inviarlo in altro modo.
+3. Se il fornitore ha confermato, guardi sotto **Che cosa è stato scelto**: per ogni riga che il server del fornitore non ha saputo riconoscere dice quale articolo ha scelto il fornitore, oppure che la riga è venduta come scritta.
+
+**Da sapere**
+
+- **Che cosa è stato scelto** manca quando ogni riga era chiara.
+- Un ordine confermato non si può più ritirare. Se lo annulla, avvisi Lei il fornitore.
+- **Nella demo,** con lo sguardo di **Proprietario**, gli ordini di acquisto alla torrefazione mostrano la maggior parte di questi stati.
+
+**Vedere anche:** [Ordinare a un fornitore su un altro server](help:user.money.customers.other-server.order) · [Rispondere a un ordine da un altro server](help:user.money.customers.other-server.order-answer) · [Quando un ordine dice Da controllare](help:user.money.customers.other-server.order-check)
+
+### Rispondere a un ordine da un altro server
+
+**Destinatari:** Amministratore · Proprietario
+
+Un cliente su un altro server ha ordinato da Lei. L’ordine è già una bozza tra i Suoi ordini clienti; Lei lo conferma o lo rifiuta.
+
+Le serve il diritto **Emettere fatture e riconciliare pagamenti**, e **Ordini clienti** e **Aziende su altri server** attivati in [Funzionalità](app:/features).
+
+**Passaggi**
+
+1. Apra l’ordine da [Cosa la aspetta](app:/attention), dove c’è scritto **Rispondere all'ordine di …**, o da [Ordini clienti](app:/money/orders), dove c’è scritto **Attende la Sua risposta**. Dice chi lo ha inviato e quando.
+2. Una riga che il Suo server non ha saputo riconoscere dice perché: nessun articolo ha il codice, ne corrispondono diversi, manca la variante, o l’unità non è conosciuta qui. Scelga **Scegli** accanto alla riga.
+3. Cerchi l’articolo inteso e indichi la sua variante se ne ha, oppure scelga **Vendi come scritto**.
+4. Quando nessuna riga è più aperta, scelga **Conferma l'ordine**. L’acquirente legge che vale e che cosa ha scelto Lei.
+5. Se non accetta l’ordine, scelga **Rifiuta** e scriva **Perché rifiuta**. L’acquirente legge il motivo, e la bozza qui scompare.
+
+**Da sapere**
+
+- **Dove va la merce.** L'ordine indica **Consegnare a** con l'indirizzo dell'acquirente. La bozza non lo riprende da sola: lo inserisca lì se consegna.
+- **Lei conferma ciò che è stato ordinato.** Testo, quantità e prezzo restano come li ha inviati l’acquirente, senza sconto e senza i supplementi che DesKilo altrimenti aggiunge da solo. Se deve valere altro, rifiuti e dica che cosa può offrire.
+- **Vendi come scritto** non lega la riga a nessun Suo articolo; il Suo magazzino quindi non la conta.
+- **Ritirato.** Se l’acquirente ritira l’ordine prima della Sua risposta, la bozza scompare da sola. Dopo la conferma nessuna delle due parti può modificare l’ordine finché dura il collegamento.
+- **Nella demo,** con lo sguardo di **Proprietario**, un ordine di Atelier Lumi attende tra gli ordini clienti, con una riga da scegliere.
+
+**Vedere anche:** [A che punto è un ordine verso un altro server](help:user.money.customers.other-server.order-state) · [Quando un ordine dice Da controllare](help:user.money.customers.other-server.order-check) · [Che cosa passa tra due server](help:user.money.customers.other-server.exchange)
+
+### Quando un ordine dice Da controllare
+
+**Destinatari:** Amministratore · Proprietario
+
+È successo qualcosa che nessun server può decidere per Lei. L’ordine dice perché, e [Cosa la aspetta](app:/attention) lo elenca come **Controllare l'ordine con …**.
+
+| Che cosa è successo | Che cosa fa Lei |
+|---|---|
+| I due server hanno ordini diversi con lo stesso nome. | Confronti le righe con l’altra azienda e concordate quale vale. |
+| È arrivata una risposta che non corrisponde all’ordine. Nulla è stato cambiato. | Chieda all’altra azienda che cosa risulta da loro. |
+| Il collegamento è terminato mentre l’ordine era in viaggio. | Chieda all’altra azienda se ha l’ordine prima di inviare di nuovo. |
+| L’ordine era confermato e poi è stato annullato qui. | Avvisi l’altra azienda: non lo viene a sapere da sola. |
+| L’altra azienda al momento non accetta ordini da altri server. | Chieda di attivarlo, oppure invii l’ordine in altro modo. |
+| Il fornitore accetta ordini in un’altra valuta. | Cambi la valuta, oppure invii l’ordine in altro modo. |
+| L’altro server accetta meno righe. | Divida l’ordine in più ordini. |
+| Il server del fornitore non ha potuto farne una bozza. | Chieda al fornitore che cosa manca, poi lo invii di nuovo. |
+| Una parte è un’azienda reale e l’altra di prova. | Si colleghi con la parte giusta dell’altra azienda. |
+| L’altro server non ha potuto leggere il messaggio. | Chieda ai due gestori di confrontare le versioni e intanto chiarisca l’ordine direttamente. |
+
+**Passaggi**
+
+1. Apra l’ordine e legga la frase sotto **Da controllare**.
+2. Risolva la questione come dice la tabella.
+3. Scelga **L'ho controllato**. L’ordine esce allora da **Cosa la aspetta**; nient’altro cambia.
+
+**Da sapere**
+
+- **Il server del fornitore non lo ha accettato.** L’ordine è allora di nuovo una bozza: lo modifichi e lo invii ancora, oppure lo invii in altro modo.
+- **Il collegamento è terminato.** Un ordine mai partito è di nuovo una bozza; uno già partito resta **Inviato**. Dal fornitore la bozza resta: si può confermare o scartare come sempre, ma l’acquirente non lo viene a sapere da solo.
+
+**Vedere anche:** [A che punto è un ordine verso un altro server](help:user.money.customers.other-server.order-state) · [Rispondere a un ordine da un altro server](help:user.money.customers.other-server.order-answer) · [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server)
+
+### Che cosa passa tra due server
+
+**Destinatari:** Amministratore · Proprietario
+
+Due aziende collegate su server diversi si scambiano ordini, ma non ancora tutto ciò che ne segue. Il resto lo fa come finora.
+
+| Che cosa | Tra due server |
+|---|---|
+| Un ordine di acquisto | Va al fornitore; l’acquirente può ritirarlo finché non è confermato. |
+| La risposta del fornitore | Va all’acquirente: confermato, oppure rifiutato con il motivo. |
+| La modifica o l’annullamento di un ordine confermato | Non passa. Vi accordiate direttamente; chi annulla avvisa l’altra parte. |
+| Preventivi, consegne, fatture, note di credito e pagamenti | Non passano ancora. Li invii e li registri come oggi. |
+
+**Da sapere**
+
+- **In pausa.** Non passa nulla, in nessuna direzione. Un ordine o una risposta in viaggio attende e parte dopo **Riprendi**. Nel frattempo un nuovo ordine può andare per e-mail.
+- **Terminato.** Gli ordini a cui nessuno aveva risposto dicono **Da controllare** da entrambe le parti. Gli ordini confermati restano come sono.
+- **L’altro server tace.** Il messaggio viene inviato di nuovo da solo. Non serve inviare l’ordine una seconda volta.
+- **Disattivato.** Senza **Aziende su altri server** non parte né arriva più alcun ordine. A un ordine in corso si può ancora rispondere, o ritirarlo, nella sua pagina.
+
+**Vedere anche:** [Ordinare a un fornitore su un altro server](help:user.money.customers.other-server.order) · [Rispondere a un ordine da un altro server](help:user.money.customers.other-server.order-answer) · [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server)
 
 ### Inviare una fattura direttamente a un’azienda collegata
 
@@ -4371,7 +4504,7 @@ Le due aziende sono collegate in entrambe le direzioni: una è il cliente, l’a
 - **Un’azienda reale e un’azienda di prova** non si scambiano nulla, in nessuna direzione: né preventivi né ordini. L’app dice **Un’azienda reale e un’azienda di prova non si scambiano ordini.**
 - **Quando il collegamento termina,** i documenti delle due aziende restano come sono. Ciò che era ancora in attesa non si può più accettare.
 
-**Vedi anche:** [Inviato da aziende collegate](help:user.money.orders.received) · [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Preventivi](help:user.money.quotes)
+**Vedi anche:** [Inviato da aziende collegate](help:user.money.orders.received) · [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Preventivi](help:user.money.quotes) · [Ordinare a un fornitore su un altro server](help:user.money.customers.other-server.order)
 
 ### Inviato da aziende collegate
 
@@ -4954,6 +5087,8 @@ Un conteggio che differisce dai contanti attesi si chiude solo con il suo motivo
 **Vendite non ancora inviate**. Il contante che questo dispositivo ha venduto offline nella sessione e non ha ancora inviato non è nei contanti attesi. La chiusura dice quante vendite e quanto contante attendono su questo dispositivo, e che una differenza che spiegano è quel denaro; **Inviarle ora** le invia e rilegge i contanti attesi. Finché attendono, chiude solo un responsabile, con **Chiudere comunque: le vendite restano su questo dispositivo per un responsabile**. La chiusura parla solo di questo dispositivo: un altro dispositivo della sessione tiene le proprie vendite e le invia da sé.
 
 **Motivi di contante**. I motivi si gestiscono in **Dati anagrafici** › **Motivi di contante**, dove li modifica chi può configurare le casse. Ogni attività ha **Resto**, **Spesa**, **Errore di conteggio** e **Altro**, indicati dall'app in ogni lingua. **Aggiungere un motivo** ne crea uno proprio con il suo **Nome** (così come viene digitato) e ciò per cui è **Usato per**: **Versamento**, **Prelievo** o una **Differenza di conteggio**. Un motivo **Archiviato** non è più proposto; i movimenti registrati con esso lo conservano. I motivi che un'attività digitava come un elenco sono diventati i suoi motivi una volta, le sue parole così come erano state digitate. Con la funzione **Motivi di contante** disattivata, la cassa propone i motivi così come sono, e nessuno viene modificato. Un motivo può servire anche per un **Prezzo modificato** o una **Differenza del conteggio di magazzino**: **Gesto commerciale** e **Danneggiato** vengono per un prezzo modificato, e **Errore di conteggio** e **Altro** servono anche al conteggio di magazzino. Con **Motivi dei conteggi di magazzino** attivato, un conteggio che differisce ne indica uno in **Motivo** accanto alle sue parole.
+
+**Dove va il denaro nella contabilità.** Chi stabilisce i conti vede, nella scheda di un motivo per entrate o uscite di contante, il campo **Conto nella contabilità**. Indica **Denaro in transito** finché Lei non sceglie un conto; se più sedi tengono la contabilità, ognuna ha il suo campo. I conti di ricavo non sono proposti, perché questo denaro non è una vendita. Una modifica vale dal giorno che Lei stabilisce, dopo l’ultimo periodo chiuso.
 
 #### Chiusura della giornata
 
@@ -10096,6 +10231,19 @@ Alcuni paesi stabiliscono dove un'impresa conserva i suoi libri, e vuole sapere 
 - Il Canada esige i libri in Canada salvo autorizzazione della CRA; la Germania esige i libri elettronici nell'UE. Il riquadro avvisa quando il paese dichiarato non va bene.
 - Un archivio britannico, irlandese, canadese o statunitense contiene le sue tabelle con un `tables/README.txt` che descrive in inglese ogni tabella e colonna, e dice dove sono conservate le scritture.
 
+**La cassa nella contabilità**
+
+- Una giornata di cassa è nella contabilità quando esiste il suo rapporto del giorno: una registrazione con il contante, gli incassi con carta, le vendite, la loro imposta e una differenza nel conteggio. Una cassa senza sessioni non ha un rapporto del giorno: le sue vendite sono registrate quando la giornata è finita. **Una giornata non chiusa non è nella contabilità**; **Il periodo quadra?** la nomina con la sua cassa.
+- Una vendita è registrata nel suo giorno, anche se la sessione viene chiusa dopo mezzanotte. Una correzione, e il denaro restituito in altro modo che in contanti dalla cassa, sono registrazioni a parte, nel giorno in cui sono state fatte.
+- **I conti.** La cassa ne richiede fino a tre, e solo quando una registrazione li usa: **Cassa**, **Incassi con carta in arrivo** e **Differenze di cassa**. Il piano dei conti proposto indica i numeri su cui le fonti del Suo Paese concordano. Il conto lo sceglie Lei in Italia e in Canada per tutti e tre, in Spagna e nei Paesi Bassi per le carte, in Belgio per le differenze, in Lussemburgo e in Portogallo per le carte e le differenze. Un’esportazione che richiede un conto non scelto lo nomina.
+- **Gli incassi con carta** restano sul loro conto finché non è registrato il versamento del fornitore.
+- **Una fattura pagata alla cassa** è registrata sulla cassa o sugli incassi con carta, non sulla banca. DATEV senza un libro nell’app fa eccezione: registra una tale fattura sulla banca.
+- **Il contante messo o tolto** va sul conto del suo motivo di contante. Lo stabilisca in **Dati anagrafici** › **Motivi di contante**, nel campo **Conto nella contabilità**, con il giorno da cui vale. Va bene ogni conto tranne uno di ricavo: un prelievo del titolare può quindi andare al patrimonio netto. Senza un conto il denaro attende sul conto del denaro in transito; una spesa senza conto è registrata come costo.
+- **Il denaro in transito** contiene anche il denaro portato in banca, un acquisto pagato dalla cassa con il suo documento e il contante di una vendita rifiutata. Il denaro portato in banca resta lì: non può essere abbinato al movimento della banca. Anche una fattura d’acquisto pagata dalla cassa resta aperta. **Il periodo quadra?** nomina ciò che vi resta, con il motivo e l’importo.
+- **Nei file.** Sage 50 riceve la giornata come righe di giornale senza codice d’imposta; la dichiarazione IVA di Sage non contiene quindi l’imposta della cassa. Il SAF-T per il Lussemburgo rifiuta un periodo con incassi con carta o una differenza di cassa e dice quale conto non ha posto nell’elenco ufficiale.
+- **Tramite una connessione** un pagamento è inviato per intero o per niente. Una fattura pagata in parte in contanti e in parte con carta non è inviata: l’app Le dice di inserirla a mano. Finché il gestore non ha aggiornato la parte server della connessione, le registrazioni della cassa e i pagamenti alla cassa o tramite un fornitore di pagamenti attendono: **Trasferimenti** lo dice per ciascuno, e poi Lei invia di nuovo il periodo.
+- **La dichiarazione IVA e la dichiarazione francese delle vendite lasciano fuori le vendite alla cassa.** Dicono quante sono e a quanto ammontano.
+
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
 
 ### Fermare il nuovo lavoro contabile
@@ -10563,6 +10711,7 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 3. **Prestazioni** elenca i moduli aperti nel periodo scelto (l'ultimo giorno, l'ultima settimana o le ultime due), prima i più lenti: quante volte è stato aperto ciascuno, quanto ha impiegato di solito a comparire e quanto le aperture lente.
 4. Tocchi un modulo per vedere dove è andato il suo tempo: i dati caricati, le chiamate al server, le attività come un PDF e i fotogrammi lenti, ognuno con il totale, il caso lento e il più lungo, poi le attese più lunghe del modulo.
 5. **Aziende** mostra quanto è pieno il server: quante aziende ospita e quante ne accetta, la dimensione del database, le persone con un account e le tabelle più grandi. **Modifica il limite** stabilisce il numero e, con **Accetta nuove aziende**, chiude o apre il server. Serve il suo secondo fattore. Sotto, **Altri server con cui lavora questo server** nomina i server le cui aziende possono collegarsi con quelle di qui: **Aggiungi server** e **Rimuovi server** cambiano l’elenco.
+6. **Attività** mostra che cosa fa il server da solo, l'ultima esecuzione di ogni attività e che cosa è bloccato: [Le attività dell'installazione](help:user.advanced.jobs).
 
 **Da sapere**
 
@@ -10572,6 +10721,41 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 - Un server accetta 50 aziende finché lei non cambia il numero; un'azienda e la sua copia di prova contano come una. Riceve un avviso all'80 per cento e quando il server è pieno. Un numero più basso o un server chiuso blocca solo le nuove aziende: quelle presenti continuano.
 
 **Vedi anche:** [Segnalazioni di errore](help:user.advanced.error-reports)
+
+### Le attività dell'installazione
+
+**Destinatari:** Operatore
+
+Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagamento, fatture da emettere, posti liberi per la lista d'attesa. Vuole vedere che lo faccia e sapere che cosa fare quando non succede.
+
+**Passaggi**
+
+1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto.
+2. Cerchi in questa tabella che cosa dice l'attività:
+
+| Che cosa dice | Che cosa significa | Che cosa fare |
+|---|---|---|
+| **Questo server non fa nulla da solo** | Il database non ha un pianificatore, la parte che avvia le attività alla loro ora. Si chiama pg_cron. | Lo attivi (passaggio 3), poi inserisca le attività (passaggio 4). |
+| **Non pianificata** | Il pianificatore non conosce questa attività, per esempio perché è stato attivato dopo l'installazione del server. | Inserisca le attività mancanti (passaggio 4). |
+| **Disattivata nel pianificatore** | Qualcuno ha messo in pausa l'attività. | La riattivi (passaggio 5), a meno che sia voluto. |
+| **In ritardo** | Per il doppio dell'intervallo previsto non è iniziata nessuna esecuzione. | Una sola attività: forse un'esecuzione lunga è ancora in corso, guardi di nuovo un'ora dopo. Più attività: il pianificatore è fermo, riavvii il database nel suo pannello. |
+| **è fallita e ha annullato tutto** | L'ultima esecuzione si è interrotta e non è rimasto nulla di ciò che aveva iniziato. | L'esecuzione successiva riprova. Se fallisce anche quella, legga il registro del database all'ora indicata (pannello di Supabase, Logs, Postgres): lì c'è l'errore completo. |
+| **bloccato** o **bloccati** | L'attività ha fatto tutto il resto. Riprova questi elementi a ogni esecuzione. | Tocchi l'attività: ogni elemento mostra il tipo, il motivo e un identificativo da copiare. Dica all'azienda che cosa va corretto. Se il motivo rimanda al registro, guardi lì all'ora dell'ultima esecuzione. |
+| **Non configurata su questo server** | L'attività chiama una funzione del Suo server, e ne manca l'indirizzo o il segreto. Non è un errore finché nessuno la usa. | Per usarla, segua [i passaggi per gli operatori](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (in inglese). |
+
+3. Per attivare il pianificatore: pannello di Supabase, Database, Extensions, pg_cron. Ogni progetto Supabase lo ha. Su un server Postgres proprio, pg_cron deve prima essere installato e avviarsi con il server. Le esecuzioni successive fanno allora ciò che è dovuto: partono i solleciti e le fatture in attesa.
+4. Per inserire le attività mancanti, esegua questo nell'editor SQL. Le attività già presenti restano come sono: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Per riattivare le attività in pausa, esegua questo nell'editor SQL: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Da sapere**
+
+- La pagina non nomina nessuna azienda e nessuna persona, solo identificativi. Il server la rifiuta a tutti tranne che al suo operatore.
+- Senza pianificatore, una parte del lavoro si fa quando qualcuno apre Finanze; l'attività dice allora **Si fa quando qualcuno apre Finanze**. Le altre aspettano.
+- **file trovati, nulla rimosso** non è un errore: la pulizia segnala soltanto i file che non appartengono a nessuna fattura.
+- Un'attività con un nome tecnico invece di una frase viene da un server più recente della Sua app. Aggiorni l'app.
+- Il controllo del server segnala le stesse cose: **Avvia il controllo di sicurezza** nell'app, oppure `dart run tool/instance.dart doctor` in un terminale.
+
+**Vedi anche:** [Diagnostica](help:user.advanced.diagnostics) · [Chi fa che cosa](help:setup.before.who)
 
 ### Il registratore di attività e le visite guidate
 
@@ -11322,6 +11506,7 @@ Vuole sapere a chi rivolgersi per che cosa. Possono essere coinvolte tre persone
 - Gli amministratori agiscono nei limiti dei permessi che il proprietario ha dato loro nella [matrice dei ruoli](help:user.roles.matrix).
 - Se una sezione dice **L’operatore del server**, l’app non può farlo dalla sua schermata.
 - Se ha un server proprio e un’azienda che vi si trova vuole collegarsi a un’azienda su un altro server, al Suo server servono prima un segreto e due funzioni: [i passaggi per gli operatori](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (in inglese). Poi l’operatore di ogni server indica l’altro in [Diagnostica](help:user.advanced.diagnostics), sotto **Aziende**. Che cosa fanno poi le aziende sta in [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server).
+- Se il server fa il suo lavoro regolare, come i solleciti e le fatture, si vede in Diagnostica sotto **Attività**: [Le attività dell'installazione](help:user.advanced.jobs).
 
 **Vedi anche:** [Decidere chi può fare che cosa](help:user.roles.matrix) · [Permessi di rilascio](help:user.advanced.deploy-permissions)
 
@@ -12015,7 +12200,7 @@ Vuole un unico punto che dica, per le funzionalità principali, che cosa ricevon
 | **Dichiarazioni IVA** | La dichiarazione periodica. | **Gestione IVA** | Amministratore fatturazione |
 | **Gruppi IVA**, **Versioni delle aliquote IVA**, **IVA secondo il cliente** | Una gestione dell’IVA più fine. | **Gestione IVA** | Amministratore fatturazione |
 | **Ordini con aziende collegate** | Un preventivo o un ordine va a un’azienda collegata, che lo accetta e ha il proprio ordine (Beta). | **Ordini clienti** presso il venditore, **Ordinare ai fornitori** presso l’acquirente, un collegamento tra i due | Proprietario |
-| **Aziende su altri server** | Un fornitore o un cliente viene collegato alla sua azienda su un altro server DesKilo (Beta). | **Ordini con aziende collegate**, l’altro server indicato dall’operatore | Proprietario |
+| **Aziende su altri server** | Un fornitore o un cliente viene collegato alla sua azienda su un altro server DesKilo; gli ordini vanno lì e lì ricevono risposta (Beta). | **Ordini con aziende collegate**, l’altro server indicato dall’operatore | Proprietario |
 
 *Documenti e informazioni, Operazioni, Integrazioni*
 

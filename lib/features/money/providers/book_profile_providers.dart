@@ -8,6 +8,7 @@ import '../application/accounting_export_source.dart';
 import '../application/generic_journal_export.dart';
 import '../application/retention_holds.dart';
 import '../application/save_book_profile.dart';
+import '../application/till_payments_beyond.dart';
 import '../data/supabase_book_profile_repository.dart';
 import '../data/supabase_retention_hold_repository.dart';
 import '../domain/accounting_connection.dart';
@@ -111,4 +112,9 @@ final accountingExportSourceProvider = Provider<AccountingExportSource>(
 final holdRetentionPoliciesProvider = FutureProvider.autoDispose.family<List<({String id, String name})>, String>(
   (ref, workspaceId) async => const [],
   name: 'holdRetentionPoliciesProvider',
+);
+
+/// Reads the books of the days on which the invoices of a year were paid outside it.
+final tillPaymentsBeyondProvider = Provider<TillPaymentsBeyond>(
+  (ref) => TillPaymentsBeyond(ref.watch(bookProfileRepositoryProvider)),
 );

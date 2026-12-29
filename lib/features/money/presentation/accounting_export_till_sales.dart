@@ -19,27 +19,34 @@ import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/generic_journal_export.dart' show localBookOf;
+import '../domain/accounting_format.dart';
 import '../providers/book_profile_providers.dart';
 import '../providers/fr_report_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/till_sales_left_out_providers.dart';
+import 'widgets/accounting_export_sheet.dart' show accountingFormatName;
 import 'widgets/till_sales_left_out_section.dart';
 
 /// The file in the accountant's folder that says which sales at the till are not in it.
 const String tillSalesFileName = 'till-sales.txt';
 
-/// The line for the calendar [year], which the files made from the documents cover, and a second one for the book's own
-/// year or issuer, which the files made from the postings cover, where that is another period or not the whole business.
+/// The line for the calendar [year], which every file covers. Where the business keeps a book, the files written from it
+/// hold the closed days of the till and those written from the documents hold none of its sales, so each of the two has
+/// its line; a third one is for the book's own year or issuer, where that is another period or not the whole business.
 class ExportTillSales extends ConsumerWidget {
   const ExportTillSales({
     required this.workspaceId,
     required this.year,
     required this.invoices,
+    required this.formats,
     super.key,
   });
 
   final String workspaceId;
   final int year;
+
+  /// The files offered: each is written from the books or from the documents.
+  final List<AccountingFormat> formats;
 
   /// The documents exported: the book's year is the one that holds the latest of them.
   final List<Invoice> invoices;
@@ -53,14 +60,22 @@ class ExportTillSales extends ConsumerWidget {
     final latest = invoices.map((i) => i.issuedAt).reduce((a, b) => a.isAfter(b) ? a : b);
     final own = local == null ? null : bookYearOf(local, DateTime(latest.year, latest.month, latest.day));
     final whole = (workspaceId: workspaceId, from: DateTime(year), to: DateTime(year, 12, 31), issuerSiteId: null);
+    final fromDocuments = [
+      for (final f in formats)
+        // the French sales report has a line of its own, for its month
+        if (f.sources.posting == ExportPosting.none && f.kind != ExportKind.frEReporting) accountingFormatName(context.l10n, f),
+    ];
     final apart = own != null && (own.from != whole.from || own.to != whole.to || sites.length > 1);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        TillSalesLeftOutSection(period: whole, heading: '$year'),
+        TillSalesLeftOutSection(period: whole, heading: '$year', books: local != null),
+        if (local != null && fromDocuments.isNotEmpty)
+          TillSalesLeftOutSection(period: whole, heading: '$year · ${fromDocuments.join(', ')}'),
         if (apart)
           TillSalesLeftOutSection(
+            books: true,
             period: (workspaceId: workspaceId, from: own.from, to: own.to, issuerSiteId: local!.issuerSiteId),
             heading: [
               for (final s in sites)

@@ -716,6 +716,7 @@ public.reminder_intents.reminder_intents_select
 public.remote_business_links.mcp_delegated_deny
 public.remote_link_handshakes.mcp_delegated_deny
 public.remote_link_invitations.mcp_delegated_deny
+public.remote_orders.mcp_delegated_deny
 public.reservation_charges.mcp_delegated_deny
 public.reservation_charges.reservation_charges_select
 public.reservation_origins.mcp_delegated_deny

@@ -44,6 +44,7 @@ void main() {
       'redirects': 'unavailable',
       'emailConfirmation': 'unavailable',
       'doctor': 'unavailable',
+      'jobs': 'unavailable',
     });
     expect(bundle.bytes.length, lessThanOrEqualTo(SupportBundle.maxBytes));
   });

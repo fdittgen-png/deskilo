@@ -776,7 +776,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String acctDeliverInFlight(int count) {
-    return 'Un\'altra esecuzione li sta ancora inviando: $count. Riprova tra qualche minuto.';
+    return 'Non inviati questa volta: $count. Un\'altra esecuzione li sta ancora inviando, oppure attendono un aggiornamento del server; l\'elenco dei trasferimenti lo indica.';
   }
 
   @override
@@ -847,6 +847,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get acctDeliverySent => 'Inviato, in attesa della risposta';
+
+  @override
+  String get acctDeliveryWaiting => 'In attesa di un aggiornamento';
+
+  @override
+  String get acctDeliveryWaitsForServer =>
+      'In attesa: la parte server di questa connessione (accounting-connect) non è ancora aggiornata. Non è stato inviato nulla. Quando il gestore l\'avrà aggiornata, invii di nuovo il periodo.';
 
   @override
   String get acctEntraBody =>
@@ -932,6 +939,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get acctKindSupplierPayment => 'Pagamento a un fornitore';
+
+  @override
+  String get acctKindTillCorrection => 'Correzione alla cassa';
+
+  @override
+  String get acctKindTillDay => 'Giornata di cassa';
+
+  @override
+  String get acctKindTillPayment => 'Fattura pagata alla cassa';
+
+  @override
+  String get acctKindTillPaymentReversed => 'Pagamento alla cassa annullato';
+
+  @override
+  String get acctKindTillRefund => 'Rimborso alla cassa';
 
   @override
   String get acctKindVatRelease => 'IVA divenuta esigibile';
@@ -1116,6 +1138,22 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get acctTargetsTitle => 'Sistemi contabili';
+
+  @override
+  String acctTillReceipts(int count, String first, String last) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count scontrini, da $first a $last',
+      one: '$count scontrino, $first',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String acctTillSoldOn(String day) {
+    return 'venduto il $day';
+  }
 
   @override
   String acctTokenBody(String target) {
@@ -2494,6 +2532,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get attentionOtherServerMessage =>
       'Un messaggio a un’azienda su un altro server non è arrivato';
+
+  @override
+  String attentionOtherServerOrder(String business) {
+    return 'Rispondere all\'ordine di $business';
+  }
+
+  @override
+  String attentionOtherServerOrderCheck(String business) {
+    return 'Controllare l\'ordine con $business';
+  }
 
   @override
   String get attentionOtherServersUnread =>
@@ -9697,6 +9745,18 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get bookQualifierCashDeposit => 'contante portato in banca';
+
+  @override
+  String get bookQualifierOther => 'altri modi di pagamento';
+
+  @override
+  String get bookQualifierRefusedSale => 'contante di una vendita rifiutata';
+
+  @override
+  String get bookQualifierSupplierBill => 'acquisto pagato dalla cassa';
+
+  @override
   String get bookReportAuxiliary => 'Bilancio ausiliario';
 
   @override
@@ -9748,7 +9808,19 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bookRoleBank => 'Banca';
 
   @override
+  String get bookRoleCardReceipts => 'Incassi con carta in arrivo';
+
+  @override
+  String get bookRoleCash => 'Cassa';
+
+  @override
+  String get bookRoleCashDifference => 'Differenze di cassa';
+
+  @override
   String get bookRoleCashDiscount => 'Sconti concessi';
+
+  @override
+  String get bookRoleCashReason => 'Motivo di contante';
 
   @override
   String get bookRoleClearing => 'Fornitore di pagamenti (in transito)';
@@ -11427,6 +11499,29 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get cashHubToPay => 'Da pagare';
+
+  @override
+  String get cashReasonsAccount => 'Conto nella contabilità';
+
+  @override
+  String get cashReasonsAccountClosed =>
+      'Questo giorno si trova in un periodo chiuso o prima. Scelga un giorno dopo l’ultimo periodo chiuso.';
+
+  @override
+  String get cashReasonsAccountDefault => 'Denaro in transito';
+
+  @override
+  String get cashReasonsAccountHelp =>
+      'Senza un conto proprio il denaro attende sul conto del denaro in transito. I conti di ricavo non sono proposti: questo denaro non è una vendita.';
+
+  @override
+  String get cashReasonsAccountHelpExpense =>
+      'Senza un conto proprio il denaro è registrato come costo. I conti di ricavo non sono proposti: questo denaro non è una vendita.';
+
+  @override
+  String cashReasonsAccountOf(String issuer) {
+    return 'Conto nella contabilità di $issuer';
+  }
 
   @override
   String get cashReasonsAdd => 'Aggiungere un motivo';
@@ -15357,7 +15452,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String datevProblemBooksBlocked(String subjects) {
-    return 'I libri non hanno potuto registrare gli acquisti: $subjects';
+    return 'I libri non hanno potuto registrare tutte le scritture: $subjects';
   }
 
   @override
@@ -23786,7 +23881,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get featureWhenOffBusinessesOnOtherServers =>
-      'I collegamenti esistenti restano come sono e si possono sospendere o chiudere; solo non se ne possono creare di nuovi.';
+      'I collegamenti restano e si possono sospendere o chiudere; non se ne possono creare di nuovi. Non si possono più inviare ordini, ma a uno in corso si può ancora rispondere, o ritirarlo, nella sua pagina.';
 
   @override
   String get featureWhenOffCaptureProtection =>
@@ -28587,6 +28682,126 @@ class AppLocalizationsIt extends AppLocalizations {
       'Prima che questo dispositivo la usi, il controllo di sicurezza deve passare: un allarme tiene il pulsante disattivato finché non è risolto.';
 
   @override
+  String instanceDoctorJobsFailedDetail(String names) {
+    return '$names. L\'intera esecuzione è stata annullata. L\'errore è nel registro del database; Diagnostica, Attività dice quando e perché.';
+  }
+
+  @override
+  String instanceDoctorJobsFailedTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività del database sono fallite all\'ultima esecuzione',
+      one: '$count attività del database è fallita all\'ultima esecuzione',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsFineDetail(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count attività, nessuna in ritardo, fallita, disattivata o bloccata',
+      one:
+          '$count attività: né in ritardo, né fallita, né disattivata, né bloccata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorJobsFineTitle =>
+      'Le attività del database funzionano';
+
+  @override
+  String instanceDoctorJobsLateDetail(String names) {
+    return '$names. Controlli che il pianificatore (pg_cron) sia in funzione. Diagnostica, Attività mostra l\'ultima esecuzione di ciascuna.';
+  }
+
+  @override
+  String instanceDoctorJobsLateTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività del database sono in ritardo',
+      one: '$count attività del database è in ritardo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsMissingDetail(String names) {
+    return '$names. L\'aiuto di Diagnostica, Attività ha la riga che pianifica ciò che manca.';
+  }
+
+  @override
+  String instanceDoctorJobsMissingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività del database non sono pianificate',
+      one: '$count attività del database non è pianificata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsNoSchedulerDetail(int count, String names) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Nessuna delle sue $count attività parte da sola.',
+      one: 'La sua $count attività non parte da sola.',
+    );
+    return '$_temp0 Quando qualcuno apre Finanze, l\'app fa questo: $names. Il resto non lo fa nessuno. L\'aiuto di Diagnostica, Attività dice come attivare il pianificatore (pg_cron).';
+  }
+
+  @override
+  String get instanceDoctorJobsNoSchedulerTitle =>
+      'Il database non ha un pianificatore';
+
+  @override
+  String instanceDoctorJobsOffDetail(String names) {
+    return '$names. La riattivi nel pianificatore, a meno che sia voluto.';
+  }
+
+  @override
+  String instanceDoctorJobsOffTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count attività del database sono disattivate',
+      one: '$count attività del database è disattivata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceDoctorJobsStuckDetail(String names, String when) {
+    return 'Dal $when: $names. Le attività riprovano a ogni esecuzione. Diagnostica, Attività indica ciascuno e il motivo.';
+  }
+
+  @override
+  String instanceDoctorJobsStuckTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count elementi sono bloccati in attività del database',
+      one: '$count elemento è bloccato in un\'attività del database',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceDoctorJobsUnansweredDetail =>
+      'Questo server è più vecchio della domanda. Lo aggiorni, e il controllo dirà come vanno le sue attività.';
+
+  @override
+  String get instanceDoctorJobsUnansweredTitle =>
+      'Attività del database non controllate';
+
+  @override
   String instanceDoctorNeedsHuman(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -28656,6 +28871,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get instanceDoctorProbeHardening => 'Hardening';
+
+  @override
+  String get instanceDoctorProbeJobs => 'Attività del database';
 
   @override
   String get instanceDoctorProbePolicies => 'Policy';
@@ -28914,6 +29132,352 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get instanceIntro =>
       'Impostazioni valide per tutti gli spazi di lavoro di questa installazione. Solo l\'operatore dell\'istanza vede questa pagina; ogni modifica richiede il secondo fattore e viene registrata.';
+
+  @override
+  String get instanceJobByApp => 'Si fa quando qualcuno apre Finanze.';
+
+  @override
+  String instanceJobDone(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatti dal $when',
+      one: '$count fatto dal $when',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobFailed(String when, String reason) {
+    return 'L\'esecuzione del $when è fallita e ha annullato tutto. $reason';
+  }
+
+  @override
+  String instanceJobFound(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count file trovati, nulla rimosso',
+      one: '$count file trovato, nulla rimosso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get instanceJobKindBooking => 'Prenotazione di corso';
+
+  @override
+  String get instanceJobKindBusiness => 'Azienda';
+
+  @override
+  String get instanceJobKindCountPlan => 'Piano di conteggio';
+
+  @override
+  String get instanceJobKindDeposit => 'Acconto';
+
+  @override
+  String get instanceJobKindFile => 'File di fattura';
+
+  @override
+  String get instanceJobKindIdentityStatus => 'Messaggio su un account';
+
+  @override
+  String get instanceJobKindInvoice => 'Fattura';
+
+  @override
+  String get instanceJobKindJoinRequest => 'Richiesta per un corso';
+
+  @override
+  String get instanceJobKindMembership => 'Iscrizione';
+
+  @override
+  String get instanceJobKindMembershipFact => 'Messaggio su un\'iscrizione';
+
+  @override
+  String get instanceJobKindMembershipSnapshot =>
+      'Elenco delle iscrizioni per un altro server';
+
+  @override
+  String get instanceJobKindNotice => 'Messaggio su un corso';
+
+  @override
+  String get instanceJobKindNoticeDelivery =>
+      'Consegna di un messaggio su un corso';
+
+  @override
+  String get instanceJobKindPerson => 'Account utente';
+
+  @override
+  String get instanceJobKindPlacePurchase => 'Acquisto di un posto in un corso';
+
+  @override
+  String get instanceJobKindReminderAttempt => 'Sollecito di pagamento';
+
+  @override
+  String get instanceJobKindSession => 'Corso';
+
+  @override
+  String get instanceJobKindStep => 'Parte dell\'esecuzione';
+
+  @override
+  String get instanceJobKindTransmission => 'Invio di una fattura elettronica';
+
+  @override
+  String instanceJobLastRun(String when) {
+    return 'Ultima esecuzione: $when';
+  }
+
+  @override
+  String instanceJobLastSuccess(String when) {
+    return 'Ultimo successo: $when';
+  }
+
+  @override
+  String get instanceJobLate =>
+      'In ritardo: da allora sarebbe dovuta partire almeno due volte.';
+
+  @override
+  String get instanceJobMissing =>
+      'Non pianificata: il pianificatore non conosce questa attività.';
+
+  @override
+  String get instanceJobNameBillingInvoices => 'Creare le fatture da emettere';
+
+  @override
+  String get instanceJobNameBusinessOutbox =>
+      'Inviare messaggi alle aziende su altri server';
+
+  @override
+  String get instanceJobNameClassPurchaseHolds =>
+      'Liberare i posti dei corsi non pagati';
+
+  @override
+  String get instanceJobNameCounterJournalSign =>
+      'Firmare le registrazioni del giornale di cassa';
+
+  @override
+  String get instanceJobNameEinvoiceReceive =>
+      'Recuperare le fatture elettroniche dei fornitori';
+
+  @override
+  String get instanceJobNameEinvoiceSweep =>
+      'Segnalare le fatture elettroniche il cui invio si è interrotto';
+
+  @override
+  String get instanceJobNameExpenseSchedules =>
+      'Registrare le spese pianificate';
+
+  @override
+  String get instanceJobNameFederationRetention =>
+      'Eliminare i vecchi messaggi tra server';
+
+  @override
+  String get instanceJobNameFieldAnswerHolds =>
+      'Eliminare le risposte degli ex membri alla scadenza';
+
+  @override
+  String get instanceJobNameIdentityStatusDrain =>
+      'Comunicare agli altri server che un account è bloccato o eliminato';
+
+  @override
+  String get instanceJobNameIdentityStatusReissue =>
+      'Ripetere agli altri server che un account è bloccato o eliminato';
+
+  @override
+  String get instanceJobNameInvoiceOriginalsSweep =>
+      'Ripulire i file di fattura che non appartengono a nessuna fattura';
+
+  @override
+  String get instanceJobNameMemberTerms =>
+      'Applicare nel giorno previsto le modifiche concordate degli abbonamenti';
+
+  @override
+  String get instanceJobNameMembershipFactTick =>
+      'Comunicare le iscrizioni ai server di origine delle persone';
+
+  @override
+  String get instanceJobNameMembershipSnapshotTick =>
+      'Confrontare le iscrizioni con i server di origine delle persone';
+
+  @override
+  String get instanceJobNamePaymentReconcile =>
+      'Verificare l\'esito dei pagamenti online aperti';
+
+  @override
+  String get instanceJobNamePaymentReminders =>
+      'Inviare i solleciti di pagamento';
+
+  @override
+  String get instanceJobNameReminderReconcile =>
+      'Verificare se i solleciti di pagamento sono arrivati';
+
+  @override
+  String get instanceJobNameRemoteLinkSecrets =>
+      'Eliminare le chiavi dei collegamenti terminati con altri server';
+
+  @override
+  String get instanceJobNameSessionAttendance =>
+      'Chiudere le presenze dei corsi passati';
+
+  @override
+  String get instanceJobNameSessionDepositHolds =>
+      'Liberare gli appuntamenti con acconto non pagato';
+
+  @override
+  String get instanceJobNameSessionJoinRequests =>
+      'Chiudere le richieste per i corsi rimaste senza risposta';
+
+  @override
+  String get instanceJobNameSessionNotices =>
+      'Inviare i messaggi sui corsi prenotati';
+
+  @override
+  String get instanceJobNameSessionOffers =>
+      'Offrire i posti liberi alla lista d\'attesa';
+
+  @override
+  String get instanceJobNameSessionRoomHire =>
+      'Fatturare le sale noleggiate dagli insegnanti';
+
+  @override
+  String get instanceJobNameSessionsAhead =>
+      'Inserire i prossimi corsi nell\'orario';
+
+  @override
+  String get instanceJobNameSettlementPoll =>
+      'Recuperare gli accrediti dei pagamenti online';
+
+  @override
+  String get instanceJobNameStockCycleCounts =>
+      'Pianificare i conteggi di magazzino in scadenza';
+
+  @override
+  String get instanceJobNameTakeOnValues =>
+      'Svuotare i vecchi file portati da un altro sistema';
+
+  @override
+  String get instanceJobNameTraceTimingsRetention =>
+      'Eliminare i vecchi tempi dei moduli';
+
+  @override
+  String get instanceJobNameWhatsappGroupMarks =>
+      'Eliminare le note dei gruppi WhatsApp di chi se n\'è andato';
+
+  @override
+  String get instanceJobNeverRan => 'Nessuna esecuzione registrata.';
+
+  @override
+  String get instanceJobNotDone => 'Non si fa.';
+
+  @override
+  String get instanceJobNotSetUp =>
+      'Non configurata su questo server: manca l\'indirizzo della sua funzione o il suo segreto.';
+
+  @override
+  String get instanceJobOff => 'Disattivata nel pianificatore.';
+
+  @override
+  String get instanceJobReasonBadValue =>
+      'Un valore salvato non è utilizzabile.';
+
+  @override
+  String get instanceJobReasonBrokenRule =>
+      'Violerebbe una regola dei dati salvati, per esempio un numero doppio.';
+
+  @override
+  String get instanceJobReasonCutOff => 'È durata troppo o è stata fermata.';
+
+  @override
+  String get instanceJobReasonMetAnotherRun =>
+      'Ha incrociato un\'altra esecuzione; la prossima riprova.';
+
+  @override
+  String get instanceJobReasonNotAllowed =>
+      'All\'attività manca un diritto nel database.';
+
+  @override
+  String get instanceJobReasonNotRemoved =>
+      'L\'archivio dei file non lo ha rimosso.';
+
+  @override
+  String get instanceJobReasonNotStarted =>
+      'Il database non ha potuto avviare l\'esecuzione.';
+
+  @override
+  String get instanceJobReasonOther => 'L\'errore è nel registro del database.';
+
+  @override
+  String get instanceJobReasonRefused =>
+      'Una regola dell\'app non lo consente.';
+
+  @override
+  String get instanceJobReasonRemoveFailed =>
+      'L\'archivio dei file non ha risposto.';
+
+  @override
+  String get instanceJobReasonServerRestarted =>
+      'Il database è stato riavviato durante l\'esecuzione.';
+
+  @override
+  String instanceJobStuck(int count, String when) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bloccati, il primo dal $when',
+      one: '$count bloccato dal $when',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobStuckMore(int shown) {
+    String _temp0 = intl.Intl.pluralLogic(
+      shown,
+      locale: localeName,
+      other: 'Sono elencati i primi $shown.',
+      one: 'È elencato il primo ($shown).',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String instanceJobStuckSince(String when) {
+    return 'Dal $when';
+  }
+
+  @override
+  String get instanceJobsIntro =>
+      'Che cosa fa il server da solo per ogni azienda, e che cosa è bloccato.';
+
+  @override
+  String get instanceJobsNeedYou => 'Da controllare';
+
+  @override
+  String get instanceJobsNoHistory =>
+      'Non è ancora registrata nessuna esecuzione. Un server nuovo ha bisogno di qualche minuto; se resta così, il pianificatore è fermo o non tiene lo storico.';
+
+  @override
+  String get instanceJobsNoScheduler => 'Questo server non fa nulla da solo';
+
+  @override
+  String get instanceJobsNoSchedulerText =>
+      'Il suo database non ha un pianificatore (pg_cron). Una parte di questo lavoro si fa quando qualcuno apre Finanze; il resto non si fa affatto. L\'aiuto dice come attivare il pianificatore.';
+
+  @override
+  String get instanceJobsNone => 'Questo server non ha attività.';
+
+  @override
+  String get instanceJobsNotRunning => 'Che cosa non si fa da solo';
+
+  @override
+  String get instanceJobsRunning => 'Niente da fare';
+
+  @override
+  String get instanceJobsTab => 'Attività';
+
+  @override
+  String get instanceJobsUnknown =>
+      'Questo server non dice ancora come vanno le sue attività. Lo aggiorni prima.';
 
   @override
   String get instanceLargestTables => 'Tabelle più grandi';
@@ -32426,6 +32990,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String journalOpeningRefused(String from, String to, String reason) {
     return 'I saldi di apertura (dal $from al $to) non sono stati contabilizzati: $reason';
+  }
+
+  @override
+  String journalSafTNoStandardAccount(String gaps) {
+    return 'Il file SAF-T non è stato redatto: $gaps. L’elenco ufficiale dei conti del Paese, così come lo contiene questa app, non ha un conto per questo. Consegni al Suo commercialista l’esportazione «Giornale (CSV, per qualsiasi software contabile)» di questo periodo, oppure lo segnali perché il conto venga aggiunto.';
   }
 
   @override
@@ -42404,6 +42973,208 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get otherOrderAsWritten => 'Vendi come scritto';
+
+  @override
+  String get otherOrderCheck => 'Da controllare';
+
+  @override
+  String get otherOrderCheckAnswer =>
+      'È arrivata una risposta che non corrisponde a questo ordine, quindi nulla è stato cambiato. Chieda all\'altra azienda che cosa risulta da loro.';
+
+  @override
+  String get otherOrderCheckCancelled =>
+      'Questo ordine era confermato e poi è stato annullato qui. L\'altra azienda non lo viene a sapere da sola: la avvisi.';
+
+  @override
+  String get otherOrderCheckCurrency =>
+      'Il fornitore accetta ordini in un\'altra valuta. Cambi la valuta, oppure invii l\'ordine in altro modo.';
+
+  @override
+  String get otherOrderCheckEnded =>
+      'Il collegamento è terminato mentre l\'ordine era in viaggio. Chieda all\'altra azienda se ha l\'ordine prima di inviare di nuovo.';
+
+  @override
+  String get otherOrderCheckLines =>
+      'L\'altro server accetta meno righe per ordine. Lo divida in più ordini.';
+
+  @override
+  String get otherOrderCheckMessage =>
+      'L\'altro server non ha potuto leggere il messaggio. Chieda ai due gestori di confrontare le versioni e intanto chiarisca l\'ordine con l\'altra azienda.';
+
+  @override
+  String get otherOrderCheckNotTaken =>
+      'L\'altra azienda al momento non accetta ordini da altri server. Chieda di attivarlo, oppure invii l\'ordine in altro modo.';
+
+  @override
+  String get otherOrderCheckRefused =>
+      'Il server del fornitore non ha potuto fare una bozza di questo ordine. Chieda al fornitore che cosa manca, poi lo invii di nuovo.';
+
+  @override
+  String get otherOrderCheckTerms =>
+      'I due server hanno ordini diversi con lo stesso nome. Confronti le righe con l\'altra azienda e concordate quale vale.';
+
+  @override
+  String get otherOrderCheckTest =>
+      'Una parte è un\'azienda reale e l\'altra di prova. Non si scambiano nulla: si colleghi con la parte giusta dell\'altra azienda.';
+
+  @override
+  String get otherOrderChoose => 'Scegli';
+
+  @override
+  String get otherOrderChooseItem => 'Cerca un articolo';
+
+  @override
+  String get otherOrderChooseMissing =>
+      'Scelga un articolo, oppure venda come scritto.';
+
+  @override
+  String get otherOrderChooseTitle => 'Che cosa si intende?';
+
+  @override
+  String get otherOrderChooseVariantMissing =>
+      'Questo articolo ha più varianti. Ne scelga una.';
+
+  @override
+  String otherOrderChosenItem(String line, String item) {
+    return '$line: $item';
+  }
+
+  @override
+  String get otherOrderChosenTitle => 'Che cosa è stato scelto';
+
+  @override
+  String otherOrderChosenWritten(String line) {
+    return '$line: venduto come scritto';
+  }
+
+  @override
+  String get otherOrderConfirm => 'Conferma l\'ordine';
+
+  @override
+  String get otherOrderConfirmed => 'Confermato';
+
+  @override
+  String get otherOrderDecline => 'Rifiuta';
+
+  @override
+  String get otherOrderDeclineHint =>
+      'L\'acquirente legge questo. La bozza qui scompare.';
+
+  @override
+  String get otherOrderDeclineMissing =>
+      'Dica perché, così l\'acquirente sa che cosa fare.';
+
+  @override
+  String get otherOrderDeclineReason => 'Perché rifiuta';
+
+  @override
+  String get otherOrderDeclined => 'Rifiutato';
+
+  @override
+  String otherOrderDeclinedBecause(String reason) {
+    return 'Rifiutato: $reason';
+  }
+
+  @override
+  String otherOrderDeliverTo(String address) {
+    return 'Consegnare a: $address';
+  }
+
+  @override
+  String get otherOrderDoubtNoItem => 'Nessun articolo qui ha questo codice.';
+
+  @override
+  String get otherOrderDoubtOther => 'La riga non è chiara.';
+
+  @override
+  String get otherOrderDoubtSeveral => 'Il codice corrisponde a più articoli.';
+
+  @override
+  String get otherOrderDoubtUnit => 'L\'unità non è conosciuta qui.';
+
+  @override
+  String get otherOrderDoubtVariant =>
+      'L\'articolo ha più varianti e l\'ordine non ne indica nessuna.';
+
+  @override
+  String get otherOrderDraftAgain =>
+      'L\'ordine è di nuovo una bozza. Può modificarlo e inviarlo ancora.';
+
+  @override
+  String get otherOrderEmailUnderWay =>
+      'Un\'e-mail di questo ordine potrebbe essere in viaggio. Dica prima se è arrivata.';
+
+  @override
+  String otherOrderFrom(String business, String time) {
+    return 'Da $business, ricevuto $time';
+  }
+
+  @override
+  String otherOrderLinesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count righe richiedono la Sua scelta prima di poter confermare.',
+      one: 'Una riga richiede la Sua scelta prima di poter confermare.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherOrderNotAccepted =>
+      'Ricevuto non significa accettato: l\'ordine vale quando il fornitore lo conferma.';
+
+  @override
+  String get otherOrderOpen => 'Attende la Sua risposta';
+
+  @override
+  String get otherOrderReceived => 'Ricevuto';
+
+  @override
+  String get otherOrderSeen => 'L\'ho controllato';
+
+  @override
+  String get otherOrderSend => 'Invia al server del fornitore';
+
+  @override
+  String otherOrderSendHint(String business) {
+    return '$business riceve l\'ordine sul proprio server e risponde lì.';
+  }
+
+  @override
+  String get otherOrderSending => 'In attesa di consegna';
+
+  @override
+  String otherOrderStateAt(String state, String time) {
+    return '$state · $time';
+  }
+
+  @override
+  String get otherOrderTakeBack => 'Ritira l\'ordine';
+
+  @override
+  String otherOrderTakeBackAsk(String business) {
+    return '$business può confermare l\'ordine prima che questo arrivi. Allora l\'ordine vale, e lo leggerà qui.';
+  }
+
+  @override
+  String otherOrderWayPaused(String business) {
+    return 'Il collegamento con $business è in pausa, quindi l\'ordine ora non può andare al suo server.';
+  }
+
+  @override
+  String otherOrderWayWaits(String business) {
+    return 'L\'ordine potrà andare al server di $business quando entrambe le parti avranno accettato il collegamento.';
+  }
+
+  @override
+  String get otherOrderWithdrawing => 'Ritiro in corso';
+
+  @override
+  String get otherOrderWithdrawn => 'Ritirato';
+
+  @override
   String get otherServerAccepted =>
       'Consenso dato. Ora tocca all’altra azienda.';
 
@@ -42455,6 +43226,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get otherServerInvitation => 'Invito';
+
+  @override
+  String get otherServerInvitationFilmed =>
+      'L\'invito non viene mostrato mentre l\'app viene ripresa. Può comunque copiarlo.';
 
   @override
   String get otherServerInvitationNew => 'Creane un altro';
@@ -44363,6 +45138,48 @@ class AppLocalizationsIt extends AppLocalizations {
   String periodCheckTaxOtherMonth(String number, String amount) {
     return '$number: $amount di imposta appartengono a un altro mese.';
   }
+
+  @override
+  String periodCheckTillDayOpen(
+    int count,
+    String day,
+    String till,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vendite, $amount, non sono nei libri.',
+      one: '$count vendita, $amount, non è nei libri.',
+    );
+    return '$day, $till: non chiusa. $_temp0';
+  }
+
+  @override
+  String periodCheckTillDayOtherDate(String number, String closed, String day) {
+    return 'Il rapporto di cassa $number è stato chiuso il $closed. Le sue vendite del $day sono registrate il $day.';
+  }
+
+  @override
+  String get periodCheckTillTransitDepositHelp =>
+      'L’importo resta lì: l’app non lo abbina al movimento della banca.';
+
+  @override
+  String periodCheckTillTransitIn(String what, String amount) {
+    return '$what: $amount entrati in cassa attendono sul conto del denaro in transito.';
+  }
+
+  @override
+  String periodCheckTillTransitOut(String what, String amount) {
+    return '$what: $amount usciti dalla cassa attendono sul conto del denaro in transito.';
+  }
+
+  @override
+  String get periodCheckTillTransitReasonHelp =>
+      'Scelga un conto per questo motivo nei motivi di contante. Vale dal giorno che Lei stabilisce.';
+
+  @override
+  String get periodCheckTillUnnamed => 'la cassa';
 
   @override
   String get periodCheckTitle => 'Il periodo quadra?';
@@ -52686,6 +53503,34 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una fattura di acconto di questo ordine non è ancora pagata. Registri il pagamento su quella fattura.';
 
   @override
+  String get refusalOtherOrderChoice =>
+      'Questa scelta non è possibile per la riga. Scelga un articolo di questa azienda, con la sua variante se ne ha.';
+
+  @override
+  String get refusalOtherOrderCurrency =>
+      'Il fornitore accetta ordini in un\'altra valuta. Cambi la valuta o invii l\'ordine in un altro modo.';
+
+  @override
+  String get refusalOtherOrderLinesOpen =>
+      'L\'ordine ha righe che non sono chiare. Scelga in ciascuna che cosa si intende, poi confermi.';
+
+  @override
+  String get refusalOtherOrderSize =>
+      'Un ordine verso un altro server ha da 1 a 100 righe e sta in un messaggio. Lo divida in più ordini.';
+
+  @override
+  String get refusalOtherOrderState =>
+      'Questo ordine ha già avuto risposta, è stato inviato o ritirato. Lo riapra per vedere a che punto è.';
+
+  @override
+  String get refusalOtherOrderTerms =>
+      'Si può confermare solo l\'ordine così come è stato inviato, e la bozza dice altro. Corregga la bozza o rifiuti con un motivo.';
+
+  @override
+  String get refusalOtherOrderUnderWay =>
+      'Questo ordine è in corso presso un\'azienda su un altro server. Attenda la risposta o ritiri l\'ordine.';
+
+  @override
   String get refusalOtherServerCardChanged =>
       'I dati dell\'altra azienda sono cambiati. Li riveda prima di accettare.';
 
@@ -57617,7 +58462,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'altro server, server proprio, collegare, fornitore, cliente, partner, invito';
+      'altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

@@ -19,5 +19,11 @@
   "cashReasonsNameTooLong": "Ein Name hat höchstens {max} Zeichen.",
   "cashReasonsProcessMissing": "Wählen Sie mindestens eine Verwendung.",
   "cashReasonsSaved": "Grund gespeichert.",
-  "cashReasonsArchivedName": "{name} (archiviert)"
+  "cashReasonsArchivedName": "{name} (archiviert)",
+  "cashReasonsAccount": "Konto in den Büchern",
+  "cashReasonsAccountOf": "Konto in den Büchern von {issuer}",
+  "cashReasonsAccountDefault": "Geld unterwegs",
+  "cashReasonsAccountHelp": "Ohne eigenes Konto wartet das Geld auf dem Konto für Geld unterwegs. Erlöskonten stehen nicht zur Wahl: Dieses Geld ist kein Verkauf.",
+  "cashReasonsAccountHelpExpense": "Ohne eigenes Konto wird das Geld als Aufwand gebucht. Erlöskonten stehen nicht zur Wahl: Dieses Geld ist kein Verkauf.",
+  "cashReasonsAccountClosed": "Dieser Tag liegt in einem abgeschlossenen Zeitraum oder davor. Wählen Sie einen Tag nach dem letzten abgeschlossenen Zeitraum."
 }

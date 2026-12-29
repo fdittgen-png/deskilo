@@ -8,11 +8,13 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../core/instance/instance_jobs.dart';
 import 'instance_capacity.dart';
 import 'instance_trace_report.dart';
 import 'instance_trace_timings.dart';
 import 'linked_servers.dart';
 
+export '../../../core/instance/instance_jobs.dart';
 export 'instance_capacity.dart';
 export 'linked_servers.dart';
 
@@ -153,6 +155,9 @@ abstract interface class InstanceRepository {
   /// Lets the server take [limit] businesses, and new ones only when [takesNew]; the operator needs the second factor.
   /// The figures as they are then.
   Future<InstanceCapacity?> setCapacity({required int limit, required bool takesNew});
+
+  /// What the jobs of the installation did, for its operator only; null from a server that does not say it yet.
+  Future<InstallationJobs?> jobs();
 
   /// The other servers this one names, and its own address; null from a server that has no such list yet.
   Future<LinkedServers?> linkedServers();

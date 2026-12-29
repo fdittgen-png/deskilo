@@ -13,26 +13,43 @@ declare
   v_s public.sessions;
   v_reason text;
   v_event uuid;
+  v_answers jsonb;
   v_answered int;
+  v_ending int := 0;
   v_retried int := 0;
   v_reminders int := 0;
   v_sent int := 0;
   v_dropped int := 0;
+  v_started timestamptz := clock_timestamp();
+  v_failures jsonb := '[]'::jsonb;
 begin
-  v_answered := public.session_notice_reconcile();
-  perform public.session_pass_endings_queue(p_limit);
+  v_answers := public.session_notice_answers();
+  v_answered := (v_answers ->> 'answered')::int;
+  v_failures := v_answers -> 'failures';
+  -- one statement for all passes that end: when it fails, the notices that wait are still sent
+  begin
+    v_ending := public.session_pass_endings_queue(p_limit);
+  exception when others then
+    if public.maintenance_run_ends(sqlstate) then raise; end if;
+    v_failures := v_failures || public.maintenance_failure('step', 'pass_endings', sqlstate);
+  end;
 
   for v_d in select * from public.session_notice_deliveries d
               where d.state = 'retry' and d.next_attempt_at <= now()
               order by d.next_attempt_at limit p_limit for update skip locked
   loop
-    select * into v_n from public.session_notices n where n.id = v_d.notice_id;
-    if public.session_notice_drop_reason(v_n) is not null then
-      update public.session_notice_deliveries set state = 'dropped', next_attempt_at = null where id = v_d.id;
-    else
-      perform public.session_notice_push(v_d.id);
-      v_retried := v_retried + 1;
-    end if;
+    begin
+      select * into v_n from public.session_notices n where n.id = v_d.notice_id;
+      if public.session_notice_drop_reason(v_n) is not null then
+        update public.session_notice_deliveries set state = 'dropped', next_attempt_at = null where id = v_d.id;
+      else
+        perform public.session_notice_push(v_d.id);
+        v_retried := v_retried + 1;
+      end if;
+    exception when others then
+      if public.maintenance_run_ends(sqlstate) then raise; end if;
+      v_failures := v_failures || public.maintenance_failure('notice_delivery', v_d.id::text, sqlstate);
+    end;
   end loop;
 
   -- a reminder the queue lacks: a moved session's next one, or a booking older than the queue
@@ -50,55 +67,66 @@ begin
        and public.feature_effective(b.workspace_id, 'sessionNotices')
      order by s.starts_at limit p_limit
   loop
-    perform public.session_reminder_enqueue(v_b);
-    v_reminders := v_reminders + 1;
+    begin
+      perform public.session_reminder_enqueue(v_b);
+      v_reminders := v_reminders + 1;
+    exception when others then
+      if public.maintenance_run_ends(sqlstate) then raise; end if;
+      v_failures := v_failures || public.maintenance_failure('booking', v_b.id::text, sqlstate);
+    end;
   end loop;
 
   for v_n in select * from public.session_notices q
               where q.state = 'queued' and q.due_at <= now()
               order by q.due_at limit p_limit for update skip locked
   loop
-    v_reason := public.session_notice_drop_reason(v_n);
-    if v_reason is not null then
-      update public.session_notices set state = 'dropped', dropped_reason = v_reason, decided_at = now() where id = v_n.id;
-      v_dropped := v_dropped + 1;
-      continue;
-    end if;
-    select * into v_s from public.sessions s where s.workspace_id = v_n.workspace_id and s.id = v_n.session_id;
-    select * into v_b from public.session_bookings b where b.workspace_id = v_n.workspace_id and b.id = v_n.booking_id;
-    insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
-    values (v_n.workspace_id, v_n.kind, 'created', v_n.member_id, v_n.member_id,
-            jsonb_strip_nulls(jsonb_build_object(
-              'notice_id', v_n.id, 'session_id', v_n.session_id, 'booking_id', v_n.booking_id,
-              'service_id', v_s.service_id, 'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'revision', v_n.revision,
-              'offered_until', case when v_n.kind = 'session_place_offered' then v_b.offered_until end,
-              'reason', case when v_n.kind = 'session_called_off' then v_s.state_reason end,
-              'paid_back', case when v_n.kind = 'session_called_off' then v_n.facts ? 'paid_kind' end,
-              'entitlement_id', v_n.entitlement_id, 'pass', v_n.facts ->> 'pass',
-              'valid_until', v_n.facts ->> 'valid_until',
-              'request', case when v_n.kind in ('session_request_accepted', 'session_request_declined') then v_n.facts end)
-              || public.session_room_notice_entry(v_n)
-              || case when v_n.kind = 'session_teacher_account' then v_n.facts else '{}'::jsonb end),
-            'applied')
-    on conflict ((payload ->> 'notice_id'))
-      where type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off', 'session_moved',
-                     'session_booked_late', 'session_cancelled_late', 'session_below_minimum', 'session_pass_ending',
-                     'session_request_accepted', 'session_request_declined', 'session_room_reserved',
-                     'session_room_moved', 'session_teacher_account')
-      do nothing
-    returning id into v_event;
-    insert into public.session_notice_deliveries (workspace_id, notice_id, member_id, kind, channel, revision, state, event_id)
-    values (v_n.workspace_id, v_n.id, v_n.member_id, v_n.kind, 'feed', v_n.revision, 'delivered', v_event),
-           (v_n.workspace_id, v_n.id, v_n.member_id, v_n.kind, 'push', v_n.revision, 'pending', v_event)
-    on conflict (workspace_id, notice_id, member_id, kind, channel) do nothing;
-    update public.session_notices set state = 'sent', event_id = v_event, delivered_at = now(), decided_at = now()
-     where id = v_n.id;
-    select * into v_d from public.session_notice_deliveries d
-     where d.workspace_id = v_n.workspace_id and d.notice_id = v_n.id and d.channel = 'push';
-    perform public.session_notice_push(v_d.id);
-    v_sent := v_sent + 1;
+    begin
+      v_reason := public.session_notice_drop_reason(v_n);
+      if v_reason is not null then
+        update public.session_notices set state = 'dropped', dropped_reason = v_reason, decided_at = now() where id = v_n.id;
+        v_dropped := v_dropped + 1;
+        continue;
+      end if;
+      select * into v_s from public.sessions s where s.workspace_id = v_n.workspace_id and s.id = v_n.session_id;
+      select * into v_b from public.session_bookings b where b.workspace_id = v_n.workspace_id and b.id = v_n.booking_id;
+      insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+      values (v_n.workspace_id, v_n.kind, 'created', v_n.member_id, v_n.member_id,
+              jsonb_strip_nulls(jsonb_build_object(
+                'notice_id', v_n.id, 'session_id', v_n.session_id, 'booking_id', v_n.booking_id,
+                'service_id', v_s.service_id, 'starts_at', v_s.starts_at, 'ends_at', v_s.ends_at, 'revision', v_n.revision,
+                'offered_until', case when v_n.kind = 'session_place_offered' then v_b.offered_until end,
+                'reason', case when v_n.kind = 'session_called_off' then v_s.state_reason end,
+                'paid_back', case when v_n.kind = 'session_called_off' then v_n.facts ? 'paid_kind' end,
+                'entitlement_id', v_n.entitlement_id, 'pass', v_n.facts ->> 'pass',
+                'valid_until', v_n.facts ->> 'valid_until',
+                'request', case when v_n.kind in ('session_request_accepted', 'session_request_declined') then v_n.facts end)
+                || public.session_room_notice_entry(v_n)
+                || case when v_n.kind = 'session_teacher_account' then v_n.facts else '{}'::jsonb end),
+              'applied')
+      on conflict ((payload ->> 'notice_id'))
+        where type in ('session_booked', 'session_reminder', 'session_place_offered', 'session_called_off', 'session_moved',
+                       'session_booked_late', 'session_cancelled_late', 'session_below_minimum', 'session_pass_ending',
+                       'session_request_accepted', 'session_request_declined', 'session_room_reserved',
+                       'session_room_moved', 'session_teacher_account')
+        do nothing
+      returning id into v_event;
+      insert into public.session_notice_deliveries (workspace_id, notice_id, member_id, kind, channel, revision, state, event_id)
+      values (v_n.workspace_id, v_n.id, v_n.member_id, v_n.kind, 'feed', v_n.revision, 'delivered', v_event),
+             (v_n.workspace_id, v_n.id, v_n.member_id, v_n.kind, 'push', v_n.revision, 'pending', v_event)
+      on conflict (workspace_id, notice_id, member_id, kind, channel) do nothing;
+      update public.session_notices set state = 'sent', event_id = v_event, delivered_at = now(), decided_at = now()
+       where id = v_n.id;
+      select * into v_d from public.session_notice_deliveries d
+       where d.workspace_id = v_n.workspace_id and d.notice_id = v_n.id and d.channel = 'push';
+      perform public.session_notice_push(v_d.id);
+      v_sent := v_sent + 1;
+    exception when others then
+      if public.maintenance_run_ends(sqlstate) then raise; end if;
+      v_failures := v_failures || public.maintenance_failure('notice', v_n.id::text, sqlstate);
+    end;
   end loop;
 
+  perform public.maintenance_run_keep('session-notices', v_started, v_answered + v_ending + v_retried + v_reminders + v_sent + v_dropped, v_failures);
   return jsonb_build_object('answered', v_answered, 'retried', v_retried, 'reminders_queued', v_reminders,
                             'sent', v_sent, 'dropped', v_dropped);
 end;

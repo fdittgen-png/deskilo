@@ -52,10 +52,12 @@ base class _Builds extends ProviderObserver {
 /// How many requests the first opening of the Overview takes: What needs you is one of them for sixteen of its sources.
 ///
 /// The plans of all floors are four of them, whatever the number of floors.
-const _requests = 53;
+///
+/// The orders with businesses on other servers are one more, read once for both sides.
+const _requests = 54;
 
 /// The same where the server gives no figures of What needs you: each of the sixteen reads its own list.
-const _requestsByList = 68;
+const _requestsByList = 69;
 
 /// Asked twice for two different things: on which installation the person's own documents are at home, and on which one those of
 /// the open business are.

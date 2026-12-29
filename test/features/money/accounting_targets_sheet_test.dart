@@ -346,7 +346,7 @@ void main() {
       'Delivered: 0 · already there: 0 · to check: 1 Map these first: account bank': const DeliveryRunDone([
         DeliveryRunDocument(status: DeliveryRunStatus.blocked, missing: ['account bank']),
       ]),
-      'Delivered: 0 · already there: 0 · to check: 1 Still being delivered by another run: 1. Try again in a few minutes.':
+      'Delivered: 0 · already there: 0 · to check: 1 Not sent this time: 1. Another run is still sending them, or they wait for an update of the server; the list of transfers says which.':
           const DeliveryRunDone([DeliveryRunDocument(status: DeliveryRunStatus.inFlight)]),
       'The books of this period cannot be posted yet: bank. Nothing was delivered.':
           const DeliveryRunBooksBlocked(['bank']),

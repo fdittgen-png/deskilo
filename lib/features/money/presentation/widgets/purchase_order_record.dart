@@ -42,6 +42,7 @@ import '../orders/close_rest_sheet.dart';
 import '../orders/counterpart_card.dart';
 import '../orders/counterpart_reason_shown.dart';
 import '../orders/purchase_order_shipment_part.dart';
+import '../other_server/remote_purchase_part.dart';
 import '../purchase_order_print.dart';
 import '../screens/money_view_data.dart';
 import 'linked_business_write.dart';
@@ -388,6 +389,7 @@ class PurchaseOrderDetails extends ConsumerWidget {
               ),
           ],
         ),
+        RemotePurchasePart(workspaceId: workspaceId, order: order),
         PurchaseOrderSendActions(
           order: order,
           workspaceId: workspaceId,

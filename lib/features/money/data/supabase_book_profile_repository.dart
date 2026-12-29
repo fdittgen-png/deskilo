@@ -2,6 +2,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
 import '../../../core/codes/pg_code.dart';
 import '../../../core/data/unreadable_rows.dart';
 import '../domain/book_chart.dart';
@@ -128,6 +129,9 @@ class SupabaseBookProfileRepository implements BookProfileRepository {
       if (e.code == PgCode.serializationFailure) return null;
       if (e.code == PgCode.uniqueViolation) throw const BookChartRefused(BookChartRefusal.codeTaken);
       if (e.code == PgCode.objectInUse) throw const BookChartRefused(BookChartRefusal.inUse);
+      if (e.code == DkCode.dkl13 && '${e.details}'.contains('reason_account_closed')) {
+        throw const BookChartRefused(BookChartRefusal.periodClosed);
+      }
       Error.throwWithStackTrace(e, st);
     }
   }

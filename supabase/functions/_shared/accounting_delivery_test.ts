@@ -230,7 +230,7 @@ Deno.test("the database store sends every field and throws on a refusal", async 
   await ok.record(job(), "acknowledged", { id: "R-9", number: "N", matches: true });
   assertEquals(calls[0].fn, "record_accounting_delivery");
   assertEquals(calls[0].p_status, "acknowledged");
-  assertEquals(calls[0].p_remote, { id: "R-9", number: "N", version: "", state: "" });
+  assertEquals(calls[0].p_remote, { payment_accounts: true, id: "R-9", number: "N", version: "", state: "" });
   const refused = databaseStore({ rpc: () => Promise.resolve({ data: null, error: { code: "23514" } }) });
   await assertRejects(() => refused.record(job(), "sent"));
 });
@@ -278,12 +278,25 @@ Deno.test("a delivery another run is still sending stops: no readback, no create
   assertEquals([target.readbacks, target.creates], [0, 0]);
 });
 
+Deno.test("an entry the log held back for an older kit is sent whole by this one, once and without anybody clearing it", async () => {
+  const store = new MemoryStore();
+  const target = new FakeTarget();
+  // What the log leaves when an older kit asked for the entry.
+  await store.record(job(), "failed", undefined, "This entry waits until the server part has been updated.");
+  assertEquals((await deliver(job(), maps, store, target)).status, "acknowledged");
+  assertEquals([target.readbacks, target.creates], [1, 1]);
+  assertEquals((await deliver(job(), maps, store, target)).status, "unchanged");
+  assertEquals(target.creates, 1);
+});
+
 Deno.test("the database store tells the log how long a run may take", async () => {
   const calls: Record<string, unknown>[] = [];
   const row = { status: "sent", idempotency_key: "k", remote_id: "", outcome: "created" };
   const db = { rpc: (_fn: string, args: Record<string, unknown>) => (calls.push(args), Promise.resolve({ data: row, error: null })) };
   await databaseStore(db, { inFlightSeconds: 400 }).record(job(), "generated");
   await databaseStore(db).record(job(), "generated");
+  // Before anything is sent the log is told what this kit can send.
+  assertEquals(calls[0].p_remote, { payment_accounts: true });
   assertEquals(calls[0].p_in_flight_seconds, 400);
   assertEquals(calls[1].p_in_flight_seconds, 0);
 });

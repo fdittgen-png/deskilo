@@ -122,7 +122,7 @@ class DatevBooking {
 /// (0641): `Valutadatum` (TT.MM.JJJJ) and, when the bank gave one,
 /// `Bankreferenz`. None when no single line explains the payment. The
 /// Belegdatum is not touched: it decides the row's Buchungsstapel.
-List<(String, String)> datevBankInfo(InvoiceMatch? match) =>
+List<(String, String)> _bankInfoOfMatch(InvoiceMatch? match) =>
     datevBankInfoOf(match?.valueDate, match?.bankReference ?? '');
 
 /// #2380 — the same pairs from the facts themselves: a supplier payment's
@@ -220,3 +220,10 @@ final List<String> datevColumns21To125 = List.unmodifiable([
   'EU-Steuersatz (Ursprung)',
   'Abw. Skontokonto',
 ]);
+
+/// The bank facts of the row of [money]: a receipt told on its own names its
+/// own bank line, never the one of the [match].
+List<(String, String)> datevBankInfoOfMove(InvoiceMatch match, MoneyMove money) => switch (money.receipt) {
+  null => _bankInfoOfMatch(match),
+  final r => datevBankInfoOf(r.valueDate, r.bankReference ?? ''),
+};

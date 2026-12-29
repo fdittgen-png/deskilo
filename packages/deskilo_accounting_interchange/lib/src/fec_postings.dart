@@ -56,7 +56,27 @@ const _kindLabels = {
   PostingKind.acquisitionTax: 'Autoliquidation TVA',
   PostingKind.bankCost: "Charge d'un mouvement bancaire",
   PostingKind.bankIncome: "Produit d'un mouvement bancaire",
+  PostingKind.tillDay: 'Journée de caisse',
+  PostingKind.tillCorrection: 'Correction de caisse',
+  PostingKind.tillRefund: 'Remboursement de caisse',
+  PostingKind.tillPayment: 'Encaissement en caisse',
+  PostingKind.tillPaymentReversed: 'Encaissement en caisse annulé',
 };
+
+/// CompAuxLib of what is sold at the till to customers nobody names.
+const _tillCustomersName = 'Clients de la caisse';
+
+/// What the till adds to EcritureLib: the tickets a day sums up, and the day
+/// of a sale that is booked later. '' for an entry that has neither.
+String _tillText(Posting p) => [
+  if (p.receipts case final r?)
+    r.count == 1 ? ', ticket ${r.first}' : ', tickets ${r.first} à ${r.last} (${r.count})',
+  if (p.soldOn case final day?) ', vendu le ${dmy(day, separator: '.')}',
+].join();
+
+/// The name of [party] in the file; '' without one.
+String _nameOf(PostingParty? party) =>
+    identical(party, tillCustomers) ? _tillCustomersName : party?.name ?? '';
 
 const _lettered = {BookRole.customers, BookRole.suppliers};
 
@@ -267,13 +287,13 @@ class _PostedFec {
       l.accountCode,
       _clean(accountNames[l.accountCode] ?? l.accountCode),
       if (third) _auxOf(p, l) else '',
-      _clean(third ? parties[p.documentId]?.name ?? '' : ''),
+      _clean(third ? _nameOf(parties[p.documentId]) : ''),
       _clean(_pieceRef(p)),
       // PieceDate: the piece's own date, the statement line's value date
       // when the entry is reconciled with one (#2380); EcritureDate and
       // ValidDate stay the entry's.
       ymd(p.valueDate ?? p.date),
-      _clean(withReceivedOn('${_kindLabels[p.kind] ?? p.kind.wire} $ref', p.receivedOn, 'reçu le')),
+      _clean(withReceivedOn('${_kindLabels[p.kind] ?? p.kind.wire} $ref${_tillText(p)}', p.receivedOn, 'reçu le')),
       _amount(l.debit),
       _amount(l.credit),
       if (letter) ref else '',

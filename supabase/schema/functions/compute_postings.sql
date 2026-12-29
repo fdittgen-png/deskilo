@@ -50,6 +50,7 @@ declare
   v_utc_days datemultirange;
   -- the days on which documents without a site have no issuer
   v_unissued datemultirange := '{}';
+  v_till jsonb; -- the entries of the till, the issuer's own and those without an issuer
 begin
   if auth.uid() is null then raise exception 'not signed in' using errcode = 'DKN01'; end if;
   if not public.has_permission(p_workspace_id, 'viewFinances') then
@@ -530,6 +531,8 @@ begin
   end if;
 
   -- ── what no issuer answers for: taken out, counted and named ──────────
+  v_till := public.till_postings(p_workspace_id, p_issuer_site_id, p_from, p_to, v_country, v_tz, v_space, v_default, v_unissued);
+  v_postings := v_postings || array(select x.e from jsonb_array_elements(v_till -> 'unissued') with ordinality x(e, n) order by x.n);
   if not isempty(v_unissued) then
     select coalesce(array_agg(e.p order by e.n) filter (where not e.left_out), '{}'),
            count(distinct e.p ->> 'document_id') filter (where e.left_out),
@@ -555,6 +558,7 @@ begin
   -- names its original currency and rate. Without a recorded rate the
   -- entry blocks, named `reference (currency)`. An invoice is issued in the
   -- space's currency and passes as it is.
+  v_postings := v_postings || array(select x.e from jsonb_array_elements(v_till -> 'entries') with ordinality x(e, n) order by x.n);
   v_converted := '{}';
   for v_entry in select x.p from unnest(v_postings) with ordinality x(p, n) order by x.n loop
     if v_entry.p ->> 'currency' = v_space
@@ -593,8 +597,8 @@ begin
                select jsonb_agg(l order by n) from jsonb_array_elements(p -> 'lines') with ordinality z(l, n)
                 where not l ? 'blocked'), '[]'::jsonb))
              order by (p ->> 'date'), array_position(array['sales', 'bank', 'purchases', 'other'], p ->> 'journal'),
-                      (p ->> 'document_number'), coalesce((p ->> 'part')::bigint, 1))
-        from unnest(v_postings) p), '[]'::jsonb),
+                      (p ->> 'document_number'), coalesce((p ->> 'part')::bigint, 1), z.k)
+        from unnest(v_postings) with ordinality z(p, k)), '[]'::jsonb),
     'blockers', coalesce((select jsonb_agg(v order by k) from jsonb_each(v_blockers) e(k, v)), '[]'::jsonb));
 end;
 $function$

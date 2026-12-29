@@ -17,6 +17,7 @@ import '../core/devices/usb_serial.dart';
 import '../core/settings/settings.dart' show SettingScope;
 import '../core/state/settled_value.dart';
 import '../core/text/collation.dart' show compareNames;
+import '../core/time/clock.dart';
 import '../features/money/data/secure_offline_store.dart';
 import '../features/money/data/supabase_counter_book.dart';
 import '../features/money/data/supabase_counter_offline.dart';
@@ -55,7 +56,7 @@ import '../features/workspace/providers/active_workspace_providers.dart' show ac
 import '../features/workspace/providers/operation_context_providers.dart';
 import '../features/workspace/providers/settings_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart'
-    show currentWorkspaceProvider, enabledFeaturesSyncProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider, workspaceMembersProvider;
+    show currentWorkspaceProvider, enabledFeaturesSyncProvider, memberNamesProvider, myMemberProvider, myPermissionsProvider, sitesProvider, workspaceMembersProvider;
 
 /// Puts the live till in a scope's overrides (main.dart).
 final Override tillPortFromApp = tillPortProvider.overrideWith(
@@ -107,6 +108,22 @@ final Override cashReasonsEditableFromApp = cashReasonsEditableProvider.override
   (ref) =>
       ref.watch(myPermissionsProvider).contains(WorkspacePermission.configureTill) &&
       ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterCashReasons),
+);
+
+/// The sites of the open business and its day, for the account of a cash reason.
+final Override cashReasonIssuersFromApp = cashReasonIssuersProvider.overrideWith(
+  (ref) => () async {
+    final day = ref.read(businessDateOfProvider)(ref.read(clockProvider).now());
+    final sites = await ref.read(sitesProvider.future);
+    return (issuers: [for (final s in sites) (id: s.id, name: s.name)], today: DateTime(day.year, day.month, day.day));
+  },
+);
+
+/// Who sets the account of a cash reason: who sets the other accounts of the books, where the business keeps books.
+final Override cashReasonAccountsEditableFromApp = cashReasonAccountsEditableProvider.overrideWith(
+  (ref) =>
+      ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBilling) &&
+      ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.accountingBook),
 );
 
 /// A till is given its selling place where the business keeps goods.

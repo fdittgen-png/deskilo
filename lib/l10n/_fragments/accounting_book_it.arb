@@ -124,5 +124,20 @@
   "exportFixNone": "{why} Nessun dato inserito nell'app cambia questo. Lo segnali su {url} o scriva a {email}.",
   "bookRoleOtherIncome": "Altri proventi",
   "acctKindBankCost": "Costo da un movimento bancario",
-  "acctKindBankIncome": "Provento da un movimento bancario"
+  "acctKindBankIncome": "Provento da un movimento bancario",
+  "bookRoleCash": "Cassa",
+  "bookRoleCardReceipts": "Incassi con carta in arrivo",
+  "bookRoleCashDifference": "Differenze di cassa",
+  "bookQualifierOther": "altri modi di pagamento",
+  "bookQualifierCashDeposit": "contante portato in banca",
+  "bookQualifierSupplierBill": "acquisto pagato dalla cassa",
+  "bookQualifierRefusedSale": "contante di una vendita rifiutata",
+  "acctKindTillDay": "Giornata di cassa",
+  "acctKindTillCorrection": "Correzione alla cassa",
+  "acctKindTillRefund": "Rimborso alla cassa",
+  "acctKindTillPayment": "Fattura pagata alla cassa",
+  "acctKindTillPaymentReversed": "Pagamento alla cassa annullato",
+  "acctTillReceipts": "{count, plural, one{{count} scontrino, {first}} other{{count} scontrini, da {first} a {last}}}",
+  "acctTillSoldOn": "venduto il {day}",
+  "bookRoleCashReason": "Motivo di contante"
 }

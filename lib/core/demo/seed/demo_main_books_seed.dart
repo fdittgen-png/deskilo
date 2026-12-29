@@ -35,6 +35,9 @@ const _pcg = <BookRole, (String, String)>{
   BookRole.revenueGoods: ('707000', 'Ventes de marchandises'),
   BookRole.purchasesGoods: ('607000', 'Achats de marchandises'),
   BookRole.otherIncome: ('768000', 'Autres produits financiers'),
+  BookRole.cash: ('531000', 'Caisse'),
+  BookRole.cardReceipts: ('511500', 'Cartes bancaires à encaisser'),
+  BookRole.cashDifference: ('658000', 'Pénalités et autres charges'),
 };
 
 /// Adds the chart and the mappings of the main space's book to [books].
@@ -44,7 +47,7 @@ void _seedDemoMainChart(
   required String issuerSiteId,
   required DateTime from,
 }) {
-  for (final role in BookRole.values) {
+  for (final role in BookRole.standing) {
     final (code, name) = _pcg[role]!;
     books.accounts.add(
       BookAccount(

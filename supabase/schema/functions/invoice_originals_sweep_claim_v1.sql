@@ -11,9 +11,11 @@ declare
   v_token uuid := gen_random_uuid();
   v_named text;
   v_candidates jsonb;
+  v_place_at timestamptz;
+  v_place_name text;
 begin
   if p_lease_seconds is null or p_lease_seconds < 1 then
-    raise exception 'a lease is required' using errcode = '22023';
+    raise exception 'a lease is required' using errcode = 'DKX13', detail = 'request';
   end if;
   insert into public.maintenance_state (job) values ('invoice-originals-sweep')
   on conflict do nothing;
@@ -22,7 +24,8 @@ begin
          lease_until = now() + make_interval(secs => p_lease_seconds),
          last_attempt_at = now()
    where job = 'invoice-originals-sweep'
-     and (lease_until is null or lease_until < now());
+     and (lease_until is null or lease_until < now())
+  returning place_created_at, place_name into v_place_at, v_place_name;
   if not found then
     return;
   end if;
@@ -31,7 +34,8 @@ begin
                            c.column_name, c.table_name, c.column_name), ' union all ')
     into v_named
     from public.storage_path_columns() c;
-  execute format($q$
+  loop
+    execute format($q$
     select coalesce(jsonb_agg(jsonb_build_object('name', o.name, 'created_at', o.created_at)
                               order by o.created_at, o.name), '[]'::jsonb)
       from (select o.name, o.created_at
@@ -39,10 +43,28 @@ begin
              where o.bucket_id = 'invoice-originals'
                and o.name ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{64}\.pdf$'
                and o.created_at < now() - public.invoice_original_orphan_age()
+               and ($1 is null or (o.created_at, o.name) > ($1, $2))
                and not exists (select 1 from (%s) n where n.p = o.name)
              order by o.created_at, o.name
              limit public.invoice_original_sweep_cap()) o
-  $q$, v_named) into v_candidates;
+  $q$, v_named) into v_candidates using v_place_at, v_place_name;
+    -- the last run ended exactly at the end: this one begins again with the oldest
+    exit when v_place_at is null or v_candidates <> '[]'::jsonb;
+    v_place_at := null;
+    v_place_name := null;
+  end loop;
+  -- the last file handed out waits beside the lease until the run is finished; fewer files than a run takes: the end is
+  -- reached, and the next run begins with the oldest
+  if jsonb_array_length(v_candidates) = public.invoice_original_sweep_cap() then
+    v_place_at := (v_candidates -> -1 ->> 'created_at')::timestamptz;
+    v_place_name := v_candidates -> -1 ->> 'name';
+  else
+    v_place_at := null;
+    v_place_name := null;
+  end if;
+  update public.maintenance_state
+     set handed_created_at = v_place_at, handed_name = v_place_name
+   where job = 'invoice-originals-sweep';
   return query
   select v_token,
          case when (public.setting_value(null, 'records.invoice_originals_sweep') #>> '{}') = 'remove'

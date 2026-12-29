@@ -4,26 +4,32 @@
 // file, those of its own month beside the French sales report, and those of the book's year and issuer where they differ.
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/vat/tax_reference_active.dart';
+import 'package:deskilo/features/money/domain/accounting_export_formats.dart';
 import 'package:deskilo/features/money/domain/accounting_format.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_till_sales.dart';
 import 'package:deskilo/features/money/presentation/widgets/accounting_export_sheet.dart';
+import 'package:deskilo/features/money/providers/book_profile_providers.dart';
 import 'package:deskilo/features/money/providers/fr_report_providers.dart';
 import 'package:deskilo/features/money/providers/money_workspace_seam.dart';
 import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// A till that sold 40 times in the year, 3 of them in May.
 class _Till implements TillSalesLeftOutReader {
+  _Till({this.inYear = 40});
+
+  final int inYear;
   final asked = <TillSalesPeriod>{};
 
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {
     asked.add(period);
-    final sales = period.from == DateTime(2026, 5) ? 3 : 40;
+    final sales = period.from == DateTime(2026, 5) ? 3 : inYear;
     return [(currency: 'EUR', sales: sales, salesMinor: sales * 100, corrections: 0, correctionsMinor: 0)];
   }
 }
@@ -76,7 +82,12 @@ void main() {
                   context,
                   formats: formatsFor('FR', reference: ActiveTaxReference.current),
                   tillSales: (
-                    files: ExportTillSales(workspaceId: 'w', year: 2026, invoices: invoices),
+                    files: ExportTillSales(
+                      workspaceId: 'w',
+                      year: 2026,
+                      invoices: invoices,
+                      formats: formatsFor('FR', reference: ActiveTaxReference.current),
+                    ),
                     salesReport: SalesReportMonth(workspaceId: 'w', invoices: invoices, onMonth: chosen.add),
                   ),
                 ),
@@ -111,4 +122,48 @@ void main() {
       );
     });
   }
+
+  testWidgets('with a book, the files of the documents still leave out every sale, those of the books only theirs', (tester) async {
+    final (every, notInBooks) = (_Till(), _Till(inYear: 2));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          tillSalesLeftOutReaderProvider.overrideWithValue(every),
+          tillSalesNotInBooksReaderProvider.overrideWithValue(notInBooks),
+          enabledFeatureKeysProvider.overrideWithValue(const {accountingBookKey}),
+          myPermissionsProvider.overrideWithValue(const {}),
+          sitesProvider.overrideWith((ref) async => const []),
+          bookProfilesProvider.overrideWith((ref) async => [
+            BookProfile(
+              id: 'b1', workspaceId: 'w', issuerSiteId: 's1', externalSystem: '', fiscalYearStartMonth: 1, fiscalYearStartDay: 1,
+              authority: BookAuthority.localBook, basis: AccountingBasis.accrual, effectiveFrom: DateTime(2026),
+              functionalCurrency: 'EUR', revision: 1,
+            ),
+          ]),
+        ],
+        child: MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: ExportTillSales(
+              workspaceId: 'w',
+              year: 2026,
+              invoices: [_invoice(DateTime.utc(2026, 5, 20))],
+              formats: [for (final id in ['fec', 'accountant_csv', 'audit_trail']) exportFormatOf(id)!],
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    /// The line under the heading that holds [heading].
+    Finder under(String heading) => find.ancestor(of: find.text(heading), matching: find.byType(Column)).first;
+    expect(find.descendant(of: under('2026'), matching: find.textContaining('2 sales at the till')), findsOneWidget);
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    final documents = [for (final id in ['accountant_csv', 'audit_trail']) accountingFormatName(l10n, exportFormatOf(id)!)];
+    expect(
+      find.descendant(of: under('2026 · ${documents.join(', ')}'), matching: find.textContaining('40 sales at the till')),
+      findsOneWidget,
+    );
+  });
 }

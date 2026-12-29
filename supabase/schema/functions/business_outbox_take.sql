@@ -25,7 +25,7 @@ begin
      and (b.kind in ('link.claim', 'link.agreed')
           or (k.out_secret_id is not null
               and not exists (select 1 from public.business_outbox e where e.link_id = b.link_id and e.state in ('pending', 'sending')
-                                 and (e.kind = 'link.agreed' or (e.kind <> 'link.claim' and e.sequence < b.sequence)))))
+                                 and (e.kind = 'link.agreed' or (e.kind <> 'link.claim' and e.sequence < b.sequence and not (b.kind like 'link.%' and e.kind like 'order.%'))))))
      and (select count(*) from public.business_outbox s
            where s.state = 'sending' and s.lease_until >= now() and public.business_outbox_origin(s) = public.business_outbox_origin(b)) < 2
    order by b.next_attempt_at, b.event_id limit 1 for update of b;

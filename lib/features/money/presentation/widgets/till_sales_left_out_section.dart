@@ -37,9 +37,12 @@ List<String> tillSalesLeftOutSentences(
 /// The sales at the till that [period] leaves out. Nothing where there are none; while they are read, and when they cannot
 /// be read, it says that instead of standing empty. A business without a till is not told that its sales are being counted.
 class TillSalesLeftOutSection extends ConsumerWidget {
-  const TillSalesLeftOutSection({required this.period, this.heading, super.key});
+  const TillSalesLeftOutSection({required this.period, this.heading, this.books = false, super.key});
 
   final TillSalesPeriod period;
+
+  /// Whether the page reads the books, which hold the closed days of the till; a return holds none of its sales.
+  final bool books;
 
   /// Which period the line is about, where the page around it does not say it.
   final String? heading;
@@ -54,14 +57,15 @@ class TillSalesLeftOutSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final read = ref.watch(tillSalesLeftOutProvider(period));
+    final provider = books ? tillSalesNotInBooksProvider(period) : tillSalesLeftOutProvider(period);
+    final read = ref.watch(provider);
     if (read.hasError) {
       return _framed(context, const ValueKey('till-sales-left-out-unread'), [
         Text(l10n.tillSalesLeftOutUnread),
         ReadFailureBanner(
           error: read.error!,
           retryKey: const ValueKey('till-sales-left-out-retry'),
-          onRetry: () => ref.invalidate(tillSalesLeftOutProvider(period)),
+          onRetry: () => ref.invalidate(provider),
         ),
       ]);
     }

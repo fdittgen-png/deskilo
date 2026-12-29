@@ -17,6 +17,7 @@ import '../../../core/trace/trace_logger.dart';
 import '../../../core/ui/app_snack.dart';
 import '../application/generic_journal_export.dart';
 import '../application/originals_summary.dart';
+import '../application/till_payments_beyond.dart';
 import '../domain/accounting_export_profile.dart';
 import '../domain/archive_bundle.dart';
 import '../domain/audit_trail.dart';
@@ -24,7 +25,7 @@ import '../domain/gobd_package.dart';
 import '../domain/seller_address.dart';
 import '../providers/accounting_export_profile_providers.dart';
 import '../providers/book_period_providers.dart';
-import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider;
+import '../providers/book_profile_providers.dart' show accountingSystemsScopeProvider, tillPaymentsBeyondProvider;
 import '../providers/till_second_person_providers.dart';
 import 'accounting_export_journal.dart' show refuseUnreadableBooks;
 import 'accounting_export_refusals.dart';
@@ -85,22 +86,25 @@ extension GermanAccountingExports on AccountingExportRun {
         }
         // #3884 -- books this build cannot read in full are refused before
         // any file is built: a package without them is incomplete.
-        if (!context.mounted || refuseUnreadableBooks(context, posted)) return;
+        final later = await _laterPayments();
+        final held = later.stopped ?? posted;
+        if (!context.mounted || refuseUnreadableBooks(context, held)) return;
         final sequences = await repo.fetchNumberSequences(workspace.id);
         final numbers = await memberNumbers();
         final package = datevPackage(
-          datev: datev, periods: periods, sequences: sequences, numbers: numbers,
+          datev: datev, periods: periods, sequences: sequences, numbers: numbers, books: held,
+          laterPayments: later.postings,
         );
         if (!context.mounted) return;
         if (package.problems.isNotEmpty) {
-          final fix = datevFixOf(package.problems, posted);
+          final fix = datevFixOf(package.problems, held);
           return AppSnack.error(
             context,
             exportRefusalText(
               context,
               l10n.datevBlocked(datevProblemsText(l10n, package.problems)),
               fix: fix,
-              forMakers: datevForMakers(package.problems, posted),
+              forMakers: datevForMakers(package.problems, held),
             ),
             wayOut: exportWayOut(context, fix, again: askAgain),
           );
@@ -120,13 +124,28 @@ extension GermanAccountingExports on AccountingExportRun {
     );
   }
 
+  /// The books of the days outside their year on which an invoice of the
+  /// export was paid; nothing where no local book was read.
+  Future<({List<Posting> postings, GenericJournal? stopped})> _laterPayments() async => switch (posted) {
+    final JournalPosted held => ref.read(tillPaymentsBeyondProvider).read(
+      workspace.id,
+      year: held,
+      days: paymentDaysBeyond(held.year, exported, matches),
+    ),
+    _ => (postings: const <Posting>[], stopped: null),
+  };
+
   /// Builds the DATEV files from this run's held books, clock and settings.
   /// The asynchronous reads finish before this boundary; it reads no provider.
+  /// [books] are the entries of the year, [laterPayments] those of the days of
+  /// payment outside it.
   DatevPackage datevPackage({
     required DatevExportSettings datev,
     required BookPeriodsOverview periods,
     required List<NumberSequence> sequences,
     required Map<String, String> numbers,
+    GenericJournal? books,
+    List<Posting> laterPayments = const [],
   }) => buildDatevPackage(
       DatevPackageRequest(
         request: DatevRequest(
@@ -160,7 +179,8 @@ extension GermanAccountingExports on AccountingExportRun {
         debtorBase: datev.debtorBase,
         memberNumbers: numbers,
         memberNames: memberNames,
-        purchases: datevPurchasesOf(posted, datev.creditorBase),
+        purchases: datevPurchasesOf(books ?? posted, datev.creditorBase),
+        laterPayments: laterPayments,
       ),
     );
 

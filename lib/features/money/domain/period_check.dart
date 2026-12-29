@@ -89,6 +89,12 @@ class PeriodCheckFinding {
     this.documents,
     this.at,
     this.closed,
+    this.till,
+    this.day,
+    this.closeDay,
+    this.cashReason,
+    this.name,
+    this.waiting,
   });
 
   /// Reads one receipt that a closed period keeps although the payments of those days come to another amount. A line
@@ -146,7 +152,13 @@ class PeriodCheckFinding {
       subject: text('subject'),
       provider: text('provider'),
       reference: text('reference'),
-      documents: r.intOrNull('documents'),
+      documents: r.intOrNull('documents') ?? r.intOrNull('count'),
+      till: text('till'),
+      day: r.dateTimeOrNull('day'),
+      closeDay: r.dateTimeOrNull('close_day'),
+      cashReason: text('cash_reason'),
+      name: text('name'),
+      waiting: text('waiting') == null ? null : PeriodCheckWaiting.of(text('waiting')),
       at: r.dateTimeOrNull('changed_at') ?? r.dateTimeOrNull('started_at'),
     );
   }
@@ -172,8 +184,21 @@ class PeriodCheckFinding {
   final String? provider;
   final String? reference;
 
-  /// How many documents one line stands for.
+  /// How many documents, or sales at a till, one line stands for.
   final int? documents;
+
+  /// The till a line is about, by its name.
+  final String? till;
+
+  /// The day of the sales at a till, and the day their session was closed when it is another one.
+  final DateTime? day;
+  final DateTime? closeDay;
+
+  /// What sent money of the drawer to money in transit: the code of a cash reason with the [name] of the business's own
+  /// one, or [waiting], the other cause.
+  final String? cashReason;
+  final String? name;
+  final PeriodCheckWaiting? waiting;
 
   /// When the document was changed, or the payment started.
   final DateTime? at;

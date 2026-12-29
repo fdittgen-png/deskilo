@@ -133,11 +133,28 @@ enum PostingKind {
   /// A cost and an income booked from a movement of the bank, without a bill
   /// or an invoice.
   bankCost('bank_cost'),
-  bankIncome('bank_income');
+  bankIncome('bank_income'),
+
+  /// The till: the sales of a closed day, a correction of a sale, the money
+  /// given back for one outside a counted drawer, and an invoice paid at the
+  /// till whose payment was taken back there, on both of its days.
+  tillDay('till_day'),
+  tillCorrection('till_correction'),
+  tillRefund('till_refund'),
+  tillPayment('till_payment'),
+  tillPaymentReversed('till_payment_reversed');
 
   const PostingKind(this.wire);
   final String wire;
+
+  /// Whether the entry books what was sold at the till to customers nobody
+  /// names. A payment of an invoice is not one: the invoice has its customer.
+  bool get isTillSale => this == tillDay || this == tillCorrection || this == tillRefund;
 }
+
+/// The till receipts an entry sums up: the first number, the last one and how
+/// many there are.
+typedef PostingReceipts = ({String first, String last, int count});
 
 /// One entry of the books.
 class Posting {
@@ -152,6 +169,8 @@ class Posting {
     this.bankReference = '',
     this.part = 1,
     this.receivedOn,
+    this.receipts,
+    this.soldOn,
   });
 
   final PostingJournal journal;
@@ -170,13 +189,22 @@ class Posting {
   /// The reference the bank gave that line; '' when there is none.
   final String bankReference;
 
-  /// Which part of a credit note's refund, or which payment of an invoice,
-  /// the entry books, counted as they were recorded; 1 on every other entry.
+  /// Which part of a credit note's refund, which payment of an invoice, or
+  /// which day of a till session over midnight the entry books, counted as
+  /// they were recorded; 1 on every other entry.
   final int part;
 
   /// The day the money came in, told only when it is another one than
   /// [date]: a payment that waited for its approval.
   final DateTime? receivedOn;
+
+  /// The till receipts a day at the till holds; null on every other entry and
+  /// on a day that only moved money.
+  final PostingReceipts? receipts;
+
+  /// The day of the sale, told only when it is another one than [date]: a sale
+  /// that became final after the period of its day was closed.
+  final DateTime? soldOn;
 
   /// Debits equal credits, exactly.
   bool get balanced {
@@ -246,6 +274,13 @@ PostingBlocker _blockerFromJson(JsonReader r) {
       : PostingBlocker(block, subject);
 }
 
+/// The till receipts an entry names, or null when it names none.
+PostingReceipts? _receiptsFromJson(Object? raw) {
+  if (raw == null) return null;
+  final r = JsonReader.of(raw, context: 'posting receipts');
+  return (first: r.string('first'), last: r.string('last'), count: r.integer('count'));
+}
+
 ({Posting? posting, String document}) _postingFromJson(Object? raw) {
   final r = JsonReader.of(raw, context: 'posting');
   final currency = r.string('currency');
@@ -259,6 +294,8 @@ PostingBlocker _blockerFromJson(JsonReader r) {
   final bankReference = r.stringOr('bank_reference');
   final part = r.intOrNull('part') ?? 1;
   final receivedOn = r.dateTimeOrNull('received_on');
+  final receipts = _receiptsFromJson(r.raw('receipts'));
+  final soldOn = r.dateTimeOrNull('sold_on');
   final lines = [
     for (final l in r.list('lines'))
       _lineFromJson(JsonReader.of(l, context: 'posting line'), currency, original),
@@ -282,6 +319,8 @@ PostingBlocker _blockerFromJson(JsonReader r) {
       bankReference: bankReference,
       part: part,
       receivedOn: receivedOn,
+      receipts: receipts,
+      soldOn: soldOn,
       lines: [for (final l in lines) l!],
     ),
     document: documentId,
@@ -339,3 +378,16 @@ class PostingParty {
   /// Whether this is the supplier of a bill, not a member.
   bool get isSupplier => kind == 'supplier';
 }
+
+/// The one third party of everything sold at the till, where nobody names the
+/// buyer. A file that wants a customer beside each receivable gets this one;
+/// a FEC writes its name in French.
+const tillCustomers = PostingParty(kind: 'member', number: 'TILL', name: 'Till customers');
+
+/// [parties] and [tillCustomers] for each entry of [postings] that books sales
+/// of the till and has no party of its own.
+Map<String, PostingParty> withTillCustomers(Iterable<Posting> postings, Map<String, PostingParty> parties) => {
+  for (final p in postings)
+    if (p.kind.isTillSale) p.documentId: tillCustomers,
+  ...parties,
+};

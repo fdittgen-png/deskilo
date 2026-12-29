@@ -1278,7 +1278,7 @@ Lorsqu’un client, un fournisseur ou un enseignant est une entreprise qui utili
 
 Un de vos fournisseurs ou clients utilise aussi DesKilo, mais sur un autre serveur. Vous connectez les deux entreprises : chacune confirme qui est l’autre et sur quel serveur elle travaille.
 
-> **Attention** C’est à l’essai. Les commandes ne passent pas encore entre les deux : cela vient avec la prochaine partie. D’ici là, envoyez-les comme aujourd’hui.
+> **Attention** C’est à l’essai. Les commandes et leurs réponses passent entre les deux serveurs, voir [Ce qui passe entre deux serveurs](help:user.money.customers.other-server.exchange). Les livraisons, les factures et les paiements pas encore : faites-les comme aujourd’hui.
 
 **Étapes**
 
@@ -1290,11 +1290,11 @@ Un de vos fournisseurs ou clients utilise aussi DesKilo, mais sur un autre serve
 **Bon à savoir**
 
 - **Qui peut le faire.** Créer et ouvrir une invitation demande le droit **Saisir les factures fournisseur** pour un fournisseur et **Gérer les clients facturés** pour un client. Seul un admin de l’entreprise peut donner son accord.
-- **Ce que voit l’autre entreprise.** Le nom, le pays et le numéro fiscal de votre entreprise, l’adresse de votre serveur, et s’il s’agit d’une entreprise réelle ou de test. Rien d’autre de votre entreprise.
+- **Ce que voit l’autre entreprise.** Le nom, le pays et le numéro fiscal de votre entreprise, l’adresse de votre serveur, et s’il s’agit d’une entreprise réelle ou de test. Tant que vous ne lui envoyez pas de commande, rien d’autre de votre entreprise.
 - Une entreprise réelle ne se connecte qu’à une entreprise réelle, une entreprise de test qu’à une entreprise de test.
 - Pour une entreprise sur votre propre serveur, choisissez **Sur ce serveur** et [travaillez avec une entreprise liée](help:user.money.customers.link).
 
-**Voir aussi:** [Inviter une entreprise sur un autre serveur](help:user.money.customers.other-server.invite) · [Ouvrir une invitation](help:user.money.customers.other-server.open) · [Voir et donner mon accord](help:user.money.customers.other-server.agree) · [Suspendre, renouveler ou terminer une connexion](help:user.money.customers.other-server.state)
+**Voir aussi:** [Inviter une entreprise sur un autre serveur](help:user.money.customers.other-server.invite) · [Ouvrir une invitation](help:user.money.customers.other-server.open) · [Voir et donner mon accord](help:user.money.customers.other-server.agree) · [Suspendre, renouveler ou terminer une connexion](help:user.money.customers.other-server.state) · [Commander à un fournisseur sur un autre serveur](help:user.money.customers.other-server.order) · [Répondre à une commande d’un autre serveur](help:user.money.customers.other-server.order-answer)
 
 <!-- anchor: user.money.customers.other-server.invite -->
 ### Inviter une entreprise sur un autre serveur
@@ -1382,7 +1382,7 @@ La fiche du fournisseur ou du client montre où en est la connexion avec l’aut
 
 1. Pour une pause, choisissez **Suspendre**. **Reprendre** remet la connexion en marche.
 2. Pour de nouvelles clés, choisissez **Renouveler les clés** et envoyez la nouvelle invitation comme la première. L’autre entreprise l’ouvre, et les deux donnent à nouveau leur accord. D’ici là, les anciennes clés restent valables.
-3. Pour arrêter tout à fait, choisissez **Terminer la connexion** et confirmez. L’autre entreprise en est informée. Votre fournisseur ou client et tous les documents restent.
+3. Pour arrêter tout à fait, choisissez **Terminer la connexion** et confirmez. L’autre entreprise en est informée. Votre fournisseur ou client et tous les documents restent. Ce que deviennent les commandes en route : [Ce qui passe entre deux serveurs](help:user.money.customers.other-server.exchange).
 
 **Bon à savoir**
 
@@ -1391,7 +1391,145 @@ La fiche du fournisseur ou du client montre où en est la connexion avec l’aut
 - **Un message n’est pas arrivé.** Si l’autre serveur se tait longtemps, le message est renvoyé tout seul : demandez à l’entreprise si son serveur fonctionne. Si l’autre serveur n’a pas accepté le message, demandez à l’entreprise de voir cela avec son exploitant ; de nouvelles clés aident souvent.
 - **Suspendre** et **Terminer la connexion** restent possibles après l’arrêt de **Entreprises sur d'autres serveurs**.
 
-**Voir aussi:** [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server)
+**Voir aussi:** [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server) · [Ce qui passe entre deux serveurs](help:user.money.customers.other-server.exchange)
+
+<!-- anchor: user.money.customers.other-server.order -->
+### Commander à un fournisseur sur un autre serveur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous envoyez une commande directement au serveur de votre fournisseur. Elle y arrive comme commande, et personne ne la saisit une deuxième fois.
+
+Le fournisseur est [connecté](help:user.money.customers.other-server), et les deux entreprises ont activé **Entreprises sur d'autres serveurs** dans [Fonctionnalités](app:/features). Vous utilisez aussi **Commander auprès des fournisseurs**, le fournisseur **Commandes clients**. Il vous faut le droit **Saisir les factures fournisseur**.
+
+**Étapes**
+
+1. Rédigez la commande comme d’habitude et ouvrez le brouillon dans [Bons de commande](app:/money/purchase-orders).
+2. Choisissez **Envoyer au serveur du fournisseur**. La commande est maintenant **Envoyée**, et son contenu est figé.
+3. Lisez sur la commande la suite : d’abord **En attente de remise**, puis **Reçue**.
+4. Attendez **Confirmée**. Reçue ne veut pas dire acceptée : la commande compte dès que le fournisseur la confirme.
+
+**Bon à savoir**
+
+- **Ce que reçoit l’autre serveur.** Le numéro de la commande et le jour souhaité, chaque ligne avec son texte, son code article, sa quantité, son unité, son prix net et son taux de TVA, ainsi que le nom et l’adresse de votre entreprise. Rien de votre stock ni de vos notes.
+- **Une seule voie à la fois.** Une commande partie vers le serveur du fournisseur ne part pas aussi par e-mail. Si un e-mail de cette commande est peut-être en route, dites d’abord s’il est arrivé. Après un refus ou une reprise, vous choisissez à nouveau la voie.
+- **Quand vous ne pouvez pas envoyer.** Les deux côtés doivent avoir accepté la connexion, et elle ne doit pas être suspendue ; la page le dit. Une commande a de 1 à 100 lignes, dans la devise dans laquelle le fournisseur prend les commandes.
+
+**Voir aussi:** [Où en est une commande vers un autre serveur](help:user.money.customers.other-server.order-state) · [Quand une commande indique À vérifier](help:user.money.customers.other-server.order-check) · [Ce qui passe entre deux serveurs](help:user.money.customers.other-server.exchange)
+
+<!-- anchor: user.money.customers.other-server.order-state -->
+### Où en est une commande vers un autre serveur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Votre commande dit où elle en est sur le serveur du fournisseur, et depuis quand. Dans la liste des bons de commande, vous le lisez sous **Serveur**.
+
+| Ce qui est écrit | Ce que cela veut dire |
+|---|---|
+| **En attente de remise** | La commande est en route vers le serveur du fournisseur. |
+| **Reçue** | Le serveur du fournisseur l’a. Personne ne l’a encore acceptée. |
+| **Confirmée** | Le fournisseur accepte la commande telle que vous l’avez envoyée. Elle compte. |
+| **Refusée** | Le fournisseur ne la prend pas ; le motif est écrit à côté. La commande est de nouveau un brouillon. |
+| **Reprise en cours** | Vous la reprenez, et le serveur du fournisseur n’a pas encore répondu. |
+| **Reprise** | Le fournisseur n’a plus la commande. Elle est de nouveau un brouillon. |
+| **À vérifier** | Quelqu’un doit la regarder, voir [Quand une commande indique À vérifier](help:user.money.customers.other-server.order-check). |
+
+**Étapes**
+
+1. Pour reprendre une commande que personne n’a confirmée, choisissez **Reprendre la commande** et confirmez. Le fournisseur peut la confirmer avant que cela ne lui parvienne : la commande reste alors valable et indique **Confirmée**.
+2. Si le fournisseur a refusé, lisez le motif, modifiez le brouillon et choisissez encore une fois **Envoyer au serveur du fournisseur**. Vous pouvez aussi l’envoyer autrement.
+3. Si le fournisseur a confirmé, regardez sous **Ce qui a été choisi** : pour chaque ligne que son serveur n’a pas pu reconnaître, vous y lisez l’article choisi par le fournisseur, ou que la ligne est vendue telle qu’écrite.
+
+**Bon à savoir**
+
+- **Ce qui a été choisi** n’apparaît pas quand chaque ligne était claire.
+- Une commande confirmée ne peut plus être reprise. Si vous l’annulez, prévenez vous-même le fournisseur.
+- **Dans la démo,** avec le regard **Le propriétaire**, les bons de commande au torréfacteur montrent la plupart de ces états.
+
+**Voir aussi:** [Commander à un fournisseur sur un autre serveur](help:user.money.customers.other-server.order) · [Répondre à une commande d’un autre serveur](help:user.money.customers.other-server.order-answer) · [Quand une commande indique À vérifier](help:user.money.customers.other-server.order-check)
+
+<!-- anchor: user.money.customers.other-server.order-answer -->
+### Répondre à une commande d’un autre serveur
+
+**Public:** Administrateur·rice · Propriétaire
+
+Un client sur un autre serveur a commandé chez vous. La commande est déjà un brouillon parmi vos commandes clients ; vous la confirmez ou la refusez.
+
+Il vous faut le droit **Émettre les factures et rapprocher les paiements**, et **Commandes clients** et **Entreprises sur d'autres serveurs** activées dans [Fonctionnalités](app:/features).
+
+**Étapes**
+
+1. Ouvrez la commande depuis [Ce qui vous attend](app:/attention), où il est écrit **Répondre à la commande de …**, ou depuis [Commandes clients](app:/money/orders), où il est écrit **Attend votre réponse**. Elle dit qui l’a envoyée et quand.
+2. Une ligne que votre serveur n’a pas pu reconnaître dit pourquoi : aucun article n’a ce code, plusieurs conviennent, la variante manque, ou l’unité n’est pas connue ici. Choisissez **Choisir** à côté.
+3. Cherchez l’article demandé et indiquez sa variante s’il en a, ou choisissez **Vendre tel qu'écrit**.
+4. Quand plus aucune ligne n’attend, choisissez **Confirmer la commande**. L’acheteur lit qu’elle compte et ce que vous avez choisi.
+5. Si vous ne prenez pas la commande, choisissez **Refuser** et écrivez **Pourquoi vous refusez**. L’acheteur lit le motif, et le brouillon d’ici disparaît.
+
+**Bon à savoir**
+
+- **Où va la marchandise.** La commande indique **À livrer à** avec l'adresse de l'acheteur. Le brouillon ne la reprend pas de lui-même : saisissez-la si vous livrez.
+- **Vous confirmez ce qui a été commandé.** Le texte, la quantité et le prix restent tels que l’acheteur les a envoyés, sans remise et sans les frais que DesKilo ajoute sinon de lui-même. Si autre chose doit valoir, refusez et dites ce que vous pouvez proposer.
+- **Vendre tel qu'écrit** ne rattache la ligne à aucun de vos articles ; votre stock ne la compte donc pas.
+- **Reprise.** Si l’acheteur reprend la commande avant votre réponse, le brouillon disparaît de lui-même. Une fois que vous avez confirmé, aucun des deux côtés ne peut modifier la commande tant que la connexion dure.
+- **Dans la démo,** avec le regard **Le propriétaire**, une commande d’Atelier Lumi attend parmi les commandes clients, avec une ligne à choisir.
+
+**Voir aussi:** [Où en est une commande vers un autre serveur](help:user.money.customers.other-server.order-state) · [Quand une commande indique À vérifier](help:user.money.customers.other-server.order-check) · [Ce qui passe entre deux serveurs](help:user.money.customers.other-server.exchange)
+
+<!-- anchor: user.money.customers.other-server.order-check -->
+### Quand une commande indique À vérifier
+
+**Public:** Administrateur·rice · Propriétaire
+
+Il s’est passé quelque chose qu’aucun serveur ne peut décider à votre place. La commande dit pourquoi, et [Ce qui vous attend](app:/attention) l’affiche sous **Vérifier la commande avec …**.
+
+| Ce qui s’est passé | Ce que vous faites |
+|---|---|
+| Les deux serveurs ont des commandes différentes sous le même nom. | Comparez les lignes avec l’autre entreprise et convenez de celle qui compte. |
+| Une réponse est arrivée qui ne correspond pas à la commande. Rien n’a été changé. | Demandez à l’autre entreprise ce qu’elle voit chez elle. |
+| La connexion a pris fin alors que la commande était en route. | Demandez à l’autre entreprise si elle a la commande avant tout nouvel envoi. |
+| La commande était confirmée, puis elle a été annulée ici. | Prévenez l’autre entreprise : elle ne l’apprend pas d’elle-même. |
+| L’autre entreprise ne prend pas de commandes d’autres serveurs pour le moment. | Demandez-lui de l’activer, ou envoyez la commande autrement. |
+| Le fournisseur prend les commandes dans une autre devise. | Changez la devise, ou envoyez la commande autrement. |
+| L’autre serveur accepte moins de lignes. | Répartissez la commande en plusieurs. |
+| Le serveur du fournisseur n’a pas pu en faire un brouillon. | Demandez au fournisseur ce qui manque, puis renvoyez-la. |
+| L’un des côtés est une entreprise réelle, l’autre une entreprise de test. | Connectez-vous au bon côté de l’autre entreprise. |
+| L’autre serveur n’a pas pu lire le message. | Demandez aux deux exploitants de comparer leurs versions, et réglez la commande directement en attendant. |
+
+**Étapes**
+
+1. Ouvrez la commande et lisez la phrase sous **À vérifier**.
+2. Réglez la question comme le dit le tableau.
+3. Choisissez **J'ai vérifié**. La commande quitte alors **Ce qui vous attend** ; rien d’autre ne change.
+
+**Bon à savoir**
+
+- **Le serveur du fournisseur ne l’a pas prise.** La commande est alors de nouveau un brouillon : modifiez-la et renvoyez-la, ou envoyez-la autrement.
+- **La connexion est terminée.** Une commande qui n’est jamais partie est de nouveau un brouillon ; une commande déjà partie reste **Envoyée**. Chez le fournisseur, le brouillon reste : il peut être confirmé ou supprimé comme d’habitude, mais l’acheteur ne l’apprend pas de lui-même.
+
+**Voir aussi:** [Où en est une commande vers un autre serveur](help:user.money.customers.other-server.order-state) · [Répondre à une commande d’un autre serveur](help:user.money.customers.other-server.order-answer) · [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server)
+
+<!-- anchor: user.money.customers.other-server.exchange -->
+### Ce qui passe entre deux serveurs
+
+**Public:** Administrateur·rice · Propriétaire
+
+Deux entreprises connectées sur des serveurs différents échangent des commandes, mais pas encore tout ce qui en découle. Le reste, vous le faites comme avant.
+
+| Quoi | Entre deux serveurs |
+|---|---|
+| Une commande | Va au fournisseur ; l’acheteur peut la reprendre tant qu’elle n’est pas confirmée. |
+| La réponse du fournisseur | Va à l’acheteur : confirmée, ou refusée avec le motif. |
+| La modification ou l’annulation d’une commande confirmée | Ne passe pas. Convenez-en directement ; celui qui annule prévient l’autre. |
+| Devis, livraisons, factures, avoirs et paiements | Ne passent pas encore. Envoyez-les et enregistrez-les comme aujourd’hui. |
+
+**Bon à savoir**
+
+- **Suspendue.** Rien ne passe, dans aucun sens. Une commande ou une réponse en route attend et part après **Reprendre**. Une nouvelle commande peut partir par e-mail entre-temps.
+- **Terminée.** Les commandes auxquelles personne n’avait répondu indiquent **À vérifier** des deux côtés. Les commandes confirmées restent telles quelles.
+- **L’autre serveur se tait.** Le message est renvoyé tout seul. Vous n’avez pas à envoyer la commande une deuxième fois.
+- **Désactivé.** Sans **Entreprises sur d'autres serveurs**, plus aucune commande ne part ni n'est reçue. Une commande en route peut encore recevoir sa réponse ou être reprise sur sa page.
+
+**Voir aussi:** [Commander à un fournisseur sur un autre serveur](help:user.money.customers.other-server.order) · [Répondre à une commande d’un autre serveur](help:user.money.customers.other-server.order-answer) · [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Envoyer une facture directement à une entreprise liée
@@ -1868,7 +2006,7 @@ Les deux entreprises sont liées dans les deux sens : l’une est le client, l�
 - **Une entreprise réelle et une entreprise de test** n’échangent rien, dans aucun sens : ni devis ni commande. L’application affiche **Une entreprise réelle et une entreprise de test n’échangent pas de commandes.**
 - **Quand le lien prend fin,** les documents des deux entreprises restent tels quels. Ce qui attendait encore ne peut plus être accepté.
 
-**Voir aussi:** [Envoyé par des entreprises liées](help:user.money.orders.received) · [Travailler avec une entreprise liée](help:user.money.customers.link) · [Devis](help:user.money.quotes)
+**Voir aussi:** [Envoyé par des entreprises liées](help:user.money.orders.received) · [Travailler avec une entreprise liée](help:user.money.customers.link) · [Devis](help:user.money.quotes) · [Commander à un fournisseur sur un autre serveur](help:user.money.customers.other-server.order)
 
 <!-- anchor: user.money.orders.received -->
 ### Envoyé par des entreprises liées
@@ -2482,6 +2620,8 @@ Un comptage qui diffère des espèces attendues ne se ferme qu'avec son motif, q
 **Ventes pas encore envoyées**. Les espèces que cet appareil a vendues hors ligne dans la session et pas encore envoyées ne sont pas dans les espèces attendues. La fermeture dit combien de ventes et combien d'espèces attendent sur cet appareil, et qu'un écart qu'elles expliquent est cet argent ; **Les envoyer maintenant** les envoie et relit les espèces attendues. Tant qu'elles attendent, seul un responsable ferme, avec **Clôturer quand même : les ventes restent sur cet appareil pour un responsable**. La fermeture ne parle que de cet appareil : un autre appareil de la session garde ses propres ventes et les envoie lui-même.
 
 **Motifs d'espèces**. Les motifs se gèrent dans **Données de base** › **Motifs d'espèces**, où une personne qui peut configurer les caisses les modifie. Chaque entreprise a **Monnaie**, **Dépense**, **Erreur de comptage** et **Autre**, nommés par l'application dans chaque langue. **Ajouter un motif** en crée un à vous avec son **Nom** (tel que vous le tapez) et ce pour quoi il est **Utilisé pour** : **Entrée**, **Sortie** ou un **Écart de comptage**. Un motif **Archivé** n'est plus proposé ; les mouvements enregistrés avec lui le gardent. Les motifs qu'une entreprise tapait en une liste sont devenus ses motifs une fois, ses propres mots tels qu'elle les avait tapés. Fonction **Motifs d'espèces** désactivée, la caisse propose les motifs tels quels, et aucun n'est modifié. Un motif peut aussi servir à un **Prix modifié** ou à un **Écart de comptage de stock** : **Geste commercial** et **Abîmé** viennent pour un prix modifié, et **Erreur de comptage** et **Autre** servent aussi au comptage de stock. Avec **Motifs de comptage de stock** activé, un comptage qui diffère en nomme un dans **Motif** à côté de ses mots.
+
+**Où va l’argent dans la comptabilité.** La personne qui fixe les comptes voit, dans la fiche d’un motif d’entrée ou de sortie d’espèces, le champ **Compte dans la comptabilité**. Il indique **Argent en transit** tant que vous ne choisissez pas de compte ; si plusieurs sites tiennent une comptabilité, chacun a son champ. Les comptes de produits ne sont pas proposés, car cet argent n’est pas une vente. Un changement vaut à partir du jour que vous fixez, après la dernière période clôturée.
 
 <!-- anchor: user.money.till-drawer.day-close -->
 #### Clôture de la journée

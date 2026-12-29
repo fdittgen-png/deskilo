@@ -122,12 +122,13 @@ begin
     select coalesce(jsonb_object_agg(x.ws, x.said), '{}'::jsonb) into v_servers
       from (select me.workspace_id as ws, jsonb_build_object('count', count(*), 'since', min(w.since)) as said
               from public.members me
-              join public.remote_business_links l on l.workspace_id = me.workspace_id and l.ended_at is null
+              join public.remote_business_links l on l.workspace_id = me.workspace_id and (l.ended_at is null or exists (select 1 from public.remote_orders_waiting(l.link_id)))
               left join public.remote_link_handshakes h on h.link_id = l.link_id and h.inviting and l.active_at is not null
                    and h.generation > l.generation
-              cross join lateral (values (l.attention is not null, l.attention_at),
+              cross join lateral (values (l.attention is not null and l.ended_at is null, l.attention_at),
                                          (l.state = 'waiting_us' and public.is_admin_of(l.workspace_id), l.created_datetime),
-                                         (h.link_id is not null and public.is_admin_of(l.workspace_id), null)) w(waits, since)
+                                         (h.link_id is not null and l.ended_at is null and public.is_admin_of(l.workspace_id), null)
+                                 union all select true, r from public.remote_orders_waiting(l.link_id) r) w(waits, since)
              where me.user_id = auth.uid() and me.status = 'active' and w.waits
                and public.feature_effective(me.workspace_id, 'businessesOnOtherServers')
                and public.has_permission(me.workspace_id, case l.side when 'buyer' then 'managePurchases' else 'manageBillingCustomers' end)

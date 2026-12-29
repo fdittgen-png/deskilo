@@ -67,6 +67,13 @@ final changeInstanceCapacityProvider = Provider<Future<void> Function({required 
   },
 );
 
+/// What the jobs of the installation did, for its operator; null from a server that does not say it yet.
+final instanceJobsProvider = FutureProvider.autoDispose<InstallationJobs?>(
+  (ref) => ref.watch(instanceRepositoryProvider).jobs(),
+  retry: (_, _) => null,
+  name: 'instanceJobsProvider',
+);
+
 /// The other servers this one names, for its operator; null from a server that has no such list yet.
 final linkedServersProvider = FutureProvider.autoDispose<LinkedServers?>(
   (ref) => ref.watch(instanceRepositoryProvider).linkedServers(),

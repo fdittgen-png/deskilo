@@ -17,7 +17,6 @@ import '../application/generic_journal_export.dart';
 import '../domain/accounting_export_formats.dart';
 import '../domain/accounting_format.dart';
 import '../domain/archive_bundle.dart';
-import '../domain/book_chart.dart';
 import '../domain/fr_ereporting_capacity.dart';
 import 'books/book_chart_words.dart';
 
@@ -293,12 +292,6 @@ ExportFix? eReportingFixOf(List<FrUnresolved> unresolved) => _first([
     },
 ]);
 
-/// The kind of entry [wire] in words; one this build has no words for as sent.
-String _kind(AppLocalizations l10n, String wire) => switch (BookRole.values.where((r) => r.wire == wire).firstOrNull) {
-  final role? => bookRoleLabel(l10n, role),
-  null => wire,
-};
-
 /// The refusal of [journal] where the books themselves stop every posted
 /// file; null for a journal that can be written.
 FormatRefusal? journalRefusalOf(BuildContext context, GenericJournal? journal) {
@@ -307,7 +300,7 @@ FormatRefusal? journalRefusalOf(BuildContext context, GenericJournal? journal) {
   final why = switch (journal) {
     JournalNeedsLocalBook() => l10n.journalNeedsLocalBook,
     JournalBlocked(:final roles, :final documents) => [
-      if (roles.isNotEmpty) l10n.journalBlocked(roles.map((r) => _kind(l10n, r)).join(', ')),
+      if (roles.isNotEmpty) l10n.journalBlocked(roles.map((r) => bookWireLabel(l10n, r)).join(', ')),
       if (documents.isNotEmpty) l10n.journalBlockedDocuments(documents.join(', ')),
     ].join(' '),
     JournalWithoutIssuer(:final count, :final first) => l10n.journalWithoutIssuer(count, first),
@@ -315,7 +308,7 @@ FormatRefusal? journalRefusalOf(BuildContext context, GenericJournal? journal) {
     JournalUnreadable(:final count) => l10n.journalUnreadableEntries(count),
     JournalNeedsRates(:final documents) => l10n.journalNeedsRates(documents.join(', ')),
     JournalOpeningRefused(:final period, :final subjects) => l10n.journalOpeningRefused(
-      day(period.from), day(period.to), subjects.map((s) => _kind(l10n, s)).join(', ')),
+      day(period.from), day(period.to), subjects.map((s) => bookWireLabel(l10n, s)).join(', ')),
     _ => null,
   };
   return why == null ? null : (why: why, fix: exportFixOf(journal));

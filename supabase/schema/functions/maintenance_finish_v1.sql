@@ -11,7 +11,7 @@ declare
 begin
   if p_counts is null or jsonb_typeof(p_counts) <> 'object'
      or jsonb_typeof(coalesce(p_failures, '[]'::jsonb)) <> 'array' then
-    raise exception 'counts and failures are required' using errcode = '22023';
+    raise exception 'counts and failures are required' using errcode = 'DKX13', detail = 'request';
   end if;
   select * into v_state from public.maintenance_state where job = p_job for update;
   if not found or v_state.lease_token is distinct from p_lease_token then
@@ -25,7 +25,12 @@ begin
           (select coalesce(jsonb_agg(jsonb_build_object('item', f ->> 'item', 'reason', f ->> 'reason')), '[]'::jsonb)
              from jsonb_array_elements(coalesce(p_failures, '[]'::jsonb)) f
             where f ->> 'reason' ~ '^[a-z_]+$'));
-  update public.maintenance_state set lease_token = null, lease_until = null where job = p_job;
+  -- the place moves to the last item this run was given, or back to the beginning, with the record and never without it
+  update public.maintenance_state
+     set lease_token = null, lease_until = null,
+         place_created_at = handed_created_at, place_name = handed_name,
+         handed_created_at = null, handed_name = null
+   where job = p_job;
   return true;
 end;
 $function$

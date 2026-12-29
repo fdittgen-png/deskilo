@@ -236,11 +236,11 @@ class _DeliveryTile extends StatelessWidget {
       subtitle: Text(
         [
           targetLabel(d.targetId),
-          _deliveryStatusLabel(l10n, d.status),
+          if (d.waitsForServerPart) l10n.acctDeliveryWaiting else _deliveryStatusLabel(l10n, d.status),
           if (remote.isNotEmpty) l10n.acctDeliveryRemote(remote),
           if (d.remoteState == _remoteDraft) l10n.acctDeliveryRemoteDraft,
           if (d.attempts > 1) l10n.acctDeliveryAttempts(d.attempts),
-          if (d.error.isNotEmpty) d.error,
+          if (d.waitsForServerPart) l10n.acctDeliveryWaitsForServer else if (d.error.isNotEmpty) d.error,
           l10n.acctTransferSha(_short(d.payloadSha256)),
         ].join(' · '),
         key: ValueKey('acct-delivery-state-${d.id}'),

@@ -26,6 +26,8 @@ begin
     return '{"outcome": "server_not_allowed"}';
   elsif v_sequence is null then
     return '{"outcome": "malformed"}';
+  elsif v_kind like 'order.%' and l.state = 'active' then
+    return public.remote_order_taken(l, p_body);
   elsif v_kind not in ('link.agreed', 'link.paused', 'link.resumed') then
     return jsonb_build_object('outcome', case when l.state = 'active' then 'unknown_kind' else 'link_paused' end);
   elsif v_kind = 'link.agreed' then

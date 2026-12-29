@@ -92,5 +92,34 @@
         "type": "String"
       }
     }
+  },
+  "cashReasonsAccount": "Account in the books",
+  "@cashReasonsAccount": {
+    "description": "cash reasons: the field that says to which account the books take the money of this reason"
+  },
+  "cashReasonsAccountOf": "Account in the books of {issuer}",
+  "@cashReasonsAccountOf": {
+    "description": "cash reasons: the same field where several sites keep books; issuer is the name of the site",
+    "placeholders": {
+      "issuer": {
+        "type": "String"
+      }
+    }
+  },
+  "cashReasonsAccountDefault": "Money in transit",
+  "@cashReasonsAccountDefault": {
+    "description": "cash reasons: the choice of no account of its own: the money waits on the account of money in transit"
+  },
+  "cashReasonsAccountHelp": "Without an account of its own the money waits on money in transit. Revenue accounts are not offered: this money is no sale.",
+  "@cashReasonsAccountHelp": {
+    "description": "cash reasons: under the field of the account"
+  },
+  "cashReasonsAccountHelpExpense": "Without an account of its own the money is booked as an expense. Revenue accounts are not offered: this money is no sale.",
+  "@cashReasonsAccountHelpExpense": {
+    "description": "cash reasons: under the field of the account, for the built-in reason Expense"
+  },
+  "cashReasonsAccountClosed": "This day lies in a closed period or before one. Choose a day after the last closed period.",
+  "@cashReasonsAccountClosed": {
+    "description": "cash reasons: the server refused the day from which an account holds"
   }
 }

@@ -6,6 +6,7 @@ import '../../../core/realtime/invalidation_map.dart' show kResyncSignal;
 import '../../../core/realtime/invalidation_registry.dart';
 import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
+import 'book_profile_providers.dart' show bookChartProvider;
 import 'counterpart_providers.dart';
 import 'customer_item_code_providers.dart';
 import 'customer_order_providers.dart';
@@ -37,6 +38,8 @@ import 'vat_declaration_providers.dart';
 import 'vies_providers.dart';
 
 final moneyInvalidations = [
+  // An account set for an entry kind: the chart shows it.
+  InvalidationContribution(const ['book_mappings'], [bookChartProvider]),
   // Membership/feature changes and the existing resume resync clear both
   // the count and any open decision detail. No purchase-table feed is assumed.
   InvalidationContribution(const ['members', 'workspaces'], [
@@ -110,6 +113,12 @@ final moneyInvalidations = [
   InvalidationContribution(const ['party_links'], [partyLinksProvider]),
   // The connections with businesses on other servers, and the invitations to them.
   InvalidationContribution(const ['remote_business_links', 'remote_link_invitations'], [remoteLinksProvider]),
+  // The orders with them. The states on the pages change with a message of the other server, so they are also read again after
+  // a change of the document itself.
+  InvalidationContribution(
+    const ['remote_orders', 'remote_business_links', 'purchase_orders', 'customer_orders'],
+    [remoteOrdersProvider, remoteOrderProvider],
+  ),
   InvalidationContribution(const ['number_sequences'], [numberSequencesProvider]),
   InvalidationContribution(const ['suppliers'], [suppliersProvider, supplierReviewsProvider, supplierBankHistoryProvider]),
   // A contract of the business shows its price, its state and its periods with the bills matched to them.

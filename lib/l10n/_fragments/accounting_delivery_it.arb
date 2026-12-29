@@ -9,7 +9,9 @@
   "acctDeliverRefused": "Il sistema contabile ha rifiutato questa società: {detail}.",
   "acctDeliverNotConnected": "Questo collegamento è disconnesso: lo colleghi di nuovo, poi invii.",
   "acctDeliverFailed": "L'invio non è andato a buon fine. Non è stato inviato altro; riprovi più tardi.",
-  "acctDeliverInFlight": "Un'altra esecuzione li sta ancora inviando: {count}. Riprova tra qualche minuto.",
+  "acctDeliveryWaiting": "In attesa di un aggiornamento",
+  "acctDeliveryWaitsForServer": "In attesa: la parte server di questa connessione (accounting-connect) non è ancora aggiornata. Non è stato inviato nulla. Quando il gestore l'avrà aggiornata, invii di nuovo il periodo.",
+  "acctDeliverInFlight": "Non inviati questa volta: {count}. Un'altra esecuzione li sta ancora inviando, oppure attendono un aggiornamento del server; l'elenco dei trasferimenti lo indica.",
   "acctDeliverReasonNothingSent": "{reason} Non è stato inviato nulla.",
   "acctDeliverReasonStoppedAt": "{reason} Interrotto a {month}. Inviati prima: {count}."
 }

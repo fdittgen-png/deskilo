@@ -4,12 +4,15 @@
 // business's own, each with what it is used for (cash in, cash out, a count that differs). Who configures the tills adds
 // a reason, renames its own ones, changes what a reason is used for and archives one; an archived reason is no longer
 // offered and the entries recorded with it keep it.
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -22,7 +25,10 @@ import '../../../../core/ui/loading_view.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/till_drawer_commands.dart';
 import '../../domain/cash_reason.dart';
+import '../../domain/cash_reason_accounts.dart';
+import '../../providers/book_profile_providers.dart';
 import '../../providers/till_drawer_providers.dart';
+import 'cash_reason_account_fields.dart';
 import 'cash_reason_text.dart';
 import 'drawer_text.dart';
 
@@ -36,6 +42,8 @@ class CashReasonsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final id = workspaceId;
+    // the chart is held while the page is open: a reason's sheet asks where its money goes in the books
+    if (ref.watch(cashReasonAccountsEditableProvider)) ref.watch(bookChartProvider);
     // #4795 slice 8 -- the records recipe: the page's bar with its one worded action, the reasons in a records table
     return Scaffold(
       appBar: pageBar(
@@ -132,13 +140,41 @@ class CashReasonsScreen extends ConsumerWidget {
     String id,
     CashReason? reason,
   ) async {
-    final saved = await _showCashReasonSheet(
-      context,
-      ref.read(tillDrawerCommandsProvider(id)),
-      reason: reason,
-    );
+    final commands = ref.read(tillDrawerCommandsProvider(id));
+    final accounts = await _accountsOf(ref, reason);
+    if (!context.mounted) return;
+    final saved = await _showCashReasonSheet(context, commands, reason: reason, accounts: accounts);
+    if (accounts != null && context.mounted) unawaited(savedTo(ref, const ['book_mappings']));
     if (saved && context.mounted) {
       AppSnack.success(context, context.l10n.cashReasonsSaved);
+    }
+  }
+
+  /// The accounts the books offer for [reason]; null where this person sets none, no issuer has a chart, or the chart
+  /// cannot be read: the reason itself can be saved all the same.
+  static Future<CashReasonAccountsDraft?> _accountsOf(WidgetRef ref, CashReason? reason) async {
+    if (!ref.read(cashReasonAccountsEditableProvider)) return null;
+    try {
+      final books = ref.read(bookProfileCommandsProvider);
+      final (chart, keepers) = await (ref.read(bookChartProvider.future), ref.read(cashReasonIssuersProvider)()).wait;
+      final choices = cashReasonAccountChoices(
+        code: reason?.code,
+        issuers: keepers.issuers,
+        accounts: chart.accounts,
+        mappings: chart.mappings,
+        today: keepers.today,
+      );
+      if (choices.isEmpty) return null;
+      return CashReasonAccountsDraft(
+        code: reason?.code,
+        choices: choices,
+        mappings: chart.mappings,
+        commands: books,
+        today: keepers.today,
+      );
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the accounts of a cash reason could not be read', error: e, stackTrace: st);
+      return null;
     }
   }
 }
@@ -148,12 +184,15 @@ Future<bool> _showCashReasonSheet(
   BuildContext context,
   TillDrawerCommands commands, {
   CashReason? reason,
+  CashReasonAccountsDraft? accounts,
 }) {
   final l10n = context.l10n;
   final builtin = reason?.builtin ?? false;
   final fields = FormControllers({'name': reason?.name ?? ''});
   final uses = {...?reason?.processes};
   var archived = reason?.archived ?? false;
+  // a new reason is saved before its accounts: pressed again after a refused account, the same one is saved
+  var code = reason?.code;
   return showAppFormSheet(
     context,
     AppFormSheet(
@@ -161,23 +200,27 @@ Future<bool> _showCashReasonSheet(
       submitLabel: MaterialLocalizations.of(context).saveButtonLabel,
       submitKey: const ValueKey('cash-reason-save'),
       onDispose: fields.dispose,
-      validate: () => _errors(
-        l10n,
-        checkCashReason(
-          builtin: builtin,
-          name: fields.text('name'),
-          processes: uses,
+      validate: () => {
+        ..._errors(
+          l10n,
+          checkCashReason(
+            builtin: builtin,
+            name: fields.text('name'),
+            processes: uses,
+          ),
         ),
-      ),
+        if (accounts != null && accounts.changed && accounts.from == null) 'from': l10n.bookMappingFrom,
+      },
       onSubmit: () async {
         try {
-          await commands.saveCashReason(
-            code: reason?.code,
+          final saved = await commands.saveCashReason(
+            code: code,
             name: fields.text('name'),
             processes: uses,
             archived: reason == null ? null : archived,
           );
-          return null;
+          code = saved.code;
+          return accounts == null || !cashReasonMovesCash(uses) ? null : await accounts.save(l10n, saved.code);
         } on Object catch (e, st) {
           TraceLogger.instance.warn(
             'money',
@@ -231,6 +274,10 @@ Future<bool> _showCashReasonSheet(
                   );
           },
         ),
+        if (accounts != null && cashReasonMovesCash(uses)) ...[
+          const FormGap(),
+          CashReasonAccountFields(key: const ValueKey('cash-reason-accounts'), draft: accounts, onChanged: refresh),
+        ],
         if (reason != null) ...[
           const FormGap(),
           AppSwitchRow(

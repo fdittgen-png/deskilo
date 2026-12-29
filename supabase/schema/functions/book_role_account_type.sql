@@ -11,6 +11,9 @@ begin
   return case split_part(p_role, ':', 1)
       when 'customers' then 'asset'
       when 'bank' then 'asset'
+      when 'cash' then 'asset'
+      when 'card_receipts' then 'asset'
+      when 'cash_difference' then 'expense'
       when 'vat_input' then 'asset'
       when 'clearing' then 'asset'
       when 'fixed_assets' then 'asset'

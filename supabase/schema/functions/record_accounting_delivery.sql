@@ -15,6 +15,8 @@ declare
   v_error text := left(coalesce(p_error, ''), 1000);
   v_outcome text;
   v_corr boolean := false;
+  -- An app from before shows this text as it is, a newer one knows it by the word at its end.
+  v_waits constant text := 'This entry waits until the server part of this connection (accounting-connect) has been updated. Nothing was sent. After that, deliver the period again. [older_accounting_connect]';
 begin
   select * into c from public.accounting_connections where id = p_connection_id;
   if c.id is null then raise exception 'unknown connection' using errcode = 'P0002'; end if;
@@ -49,6 +51,24 @@ begin
        where id = d.id
       returning * into d;
     end if;
+  end if;
+  if d.status is distinct from 'acknowledged'
+     and not coalesce(p_remote @> '{"payment_accounts": true}'::jsonb, false)
+     and public.accounting_entry_off_bank(c.workspace_id, btrim(p_document_kind), p_document_number, p_event_date) then
+    -- A second lock: whoever comes this far without having prepared the entry must not find its send recorded.
+    if p_status <> 'generated' then
+      raise exception 'this accounting-connect cannot send this entry whole: it has to be updated first'
+        using errcode = 'DKA03', detail = 'older_accounting_connect';
+    end if;
+    if d.id is null then
+      d.id := (public.record_accounting_delivery(p_connection_id, p_document_kind, p_document_id, p_event_date, p_document_number, p_period_from,
+                 p_period_to, p_payload_sha256, p_status, '{"payment_accounts": true}'::jsonb, '') ->> 'id')::uuid;
+    end if;
+    -- An outcome nobody knows stays unknown until a readback.
+    update public.accounting_deliveries set status = 'failed', error = v_waits
+     where id = d.id and status in ('generated', 'failed');
+    select * into d from public.accounting_deliveries where id = d.id;
+    return public.accounting_delivery_json(d) || jsonb_build_object('outcome', 'in_flight');
   end if;
   if d.id is null then
     if c.revoked_at is not null or c.status <> 'connected' then
@@ -112,7 +132,7 @@ begin
     remote_number = coalesce(nullif(p_remote ->> 'number', ''), remote_number),
     remote_version = coalesce(nullif(p_remote ->> 'version', ''), remote_version),
     remote_state = coalesce(nullif(p_remote ->> 'state', ''), remote_state),
-    attempts = attempts + case when v_status = 'sent' and d.status <> 'generated' then 1 else 0 end,
+    attempts = attempts + case when v_status = 'sent' and d.status <> 'generated' and d.error <> v_waits then 1 else 0 end,
     sent_at = case when v_status = 'sent' then now() else sent_at end,
     acknowledged_at = case when v_status = 'acknowledged' then now() else acknowledged_at end
   where id = d.id

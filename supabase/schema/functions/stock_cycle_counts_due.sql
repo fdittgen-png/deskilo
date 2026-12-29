@@ -12,6 +12,9 @@ declare
   v_today date;
   v_n integer := 0;
   v_lines integer;
+  v_ws uuid;
+  v_started timestamptz := clock_timestamp();
+  v_failures jsonb := '[]'::jsonb;
 begin
   for p in
     select * from public.stock_count_plans pl
@@ -22,7 +25,7 @@ begin
   loop
     v_today := public.workspace_today(p.workspace_id);
     if p.next_due_on > v_today then continue; end if;
-    -- a plan that fails does not stop the others: its own savepoint, and the failure is logged
+    -- a plan that fails does not stop the others: its own savepoint, and the failure is kept
     begin
       v_task := null;
       insert into public.stock_count_tasks (workspace_id, plan_id, due_on) values (p.workspace_id, p.id, p.next_due_on)
@@ -36,7 +39,6 @@ begin
         if v_lines = 0 then
           update public.stock_count_tasks set state = 'complete', completed_at = now() where id = v_task;
         end if;
-        v_n := v_n + 1;
       end if;
       -- the plan moves on: every n days from the due day (never into the past), or once
       update public.stock_count_plans
@@ -44,12 +46,32 @@ begin
                                 else greatest(p.next_due_on + p.interval_days, v_today + 1) end,
              active = p.interval_days is not null
        where id = p.id;
+      if v_task is not null then v_n := v_n + 1; end if;
     exception when others then
       if left(sqlstate, 2) in ('40', '53') or sqlstate = '55P03' then raise; end if;
-      raise warning 'the cycle count plan % was not run (%)', p.id, sqlstate;
+      if p_workspace_id is null then
+        v_failures := v_failures || public.maintenance_failure('count_plan', p.id::text, sqlstate);
+      else
+        -- the record is the one of the run of all businesses: a run of one only says it
+        raise warning 'the cycle count plan % was not run (%)', p.id, sqlstate;
+      end if;
     end;
   end loop;
-  perform public.stock_cycle_counts_alert(p_workspace_id);
+  if p_workspace_id is not null then
+    perform public.stock_cycle_counts_alert(p_workspace_id);
+    return v_n;
+  end if;
+  -- who is late is told business by business
+  for v_ws in select distinct t.workspace_id from public.stock_count_tasks t where t.state = 'open' order by 1
+  loop
+    begin
+      perform public.stock_cycle_counts_alert(v_ws);
+    exception when others then
+      if public.maintenance_run_ends(sqlstate) then raise; end if;
+      v_failures := v_failures || public.maintenance_failure('business', v_ws::text, sqlstate);
+    end;
+  end loop;
+  perform public.maintenance_run_keep('stock-cycle-counts', v_started, v_n, v_failures);
   return v_n;
 end;
 $function$

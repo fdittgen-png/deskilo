@@ -61,6 +61,7 @@ extension SafTFinancialExports on AccountingExportRun {
         parties: books.parties,
         invoices: await invoiceQueries.fetchInvoices(workspace.id),
         suppliers: await ref.read(suppliersAsSentProvider(workspace.id).future),
+        seller: company,
       );
 
   Future<GenericJournal> _written(
