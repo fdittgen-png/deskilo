@@ -11,7 +11,7 @@ import '../features/workspace/domain/business_connections.dart';
 import '../features/workspace/domain/business_move.dart';
 import '../features/workspace/domain/business_move_people.dart';
 import '../features/workspace/domain/business_partners.dart';
-import '../features/workspace/providers/ended_access_provider.dart' show askMoveServerProvider;
+import '../features/workspace/providers/move_server_providers.dart' show moveServerProvider, selectedMoveServerProvider;
 
 /// The line the made-up new server of the Demo gave out for the business [business].
 @visibleForTesting
@@ -181,6 +181,4 @@ List<Override> demoMoveOverrides() => [
 ];
 
 /// The Demo and most tests have one server: whichever number is named, it is the one that answers.
-Override oneMoveServer() => askMoveServerProvider.overrideWith(
-  (ref) => ({required server, required business}) => ref.read(businessMoveRepositoryProvider).moved(business),
-);
+Override oneMoveServer() => moveServerProvider.overrideWith((ref, _) async => ref.watch(selectedMoveServerProvider));

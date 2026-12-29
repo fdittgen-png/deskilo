@@ -18,8 +18,10 @@ import 'second_factor_sheet.dart';
 
 /// The file of [read] with its two buttons.
 class OldRecordsFileStep extends ConsumerStatefulWidget {
-  const OldRecordsFileStep(this.workspaceId, this.read, {super.key});
+  const OldRecordsFileStep(this.server, this.workspaceId, this.read, {super.key});
 
+  /// The server the question was read from: the file comes from it and is reported to it, whatever is selected meanwhile.
+  final MoveServer server;
   final String workspaceId;
   final OldRecords read;
 
@@ -55,17 +57,17 @@ class _OldRecordsFileStepState extends ConsumerState<OldRecordsFileStep> {
   Future<String?> _save() async {
     final l10n = context.l10n;
     final commands = ref.read(oldRecordsCommandsProvider);
-    final file = await commands.file(widget.workspaceId);
+    final file = await commands.file(widget.server, widget.workspaceId);
     if (!mounted) return null;
     final delivery = await deliverFile(context, ref, bytes: file.bytes, fileName: OldRecordsFile.fileName(ref.read(clockProvider).now()));
     if (!fileHandedOut(delivery)) return l10n.oldRecordsFileFailed;
-    await commands.fileDone(widget.workspaceId, file.lines);
+    await commands.fileDone(widget.server, widget.workspaceId, file.lines);
     return null;
   }
 
   /// Tells the server that the owner does not need the file.
   Future<String?> _skip() async {
-    await ref.read(oldRecordsCommandsProvider).fileDone(widget.workspaceId, null);
+    await ref.read(oldRecordsCommandsProvider).fileDone(widget.server, widget.workspaceId, null);
     return null;
   }
 

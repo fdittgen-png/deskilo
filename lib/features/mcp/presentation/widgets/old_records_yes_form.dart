@@ -17,8 +17,10 @@ const _nameField = 'name';
 
 /// Says yes to the deletion of the old records of the business called [business].
 class OldRecordsYesForm extends ConsumerStatefulWidget {
-  const OldRecordsYesForm({required this.workspaceId, required this.business, super.key});
+  const OldRecordsYesForm({required this.server, required this.workspaceId, required this.business, super.key});
 
+  /// The server the question was read from: the answer goes to it, whatever is selected meanwhile.
+  final MoveServer server;
   final String workspaceId;
   final String business;
 
@@ -43,7 +45,7 @@ class _OldRecordsYesFormState extends ConsumerState<OldRecordsYesForm> {
     return guardSave(
       domain: 'instance',
       message: 'yes to the deletion of old records not sent',
-      action: () => ref.read(oldRecordsCommandsProvider).yes(widget.workspaceId, _fields.text(_nameField)),
+      action: () => ref.read(oldRecordsCommandsProvider).yes(widget.server, widget.workspaceId, _fields.text(_nameField)),
       problem: (error) => knownRefusalText(l10n, error) ?? l10n.oldRecordsNotDone,
     );
   }

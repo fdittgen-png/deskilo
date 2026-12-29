@@ -47,6 +47,11 @@ class BusinessMovedScreen extends ConsumerWidget {
     context.go(kHomeAddress);
   }
 
+  /// Reaches the named server once more and asks it again.
+  void _askAgain(WidgetRef ref, ({String server, String business}) asked) => ref
+    ..invalidate(moveServerProvider(asked.server))
+    ..invalidate(movedOnServerProvider(asked));
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -58,6 +63,13 @@ class BusinessMovedScreen extends ConsumerWidget {
       (_, final id?) => ref.watch(businessMovedProvider(id)),
       _ => null,
     };
+    // the one server of the page; none while it is not reached, and then nothing is offered that would need it
+    final server = elsewhere == null
+        ? ref.watch(selectedMoveServerProvider)
+        : switch (ref.watch(moveServerProvider(elsewhere!.server))) {
+            AsyncData(:final value, isLoading: false) => value,
+            _ => null,
+          };
     return Scaffold(
       appBar: pageBar(context, title: l10n.businessMovedTitle, actions: actions),
       body: id == null || read == null
@@ -78,10 +90,10 @@ class BusinessMovedScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.md),
                   AsyncReadBody<BusinessMoved?>.part(
                     value: read,
-                    onRetry: () => elsewhere == null ? ref.read(readMovedAgainProvider)(id) : ref.invalidate(movedOnServerProvider(elsewhere!)),
+                    onRetry: () => elsewhere == null ? ref.read(readMovedAgainProvider)(id) : _askAgain(ref, elsewhere!),
                     retryKey: const ValueKey('business-moved-retry'),
                     refusal: (error) => error is MoveServerUnknown ? l10n.movedServerUnknown : knownRefusalText(l10n, error),
-                    data: (moved) => moved == null ? Text(l10n.businessMovedNot) : _WhereNow(id, moved, here: here),
+                    data: (moved) => moved == null ? Text(l10n.businessMovedNot) : _WhereNow(server, id, moved, here: here),
                   ),
                   if (here && !(read.value?.gone ?? false)) ...[
                     const SizedBox(height: AppSpacing.lg),
@@ -100,8 +112,10 @@ class BusinessMovedScreen extends ConsumerWidget {
 
 /// The new server of the business and what the person can do.
 class _WhereNow extends ConsumerWidget {
-  const _WhereNow(this.workspaceId, this.moved, {required this.here});
+  const _WhereNow(this.server, this.workspaceId, this.moved, {required this.here});
 
+  /// The server that answered; null while it is not reached any more.
+  final MoveServer? server;
   final String workspaceId;
   final BusinessMoved moved;
 
@@ -153,7 +167,11 @@ class _WhereNow extends ConsumerWidget {
         if (!moved.gone) ...[Text(l10n.businessMovedMeans), const SizedBox(height: AppSpacing.sm)],
         Text(l10n.businessMovedSignIn),
         const SizedBox(height: AppSpacing.md),
-        if (!moved.gone) ...[MovedCode(workspaceId), const SizedBox(height: AppSpacing.md)],
+        // another server starts without the code of the one before
+        if (server case final server? when !moved.gone) ...[
+          MovedCode(server, workspaceId, key: ObjectKey(server)),
+          const SizedBox(height: AppSpacing.md),
+        ],
         if (moved.canOpen) ...[MovedGoThere(moved), const SizedBox(height: AppSpacing.sm)],
         OutlinedButton.icon(
           key: const ValueKey('business-moved-copy'),
@@ -161,12 +179,15 @@ class _WhereNow extends ConsumerWidget {
           icon: const Icon(Icons.copy_outlined),
           label: Text(l10n.businessMovedCopy),
         ),
-        const SizedBox(height: AppSpacing.sm),
-        OutlinedButton(
-          key: const ValueKey('business-moved-data'),
-          onPressed: () => unawaited(context.push(Routes.meDataProfile)),
-          child: Text(l10n.businessMovedData),
-        ),
+        // the own data are those of the server the app is on, not of a named one
+        if (here) ...[
+          const SizedBox(height: AppSpacing.sm),
+          OutlinedButton(
+            key: const ValueKey('business-moved-data'),
+            onPressed: () => unawaited(context.push(Routes.meDataProfile)),
+            child: Text(l10n.businessMovedData),
+          ),
+        ],
         if (ownerPage) ...[
           const SizedBox(height: AppSpacing.sm),
           OutlinedButton(

@@ -34,6 +34,7 @@ class OldRecordsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final id = ref.watch(currentWorkspaceProvider).settled?.id;
+    final server = ref.watch(selectedMoveServerProvider);
     return Scaffold(
       appBar: pageBar(context, title: l10n.oldRecordsTitle),
       body: id == null
@@ -52,7 +53,7 @@ class OldRecordsScreen extends ConsumerWidget {
                     null => [Text(l10n.oldRecordsUnknownHere, key: const ValueKey('old-records-unknown'))],
                     OldRecordsState.none => [Text(l10n.oldRecordsNone, key: const ValueKey('old-records-none'))],
                     OldRecordsState.runs => [Text(l10n.oldRecordsGone(read!.address), key: const ValueKey('old-records-gone'))],
-                    _ => _question(context, id, read!),
+                    _ => _question(context, server, id, read!),
                   },
                 ),
               ),
@@ -60,8 +61,8 @@ class OldRecordsScreen extends ConsumerWidget {
     );
   }
 
-  /// Everything the owner has to know, then how far the question is.
-  List<Widget> _question(BuildContext context, String workspaceId, OldRecords read) {
+  /// Everything the owner has to know, then how far the question is. Every step goes to the [server] that was read.
+  List<Widget> _question(BuildContext context, MoveServer server, String workspaceId, OldRecords read) {
     final l10n = context.l10n;
     final format = appFormatOf(context);
     return [
@@ -83,16 +84,17 @@ class OldRecordsScreen extends ConsumerWidget {
       Text(l10n.oldRecordsPeople(format.number(read.people)), key: const ValueKey('old-records-people')),
       Text(l10n.oldRecordsGoes),
       Text(l10n.oldRecordsStays),
-      if (read.fileLines > 0) OldRecordsFileStep(workspaceId, read),
-      _Answer(workspaceId, read),
+      if (read.fileLines > 0) OldRecordsFileStep(server, workspaceId, read),
+      _Answer(server, workspaceId, read),
     ];
   }
 }
 
 /// How far the question is, with the steps the owner can take now.
 class _Answer extends ConsumerStatefulWidget {
-  const _Answer(this.workspaceId, this.read);
+  const _Answer(this.server, this.workspaceId, this.read);
 
+  final MoveServer server;
   final String workspaceId;
   final OldRecords read;
 
@@ -107,7 +109,7 @@ class _AnswerState extends ConsumerState<_Answer> {
   Future<void> _yes() => showTask<bool>(
     context,
     size: TaskSize.standard,
-    builder: (_) => OldRecordsYesForm(workspaceId: widget.workspaceId, business: widget.read.name),
+    builder: (_) => OldRecordsYesForm(server: widget.server, workspaceId: widget.workspaceId, business: widget.read.name),
   );
 
   /// Sends the no, with the second factor, and says when the question comes again.
@@ -121,7 +123,7 @@ class _AnswerState extends ConsumerState<_Answer> {
     final problem = await guardSave(
       domain: 'instance',
       message: 'no to the deletion of old records not sent',
-      action: () async => again = await ref.read(oldRecordsCommandsProvider).no(widget.workspaceId),
+      action: () async => again = await ref.read(oldRecordsCommandsProvider).no(widget.server, widget.workspaceId),
       problem: (error) => knownRefusalText(l10n, error) ?? l10n.oldRecordsNotDone,
     );
     if (!mounted) return;
