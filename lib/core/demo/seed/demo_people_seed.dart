@@ -19,7 +19,6 @@ import '../../time/calendar_days.dart';
 import '../data/workspace_fields_repository.dart';
 import '../data/workspace_repository.dart';
 import '../data/workspace_roles_repository.dart';
-import 'demo_newcomers_seed.dart' show demoFaridHaddad;
 
 /// The demo space's name, the one the guides show.
 const demoSpaceName = 'Atelier du Marché';
@@ -99,8 +98,7 @@ void seedDemoRoles(FakeWorkspaceRoles roles) {
   ]);
   roles.assignments
     ..['demo-role-host'] = ['member-3']
-    // Farid keeps the books while Elise is paused: somebody who is let in by a role alone
-    ..['demo-role-accountant'] = ['member-5', demoFaridHaddad];
+    ..['demo-role-accountant'] = ['member-5'];
 }
 
 /// The questions the space asks, and what the cast answered.

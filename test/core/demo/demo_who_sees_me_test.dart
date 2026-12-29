@@ -17,8 +17,13 @@ import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-/// Keeps the books of the reference business: a member whom one of its own roles lets read the money, and nothing else.
+/// Given the role of the accountant by [_withBookkeeper]: a member whom a role of the business lets read the money, and
+/// nothing else.
 const _accountant = demoFaridHaddad;
+
+/// The bookkeeping of the reference business is also in the hands of [_accountant].
+void _withBookkeeper(DemoFixture fixture) =>
+    fixture.space(DemoSpaceKey.home).roles.assignments['demo-role-accountant'] = ['member-5', _accountant];
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,7 +45,7 @@ void main() {
   }
 
   test('a member reads who is let in by a role, and the owner', () async {
-    final access = await asked(DemoPersona.member);
+    final access = await asked(DemoPersona.member, before: _withBookkeeper);
     expect(access.finances, containsAll([DemoPersona.owner.memberId, _accountant]));
     expect(access.finances, isNot(contains(DemoPersona.member.memberId)));
     expect(access.personal, contains(DemoPersona.owner.memberId));
@@ -52,7 +57,7 @@ void main() {
   });
 
   test('somebody employed here reads who sees the pay', () async {
-    final access = await asked(DemoPersona.admin);
+    final access = await asked(DemoPersona.admin, before: _withBookkeeper);
     expect(access.pay, unorderedEquals([DemoPersona.owner.memberId, _accountant]));
   });
 
