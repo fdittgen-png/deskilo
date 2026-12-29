@@ -314,6 +314,34 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 
 **Voir aussi:** [Numéro de TVA](help:user.money.vat.number) · [Numéro d'immatriculation](help:user.money.legal.legal-id)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### La limite des petites entreprises
+
+**Public:** Propriétaire
+
+Une entreprise sous le seuil des petites entreprises ne facture pas la TVA. DesKilo compare votre chiffre d’affaires de l’année aux limites de votre pays et vous prévient quand il s’en approche ou en dépasse une.
+
+**Étapes**
+
+1. Ouvrez [Facturation](app:/invoices) et dépliez **Mentions légales**. Si vous vendez à une caisse, le même avis se trouve sur la page **Clôture de la journée**.
+2. Lisez votre chiffre d’affaires, la part de la caisse, la limite et le jour où elle a été dépassée.
+3. Si l’avis dit que les ventes de la caisse comptent maintenant, touchez **J’ai lu ceci**. Il ne revient plus pour cette limite et cette année.
+4. Quand votre franchise prend fin, changez votre réponse à **Facturez-vous la TVA ?** dans [Identité légale et facturation électronique](app:/legal-identity).
+
+**Bon à savoir**
+
+- Vos factures et les ventes de votre caisse comptent, hors TVA, selon les jours de votre entreprise. Les avoirs et les corrections à la caisse sont déduits. Une facture payée à la caisse compte une fois, comme facture.
+- L’avis apparaît pour les entreprises en Allemagne et en France. Un chiffre d’affaires exactement égal à la limite ne l’a pas dépassée.
+- En Allemagne, la première limite met fin à la franchise avec l’année, la seconde dès le jour où elle est dépassée.
+- En France, une entreprise qui vend des biens a deux paires de limites : tout ce qu’elle vend face aux limites des biens, et ses services seuls face aux limites des services. Sans vente de biens, seules les limites des services s’appliquent.
+- Les factures qui ne disent pas si elles portent sur des biens ou un service comptent comme services. Les repas pris sur place et l’hébergement comptent avec les biens en France, mais l’app ne les reconnaît pas.
+- Les factures et les tickets dans une autre monnaie sont nommés et ne comptent pas. La vente de matériel que vous utilisiez compte ici, alors que la loi française l’écarte : déduisez-la vous-même.
+- Le droit allemand compte selon le jour du paiement, alors que l’app compte les factures selon leur jour d’émission.
+- En France, l’année où vous commencez, les limites sont réduites aux jours restants de l’année. L’app ne connaît pas votre premier jour d’activité et montre les limites entières.
+- L’app ne change jamais votre réglage de TVA d’elle-même et ne décide pas quelle vente est la première avec TVA. Demandez à votre service des impôts.
+
+**Voir aussi:** [Motif de non-application de la TVA](help:user.money.vat.exemption-reason) · [Régime de TVA](help:user.money.vat.regime)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Régime forfaitaire en Italie
 
@@ -1401,7 +1429,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 - Quand la page dit que le client n'a pas d'adresse, ou qu'une adresse n'est pas complète, **Saisir l'adresse e-mail** ouvre la fiche où elle se saisit. Un client qui a un compte tient lui-même son adresse à jour.
 - Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](help:user.advanced.test-space).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
-- Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
+- Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais. Si sa marchandise est partie, l'annulation demande où elle est : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 - Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent **Attend une seconde validation**.
 - **Règles fiscales appliquées**, replié sous les montants, nomme les règles fiscales datées selon lesquelles la facture ou l'avoir a été établi : la règle, le jour où sa version commence et le jour auquel elle a été lue. Un avoir nomme celles de la facture qu'il corrige. Un document plus ancien n'a pas cette partie. Pour imprimer ces lignes, placez le champ `tax_rules` dans votre modèle de facture ; aucun modèle prêt à l'emploi ne les imprime.
 
@@ -1538,7 +1566,7 @@ Vous voulez tout sur un client : ce qu'il doit, ses factures et un relevé à lu
 **Étapes**
 
 1. Dans [Facturation](app:/invoices), touchez le client.
-2. Lisez ce qu'il **Doit**, ou **Rien à payer**, et son avoir éventuel : les paiements qu'aucune facture n'a encore pris.
+2. Lisez ce qu'il **Doit**, ou **Rien à payer**, et son avoir éventuel : les paiements qu'aucune facture n'a encore pris. Ce qu'il garde d'une facture annulée y figure sous **Livré, non facturé** : voir [La marchandise d'une facture annulée](help:user.money.invoices.goods-cancelled).
 3. Lisez les **Factures** et l'**Historique** : émissions, paiements, relances partagées, paiements déclarés.
 4. Touchez **Relevé de compte** pour les éléments ouverts à ce jour, ou **Relevé sur une période** pour les mouvements entre deux dates avec le solde d'ouverture et de clôture.
 

@@ -14240,6 +14240,167 @@
   "@businessMailSenderWhere": {
     "description": "#3673 the business's one e-mail sender"
   },
+  "businessMoveAgree": "Agree",
+  "@businessMoveAgree": {
+    "description": "The button with which the owner agrees to the move."
+  },
+  "businessMoveAgreed": "You agreed to {name}, {address}, on {date}.",
+  "@businessMoveAgreed": {
+    "description": "To which server the owner agreed, and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMoveAgreedNext": "Nothing has moved yet. Until this server lets the business go, you can agree to another place.",
+  "@businessMoveAgreedNext": {
+    "description": "Under the server the owner agreed to."
+  },
+  "businessMoveCheck": "Check the server",
+  "@businessMoveCheck": {
+    "description": "The button that asks the new server who it is."
+  },
+  "businessMoveEnter": "Enter the line of the new server",
+  "@businessMoveEnter": {
+    "description": "The button that opens the form."
+  },
+  "businessMoveIntro": "The operator of the new server gives you one line of text for this business. Paste it here and agree. The operators of the two servers do the rest.",
+  "@businessMoveIntro": {
+    "description": "What happens on the move page, at its top."
+  },
+  "businessMoveLine": "Line of the new server",
+  "@businessMoveLine": {
+    "description": "The field for the text of the new server."
+  },
+  "businessMoveLineHelp": "Its operator gives it to you. Paste the whole line.",
+  "@businessMoveLineHelp": {
+    "description": "Under the field for the text of the new server."
+  },
+  "businessMoveLocked": "You see how far the move is after a code from your authenticator app.",
+  "@businessMoveLocked": {
+    "description": "Shown while the session has no second factor."
+  },
+  "businessMoveMeansBack": "Until then you can go back.",
+  "@businessMoveMeansBack": {
+    "description": "What agreeing means, third sentence."
+  },
+  "businessMoveMeansEnd": "From the last step on, nobody can write here.",
+  "@businessMoveMeansEnd": {
+    "description": "What agreeing means, second sentence."
+  },
+  "businessMoveMeansWhole": "The business goes there whole.",
+  "@businessMoveMeansWhole": {
+    "description": "What agreeing means, first sentence."
+  },
+  "businessMoveMembers": "A business with members is not moved yet.",
+  "@businessMoveMembers": {
+    "description": "A limit of today, on the move page."
+  },
+  "businessMoveNoAnswer": "No DesKilo server answers at {address}. Nothing was agreed. Check your connection and try again, or ask the operator of the new server.",
+  "@businessMoveNoAnswer": {
+    "description": "The new server gave no answer.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMoveNoHttps": "The address in this line does not begin with https. Nothing was sent. Ask the operator of the new server for a new line.",
+  "@businessMoveNoHttps": {
+    "description": "The address in the text is not a secure one."
+  },
+  "businessMoveNotCertain": "It is not certain that your yes arrived. Close this form: the page behind it says what the server knows.",
+  "@businessMoveNotCertain": {
+    "description": "No answer came after the yes was sent."
+  },
+  "businessMoveNotDone": "Your yes was not kept, and nothing changed. Try again.",
+  "@businessMoveNotDone": {
+    "description": "The server refused the yes for a reason the app has no words for."
+  },
+  "businessMoveNothing": "You have not agreed to any move.",
+  "@businessMoveNothing": {
+    "description": "The server answered that nobody agreed to a move."
+  },
+  "businessMoveOther": "Agree to another place",
+  "@businessMoveOther": {
+    "description": "The button that opens the form when the owner agreed before."
+  },
+  "businessMoveOtherServer": "At {address} another server answers than the one in the line. Nothing was agreed. Ask the operator of the new server.",
+  "@businessMoveOtherServer": {
+    "description": "The server at the address has another installation id than the text.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMovePassAction": "Pass for the command line",
+  "@businessMovePassAction": {
+    "description": "Button and title: a code with which the tool on the command line acts for the operator"
+  },
+  "businessMovePassText": "The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.",
+  "@businessMovePassText": {
+    "description": "Under the pass for the command line"
+  },
+  "businessMoveReleaseCopy": "Copy the code",
+  "@businessMoveReleaseCopy": {
+    "description": "The button that copies the release."
+  },
+  "businessMoveReleaseUse": "Give this code to the operator of the new server: it opens the copy there, once.",
+  "@businessMoveReleaseUse": {
+    "description": "What the release is for."
+  },
+  "businessMoveReleased": "This server has let the business go",
+  "@businessMoveReleased": {
+    "description": "Heading: the old server let go."
+  },
+  "businessMoveReleasedTo": "It goes to {name}, {address}. Let go on {date}.",
+  "@businessMoveReleasedTo": {
+    "description": "Where the business went, and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMoveRowHint": "Where this business goes, and what you do for it as its owner.",
+  "@businessMoveRowHint": {
+    "description": "Under the row of the settings that opens the move page."
+  },
+  "businessMoveShow": "Show the move",
+  "@businessMoveShow": {
+    "description": "The button that asks for the second factor and shows how far the move is."
+  },
+  "businessMoveStandsIn": "It stands in: {country}",
+  "@businessMoveStandsIn": {
+    "description": "The country of the new server.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMoveTitle": "Move to another server",
+  "@businessMoveTitle": {
+    "description": "The title of the page on which the owner lets the business move to another server."
+  },
+  "businessMoveUnknownHere": "This server cannot let a business go yet. Its operator has to update it first.",
+  "@businessMoveUnknownHere": {
+    "description": "The server is older than the move."
+  },
   "businessRestAlready": "This business is at rest already.",
   "@businessRestAlready": {
     "description": "the business rests already"
@@ -14360,6 +14521,14 @@
   "businessRestLook": "Show business",
   "@businessRestLook": {
     "description": "the button that shows the business of the number"
+  },
+  "businessRestMoved": "It has left this server",
+  "@businessRestMoved": {
+    "description": "Why a business rests: it went to another server for good"
+  },
+  "businessRestMovedWhy": "This server has let the business go. It goes on here only with the code the new server gives out when it hands the copy back.",
+  "@businessRestMovedWhy": {
+    "description": "Beside a business that left: why it has no button to wake it; also the answer when waking it is refused (DKR26, reason moved_away)"
   },
   "businessRestMoving": "It moves to another server",
   "@businessRestMoving": {
@@ -28257,6 +28426,24 @@
       }
     }
   },
+  "eventVoidGoodsBack": "{lines, plural, one{Goods of one line: are back} other{Goods of {lines} lines: are back}}",
+  "@eventVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsOut": "{lines, plural, one{Goods of one line: still with the customer} other{Goods of {lines} lines: still with the customer}}",
+  "@eventVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsOut",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
   "eventWhatsappLinkBroken": "People say that the link of the WhatsApp group {name} does not work. Copy a new one in WhatsApp and replace it in the settings.",
   "@eventWhatsappLinkBroken": {
     "description": "The notice to those who manage the WhatsApp groups; it names the group and nobody who said so.",
@@ -29386,6 +29573,10 @@
   "exportSheetNameSettingValues": "Settings",
   "@exportSheetNameSettingValues": {
     "description": "#3485 exportSheetName: the label for case 'setting_values'."
+  },
+  "exportSheetNameSmallBusinessTillTold": "Limits passed by the till",
+  "@exportSheetNameSmallBusinessTillTold": {
+    "description": "exportSheetName: the label for case 'small_business_till_told'."
   },
   "exportSheetNameTakeOnBatches": "Files taken over",
   "@exportSheetNameTakeOnBatches": {
@@ -34329,6 +34520,10 @@
   "@goodsAbroadWhyThirdCountry": {
     "description": "Notice of goods abroad: why the goods cannot be invoiced, and what can be done today"
   },
+  "goodsAgainFailed": "The goods could not be invoiced again. Nothing was changed; please try again.",
+  "@goodsAgainFailed": {
+    "description": "said when drafting the invoice of kept goods failed for a reason nobody can name"
+  },
   "goodsBackAction": "Take goods back",
   "@goodsBackAction": {
     "description": "The button beside a delivery of an order that takes goods of it back."
@@ -34877,6 +35072,10 @@
       }
     }
   },
+  "goodsInvoiceAgain": "Invoice again",
+  "@goodsInvoiceAgain": {
+    "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
+  },
   "goodsLineAgain": "{quantity} came back and are sent again",
   "@goodsLineAgain": {
     "description": "After what is left to deliver of a line: how much of it came back from the customer and is sent again. {quantity} arrives formatted.",
@@ -34910,6 +35109,24 @@
         "type": "String"
       }
     }
+  },
+  "goodsNotOut": "These goods are no longer with the customer. The list is read again.",
+  "@goodsNotOut": {
+    "description": "Goods of a cancelled invoice: goodsNotOut"
+  },
+  "goodsOutAgain": "The goods of cancelled invoice {number} are with the customer again.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain; the number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Show the list",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
   },
   "goodsProofAdd": "Add a paper",
   "@goodsProofAdd": {
@@ -35186,6 +35403,10 @@
   "@goodsProofsWaitingTitle": {
     "description": "Title of the page that lists the invoices concerned"
   },
+  "goodsReceivedBack": "Received back",
+  "@goodsReceivedBack": {
+    "description": "Goods of a cancelled invoice: goodsReceivedBack"
+  },
   "goodsToDeliverTitle": "To deliver",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -35206,6 +35427,34 @@
   "goodsUnitCodesTitle": "Codes of the units",
   "@goodsUnitCodesTitle": {
     "description": "title of the window with the customer's codes of one delivered line"
+  },
+  "goodsWithCustomerOf": "From cancelled invoice {number}",
+  "@goodsWithCustomerOf": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerOf; the number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsWithCustomerSince": "Since {day}, from cancelled invoice {number}",
+  "@goodsWithCustomerSince": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerSince; the number is the invoice reference, the day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "the day, arrives formatted"
+      },
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsWithCustomerTitle": "Delivered, not invoiced",
+  "@goodsWithCustomerTitle": {
+    "description": "title of the list of goods a customer has though their invoice was cancelled"
   },
   "groupAnnounceOnly": "Only admins can post",
   "@groupAnnounceOnly": {
@@ -42532,6 +42781,26 @@
         "type": "String"
       }
     }
+  },
+  "invoiceVoidGoodsBack": "Are back",
+  "@invoiceVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsBack"
+  },
+  "invoiceVoidGoodsHint": "What stays with the customer is listed on the customer’s page as “Delivered, not invoiced”.",
+  "@invoiceVoidGoodsHint": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsHint"
+  },
+  "invoiceVoidGoodsOut": "Still with the customer",
+  "@invoiceVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsOut"
+  },
+  "invoiceVoidGoodsTitle": "Where are the goods?",
+  "@invoiceVoidGoodsTitle": {
+    "description": "the question for each line of goods when an invoice is cancelled"
+  },
+  "invoiceVoidGoodsUnanswered": "Please say for each line where its goods are.",
+  "@invoiceVoidGoodsUnanswered": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsUnanswered"
   },
   "invoiceVoided": "Invoice marked as erroneous.",
   "@invoiceVoided": {
@@ -70800,6 +71069,34 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveNotOwner": "Only the owner decides where the business goes.",
+  "@refusalMoveNotOwner": {
+    "description": "DKR27, reason not_owner"
+  },
+  "refusalMoveOtherBusiness": "This place was made for another business.",
+  "@refusalMoveOtherBusiness": {
+    "description": "DKR27, reason other_business"
+  },
+  "refusalMovePlaceTaken": "This place is taken or was used before. Ask the operator of the new server for a new one.",
+  "@refusalMovePlaceTaken": {
+    "description": "DKR27, reason place_taken"
+  },
+  "refusalMovePlaceText": "This is not the line from the new server, or not all of it. Copy the whole line.",
+  "@refusalMovePlaceText": {
+    "description": "DKR27, reason place_text"
+  },
+  "refusalMoveReleased": "This server has let the business go already.",
+  "@refusalMoveReleased": {
+    "description": "DKR27, reason released"
+  },
+  "refusalMoveSameServer": "This place is on this very server.",
+  "@refusalMoveSameServer": {
+    "description": "DKR27, reason same_server"
+  },
+  "refusalMoveSecondFactor": "Confirm with your second factor first.",
+  "@refusalMoveSecondFactor": {
+    "description": "DKR27, reason second_factor"
+  },
   "refusalNothingToRefund": "Nothing is to be paid back on this credit note: it lowers what its invoice still owes.",
   "@refusalNothingToRefund": {
     "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
@@ -76976,7 +77273,7 @@
   "@searchWordsFunctionBillingCustomers": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Billing customers\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order",
+  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order, move, new server, let go",
   "@searchWordsFunctionBusinessesOnOtherServers": {
     "description": "search words of the function businessesOnOtherServers"
   },
@@ -77140,7 +77437,7 @@
   "@searchWordsFunctionStandaloneInvoicing": {
     "description": "Words a person may type to find the function of the customers' projects and invoices; never shown"
   },
-  "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room",
+  "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice",
   "@searchWordsFunctionStockManagement": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"
   },
@@ -77235,6 +77532,10 @@
   "searchWordsSettingInstanceLinks": "other server, server address, connect, invitation, message",
   "@searchWordsSettingInstanceLinks": {
     "description": "search words of the settings of connections with businesses on other servers"
+  },
+  "searchWordsSettingInstanceMoveRest": "move, other server, last copy, rest",
+  "@searchWordsSettingInstanceMoveRest": {
+    "description": "Everyday words that lead to the setting instance.move_rest_minutes"
   },
   "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
   "@searchWordsSettingLocaleDefaultCurrency": {
@@ -82943,6 +83244,10 @@
   "@settingHintInstanceMaxBusinesses": {
     "description": "Setting of the installation instance.max_businesses: what it decides and where it is changed"
   },
+  "settingHintInstanceMoveRestMinutes": "A business that moves to another server rests this long before its last copy is made. An upload that was allowed before the rest can still end in this time.",
+  "@settingHintInstanceMoveRestMinutes": {
+    "description": "Setting of the installation instance.move_rest_minutes: what it decides"
+  },
   "settingHintInstanceNewBusinesses": "Whether this server takes new businesses. The server's operator changes it under Diagnostics.",
   "@settingHintInstanceNewBusinesses": {
     "description": "Setting of the installation instance.new_businesses: what it decides and where it is changed"
@@ -83818,6 +84123,10 @@
   "settingLabelInstanceMaxBusinesses": "Businesses on this server",
   "@settingLabelInstanceMaxBusinesses": {
     "description": "Setting of the installation instance.max_businesses: its name"
+  },
+  "settingLabelInstanceMoveRestMinutes": "Minutes a business rests before its last copy",
+  "@settingLabelInstanceMoveRestMinutes": {
+    "description": "Setting of the installation instance.move_rest_minutes: its name"
   },
   "settingLabelInstanceNewBusinesses": "New businesses on this server",
   "@settingLabelInstanceNewBusinesses": {
@@ -86707,7 +87016,7 @@
       }
     }
   },
-  "setupObligationThreshold": "{effect, select, immediate{The small-business VAT exemption ends on the supply that takes the net turnover of the year past {limit}.} other{The small-business VAT exemption ends with the year whose net turnover passes {limit}.}}",
+  "setupObligationThreshold": "{effect, select, immediate{The small-business VAT exemption ends when the net turnover of the year passes {limit}.} goods_immediate{If your business sells goods: the small-business VAT exemption ends when the net turnover of the year passes {limit}.} goods_next_year{If your business sells goods: the small-business VAT exemption ends with the year whose net turnover passes {limit}.} other{The small-business VAT exemption ends with the year whose net turnover passes {limit}.}}",
   "@setupObligationThreshold": {
     "description": "#2868 setup questions: a small-business VAT limit from the tax reference data",
     "placeholders": {
@@ -88276,19 +88585,68 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessEndedOnDay": "{measures, select, services{Your turnover from services in {year} was {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover in {year} was {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses has ended, but your business is still set as exempt here.",
+  "@smallBusinessEndedOnDay": {
+    "description": "The year before passed the limit that ends the exemption at once",
+    "placeholders": {
+      "measures": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "turnover": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessEndedWithYear": "{measures, select, services{Your turnover from services in {year} was {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover in {year} was {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ended with that year, but your business is still set as exempt here.",
+  "@smallBusinessEndedWithYear": {
+    "description": "The year before passed the limit, so the exemption ended with that year",
+    "placeholders": {
+      "measures": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "turnover": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessHelpTitle": "The limit for small businesses",
+  "@smallBusinessHelpTitle": {
+    "description": "The name of the guide's section behind the question mark beside the notice"
+  },
   "smallBusinessMessageUnconfirmed": "{message} This limit is the last one verified: check the current figure with your tax office.",
   "@smallBusinessMessageUnconfirmed": {
-    "description": "#3767 The small-business threshold notice, followed by the advice to check the figure when the limit is not the confirmed one.",
+    "description": "The small-business threshold notice, followed by the advice to check the figure when the limit is not the confirmed one.",
     "placeholders": {
       "message": {
         "type": "String"
       }
     }
   },
-  "smallBusinessNearImmediate": "Your net turnover this year ({turnover}) is close to the limit of {limit}. Passing it ends the exemption on the very supply that passes it.",
+  "smallBusinessNearImmediate": "{measures, select, services{Your turnover from services this year is {turnover} without VAT, close to the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT, close to the limit of {limit}.}} The exemption for small businesses ends from the day this limit is passed.",
   "@smallBusinessNearImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessNearImmediate",
+    "description": "The turnover is close to the limit that ends the exemption on the day it is passed",
     "placeholders": {
+      "measures": {
+        "type": "String"
+      },
       "turnover": {
         "type": "String"
       },
@@ -88297,10 +88655,13 @@
       }
     }
   },
-  "smallBusinessNearNextYear": "Your net turnover this year ({turnover}) is close to the small-business limit of {limit}. If the year ends above it, the exemption ends with this year.",
+  "smallBusinessNearNextYear": "{measures, select, services{Your turnover from services this year is {turnover} without VAT, close to the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT, close to the limit of {limit}.}} If the year ends above it, the exemption for small businesses ends with this year.",
   "@smallBusinessNearNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessNearNextYear",
+    "description": "The turnover is close to the limit that ends the exemption with the year",
     "placeholders": {
+      "measures": {
+        "type": "String"
+      },
       "turnover": {
         "type": "String"
       },
@@ -88309,11 +88670,32 @@
       }
     }
   },
-  "smallBusinessPassedImmediate": "Your net turnover this year ({turnover}) has passed the limit of {limit}: the exemption has ended, so charge VAT from the supply that passed it.",
+  "smallBusinessNotCounted": "Not in your turnover of {year}: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}. They are in another currency or do not say what was sold.",
+  "@smallBusinessNotCounted": {
+    "description": "Up to three receipts or invoices, each with its amount, that the turnover leaves out, and how many more there are",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "documents": {
+        "type": "String"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
+  "smallBusinessPassedImmediate": "{measures, select, services{Your turnover from services this year is {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ended with that. Ask your tax office from which sale you charge VAT.",
   "@smallBusinessPassedImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessPassedImmediate",
+    "description": "The turnover passed the limit that ends the exemption on the day it is passed",
     "placeholders": {
+      "measures": {
+        "type": "String"
+      },
       "turnover": {
+        "type": "String"
+      },
+      "day": {
         "type": "String"
       },
       "limit": {
@@ -88321,14 +88703,62 @@
       }
     }
   },
-  "smallBusinessPassedNextYear": "Your net turnover this year ({turnover}) has passed the small-business limit of {limit}: the exemption ends with this year, so charge VAT from the new year.",
+  "smallBusinessPassedNextYear": "{measures, select, services{Your turnover from services this year is {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ends with this year: charge VAT from the new year.",
   "@smallBusinessPassedNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessPassedNextYear",
+    "description": "The turnover passed the limit that ends the exemption with the year",
     "placeholders": {
+      "measures": {
+        "type": "String"
+      },
       "turnover": {
         "type": "String"
       },
+      "day": {
+        "type": "String"
+      },
       "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessTillNews": "The sales of the till now count towards the small-business limit. With them, your turnover passed {limit} on {day}.",
+  "@smallBusinessTillNews": {
+    "description": "Told once: only the sales of the till took the turnover past this limit",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessTillNewsRead": "I have read this",
+  "@smallBusinessTillNewsRead": {
+    "description": "Button that confirms having read that the till's sales count"
+  },
+  "smallBusinessTillNotCounted": "The turnover for the small-business limit does not include the sales of the till yet.",
+  "@smallBusinessTillNotCounted": {
+    "description": "Shown while the server does not count the till's sales"
+  },
+  "smallBusinessTillPart": "{amount} of it comes from the till.",
+  "@smallBusinessTillPart": {
+    "description": "How much of the turnover just named was sold at the till; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessUnknown": "Your turnover for the small-business limit is not known, because it could not be read.",
+  "@smallBusinessUnknown": {
+    "description": "The turnover could not be read; a button Try again stands beside it"
+  },
+  "smallBusinessUnsaid": "{amount} counts as services because the invoices do not say what they sold.",
+  "@smallBusinessUnsaid": {
+    "description": "The part of the services whose invoices do not say goods or services; the amount arrives formatted with its currency",
+    "placeholders": {
+      "amount": {
         "type": "String"
       }
     }
@@ -89170,6 +89600,10 @@
   "standaloneFieldGoodsOff": "the goods ledger, which is off in this business",
   "@standaloneFieldGoodsOff": {
     "description": "#4433 goods sold on an invoice: standaloneFieldGoodsOff"
+  },
+  "standaloneFieldGoodsOut": "the goods still with the customer, whole and unchanged",
+  "@standaloneFieldGoodsOut": {
+    "description": "Goods of a cancelled invoice: standaloneFieldGoodsOut"
   },
   "standaloneFieldItem": "an item kept in stock and on sale",
   "@standaloneFieldItem": {
@@ -92912,6 +93346,10 @@
   "@stockReversalBackTo": {
     "description": "#4172 stock returns and counts screens"
   },
+  "stockReversalCondition": "Condition of the goods (optional)",
+  "@stockReversalCondition": {
+    "description": "Goods of a cancelled invoice: stockReversalCondition"
+  },
   "stockReversalCorrectionOpen": "Correct this movement",
   "@stockReversalCorrectionOpen": {
     "description": "#4172 stock returns and counts screens"
@@ -92927,6 +93365,20 @@
   "stockReversalCustomerTitle": "Return from the customer",
   "@stockReversalCustomerTitle": {
     "description": "#4172 stock returns and counts screens"
+  },
+  "stockReversalDay": "Day the goods came back",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Choose a day from {first} to today: the goods left on {first}.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "description": "the day the goods left, arrives formatted"
+      }
+    }
   },
   "stockReversalEntry": "{kind}: {quantity} {unit}",
   "@stockReversalEntry": {

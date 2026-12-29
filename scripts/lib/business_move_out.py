@@ -11,6 +11,7 @@ from lib.business_copy import COLUMNS, PERSON, READ_ONLY, CannotLook, Refused, a
 from lib.business_files import ADDRESS, KEY, Service, moment_of
 from lib.business_move_files import after_the_rest, enough_room, fetch_all, note_missing
 from lib.business_move_look import MANIFEST
+from lib.business_move_switch import begin_last, end_last, figures
 
 
 
@@ -163,8 +164,8 @@ def report(folder, manifest, missing, unsought, seconds):
     print('Delete it as soon as you have looked, at the latest when the business has moved.')
 
 
-def out(db, business, path):
-    """Copies the business to the new folder [path] and says what lies there."""
+def out(db, business, path, place=None):
+    """Copies the business to the new folder [path] and says what lies there. With a [place] it is the last copy, made for that place."""
     start, rule, service = time.monotonic(), lists(), Service.of_environment()
     businesses, question = facts(rule, business)
     mark = lambda name: f"\\echo '\\\\@{name}'\n"
@@ -172,6 +173,9 @@ def out(db, business, path):
         with db.session(READ_ONLY + mark('facts') + question + '\nrollback;\n') as answer:
             known = part(answer, 'facts')
         may_go(rule, known)
+        if place and known['files'] and not service:
+            raise Refused(f'the last copy takes the files along: give {ADDRESS} and {KEY}')
+        move = begin_last(db, business, place) if place else None
         if service:
             enough_room(service, known['businesses'], folder)
         parts = questions(rule, known, businesses)
@@ -200,7 +204,7 @@ def out(db, business, path):
             listed_at = moment.strftime('%Y-%m-%dT%H:%M:%SZ')
             missing = note_missing(rule, folder, held, files) + after_the_rest(listing, now['at_rest'], f'{moment:%Y-%m-%dT%H:%M:%SZ}')
         manifest = {
-            'files': files, 'buckets': buckets, 'files_listed_at': listed_at, 'format': 3, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
+            'files': files, 'buckets': buckets, 'files_listed_at': listed_at, 'format': 4, 'move': move, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
             'fingerprint': fingerprint(now['columns']), 'columns': now['columns'], 'businesses': now['businesses'],
             'sequences': now['sequences'], 'files_not_here': {} if service else now['files'], 'left_behind': now['left'], 'tables': held,
             # Who rested when this was read, and the tables that grow at rest all the same: a comparison of two copies expects
@@ -213,3 +217,5 @@ def out(db, business, path):
         with open(folder / 'manifest.json', 'x') as file:
             file.write(said)
         report(folder, manifest, missing, search.unsought, time.monotonic() - start)
+        if move:
+            end_last(db, move, fingerprint(json.loads(said)), *figures(manifest))

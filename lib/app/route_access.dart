@@ -178,6 +178,8 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/settings/public-page': {_P.workspaceSettings},
   // #4655 — and the owner only: the route's bypass, as the server's column guard on workspaces asks.
   '/legal-identity': {_P.workspaceSettings},
+  // the owner only: the route asks for the role, and so does the server
+  '/settings/business-move': {_P.workspaceSettings},
   '/settings/sites': {_P.manageSites},
   '/settings/retention-policies': {_P.workspaceSettings}, // #4534
   '/settings/data-stores': {_P.workspaceSettings}, // #4534

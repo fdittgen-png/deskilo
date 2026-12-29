@@ -4,6 +4,7 @@ import 'dart:ui' show Locale;
 
 import 'package:deskilo/app/attention_wiring.dart';
 import 'package:deskilo/app/country_coverage_wiring.dart';
+import 'package:deskilo/app/demo_business_move.dart';
 import 'package:deskilo/app/feature_sheets_wiring.dart';
 import 'package:deskilo/app/member_roles_wiring.dart';
 import 'package:deskilo/app/opening_route.dart';
@@ -61,6 +62,7 @@ import 'package:deskilo/core/demo/data/messenger_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_credit_moves.dart';
 import 'package:deskilo/core/demo/data/money/demo_invoice_original_repository.dart';
 import 'package:deskilo/core/demo/data/money/demo_settlement_reviews.dart';
+import 'package:deskilo/core/demo/data/money/demo_small_business_turnover.dart';
 import 'package:deskilo/core/demo/data/oauth_consent_repository.dart';
 import 'package:deskilo/core/demo/data/offline_identity_connector.dart';
 import 'package:deskilo/core/demo/data/personal_message_directory_repository.dart';
@@ -131,6 +133,7 @@ import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/help/domain/guide_index.dart';
 import 'package:deskilo/features/help/providers/help_providers.dart';
 import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
+import 'package:deskilo/features/mcp/providers/business_move_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/members/data/in_memory_whatsapp_groups.dart';
@@ -158,6 +161,7 @@ import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart';
+import 'package:deskilo/features/money/providers/goods_with_customer_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_group_providers.dart';
 import 'package:deskilo/features/money/providers/invoice_original_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
@@ -167,6 +171,7 @@ import 'package:deskilo/features/money/providers/recorded_payments_providers.dar
     show recordedPaymentsRepositoryProvider;
 import 'package:deskilo/features/money/providers/service_category_providers.dart';
 import 'package:deskilo/features/money/providers/settlement_review_providers.dart';
+import 'package:deskilo/features/money/providers/small_business_providers.dart';
 import 'package:deskilo/features/money/providers/supplier_contact_providers.dart';
 import 'package:deskilo/features/money/providers/usage_read_providers.dart';
 import 'package:deskilo/features/money/providers/use_catalogue_providers.dart';
@@ -259,6 +264,7 @@ import 'in_memory_fakes.dart';
 import 'in_memory_feature_choices.dart';
 import 'in_memory_feature_records.dart';
 import 'memory_recorder_log_backend.dart';
+import 'no_goods_with_customer.dart';
 import 'readiness_only_issue_drafts.dart';
 import 'room_hire_fake.dart';
 import 'test_clock.dart';
@@ -370,6 +376,8 @@ List<Override> standardTestOverrides({
   CreditMoveRepository? creditMoves,
   // the receipted acts on invoices, for a test of what the server answers them; else the Demo's.
   InvoiceActionCommands? invoiceActions,
+  // the turnover of a small business as a test's server answers it; else the Demo's
+  SmallBusinessTurnoverReader? smallBusinessTurnover,
   // #3510 — no settlement report waits for review unless a test brings one.
   SettlementReviews? settlementReviews,
   FakeMeRepository? me,
@@ -415,6 +423,7 @@ List<Override> standardTestOverrides({
   FakeMcpAdminRepository? mcpAdmin,
   FakeMcpOnboardingRepository? mcpOnboarding,
   FakeInstanceRepository? instance,
+  FakeBusinessMoveRepository? businessMove,
   FakeRemoteLinks? remoteLinks,
   FakeRemoteOrders? remoteOrders,
   FakeLocalSetupRepository? localSetup,
@@ -705,6 +714,7 @@ List<Override> standardTestOverrides({
     mcpOnboardingRepositoryProvider
         .overrideWithValue(mcpOnboarding ?? FakeMcpOnboardingRepository()),
     instanceRepositoryProvider.overrideWithValue(instance ?? FakeInstanceRepository()),
+    businessMoveRepositoryProvider.overrideWithValue(businessMove ?? FakeBusinessMoveRepository()),
     activeMcpTargetProvider
         .overrideWith((ref) => fixedMcpTarget(ref, kTestInstallationId)),
     localSetupRepositoryProvider.overrideWithValue(localSetup ?? FakeLocalSetupRepository()),
@@ -767,7 +777,7 @@ List<Override> standardTestOverrides({
         .overrideWithValue(events ?? FakeEventRepository()),
     calendarRepositoryProvider
         .overrideWithValue(calendar ?? FakeCalendarRepository()),
-    ..._moneyOverrides(moneyRepo, creditMoves, invoiceActions),
+    ..._moneyOverrides(moneyRepo, creditMoves, invoiceActions, smallBusinessTurnover),
     settlementReviewsRepositoryProvider.overrideWithValue(
       settlementReviews ?? DemoSettlementReviews.empty(),
     ),
@@ -1049,18 +1059,21 @@ List<Override> _moneyOverrides(
   DemoMoney money,
   CreditMoveRepository? creditMoves,
   InvoiceActionCommands? invoiceActions,
+  SmallBusinessTurnoverReader? smallBusinessTurnover,
 ) => [
       invoiceQueriesProvider.overrideWithValue(money.invoiceQueries),
       invoiceIssueDraftsProvider.overrideWithValue(ReadinessOnlyIssueDrafts(money.invoiceQueries)),
       memberAccountQueriesProvider.overrideWithValue(money.accountQueries),
       reportTemplateRepositoryProvider.overrideWithValue(money.reportTemplates),
       invoiceCommandsProvider.overrideWithValue(money.invoiceCommands),
+      goodsWithCustomerPortProvider.overrideWithValue(const NoGoodsWithCustomer()),
       invoiceActionCommandsProvider.overrideWithValue(invoiceActions ?? FakeInvoiceActionCommands(money)),
       taxReportingRepositoryProvider.overrideWithValue(money.taxReporting),
       commercialTermsProvider.overrideWithValue(money.commercialTerms),
       expenseRepositoryProvider.overrideWithValue(money.expenses),
       memberAccountCommandsProvider.overrideWithValue(money.accountCommands),
       dunningRepositoryProvider.overrideWithValue(money.dunning),
+      smallBusinessTurnoverReaderProvider.overrideWithValue(smallBusinessTurnover ?? DemoSmallBusinessTurnover.of(money)),
       billingRulesRepositoryProvider.overrideWithValue(money.billing),
       documentNumberingProvider.overrideWithValue(money.numbering),
       paymentGatewayRepositoryProvider.overrideWithValue(money.paymentGateway),

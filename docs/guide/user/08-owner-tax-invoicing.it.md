@@ -314,6 +314,34 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 
 **Vedi anche:** [Partita IVA](help:user.money.vat.number) · [Numero di registrazione](help:user.money.legal.legal-id)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### Il limite delle piccole imprese
+
+**Destinatari:** Proprietario
+
+Un’impresa sotto il limite delle piccole imprese non applica l’IVA. DesKilo confronta il Suo fatturato dell’anno con i limiti del Suo paese e La avvisa quando si avvicina a uno o lo supera.
+
+**Passaggi**
+
+1. Apra [Fatturazione](app:/invoices) ed espanda **Note legali**. Se vende a una cassa, lo stesso avviso si trova nella pagina **Chiusura della giornata**.
+2. Legga il Suo fatturato, la parte della cassa, il limite e il giorno in cui è stato superato.
+3. Se l’avviso dice che le vendite della cassa contano ora, tocchi **Ho letto questo**. Non torna più per quel limite e quell’anno.
+4. Quando il regime termina, cambi la Sua risposta a **Addebita l’IVA?** in [Identità legale e fatturazione elettronica](app:/legal-identity).
+
+**Da sapere**
+
+- Contano le Sue fatture e le vendite della Sua cassa, senza IVA, secondo i giorni della Sua impresa. Le note di credito e le correzioni alla cassa sono sottratte. Una fattura pagata alla cassa conta una volta, come fattura.
+- L’avviso appare per le imprese in Germania e in Francia. Un fatturato esattamente pari al limite non lo ha superato.
+- In Germania il primo limite fa terminare il regime con l’anno, il secondo dal giorno in cui viene superato.
+- In Francia un’impresa che vende beni ha due coppie di limiti: tutto ciò che vende rispetto ai limiti per i beni, e i soli servizi rispetto ai limiti per i servizi. Senza beni valgono solo i limiti per i servizi.
+- Le fatture che non dicono se hanno venduto beni o un servizio contano come servizi. I pasti consumati sul posto e l’alloggio contano con i beni in Francia, ma l’app non li riconosce.
+- Le fatture e gli scontrini in un’altra valuta sono nominati e non contano. La vendita di attrezzature che Lei utilizzava conta qui, anche se la legge francese la esclude: la sottragga Lei.
+- La legge tedesca conta secondo il giorno del pagamento, mentre l’app conta le fatture secondo il giorno di emissione.
+- In Francia, nell’anno in cui inizia, i limiti sono ridotti ai giorni che restano dell’anno. L’app non conosce il Suo primo giorno di attività e mostra i limiti interi.
+- L’app non cambia mai da sola la Sua impostazione dell’IVA e non decide quale vendita sia la prima con l’IVA. Chieda all’ufficio delle imposte.
+
+**Vedi anche:** [Motivo del mancato addebito dell'IVA](help:user.money.vat.exemption-reason) · [Regime IVA](help:user.money.vat.regime)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Regime forfetario in Italia
 
@@ -1401,7 +1429,7 @@ Apre una fattura e vede a che punto è, cosa è successo e l'unica cosa da fare 
 - Se la pagina dice che il cliente non ha un indirizzo, o che un indirizzo non è completo, **Inserisci l'indirizzo e-mail** apre la scheda in cui si inserisce. Un cliente con un account tiene aggiornato da sé il proprio indirizzo.
 - Dal lato di prova la fattura arriva a Lei, non al cliente, e la pagina lo dice prima dell'invio: veda [A che cosa serve uno spazio di prova](help:user.advanced.test-space).
 - Sospesa, nessun sollecito parte finché non la riattiva.
-- La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai.
+- La sostituzione o l'annullamento sono proposti finché niente è abbinato alla fattura, **Stralcia il resto** appena una parte è stata pagata. Una fattura non si modifica mai. Se la sua merce è uscita, l'annullamento chiede dove si trova: veda [La merce di una fattura annullata](help:user.money.invoices.goods-cancelled).
 - Un cliente che dice di aver pagato attende la sua risposta: controlli la banca, poi **Conferma il pagamento** o **Non ricevuto**. Solo chi può deciderlo adesso ha questi pulsanti; gli altri leggono **Attende una seconda approvazione**.
 - **Regole fiscali applicate**, ripiegato sotto gli importi, nomina le regole fiscali datate con cui è stata fatta la fattura o la nota di credito: la regola, il giorno in cui inizia la sua versione e il giorno per cui è stata letta. Una nota di credito nomina quelle della fattura che corregge. Un documento più vecchio non ha questa parte. Per stampare le righe, metta il campo `tax_rules` nel suo modello di fattura; nessun modello pronto le stampa.
 
@@ -1538,7 +1566,7 @@ Vuole tutto su un cliente: cosa deve, le sue fatture e un estratto conto da invi
 **Passaggi**
 
 1. In [Fatturazione](app:/invoices), tocchi il cliente.
-2. Legga cosa **Deve**, oppure **Niente da pagare**, e l'eventuale credito: pagamenti che nessuna fattura ha ancora preso.
+2. Legga cosa **Deve**, oppure **Niente da pagare**, e l'eventuale credito: pagamenti che nessuna fattura ha ancora preso. Ciò che tiene di una fattura annullata vi figura come **Consegnato, non fatturato**: veda [La merce di una fattura annullata](help:user.money.invoices.goods-cancelled).
 3. Legga le **Fatture** e la **Storia**: emissioni, pagamenti, solleciti condivisi, pagamenti dichiarati.
 4. Tocchi **Estratto conto** per le partite aperte a oggi, oppure **Estratto conto di un periodo** per i movimenti tra due date con il saldo iniziale e finale.
 

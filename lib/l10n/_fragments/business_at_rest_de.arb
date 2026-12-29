@@ -48,5 +48,19 @@
   "refusalRestHalfDone": "In diesem Betrieb ist etwas noch nicht abgeschlossen und muss zuerst enden.",
   "refusalRestNotAtRest": "Dieser Betrieb ruht nicht mehr.",
   "refusalRestNote": "Die Notiz ist zu lang. Sie fasst 500 Zeichen.",
-  "refusalRestReason": "Sagen Sie, warum der Betrieb ruht."
+  "refusalRestReason": "Sagen Sie, warum der Betrieb ruht.",
+  "businessRestMoved": "Er hat diesen Server verlassen",
+  "businessRestMovedWhy": "Dieser Server hat den Betrieb abgegeben. Er geht hier nur mit dem Code weiter, den der neue Server ausgibt, wenn er die Kopie zurückgibt.",
+  "businessMovePassAction": "Pass für die Befehlszeile",
+  "businessMovePassText": "Die Schritte eines Umzugs zwischen zwei Servern fragen nach diesem Pass. Er gilt 15 Minuten und wird einmal gezeigt. Geben Sie ihn niemandem: Mit ihm handelt das Werkzeug in Ihrem Namen.",
+  "settingLabelInstanceMoveRestMinutes": "Minuten, die ein Betrieb vor seiner letzten Kopie ruht",
+  "settingHintInstanceMoveRestMinutes": "So lange ruht ein Betrieb, der auf einen anderen Server umzieht, bevor seine letzte Kopie entsteht. In dieser Zeit kann ein Hochladen, das vorher erlaubt wurde, noch enden.",
+  "searchWordsSettingInstanceMoveRest": "Umzug, anderer Server, letzte Kopie, Ruhe",
+  "refusalMoveNotOwner": "Nur wem der Betrieb gehört, entscheidet, wohin er geht.",
+  "refusalMoveSecondFactor": "Bestätigen Sie zuerst mit Ihrem zweiten Faktor.",
+  "refusalMovePlaceText": "Das ist nicht die Zeile vom neuen Server, oder nicht die ganze. Kopieren Sie die ganze Zeile.",
+  "refusalMoveOtherBusiness": "Dieser Platz wurde für einen anderen Betrieb gemacht.",
+  "refusalMoveSameServer": "Dieser Platz ist auf genau diesem Server.",
+  "refusalMovePlaceTaken": "Dieser Platz ist vergeben oder wurde schon benutzt. Bitten Sie den Betreiber des neuen Servers um einen neuen.",
+  "refusalMoveReleased": "Dieser Server hat den Betrieb schon abgegeben."
 }

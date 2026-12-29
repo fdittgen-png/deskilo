@@ -177,6 +177,8 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/nfc-config', ProtectedSurface.secrets, title: 'nfcConfigTitle'),
   // #3675 — a device credential is answered on this page: never recorded.
   RouteCoverage.excluded('/badge-kiosks', ProtectedSurface.secrets, title: 'kioskDevicesTitle'),
+  // the code that opens the copy on the new server stands here
+  RouteCoverage.excluded('/settings/business-move', ProtectedSurface.secrets, title: 'businessMoveTitle'),
   RouteCoverage.excluded('/payment-config', ProtectedSurface.payment, title: 'payConfigTitle'),
   RouteCoverage.excluded('/billing', ProtectedSurface.payment, title: 'billingTitle'),
   RouteCoverage.excluded('/invoices', ProtectedSurface.payment, title: 'myInvoicesTitle'),

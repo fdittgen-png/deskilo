@@ -17,7 +17,7 @@ begin
         coalesce((new.payload->>'allow_zero')::boolean, false), new.payload->>'buyer_reference', new.payload->>'purchase_order');
       perform set_config('deskilo.invoice_approved', '', true);
       update public.events set payload = payload || jsonb_build_object('invoice_id', v_inv) where id = new.id;
-    when 'invoice_void' then perform public.void_invoice((new.payload->>'invoice_id')::uuid);
+    when 'invoice_void' then perform public.void_invoice((new.payload->>'invoice_id')::uuid, new.payload->'goods');
     when 'refund' then
       -- the check locks the credit note, so the sum before and the sum after differ by this payout alone
       perform public.credit_note_refund_check((new.payload->>'invoice_id')::uuid, (new.payload->>'part_cents')::integer,

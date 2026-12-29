@@ -3,11 +3,14 @@
 // The operator of the server reads what is at rest, puts one business to rest after seeing its name, and wakes it: what is half
 // done keeps the button waiting, a copy that arrived has no way to wake it, what the server refuses is said, and a server that
 // does not know any of this shows nothing.
+import 'dart:async';
+
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/instance_repository.dart';
 import 'package:deskilo/core/demo/data/mcp_admin_repository.dart';
 import 'package:deskilo/core/privacy/recording_providers.dart';
+import 'package:deskilo/core/trace/business_rest_refusals.dart';
 import 'package:deskilo/features/mcp/presentation/diagnostics_screen.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/instance_businesses_at_rest.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/rest_business_form.dart';
@@ -53,6 +56,12 @@ class _Server extends FakeInstanceRepository {
   Future<void> wakeBusiness(String id) async {
     if (refusal case final refusal?) throw refusal;
     return super.wakeBusiness(id);
+  }
+
+  @override
+  Future<String> movePass() async {
+    if (refusal case final refusal?) throw refusal;
+    return super.movePass();
   }
 }
 
@@ -153,6 +162,53 @@ void main() {
     await _open(tester, server);
     expect(find.text(l10n.businessRestArrivedWhy), findsOneWidget);
     expect(find.byKey(const ValueKey('business-wake-$_resting')), findsNothing);
+  });
+
+  testWidgets('a business this server has let go has no way to wake it but the sentence how', (tester) async {
+    final server = _Server()
+      ..resting = [
+        BusinessAtRest(id: _resting, name: 'Atelier Nordlicht', since: DateTime.utc(2026, 12), reason: RestReason.of('moved_away')),
+      ];
+    await _open(tester, server);
+    expect(find.text(l10n.businessRestMoved), findsOneWidget);
+    expect(find.text(l10n.businessRestMovedWhy), findsOneWidget);
+    expect(find.byKey(const ValueKey('business-wake-$_resting')), findsNothing);
+  });
+
+  testWidgets('the pass for the command line is shown with what it does, and only to a session that reads the list', (tester) async {
+    await _open(tester, _Server()..aal2 = false);
+    expect(find.byKey(const ValueKey('business-move-pass')), findsNothing);
+    await _open(tester, _Server());
+    await _tap(tester, 'business-move-pass');
+    expect(find.byKey(const ValueKey('business-move-pass-text')), findsOneWidget);
+    expect(find.text(l10n.businessMovePassText), findsOneWidget);
+  });
+
+  test('what the owner is refused for a move has its own sentence', () {
+    final said = {
+      for (final reason in ['not_owner', 'second_factor', 'place_text', 'other_business', 'same_server', 'place_taken', 'released'])
+        businessRestRefusalText(l10n, _refused(DkCode.dkr27, reason)),
+    };
+    expect(said, hasLength(7));
+    expect(said, isNot(contains(null)));
+  });
+
+  testWidgets('the pass fits a narrow screen with large text and is gone after closing', (tester) async {
+    await _open(tester, _Server(), size: const Size(320, 640), textScale: 2);
+    unawaited(showMovePass(tester.element(find.byKey(const ValueKey('businesses-at-rest'))), 'ab12' * 10));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('ab12' * 10), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('business-move-pass-close')));
+    await tester.pumpAndSettle();
+    expect(find.text('ab12' * 10), findsNothing);
+  });
+
+  testWidgets('a refused pass is said and nothing is shown', (tester) async {
+    await _open(tester, _Server()..refusal = _refused(DkCode.dkr25, 'busy'));
+    await _tap(tester, 'business-move-pass');
+    expect(find.text(l10n.refusalRestBusy), findsOneWidget);
+    expect(find.byKey(const ValueKey('business-move-pass-shown')), findsNothing);
   });
 
   testWidgets('what is half done is listed with its number and the button waits', (tester) async {

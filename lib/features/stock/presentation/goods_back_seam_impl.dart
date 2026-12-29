@@ -13,6 +13,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_page.dart';
 import '../domain/stock_reversals.dart';
 import '../providers/stock_providers.dart';
+import 'stock_day.dart';
 import 'stock_reversal_sheet.dart';
 import 'stock_sheet_opener.dart';
 
@@ -59,7 +60,7 @@ class StockGoodsBackSeam implements GoodsBackSeam {
         source: chosen.row,
         allows: chosen.allows,
         kind: StockReturnKind.customer,
-        places: choices.places,
+        options: (places: choices.places, days: StockReturnDays.since(ref, chosen.row.occurredAt)),
       ),
       reads: [
         stockReversibleProvider((workspaceId: workspaceId, movementId: chosen.row.id)),
@@ -77,7 +78,8 @@ class StockGoodsBackSeam implements GoodsBackSeam {
     ).wait;
     return [
       for (final row in rows)
-        if (row != null && stockReturnKindOf(row) == StockReturnKind.customer)
+        // goods a corrected return put back with the customer come back as sold ones do
+        if (row != null && (stockReturnKindOf(row) == StockReturnKind.customer || row.reason == StockReturnKind.correction.wire))
           if (allowed[row.id] case final allows? when !allows.fullyReversed) (row: row, allows: allows),
     ];
   }

@@ -23,6 +23,7 @@ from lib.business_move_files import bring_files, in_database, service_for
 from lib.business_move_look import KEYS, ROOM, Copy, asked, room
 from lib.business_move_proof import answered, read_back, tied, without_target
 from lib.business_move_rows import NULL, Rows
+from lib.business_move_switch import place_free, print_receipt, take_place
 
 WRITE = """begin transaction isolation level read committed read write;
 set local standard_conforming_strings = on;
@@ -160,6 +161,8 @@ def bring(db, path, owner):
     start = time.monotonic()
     copy = Copy(path, lists())
     print_of_copy = fingerprint(copy.manifest)
+    if copy.manifest['move'] and not finished(db, copy, print_of_copy):
+        place_free(db, copy.manifest)
     brought = files_first(db, copy, owner, print_of_copy)
     with db.talk() as talk:
         talk.ask(WRITE)
@@ -179,6 +182,8 @@ def bring(db, path, owner):
                     pass
             refuse_faults(faults_of(talk, rows, keys), f'the move {done} is finished, but the business is no longer as it came: nothing was written')
             print(f'already here: move {done}, every row as in the copy; nothing was written')
+            if copy.manifest['move']:
+                print_receipt(copy.manifest, print_of_copy)
             return 0
         if rows.pair and int(talk.ask(f"select count(*) from public.workspaces where pair_id::text = {as_data(rows.pair)} #>> '{{}}';")[0]):
             raise Refused('another business of this server has the same pair of rooms: nothing was written')
@@ -190,6 +195,8 @@ def bring(db, path, owner):
         refuse_faults(faults_of(talk, rows, keys), 'the server is as before: nothing was kept')
         note_the_move(talk, rows, print_of_copy)
         lay_to_rest(talk, rows)
+        if copy.manifest['move']:
+            take_place(talk, copy.manifest, rows.move, print_of_copy)
         if in_database(talk, copy.held) != len(copy.held):
             raise Refused('files of the business went away meanwhile: nothing was written, call it again')
         lifted = lift(talk, rows)
@@ -203,6 +210,8 @@ def bring(db, path, owner):
         print(f'{len(copy.held)} file(s), each read back and compared; {brought} of them written now.')
     print('It is at rest: nobody writes to it, no job runs for it, nothing is sent in its name. The old server is as before.')
     print(f'{len({old for _, old, _ in rows.people()} - {rows.old_owner})} person(s) come without a sign-in; {len(rows.waiting)} row(s) wait for their person.')
+    if copy.manifest['move']:
+        print_receipt(copy.manifest, print_of_copy)
     for line in [*notes, *(f'{name} was lifted to the value of the old server' for name in lifted)]:
         print(f'  to know: {plain(line)}')
     return 0

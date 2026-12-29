@@ -1428,8 +1428,8 @@ projectTime:
 projectMilestones:
   (nothing seen)
 interWorkspaceOrders:
-  (nothing seen)
+  page closes: /settings/business-move -> /settings
 stockRecipes:
   (nothing seen)
 businessesOnOtherServers:
-  (nothing seen)
+  page closes: /settings/business-move -> /settings

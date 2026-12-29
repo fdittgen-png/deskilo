@@ -172,6 +172,8 @@ abstract final class SettingDefaults {
   static const String instanceLinkedServers = '';
   /// `instance.max_businesses`
   static const int instanceMaxBusinesses = 50;
+  /// `instance.move_rest_minutes`
+  static const int instanceMoveRestMinutes = 120;
   /// `instance.new_businesses`
   static const String instanceNewBusinesses = 'open';
   /// `kpi.capacity_range_days`

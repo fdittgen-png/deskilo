@@ -16,8 +16,8 @@ import 'einvoice_inbox_providers.dart';
 import 'expense_schedule_providers.dart';
 import 'former_member_providers.dart';
 import 'goods_abroad_providers.dart' show goodsAbroadFactsProvider;
-import 'goods_delivery_providers.dart';
 import 'goods_proof_providers.dart';
+import 'goods_with_customer_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
 import 'order_payments_left_out_providers.dart';
@@ -29,6 +29,7 @@ import 'purchase_approval_provider.dart';
 import 'purchase_order_providers.dart';
 import 'purchase_providers.dart';
 import 'sales_contribution_providers.dart';
+import 'small_business_providers.dart' show smallBusinessStandingProvider;
 import 'standalone_invoice_providers.dart' show invoiceServicesProvider;
 import 'supplier_balance_provider.dart';
 import 'supplier_item_terms_provider.dart';
@@ -95,6 +96,8 @@ final moneyInvalidations = [
     [memberStatementProvider, heldUsesProvider],
   ),
   InvalidationContribution(const ['invoices'], [invoicesProvider, invoiceByIdProvider]),
+  // what counts against the limit for small businesses, and that somebody has read what the till changed
+  InvalidationContribution(const ['invoices', 'small_business_till_told', kResyncSignal], [smallBusinessStandingProvider]),
   // A member's bill for the month is asked again when it is no longer what is left to invoice (the overview compares),
   // not at each change of an invoice; after changes that may have been missed, always.
   InvalidationContribution(const [kResyncSignal], [monthBillsProvider]),
@@ -213,6 +216,11 @@ final moneyInvalidations = [
     [salesContributionProvider],
   ),
   InvalidationContribution(const ['goods_deliveries', 'stock_movements'], [goodsDeliveriesProvider, goodsDeliveryFactsProvider]),
+  // What a customer keeps of a cancelled invoice changes with the invoice and with every way its goods take.
+  InvalidationContribution(
+    const ['invoices', 'goods_deliveries', 'stock_movements'],
+    [goodsWithCustomerProvider, goodsOfInvoiceProvider],
+  ),
   InvalidationContribution(
     const ['billing_customers'],
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],

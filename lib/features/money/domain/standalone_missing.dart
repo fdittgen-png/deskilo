@@ -87,6 +87,9 @@ enum StandaloneLineFact {
   goodsThirdCountry('goods_third_country'),
   goodsCharge('goods_charge'),
   stockNotEnough('stock_not_enough'),
+
+  /// The goods a cancelled invoice left with the customer are no longer there as the line says.
+  goodsOut('goods_out'),
   stockPieces('stock_pieces'),
   stockLot('stock_lot'),
   stockLotExpired('stock_lot_expired'),

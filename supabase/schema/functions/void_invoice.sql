@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.void_invoice(p_invoice_id uuid)
+CREATE OR REPLACE FUNCTION public.void_invoice(p_invoice_id uuid, p_goods jsonb DEFAULT NULL::jsonb)
  RETURNS void
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -44,6 +44,7 @@ begin
                 and c.voided_at is null) then
     raise exception 'invoice is credited' using errcode = 'DKI04', detail = '{"reason": "credited"}';
   end if;
+  perform public.invoice_goods_answers_check(v_invoice.workspace_id, p_invoice_id, p_goods);
   select coalesce(display_name, '') into v_actor_name
     from public.profiles where id = v_actor.user_id;
   update public.invoices
@@ -53,8 +54,9 @@ begin
     update public.invoices set settled_by_invoice_id = null
       where settled_by_invoice_id = p_invoice_id;
   end if;
-  -- #4433: the goods it sold come back to the place they left
-  perform public.invoice_goods_return(v_invoice.workspace_id, v_actor.id, p_invoice_id);
+  -- the goods it sold come back to the place they left; where a person said which line's goods the customer keeps, those stay out
+  perform public.invoice_goods_return(v_invoice.workspace_id, v_actor.id, p_invoice_id, case when p_goods is not null then
+    array(select g ->> 'line_id' from jsonb_array_elements(p_goods) g where g ->> 'goods' = 'back') end);
   if exists (select 1 from public.stock_reversals r where r.workspace_id = v_invoice.workspace_id and r.goods_again
        and r.source_movement_id in (select sm.movement_id
          from public.invoice_sale_movements(v_invoice.workspace_id, coalesce(v_invoice.credit_of_invoice_id, p_invoice_id)) sm)) then

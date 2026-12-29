@@ -4302,11 +4302,36 @@ Una línea marcada **Vendido de las existencias** en una factura sin mes (o en u
 
 - Emitir saca los bienes. Cuando elige **Emitir la factura**, los bienes salen del lugar indicado en **Ajustes de existencias** → **Reglas de existencias** → **Lugar del que salen los bienes vendidos en factura**, en el mismo paso en que la factura recibe su número. Un artículo llevado por lotes sale del lote que la línea indica, si no, primero del de caducidad más próxima; un artículo llevado pieza a pieza sale con las piezas que la línea indica.
 - Una falta se avisa antes de emitir. **Revisar la factura** nombra la línea cuyos bienes no están disponibles. Su emisión se rechaza, y no se numera nada, salvo que el negocio permita **Las existencias pueden bajar de cero**. Aun así, un artículo llevado por lotes o pieza a pieza nunca baja de cero.
-- Marcar la factura como errónea devuelve los bienes. **Marcar como errónea** los lleva de vuelta al lugar del que salieron, con su lote y sus piezas, registrados como una devolución del cliente de esa factura. Los bienes que el cliente ya devolvió por las existencias no vuelven una segunda vez.
+- Al anular la factura se pregunta dónde están sus bienes. Lo que ha vuelto regresa al lugar del que salió, con su lote y sus piezas, registrado como una devolución del cliente de esa factura; lo que el cliente se queda figura en su página. No se pregunta por los bienes ya devueltos por las existencias. Consulte [La mercancía de una factura anulada](#la-mercancía-de-una-factura-anulada).
 - Una factura mensual no lleva artículos de existencias, y sus existencias no se tocan.
 - La mercancía que va a otro país, o a un cliente sin país, se comprueba antes de emitir. En [Pedidos de clientes](#pedidos-de-clientes) se explica qué se pregunta y quién puede responder.
 
 **Véase también:** [Una factura de cliente sin mes](#una-factura-de-cliente-sin-mes) · [Elegir una línea entre sus servicios](#elegir-una-línea-entre-sus-servicios)
+
+<!-- anchor: user.money.invoices.goods-cancelled -->
+### La mercancía de una factura anulada
+
+**Público:** Administrador/a · Propietario
+
+Anula una factura cuya mercancía ya ha salido. Usted dice dónde está, y nada de lo que el cliente se queda cae en el olvido.
+
+**Pasos**
+
+1. Abra la factura y elija **Más** → **Correcciones** → **Anular esta factura, emitida por error**.
+2. Responda a **¿Dónde está la mercancía?** en cada línea: **Ha vuelto** o **Aún con el cliente**. Si la mercancía salió con la factura, **Ha vuelto** ya está elegido. Si salió con una entrega, no hay nada elegido de antemano.
+3. Pulse **Marcar como errónea**. Solo es posible cuando cada línea tiene su respuesta. Lo que ha vuelto regresa al lugar del que salió, con su lote y sus piezas.
+4. Abra el cliente en [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices). Lo que se queda figura en **Entregado, sin facturar**, con el día en que salió y el número de la factura anulada.
+5. Si el cliente se queda la mercancía, pulse **Facturar de nuevo**: se abre un borrador con esa mercancía y lo emite como de costumbre.
+6. Si la mercancía vuelve más tarde, pulse **Recibido de vuelta**. Elija el lugar en **Las mercancías vuelven a** y el **Día de la devolución**, describa el **Estado de la mercancía (opcional)** y pulse **Registrar**.
+
+**Conviene saber**
+
+- Facturar la mercancía de nuevo no la saca de las existencias una segunda vez. Deje el artículo, la unidad y la cantidad de estas líneas como están; de lo contrario, la factura no se puede emitir. Hasta que se emite, la mercancía sigue en la lista.
+- Si una anulación debe aprobarse, quien la aprueba lee de cuántas líneas ha vuelto la mercancía y de cuántas sigue con el cliente.
+- ¿Respondió **Ha vuelto** por error? Corrija esa devolución en **Existencias → Movimientos**: la mercancía está entonces de nuevo con el cliente y figura en la lista. **Ver la lista** le lleva hasta ella.
+- **Facturar de nuevo** requiere el derecho a emitir facturas. **Recibido de vuelta** requiere el derecho a mover existencias y la función *Devoluciones y correcciones*.
+
+**Véase también:** [Bienes en una factura](#bienes-en-una-factura) · [Devoluciones, correcciones y recuentos](#devoluciones-correcciones-y-recuentos) · [La página de un cliente y su estado de cuenta](#la-página-de-un-cliente-y-su-estado-de-cuenta)
 
 <!-- anchor: user.money.invoices.credit-note -->
 ### Facturas rectificativas
@@ -4861,7 +4886,7 @@ En un presupuesto y en una factura sin mes, cada línea puede elegirse de su cat
 
 Factura mercancías ahora y las entrega más tarde, de una vez o por partes, o las entrega sobre un presupuesto aceptado antes de facturarlo.
 
-Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Anular la factura o abonar una línea solo devuelve lo entregado.
+Con **Entregas de mercancías** activadas (bajo el inventario), emitir una factura no saca nada del almacén: cada línea de mercancía conserva su cantidad **Por entregar**. La factura emitida y el presupuesto aceptado listan sus líneas de mercancía con lo que queda de cada una, y quien emite facturas pulsa **Entregar**, escribe lo que sale ahora en cada línea y confirma. Una línea no toma más de lo que queda; una cantidad de cero simplemente no se entrega. Las mercancías salen del almacén con la entrega, como antes las sacaba la factura, y las entregas se listan bajo las líneas. Las mercancías entregadas sobre un presupuesto cuentan cuando el presupuesto se convierte en su factura, que ya no saca nada. Abonar una línea solo devuelve lo entregado. Al anular la factura, usted dice para cada línea entregada si su mercancía ha vuelto: consulte [La mercancía de una factura anulada](#la-mercancía-de-una-factura-anulada).
 
 Algunos clientes quieren un código propio en cada unidad que reciben. Eso se activa en el código del cliente para el artículo: en la página del artículo, en **Códigos de los clientes**, o en la ficha del cliente, en **Códigos propios**, abra el código, active **Código preferido** y después **Un código en cada unidad**. Al entregar, bajo una línea así aparecen entonces **Código de cada unidad** y cuántos hay ya, por ejemplo 2 de 3: escanee o escriba un código y pulse Intro, después el siguiente, o pegue una lista entera. Los códigos son la numeración del cliente y no se buscan entre los suyos; cada uno figura una sola vez en una entrega, y hacen falta tantos como unidades salen. Después, la línea de la lista de **Entregas** dice, por ejemplo, 3 códigos; ábralos para copiarlos juntos o elija **Imprimir etiquetas**: una etiqueta por unidad con el nombre del artículo y el código como código de barras, en los tamaños de etiqueta que ya usa, sin precio. Un código que no cabe en ningún código de barras se imprime como texto, y la ventana lo dice antes. En la demo, Atelier Lumi quiere un código en cada taza.
 
@@ -5562,7 +5587,7 @@ Abra un movimiento (**Existencias → Movimientos**) y lea **De dónde viene**: 
 
 Quiere recuperar mercancías, deshacer un movimiento o corregir una cifra errónea en la estantería, sin reescribir la historia.
 
-Abra un movimiento en **Existencias → Movimientos**. Donde la función *Devoluciones y correcciones* esté activa y su rol pueda mover existencias, la página dice cuánto de ese movimiento se puede aún revertir y ofrece: **Devolución del cliente** (para una venta), **Devolución al proveedor** (para una entrega) o **Corregir este movimiento** (para los demás). El formulario muestra lo que se movió y lo que queda antes de confirmar. Una devolución al proveedor sale del lugar donde están ahora las mercancías; las que vuelven de un cliente regresan al lugar que elija. Una corrección es un movimiento inverso, y una corrección puede corregirse a su vez.
+Abra un movimiento en **Existencias → Movimientos**. Donde la función *Devoluciones y correcciones* esté activa y su rol pueda mover existencias, la página dice cuánto de ese movimiento se puede aún revertir y ofrece: **Devolución del cliente** (para una venta), **Devolución al proveedor** (para una entrega) o **Corregir este movimiento** (para los demás). El formulario muestra lo que se movió y lo que queda antes de confirmar. Una devolución al proveedor sale del lugar donde están ahora las mercancías; las que vuelven de un cliente regresan al lugar que elija, en el día que indique, y puede anotar su estado. Una corrección es un movimiento inverso, y una corrección puede corregirse a su vez. Si corrige la devolución de la mercancía de una factura anulada, el cliente la tiene de nuevo: consulte [La mercancía de una factura anulada](#la-mercancía-de-una-factura-anulada).
 
 Si los artículos salieron con una entrega de un pedido que todavía admite entregas, una devolución del cliente también pregunta **¿Qué ocurre con estos artículos?** Con **Se envían de nuevo**, la cantidad vuelve a estar abierta en el pedido; con **El asunto queda cerrado**, no. El movimiento muestra cada devolución y dice qué artículos se envían de nuevo. El mismo formulario se abre desde el pedido: consulte [Pedidos de clientes](#pedidos-de-clientes).
 
@@ -7556,6 +7581,27 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 **Véase también:** [Dibujar salas, mesas y asientos](#dibujar-salas-mesas-y-asientos)
 
+<!-- anchor: user.workspace.settings.move -->
+### Trasladar un negocio a otro servidor
+
+**Público:** Propietario
+
+Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo. Los operadores de los dos servidores hacen el resto.
+
+1. Active **Empresas en otros servidores** en las funciones.
+2. Abra **Espacio**, **Negocio**, **Trasladar a otro servidor**.
+3. Pulse **Introducir la línea del nuevo servidor**, pegue la línea entera y pulse **Comprobar el servidor**. La aplicación pregunta al servidor de esa dirección quién es.
+4. Lea el nombre, la dirección y el país. Pulse **Dar mi acuerdo** y confirme con su segundo factor.
+
+**Conviene saber**
+
+- Un negocio con miembros aún no se traslada.
+- Nada se traslada cuando da su acuerdo. Hasta que el servidor antiguo deje ir el negocio, puede aceptar otro lugar, y el negocio puede quedarse donde está.
+- Después del último paso, nadie puede escribir en el servidor antiguo.
+- El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
+
+**Véase también:** [Quién hace qué](Guia-de-puesta-en-marcha#trasladar-un-negocio-a-otro-servidor)
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Página pública del espacio
 
@@ -9197,6 +9243,34 @@ Declara cuál es la situación de su organización respecto al IVA. La elección
 
 **Véase también:** [Número de IVA](#número-de-iva) · [Número de registro](#número-de-registro)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### El límite de las pequeñas empresas
+
+**Público:** Propietario
+
+Una empresa por debajo del límite de las pequeñas empresas no cobra IVA. DesKilo compara su volumen de negocio del año con los límites de su país y le avisa cuando se acerca a uno o lo supera.
+
+**Pasos**
+
+1. Abra [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices) y despliegue **Avisos legales**. Si vende en una caja, el mismo aviso está en la página **Cierre del día**.
+2. Lea su volumen de negocio, la parte de la caja, el límite y el día en que se superó.
+3. Si el aviso dice que las ventas de la caja cuentan ahora, toque **He leído esto**. No vuelve a aparecer para ese límite y ese año.
+4. Cuando termine su franquicia, cambie su respuesta a **¿Cobra IVA?** en [Identidad legal y facturación electrónica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+
+**Conviene saber**
+
+- Cuentan sus facturas y las ventas de su caja, sin IVA, según los días de su empresa. Se restan las facturas rectificativas y las correcciones de la caja. Una factura pagada en caja cuenta una vez, como factura.
+- El aviso aparece para empresas de Alemania y de Francia. Un volumen de negocio exactamente igual al límite no lo ha superado.
+- En Alemania, el primer límite termina la franquicia con el año y el segundo desde el día en que se supera.
+- En Francia, una empresa que vende bienes tiene dos pares de límites: todo lo que vende frente a los límites de bienes, y solo sus servicios frente a los límites de servicios. Sin bienes, solo valen los límites de servicios.
+- Las facturas que no dicen si vendieron bienes o un servicio cuentan como servicios. La comida consumida en el local y el alojamiento cuentan con los bienes en Francia, pero la aplicación no los reconoce.
+- Las facturas y los tiques en otra moneda se nombran y no cuentan. La venta de equipo que usted utilizaba cuenta aquí, aunque la ley francesa la excluye: réstela usted.
+- La ley alemana cuenta por el día del pago, mientras que la aplicación cuenta las facturas por su día de emisión.
+- En Francia, en el año en que empieza, los límites se reducen a los días que quedan del año. La aplicación no conoce su primer día de actividad y muestra los límites completos.
+- La aplicación nunca cambia por sí misma su ajuste de IVA y no decide qué venta es la primera con IVA. Pregunte a su oficina de impuestos.
+
+**Véase también:** [Motivo por el que no se cobra IVA](#motivo-por-el-que-no-se-cobra-iva) · [Régimen de IVA](#régimen-de-iva)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Régimen a tanto alzado en Italia
 
@@ -10284,7 +10358,7 @@ Abre una factura y ve en qué punto está, lo que pasó y lo único que hay que 
 - Si la página dice que el cliente no tiene dirección, o que una dirección no está completa, **Introducir la dirección de correo** abre la ficha donde se introduce. Un cliente con cuenta mantiene él mismo su dirección.
 - Desde el lado de prueba la factura le llega a usted, no al cliente, y la página lo dice antes de enviar: véase [Para qué sirve un espacio de prueba](#para-qué-sirve-un-espacio-de-prueba).
 - En pausa, no sale ningún recordatorio hasta que la reanude.
-- La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita.
+- La sustitución o la anulación se ofrecen mientras no haya nada conciliado con la factura, **Dar por perdido el resto** en cuanto se haya pagado una parte. Una factura nunca se edita. Si su mercancía ha salido, la anulación pregunta dónde está: consulte [La mercancía de una factura anulada](#la-mercancía-de-una-factura-anulada).
 - Un cliente que dice haber pagado espera su respuesta: compruebe su banco y después **Confirmar el pago** o **No recibido**. Solo quien puede decidirlo ahora tiene estos botones; los demás leen **Espera una segunda aprobación**.
 - **Reglas fiscales aplicadas**, plegado bajo los importes, nombra las reglas fiscales fechadas con las que se hizo la factura o la nota de crédito: la regla, el día en que empieza su versión y el día para el que se leyó. Una nota de crédito nombra las de la factura que corrige. Un documento más antiguo no tiene esta parte. Para imprimir las líneas, ponga el campo `tax_rules` en su diseño de factura; ningún diseño incluido las imprime.
 
@@ -10421,7 +10495,7 @@ Quiere todo sobre un cliente: lo que debe, sus facturas y un estado de cuenta pa
 **Pasos**
 
 1. En [Facturación](https://fdittgen-png.github.io/deskilo/#/invoices), pulse el cliente.
-2. Lea lo que **Debe**, o **Nada pendiente**, y su saldo a favor si lo hay: pagos que ninguna factura ha tomado aún.
+2. Lea lo que **Debe**, o **Nada pendiente**, y su saldo a favor si lo hay: pagos que ninguna factura ha tomado aún. Lo que se queda de una factura anulada figura ahí como **Entregado, sin facturar**: consulte [La mercancía de una factura anulada](#la-mercancía-de-una-factura-anulada).
 3. Lea las **Facturas** y el **Historial**: emisiones, pagos, recordatorios compartidos, pagos declarados.
 4. Pulse **Estado de cuenta** para las partidas abiertas a fecha de hoy, o **Extracto de un periodo** para los movimientos entre dos fechas con el saldo inicial y final.
 

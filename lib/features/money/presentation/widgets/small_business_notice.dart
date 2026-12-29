@@ -1,20 +1,26 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
-import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/help/help_anchors.dart';
+import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/realtime/saved_to.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/time/clock.dart';
+import '../../../../core/trace/guarded.dart';
+import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/inline_banner.dart';
-import '../../domain/small_business_threshold.dart';
-import '../../providers/recorded_invoices.dart';
+import '../../providers/credit_providers.dart';
+import '../../providers/money_workspace_seam.dart';
+import '../../providers/small_business_providers.dart';
 
-/// #2440 — on Invoicing, tells a seller on the small-business exemption
-/// (franchise, § 19 UStG) when its net turnover of the year nears or has
-/// passed the limit that ends it. Nothing for any other regime, country or
-/// currency.
+/// Tells a seller on the small-business exemption (franchise, § 19 UStG) when its net turnover of the year nears or has
+/// passed a limit that ends it, what of it the till sold, and on which day it passed. Nothing for any other regime, country
+/// or currency. It only tells: the VAT setting of the business stays as it is.
 class SmallBusinessNotice extends ConsumerWidget {
   const SmallBusinessNotice({
     super.key,
@@ -28,46 +34,175 @@ class SmallBusinessNotice extends ConsumerWidget {
   final String country;
   final String currency;
 
+  /// How many documents that do not count are named; the rest is a number.
+  static const _named = 3;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final invoices = ref.watch(shownInvoicesProvider).value;
-    if (!exempt || invoices == null) return const SizedBox.shrink();
-    final now = ref.watch(clockProvider).now();
-    final turnover = turnoverOfYear(invoices, now.year);
-    final alerts = smallBusinessAlerts(
-      country: country,
-      currency: currency,
-      turnoverCents: turnover,
-      asOf: isoDay(now),
-    );
-    if (alerts.isEmpty) return const SizedBox.shrink();
+    if (!exempt) return const SizedBox.shrink();
+    final read = ref.watch(smallBusinessStandingProvider((country: country, currency: currency)));
     final l10n = context.l10n;
-    final alert = alerts.first;
-    final money = appFormatOf(context).moneyIn(currency);
-    final (turnoverText, limit) = (
-      money.formatMinor(alert.turnoverCents),
-      money.formatMinor(alert.threshold.cents),
-    );
-    final immediate = alert.threshold.effect == ThresholdEffect.immediate;
-    final passed = alert.level == ThresholdLevel.passed;
-    final message = switch ((immediate, passed)) {
-      (false, false) => l10n.smallBusinessNearNextYear(turnoverText, limit),
-      (false, true) => l10n.smallBusinessPassedNextYear(turnoverText, limit),
-      (true, false) => l10n.smallBusinessNearImmediate(turnoverText, limit),
-      (true, true) => l10n.smallBusinessPassedImmediate(turnoverText, limit),
+    if (read.hasError) {
+      return _Notices([
+        ReadFailureBanner(
+          key: const ValueKey('small-business-unknown'),
+          error: read.error!,
+          refusal: l10n.smallBusinessUnknown,
+          retryKey: const ValueKey('small-business-retry'),
+          onRetry: () => readSmallBusinessAgain(ref, country: country, currency: currency),
+        ),
+      ]);
+    }
+    final standing = read.settled;
+    if (standing == null) return const SizedBox.shrink();
+    final running = standing.running;
+    final format = appFormatOf(context);
+    final alerts = smallBusinessAlerts(standing);
+    final sellsAtTill = ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterTillSessions);
+    final news = smallBusinessTillNews(standing);
+    return _Notices([
+      for (final (i, alert) in alerts.indexed)
+        InlineBanner(
+          key: ValueKey(i == 0 ? 'small-business-notice' : 'small-business-notice-$i'),
+          icon: Icons.warning_amber_outlined,
+          text: _alertText(context, alert),
+          severity: alert.limit.ends ? InlineBannerSeverity.error : InlineBannerSeverity.info,
+        ),
+      if (news.isNotEmpty) _TillNews(news: news, country: country, currency: currency),
+      if (running.notCounted.isNotEmpty)
+        InlineBanner(
+          key: const ValueKey('small-business-not-counted'),
+          icon: Icons.info_outline,
+          text: l10n.smallBusinessNotCounted(
+            '${running.year}',
+            [
+              for (final d in running.notCounted.take(_named))
+                '${d.number} (${format.moneyIn(d.currency).formatMinor(d.amountMinor)})',
+            ].join(', '),
+            running.notCounted.skip(_named).length,
+          ),
+          severity: InlineBannerSeverity.info,
+        ),
+      if (!running.tillCounted && sellsAtTill)
+        InlineBanner(
+          key: const ValueKey('small-business-till-not-counted'),
+          icon: Icons.info_outline,
+          text: l10n.smallBusinessTillNotCounted,
+          severity: InlineBannerSeverity.info,
+        ),
+    ]);
+  }
+
+  /// What [alert] says: the turnover, the limit and the day, then the part of the till and what no invoice says.
+  String _alertText(BuildContext context, SmallBusinessAlert alert) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final money = format.moneyIn(currency);
+    final limit = alert.limit;
+    final measures = limit.servicesOnly ? 'services' : 'everything';
+    final turnover = money.formatMinor(limit.measuredMinor);
+    final figure = money.formatMinor(limit.limitMinor);
+    final passedOn = limit.passedOn;
+    final day = passedOn == null ? '' : format.calendarDay(passedOn);
+    final atOnce = limit.effect == ThresholdEffect.immediate;
+    final year = '${alert.year.year}';
+    final message = switch ((alert.ended, limit.ends)) {
+      (true, _) when atOnce => l10n.smallBusinessEndedOnDay(measures, year, turnover, day, figure),
+      (true, _) => l10n.smallBusinessEndedWithYear(measures, year, turnover, day, figure),
+      (false, true) when atOnce => l10n.smallBusinessPassedImmediate(measures, turnover, day, figure),
+      (false, true) => l10n.smallBusinessPassedNextYear(measures, turnover, day, figure),
+      (false, false) when atOnce => l10n.smallBusinessNearImmediate(measures, turnover, figure),
+      (false, false) => l10n.smallBusinessNearNextYear(measures, turnover, figure),
     };
+    return [
+      if (limit.confirmed) message else l10n.smallBusinessMessageUnconfirmed(message),
+      if (limit.tillMinor != 0) l10n.smallBusinessTillPart(money.formatMinor(limit.tillMinor)),
+      if (limit.servicesOnly && alert.year.unsaidMinor != 0)
+        l10n.smallBusinessUnsaid(money.formatMinor(alert.year.unsaidMinor)),
+    ].join(' ');
+  }
+}
+
+/// The notice of the open business, for a page that does not hold its settings: a business that sells only at its till never
+/// opens Invoicing.
+class OpenBusinessSmallBusinessNotice extends ConsumerWidget {
+  const OpenBusinessSmallBusinessNotice({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final business = ref.watch(invoicingBusinessProvider);
+    return SmallBusinessNotice(
+      exempt: ref.watch(businessNoVatProvider)?.exempt ?? false,
+      country: business.country,
+      currency: business.currency,
+    );
+  }
+}
+
+/// The banners under each other with the way to the guide beside them; nothing at all without a banner.
+class _Notices extends StatelessWidget {
+  const _Notices(this.children);
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    if (children.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
-      child: InlineBanner(
-        key: const ValueKey('small-business-notice'),
-        icon: Icons.warning_amber_outlined,
-        text: alert.threshold.confirmed
-            ? message
-            : l10n.smallBusinessMessageUnconfirmed(message),
-        severity: passed
-            ? InlineBannerSeverity.error
-            : InlineBannerSeverity.info,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, spacing: AppSpacing.sm, children: children),
+          ),
+          HelpDot(context.l10n.smallBusinessHelpTitle, anchor: MoneyHelpAnchor.moneyVatSmallBusinessLimit),
+        ],
       ),
+    );
+  }
+}
+
+/// Says once that only the till's sales took the turnover past a limit, and on which day. Whoever manages the billing confirms
+/// it for the business; until then everybody who sees the finances reads it.
+class _TillNews extends ConsumerWidget {
+  const _TillNews({required this.news, required this.country, required this.currency});
+
+  final List<SmallBusinessAlert> news;
+  final String country;
+  final String currency;
+
+  /// Keeps that the limits of [news] have been read, and reads the turnover again.
+  Future<void> _confirm(BuildContext context, WidgetRef ref) => runGuarded(
+    context,
+    domain: 'money',
+    message: 'confirming what the till changed for the small-business limit failed',
+    action: () async {
+      final reader = ref.read(smallBusinessTurnoverReaderProvider);
+      final workspaceId = ref.read(invoicingBusinessProvider).id;
+      for (final n in news) {
+        await reader.tellTill((workspaceId: workspaceId, country: country, currency: currency, year: n.year.year), n.limit.key);
+      }
+      if (context.mounted) unawaited(savedTo(ref, const ['small_business_till_told']));
+    },
+  );
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final format = appFormatOf(context);
+    final money = format.moneyIn(currency);
+    // one sentence for the business: the highest limit passed says it for the lower ones
+    final first = news.reduce((a, b) => b.limit.limitMinor > a.limit.limitMinor ? b : a).limit;
+    final confirms = ref.watch(myPermissionsProvider).contains(WorkspacePermission.manageBilling);
+    return InlineBanner(
+      key: const ValueKey('small-business-till-news'),
+      icon: Icons.point_of_sale_outlined,
+      text: l10n.smallBusinessTillNews(money.formatMinor(first.limitMinor), format.calendarDay(first.passedOn!)),
+      severity: InlineBannerSeverity.info,
+      actionLabel: confirms ? l10n.smallBusinessTillNewsRead : null,
+      actionKey: const ValueKey('small-business-till-news-read'),
+      onAction: confirms ? () => unawaited(_confirm(context, ref)) : null,
     );
   }
 }

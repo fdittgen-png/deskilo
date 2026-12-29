@@ -48,6 +48,7 @@ class CustomerPage extends StatelessWidget {
     this.onClose,
     this.notice,
     this.rentals,
+    this.goods,
   });
 
   final String customerId;
@@ -89,6 +90,9 @@ class CustomerPage extends StatelessWidget {
 
   /// What the customer rented and no invoice has taken yet, under the figures.
   final Widget? rentals;
+
+  /// What the customer keeps of cancelled invoices, with its two ways out.
+  final Widget? goods;
 
   final VoidCallback? onStatement;
 
@@ -159,6 +163,7 @@ class CustomerPage extends StatelessWidget {
                 ?notice,
                 _owed(context, mine),
                 ?rentals,
+                ?goods,
                 if (credit case final held? when held.values.any((v) => v > 0))
                   ..._credit(context, held, holds: holds),
                 const SizedBox(height: AppSpacing.md),

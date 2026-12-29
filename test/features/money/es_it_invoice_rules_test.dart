@@ -266,12 +266,7 @@ void main() {
       ),
     ]);
     expect(
-      smallBusinessAlerts(
-        country: 'ES',
-        currency: 'EUR',
-        turnoverCents: 900000,
-        reference: set,
-      ),
+      smallBusinessThresholds(country: 'ES', currency: 'EUR', reference: set),
       isEmpty,
       reason: 'the modelo 347 line is not an exemption that ends',
     );

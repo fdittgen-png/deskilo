@@ -314,6 +314,34 @@ Sie erklären, wie Ihre Organisation umsatzsteuerlich dasteht. Die Wahl entschei
 
 **Siehe auch:** [Umsatzsteuer-ID](help:user.money.vat.number) · [Registernummer](help:user.money.legal.legal-id)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### Die Grenze für Kleinunternehmer
+
+**Zielgruppe:** Inhaber
+
+Ein Betrieb unter der Grenze für Kleinunternehmer berechnet keine Umsatzsteuer. DesKilo vergleicht Ihren Umsatz des Jahres mit den Grenzen Ihres Landes und sagt Ihnen, wenn er sich einer nähert oder sie überschreitet.
+
+**Schritte**
+
+1. Öffnen Sie [Rechnungsstellung](app:/invoices) und klappen Sie **Rechtliche Hinweise** auf. Wenn Sie an einer Kasse verkaufen, steht derselbe Hinweis auf der Seite **Tagesabschluss**.
+2. Lesen Sie Ihren Umsatz, den Anteil der Kasse, die Grenze und den Tag, an dem sie überschritten wurde.
+3. Sagt der Hinweis, dass die Verkäufe der Kasse jetzt mitzählen, tippen Sie auf **Ich habe das gelesen**. Für diese Grenze und dieses Jahr kommt er nicht wieder.
+4. Endet Ihre Befreiung, ändern Sie Ihre Antwort auf **Berechnen Sie Umsatzsteuer?** in [Rechtliche Identität & E-Rechnung](app:/legal-identity).
+
+**Gut zu wissen**
+
+- Es zählen Ihre Rechnungen und die Verkäufe Ihrer Kasse, ohne Umsatzsteuer, nach den Tagen Ihres Betriebs. Gutschriften und Korrekturen an der Kasse werden abgezogen. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung.
+- Der Hinweis erscheint für Betriebe in Deutschland und in Frankreich. Ein Umsatz genau in Höhe der Grenze hat sie nicht überschritten.
+- In Deutschland endet die Befreiung bei der ersten Grenze mit dem Jahr, bei der zweiten ab dem Tag, an dem sie überschritten wird.
+- In Frankreich gelten für einen Betrieb, der Waren verkauft, zwei Paare von Grenzen: alles, was er verkauft, gegen die Grenzen für Waren, und seine Dienstleistungen allein gegen die Grenzen für Dienstleistungen. Ohne Waren gelten nur die Grenzen für Dienstleistungen.
+- Rechnungen, die nicht sagen, ob Waren oder eine Dienstleistung verkauft wurden, zählen als Dienstleistungen. Vor Ort verzehrte Speisen und Beherbergung gehören in Frankreich zu den Waren, die App erkennt sie aber nicht.
+- Rechnungen und Belege in einer anderen Währung werden genannt und nicht mitgezählt. Der Verkauf von Betriebsausstattung zählt hier mit, obwohl das französische Recht ihn ausnimmt: Ziehen Sie ihn selbst ab.
+- Das deutsche Recht zählt nach dem Tag der Zahlung, die App zählt Rechnungen nach dem Tag der Ausstellung.
+- In Frankreich sind die Grenzen im Jahr der Gründung auf die restlichen Tage des Jahres gekürzt. Die App kennt Ihren ersten Geschäftstag nicht und zeigt die vollen Grenzen.
+- Die App ändert Ihre Einstellung zur Umsatzsteuer nie von selbst und entscheidet nicht, welcher Verkauf der erste mit Umsatzsteuer ist. Fragen Sie Ihr Finanzamt.
+
+**Siehe auch:** [Grund der Steuerbefreiung](help:user.money.vat.exemption-reason) · [Steuerregime](help:user.money.vat.regime)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Pauschalregelung in Italien
 
@@ -1401,7 +1429,7 @@ Sie öffnen eine Rechnung und sehen, wo sie steht, was geschah und das eine, was
 - Sagt die Seite, dass der Kunde keine Adresse hat oder dass eine Adresse nicht vollständig ist, öffnet **E-Mail-Adresse eintragen** die Stelle, an der sie steht. Ein Kunde mit einem Konto pflegt seine Adresse selbst.
 - Von der Testseite geht die Rechnung an Sie, nicht an den Kunden, und die Seite sagt es vor dem Senden: siehe [Wofür ein Testspace da ist](help:user.advanced.test-space).
 - Ist sie angehalten, geht keine Mahnung hinaus, bis Sie sie freigeben.
-- Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet.
+- Ersetzen oder Stornieren wird angeboten, solange der Rechnung nichts zugeordnet ist, **Den Rest abschreiben**, sobald ein Teil bezahlt wurde. Eine Rechnung wird nie bearbeitet. Ist ihre Ware hinausgegangen, fragt das Stornieren, wo sie ist: siehe [Ware einer stornierten Rechnung](help:user.money.invoices.goods-cancelled).
 - Ein Kunde, der eine Zahlung meldet, wartet auf Sie: Prüfen Sie Ihre Bank, dann **Zahlung bestätigen** oder **Nicht erhalten**. Diese Knöpfe hat nur, wer jetzt darüber entscheiden darf; alle anderen lesen **Wartet auf eine zweite Freigabe**.
 - **Angewandte Steuerregeln**, eingeklappt unter den Beträgen, nennt die datierten Steuerregeln, nach denen die Rechnung oder Gutschrift erstellt wurde: die Regel, den Tag, an dem ihre Fassung beginnt, und den Tag, zu dem sie gelesen wurde. Eine Gutschrift nennt die der Rechnung, die sie berichtigt. Bei einem älteren Dokument fehlt dieser Teil. Um die Zeilen zu drucken, setzen Sie das Feld `tax_rules` in Ihre Rechnungsvorlage; keine fertige Vorlage druckt sie.
 
@@ -1538,7 +1566,7 @@ Sie möchten alles zu einem Kunden: was er schuldet, seine Rechnungen und einen 
 **Schritte**
 
 1. Tippen Sie in der [Rechnungsstellung](app:/invoices) auf den Kunden.
-2. Lesen Sie, was er **Schuldet**, oder **Nichts offen**, und ein Guthaben: Zahlungen, die noch keine Rechnung genommen hat.
+2. Lesen Sie, was er **Schuldet**, oder **Nichts offen**, und ein Guthaben: Zahlungen, die noch keine Rechnung genommen hat. Was er von einer stornierten Rechnung behält, steht dort als **Geliefert, nicht berechnet**: siehe [Ware einer stornierten Rechnung](help:user.money.invoices.goods-cancelled).
 3. Lesen Sie die **Rechnungen** und den **Verlauf**: Ausstellungen, Zahlungen, geteilte Mahnungen, gemeldete Zahlungen.
 4. Tippen Sie auf **Kontoübersicht** für die offenen Posten zum heutigen Tag oder auf **Kontoauszug für einen Zeitraum** für die Bewegungen zwischen zwei Daten mit Anfangs- und Endsaldo.
 
