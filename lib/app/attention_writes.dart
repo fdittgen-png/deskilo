@@ -4,13 +4,6 @@
 // again after a write tells it nothing: it hears the write itself (own_writes.dart) and looks here whether it is concerned.
 // The change feed tells the changes of other devices, by table (attention_changes.dart).
 
-/// The writes of a connection with a business on another server; its messages are written by the server, not by a request of
-/// the app.
-const _otherServerWrites = {
-  'business-outbox', 'remote_link_agree_v1', 'remote_link_invite_v1', 'remote_link_renew_v1', 'remote_link_set_state_v1',
-  'remote_link_withdraw_v1',
-};
-
 /// The writes that touch each source, by its id: the functions of the server that write the records it counts, also by way of
 /// another function, the tables themselves and the edge functions. attention_writes_test.dart finds the functions in the
 /// server's own text, so that a new one is not forgotten. The two sweeps are left out: a read sends them each time it opens, and
@@ -120,8 +113,6 @@ const attentionWrites = <String, Set<String>>{
     'complete_rights_request', 'extend_rights_request', 'record_rights_request', 'rights_requests',
     'submit_rights_request',
   },
-  'otherServers': _otherServerWrites,
-  'otherServerCustomers': _otherServerWrites,
   // a link asked for, confirmed, refused or ended
   'linkRequests': {
     'billing_party_links', 'decide_billing_party_link_v1', 'decide_party_link_v1', 'link_new_record_by_code_v1',

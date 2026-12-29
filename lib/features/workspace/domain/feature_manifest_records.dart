@@ -108,6 +108,6 @@ const Map<WorkspaceFeature, FeatureManifestEntry> recordsFeatureManifest = {
     tier: FeatureTier.platform,
     requires: WorkspaceFeature.interWorkspaceOrders,
     defaultOn: false,
-    since: 1491,
+    since: 1492,
   ),
 };
