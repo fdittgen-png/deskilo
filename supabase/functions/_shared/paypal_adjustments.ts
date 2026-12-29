@@ -9,7 +9,7 @@
 // `dispute_outcome.outcome_code`) -- field names as documented, not verified
 // against a live account.
 import { toMinor } from "./money.ts";
-import { type Adjustment, AdjustmentsUnread, type Reading, isoTime, readJson, reasonWord } from "./payment_adjustments.ts";
+import { type Adjustment, AdjustmentsUnread, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together } from "./payment_adjustments.ts";
 
 type Row = Record<string, unknown>;
 
@@ -18,7 +18,7 @@ function money(value: unknown): { amountCents: number | null; currency: string |
   const amount = (value ?? {}) as Row;
   const currency = String(amount.currency_code ?? "").toUpperCase();
   const cents = toMinor(amount.value as string | undefined, currency);
-  return cents === null || cents < 0 ? { amountCents: null, currency: null } : { amountCents: cents, currency };
+  return cents === null || cents < 0 ? { amountCents: null, currency: null } : { amountCents: cents + 1, currency };
 }
 
 /** The states PayPal's refund words stand for; any other word says nothing. */
@@ -59,11 +59,20 @@ export function paypalDispute(dispute: Row): Adjustment[] {
   }];
 }
 
-/** The refunds the body of an [order] names, of every capture of it. */
-export const refundsOfOrder = (order: Row): Adjustment[] =>
-  ((order.purchase_units ?? []) as Row[])
-    .flatMap((unit) => (((unit.payments as Row | undefined)?.refunds ?? []) as Row[]))
-    .flatMap((refund) => paypalRefund(refund));
+/** The refunds the body of an [order] names, of every capture of it. An order
+ * without its captures says nothing of refunds; one with them and no list of
+ * refunds has none. */
+export function refundsOfOrder(order: Row): Reading {
+  const units = pageOf(order.purchase_units) ?? [];
+  const pages: Pages = { rows: [], whole: units.length > 0 };
+  for (const unit of units) {
+    const payments = (unit.payments ?? {}) as Row;
+    const refunds = pageOf(payments.refunds ?? []);
+    pages.rows.push(...(refunds ?? []));
+    pages.whole &&= refunds !== null && (refunds.length > 0 || pageOf(payments.captures) !== null);
+  }
+  return readingOf("refund", pages, (refund) => paypalRefund(refund));
+}
 
 /** The disputes PayPal has of the capture [captureId]. An account that may not
  * read disputes has none to tell here: they come with their own events. The list
@@ -75,12 +84,13 @@ export async function readPaypalDisputes(fetchFn: typeof fetch, base: string, to
       `${base}/v1/customer/disputes?disputed_transaction_id=${encodeURIComponent(captureId)}`,
       token,
     );
-    const numbers = ((list.items ?? []) as Row[]).map((d) => d.dispute_id).filter((id) => typeof id === "string") as string[];
-    const whole = await Promise.all(
+    const items = pageOf(list.items);
+    const numbers = (items ?? []).map((d) => d.dispute_id).filter((id) => typeof id === "string") as string[];
+    const rows = await Promise.all(
       numbers.map((id) => readJson(fetchFn, `${base}/v1/customer/disputes/${encodeURIComponent(id)}`, token)),
     );
-    const more = ((list.links ?? []) as Row[]).some((link) => link.rel === "next");
-    return { list: whole.flatMap(paypalDispute), complete: more ? [] : ["dispute"] };
+    const more = (pageOf(list.links) ?? []).some((link) => link.rel === "next");
+    return readingOf("dispute", { rows, whole: items !== null && numbers.length === items.length && !more }, paypalDispute);
   } catch (e) {
     if (e instanceof AdjustmentsUnread && e.refused) return { list: [], complete: [] };
     throw e;
@@ -100,5 +110,5 @@ export async function readPaypalAdjustments(
     readJson(fetchFn, `${base}/v2/checkout/orders/${encodeURIComponent(orderId)}`, token),
     captureId ? readPaypalDisputes(fetchFn, base, token, captureId) : Promise.resolve<Reading>({ list: [], complete: [] }),
   ]);
-  return { list: [...refundsOfOrder(order), ...disputes.list], complete: ["refund", ...disputes.complete] };
+  return together(refundsOfOrder(order), disputes);
 }

@@ -6,7 +6,7 @@
 // spec: docs.stripe.com "Refund object", "Dispute object", "List all refunds",
 // "List all disputes" (`payment_intent` filter) -- field names as documented,
 // not verified against a live account.
-import { type Adjustment, type Reading, isoTime, readJson, reasonWord } from "./payment_adjustments.ts";
+import { type Adjustment, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together } from "./payment_adjustments.ts";
 
 type Row = Record<string, unknown>;
 
@@ -62,7 +62,7 @@ export function stripeDispute(dispute: Row): Adjustment[] {
 }
 
 /** Every entry of the Stripe list at [path] for [paymentIntent]. */
-async function listOf(fetchFn: typeof fetch, base: string, key: string, path: string, paymentIntent: string): Promise<Row[]> {
+async function listOf(fetchFn: typeof fetch, base: string, key: string, path: string, paymentIntent: string): Promise<Pages> {
   const all: Row[] = [];
   let after = "";
   while (true) {
@@ -72,10 +72,11 @@ async function listOf(fetchFn: typeof fetch, base: string, key: string, path: st
         (after ? `&starting_after=${encodeURIComponent(after)}` : ""),
       key,
     );
-    const rows = (Array.isArray(page.data) ? page.data : []) as Row[];
-    all.push(...rows);
-    const last = rows.at(-1)?.id;
-    if (page.has_more !== true || typeof last !== "string") return all;
+    const rows = pageOf(page.data);
+    all.push(...(rows ?? []));
+    const last = rows?.at(-1)?.id;
+    // More entries without a last one to go on from: the list is cut off.
+    if (rows === null || page.has_more !== true || typeof last !== "string") return { rows: all, whole: rows !== null && page.has_more !== true };
     after = last;
   }
 }
@@ -91,7 +92,7 @@ export async function readStripeAdjustments(
     listOf(fetchFn, base, key, "refunds", paymentIntent),
     listOf(fetchFn, base, key, "disputes", paymentIntent),
   ]);
-  return { list: [...refunds.flatMap(stripeRefund), ...disputes.flatMap(stripeDispute)], complete: ["refund", "dispute"] };
+  return together(readingOf("refund", refunds, stripeRefund), readingOf("dispute", disputes, stripeDispute));
 }
 
 /** Where Stripe is reached; an installation's test may name another place. */

@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.payment_adjustment_put_v1(p_intent_id uuid, p_kind text, p_number text, p_state text, p_amount_cents bigint DEFAULT NULL::bigint, p_currency text DEFAULT NULL::text, p_occurred_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_reason text DEFAULT NULL::text, p_only_one boolean DEFAULT false)
+CREATE OR REPLACE FUNCTION public.payment_adjustment_put_v1(p_intent_id uuid, p_kind text, p_number text, p_state text, p_amount_cents bigint DEFAULT NULL::bigint, p_currency text DEFAULT NULL::text, p_occurred_at timestamp with time zone DEFAULT NULL::timestamp with time zone, p_reason text DEFAULT NULL::text, p_whole_list_no_other_holds boolean DEFAULT false)
  RETURNS text
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -26,7 +26,7 @@ begin
     return v_intent.status;
   end if;
   select * into v_old from public.payment_adjustments
-   where provider = v_intent.provider and kind = p_kind and provider_number = p_number;
+   where workspace_id = v_intent.workspace_id and provider = v_intent.provider and kind = p_kind and provider_number = p_number;
   if v_old.intent_id <> v_intent.id then
     raise exception 'this number belongs to another payment' using errcode = 'DK409';
   end if;
@@ -35,7 +35,8 @@ begin
   if p_state = 'open' and v_old.id is not null then
     v_state := v_old.state;
   end if;
-  if public.payment_adjustment_holds(v_state) or p_only_one then
+  -- a complete list in which nothing else holds money leaves nothing the report without a number could stand for
+  if public.payment_adjustment_holds(v_state) or p_whole_list_no_other_holds then
     select id into v_unnumbered from public.payment_adjustments
      where intent_id = v_intent.id and kind = p_kind and provider_number is null;
     if v_old.id is null then

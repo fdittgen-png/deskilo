@@ -1,6 +1,6 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.payment_reconciliation_due(p_workspace_id uuid)
+CREATE OR REPLACE FUNCTION public.payment_reconciliation_due(p_workspace_id uuid, p_with_adjustments boolean DEFAULT false)
  RETURNS TABLE(intent_id uuid, last_checked_at timestamp with time zone, created_at timestamp with time zone)
  LANGUAGE sql
  STABLE SECURITY DEFINER
@@ -15,7 +15,7 @@ AS $function$
           union
           select a.intent_id from public.payment_adjustments a
             join public.payment_intents p on p.id = a.intent_id and p.status in ('captured', 'reversed')
-           where a.workspace_id = p_workspace_id and a.state = 'open'
+           where p_with_adjustments and a.workspace_id = p_workspace_id and a.state = 'open'
              and a.first_reported_at > now() - public.payment_adjustment_asked_for()) t
     join public.payment_intents i on i.id = t.id
     left join public.payment_reconciliation_checks c on c.intent_id = i.id

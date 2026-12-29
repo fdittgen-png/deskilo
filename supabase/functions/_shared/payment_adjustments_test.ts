@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // What each payment provider's refunds and disputes are read as, and how they
-// are kept: each by its own number, and "the only one" only after a whole list.
+// are kept: each by its own number, with the sign that nothing else holds money
+// only after a complete list.
 import { assertEquals, assertRejects } from "jsr:@std/assert@1";
-import { AdjustmentsUnread, putAdjustments, type Reading, readOver, reasonWord } from "./payment_adjustments.ts";
-import { readMollieAdjustments } from "./mollie_adjustments.ts";
+import { AdjustmentsUnread, holdsMoney, noOtherHolds, putAdjustments, type Reading, readOver, reasonWord } from "./payment_adjustments.ts";
+import { mollieChargeback, mollieRefund, readMollieAdjustments } from "./mollie_adjustments.ts";
 import { paypalDispute, paypalRefund, readPaypalAdjustments } from "./paypal_adjustments.ts";
 import { readStripeAdjustments, stripeDispute, stripeRefund } from "./stripe_adjustments.ts";
 
@@ -79,17 +80,72 @@ Deno.test("PayPal: refunds from the order, disputes one by one; an account that 
   assertEquals(away.refused, false);
 });
 
-Deno.test("kept one by one: the reading speaks over the event, and the only one of a whole list says so", async () => {
+Deno.test("every record carries the provider's day and its one word, of each provider", () => {
+  const [seconds, day, iso] = [1767225600, "2026-01-01T01:00:00+01:00", "2026-01-01T00:00:00.000Z"];
+  const told = [
+    stripeRefund({ id: "re_1", created: seconds, reason: "duplicate" }),
+    stripeDispute({ id: "dp_1", created: seconds, reason: "fraudulent", balance_transactions: [{ id: "txn_1", fee: 5, currency: "eur", created: seconds }] }),
+    mollieRefund({ id: "re_1", createdAt: day, description: "for a person" }),
+    mollieChargeback({ id: "chb_1", createdAt: day, reason: { code: "AC01", description: "for a person" } }),
+    paypalRefund({ id: "R", create_time: day }, undefined, "REFUND"),
+    paypalDispute({ dispute_id: "PP-D-1", create_time: day, reason: "UNAUTHORISED" }),
+  ].flat();
+  assertEquals(told.map((a) => a.at), told.map(() => iso));
+  assertEquals(told.map((a) => a.reason), ["duplicate", "fraudulent", "dispute", null, "AC01", "REFUND", "UNAUTHORISED"]);
+});
+
+Deno.test("Mollie and PayPal: every word for the state of a refund", () => {
+  assertEquals(["refunded", "failed", "canceled", "queued", "pending", "processing"].map((status) => mollieRefund({ id: "re_1", status })[0].state),
+    ["done", "failed", "failed", "open", "open", "open"]);
+  assertEquals(["COMPLETED", "PENDING", "FAILED", "CANCELLED"].map((status) => paypalRefund({ id: "R", status })[0].state),
+    ["done", "open", "failed", "failed"]);
+});
+
+Deno.test("a list that was cut off or holds what cannot be read is never complete", async () => {
+  const amount = { value: "1.00", currency: "EUR" };
+  const stripe = async (refunds: Row) => (await readStripeAdjustments(provider({ "/v1/refunds": refunds, "/v1/disputes": { data: [] } }), "https://stripe.test", "k", "pi_1")).complete;
+  assertEquals(await stripe({ data: [] }), ["refund", "dispute"]);
+  assertEquals(await stripe({ data: [], has_more: true }), ["dispute"]);
+  assertEquals(await stripe({ data: [{ amount: 5 }] }), ["dispute"]);
+  assertEquals(await stripe({}), ["dispute"]);
+  const mollie = async (refunds: Row) => (await readMollieAdjustments(provider({ "/v2/payments/tr_1/refunds": refunds,
+    "/v2/payments/tr_1/chargebacks": { _embedded: { chargebacks: [] } } }), "live_k", "tr_1")).complete;
+  const _embedded = { refunds: [{ id: "re_1", status: "failed", amount }] };
+  assertEquals(await mollie({ _embedded, _links: { next: null } }), ["refund", "dispute"]);
+  assertEquals(await mollie({ _embedded, _links: { next: { href: "https://elsewhere.test/v2" } } }), ["dispute"]);
+  assertEquals(await mollie({}), ["dispute"]);
+  const paypal = async (order: Row, disputes: Row) => (await readPaypalAdjustments(provider({ "/v2/checkout/orders/O-1": order, "/v1/customer/disputes": disputes }),
+    "https://paypal.test", "t", "O-1", "CAP-1")).complete;
+  const captured = { purchase_units: [{ payments: { captures: [{ id: "CAP-1" }] } }] };
+  assertEquals(await paypal(captured, { items: [] }), ["refund", "dispute"]);
+  assertEquals(await paypal({ purchase_units: [{}] }, { items: [], links: [{ rel: "next" }] }), []);
+  assertEquals(await paypal({}, {}), []);
+});
+
+Deno.test("nothing else holds money: said only of a complete list, of the same kind and of another number", () => {
+  const one = (kind: "refund" | "dispute", number: string, state: "open" | "done" | "failed" | "won" | "lost" | "ended") =>
+    ({ kind, number, state, amountCents: 5, currency: "EUR", at: null, reason: null });
+  const [failed, failedToo, held] = [one("refund", "re_1", "failed"), one("refund", "re_2", "failed"), one("refund", "re_3", "done")];
+  const says = (complete: Reading["complete"], ...list: Reading["list"]) => list.map((a) => noOtherHolds({ list, complete }, a));
+  assertEquals(says(["refund"], failed, failedToo), [true, true]);
+  assertEquals(says([], failed, failedToo), [false, false]);
+  assertEquals(says(["dispute"], failed), [false]);
+  assertEquals(says(["refund"], failed, held), [false, true]);
+  assertEquals(says(["refund"], failed, one("dispute", "dp_1", "open")), [true, false]);
+  assertEquals((["open", "done", "lost", "ended", "failed", "won"] as const).map(holdsMoney), [true, true, true, true, false, false]);
+});
+
+Deno.test("kept one by one: the reading speaks over the event, and the sign of the complete list goes with each", async () => {
   const one = (number: string, state: "done" | "failed" | "open") => ({ ...stripeRefund({ id: number, amount: 5, currency: "eur" })[0], state });
   const sent = async (reading: Reading, fail = false) => {
     const calls: Row[] = [];
     const db = { rpc: (_: string, args: Row) => { calls.push(args); return Promise.resolve({ data: "reversed", error: fail ? { message: "at rest" } : null }); } };
     const all = await putAdjustments(db, "test", "i-1", reading);
-    return [all, calls.map((c) => `${c.p_number} ${c.p_state} ${c.p_only_one}`)];
+    return [all, calls.map((c) => `${c.p_number} ${c.p_state} ${c.p_whole_list_no_other_holds}`)];
   };
   const read = (...list: Reading["list"]): Reading => ({ list, complete: ["refund"] });
   assertEquals(await sent(readOver([one("re_1", "open")], read(one("re_1", "failed")))), [true, ["re_1 failed true"]]);
-  assertEquals(await sent(readOver([one("re_9", "open")], read(one("re_1", "failed")))), [true, ["re_9 open false", "re_1 failed false"]]);
+  assertEquals(await sent(readOver([one("re_9", "open")], read(one("re_1", "failed")))), [true, ["re_9 open true", "re_1 failed false"]]);
   assertEquals(await sent({ list: [one("re_1", "failed")], complete: [] }), [true, ["re_1 failed false"]]);
   assertEquals(await sent(read(one("re_1", "done"), one("re_2", "done")), true), [false, ["re_1 done false"]]);
   assertEquals([reasonWord("fraudulent"), reasonWord("sent by a person")], ["fraudulent", null]);

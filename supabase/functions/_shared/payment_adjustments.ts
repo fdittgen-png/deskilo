@@ -28,7 +28,8 @@ export type Adjustment = {
 };
 
 /** What a provider was read to have of one payment, and the kinds whose whole
- * list was read: only for those does a missing entry say anything. */
+ * list was read: only for those does a missing entry say anything. A list that
+ * was cut off, or holds something that cannot be read, is never among them. */
 export type Reading = { list: Adjustment[]; complete: Array<"refund" | "dispute"> };
 
 /** The provider could not be read. [refused]: it answered, and will answer the
@@ -83,20 +84,47 @@ export function readOver(told: Adjustment[], { list: read, complete }: Reading):
   return { list: [...told.filter((a) => !known.has(key(a))), ...read], complete };
 }
 
+/** Every entry of a provider's list, and whether that is really the whole list. */
+export type Pages = { rows: Row[]; whole: boolean };
+
+/** One page of a list as its entries; null when the answer holds no list. */
+export const pageOf = (value: unknown): Row[] | null =>
+  Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object") as Row[] : null;
+
+/** The [pages] of one [kind] as a reading, each entry read by [read]. An entry
+ * that cannot be read may hold money, so the list then counts as cut off. */
+export function readingOf(kind: "refund" | "dispute", { rows, whole }: Pages, read: (row: Row) => Adjustment[]): Reading {
+  const entries = rows.map(read);
+  return { list: entries.flat(), complete: whole && entries.every((e) => e.length > 0) ? [kind] : [] };
+}
+
+/** Both readings as one. */
+export const together = (a: Reading, b: Reading): Reading => ({
+  list: [...a.list, ...b.list],
+  complete: [...a.complete, ...b.complete],
+});
+
+/** Whether a refund or a dispute in [state] took or holds money of its
+ * payment, as the database counts it (payment_adjustment_holds). */
+export const holdsMoney = (state: Adjustment["state"]): boolean => state !== "failed" && state !== "won";
+
+/** Whether the complete list of the payment was read, and nothing in it of the
+ * kind of [put] holds money, or [put] is the only one that does. A report that
+ * came without a number can then stand for nothing else. */
+export const noOtherHolds = ({ list, complete }: Reading, put: Adjustment): boolean =>
+  put.kind !== "fee" && complete.includes(put.kind) &&
+  !list.some((a) => a.kind === put.kind && a.number !== put.number && holdsMoney(a.state));
+
 /** The one call this needs of the service role. */
 type Db = {
   rpc: (fn: string, args: Row) => PromiseLike<{ data: unknown; error: unknown }>;
 };
 
-/** Keeps each of the [reading] on the payment [intentId]. An entry that is the
- * only one of its kind in a list read whole says so: it then settles a report
- * that came without a number, even when it holds no money itself. False when one was not
+/** Keeps each of the [reading] on the payment [intentId]. False when one was not
  * kept: the function [fn] then has the provider report again, and what was kept
  * already stays one record. */
 export async function putAdjustments(db: Db, fn: string, intentId: string, reading: Reading): Promise<boolean> {
-  const { list, complete } = reading;
-  for (const a of list) {
-    const onlyOne = a.kind !== "fee" && complete.includes(a.kind) && list.filter((b) => b.kind === a.kind).length === 1;
+  for (const a of reading.list) {
     const { data, error } = await db.rpc("payment_adjustment_put_v1", {
       p_intent_id: intentId,
       p_kind: a.kind,
@@ -106,7 +134,7 @@ export async function putAdjustments(db: Db, fn: string, intentId: string, readi
       p_currency: a.currency,
       p_occurred_at: a.at,
       p_reason: a.reason,
-      p_only_one: onlyOne,
+      p_whole_list_no_other_holds: noOtherHolds(reading, a),
     });
     if (error) {
       logLine("error", fn, "adjustment_not_kept", { number: a.number, error: describeError(error) });

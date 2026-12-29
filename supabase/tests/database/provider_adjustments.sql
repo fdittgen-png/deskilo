@@ -4,7 +4,7 @@
 -- of them took or holds money, and stands again when none does. A record may come before its payment. Nothing is
 -- booked. Rolled back.
 begin;
-select plan(52);
+select plan(58);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00005743' || lpad(n::text, 4, '0'))::uuid;
@@ -47,9 +47,10 @@ values (pg_temp.u(201), pg_temp.u(101), pg_temp.u(1), true, true, 'active'),
        (pg_temp.u(203), pg_temp.u(102), pg_temp.u(3), true, true, 'active');
 insert into public.payment_intents (workspace_id, member_id, provider, order_id, period, amount_cents, currency, status)
 select pg_temp.u(101), pg_temp.u(202), 'stripe', o, '2026-12', 10000, 'EUR', 'created'
-  from unnest(array['parts', 'early', 'won', 'lost', 'two', 'old', 'olddispute', 'bare', 'anew', 'alone', 'whole', 'again', 'back']) o
+  from unnest(array['parts', 'early', 'won', 'lost', 'two', 'old', 'olddispute', 'bare', 'anew', 'alone', 'whole', 'both', 'again', 'back']) o
 union all select pg_temp.u(101), pg_temp.u(202), 'paypal', 'ended', '2026-12', 10000, 'EUR', 'created'
-union all select pg_temp.u(102), pg_temp.u(203), 'mollie', 'other', '2026-12', 10000, 'EUR', 'created';
+union all select pg_temp.u(102), pg_temp.u(203), 'mollie', 'other', '2026-12', 10000, 'EUR', 'created'
+union all select pg_temp.u(102), pg_temp.u(203), 'stripe', 'twin', '2026-12', 10000, 'EUR', 'created';
 do $$ begin
   perform public.settle_online_payment(i.provider, i.order_id, 'cap-' || i.order_id, 10000)
      from public.payment_intents i where i.workspace_id in (pg_temp.u(101), pg_temp.u(102)) and i.order_id <> 'early';
@@ -170,7 +171,7 @@ select ok((select reversal_reviewed_at is not null and reversal_reason = 'charge
 
 -- ── a record without a number is not let go by a number that holds nothing ──
 do $$ begin
-  perform public.mark_payment_reversed('stripe', o, 'charge.refunded 20.00 EUR') from unnest(array['alone', 'whole']) o;
+  perform public.mark_payment_reversed('stripe', o, 'charge.refunded 20.00 EUR') from unnest(array['alone', 'whole', 'both']) o;
   perform pg_temp.said('alone', 'refund', 're_a1', 'failed', 700);
 end $$;
 select is(pg_temp.kept('alone') || ' / ' || split_part(pg_temp.state('alone'), ' ', 1), 'refund - done ?, refund re_a1 failed 700 EUR / reversed',
@@ -178,10 +179,17 @@ select is(pg_temp.kept('alone') || ' / ' || split_part(pg_temp.state('alone'), '
 do $$ begin perform pg_temp.said('alone', 'refund', 're_a2', 'open', 2000); end $$;
 select is(pg_temp.kept('alone'), 'refund re_a1 failed 700 EUR, refund re_a2 open 2000 EUR', 'a refund that holds money takes it over');
 do $$ begin
-  perform public.payment_adjustment_put_v1(pg_temp.pay('whole'), 'refund', 're_w1', 'failed', 2000, 'EUR', p_only_one => true);
+  perform public.payment_adjustment_put_v1(pg_temp.pay('whole'), 'refund', 're_w1', 'failed', 2000, 'EUR', p_whole_list_no_other_holds => true);
 end $$;
 select is(pg_temp.kept('whole') || ' / ' || split_part(pg_temp.state('whole'), ' ', 1), 'refund re_w1 failed 2000 EUR / captured',
   'the same failed refund as the only one of the provider''s complete list settles it: the payment stands again');
+do $$ begin
+  perform public.payment_adjustment_put_v1(pg_temp.pay('both'), 'refund', n, 'failed', 1000, 'EUR', p_whole_list_no_other_holds => true)
+     from unnest(array['re_b1', 're_b2']) n;
+end $$;
+select is(pg_temp.kept('both') || ' / ' || split_part(pg_temp.state('both'), ' ', 1),
+  'refund re_b1 failed 1000 EUR, refund re_b2 failed 1000 EUR / captured',
+  'two failed refunds in a complete list settle it too: nothing in the list holds money');
 
 -- ── a report without a number is never lost ─────────────────────────────
 do $$ begin perform pg_temp.said('again', 'dispute', 'dp_g1', 'won', 2000); end $$;
@@ -203,14 +211,29 @@ select is(pg_temp.kept('back') || ' / ' || split_part(pg_temp.state('back'), ' '
 update public.payment_adjustments set first_reported_at = now() - make_interval(days => 200)
  where intent_id in (pg_temp.pay('anew'), pg_temp.pay('alone'), pg_temp.pay('again'));
 create function pg_temp.due() returns text language sql as $$
-  select string_agg(i.order_id, ' ' order by i.order_id collate "C") from public.payment_reconciliation_due(pg_temp.u(101)) d
+  select string_agg(i.order_id, ' ' order by i.order_id collate "C") from public.payment_reconciliation_due(pg_temp.u(101), true) d
     join public.payment_intents i on i.id = d.intent_id;
 $$;
+create function pg_temp.asked_at() returns text language sql as $$
+  select coalesce(max(s.last_attempt_at)::text, 'never') || coalesce(max(c.last_checked_at)::text, '') || count(distinct s.workspace_id)
+    from public.payment_reconciliation_state s left join public.payment_reconciliation_checks c using (workspace_id)
+   where s.workspace_id = pg_temp.u(101);
+$$;
+-- what a payment-reconcile delivered before is handed: every order and the names it is told of it
+create function pg_temp.old_claim() returns text language sql as $$
+  select coalesce(string_agg(e ->> 'order_id' || case when e ?| array['ask', 'capture_id'] then ' more' else '' end, ' '), 'nothing')
+    from public.payment_reconciliation_claim_v1(p_lease_seconds => 1, p_run_started => clock_timestamp() + make_interval(secs => 5), p_limit => 50) c
+    cross join lateral jsonb_array_elements(c.intents) e;
+$$;
+update public.payment_intents set status = 'captured' where order_id = 'two';
+select is(pg_temp.old_claim() || ' ' || pg_temp.asked_at(), 'nothing never0',
+  'a recovery delivered before is handed no payment with an open dispute, captured or reversed, and no trace is left of its call');
+update public.payment_intents set status = 'reversed' where order_id = 'two';
 select is(pg_temp.due(), 'olddispute two', 'the recovery asks again for what is still open, and for nothing else');
 do $$
 declare v record;
 begin
-  select * into v from public.payment_reconciliation_claim_v1(60, clock_timestamp() + make_interval(secs => 5), 50);
+  select * into v from public.payment_reconciliation_claim_v1(60, clock_timestamp() + make_interval(secs => 5), 50, p_with_adjustments => true);
   perform set_config('t.claim', (select string_agg(concat_ws(' ', e ->> 'order_id', e ->> 'ask', e ->> 'capture_id'), ', ' order by e ->> 'order_id')
                                    from jsonb_array_elements(v.intents) e), true);
   perform public.payment_reconciliation_finish_v1(v.workspace_id, v.lease_token,
@@ -221,6 +244,12 @@ select is(pg_temp.due(), null, 'what was just asked waits its turn');
 update public.payment_adjustments set first_reported_at = now() - make_interval(days => 200) where intent_id = pg_temp.pay('two');
 delete from public.payment_reconciliation_checks where workspace_id = pg_temp.u(101);
 select is(pg_temp.due(), 'olddispute', 'an open dispute is not asked for without end');
+select set_config('t.asked', pg_temp.asked_at(), true);
+select is(pg_temp.old_claim() || ' ' || pg_temp.asked_at(), 'nothing ' || current_setting('t.asked'),
+  'the time of the last question stays as it was, so the next recovery asks at its turn');
+insert into public.payment_intents (workspace_id, member_id, provider, order_id, period, amount_cents, currency, status, created_at)
+values (pg_temp.u(101), pg_temp.u(202), 'stripe', 'waiting', '2026-12', 10000, 'EUR', 'created', now() - make_interval(days => 3));
+select is(pg_temp.old_claim(), 'waiting', 'an attempt that is still open is handed to it as before, with the names it knew');
 
 -- ── what is refused ──────────────────────────────────────────────────────
 select throws_ok(format('select public.payment_adjustment_put_v1(%L, ''refund'', ''re_9'', ''done'')', pg_temp.pay('two')), 'DK409', null,
@@ -237,6 +266,11 @@ select is(pg_temp.kept('bare') || pg_temp.state('bare'), null, 'the fee that sta
 do $$ begin perform public.payment_adjustment_put_v1(pg_temp.pay('bare'), 'refund', 're_words', 'open', 5, 'eur', null, 'a sentence with a name'); end $$;
 select is((select currency || coalesce(reason, ' no reason') from public.payment_adjustments where provider_number = 're_words'), 'EUR no reason',
   'only a word is kept as the reason, never a sentence');
+
+-- ── the same number in two businesses ────────────────────────────────────
+select lives_ok($$select pg_temp.said('twin', 'refund', 're_9', 'done', 900)$$, 'a number another business has a record of is no obstacle');
+select is(pg_temp.kept('twin') || ' / ' || pg_temp.kept('old'),
+  'refund re_9 done 900 EUR / refund re_10 done 3000 EUR, refund re_9 done 2000 EUR', 'each business has its own record, at its own payment');
 
 -- ── at rest ──────────────────────────────────────────────────────────────
 do $$ begin perform set_config('deskilo.at_rest', '', true); insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.u(102), 'moving_away'); end $$;
@@ -256,8 +290,8 @@ begin
   reset role;
   return v;
 end $$;
-select is(pg_temp.sees(pg_temp.u(1)), '14 of 1', 'who sees the finances reads every record of the business, and none of another');
-select is(pg_temp.sees(pg_temp.u(2)) || ', ' || pg_temp.sees(pg_temp.u(4)) || ', ' || pg_temp.sees(pg_temp.u(3)), '14 of 1, 0 of 0, 1 of 1',
+select is(pg_temp.sees(pg_temp.u(1)), '15 of 1', 'who sees the finances reads every record of the business, and none of another');
+select is(pg_temp.sees(pg_temp.u(2)) || ', ' || pg_temp.sees(pg_temp.u(4)) || ', ' || pg_temp.sees(pg_temp.u(3)), '15 of 1, 0 of 0, 2 of 1',
   'the payer reads their own, another member none, the other business its own');
 select ok(not has_table_privilege('authenticated', 'public.payment_adjustments', 'insert, update, delete')
       and not has_table_privilege('anon', 'public.payment_adjustments', 'select')
@@ -270,7 +304,7 @@ select is((select count(*)::int from pg_trigger t where t.tgrelid = 'public.paym
               and t.tgname in ('session_deposits_on_capture', 'session_place_purchases_on_capture')
               and pg_get_triggerdef(t.oid) ~ 'old.status IS DISTINCT FROM ''reversed'''), 2,
   'a payment that stands again is no money that came late to a deposit or a place');
-select is((select count(*)::int from public.ledger_entries where workspace_id = pg_temp.u(101)), 14,
+select is((select count(*)::int from public.ledger_entries where workspace_id = pg_temp.u(101)), 15,
   'nothing was booked: one credit per payment, no more');
 
 select * from finish();

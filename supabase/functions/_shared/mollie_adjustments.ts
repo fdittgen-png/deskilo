@@ -8,7 +8,7 @@
 // field names as documented, not verified against a live account. A chargeback
 // has no state and no fee there: only `reversedAt` says that it was reversed.
 import { toMinor } from "./money.ts";
-import { type Adjustment, type Reading, isoTime, readJson, reasonWord } from "./payment_adjustments.ts";
+import { type Adjustment, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together } from "./payment_adjustments.ts";
 import { mollieApi } from "./providers.ts";
 
 type Row = Record<string, unknown>;
@@ -47,17 +47,21 @@ export function mollieChargeback(chargeback: Row): Adjustment[] {
 }
 
 /** Every entry of the list [name] of the payment. */
-async function listOf(fetchFn: typeof fetch, key: string, paymentId: string, name: "refunds" | "chargebacks"): Promise<Row[]> {
+async function listOf(fetchFn: typeof fetch, key: string, paymentId: string, name: "refunds" | "chargebacks"): Promise<Pages> {
   const all: Row[] = [];
+  let whole = true;
   let url: string | null = `${mollieApi()}/v2/payments/${encodeURIComponent(paymentId)}/${name}?limit=250`;
   while (url) {
     const page: Row = await readJson(fetchFn, url, key);
-    all.push(...(((page._embedded as Row | undefined)?.[name] ?? []) as Row[]));
-    const next = ((page._links as Row | undefined)?.next as Row | null | undefined)?.href;
-    // The key goes only to Mollie itself, whatever address an answer names.
-    url = typeof next === "string" && next.startsWith(`${mollieApi()}/`) ? next : null;
+    const rows = pageOf((page._embedded as Row | undefined)?.[name]);
+    all.push(...(rows ?? []));
+    const next = (page._links as Row | undefined)?.next as Row | null | undefined;
+    // The key goes only to Mollie itself, whatever address an answer names; a
+    // next page that is not read there leaves the list cut off.
+    url = typeof next?.href === "string" && next.href.startsWith(`${mollieApi()}/`) ? next.href : null;
+    whole &&= rows !== null && (!next || url !== null);
   }
-  return all;
+  return { rows: all, whole };
 }
 
 /** The refunds and chargebacks Mollie has of [paymentId], read with [key]. */
@@ -66,5 +70,5 @@ export async function readMollieAdjustments(fetchFn: typeof fetch, key: string, 
     listOf(fetchFn, key, paymentId, "refunds"),
     listOf(fetchFn, key, paymentId, "chargebacks"),
   ]);
-  return { list: [...refunds.flatMap(mollieRefund), ...chargebacks.flatMap(mollieChargeback)], complete: ["refund", "dispute"] };
+  return together(readingOf("refund", refunds, mollieRefund), readingOf("dispute", chargebacks, mollieChargeback));
 }

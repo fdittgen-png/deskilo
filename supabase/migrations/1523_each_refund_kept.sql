@@ -1,8 +1,8 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: additive
 -- apps: additive
--- (one table, payment_adjustments; one function for the payment functions, payment_adjustment_put_v1; helpers; the claim of the recovery says
---  two things more of each payment)
+-- (one table, payment_adjustments; one function for the payment functions, payment_adjustment_put_v1; helpers; the claim of the recovery
+--  takes a parameter more, whose default is what it did before)
 -- An app of the last release reads a payment as before: reversed while a provider holds or took money of it, captured otherwise. New for it is
 -- only that a payment whose dispute was won is captured again.
 --
@@ -33,7 +33,8 @@ create table public.payment_adjustments (
   last_reported_at timestamptz not null default now(),
   -- one word of the provider, never a sentence: a sentence could name a person
   reason text check (reason ~ '^[A-Za-z0-9_.]{1,60}$'),
-  constraint payment_adjustments_number_once unique (provider, kind, provider_number),
+  -- a number is the provider's within the account of one business: another business may have the same one
+  constraint payment_adjustments_number_once unique (workspace_id, provider, kind, provider_number),
   foreign key (workspace_id, intent_id) references public.payment_intents(workspace_id, id) on delete cascade,
   constraint payment_adjustments_amount_whole check ((amount_cents is null) = (currency is null)),
   -- ended: the dispute is over and the provider did not say for whom
@@ -125,10 +126,11 @@ comment on function public.payment_follows_adjustments(uuid, text) is
 -- The provider's number [p_number] is known: its record takes the new state. Otherwise a record is added.
 -- A record of the same kind that was reported without a number says that money is held. A numbered one that holds money is that report, told
 -- better, and takes it over. One that holds none (a refund that failed, a dispute that was won) stands beside it and lets nothing go, unless
--- [p_only_one] says that the function has read the provider's complete list of this payment and found nothing else of this kind in it.
+-- [p_whole_list_no_other_holds] is true: the complete list of this payment was read, and nothing in it of this kind holds money, or the one put
+-- now is the only one that does.
 create function public.payment_adjustment_put_v1(p_intent_id uuid, p_kind text, p_number text, p_state text,
   p_amount_cents bigint default null, p_currency text default null, p_occurred_at timestamptz default null, p_reason text default null,
-  p_only_one boolean default false)
+  p_whole_list_no_other_holds boolean default false)
 returns text
 language plpgsql
 security definer
@@ -154,7 +156,7 @@ begin
     return v_intent.status;
   end if;
   select * into v_old from public.payment_adjustments
-   where provider = v_intent.provider and kind = p_kind and provider_number = p_number;
+   where workspace_id = v_intent.workspace_id and provider = v_intent.provider and kind = p_kind and provider_number = p_number;
   if v_old.intent_id <> v_intent.id then
     raise exception 'this number belongs to another payment' using errcode = 'DK409';
   end if;
@@ -163,7 +165,8 @@ begin
   if p_state = 'open' and v_old.id is not null then
     v_state := v_old.state;
   end if;
-  if public.payment_adjustment_holds(v_state) or p_only_one then
+  -- a complete list in which nothing else holds money leaves nothing the report without a number could stand for
+  if public.payment_adjustment_holds(v_state) or p_whole_list_no_other_holds then
     select id into v_unnumbered from public.payment_adjustments
      where intent_id = v_intent.id and kind = p_kind and provider_number is null;
     if v_old.id is null then
@@ -262,10 +265,14 @@ as $fn$ select make_interval(days => 180) $fn$;
 revoke execute on function public.payment_adjustment_asked_for() from public, anon, authenticated;
 comment on function public.payment_adjustment_asked_for() is 'How long the recovery asks a provider again for a refund or a dispute that is open.';
 
+-- Both get a parameter and are therefore made anew: beside the old statement a call without it would fit two functions.
+drop function if exists public.payment_reconciliation_claim_v1(integer, timestamptz, integer);
+drop function if exists public.payment_reconciliation_due(uuid);
+
 -- restates 0798
--- What the recovery asks the provider about: the attempts left open, as before, and the payments with a refund or a dispute that is open. Both
--- wait the same time between two questions.
-create or replace function public.payment_reconciliation_due(p_workspace_id uuid)
+-- What the recovery asks the provider about: the attempts left open, as before, and with [p_with_adjustments] also the payments with a refund or
+-- a dispute that is open. Both wait the same time between two questions.
+create or replace function public.payment_reconciliation_due(p_workspace_id uuid, p_with_adjustments boolean default false)
 returns table(intent_id uuid, last_checked_at timestamptz, created_at timestamptz)
 language sql
 stable security definer
@@ -280,7 +287,7 @@ as $fn$
           union
           select a.intent_id from public.payment_adjustments a
             join public.payment_intents p on p.id = a.intent_id and p.status in ('captured', 'reversed')
-           where a.workspace_id = p_workspace_id and a.state = 'open'
+           where p_with_adjustments and a.workspace_id = p_workspace_id and a.state = 'open'
              and a.first_reported_at > now() - public.payment_adjustment_asked_for()) t
     join public.payment_intents i on i.id = t.id
     left join public.payment_reconciliation_checks c on c.intent_id = i.id
@@ -291,45 +298,93 @@ as $fn$
                then public.payment_reconcile_backoff(0)
                else public.payment_reconcile_backoff(c.checks) end);
 $fn$;
-revoke execute on function public.payment_reconciliation_due(uuid) from public, anon, authenticated;
+revoke execute on function public.payment_reconciliation_due(uuid, boolean) from public, anon, authenticated;
 
--- The claim also takes a business that has only an open refund or dispute, and says of each payment what is asked: the payment itself, or its
--- refunds and disputes by the number the provider gave the payment. The end of a run keeps the time of the last question while one is open.
+-- restates 1498
+-- Hands one business to a run of the recovery. With [p_with_adjustments] it also takes a business that has only an open refund or dispute, and
+-- says of each payment what is asked. A recovery delivered before does not know that question and would take such a payment for an attempt that
+-- is still open: without the parameter it is handed what it always was, and nothing is noted of the rest.
+create or replace function public.payment_reconciliation_claim_v1(p_lease_seconds integer, p_run_started timestamp with time zone, p_limit integer,
+  p_with_adjustments boolean default false)
+ RETURNS TABLE(workspace_id uuid, lease_token uuid, intents jsonb)
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+#variable_conflict use_column
+declare
+  v_ws uuid;
+  v_token uuid := gen_random_uuid();
+  v_ids uuid[];
+begin
+  if p_lease_seconds is null or p_lease_seconds < 1 or p_run_started is null
+     or p_limit is null or p_limit < 1 then
+    raise exception 'a lease, the run''s start and a limit are required' using errcode = '22023';
+  end if;
+  insert into public.payment_reconciliation_state (workspace_id)
+  select distinct i.workspace_id from public.payment_intents i
+   where i.status = 'created' and not public.business_at_rest(i.workspace_id)
+  union
+  select a.workspace_id from public.payment_adjustments a
+   where p_with_adjustments and a.state = 'open' and not public.business_at_rest(a.workspace_id)
+  on conflict do nothing;
+  select s.workspace_id into v_ws
+    from public.payment_reconciliation_state s
+   where (s.lease_until is null or s.lease_until < now())
+     and (s.last_attempt_at is null or s.last_attempt_at < p_run_started) and not public.business_at_rest(s.workspace_id)
+     and exists (select 1 from public.payment_reconciliation_due(s.workspace_id, p_with_adjustments))
+   order by s.last_attempt_at nulls first, s.workspace_id
+   limit 1
+   for update of s skip locked;
+  if v_ws is null then
+    return;
+  end if;
+  select array_agg(d.intent_id order by d.last_checked_at nulls first, d.created_at, d.intent_id)
+    into v_ids
+    from (select * from public.payment_reconciliation_due(v_ws, p_with_adjustments)
+           order by last_checked_at nulls first, created_at, intent_id
+           limit p_limit) d;
+  update public.payment_reconciliation_state
+     set last_unfinished_at = case when lease_token is not null then now() else last_unfinished_at end,
+         last_error = case when lease_token is not null then 'unfinished' else last_error end,
+         lease_token = v_token,
+         lease_until = now() + make_interval(secs => p_lease_seconds),
+         last_attempt_at = now(),
+         claimed = v_ids
+   where workspace_id = v_ws;
+  return query
+  select v_ws, v_token, coalesce(jsonb_agg(jsonb_build_object(
+           'id', i.id, 'provider', i.provider, 'order_id', i.order_id,
+           'amount_cents', i.amount_cents, 'currency', i.currency, 'reference', i.reference,
+           -- a PayPal order that answers not-found may be ended now ...
+           'gone_may_end', i.provider = 'paypal' and i.created_at < now() - public.payment_paypal_gone_after(),
+           -- ... if this job saw it created or approved under these credentials
+           'seen_state', c.seen_state, 'seen_client', c.seen_client,
+           -- an approval is captured by the job only inside the lifetime
+           'may_capture', i.created_at > now() - public.payment_open_lifetime(i.provider))
+           -- what is asked: the payment itself, or its refunds and disputes by the number the provider gave the payment
+           || case when p_with_adjustments then jsonb_build_object('capture_id', i.capture_id,
+                'ask', case when i.status = 'created' then 'payment' else 'adjustments' end) else '{}'::jsonb end
+           order by array_position(v_ids, i.id)), '[]'::jsonb)
+    from public.payment_intents i
+    left join public.payment_reconciliation_checks c on c.intent_id = i.id
+   where i.id = any (v_ids);
+end;
+$function$;
+revoke execute on function public.payment_reconciliation_claim_v1(integer, timestamptz, integer, boolean) from public, anon, authenticated;
+grant execute on function public.payment_reconciliation_claim_v1(integer, timestamptz, integer, boolean) to service_role;
+
+-- The end of a run keeps the time of the last question while a refund or a dispute of the payment is open.
 do $patch$
 declare
-  v_patch record;
-  v text;
+  v text := pg_get_functiondef('public.payment_reconciliation_finish_v1(uuid, uuid, jsonb)'::regprocedure);
+  v_was text := $a$c.workspace_id = p_workspace_id and i.status <> 'created';$a$;
 begin
-  for v_patch in
-    select * from (values
-      ('public.payment_reconciliation_claim_v1(integer, timestamptz, integer)',
-       $a$   where i.status = 'created' and not public.business_at_rest(i.workspace_id)
-  on conflict do nothing;$a$,
-       $a$   where i.status = 'created' and not public.business_at_rest(i.workspace_id)
-  on conflict do nothing;
-  insert into public.payment_reconciliation_state (workspace_id)
-  select distinct a.workspace_id from public.payment_adjustments a
-   where a.state = 'open' and not public.business_at_rest(a.workspace_id)
-  on conflict do nothing;$a$),
-      ('public.payment_reconciliation_claim_v1(integer, timestamptz, integer)',
-       $a$'reference', i.reference,
-$a$,
-       $a$'reference', i.reference,
-           'capture_id', i.capture_id,
-           'ask', case when i.status = 'created' then 'payment' else 'adjustments' end,
-$a$),
-      ('public.payment_reconciliation_finish_v1(uuid, uuid, jsonb)',
-       $a$c.workspace_id = p_workspace_id and i.status <> 'created';$a$,
-       $a$c.workspace_id = p_workspace_id and i.status <> 'created'
-     and not exists (select 1 from public.payment_adjustments a where a.intent_id = i.id and a.state = 'open');$a$)
-    ) p (fn, was, becomes)
-  loop
-    v := pg_get_functiondef(v_patch.fn::regprocedure);
-    if (length(v) - length(replace(v, v_patch.was, ''))) <> length(v_patch.was) then
-      raise exception '%: an anchor is not there exactly once', v_patch.fn using errcode = 'DK409';
-    end if;
-    execute replace(v, v_patch.was, v_patch.becomes);
-  end loop;
+  if (length(v) - length(replace(v, v_was, ''))) <> length(v_was) then
+    raise exception 'payment_reconciliation_finish_v1: an anchor is not there exactly once' using errcode = 'DK409';
+  end if;
+  execute replace(v, v_was, $a$c.workspace_id = p_workspace_id and i.status <> 'created'
+     and not exists (select 1 from public.payment_adjustments a where a.intent_id = i.id and a.state = 'open');$a$);
 end
 $patch$;
 
