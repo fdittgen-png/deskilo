@@ -37,7 +37,7 @@
   },
   "creditVoidGoodsOrderClosed": "Order {number} is closed. “Stay here” opens it again.",
   "@creditVoidGoodsOrderClosed": {
-    "description": "a closed order that opens again; quotes the answer creditVoidGoodsHere",
+    "description": "a closed order that opens again; quotes the answer creditVoidGoodsHere; the number is the order reference",
     "placeholders": {
       "number": {
         "type": "String",
@@ -79,7 +79,7 @@
   },
   "eventOrderOpenAgain": "Order {number} is open again",
   "@eventOrderOpenAgain": {
-    "description": "the line of an event: cancelling a credit note opened a closed order again",
+    "description": "the line of an event: cancelling a credit note opened a closed order again; the number is the order reference",
     "placeholders": {
       "number": {
         "type": "String",
@@ -93,7 +93,7 @@
   },
   "orderEventReopenedBy": "Rest open again: credit note {number} cancelled",
   "@orderEventReopenedBy": {
-    "description": "the history of an order: its closed rest is open again, with the credit note whose cancellation did it",
+    "description": "the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference",
     "placeholders": {
       "number": {
         "type": "String",

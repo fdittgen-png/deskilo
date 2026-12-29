@@ -159,7 +159,6 @@ import 'package:deskilo/features/money/providers/accounting_export_profile_provi
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/company_lookup_providers.dart';
 import 'package:deskilo/features/money/providers/credit_move_providers.dart';
-import 'package:deskilo/features/money/providers/credit_note_goods_providers.dart';
 import 'package:deskilo/features/money/providers/credit_providers.dart';
 import 'package:deskilo/features/money/providers/expense_category_providers.dart';
 import 'package:deskilo/features/money/providers/goods_with_customer_providers.dart';

@@ -8,7 +8,6 @@ import 'bank_statement_providers.dart';
 import 'billing_customer_providers.dart';
 import 'book_profile_providers.dart' show bookChartProvider;
 import 'counterpart_providers.dart';
-import 'credit_note_goods_providers.dart';
 import 'customer_item_code_providers.dart';
 import 'customer_order_providers.dart';
 import 'customer_quote_providers.dart';

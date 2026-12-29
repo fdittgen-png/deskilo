@@ -22252,7 +22252,7 @@ abstract class AppLocalizations {
   /// **'No longer at {place}: {goods}. Nothing was cancelled.'**
   String creditVoidGoodsNotThere(String goods, String place);
 
-  /// a closed order that opens again; quotes the answer creditVoidGoodsHere
+  /// a closed order that opens again; quotes the answer creditVoidGoodsHere; the number is the order reference
   ///
   /// In en, this message translates to:
   /// **'Order {number} is closed. “Stay here” opens it again.'**
@@ -31144,7 +31144,7 @@ abstract class AppLocalizations {
   /// **'Open the purchase document'**
   String get eventOpenSource;
 
-  /// the line of an event: cancelling a credit note opened a closed order again
+  /// the line of an event: cancelling a credit note opened a closed order again; the number is the order reference
   ///
   /// In en, this message translates to:
   /// **'Order {number} is open again'**
@@ -64785,7 +64785,7 @@ abstract class AppLocalizations {
   /// **'Rest open again'**
   String get orderEventReopened;
 
-  /// the history of an order: its closed rest is open again, with the credit note whose cancellation did it
+  /// the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference
   ///
   /// In en, this message translates to:
   /// **'Rest open again: credit note {number} cancelled'**

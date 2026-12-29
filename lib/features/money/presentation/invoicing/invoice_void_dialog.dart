@@ -14,7 +14,6 @@ import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../../../../core/ui/form_choice_controls.dart';
 import '../../../../core/ui/form_kit.dart';
-import '../../providers/credit_note_goods_providers.dart';
 import '../../providers/goods_with_customer_providers.dart';
 import '../goods_with_customer_section.dart' show amountOfGoods, goodsAmount;
 import 'credit_goods_hints.dart';

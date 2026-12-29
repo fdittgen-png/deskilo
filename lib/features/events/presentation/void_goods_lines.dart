@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import '../../../l10n/app_localizations.dart';
 import '../../money/domain/credit_note_goods.dart';
-import '../../money/domain/goods_with_customer.dart' show goodsAnswered;
 import '../domain/workspace_event.dart';
 
 /// What was said of the goods of an invoice or a credit note to cancel, as whoever approves it reads it; empty where nobody

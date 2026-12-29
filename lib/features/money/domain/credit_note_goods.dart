@@ -5,6 +5,9 @@
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+// whoever reads the answers of a cancellation reads both kinds: an approval does not know which document it is about
+export 'goods_with_customer.dart' show goodsAnswered;
+
 /// Where the goods a credit note brought in are when the credit note is cancelled.
 enum CreditGoodsWhere {
   /// They stay where they lie, and can go out again where [GoodsOfCreditNote.mayGoAgain] says so.
