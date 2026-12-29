@@ -5,6 +5,7 @@
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatTaxPointAmount, vatTillDocument;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import '../../../../features/money/domain/small_business_turnover.dart' show SoldDocument;
 import '../book_profile_repository.dart' show demoDayOf;
 import '../demo_till_drawer.dart';
 import 'demo_till_domain.dart';
@@ -62,6 +63,23 @@ class DemoTillFigures {
           if (gross != 0) (day: _dayOf(r), percent: rate, goods: goods, gross: sign * gross, tax: sign * tax),
     ];
   }
+
+  /// Every finished sale and correction, net, as the limit for small businesses takes them.
+  List<SoldDocument> get soldDocuments => [
+    for (final r in _finished)
+      if (_soldOn(r) case final parts)
+        (
+          at: r.finalizedAt!,
+          day: _dayOf(r),
+          till: true,
+          kind: r.kind == 'sale' ? 'receipt' : 'correction',
+          number: r.number,
+          currency: _t.currency,
+          goods: parts.where((s) => s.goods).fold(0, (a, s) => a + s.gross - s.tax),
+          services: parts.where((s) => !s.goods).fold(0, (a, s) => a + s.gross - s.tax),
+          unsaid: 0,
+        ),
+  ];
 
   /// One amount for each day and rate, as the return takes them; the id names the day and never a receipt.
   List<VatTaxPointAmount> get taxPoints {

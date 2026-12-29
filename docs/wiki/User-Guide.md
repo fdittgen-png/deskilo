@@ -9197,6 +9197,34 @@ You declare how your organisation stands with VAT. The choice decides which numb
 
 **See also:** [VAT number](#vat-number) · [Company registration number](#company-registration-number)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### The limit for small businesses
+
+**Audience:** Owner
+
+A business below the limit for small businesses charges no VAT. DesKilo compares your turnover of the year with the limits of your country and tells you when it comes close to one or passes it.
+
+**Steps**
+
+1. Open [Invoicing](https://fdittgen-png.github.io/deskilo/#/invoices) and unfold **Legal notes**. If you sell at a till, the same notice stands on the page **Day close**.
+2. Read your turnover, the part of it from the till, the limit and the day it was passed.
+3. If the notice says that the sales of the till now count, tap **I have read this**. It does not come back for that limit and year.
+4. When your exemption ends, change your answer under **Do you charge VAT?** in [Legal identity & e-invoicing](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+
+**Good to know**
+
+- Your invoices and the sales of your till count, without VAT, on the days of your business. Credit notes and corrections at the till are taken off. A sale at the till that became an invoice counts once.
+- The notice appears for businesses in Germany and in France. A turnover exactly at the limit has not passed it.
+- In Germany the first limit ends the exemption with the year, the second one from the day it is passed.
+- In France a business that sells goods has two pairs of limits: everything it sells against the limits for goods, and its services alone against the limits for services. A business without goods has the limits for services only.
+- Invoices that do not say whether they sold goods or a service count as services. Food eaten on your premises and lodging belong to the goods in France, but the app does not recognise them.
+- Invoices and receipts in another currency are named and not counted. The sale of equipment you used yourself counts here, though the law leaves it out: take it off yourself.
+- German law counts by the day of payment, while the app counts invoices by their day of issue.
+- In the year you start, the limits are reduced to the days left in the year. The app does not know your first day of business and shows the full limits.
+- The app never changes your VAT setting by itself, and it does not decide which sale is the first with VAT. Ask your tax office.
+
+**See also:** [Reason no VAT is charged](#reason-no-vat-is-charged) · [VAT regime](#vat-regime)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Flat-rate regime in Italy
 

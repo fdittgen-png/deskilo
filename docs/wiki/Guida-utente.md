@@ -9197,6 +9197,34 @@ Dichiara la posizione della Sua organizzazione ai fini dell'IVA. La scelta stabi
 
 **Vedi anche:** [Partita IVA](#partita-iva) · [Numero di registrazione](#numero-di-registrazione)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### Il limite delle piccole imprese
+
+**Destinatari:** Proprietario
+
+Un’impresa sotto il limite delle piccole imprese non applica l’IVA. DesKilo confronta il Suo fatturato dell’anno con i limiti del Suo paese e La avvisa quando si avvicina a uno o lo supera.
+
+**Passaggi**
+
+1. Apra [Fatturazione](https://fdittgen-png.github.io/deskilo/#/invoices) ed espanda **Note legali**. Se vende a una cassa, lo stesso avviso si trova nella pagina **Chiusura della giornata**.
+2. Legga il Suo fatturato, la parte della cassa, il limite e il giorno in cui è stato superato.
+3. Se l’avviso dice che le vendite della cassa contano ora, tocchi **Ho letto questo**. Non torna più per quel limite e quell’anno.
+4. Quando il regime termina, cambi la Sua risposta a **Addebita l’IVA?** in [Identità legale e fatturazione elettronica](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+
+**Da sapere**
+
+- Contano le Sue fatture e le vendite della Sua cassa, senza IVA, secondo i giorni della Sua impresa. Le note di credito e le correzioni alla cassa sono sottratte. Una vendita alla cassa diventata fattura conta una volta sola.
+- L’avviso appare per le imprese in Germania e in Francia. Un fatturato esattamente pari al limite non lo ha superato.
+- In Germania il primo limite fa terminare il regime con l’anno, il secondo dal giorno in cui viene superato.
+- In Francia un’impresa che vende beni ha due coppie di limiti: tutto ciò che vende rispetto ai limiti per i beni, e i soli servizi rispetto ai limiti per i servizi. Senza beni valgono solo i limiti per i servizi.
+- Le fatture che non dicono se hanno venduto beni o un servizio contano come servizi. I pasti consumati sul posto e l’alloggio contano con i beni in Francia, ma l’app non li riconosce.
+- Le fatture e gli scontrini in un’altra valuta sono nominati e non contano. La vendita di attrezzature che Lei utilizzava conta qui, anche se la legge la esclude: la sottragga Lei.
+- La legge tedesca conta secondo il giorno del pagamento, mentre l’app conta le fatture secondo il giorno di emissione.
+- Nell’anno in cui inizia, i limiti sono ridotti ai giorni che restano dell’anno. L’app non conosce il Suo primo giorno di attività e mostra i limiti interi.
+- L’app non cambia mai da sola la Sua impostazione dell’IVA e non decide quale vendita sia la prima con l’IVA. Chieda all’ufficio delle imposte.
+
+**Vedi anche:** [Motivo del mancato addebito dell'IVA](#motivo-del-mancato-addebito-delliva) · [Regime IVA](#regime-iva)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Regime forfetario in Italia
 

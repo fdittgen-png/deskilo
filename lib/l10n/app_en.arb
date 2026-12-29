@@ -29387,6 +29387,10 @@
   "@exportSheetNameSettingValues": {
     "description": "#3485 exportSheetName: the label for case 'setting_values'."
   },
+  "exportSheetNameSmallBusinessTillTold": "Limits passed by the till",
+  "@exportSheetNameSmallBusinessTillTold": {
+    "description": "exportSheetName: the label for case 'small_business_till_told'."
+  },
   "exportSheetNameTakeOnBatches": "Files taken over",
   "@exportSheetNameTakeOnBatches": {
     "description": "exportSheetName: the label for case 'take_on_batches', the files brought from another system."
@@ -86703,7 +86707,7 @@
       }
     }
   },
-  "setupObligationThreshold": "{effect, select, immediate{The small-business VAT exemption ends on the supply that takes the net turnover of the year past {limit}.} other{The small-business VAT exemption ends with the year whose net turnover passes {limit}.}}",
+  "setupObligationThreshold": "{effect, select, immediate{The small-business VAT exemption ends when the net turnover of the year passes {limit}.} goods_immediate{If your business sells goods: the small-business VAT exemption ends when the net turnover of the year passes {limit}.} goods_next_year{If your business sells goods: the small-business VAT exemption ends with the year whose net turnover passes {limit}.} other{The small-business VAT exemption ends with the year whose net turnover passes {limit}.}}",
   "@setupObligationThreshold": {
     "description": "#2868 setup questions: a small-business VAT limit from the tax reference data",
     "placeholders": {
@@ -88272,19 +88276,68 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessEndedOnDay": "{measures, select, services{Your turnover from services in {year} was {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover in {year} was {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses has ended, but your business is still set as exempt here.",
+  "@smallBusinessEndedOnDay": {
+    "description": "The year before passed the limit that ends the exemption at once",
+    "placeholders": {
+      "measures": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "turnover": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessEndedWithYear": "{measures, select, services{Your turnover from services in {year} was {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover in {year} was {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ended with that year, but your business is still set as exempt here.",
+  "@smallBusinessEndedWithYear": {
+    "description": "The year before passed the limit, so the exemption ended with that year",
+    "placeholders": {
+      "measures": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      },
+      "turnover": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessHelpTitle": "The limit for small businesses",
+  "@smallBusinessHelpTitle": {
+    "description": "The name of the guide's section behind the question mark beside the notice"
+  },
   "smallBusinessMessageUnconfirmed": "{message} This limit is the last one verified: check the current figure with your tax office.",
   "@smallBusinessMessageUnconfirmed": {
-    "description": "#3767 The small-business threshold notice, followed by the advice to check the figure when the limit is not the confirmed one.",
+    "description": "The small-business threshold notice, followed by the advice to check the figure when the limit is not the confirmed one.",
     "placeholders": {
       "message": {
         "type": "String"
       }
     }
   },
-  "smallBusinessNearImmediate": "Your net turnover this year ({turnover}) is close to the limit of {limit}. Passing it ends the exemption on the very supply that passes it.",
+  "smallBusinessNearImmediate": "{measures, select, services{Your turnover from services this year is {turnover} without VAT, close to the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT, close to the limit of {limit}.}} The exemption for small businesses ends from the day this limit is passed.",
   "@smallBusinessNearImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessNearImmediate",
+    "description": "The turnover is close to the limit that ends the exemption on the day it is passed",
     "placeholders": {
+      "measures": {
+        "type": "String"
+      },
       "turnover": {
         "type": "String"
       },
@@ -88293,10 +88346,13 @@
       }
     }
   },
-  "smallBusinessNearNextYear": "Your net turnover this year ({turnover}) is close to the small-business limit of {limit}. If the year ends above it, the exemption ends with this year.",
+  "smallBusinessNearNextYear": "{measures, select, services{Your turnover from services this year is {turnover} without VAT, close to the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT, close to the limit of {limit}.}} If the year ends above it, the exemption for small businesses ends with this year.",
   "@smallBusinessNearNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessNearNextYear",
+    "description": "The turnover is close to the limit that ends the exemption with the year",
     "placeholders": {
+      "measures": {
+        "type": "String"
+      },
       "turnover": {
         "type": "String"
       },
@@ -88305,11 +88361,32 @@
       }
     }
   },
-  "smallBusinessPassedImmediate": "Your net turnover this year ({turnover}) has passed the limit of {limit}: the exemption has ended, so charge VAT from the supply that passed it.",
+  "smallBusinessNotCounted": "Not in your turnover of {year}: {documents}{more, plural, =0{} one{ and 1 more} other{ and {more} more}}. They are in another currency or do not say what was sold.",
+  "@smallBusinessNotCounted": {
+    "description": "Up to three receipts or invoices, each with its amount, that the turnover leaves out, and how many more there are",
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "documents": {
+        "type": "String"
+      },
+      "more": {
+        "type": "int"
+      }
+    }
+  },
+  "smallBusinessPassedImmediate": "{measures, select, services{Your turnover from services this year is {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ended with that. Ask your tax office from which sale you charge VAT.",
   "@smallBusinessPassedImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessPassedImmediate",
+    "description": "The turnover passed the limit that ends the exemption on the day it is passed",
     "placeholders": {
+      "measures": {
+        "type": "String"
+      },
       "turnover": {
+        "type": "String"
+      },
+      "day": {
         "type": "String"
       },
       "limit": {
@@ -88317,14 +88394,62 @@
       }
     }
   },
-  "smallBusinessPassedNextYear": "Your net turnover this year ({turnover}) has passed the small-business limit of {limit}: the exemption ends with this year, so charge VAT from the new year.",
+  "smallBusinessPassedNextYear": "{measures, select, services{Your turnover from services this year is {turnover} without VAT. On {day} it passed the limit of {limit} for services.} other{Your turnover this year is {turnover} without VAT. On {day} it passed the limit of {limit}.}} The exemption for small businesses ends with this year: charge VAT from the new year.",
   "@smallBusinessPassedNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessPassedNextYear",
+    "description": "The turnover passed the limit that ends the exemption with the year",
     "placeholders": {
+      "measures": {
+        "type": "String"
+      },
       "turnover": {
         "type": "String"
       },
+      "day": {
+        "type": "String"
+      },
       "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessTillNews": "The sales of the till now count towards the small-business limit. With them, your turnover passed {limit} on {day}.",
+  "@smallBusinessTillNews": {
+    "description": "Told once: only the sales of the till took the turnover past this limit",
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessTillNewsRead": "I have read this",
+  "@smallBusinessTillNewsRead": {
+    "description": "Button that confirms having read that the till's sales count"
+  },
+  "smallBusinessTillNotCounted": "The turnover for the small-business limit does not include the sales of the till yet.",
+  "@smallBusinessTillNotCounted": {
+    "description": "Shown while the server does not count the till's sales"
+  },
+  "smallBusinessTillPart": "{amount} of it comes from the till.",
+  "@smallBusinessTillPart": {
+    "description": "How much of the turnover just named was sold at the till",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "smallBusinessUnknown": "Your turnover for the small-business limit is not known, because it could not be read.",
+  "@smallBusinessUnknown": {
+    "description": "The turnover could not be read; a button Try again stands beside it"
+  },
+  "smallBusinessUnsaid": "{amount} counts as services because the invoices do not say what they sold.",
+  "@smallBusinessUnsaid": {
+    "description": "The part of the services whose invoices do not say goods or services",
+    "placeholders": {
+      "amount": {
         "type": "String"
       }
     }

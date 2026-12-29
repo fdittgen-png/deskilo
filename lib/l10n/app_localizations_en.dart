@@ -21792,6 +21792,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportSheetNameSettingValues => 'Settings';
 
   @override
+  String get exportSheetNameSmallBusinessTillTold =>
+      'Limits passed by the till';
+
+  @override
   String get exportSheetNameTakeOnBatches => 'Files taken over';
 
   @override
@@ -66076,7 +66080,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String setupObligationThreshold(String effect, String limit) {
     String _temp0 = intl.Intl.selectLogic(effect, {
       'immediate':
-          'The small-business VAT exemption ends on the supply that takes the net turnover of the year past $limit.',
+          'The small-business VAT exemption ends when the net turnover of the year passes $limit.',
+      'goods_immediate':
+          'If your business sells goods: the small-business VAT exemption ends when the net turnover of the year passes $limit.',
+      'goods_next_year':
+          'If your business sells goods: the small-business VAT exemption ends with the year whose net turnover passes $limit.',
       'other':
           'The small-business VAT exemption ends with the year whose net turnover passes $limit.',
     });
@@ -67325,28 +67333,145 @@ class AppLocalizationsEn extends AppLocalizations {
       'Addresses, the levels at each, and who calls which home';
 
   @override
+  String smallBusinessEndedOnDay(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services in $year was $turnover without VAT. On $day it passed the limit of $limit for services.',
+      'other':
+          'Your turnover in $year was $turnover without VAT. On $day it passed the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses has ended, but your business is still set as exempt here.';
+  }
+
+  @override
+  String smallBusinessEndedWithYear(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services in $year was $turnover without VAT. On $day it passed the limit of $limit for services.',
+      'other':
+          'Your turnover in $year was $turnover without VAT. On $day it passed the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses ended with that year, but your business is still set as exempt here.';
+  }
+
+  @override
+  String get smallBusinessHelpTitle => 'The limit for small businesses';
+
+  @override
   String smallBusinessMessageUnconfirmed(String message) {
     return '$message This limit is the last one verified: check the current figure with your tax office.';
   }
 
   @override
-  String smallBusinessNearImmediate(String turnover, String limit) {
-    return 'Your net turnover this year ($turnover) is close to the limit of $limit. Passing it ends the exemption on the very supply that passes it.';
+  String smallBusinessNearImmediate(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services this year is $turnover without VAT, close to the limit of $limit for services.',
+      'other':
+          'Your turnover this year is $turnover without VAT, close to the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses ends from the day this limit is passed.';
   }
 
   @override
-  String smallBusinessNearNextYear(String turnover, String limit) {
-    return 'Your net turnover this year ($turnover) is close to the small-business limit of $limit. If the year ends above it, the exemption ends with this year.';
+  String smallBusinessNearNextYear(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services this year is $turnover without VAT, close to the limit of $limit for services.',
+      'other':
+          'Your turnover this year is $turnover without VAT, close to the limit of $limit.',
+    });
+    return '$_temp0 If the year ends above it, the exemption for small businesses ends with this year.';
   }
 
   @override
-  String smallBusinessPassedImmediate(String turnover, String limit) {
-    return 'Your net turnover this year ($turnover) has passed the limit of $limit: the exemption has ended, so charge VAT from the supply that passed it.';
+  String smallBusinessNotCounted(String year, String documents, int more) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' and $more more',
+      one: ' and 1 more',
+      zero: '',
+    );
+    return 'Not in your turnover of $year: $documents$_temp0. They are in another currency or do not say what was sold.';
   }
 
   @override
-  String smallBusinessPassedNextYear(String turnover, String limit) {
-    return 'Your net turnover this year ($turnover) has passed the small-business limit of $limit: the exemption ends with this year, so charge VAT from the new year.';
+  String smallBusinessPassedImmediate(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services this year is $turnover without VAT. On $day it passed the limit of $limit for services.',
+      'other':
+          'Your turnover this year is $turnover without VAT. On $day it passed the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses ended with that. Ask your tax office from which sale you charge VAT.';
+  }
+
+  @override
+  String smallBusinessPassedNextYear(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services this year is $turnover without VAT. On $day it passed the limit of $limit for services.',
+      'other':
+          'Your turnover this year is $turnover without VAT. On $day it passed the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses ends with this year: charge VAT from the new year.';
+  }
+
+  @override
+  String smallBusinessTillNews(String limit, String day) {
+    return 'The sales of the till now count towards the small-business limit. With them, your turnover passed $limit on $day.';
+  }
+
+  @override
+  String get smallBusinessTillNewsRead => 'I have read this';
+
+  @override
+  String get smallBusinessTillNotCounted =>
+      'The turnover for the small-business limit does not include the sales of the till yet.';
+
+  @override
+  String smallBusinessTillPart(String amount) {
+    return '$amount of it comes from the till.';
+  }
+
+  @override
+  String get smallBusinessUnknown =>
+      'Your turnover for the small-business limit is not known, because it could not be read.';
+
+  @override
+  String smallBusinessUnsaid(String amount) {
+    return '$amount counts as services because the invoices do not say what they sold.';
   }
 
   @override

@@ -120,6 +120,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyVatNumber,
   MoneyHelpAnchor.moneyVatAccount,
   MoneyHelpAnchor.moneyVatExemptionReason,
+  MoneyHelpAnchor.moneyVatSmallBusinessLimit,
   MoneyHelpAnchor.moneyVatFlatRate,
   HelpAnchor.legalLegalId,
   HelpAnchor.legalAddress,
