@@ -45244,6 +45244,12 @@ abstract class AppLocalizations {
   /// **'Free class places that were not paid'**
   String get instanceJobNameClassPurchaseHolds;
 
+  /// The job of the server that gives a test business whose chosen clock runs on its new day after midnight.
+  ///
+  /// In en, this message translates to:
+  /// **'Run the new day of test businesses with a running clock'**
+  String get instanceJobNameClockDays;
+
   /// Diagnostics, Jobs, and the check of the installation: what the job counter-journal-sign does, as the name of its row.
   ///
   /// In en, this message translates to:

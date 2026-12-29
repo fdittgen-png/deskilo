@@ -39567,6 +39567,10 @@
   "@instanceJobNameClassPurchaseHolds": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job class-purchase-holds does, as the name of its row."
   },
+  "instanceJobNameClockDays": "Run the new day of test businesses with a running clock",
+  "@instanceJobNameClockDays": {
+    "description": "The job of the server that gives a test business whose chosen clock runs on its new day after midnight."
+  },
   "instanceJobNameCounterJournalSign": "Sign the entries of the till journal",
   "@instanceJobNameCounterJournalSign": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job counter-journal-sign does, as the name of its row."

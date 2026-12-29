@@ -29720,6 +29720,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Free class places that were not paid';
 
   @override
+  String get instanceJobNameClockDays =>
+      'Run the new day of test businesses with a running clock';
+
+  @override
   String get instanceJobNameCounterJournalSign =>
       'Sign the entries of the till journal';
 

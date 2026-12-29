@@ -30049,6 +30049,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Libérer les places de cours non payées';
 
   @override
+  String get instanceJobNameClockDays =>
+      'Exécuter le nouveau jour des entreprises de test dont l’horloge avance';
+
+  @override
   String get instanceJobNameCounterJournalSign =>
       'Signer les écritures du journal de caisse';
 

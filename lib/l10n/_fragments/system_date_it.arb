@@ -13,5 +13,6 @@
   "refusalClockTwice": "Quest’ora c’è due volte in quel giorno perché l’orologio va indietro. Indichi se è la prima o la seconda.",
   "refusalClockNoDate": "Scelga una data e un’ora.",
   "refusalClockOutside": "Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.",
-  "refusalClockStopped": "Un’operazione del giorno si è fermata. L’elenco dei giorni dice quale."
+  "refusalClockStopped": "Un’operazione del giorno si è fermata. L’elenco dei giorni dice quale.",
+  "instanceJobNameClockDays": "Eseguire il nuovo giorno delle attività di prova con l’orologio in funzione"
 }

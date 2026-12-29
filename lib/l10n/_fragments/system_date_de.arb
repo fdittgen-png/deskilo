@@ -13,5 +13,6 @@
   "refusalClockTwice": "Diese Uhrzeit gibt es an dem Tag zweimal, weil die Uhr zurückgestellt wird. Geben Sie an, ob die erste oder die zweite gemeint ist.",
   "refusalClockNoDate": "Wählen Sie ein Datum und eine Uhrzeit.",
   "refusalClockOutside": "Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden oder die Buchhaltung. Kehren Sie zuerst zur echten Zeit zurück.",
-  "refusalClockStopped": "Eine Aufgabe des Tages ist stehen geblieben. Die Liste der Tage nennt sie."
+  "refusalClockStopped": "Eine Aufgabe des Tages ist stehen geblieben. Die Liste der Tage nennt sie.",
+  "instanceJobNameClockDays": "Neuen Tag der Testbetriebe mit laufender Uhr ausführen"
 }

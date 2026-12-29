@@ -14915,6 +14915,7 @@
   "instanceJobNameBillingInvoices": "Établir les factures à émettre",
   "instanceJobNameBusinessOutbox": "Envoyer les messages aux entreprises sur d'autres serveurs",
   "instanceJobNameClassPurchaseHolds": "Libérer les places de cours non payées",
+  "instanceJobNameClockDays": "Exécuter le nouveau jour des entreprises de test dont l’horloge avance",
   "instanceJobNameCounterJournalSign": "Signer les écritures du journal de caisse",
   "instanceJobNameEinvoiceReceive": "Récupérer les factures électroniques des fournisseurs",
   "instanceJobNameEinvoiceSweep": "Signaler les factures électroniques dont l'envoi s'est arrêté",

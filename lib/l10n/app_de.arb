@@ -14915,6 +14915,7 @@
   "instanceJobNameBillingInvoices": "Fällige Rechnungen erstellen",
   "instanceJobNameBusinessOutbox": "Nachrichten an Betriebe auf anderen Servern senden",
   "instanceJobNameClassPurchaseHolds": "Kursplätze freigeben, die nicht bezahlt wurden",
+  "instanceJobNameClockDays": "Neuen Tag der Testbetriebe mit laufender Uhr ausführen",
   "instanceJobNameCounterJournalSign": "Einträge des Kassenjournals signieren",
   "instanceJobNameEinvoiceReceive": "E-Rechnungen der Lieferanten abholen",
   "instanceJobNameEinvoiceSweep": "E-Rechnungen melden, deren Versand stecken blieb",

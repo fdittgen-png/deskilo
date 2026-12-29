@@ -29959,6 +29959,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Liberare i posti dei corsi non pagati';
 
   @override
+  String get instanceJobNameClockDays =>
+      'Eseguire il nuovo giorno delle attività di prova con l’orologio in funzione';
+
+  @override
   String get instanceJobNameCounterJournalSign =>
       'Firmare le registrazioni del giornale di cassa';
 

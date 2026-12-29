@@ -13977,6 +13977,7 @@ Map<String, _Getter> _part19() => {
   'instanceGrantHelp': (l) => l.instanceGrantHelp,
   'instanceJobKindMembershipSnapshot': (l) => l.instanceJobKindMembershipSnapshot,
   'instanceJobKindNotice': (l) => l.instanceJobKindNotice,
+  'instanceJobNameClockDays': (l) => l.instanceJobNameClockDays,
   'instanceJobNameSessionNotices': (l) => l.instanceJobNameSessionNotices,
   'instanceJobNameSessionRoomHire': (l) => l.instanceJobNameSessionRoomHire,
   'instanceNetworkHomeIntro': (l) => l.instanceNetworkHomeIntro,

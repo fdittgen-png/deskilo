@@ -30028,6 +30028,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Kursplätze freigeben, die nicht bezahlt wurden';
 
   @override
+  String get instanceJobNameClockDays =>
+      'Neuen Tag der Testbetriebe mit laufender Uhr ausführen';
+
+  @override
   String get instanceJobNameCounterJournalSign =>
       'Einträge des Kassenjournals signieren';
 

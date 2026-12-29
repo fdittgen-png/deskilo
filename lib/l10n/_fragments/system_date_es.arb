@@ -13,5 +13,6 @@
   "refusalClockTwice": "Esta hora se repite ese día porque se atrasa el reloj. Indique si es la primera o la segunda.",
   "refusalClockNoDate": "Elija una fecha y una hora.",
   "refusalClockOutside": "Este negocio tiene una fecha elegida, por eso no se envía nada a las autoridades ni a contabilidad. Vuelva antes a la hora real.",
-  "refusalClockStopped": "Una tarea del día se detuvo. La lista de los días indica cuál."
+  "refusalClockStopped": "Una tarea del día se detuvo. La lista de los días indica cuál.",
+  "instanceJobNameClockDays": "Ejecutar el nuevo día de los negocios de prueba con el reloj en marcha"
 }

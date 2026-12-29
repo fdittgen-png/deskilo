@@ -29918,6 +29918,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Liberar las plazas de clase que no se pagaron';
 
   @override
+  String get instanceJobNameClockDays =>
+      'Ejecutar el nuevo día de los negocios de prueba con el reloj en marcha';
+
+  @override
   String get instanceJobNameCounterJournalSign =>
       'Firmar las entradas del diario de caja';
 

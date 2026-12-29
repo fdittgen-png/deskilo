@@ -55,5 +55,9 @@
   "refusalClockStopped": "A job of the day stopped. The list of the days says which one.",
   "@refusalClockStopped": {
     "description": "A refusal about the chosen date of a test business: A job of the day stopped. The list of the days says which one."
+  },
+  "instanceJobNameClockDays": "Run the new day of test businesses with a running clock",
+  "@instanceJobNameClockDays": {
+    "description": "The job of the server that gives a test business whose chosen clock runs on its new day after midnight."
   }
 }
