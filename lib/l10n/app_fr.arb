@@ -7245,23 +7245,22 @@
   "creditStoryPaidBack": "{amount} remboursés",
   "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
   "creditStoryToPayBack": "{amount} à rembourser",
+  "creditVoidConfirm": "Marquer l’avoir {number} comme erroné ? Cette action est irréversible.",
+  "@creditVoidConfirm": {
+    "description": "Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "creditVoidGoodsAgain": "Ce qui reste ici peut être renvoyé ou faire l’objet d’un nouvel avoir.",
   "@creditVoidGoodsAgain": {
     "description": "below the answers, when goods that stay can be sent again"
   },
-  "creditVoidGoodsCreditOnly": "Cette marchandise ne peut faire l’objet que d’un nouvel avoir.",
+  "creditVoidGoodsCreditOnly": "Seul un nouvel avoir est possible.",
   "@creditVoidGoodsCreditOnly": {
-    "description": "below the answers, when none of the goods can be sent again"
-  },
-  "creditVoidGoodsCreditOnlyOf": "Seul un nouvel avoir est possible pour : {goods}.",
-  "@creditVoidGoodsCreditOnlyOf": {
-    "description": "below the answers, when only some of the goods cannot be sent again",
-    "placeholders": {
-      "goods": {
-        "type": "String",
-        "description": "the names of those goods, separated by commas"
-      }
-    }
+    "description": "Below a line of goods of a credit note to cancel whose goods cannot be sent again."
   },
   "creditVoidGoodsGone": "Est repartie",
   "@creditVoidGoodsGone": {
@@ -7287,7 +7286,7 @@
   },
   "creditVoidGoodsOrderClosed": "La commande {number} est soldée. « Reste ici » la rouvre.",
   "@creditVoidGoodsOrderClosed": {
-    "description": "a closed order that opens again; quotes the answer creditVoidGoodsHere; the number is the order reference",
+    "description": "Below a line of goods of a credit note to cancel that left on a closed order. The words in quotes are the answer creditVoidGoodsHere.",
     "placeholders": {
       "number": {
         "type": "String",
@@ -7304,6 +7303,10 @@
         "description": "the name of the place, or several"
       }
     }
+  },
+  "creditVoided": "Avoir marqué comme erroné.",
+  "@creditVoided": {
+    "description": "Said once a credit note was marked erroneous."
   },
   "customerAddressAdd": "Nouvelle adresse",
   "customerAddressArchivedRefused": "Une adresse archivée ne peut pas être celle par défaut. Reprenez-la d’abord.",

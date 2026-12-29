@@ -22216,23 +22216,23 @@ abstract class AppLocalizations {
   /// **'{amount} to pay back'**
   String creditStoryToPayBack(String amount);
 
+  /// Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark credit note {number} as erroneous? This cannot be undone.'**
+  String creditVoidConfirm(String number);
+
   /// below the answers, when goods that stay can be sent again
   ///
   /// In en, this message translates to:
   /// **'What stays here can be sent again or credited anew.'**
   String get creditVoidGoodsAgain;
 
-  /// below the answers, when none of the goods can be sent again
+  /// Below a line of goods of a credit note to cancel whose goods cannot be sent again.
   ///
   /// In en, this message translates to:
-  /// **'These goods can only be credited anew.'**
+  /// **'Can only be credited anew.'**
   String get creditVoidGoodsCreditOnly;
-
-  /// below the answers, when only some of the goods cannot be sent again
-  ///
-  /// In en, this message translates to:
-  /// **'Can only be credited anew: {goods}.'**
-  String creditVoidGoodsCreditOnlyOf(String goods);
 
   /// answer: those goods left again for the customer
   ///
@@ -22252,7 +22252,7 @@ abstract class AppLocalizations {
   /// **'No longer at {place}: {goods}. Nothing was cancelled.'**
   String creditVoidGoodsNotThere(String goods, String place);
 
-  /// a closed order that opens again; quotes the answer creditVoidGoodsHere; the number is the order reference
+  /// Below a line of goods of a credit note to cancel that left on a closed order. The words in quotes are the answer creditVoidGoodsHere.
   ///
   /// In en, this message translates to:
   /// **'Order {number} is closed. “Stay here” opens it again.'**
@@ -22263,6 +22263,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place: {place}'**
   String creditVoidGoodsPlace(String place);
+
+  /// Said once a credit note was marked erroneous.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note marked as erroneous.'**
+  String get creditVoided;
 
   /// the other addresses in a customer's record: a label, a hint or a refusal
   ///

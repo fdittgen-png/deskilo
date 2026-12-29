@@ -21,23 +21,13 @@
   "@creditVoidGoodsAgain": {
     "description": "below the answers, when goods that stay can be sent again"
   },
-  "creditVoidGoodsCreditOnly": "Diese Ware kann nur neu gutgeschrieben werden.",
+  "creditVoidGoodsCreditOnly": "Kann nur neu gutgeschrieben werden.",
   "@creditVoidGoodsCreditOnly": {
-    "description": "below the answers, when none of the goods can be sent again"
-  },
-  "creditVoidGoodsCreditOnlyOf": "Kann nur neu gutgeschrieben werden: {goods}.",
-  "@creditVoidGoodsCreditOnlyOf": {
-    "description": "below the answers, when only some of the goods cannot be sent again",
-    "placeholders": {
-      "goods": {
-        "type": "String",
-        "description": "the names of those goods, separated by commas"
-      }
-    }
+    "description": "Below a line of goods of a credit note to cancel whose goods cannot be sent again."
   },
   "creditVoidGoodsOrderClosed": "Auftrag {number} ist abgeschlossen. „Bleibt hier“ öffnet ihn wieder.",
   "@creditVoidGoodsOrderClosed": {
-    "description": "a closed order that opens again; quotes the answer creditVoidGoodsHere; the number is the order reference",
+    "description": "Below a line of goods of a credit note to cancel that left on a closed order. The words in quotes are the answer creditVoidGoodsHere.",
     "placeholders": {
       "number": {
         "type": "String",
@@ -100,5 +90,18 @@
         "description": "the number of the credit note, a reference"
       }
     }
+  },
+  "creditVoidConfirm": "Gutschrift {number} als fehlerhaft markieren? Das kann nicht rückgängig gemacht werden.",
+  "@creditVoidConfirm": {
+    "description": "Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "creditVoided": "Gutschrift als fehlerhaft markiert.",
+  "@creditVoided": {
+    "description": "Said once a credit note was marked erroneous."
   }
 }

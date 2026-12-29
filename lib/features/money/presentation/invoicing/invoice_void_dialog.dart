@@ -94,7 +94,11 @@ class _InvoiceVoidDialogState extends ConsumerState<InvoiceVoidDialog> {
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.invoiceVoidConfirm(widget.invoice.number)),
+          Text(
+            widget.invoice.creditOfInvoiceId == null
+                ? l10n.invoiceVoidConfirm(widget.invoice.number)
+                : l10n.creditVoidConfirm(widget.invoice.number),
+          ),
           if (read.hasError && !read.isLoading) ...[
             const FormGap(),
             ReadFailureBanner(
@@ -162,11 +166,17 @@ class _InvoiceVoidDialogState extends ConsumerState<InvoiceVoidDialog> {
     ),
   ];
 
-  /// The line [g] of a credit note, the place its goods lie at, and its two answers.
+  /// The line [g] of a credit note, the place its goods lie at, what is to know of it, and its two answers.
   List<Widget> _creditQuestion(GoodsOfCreditNote g) => [
     Text('${g.name} · ${amountOfGoods(context, g.quantity, g.unit)}'),
     if (g.place.isNotEmpty)
-      Text(context.l10n.creditVoidGoodsPlace(g.place), style: Theme.of(context).textTheme.bodySmall),
+      Text(
+        context.l10n.creditVoidGoodsPlace(g.place),
+        key: ValueKey('invoice-void-goods-${g.lineId}-place'),
+        style: Theme.of(context).textTheme.bodySmall,
+      ),
+    if (creditGoodsLineHint(context.l10n, g) case final hint?)
+      Text(hint, key: ValueKey('invoice-void-goods-${g.lineId}-note'), style: Theme.of(context).textTheme.bodySmall),
     AppChoiceChips<CreditGoodsWhere>(
       selected: _credited[g.lineId],
       // recorder-key-exempt: each answer below carries its key

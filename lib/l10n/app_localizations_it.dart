@@ -15016,17 +15016,17 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return 'Segnare la nota di credito $number come errata? L\'operazione è irreversibile.';
+  }
+
+  @override
   String get creditVoidGoodsAgain =>
       'Ciò che resta qui può essere rispedito o inserito in una nuova nota di credito.';
 
   @override
   String get creditVoidGoodsCreditOnly =>
-      'Questa merce può solo essere inserita in una nuova nota di credito.';
-
-  @override
-  String creditVoidGoodsCreditOnlyOf(String goods) {
-    return 'Può solo essere inserito in una nuova nota di credito: $goods.';
-  }
+      'Può solo essere inserita in una nuova nota di credito.';
 
   @override
   String get creditVoidGoodsGone => 'È uscita di nuovo';
@@ -15048,6 +15048,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String creditVoidGoodsPlace(String place) {
     return 'Luogo: $place';
   }
+
+  @override
+  String get creditVoided => 'Nota di credito contrassegnata come errata.';
 
   @override
   String get customerAddressAdd => 'Nuovo indirizzo';

@@ -221,15 +221,7 @@ class DemoStock {
           (await itemGroups.effective(id, item)).groupId == group,
     )).expiresOn;
     final store = DemoDeliveryStore(ledger, tags, expiry, itemGroups.trackingOf);
-    final deliveries = demoGoodsDeliveryOf(money, () => ledger, now)..follow(store, reversals);
-    _saysBack(fixture, key, deliveries);
-    creditedGoods = DemoCreditNoteGoods(
-      money,
-      ledger,
-      reversals,
-      DemoGoodsGoingAgain(deliveries, store),
-      DemoClosedOrdersOfSpace(fixture, key, id),
-    );
+    creditedGoods = _credited(fixture, key, demoGoodsDeliveryOf(money, () => ledger, now)..follow(store, reversals), store);
     // #4558, #4561; #4623 SO5: the orders deliver too
     seeded =
         (key == DemoSpaceKey.home
@@ -248,6 +240,18 @@ class DemoStock {
               money.onConsumedGoods = (c) => unawaited(take(c));
             });
     demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
+  }
+
+  /// What the credit notes of the business [key] bring back from the [deliveries] that took it out of [store].
+  DemoCreditNoteGoods _credited(DemoFixture fixture, DemoSpaceKey key, DemoGoodsDelivery deliveries, DemoDeliveryStore store) {
+    _saysBack(fixture, key, deliveries);
+    return DemoCreditNoteGoods(
+      fixture.space(key).money,
+      ledger,
+      reversals,
+      DemoGoodsGoingAgain(deliveries, store),
+      DemoClosedOrdersOfSpace(fixture, key, id),
+    );
   }
 
   /// Has what a credit note or a return brings back said on the one of the [deliveries] it left with, to a linked customer

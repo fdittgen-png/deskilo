@@ -14907,17 +14907,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return 'Mark credit note $number as erroneous? This cannot be undone.';
+  }
+
+  @override
   String get creditVoidGoodsAgain =>
       'What stays here can be sent again or credited anew.';
 
   @override
-  String get creditVoidGoodsCreditOnly =>
-      'These goods can only be credited anew.';
-
-  @override
-  String creditVoidGoodsCreditOnlyOf(String goods) {
-    return 'Can only be credited anew: $goods.';
-  }
+  String get creditVoidGoodsCreditOnly => 'Can only be credited anew.';
 
   @override
   String get creditVoidGoodsGone => 'Went out again';
@@ -14939,6 +14938,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String creditVoidGoodsPlace(String place) {
     return 'Place: $place';
   }
+
+  @override
+  String get creditVoided => 'Credit note marked as erroneous.';
 
   @override
   String get customerAddressAdd => 'New address';

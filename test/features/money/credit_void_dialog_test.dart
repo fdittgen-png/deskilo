@@ -102,6 +102,16 @@ bool _ready(WidgetTester tester) =>
 /// What stands below the lines.
 String _hint(WidgetTester tester) => tester.widget<Text>(find.byKey(const ValueKey('invoice-void-goods-hint'))).data!;
 
+/// Checks that [words] stand at the line [id] itself: below its place and above its answers.
+void _hintBelow(WidgetTester tester, String id, String words) {
+  final hint = find.byKey(ValueKey('invoice-void-goods-$id-note'));
+  expect(tester.widget<Text>(hint).data, words);
+  final place = find.byKey(ValueKey('invoice-void-goods-$id-place'));
+  expect(tester.getTopLeft(hint).dy, greaterThanOrEqualTo(tester.getBottomLeft(place).dy));
+  expect(tester.getTopLeft(hint).dy - tester.getBottomLeft(place).dy, lessThan(16));
+  expect(tester.getBottomLeft(hint).dy, lessThanOrEqualTo(tester.getTopLeft(find.byKey(ValueKey('invoice-void-goods-$id-here'))).dy));
+}
+
 /// Presses what carries [key].
 Future<void> _tap(WidgetTester tester, String key) async {
   await tester.ensureVisible(find.byKey(ValueKey(key)));
@@ -116,7 +126,9 @@ void main() {
       testWidgets('at $width and text $scale every answer can be given and exactly these are given back', (tester) async {
         final closed = await _open(tester, _Port(_long()), width: width, textScale: scale);
         expect(_ready(tester), isFalse);
-        expect(_hint(tester), contains(_de.creditVoidGoodsOrderClosed('A-2026-0042')));
+        _hintBelow(tester, 'a', _de.creditVoidGoodsOrderClosed('A-2026-0042'));
+        _hintBelow(tester, 'b', _de.creditVoidGoodsCreditOnly);
+        expect(find.byKey(const ValueKey('invoice-void-goods-c-note')), findsNothing);
         for (final id in ['a', 'b', 'c']) {
           await _tap(tester, 'invoice-void-goods-$id-gone');
           await _tap(tester, 'invoice-void-goods-$id-here');
@@ -142,21 +154,30 @@ void main() {
       await _tap(tester, 'invoice-void-goods-$id-gone');
     }
     expect(_ready(tester), isTrue);
-    // everything left again: no order opens and nothing is left to be credited or sent
+    // everything left again: nothing is left to be sent or credited
     expect(_hint(tester), isEmpty);
   });
 
-  testWidgets('what stays can be sent again; what cannot is named', (tester) async {
+  testWidgets('what stays can be sent again; what cannot says so at its own line', (tester) async {
     await _open(tester, _Port([_goods('a'), _goods('b', name: 'Tee', again: false)]));
     expect(_hint(tester), isNot(contains(_de.creditVoidGoodsAgain)));
     await _tap(tester, 'invoice-void-goods-a-here');
     await _tap(tester, 'invoice-void-goods-b-here');
-    expect(_hint(tester), [_de.creditVoidGoodsAgain, _de.creditVoidGoodsCreditOnlyOf('Tee')].join('\n'));
+    expect(_hint(tester), _de.creditVoidGoodsAgain);
+    _hintBelow(tester, 'b', _de.creditVoidGoodsCreditOnly);
+  });
+
+  testWidgets('the question names a credit note, and an invoice where it is one', (tester) async {
+    await _open(tester, _Port(null));
+    expect(find.text(_de.creditVoidConfirm(_note().number)), findsOneWidget);
+    await _tap(tester, 'invoice-void-confirm');
+    await _open(tester, _Port(null), note: soldTo('m-1').copyWith(lines: []));
+    expect(find.text(_de.invoiceVoidConfirm(soldTo('m-1').number)), findsOneWidget);
   });
 
   testWidgets('goods that can only be credited anew say so before the answer', (tester) async {
     await _open(tester, _Port([_goods('a', again: false)]));
-    expect(_hint(tester), contains(_de.creditVoidGoodsCreditOnly));
+    _hintBelow(tester, 'a', _de.creditVoidGoodsCreditOnly);
   });
 
   testWidgets('a list that cannot be read is said, the button waits, and it is read again', (tester) async {

@@ -181,7 +181,7 @@ Future<void> voidInvoiceWithConfirm(
       goods: choice.goods,
       creditGoods: choice.creditGoods,
     ),
-    successText: l10n.invoiceVoided,
+    successText: invoice.creditOfInvoiceId == null ? l10n.invoiceVoided : l10n.creditVoided,
     failureText: l10n.workspaceGenericError,
     refusalText: (r) => invoiceVoidRefusalText(l10n, r, invoice),
   );

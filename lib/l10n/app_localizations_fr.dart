@@ -15058,17 +15058,16 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return 'Marquer l’avoir $number comme erroné ? Cette action est irréversible.';
+  }
+
+  @override
   String get creditVoidGoodsAgain =>
       'Ce qui reste ici peut être renvoyé ou faire l’objet d’un nouvel avoir.';
 
   @override
-  String get creditVoidGoodsCreditOnly =>
-      'Cette marchandise ne peut faire l’objet que d’un nouvel avoir.';
-
-  @override
-  String creditVoidGoodsCreditOnlyOf(String goods) {
-    return 'Seul un nouvel avoir est possible pour : $goods.';
-  }
+  String get creditVoidGoodsCreditOnly => 'Seul un nouvel avoir est possible.';
 
   @override
   String get creditVoidGoodsGone => 'Est repartie';
@@ -15090,6 +15089,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String creditVoidGoodsPlace(String place) {
     return 'Lieu : $place';
   }
+
+  @override
+  String get creditVoided => 'Avoir marqué comme erroné.';
 
   @override
   String get customerAddressAdd => 'Nouvelle adresse';

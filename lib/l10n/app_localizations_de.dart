@@ -15048,17 +15048,16 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return 'Gutschrift $number als fehlerhaft markieren? Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
   String get creditVoidGoodsAgain =>
       'Was hier bleibt, kann erneut versendet oder neu gutgeschrieben werden.';
 
   @override
-  String get creditVoidGoodsCreditOnly =>
-      'Diese Ware kann nur neu gutgeschrieben werden.';
-
-  @override
-  String creditVoidGoodsCreditOnlyOf(String goods) {
-    return 'Kann nur neu gutgeschrieben werden: $goods.';
-  }
+  String get creditVoidGoodsCreditOnly => 'Kann nur neu gutgeschrieben werden.';
 
   @override
   String get creditVoidGoodsGone => 'Ging wieder hinaus';
@@ -15080,6 +15079,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String creditVoidGoodsPlace(String place) {
     return 'Ort: $place';
   }
+
+  @override
+  String get creditVoided => 'Gutschrift als fehlerhaft markiert.';
 
   @override
   String get customerAddressAdd => 'Neue Adresse';

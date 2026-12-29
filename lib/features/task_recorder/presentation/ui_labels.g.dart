@@ -5094,6 +5094,7 @@ Map<String, _Getter> _part7() => {
   'creditOffEntry': (l) => l.creditOffEntry,
   'creditRefusedApproval': (l) => l.creditRefusedApproval,
   'creditRefusedPlace': (l) => l.creditRefusedPlace,
+  'creditVoided': (l) => l.creditVoided,
   'customerAddressCountryUnknown': (l) => l.customerAddressCountryUnknown,
   'customerAddressNewTitle': (l) => l.customerAddressNewTitle,
   'customerPageStory': (l) => l.customerPageStory,

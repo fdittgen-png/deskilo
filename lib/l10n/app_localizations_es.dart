@@ -14991,17 +14991,17 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return '¿Marcar la factura rectificativa $number como errónea? Esta acción no se puede deshacer.';
+  }
+
+  @override
   String get creditVoidGoodsAgain =>
       'Lo que se queda aquí puede enviarse de nuevo o incluirse en una nueva factura rectificativa.';
 
   @override
   String get creditVoidGoodsCreditOnly =>
-      'Esta mercancía solo puede incluirse en una nueva factura rectificativa.';
-
-  @override
-  String creditVoidGoodsCreditOnlyOf(String goods) {
-    return 'Solo puede incluirse en una nueva factura rectificativa: $goods.';
-  }
+      'Solo puede incluirse en una nueva factura rectificativa.';
 
   @override
   String get creditVoidGoodsGone => 'Volvió a salir';
@@ -15023,6 +15023,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String creditVoidGoodsPlace(String place) {
     return 'Lugar: $place';
   }
+
+  @override
+  String get creditVoided => 'Factura rectificativa marcada como errónea.';
 
   @override
   String get customerAddressAdd => 'Nueva dirección';
