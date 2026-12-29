@@ -206,7 +206,7 @@ class DemoStockReorder implements StockReorder {
     final item = point['item_id'] as String? ?? old?.itemId;
     final variant = point.containsKey('variant_id') ? point['variant_id'] as String? : old?.variantId;
     final site = point['site_id'] as String? ?? old?.siteId;
-    if (item == null || !DemoStockLedger.items.any((i) => i.id == item)) {
+    if (item == null || _ledger.itemOf(item) == null) {
       throw const StockConfigRefused('item_id', StockRefusal.itemForeign);
     }
     final places = await _config.places(_workspaceId);
@@ -223,7 +223,7 @@ class DemoStockReorder implements StockReorder {
     if (workspaceId != _workspaceId || (siteId != null && siteId != DemoStockPlace.main)) return const [];
     final rows = <StockLowRow>[];
     for (final p in _points.values) {
-      final item = DemoStockLedger.items.where((i) => i.id == p.itemId).firstOrNull;
+      final item = _ledger.itemOf(p.itemId);
       if (item == null || !p.active || p.variantId != null || p.siteId != DemoStockPlace.main) continue;
       final held = _ledger.core.heldInSite(item.id, DemoStockPlace.main);
       final shared = _points.values.where((o) => o.active && o.itemId == p.itemId).length > 1;
