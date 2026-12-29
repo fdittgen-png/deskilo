@@ -219,9 +219,9 @@ class FakeItemConfig implements StockConfigCommands {
   StockConfigFailure? failWith;
   final savedItems = <(StockItemConfig, String)>[];
 
-  /// No item of this fake has a home place.
+  /// The home place of the wine, which the registry shows as well.
   @override
-  Future<StockHomes> homes(String workspaceId, List<String> itemIds) async => (items: const <String, String>{}, variants: const <String, String>{});
+  Future<StockHomes> homes(String workspaceId, List<String> itemIds) async => (items: {if (itemIds.contains('i-Wine')) 'i-Wine': 'p-S4'}, variants: const <String, String>{});
 
   /// #4546 -- the unit blocks saved, by request.
   final savedUnits = <(ItemUnitsChange, String)>[];

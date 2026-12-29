@@ -17208,7 +17208,6 @@
   "itemCompositionWasteOnTop": "{quantity}, più {percent} di scarto",
   "itemCompositionWhole": "Tutto l'articolo",
   "itemGroupAssignNone": "Nessun gruppo",
-  "itemGroupAssignTitle": "Gruppo di {item}",
   "itemGroupClose": "Chiudi",
   "itemGroupConfirm": "Controlli cosa raggiunge, poi salvi di nuovo per applicarla.",
   "itemGroupCountEvery": "Conta ogni (giorni)",
@@ -17253,9 +17252,6 @@
     "description": "#4361 G12 finance parameters of an item group"
   },
   "itemGroupMinAge": "Età minima per una vendita",
-  "itemGroupMove": "Sposta",
-  "itemGroupMoveReaches": "{count, plural, one{Spostarlo cambia 1 impostazione.} other{Spostarlo cambia {count} impostazioni.}}",
-  "itemGroupMoved": "L’articolo è nel suo nuovo gruppo.",
   "itemGroupName": "Nome",
   "itemGroupNo": "No",
   "itemGroupNoParent": "Livello superiore",
@@ -17370,6 +17366,7 @@
     "description": "#4479 the group sheet: the units are followed live by the items without their own"
   },
   "itemGroupUseGroup": "Usa il valore del gruppo",
+  "itemGroupValuesTitle": "Etichetta e valori del gruppo di {item}",
   "itemGroupYes": "Sì",
   "itemGroupsAdd": "Aggiungi un gruppo",
   "itemGroupsEmpty": "Ancora nessun gruppo. Un gruppo raccoglie impostazioni che i suoi articoli condividono.",
@@ -34753,15 +34750,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditItemTitle": "Impostazioni di magazzino di {item}",
-  "@stockEditItemTitle": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    },
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditNoRight": "Il ruolo consente di vedere il magazzino ma non di modificarlo.",
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
@@ -34798,10 +34786,6 @@
   "@stockEditStale": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditStockable": "Tenuto a magazzino",
-  "@stockEditStockable": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditTracking": "Tracciamento",
   "@stockEditTracking": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
@@ -34818,22 +34802,9 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
-  "stockEditUnitGroup": "Gruppo: {unit}",
-  "@stockEditUnitGroup": {
-    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "stockEditUnitName": "Unità di confezione",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUnitNone": "Nessuna: l'unità della giacenza",
-  "@stockEditUnitNone": {
-    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Prezzo di uno",
   "@stockEditUnitPrice": {
@@ -34847,17 +34818,9 @@
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditUnitsNotSaved": "L'articolo è stato salvato, ma le sue unità non sono state modificate.",
-  "@stockEditUnitsNotSaved": {
-    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
-  },
   "stockEditUnitsTitle": "Unità di confezione",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUseGroupUnit": "Usi quella del gruppo",
-  "@stockEditUseGroupUnit": {
-    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Non c’è ancora nulla in magazzino.",
   "stockEmptyFiltered": "Nulla corrisponde a questi filtri.",
@@ -34968,11 +34931,10 @@
   "stockItemCodeTakenBy": "«{name}» ha già questo codice.",
   "stockItemEditDetails": "Modifica l’articolo",
   "stockItemEditGroup": "Modifica il gruppo",
+  "stockItemEditGroupValues": "Etichetta e valori del gruppo",
   "stockItemEditHome": "Modifica l’ubicazione abituale",
-  "stockItemEditSettings": "Modifica unità, codici e tracciamento",
   "stockItemEditSuppliers": "Modifica gli articoli del fornitore",
   "stockItemEditTags": "Modifica i tag",
-  "stockItemEditVariants": "Modifica le varianti",
   "stockItemFactBarcode": "Codice a barre",
   "stockItemFactCost": "Ultimo costo noto",
   "stockItemFactVat": "IVA",
@@ -35011,6 +34973,7 @@
   "stockItemPartHome": "ubicazione",
   "stockItemPartItem": "il nuovo articolo",
   "stockItemPartOnSale": "la messa in vendita",
+  "stockItemPartPurchaseUnit": "unità di acquisto",
   "stockItemPartSaleUnit": "unità di vendita",
   "stockItemPartService": "nome, prezzo, aliquota IVA e descrizione",
   "stockItemPartSettings": "unità, codice a barre e se si vende o si acquista",
@@ -35023,18 +34986,21 @@
   "stockItemSectionSuppliers": "Articoli del fornitore",
   "stockItemSectionVariants": "Varianti",
   "stockItemSeeWhere": "Tutte le ubicazioni",
-  "stockItemSellInDetails": "Lo attivi nei dettagli dell’articolo, dove viene chiesto il prezzo.",
   "stockItemTrackingStays": "La giacenza si è mossa dal {date}, perciò il tracciamento resta lo stesso.",
   "stockItemUnitStays": "La giacenza si è mossa dal {date}, perciò l’unità resta la stessa.",
+  "stockItemUseChange": "Modifica",
   "stockItemUseComponents": "Fatto di altri articoli",
   "stockItemUseKeep": "Lo tengo a magazzino",
   "stockItemUseLots": "Ha lotti o una data di scadenza",
+  "stockItemUseNoReorder": "Nessun punto di riordino",
   "stockItemUseOffComponents": "Al salvataggio torna un articolo normale, con scorte proprie.",
   "stockItemUseOffKeep": "Al salvataggio non se ne tengono più scorte.",
   "stockItemUseOffLots": "Al salvataggio non si chiedono più lotti e date.",
   "stockItemUseOffPacks": "Al salvataggio le confezioni e i loro codici sono tolti.",
   "stockItemUseOffVariants": "Al salvataggio le taglie e i colori sono tolti. Ciò che ha scorte non si può togliere.",
+  "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
   "stockItemUsePacks": "In scatole o confezioni",
+  "stockItemUseVariantCount": "{count, plural, one{1 taglia o colore} other{{count} taglie o colori}}",
   "stockItemUseVariants": "In taglie o colori",
   "stockItemUsesTitle": "Che cosa ne fa Lei?",
   "stockItemsEmpty": "Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.",
@@ -36352,15 +36318,6 @@
   "stockVariantsNoDimensions": "Aggiungere prima una dimensione, come il colore o la taglia.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockVariantsTitle": "Varianti di {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
   },
   "stockWhenLabel": "Quando",
   "stockWhereIsAway": "Uscito o venuto dall'esterno",

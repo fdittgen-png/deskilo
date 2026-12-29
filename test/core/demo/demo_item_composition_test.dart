@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import '../../features/stock/item_composition_app.dart' show compositionCard, onCard, saveComposition, typeInto;
+import '../../features/stock/item_composition_app.dart' show compositionCard, onCard, typeInto;
 import '../../helpers/demo_journey.dart';
 import '../../helpers/screens/stock_items_app.dart';
 
@@ -68,9 +68,10 @@ void main() {
 
       expect(enough(mugsEach: 1), isNot(enough(mugsEach: 2)), reason: 'the mugs decide, not the beans');
 
-      await tapItemAction(tester, 'item-composition-edit');
+      await tapItemAction(tester, 'stock-item-change-components');
       await typeInto(tester, 'parts[0].quantity', '1');
-      await saveComposition(tester);
+      await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
+      await settleStock(tester);
       expect(onCard(enough(mugsEach: 1)), findsOneWidget);
     });
   }

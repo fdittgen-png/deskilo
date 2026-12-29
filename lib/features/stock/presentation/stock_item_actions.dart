@@ -11,6 +11,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/navigation/routes.dart';
+import '../../../core/realtime/saved_to.dart';
 import '../../money/domain/service_item.dart';
 import '../../money/presentation/widgets/service_sheet.dart';
 import '../../workspace/domain/workspace_feature.dart';
@@ -21,13 +22,12 @@ import '../domain/stock_registry.dart';
 import '../domain/stock_tags.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
-import 'item_group_assign_dialog.dart';
+import 'item_group_values_dialog.dart';
 import 'stock_home_sheet.dart';
-import 'stock_item_editor.dart';
+import 'stock_item_form_at.dart' show StockItemFormPlace;
 import 'stock_item_form_open.dart';
 import 'stock_mapping_editor.dart';
 import 'stock_tags_dialog.dart';
-import 'stock_variants_editor.dart';
 
 /// Reads the registry again, from its first page: the list and the item's page show what was saved.
 void _reloadStockRegistry(WidgetRef ref) =>
@@ -40,7 +40,6 @@ enum StockItemActionKind {
   home,
   group,
   tags,
-  settings,
   variants,
   suppliers,
 }
@@ -56,7 +55,6 @@ ValueKey<String> stockItemActionKey(
   StockItemActionKind.home => ValueKey('stock-home-${row.key}'),
   StockItemActionKind.group => ValueKey('stock-item-group-${row.itemId}'),
   StockItemActionKind.tags => ValueKey('stock-tags-${row.itemId}'),
-  StockItemActionKind.settings => ValueKey('stock-edit-item-${row.itemId}'),
   StockItemActionKind.variants => ValueKey('stock-edit-variants-${row.itemId}'),
   StockItemActionKind.suppliers => ValueKey(
     'stock-edit-mappings-${row.itemId}',
@@ -189,10 +187,6 @@ class StockItemActions {
           word: l10n.stockTagsOpen,
           label: l10n.stockTagsOpen,
         ), () => editTags(row)),
-      action(StockItemActionKind.settings, Icons.tune, (
-        word: l10n.settingsTitle,
-        label: l10n.stockSettingsTitle,
-      ), () => editSettings(row)),
       action(StockItemActionKind.variants, Icons.style_outlined, (
         word: l10n.stockItemSectionVariants,
         label: l10n.stockItemSectionVariants,
@@ -206,27 +200,32 @@ class StockItemActions {
 
   /// The item in the form for goods. What only its service holds (category, promotion, the public page) is one step
   /// further, in the service editor.
-  Future<void> editDetails(ServiceItem service) async {
-    await StockItemForms.openItem(
+  Future<void> editDetails(ServiceItem service) => editAt(service.id);
+
+  /// The item in the form for goods, opened at the place [at]. What the item's page says of it is read again.
+  Future<void> editAt(String itemId, [StockItemFormPlace? at]) async {
+    final saved = await StockItemForms.openItem(
       context,
       ref,
       workspaceId: workspaceId,
-      itemId: service.id,
+      itemId: itemId,
+      at: at,
       onServiceSettings: () => ServiceEditor.openBesideGoods(
         context,
         ref,
         workspaceId: workspaceId,
-        serviceId: service.id,
+        serviceId: itemId,
       ),
     );
-    if (context.mounted) _reloadStockRegistry(ref);
+    if (saved && context.mounted) await savedTo(ref, const ['item_codes', 'item_compositions']);
   }
 
   /// The page of the opening stock, at the item of [row]. What it books it reads again itself.
   Future<void> enterOpening(StockRegistryRow row) => context.push<void>(Routes.stockOpeningAt(row.itemId));
 
-  /// The home place of [row]: the item, or one of its variants.
+  /// The home place of [row]: of an item in its form, of one size in the small sheet, which the form has no field for.
   Future<void> editHome(StockRegistryRow row) async {
+    if (row.variantId == null) return editAt(row.itemId, StockItemFormPlace.keep);
     final saved = await showStockHomeSheet(
       context,
       ref.read(stockRegistryProvider),
@@ -241,43 +240,19 @@ class StockItemActions {
     if (saved && context.mounted) _reloadStockRegistry(ref);
   }
 
-  /// The units, codes and tracking of the item.
-  Future<void> editSettings(StockRegistryRow row) async {
-    final saved = await showStockItemEditor(
-      context,
-      ref.read(stockConfigCommandsProvider),
-      workspaceId: workspaceId,
-      itemId: row.itemId,
-      itemName: nameOf(row),
-      options: (
-        lots: ref
-            .read(enabledFeaturesSyncProvider)
-            .contains(WorkspaceFeature.stockLots),
-        keep: false,
-        groups: itemGroupsIfOn(ref),
-      ),
-    );
-    if (saved && context.mounted) _reloadStockRegistry(ref);
-  }
+  /// The item in the form for goods, at its group.
+  Future<void> editGroup(StockRegistryRow row) => editAt(row.itemId, StockItemFormPlace.group);
 
-  /// The group the item is in; its name is read again.
-  Future<void> editGroup(StockRegistryRow row) async {
-    await showItemGroupAssign(
+  /// What the item takes from its group and its form has no field for: tag, label format, units with factor and price.
+  Future<void> editGroupValues(StockRegistryRow row) async {
+    await showItemGroupValues(
       context,
       workspaceId: workspaceId,
       itemId: row.itemId,
       itemName: nameOf(row),
     );
-    if (!context.mounted) return;
-    // The dialog may have made the group it moved the item to.
-    ref
-      ..invalidate(stockItemGroupListProvider(workspaceId))
-      ..invalidate(
-        stockItemGroupNameProvider((
-          workspaceId: workspaceId,
-          itemId: row.itemId,
-        )),
-      );
+    // each change there is a save of its own, and the page says where a value comes from
+    if (context.mounted) await savedTo(ref, const ['item_codes']);
   }
 
   /// The tags bound to the item.
@@ -288,21 +263,8 @@ class StockItemActions {
     name: nameOf(row),
   );
 
-  /// The item's variants; they and the registry are read again.
-  Future<void> editVariants(StockRegistryRow row) async {
-    final saved = await showStockVariantsEditor(
-      context,
-      ref.read(stockConfigCommandsProvider),
-      workspaceId: workspaceId,
-      itemId: row.itemId,
-      itemName: nameOf(row),
-    );
-    if (!saved || !context.mounted) return;
-    ref.invalidate(
-      stockItemVariantsProvider((workspaceId: workspaceId, itemId: row.itemId)),
-    );
-    _reloadStockRegistry(ref);
-  }
+  /// The item in the form for goods, at its sizes and colours.
+  Future<void> editVariants(StockRegistryRow row) => editAt(row.itemId, StockItemFormPlace.variants);
 
   /// The supplier articles that name the item; each save reads them again for the item's page too.
   Future<void> editSuppliers(StockRegistryRow row) =>

@@ -9,7 +9,7 @@ import 'stock_item_more.dart';
 /// The parts an item is saved in, in the order they are sent.
 ///
 /// An item with further parts goes on sale with [onSale], after everything else: nothing unfinished is ever sold.
-enum StockItemPart { item, group, groupValues, service, variants, settings, saleUnit, home, components, onSale }
+enum StockItemPart { item, group, groupValues, service, variants, settings, saleUnit, purchaseUnit, home, components, onSale }
 
 /// What the form of an item holds, as it is saved.
 class StockItemValues {
@@ -22,6 +22,7 @@ class StockItemValues {
     this.home,
     this.description = '',
     this.saleUnit = '',
+    this.purchaseUnit = '',
     this.sellable = true,
     this.purchasable = true,
     this.more,
@@ -46,6 +47,9 @@ class StockItemValues {
   /// The unit it is sold in by its own choice; empty while it follows its group's or the unit it is counted in.
   final String saleUnit;
 
+  /// The unit it is bought in by its own choice; empty while it follows its group's or the unit it is counted in.
+  final String purchaseUnit;
+
   /// Whether it is offered where something is sold.
   final bool sellable;
 
@@ -58,7 +62,7 @@ class StockItemValues {
   /// Whether a new item is made in more than one command.
   bool get _inParts => !(more?.isEmpty ?? true);
 
-  /// What one command makes of a new item: everything but the description and the sale unit.
+  /// What one command makes of a new item: everything but the description and the units it is sold and bought in.
   NewStockItemDraft get draft => NewStockItemDraft(
     name: name,
     priceCents: sellable ? priceCents : null, // the server keeps it only for an item that is sold at once
@@ -81,6 +85,7 @@ class StockItemValues {
     sellable: sellable,
     purchasable: purchasable,
     saleUnit: saleUnit,
+    purchaseUnit: purchaseUnit,
     home: home,
     more: more,
   );
@@ -111,6 +116,7 @@ class StockItemValues {
     if (_otherVariants(stored)) StockItemPart.variants,
     if (saleLast(stored) ? _otherSettingsButSale(stored) : _otherSettings(stored) && (sellable || !stored.sellable)) StockItemPart.settings,
     if (saleUnit != stored.saleUnit) StockItemPart.saleUnit,
+    if (purchaseUnit != stored.purchaseUnit) StockItemPart.purchaseUnit,
     if (home != stored.home) StockItemPart.home,
     if (_otherComponents(stored)) StockItemPart.components,
     if (saleLast(stored)) StockItemPart.onSale,
@@ -140,7 +146,7 @@ class StockItemValues {
   /// These values with another word about the sale and other further parts.
   StockItemValues _copy({required bool sellable, required StockItemMore? more}) => StockItemValues(
     name: name, priceCents: priceCents, vatRateId: vatRateId, unit: unit, barcode: barcode, home: home,
-    description: description, saleUnit: saleUnit, sellable: sellable, purchasable: purchasable, more: more,
+    description: description, saleUnit: saleUnit, purchaseUnit: purchaseUnit, sellable: sellable, purchasable: purchasable, more: more,
   );
 
   /// These values with [part] as [other] has it.
@@ -158,6 +164,7 @@ class StockItemValues {
       purchasable: settings.purchasable,
       more: _moreWith(part, other.more),
       saleUnit: part == StockItemPart.saleUnit ? other.saleUnit : saleUnit,
+      purchaseUnit: part == StockItemPart.purchaseUnit ? other.purchaseUnit : purchaseUnit,
       home: part == StockItemPart.home ? other.home : home,
     );
   }

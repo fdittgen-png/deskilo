@@ -77,15 +77,18 @@ class UsesShop extends OneItemServer {
 /// What has the key [key].
 Finder usesKey(String key) => find.byKey(ValueKey(key));
 
+/// The box, a pack this business has among its units.
+const _box = WorkspaceUnit(code: 'box', dimension: UnitDimension.package, factorNum: 1, factorDen: 1);
+
 /// A box of six.
 const usesPack = StockUnitDraft(unit: 'box', factorNum: 6, factorDen: 1);
 /// The size S of the stored item.
 const usesSmall = StockVariant(id: 'v-s', values: {'d-size': 's'}, priceCents: null, active: true, label: 'Size: S');
 
 /// The stored item with a pack, a size and a code on that size.
-StockItemConfig usesStored({int revision = 1, List<StockUnitDraft> units = const [usesPack], DateTime? movedSince}) => StockItemConfig(
+StockItemConfig usesStored({int revision = 1, List<StockUnitDraft> units = const [usesPack], DateTime? movedSince, OwnUnit? ownPurchase}) => StockItemConfig(
   itemId: 'i-1', revision: revision, stockable: true, purchasable: true, sellable: true, inventoryUnit: 'piece', tracking: 'none',
-  shelfLifeDays: null, units: units, codes: const [StockCodeDraft(code: '111', kind: 'own', variantId: 'v-s')], movedSince: movedSince,
+  shelfLifeDays: null, units: units, codes: const [StockCodeDraft(code: '111', kind: 'own', variantId: 'v-s')], movedSince: movedSince, ownPurchase: ownPurchase,
 );
 
 /// The stored item made of [amount] pieces of thread.
@@ -110,7 +113,7 @@ String? usesSource(WidgetTester tester, String parameter) {
 bool usesFollowed(WidgetTester tester) => tester.widget<SwitchListTile>(usesKey('stock-item-use-lots')).value;
 
 /// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT; [homes] are its places.
-Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, String? lastRate, List<StockPlaceConfig> homes = const []}) async {
+Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
   final vat = StockFormRead<StockVatChoice>(() async => rates ?? const []);
   final places = StockFormRead<StockPlaceConfig>(() async => homes);
   await Future.wait([vat.read(), places.read()]);
@@ -119,11 +122,11 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
     shop
       ..group = shop.drinks?.isEmpty ?? true ? null : 'g-drinks'
       ..held = stored
-      ..kept = const [usesSmall];
+      ..kept = sizes;
   }
   final values = stored == null
       ? null
-      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', more: StockItemMore.of(stored, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
+      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', home: home, purchaseUnit: stored.ownPurchase?.unit ?? '', more: StockItemMore.of(stored, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
   var fails = variantsFail;
   final variants = StockFormRead<StockVariant>(() async => fails ? throw StateError('not read') : shop.kept);
   final compositions = StockFormRead<ItemComposition>(() => compositionsOf.compositions('ws-1', 'i-1'));
@@ -144,7 +147,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
             StockItemSave(services: shop, commands: shop, registry: shop, groups: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
             StockItemFormSetup(
               vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', chargesVat: rates != null, lastRate: lastRate,
-              units: [...pickableUnits(builtInUnits, unitsOn: false)],
+              units: pickableUnits(const [...builtInUnits, _box], unitsOn: false),
               uses: StockItemUsesSetup(
                 container: ProviderScope.containerOf(context, listen: false), commands: shop, workspaceId: 'ws-1', lots: lots, components: recipes,
                 dimensions: StockFormRead(() => shop.dimensions('ws-1')), items: StockFormRead(() async => const []),

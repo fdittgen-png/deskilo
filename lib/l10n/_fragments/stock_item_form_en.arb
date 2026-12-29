@@ -69,6 +69,10 @@
   "@stockItemPartSettings": {
     "description": "A part of an item, in the list of what was saved"
   },
+  "stockItemPartPurchaseUnit": "purchase unit",
+  "@stockItemPartPurchaseUnit": {
+    "description": "A part of an item, in the list of what was saved"
+  },
   "stockItemPartSaleUnit": "sale unit",
   "@stockItemPartSaleUnit": {
     "description": "A part of an item, in the list of what was saved"
@@ -115,10 +119,6 @@
   "stockItemCodeCheckHint": "The last digit does not fit the others. Check the code, or save it as it is.",
   "@stockItemCodeCheckHint": {
     "description": "A hint under a barcode of 8, 12, 13 or 14 digits whose check digit is wrong; it can be saved"
-  },
-  "stockItemSellInDetails": "Switch it on in the details of the item, where its price is asked for.",
-  "@stockItemSellInDetails": {
-    "description": "Under the switch \"I sell this\" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price"
   },
   "stockItemUsesTitle": "What do you do with it?",
   "@stockItemUsesTitle": {

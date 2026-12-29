@@ -25,5 +25,10 @@ final stockInvalidations = [
   InvalidationContribution(const ['services'], [stockItemsProvider, stockOpeningOfferProvider]),
   // The list of items shows the barcodes. It starts again at its first page, so not with every change of a service that
   // the change feed tells: whoever makes or removes items names this table too.
-  InvalidationContribution(const ['item_codes'], [stockRegistryWalkProvider]),
+  // So does the form for goods after its save, whose uses, sizes and group stand on the item's page.
+  InvalidationContribution(const ['item_codes'], [
+    stockRegistryWalkProvider, stockItemSettingsProvider, stockItemVariantsProvider, stockItemGroupNameProvider,
+    // a group made since the page was opened has its name there too
+    stockItemGroupListProvider,
+  ]),
 ];
