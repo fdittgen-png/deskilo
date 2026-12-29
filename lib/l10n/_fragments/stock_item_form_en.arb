@@ -302,7 +302,7 @@
   },
   "stockItemReorderNow": "Stored now: {quantity}",
   "@stockItemReorderNow": {
-    "description": "Under the reorder point in the form of an item, after somebody else changed it: the value stored now",
+    "description": "Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted",
     "placeholders": {
       "quantity": {
         "type": "String"

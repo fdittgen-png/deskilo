@@ -106794,7 +106794,7 @@ abstract class AppLocalizations {
   /// **'Use the proposal: {price}'**
   String stockItemPriceUse(String price);
 
-  /// Under the reorder point in the form of an item, after somebody else changed it: the value stored now
+  /// Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted
   ///
   /// In en, this message translates to:
   /// **'Stored now: {quantity}'**

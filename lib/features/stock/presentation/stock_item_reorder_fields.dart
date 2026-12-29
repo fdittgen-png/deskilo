@@ -180,9 +180,9 @@ class StockItemReorderFields extends StatelessWidget {
         for (final s in draft._sites.values) ...[
           const FormGap(),
           if (draft.sites.length > 1) Text(l10n.labelWithValue(l10n.stockReorderPointSite, named[s.id] ?? '–'), style: Theme.of(context).textTheme.titleSmall),
-          _field(context, s, s.point, 'point', l10n.stockReorderPointLevel(draft.unit())),
+          _field(context, s, s.point, l10n.stockReorderPointLevel(draft.unit())),
           const FormGap.small(),
-          _field(context, s, s.value, 'quantity', l10n.stockReorderPointValue),
+          _field(context, s, s.value, l10n.stockReorderPointValue),
         ],
         if (draft.sites.length > 1 && draft.open.isNotEmpty) ...[
           const FormGap(),
@@ -203,8 +203,10 @@ class StockItemReorderFields extends StatelessWidget {
   }
 
   /// The field of [v] at [site] with where its value comes from, and the group's value to take where another one stands there.
-  Widget _field(BuildContext context, _Site site, _Value v, String name, String label) {
+  Widget _field(BuildContext context, _Site site, _Value v, String label) {
     final l10n = context.l10n;
+    final isPoint = v.parameter == ItemGroupParam.reorderPointDefault;
+    final name = isPoint ? 'point' : 'quantity';
     final proposal = draft.proposed(v.parameter);
     final same = proposal != null && v.field.text == proposal.text;
     final now = draft.save.reorder!.points[site.id];
@@ -222,7 +224,7 @@ class StockItemReorderFields extends StatelessWidget {
           label: label,
           suffixText: draft.unit(),
           enabled: enabled,
-          helper: moved && name == 'point' ? l10n.stockItemReorderNow(draft.format.quantity(now.reorderPoint)) : upTo && name == 'quantity' ? l10n.stockReorderPointModeTarget : null,
+          helper: moved && isPoint ? l10n.stockItemReorderNow(draft.format.quantity(now.reorderPoint)) : upTo && !isPoint ? l10n.stockReorderPointModeTarget : null,
           onChanged: (_) => refresh(),
         ),
         if (proposal != null && v.field.text.isNotEmpty)
