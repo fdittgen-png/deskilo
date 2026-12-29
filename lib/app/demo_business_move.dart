@@ -5,6 +5,7 @@
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart';
 
+import '../core/codes/dk_code.dart';
 import '../features/mcp/providers/business_move_providers.dart';
 import '../features/workspace/domain/business_move.dart';
 import '../features/workspace/domain/business_move_people.dart';
@@ -61,7 +62,7 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
   @override
   Future<MoveAnswer> confirm(String code) async {
     confirmed.add(code);
-    return answers[code] ?? const MoveRefused('DKR28', '{"reason": "unknown"}');
+    return answers[code] ?? const MoveRefused(DkCode.dkr28, '{"reason": "unknown"}');
   }
 
   /// Who has come: the owner, one with their code, one without, and one who has not.

@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/ui/async_read_body.dart';
@@ -53,7 +54,7 @@ class _PeopleState extends State<_People> {
     return switch (person.arrival) {
       MoveArrival.waiting => person.paused ? l10n.movePeoplePaused : l10n.movePeopleWaiting,
       MoveArrival.code => l10n.movePeopleCode(day),
-      MoveArrival.you => l10n.movePeopleYou,
+      MoveArrival.you => l10n.seatDayMine,
       MoveArrival.withoutCode => switch (person.room) {
         MoveRoom.live => l10n.movePeopleWithoutLive(day),
         MoveRoom.test => l10n.movePeopleWithoutTest(day),
@@ -70,10 +71,10 @@ class _PeopleState extends State<_People> {
     final others = widget.people.where((p) => p.arrival != MoveArrival.you);
     final withCode = others.where((p) => p.arrival == MoveArrival.code).length;
     final without = others.where((p) => p.arrival == MoveArrival.withoutCode).length;
-    final sought = _sought.trim().toLowerCase();
+    final sought = foldForSearch(_sought.trim());
     final shown = [
       for (final p in widget.people)
-        if (p.name.toLowerCase().contains(sought)) p,
+        if (foldForSearch(p.name).contains(sought)) p,
     ];
     return Column(
       key: const ValueKey('move-people'),

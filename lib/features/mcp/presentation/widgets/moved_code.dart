@@ -14,7 +14,7 @@ import '../../../../core/ui/inline_banner.dart';
 import '../../providers/business_people_providers.dart';
 
 /// The [code] in groups of four, as a person reads and types it.
-String moveCodeInGroups(String code) => [
+String _inGroups(String code) => [
   for (var i = 0; i < code.length; i += 4) code.substring(i, i + 4 > code.length ? code.length : i + 4),
 ].join(' ');
 
@@ -42,7 +42,7 @@ class _MovedCodeState extends ConsumerState<MovedCode> {
       domain: 'instance',
       message: 'own code of the move not read',
       action: () async => code = await ref.read(readMoveCodeProvider)(widget.workspaceId),
-      problem: (error) => knownRefusalText(l10n, error) ?? l10n.workspaceGenericError,
+      problem: (error) => knownRefusalText(l10n, error) ?? l10n.businessMovedCodeFailed,
     );
     if (!mounted) return;
     setState(() {
@@ -82,7 +82,7 @@ class _MovedCodeState extends ConsumerState<MovedCode> {
       spacing: AppSpacing.sm,
       children: [
         SelectableText(
-          moveCodeInGroups(code),
+          _inGroups(code),
           key: const ValueKey('business-moved-code'),
           style: Theme.of(context).textTheme.headlineSmall,
         ),

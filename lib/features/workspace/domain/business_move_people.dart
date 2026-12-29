@@ -57,13 +57,12 @@ enum MoveArrival {
   /// It is the owner who reads.
   you;
 
-  /// The arrival the server calls [name]; an unknown word is a failed read, never "has come".
+  /// The arrival the server calls [name]. A word this app does not know proves nothing, so it reads as without a code.
   static MoveArrival fromWire(String name) => switch (name) {
     'waiting' => waiting,
     'code' => code,
-    'without_code' => withoutCode,
     'you' => you,
-    _ => throw FormatException('business_move_people_v1 names an unknown arrival', name),
+    _ => withoutCode,
   };
 }
 
@@ -107,10 +106,8 @@ MoveRoom? _roomOf(Object? rooms) => switch (rooms) {
 List<MovedPerson>? movedPeopleFromJson(Object? json) {
   final r = JsonReader.of(json, context: 'business_move_people_v1');
   if (!r.boolOr('arrived', fallback: true)) return null;
-  final people = json is Map ? json['people'] : null;
-  if (people is! List) throw const FormatException('business_move_people_v1 told of no people');
   return [
-    for (final one in people)
+    for (final one in r.list('people'))
       if (JsonReader.of(one, context: 'business_move_people_v1') case final p)
         MovedPerson(
           memberId: p.string('member_id'),
@@ -118,7 +115,7 @@ List<MovedPerson>? movedPeopleFromJson(Object? json) {
           arrival: MoveArrival.fromWire(p.string('how')),
           paused: p.stringOrNull('status') == 'paused',
           cameAt: p.dateTimeOrNull('came_at'),
-          room: _roomOf(one is Map ? one['rooms'] : null),
+          room: _roomOf(p.listOrAbsent('rooms')),
         ),
   ];
 }

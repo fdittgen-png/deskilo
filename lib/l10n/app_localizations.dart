@@ -16171,6 +16171,12 @@ abstract class AppLocalizations {
   /// **'Copy the code'**
   String get businessMovedCodeCopy;
 
+  /// Asking for the own code failed for another reason than a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'The code could not be read. Check your connection and try again.'**
+  String get businessMovedCodeFailed;
+
   /// Under the own code: what to do with it. page is the name of the page on the new server.
   ///
   /// In en, this message translates to:
@@ -60147,6 +60153,12 @@ abstract class AppLocalizations {
   /// **'It is confirmed: you are a member of {name} again.'**
   String memberBeforeConfirmed(String name);
 
+  /// Sending the code or opening the business failed, for another reason than a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Check your connection and try again; you can use the same code.'**
+  String get memberBeforeFailed;
+
   /// The field for the code.
   ///
   /// In en, this message translates to:
@@ -62220,13 +62232,13 @@ abstract class AppLocalizations {
   /// How many of the people of the business have come with the code of the old server. The owner is not counted.
   ///
   /// In en, this message translates to:
-  /// **'{came} of {all} have come with their code'**
+  /// **'{came, plural, one{{came}} other{{came}}} of {all, plural, one{{all} person} other{{all} people}} came with their code'**
   String movePeopleCount(int came, int all);
 
   /// Beside the count: how many took their place without a code.
   ///
   /// In en, this message translates to:
-  /// **'{count} without a code'**
+  /// **'{count, plural, one{{count} person} other{{count} people}} without a code'**
   String movePeopleCountWithout(int count);
 
   /// A person of whom no name is known.
@@ -62294,12 +62306,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Came on {date} without a code, in the test room'**
   String movePeopleWithoutTest(String date);
-
-  /// The owner who reads the list.
-  ///
-  /// In en, this message translates to:
-  /// **'You'**
-  String get movePeopleYou;
 
   /// In movedValueSentence: whether the item is active.
   ///

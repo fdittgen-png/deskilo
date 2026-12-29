@@ -14405,6 +14405,10 @@
   "@businessMovedCodeCopy": {
     "description": "The button that copies the own code."
   },
+  "businessMovedCodeFailed": "The code could not be read. Check your connection and try again.",
+  "@businessMovedCodeFailed": {
+    "description": "Asking for the own code failed for another reason than a refusal."
+  },
   "businessMovedCodeMeans": "With this code the new server knows that it is you. Sign in there, open \"{page}\" and type it.",
   "@businessMovedCodeMeans": {
     "description": "Under the own code: what to do with it. page is the name of the page on the new server.",
@@ -52343,6 +52347,10 @@
       }
     }
   },
+  "memberBeforeFailed": "That did not work. Check your connection and try again; you can use the same code.",
+  "@memberBeforeFailed": {
+    "description": "Sending the code or opening the business failed, for another reason than a refusal."
+  },
   "memberBeforeField": "Code of the old server",
   "@memberBeforeField": {
     "description": "The field for the code."
@@ -54171,7 +54179,7 @@
       }
     }
   },
-  "movePeopleCount": "{came} of {all} have come with their code",
+  "movePeopleCount": "{came, plural, one{{came}} other{{came}}} of {all, plural, one{{all} person} other{{all} people}} came with their code",
   "@movePeopleCount": {
     "description": "How many of the people of the business have come with the code of the old server. The owner is not counted.",
     "placeholders": {
@@ -54183,7 +54191,7 @@
       }
     }
   },
-  "movePeopleCountWithout": "{count} without a code",
+  "movePeopleCountWithout": "{count, plural, one{{count} person} other{{count} people}} without a code",
   "@movePeopleCountWithout": {
     "description": "Beside the count: how many took their place without a code.",
     "placeholders": {
@@ -54255,10 +54263,6 @@
         "type": "String"
       }
     }
-  },
-  "movePeopleYou": "You",
-  "@movePeopleYou": {
-    "description": "The owner who reads the list."
   },
   "movedValueActive": "{on, select, yes{active} other{not active}}",
   "@movedValueActive": {

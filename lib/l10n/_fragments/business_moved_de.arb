@@ -24,8 +24,8 @@
   "memberBeforeWaits": "Der Betrieb muss Sie noch aufnehmen. Bis dahin warten Sie hier wie vor dem Umzug.",
   "memberBeforeOpen": "Öffnen",
   "movePeopleTitle": "Wer gekommen ist",
-  "movePeopleCount": "{came} von {all} sind mit ihrem Code gekommen",
-  "movePeopleCountWithout": "{count} ohne Code",
+  "movePeopleCount": "{came, plural, one{{came}} other{{came}}} von {all, plural, one{{all} Person} other{{all} Personen}} mit ihrem Code gekommen",
+  "movePeopleCountWithout": "{count, plural, one{{count} Person} other{{count} Personen}} ohne Code",
   "movePeopleSearch": "Nach Namen suchen",
   "movePeopleNone": "Niemand heißt so.",
   "movePeopleWaiting": "Noch nicht gekommen",
@@ -36,6 +36,7 @@
   "movePeopleWithoutTest": "Gekommen am {date}, ohne Code, im Testraum",
   "movePeopleWithoutBoth": "Gekommen am {date}, ohne Code, in beiden Räumen",
   "movePeopleWithoutMeans": "Ohne Code beweist nichts, dass es dieselbe Person ist wie auf dem alten Server. Fragen Sie nach.",
-  "movePeopleYou": "Sie",
-  "movePeopleNameless": "Ohne Namen"
+  "movePeopleNameless": "Ohne Namen",
+  "businessMovedCodeFailed": "Der Code ließ sich nicht lesen. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal.",
+  "memberBeforeFailed": "Das hat nicht geklappt. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal; derselbe Code gilt weiter."
 }

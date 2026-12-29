@@ -24,8 +24,8 @@
   "memberBeforeWaits": "L’attività deve ancora ammetterla. Fino ad allora attende qui come prima del trasferimento.",
   "memberBeforeOpen": "Apri",
   "movePeopleTitle": "Chi è arrivato",
-  "movePeopleCount": "Sono arrivati con il codice {came} su {all}",
-  "movePeopleCountWithout": "{count} senza codice",
+  "movePeopleCount": "Con il loro codice: {came, plural, one{{came}} other{{came}}} su {all, plural, one{{all} persona} other{{all} persone}}",
+  "movePeopleCountWithout": "{count, plural, one{{count} persona} other{{count} persone}} senza codice",
   "movePeopleSearch": "Cerca per nome",
   "movePeopleNone": "Nessuno ha questo nome.",
   "movePeopleWaiting": "Non è ancora arrivato",
@@ -36,6 +36,7 @@
   "movePeopleWithoutTest": "Arrivato il {date} senza codice, nello spazio di prova",
   "movePeopleWithoutBoth": "Arrivato il {date} senza codice, in entrambi gli spazi",
   "movePeopleWithoutMeans": "Senza codice nulla prova che sia la stessa persona del vecchio server. Glielo chieda.",
-  "movePeopleYou": "Lei",
-  "movePeopleNameless": "Senza nome"
+  "movePeopleNameless": "Senza nome",
+  "businessMovedCodeFailed": "Non è stato possibile leggere il codice. Controlli la connessione e riprovi.",
+  "memberBeforeFailed": "Non ha funzionato. Controlli la connessione e riprovi; lo stesso codice resta valido."
 }

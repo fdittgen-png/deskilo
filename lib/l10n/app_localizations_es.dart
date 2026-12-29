@@ -10951,6 +10951,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get businessMovedCodeCopy => 'Copiar el código';
 
   @override
+  String get businessMovedCodeFailed =>
+      'No se pudo leer el código. Compruebe su conexión e inténtelo de nuevo.';
+
+  @override
   String businessMovedCodeMeans(String page) {
     return 'Con este código el nuevo servidor sabe que es usted. Inicie sesión allí, abra «$page» y escríbalo.';
   }
@@ -39546,6 +39550,10 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get memberBeforeFailed =>
+      'No ha funcionado. Compruebe su conexión e inténtelo de nuevo; el mismo código sigue siendo válido.';
+
+  @override
   String get memberBeforeField => 'Código del servidor anterior';
 
   @override
@@ -40906,12 +40914,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String movePeopleCount(int came, int all) {
-    return 'Han venido $came de $all con su código';
+    String _temp0 = intl.Intl.pluralLogic(
+      came,
+      locale: localeName,
+      other: '$came',
+      one: '$came',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      all,
+      locale: localeName,
+      other: '$all personas',
+      one: '$all persona',
+    );
+    return 'Con su código: $_temp0 de $_temp1';
   }
 
   @override
   String movePeopleCountWithout(int count) {
-    return '$count sin código';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count personas',
+      one: '$count persona',
+    );
+    return '$_temp0 sin código';
   }
 
   @override
@@ -40956,9 +40982,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String movePeopleWithoutTest(String date) {
     return 'Vino el $date sin código, en el espacio de prueba';
   }
-
-  @override
-  String get movePeopleYou => 'Usted';
 
   @override
   String movedValueActive(String on) {

@@ -10885,6 +10885,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get businessMovedCodeCopy => 'Copy the code';
 
   @override
+  String get businessMovedCodeFailed =>
+      'The code could not be read. Check your connection and try again.';
+
+  @override
   String businessMovedCodeMeans(String page) {
     return 'With this code the new server knows that it is you. Sign in there, open \"$page\" and type it.';
   }
@@ -39282,6 +39286,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get memberBeforeFailed =>
+      'That did not work. Check your connection and try again; you can use the same code.';
+
+  @override
   String get memberBeforeField => 'Code of the old server';
 
   @override
@@ -40637,12 +40645,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String movePeopleCount(int came, int all) {
-    return '$came of $all have come with their code';
+    String _temp0 = intl.Intl.pluralLogic(
+      came,
+      locale: localeName,
+      other: '$came',
+      one: '$came',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      all,
+      locale: localeName,
+      other: '$all people',
+      one: '$all person',
+    );
+    return '$_temp0 of $_temp1 came with their code';
   }
 
   @override
   String movePeopleCountWithout(int count) {
-    return '$count without a code';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '$count person',
+    );
+    return '$_temp0 without a code';
   }
 
   @override
@@ -40687,9 +40713,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String movePeopleWithoutTest(String date) {
     return 'Came on $date without a code, in the test room';
   }
-
-  @override
-  String get movePeopleYou => 'You';
 
   @override
   String movedValueActive(String on) {

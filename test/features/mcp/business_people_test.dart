@@ -9,6 +9,7 @@ import 'package:deskilo/app/demo_business_move.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/backend/backend_endpoint.dart';
 import 'package:deskilo/core/backend/backend_uri.dart';
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/mcp/presentation/business_move_screen.dart';
@@ -69,11 +70,11 @@ void main() {
   test('a yes, a refusal and the list are read as the server writes them', () {
     final yes = MoveAnswer.fromJson(jsonDecode('{"confirmed": true, "workspace_id": "w", "name": "Nord", "status": "pending"}'));
     expect(yes, isA<MoveConfirmed>().having((c) => c.waits, 'waits', true));
-    expect(MoveAnswer.fromJson(jsonDecode('{"refused": "DKR28", "reason": "unknown"}')), isA<MoveRefused>());
+    expect(MoveAnswer.fromJson(jsonDecode('{"refused": "${DkCode.dkr28}", "reason": "unknown"}')), isA<MoveRefused>());
     expect(movedPeopleFromJson(jsonDecode('{"arrived": false, "people": []}')), isNull);
     final people = movedPeopleFromJson(jsonDecode('{"arrived": true, "people": [{"member_id": "m", "name": "Anna", "how": "without_code", "rooms": ["test"], "status": "active"}]}'));
     expect(people!.single.room, MoveRoom.test);
-    expect(() => MoveArrival.fromWire('else'), throwsFormatException);
+    expect(MoveArrival.fromWire('else'), MoveArrival.withoutCode, reason: 'an unknown word proves nothing');
   });
 
   test('the way to the new server is kept for that server alone, and is no invitation', () async {
@@ -100,11 +101,11 @@ void main() {
   testWidgets('a paused person and one without a code read why, and can ask again', (tester) async {
     final server = FakeBusinessMoveRepository()
       ..gone = _moved
-      ..noCode = const PostgrestException(message: 'no', code: 'DKR34', details: '{"reason": "paused"}');
+      ..noCode = const PostgrestException(message: 'no', code: DkCode.dkr34, details: '{"reason": "paused"}');
     await _open(tester, const BusinessMovedScreen(), server);
     await _press(tester, _key('business-moved-code-show'));
     expect(find.textContaining('paused'), findsOneWidget);
-    server.noCode = const PostgrestException(message: 'no', code: 'DKR33', details: '{"reason": "no_code"}');
+    server.noCode = const PostgrestException(message: 'no', code: DkCode.dkr33, details: '{"reason": "no_code"}');
     await _press(tester, _key('business-moved-code-show'));
     expect(find.textContaining('no code for you'), findsOneWidget);
     server.noCode = null;
@@ -146,9 +147,9 @@ void main() {
   testWidgets('each refusal of a code is a sentence, a wrong one with how they are counted, and the next try goes through', (tester) async {
     final server = FakeBusinessMoveRepository()
       ..answers = {
-        'used': const MoveRefused('DKR29', '{"reason": "used", "day": "2026-12-03"}'),
-        'rests': const MoveRefused('DKR31', '{"reason": "arrived"}'),
-        'member': const MoveRefused('DKR30', '{"reason": "member_already"}'),
+        'used': const MoveRefused(DkCode.dkr29, '{"reason": "used", "day": "2026-12-03"}'),
+        'rests': const MoveRefused(DkCode.dkr31, '{"reason": "arrived"}'),
+        'member': const MoveRefused(DkCode.dkr30, '{"reason": "member_already"}'),
         'mine': const MoveConfirmed(workspaceId: 'w', name: 'Nord', waits: true),
       };
     await _open(tester, const MemberBeforeScreen(), server);
@@ -171,8 +172,8 @@ void main() {
 
   testWidgets('the owner reads who came with a code, who without, and who has not come', (tester) async {
     await _open(tester, const BusinessMoveScreen(), FakeBusinessMoveRepository());
-    expect(tester.widget<Text>(_key('move-people-count')).data, '1 of 3 have come with their code');
-    expect(tester.widget<Text>(_key('move-people-without')).data, '1 without a code');
+    expect(tester.widget<Text>(_key('move-people-count')).data, '1 of 3 people came with their code');
+    expect(tester.widget<Text>(_key('move-people-without')).data, '1 person without a code');
     expect(find.textContaining('without a code, in the live room'), findsOneWidget);
     expect(find.text('Has not come yet'), findsOneWidget);
     await tester.enterText(_key('move-people-search'), 'marta');

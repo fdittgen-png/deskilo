@@ -36,6 +36,9 @@ class _MemberBeforeScreenState extends ConsumerState<MemberBeforeScreen> {
   final _code = TextEditingController();
   MoveConfirmed? _confirmed;
   String? _problem;
+
+  /// Whether the last code was a wrong one: then the page says how they are counted.
+  bool _wrong = false;
   bool _busy = false;
 
   @override
@@ -44,10 +47,9 @@ class _MemberBeforeScreenState extends ConsumerState<MemberBeforeScreen> {
     super.dispose();
   }
 
-  /// What a refused code means for the person, and after a wrong one how they are counted.
+  /// What a refused code means for the person.
   String _refusal(AppLocalizations l10n, MoveRefused refused) {
-    final said = moveCodeRefusalText(l10n, refused.code, refused.details) ?? l10n.workspaceGenericError;
-    return refused.code == DkCode.dkr28 ? '$said ${l10n.memberBeforeTries}' : said;
+    return moveCodeRefusalText(l10n, refused.code, refused.details) ?? l10n.memberBeforeFailed;
   }
 
   /// Sends the code and shows the answer.
@@ -57,13 +59,14 @@ class _MemberBeforeScreenState extends ConsumerState<MemberBeforeScreen> {
     setState(() {
       _busy = true;
       _problem = null;
+      _wrong = false;
     });
     MoveAnswer? answer;
     final failed = await guardSave(
       domain: 'workspace',
       message: 'code of the old server not confirmed',
       action: () async => answer = await ref.read(confirmMoveCodeProvider)(_code.text.trim()),
-      problem: (_) => l10n.workspaceGenericError,
+      problem: (_) => l10n.memberBeforeFailed,
     );
     if (!mounted) return;
     setState(() {
@@ -74,6 +77,7 @@ class _MemberBeforeScreenState extends ConsumerState<MemberBeforeScreen> {
           _code.clear();
         case final MoveRefused refused:
           _problem = _refusal(l10n, refused);
+          _wrong = refused.code == DkCode.dkr28;
         case null:
           _problem = failed;
       }
@@ -92,7 +96,7 @@ class _MemberBeforeScreenState extends ConsumerState<MemberBeforeScreen> {
     if (!mounted) return;
     setState(() {
       _busy = false;
-      if (!opened) _problem = l10n.workspaceGenericError;
+      if (!opened) _problem = l10n.memberBeforeFailed;
     });
   }
 
@@ -118,6 +122,7 @@ class _MemberBeforeScreenState extends ConsumerState<MemberBeforeScreen> {
                     liveRegion: true,
                     child: InlineBanner(key: const ValueKey('member-before-problem'), icon: Icons.error_outline, text: problem),
                   ),
+                if (_wrong) Text(l10n.memberBeforeTries, key: const ValueKey('member-before-tries')),
                 if (_confirmed case final confirmed?) ..._done(l10n, confirmed) else ..._ask(l10n),
               ],
             ),

@@ -24,8 +24,8 @@
   "memberBeforeWaits": "L’établissement doit encore vous admettre. D’ici là, vous attendez ici comme avant le déménagement.",
   "memberBeforeOpen": "Ouvrir",
   "movePeopleTitle": "Qui est arrivé",
-  "movePeopleCount": "{came} sur {all} sont arrivés avec leur code",
-  "movePeopleCountWithout": "{count} sans code",
+  "movePeopleCount": "Avec leur code : {came, plural, one{{came}} other{{came}}} sur {all, plural, one{{all} personne} other{{all} personnes}}",
+  "movePeopleCountWithout": "{count, plural, one{{count} personne} other{{count} personnes}} sans code",
   "movePeopleSearch": "Rechercher un nom",
   "movePeopleNone": "Personne ne porte ce nom.",
   "movePeopleWaiting": "Pas encore arrivé",
@@ -36,6 +36,7 @@
   "movePeopleWithoutTest": "Arrivé le {date} sans code, dans l’espace de test",
   "movePeopleWithoutBoth": "Arrivé le {date} sans code, dans les deux espaces",
   "movePeopleWithoutMeans": "Sans code, rien ne prouve qu’il s’agit de la même personne que sur l’ancien serveur. Demandez-lui.",
-  "movePeopleYou": "Vous",
-  "movePeopleNameless": "Sans nom"
+  "movePeopleNameless": "Sans nom",
+  "businessMovedCodeFailed": "Le code n’a pas pu être lu. Vérifiez votre connexion et réessayez.",
+  "memberBeforeFailed": "Cela n’a pas fonctionné. Vérifiez votre connexion et réessayez ; le même code reste valable."
 }
