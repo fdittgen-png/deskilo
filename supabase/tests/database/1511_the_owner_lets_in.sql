@@ -192,6 +192,20 @@ set local session_replication_role = replica;
 insert into public.till_terminals (id, workspace_id, company_id, till_id, device_id, board_profile, fingerprint, firmware, protocol, secret_hash, status, code_id, approved_by, approved_at)
 values (pg_temp.u(60), pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(61), pg_temp.u(64), 'lcdwiki_e32r40t_v1', 'ABCD-1234', '1', 'v1', repeat('d', 64), 'paired', pg_temp.u(62), pg_temp.u(104), now());
 set local session_replication_role = origin;
+-- badges of Anna's record: one from before the move, one person 17 made, and one the owner made while person 17 held the record
+set local session_replication_role = replica;
+insert into public.members (id, workspace_id, company_id, user_id, status, is_kiosk, person_id) values (pg_temp.u(119), pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(19), 'active', true, gen_random_uuid());
+set local session_replication_role = origin;
+update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"kioskMode": true, "qrBadges": true}' where id = pg_temp.shop('New live');
+insert into public.member_badges (workspace_id, company_id, member_id, token_hash, label, created_at, auth_enabled)
+values (pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(104), public.badge_token_hash('from before'), 'Old', now() - interval '1 year', true);
+insert into keep values ('own badge', pg_temp.as_user(17, format('select public.issue_my_badge(%L, ''Mine'') ->> ''token''', pg_temp.shop('New live')))),
+  ('given badge', pg_temp.as_user(3, format('select public.issue_member_badge(%L, %L, ''Given'') ->> ''token''', pg_temp.shop('New live'), pg_temp.u(104))));
+-- whom the kiosk of the business sees for a badge
+create or replace function pg_temp.kiosk(p_token text) returns text language sql as $f$
+  select right(pg_temp.as_user(19, format('select public.kiosk_identify(%L, %L) ->> ''member_id''', pg_temp.shop('New live'), p_token)), 9)
+$f$;
+select is(pg_temp.kiosk(pg_temp.kept('own badge')) || ' ' || pg_temp.kiosk(pg_temp.kept('given badge')) || ' ' || pg_temp.kiosk('from before'), '000000104 000000104 000000104', 'the kiosk knows the three badges of the record');
 -- the assistant of person 17, connected as the app does it
 insert into auth.identities (id, user_id, provider_id, identity_data, provider, created_at, updated_at)
 select gen_random_uuid(), pg_temp.u(n), 'google-' || n, jsonb_build_object('sub', 'google-' || n), 'google', now(), now() from unnest(array[3, 17]) n;
@@ -251,6 +265,9 @@ select is((select format('%s %s %s %s', (select count(*) from public.invitations
              (select count(*) from public.push_endpoints where member_id = pg_temp.u(104)), (select status from public.till_terminals where id = pg_temp.u(60)))),
   '0 0 0 revoked', 'their invitation, the device and the till board they connected and the messages to their phone end');
 select is((select default_workspace_id from public.profiles where id = pg_temp.u(17)), null, 'the app does not open this business for them');
+select is(pg_temp.kiosk(pg_temp.kept('own badge')) || ', ' || pg_temp.kiosk(pg_temp.kept('given badge')), 'ERR DKK47, ERR DKK47', 'the kiosk refuses the badges made while the wrong person held the record, whoever made them');
+select is(pg_temp.kiosk('from before'), '000000104', 'a badge from before stays with the record: only its print is here, so nobody could read it out');
+select is((select auth_enabled from public.member_badges where label = 'Old'), false, 'but it signs nobody in until the next holder switches that on');
 select is(pg_temp.annas(), '- -', 'the place is free in both rooms');
 select is((select string_agg(managed_name || ' ' || coalesce(claimed_at::text, 'never'), ', ') from public.members where id in (pg_temp.u(104), pg_temp.u(114))), 'Anna Old never, Anna Old never', 'with the name from before');
 select is((select count(*)::int from public.members m join public.profiles p on p.person_id = m.person_id where m.id in (pg_temp.u(104), pg_temp.u(114)))
@@ -265,6 +282,31 @@ insert into keep values ('again', pg_temp.new_code(3, 104));
 select is(pg_temp.conf(15, pg_temp.kept('again')) || ', ' || pg_temp.annas(), 'yes New live, 15 15', 'a new code of the owner lets the right person in');
 select is(pg_temp.personal(15), '1 waits, 0 here, 0 named', 'what is personal goes on waiting');
 select is(pg_temp.conf(15, 'code4'), 'DKR30 member_already', 'and the own code does not bring it');
+
+-- ── the other room ──────────────────────────────────────────────────────────────────────────────────────────────────
+-- Ben is in the live room alone. A change of his status makes the rule of the pair write a membership in the test room as well.
+create or replace function pg_temp.memberships(n int) returns text language sql as $f$
+  select coalesce(string_agg(case m.workspace_id when pg_temp.shop('New live') then 'live' else 'test' end || ' ' || m.status, ', ' order by m.workspace_id = pg_temp.shop('New live') desc, m.status), 'none')
+    from public.members m where m.user_id = pg_temp.u(n) and m.workspace_id in (pg_temp.shop('New live'), pg_temp.shop('New shop'))
+$f$;
+savepoint a_pair;
+select is(pg_temp.memberships(14), 'live active', 'somebody came for Ben, who is in one room');
+savepoint of_its_own;
+update public.members set status = 'paused' where id = pg_temp.u(105);
+update public.members set status = 'active' where user_id = pg_temp.u(14) and workspace_id = pg_temp.shop('New shop');
+select is(pg_temp.memberships(14), 'live paused, test active', 'the rule of the pair makes a membership in the other room');
+insert into public.kiosk_devices (workspace_id, company_id, name, secret_hash, enrolled_by)
+select workspace_id, workspace_id, 'Test door', repeat('e', 64), id from public.members where user_id = pg_temp.u(14) and workspace_id = pg_temp.shop('New shop');
+select is(pg_temp.undo(3, 105) || ', ' || pg_temp.memberships(14), 'true, none', 'the undo ends that one too: no membership of either room is left to the account');
+select is((select count(*)::int from public.kiosk_devices where name = 'Test door' and revoked_at is null), 0, 'and what was connected with it');
+select is((select count(*)::int from public.members m join public.profiles p on p.person_id = m.person_id where p.id = pg_temp.u(14) and m.workspace_id in (pg_temp.shop('New live'), pg_temp.shop('New shop'))), 0, 'and no record of the business is this person in the directory');
+rollback to savepoint of_its_own;
+set local session_replication_role = replica;
+insert into public.members (id, workspace_id, company_id, user_id, status, person_id, created_datetime, modified_datetime)
+select pg_temp.u(124), pg_temp.shop('New shop'), pg_temp.shop('New shop'), p.id, 'active', p.person_id, now() - interval '1 year', now() - interval '1 year' from public.profiles p where p.id = pg_temp.u(14);
+set local session_replication_role = origin;
+select is(pg_temp.undo(3, 105) || ', ' || pg_temp.memberships(14), 'true, test active', 'a membership the account had before it came is not touched');
+rollback to savepoint a_pair;
 
 -- ── the profile ─────────────────────────────────────────────────────────────────────────────────────────────────────
 insert into keep values ('dan', pg_temp.new_code(3, 107));
