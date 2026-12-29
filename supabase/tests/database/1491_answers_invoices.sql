@@ -49,6 +49,20 @@ begin
 end
 $f$;
 
+-- A floor in that business: the level u(801) with the room u(811), its desk u(821) and the seats u(831) and u(832). It is open
+-- at every hour of every day.
+create function pg_temp.a_floor() returns void language sql as $f$
+  update public.workspaces set booking_rules = '{"simultaneous_reservations": 2, "open_weekdays": [1,2,3,4,5,6,7], "granularity": "flexible",
+    "work_start_minutes": 0, "work_end_minutes": 1440, "min_duration_minutes": 1}' where id = pg_temp.u(101);
+  insert into public.levels (id, workspace_id, name) values (pg_temp.u(801), pg_temp.u(101), 'Floor');
+  insert into public.offices (id, workspace_id, level_id, name, bookable_as_whole, x, y, w, h)
+  values (pg_temp.u(811), pg_temp.u(101), pg_temp.u(801), 'Room', true, 0, 0, 10, 10);
+  insert into public.desks (id, workspace_id, office_id, name, x, y, w, h)
+  values (pg_temp.u(821), pg_temp.u(101), pg_temp.u(811), 'Desk', 1, 1, 4, 2);
+  insert into public.seats (id, workspace_id, desk_id, name, x, y)
+  values (pg_temp.u(831), pg_temp.u(101), pg_temp.u(821), 'A1', 1, 1), (pg_temp.u(832), pg_temp.u(101), pg_temp.u(821), 'A2', 2, 1)
+$f$;
+
 -- A studio in that business: the class u(301) with two places, on the timetable u(701) from p_day on, once a week at p_at; the
 -- free class u(302) an hour later, whose teacher u(503) is not named in public; the appointment u(303) with a deposit, every day; the rooms u(401) and u(402); the
 -- teachers u(501), there on every day, and u(502), who helps.
@@ -176,8 +190,7 @@ begin
   elsif v_is = 'object' then
     if p_notes ? (v_below || '*') then
       return query select d from jsonb_each(p_value) e,
-        pg_temp.answer_differs(p_notes, p_name, v_below || '*', v_at || e.key, e.value) d
-        where not p_notes ? (v_below || e.key);
+        pg_temp.answer_differs(p_notes, p_name, v_below || '*', v_at || e.key, e.value) d;
     end if;
     for v_name in
       select substr(k, length(v_below) + 1) from jsonb_object_keys(p_notes) k
@@ -334,7 +347,7 @@ select pg_temp.answers_hold();
 -- ── what a changed function is found by ────────────────────────────
 -- A copy of invoice_email_state_v1 with p_from replaced by p_to, asked for the first invoice in the case p_name: what the notes
 -- of the real one say to its answer. A text that does not stand in the function is an error, so no change can be planted in vain.
-create function pg_temp.changed(p_name text, variadic p_changes text[]) returns text language plpgsql as $f$
+create function pg_temp.changed(p_name text, p_changes text[]) returns text language plpgsql as $f$
 declare
   v_text text := replace(pg_get_functiondef('public.invoice_email_state_v1(uuid, uuid)'::regprocedure), 'invoice_email_state_v1', 'a_changed_copy');
   v_answer jsonb;
@@ -351,20 +364,20 @@ begin
                                                                               '(answer)', '(answer)', v_answer) d);
 end
 $f$;
-select is(pg_temp.changed('no address', $$'recipient', coalesce(v_recipient, '')$$, $$'recipient', v_recipient$$),
+select is(pg_temp.changed('no address', array[$$'recipient', coalesce(v_recipient, '')$$, $$'recipient', v_recipient$$]),
           'recipient: noted text, came empty', 'a value that is empty on one branch only is found there');
 update auth.users set email = 'person2@answers.test' where id = pg_temp.u(2);
 update public.profiles set email = 'person2@answers.test' where id = pg_temp.u(2);
-select is(pg_temp.changed('available with two sends', $$'recipient', coalesce(v_recipient, '')$$, $$'recipient', v_recipient$$),
+select is(pg_temp.changed('available with two sends', array[$$'recipient', coalesce(v_recipient, '')$$, $$'recipient', v_recipient$$]),
           null, 'and the other branch keeps the notes');
-select is(pg_temp.changed('available with two sends', $$'available', v_on$$, $$'usable', v_on$$,
-                          'invoice_email_send_json(s.id)', $$invoice_email_send_json(s.id) || '{"available": true}'$$),
+select is(pg_temp.changed('available with two sends', array[$$'available', v_on$$, $$'usable', v_on$$,
+                          'invoice_email_send_json(s.id)', $$invoice_email_send_json(s.id) || '{"available": true}'$$]),
           'available: noted, came without it', 'a name that moved into the elements of a list is found, though its word stays in the text');
-select is(pg_temp.changed('available with two sends', 'invoice_email_send_json(s.id)',
-                          format('invoice_email_send_json(s.id) - case when s.id = %L then ''id'' else '''' end', pg_temp.u(702))),
+select is(pg_temp.changed('available with two sends', array['invoice_email_send_json(s.id)',
+                          format('invoice_email_send_json(s.id) - case when s.id = %L then ''id'' else '''' end', pg_temp.u(702))]),
           'sends[2].id: noted, came without it', 'a name that only the second element lost is found');
-select is(pg_temp.changed('available with two sends', $$'available', v_on$$, $$'added', 1, 'available', v_on$$,
-                          'invoice_email_send_json(s.id)', $$invoice_email_send_json(s.id) || '{"added": null}'$$),
+select is(pg_temp.changed('available with two sends', array[$$'available', v_on$$, $$'added', 1, 'available', v_on$$,
+                          'invoice_email_send_json(s.id)', $$invoice_email_send_json(s.id) || '{"added": null}'$$]),
           null, 'a name that was only added passes');
 -- That function has no number; the account of a member has.
 create function public.a_changed_account(p_member_id uuid) returns jsonb language sql as $f$

@@ -185,11 +185,11 @@ class _Taker {
       case final Map<Object?, Object?> object:
         final objects = _objects[path] ??= {};
         objects[name] = (objects[name] ?? 0) + 1;
-        // Names that are data share one path.
-        final data = _kept.contains(childOf(path, '*'));
+        // Names that are data share one path. A name can be both: one reader
+        // asks for it, another goes through all of them.
         for (final MapEntry(:key, :value) in object.entries) {
-          final own = childOf(path, '$key');
-          walk(name, data && !_kept.contains(own) ? childOf(path, '*') : own, value);
+          walk(name, childOf(path, '$key'), value);
+          walk(name, childOf(path, '*'), value);
         }
     }
   }

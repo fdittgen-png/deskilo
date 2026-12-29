@@ -1,0 +1,540 @@
+{
+  "chosen": "What decides whether a person gets in: the account and its installation, an invitation, a new business, which businesses there are, what is switched on, and who a member sees. Lists for statistics and export, tables read directly and edge functions are not among them.",
+  "functions": {
+    "app_availability_v1": {
+      "cases": [
+        "nothing recorded",
+        "one receipt corrects the other"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "earliest": "object",
+        "promised": "list",
+        "receipts": {
+          "kind": "list",
+          "least": {
+            "one receipt corrects the other": 2
+          }
+        },
+        "receipts[]": "object",
+        "receipts[].channel": "text",
+        "receipts[].corrects": {
+          "kind": "text",
+          "empty": [
+            "one receipt corrects the other"
+          ]
+        },
+        "receipts[].evidence": "text",
+        "receipts[].id": "text",
+        "receipts[].number": "number",
+        "receipts[].recorded": "text",
+        "receipts[].since": "text",
+        "today": "text",
+        "window_days": "number"
+      }
+    },
+    "create_business_v1": {
+      "cases": [
+        "a business and its twin",
+        "a shop where the till is not offered"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "left_off": {
+          "kind": "list",
+          "least": {
+            "a shop where the till is not offered": 2
+          }
+        },
+        "workspace_id": "text"
+      }
+    },
+    "feature_choices_v1": {
+      "cases": [
+        "nothing chosen",
+        "two switched on"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "choices": {
+          "kind": "list",
+          "least": {
+            "two switched on": 2
+          }
+        },
+        "choices[]": "object",
+        "choices[].at": "text",
+        "choices[].by": "text",
+        "choices[].key": "text",
+        "choices[].on": "flag",
+        "choices[].source": "text"
+      },
+      "not_seen": [
+        "choices[].kind",
+        "choices[].name",
+        "choices[].place",
+        "choices[].version"
+      ]
+    },
+    "finalize_identity_binding": {
+      "cases": [
+        "no authority is set",
+        "bound"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "bound_at": {
+          "kind": "text",
+          "missing": [
+            "no authority is set"
+          ]
+        },
+        "installation_id": "text",
+        "issuer": {
+          "kind": "text",
+          "missing": [
+            "no authority is set"
+          ]
+        },
+        "reason": {
+          "kind": "text",
+          "missing": [
+            "bound"
+          ]
+        },
+        "status": "text"
+      }
+    },
+    "invitation_preview": {
+      "cases": [
+        "an open invitation",
+        "no such code",
+        "joined before"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "environment": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "member_status": {
+          "kind": "text",
+          "missing": [
+            "an open invitation",
+            "no such code"
+          ]
+        },
+        "offered_role": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "requires_approval": {
+          "kind": "flag",
+          "missing": [
+            "joined before",
+            "no such code"
+          ]
+        },
+        "state": "text",
+        "workspace_id": {
+          "kind": "text",
+          "missing": [
+            "an open invitation",
+            "no such code"
+          ]
+        },
+        "workspace_name": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        }
+      }
+    },
+    "join_by_invitation": {
+      "cases": [
+        "joined",
+        "joined again",
+        "no such code"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "environment": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "member_status": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "offered_role": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "state": "text",
+        "workspace_id": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "workspace_name": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        }
+      },
+      "not_seen": [
+        "requires_approval"
+      ]
+    },
+    "list_all_workspaces": {
+      "cases": [
+        "four businesses"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "four businesses": 2
+          }
+        },
+        "[]": "object",
+        "[].environment": "text",
+        "[].id": "text",
+        "[].is_member": "flag",
+        "[].member_count": "number",
+        "[].name": "text",
+        "[].owner_count": "number",
+        "[].pair_id": {
+          "kind": "text",
+          "empty": [
+            "four businesses"
+          ]
+        }
+      },
+      "not_seen": [
+        "[].company_id",
+        "[].created_by_user",
+        "[].created_datetime",
+        "[].modified_by_user",
+        "[].modified_datetime",
+        "[].site_id",
+        "[].workspace_id"
+      ]
+    },
+    "member_profiles": {
+      "cases": [
+        "as the owner",
+        "as a member"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "as a member": 2,
+            "as the owner": 2
+          }
+        },
+        "[]": "object",
+        "[].*": {
+          "kind": "several kinds",
+          "least": {
+            "as a member": 1,
+            "as the owner": 2
+          }
+        },
+        "[].*.address": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.avatar_path": {
+          "kind": "text",
+          "empty": [
+            "as a member",
+            "as the owner"
+          ],
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.birthday": {
+          "kind": "text",
+          "empty": [
+            "as a member",
+            "as the owner"
+          ],
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.city": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.company": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.country_code": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.courtesy": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.display_name": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.email": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.first_name": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.last_name": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.last_seen_at": {
+          "kind": "not known",
+          "empty": [
+            "as a member",
+            "as the owner"
+          ],
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.legal_id": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.phone": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.postal_code": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.preferred_locale": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.status_text": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.street": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.subdivision": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.vat_id": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.whatsapp": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].community": "object",
+        "[].community.display_name": "text",
+        "[].id": "text",
+        "[].operational": {
+          "kind": "object",
+          "missing": [
+            "as a member"
+          ]
+        },
+        "[].operational.first_name": "text",
+        "[].operational.last_name": "text",
+        "[].purposes": {
+          "kind": "list",
+          "least": {
+            "as a member": 1,
+            "as the owner": 2
+          }
+        }
+      }
+    },
+    "my_database_capabilities": {
+      "cases": [
+        "a person with one business",
+        "a person without a business"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "can_provision": "flag",
+        "database_administrator": "flag",
+        "eligible_until": {
+          "kind": "not known",
+          "empty": [
+            "a person with one business",
+            "a person without a business"
+          ]
+        },
+        "mcp_eligibility": "text",
+        "runtime_enabled": "flag"
+      }
+    },
+    "my_identity_status": {
+      "cases": [
+        "no authority is set",
+        "not bound yet",
+        "bound"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "bound_at": {
+          "kind": "text",
+          "missing": [
+            "no authority is set",
+            "not bound yet"
+          ]
+        },
+        "installation_id": "text",
+        "issuer": {
+          "kind": "text",
+          "missing": [
+            "no authority is set"
+          ]
+        },
+        "reason": {
+          "kind": "text",
+          "missing": [
+            "bound",
+            "not bound yet"
+          ]
+        },
+        "status": "text"
+      }
+    },
+    "workspace_readiness": {
+      "cases": [
+        "a new business",
+        "two sections put off"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "a new business": 2,
+            "two sections put off": 2
+          }
+        },
+        "[]": "object",
+        "[].acknowledged": {
+          "kind": "flag",
+          "missing": [
+            "a new business",
+            "two sections put off"
+          ]
+        },
+        "[].actor": "text",
+        "[].reason": {
+          "kind": "text",
+          "empty": [
+            "a new business",
+            "two sections put off"
+          ],
+          "missing": [
+            "a new business",
+            "two sections put off"
+          ]
+        },
+        "[].recorded_at": {
+          "kind": "not known",
+          "empty": [
+            "a new business",
+            "two sections put off"
+          ],
+          "missing": [
+            "a new business",
+            "two sections put off"
+          ]
+        },
+        "[].required": "flag",
+        "[].route": "text",
+        "[].section": "text",
+        "[].state": "text"
+      }
+    }
+  }
+}

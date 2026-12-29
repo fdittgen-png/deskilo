@@ -165,8 +165,7 @@ begin
   elsif v_is = 'object' then
     if p_notes ? (v_below || '*') then
       return query select d from jsonb_each(p_value) e,
-        pg_temp.answer_differs(p_notes, p_name, v_below || '*', v_at || e.key, e.value) d
-        where not p_notes ? (v_below || e.key);
+        pg_temp.answer_differs(p_notes, p_name, v_below || '*', v_at || e.key, e.value) d;
     end if;
     for v_name in
       select substr(k, length(v_below) + 1) from jsonb_object_keys(p_notes) k
