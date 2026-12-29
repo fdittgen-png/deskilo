@@ -968,4 +968,4 @@ AS $function$
 $function$;
 revoke execute on function public.customer_order_events(customer_orders) from public, anon;
 
-select public.set_deskilo_schema_version(1507);
+select public.set_deskilo_schema_version(1508);

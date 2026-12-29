@@ -1,8 +1,8 @@
 # restates functions from their snapshots (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carry every
 # earlier patch; against them the change is the chain of returns and corrections (invoice_credit_goods_return, invoice_goods_return,
-# invoice_goods_again, goods_again_credit) and the answer about a credit note's goods (void_invoice). Both pgTAP files of 1507 run them.
-goods_again_credit@1507
-invoice_credit_goods_return@1507
-invoice_goods_again@1507
-invoice_goods_return@1507
-void_invoice@1507
+# invoice_goods_again, goods_again_credit) and the answer about a credit note's goods (void_invoice). Both pgTAP files of 1508 run them.
+goods_again_credit@1508
+invoice_credit_goods_return@1508
+invoice_goods_again@1508
+invoice_goods_return@1508
+void_invoice@1508

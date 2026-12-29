@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Cancelling a credit note beside somebody else who touches the same goods (migration 1507). Ten pieces are bought; an
+# Cancelling a credit note beside somebody else who touches the same goods. Ten pieces are bought; an
 # order of five and two sends the five, is invoiced, and a credit note takes two of the five back: seven on the shelf,
 # three with the customer. Then two sessions at once:
 #   (a) two people cancel the note of a closed order, saying "here" or "gone": one wins, the goods are marked or moved
