@@ -54592,6 +54592,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refusalClassWeekdays => 'Wählen Sie jeden Wochentag nur einmal.';
 
   @override
+  String get refusalClockChanged =>
+      'Das Datum dieses Betriebs wurde inzwischen geändert. Sehen Sie es sich noch einmal an.';
+
+  @override
+  String get refusalClockKept => 'Der Nachweis über das gewählte Datum bleibt.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'Die Kasse signiert mit einer echten TSE. Verbinden Sie eine Test-TSE, bevor Sie ein Datum wählen.';
+
+  @override
+  String get refusalClockMissing =>
+      'Diese Uhrzeit gibt es an dem Tag nicht, weil die Uhr vorgestellt wird. Wählen Sie eine andere.';
+
+  @override
+  String get refusalClockNoDate => 'Wählen Sie ein Datum und eine Uhrzeit.';
+
+  @override
+  String get refusalClockOff =>
+      'Die Wahl eines Datums ist für diesen Betrieb ausgeschaltet.';
+
+  @override
+  String get refusalClockOutside =>
+      'Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden oder die Buchhaltung. Kehren Sie zuerst zur echten Zeit zurück.';
+
+  @override
+  String get refusalClockReal => 'Ein echter Betrieb hat immer die echte Zeit.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Dieser Betrieb hatte ein gewähltes Datum und bleibt ein Testbetrieb. Beginnen Sie mit einem neuen Betrieb richtig.';
+
+  @override
+  String get refusalClockStopped =>
+      'Eine Aufgabe des Tages ist stehen geblieben. Die Liste der Tage nennt sie.';
+
+  @override
+  String get refusalClockTwice =>
+      'Diese Uhrzeit gibt es an dem Tag zweimal, weil die Uhr zurückgestellt wird. Geben Sie an, ob die erste oder die zweite gemeint ist.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Dieser Betrieb war früher ein echter. Legen Sie einen neuen Testbetrieb an, um ein Datum zu wählen.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Von $component ist zu wenig noch haltbar, und Abgelaufenes wird nie verkauft. Es wurde nichts verkauft und nichts entnommen.';
   }

@@ -51,7 +51,7 @@ begin
       -- The moment this job has on that day of the business; nothing is dated after the moment the business then stands on.
       select x.at into v_at from (select ((v_day + n) + v_job.at_utc) at time zone 'UTC' as at from generate_series(-1, 1) n) x
        where (x.at at time zone v_zone)::date = v_day order by x.at limit 1;
-      v_at := least(coalesce(v_at, v_stands), v_stands) + v_job.place * interval '1 millisecond';
+      v_at := least(coalesce(v_at, v_stands), v_stands) + v_job.place * make_interval(secs => 0.001);
       perform public.business_clock_remember(p_workspace_id, v_at);
       v_started := clock_timestamp();
       v_row := null;

@@ -17,7 +17,7 @@ begin
   end if;
   v_near := p_local at time zone v_zone;
   select array_agg(x order by x) into v_all
-    from generate_series(v_near - interval '3 hours', v_near + interval '3 hours', interval '15 minutes') x where x at time zone v_zone = p_local;
+    from generate_series(v_near - make_interval(hours => 3), v_near + make_interval(hours => 3), make_interval(mins => 15)) x where x at time zone v_zone = p_local;
   if v_all is null then
     perform public.refuse('DKT04', '{"reason": "missing"}', 'this time does not exist on that day: the clocks go forward');
   end if;

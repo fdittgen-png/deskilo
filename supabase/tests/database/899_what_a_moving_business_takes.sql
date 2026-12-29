@@ -375,7 +375,6 @@ configuration_choice_events.actor_user_id, deployments.actor_user_id, setting_va
 guest_participation_audit.actor_user_id, platform_access_log.user_id | who did it then
 employee_bank_revisions.changed_by, employment_terms.changed_by, stock_repacks.made_by | who did it then
 guest_passes.sold_by, guest_passes.revoked_by, session_practitioner_accounts.linked_by | who did it then
-workspace_clocks.set_by, workspace_clock_changes.changed_by | who did it then
 session_teacher_placements.placed_by, invoice_transmissions.requested_by, invoice_transmissions.resolved_by | who did it then
 session_withdrawal_notices.account_id, session_withdrawal_steps.account_id | the proof of a withdrawal
 moved_people.old_user_id, moved_people.new_user_id, moved_people_places.old_user_id | who the people were
@@ -387,6 +386,7 @@ $keeps$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 1), ',') name
 create temp table stays_empty as
 select btrim(name) as name, btrim(split_part(line, ' | ', 2)) as reason
   from regexp_split_to_table($empty$
+workspace_clocks.set_by, workspace_clock_changes.changed_by | the business has real time when it moves, and the old server keeps who chose the date
 members.user_id | the membership itself, which the confirmation takes with claimed_at
 bi_export_evidence.user_id | the evidence of an export is append-only and only ever forgets its person
 business_move_undone.user_id, business_move_undone.ended_by | the person is told on the server where it happened; the history keeps the reason

@@ -54654,6 +54654,52 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisissez chaque jour de la semaine une seule fois.';
 
   @override
+  String get refusalClockChanged =>
+      'La date de cette entreprise a changé entre-temps. Vérifiez-la à nouveau.';
+
+  @override
+  String get refusalClockKept => 'La trace de la date choisie est conservée.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'La caisse signe avec une unité réelle. Connectez une unité de test avant de choisir une date.';
+
+  @override
+  String get refusalClockMissing =>
+      'Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.';
+
+  @override
+  String get refusalClockNoDate => 'Choisissez une date et une heure.';
+
+  @override
+  String get refusalClockOff =>
+      'Le choix d’une date est désactivé pour cette entreprise.';
+
+  @override
+  String get refusalClockOutside =>
+      'Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.';
+
+  @override
+  String get refusalClockReal =>
+      'Une entreprise réelle a toujours l’heure réelle.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Cette entreprise a eu une date choisie et reste une entreprise de test. Commencez pour de vrai avec une nouvelle.';
+
+  @override
+  String get refusalClockStopped =>
+      'Une tâche du jour s’est arrêtée. La liste des jours indique laquelle.';
+
+  @override
+  String get refusalClockTwice =>
+      'Cette heure existe deux fois ce jour-là : on passe à l’heure d’hiver. Indiquez la première ou la seconde.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Cette entreprise a été réelle. Créez une nouvelle entreprise de test pour choisir une date.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Il reste trop peu de $component non périmé, et ce qui est périmé n’est jamais vendu. Rien n’a été vendu ni sorti du stock.';
   }

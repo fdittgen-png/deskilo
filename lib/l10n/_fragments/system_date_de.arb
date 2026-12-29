@@ -1,5 +1,17 @@
 {
   "@@locale": "de",
   "featureSystemDateTitle": "Datum und Uhrzeit eines Testbetriebs",
-  "featureSystemDateDesc": "Der Inhaber eines Testbetriebs wählt Datum und Uhrzeit, geht Tag für Tag mit den Aufgaben jedes Tages weiter und kehrt zur echten Zeit zurück. Ein Betrieb, der einmal ein gewähltes Datum hatte, bleibt ein Testbetrieb."
+  "featureSystemDateDesc": "Der Inhaber eines Testbetriebs wählt Datum und Uhrzeit, geht Tag für Tag mit den Aufgaben jedes Tages weiter und kehrt zur echten Zeit zurück. Ein Betrieb, der einmal ein gewähltes Datum hatte, bleibt ein Testbetrieb.",
+  "refusalClockReal": "Ein echter Betrieb hat immer die echte Zeit.",
+  "refusalClockWasReal": "Dieser Betrieb war früher ein echter. Legen Sie einen neuen Testbetrieb an, um ein Datum zu wählen.",
+  "refusalClockStaysTest": "Dieser Betrieb hatte ein gewähltes Datum und bleibt ein Testbetrieb. Beginnen Sie mit einem neuen Betrieb richtig.",
+  "refusalClockOff": "Die Wahl eines Datums ist für diesen Betrieb ausgeschaltet.",
+  "refusalClockLiveTse": "Die Kasse signiert mit einer echten TSE. Verbinden Sie eine Test-TSE, bevor Sie ein Datum wählen.",
+  "refusalClockKept": "Der Nachweis über das gewählte Datum bleibt.",
+  "refusalClockChanged": "Das Datum dieses Betriebs wurde inzwischen geändert. Sehen Sie es sich noch einmal an.",
+  "refusalClockMissing": "Diese Uhrzeit gibt es an dem Tag nicht, weil die Uhr vorgestellt wird. Wählen Sie eine andere.",
+  "refusalClockTwice": "Diese Uhrzeit gibt es an dem Tag zweimal, weil die Uhr zurückgestellt wird. Geben Sie an, ob die erste oder die zweite gemeint ist.",
+  "refusalClockNoDate": "Wählen Sie ein Datum und eine Uhrzeit.",
+  "refusalClockOutside": "Dieser Betrieb hat ein gewähltes Datum. Deshalb geht nichts an Behörden oder die Buchhaltung. Kehren Sie zuerst zur echten Zeit zurück.",
+  "refusalClockStopped": "Eine Aufgabe des Tages ist stehen geblieben. Die Liste der Tage nennt sie."
 }

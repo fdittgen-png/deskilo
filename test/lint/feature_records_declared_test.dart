@@ -14,6 +14,7 @@ import 'lint_sources.dart';
 /// The functions without records of their own, by the reason. Those whose records are left out of the export stand in the
 /// app itself (featuresWithUncountedRecords), because the question before the switch names them.
 const Map<String, Set<String>> _withoutRecords = {
+  'the chosen date of a test business: one mark that stays, and no record a person would look for': {'systemDate'},
   'shows, sorts or finds records of another function': {
     'calendarTab', 'eventsTab', 'moneyTab', 'seriesBooking', 'bookForOthers', 'adminLevelAssign', 'levelBooking',
     'meetingRooms', 'parking', 'membersDirectory', 'memberReports', 'notificationGrouping', 'calendarHub',

@@ -103,20 +103,20 @@ comment on function public.business_clock_key(uuid) is 'The key of the lock that
 create function public.workspace_clock_moment(p_clock public.workspace_clocks, p_real timestamptz) returns timestamptz
 language plpgsql stable set search_path to 'public' as $function$
 declare
-  v_gone interval := greatest(p_real - p_clock.moved_at, interval '0');
+  v_gone interval := greatest(p_real - p_clock.moved_at, make_interval());
   v_zone text;
   v_slow_from timestamptz;
 begin
   if p_clock.chosen_at is null then return p_real; end if;
   -- Standing still it goes on a thousand times slower, inside its minute: what is made later is younger, and "the latest" stays one.
   if not (p_clock.runs and p_clock.arrived) then
-    return p_clock.stands_at + least(v_gone / 1000, interval '59.999 seconds');
+    return p_clock.stands_at + least(v_gone / 1000, make_interval(secs => 59.999));
   end if;
   v_zone := public.workspace_zone(p_clock.workspace_id);
-  v_slow_from := (((p_clock.stands_at at time zone v_zone)::date + 1)::timestamp at time zone v_zone) - interval '1 minute';
+  v_slow_from := (((p_clock.stands_at at time zone v_zone)::date + 1)::timestamp at time zone v_zone) - make_interval(mins => 1);
   if p_clock.stands_at + v_gone <= v_slow_from then return p_clock.stands_at + v_gone; end if;
   -- Midnight is passed by the run of the new day only; until then the last minute goes on slowly.
-  return v_slow_from + least((p_clock.stands_at + v_gone - v_slow_from) / 1000, interval '59.999 seconds');
+  return v_slow_from + least((p_clock.stands_at + v_gone - v_slow_from) / 1000, make_interval(secs => 59.999));
 end
 $function$;
 comment on function public.workspace_clock_moment(public.workspace_clocks, timestamptz) is 'The moment of a business at a real moment, for a clock that stands and for one that runs on; never past the day whose jobs have run.';
@@ -175,10 +175,8 @@ end
 $function$;
 comment on function public.business_now(uuid) is 'What time it is for a business: the moment chosen for a test business, the real one for every other. The same answer until the end of the transaction. In a query over many rows of one business write (select public.business_now(business)).';
 
-create or replace function public.workspace_today(p_workspace_id uuid) returns date
-language sql stable security definer set search_path to 'public' as $function$
-  select public.business_day(p_workspace_id, public.business_now(p_workspace_id))
-$function$;
+select pg_temp.patch('public.workspace_today(uuid)', array[
+  [$a$public.business_day(p_workspace_id, now())$a$, $a$public.business_day(p_workspace_id, public.business_now(p_workspace_id))$a$]]);
 
 -- ── 3. who may, and what is refused ──────────────────────────────────────────────────────────────────────────────────
 create function public.workspace_clock_may(p_workspace_id uuid) returns boolean
@@ -450,7 +448,7 @@ begin
       -- The moment this job has on that day of the business; nothing is dated after the moment the business then stands on.
       select x.at into v_at from (select ((v_day + n) + v_job.at_utc) at time zone 'UTC' as at from generate_series(-1, 1) n) x
        where (x.at at time zone v_zone)::date = v_day order by x.at limit 1;
-      v_at := least(coalesce(v_at, v_stands), v_stands) + v_job.place * interval '1 millisecond';
+      v_at := least(coalesce(v_at, v_stands), v_stands) + v_job.place * make_interval(secs => 0.001);
       perform public.business_clock_remember(p_workspace_id, v_at);
       v_started := clock_timestamp();
       v_row := null;
@@ -580,7 +578,7 @@ begin
   end if;
   v_near := p_local at time zone v_zone;
   select array_agg(x order by x) into v_all
-    from generate_series(v_near - interval '3 hours', v_near + interval '3 hours', interval '15 minutes') x where x at time zone v_zone = p_local;
+    from generate_series(v_near - make_interval(hours => 3), v_near + make_interval(hours => 3), make_interval(mins => 15)) x where x at time zone v_zone = p_local;
   if v_all is null then
     perform public.refuse('DKT04', '{"reason": "missing"}', 'this time does not exist on that day: the clocks go forward');
   end if;
@@ -714,6 +712,7 @@ declare
   v_workspace uuid;
   v_revision bigint := 0;
 begin
+  if auth.uid() is null then return; end if;
   if p_header ~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}:[0-9]{1,18}$' then
     v_workspace := split_part(p_header, ':', 1)::uuid;
     -- shared until the end of the call: the date cannot change between this look and the writing
@@ -740,22 +739,34 @@ select pg_temp.patch('public.mcp_pre_request()', array[
   v_method text := $a$]]);
 
 -- ── 8. who may call ──────────────────────────────────────────────────────────────────────────────────────────────────
-do $do$
-declare v text;
-begin
-  foreach v in array array['workspace_zone(uuid)', 'business_clock_key(uuid)', 'workspace_clock_moment(public.workspace_clocks, timestamptz)',
-    'business_clocks_look()', 'business_clock_remember(uuid, timestamptz)', 'business_clock_read(uuid)', 'workspace_clock_may(uuid)',
-    'workspace_clock_refusal(uuid)', 'workspace_clocks_guard()', 'workspace_clocks_keep_change()', 'workspace_clock_changes_append_only()',
-    'workspaces_dated_stays_test()', 'workspace_has_chosen_date(uuid)', 'workspace_was_dated(uuid)', 'refuse_outside_with_chosen_date(uuid, text)',
-    'outside_with_chosen_date_guard()', 'workspace_day_jobs()', 'workspace_day_job(uuid, text)', 'workspace_clock_days_open(public.workspace_clocks)',
-    'workspace_clock_hold(uuid)', 'workspace_day_run(uuid)', 'workspace_clock_days_tick()', 'workspace_local_moment(uuid, timestamp, text)',
-    'workspace_clock_actor(uuid, bigint)', 'billing_look_again_from(uuid, date)', 'number_sequence_moment(uuid, text, text)'] loop
-    execute format('revoke execute on function public.%s from public, anon, authenticated', v);
-  end loop;
-end
-$do$;
-revoke execute on function public.business_now(uuid) from public, anon;
-grant execute on function public.business_now(uuid) to authenticated, service_role;
+revoke execute on function public.workspace_zone(uuid) from public, anon, authenticated;
+revoke execute on function public.business_clock_key(uuid) from public, anon, authenticated;
+revoke execute on function public.workspace_clock_moment(public.workspace_clocks, timestamptz) from public, anon, authenticated;
+revoke execute on function public.business_clocks_look() from public, anon, authenticated;
+revoke execute on function public.business_clock_remember(uuid, timestamptz) from public, anon, authenticated;
+revoke execute on function public.business_clock_read(uuid) from public, anon, authenticated;
+revoke execute on function public.workspace_clock_may(uuid) from public, anon, authenticated;
+revoke execute on function public.workspace_clock_refusal(uuid) from public, anon, authenticated;
+revoke execute on function public.workspace_clocks_guard() from public, anon, authenticated;
+revoke execute on function public.workspace_clocks_keep_change() from public, anon, authenticated;
+revoke execute on function public.workspace_clock_changes_append_only() from public, anon, authenticated;
+revoke execute on function public.workspaces_dated_stays_test() from public, anon, authenticated;
+revoke execute on function public.workspace_has_chosen_date(uuid) from public, anon, authenticated;
+revoke execute on function public.workspace_was_dated(uuid) from public, anon, authenticated;
+revoke execute on function public.refuse_outside_with_chosen_date(uuid, text) from public, anon, authenticated;
+revoke execute on function public.outside_with_chosen_date_guard() from public, anon, authenticated;
+revoke execute on function public.workspace_day_jobs() from public, anon, authenticated;
+revoke execute on function public.workspace_day_job(uuid, text) from public, anon, authenticated;
+revoke execute on function public.workspace_clock_days_open(public.workspace_clocks) from public, anon, authenticated;
+revoke execute on function public.workspace_clock_hold(uuid) from public, anon, authenticated;
+revoke execute on function public.workspace_day_run(uuid) from public, anon, authenticated;
+revoke execute on function public.workspace_clock_days_tick() from public, anon, authenticated;
+revoke execute on function public.workspace_local_moment(uuid, timestamp, text) from public, anon, authenticated;
+revoke execute on function public.workspace_clock_actor(uuid, bigint) from public, anon, authenticated;
+revoke execute on function public.billing_look_again_from(uuid, date) from public, anon, authenticated;
+revoke execute on function public.number_sequence_moment(uuid, text, text) from public, anon, authenticated;
+-- Asked by the functions of the app, which know who may see what; nobody asks it about a business that is not theirs.
+revoke execute on function public.business_now(uuid) from public, anon, authenticated;
 revoke execute on function public.clock_header_check(text) from public, anon;
 grant execute on function public.clock_header_check(text) to authenticated;
 revoke execute on function public.workspace_clock_v1(uuid) from public, anon;

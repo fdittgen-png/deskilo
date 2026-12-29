@@ -82297,6 +82297,78 @@ abstract class AppLocalizations {
   /// **'Choose each day of the week once.'**
   String get refusalClassWeekdays;
 
+  /// A refusal about the chosen date of a test business: The date of this business was changed meanwhile. Look at it again.
+  ///
+  /// In en, this message translates to:
+  /// **'The date of this business was changed meanwhile. Look at it again.'**
+  String get refusalClockChanged;
+
+  /// A refusal about the chosen date of a test business: The record of the chosen date stays.
+  ///
+  /// In en, this message translates to:
+  /// **'The record of the chosen date stays.'**
+  String get refusalClockKept;
+
+  /// A refusal about the chosen date of a test business: The till signs with a live signing unit. Connect a test unit before you choose a date.
+  ///
+  /// In en, this message translates to:
+  /// **'The till signs with a live signing unit. Connect a test unit before you choose a date.'**
+  String get refusalClockLiveTse;
+
+  /// A refusal about the chosen date of a test business: This time does not exist on that day, because the clocks go forward. Choose another one.
+  ///
+  /// In en, this message translates to:
+  /// **'This time does not exist on that day, because the clocks go forward. Choose another one.'**
+  String get refusalClockMissing;
+
+  /// A refusal about the chosen date of a test business: Choose a date and a time.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a date and a time.'**
+  String get refusalClockNoDate;
+
+  /// A refusal about the chosen date of a test business: Choosing a date is switched off for this business.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing a date is switched off for this business.'**
+  String get refusalClockOff;
+
+  /// A refusal about the chosen date of a test business: This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.
+  ///
+  /// In en, this message translates to:
+  /// **'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.'**
+  String get refusalClockOutside;
+
+  /// A refusal about the chosen date of a test business: A real business always has real time.
+  ///
+  /// In en, this message translates to:
+  /// **'A real business always has real time.'**
+  String get refusalClockReal;
+
+  /// A refusal about the chosen date of a test business: This business had a chosen date and stays a test business. Begin for real in a new one.
+  ///
+  /// In en, this message translates to:
+  /// **'This business had a chosen date and stays a test business. Begin for real in a new one.'**
+  String get refusalClockStaysTest;
+
+  /// A refusal about the chosen date of a test business: A job of the day stopped. The list of the days says which one.
+  ///
+  /// In en, this message translates to:
+  /// **'A job of the day stopped. The list of the days says which one.'**
+  String get refusalClockStopped;
+
+  /// A refusal about the chosen date of a test business: This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.
+  ///
+  /// In en, this message translates to:
+  /// **'This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.'**
+  String get refusalClockTwice;
+
+  /// A refusal about the chosen date of a test business: This business was a real one before. Create a new test business to choose a date.
+  ///
+  /// In en, this message translates to:
+  /// **'This business was a real one before. Create a new test business to choose a date.'**
+  String get refusalClockWasReal;
+
   /// A sale of an item made of others was refused because what is missing of a component is there but past its date
   ///
   /// In en, this message translates to:

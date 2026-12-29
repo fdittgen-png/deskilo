@@ -64,6 +64,9 @@ final _raiseAny = RegExp(
 /// The catch-all handlers a file may hold, by its name without the number, with the reason. Everything else handles a named
 /// exception.
 const Map<String, int> _catchAllReviewed = {
+  // The day of a test business: whatever breaks a job takes the day back whole and stands in its record; and the run of every
+  // minute goes on to the next business. Collisions and the end of the server are raised again.
+  'the_clock_of_a_test_business.sql': 2,
   // the jobs of the database, each over many records: one that cannot be done may not stop the others. Each handler ends the
   // run when the server is short of memory or the call is cancelled, leaves a collision to the next run and keeps every other
   // error with its reason word in maintenance_runs. Three more are those the drains always had around an answer that is no

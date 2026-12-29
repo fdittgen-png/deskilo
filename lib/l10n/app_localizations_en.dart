@@ -54065,6 +54065,51 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refusalClassWeekdays => 'Choose each day of the week once.';
 
   @override
+  String get refusalClockChanged =>
+      'The date of this business was changed meanwhile. Look at it again.';
+
+  @override
+  String get refusalClockKept => 'The record of the chosen date stays.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'The till signs with a live signing unit. Connect a test unit before you choose a date.';
+
+  @override
+  String get refusalClockMissing =>
+      'This time does not exist on that day, because the clocks go forward. Choose another one.';
+
+  @override
+  String get refusalClockNoDate => 'Choose a date and a time.';
+
+  @override
+  String get refusalClockOff =>
+      'Choosing a date is switched off for this business.';
+
+  @override
+  String get refusalClockOutside =>
+      'This business has a chosen date, so nothing goes out to authorities or accounting. Go back to real time first.';
+
+  @override
+  String get refusalClockReal => 'A real business always has real time.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'This business had a chosen date and stays a test business. Begin for real in a new one.';
+
+  @override
+  String get refusalClockStopped =>
+      'A job of the day stopped. The list of the days says which one.';
+
+  @override
+  String get refusalClockTwice =>
+      'This time comes twice on that day, because the clocks go back. Say whether you mean the first or the second.';
+
+  @override
+  String get refusalClockWasReal =>
+      'This business was a real one before. Create a new test business to choose a date.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Too little $component is still within its date, and expired goods are never sold. Nothing was sold or taken out of stock.';
   }

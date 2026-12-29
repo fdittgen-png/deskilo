@@ -54503,6 +54503,51 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scelga ogni giorno della settimana una sola volta.';
 
   @override
+  String get refusalClockChanged =>
+      'La data di questa attività è cambiata nel frattempo. La controlli di nuovo.';
+
+  @override
+  String get refusalClockKept => 'La traccia della data scelta resta.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'La cassa firma con un’unità reale. Colleghi un’unità di prova prima di scegliere una data.';
+
+  @override
+  String get refusalClockMissing =>
+      'Quest’ora non esiste in quel giorno perché l’orologio va avanti. Ne scelga un’altra.';
+
+  @override
+  String get refusalClockNoDate => 'Scelga una data e un’ora.';
+
+  @override
+  String get refusalClockOff =>
+      'La scelta di una data è disattivata per questa attività.';
+
+  @override
+  String get refusalClockOutside =>
+      'Questa attività ha una data scelta, quindi nulla va alle autorità o alla contabilità. Torni prima all’ora reale.';
+
+  @override
+  String get refusalClockReal => 'Un’attività reale ha sempre l’ora reale.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Questa attività ha avuto una data scelta e resta di prova. Inizi davvero con una nuova.';
+
+  @override
+  String get refusalClockStopped =>
+      'Un’operazione del giorno si è fermata. L’elenco dei giorni dice quale.';
+
+  @override
+  String get refusalClockTwice =>
+      'Quest’ora c’è due volte in quel giorno perché l’orologio va indietro. Indichi se è la prima o la seconda.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Questa attività era reale in passato. Crei una nuova attività di prova per scegliere una data.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Di $component ne resta troppo poco non scaduto, e la merce scaduta non si vende mai. Non è stato venduto né prelevato nulla.';
   }

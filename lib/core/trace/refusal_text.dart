@@ -10,6 +10,7 @@ import '../data/app_failure_from.dart';
 import '../data/server_error.dart';
 import '../failure/app_failure.dart';
 import 'business_rest_refusals.dart';
+import 'chosen_date_refusals.dart';
 import 'feature_refusals.dart';
 import 'named_component.dart';
 import 'other_server_refusals.dart';
@@ -325,6 +326,7 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
     componentRefusalText(l10n, error) ??
     otherServerRefusalText(l10n, error) ??
     businessRestRefusalText(l10n, error) ??
+    chosenDateRefusalText(l10n, error) ??
     _featureText(l10n, error, filming: filming) ??
     switch (knownRefusalOf(error)) {
       KnownRefusal.permission => l10n.refusalPermission,

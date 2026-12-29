@@ -54416,6 +54416,51 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elija cada día de la semana una sola vez.';
 
   @override
+  String get refusalClockChanged =>
+      'La fecha de este negocio ha cambiado entretanto. Vuelva a mirarla.';
+
+  @override
+  String get refusalClockKept => 'El registro de la fecha elegida se conserva.';
+
+  @override
+  String get refusalClockLiveTse =>
+      'La caja firma con una unidad real. Conecte una unidad de prueba antes de elegir una fecha.';
+
+  @override
+  String get refusalClockMissing =>
+      'Esta hora no existe ese día porque se adelanta el reloj. Elija otra.';
+
+  @override
+  String get refusalClockNoDate => 'Elija una fecha y una hora.';
+
+  @override
+  String get refusalClockOff =>
+      'Elegir una fecha está desactivado en este negocio.';
+
+  @override
+  String get refusalClockOutside =>
+      'Este negocio tiene una fecha elegida, por eso no se envía nada a las autoridades ni a contabilidad. Vuelva antes a la hora real.';
+
+  @override
+  String get refusalClockReal => 'Un negocio real tiene siempre la hora real.';
+
+  @override
+  String get refusalClockStaysTest =>
+      'Este negocio tuvo una fecha elegida y sigue siendo de prueba. Empiece de verdad con uno nuevo.';
+
+  @override
+  String get refusalClockStopped =>
+      'Una tarea del día se detuvo. La lista de los días indica cuál.';
+
+  @override
+  String get refusalClockTwice =>
+      'Esta hora se repite ese día porque se atrasa el reloj. Indique si es la primera o la segunda.';
+
+  @override
+  String get refusalClockWasReal =>
+      'Este negocio fue real antes. Cree un nuevo negocio de prueba para elegir una fecha.';
+
+  @override
   String refusalComponentExpired(String component) {
     return 'Queda muy poco $component sin caducar, y lo caducado nunca se vende. No se ha vendido ni retirado nada.';
   }

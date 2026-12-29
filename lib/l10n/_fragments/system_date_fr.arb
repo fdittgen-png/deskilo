@@ -1,5 +1,17 @@
 {
   "@@locale": "fr",
   "featureSystemDateTitle": "Date et heure d’une entreprise de test",
-  "featureSystemDateDesc": "Le propriétaire d’une entreprise de test choisit la date et l’heure, avance jour par jour avec les tâches de chaque jour, puis revient à l’heure réelle. Une entreprise qui a eu une date choisie reste une entreprise de test."
+  "featureSystemDateDesc": "Le propriétaire d’une entreprise de test choisit la date et l’heure, avance jour par jour avec les tâches de chaque jour, puis revient à l’heure réelle. Une entreprise qui a eu une date choisie reste une entreprise de test.",
+  "refusalClockReal": "Une entreprise réelle a toujours l’heure réelle.",
+  "refusalClockWasReal": "Cette entreprise a été réelle. Créez une nouvelle entreprise de test pour choisir une date.",
+  "refusalClockStaysTest": "Cette entreprise a eu une date choisie et reste une entreprise de test. Commencez pour de vrai avec une nouvelle.",
+  "refusalClockOff": "Le choix d’une date est désactivé pour cette entreprise.",
+  "refusalClockLiveTse": "La caisse signe avec une unité réelle. Connectez une unité de test avant de choisir une date.",
+  "refusalClockKept": "La trace de la date choisie est conservée.",
+  "refusalClockChanged": "La date de cette entreprise a changé entre-temps. Vérifiez-la à nouveau.",
+  "refusalClockMissing": "Cette heure n’existe pas ce jour-là : on passe à l’heure d’été. Choisissez-en une autre.",
+  "refusalClockTwice": "Cette heure existe deux fois ce jour-là : on passe à l’heure d’hiver. Indiquez la première ou la seconde.",
+  "refusalClockNoDate": "Choisissez une date et une heure.",
+  "refusalClockOutside": "Cette entreprise a une date choisie : rien ne part vers l’administration ni la comptabilité. Revenez d’abord à l’heure réelle.",
+  "refusalClockStopped": "Une tâche du jour s’est arrêtée. La liste des jours indique laquelle."
 }
