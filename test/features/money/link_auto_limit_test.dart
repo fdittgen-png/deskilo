@@ -48,6 +48,13 @@ void main() {
     expect(_weigh(_terms(5, 10500), five, own: _terms(5, 10400))?.asks, isNull, reason: 'the order as sent is the measure');
   });
 
+  test('a server that knows no limit is read as one that asks about every change', () {
+    final read = LinkAutoAccept.of(
+      JsonReader.of({'auto_accept': true, 'auto_accept_since': '2026-12-26T08:00:00Z'}, context: 'test'),
+    );
+    expect((read?.limit.isEmpty, read?.notice), (true, false));
+  });
+
   test('an amount alone looks at each line in money too', () {
     const hundred = LinkAutoLimit(cents: 10000);
     WeighedChange? then(num quantity, int price) => weighDemoChange(
@@ -69,7 +76,7 @@ void main() {
   });
 
   test('a total that its lines do not give is not measured', () {
-    final said = CounterpartTerms.fromJson({
+    final said = CounterpartTerms.fromJson(const {
       'reference': 'A',
       'currency': 'EUR',
       'net_cents': 50000,

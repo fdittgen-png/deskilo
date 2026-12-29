@@ -48,7 +48,11 @@ class FakeCounterpartRepository implements CounterpartRepository {
     this.documents,
     this.shipments,
     this.onLinked,
+    this.startLimit = const LinkAutoLimit(),
   });
+
+  /// The limit of a link nobody has set one at, so that the Demo's pair has one from the start.
+  final LinkAutoLimit startLimit;
 
   final String Function(String workspaceId) names;
   final DateTime Function() clock;
@@ -509,7 +513,11 @@ class FakeCounterpartRepository implements CounterpartRepository {
 
   /// The setting of a link, for the list of a business's own links; null when it is off.
   LinkAutoAccept? autoAcceptOf(String linkId) => switch (_auto[linkId]?.setting) {
-    final set? when _limits[linkId] != null => LinkAutoAccept(since: set.since, by: set.by, limit: _limits[linkId]!),
+    final set? when !identical(_limits[linkId] ?? startLimit, set.limit) => LinkAutoAccept(
+      since: set.since,
+      by: set.by,
+      limit: _limits[linkId] ?? startLimit,
+    ),
     final set => set,
   };
 
