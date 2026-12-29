@@ -170,3 +170,21 @@ Deno.test("#4412 mollie-webhook: a thrown error answers the envelope and no inte
     console.error = saved;
   }
 });
+
+/** What the database says to every write of a business at rest. */
+const atRest = "this business is at rest: nothing is lost, and nothing can be changed until it goes on";
+
+Deno.test("a payment that comes in while the business is at rest is asked for again, and settled once it goes on", async () => {
+  const refused = { settle_online_payment: atRest };
+  const f = fake({ rows: waiting("tr_late"), rpcErrors: refused });
+  assertEquals((await call(f, "")).status, 500, "Mollie sends it again");
+  const awake = fake({ rows: waiting("tr_late") });
+  assertEquals((await call(awake, "")).status, 200);
+  assertEquals(settled(awake), [["mollie", "tr_late"]]);
+});
+
+Deno.test("a payment that failed while the business is at rest is asked for again too", async () => {
+  const f = fake({ rows: waiting("tr_late"), rpcErrors: { mark_payment_failed: atRest } });
+  const failed = () => Promise.resolve(Response.json({ ...payment({ deskilo_intent: INTENT }), status: "failed" }));
+  assertEquals((await call(f, "", failed)).status, 500);
+});

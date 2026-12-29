@@ -6,9 +6,10 @@
 --    businesses go on, and the next run makes the change first and invoices with the new terms;
 --  * a person who starts that run, or changes the terms at once, leaves nothing half done;
 --  * a refusal by the rules or by a rule of the database is final and takes the resume with it, as before;
---  * an error that ends a run refuses nothing. Rolled back.
+--  * an error that ends a run refuses nothing;
+--  * a change of a business at rest waits until the business goes on. Rolled back.
 begin;
-select plan(26);
+select plan(28);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005732' || lpad(n::text, 4, '0'))::uuid;
@@ -191,6 +192,15 @@ select is(pg_temp.run('select public.sweep_billing_invoices()'), '3', 'the next 
 select is(pg_temp.changes(222) || ' ' || pg_temp.stands(222), 'applied active 50', 'after it made the change');
 select is(pg_temp.total(222) * 2 = pg_temp.total(223) and pg_temp.total(222) > 0, true, 'so half a share is invoiced at half the fee');
 select is((select count(*)::int from public.billing_refusals r where r.workspace_id = pg_temp.u(102)), 0, 'and nothing stands in the list of what was not issued');
+
+-- ── a business at rest ──
+do $$ begin
+  perform pg_temp.share(232, public.workspace_today(pg_temp.u(103)));
+  insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.u(103), 'moving_away');
+end $$;
+select is(pg_temp.run('select public.apply_due_member_term_changes()') || ' ' || pg_temp.changes(232), '0 scheduled', 'a change of a business at rest waits');
+do $$ begin delete from public.businesses_at_rest; end $$;
+select is(pg_temp.run('select public.apply_due_member_term_changes()') || ' ' || pg_temp.changes(232), '1 applied', 'and is made once the business goes on');
 
 select * from finish();
 rollback;

@@ -11,7 +11,7 @@ declare
   v_secret text;
 begin
   if not exists (select 1 from public.einvoice_receive_states s
-                  where s.receiving and public.einvoice_receive_obstacle(s.workspace_id) is null) then
+                  where s.receiving and not public.business_at_rest(s.workspace_id) and public.einvoice_receive_obstacle(s.workspace_id) is null) then
     return 'idle';
   end if;
   select * into v_cfg from public.push_config where id;

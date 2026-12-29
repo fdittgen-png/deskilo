@@ -4,7 +4,7 @@
 -- is no key to send with. A message that was not sent counts no attempt. One whose row cannot be written at all ends no run.
 -- For the status of persons, the facts and the pages about memberships, and the messages to linked businesses.
 begin;
-select plan(24);
+select plan(26);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005733' || lpad(n::text, 4, '0'))::uuid;
@@ -181,6 +181,10 @@ select is(pg_temp.workers(), '12345678', 'eight messages are taken, and no answe
 select is(right(public.business_outbox_take(60) ->> 'event_id', 1), '9', 'the next run begins with the one behind them');
 select is(right(public.business_outbox_take(60) ->> 'event_id', 1), '1', 'then come those whose lease ran out');
 select is((select count(*)::int from public.business_outbox b where b.next_attempt_at > now()), 0, 'whose time to be sent did not change');
+do $$ begin insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.u(101), 'moving_away'); end $$;
+select is(public.business_outbox_take(60), null, 'a message of a business at rest is not taken');
+do $$ begin delete from public.businesses_at_rest; end $$;
+select is(right(public.business_outbox_take(60) ->> 'event_id', 1), '2', 'and comes in its turn once the business goes on');
 
 select * from finish();
 rollback;

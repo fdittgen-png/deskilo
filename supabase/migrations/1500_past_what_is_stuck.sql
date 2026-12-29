@@ -11,6 +11,7 @@
 -- A message or a notice that could not be sent goes behind those that wait. Its row says when it was tried; how often it was
 -- sent counts what was sent, as before. A row that cannot be written at all cannot say so and keeps its place: only a rule
 -- of the table that its own content breaks does that, and it stands in the record of the job until somebody repairs it.
+-- The notices of a business at rest wait until it goes on: nothing of it can be written, so the job passes it by.
 -- A message to another server may arrive after a newer one, as after every repetition: identity_status_apply,
 -- membership_fact_apply and membership_snapshot_apply let the higher revision or the later state stand.
 --
@@ -126,7 +127,7 @@ begin
   for v_c in
     select c.id, c.member_id from public.member_term_changes c
      where c.state = 'scheduled' and c.due_on <= public.workspace_today(c.workspace_id)
-       and (p_workspace_id is null or c.workspace_id = p_workspace_id)
+       and ((p_workspace_id is null and not public.business_at_rest(c.workspace_id)) or c.workspace_id = p_workspace_id)
      order by c.workspace_id, c.due_on, c.released_at, c.seq
   loop
     -- the later changes of a member wait with the earlier one: a resume tried before its pause would be refused for good
@@ -560,7 +561,7 @@ alter function public.system_columns_stamp() cost 100;
 drop index public.session_notices_due;
 create index session_notices_due on public.session_notices ((coalesce(tried_at, due_at))) where state = 'queued';
 
--- restates 1493: 20 of 147 lines change
+-- restates 1493: 24 of 147 lines change
 create or replace function public.session_notices_dispatch(p_limit integer DEFAULT 200)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -596,7 +597,8 @@ begin
   end;
 
   for v_d in select * from public.session_notice_deliveries d
-              where d.state = 'retry' and d.next_attempt_at <= now()
+              -- a business at rest can neither be told nor marked: its records wait, and take nobody's place
+              where d.state = 'retry' and d.next_attempt_at <= now() and not public.business_at_rest(d.workspace_id)
               order by d.next_attempt_at limit p_limit for update skip locked
   loop
     begin
@@ -633,7 +635,7 @@ begin
        and not exists (select 1 from public.session_notices n
                         where n.workspace_id = b.workspace_id and n.booking_id = b.id and n.kind = 'session_reminder'
                           and n.occasion = public.session_reminder_occasion(s))
-       and public.feature_effective(b.workspace_id, 'sessionNotices')
+       and public.feature_effective(b.workspace_id, 'sessionNotices') and not public.business_at_rest(b.workspace_id)
      order by s.starts_at
   loop
     exit when v_reminders >= p_limit;
@@ -649,6 +651,7 @@ begin
   for v_n in select * from public.session_notices q
               -- what was tried was due before; the second condition ends the walk through the index at what is not due yet
               where q.state = 'queued' and q.due_at <= now() and coalesce(q.tried_at, q.due_at) <= now()
+                and not public.business_at_rest(q.workspace_id)
               order by coalesce(q.tried_at, q.due_at) limit p_limit for update skip locked
   loop
     begin
@@ -727,11 +730,11 @@ begin
   -- a server the operator took off the list gets nothing; its messages wait
   update public.business_outbox b set outcome = 'server_not_allowed', state = 'pending', lease_token = null, lease_until = null,
          next_attempt_at = now() + make_interval(hours => 1)
-   where public.business_outbox_origin(b) <> all (public.instance_linked_servers()) and b.next_attempt_at <= now()
+   where public.business_outbox_origin(b) <> all (public.instance_linked_servers()) and b.next_attempt_at <= now() and not public.business_at_rest(b.workspace_id)
      and (b.state = 'pending' or (b.state = 'sending' and b.lease_until < now()));
   select b.* into o from public.business_outbox b join public.remote_business_links k on k.link_id = b.link_id
    where b.next_attempt_at <= now() and (b.state = 'pending' or (b.state = 'sending' and b.lease_until < now()))
-     and (p_event_id is null or b.event_id = p_event_id)
+     and (p_event_id is null or b.event_id = p_event_id) and not public.business_at_rest(b.workspace_id)
      and (b.kind like 'link.%' or k.state = 'active')
      -- a claim and an agreement go first; the rest in its order, once there are keys and the agreement has been answered
      and (b.kind in ('link.claim', 'link.agreed')
@@ -765,4 +768,4 @@ end;
 $function$;
 revoke execute on function public.business_outbox_take(integer, uuid) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1499);
+select public.set_deskilo_schema_version(1500);

@@ -1,9 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- The notices of the classes get past those that are stuck. A run takes three; three that cannot be sent stand at the front and one
 -- that can behind them. New notices and second tries: the first run sends none, the second the one behind. Reminders: three
--- bookings that cannot be reminded take no place of the fourth. A notice whose row cannot be written at all ends no run.
+-- bookings that cannot be reminded take no place of the fourth. A notice whose row cannot be written at all ends no run. The notices
+-- of a business at rest wait and take nobody's place.
 begin;
-select plan(17);
+select plan(22);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00005734' || lpad(n::text, 4, '0'))::uuid;
@@ -88,6 +89,44 @@ do $$ begin
 end $$;
 select is(pg_temp.run('retried') || ' ' || pg_temp.tried(), '2 waits 1, tried 2, tried 2, tried 2', 'one whose row cannot be written at all ends no run');
 do $$ begin delete from public.session_notice_attempts; delete from public.session_notice_deliveries; perform pg_temp.stuck('{}'); end $$;
+
+-- ── a business at rest beside one that is not ──
+insert into public.workspaces (id, name, country_code, currency_code, timezone, created_by, feature_flags)
+values (pg_temp.u(102), 'Beside', 'DE', 'EUR', 'Europe/Paris', pg_temp.u(1), '{"services": true, "sessions": true, "sessionNotices": true}');
+insert into public.members (id, workspace_id, user_id, is_owner, is_admin, status, joined_at)
+values (pg_temp.u(211), pg_temp.u(102), pg_temp.u(1), true, true, 'active', now() - interval '1 year');
+-- in each business notices that wait and second tries that are due; those of the one beside are the newest
+do $$ begin
+  delete from public.session_notices;
+  perform pg_temp.notices(340);
+  update public.session_notices set state = 'sent' where state = 'queued';
+  perform pg_temp.notices(360);
+  insert into public.session_notices (id, workspace_id, kind, member_id, occasion, revision, due_at, state, facts)
+  select pg_temp.u(370 + n), pg_temp.u(102), 'session_teacher_account', pg_temp.u(211), '1', 1, now() - interval '1 minute', x.state,
+         jsonb_build_object('practitioner_id', pg_temp.u(380 + n), 'practitioner', 'Ana', 'linked', false) from (values (1, 'queued'), (2, 'sent')) x(n, state);
+  insert into public.session_notice_deliveries (id, workspace_id, notice_id, member_id, kind, channel, revision, state, attempts, next_attempt_at)
+  select pg_temp.u(410 + n), pg_temp.u(101), pg_temp.u(340 + n), pg_temp.u(201), 'session_teacher_account', 'push', 1, 'retry', 1,
+         now() - make_interval(mins => 10 - n) from generate_series(1, 4) n
+  union all select pg_temp.u(419), pg_temp.u(102), pg_temp.u(372), pg_temp.u(211), 'session_teacher_account', 'push', 1, 'retry', 1, now() - interval '1 minute';
+  insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.u(101), 'moving_away');
+end $$;
+create function pg_temp.both() returns text language plpgsql as $f$
+declare v jsonb := public.session_notices_dispatch(3);
+begin
+  return (v ->> 'sent') || ' ' || (v ->> 'retried');
+end $f$;
+select is(pg_temp.both(), '1 1', 'a run goes past a business at rest to the one beside it');
+select is((select n.state from public.session_notices n where n.id = pg_temp.u(371)) || ', ' || pg_temp.told(360), 'sent, queued queued queued queued', 'whose notice is sent');
+select is((select count(*)::int from public.session_notices n where n.workspace_id = pg_temp.u(101) and n.tried_at is not null)
+          + (select count(*)::int from public.session_notice_deliveries d where d.workspace_id = pg_temp.u(101) and d.attempts > 1), 0, 'nothing of the one at rest was tried');
+do $$ begin delete from public.businesses_at_rest; end $$;
+select is(pg_temp.both(), '3 3', 'once it goes on its notices are sent');
+select is(pg_temp.both(), '1 1', 'to the last');
+do $$ begin
+  delete from public.session_notice_attempts;
+  delete from public.session_notice_deliveries;
+  delete from public.session_notices;
+end $$;
 
 -- ── reminders the queue lacks ──
 insert into public.services (id, workspace_id, name, price_cents, duration_minutes, offered_as, usual_capacity, delivery)

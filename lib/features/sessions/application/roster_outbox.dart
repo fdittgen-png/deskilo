@@ -121,6 +121,7 @@ class RosterOutbox {
       return _Result.sent;
     } on Object catch (error, st) {
       if (_unanswered(error)) return _Result.lost;
+      if (_atRest(error)) return _Result.later;
       if (e.act == RosterOutboxAct.checkIn && _reason(error) == SessionRosterRefusal.closed) return _correct(e);
       TraceLogger.instance.warn('sessions', 'a queued roster command was refused', error: error, stackTrace: st);
       return _Result.refused;
@@ -134,6 +135,7 @@ class RosterOutbox {
       return _Result.review;
     } on Object catch (error, st) {
       if (_unanswered(error)) return _Result.lost;
+      if (_atRest(error)) return _Result.later;
       // the attendance is over but not closed yet: the person is not a no-show yet, so ask again later
       if (_reason(error) == SessionRosterRefusal.notClosed) return _Result.later;
       TraceLogger.instance.warn('sessions', 'a queued late check-in was refused', error: error, stackTrace: st);
@@ -144,6 +146,10 @@ class RosterOutbox {
   /// Whether [error] leaves a kept command open: no answer again, or a server that stopped this delivery, while the
   /// command's first answer was lost.
   bool _unanswered(Object error) => _isLost(error) || staysUnknown(error, earlier: true);
+
+  /// Whether [error] only says "not now": the business is at rest, or the server is too busy to look. Nothing was decided about
+  /// the command, so it stays on the device for the next delivery, and the commands behind it are still tried.
+  static bool _atRest(Object error) => const {DkCode.dkr24, DkCode.dkr25}.contains(serverErrorCode(error));
 
   static SessionRosterRefusal? _reason(Object error) =>
       serverErrorCode(error) == DkCode.dko14 ? SessionRosterRefusal.ofDetails(serverErrorDetails(error)) : null;

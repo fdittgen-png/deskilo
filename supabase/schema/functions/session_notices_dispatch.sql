@@ -35,7 +35,8 @@ begin
   end;
 
   for v_d in select * from public.session_notice_deliveries d
-              where d.state = 'retry' and d.next_attempt_at <= now()
+              -- a business at rest can neither be told nor marked: its records wait, and take nobody's place
+              where d.state = 'retry' and d.next_attempt_at <= now() and not public.business_at_rest(d.workspace_id)
               order by d.next_attempt_at limit p_limit for update skip locked
   loop
     begin
@@ -72,7 +73,7 @@ begin
        and not exists (select 1 from public.session_notices n
                         where n.workspace_id = b.workspace_id and n.booking_id = b.id and n.kind = 'session_reminder'
                           and n.occasion = public.session_reminder_occasion(s))
-       and public.feature_effective(b.workspace_id, 'sessionNotices')
+       and public.feature_effective(b.workspace_id, 'sessionNotices') and not public.business_at_rest(b.workspace_id)
      order by s.starts_at
   loop
     exit when v_reminders >= p_limit;
@@ -88,6 +89,7 @@ begin
   for v_n in select * from public.session_notices q
               -- what was tried was due before; the second condition ends the walk through the index at what is not due yet
               where q.state = 'queued' and q.due_at <= now() and coalesce(q.tried_at, q.due_at) <= now()
+                and not public.business_at_rest(q.workspace_id)
               order by coalesce(q.tried_at, q.due_at) limit p_limit for update skip locked
   loop
     begin

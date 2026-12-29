@@ -19,14 +19,14 @@ begin
   end if;
   insert into public.provider_settlement_polls (workspace_id, provider)
   select c.workspace_id, c.provider from public.payment_credentials c
-   where c.provider = p_provider and coalesce(c.config ->> 'api_key', '') <> ''
+   where c.provider = p_provider and not public.business_at_rest(c.workspace_id) and coalesce(c.config ->> 'api_key', '') <> ''
   on conflict do nothing;
   select p.workspace_id into v_ws
     from public.provider_settlement_polls p
     join public.payment_credentials c on c.workspace_id = p.workspace_id and c.provider = p.provider
    where p.provider = p_provider
      and coalesce(c.config ->> 'api_key', '') <> ''
-     and public.feature_effective(p.workspace_id, 'onlinePayments')
+     and public.feature_effective(p.workspace_id, 'onlinePayments') and not public.business_at_rest(p.workspace_id)
      and (p.lease_until is null or p.lease_until < now())
      and (p.next_attempt_at is null or p.next_attempt_at <= now())
      and (p.last_attempt_at is null or p.last_attempt_at < p_run_started)

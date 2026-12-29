@@ -17,7 +17,7 @@ begin
   for v_c in
     select c.id, c.member_id from public.member_term_changes c
      where c.state = 'scheduled' and c.due_on <= public.workspace_today(c.workspace_id)
-       and (p_workspace_id is null or c.workspace_id = p_workspace_id)
+       and ((p_workspace_id is null and not public.business_at_rest(c.workspace_id)) or c.workspace_id = p_workspace_id)
      order by c.workspace_id, c.due_on, c.released_at, c.seq
   loop
     -- the later changes of a member wait with the earlier one: a resume tried before its pause would be refused for good
