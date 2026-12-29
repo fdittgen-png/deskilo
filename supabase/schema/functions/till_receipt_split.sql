@@ -8,7 +8,7 @@ CREATE OR REPLACE FUNCTION public.till_receipt_split(p_workspace_id uuid, p_paye
 AS $function$
   select coalesce(jsonb_agg(jsonb_build_object('role', case when x.kind = 'cash' then 'cash' else 'card_receipts' end,
                                                'provider', x.qualifier, 'cents', x.cents) order by x.part), '[]'::jsonb)
-    from (select t.part, t.kind, public.till_tender_qualifier(t.kind, t.provider_key) as qualifier,
+    from (select t.part, t.kind, case when t.kind = 'other' then 'other' end as qualifier,
                  least(p_from + p_cents, sum(t.amount_minor) over w) - greatest(p_from, sum(t.amount_minor) over w - t.amount_minor) as cents
             from public.counter_receipts r
             join public.counter_tenders t on t.workspace_id = r.workspace_id and t.receipt_id = r.id and t.state = 'accepted'

@@ -27,7 +27,7 @@ begin
     select r.currency,
            count(*) filter (where r.kind = 'sale'), coalesce(sum(r.total_minor) filter (where r.kind = 'sale'), 0)::bigint,
            count(*) filter (where r.kind = 'correction'), coalesce(sum(r.total_minor) filter (where r.kind = 'correction'), 0)::bigint
-      from public.till_book_receipts(p_workspace_id, v_tz) r
+      from public.till_book_receipts(p_workspace_id, v_tz, p_from, p_to) r
      where r.left_out and r.day between p_from and p_to
        and (p_issuer_site_id is null or r.site_id = p_issuer_site_id or (r.site_id is null and v_unassigned))
      group by r.currency

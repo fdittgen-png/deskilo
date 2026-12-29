@@ -12,7 +12,7 @@ declare
   v_two jsonb;
 begin
   with mine as materialized (
-    select r.* from public.till_book_receipts(p_workspace_id, p_tz) r
+    select r.* from public.till_book_receipts(p_workspace_id, p_tz, p_from, p_to) r
      where r.kind = 'sale' and r.session_id is not null and r.day between p_from and p_to
        and (r.site_id = p_issuer_site_id or (r.site_id is null and v_unassigned))
   )

@@ -4,14 +4,14 @@
 --   31 January: goods and a service at one rate, corrected and given back on 1 February without a sale; and a sale at
 --   23:59 in a session closed at 00:05. 5 February: a day at the second site that is not closed.
 begin;
-select plan(26);
+select plan(37);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
 values (pg_temp.u(1),'00000000-0000-0000-0000-000000000000','authenticated','authenticated','1@tillbooks.test','',now(),now(),now());
 insert into public.workspaces(id,name,country_code,currency_code,timezone,created_by,environment,feature_flags) values
- (pg_temp.u(101),'Utrecht','DE','EUR','Europe/Amsterdam',pg_temp.u(1),'prod','{"moneyTab":true,"counterReceipts":true}');
+ (pg_temp.u(101),'Utrecht','DE','EUR','Europe/Amsterdam',pg_temp.u(1),'prod','{"moneyTab":true,"services":true,"invoicing":true,"standaloneInvoicing":true,"counterReceipts":true,"counterTillSessions":true}');
 insert into public.members(id,workspace_id,user_id,is_owner,is_admin,status) values (pg_temp.u(201),pg_temp.u(101),pg_temp.u(1),true,true,'active');
 delete from public.sites where workspace_id = pg_temp.u(101);
 insert into public.sites(id,workspace_id,name,country_code,is_default) values
@@ -39,22 +39,24 @@ begin
           case when p_close is null then 'open' else 'closed' end, case when p_close is not null then p_day + time '20:00' end,
           case when p_close is not null then 10000 + p_diff end, case when p_close is not null then 10000 end);
 end $$;
--- a receipt with its lines (percent, net, tax, supply) and its tenders (kind, amount)
+-- a receipt with its lines (percent, net, tax, supply, category) and its tenders (kind, amount, reference of the card payment)
 create function pg_temp.receipt(p_id int, p_kind text, p_at timestamptz, p_session int, p_corrects int, p_lines jsonb, p_tenders jsonb) returns void language plpgsql as $$
 begin
   insert into public.counter_receipts(id, workspace_id, state, kind, currency, corrects_receipt_id, number, frozen, total_minor, tax_minor,
                                       operation_id, finalized_at, till_session_id)
-  select pg_temp.u(p_id), pg_temp.u(101), 'finalized', p_kind, 'EUR', pg_temp.u(p_corrects), 'R' || p_id, '{}',
+  select pg_temp.u(p_id), pg_temp.u(101), 'finalized', p_kind, 'EUR', pg_temp.u(p_corrects), 'R' || p_id,
+         jsonb_build_object('tax_breakdown', (select jsonb_agg(jsonb_build_object('percent', l->0, 'category', coalesce(l->>4, 'S'), 'net_minor', l->1, 'tax_minor', l->2,
+           'gross_minor', (l->>1)::bigint + (l->>2)::bigint)) from jsonb_array_elements(p_lines) l)),
          sum((l->>1)::bigint + (l->>2)::bigint), sum((l->>2)::bigint),
          (select o.id from public.counter_country_operations o order by o.id limit 1), p_at, pg_temp.u(p_session)
     from jsonb_array_elements(p_lines) l;
   insert into public.counter_receipt_lines(workspace_id, receipt_id, line_no, quantity, frozen, net_minor, tax_minor, gross_minor)
   select pg_temp.u(101), pg_temp.u(p_id), n, 1,
-         jsonb_build_object('vat_percent', l->0, 'vat_category', 'S', 'supply', l->>3, 'commercial', jsonb_build_object('supply', l->>3)),
+         jsonb_build_object('vat_percent', l->0, 'vat_category', coalesce(l->>4, 'S'), 'supply', l->>3, 'commercial', jsonb_build_object('supply', l->>3)),
          (l->>1)::bigint, (l->>2)::bigint, (l->>1)::bigint + (l->>2)::bigint
     from jsonb_array_elements(p_lines) with ordinality x(l, n);
-  insert into public.counter_tenders(workspace_id, receipt_id, part, kind, amount_minor, state, request_id)
-  select pg_temp.u(101), pg_temp.u(p_id), n, t->>0, (t->>1)::bigint, 'accepted', gen_random_uuid()
+  insert into public.counter_tenders(workspace_id, receipt_id, part, kind, amount_minor, provider_key, state, request_id)
+  select pg_temp.u(101), pg_temp.u(p_id), n, t->>0, (t->>1)::bigint, t->>2, 'accepted', gen_random_uuid()
     from jsonb_array_elements(p_tenders) with ordinality x(t, n);
 end $$;
 -- the entries of the till between two days, one line each: date, kind, number, then role, debit or credit
@@ -167,5 +169,75 @@ select pg_temp.receipt(661, 'sale', '2026-10-30 10:00+01', 541, null, '[[19, 100
 select is(pg_temp.books('2026-10-01', '2026-10-31'), null, 'a closed month takes no entry of a day closed later');
 select is(pg_temp.books('2026-11-04', '2026-11-04'), '2026-11-04 till_day Z841 cash119 revenue:standard-100 vat_output:standard-19',
   'it stands on the day it became final');
+
+-- what is paid by card, given back, refused and paid out of the drawer
+select pg_temp.session(551, 401, 851, '2027-03-01', 0, 0);
+select pg_temp.receipt(671, 'sale', '2027-03-01 10:00+01', 551, null, '[[19, 100, 19, "service"]]', '[["cash", 50], ["card", 69, "AB23CD"]]');
+select pg_temp.receipt(672, 'sale', '2027-03-01 11:00+01', 551, null, '[[19, 1000, 190, "service"]]', '[["card", 1000, "EF45GH"], ["card", 190]]');
+select is(pg_temp.books('2027-03-01', '2027-03-01'), '2027-03-01 till_day Z851 cash50 card_receipts1259 revenue:standard-1100 vat_output:standard-209',
+  'the card payments of a day are one sum: the reference of a single payment names no account');
+select pg_temp.session(552, 401, 852, '2027-03-02', 0, 0);
+select pg_temp.receipt(673, 'correction', '2027-03-02 10:00+01', null, 671, '[[19, 100, 19, "service"]]', '[]');
+select pg_temp.receipt(674, 'correction', '2027-03-02 10:00+01', null, 672, '[[19, 100, 19, "service"]]', '[]');
+insert into public.counter_refunds(id, workspace_id, receipt_id, part, kind, amount_minor, till_session_id, request_id)
+values (pg_temp.u(634), pg_temp.u(101), pg_temp.u(673), 1, 'cash', 119, pg_temp.u(552), gen_random_uuid()),
+       (pg_temp.u(635), pg_temp.u(101), pg_temp.u(674), 1, 'other', 119, null, gen_random_uuid());
+select pg_temp.at('counter_refunds', 634, '2027-03-02 10:05+01'), pg_temp.at('counter_refunds', 635, '2027-03-02 10:05+01');
+select is((select string_agg(p, ' | ' order by p collate "C") from regexp_split_to_table(pg_temp.books('2027-03-02', '2027-03-02'), ' \| ') p),
+  '2027-03-02 till_correction R673 revenue:standard100 vat_output:standard19 customers-119 | 2027-03-02 till_correction R674 revenue:standard100 vat_output:standard19 customers-119'
+  || ' | 2027-03-02 till_day Z852 customers119 cash-119 | 2027-03-02 till_refund R674 customers119 card_receipts-119',
+  'cash given back leaves the drawer in the entry of its session, a card is given back by itself');
+select pg_temp.session(553, 401, 853, '2027-03-03', 0, 0);
+insert into public.counter_offline_sales(workspace_id, till_session_id, seq, request_id, digest, occurred_at, offline_since, state, reason, cash_given_minor, change_minor, body)
+values (pg_temp.u(101), pg_temp.u(553), 1, gen_random_uuid(), 'x', '2027-03-03 10:00+01', '2027-03-03 09:00+01', 'refused', 'price', 1000, 200, '{}');
+select is(pg_temp.books('2027-03-03', '2027-03-03'), '2027-03-03 till_day Z853 clearing:refused_sale-800 cash800', 'the cash of a refused offline sale waits on money in transit');
+select pg_temp.session(554, 401, 854, '2027-03-04', 0, 0);
+insert into public.purchase_documents(id, workspace_id, kind, currency, original_reference, original_date, submitter_member_id, payer_kind, payer_member_id) values
+ (pg_temp.u(636), pg_temp.u(101), 'bill', 'EUR', 'B1', '2027-03-04', pg_temp.u(201), 'unpaid', null),
+ (pg_temp.u(637), pg_temp.u(101), 'member_receipt', 'EUR', 'B2', '2027-03-04', pg_temp.u(201), 'member', pg_temp.u(201));
+insert into public.counter_cash_entries(id, workspace_id, session_id, kind, amount_minor, reason, purchase_document_id, request_id) values
+ (pg_temp.u(638), pg_temp.u(101), pg_temp.u(554), 'paid_out', 500, 'expense', pg_temp.u(636), gen_random_uuid()),
+ (pg_temp.u(639), pg_temp.u(101), pg_temp.u(554), 'paid_out', 300, 'other', pg_temp.u(637), gen_random_uuid());
+select pg_temp.at('counter_cash_entries', 638, '2027-03-04 09:00+01'), pg_temp.at('counter_cash_entries', 639, '2027-03-04 09:10+01');
+select is(pg_temp.books('2027-03-04', '2027-03-04'), '2027-03-04 till_day Z854 clearing:supplier_bill800 cash-800',
+  'a bill or a receipt paid from the drawer waits on money in transit: its payment may be recorded as well');
+select pg_temp.session(555, 401, 855, '2027-03-05', 0, 0);
+select pg_temp.receipt(675, 'sale', '2027-03-05 10:00+01', 555, null, '[[0, 2500, 0, "service", "E"]]', '[["cash", 2500]]');
+select is((select string_agg(l->>'role' || ((l->>'debit_cents')::bigint - (l->>'credit_cents')::bigint), ' ' order by n)
+             from jsonb_array_elements(public.compute_postings(pg_temp.u(101), pg_temp.u(301), '2027-03-05', '2027-03-05')->'postings') p, jsonb_array_elements(p->'lines') with ordinality x(l, n)),
+  'cash2500 revenue-2500', 'a business that states no VAT has revenue and no tax line');
+
+-- A session over midnight, closed at the till itself: the entries of both days together are its report.
+select pg_temp.session(556, 401, null, null, null, null);
+select pg_temp.receipt(676, 'sale', '2026-08-31 23:10+02', 556, null, '[[19, 1000, 190, "service"], [7, 333, 23, "goods"]]', '[["cash", 1000], ["card", 546, "JK67LM"]]');
+select pg_temp.receipt(677, 'sale', '2026-09-01 00:20+02', 556, null, '[[19, 205, 39, "goods"]]', '[["other", 244]]');
+select pg_temp.receipt(678, 'sale', '2026-09-01 00:40+02', 556, null, '[[7, 101, 7, "service"], [0, 500, 0, "service", "E"]]', '[["cash", 608]]');
+update public.counter_till_sessions set state = 'closed', opened_at = '2026-08-31 18:00+02', closed_at = '2026-09-01 01:00+02', counted_minor = 1600, expected_minor = 1608,
+       difference_minor = -8, banked_minor = 1500 where id = pg_temp.u(556);
+create temp table over_midnight as
+select public.counter_day_close_v1(pg_temp.u(101), gen_random_uuid(), pg_temp.u(301), '2026-09-01') -> 'report' as report;
+create temp table night_lines as
+select p->>'date' as day, p->>'part' as part, l->>'role' as role, l->>'qualifier' as qualifier, (l->>'debit_cents')::bigint - (l->>'credit_cents')::bigint as amount
+  from jsonb_array_elements(public.compute_postings(pg_temp.u(101), pg_temp.u(301), '2026-08-31', '2026-09-01')->'postings') p, jsonb_array_elements(p->'lines') l;
+select is((select jsonb_object_agg(g.qualifier, g.sums) from (
+             select coalesce(qualifier, 'exempt') as qualifier, jsonb_build_array(-sum(amount) filter (where role like 'revenue%'), coalesce(-sum(amount) filter (where role = 'vat_output'), 0)) as sums
+               from night_lines where role like 'revenue%' or role = 'vat_output' group by 1) g),
+  (select jsonb_object_agg(case b->>'percent' when '19' then 'standard' when '7' then 'reduced' else coalesce(nullif(public.posting_rate_group('DE', 0, 'E', '2026-09-01'), ''), 'exempt') end,
+            jsonb_build_array((b->>'net_minor')::bigint, (b->>'tax_minor')::bigint)) from over_midnight, jsonb_array_elements(report->'sales_by_rate') b),
+  'both days together are the report of the session, rate by rate');
+select is((select jsonb_build_object('card', sum(amount) filter (where role = 'card_receipts' and qualifier is null), 'other', sum(amount) filter (where qualifier = 'other'),
+             'cash', sum(amount) filter (where role in ('cash', 'cash_difference') or qualifier = 'cash_deposit')) from night_lines),
+  (select jsonb_object_agg(t.key, t.value::bigint) from over_midnight, jsonb_each_text(report->'sales_by_tender') t), 'and way of paying by way of paying');
+select is((select string_agg(distinct concat(day, ' ', part), ', ') from night_lines), '2026-08-31 , 2026-09-01 2', 'two entries, the second one is part 2');
+select is((select string_agg(p->>'part', ',') from jsonb_array_elements(public.compute_postings(pg_temp.u(101), pg_temp.u(301), '2026-09-01', '2026-09-30')->'postings') p), '2',
+  'and is part 2 as well where only its own month is asked for');
+
+-- a till that names no site, in a business without a default site
+update public.sites set is_default = false where workspace_id = pg_temp.u(101);
+insert into public.counter_tills(id, workspace_id, site_id, name) values (pg_temp.u(403), pg_temp.u(101), null, 'Market');
+select pg_temp.session(557, 403, 857, '2027-04-01', 0, 0);
+select pg_temp.receipt(679, 'sale', '2027-04-01 10:00+02', 557, null, '[[19, 100, 19, "service"]]', '[["cash", 119]]');
+select is(pg_temp.books('2027-04-01', '2027-04-30'), null, 'a day at a till nobody answers for is in no issuer''s books');
+select is(pg_temp.blocks('2027-04-01', '2027-04-30'), 'documents_without_issuer:Z857', 'and does not vanish: the export is refused and names its close');
 select * from finish();
 rollback;

@@ -21,7 +21,7 @@ begin
   end if;
   for e in
     with receipts as materialized (
-      select r.*, r.site_id is null as loose from public.till_book_receipts(p_workspace_id, p_tz) r
+      select r.*, r.site_id is null as loose from public.till_book_receipts(p_workspace_id, p_tz, p_from, p_to) r
        where not r.left_out and (r.site_id = p_issuer_site_id or (r.site_id is null and p_unassigned))
     ), sessions as materialized (
       select s.*, t.site_id is null as loose, c.id as close_id, c.number, c.business_date, c.created_datetime as final_at
@@ -32,12 +32,14 @@ begin
     ), sales as materialized (
       -- the document of a till without sessions is the first receipt of its day
       select r.*, coalesce(r.close_id, first_value(r.id) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc,
-             coalesce(c.number, first_value(r.number) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc_number
+             coalesce(c.number, first_value(r.number) over (partition by r.close_id, r.day, r.currency order by r.finalized_at, r.number)) as doc_number,
+             max(r.final_at) over (partition by r.close_id, r.day, r.currency) as doc_final_at
         from receipts r left join public.counter_day_closes c on c.id = r.close_id where r.kind = 'sale'
     ), moves (doc, number, final_at, loose, day, currency, n, role, qualifier, amount) as (
-      -- money of the drawer: debit above zero
-      select x.doc, x.doc_number, x.final_at, x.loose, x.day, x.currency, case when t.kind = 'cash' then 1 else 2 end,
-             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, public.till_tender_qualifier(t.kind, t.provider_key), t.amount_minor
+      -- Money of the drawer: debit above zero. The key a card payment bears is the reference of that one payment, typed
+      -- in at the terminal: it names no provider, so the card receipts are one sum.
+      select x.doc, x.doc_number, x.doc_final_at, x.loose, x.day, x.currency, case when t.kind = 'cash' then 1 else 2 end,
+             case when t.kind = 'cash' then 'cash' else 'card_receipts' end, case when t.kind = 'other' then 'other' end, t.amount_minor
         from sales x join public.counter_tenders t on t.workspace_id = p_workspace_id and t.receipt_id = x.id and t.state = 'accepted'
       union all
       select s.close_id, s.number, s.final_at, s.loose, m.day, p_currency, m.n, v.role, v.qualifier, v.amount
@@ -47,12 +49,12 @@ begin
             from public.counter_refunds f where f.workspace_id = p_workspace_id and f.till_session_id = s.id and f.kind = 'cash'
           union all
           select (k.created_datetime at time zone p_tz)::date, 5,
-                 case when k.kind = 'paid_out' and pd.id is not null then case when pd.kind = 'member_receipt' then 'customers' else 'suppliers' end
-                      when k.kind = 'paid_out' and k.reason = 'expense' then 'expenses' else 'clearing' end,
-                 case when pd.id is null and not (k.kind = 'paid_out' and k.reason = 'expense') then k.reason end,
+                 -- The drawer does not settle the bill, so its payment may be recorded as well: the creditor is not
+                 -- debited here, the money waits until the two are linked.
+                 case when k.kind = 'paid_out' and k.reason = 'expense' and k.purchase_document_id is null then 'expenses' else 'clearing' end,
+                 case when k.purchase_document_id is not null then 'supplier_bill' when not (k.kind = 'paid_out' and k.reason = 'expense') then k.reason end,
                  case when k.kind = 'paid_out' then k.amount_minor else -k.amount_minor end
-            from public.counter_cash_entries k left join public.purchase_documents pd on pd.workspace_id = k.workspace_id and pd.id = k.purchase_document_id
-           where k.workspace_id = p_workspace_id and k.session_id = s.id
+            from public.counter_cash_entries k where k.workspace_id = p_workspace_id and k.session_id = s.id
           union all
           select s.business_date, 6, 'clearing', 'refused_sale', -(o.cash_given_minor - o.change_minor)
             from public.counter_offline_sales o where o.workspace_id = p_workspace_id and o.till_session_id = s.id and o.state = 'refused'
@@ -62,7 +64,7 @@ begin
         cross join lateral (values (m.role, m.qualifier, m.amount), ('cash', null, -m.amount)) v(role, qualifier, amount)
        where m.amount <> 0
     ), sold as (
-      select x.doc, x.doc_number as number, x.final_at, x.loose, x.day, x.currency, (l.frozen ->> 'vat_percent')::numeric as percent,
+      select x.doc, x.doc_number as number, x.doc_final_at as final_at, x.loose, x.day, x.currency, (l.frozen ->> 'vat_percent')::numeric as percent,
              coalesce(nullif(l.frozen ->> 'vat_category', ''), 'S') as category, l.net_minor as net, l.tax_minor as vat,
              coalesce(l.frozen #>> '{commercial,supply}', l.frozen ->> 'supply') = 'goods' as goods
         from sales x join public.counter_receipt_lines l on l.workspace_id = p_workspace_id and l.receipt_id = x.id
@@ -110,8 +112,8 @@ begin
     select 'till_refund', f.id, k.number, t.site_id is null, y.day, public.till_book_day(p_workspace_id, y.day, f.created_datetime, p_tz), k.currency,
            jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', f.amount_minor),
              jsonb_build_object('role', case when f.kind = 'cash' then 'cash' else 'card_receipts' end, 'amount', -f.amount_minor,
-               'qualifier', case when f.kind <> 'cash' then coalesce((select public.till_tender_qualifier(x.kind, x.provider_key) from public.counter_tenders x
-                  where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card' order by x.part limit 1), 'other') end)), 1, null
+               'qualifier', case when f.kind <> 'cash' and not exists (select 1 from public.counter_tenders x
+                  where x.workspace_id = p_workspace_id and x.receipt_id = o.id and x.state = 'accepted' and x.kind = 'card') then 'other' end)), 1, null
       from public.counter_refunds f
       join public.counter_receipts k on k.workspace_id = f.workspace_id and k.id = f.receipt_id
       join public.counter_receipts o on o.workspace_id = k.workspace_id and o.id = k.corrects_receipt_id
@@ -125,7 +127,7 @@ begin
     -- the one day and left on the other. A payment that stands is an entry of the invoice's receipts.
     select case when y.back then 'till_payment_reversed' else 'till_payment' end, i.id, y.number, i.site_id is null, y.day, y.day, i.currency,
            (select jsonb_agg(jsonb_build_object('role', case when x.kind = 'cash' then 'cash' else 'card_receipts' end, 'qualifier',
-                               public.till_tender_qualifier(x.kind, x.provider_key), 'amount', case when y.back then -x.amount_minor else x.amount_minor end) order by x.part)
+                               case when x.kind = 'other' then 'other' end, 'amount', case when y.back then -x.amount_minor else x.amount_minor end) order by x.part)
               from public.counter_tenders x where x.workspace_id = p_workspace_id and x.receipt_id = v.payment_receipt_id and x.state = 'accepted')
              || jsonb_build_array(jsonb_build_object('role', 'customers', 'amount', case when y.back then v.amount_minor else -v.amount_minor end)), 1, null
       from public.counter_payment_reversals v
