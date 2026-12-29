@@ -3,11 +3,15 @@
 // What the entry of a change of a role's rights holds. Older entries name one right and which way it went, or only the list
 // after the change; newer ones name what was added and what was taken away.
 
+/// Whose rights an entry says were changed: a role every business has, one the business defined, or one this app does not know.
+enum ChangedRole { coOwner, admin, member, own, unknown }
+
 /// A change of what one role may do, as its entry keeps it.
 class RoleRightsChange {
   const RoleRightsChange({
     required this.role,
     required this.own,
+    this.names,
     this.isNew = false,
     this.added = const [],
     this.removed = const [],
@@ -20,6 +24,19 @@ class RoleRightsChange {
 
   /// Whether it is a role the business defined itself, whose name the entry holds.
   final bool own;
+
+  /// Which of the roles it is, for the page that names it.
+  ChangedRole get kind => own
+      ? ChangedRole.own
+      : switch (role) {
+          'co_owner' => ChangedRole.coOwner,
+          'admin' => ChangedRole.admin,
+          'member' => ChangedRole.member,
+          _ => ChangedRole.unknown,
+        };
+
+  /// The names of such a role by language, as the entry holds them.
+  final Object? names;
 
   /// Whether the role was defined with this change.
   final bool isNew;
@@ -44,6 +61,7 @@ class RoleRightsChange {
     return RoleRightsChange(
       role: role,
       own: own,
+      names: payload['role_names'],
       isNew: own && payload['before'] == null,
       added: moved.added,
       removed: moved.removed,

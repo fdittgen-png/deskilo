@@ -18,7 +18,7 @@ begin
 
   for e in select jsonb_array_elements(p_roles) loop
     if e->>'key' in ('owner', 'co_owner', 'admin', 'member') then
-      raise exception 'the built-in roles are not redefined here';
+      raise exception 'the built-in roles are not redefined here' using errcode = 'DKN02', detail = 'role_key';
     end if;
     v_rights := public.known_rights(case when e ? 'permissions' then e->'permissions' else '[]'::jsonb end);
 
@@ -49,7 +49,7 @@ begin
   end if;
 
   if v_changes and (auth.uid() is null or not public.is_owner_of(p_workspace_id)) then
-    raise exception 'only an owner defines the roles of a workspace';
+    raise exception 'only an owner defines the roles of a workspace' using errcode = 'DKN01';
   end if;
 
   if not v_changes then return v_left; end if;

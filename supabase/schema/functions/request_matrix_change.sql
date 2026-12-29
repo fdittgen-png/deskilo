@@ -15,7 +15,7 @@ begin
   end if;
   perform public.require_feature(p_workspace_id, 'roleManagement');
   -- asked here too, so that a change that waits is one that can be made
-  if p_role is null or p_role not in ('co_owner', 'admin', 'member') then raise exception 'unknown role'; end if;
+  if p_role is null or p_role not in ('co_owner', 'admin', 'member') then raise exception 'unknown role' using errcode = 'DKN02', detail = 'role'; end if;
   return public.base_role_change(p_workspace_id, v_actor.id, p_role, public.known_rights(to_jsonb(coalesce(p_permissions, '{}'::text[]))));
 end
 $function$

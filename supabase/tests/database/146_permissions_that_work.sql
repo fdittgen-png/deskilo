@@ -148,9 +148,9 @@ select pg_temp.act_as('role');
 select lives_ok(format($$ update public.workspaces set address = 'Rue du Bureau 1' where id = %L $$, pg_temp.ws()),
   'a workspaceSettings holder changes the address');
 select throws_ok(format($$ update public.workspaces set feature_flags = '{}'::jsonb where id = %L $$, pg_temp.ws()),
-  '42501', null, 'but not the features');
+  'DKN01', null, 'but not the features');
 select throws_ok(format($$ update public.workspaces set role_permissions = '{}'::jsonb where id = %L $$, pg_temp.ws()),
-  '42501', null, 'nor the matrix that gave them the permission');
+  'DKN01', null, 'nor the matrix that gave them the permission');
 select pg_temp.act_as('admin');
 select lives_ok(format($$ update public.workspaces set payment_instructions = '{"iban": "FR7630006000011234567890189"}'::jsonb where id = %L $$, pg_temp.ws()),
   'the Administrator holding manageIntegrations changes the payment instructions');

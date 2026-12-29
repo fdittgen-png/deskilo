@@ -5,11 +5,10 @@
 // It refuses what 0247 refuses, because a fake that accepts a built-in
 // key or a self-assignment lets a screen ship a Save the server rejects,
 // with every screen test green.
-import '../../../features/workspace/domain/workspace_permission.dart';
-import '../../../features/workspace/domain/workspace_role.dart';
 import '../../../features/workspace/domain/workspace_roles_repository.dart';
 import '../../validation/pending_validation.dart';
 import 'demo_role_changes.dart';
+import 'demo_workspace_domain.dart';
 
 class FakeWorkspaceRoles implements WorkspaceRolesRepository {
   final roles = <WorkspaceRole>[];

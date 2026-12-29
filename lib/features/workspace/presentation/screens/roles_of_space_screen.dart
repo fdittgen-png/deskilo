@@ -18,6 +18,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/observe/command_outcome.dart';
 import '../../../../core/observe/task_observer.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
 import '../../../../core/ui/app_snack.dart';
@@ -59,8 +60,8 @@ class _RolesOfSpaceScreenState extends ConsumerState<RolesOfSpaceScreen> {
       builder: (sheetContext) => Consumer(builder: (_, sheet, _) => RoleEditorSheet(
         initial: role,
         // the server's answer; the sheet opens before it is read
-        mayGive: sheet.watch(rightsIMayGiveProvider).value,
-        readOnly: !(sheet.watch(myMemberProvider).value?.actsAsOwner ?? false),
+        mayGive: sheet.watch(rightsIMayGiveProvider).settled,
+        readOnly: !(sheet.watch(myMemberProvider).settled?.actsAsOwner ?? false),
         workspaceLocale: locale,
         saving: _saving,
         // #2085 — who holds it, given and taken back here too.

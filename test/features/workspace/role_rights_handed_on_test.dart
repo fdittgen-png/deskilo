@@ -85,6 +85,12 @@ Future<void> _show(WidgetTester tester, Finder finder) async {
 /// The rights kept for the members of [workspace].
 Object? _members(FakeWorkspaceRepository workspace) => workspace.workspaces[0].rolePermissions['member'];
 
+/// Taps [what] and waits until the page stands still.
+Future<void> _tap(WidgetTester tester, Finder what) async {
+  await tester.tap(what);
+  await tester.pumpAndSettle();
+}
+
 /// A business that asks a second person before a role changes.
 class _Waits extends FakeWorkspaceRoles {
   @override
@@ -100,18 +106,36 @@ void main() {
       WorkspaceFeature.roleAssignment.dbKey: true,
     });
     await _pump(tester, const RolesOfSpaceScreen(), width: 390, overrides: standardTestOverrides(workspace: workspace, roles: roles));
-    await tester.tap(find.byKey(RolesOfSpaceScreen.rowKeyFor('desk')));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(RolesOfSpaceScreen.rowKeyFor('desk')));
     // an owner gives everything
     expect(find.text(_de.roleRightLockedOff), findsNothing);
     final right = find.byKey(RoleEditorSheet.permissionKeyFor(WorkspacePermission.viewFinances));
     await _show(tester, right);
     await tester.tap(right);
     await _show(tester, find.byKey(RoleEditorSheet.saveKey));
-    await tester.tap(find.byKey(RoleEditorSheet.saveKey));
-    await tester.pumpAndSettle();
+    await _tap(tester, find.byKey(RoleEditorSheet.saveKey));
     expect(find.text(_de.validationSentForApproval), findsOneWidget);
     expect(find.text(_de.billingSaved), findsNothing);
+  });
+
+  testWidgets('leaving the question about a right that cannot be put back keeps it', (tester) async {
+    bool? taken;
+    await _pump(
+      tester,
+      Builder(
+        builder: (context) => TextButton(
+          onPressed: () async => taken = await RoleRightTakeAway.confirm(context, WorkspacePermission.viewFinances),
+          child: const Text('ask'),
+        ),
+      ),
+      width: 390,
+      overrides: standardTestOverrides(),
+    );
+    await _tap(tester, find.text('ask'));
+    expect(find.text(_de.roleRightTakeAwayTitle(_de.permViewFinances)), findsOneWidget);
+    await tester.tapAt(const Offset(4, 4));
+    await tester.pumpAndSettle();
+    expect(taken, isFalse);
   });
 
   test('a setup names the roles that wait and the right this server does not know', () {
@@ -132,8 +156,7 @@ void main() {
     testWidgets('a right one does not hold is locked, and one that is on can only be taken away, at $width', (tester) async {
       final workspace = await _pumpPage(tester, width: width);
       if (width > 1000) {
-        await tester.tap(find.byKey(const ValueKey('roles-desk-role-member')));
-        await tester.pumpAndSettle();
+        await _tap(tester, find.byKey(const ValueKey('roles-desk-role-member')));
       }
 
       // off and not one's own: locked, with the reason
@@ -149,8 +172,7 @@ void main() {
       // one's own: free, without a word
       await _show(tester, _line(WorkspacePermission.viewStock));
       expect(find.descendant(of: _line(WorkspacePermission.viewStock), matching: find.textContaining(_de.roleRightLockedOff)), findsNothing);
-      await tester.tap(_line(WorkspacePermission.viewStock));
-      await tester.pumpAndSettle();
+      await _tap(tester, _line(WorkspacePermission.viewStock));
       expect(_members(workspace), ['viewFinances', 'viewStock']);
 
       // on and not one's own: the line says it cannot be put back, and a question comes first
@@ -159,16 +181,12 @@ void main() {
         find.descendant(of: _line(WorkspacePermission.viewFinances), matching: find.textContaining(_de.roleRightLockedOn)),
         findsOneWidget,
       );
-      await tester.tap(_line(WorkspacePermission.viewFinances));
-      await tester.pumpAndSettle();
+      await _tap(tester, _line(WorkspacePermission.viewFinances));
       expect(find.text(_de.roleRightTakeAwayBody), findsOneWidget);
-      await tester.tap(find.byKey(RoleRightTakeAway.cancelKey));
-      await tester.pumpAndSettle();
+      await _tap(tester, find.byKey(RoleRightTakeAway.cancelKey));
       expect(_members(workspace), ['viewFinances', 'viewStock']);
-      await tester.tap(_line(WorkspacePermission.viewFinances));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(RoleRightTakeAway.confirmKey));
-      await tester.pumpAndSettle();
+      await _tap(tester, _line(WorkspacePermission.viewFinances));
+      await _tap(tester, find.byKey(RoleRightTakeAway.confirmKey));
       expect(_members(workspace), ['viewStock']);
       await _show(tester, _line(WorkspacePermission.viewFinances));
       expect(_tile(tester, _line(WorkspacePermission.viewFinances)).onChanged, isNull);
@@ -202,8 +220,7 @@ void main() {
       expect(find.descendant(of: row(WorkspacePermission.issueInvoices), matching: find.text(_de.roleRightLockedOff)), findsOneWidget);
       expect(find.descendant(of: row(WorkspacePermission.viewFinances), matching: find.text(_de.roleRightLockedOn)), findsOneWidget);
       await _show(tester, row(WorkspacePermission.viewFinances));
-      await tester.tap(row(WorkspacePermission.viewFinances));
-      await tester.pumpAndSettle();
+      await _tap(tester, row(WorkspacePermission.viewFinances));
       // until it is saved it can come back, and the line still says what saving means
       expect(tile(WorkspacePermission.viewFinances).onChanged, isNotNull);
       expect(find.descendant(of: row(WorkspacePermission.viewFinances), matching: find.text(_de.roleRightLockedOn)), findsOneWidget);

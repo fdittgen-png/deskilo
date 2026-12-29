@@ -5,13 +5,10 @@
 // then, for whoever asked, by the role as it is by then.
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../features/events/domain/workspace_event.dart';
-import '../../../features/workspace/domain/member.dart';
-import '../../../features/workspace/domain/workspace.dart';
-import '../../../features/workspace/domain/workspace_permission.dart';
-import '../../../features/workspace/domain/workspace_role.dart';
 import '../../codes/dk_code.dart';
 import '../../validation/pending_validation.dart';
+import 'demo_events_domain.dart';
+import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
 import 'workspace_repository.dart';
 import 'workspace_roles_repository.dart';
@@ -73,7 +70,10 @@ class DemoRoleChanges {
   void _file(Map<String, Object?> payload) {
     if (_waits) {
       for (final e in events.events) {
-        if (e.isPending && e.type == EventType.matrixChange && e.actorMemberId == actor() && _same(e.payload, payload)) {
+        if (e.isPending &&
+            e.type == EventType.matrixChange &&
+            e.actorMemberId == actor() &&
+            _same(e.payload, payload)) {
           throw PendingValidationException(e.id);
         }
       }
@@ -209,12 +209,14 @@ class DemoRoleChanges {
     );
   }
 
-  static List<String> _wire(Set<WorkspacePermission>? rights) => _sorted([for (final p in rights ?? const <WorkspacePermission>{}) p.wireName]);
+  static List<String> _wire(Set<WorkspacePermission>? rights) =>
+      _sorted([for (final p in rights ?? const <WorkspacePermission>{}) p.wireName]);
 
   static List<String> _strings(Object? list) => list is List ? [for (final r in list) '$r'] : const [];
 
   static List<String> _sorted(Iterable<String> rights) => rights.toList()..sort();
 
   /// What [these] hold beyond [those], in order.
-  static List<String> _beyond(Iterable<String> these, Iterable<String> those) => _sorted({...these}.difference({...those}));
+  static List<String> _beyond(Iterable<String> these, Iterable<String> those) =>
+      _sorted({...these}.difference({...those}));
 }

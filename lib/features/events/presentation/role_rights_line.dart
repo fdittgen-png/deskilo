@@ -2,9 +2,8 @@
 //
 // The entry of a change of what a role may do, in words: whose role, what was added and what was taken away, with the names the
 // roles page has for them.
+import '../../../core/l10n/right_names.dart';
 import '../../../l10n/app_localizations.dart';
-import '../../workspace/domain/workspace_permission.dart';
-import '../../workspace/presentation/screens/roles_screen_labels.dart';
 import '../domain/role_rights_change_from_json.dart';
 import '../domain/workspace_event.dart';
 import 'event_lines.dart' show roleNameIn;
@@ -14,12 +13,12 @@ import 'event_lines.dart' show roleNameIn;
 String? roleRightsLine(AppLocalizations l10n, WorkspaceEvent event, String actor) {
   final change = RoleRightsChange.fromPayload(event.payload);
   if (change == null) return null;
-  final role = switch (change.role) {
-    _ when change.own => roleNameIn(event.payload['role_names'], l10n.localeName, change.role),
-    'co_owner' => l10n.memberCoOwnerChip,
-    'admin' => l10n.roleAdmin,
-    'member' => l10n.baseRoleUser,
-    final other => other,
+  final role = switch (change.kind) {
+    ChangedRole.own => roleNameIn(change.names, l10n.localeName, change.role),
+    ChangedRole.coOwner => l10n.memberCoOwnerChip,
+    ChangedRole.admin => l10n.roleAdmin,
+    ChangedRole.member => l10n.baseRoleUser,
+    ChangedRole.unknown => change.role,
   };
   return [
     if (change.isNew) l10n.eventRoleDefined(actor, role) else l10n.eventRoleRightsChanged(actor, role),
@@ -31,10 +30,4 @@ String? roleRightsLine(AppLocalizations l10n, WorkspaceEvent event, String actor
 }
 
 /// [rights] by the names the roles page has for them; one this app does not know yet stays as it is written.
-String _names(AppLocalizations l10n, List<String> rights) => [
-  for (final right in rights)
-    switch (WorkspacePermission.values.where((p) => p.wireName == right).firstOrNull) {
-      final known? => permissionLabel(l10n, known),
-      null => right,
-    },
-].join(', ');
+String _names(AppLocalizations l10n, List<String> rights) => [for (final right in rights) rightName(l10n, right) ?? right].join(', ');

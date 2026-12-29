@@ -13,6 +13,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/text/collation.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/task_choice.dart';
@@ -247,7 +248,7 @@ class _Permissions extends ConsumerWidget {
     final l = context.l10n;
     final theme = Theme.of(context);
     final base = role.base;
-    final mayGive = ref.watch(rightsIMayGiveProvider).value;
+    final mayGive = ref.watch(rightsIMayGiveProvider).settled;
     final granted = base != null
         ? permissionsForRole(base, widget.workspace)
         : role.own?.permissions ?? const <WorkspacePermission>{};

@@ -206,7 +206,7 @@ select pg_temp.does('a1', pg_temp.bring(ws, 'mirror')) from several;
 select is(pg_temp.keys(ws), array['board', 'fresh', 'readers'], 'a role the setup does not name is put aside, with an entry') from several;
 select pg_temp.does('a1', pg_temp.bring(ws, 'mirror')) from several;
 select is(cardinality(pg_temp.keys(ws)), 3, 'the same setup again changes nothing') from several;
-select matches(pg_temp.does('a3', pg_temp.bring(pg_temp.business(), 'merge', false)), '^refused P0001 only an owner defines', 'only an owner changes a role of the business');
+select matches(pg_temp.does('a3', pg_temp.bring(pg_temp.business(), 'merge', false)), '^refused DKN01 only an owner defines', 'only an owner changes a role of the business');
 
 -- ── a second person ──
 create function pg_temp.decide(p_ws uuid, p_yes boolean, p_who text default 'a5') returns text language plpgsql as $$
@@ -331,7 +331,7 @@ create function pg_temp.read_as(p_ws uuid) returns text language sql as $$
    where m.workspace_id = p_ws and public.member_has_permission(m.id, p);
 $$;
 update old_forms set read = pg_temp.read_as(ws);
--- BEGIN UPGRADE 1520
+-- BEGIN UPGRADE 1521
 update public.workspaces w
    set role_permissions = (
          select coalesce(jsonb_object_agg(r, case jsonb_typeof(w.role_permissions -> r)
@@ -377,17 +377,17 @@ create temp table given as
     from pairs, public.workspace_roles r, unnest(array['a1','a2','a3','a4','a5']) who where r.workspace_id = ws and not r.builtin;
 select is(array(select who || ':' || key from given where before is distinct from (now = 'done')), '{}'::text[], 'and so does a person, for every pair');
 select is(array(select key || ' ' || now from given where who = 'a3' and now <> 'done' order by key collate "C"),
-  array['aside refused P0001 that role was put aside', 'board refused P0001 only an owner gives a role that manages roles',
-        'givers refused P0001 only an owner gives a role that manages roles', 'money refused P0001 a role is given only by someone who holds what it gives',
-        'personal_data_admin refused P0001 a role is given only by someone who holds what it gives',
-        'readers refused P0001 a role is given only by someone who holds what it gives'], 'in the same words');
+  array['aside refused DK409 that role was put aside', 'board refused DKN01 only an owner gives a role that manages roles',
+        'givers refused DKN01 only an owner gives a role that manages roles', 'money refused DKN01 a role is given only by someone who holds what it gives',
+        'personal_data_admin refused DKN01 a role is given only by someone who holds what it gives',
+        'readers refused DKN01 a role is given only by someone who holds what it gives'], 'in the same words');
 
 -- ── what the page asks, and what nobody calls ──
 create temp table page as select pg_temp.business() as ws;
 select is(pg_temp.does('a3', format('select public.role_rights_i_may_give(%L)', ws)), '{exportData,manageConfiguration,manageMembers,viewStock}', 'who manages the roles gives what they hold') from page;
 select is(cardinality(pg_temp.does('a1', format('select public.role_rights_i_may_give(%L)', ws))::text[]), cardinality(public.role_permission_catalog()), 'the owner everything') from page;
 select is(pg_temp.does('a4', format('select public.role_rights_i_may_give(%L)', ws)), '{}', 'who does not manage the roles nothing') from page;
-select matches(pg_temp.does('a1', format('update public.workspaces set role_permissions = ''{}'' where id = %L returning ''done''', ws)), '^refused 42501',
+select matches(pg_temp.does('a1', format('update public.workspaces set role_permissions = ''{}'' where id = %L returning ''done''', ws)), '^refused DKN01',
   'nobody writes the rights into the table by hand') from page;
 select is(array(select f || ' ' || r from unnest(array['rights_not_handed_on(uuid,text[])', 'require_rights_handed_on(uuid,text[],boolean)', 'role_rights_in(jsonb,text)',
     'base_role_change(uuid,uuid,text,text[],text,boolean)', 'own_role_change(uuid,uuid,text,text[],jsonb,integer,boolean,boolean)',

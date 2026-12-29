@@ -59,6 +59,7 @@ grant execute on function public.role_rights_i_may_give(uuid) to authenticated;
 
 -- Whether a member may give the role [p_role] to somebody: they manage the roles, the role is in use, and they may hand on
 -- every right it carries.
+-- restates 0355 from the snapshot
 create or replace function public.member_may_give_role(p_giver uuid, p_role public.workspace_roles)
 returns boolean language plpgsql stable security definer set search_path = public as $fn$
 declare
@@ -79,9 +80,10 @@ begin
   return cardinality(public.rights_not_handed_on(p_giver, p_role.permissions)) = 0;
 end
 $fn$;
+revoke execute on function public.member_may_give_role(uuid, public.workspace_roles) from public, anon, authenticated;
 
 -- Gives a role to a member or takes it back, and records it when something changed.
--- restates 0655: 14 of 84 lines change
+-- restates 0348 from the snapshot, which carries what 0356 and 0655 changed since
 create or replace function public.assign_workspace_role(p_member_id uuid, p_role_id uuid, p_assign boolean default true)
 returns void language plpgsql security definer set search_path = public as $fn$
 declare
@@ -91,31 +93,31 @@ declare
   v_held_back text[];
 begin
   select * into v_subject from public.members m where m.id = p_member_id;
-  if v_subject.id is null then raise exception 'unknown member'; end if;
+  if v_subject.id is null then raise exception 'unknown member' using errcode = 'DKN02', detail = 'member'; end if;
   select * into v_role from public.workspace_roles r where r.id = p_role_id;
   if v_role.id is null or v_role.workspace_id <> v_subject.workspace_id then
-    raise exception 'that role belongs to another workspace';
+    raise exception 'that role belongs to another workspace' using errcode = 'DKN02', detail = 'role';
   end if;
   -- The Administrator goes through the validation quorum, as the member
   -- page always did: request_role_change asks for the owner, refuses
   -- the owner as a target and a change that changes nothing.
   if v_role.builtin then
     if v_subject.user_id = auth.uid() then
-      raise exception 'a role is never assigned to yourself';
+      raise exception 'a role is never assigned to yourself' using errcode = 'DKN01';
     end if;
     perform public.request_role_change(v_subject.workspace_id, v_subject.id, p_assign);
     return;
   end if;
   if auth.uid() is null
      or not public.has_permission(v_subject.workspace_id, 'manageRoles') then
-    raise exception 'only someone who manages the roles may assign one';
+    raise exception 'only someone who manages the roles may assign one' using errcode = 'DKN01';
   end if;
   if v_subject.user_id = auth.uid() then
-    raise exception 'a role is never assigned to yourself';
+    raise exception 'a role is never assigned to yourself' using errcode = 'DKN01';
   end if;
   if not public.feature_operation_allowed(v_subject.workspace_id, 'customRoles',
        case when p_assign then 'accept_new' else 'service_existing' end) then
-    raise exception 'custom roles are off in this workspace';
+    raise exception 'custom roles are off in this workspace' using errcode = 'DKG01', detail = '{"feature": "customRoles"}';
   end if;
 
   select m.id into v_actor from public.members m
@@ -124,17 +126,17 @@ begin
   -- taking a role back asks the same: what one could not give is not one's own to withdraw either
   v_held_back := public.rights_not_handed_on(v_actor, v_role.permissions);
   if 'manageRoles' = any (v_held_back) then
-    raise exception 'only an owner gives a role that manages roles';
+    raise exception 'only an owner gives a role that manages roles' using errcode = 'DKN01';
   elsif cardinality(v_held_back) > 0 then
-    raise exception 'a role is given only by someone who holds what it gives';
+    raise exception 'a role is given only by someone who holds what it gives' using errcode = 'DKN01';
   end if;
 
   if p_assign then
     if v_subject.is_kiosk or v_subject.status <> 'active' then
-      raise exception 'this member cannot hold a role';
+      raise exception 'this member cannot hold a role' using errcode = 'DKN02', detail = 'member';
     end if;
     if not v_role.active then
-      raise exception 'that role was put aside';
+      raise exception 'that role was put aside' using errcode = 'DK409';
     end if;
   end if;
 
@@ -158,6 +160,7 @@ begin
   end if;
 end
 $fn$;
+revoke execute on function public.assign_workspace_role(uuid, uuid, boolean) from public, anon;
 
 -- ── 2. what moves ────────────────────────────────────────────────────────
 -- The rights [p_list] names, each once and in the order given; refuses anything but a list of texts.
@@ -295,6 +298,7 @@ $fn$;
 revoke execute on function public.base_role_change(uuid, uuid, text, text[], text, boolean) from public, anon, authenticated;
 
 -- Switches one right of a base role on or off, for somebody who manages the roles.
+-- restates 0198 from the snapshot
 create or replace function public.request_matrix_permission(p_workspace_id uuid, p_role text, p_permission text, p_enabled boolean)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
@@ -308,7 +312,7 @@ begin
   end if;
   perform public.require_feature(p_workspace_id, 'roleManagement');
   if p_role is null or p_role not in ('co_owner', 'admin', 'member') then
-    raise exception 'unknown role';
+    raise exception 'unknown role' using errcode = 'DKN02', detail = 'role';
   end if;
   v_right := public.known_rights(jsonb_build_array(p_permission));
   select public.role_rights_in(role_permissions, p_role) into v_now
@@ -317,8 +321,10 @@ begin
     array_remove(v_now, p_permission) || case when p_enabled then v_right else '{}'::text[] end, p_permission);
 end
 $fn$;
+revoke execute on function public.request_matrix_permission(uuid, text, text, boolean) from public, anon;
 
 -- Replaces everything a base role may do, for somebody who manages the roles.
+-- restates 0181 from the snapshot
 create or replace function public.request_matrix_change(p_workspace_id uuid, p_role text, p_permissions text[])
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
@@ -330,13 +336,15 @@ begin
   end if;
   perform public.require_feature(p_workspace_id, 'roleManagement');
   -- asked here too, so that a change that waits is one that can be made
-  if p_role is null or p_role not in ('co_owner', 'admin', 'member') then raise exception 'unknown role'; end if;
+  if p_role is null or p_role not in ('co_owner', 'admin', 'member') then raise exception 'unknown role' using errcode = 'DKN02', detail = 'role'; end if;
   return public.base_role_change(p_workspace_id, v_actor.id, p_role, public.known_rights(to_jsonb(coalesce(p_permissions, '{}'::text[]))));
 end
 $fn$;
+revoke execute on function public.request_matrix_change(uuid, text, text[]) from public, anon;
 
 -- What becomes of the matrix [p_current] when the setup carries [p_incoming]: kept when it carries none, else the incoming one in
 -- its own form, for somebody who manages the roles and may hand on every right that comes with it.
+-- restates 0255 from the snapshot
 create or replace function public.guarded_role_permissions(p_workspace_id uuid, p_incoming jsonb, p_current jsonb)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
@@ -347,7 +355,7 @@ begin
   v_next := public.role_matrix_in_form(p_incoming);
   if v_next is distinct from p_current then
     if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageRoles') then
-      raise exception 'only somebody who manages the roles changes what a role may do';
+      raise exception 'only somebody who manages the roles changes what a role may do' using errcode = 'DKN01';
     end if;
     select array_agg(x) into v_added from unnest(array['co_owner', 'admin', 'member']) r,
       unnest(public.rights_beyond(public.role_rights_in(v_next, r), public.role_rights_in(p_current, r))) x;
@@ -356,6 +364,7 @@ begin
   return v_next;
 end
 $fn$;
+revoke execute on function public.guarded_role_permissions(uuid, jsonb, jsonb) from public, anon;
 
 -- Brings in the matrix of a setup: one entry for each base role it changes. A role whose change waits for a second person keeps
 -- what it had until then. Answers what did not arrive: a right this server does not know, and the roles that wait.
@@ -448,25 +457,25 @@ declare
   v_locale text;
 begin
   if auth.uid() is null or not public.is_owner_of(p_workspace_id) then
-    raise exception 'only an owner defines the roles of a workspace';
+    raise exception 'only an owner defines the roles of a workspace' using errcode = 'DKN01';
   end if;
   if not public.feature_effective(p_workspace_id, 'customRoles') then
-    raise exception 'custom roles are off in this workspace';
+    raise exception 'custom roles are off in this workspace' using errcode = 'DKG01', detail = '{"feature": "customRoles"}';
   end if;
   if p_key !~ '^[a-z][a-z0-9_]{1,30}$' then
-    raise exception 'a role key is lower-case letters, digits and underscores';
+    raise exception 'a role key is lower-case letters, digits and underscores' using errcode = 'DKN02', detail = 'role_key';
   end if;
   if p_key in ('owner', 'co_owner', 'admin', 'member') then
-    raise exception 'the built-in roles are not redefined here';
+    raise exception 'the built-in roles are not redefined here' using errcode = 'DKN02', detail = 'role_key';
   end if;
   v_rights := public.known_rights(to_jsonb(coalesce(p_permissions, '{}'::text[])));
   for v_locale in select jsonb_object_keys(coalesce(p_names, '{}'::jsonb)) loop
     if v_locale not in ('en','fr','de','es','it') then
-      raise exception 'unsupported locale %', v_locale;
+      raise exception 'unsupported locale %', v_locale using errcode = 'DKN02', detail = 'role_names';
     end if;
     if jsonb_typeof(p_names->v_locale) <> 'string'
        or btrim(p_names->>v_locale) = '' then
-      raise exception 'the name for % is empty', v_locale;
+      raise exception 'the name for % is empty', v_locale using errcode = 'DKN02', detail = 'role_names';
     end if;
   end loop;
   return public.own_role_change(p_workspace_id, (public.my_active_member(p_workspace_id)).id, p_key,
@@ -477,11 +486,13 @@ revoke execute on function public.request_workspace_role(uuid, text, text[], jso
 grant execute on function public.request_workspace_role(uuid, text, text[], jsonb, integer, boolean) to authenticated;
 
 -- The same for an app that asks for the role's number alone. It reads the role as it was until somebody agreed.
+-- restates 0247 from the snapshot
 create or replace function public.set_workspace_role(
   p_workspace_id uuid, p_key text, p_permissions text[], p_names jsonb default '{}'::jsonb, p_sort_order integer default 0, p_active boolean default true)
 returns uuid language sql security definer set search_path = public as $fn$
   select (public.request_workspace_role(p_workspace_id, p_key, p_permissions, p_names, p_sort_order, p_active) ->> 'role_id')::uuid;
 $fn$;
+revoke execute on function public.set_workspace_role(uuid, text, text[], jsonb, integer, boolean) from public, anon;
 
 -- Brings in the roles of a setup, for an owner when one of them differs; one entry for each role whose rights change. A mirrored setup
 -- puts aside the roles it does not name. Answers the roles whose change waits for a second person.
@@ -500,7 +511,7 @@ begin
 
   for e in select jsonb_array_elements(p_roles) loop
     if e->>'key' in ('owner', 'co_owner', 'admin', 'member') then
-      raise exception 'the built-in roles are not redefined here';
+      raise exception 'the built-in roles are not redefined here' using errcode = 'DKN02', detail = 'role_key';
     end if;
     v_rights := public.known_rights(case when e ? 'permissions' then e->'permissions' else '[]'::jsonb end);
 
@@ -531,7 +542,7 @@ begin
   end if;
 
   if v_changes and (auth.uid() is null or not public.is_owner_of(p_workspace_id)) then
-    raise exception 'only an owner defines the roles of a workspace';
+    raise exception 'only an owner defines the roles of a workspace' using errcode = 'DKN01';
   end if;
 
   if not v_changes then return v_left; end if;
@@ -675,6 +686,7 @@ $a$]]);
 -- ── 6. nobody writes the rights by hand ──────────────────────────────────
 -- Which columns of a business its people may write themselves: the owner all but the rights of the roles, which change through the
 -- functions above alone, and whoever holds a right the columns that belong to it.
+-- restates 0361 from the snapshot
 create or replace function public.workspaces_delegated_columns()
 returns trigger language plpgsql set search_path = public as $fn$
 declare
@@ -683,7 +695,7 @@ declare
   v_col text;
 begin
   if current_user = 'authenticated' and new.role_permissions is distinct from old.role_permissions then
-    raise exception 'what a role may do is changed on the page of the roles' using errcode = '42501';
+    raise exception 'what a role may do is changed on the page of the roles' using errcode = 'DKN01';
   end if;
   if current_user <> 'authenticated' or public.is_owner_of(old.id) then
     return new;
@@ -708,12 +720,13 @@ begin
   foreach v_col in array v_changed loop
     if not (v_col = any(v_allowed)) then
       raise exception 'only the owner changes % of a workspace', v_col
-        using errcode = '42501';
+        using errcode = 'DKN01';
     end if;
   end loop;
   return new;
 end
 $fn$;
+revoke execute on function public.workspaces_delegated_columns() from public, anon, authenticated;
 
 -- ── 7. the matrix has one form ───────────────────────────────────────────
 -- A list of names for each base role that has one of its own. A matrix kept in another form is written as the rights it was read
@@ -736,4 +749,4 @@ alter table public.workspaces add constraint workspaces_role_permissions_form ch
   and not jsonb_path_exists(role_permissions, 'strict $.* ? (@.type() <> "array")')
   and not coalesce(jsonb_path_exists(role_permissions, 'strict $.*[*] ? (@.type() <> "string")', '{}', true), true));
 
-select public.set_deskilo_schema_version(1520);
+select public.set_deskilo_schema_version(1521);

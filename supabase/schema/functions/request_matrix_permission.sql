@@ -17,7 +17,7 @@ begin
   end if;
   perform public.require_feature(p_workspace_id, 'roleManagement');
   if p_role is null or p_role not in ('co_owner', 'admin', 'member') then
-    raise exception 'unknown role';
+    raise exception 'unknown role' using errcode = 'DKN02', detail = 'role';
   end if;
   v_right := public.known_rights(jsonb_build_array(p_permission));
   select public.role_rights_in(role_permissions, p_role) into v_now

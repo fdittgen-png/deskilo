@@ -9,6 +9,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
 import '../../../../core/observe/command_outcome.dart';
 import '../../../../core/observe/task_observer.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
 import '../../../../core/ui/adaptive/task_surface.dart';
@@ -72,7 +73,7 @@ class RolesScreen extends ConsumerWidget {
     // permission somebody else granted or an owner removed while this
     // screen was open came back or vanished with the next tap here.
     final enabled = !current.contains(permission);
-    final lock = RoleRightLock.of(permission, held: !enabled, mayGive: ref.read(rightsIMayGiveProvider).value);
+    final lock = RoleRightLock.of(permission, held: !enabled, mayGive: ref.read(rightsIMayGiveProvider).settled);
     if (lock == RoleRightLock.takeAwayOnly && !await RoleRightTakeAway.confirm(context, permission)) return;
     if (!context.mounted) return;
     // #1884 B — the task recorder: which permission, for which built-in
@@ -203,7 +204,7 @@ class RolesScreen extends ConsumerWidget {
     final me = ref.watch(myMemberProvider).value;
     final myPerms = ref.watch(myPermissionsProvider);
     final canEdit = myPerms.contains(WorkspacePermission.manageRoles);
-    final mayGive = ref.watch(rightsIMayGiveProvider).value;
+    final mayGive = ref.watch(rightsIMayGiveProvider).settled;
     final myRole = me == null ? null : permissionRoleOf(me);
     final features = ref.watch(enabledFeaturesSyncProvider);
     // #2085 — one Roles entry: the space's own roles are reached from

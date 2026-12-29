@@ -78,7 +78,7 @@ class SupabaseWorkspaceRoles implements WorkspaceRolesRepository {
 
   @override
   Future<Set<WorkspacePermission>> fetchRightsIMayGive(String workspaceId) async {
-    final names = await _client.rpc<dynamic>('role_rights_i_may_give', params: {'p_workspace_id': workspaceId});
+    final names = await _client.rpc<Object?>('role_rights_i_may_give', params: {'p_workspace_id': workspaceId});
     return {
       for (final name in names as List)
         for (final p in WorkspacePermission.values)
@@ -88,7 +88,7 @@ class SupabaseWorkspaceRoles implements WorkspaceRolesRepository {
 
   @override
   Future<String> setRole(String workspaceId, WorkspaceRole role) async {
-    final answer = await _client.rpc<dynamic>('request_workspace_role', params: {
+    final answer = await _client.rpc<Object?>('request_workspace_role', params: {
       'p_workspace_id': workspaceId,
       'p_key': role.key,
       'p_permissions': [for (final p in role.permissions) p.wireName],

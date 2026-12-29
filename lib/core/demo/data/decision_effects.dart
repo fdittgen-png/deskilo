@@ -16,9 +16,7 @@
 // named in the audit.
 import 'dart:math';
 
-import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/reservations/domain/reservation.dart';
-import 'package:deskilo/features/workspace/domain/member.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -27,7 +25,9 @@ import '../../codes/dk_code.dart';
 import '../demo_fixture.dart';
 import '../demo_spaces.dart';
 import 'demo_booking_refusal.dart';
+import 'demo_events_domain.dart';
 import 'demo_money.dart';
+import 'demo_workspace_domain.dart';
 import 'event_repository.dart';
 import 'money/demo_credit_note_refund.dart';
 import 'money/demo_payment_apply.dart' show demoInvoiceBalance, demoStillDue;
