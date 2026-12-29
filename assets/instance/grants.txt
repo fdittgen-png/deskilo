@@ -61,6 +61,10 @@ billing_party_links authenticated select
 book_exports authenticated select
 book_periods authenticated select
 business_kinds authenticated select
+business_moves.from_server authenticated select
+business_moves.id authenticated select
+business_moves.moved_at authenticated select
+business_moves.workspace_id authenticated select
 capability_states authenticated select
 cash_denominations authenticated select
 charge_codes authenticated select
@@ -388,6 +392,7 @@ quota_extensions authenticated select
 readiness_acknowledgements authenticated select
 realtime_deletions authenticated select
 record_joinings authenticated select
+record_origins authenticated select
 reminder_attempts authenticated select
 reminder_email_sends authenticated select
 reminder_intents authenticated select
@@ -586,7 +591,9 @@ take_on_rows authenticated select
 tax_exemption_certificates authenticated select
 tax_reference authenticated select
 template_field_entries authenticated select
+till_bill_payments authenticated select
 till_categories authenticated select
+till_deposit_matches authenticated select
 till_layouts authenticated select
 unit_conversions authenticated select
 usage_records authenticated select

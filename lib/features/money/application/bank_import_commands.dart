@@ -14,7 +14,6 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show supportedCu
 import '../../../core/codes/dk_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/trace/trace_logger.dart';
-
 import '../domain/bank/bank_file.dart';
 import '../domain/bank/bank_import_settings.dart';
 import '../domain/bank/bank_match.dart';
@@ -23,6 +22,7 @@ import '../domain/bank/bank_statement.dart';
 import '../domain/bank/bank_statement_fit.dart';
 import '../domain/bank/csv_statement.dart';
 import 'bank_request_ids.dart';
+import 'bank_till_deposit_commands.dart';
 
 /// What reading and importing one file came to: the server's answer, or
 /// the reason the file was refused before anything was sent.
@@ -38,7 +38,6 @@ typedef BankImportOutcome = ({
   BankAccountRefused? accountRefused,
   bool originalLost,
 });
-
 
 String _cut(String s, int width) => s.length <= width ? s : s.substring(0, width);
 
@@ -380,6 +379,8 @@ class BankImportCommands {
   /// The supplier's refunds that [line] carries, taken back for [reason].
   Future<BankLineStatus?> unmatchSupplierCredit(StoredBankLine line, {required String reason, required String requestId}) =>
       _repository.unmatchSupplierCredit(line.id, reason: reason, requestId: requestId);
+
+  BankTillDepositCommands get tillDeposits => BankTillDepositCommands(_repository);
 
   /// #5285 -- [line], open or set aside alone as a transfer between own
   /// accounts, and [other], one of the lines proposed for it, are the two

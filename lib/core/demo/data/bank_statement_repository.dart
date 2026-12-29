@@ -14,6 +14,7 @@ import 'bank_line_receipts.dart';
 import 'bank_line_split.dart';
 import 'bank_statement_demo_seed.dart' show DemoBankLinePairs;
 import 'bank_supplier_refunds.dart';
+import 'bank_till_deposits.dart';
 import 'bank_unmatch_in.dart';
 import 'demo_bank_domain.dart';
 import 'demo_money.dart';
@@ -32,7 +33,7 @@ export 'bank_accounts_and_returns.dart' show FakeBankAccountRepository, demoBank
 class FakeBankStatementRepository
     with DemoBankLineParts, DemoBankLineEnds, DemoBankLineCloses, DemoBankLineLinks, DemoBankLinePairs,
         DemoBankLineReturns, DemoBankLineExpected, DemoBankLineReceipts, DemoBankLineSplit, DemoBankSupplierRefunds,
-        DemoBankLineEntries
+        DemoBankLineEntries, DemoBankTillDeposits
     implements BankStatementRepository {
   FakeBankStatementRepository({required this.money, required this.today}) {
     money.onPartNotApproved = partNotApproved;
@@ -103,7 +104,8 @@ class FakeBankStatementRepository
         .map(withReturnCandidates)
         .map(withExpectedCandidates)
         .map(withSupplierMoney)
-        .map(withAllocations))
+        .map(withAllocations)
+        .map(withTillDeposits))
       if (l.status != BankLineStatus.open)
         withRefundLeft(l)
       else if (l.isMoneyIn)

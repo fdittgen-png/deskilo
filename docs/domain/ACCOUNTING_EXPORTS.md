@@ -109,6 +109,31 @@ A refusal names every account that has no place in the list. It says what the
 person can do: give the accountant the journal as CSV for that period, or report
 it so that the account is added.
 
+Cash brought to the bank and cash paid out of the drawer for a bill stand on
+`clearing` too, under the qualifiers `cash_deposit` and `supplier_bill`. Each
+is brought to nil once a person matches it:
+
+- the deposit with the movement at the bank (table `till_deposit_matches`). The
+  match is an entry of its own, of the kind `till_deposit`: the bank against
+  `clearing`, on the day of the movement. Its undo takes the entry back, and is
+  refused once its period is closed;
+- the paid-out with the payment of its bill (table `till_bill_payments`). The
+  payment is then booked against `clearing` and not against the cash or the
+  bank a second time, whether it was recorded by the drawer or by hand.
+
+Every format writes the entry `till_deposit` by its accounts, as any entry of
+the bank. An app that is older than this kind says that it does not know the
+entries and exports nothing: update every device before a period with sales at
+the till is exported.
+
+A till of a site that issues its own invoices posts its deposits and its drawer
+in the books of that site; the bills of suppliers stand in the main books. Both
+sums then stay on `clearing`, one in each.
+
+A payment recorded by hand that was delivered to a connected system before it
+was named as the money of the drawer is not changed there: the entry then asks
+for a correction, as any delivered entry that changed.
+
 ### The till and the connections
 
 A connection sends the entries of the books, so it asks for the same accounts,
@@ -123,7 +148,7 @@ payment in ... by hand": never sent in part, and never to another account.
 |---|---|---|
 | Sage Business Cloud | to the Sage bank account that stands on the mapped account; refused when there is none | a journal. Its lines carry **no tax rate**, so Sage's own VAT return does not contain the tax of the till |
 | Business Central | through the one customer payment journal that balances to the mapped account; refused when there is none, or more than one | a general journal; refused when it needs a customer line |
-| Xero | to the mapped account when it is a bank account or accepts payments; refused otherwise | a manual journal. Xero can refuse one on its own receivables or on a bank account, and its words are shown |
+| Xero | to the mapped account when it is a bank account or accepts payments; refused otherwise | a manual journal. Xero can refuse one on its own receivables, and its words are shown. It takes none on a bank account: the money brought to the bank is not sent there when the bank is mapped to one, and the entry says to enter it by hand |
 | QuickBooks Online | to the mapped account when it is of the type Bank or Other Current Asset; refused otherwise | a journal entry; refused when it needs a customer line |
 | Pennylane | a whole entry of the ledger, every line on its mapped account | the same |
 | bexio | nothing is sent, see Switzerland | nothing is sent |

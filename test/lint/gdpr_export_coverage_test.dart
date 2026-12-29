@@ -109,6 +109,8 @@ String _latestExportBody() {
 /// Tables with a member or user column that `export_my_data` does not
 /// return, and why each is right to leave out.
 const Map<String, String> _notExported = {
+  'moved_people': 'which account of a server the business left belongs to which member here: a number the person never saw, '
+      'with nothing else about them; what they did and own is exported from the tables it stands in',
   'session_practitioner_accounts': 'who linked a teacher to the person\'s account, and since when: kept for the server\'s own rule '
       'on client records; the classes the person gives are read as their own, and the notice of the link is in their account',
   // #4735 M3 -- the person's meetings belong to their account, not to a business.
@@ -232,6 +234,10 @@ const Map<String, String> _notExported = {
   'purchase_settlement_allocations':
       '#2574 — the append-only link from a claim to a payment; it names rows '
           'exported elsewhere (the payment, the ledger entry)',
+  'till_deposit_matches':
+      'money a till brought to the bank; the member column names who matched it, not whose data it is',
+  'till_bill_payments':
+      'which payment a paid-out of the till made; the member column names who recorded it, not whose data it is',
   'purchase_supplier_refunds':
       'money a supplier paid back; the member column names who matched it, not whose data it is',
   'bank_line_unlinks':

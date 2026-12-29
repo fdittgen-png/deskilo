@@ -4,6 +4,7 @@
 // midnight explains its two days, and the count beside it is the one of the books, or the old one on an older server.
 import 'dart:convert';
 
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/features/enabled_feature_keys.dart';
 import 'package:deskilo/core/i18n/format_controller.dart';
@@ -44,7 +45,7 @@ class _Counts implements TillSalesLeftOutReader {
 }
 
 /// The reader of the books on a server that answers the functions in [known], and the functions it was asked for.
-({SupabaseTillSalesLeftOut reader, List<String> asked}) _server(Set<String> known, {int refusal = 404, String code = PgCode.pgrstFunctionNotFound}) {
+({SupabaseTillSalesLeftOut reader, SupabaseTillSalesLeftOut returns, List<String> asked}) _server(Set<String> known, {int refusal = 404, String code = PgCode.pgrstFunctionNotFound}) {
   final asked = <String>[];
   final client = SupabaseClient(
     'http://localhost', 'key',
@@ -60,7 +61,8 @@ class _Counts implements TillSalesLeftOutReader {
           : http.Response(jsonEncode({'code': code, 'message': 'no'}), refusal, headers: type, request: request);
     }),
   );
-  return (reader: SupabaseTillSalesLeftOut(client).ofBooks, asked: asked);
+  final returns = SupabaseTillSalesLeftOut(client);
+  return (reader: returns.ofBooks, returns: returns, asked: asked);
 }
 
 void main() {
@@ -119,6 +121,7 @@ void main() {
               transit(const {'cash_reason': 'withdrawal', 'name': "Owner's withdrawal", 'total_cents': 30000}),
               transit(const {'cash_reason': 'change', 'total_cents': -700}),
               transit(const {'waiting': 'cash_deposit', 'total_cents': 5000}),
+              transit(const {'waiting': 'supplier_bill', 'total_cents': 3500}),
               transit(const {'total_cents': 5000}),
             ])
               periodCheckLine(AppLocalizations.of(context)!, appFormatOf(context), f),
@@ -133,8 +136,9 @@ void main() {
     expect((lines[0].why, lines[0].path), (l.periodCheckTillTransitReasonHelp, Routes.tillCashReasons));
     expect(lines[1].text, allOf(startsWith(l.tillCashReasonChange), contains('7.00'), contains('put into the drawer')));
     expect(lines[2].text, startsWith(l.bookQualifierCashDeposit));
-    expect((lines[2].why, lines[2].path), (l.periodCheckTillTransitDepositHelp, null));
-    expect(lines[3].text, l.periodCheckUnknown);
+    expect((lines[2].why, lines[2].path), (l.periodCheckTillTransitDepositHelp, Routes.moneyBankToMatch));
+    expect((lines[3].why, lines[3].path), (l.periodCheckTillTransitBillHelp, Routes.tillBills));
+    expect(lines[4].text, l.periodCheckUnknown);
   });
 
   test('the check and the export ask for what the books leave out', () async {
@@ -147,6 +151,26 @@ void main() {
     final s = _server({'till_sales_left_out_v1'});
     expect((await s.reader.read(_december)).single.sales, 3);
     expect(s.asked, ['till_sales_not_in_books_v1', 'till_sales_left_out_v1']);
+  });
+
+  test('a return asks for what returns leave out, a file from the documents for every sale, also of an older server', () async {
+    final now = _server({'till_sales_not_in_returns_v1', 'till_sales_not_in_documents_v1'});
+    await now.returns.read(_december);
+    await now.returns.ofDocuments.read(_december);
+    expect(now.asked, ['till_sales_not_in_returns_v1', 'till_sales_not_in_documents_v1']);
+    final older = _server({'till_sales_left_out_v1'});
+    expect((await older.returns.ofDocuments.read(_december)).single.sales, 3);
+    expect(older.asked, ['till_sales_not_in_documents_v1', 'till_sales_left_out_v1']);
+  });
+
+  test('an older server has nothing of the till in its returns, and says so without an error', () async {
+    final older = _server({'till_sales_left_out_v1'});
+    expect(await older.returns.inReturns.read((workspaceId: 'w', from: DateTime(2026, 12), to: DateTime(2026, 12, 31))), isNull);
+    expect(await older.returns.inReturns.months('w'), isEmpty);
+    expect(older.asked, ['till_in_returns_v1', 'till_report_months_v1']);
+    final refused = _server({}, refusal: 403, code: DkCode.dkn01);
+    await expectLater(refused.returns.inReturns.months('w'), throwsA(isA<PostgrestException>()));
+    await expectLater(older.returns.inReturns.takeIn('d1'), throwsA(isA<PostgrestException>()), reason: 'an act is never answered as done');
   });
 
   test('a refusal stays a refusal and is not asked the old way', () async {

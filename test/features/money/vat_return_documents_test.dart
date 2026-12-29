@@ -86,6 +86,49 @@ void main() {
     }
   });
 
+  test('a box that also holds sales at the till lists its invoices and is not compared with them', () {
+    final sold = [
+      for (final l in vatDeclarationLinesOf(filed, _start, _end))
+        VatDeclarationLine(
+          percent: l.percent,
+          grossCents: l.grossCents + 11900,
+          netCents: l.netCents + 10000,
+          vatCents: l.vatCents + 1900,
+          invoiceCount: l.invoiceCount,
+          tillGrossCents: 11900,
+        ),
+    ];
+    final held = _boxes(_return(sold), filed).where((b) => b.holdsTill).toList();
+    expect(held, isNotEmpty);
+    expect(held.map((b) => b.difference).toSet(), {null}, reason: 'the till is no difference since the return');
+    expect(held.first.documents, hasLength(2));
+    for (final b in held) {
+      expect(b.besideTill!.today, b.besideTill!.declared, reason: 'its invoices are as they were declared');
+    }
+
+    final late = _boxes(_return(sold), [...filed, _point('c', 1000)]).firstWhere((b) => b.holdsTill).besideTill!;
+    expect(late.today - late.declared, 1190, reason: 'an invoice that came later is told, tax included, without the till');
+  });
+
+  test('a box with a correction in it says nothing of its invoices beside the till', () {
+    final mixed = _boxes(
+      _return([
+        for (final l in vatDeclarationLinesOf(filed, _start, _end))
+          VatDeclarationLine(
+            percent: l.percent,
+            grossCents: l.grossCents,
+            netCents: l.netCents,
+            vatCents: l.vatCents,
+            invoiceCount: l.invoiceCount,
+            corrects: 'd0',
+            tillGrossCents: 100,
+          ),
+      ]),
+      filed,
+    ).where((b) => b.holdsTill);
+    expect(mixed.map((b) => b.besideTill).toSet(), {null});
+  });
+
   test('a box fed by purchases is not compared', () {
     final d = _return([
       ...vatDeclarationLinesOf(filed, _start, _end),

@@ -31,9 +31,9 @@ import 'bank_last_time.dart';
 import 'bank_line_close_dialogs.dart';
 import 'bank_review_sending.dart';
 
-/// Where a movement goes on from its ends: a customer's payment, a provider's payout, a supplier's bill, the invoices
+/// Where a movement goes on from its ends: a customer's payment, a provider's payout, cash of a till, a supplier's bill, the invoices
 /// of the business, or set aside.
-enum BankEnd { payment, payout, recordBill, invoices, setAside }
+enum BankEnd { payment, payout, tillDeposit, recordBill, invoices, setAside }
 
 /// The [end] chosen; for a movement set aside also what it is.
 typedef BankEndChoice = ({BankEnd end, BankSetAsideChoice? aside});
@@ -104,7 +104,7 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
   bool get _isCost => !_line.isMoneyIn;
 
   /// Nothing took any of the movement yet: only then may it become something else as a whole.
-  bool get _isWhole => _line.payments.isEmpty && _line.allocations.isEmpty && _line.booked.entries.isEmpty;
+  bool get _isWhole => _line.payments.isEmpty && _line.allocations.isEmpty && _line.booked.entries.isEmpty && !_line.tillMoney.carries;
 
   /// The categories a cost may be filed under; none until they are read.
   List<ExpenseCategory> get _categories =>
@@ -116,7 +116,11 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
       .firstOrNull;
 
   /// What is left of the movement, always more than nothing.
-  int get _leftCents => _isCost ? _line.leftCents : (_isWhole ? _line.amountCents : _line.leftOnLineCents);
+  int get _leftCents => switch (_line) {
+    _ when _isCost => _line.leftCents,
+    _ when _line.tillMoney.carries => _line.leftBesideTillCents,
+    _ => _isWhole ? _line.amountCents : _line.leftOnLineCents,
+  };
 
   @override
   BankReviewPage get page => widget.page;
@@ -323,6 +327,8 @@ class _BankLineEndsState extends ConsumerState<_BankLineEnds> with BankReviewSen
           if (_line.isMoneyIn) end('bank-match-as-payment', l10n.bankMatchAsPayment, () => _leave(BankEnd.payment)),
           if (_line.isMoneyIn && _line.payoutCandidates.isNotEmpty)
             end('bank-match-as-payout', l10n.bankMatchAsPayout, () => _leave(BankEnd.payout)),
+          if (_line.tillMoney.candidates.isNotEmpty)
+            end('bank-match-as-till-deposit', l10n.bankMatchAsTillDeposit, () => _leave(BankEnd.tillDeposit)),
           end('bank-match-set-aside', l10n.bankSetAsideAction, () => unawaited(_setAside())),
         ],
       ),

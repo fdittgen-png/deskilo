@@ -44,6 +44,7 @@ import 'bank_split_review.dart';
 import 'bank_split_review_parts.dart' show BankOtherEnd;
 import 'bank_spread_parts.dart' show bankPartName;
 import 'bank_supplier_refund_dialog.dart';
+import 'bank_till_deposit_dialog.dart';
 import 'purchase_dialogs.dart' show showPurchaseBillDialog;
 import 'recurring_cost_form.dart';
 
@@ -62,6 +63,7 @@ class BankLineAsk {
     this.bills,
     this.canMatch = true,
     this.credit,
+    this.deposit,
     this.ends = false,
     this.recurring,
     this.before,
@@ -79,6 +81,9 @@ class BankLineAsk {
 
   /// The supplier's credit chosen beside the movement at the desk: matched at once.
   final SupplierRefund? credit;
+
+  /// The cash of a till chosen there: matched at once.
+  final TillDeposit? deposit;
 
   /// Beside the movement at the desk the person said that it is no invoice: the review is left out.
   final bool ends;
@@ -115,6 +120,15 @@ Future<Future<void> Function()?> askBankLineDecision(BuildContext context, BankL
   if (!await _goesOnFromEntries(context, ask) || !context.mounted) return null;
   final refund = await _askSupplierRefund(context, ask);
   if (refund.decided || !context.mounted) return refund.write;
+  final till = await askBankTillDeposit(
+    context,
+    line,
+    commands: ask.commands.tillDeposits,
+    chosen: ask.deposit,
+    shownBeside: ask.page.listBeside && ask.canMatch,
+  );
+  if (till.decided || !context.mounted) return till.write;
+  if (line.tillMoney.carries) return _askEnds(context, ask);
   final proposed = await _askProposals(context, ask);
   if (proposed.decided || !context.mounted) return proposed.write;
   if (ask.ends) return _askEnds(context, ask);
@@ -221,7 +235,7 @@ Future<_Proposed> _askSupplierRefund(BuildContext context, BankLineAsk ask) asyn
   if (ask.credit case final credit?) return match(credit);
   final carries = money.refunds.isNotEmpty;
   final shownBeside = ask.page.listBeside && ask.canMatch;
-  if (!carries && (money.credits.isEmpty || shownBeside)) return (decided: false, write: null);
+  if (!carries && (money.credits.isEmpty || shownBeside || line.tillMoney.carries)) return (decided: false, write: null);
   var undo = line.status == BankLineStatus.matched;
   if (!undo) {
     final choice = await showBankSupplierRefundDialog(context, line, offerOthers: ask.canMatch);
@@ -448,6 +462,8 @@ Future<Future<void> Function()?> _askEnds(BuildContext context, BankLineAsk ask)
     case BankEnd.payout:
       final payout = await showBankPayoutDialog(context, line);
       return payout == null ? null : () => commands.linkPayout(line, payout: payout, requestId: requestId);
+    case BankEnd.tillDeposit:
+      return (await askBankTillDeposit(context, line, commands: commands.tillDeposits, wanted: true)).write;
     case BankEnd.recordBill:
       return _recordBill(context, ask);
     case BankEnd.invoices:

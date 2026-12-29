@@ -48,10 +48,7 @@ class InstanceDoctor {
   /// Storage buckets the schema's policies are written against. Without
   /// one the upload fails and the member is told nothing useful.
   static const Set<String> expectedBuckets = {
-    'avatars',
-    'floor-plans',
-    'bank-statements',
-    'invoice-originals',
+    'avatars', 'floor-plans', 'bank-statements', 'invoice-originals',
   };
 
   /// Every question on its own, so one that fails never silences the

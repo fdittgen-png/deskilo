@@ -231,10 +231,15 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     logLine("info", FN, "payment_settled", { paymentId, settleProvider });
   } else if (["failed", "canceled", "expired"].includes(status)) {
     // Only a `created` intent becomes failed: a captured one keeps its money.
-    await admin.rpc("mark_payment_failed", {
+    const { error: failedError } = await admin.rpc("mark_payment_failed", {
       p_provider: settleProvider,
       p_order_id: paymentId,
     });
+    // Not kept, so not "fine": Mollie sends it again, for instance until a business at rest goes on.
+    if (failedError) {
+      logLine("error", FN, "mark_failed_failed", { error: describeError(failedError) });
+      return respond("mark_failed_failed", 500);
+    }
     logLine("info", FN, "payment_marked_failed", { paymentId, status });
   } else {
     // open, pending, authorized: not paid, and not a failure either.

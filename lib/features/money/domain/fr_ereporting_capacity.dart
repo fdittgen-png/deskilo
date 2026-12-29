@@ -58,7 +58,13 @@ enum FrUnresolvedReason {
 
   /// A service whose frozen tax is not what its rate says, with money in the
   /// period: the payment data cannot follow the invoice.
-  amountRuleUnsupported('amount_rule_unsupported');
+  amountRuleUnsupported('amount_rule_unsupported'),
+
+  /// A receipt of the till for a business, which no e-invoice reports.
+  tillSaleToBusiness('till_sale_to_business'),
+
+  /// A receipt of the till for a customer nobody described as a business or a private person.
+  tillCustomerUnknown('till_customer_unknown');
 
   const FrUnresolvedReason(this.code);
 

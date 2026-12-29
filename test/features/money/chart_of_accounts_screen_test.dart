@@ -12,8 +12,10 @@ import 'package:deskilo/core/demo/data/book_period_repository.dart';
 import 'package:deskilo/core/demo/data/book_profile_repository.dart';
 import 'package:deskilo/core/navigation/routes.dart';
 import 'package:deskilo/features/money/domain/book_chart.dart';
+import 'package:deskilo/features/money/domain/cash_reason.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
 import 'package:deskilo/features/money/providers/book_profile_providers.dart';
+import 'package:deskilo/features/money/providers/till_drawer_providers.dart';
 import 'package:deskilo/features/workspace/domain/site.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show BookPeriodsOverview;
@@ -90,6 +92,7 @@ Future<({_Books books, String ws})> _pump(
   void Function(_Books books, String ws)? seed,
   String path = '${Routes.bookChart}?step=accounts',
   bool site = true,
+  FutureOr<List<CashReason>> Function()? reasons,
 }) async {
   final workspace = FakeWorkspaceRepository.withWorkspace(
     featureFlags: const {'moneyTab': true, 'invoicing': true, 'accountingBook': true},
@@ -111,6 +114,7 @@ Future<({_Books books, String ws})> _pump(
         ...standardTestOverrides(workspace: workspace),
         bookProfileRepositoryProvider.overrideWithValue(books),
         bookPeriodRepositoryProvider.overrideWithValue(_PeriodsOff()),
+        if (reasons != null) cashReasonsProvider.overrideWith((ref, _) => reasons()),
       ],
       child: const DeskiloApp(),
     ),
@@ -317,6 +321,37 @@ void main() {
       findsOneWidget,
     );
     expect(books.mappings, isEmpty);
+  });
+
+  testWidgets("a cash reason of the business's own is called by its name, and by its code only while nobody can read it", (tester) async {
+    void seed(_Books books, String ws) {
+      books.accounts.add(_account(ws, '6257', 'Réceptions', AccountType.expense));
+      books.mappings.add(
+        BookMapping(
+          id: 'm1',
+          workspaceId: ws,
+          issuerSiteId: 's1',
+          role: BookRole.cashReason,
+          qualifier: 'own_7f3a',
+          accountId: 'acc-6257',
+          effectiveFrom: DateTime(2026),
+          revision: 1,
+        ),
+      );
+    }
+
+    await _pump(
+      tester,
+      size: const Size(1440, 3000),
+      seed: seed,
+      reasons: () => const [CashReason(code: 'own_7f3a', builtin: false, name: 'Flowers', processes: {CashReasonProcess.paidOut})],
+    );
+    expect(find.textContaining('own_7f3a'), findsNothing);
+    expect(find.textContaining('Flowers'), findsWidgets, reason: 'beside the account it uses');
+    await _tap(tester, _key('book-chart-tab-entries'));
+    expect(find.textContaining('own_7f3a'), findsNothing);
+    await _tap(tester, _key('book-role-cash_reason:own_7f3a'));
+    expect(find.textContaining('Flowers'), findsWidgets, reason: 'in the title of the change');
   });
 
   testWidgets('a read that fails says so with Try again, and the chart comes back', (tester) async {

@@ -10,6 +10,7 @@ import '../domain/fr_ereporting_events.dart';
 import 'book_profile_providers.dart';
 import 'money_providers.dart';
 import 'money_workspace_seam.dart';
+import 'till_sales_left_out_providers.dart';
 
 /// Reads the events of the report now; null when the books no longer agree with the documents on the device.
 final frReportEventsReaderProvider = Provider<Future<FrReportEvents?> Function(String workspaceId)>((ref) => (workspaceId) async {
@@ -41,11 +42,16 @@ final frReportEventsReaderProvider = Provider<Future<FrReportEvents?> Function(S
   );
 }, name: 'frReportEventsReaderProvider');
 
-/// The months the report can be made for, the latest first; without them as [frReportEventsReaderProvider] has no events.
+/// The months the report can be made for, those with a sale at the till among them, the latest first; without them as [frReportEventsReaderProvider] has no events.
 final frReportMonthsProvider = FutureProvider.autoDispose.family<({List<DateTime>? months}), String>((ref, workspaceId) async {
   // asked again when a document or the business changes
   ref
     ..watch(readyWorkspaceContextProvider)
     ..watch(invoicesProvider);
-  return (months: (await ref.watch(frReportEventsReaderProvider)(workspaceId))?.months);
+  final readEvents = ref.watch(frReportEventsReaderProvider);
+  final till = ref.watch(tillInReturnsReaderProvider);
+  final events = await readEvents(workspaceId);
+  if (events == null) return (months: null);
+  final months = {...events.months, ...?await till?.months(workspaceId)};
+  return (months: months.toList()..sort((a, b) => b.compareTo(a)));
 }, name: 'frReportMonthsProvider');

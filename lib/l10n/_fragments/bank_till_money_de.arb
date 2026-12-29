@@ -1,0 +1,16 @@
+{
+  "@@locale": "de",
+  "bankTillDeposit": "Bargeld aus {till}, {day}",
+  "bankTillDepositUndated": "Bargeld aus der Kasse",
+  "bankTillDepositTitle": "Bargeld aus einer Kasse?",
+  "bankTillDepositBody": "Wählen Sie den Kassenabschluss, aus dem dieses Geld stammt. Zugeordnet gleicht die Bewegung das Geld unterwegs aus; sie bucht keinen Ertrag und begleicht keine Rechnung.",
+  "bankTillDepositSuggested": "Vorschlag: Betrag und Tag passen",
+  "bankTillDepositUndo": "Zuordnung zur Kasse rückgängig machen",
+  "bankTillDepositRest": "Den Rest als Ertrag buchen",
+  "bankUndoTillDepositBody": "Die Bewegung ist wieder offen, und das Bargeld ist wieder unterwegs zur Bank. Das Rückgängigmachen bleibt festgehalten.",
+  "bankMatchAsTillDeposit": "Bargeld aus einer Kasse ist eingegangen",
+  "refusalTillDepositUsedUp": "Eine andere Bewegung hat dieses Bargeld bereits zur Bank gebracht. Die Liste zeigt, was noch offen ist.",
+  "refusalTillDepositDayOpen": "Dieser Kassentag ist noch nicht abgeschlossen; was zur Bank ging, kann sich noch ändern. Schließen Sie zuerst den Tag ab und ordnen Sie dann die Bewegung zu.",
+  "refusalTillDepositDayNotInBooks": "Dieser Tag liegt in einem abgeschlossenen Zeitraum, dessen Bücher keine Buchungen der Kasse enthalten. Wer den Zeitraum abgeschlossen hat, kann ihn wieder öffnen, oder Sie buchen die Bewegung anders.",
+  "refusalTillDepositClosedPeriod": "Die Bewegung liegt in einem abgeschlossenen Zeitraum der Bücher. Die Zuordnung lässt sich erst ändern, wenn der Inhaber den Zeitraum wieder öffnet."
+}

@@ -54,6 +54,8 @@ begin
       perform set_config('deskilo.term_change_applying', '', true);
     exception when others then
       perform set_config('deskilo.term_change_applying', '', true);
+      -- another run in the way, or a server that ends the run, says nothing about the change: it stays as it was
+      if public.billing_run_collided(sqlstate) or public.maintenance_run_ends(sqlstate) then raise; end if;
       v_refusal := left(sqlerrm, 300);
     end;
   end if;

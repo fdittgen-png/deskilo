@@ -35,4 +35,8 @@ String _document(AppLocalizations l10n, String number, FrUnresolvedReason r) =>
         l10n.frEReportingDocumentMissingReceiptAllocation(number),
       FrUnresolvedReason.amountRuleUnsupported =>
         l10n.frEReportingDocumentAmountRuleUnsupported(number),
+      FrUnresolvedReason.tillSaleToBusiness =>
+        l10n.frEReportingReceiptBusiness(number),
+      FrUnresolvedReason.tillCustomerUnknown =>
+        l10n.frEReportingReceiptCustomerUnknown(number),
     };

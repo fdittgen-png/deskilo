@@ -62,7 +62,7 @@ create function pg_temp.who(p_user int) returns void language sql as $$
 -- the answer in one line for each currency: sales, their total, corrections, their total
 create function pg_temp.told(p_ws int, p_from date, p_to date, p_site int default null) returns text language sql as $$
   select string_agg(concat_ws(' ', t.currency, t.sale_count, t.sale_minor, t.correction_count, t.correction_minor), ' | ' order by t.currency)
-    from public.till_sales_left_out_v1(pg_temp.u(p_ws), p_from, p_to, pg_temp.u(p_site)) t $$;
+    from public.till_sales_not_in_documents_v1(pg_temp.u(p_ws), p_from, p_to, pg_temp.u(p_site)) t $$;
 
 select pg_temp.who(1);
 select is(pg_temp.told(101, '2026-12-01', '2026-12-31'), 'EUR 5 18770 1 970', 'the sales and the correction of December, the whole business');

@@ -17,7 +17,6 @@ import '../../../../core/navigation/routes.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
-import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/kit/row_menu.dart';
@@ -36,6 +35,7 @@ import 'close_sheet.dart';
 import 'offline_review.dart';
 import 'open_sheet.dart';
 import 'till_act.dart';
+import 'till_bill_words.dart';
 import 'till_edit_sheet.dart';
 
 /// The card of [till]. [canManage] is whether the person may edit tills (the sites' managers).
@@ -87,13 +87,14 @@ class TillCard extends ConsumerWidget {
       purchases: purchases,
     );
     final host = Navigator.of(context, rootNavigator: true);
-    final done = await showCashEntrySheet(
+    final offered = ref.read(tillBillsOfferedProvider);
+    final made = await showCashEntrySheet(
       context,
       ref.read(tillDrawerCommandsProvider(workspaceId)),
       input,
     );
-    if (done && host.mounted) {
-      AppSnack.success(host.context, host.context.l10n.tillDrawerEntryDone);
+    if (made != null && host.mounted) {
+      sayDrawerEntry(host.context, made, currency: currency, offered: offered);
     }
   }
 

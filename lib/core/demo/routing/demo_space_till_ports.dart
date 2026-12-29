@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../settings/settings.dart' show SettingScope, SettingVersion;
+import '../data/demo_money.dart';
 import '../data/demo_till.dart';
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
@@ -20,6 +21,7 @@ import '../data/till/demo_till_commissioning.dart';
 import '../data/till/demo_till_sales_left_out.dart';
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
+import 'demo_bank_entry_facts.dart' show demoOpenPurchases;
 import 'demo_decision_facts.dart' show demoDecisionFacts;
 import 'demo_routing_features.dart';
 import 'demo_space_routing_rules.dart';
@@ -83,6 +85,16 @@ class DemoTills {
 
   final DemoSpaces<DemoTill> _tills;
 
+  /// Hands [money], the money of the business [key], its till: the return, the books and the figures read it there.
+  void join(DemoSpaceKey key, DemoMoney money) => money.till = () => _tills.at(key).figures;
+
+  /// The business [key] of [fixture] with its till beside its money, whichever page asks first.
+  DemoSpaceParts spaceWithTill(DemoFixture fixture, DemoSpaceKey key) {
+    final space = fixture.space(key);
+    join(key, space.money);
+    return space;
+  }
+
   /// The till of the open business as [ref]'s container looks at it. Whatever a sale or its drawer asks of the person
   /// and the settings is handed over again each time: any port of the till may be the first a container reads.
   DemoTill of(Ref ref) {
@@ -100,6 +112,7 @@ class DemoTills {
       })
       ..canSeeFinances = (() => viewer.permissions.contains(WorkspacePermission.viewFinances))
       ..canRecordOutgoing = (() => viewer.permissions.contains(WorkspacePermission.recordOutgoingPayments))
+      ..bills.mayPay = (() => viewer.permissions.contains(WorkspacePermission.recordOutgoingPayments))
       ..me = (() => viewer.memberId ?? 'demo-member')
       ..second.me = (() => viewer.memberId ?? 'demo-member')
       ..second.countPin = till.demoCountPin
@@ -125,7 +138,7 @@ class DemoTills {
 }
 
 /// The till ports of the space being looked at.
-List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
+List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks, DemoFixture fixture) => [
   // #4811 -- a sale's goods leave the business's own stock ledger (the till checks the ledger is its business's)
   tillPortProvider.overrideWith((ref) {
     final ledger = stocks.of(ref).ledger;
@@ -134,14 +147,25 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
   tillSalesLeftOutReaderProvider.overrideWith((ref) {
     final till = tills.of(ref);
-    return DemoTillSalesLeftOut(
-      receipts: (ws) async => (await till.book(ws)).receipts,
-      siteOfTill: (ws, id) async => (await till.drawer!.tills(ws)).where((t) => t.id == id).firstOrNull?.siteId,
-      defaultSite: () async => (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
-      dayOf: ref.read(invoicingBusinessProvider).dayOf,
+    return DemoTillSalesCounts(
+      DemoTillSalesLeftOut(
+        receipts: (ws) async => (await till.book(ws)).receipts,
+        siteOfTill: (ws, id) async => (await till.drawer!.tills(ws)).where((t) => t.id == id).firstOrNull?.siteId,
+        defaultSite: () async => (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
+        dayOf: ref.read(invoicingBusinessProvider).dayOf,
+      ),
+      till.figures,
     );
   }),
-  tillDrawerPortProvider.overrideWith((ref) => tills.of(ref).drawer!),
+  // the cash of a drawer pays the bills of the business whose drawer it is
+  tillDrawerPortProvider.overrideWith((ref) {
+    final purchases = demoOpenPurchases(ref, fixture);
+    return tills.of(ref).drawer!..bills.purchases = (() => purchases);
+  }),
+  tillBillsRepositoryProvider.overrideWith((ref) {
+    final purchases = demoOpenPurchases(ref, fixture);
+    return tills.of(ref).drawer!.bills..purchases = (() => purchases);
+  }),
   tillSecondPersonPortProvider.overrideWith((ref) => tills.of(ref).drawer!.second),
   tillOfflinePortProvider.overrideWith((ref) => tills.of(ref)),
   // #4369 -- the German TSE, kept in memory

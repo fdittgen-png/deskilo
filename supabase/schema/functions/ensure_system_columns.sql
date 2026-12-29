@@ -38,6 +38,7 @@ begin
   execute format('alter table public.%I enable trigger user', p_table);
   execute format('drop trigger if exists zz_system_columns_stamp on public.%I', p_table);
   execute format('create trigger zz_system_columns_stamp before insert or update on public.%I for each row execute function public.system_columns_stamp()', p_table);
+  perform public.ensure_rest_guards(p_table);
   -- The invariants.
   execute format('alter table public.%I drop constraint if exists system_columns_order', p_table);
   execute format('alter table public.%I add constraint system_columns_order check (modified_datetime >= created_datetime)', p_table);

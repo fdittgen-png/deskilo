@@ -81,7 +81,7 @@ const attentionWrites = <String, Set<String>>{
   // a return saved or filed
   'vatReturns': {
     'accounting-connect', 'file_vat_declaration_hmrc_v1', 'mark_vat_declaration_submitted', 'save_vat_declaration',
-    'vat_declarations',
+    'vat_declaration_take_till_v1', 'vat_declarations',
   },
   // a connection opened, signed in or ended
   'accountingConnections': {

@@ -9,6 +9,7 @@
 // from the app (demo_drawer_setup.dart), its state (demo_drawer_store.dart), and one class per concern: the tills
 // (demo_drawer_tills.dart), the sessions and the cash (demo_drawer_cash.dart), the business's lists
 // (demo_drawer_lists.dart) and the day close (demo_drawer_day.dart). The money domain comes in through the till's door.
+import 'demo_till_bills.dart';
 import 'demo_tse_signer.dart';
 import 'till/demo_drawer_cash.dart';
 import 'till/demo_drawer_day.dart';
@@ -30,9 +31,21 @@ class DemoTillDrawer implements TillDrawerPort {
   final DemoDrawerSetup _t;
   final DemoDrawerStore _s;
   late final _tills = DemoDrawerTills(_t, _s);
-  late final _cash = DemoDrawerCash(_t, _s);
+  late final _cash = DemoDrawerCash(_t, _s)..payBill = bills.payAtDrawer;
   late final _lists = DemoDrawerLists(_s);
   late final _day = DemoDrawerDay(_t, _s);
+
+  /// The reports of the closed days, the oldest first.
+  List<DayReport> get closedDays => [for (final (_, report) in _s.closes) report];
+
+  /// The numbers of the receipts the close [dayCloseId] holds.
+  Set<String> receiptsOf(String dayCloseId) => _s.closeReceipts[dayCloseId] ?? const {};
+
+  /// The numbers of the receipts of every closed day.
+  Set<String> get closedReceipts => {for (final numbers in _s.closeReceipts.values) ...numbers};
+
+  /// What the till [tillId] is called; '' for one that is not in the list.
+  String nameOfTill(String? tillId) => tillId == null ? '' : _s.till(tillId)?.name ?? '';
 
   /// #4511 -- the business currency, whose notes and coins the tills count in.
   String get currency => _t.currency;
@@ -70,6 +83,12 @@ class DemoTillDrawer implements TillDrawerPort {
   /// The places a till may be given.
   TillSellingPlaces Function() get places => _t.places;
   set places(TillSellingPlaces Function() read) => _t.places = read;
+
+  /// The bills the cash of these drawers paid.
+  late final bills = DemoTillBills(_s, currency: currency);
+
+  /// What the closed days of the tills sent to the bank.
+  List<({String sessionId, String till, String day, int minor})> sentToBank() => _day.sentToBank();
 
   // ── the tills (till/demo_drawer_tills.dart) ──
 

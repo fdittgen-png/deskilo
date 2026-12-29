@@ -20,7 +20,7 @@ begin
   end if;
   -- every business, also one that issues nothing by itself: its day moves on; in the order of their ids, as every run locks them
   for v_ws in
-    select w.id from public.workspaces w where p_workspace_id is null or w.id = p_workspace_id order by w.id
+    select w.id from public.workspaces w where (p_workspace_id is null and not public.business_at_rest(w.id)) or w.id = p_workspace_id order by w.id
   loop
     begin
       v_total := v_total + public.billing_business_run(v_ws);

@@ -29,14 +29,18 @@ begin
                      'currency', (select w.currency_code from public.workspaces w where w.id = p_workspace_id), 'total_cents', g.total))
                    order by g.reason is null, coalesce(g.reason, g.qualifier) collate "C")
     into v_transit
-    from (select m.reason, m.qualifier, sum(m.amount)::bigint as total
+    from (select m.reason, m.qualifier,
+                 -- what arrived or was recorded for its bill is no longer open
+                 (sum(m.amount) - case when m.reason is null then coalesce((select sum(x.amount)
+                    from public.till_transit_matched(p_workspace_id, p_issuer_site_id, v_unassigned, p_to) x where x.qualifier = m.qualifier), 0) else 0 end)::bigint as total
             from public.till_session_moves(p_workspace_id, p_issuer_site_id, p_tz, v_unassigned) m
            where m.role = 'clearing' and m.day <= p_to and not public.till_day_left_out(p_workspace_id, m.day)
              and public.till_book_day(p_workspace_id, m.day, m.final_at, p_tz) <= p_to
              and (m.reason is null or not public.till_reason_has_account(p_issuer_site_id, m.reason, m.role, m.qualifier,
                                                                          public.till_book_day(p_workspace_id, m.day, m.final_at, p_tz)))
-           group by 1, 2 having sum(m.amount) <> 0) g
-    left join public.counter_cash_reasons r on r.workspace_id = p_workspace_id and r.code = g.reason and not r.builtin;
+           group by 1, 2) g
+    left join public.counter_cash_reasons r on r.workspace_id = p_workspace_id and r.code = g.reason and not r.builtin
+   where g.total <> 0;
   if v_open is not null then
     p_section := p_section || jsonb_build_object('state', 'differences', 'differences', (p_section -> 'differences') || v_open);
   end if;

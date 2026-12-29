@@ -10,7 +10,7 @@ declare
   v_cfg public.push_config;
   v_secret text;
 begin
-  if not exists (select 1 from public.counter_journal_entries e where e.signature = '') then
+  if not exists (select 1 from public.counter_journal_entries e where e.signature = '' and not public.business_at_rest(e.workspace_id)) then
     return 'nothing_to_sign';
   end if;
   select * into v_cfg from public.push_config where id;

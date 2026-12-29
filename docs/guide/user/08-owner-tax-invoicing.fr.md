@@ -672,7 +672,9 @@ Un taux change à partir d'une date donnée. Les anciennes prestations gardent l
 
 Vous voulez la TVA d'une période calculée à partir de vos factures et de vos encaissements, prête à déposer auprès de l'administration fiscale ou à remettre à votre comptable. Qui lit les finances ouvre la page, lit les déclarations et en exporte les fichiers ; seul le propriétaire prépare et dépose une déclaration.
 
-Ce que vous vendez à la caisse n’est pas encore dans les chiffres de la déclaration. La page dit combien de ventes et de corrections de la période manquent et leur total ; **Ouvrir les rapports de journée** montre les chiffres pour vos comptes.
+Ce que vous vendez à la caisse est dans les chiffres de la déclaration, chaque vente et chaque correction à son jour et au taux de son ticket. L’argent rendu ne change rien à la taxe : c’est la correction qui le précède qui la change. Une facture payée à la caisse compte une fois, comme facture. Une journée que personne n’a clôturée compte aussi, et la page la nomme avec sa caisse et son montant, car elle manque encore dans vos comptes. Une case qui contient des ventes à la caisse le dit ; si ses factures font aujourd’hui un autre montant qu’à la déclaration, les deux montants figurent dessous.
+
+Une déclaration que vous avez déposée avant que la caisse y figure ne change pas. La page dit combien de ventes et de corrections y manquent et leur total. Si vous ne les avez pas déclarées autrement, un propriétaire touche **Les reprendre dans la prochaine déclaration** : la déclaration suivante les contient alors comme régularisation. Une vente qui arrive au serveur après le dépôt passe d’elle-même dans la déclaration suivante.
 
 <p><img src="images/user-money-vat-declaration.fr.jpg" width="280"></p>
 
@@ -1892,10 +1894,10 @@ Certains pays disent où une entreprise conserve ses livres, et vous voulez savo
 - **Les encaissements par carte** restent sur leur compte jusqu’à la comptabilisation du versement du prestataire.
 - **Une facture payée à la caisse** est comptabilisée en caisse ou en encaissements par carte, pas en banque. DATEV sans livre dans l’application fait exception : une telle facture y est comptabilisée en banque.
 - **L’argent mis dans la caisse ou retiré** va sur le compte de son motif d’espèces. Fixez-le sous **Données de base** › **Motifs d’espèces**, dans le champ **Compte dans la comptabilité**, avec le jour à partir duquel il vaut. Tout compte convient sauf un compte de produits : un retrait de l’exploitant peut donc aller en capitaux propres. Sans compte, l’argent attend sur le compte de l’argent en transit ; une dépense sans compte est comptabilisée en charges.
-- **L’argent en transit** contient aussi l’argent déposé à la banque, un achat payé depuis la caisse avec son document et les espèces d’une vente refusée. L’argent déposé à la banque y reste : il ne peut pas être rapproché du mouvement à la banque. Une facture d’achat payée depuis la caisse reste elle aussi ouverte. **La période est-elle juste ?** nomme ce qui y reste, avec son motif et son montant.
+- **L’argent en transit** contient aussi l’argent déposé à la banque, un achat payé depuis la caisse avec son document et les espèces d’une vente refusée. Chacun le quitte dès qu’il est rapproché : l’argent déposé à la banque avec son mouvement sous **Banque**, la facture avec son paiement sous **Factures payées depuis la caisse**. La caisse d’un site qui émet ses propres factures enregistre ses dépôts et son tiroir dans les livres de ce site, tandis que les factures des fournisseurs figurent dans les livres principaux : les deux montants restent alors en argent en transit, un dans chaque livre. **La période est-elle juste ?** nomme ce qui y reste, avec son motif et son montant.
 - **Dans les fichiers.** Sage 50 reçoit la journée en lignes de journal sans code de taxe : la déclaration de TVA de Sage ne contient donc pas la taxe de la caisse. Le SAF-T du Luxembourg refuse une période avec des encaissements par carte ou un écart de caisse, et dit quel compte n’a pas de place dans la liste officielle.
 - **Par une connexion**, un paiement est envoyé en entier ou pas du tout. Une facture payée en partie en espèces et en partie par carte n’est pas envoyée : l’application vous dit de la saisir à la main. Tant que l’exploitant n’a pas mis à jour la partie serveur de la connexion, les écritures de la caisse et les paiements à la caisse ou par un prestataire de paiement attendent : **Transferts** le dit pour chacun, et vous envoyez ensuite de nouveau la période.
-- **La déclaration de TVA et la déclaration française des ventes laissent de côté les ventes à la caisse.** Elles disent combien il y en a et à combien elles s’élèvent.
+- **La déclaration de TVA et la déclaration française des ventes contiennent les ventes à la caisse**, y compris celles d’une journée que personne n’a clôturée. La déclaration française les donne par jour, par biens ou services et par taux, avec le nombre de tickets, et l’argent encaissé pour les services. Un ticket pour une entreprise arrête la déclaration et y est nommé : reprenez la vente à la caisse et faites une facture à la place. La déclaration de sales tax des États-Unis ne contient rien de la caisse et le dit.
 
 **Voir aussi:** [Transferts : le lien numérique vers votre système comptable](help:user.invoicing.transfers)
 
@@ -1943,6 +1945,7 @@ Vous regardez comment l'espace se porte.
 
 - Vous ne voyez que les analyses que vous avez le droit de lire.
 - « Encaissé » désigne les paiements rapprochés des factures. Ce n'est pas un bénéfice : aucun coût n'entre dans le chiffre.
+- Ce que vous avez vendu à la caisse figure sur une ligne à part sous **Facturé**, corrections déduites, et ce que la caisse a encaissé sous **Encaissé**. Ni l’un ni l’autre n’est ajouté au chiffre. Une facture payée à la caisse est dans **Encaissé** et pas dans la ligne.
 - La période en cours est partielle ; ses chiffres changent encore.
 - Sous un chiffre se trouve au plus une ligne : celle qui en change le sens, par exemple que la période n'est pas terminée ou que quelque chose n'est pas compté.
 - **Comment c'est compté**, à la fin de la page, ouvre tout le reste : d'abord, une seule fois, ce que les chiffres ont en commun, puis les remarques propres à chaque chiffre sous son nom. Le PDF imprime les remarques avec chaque chiffre.

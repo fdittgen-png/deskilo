@@ -83,7 +83,7 @@ begin
     return jsonb_build_object('settled', v_settled, 'sent', 0, 'transport', 'unavailable');
   end if;
   for v_row in select * from public.identity_status_outbox
-                where state = 'pending' order by issued_at limit 200 for update skip locked loop
+                where state = 'pending' order by coalesce(last_attempt_at, issued_at), issued_at limit 200 for update skip locked loop
     begin
       select * into v_target from public.enrolled_installations
        where installation_id = v_row.target_installation_id;
@@ -96,7 +96,7 @@ begin
         v_headers := public.federation_envelope_headers('identity_status',
           v_row.target_installation_id, v_row.event_id, '/federation-inbox', v_row.body);
       exception when sqlstate 'P0002' then
-        update public.identity_status_outbox set outcome = 'no_outbound_key'
+        update public.identity_status_outbox set outcome = 'no_outbound_key', last_attempt_at = now()
          where event_id = v_row.event_id;
         continue;
       end;
@@ -113,6 +113,12 @@ begin
     exception when others then
       if public.maintenance_run_ends(sqlstate) then raise; end if;
       v_failures := v_failures || public.maintenance_failure('identity_status', v_row.event_id::text, sqlstate);
+      -- its next turn comes after those that wait; a row that cannot be written at all keeps its place
+      begin
+        update public.identity_status_outbox set last_attempt_at = now() where event_id = v_row.event_id;
+      exception when others then
+        if public.maintenance_run_ends(sqlstate) then raise; end if;
+      end;
     end;
   end loop;
   perform public.maintenance_run_keep('identity-status-drain', v_started, v_settled + v_sent, v_failures);

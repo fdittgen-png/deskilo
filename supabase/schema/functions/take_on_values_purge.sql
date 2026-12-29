@@ -13,7 +13,7 @@ begin
   -- a file somebody works on at this moment waits for the next day
   select array_agg(x.id) into v_batches
     from (select b.id from public.take_on_batches b
-           where b.emptied_at is null
+           where b.emptied_at is null and not public.business_at_rest(b.workspace_id)
              and b.brought_at < now() - make_interval(days => (public.setting_value(b.workspace_id, 'take_on.keep_days') #>> '{}')::int)
              for update skip locked) x;
   update public.take_on_rows r

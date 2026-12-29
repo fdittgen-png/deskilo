@@ -1634,6 +1634,12 @@ abstract class AppLocalizations {
   /// **'Day at the till'**
   String get acctKindTillDay;
 
+  /// Accounting: the posting kind of money brought from the till that a movement of the bank answers, or of its taking-back.
+  ///
+  /// In en, this message translates to:
+  /// **'Till money at the bank'**
+  String get acctKindTillDeposit;
+
   /// Accounting: the posting kind of the payment of an invoice at the till that was taken back later.
   ///
   /// In en, this message translates to:
@@ -6405,6 +6411,12 @@ abstract class AppLocalizations {
   /// **'A provider\'s payout arrived'**
   String get bankMatchAsPayout;
 
+  /// One of the ends of a bank movement that pays no invoice: it is the cash of a till.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash from a till arrived'**
+  String get bankMatchAsTillDeposit;
+
   /// #2380 Match and reconcile dialogs: confirm.
   ///
   /// In en, this message translates to:
@@ -7551,6 +7563,48 @@ abstract class AppLocalizations {
   /// **'Take back this payment?'**
   String get bankTakeBackTitle;
 
+  /// Offer and status of money in at the bank: the cash one closing of a till sent there. till is the name of the till, day the business day.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash from {till}, {day}'**
+  String bankTillDeposit(String till, String day);
+
+  /// Explains in that dialog what matching the movement to a closing of a till does.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the closing of the till this money comes from. Matched, the movement clears the money in transit; it books no income and settles no invoice.'**
+  String get bankTillDepositBody;
+
+  /// Button of a movement that brought cash of a till and more: what is left can only be booked as an income.
+  ///
+  /// In en, this message translates to:
+  /// **'Book the rest as income'**
+  String get bankTillDepositRest;
+
+  /// Below the one closing of a till whose cash fits the movement by its amount and its day.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested: the amount and the day fit'**
+  String get bankTillDepositSuggested;
+
+  /// Title of the dialog that asks which closing of a till a bank movement brings the cash of.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash brought from a till?'**
+  String get bankTillDepositTitle;
+
+  /// Status of money in that is cash of a till, where no day can be shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash from the till'**
+  String get bankTillDepositUndated;
+
+  /// Button that takes back the match of a bank movement with the cash of a till.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo the match with the till'**
+  String get bankTillDepositUndo;
+
   /// #4496 the bank accounts of a business (Master data) and the account a statement is imported into
   ///
   /// In en, this message translates to:
@@ -7634,6 +7688,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The movement is open again and the supplier owes the amount again. The undoing stays on record.'**
   String get bankUndoSupplierRefundBody;
+
+  /// Explains what happens when the match of a bank movement with the cash of a till is undone.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is open again, and the cash is on its way to the bank again. The undoing stays on record.'**
+  String get bankUndoTillDepositBody;
 
   /// #2380 Undo dialog: the title, asking to undo a reconciliation of money out.
   ///
@@ -9827,6 +9887,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The same rules as the workspace status report, computed once on the server.'**
   String get biFinanceSameAsReport;
+
+  /// Under the collected amount on the analysis page: the money the till took in for its own sales; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Received for sales at the till, not in this figure: {amount}. An invoice paid at the till is in this figure.'**
+  String biFinanceTillReceived(String amount);
+
+  /// Under the invoiced amount on the analysis page: what the till sold, a line of its own; the amounts arrive formatted, amount already without the corrections
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Sales at the till, not in this figure: {amount}, with corrections of {corrections} taken off} one{Sales at the till, not in this figure: {amount} from 1 sale, with corrections of {corrections} taken off} other{Sales at the till, not in this figure: {amount} from {count} sales, with corrections of {corrections} taken off}}'**
+  String biFinanceTillSales(int count, String amount, String corrections);
 
   /// #1923 B Web-BI toolbar and module section
   ///
@@ -15906,6 +15978,240 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'E-mail sending, in the business settings'**
   String get businessMailSenderWhere;
+
+  /// the business rests already
+  ///
+  /// In en, this message translates to:
+  /// **'This business is at rest already.'**
+  String get businessRestAlready;
+
+  /// reason: a copy came from another server
+  ///
+  /// In en, this message translates to:
+  /// **'It arrived from another server'**
+  String get businessRestArrived;
+
+  /// why a copy that arrived cannot be woken
+  ///
+  /// In en, this message translates to:
+  /// **'This copy came from another server and has not started. It starts when its move is finished, not by waking it.'**
+  String get businessRestArrivedWhy;
+
+  /// no business is at rest
+  ///
+  /// In en, this message translates to:
+  /// **'No business is at rest.'**
+  String get businessRestEmpty;
+
+  /// heads what is half done
+  ///
+  /// In en, this message translates to:
+  /// **'This has to end first. Then show the business again.'**
+  String get businessRestLeft;
+
+  /// half done: card payments at the till
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} card payment at the till is not finished} other{{count} card payments at the till are not finished}}'**
+  String businessRestLeftCard(int count);
+
+  /// half done: payments being compared with the provider
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are being compared with the payment provider'**
+  String get businessRestLeftCompare;
+
+  /// half done: e-invoices handed over
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} e-invoice is handed over and not answered yet} other{{count} e-invoices are handed over and not answered yet}}'**
+  String businessRestLeftEinvoice(int count);
+
+  /// half done: e-invoices being fetched; no number, it says little
+  ///
+  /// In en, this message translates to:
+  /// **'E-invoices from suppliers are being fetched'**
+  String get businessRestLeftFetchInvoices;
+
+  /// half done: imports
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} import is running} other{{count} imports are running}}'**
+  String businessRestLeftImport(int count);
+
+  /// half done: invoices being sent
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} invoice is being sent by e-mail} other{{count} invoices are being sent by e-mail}}'**
+  String businessRestLeftInvoice(int count);
+
+  /// half done: messages to another server
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} message is on its way to another server} other{{count} messages are on their way to another server}}'**
+  String businessRestLeftMessage(int count);
+
+  /// half done: payouts being fetched
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts of the payment provider are being fetched'**
+  String get businessRestLeftPayouts;
+
+  /// half done: purchase orders being sent
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} purchase order is being sent} other{{count} purchase orders are being sent}}'**
+  String businessRestLeftPurchase(int count);
+
+  /// half done: reminders being sent
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} reminder is being sent} other{{count} reminders are being sent}}'**
+  String businessRestLeftReminder(int count);
+
+  /// half done: open tills
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} till is open} other{{count} tills are open}}'**
+  String businessRestLeftTill(int count);
+
+  /// half done: a kind this app does not know
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} more thing is not finished. Update the app to read what it is} other{{count} more things are not finished. Update the app to read what they are}}'**
+  String businessRestLeftUnknown(int count);
+
+  /// why the list is not shown yet
+  ///
+  /// In en, this message translates to:
+  /// **'You see this list after a code from your authenticator app.'**
+  String get businessRestLocked;
+
+  /// the button that shows the business of the number
+  ///
+  /// In en, this message translates to:
+  /// **'Show business'**
+  String get businessRestLook;
+
+  /// reason: the business moves to another server
+  ///
+  /// In en, this message translates to:
+  /// **'It moves to another server'**
+  String get businessRestMoving;
+
+  /// the business has no test room
+  ///
+  /// In en, this message translates to:
+  /// **'It has no test room.'**
+  String get businessRestNoTest;
+
+  /// an act failed for an unknown reason
+  ///
+  /// In en, this message translates to:
+  /// **'It is not certain that this was done. Look at the list, then try again.'**
+  String get businessRestNotDone;
+
+  /// the business could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'The business could not be read. Try again.'**
+  String get businessRestNotRead;
+
+  /// the field of the note
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get businessRestNote;
+
+  /// who reads the note
+  ///
+  /// In en, this message translates to:
+  /// **'Only the operator of the server reads it.'**
+  String get businessRestNoteHelp;
+
+  /// the number (id) by which the operator finds a business
+  ///
+  /// In en, this message translates to:
+  /// **'Number of the business'**
+  String get businessRestNumber;
+
+  /// where the number of a business is found
+  ///
+  /// In en, this message translates to:
+  /// **'An owner finds it in the app under Workspace, Business, and copies it for you.'**
+  String get businessRestNumberHelp;
+
+  /// under the number of the business in its settings
+  ///
+  /// In en, this message translates to:
+  /// **'The operator of your server asks for it, for example before a move to another server.'**
+  String get businessRestNumberHint;
+
+  /// reason: another one, the note says it
+  ///
+  /// In en, this message translates to:
+  /// **'Another reason'**
+  String get businessRestOther;
+
+  /// the button and title of the form that puts a business to rest
+  ///
+  /// In en, this message translates to:
+  /// **'Put to rest'**
+  String get businessRestPut;
+
+  /// what putting a business to rest means
+  ///
+  /// In en, this message translates to:
+  /// **'Everything in it can be read, and nothing can be changed until you wake it.'**
+  String get businessRestPutHint;
+
+  /// heads the choice of a reason
+  ///
+  /// In en, this message translates to:
+  /// **'Why does it rest?'**
+  String get businessRestReason;
+
+  /// how often a person left or was erased meanwhile
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Once somebody left or had data erased meanwhile, on {date}} other{{count} times somebody left or had data erased meanwhile, last on {date}}}'**
+  String businessRestRights(int count, String date);
+
+  /// the button that asks for the second factor and then shows the list
+  ///
+  /// In en, this message translates to:
+  /// **'Show what is at rest'**
+  String get businessRestShow;
+
+  /// since when a business rests
+  ///
+  /// In en, this message translates to:
+  /// **'At rest since {date}'**
+  String businessRestSince(String date);
+
+  /// heading of the businesses at rest on the page of the operator
+  ///
+  /// In en, this message translates to:
+  /// **'At rest'**
+  String get businessRestTitle;
+
+  /// the button that wakes a business
+  ///
+  /// In en, this message translates to:
+  /// **'Wake'**
+  String get businessRestWake;
+
+  /// asked before a business is woken
+  ///
+  /// In en, this message translates to:
+  /// **'{business} goes on at once, with its test room: people can change things again, and what waited is sent.'**
+  String businessRestWakeAsk(String business);
+
+  /// the business has a test room
+  ///
+  /// In en, this message translates to:
+  /// **'Its test room rests with it.'**
+  String get businessRestWithTest;
 
   /// #4621 the summary of my businesses
   ///
@@ -30369,6 +30675,18 @@ abstract class AppLocalizations {
   /// **'A business that bills you asks to confirm that one of its customers is this business.'**
   String get eventBillingPartyLinkRequested;
 
+  /// The notice to those who manage the settings: the operator of the server put the business to rest.
+  ///
+  /// In en, this message translates to:
+  /// **'The operator of the server put this business to rest: everything can be read, nothing can be changed until it goes on.'**
+  String get eventBusinessRested;
+
+  /// The notice that the business at rest goes on again.
+  ///
+  /// In en, this message translates to:
+  /// **'This business goes on again: everything can be changed as before.'**
+  String get eventBusinessWoken;
+
   /// Events feed (#2575): what the validators decide on
   ///
   /// In en, this message translates to:
@@ -31071,6 +31389,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Customer link request'**
   String get eventTypeBillingPartyLinkRequested;
+
+  /// The type name of the notice in the feed that a business was put to rest or goes on.
+  ///
+  /// In en, this message translates to:
+  /// **'Business at rest'**
+  String get eventTypeBusinessRest;
 
   /// Validation domain (#2575): a bill above the rent a contract expects
   ///
@@ -33081,6 +33405,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Exemption certificates'**
   String get exportSheetNameTaxExemptionCertificates;
+
+  /// exportSheetName: the label for case 'till_bill_payments'.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills paid from the drawer'**
+  String get exportSheetNameTillBillPayments;
+
+  /// exportSheetName: the label for case 'till_deposit_matches'.
+  ///
+  /// In en, this message translates to:
+  /// **'Till money at the bank'**
+  String get exportSheetNameTillDepositMatches;
 
   /// #3485 exportSheetName: the label for case 'usage_records'.
   ///
@@ -38276,6 +38612,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{number}: a line this version cannot read'**
   String frEReportingDocumentUnsupportedCommercialLine(String number);
+
+  /// One entry in the list of documents that stop the French sales report: a receipt of the till for a business; number is the reference of the receipt
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: a receipt from the till for a business; take the sale back at the till and make an invoice for it'**
+  String frEReportingReceiptBusiness(String number);
+
+  /// One entry in the list of documents that stop the French sales report: a receipt of the till for a customer whose kind is not recorded; number is the reference of the receipt
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: a receipt from the till for a customer who is recorded neither as a business nor as a private person; record it with the customer'**
+  String frEReportingReceiptCustomerUnknown(String number);
 
   /// under an address field of another French platform that is empty
   ///
@@ -68567,10 +68915,16 @@ abstract class AppLocalizations {
   /// **'Day report {number} was closed on {closed}. Its sales of {day} are booked on {day}.'**
   String periodCheckTillDayOtherDate(String number, String closed, String day);
 
+  /// Check of a period: what to do about cash paid out for bills that is not recorded as their payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cash left the drawer for bills and is not recorded as their payment yet. Open the bills paid from the drawer.'**
+  String get periodCheckTillTransitBillHelp;
+
   /// period check: under cash brought to the bank that is on money in transit
   ///
   /// In en, this message translates to:
-  /// **'It stays there: the app does not match it with the movement at the bank.'**
+  /// **'Open the bank and match this cash with the movement that brought it.'**
   String get periodCheckTillTransitDepositHelp;
 
   /// period check, a known point: money that came into the drawer and has no other account; what is the cash reason or the cause, amount arrives formatted
@@ -80506,6 +80860,12 @@ abstract class AppLocalizations {
   /// **'This date lies inside a closed period of the books: nothing was recorded. A date in the open period is possible; only the owner can reopen the period.'**
   String get refusalBooksClosedPeriodDated;
 
+  /// Told to a person whose change is refused because the business is at rest.
+  ///
+  /// In en, this message translates to:
+  /// **'This business is at rest. Nothing is lost, and nothing can be changed until it goes on. Ask the operator of the server.'**
+  String get refusalBusinessAtRest;
+
   /// #5203 Refusal DKX13: the server refused a value of a contract of the business.
   ///
   /// In en, this message translates to:
@@ -81159,6 +81519,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This request was sent by someone else. Nothing was changed; start it again yourself.'**
   String get refusalRequestOfAnother;
+
+  /// DKR25, reason busy: somebody was writing for more than two seconds
+  ///
+  /// In en, this message translates to:
+  /// **'The server is busy just now. Nothing was changed. Try again in a moment.'**
+  String get refusalRestBusy;
+
+  /// DKR26, reason half_done
+  ///
+  /// In en, this message translates to:
+  /// **'Something of this business is half done and has to end first.'**
+  String get refusalRestHalfDone;
+
+  /// DKR26, reason not_at_rest
+  ///
+  /// In en, this message translates to:
+  /// **'This business is not at rest any more.'**
+  String get refusalRestNotAtRest;
+
+  /// DKR26, reason note_too_long
+  ///
+  /// In en, this message translates to:
+  /// **'The note is too long. It holds 500 characters.'**
+  String get refusalRestNote;
+
+  /// DKR26, reason reason_missing
+  ///
+  /// In en, this message translates to:
+  /// **'Say why the business rests.'**
+  String get refusalRestReason;
+
+  /// DKR26, reason unknown_business
+  ///
+  /// In en, this message translates to:
+  /// **'There is no business with this number on this server. Paste the whole number.'**
+  String get refusalRestUnknown;
 
   /// #4534 privacy records: refusalRetentionHold
   ///
@@ -82389,6 +82785,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.'**
   String get refusalSupplierRefundClosedPeriod;
+
+  /// Refusal: the bank movement is dated in a closed period, so its match with a till deposit cannot change.
+  ///
+  /// In en, this message translates to:
+  /// **'The movement is dated in a closed period of the books. The match can only change once the owner reopens that period.'**
+  String get refusalTillDepositClosedPeriod;
+
+  /// Refusal: the day lies in a closed period filed without the entries of the till.
+  ///
+  /// In en, this message translates to:
+  /// **'This day lies in a closed period whose books hold no entries of the till. Whoever closed the period can reopen it, or you book the movement as something else.'**
+  String get refusalTillDepositDayNotInBooks;
+
+  /// Refusal: the day of this till closing is not closed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'This day of the till is not closed yet, so what it sent to the bank may still change. Close the day first, then match the movement.'**
+  String get refusalTillDepositDayOpen;
+
+  /// Refusal: the cash of this till closing is already matched with another bank movement.
+  ///
+  /// In en, this message translates to:
+  /// **'Another movement already brought this cash to the bank. The list shows what is left.'**
+  String get refusalTillDepositUsedUp;
 
   /// #4932 till commissioning
   ///
@@ -115255,6 +115675,120 @@ abstract class AppLocalizations {
   /// **'Basket'**
   String get tillBasketTitle;
 
+  /// Why a bill paid from the drawer is not recorded as paid: the bill has another currency than the till.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is in another currency than the till. Record its payment by hand on the bill.'**
+  String get tillBillCurrency;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the bill is on hold.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is on hold. Someone who approves expenses releases it first.'**
+  String get tillBillHeld;
+
+  /// One bill that waits: the day and the amount that left the drawer. The amounts arrive formatted, with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid from the drawer on {day}, {amount}, not yet recorded for this bill'**
+  String tillBillLine(String day, String amount);
+
+  /// Button: says that the money of the drawer is a payment recorded by hand before. The amounts arrive formatted, with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the payment recorded on {day}, {amount}'**
+  String tillBillLink(String day, String amount);
+
+  /// Why a bill paid from the drawer is not recorded as paid: the person may not record outgoing payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording a payment needs the right to record outgoing payments. Someone with that right finds the bill on the page of purchases.'**
+  String get tillBillNotAllowed;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the bill is not approved.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is not approved yet. Once it is approved, someone who may record outgoing payments records this money.'**
+  String get tillBillNotApproved;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the bill was withdrawn or cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is no longer open: it was withdrawn or cancelled. Ask the supplier for the money, or correct the bill.'**
+  String get tillBillNotOpen;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the chosen payment is not the money of the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'This payment is not the money from the drawer: its amount differs, or it was taken back. The list shows what fits now.'**
+  String get tillBillNotThisMoney;
+
+  /// Why a bill paid from the drawer is not recorded as paid: another person must record it.
+  ///
+  /// In en, this message translates to:
+  /// **'Another person must record this payment, as the settings of this business ask.'**
+  String get tillBillOtherPerson;
+
+  /// Why a bill paid from the drawer is not recorded as paid: nothing is left to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is left to pay of this bill. If its payment was recorded by hand, say which one it is.'**
+  String get tillBillPaid;
+
+  /// Why a bill paid from the drawer is not recorded as paid: the period is closed.
+  ///
+  /// In en, this message translates to:
+  /// **'The money left the drawer in a closed period of the books. The owner can reopen that period.'**
+  String get tillBillPeriodClosed;
+
+  /// Button: records the money of the drawer as the payment of the bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Record as paid'**
+  String get tillBillRecord;
+
+  /// Notice after the payment of a bill from the drawer was recorded. The amounts arrive formatted, with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded as paid for the bill.'**
+  String tillBillRecorded(String amount);
+
+  /// Notice when more left the drawer than the bill owed. The amounts arrive formatted, with their currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} recorded as paid for the bill. {left} is more than it owed and stays on money in transit.'**
+  String tillBillRecordedRest(String amount, String left);
+
+  /// Why a bill paid from the drawer is not recorded as paid: the server refused without a known reason.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment could not be recorded. Try again from the bills paid from the drawer.'**
+  String get tillBillRefused;
+
+  /// Sentence above the bills paid from the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'This money left a drawer for a bill and is not recorded as its payment yet.'**
+  String get tillBillsIntro;
+
+  /// The page of bills paid from the drawer when none waits.
+  ///
+  /// In en, this message translates to:
+  /// **'Every bill paid from a drawer is recorded as paid.'**
+  String get tillBillsNone;
+
+  /// Title of the page of bills paid with cash of a till that are not recorded as paid yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bills paid from the drawer'**
+  String get tillBillsTitle;
+
+  /// Line on the purchases page that leads to the bills paid from the drawer.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 bill paid from the drawer is not recorded as paid} other{{count} bills paid from the drawer are not recorded as paid}}'**
+  String tillBillsWait(int count);
+
   /// #4366 the till
   ///
   /// In en, this message translates to:
@@ -115675,6 +116209,12 @@ abstract class AppLocalizations {
   /// **'No day has been closed yet.'**
   String get tillDayNone;
 
+  /// Beside a VAT return or the French sales report: a day of a till nobody closed; day arrives as a full date, till is the name of the till, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {till}: not closed. What it sold, {amount}, is in here and not yet in the books.'**
+  String tillDayNotClosed(String day, String till, String amount);
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -115967,6 +116507,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The part of the counted cash taken to the bank. Leave empty if none.'**
   String get tillDrawerBankedHelp;
+
+  /// First sentence of that message.
+  ///
+  /// In en, this message translates to:
+  /// **'The cash entry is recorded: the money has left the drawer.'**
+  String get tillDrawerBillWaits;
+
+  /// Title of the message after a paid-out whose bill was not recorded as paid.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill is not recorded as paid'**
+  String get tillDrawerBillWaitsTitle;
 
   /// #4367 till sessions: the cash drawer
   ///
@@ -116764,6 +117316,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not accepted'**
   String get tillGapUnknown;
+
+  /// After the sentence about the sales at the till that are in the figures: the corrections that are in them; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} correction at the till, which took back {amount}, is in here.} other{{count} corrections at the till, which took back {amount} in total, are in here.}}'**
+  String tillInReturnCorrections(int count, String amount);
+
+  /// Beside a VAT return or the French sales report: the sales at the till these figures hold; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} sale at the till, {amount} in total, is in here.} other{{count} sales at the till, {amount} in total, are in here.}}'**
+  String tillInReturnSales(int count, String amount);
+
+  /// On a VAT return that was prepared or declared: how much of its sales came from the till; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of this return was sold at the till, VAT included.'**
+  String tillInReturnStored(String amount);
+
+  /// Where the till's part of a return should stand when it could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'What the till adds in here could not be read.'**
+  String get tillInReturnUnread;
 
   /// Counter readiness: how many items the till can sell; count is a number, a value.
   ///
@@ -118615,6 +119191,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sold'**
   String get tillSoldTitle;
+
+  /// Button under the sentence about the sales at the till a declared VAT return does not hold: the next return corrects them
+  ///
+  /// In en, this message translates to:
+  /// **'Take them into the next return'**
+  String get tillTakeIn;
+
+  /// What it means to take the sales at the till of a declared VAT return into the next one
+  ///
+  /// In en, this message translates to:
+  /// **'This return was declared without these sales and stays as it was declared. The next return will hold them as a correction. Do this only if you have not declared them in another way, for example from the day reports. It cannot be undone.'**
+  String get tillTakeInBody;
+
+  /// Title of the question before the sales at the till are taken into the next VAT return
+  ///
+  /// In en, this message translates to:
+  /// **'Take the sales at the till into the next return?'**
+  String get tillTakeInTitle;
+
+  /// Said after the sales at the till were taken into the next VAT return
+  ///
+  /// In en, this message translates to:
+  /// **'The next return will hold the sales at the till as a correction.'**
+  String get tillTakenIn;
 
   /// #4366 the till
   ///
@@ -122017,6 +122617,12 @@ abstract class AppLocalizations {
   /// **'Documents of this period at this rate'**
   String get vatReturnDocumentsTitle;
 
+  /// Under a box of a VAT return that also holds sales at the till: its invoices are listed, not compared with the box
+  ///
+  /// In en, this message translates to:
+  /// **'This box also holds sales at the till, which have no document here. Below are its invoices alone, so they do not add up to it.'**
+  String get vatReturnHoldsTill;
+
   /// #3616 a VAT box the issued invoices alone do not make: no sum is shown
   ///
   /// In en, this message translates to:
@@ -122028,6 +122634,17 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the return'**
   String get vatReturnOpen;
+
+  /// Under a box of a VAT return that also holds sales at the till, when its invoices alone came to another amount when it was declared; direction is more or less
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices, tax included: declared {declared} · today {today} · {difference} {direction, select, more{more} other{less}} since the return.'**
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  );
 
   /// Confirmation after saving the rates
   ///

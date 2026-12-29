@@ -672,7 +672,9 @@ Un'aliquota cambia a partire da una data. Le operazioni passate conservano il ve
 
 Vuole l'IVA di un periodo calcolata dalle Sue fatture e dagli incassi, pronta da presentare all'amministrazione finanziaria o da consegnare al Suo commercialista. Chi legge le finanze apre la pagina, legge le dichiarazioni ed esporta i loro file; solo il proprietario prepara e presenta una dichiarazione.
 
-Ciò che Lei vende alla cassa non è ancora nelle cifre della dichiarazione. La pagina dice quante vendite e correzioni del periodo mancano e il loro totale; **Aprire i rapporti di giornata** mostra le cifre per i Suoi libri.
+Ciò che Lei vende alla cassa è nelle cifre della dichiarazione, ogni vendita e ogni correzione nel suo giorno e con l’aliquota del suo scontrino. Il denaro restituito non cambia nulla nell’imposta: la cambia la correzione che lo precede. Una fattura pagata alla cassa conta una volta, come fattura. Conta anche una giornata che nessuno ha chiuso, e la pagina la nomina con la sua cassa e il suo importo, perché nei Suoi libri manca ancora. Una casella che contiene vendite alla cassa lo dice; se le sue fatture danno oggi un importo diverso da quello della dichiarazione, sotto ci sono entrambi gli importi.
+
+Una dichiarazione che Lei ha presentato prima che contenesse la cassa non cambia. La pagina dice quante vendite e correzioni vi mancano e il loro totale. Se Lei non le ha dichiarate in altro modo, un proprietario tocca **Riprenderle nella prossima dichiarazione**: la dichiarazione successiva le contiene allora come rettifica. Una vendita che arriva al server dopo la presentazione passa da sola nella dichiarazione successiva.
 
 <p><img src="images/user-money-vat-declaration.it.jpg" width="280"></p>
 
@@ -1892,10 +1894,10 @@ Alcuni paesi stabiliscono dove un'impresa conserva i suoi libri, e vuole sapere 
 - **Gli incassi con carta** restano sul loro conto finché non è registrato il versamento del fornitore.
 - **Una fattura pagata alla cassa** è registrata sulla cassa o sugli incassi con carta, non sulla banca. DATEV senza un libro nell’app fa eccezione: registra una tale fattura sulla banca.
 - **Il contante messo o tolto** va sul conto del suo motivo di contante. Lo stabilisca in **Dati anagrafici** › **Motivi di contante**, nel campo **Conto nella contabilità**, con il giorno da cui vale. Va bene ogni conto tranne uno di ricavo: un prelievo del titolare può quindi andare al patrimonio netto. Senza un conto il denaro attende sul conto del denaro in transito; una spesa senza conto è registrata come costo.
-- **Il denaro in transito** contiene anche il denaro portato in banca, un acquisto pagato dalla cassa con il suo documento e il contante di una vendita rifiutata. Il denaro portato in banca resta lì: non può essere abbinato al movimento della banca. Anche una fattura d’acquisto pagata dalla cassa resta aperta. **Il periodo quadra?** nomina ciò che vi resta, con il motivo e l’importo.
+- **Il denaro in transito** contiene anche il denaro portato in banca, un acquisto pagato dalla cassa con il suo documento e il contante di una vendita rifiutata. Ognuno ne esce quando è abbinato: il denaro portato in banca con il suo movimento in **Banca**, la fattura con il suo pagamento in **Fatture pagate dalla cassa**. La cassa di una sede che emette le proprie fatture registra i suoi versamenti e il suo cassetto nei libri di quella sede, mentre le fatture dei fornitori stanno nei libri principali: i due importi restano allora sul denaro in transito, uno in ciascun libro. **Il periodo quadra?** nomina ciò che vi resta, con il motivo e l’importo.
 - **Nei file.** Sage 50 riceve la giornata come righe di giornale senza codice d’imposta; la dichiarazione IVA di Sage non contiene quindi l’imposta della cassa. Il SAF-T per il Lussemburgo rifiuta un periodo con incassi con carta o una differenza di cassa e dice quale conto non ha posto nell’elenco ufficiale.
 - **Tramite una connessione** un pagamento è inviato per intero o per niente. Una fattura pagata in parte in contanti e in parte con carta non è inviata: l’app Le dice di inserirla a mano. Finché il gestore non ha aggiornato la parte server della connessione, le registrazioni della cassa e i pagamenti alla cassa o tramite un fornitore di pagamenti attendono: **Trasferimenti** lo dice per ciascuno, e poi Lei invia di nuovo il periodo.
-- **La dichiarazione IVA e la dichiarazione francese delle vendite lasciano fuori le vendite alla cassa.** Dicono quante sono e a quanto ammontano.
+- **La dichiarazione IVA e la dichiarazione francese delle vendite contengono le vendite alla cassa**, anche quelle di una giornata che nessuno ha chiuso. Quella francese le riporta per giorno, per beni o servizi e per aliquota, con il numero degli scontrini, e il denaro incassato per i servizi. Uno scontrino per un’impresa ferma la dichiarazione e viene nominato: annulli la vendita alla cassa e faccia una fattura al suo posto. La dichiarazione della sales tax degli Stati Uniti non contiene nulla della cassa e lo dice.
 
 **Vedi anche:** [Trasferimenti: il collegamento digitale con il Suo sistema contabile](help:user.invoicing.transfers)
 
@@ -1943,6 +1945,7 @@ Guarda come funziona lo spazio.
 
 - Vede solo le analisi che ha il permesso di leggere.
 - Incassato sono i pagamenti abbinati alle fatture. Non è un utile: nelle cifre non ci sono costi.
+- Ciò che Lei ha venduto alla cassa sta su una riga a parte sotto **Fatturato**, tolte le correzioni, e ciò che la cassa ha incassato sotto **Incassato**. Nessuno dei due è aggiunto alla cifra. Una fattura pagata alla cassa è in **Incassato** e non nella riga.
 - Il periodo in corso è parziale; le sue cifre cambiano ancora.
 - Sotto una cifra c'è al massimo una riga: quella che ne cambia il significato, per esempio che il periodo non è finito o che qualcosa non è contato.
 - **Come si conta**, in fondo alla pagina, apre tutto il resto: prima, una sola volta, ciò che le cifre hanno in comune, poi le note proprie di ogni cifra sotto il suo nome. Il PDF stampa le note con ogni cifra.

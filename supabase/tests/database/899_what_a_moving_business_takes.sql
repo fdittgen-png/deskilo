@@ -9,7 +9,7 @@
 -- A print (hash) of something short counts as the thing itself: it can be guessed back.
 -- When in doubt, stays or anew: a row that is missing can be fetched later, a key that travelled cannot be called back.
 begin;
-select plan(14);
+select plan(21);
 
 create temp table tables_listed as
 select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as decision, btrim(split_part(line, ' | ', 3)) as reason
@@ -44,6 +44,7 @@ travels | bank_accounts, bank_line_closures, bank_line_customer_payments, bank_l
 travels | bank_line_links, bank_line_pairs, bank_line_payment_reversals, bank_line_payments | its bank lines and payments
 travels | bank_line_receipts, bank_line_reopenings, bank_line_unlinks, bank_line_unmatches | its bank lines and payments
 travels | bank_line_unreconciliations, bank_statement_lines, bank_statements, outgoing_payments | its bank lines and payments
+travels | till_deposit_matches, till_bill_payments | which movement or payment the money of the till went into
 travels | payment_intents, payment_reconciliation_checks, payment_reconciliation_runs | its bank lines and payments
 travels | payment_term_profiles, provider_fee_kinds, provider_payouts, provider_settlement_costs | its bank lines and payments
 travels | provider_settlement_reviews | its bank lines and payments
@@ -146,6 +147,9 @@ stays | business_inbox, business_outbox, realtime_deletions, public_availability
 stays | public_workspace_cards, provider_settlement_polls, payment_reconciliation_state | a queue, a limit or a mark of this server
 stays | einvoice_receive_states, workspace_licences, readiness_acknowledgements | a queue, a limit or a mark of this server
 stays | push_endpoints | the address of a device that signed in here
+stays | businesses_at_rest | says who rests on this server; the copy names the state in its manifest
+travels | business_moves, record_origins | where its records came from, for good: the next move adds lines
+travels | moved_people, moved_people_places, moved_rows_waiting | who its people were, and what still waits for them
 stays | account_about, account_badge_pins, account_blocks | belongs to a person or an operator, not to one business
 stays | account_contact_settings, account_conversations | belongs to a person or an operator, not to one business
 stays | account_field_audience, account_group_members | belongs to a person or an operator, not to one business
@@ -265,6 +269,7 @@ travels | service_fulfilment_transitions.request_digest | the print of a whole r
 travels | session_requests.digest | the print of a whole request or document, to know it again
 travels | space_inquiry_messages.request_digest, stock_counts.digest | the print of a whole request or document, to know it again
 travels | stock_returns.digest | the print of a whole request or document, to know it again
+travels | business_moves.copy_fingerprint | the print of a whole copy, to know it again
 $columns$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 2), ',') name where btrim(line) <> '';
 
 -- How the rows of a business are found in a table that travels or waits and has no workspace_id. :businesses is its ids, the
@@ -309,6 +314,76 @@ interworkspace_changes | workspace_id = any(:businesses) | it has changes to an 
 interworkspace_deliveries | workspace_id = any(:businesses) | it has deliveries from another business
 invoice_link_deliveries | workspace_id = any(:businesses) or target_workspace_id = any(:businesses) | invoices went between it and another business on this server
 $stops$, '\n') line where btrim(line) <> '';
+
+-- What changes on the way in, and nothing else: the tool compares every other column with the copy before it commits.
+-- "person" names a sign-in: the owner's becomes the new one, any other is emptied and noted in moved_people. A row that cannot be
+-- without its person waits. "people" are made again there. "taken" changes only when the value is taken. "anew" is said by the server.
+create temp table changed as
+select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as how, btrim(split_part(line, ' | ', 3)) as reason
+  from regexp_split_to_table($changes$
+person | account_field_audience_spaces.user_id, bi_export_evidence.user_id, bi_views.user_id | the sign-in is one of the old server
+person | class_guest_keys.account_id, class_teacher_opt_ins.account_id | the sign-in is one of the old server
+person | guest_participations.decided_by, guest_participations.guest_user_id | the sign-in is one of the old server
+person | invoice_dunning_holds.placed_by, invoice_dunning_holds.released_by | the sign-in is one of the old server
+person | members.managed_by, members.user_id, message_events.actor_user_id | the sign-in is one of the old server
+person | message_reactions.user_id, message_stars.user_id, national_channel_authorisations.recorded_by | the sign-in is one of the old server
+person | privacy_notices.published_by, provider_settlement_reviews.handled_by | the sign-in is one of the old server
+person | retention_holds.placed_by, retention_holds.released_by, rights_requests.decided_by | the sign-in is one of the old server
+person | rights_requests.requester_user_id, sample_data_batches.created_by, setup_step_drafts.updated_by | the sign-in is one of the old server
+person | space_inquiries.requester_user_id, space_inquiry_messages.author_user_id | the sign-in is one of the old server
+person | take_on_row_remarks.reader_id, workspace_application_messages.author_user_id | the sign-in is one of the old server
+person | workspace_applications.applicant_user_id, workspace_favorites.user_id, workspace_ratings.user_id | the sign-in is one of the old server
+person | workspace_recovery_evidence.recorded_by, workspace_setup_journeys.updated_by, workspace_template_applications.applied_by | the sign-in is one of the old server
+owner | workspaces.created_by | a business is made by a sign-in of its server: the owner's, who starts the move
+people | members.person_id, suppliers.person_id | one person across the businesses of a server, a new one for each old one
+name | members.managed_name | the name came from the sign-in, which stays behind
+taken | workspaces.invite_code | the code to join is one of the whole server
+anew | workspaces.network_id, workspace_favorites.workspace_network_id, account_field_audience_spaces.workspace_network_id | it names the server
+anew | guest_participation_audit.id | counted by the server
+agree | remote_business_links.state | the partner agrees to the new server with new keys, until then nothing is sent
+agree | accounting_connections.status | signed in again on the new server
+$changes$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 2), ',') name where btrim(line) <> '';
+
+-- Columns without a key that hold a sign-in of the old server and keep it: moved_people says who it was. The tool looks for every old
+-- sign-in in all that it wrote and stops at a column that is neither here nor above.
+create temp table keeps_person as
+select btrim(name) as name, btrim(split_part(line, ' | ', 2)) as reason
+  from regexp_split_to_table($keeps$
+*.created_by_user, *.modified_by_user | the stamp of a row, never rewritten
+configuration_choice_events.actor_user_id, deployments.actor_user_id, setting_values.changed_by | who did it then
+guest_participation_audit.actor_user_id, platform_access_log.user_id | who did it then
+employee_bank_revisions.changed_by, employment_terms.changed_by, stock_repacks.made_by | who did it then
+guest_passes.sold_by, guest_passes.revoked_by, session_practitioner_accounts.linked_by | who did it then
+session_teacher_placements.placed_by, invoice_transmissions.requested_by, invoice_transmissions.resolved_by | who did it then
+session_withdrawal_notices.account_id, session_withdrawal_steps.account_id | the proof of a withdrawal
+moved_people.old_user_id, moved_people.new_user_id, moved_people_places.old_user_id | who the people were
+moved_rows_waiting.old_user_id, moved_rows_waiting.record | who the people were
+$keeps$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 1), ',') name where btrim(line) <> '';
+
+-- Where a key of the copy may lead outside the business. "reference" is a fixed list of the server; "made" is the owner's sign-in or a
+-- person made on the way; "never" is a tie to others, which the tool refuses. A table that is not here is refused as well.
+create temp table parents as
+select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as decision, btrim(split_part(line, ' | ', 3)) as reason
+  from regexp_split_to_table($parents$
+reference | counter_country_operations, tax_reference, currency_reference | what the law and the countries say, the same on each server
+reference | exchange_rate_sources, session_variants, setting_definitions, stock_location_kinds, stock_reasons | a list that comes with the version
+made | auth.users, directory_people | the owner's sign-in there, and the people this move makes
+never | organisations | a group of businesses of one server
+$parents$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 2), ',') name where btrim(line) <> '';
+
+-- The counters of the whole server. "lifted" goes above the value of the old server, so that no number a record of the business has
+-- is given again; "stays" counts something that does not travel or gets a new number.
+create temp table counters as
+select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as decision, btrim(split_part(line, ' | ', 3)) as reason
+  from regexp_split_to_table($counters$
+lifted | invoice_qrr_seq | the reference on a Swiss payment slip
+lifted | invoice_match_history_seq_seq, member_term_changes_seq_seq | the order in which it happened
+lifted | configuration_choice_events_place_seq, session_sale_allocations_ord_seq, session_withdrawal_steps_ord_seq | the order in which it happened
+stays | database_authority_audit_id_seq, mcp_endpoint_probes_id_seq, realtime_deletions_id_seq | counts records of the server
+stays | export_tables_ord_seq, personal_export_tables_ord_seq | the order of a fixed list
+stays | membership_fact_revision, identity_status_revision | a mark for what the server remembers
+stays | guest_participation_audit_id_seq | its rows get a new number
+$counters$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 2), ',') name where btrim(line) <> '';
 
 -- Every column that may hold a key, by its name or its type: "table.column".
 create function pg_temp.flagged() returns table (name text) language sql stable as $flagged$
@@ -371,6 +446,41 @@ select is_empty($$select s.name from stops s join tables_listed t using (name) w
 
 select is_empty($$select l.name from left_behind l left join tables_listed t using (name) where t.decision is null or t.decision not in ('travels', 'waits') or length(l.reason) < 12$$,
                 'only rows of a table in the copy are left behind, with the reason');
+
+-- Both ways: the keys to a sign-in and to a person of the server against the list, and the counters against theirs.
+create function pg_temp.people_open() returns setof text language sql stable as $$
+  with keys as (select c.conrelid::regclass::text || '.' || a.attname as name
+                  from pg_catalog.pg_constraint c join pg_catalog.pg_attribute a on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+                  join tables_listed t on t.name = c.conrelid::regclass::text and t.decision in ('travels', 'waits')
+                 where c.contype = 'f' and c.confrelid in ('auth.users'::regclass, 'public.directory_people'::regclass)),
+       said as (select name from changed where how in ('person', 'owner', 'people'))
+  select n collate "default" from ((select name from keys except select name from said) union all (select name from said except select name from keys)) x(n)
+$$;
+create function pg_temp.counters_open() returns setof text language sql stable as $$
+  with there as (select sequencename::text as name from pg_catalog.pg_sequences where schemaname = 'public')
+  select n collate "default" from ((select name from there except select name from counters) union all (select name from counters except select name from there)) x(n)
+$$;
+create function pg_temp.parents_open() returns setof text language sql stable as $$
+  with keys as (select distinct c.confrelid::regclass::text as name from pg_catalog.pg_constraint c join tables_listed t on t.name = c.conrelid::regclass::text and t.decision in ('travels', 'waits')
+                 where c.contype = 'f' and not exists (select 1 from tables_listed p where p.name = c.confrelid::regclass::text and p.decision in ('travels', 'waits')))
+  select n collate "default" from ((select name from keys except select name from parents) union all (select name from parents except select name from keys)) x(n)
+$$;
+select is_empty('select * from pg_temp.parents_open()', 'each table outside the business that a key of the copy leads to has its line');
+select is_empty('select * from pg_temp.people_open()', 'each key to a sign-in or a person says what becomes of it on the way, and no line is left over');
+select is_empty('select * from pg_temp.counters_open()', 'each counter of the server says whether it is lifted');
+select is_empty($$select name from (select name, reason from changed union all select name, reason from keeps_person union all select name, reason from counters) l
+                   where split_part(name, '.', 1) <> '*' and position('.' in name) > 0
+                     and not exists (select 1 from pg_catalog.pg_attribute a where a.attrelid = to_regclass('public.' || split_part(l.name, '.', 1)) and a.attname = split_part(l.name, '.', 2) and not a.attisdropped)
+                      or length(reason) < 12$$, 'each of these lines names a column that is there, and its reason');
+create sequence public.move_added_on_purpose_seq;
+select results_eq('select * from pg_temp.counters_open()', array['move_added_on_purpose_seq'], 'a counter of the server nobody decided about is named');
+drop sequence public.move_added_on_purpose_seq;
+create table public.move_person_on_purpose (workspace_id uuid, seen_by uuid references auth.users(id), of_admin uuid references public.account_groups(id));
+insert into tables_listed values ('move_person_on_purpose', 'travels', 'added on purpose');
+select results_eq('select * from pg_temp.people_open()', array['move_person_on_purpose.seen_by'], 'and so is a new key to a sign-in');
+select results_eq('select * from pg_temp.parents_open()', array['account_groups'], 'and a new key that leads out of the business');
+delete from tables_listed where name = 'move_person_on_purpose';
+drop table public.move_person_on_purpose;
 
 -- The rule can fail: a new table, then its columns, are named until they have their lines, and the lines when they are not needed.
 create table public.move_added_on_purpose (workspace_id uuid, api_token text, plain text);

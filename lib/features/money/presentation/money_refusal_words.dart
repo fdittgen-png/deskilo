@@ -8,14 +8,16 @@ import '../../../core/trace/feature_refusals.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/bank/bank_recorded_for_from_json.dart';
 import '../domain/bank/supplier_refund_refusal_from_json.dart';
+import '../domain/bank/till_deposit_refusal_from_json.dart';
 import '../domain/purchase_match.dart';
 import '../domain/purchase_refusal_from_json.dart';
 import 'own_decision_words.dart';
 
-/// Registers the words of the bank, of the accounting connection and of receiving suppliers' invoices; those of a supplier's refund come first, as they say more
+/// Registers the words of the bank, of the accounting connection and of receiving suppliers' invoices; those of a supplier's refund and of the cash of a till come first, as they say more
 /// of a code the bank's other decisions share.
 void registerMoneyRefusals() {
   FeatureRefusals.register(_supplierRefundWords);
+  FeatureRefusals.register(_tillDepositWords);
   FeatureRefusals.register(_moneyWords, filmed: _filmedMoneyWords);
   FeatureRefusals.register(_receivingWords);
 }
@@ -37,6 +39,18 @@ String? _supplierRefundWords(AppLocalizations l10n, String code, String? details
     SupplierRefundRefusal.reasonMissing => l10n.bankUnmatchReasonRequired,
     // the refund has the day of the bank: no other day can be chosen for it
     SupplierRefundRefusal.closedPeriod => l10n.refusalSupplierRefundClosedPeriod,
+    null => null,
+  },
+  _ => null,
+};
+
+/// What stopped the match of a bank movement with the cash of a till; null for every other refusal of the same codes.
+String? _tillDepositWords(AppLocalizations l10n, String code, String? details) => switch (code) {
+  DkCode.dkb02 || DkCode.dkb06 || DkCode.dkb08 => switch (tillDepositRefusalFromJson(details)) {
+    TillDepositRefusal.nothingLeft => l10n.refusalTillDepositUsedUp,
+    TillDepositRefusal.dayNotClosed => l10n.refusalTillDepositDayOpen,
+    TillDepositRefusal.dayNotInBooks => l10n.refusalTillDepositDayNotInBooks,
+    TillDepositRefusal.closedPeriod => l10n.refusalTillDepositClosedPeriod,
     null => null,
   },
   _ => null,

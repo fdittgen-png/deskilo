@@ -25,7 +25,7 @@ begin
 
   for v_ws in
     select w.id from public.workspaces w
-     where (p_workspace_id is null or w.id = p_workspace_id)
+     where ((p_workspace_id is null and not public.business_at_rest(w.id)) or w.id = p_workspace_id)
        and public.feature_effective_in(w.feature_flags, 'scheduledExpenses')
        and exists (select 1 from public.expense_schedules s where s.workspace_id = w.id)
      order by w.id
