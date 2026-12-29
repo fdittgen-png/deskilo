@@ -64,7 +64,8 @@ insert into need_not_ask values
   ('trace_timings_purge', 'clears a measurement of this server'),
   ('payment_reconciliation_tick', 'clears its own runs and wakes the server function, whose claim asks'),
   ('settlement_poll_tick', 'wakes the server function, whose claim asks'),
-  ('maintenance_tick', 'wakes the server function, whose claim asks');
+  ('maintenance_tick', 'wakes the server function, whose claim asks'),
+  ('business_outbox_tick', 'wakes the server function when business_outbox_may_go lets a message go: it asks business_at_rest, and only the word of where a business has moved passes');
 -- the functions the scheduler calls, and those that hand out work to a server function
 create or replace function pg_temp.workers() returns table (name text, prosrc text) language sql stable as $f$
   select distinct p.proname::text, p.prosrc from cron.job j, regexp_matches(j.command, 'public\.([a-z_0-9]+)', 'g') m

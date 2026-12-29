@@ -27,10 +27,11 @@ $fn$;
 
 -- ── 1. the sentence beside the link ─────────────────────────────────────────────────────────────────────────────────
 alter table public.remote_business_links
-  -- audience: no signed-in person
   add column moved_to text check (moved_to is null or public.server_origin_valid(moved_to)),
   add column moved_said_at timestamptz,
   add constraint remote_business_links_moved check ((moved_to is null) = (moved_said_at is null));
+-- audience: no signed-in person, as for the whole table; remote_links_v1 tells who may see it
+revoke select (moved_to, moved_said_at) on public.remote_business_links from public, anon, authenticated;
 comment on column public.remote_business_links.moved_to is
   'Where the other business says it is now. Text for a person: nothing is ever sent there before both agreed to new keys.';
 comment on column public.remote_business_links.moved_said_at is 'When the other business said so; gone when both agreed again.';
