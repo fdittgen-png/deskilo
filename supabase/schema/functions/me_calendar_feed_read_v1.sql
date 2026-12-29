@@ -32,7 +32,7 @@ begin
           jsonb_build_object('uid', x.uid, 'start', x.i -> 'at', 'end', x.i -> 'until', 'day', x.i -> 'day', 'all_day', x.i -> 'all_day',
             -- a date without a title goes under the name of its business, and one of no business under the person's own word
             'title', coalesce(nullif(x.i ->> 'title', ''), nullif(x.i ->> 'business', ''), v_row.busy_label),
-            'kind', x.i -> 'kind', 'business', x.i -> 'business', 'number', x.i -> 'number')
+            'kind', x.i -> 'kind', 'business', x.i -> 'business', 'number', x.i -> 'number', 'place', x.i -> 'place')
         end order by x.n)
         from (select e.i, e.n, encode(extensions.digest('deskilo-me|' || (e.i ->> 'key'), 'sha256'), 'hex') || '@deskilo.app' as uid
                 from jsonb_array_elements(v_page -> 'items') with ordinality e(i, n)) x
