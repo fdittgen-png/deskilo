@@ -110,7 +110,7 @@ String? usesSource(WidgetTester tester, String parameter) {
 bool usesFollowed(WidgetTester tester) => tester.widget<SwitchListTile>(usesKey('stock-item-use-lots')).value;
 
 /// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT; [homes] are its places.
-Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, String? lastRate, List<StockPlaceConfig> homes = const []}) async {
+Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
   final vat = StockFormRead<StockVatChoice>(() async => rates ?? const []);
   final places = StockFormRead<StockPlaceConfig>(() async => homes);
   await Future.wait([vat.read(), places.read()]);
@@ -119,11 +119,11 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
     shop
       ..group = shop.drinks?.isEmpty ?? true ? null : 'g-drinks'
       ..held = stored
-      ..kept = const [usesSmall];
+      ..kept = sizes;
   }
   final values = stored == null
       ? null
-      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', purchaseUnit: stored.ownPurchase?.unit ?? '', more: StockItemMore.of(stored, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
+      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', home: home, purchaseUnit: stored.ownPurchase?.unit ?? '', more: StockItemMore.of(stored, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
   var fails = variantsFail;
   final variants = StockFormRead<StockVariant>(() async => fails ? throw StateError('not read') : shop.kept);
   final compositions = StockFormRead<ItemComposition>(() => compositionsOf.compositions('ws-1', 'i-1'));

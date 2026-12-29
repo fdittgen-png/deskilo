@@ -331,15 +331,18 @@ extension _ItemFormFields on StockItemFormDraft {
 
   /// The home place, or that the places could not be read; nothing in a business without places.
   List<Widget> _home(AppLocalizations l10n, VoidCallback refresh) {
+    final offered = places;
+    // one that is no longer read stays the item's until another is chosen
+    final gone = home != null && !offered.any((p) => p.id == home);
     if (setup.places.error case final error?) return [const FormGap(), _unread('places', error, setup.places.read, refresh)];
-    if (places.isEmpty) return const [];
+    if (offered.isEmpty && !gone) return const [];
     return [
       const FormGap(),
       AppDropdownField<String?>(
         key: const ValueKey('stock-new-item-home'),
         label: l10n.stockItemNewHome,
         value: home,
-        items: [(null, l10n.stockItemNewNoHome), for (final p in places) (p.id, stockAddress(p, setup.separator))],
+        items: [(null, l10n.stockItemNewNoHome), for (final p in offered) (p.id, stockAddress(p, setup.separator)), if (gone) (home, l10n.masterDataUnlisted)],
         onChanged: !setup.mayStock
             ? null
             : (v) {
