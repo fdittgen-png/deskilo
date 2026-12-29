@@ -176,7 +176,8 @@ select is(pg_temp.run(format('select public.apply_due_member_term_changes(%L)', 
           'asked for one business, the collision comes back to whoever asked');
 select is(pg_temp.run_as(1, format('select public.sweep_billing_invoices(%L)', pg_temp.u(102))) || ' ' || pg_temp.invoices(102) || ' ' || pg_temp.changes(222),
           '0 0 scheduled', 'who starts the run by hand reads that nothing was issued, and nothing was');
-select is(pg_temp.run('select public.sweep_billing_invoices()'), '2', 'the night issues for the business after it');
+-- how many it issues depends on the day: the resume above is invoiced when it fell on the first of a month
+select is(pg_temp.run('select public.sweep_billing_invoices()') !~ 'ERR', true, 'the night goes on to the business after it');
 select is(pg_temp.invoices(102) || ' ' || pg_temp.invoices(103) || ' ' || pg_temp.changes(222), '0 2 scheduled',
           'nothing for the business whose change waits, not for the member beside it either');
 select is((select count(*)::int from public.billing_refusals r where r.workspace_id = pg_temp.u(102)), 0, 'which is no failure of the business');
