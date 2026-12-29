@@ -24,6 +24,50 @@ begin
 end
 $f$;
 
+-- A studio in that business: the class u(301) with two places, on the timetable u(701) from p_day on, once a week at p_at; the
+-- free class u(302) an hour later, whose teacher u(503) is not named in public; the appointment u(303) with a deposit, every day; the rooms u(401) and u(402); the
+-- teachers u(501), there on every day, and u(502), who helps.
+create function pg_temp.a_studio(p_day date, p_at time) returns void language plpgsql as $f$
+begin
+  update public.workspaces set role_permissions = '{"member": ["makeReservations"]}', vat_regime_confirmed_at = now()
+   where id = pg_temp.u(101);
+  delete from public.validation_policies where workspace_id = pg_temp.u(101);
+  insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, active, valid_from)
+  values (pg_temp.u(301), pg_temp.u(101), 'Normal 20 %', 20, 'S', true, true, '2000-01-01') on conflict do nothing;
+  insert into public.services (id, workspace_id, name, price_cents, vat_rate_id, duration_minutes, offered_as, usual_capacity, room_kind,
+                               delivery, session_opens_days, session_step_minutes, session_deposit_percent, level) values
+    (pg_temp.u(301), pg_temp.u(101), 'Class', 2000, pg_temp.u(301), 60, 'class', 2, 'yoga', 'on_site', 40, null, null, 'Beginners'),
+    (pg_temp.u(302), pg_temp.u(101), 'Open class', 0, pg_temp.u(301), 60, 'class', 12, 'yoga', 'on_site', 40, null, null, null),
+    (pg_temp.u(303), pg_temp.u(101), 'Massage', 6000, pg_temp.u(301), 60, 'appointment', 1, 'treatment', 'on_site', 40, 30, 25, null);
+  -- each member has a pass of ten classes
+  insert into public.session_entitlement_products (id, workspace_id, kind, name, sessions, validity_days, category_ids, price_minor, currency)
+  values (pg_temp.u(901), pg_temp.u(101), 'session_pass', 'Ten classes', 10, 180, '{}', 16000, 'EUR');
+  insert into public.session_entitlements (id, workspace_id, member_id, product_id, product, sessions_left, valid_from, valid_until, state,
+                                           source_kind, granted_by_member_id, grant_reason)
+  select pg_temp.u(950 + n), pg_temp.u(101), pg_temp.u(200 + n), pg_temp.u(901), jsonb_build_object('kind', 'session_pass',
+         'name', 'Ten classes', 'sessions', 10, 'quota_period', null, 'quota', null, 'validity_days', 180, 'category_ids', '[]'::jsonb),
+         10, public.workspace_today(pg_temp.u(101)) - 1, public.workspace_today(pg_temp.u(101)) + 90, 'active', 'grant', pg_temp.u(201), 'welcome'
+    from generate_series(1, 3) n;
+  insert into public.session_rooms (id, workspace_id, name, kind, capacity) values
+    (pg_temp.u(401), pg_temp.u(101), 'Studio', 'yoga', 12), (pg_temp.u(402), pg_temp.u(101), 'Cabin', 'treatment', 1);
+  insert into public.session_practitioners (id, workspace_id, display_name, member_id, public_consent) values
+    (pg_temp.u(501), pg_temp.u(101), 'Teacher', pg_temp.u(201), true), (pg_temp.u(502), pg_temp.u(101), 'Second teacher', null, true),
+    (pg_temp.u(503), pg_temp.u(101), 'Unnamed teacher', null, false);
+  update public.session_practitioners set public_consent = true where id = pg_temp.u(501);
+  insert into public.session_practitioner_services (workspace_id, practitioner_id, service_id)
+  select pg_temp.u(101), pg_temp.u(p), pg_temp.u(s) from generate_series(501, 503) p, generate_series(301, 303) s;
+  insert into public.session_practitioner_hours (workspace_id, practitioner_id, weekday, starts, ends, available)
+  select pg_temp.u(101), pg_temp.u(501), d, '08:00', '20:00', true from generate_series(1, 7) d;
+  insert into public.session_timetable_entries (id, workspace_id, service_id, practitioner_id, room_id, weekday, starts_local,
+                                                duration_minutes, capacity, valid_from)
+  select pg_temp.u(e), pg_temp.u(101), pg_temp.u(s), pg_temp.u(p), pg_temp.u(401), extract(isodow from p_day)::int, t, 60, c, p_day
+    from (values (701, 301, 501, p_at, 2), (702, 302, 503, p_at + interval '1 hour', 12)) v(e, s, p, t, c);
+  perform public.session_generate(pg_temp.u(e), p_day + 30) from generate_series(701, 702) e;
+  insert into public.session_leaders (workspace_id, session_id, practitioner_id, role, position)
+  select workspace_id, id, pg_temp.u(502), 'organiser', 1 from public.sessions where entry_id = pg_temp.u(701);
+end
+$f$;
+
 -- Runs one statement as the person p_user and gives its first value: what a case needs done before it asks.
 create function pg_temp.act(p_user uuid, p_sql text) returns text language plpgsql as $f$
 declare

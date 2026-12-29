@@ -344,7 +344,15 @@
         "preview.vat_totals[].net_cents": "number",
         "preview.vat_totals[].percent": "number",
         "preview.vat_totals[].vat_cents": "number"
-      }
+      },
+      "not_seen": [
+        "preview.lines[].commercial.*.role",
+        "preview.lines[].net_cents",
+        "preview.lines[].sells",
+        "preview.lines[].source_number",
+        "preview.lines[].tax_cents",
+        "preview.lines[].text"
+      ]
     },
     "request_invoice_issue_v1": {
       "cases": [

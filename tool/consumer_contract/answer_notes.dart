@@ -71,15 +71,15 @@ class Note {
 
 /// The notes of one function: its cases and what stands at each path.
 class AnswerNotes {
-  /// The notes at [paths], seen in [cases].
-  AnswerNotes(this.cases, this.paths);
+  /// The notes at [paths], seen in [cases], and the paths [notSeen] in none.
+  AnswerNotes(this.cases, this.paths, {this.notSeen = const []});
 
   /// Reads the notes of one function back.
   factory AnswerNotes.fromJson(Object? json) {
     final j = json! as Map<String, Object?>;
     return AnswerNotes((j['cases']! as List).cast<String>(), {
       for (final MapEntry(:key, :value) in (j['paths']! as Map<String, Object?>).entries) key: Note.fromJson(value),
-    });
+    }, notSeen: [...(j['not_seen'] as List? ?? const []).cast<String>()]);
   }
 
   /// Takes the notes of [answers] (the answer of each case). Kept are the paths
@@ -87,7 +87,11 @@ class AnswerNotes {
   factory AnswerNotes.of(Map<String, Object?> answers, Set<String> read) {
     final taker = _Taker(read);
     answers.forEach((name, answer) => taker.walk(name, root, answer));
-    return AnswerNotes(answers.keys.toList(), taker.notes());
+    final paths = taker.notes();
+    return AnswerNotes(answers.keys.toList(), paths, notSeen: [
+      for (final p in read.toList()..sort())
+        if (!paths.containsKey(p) && !p.endsWith('.*')) p,
+    ]);
   }
 
   /// The names of the cases, in the order they are asked in.
@@ -96,10 +100,15 @@ class AnswerNotes {
   /// What is noted, by path.
   final Map<String, Note> paths;
 
+  /// What the app reads and no case showed: the answer never has the name, or
+  /// only in a state the cases do not reach. It is not held to anything.
+  final List<String> notSeen;
+
   /// The notes as they stand in the file, the paths sorted.
   Map<String, Object?> toJson() => {
     'cases': cases,
     'paths': {for (final p in paths.keys.toList()..sort()) p: paths[p]!.toJson()},
+    if (notSeen.isNotEmpty) 'not_seen': notSeen,
   };
 }
 
