@@ -152,4 +152,57 @@ void main() {
       [isA<DatevMemberNumber>()],
     );
   });
+
+  group('the Debitor of a customer no invoice of the year names', () {
+    /// A payment of the invoice [id] taken back at the till, 7.00 by card.
+    Posting back(String id, String number) => _entry('till_payment_reversed', id, number, DateTime(2026, 1, 5), [
+      tillLine('card_receipts', '1360', -700),
+      tillLine('customers', '1400', 700),
+    ]);
+
+    /// The customer [name] with the member number [number].
+    PostingParty party(String number, String name) => PostingParty(kind: 'customer', number: number, name: name);
+
+    /// The one clash that stops [done]: its Debitor and the names it is for.
+    (String, String) clash(DatevPackage done) {
+      expect(done.files, isEmpty);
+      final problem = done.problems.single as DatevDebtorClash;
+      return (problem.account, problem.members.join(', '));
+    }
+
+    test('stops the export where a member of the year holds it under another number', () {
+      final done = _package([back('old', 'T-11')], parties: {'old': party('M-042', 'Berta Klein')});
+      expect(clash(done), ('10042', 'Ana Kowalczyk, Berta Klein'));
+    });
+
+    test('stops the export where two such customers would share it', () {
+      final done = _package(
+        [back('old', 'T-11'), back('older', 'T-12')],
+        parties: {'old': party('M-0077', 'Berta Klein'), 'older': party('M-077', 'Carl Groß')},
+      );
+      expect(clash(done), ('10077', 'Berta Klein, Carl Groß'));
+    });
+
+    test('stops the export where it is the one of the till customers', () {
+      final done = _package(
+        [...tillPostings(), back('old', 'T-11')],
+        parties: {'old': party('M-0000', 'Berta Klein')},
+      );
+      expect(clash(done), ('10000', 'Berta Klein, Kassenkunden'));
+    });
+
+    test('is one Debitor for the same customer twice, and for a member of the year', () {
+      final twice = _package(
+        [back('old', 'T-11'), back('older', 'T-12'), back('member', 'T-13')],
+        parties: {
+          'old': party('M-0077', 'Berta Klein'),
+          'older': party('M-0077', 'Berta Klein'),
+          'member': party('M-0042', 'Ana Kowalczyk'),
+        },
+      );
+      expect(twice.problems, isEmpty);
+      expect(_booked(twice, 'Kassenzahlung zurückgenommen T-12'), [(amount(700), '10077', '1360')]);
+      expect(_booked(twice, 'Kassenzahlung zurückgenommen T-13'), [(amount(700), '10042', '1360')]);
+    });
+  });
 }

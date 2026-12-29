@@ -21,6 +21,12 @@ const _texts = {
 /// Whether [l] is money of the till: in the drawer or on its way from a card.
 bool _isTill(PostingLine l) => l.role == BookRole.cash || l.role == BookRole.cardReceipts;
 
+/// The member of the year who holds the Debitor [account], or null.
+InvoiceParty? _holderOf(String account, DatevDebtors debtors) => [
+  for (final e in debtors.accounts.entries)
+    if (e.value == account) ?debtors.parties[e.key],
+].firstOrNull;
+
 /// Where the payments of the invoices lie that were taken at the till.
 class DatevTillReceipts {
   const DatevTillReceipts._(this._byInvoice);
@@ -62,7 +68,8 @@ class DatevTillReversals {
 
   /// The rows of [postings] against the Debitor of each invoice's customer: the
   /// one [debtors] gives a member of the year, else the one [debtorOf] makes of
-  /// the number [parties] knows the customer by.
+  /// the number [parties] knows the customer by. A Debitor another customer
+  /// holds stops the export: the money would be booked to the wrong one.
   factory DatevTillReversals.of(
     List<Posting> postings, {
     required List<Invoice> invoices,
@@ -85,8 +92,14 @@ class DatevTillReversals {
         problems.add(DatevMemberNumber(party?.name ?? p.documentNumber, party?.number ?? ''));
         continue;
       }
-      if (!debtors.accounts.containsValue(account)) {
-        customers[account] = InvoiceParty(name: party!.name, memberNumber: party.number);
+      if (known == null) {
+        final holder = _holderOf(account, debtors) ?? customers[account];
+        // one number is one customer, whatever the name was on the day
+        if (holder != null && holder.memberNumber != party!.number) {
+          problems.add(DatevDebtorClash(account, [holder.name, party.name]));
+          continue;
+        }
+        if (holder == null) customers[account] = InvoiceParty(name: party!.name, memberNumber: party.number);
       }
       for (final l in p.lines.where(_isTill)) {
         final cameIn = l.debit.minor > 0;

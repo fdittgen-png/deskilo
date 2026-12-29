@@ -33,12 +33,12 @@ class DatevTill {
 
   /// The till entries of [postings] on [accounts]. What the till's customers
   /// owe goes to the Debitor [customers]: the one before the first member's,
-  /// which [members] must not hold.
+  /// which nobody among [holders], the names by Debitor, may have.
   factory DatevTill.of(
     List<Posting> postings, {
     required DatevAccounts accounts,
     required String customers,
-    required Map<String, String> members,
+    required Map<String, String> holders,
   }) {
     final till = [for (final p in postings) if (_texts.containsKey(p.kind)) p];
     final problems = <DatevProblem>{};
@@ -53,8 +53,8 @@ class DatevTill {
       owed = owed || p.lines.any((l) => l.role == BookRole.customers);
       bookings.addAll(_rowsOf(p, sides.debit, sides.credit));
     }
-    final holder = members.entries.where((e) => e.value == customers).firstOrNull;
-    if (owed && holder != null) problems.add(DatevDebtorClash(customers, [holder.key, _customersName]));
+    final holder = holders[customers];
+    if (owed && holder != null) problems.add(DatevDebtorClash(customers, [holder, _customersName]));
     problems
       ..addAll([for (final percent in percents.toList()..sort()) ?accounts.taxGapAt(percent)])
       ..addAll([
