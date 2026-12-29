@@ -8,7 +8,6 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../../../features/stock/domain/item_example.dart' show ItemExample;
 import '../../time/clock.dart';
 import '../data/demo_customer_item_codes.dart';
 import '../data/demo_item_compositions.dart';
@@ -22,7 +21,7 @@ import '../data/demo_stock_candidates.dart';
 import '../data/demo_stock_code_resolver.dart';
 import '../data/demo_stock_config_commands.dart';
 import '../data/demo_stock_cycle_counts.dart';
-import '../data/demo_stock_domain.dart' show StockUnitDraft;
+import '../data/demo_stock_domain.dart' show StockItemConfig, StockUnitDraft;
 import '../data/demo_stock_expiry.dart';
 import '../data/demo_stock_handling_units.dart';
 import '../data/demo_stock_ledger.dart';
@@ -136,15 +135,7 @@ class DemoStock {
       };
     config.goods = (nameOf: ledger.nameOf, movedSince: ledger.movedSince);
     // one table of services on the server: the choices of a purchase read the switches from the catalogue
-    config.onItemSaved = (saved) {
-      money.services.setAll(0, [
-        for (final s in money.services)
-          if (s.id == saved.itemId)
-            s.copyWith(stockable: saved.stockable, sellable: saved.sellable, purchasable: saved.purchasable)
-          else
-            s,
-      ]);
-    };
+    config.onItemSaved = (saved) => _switchesSaved(money, saved);
     config.newItems = (
       service: (name, price, vat, request) async =>
           (await money.commercialTerms.createService(
@@ -171,8 +162,7 @@ class DemoStock {
     supply = DemoOrderSupply(ledger, config, reorder, orders, promised, now);
     goodsKept = DemoGoodsWithCustomer(money, ledger, reversals = DemoStockReversals(ledger));
     itemGroups = DemoItemGroups(id, config, now, namesOf: () async => {for (final i in ledger.itemList) i.id: i.name});
-    final example = DemoItemExample(_exampleBooks(money, conversions));
-    config.exampleOf = (draft) async => ItemExample.fromJson(example.of(draft));
+    config.exampleOf = DemoItemExample(_exampleBooks(money, conversions)).answer;
     tags = DemoStockTags(
       tagModeOf: (item) async =>
           (await itemGroups.effective(id, item)).params['tag_mode']?.value
@@ -245,6 +235,17 @@ class DemoStock {
               money.onConsumedGoods = (c) => unawaited(take(c));
             });
     demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
+  }
+
+  /// Writes the switches of the item [saved] into the catalogue of [money].
+  void _switchesSaved(DemoMoney money, StockItemConfig saved) {
+    money.services.setAll(0, [
+      for (final s in money.services)
+        if (s.id == saved.itemId)
+          s.copyWith(stockable: saved.stockable, sellable: saved.sellable, purchasable: saved.purchasable)
+        else
+          s,
+    ]);
   }
 
   /// What an example of an item asks of this business: its goods and groups, the units [conversions] joins,

@@ -6,6 +6,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuanti
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../../features/stock/domain/item_composition.dart';
+import '../../../features/stock/domain/item_example.dart' show ItemExample;
 import '../../../features/stock/domain/item_groups.dart';
 import '../../../features/stock/domain/unit_conversions.dart';
 import '../../codes/dk_code.dart';
@@ -65,27 +66,111 @@ class DemoExampleBooks {
 /// One pack an example sells, or the single piece: its unit, a price of its own and what it holds.
 typedef _Sold = ({String unit, int? own, int num, int den});
 
+final _digits = RegExp(r'^[0-9]{1,15}$');
+
+/// [value] as text; empty when it is not said.
+String _text(Object? value) => value == null ? '' : '$value';
+
+/// The whole number in [value]; null when it is none.
+int? _whole(Object? value) => _digits.hasMatch(_text(value)) ? int.parse('$value') : null;
+
+/// The objects in the list [value]; empty when there is no list.
+List<Map<String, Object?>> _list(Object? value) => value is List ? value.cast<Map<String, Object?>>() : const [];
+
+/// A draft whose fields can be read, together with what its group says where it is silent.
+class _Draft {
+  _Draft(this.draft, this._group, this._general);
+
+  final Map<String, Object?> draft;
+  final Map<String, Object?> _group;
+  final List<UnitConversion> _general;
+
+  late final String inventory = _text(draft['inventory_unit']);
+  late final List<Map<String, Object?>> units = _list(draft['units']);
+  late final List<Map<String, Object?>> components = _list(draft['components']);
+  bool get kept => draft['stockable'] == true;
+  bool get sold => draft['sold'] == true;
+
+  /// Whether the item has a stock of its own: one made of others has none.
+  bool get ownStock => kept && components.isEmpty;
+
+  /// The price of the size the example is for; null when it has none of its own.
+  late final int? sizePrice = _whole((draft['variant'] as Map<String, Object?>?)?['price_cents']);
+
+  late final _sale = _followed(draft['sale_unit'], groupParamSaleUnit, groupParamSaleFactorNum, groupParamSaleFactorDen);
+  late final _purchase = _followed(draft['purchase_unit'], groupParamPurchaseUnit, groupParamPurchaseFactorNum, groupParamPurchaseFactorDen);
+  late final _receive = _followed(null, groupParamReceiveUnit, groupParamReceiveFactorNum, groupParamReceiveFactorDen);
+
+  /// The unit it is bought in, where that is another than the counted one.
+  late final String? boughtIn =
+      ownStock && draft['bought'] != false && _purchase.unit.isNotEmpty && _purchase.unit != inventory ? _purchase.unit : null;
+
+  /// The unit the draft ([own]) or its group says for one use, with the factor the group gives it.
+  ({String unit, int? num, int den}) _followed(Object? own, String unit, String num, String den) =>
+      (unit: _text(own).isNotEmpty ? _text(own) : _text(_group[unit]), num: _whole(_group[num]), den: _whole(_group[den]) ?? 1);
+
+  /// What the draft and then its group say one of a unit holds.
+  late final List<StockUnitDraft> _steps = [
+    for (final u in units) StockUnitDraft(unit: _text(u['unit']), factorNum: _whole(u['factor_num']) ?? 1, factorDen: _whole(u['factor_den']) ?? 1),
+    for (final f in [_sale, _purchase, _receive])
+      if (f.num case final n?) StockUnitDraft(unit: f.unit, factorNum: n, factorDen: f.den),
+  ];
+
+  /// What one [unit] is in the counted unit; null without a conversion.
+  ({int num, int den})? factor(String unit) =>
+      unitFactor(from: unit, to: inventory, inventoryUnit: inventory, itemUnits: _steps, general: _general);
+
+  /// The price [cents] of a pack; a size sold for its own price has no other price for a pack either.
+  int? _own(Object? cents) => sizePrice == null ? _whole(cents) : null;
+
+  /// What is sold, one of each: a single piece, then at most three packs in the order of the form.
+  Iterable<_Sold> packs() {
+    final groupPrice = _own(_group[groupParamSalePrice]);
+    return [
+      (unit: inventory, own: null, num: 1, den: 1),
+      if (kept) ...[?_groupPack(groupPrice), for (final u in units.where(_offered).take(3)) _pack(u, groupPrice)],
+    ].take(4);
+  }
+
+  /// The unit it is sold in by its group, which stands in no row of the form; null when there is none.
+  _Sold? _groupPack(int? price) {
+    if (_sale.unit.isEmpty || _sale.unit == inventory || units.any((u) => u['unit'] == _sale.unit)) return null;
+    final f = factor(_sale.unit);
+    return f == null ? null : (unit: _sale.unit, own: price, num: f.num, den: f.den);
+  }
+
+  /// Whether the row [u] is a pack to sell: the unit goods only arrive in is not offered as one.
+  bool _offered(Map<String, Object?> u) =>
+      _text(u['unit']).isNotEmpty && u['unit'] != inventory && (u['unit'] != boughtIn || u['price_cents'] != null || u['unit'] == _sale.unit);
+
+  /// The row [u] as a pack, at its own price or the [groupPrice] of the unit the group sells in.
+  _Sold _pack(Map<String, Object?> u, int? groupPrice) => (
+    unit: _text(u['unit']),
+    own: _own(u['price_cents']) ?? (u['unit'] == _sale.unit ? groupPrice : null),
+    num: _whole(u['factor_num'])!,
+    den: _whole(u['factor_den'])!,
+  );
+
+  /// The hints for the packs that hold no whole number of the counted unit.
+  Iterable<Map<String, Object?>> remainders() => [
+    for (final u in units)
+      if (_text(u['unit']).isNotEmpty)
+        if ((_whole(u['factor_num'])!, _whole(u['factor_den'])!) case (final n, final d) when n % d != 0)
+          {'code': 'remainder', 'unit': u['unit'], 'num': n, 'den': d},
+  ];
+}
+
 /// Works the example out, in the shape the server answers it.
 class DemoItemExample {
   const DemoItemExample(this._books);
 
   final DemoExampleBooks _books;
 
-  static final _digits = RegExp(r'^[0-9]{1,15}$');
   static final _amount = RegExp(r'^[0-9]{1,12}(\.[0-9]{1,6})?$');
   static final _percent = RegExp(r'^[0-9]{1,3}(\.[0-9]{1,6})?$');
 
   /// The largest amount a browser counts exactly.
   static final _largest = BigInt.two.pow(52);
-
-  /// [value] as text; empty when it is not said.
-  static String _text(Object? value) => value == null ? '' : '$value';
-
-  /// The whole number in [value]; null when it is none.
-  static int? _whole(Object? value) => _digits.hasMatch(_text(value)) ? int.parse('$value') : null;
-
-  /// The objects in the list [value]; empty when there is no list.
-  static List<Map<String, Object?>> _list(Object? value) => value is List ? value.cast<Map<String, Object?>>() : const [];
 
   /// [num] / [den] as a whole number, half up.
   static int _halfUp(BigInt num, BigInt den) => ((num * BigInt.two + den) ~/ (den * BigInt.two)).toInt();
@@ -96,6 +181,9 @@ class DemoItemExample {
   /// An answer that names the [fields] that cannot be read, and nothing else.
   static Map<String, Object?> _unread(List<String> fields) =>
       {'unreadable': fields, 'lines': const <Object?>[], 'hints': const <Object?>[], 'parts': const <Object?>[]};
+
+  /// The example for [draft] as the form reads it.
+  Future<ItemExample> answer(Map<String, Object?> draft) async => ItemExample.fromJson(of(draft));
 
   /// The example for [draft], as `item_example_v1` takes and answers it.
   Map<String, Object?> of(Map<String, Object?> draft) {
@@ -112,36 +200,47 @@ class DemoItemExample {
     }
   }
 
+  /// Whether [v] is said and is no price.
+  static bool _badPrice(Object? v) => v != null && _whole(v) == null;
+
+  /// Whether [v] can be no part of a factor: no whole number, or zero.
+  static bool _noFactor(Object? v) => (_whole(v) ?? 0) == 0;
+
   /// The fields of [draft] that cannot be read, in the server's order and by its names; what is not said is no mistake.
-  List<String> _unreadable(Map<String, Object?> draft) {
-    bool badPrice(Object? v) => v != null && _whole(v) == null;
-    bool noFactor(Object? v) => (_whole(v) ?? 0) == 0;
-    final units = _list(draft['units']);
-    final size = draft['variant'] as Map<String, Object?>?;
-    final cost = draft['cost'];
+  List<String> _unreadable(Map<String, Object?> draft) => [
+    if (_badPrice(draft['price_cents'])) 'price',
+    if (_badPrice((draft['variant'] as Map<String, Object?>?)?['price_cents'])) 'variant.price',
+    for (final (i, u) in _list(draft['units']).indexed)
+      if (_text(u['unit']).isNotEmpty) ...[
+        for (final k in const ['factor_num', 'factor_den'])
+          if (_noFactor(u[k])) 'units[$i].$k',
+        if (_badPrice(u['price_cents'])) 'units[$i].price_cents',
+      ],
+    if (_badCost(draft['cost'])) 'cost',
+    ..._unknown(draft),
+  ];
+
+  /// Whether the buying price [cost] cannot be read; without the right to the finances nobody is told.
+  bool _badCost(Object? cost) =>
+      cost is Map && (_whole(cost['minor']) == null || _noFactor(cost['num']) || _noFactor(cost['den'])) && _books.seesFinances();
+
+  /// The fields of [draft] that name something the business does not have.
+  List<String> _unknown(Map<String, Object?> draft) {
+    final item = _text(draft['item_id']);
     final rate = _text(draft['vat_rate_id']);
     final group = _text(draft['group_id']);
-    final known = _books.unitCodes();
-    bool noUnit(Object? v) => _text(v).isNotEmpty && !known.contains(v);
+    final size = _text((draft['variant'] as Map<String, Object?>?)?['id']);
+    final known = {'', ..._books.unitCodes()};
     return [
-      if (badPrice(draft['price_cents'])) 'price',
-      if (badPrice(size?['price_cents'])) 'variant.price',
-      for (final (i, u) in units.indexed)
-        if (_text(u['unit']).isNotEmpty) ...[
-          for (final k in const ['factor_num', 'factor_den'])
-            if (noFactor(u[k])) 'units[$i].$k',
-          if (badPrice(u['price_cents'])) 'units[$i].price_cents',
-        ],
-      if (cost is Map && (_whole(cost['minor']) == null || noFactor(cost['num']) || noFactor(cost['den'])) && _books.seesFinances()) 'cost',
       if (rate.isNotEmpty && !_books.vatPercents().containsKey(rate)) 'vat_rate_id',
       for (final (i, c) in _list(draft['components']).indexed)
-        if (!_readsPart(c, _text(draft['item_id']))) 'components[$i]',
+        if (!_readsPart(c, item)) 'components[$i]',
       if (group.isNotEmpty && _books.groupValues(group) == null) 'group_id',
-      if (_text(size?['id']) case final s when s.isNotEmpty && !_books.sizesOf(_text(draft['item_id'])).contains(s)) 'variant',
+      if (size.isNotEmpty && !_books.sizesOf(item).contains(size)) 'variant',
       for (final k in const ['inventory_unit', 'sale_unit', 'purchase_unit'])
-        if (noUnit(draft[k])) k,
-      for (final (i, u) in units.indexed)
-        if (noUnit(u['unit'])) 'units[$i].unit',
+        if (!known.contains(_text(draft[k]))) k,
+      for (final (i, u) in _list(draft['units']).indexed)
+        if (!known.contains(_text(u['unit']))) 'units[$i].unit',
     ];
   }
 
@@ -157,100 +256,68 @@ class DemoItemExample {
 
   /// The example for a [draft] whose fields can all be read.
   Map<String, Object?> _worked(Map<String, Object?> draft) {
-    final inventory = _text(draft['inventory_unit']);
-    final units = _list(draft['units']);
-    final components = _list(draft['components']);
-    final kept = draft['stockable'] == true;
-    final sold = draft['sold'] == true;
-    final ownStock = kept && components.isEmpty;
-    final group = _books.groupValues(_text(draft['group_id'])) ?? const <String, Object?>{};
+    final d = _Draft(draft, _books.groupValues(_text(draft['group_id'])) ?? const {}, _books.parts.conversions());
+    final holds = d.boughtIn == null ? null : d.factor(d.boughtIn!);
+    if (d.boughtIn != null && holds == null) return _unread(const ['purchase_unit']);
+    final stock = !d.ownStock
+        ? ExactQuantity.zero
+        : holds == null
+        ? ExactQuantity.parse('10')
+        : _kept(2 * holds.num, holds.den);
+    final sold = d.sold ? _sold(d, stock) : (lines: const <Map<String, Object?>>[], hints: const <Map<String, Object?>>[]);
+    if (sold == null) return _unread(const ['price']);
+    return {
+      'unreadable': const <Object?>[],
+      'lines': [
+        if (d.ownStock)
+          {
+            'kind': 'arrives',
+            'quantity': holds == null ? '10' : '2',
+            'unit': d.boughtIn ?? d.inventory,
+            if (holds != null) 'holds': _kept(holds.num, holds.den).text,
+            'stock': stock.text,
+          },
+        ...sold.lines,
+      ],
+      'hints': [...sold.hints, if (d.kept) ...d.remainders()],
+      'parts': d.sold ? _parts(d.components) : const <Object?>[],
+    };
+  }
 
-    /// The unit the draft or its group says for one use, with the factor the group gives it.
-    ({String unit, int? num, int den}) followed(Object? own, String unit, String num, String den) =>
-        (unit: _text(own).isNotEmpty ? _text(own) : _text(group[unit]), num: _whole(group[num]), den: _whole(group[den]) ?? 1);
-    final sale = followed(draft['sale_unit'], groupParamSaleUnit, groupParamSaleFactorNum, groupParamSaleFactorDen);
-    final purchase = followed(draft['purchase_unit'], groupParamPurchaseUnit, groupParamPurchaseFactorNum, groupParamPurchaseFactorDen);
-    final receive = followed(null, groupParamReceiveUnit, groupParamReceiveFactorNum, groupParamReceiveFactorDen);
-    final steps = [
-      for (final u in units) StockUnitDraft(unit: _text(u['unit']), factorNum: _whole(u['factor_num']) ?? 1, factorDen: _whole(u['factor_den']) ?? 1),
-      for (final f in [sale, purchase, receive])
-        if (f.num case final n?) StockUnitDraft(unit: f.unit, factorNum: n, factorDen: f.den),
-    ];
-    ({int num, int den})? factor(String unit) =>
-        unitFactor(from: unit, to: inventory, inventoryUnit: inventory, itemUnits: steps, general: _books.parts.conversions());
-
+  /// One of each pack of [d] sold out of [arrived], and what is worth a second look; null where the price is too large to
+  /// count with.
+  ({List<Map<String, Object?>> lines, List<Map<String, Object?>> hints})? _sold(_Draft d, ExactQuantity arrived) {
+    final item = _text(d.draft['item_id']);
+    final promo = d.sizePrice != null || item.isEmpty ? null : _books.promoOf(item);
+    final price = d.sizePrice ?? promo ?? _whole(d.draft['price_cents']);
     final lines = <Map<String, Object?>>[];
     final hints = <Map<String, Object?>>[];
-    var stock = ExactQuantity.zero;
-    final bought = ownStock && draft['bought'] != false && purchase.unit.isNotEmpty && purchase.unit != inventory ? purchase.unit : null;
-    if (ownStock) {
-      final holds = bought == null ? null : factor(bought);
-      if (bought != null && holds == null) return _unread(const ['purchase_unit']);
-      stock = holds == null ? ExactQuantity.parse('10') : _kept(2 * holds.num, holds.den);
+    var stock = arrived;
+    for (final pack in d.packs()) {
+      if (price != null && BigInt.from(price) * BigInt.from(pack.num) * BigInt.two > _largest) return null;
+      final amount = _priceOf(pack, price, d.inventory, own: true);
+      final takes = _kept(pack.num, pack.den);
+      // more than arrived is not taken: the line then says the money alone
+      final taken = d.ownStock && takes <= stock;
+      if (taken) stock = stock - takes;
+      final money = _beforeVat(d.draft, amount, pack);
       lines.add({
-        'kind': 'arrives',
-        'quantity': bought == null ? '10' : '2',
-        'unit': bought ?? inventory,
-        if (holds != null) 'holds': _kept(holds.num, holds.den).text,
-        'stock': stock.text,
+        'kind': 'sold',
+        'quantity': '1',
+        'unit': pack.unit,
+        if (taken) 'stock': stock.text,
+        'amount_minor': ?amount,
+        if (money != null) 'earned_minor': money.net - money.cost,
       });
-    }
-    if (sold) {
-      final id = _text(draft['item_id']);
-      final sizePrice = _whole((draft['variant'] as Map<String, Object?>?)?['price_cents']);
-      final promo = sizePrice != null || id.isEmpty ? null : _books.promoOf(id);
-      final price = sizePrice ?? promo ?? _whole(draft['price_cents']);
-      // a size sold for its own price has no other price for a pack either
-      int? own(Object? cents) => sizePrice == null ? _whole(cents) : null;
-      final groupPrice = own(group[groupParamSalePrice]);
-      final groupPack = sale.unit.isEmpty || sale.unit == inventory || units.any((u) => u['unit'] == sale.unit) ? null : factor(sale.unit);
-      final packs = <_Sold>[
-        (unit: inventory, own: null, num: 1, den: 1),
-        // the unit it is sold in by its group stands in no row of the form: it is the first pack
-        if (kept && groupPack != null) (unit: sale.unit, own: groupPrice, num: groupPack.num, den: groupPack.den),
-        ...[
-          for (final u in units)
-            // the unit it only arrives in is not offered as a pack
-            if (kept && _text(u['unit']).isNotEmpty && u['unit'] != inventory && (u['unit'] != bought || u['price_cents'] != null || u['unit'] == sale.unit))
-              (
-                unit: _text(u['unit']),
-                own: own(u['price_cents']) ?? (u['unit'] == sale.unit ? groupPrice : null),
-                num: _whole(u['factor_num'])!,
-                den: _whole(u['factor_den'])!,
-              ),
-        ].take(3),
-      ];
-      for (final (i, pack) in packs.take(4).indexed) {
-        if (price != null && BigInt.from(price) * BigInt.from(pack.num) * BigInt.two > _largest) return _unread(const ['price']);
-        final amount = _priceOf(pack, price, inventory, own: true);
-        final takes = _kept(pack.num, pack.den);
-        final left = ownStock && takes <= stock ? stock = stock - takes : null;
-        final money = _beforeVat(draft, amount, pack);
-        lines.add({
-          'kind': 'sold',
-          'quantity': '1',
-          'unit': pack.unit,
-          if (left != null) 'stock': left.text,
-          'amount_minor': ?amount,
-          if (money != null) 'earned_minor': money.net - money.cost,
-        });
-        final singles = _priceOf(pack, price, inventory, own: false);
-        if (i > 0 && amount != null && singles != null && amount > singles) {
-          hints.add({'code': 'pack_dearer', 'unit': pack.unit, 'amount_minor': amount, 'other_minor': singles});
-        }
-        if (money != null && money.net < money.cost) {
-          hints.add({'code': 'under_cost', 'unit': pack.unit, 'amount_minor': money.net, 'other_minor': money.cost});
-        }
+      final singles = _priceOf(pack, price, d.inventory, own: false);
+      if (amount != null && singles != null && amount > singles) {
+        hints.add({'code': 'pack_dearer', 'unit': pack.unit, 'amount_minor': amount, 'other_minor': singles});
       }
-      if (promo != null) hints.add({'code': 'promotion'});
-    }
-    if (kept) {
-      for (final u in units) {
-        final (n, d) = (_whole(u['factor_num']), _whole(u['factor_den']));
-        if (_text(u['unit']).isNotEmpty && n! % d! != 0) hints.add({'code': 'remainder', 'unit': u['unit'], 'num': n, 'den': d});
+      if (money != null && money.net < money.cost) {
+        hints.add({'code': 'under_cost', 'unit': pack.unit, 'amount_minor': money.net, 'other_minor': money.cost});
       }
     }
-    return {'unreadable': const <Object?>[], 'lines': lines, 'hints': hints, 'parts': sold ? _parts(components) : const <Object?>[]};
+    return (lines: lines, hints: [...hints, if (promo != null) {'code': 'promotion'}]);
   }
 
   /// What one [pack] costs by the rule of every line of the Demo, with a price of its [own] or without; null while the

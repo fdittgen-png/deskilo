@@ -5151,6 +5151,18 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 - **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
 - **Aus anderen Artikeln gemacht**: was hineinkommt und wie viel.
 
+**Das Beispiel.** Unter den Verwendungen steht **Beispiel**: was Einkauf und Verkauf dieses Artikels mit dem Bestand und dem Geld machen, ausgerechnet aus dem, was gerade im Formular steht. Mit einer Einkaufseinheit kommen zwei davon an, ohne eine kommen zehn in der Einheit an, in der gezählt wird. Dann wird ein Stück verkauft und je eine Packung, höchstens drei Packungen. Jede Zeile sagt, was im Bestand bleibt und was der Kunde zahlt. Ein Artikel in Größen zeigt das Beispiel für eine Größe. Bei einem Artikel, der aus anderen gemacht ist, listet der Block auf, was beim Verkauf vom Bestand abgeht. Das Beispiel speichert nichts und bewegt nichts: Das tut erst **Speichern**. Es wird eine halbe Sekunde nach Ihrer letzten Änderung neu ausgerechnet.
+
+- **Verdient vor MwSt.** ist, was der Kunde ohne MwSt. zahlt, abzüglich dessen, was Sie zahlen. Es steht nur da, wenn der Einkaufspreis bekannt ist, und nur für Personen, die die Finanzen sehen dürfen. Ein Unternehmen, das keine MwSt. berechnet, liest **Verdient**.
+- **Eine Packung kostet mehr als ihre Stücke einzeln**: Prüfen Sie den Preis der Packung.
+- **Sie verlieren Geld damit**: Der Preis vor MwSt. liegt unter dem Einkaufspreis. Auch das steht nur für Personen da, die die Finanzen sehen dürfen.
+- **Keine ganze Zahl**: Die Packung enthält einen Teil der Einheit, in der Sie zählen, zum Beispiel ein Drittel einer Rolle. Der Bestand kann dann viele Nachkommastellen zeigen.
+- **Heute im Angebot**: Das Beispiel rechnet mit dem Angebotspreis.
+
+Keiner dieser Hinweise hält Sie auf: Sie können den Artikel trotzdem speichern. Lässt sich das Beispiel nicht ausrechnen, tippen Sie auf **Erneut versuchen**. Lässt sich ein Feld nicht lesen, nennt der Block es.
+
+Die Kasse verkauft nur einzelne Stücke. Eine Packung wird auf einer Rechnung verkauft, und wo Ihr Unternehmen eine Kasse hat, sagt die Zeile der Packung das.
+
 **Die Gruppe.** Wählen Sie die **Gruppe** des Artikels, dann kommt in die Felder, was die Gruppe vorgibt: wie die Ware unterschieden wird, die Haltbarkeit, die Einheit, der Steuersatz, die Verkaufseinheit und bei einem neuen Artikel der Stammplatz. Sagt die Gruppe nichts, gilt die Gruppe darüber. Unter einem solchen Feld steht **Von Getränke**. Ändern Sie den Wert, steht dort **Eigener Wert**; **Wert der Gruppe verwenden** nimmt es zurück. Was Sie vor der Wahl der Gruppe eingegeben haben, bleibt. Was die Gruppe ohne ein Feld in diesem Formular vorgibt, steht unter ihr.
 
 **Speichern** sichert alles zusammen. Ein neuer Artikel mit weiteren Verwendungen kommt zuletzt in den Verkauf. Wird ein Teil abgelehnt, nennt ihn das Formular und sagt, was schon gespeichert ist; **Speichern** macht dort weiter. Schließen Sie das Formular vorher, bleibt der Artikel in der Liste, aber nicht im Verkauf. Eine ausgeschaltete Verwendung sagt, was beim Speichern entfernt wird.

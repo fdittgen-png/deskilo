@@ -5151,6 +5151,18 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 - **In sizes or colours**: one line for each size or colour.
 - **Made of other items**: what goes in, and how much.
 
+**The example.** Under the uses stands **Example**: what buying and selling this item does to the stock and the money, worked out from what is in the form at that moment. With a unit it is bought in, two of them arrive; without one, ten arrive in the unit it is counted in. Then one piece is sold, and one of each pack, at most three packs. Each line says what is left in stock and what the customer pays. An item in sizes shows the example for one size. For an item made of others the block lists what leaves the stock when one is sold. The example stores nothing and moves nothing: only **Save** does. It is worked out again half a second after your last change.
+
+- **Earned before VAT** is what the customer pays without VAT, less what you pay. It stands there only when the buying price is known, and only for people who may see the finances. A business that does not charge VAT reads **Earned**.
+- **A pack costs more than its pieces one by one**: check the price of the pack.
+- **You lose money on it**: the price before VAT is under the buying price. This too stands there only for people who may see the finances.
+- **Not a whole number**: the pack holds a part of the unit you count in, for example a third of a roll, so the stock can show long decimals.
+- **On special offer today**: the example uses the price of the offer.
+
+None of these hints stops you: you can save the item all the same. If the example cannot be worked out, tap **Try again**. If a field cannot be read, the block names it.
+
+The till sells single pieces only. A pack is sold on an invoice, and where your business has a till, the line of a pack says so.
+
 **The group.** Choose the **Group** of the item, and what the group says goes into the fields: how goods are told apart, the shelf life, the unit, the VAT rate, the sale unit and, for a new item, the home place. Where the group says nothing, the group above it counts. Under such a field stands **From Drinks**. Change the value and the line says **Own value**; **Use the group’s value** takes it back. What you typed before you chose the group stays. What the group gives without a field in this form is listed under it.
 
 **Save** stores all of it. A new item with further uses goes on sale last. If a part is refused, the form names it, says what is saved already, and **Save** goes on from there. If you close the form before that, the item stays in the list, not on sale. A use you switch off says what the save takes away.
