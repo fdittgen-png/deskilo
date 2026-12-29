@@ -6,6 +6,8 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+import 'lint_sources.dart';
+
 const _check = 'dart run tool/check_packaged_bundle.dart';
 
 /// The workflows that build an app nobody installs, each with the reason.
@@ -30,7 +32,7 @@ String? _gap(String text) {
 
 void main() {
   final builders = {
-    for (final file in Directory('.github/workflows').listSync().whereType<File>())
+    for (final file in filesWithExtension('.github/workflows', '.yml'))
       if (RegExp('flutter build (apk|appbundle|web|macos|windows|linux|ios|ipa)').hasMatch(_code(file)))
         file.uri.pathSegments.last: _code(file),
   };

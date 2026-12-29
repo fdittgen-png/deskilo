@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'dart:convert';
 
+import '../failure/app_failure.dart';
+
 /// One migration file of the schema, in order.
 typedef InstanceMigration = ({String name, String sql});
 
@@ -32,7 +34,7 @@ class InstanceBundle {
 /// The bundle this app carries is no bundle, or belongs to another version of
 /// the app. A server set up or checked with it would not fit this app, so
 /// neither happens; the words for the person are `instanceBundleUnusable`.
-class InstanceBundleUnusable implements Exception {
+class InstanceBundleUnusable implements TypedRefusal {
   const InstanceBundleUnusable(this.detail);
 
   /// What was found instead, for the trace.
@@ -47,27 +49,26 @@ class InstanceBundleUnusable implements Exception {
 /// [InstanceBundleUnusable].
 InstanceBundle parseInstanceBundle(String json) {
   final decoded = jsonDecode(json);
-  if (decoded is! Map || decoded['schema'] is! List || decoded['functions'] is! List) {
-    throw const InstanceBundleUnusable('the file holds no schema and no functions');
+  if (decoded case {'schema': final List<Object?> schema, 'functions': final List<Object?> functions}) {
+    return InstanceBundle(schema: _migrationsOf(schema), functions: _functionsOf(functions));
   }
-  return InstanceBundle(
-    schema: [
-      for (final m in decoded['schema'] as List)
-        (name: (m as Map)['name'] as String, sql: m['sql'] as String),
-    ],
-    functions: [
-      for (final f in decoded['functions'] as List)
-        (
-          slug: (f as Map)['slug'] as String,
-          verifyJwt: f['verifyJwt'] as bool? ?? true,
-          files: [
-            for (final file in f['files'] as List)
-              (
-                name: (file as Map)['name'] as String,
-                content: file['content'] as String,
-              ),
-          ],
-        ),
-    ],
-  );
+  throw const InstanceBundleUnusable('the file holds no schema and no functions');
 }
+
+/// The migrations of a bundle, in the order the file has them.
+List<InstanceMigration> _migrationsOf(List<Object?> schema) => [
+  for (final m in schema) (name: (m as Map)['name'] as String, sql: m['sql'] as String),
+];
+
+/// The server functions of a bundle with their sources.
+List<InstanceFunction> _functionsOf(List<Object?> functions) => [
+  for (final f in functions)
+    (
+      slug: (f as Map)['slug'] as String,
+      verifyJwt: f['verifyJwt'] as bool? ?? true,
+      files: [
+        for (final file in f['files'] as List)
+          (name: (file as Map)['name'] as String, content: file['content'] as String),
+      ],
+    ),
+];
