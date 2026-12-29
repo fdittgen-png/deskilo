@@ -7,10 +7,12 @@
 // variant reads back with its label; a dimension gains a value; a supplier
 // article is mapped once and refused for a unit the item does not list.
 // #4480 -- each editor is opened from its section of the item's page, and the page shows what was saved.
+import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/demo_stock_config_commands.dart';
 import 'package:deskilo/core/demo/data/demo_stock_ledger.dart';
 import 'package:deskilo/core/demo/data/demo_stock_queries.dart';
 import 'package:deskilo/core/demo/data/demo_stock_registry.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_check.dart';
 import 'package:deskilo/features/stock/domain/stock_drafts.dart';
@@ -43,7 +45,8 @@ Future<void> _open(WidgetTester tester, DemoStockConfigCommands config, Size siz
     router: stockItemsRouter(),
     size: size,
     overrides: [
-      ...standardTestOverrides(),
+      // an item is a service too: the form for goods reads its name and price there
+      ...standardTestOverrides(money: DemoMoney()..services.add(_shirt)),
       stockQueriesProvider.overrideWithValue(DemoStockQueries(ledger)),
       stockRegistryProvider.overrideWithValue(DemoStockRegistry('ws-1', ledger, config)),
       stockConfigCommandsProvider.overrideWithValue(config),
@@ -55,6 +58,17 @@ Future<void> _open(WidgetTester tester, DemoStockConfigCommands config, Size siz
 
 /// The Demo's T-shirt: the item whose variants and supplier articles are edited.
 const _itemId = 'demo-item-shirt';
+
+/// The service the T-shirt is.
+const _shirt = ServiceItem(id: _itemId, workspaceId: 'ws-1', name: 'T-shirt', priceCents: 1900, active: true);
+
+/// Opens the form at the sizes of the shirt, which has none yet, and says that it comes in some: the first one is there to be filled.
+Future<void> _openSizes(WidgetTester tester) async {
+  await openStockItem(tester, _itemId);
+  await tapItemAction(tester, 'stock-edit-variants-$_itemId');
+  await tester.tap(find.byKey(const ValueKey('stock-item-use-variants')));
+  await _settle(tester);
+}
 
 Future<void> _choose(WidgetTester tester, String key, String text) async {
   await tester.ensureVisible(find.byKey(ValueKey(key)));
@@ -70,22 +84,20 @@ void main() {
       testWidgets('a variant is one value per dimension, saved and read back with its label; the same combination twice is said under it and not sent', (tester) async {
         final config = DemoStockConfigCommands('ws-1');
         await _open(tester, config, size);
-        await openStockItem(tester, _itemId);
-        await tapItemAction(tester, 'stock-edit-variants-$_itemId');
-        await tester.tap(find.byKey(const ValueKey('stock-variants-add')));
-        await _settle(tester);
+        await _openSizes(tester);
         await _choose(tester, 'stock-variant-0-demo-dim-colour', 'Red');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-variants-add')));
         await tester.tap(find.byKey(const ValueKey('stock-variants-add')));
         await _settle(tester);
         await _choose(tester, 'stock-variant-1-demo-dim-colour', 'Red');
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-variants-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-variants-save')));
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-new-item-save')));
+        await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
         await _settle(tester);
         expect(find.text(_en.stockReasonCombinationDuplicate), findsOneWidget);
         expect(await config.variants('ws-1', 'demo-item-shirt'), isEmpty, reason: 'a mistake the screen can see is not sent');
         await _choose(tester, 'stock-variant-1-demo-dim-colour', 'Blue');
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-variants-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-variants-save')));
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-new-item-save')));
+        await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
         await _settle(tester);
         final saved = await config.variants('ws-1', 'demo-item-shirt');
         expect(saved.map((v) => v.label), ['Colour: Red', 'Colour: Blue']);
@@ -96,11 +108,10 @@ void main() {
         expect(find.descendant(of: variants, matching: find.text('Colour: Blue')), findsOneWidget);
       });
 
-      testWidgets('a dimension gains a value, and the variant editor offers it', (tester) async {
+      testWidgets('a dimension gains a value, and the sizes in the form offer it', (tester) async {
         final config = DemoStockConfigCommands('ws-1');
         await _open(tester, config, size);
-        await openStockItem(tester, _itemId);
-        await tapItemAction(tester, 'stock-edit-variants-$_itemId');
+        await _openSizes(tester);
         await tester.ensureVisible(find.byKey(const ValueKey('stock-dimensions-manage')));
         await tester.tap(find.byKey(const ValueKey('stock-dimensions-manage')));
         await _settle(tester);
@@ -116,6 +127,10 @@ void main() {
         final sizes = (await config.dimensions('ws-1')).firstWhere((d) => d.id == 'demo-dim-size');
         expect(sizes.values.map((v) => v.label), ['M', 'L', 'XL']);
         expect(sizes.revision, 2);
+        // the list of sizes and colours lies over the form
+        Navigator.of(tester.element(find.byKey(const ValueKey('stock-dimension-demo-dim-size')))).pop();
+        await _settle(tester);
+        await _choose(tester, 'stock-variant-0-demo-dim-size', 'XL');
       });
 
       testWidgets('a supplier article is mapped to the item; the same article twice is refused under its field', (tester) async {

@@ -294,21 +294,8 @@ class StockItemActions {
     name: nameOf(row),
   );
 
-  /// The item's variants; they and the registry are read again.
-  Future<void> editVariants(StockRegistryRow row) async {
-    final saved = await showStockVariantsEditor(
-      context,
-      ref.read(stockConfigCommandsProvider),
-      workspaceId: workspaceId,
-      itemId: row.itemId,
-      itemName: nameOf(row),
-    );
-    if (!saved || !context.mounted) return;
-    ref.invalidate(
-      stockItemVariantsProvider((workspaceId: workspaceId, itemId: row.itemId)),
-    );
-    _reloadStockRegistry(ref);
-  }
+  /// The item in the form for goods, at its sizes and colours.
+  Future<void> editVariants(StockRegistryRow row) => editAt(row.itemId, StockItemFormPlace.variants);
 
   /// The supplier articles that name the item; each save reads them again for the item's page too.
   Future<void> editSuppliers(StockRegistryRow row) =>
