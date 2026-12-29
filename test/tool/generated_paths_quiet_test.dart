@@ -31,13 +31,17 @@ void main() {
   });
 
   test('a generated file is quiet in both', () {
-    for (final path in ['assets/instance/bundle.json', 'lib/l10n/app_en.arb', 'lib/l10n/app_localizations_de.dart']) {
+    for (final path in ['assets/help/en.md', 'lib/l10n/app_en.arb', 'lib/l10n/app_localizations_de.dart']) {
       expect(_diffAttribute(path), 'unset', reason: path);
       expect(_hidden(path), isTrue, reason: path);
     }
   });
 
   test('what people write or review stays visible in both', () {
+    for (final path in ['assets/instance/bundle.json', '.gitattributes']) {
+      expect(_diffAttribute(path), 'unspecified', reason: path);
+      expect(_hidden(path), isFalse, reason: path);
+    }
     for (final folder in ['lib/l10n/_fragments', 'supabase/migrations', 'supabase/schema/functions']) {
       final path = Directory(folder).listSync(recursive: true).whereType<File>().first.path;
       expect(_diffAttribute(path), 'unspecified', reason: path);

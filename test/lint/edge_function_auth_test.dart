@@ -22,10 +22,11 @@
 // Deno is not installed in CI, so this reads the source. That is enough
 // for a structural invariant, and it is the only guard these functions
 // have.
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+
+import '../../tool/build_instance.dart';
 
 /// Functions that act on behalf of a signed-in member of a workspace.
 /// A function that is deliberately unauthenticated does not belong here.
@@ -48,17 +49,13 @@ String _source(String name, {bool authFirst = false}) {
   return order.map(read).join('\n');
 }
 
-/// The same function as the self-hoster receives it. `bundle.json` is a
-/// GENERATED artifact committed to the repo, so a branch cut before a
-/// function was fixed regenerates it from the stale source — and merging
-/// that branch afterwards silently reverts the fix for every self-hosted
-/// instance while `supabase/functions/` still reads correct. A security
-/// review caught exactly that on the #1092 branch.
+/// The bundle each build of the app makes, made here the same way.
+final _bundle = buildInstanceBundle('.');
+
+/// The same function as the self-hoster receives it: out of the bundle, with
+/// the shared modules beside its own files.
 String _bundled(String slug, {bool authFirst = false}) {
-  final bundle = jsonDecode(
-    File('assets/instance/bundle.json').readAsStringSync(),
-  ) as Map<String, dynamic>;
-  final entry = (bundle['functions'] as List)
+  final entry = (_bundle['functions']! as List)
       .cast<Map<String, dynamic>>()
       .firstWhere((f) => f['slug'] == slug,
           orElse: () => throw StateError('$slug is not in the bundle'));
@@ -147,7 +144,7 @@ void main() {
         _assertGuarded(
           name,
           _bundled(name, authFirst: true),
-          'assets/instance/bundle.json',
+          'the bundle',
         );
       });
 
