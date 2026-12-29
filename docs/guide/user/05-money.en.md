@@ -1641,6 +1641,13 @@ You cancel an invoice whose goods have already left. You say where they are, and
 - Did you say **Are back** by mistake? Correct that return in **Stock → Movements**: the goods are then with the customer again and stand in the list. **Show the list** takes you there.
 - **Invoice again** needs the right to issue invoices. **Received back** needs the right to move stock and the feature *Returns and corrections*.
 
+**A credit note.** You cancel a credit note whose goods lie in your stock. The same question stands for each line, with the place the goods lie at:
+
+- **Stay here**: nothing moves. Goods that left on a delivery can be sent again or credited anew; others can only be credited anew, and the dialog says so.
+- **Went out again**: the goods are booked from that place back to the customer. If they no longer lie there, nothing is cancelled, and the message names the goods and the place.
+
+If the order of these goods is closed, the dialog names it: **Stay here** opens it again. Its history shows the closing and the opening.
+
 **See also:** [Goods on an invoice](help:user.money.invoices.goods) · [Returns, corrections and counts](help:user.money.stock.reversals) · [A customer's page and statement](help:user.invoicing.customer)
 
 <!-- anchor: user.money.invoices.credit-note -->

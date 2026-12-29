@@ -61,7 +61,10 @@ PostgrestException demoComponentShort({
   hint: name,
 );
 
-/// One movement a sold line caused, and how much of it is back.
+/// A movement that brought goods to a customer: the place they left, when, and what of it is still there.
+typedef DemoGoodsOut = ({String movementId, String from, DateTime at, ExactQuantity left});
+
+/// One movement a sold line caused, and how much of it is back beside the book of returns.
 class DemoSoldMovement {
   DemoSoldMovement({
     required this.movementId,

@@ -45,6 +45,7 @@ class Rows:
         self.old_users, self.waiting, self.waiting_ids, self.places, self.origins = set(), [], set(), [], []
         self.known_people = set()
         self._people()
+        self.prints = self._prints()
 
     def lines(self, table):
         """The fields of each row of [table], after a look at the line as a whole."""
@@ -80,6 +81,19 @@ class Rows:
         self.known_people = {r['old_user_id'] for r in self.records('moved_people')}
         if not self.old_owner or not any(m['user_id'] == self.old_owner and m['is_owner'] == 't' for m in self.members.values()):
             raise Refused('the copy names no owner with a sign-in: on the old server the business gets an owner first, then copy again')
+
+    def _prints(self):
+        """The SHA-256 of the code of each member, as the old server made them: one for a person, whatever rooms they are in. A copy
+        that is no last one has none."""
+        prints = (self.copy.manifest['move'] or {}).get('people', {})
+        whose = {}
+        for member, said in prints.items():
+            user = self.members.get(member, {}).get('user_id', NULL)
+            if user == NULL or whose.setdefault(said, user) != user:
+                raise CannotLook('the codes of the copy are not those of its members: make a new last copy')
+        if len(set(whose.values())) != len(whose):
+            raise CannotLook('the copy has two codes for one person: make a new last copy')
+        return prints
 
     def _without_sign_in(self, member):
         """Whether the name and address of [member] have to come from the old sign-in."""

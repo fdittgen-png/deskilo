@@ -12,7 +12,7 @@ AS $function$
       join public.stock_movements m on m.workspace_id = gm.workspace_id and m.id = gm.movement_id
       join public.goods_delivery_lines gl on gl.workspace_id = gm.workspace_id and gl.id = gm.delivery_line_id
       join public.goods_deliveries d on d.workspace_id = gl.workspace_id and d.id = gl.delivery_id
-     where gm.workspace_id = p_workspace_id and gm.movement_id = p_movement_id limit 1
+     where gm.workspace_id = p_workspace_id and gm.movement_id = public.goods_first_left(p_workspace_id, p_movement_id) limit 1
   ), part as materialized (
     select s.*, a.order_id, a.purchase_line_id, a.accepted
       from sale s cross join lateral public.goods_again_accepted(p_workspace_id, s.source_kind, s.source_id, s.line_id) a

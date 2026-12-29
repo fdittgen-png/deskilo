@@ -1641,6 +1641,13 @@ Sie stornieren eine Rechnung, deren Ware schon hinausgegangen ist. Sie sagen, wo
 - Haben Sie irrtümlich **Ist zurück** gesagt? Korrigieren Sie diese Rückgabe unter **Lager → Bewegungen**: Die Ware ist dann wieder beim Kunden und steht in der Liste. **Liste zeigen** führt Sie dorthin.
 - **Erneut berechnen** braucht das Recht, Rechnungen auszustellen. **Zurückerhalten** braucht das Recht, Ware zu bewegen, und die Funktion *Rückgaben und Korrekturen*.
 
+**Eine Gutschrift.** Sie stornieren eine Gutschrift, deren Ware in Ihrem Lager liegt. Dieselbe Frage steht bei jeder Zeile, mit dem Ort, an dem die Ware liegt:
+
+- **Bleibt hier**: Es bewegt sich nichts. Ware, die mit einer Lieferung abging, kann erneut versendet oder neu gutgeschrieben werden; andere kann nur neu gutgeschrieben werden, und der Dialog sagt es.
+- **Ging wieder hinaus**: Die Ware wird von diesem Ort zurück zum Kunden gebucht. Liegt sie nicht mehr dort, wird nichts storniert, und die Meldung nennt Ware und Ort.
+
+Ist der Auftrag dieser Ware abgeschlossen, nennt ihn der Dialog: **Bleibt hier** öffnet ihn wieder. Sein Verlauf zeigt das Abschließen und das Öffnen.
+
 **Siehe auch:** [Waren auf einer Rechnung](help:user.money.invoices.goods) · [Rückgaben, Korrekturen und Zählungen](help:user.money.stock.reversals) · [Die Seite eines Kunden und sein Kontoauszug](help:user.invoicing.customer)
 
 <!-- anchor: user.money.invoices.credit-note -->

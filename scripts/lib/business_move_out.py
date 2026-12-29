@@ -26,7 +26,8 @@ def stored(table, secret):
 SECRETS = ("select coalesce(jsonb_agg(distinct v), '[]')::text from (select decrypted_secret as v from vault.decrypted_secrets union all "
            + ' union all '.join([stored('payment_credentials', 'public.payment_config_is_secret(c.key)'),
                                  stored('einvoice_credentials', 'public.einvoice_config_is_secret(c.key)'),
-                                 stored('counter_tse_connections', 'c.key = any(public.counter_tse_secret_keys())')]) + ") s where v <> '';")
+                                 stored('counter_tse_connections', 'c.key = any(public.counter_tse_secret_keys())'),
+                                 'select code from public.business_move_codes']) + ") s where v <> '';")
 # From LONG characters on a value is looked for inside a text; a shorter one only as the whole of a text, or every figure would match.
 LONG, SHORT = 8, 4
 
@@ -53,7 +54,9 @@ def facts(rule, business):
   'at_rest', (select coalesce(jsonb_agg(jsonb_build_object('business', r.workspace_id, 'since', r.rested_at, 'reason', r.reason, 'rights_used', r.rights_used)
                                         order by r.workspace_id), '[]') from public.businesses_at_rest r where r.workspace_id = any({businesses})),
   'written_at_rest', to_jsonb(public.records_of_access_at_rest()),
-  'stops', (select coalesce(jsonb_agg(s.said order by s.n), '[]') from ({stops}) s),
+  'stops', (select coalesce(jsonb_agg(s.said order by s.n), '[]') from (
+    {stops}
+    union all select {len(rule.stops)} + o.n, o.said from public.business_move_unfinished({businesses}) with ordinality o(said, n)) s),
   'left', jsonb_build_object({left}),
   'sequences', (select coalesce(jsonb_object_agg(sequencename, coalesce(last_value, 0)), '{{}}') from pg_catalog.pg_sequences where schemaname = 'public'),
   'files', (select coalesce(jsonb_object_agg(bucket_id, n), '{{}}') from (

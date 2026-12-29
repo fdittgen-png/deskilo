@@ -10,6 +10,7 @@ import '../domain/session_notice_from_json.dart';
 import '../domain/sole_decision_from_json.dart';
 import '../domain/workspace_event.dart';
 import 'link_answer_line.dart';
+import 'void_goods_lines.dart';
 
 /// Where the row of [event] leads, or null when it leads nowhere: #4136 —
 /// the notice that a payment could not be checked opens the account of the
@@ -21,6 +22,8 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.paymentAttemptUnreadable, final String member)
           when member.isNotEmpty =>
         '/invoices/customer/${Uri.encodeComponent(member)}',
+      // the order that a cancelled credit note opened again
+      (EventType.invoiceVoid, _) when orderOpenAgainIn(event) != null => Routes.moneyOrder(orderOpenAgainIn(event)!.orderId),
       (EventType.stockLow, _) => '/stock/reorder',
       // #4295 — the overdue count notice opens the cycle counts, where the open task is.
       (EventType.stockCountOverdue, _) => '/stock/cycle-counts',

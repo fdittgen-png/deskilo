@@ -5,6 +5,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
 import '../../demo_sold_parts.dart';
+import '../demo_credit_returns.dart' show DemoCreditedGoods;
 
 /// A goods line an invoice sells: its number on the invoice, the item and the exact quantity.
 typedef DemoSoldLine = ({int n, String itemId, ExactQuantity quantity});
@@ -45,7 +46,7 @@ abstract interface class DemoInvoiceGoods {
   /// [to] is the place they go to instead, [soldOn] the invoice that sold them: each part of what it took comes back.
   Future<void> returnOnCredit(
     String creditId,
-    List<({String itemId, ExactQuantity quantity})> lines, {
+    List<DemoCreditedGoods> lines, {
     String? to,
     String? soldOn,
   });

@@ -25,6 +25,8 @@ begin
     perform public.refuse('DKR26', jsonb_build_object('reason', 'arrived'),
                           'this copy came from another server and has not started: it starts with the switch of its move, never by waking it');
   end if;
+  delete from public.business_move_codes c using public.business_departures d
+   where d.id = c.departure_id and d.business_id = any (v_rooms) and d.ended_at is null and d.released_at is null;
   update public.business_departures set release = null, rest_state = null, copy_print = null, copy_rows = null, copy_files = null, copied_at = null
    where business_id = any (v_rooms) and ended_at is null and released_at is null;
   delete from public.businesses_at_rest where workspace_id = any (v_rooms);
