@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The Demo's connections with businesses on another server. The reference business is connected with its coffee roaster there,
-// its cleaning company opened an invitation and waits for a yes, and an invitation to the customer Nordlicht is open. The other
+// so is its customer Atelier Lumi, its cleaning company opened an invitation and waits for a yes, and an invitation to the customer Nordlicht is open. The other
 // server is the one the Demo's Diagnostics names. Nothing goes over a network: what the other side would do is not played.
 import 'package:meta/meta.dart';
 
@@ -12,12 +12,14 @@ import '../routing/demo_routing_features.dart';
 import 'demo_freelancer_seed.dart' show demoAdminOf;
 
 /// The supplier the Demo is connected with on another server.
-@visibleForTesting
 const demoConnectedSupplierId = 'demo-supplier-coffee';
 
 /// The supplier that waits for the yes of the Demo's reference business.
 @visibleForTesting
 const demoWaitingSupplierId = 'demo-supplier-cleaning';
+
+/// The customer the Demo is connected with on another server.
+const demoConnectedCustomerId = 'demo-customer-lumi';
 
 /// The customer an invitation is open for.
 @visibleForTesting
@@ -48,6 +50,14 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
         country: 'FR',
         taxNumber: 'FR40303265045',
       ),
+      agreedAt: now().subtract(const Duration(days: _connectedDays)),
+    ),
+    RemoteLink(
+      id: 'demo-remote-lumi',
+      side: RemoteSide.seller,
+      partyId: demoConnectedCustomerId,
+      state: RemoteLinkState.active,
+      business: const OtherBusiness(server: _server, name: 'Atelier Lumi', country: 'FR', taxNumber: 'FR12345678901'),
       agreedAt: now().subtract(const Duration(days: _connectedDays)),
     ),
     const RemoteLink(

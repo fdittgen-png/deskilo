@@ -15,8 +15,10 @@ import '../../features/money/providers/counterpart_providers.dart';
 import '../../features/money/providers/customer_order_providers.dart';
 import '../../features/money/providers/customer_quote_providers.dart';
 import '../../features/money/providers/einvoice_inbox_providers.dart';
+import '../../features/money/providers/item_variants_provider.dart';
 import '../../features/money/providers/line_price_provider.dart';
 import '../../features/money/providers/premises_lease_providers.dart';
+import '../../features/money/providers/remote_order_providers.dart';
 import '../../features/money/providers/rental_charge_providers.dart';
 import '../../features/money/providers/room_rental_providers.dart';
 import '../../features/money/providers/sales_contribution_providers.dart';
@@ -61,6 +63,7 @@ import 'demo_purchase_order_overrides.dart';
 import 'demo_purchasing_overrides.dart';
 import 'demo_space_fulfilments.dart';
 import 'demo_space_goods_abroad.dart' show demoGoodsAbroadOf, demoGoodsProofsOf;
+import 'demo_space_ids.dart' show demoFirstSpaceId;
 import 'demo_space_orders.dart';
 import 'demo_space_pick.dart';
 import 'demo_space_rentals.dart';
@@ -91,6 +94,7 @@ import 'seed/demo_linked_invoice_seed.dart' show demoLinkedInvoices;
 import 'seed/demo_party_link_seed.dart' show demoPartyLinkEngagements, demoPartyLinks;
 import 'seed/demo_purchase_seed.dart';
 import 'seed/demo_remote_link_seed.dart' show demoRemoteLinks;
+import 'seed/demo_remote_order_seed.dart';
 
 DemoCapacityKpiRepository demoCapacityKpi(Ref ref, DemoFixture fixture) {
   final key = demoOpenSpace(ref);
@@ -143,6 +147,8 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
   demoSpaceRentals(fixture, DemoSpaceKey.home);
   // so does the request of another business that waits for the owner
   demoTellWaitingLink(fixture);
+  // and the orders between two servers, whose purchase orders and sales order stand in the lists
+  demoRemoteOrders(fixture);
   final stores = fixture.stores;
   final DemoSpaces<DemoPurchasing> buying = demoMapSpaces(stores, (s) => s.buying);
   final DemoSpaces<DemoSpaceBooks> figures = demoMapSpaces(stores, (s) => s.figures);
@@ -213,6 +219,13 @@ List<Override> demoCityCommerceOverrides(DemoFixture fixture) {
     businessLinkRepositoryProvider.overrideWith((ref) => demoBusinessLinks(fixture)),
     // the connections with businesses on another server: one set for the visit
     remoteLinkRepositoryProvider.overrideWith((ref) => demoRemoteLinks(fixture, () => ref.read(clockProvider).now())),
+    // the orders with them, whose steps change the space's own purchase orders and sales orders
+    remoteOrderRepositoryProvider.overrideWith((ref) => demoRemoteOrders(fixture)
+      ..itemHere = (id) => demoRemoteItem(
+        id,
+        names: {for (final s in fixture.space(DemoSpaceKey.home).money.services) s.id: s.name},
+        variants: ref.read(itemVariantsProvider((workspaceId: demoFirstSpaceId, itemId: id)).future),
+      )),
     // #4690 -- the teachers' and suppliers' links, the same way: one set.
     partyLinkRepositoryProvider.overrideWith((ref) {
       demoBusinessLinks(fixture);
