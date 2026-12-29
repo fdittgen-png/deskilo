@@ -11,6 +11,7 @@ import 'package:deskilo/core/codes/pg_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/domain/stock_registry.dart';
 import 'package:deskilo/features/stock/presentation/stock_items_screen.dart';
 import 'package:deskilo/features/stock/presentation/stock_places_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -18,6 +19,7 @@ import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
@@ -83,13 +85,33 @@ DemoMoney _money() => DemoMoney()
 
 const _manage = {WorkspacePermission.viewStock, WorkspacePermission.manageStock};
 
-/// The places without the shelf that is the wine's home: closed since.
+/// The places with the shelf that is the wine's home closed since, or gone where [gone].
 class _ShelfClosed extends FakeItemConfig {
+  _ShelfClosed({this.gone = false});
+
+  /// Whether the server no longer names the shelf at all.
+  final bool gone;
+
   @override
   Future<List<StockPlaceConfig>> places(String workspaceId) async => [
     for (final p in await super.places(workspaceId))
-      if (p.id != 'p-S4') p,
+      if (p.id != 'p-S4')
+        p
+      else if (!gone)
+        StockPlaceConfig(id: p.id, revision: p.revision, code: p.code, name: p.name, kind: p.kind, addressPath: p.addressPath, barcode: p.barcode, parentId: p.parentId, virtual: p.virtual, active: false),
   ];
+}
+
+/// The field of the home place in the item's form.
+final _home = find.byKey(const ValueKey('stock-new-item-home'));
+
+/// Chooses [place] as the home place in the item's form.
+Future<void> _chooseHome(WidgetTester tester, String place) async {
+  await tester.ensureVisible(_home);
+  await tester.tap(_home);
+  await _settle(tester);
+  await tester.tap(find.text(place).last);
+  await _settle(tester);
 }
 
 void main() {
@@ -220,25 +242,51 @@ void main() {
         final registry = FakeItemRegistry();
         await _open(tester, FakeItemConfig(), size, held: _manage, registry: registry);
         await _act(tester, 'i-Tea', 'stock-home-i-Tea');
+        expect(find.byKey(const ValueKey('stock-item-form-at-keep')), findsOneWidget, reason: 'the form of the item, at what is kept in stock');
+        final pages = registry.pages;
+        await _chooseHome(tester, 'MAIN-SALES-A03-B02-S4');
+        await _press(tester);
+        await _settle(tester);
+        expect(registry.homes.single, (item: 'i-Tea', variant: null, place: 'p-S4'));
+        expect(registry.pages, greaterThan(pages), reason: 'the registry is read again after a save');
+        expect(find.textContaining('MAIN-SALES-A03-B02-S4'), findsWidgets, reason: 'back on the item, the new home place');
+      });
+
+      testWidgets('the home place of one size stands in its own sheet, not in the form of the item', (tester) async {
+        final shirt = StockRegistryRow(itemId: 'i-Wine', itemName: 'Wine', variantId: 'v-M', variantLabel: 'Magnum', unit: 'l', onHand: ExactQuantity.parse('1'));
+        final registry = FakeItemRegistry(extra: [shirt]);
+        await _open(tester, FakeItemConfig(), size, held: _manage, registry: registry);
+        await _act(tester, 'i-Wine', 'stock-home-${shirt.key}');
+        expect(_home, findsNothing);
         await tester.tap(find.byKey(const ValueKey('stock-home-place')));
         await _settle(tester);
         await tester.tap(find.text('MAIN-SALES-A03-B02-S4').last);
         await _settle(tester);
         await tester.tap(find.byKey(const ValueKey('stock-home-save')));
         await _settle(tester);
-        expect(registry.homes.single, (item: 'i-Tea', variant: null, place: 'p-S4'));
-        expect(registry.pages, 2, reason: 'the registry is read again after a save');
-        expect(find.textContaining('MAIN-SALES-A03-B02-S4'), findsWidgets, reason: 'back on the item, the new home place');
+        expect(registry.homes.single, (item: 'i-Wine', variant: 'v-M', place: 'p-S4'));
       });
 
-      testWidgets('a refused home place says why and keeps the sheet', (tester) async {
+      testWidgets('a home place is taken away', (tester) async {
+        final registry = FakeItemRegistry();
+        await _open(tester, FakeItemConfig(), size, held: _manage, registry: registry);
+        await _act(tester, 'i-Wine', 'stock-home-i-Wine');
+        await _chooseHome(tester, _en.stockItemNewNoHome);
+        await _press(tester);
+        await _settle(tester);
+        expect(registry.homes.single, (item: 'i-Wine', variant: null, place: null));
+      });
+
+      testWidgets('a refused home place says why and keeps the form', (tester) async {
         final registry = FakeItemRegistry()..failWith = const StockConfigRefused('home_location_id', StockRefusal.homeInvalid);
         await _open(tester, FakeItemConfig(), size, held: _manage, registry: registry);
         await _act(tester, 'i-Tea', 'stock-home-i-Tea');
-        await tester.tap(find.byKey(const ValueKey('stock-home-save')));
+        await _chooseHome(tester, 'MAIN-SALES-A03-B02-S4');
+        await _press(tester);
         await _settle(tester);
-        expect(find.text(_en.stockReasonHomeInvalid), findsOneWidget);
-        expect(find.byKey(const ValueKey('stock-home-save')), findsOneWidget);
+        expect(find.textContaining(_en.stockReasonHomeInvalid), findsOneWidget);
+        expect(_home, findsOneWidget);
+        expect(registry.homes, isEmpty);
       });
 
       testWidgets('a home place that is no longer in use stays the choice until another is made', (tester) async {
@@ -246,8 +294,21 @@ void main() {
         await _open(tester, _ShelfClosed(), size, held: _manage, registry: registry);
         await _act(tester, 'i-Wine', 'stock-home-i-Wine');
         expect(tester.takeException(), isNull);
-        final field = find.byKey(const ValueKey('stock-home-place'));
-        expect(find.descendant(of: field, matching: find.text('MAIN-SALES-A03-B02-S4')), findsOneWidget);
+        expect(find.descendant(of: _home, matching: find.text('MAIN-SALES-A03-B02-S4')), findsOneWidget);
+        await _press(tester);
+        await _settle(tester);
+        expect(registry.homes, isEmpty, reason: 'a save without another choice leaves it');
+      });
+
+      testWidgets('a home place the server no longer names stays the choice too', (tester) async {
+        final registry = FakeItemRegistry();
+        await _open(tester, _ShelfClosed(gone: true), size, held: _manage, registry: registry);
+        await _act(tester, 'i-Wine', 'stock-home-i-Wine');
+        expect(tester.takeException(), isNull);
+        expect(find.descendant(of: _home, matching: find.text(_en.masterDataUnlisted)), findsOneWidget);
+        await _press(tester);
+        await _settle(tester);
+        expect(registry.homes, isEmpty);
       });
 
       testWidgets('a person who may only look sees no editor', (tester) async {

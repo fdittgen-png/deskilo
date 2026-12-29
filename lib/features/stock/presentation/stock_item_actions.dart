@@ -223,8 +223,9 @@ class StockItemActions {
   /// The page of the opening stock, at the item of [row]. What it books it reads again itself.
   Future<void> enterOpening(StockRegistryRow row) => context.push<void>(Routes.stockOpeningAt(row.itemId));
 
-  /// The home place of [row]: the item, or one of its variants.
+  /// The home place of [row]: of an item in its form, of one size in the small sheet, which the form has no field for.
   Future<void> editHome(StockRegistryRow row) async {
+    if (row.variantId == null) return editAt(row.itemId, StockItemFormPlace.keep);
     final saved = await showStockHomeSheet(
       context,
       ref.read(stockRegistryProvider),

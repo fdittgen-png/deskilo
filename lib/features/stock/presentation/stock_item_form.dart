@@ -343,6 +343,7 @@ extension _ItemFormFields on StockItemFormDraft {
       AppDropdownField<String?>(
         key: const ValueKey('stock-new-item-home'),
         label: l10n.stockItemNewHome,
+        helper: l10n.stockRegistryHomeHelp,
         value: home,
         items: [(null, l10n.stockItemNewNoHome), for (final p in offered) (p.id, stockAddress(p, setup.separator)), if (gone) (home, l10n.masterDataUnlisted)],
         onChanged: !setup.mayStock
