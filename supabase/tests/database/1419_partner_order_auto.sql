@@ -236,7 +236,7 @@ select is(pg_temp.switch(1, 101, 504, true), 'ERR DKQ22 no_link', 'a link that n
 do $do$ begin perform pg_temp.flag(101, 'interWorkspaceOrders', false); end $do$;
 select ok(pg_temp.switch(1, 101, 501, true) like 'ERR %', 'nor is it switched on while the function is off');
 do $do$ begin perform pg_temp.flag(101, 'interWorkspaceOrders', true); perform pg_temp.must(pg_temp.switch(6, 101, 501, true)); perform pg_temp.must(pg_temp.switch(3, 102, 502, true)); end $do$;
--- what is taken over is about this file, up to where about 1511: a limit no change here goes beyond
+-- what is taken over is about this file, up to where about 1512: a limit no change here goes beyond
 do $do$ begin
   perform pg_temp.must(pg_temp.as_user(1, format('select public.set_counterpart_limit_v1(%L, %L, 100, null, gen_random_uuid())::text', pg_temp.u(101), pg_temp.u(501))));
   perform pg_temp.must(pg_temp.as_user(2, format('select public.set_counterpart_limit_v1(%L, %L, 100, null, gen_random_uuid())::text', pg_temp.u(102), pg_temp.u(502))));
