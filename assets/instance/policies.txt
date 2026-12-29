@@ -113,6 +113,8 @@ public.business_inbox.mcp_delegated_deny
 public.business_kinds.business_kinds_select
 public.business_kinds.mcp_delegated_deny
 public.business_kinds.personal_native_session
+public.business_moves.business_moves_select
+public.business_moves.mcp_delegated_deny
 public.business_outbox.mcp_delegated_deny
 public.businesses_at_rest.businesses_at_rest_select
 public.businesses_at_rest.mcp_delegated_deny
@@ -540,6 +542,12 @@ public.message_reactions.mcp_delegated_deny
 public.message_reactions.personal_native_session
 public.message_stars.mcp_delegated_deny
 public.message_stars.personal_native_session
+public.moved_people.mcp_delegated_deny
+public.moved_people.moved_people_select
+public.moved_people_places.mcp_delegated_deny
+public.moved_people_places.moved_people_places_select
+public.moved_rows_waiting.mcp_delegated_deny
+public.moved_rows_waiting.moved_rows_waiting_select
 public.national_channel_acceptances.mcp_delegated_deny
 public.national_channel_acceptances.national_channel_acceptances_select
 public.national_channel_authorisations.mcp_delegated_deny
@@ -709,6 +717,8 @@ public.realtime_deletions.mcp_delegated_deny
 public.realtime_deletions.realtime_deletions_select
 public.record_joinings.mcp_delegated_deny
 public.record_joinings.record_joinings_select
+public.record_origins.mcp_delegated_deny
+public.record_origins.record_origins_select
 public.reminder_attempts.mcp_delegated_deny
 public.reminder_attempts.reminder_attempts_select
 public.reminder_email_sends.mcp_delegated_deny
