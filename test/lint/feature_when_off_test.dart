@@ -27,7 +27,7 @@ const _helpers = <({String reason, Set<String> names})>[
     'session_note_session', 'session_notice_chooser', 'session_timetable_guard', 'space_rental_customer_check',
     'space_rental_gate', 'stock_blind_actor', 'stock_config_actor', 'stock_cycle_actor', 'stock_hu_require', 'stock_ops_actor',
     'stock_receiving_actor', 'stock_tag_actor', 'supplier_contacts_need_suppliers', 'take_on_function_guard',
-    'take_on_guard', 'till_terminal_owner', 'valuation_actor',
+    'take_on_guard', 'till_bill_entry', 'till_terminal_owner', 'valuation_actor',
   }),
   (reason: 'does the whole work for a newer version or a sibling, and refuses in its place', names: {
     'admin_create_reservation_for', 'counter_receipt_draft_v1', 'counter_receipt_finalize_v1', 'create_series',

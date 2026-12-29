@@ -19,6 +19,7 @@ class BankLineRights {
   bool actionable(StoredBankLine line) => switch (line.status) {
     // A supplier's refund is matched and undone by who records outgoing payments.
     _ when line.supplierMoney.refunds.isNotEmpty => canReconcile,
+    _ when line.tillMoney.carries => canMatch,
     BankLineStatus.open when line.supplierMoney.credits.isNotEmpty && canReconcile => true,
     BankLineStatus.review => canMatch,
     BankLineStatus.open =>
@@ -40,6 +41,7 @@ class BankLineRights {
       canMatch &&
       line.isMoneyIn &&
       line.supplierMoney.refunds.isEmpty &&
+      !line.tillMoney.carries &&
       (line.status == BankLineStatus.open ||
           line.status == BankLineStatus.recorded);
 }

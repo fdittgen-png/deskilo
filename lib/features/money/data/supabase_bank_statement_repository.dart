@@ -422,6 +422,22 @@ class SupabaseBankStatementRepository implements BankStatementRepository {
   });
 
   @override
+  Future<BankLineStatus?> matchTillDeposit(String lineId, {required String sessionId, required String requestId}) =>
+      _status('match_bank_line_till_deposit_v1', {
+        'p_line_id': lineId,
+        'p_session_id': sessionId,
+        'p_request_id': requestId,
+      });
+
+  @override
+  Future<BankLineStatus?> unmatchTillDeposit(String lineId, {required String reason, required String requestId}) =>
+      _status('unmatch_bank_line_till_deposit_v1', {
+        'p_line_id': lineId,
+        'p_reason': reason,
+        'p_request_id': requestId,
+      });
+
+  @override
   Future<PurchaseBankLines> fetchPurchaseLines(String workspaceId, String purchaseId) async =>
       PurchaseBankLines.fromJson(
         await _client.rpc<Object?>(

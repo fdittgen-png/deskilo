@@ -572,7 +572,7 @@
   "@periodCheckTillTransitReasonHelp": {
     "description": "period check: under money on money in transit that a cash reason sent there"
   },
-  "periodCheckTillTransitDepositHelp": "It stays there: the app does not match it with the movement at the bank.",
+  "periodCheckTillTransitDepositHelp": "Open the bank and match this cash with the movement that brought it.",
   "@periodCheckTillTransitDepositHelp": {
     "description": "period check: under cash brought to the bank that is on money in transit"
   }

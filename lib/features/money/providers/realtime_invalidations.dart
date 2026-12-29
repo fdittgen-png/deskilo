@@ -33,6 +33,7 @@ import 'standalone_invoice_providers.dart' show invoiceServicesProvider;
 import 'supplier_balance_provider.dart';
 import 'supplier_item_terms_provider.dart';
 import 'supplier_providers.dart';
+import 'till_bills_providers.dart' show tillBillsWaitingProvider;
 import 'use_catalogue_providers.dart';
 import 'vat_declaration_providers.dart';
 import 'vies_providers.dart';
@@ -146,6 +147,20 @@ final moneyInvalidations = [
   InvalidationContribution(
     const ['purchase_supplier_refunds'],
     [bankWorkListProvider, purchasesProvider, purchaseDetailProvider, supplierBalancesProvider, supplierCreditsProvider],
+  ),
+  // Cash of a till that arrived at the bank is offered to no other movement.
+  InvalidationContribution(const ['till_deposit_matches'], [bankWorkListProvider]),
+  // A bill paid from the drawer is owed less, and no longer waits.
+  InvalidationContribution(
+    const ['till_bill_payments'],
+    [
+      tillBillsWaitingProvider,
+      purchasesProvider,
+      purchaseDetailProvider,
+      payablesProvider,
+      supplierBalancesProvider,
+      supplierPayablesPageProvider,
+    ],
   ),
   InvalidationContribution(
     const ['purchase_documents', 'purchase_orders'],

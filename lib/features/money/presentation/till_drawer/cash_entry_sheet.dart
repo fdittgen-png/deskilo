@@ -42,8 +42,10 @@ class CashEntryInput {
 }
 
 /// Opens the sheet over [input]; true when the entry was recorded.
-Future<bool> showCashEntrySheet(BuildContext context, TillDrawerCommands commands, CashEntryInput input) =>
-    showAppFormSheet(context, _EntryForm(context, commands, input).sheet());
+Future<DrawerEntryMade?> showCashEntrySheet(BuildContext context, TillDrawerCommands commands, CashEntryInput input) async {
+  final form = _EntryForm(context, commands, input);
+  return await showAppFormSheet(context, form.sheet()) ? form._made : null;
+}
 
 /// The state and the words of one entry: what is typed and chosen, and what the server answered.
 class _EntryForm {
@@ -60,6 +62,9 @@ class _EntryForm {
   CashReasonProcess _kind = CashReasonProcess.paidOut;
   String? _reason;
   String? _purchase;
+
+  /// What the server recorded, once it did.
+  DrawerEntryMade? _made;
 
   bool get _paysOut => _kind == CashReasonProcess.paidOut;
   String get _currency => _input.currency;
@@ -79,7 +84,7 @@ class _EntryForm {
 
   Future<String?> _submit() async {
     try {
-      await _commands.cashEntry(
+      _made = await _commands.cashEntry(
         requestId: _intent.idFor('${_input.session.id}|${_kind.wire}|${_amount()}|$_reason|$_linked'),
         sessionId: _input.session.id,
         entry: DrawerEntry(kind: _kind.wire, amountMinor: _amount()!, reason: _reason!, purchaseDocumentId: _linked),

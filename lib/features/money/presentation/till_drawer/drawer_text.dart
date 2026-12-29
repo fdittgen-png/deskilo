@@ -10,7 +10,9 @@ import '../../../../core/codes/dk_code.dart';
 import '../../../../core/trace/refusal_text.dart';
 import '../../../../core/trace/trace_logger.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/till_bill.dart';
 import '../../domain/till_drawer_rules.dart';
+import 'till_bill_words.dart' show tillBillBlockText;
 
 /// The `reason` the server puts in the detail of a till refusal, or null when it gives none.
 String? _drawerRefusalReason(Object error) {
@@ -67,6 +69,18 @@ String? drawerRefusalText(AppLocalizations l10n, Object error) {
     (DkCode.dkl14, 'future') => l10n.tillDayRefusalFuture,
     _ => null,
   };
+}
+
+/// What [problem] says about the payment of a bill from the drawer: the reason that stops it, the server's refusal family,
+/// or a plain failure.
+String tillBillProblemText(AppLocalizations l10n, Object problem) {
+  final code = refusalCodeOf(problem).code;
+  final reason = _drawerRefusalReason(problem);
+  if (code == DkCode.dkg11 && reason == 'not_this_money') return l10n.tillBillNotThisMoney;
+  final block = TillBillBlock.fromWire(reason);
+  // a reason of another rule is none of these, and the words of its code say more
+  if (block != null && block != TillBillBlock.refused) return tillBillBlockText(l10n, block);
+  return knownRefusalText(l10n, problem) ?? l10n.tillBillRefused;
 }
 
 /// The words of a refusal of a till read or write (the till's own for the reason, else the server's refusal family), or null

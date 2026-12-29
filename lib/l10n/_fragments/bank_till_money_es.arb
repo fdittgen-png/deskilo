@@ -1,0 +1,16 @@
+{
+  "@@locale": "es",
+  "bankTillDeposit": "Efectivo de {till}, {day}",
+  "bankTillDepositUndated": "Efectivo de la caja",
+  "bankTillDepositTitle": "¿Efectivo de una caja?",
+  "bankTillDepositBody": "Elija el cierre de caja del que procede este dinero. Una vez conciliado, el movimiento salda el dinero en tránsito; no registra ningún ingreso ni paga ninguna factura.",
+  "bankTillDepositSuggested": "Sugerencia: el importe y el día coinciden",
+  "bankTillDepositUndo": "Deshacer la conciliación con la caja",
+  "bankTillDepositRest": "Registrar el resto como ingreso",
+  "bankUndoTillDepositBody": "El movimiento vuelve a estar abierto y el efectivo vuelve a estar de camino al banco. La anulación queda registrada.",
+  "bankMatchAsTillDeposit": "Ha llegado efectivo de una caja",
+  "refusalTillDepositUsedUp": "Otro movimiento ya llevó este efectivo al banco. La lista muestra lo que queda.",
+  "refusalTillDepositDayOpen": "Este día de la caja aún no está cerrado, así que lo enviado al banco puede cambiar. Cierre primero el día y después concilie el movimiento.",
+  "refusalTillDepositDayNotInBooks": "Este día está en un período cerrado cuyos libros no contienen asientos de la caja. Quien cerró el período puede reabrirlo, o usted contabiliza el movimiento de otra forma.",
+  "refusalTillDepositClosedPeriod": "El movimiento tiene fecha en un período cerrado de los libros. La conciliación solo puede cambiar cuando el propietario reabra ese período."
+}

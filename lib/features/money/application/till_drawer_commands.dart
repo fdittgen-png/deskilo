@@ -6,6 +6,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/backend/sent_requests.dart';
+import '../../../core/realtime/realtime_wiring.dart' show invalidationLookupProvider;
 import '../domain/till_drawer.dart';
 import '../providers/lease_site_names_provider.dart';
 import '../providers/till_drawer_providers.dart';
@@ -59,6 +60,10 @@ class TillDrawerCommands {
     _ref
       ..invalidate(drawerExpectedProvider)
       ..invalidate(tillDrawerProvider(workspaceId));
+    // the bill it names is paid by it, or waits for it: every page that shows bills reads them again
+    if (made.bill != null) {
+      _ref.read(invalidationLookupProvider)('till_bill_payments').providers.forEach(_ref.invalidate);
+    }
     return made;
   }
 

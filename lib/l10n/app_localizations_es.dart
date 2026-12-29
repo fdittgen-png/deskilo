@@ -4361,6 +4361,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankMatchAsPayout => 'Ha llegado una liquidación de un proveedor';
 
   @override
+  String get bankMatchAsTillDeposit => 'Ha llegado efectivo de una caja';
+
+  @override
   String get bankMatchConfirm => 'Confirmar';
 
   @override
@@ -5186,6 +5189,31 @@ class AppLocalizationsEs extends AppLocalizations {
   String get bankTakeBackTitle => '¿Retirar este pago?';
 
   @override
+  String bankTillDeposit(String till, String day) {
+    return 'Efectivo de $till, $day';
+  }
+
+  @override
+  String get bankTillDepositBody =>
+      'Elija el cierre de caja del que procede este dinero. Una vez conciliado, el movimiento salda el dinero en tránsito; no registra ningún ingreso ni paga ninguna factura.';
+
+  @override
+  String get bankTillDepositRest => 'Registrar el resto como ingreso';
+
+  @override
+  String get bankTillDepositSuggested =>
+      'Sugerencia: el importe y el día coinciden';
+
+  @override
+  String get bankTillDepositTitle => '¿Efectivo de una caja?';
+
+  @override
+  String get bankTillDepositUndated => 'Efectivo de la caja';
+
+  @override
+  String get bankTillDepositUndo => 'Deshacer la conciliación con la caja';
+
+  @override
   String get bankUnattachedAssign => 'Añadir a una cuenta';
 
   @override
@@ -5245,6 +5273,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get bankUndoSupplierRefundBody =>
       'El movimiento vuelve a estar abierto y el proveedor vuelve a deber el importe. La anulación queda registrada.';
+
+  @override
+  String get bankUndoTillDepositBody =>
+      'El movimiento vuelve a estar abierto y el efectivo vuelve a estar de camino al banco. La anulación queda registrada.';
 
   @override
   String get bankUndoTitle => '¿Deshacer esta conciliación?';
@@ -44401,8 +44433,12 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get periodCheckTillTransitBillHelp =>
+      'Salió efectivo de la caja para facturas y aún no está registrado como su pago. Abra las facturas pagadas desde la caja.';
+
+  @override
   String get periodCheckTillTransitDepositHelp =>
-      'El importe permanece ahí: la aplicación no lo concilia con el movimiento del banco.';
+      'Abra el banco y concilie este efectivo con el movimiento que lo trajo.';
 
   @override
   String periodCheckTillTransitIn(String what, String amount) {
@@ -53774,6 +53810,22 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalSupplierRefundClosedPeriod =>
       'Este movimiento tiene fecha dentro de un periodo contable cerrado, por lo que no se puede conciliar con el abono. No se cambió nada; solo el propietario puede reabrir el periodo.';
+
+  @override
+  String get refusalTillDepositClosedPeriod =>
+      'El movimiento tiene fecha en un período cerrado de los libros. La conciliación solo puede cambiar cuando el propietario reabra ese período.';
+
+  @override
+  String get refusalTillDepositDayNotInBooks =>
+      'Este día está en un período cerrado cuyos libros no contienen asientos de la caja. Quien cerró el período puede reabrirlo, o usted contabiliza el movimiento de otra forma.';
+
+  @override
+  String get refusalTillDepositDayOpen =>
+      'Este día de la caja aún no está cerrado, así que lo enviado al banco puede cambiar. Cierre primero el día y después concilie el movimiento.';
+
+  @override
+  String get refusalTillDepositUsedUp =>
+      'Otro movimiento ya llevó este efectivo al banco. La lista muestra lo que queda.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -75607,6 +75659,92 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tillBasketTitle => 'Cesta';
 
   @override
+  String get tillBillCurrency =>
+      'La factura está en otra moneda que la caja. Registre su pago a mano en la factura.';
+
+  @override
+  String get tillBillHeld =>
+      'La factura está retenida. Primero la libera alguien que aprueba gastos.';
+
+  @override
+  String tillBillLine(String day, String amount) {
+    return 'Pagada desde la caja el $day, $amount, aún sin registrar para esta factura';
+  }
+
+  @override
+  String tillBillLink(String day, String amount) {
+    return 'Es el pago registrado el $day, $amount';
+  }
+
+  @override
+  String get tillBillNotAllowed =>
+      'Registrar un pago requiere el permiso de registrar pagos salientes. Quien tenga ese permiso encuentra la factura en la página de compras.';
+
+  @override
+  String get tillBillNotApproved =>
+      'La factura aún no está aprobada. Cuando lo esté, alguien que pueda registrar pagos salientes registra este dinero.';
+
+  @override
+  String get tillBillNotOpen =>
+      'La factura ya no está abierta: se retiró o se anuló. Pida el dinero al proveedor o corrija la factura.';
+
+  @override
+  String get tillBillNotThisMoney =>
+      'Este pago no es el dinero de la caja: su importe es otro o se anuló. La lista muestra lo que encaja ahora.';
+
+  @override
+  String get tillBillOtherPerson =>
+      'Otra persona debe registrar este pago, como piden los ajustes de este negocio.';
+
+  @override
+  String get tillBillPaid =>
+      'No queda nada por pagar de esta factura. Si su pago se registró a mano, indique cuál es.';
+
+  @override
+  String get tillBillPeriodClosed =>
+      'El dinero salió de la caja en un período cerrado de los libros. El propietario puede reabrir ese período.';
+
+  @override
+  String get tillBillRecord => 'Registrar como pagada';
+
+  @override
+  String tillBillRecorded(String amount) {
+    return '$amount registrados como pago de la factura.';
+  }
+
+  @override
+  String tillBillRecordedRest(String amount, String left) {
+    return '$amount registrados como pago de la factura. $left es más de lo que se debía y queda en dinero en tránsito.';
+  }
+
+  @override
+  String get tillBillRefused =>
+      'No se pudo registrar el pago. Inténtelo de nuevo desde las facturas pagadas desde la caja.';
+
+  @override
+  String get tillBillsIntro =>
+      'Este dinero salió de una caja para una factura y aún no está registrado como su pago.';
+
+  @override
+  String get tillBillsNone =>
+      'Todas las facturas pagadas desde una caja están registradas como pagadas.';
+
+  @override
+  String get tillBillsTitle => 'Facturas pagadas desde la caja';
+
+  @override
+  String tillBillsWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count facturas pagadas desde la caja no están registradas como pagadas',
+      one: '1 factura pagada desde la caja no está registrada como pagada',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCashExact => 'Importe exacto';
 
   @override
@@ -76066,6 +76204,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get tillDrawerBankedHelp =>
       'La parte del efectivo contado que se lleva al banco. Déjelo vacío si no hay.';
+
+  @override
+  String get tillDrawerBillWaits =>
+      'El movimiento de efectivo está registrado: el dinero ha salido de la caja.';
+
+  @override
+  String get tillDrawerBillWaitsTitle =>
+      'La factura no está registrada como pagada';
 
   @override
   String tillDrawerBreakdown(

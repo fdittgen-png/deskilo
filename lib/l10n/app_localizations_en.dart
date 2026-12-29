@@ -4321,6 +4321,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankMatchAsPayout => 'A provider\'s payout arrived';
 
   @override
+  String get bankMatchAsTillDeposit => 'Cash from a till arrived';
+
+  @override
   String get bankMatchConfirm => 'Confirm';
 
   @override
@@ -5143,6 +5146,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get bankTakeBackTitle => 'Take back this payment?';
 
   @override
+  String bankTillDeposit(String till, String day) {
+    return 'Cash from $till, $day';
+  }
+
+  @override
+  String get bankTillDepositBody =>
+      'Choose the closing of the till this money comes from. Matched, the movement clears the money in transit; it books no income and settles no invoice.';
+
+  @override
+  String get bankTillDepositRest => 'Book the rest as income';
+
+  @override
+  String get bankTillDepositSuggested =>
+      'Suggested: the amount and the day fit';
+
+  @override
+  String get bankTillDepositTitle => 'Cash brought from a till?';
+
+  @override
+  String get bankTillDepositUndated => 'Cash from the till';
+
+  @override
+  String get bankTillDepositUndo => 'Undo the match with the till';
+
+  @override
   String get bankUnattachedAssign => 'Add to an account';
 
   @override
@@ -5201,6 +5229,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get bankUndoSupplierRefundBody =>
       'The movement is open again and the supplier owes the amount again. The undoing stays on record.';
+
+  @override
+  String get bankUndoTillDepositBody =>
+      'The movement is open again, and the cash is on its way to the bank again. The undoing stays on record.';
 
   @override
   String get bankUndoTitle => 'Undo this reconciliation?';
@@ -44119,8 +44151,12 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get periodCheckTillTransitBillHelp =>
+      'Cash left the drawer for bills and is not recorded as their payment yet. Open the bills paid from the drawer.';
+
+  @override
   String get periodCheckTillTransitDepositHelp =>
-      'It stays there: the app does not match it with the movement at the bank.';
+      'Open the bank and match this cash with the movement that brought it.';
 
   @override
   String periodCheckTillTransitIn(String what, String amount) {
@@ -53441,6 +53477,22 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalSupplierRefundClosedPeriod =>
       'This movement is dated inside a closed period of the books, so it cannot be matched to the credit note. Nothing was changed; only the owner can reopen the period.';
+
+  @override
+  String get refusalTillDepositClosedPeriod =>
+      'The movement is dated in a closed period of the books. The match can only change once the owner reopens that period.';
+
+  @override
+  String get refusalTillDepositDayNotInBooks =>
+      'This day lies in a closed period whose books hold no entries of the till. Whoever closed the period can reopen it, or you book the movement as something else.';
+
+  @override
+  String get refusalTillDepositDayOpen =>
+      'This day of the till is not closed yet, so what it sent to the bank may still change. Close the day first, then match the movement.';
+
+  @override
+  String get refusalTillDepositUsedUp =>
+      'Another movement already brought this cash to the bank. The list shows what is left.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -75064,6 +75116,91 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillBasketTitle => 'Basket';
 
   @override
+  String get tillBillCurrency =>
+      'The bill is in another currency than the till. Record its payment by hand on the bill.';
+
+  @override
+  String get tillBillHeld =>
+      'The bill is on hold. Someone who approves expenses releases it first.';
+
+  @override
+  String tillBillLine(String day, String amount) {
+    return 'Paid from the drawer on $day, $amount, not yet recorded for this bill';
+  }
+
+  @override
+  String tillBillLink(String day, String amount) {
+    return 'This is the payment recorded on $day, $amount';
+  }
+
+  @override
+  String get tillBillNotAllowed =>
+      'Recording a payment needs the right to record outgoing payments. Someone with that right finds the bill on the page of purchases.';
+
+  @override
+  String get tillBillNotApproved =>
+      'The bill is not approved yet. Once it is approved, someone who may record outgoing payments records this money.';
+
+  @override
+  String get tillBillNotOpen =>
+      'The bill is no longer open: it was withdrawn or cancelled. Ask the supplier for the money, or correct the bill.';
+
+  @override
+  String get tillBillNotThisMoney =>
+      'This payment is not the money from the drawer: its amount differs, or it was taken back. The list shows what fits now.';
+
+  @override
+  String get tillBillOtherPerson =>
+      'Another person must record this payment, as the settings of this business ask.';
+
+  @override
+  String get tillBillPaid =>
+      'Nothing is left to pay of this bill. If its payment was recorded by hand, say which one it is.';
+
+  @override
+  String get tillBillPeriodClosed =>
+      'The money left the drawer in a closed period of the books. The owner can reopen that period.';
+
+  @override
+  String get tillBillRecord => 'Record as paid';
+
+  @override
+  String tillBillRecorded(String amount) {
+    return '$amount recorded as paid for the bill.';
+  }
+
+  @override
+  String tillBillRecordedRest(String amount, String left) {
+    return '$amount recorded as paid for the bill. $left is more than it owed and stays on money in transit.';
+  }
+
+  @override
+  String get tillBillRefused =>
+      'The payment could not be recorded. Try again from the bills paid from the drawer.';
+
+  @override
+  String get tillBillsIntro =>
+      'This money left a drawer for a bill and is not recorded as its payment yet.';
+
+  @override
+  String get tillBillsNone =>
+      'Every bill paid from a drawer is recorded as paid.';
+
+  @override
+  String get tillBillsTitle => 'Bills paid from the drawer';
+
+  @override
+  String tillBillsWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills paid from the drawer are not recorded as paid',
+      one: '1 bill paid from the drawer is not recorded as paid',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCashExact => 'Exact amount';
 
   @override
@@ -75524,6 +75661,13 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tillDrawerBankedHelp =>
       'The part of the counted cash taken to the bank. Leave empty if none.';
+
+  @override
+  String get tillDrawerBillWaits =>
+      'The cash entry is recorded: the money has left the drawer.';
+
+  @override
+  String get tillDrawerBillWaitsTitle => 'The bill is not recorded as paid';
 
   @override
   String tillDrawerBreakdown(

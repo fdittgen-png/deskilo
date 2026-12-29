@@ -5,11 +5,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/bank_statement_repository.dart';
+import '../data/demo_bank_domain.dart' show TillDeposit;
 import '../data/purchase_repository.dart';
 import '../data/purchases/demo_purchase_tax.dart' show demoInputVatOn;
 import '../demo_fixture.dart';
 import '../demo_space_pick.dart';
 import 'demo_routing_features.dart';
+import 'demo_space_till_ports.dart';
 
 /// The purchases of the space of [fixture] that is open.
 FakePurchaseRepository demoOpenPurchases(Ref ref, DemoFixture fixture) =>
@@ -30,4 +32,15 @@ FakeBankStatementRepository demoBankWithEntries(
           if (r.active) (id: r.id, percent: r.percent, deductiblePct: 100.0),
     ])
     ..requireCostAlone = ((cents) => purchases.requireCostAlone(open(), cents));
+}
+
+/// The bank of the open space among [banks], offering what its tills among [tills] sent to it.
+FakeBankStatementRepository demoBankOf(Ref ref, DemoSpaces<FakeBankStatementRepository> banks, DemoTills tills) {
+  final drawer = tills.of(ref).drawer!;
+  return demoPickSpace(ref, banks)
+    ..tillCurrency = (() => drawer.currency)
+    ..tillCash = (() => [
+      for (final s in drawer.sentToBank())
+        TillDeposit(sessionId: s.sessionId, till: s.till, day: DateTime.parse('${s.day}T00:00:00Z'), amountCents: s.minor),
+    ]);
 }

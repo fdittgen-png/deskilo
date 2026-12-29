@@ -83,5 +83,5 @@
   "periodCheckTillTransitOut": "{what}: {amount} aus der Kasse warten auf dem Konto für Geld unterwegs.",
   "periodCheckTillTransitIn": "{what}: {amount}, die in die Kasse kamen, warten auf dem Konto für Geld unterwegs.",
   "periodCheckTillTransitReasonHelp": "Wählen Sie für diesen Grund bei den Bargeldgründen ein Konto. Es gilt ab dem Tag, den Sie festlegen.",
-  "periodCheckTillTransitDepositHelp": "Der Betrag bleibt dort: Die App ordnet ihn der Bewegung bei der Bank nicht zu."
+  "periodCheckTillTransitDepositHelp": "Öffnen Sie die Bank und ordnen Sie dieses Bargeld der Bewegung zu, die es gebracht hat."
 }

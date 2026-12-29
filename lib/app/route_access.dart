@@ -99,6 +99,7 @@ const Map<String, Set<WorkspacePermission>> routePermissions = {
   '/till/journal': {_P.viewFinances}, // #4371
   '/till/reasons': {_P.configureTill}, // #4514
   '/till/categories': {_P.configureTill}, // #4530
+  '/till/bills': {_P.recordOutgoingPayments}, // the bills paid from the drawer
   '/till/layout/:tillId': {_P.configureTill}, // #4448
   // #4185 — the counter's receipts: the counter corrects, the finances settle a card answer.
   '/till/receipts': {_P.issueInvoices, _P.viewFinances},

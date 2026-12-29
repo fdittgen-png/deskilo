@@ -1,0 +1,16 @@
+{
+  "@@locale": "it",
+  "bankTillDeposit": "Contanti da {till}, {day}",
+  "bankTillDepositUndated": "Contanti della cassa",
+  "bankTillDepositTitle": "Contanti di una cassa?",
+  "bankTillDepositBody": "Scelga la chiusura di cassa da cui proviene questo denaro. Abbinato, il movimento salda il denaro in transito; non registra alcun ricavo e non paga alcuna fattura.",
+  "bankTillDepositSuggested": "Suggerimento: importo e giorno corrispondono",
+  "bankTillDepositUndo": "Annulla l'abbinamento con la cassa",
+  "bankTillDepositRest": "Registra il resto come ricavo",
+  "bankUndoTillDepositBody": "Il movimento è di nuovo aperto e i contanti sono di nuovo in viaggio verso la banca. L'annullamento resta registrato.",
+  "bankMatchAsTillDeposit": "Sono arrivati contanti da una cassa",
+  "refusalTillDepositUsedUp": "Un altro movimento ha già portato questo contante in banca. L’elenco mostra ciò che resta.",
+  "refusalTillDepositDayOpen": "Questa giornata di cassa non è ancora chiusa: ciò che è andato in banca può ancora cambiare. Chiuda prima la giornata, poi abbini il movimento.",
+  "refusalTillDepositDayNotInBooks": "Questa giornata si trova in un periodo chiuso i cui libri non contengono registrazioni della cassa. Chi ha chiuso il periodo può riaprirlo, oppure Lei registra il movimento in altro modo.",
+  "refusalTillDepositClosedPeriod": "Il movimento ha una data in un periodo chiuso dei libri. L’abbinamento può cambiare solo quando il proprietario riapre quel periodo."
+}

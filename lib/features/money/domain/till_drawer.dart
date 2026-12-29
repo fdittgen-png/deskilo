@@ -7,6 +7,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'cash_reason.dart';
+import 'till_bill.dart';
 import 'till_category.dart';
 import 'till_day.dart';
 import 'till_drawer_transport.dart';
@@ -263,15 +264,26 @@ class DrawerOpened {
 
 /// A cash entry recorded.
 class DrawerEntryMade {
-  const DrawerEntryMade({required this.entryId, required this.kind, required this.amountMinor});
+  const DrawerEntryMade({required this.entryId, required this.kind, required this.amountMinor, this.bill});
 
   final String entryId;
   final String kind;
   final int amountMinor;
 
+  /// What became of the bill the entry names; null when it names none.
+  final TillBillAnswer? bill;
+
   factory DrawerEntryMade.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'counter_cash_entry');
-    return DrawerEntryMade(entryId: r.string('entry_id'), kind: r.stringOr('kind'), amountMinor: _minor(r, 'amount_minor'));
+    return DrawerEntryMade(
+      entryId: r.string('entry_id'),
+      kind: r.stringOr('kind'),
+      amountMinor: _minor(r, 'amount_minor'),
+      bill: switch (r.raw('bill')) {
+        null => null,
+        final bill => TillBillAnswer.fromJson(bill),
+      },
+    );
   }
 }
 

@@ -132,6 +132,9 @@ mixin DemoBankLineSplit on DemoBankLineReceipts {
     if (line.supplierMoney.refunds.isNotEmpty) {
       demoBankRefuse(DkCode.dkb01, 'this movement carries the refund of a supplier: undo that first');
     }
+    if (line.tillMoney.carries) {
+      demoBankRefuse(DkCode.dkb01, 'this movement carries money brought from the till: undo that first');
+    }
     if (!line.isMoneyIn) demoBankRefuse(DkCode.dkb02, 'money out settles no invoice');
     if (receiptsOf(line).isEmpty && line.status == BankLineStatus.matched) {
       demoBankRefuse(DkCode.dkb01, 'this movement is booked as an income: undo that first');
