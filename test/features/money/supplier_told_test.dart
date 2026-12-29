@@ -13,7 +13,6 @@ import 'package:deskilo/features/money/presentation/widgets/einvoice_inbox_secti
 import 'package:deskilo/features/money/presentation/widgets/party_link_card.dart';
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
-import 'package:deskilo/features/money/providers/supplier_told_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
