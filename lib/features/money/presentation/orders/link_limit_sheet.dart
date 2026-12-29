@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show FilteringTextInputFormatter;
 
 import '../../../../core/format/amount_input.dart';
 import '../../../../core/format/decimal_input.dart';
@@ -46,6 +47,7 @@ Future<void> askLinkLimit(
           fieldKey: _percent,
           label: l10n.linkAutoLimitPercentField,
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          inputFormatters: [FilteringTextInputFormatter.allow(RegExp('[0-9.,]'))],
         ),
         const FormGap(),
         AppAmountField(
