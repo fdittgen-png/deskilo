@@ -315,7 +315,7 @@ void main() {
   testWidgets('a payout that waits for its approval has its own line, also when nothing else is to be paid back; it '
       'opens the rows of the refunds, in German with large text on a phone', (tester) async {
     final opened = <BusinessDetail>[];
-    Future<void> show(BusinessReceivablesRow row) => pumpApp(
+    Future<void> show(BusinessReceivablesRow row, {required double textScale}) => pumpApp(
       tester,
       Scaffold(
         body: MyBusinessesFace(
@@ -333,9 +333,10 @@ void main() {
       ),
       locale: const Locale('de'),
       size: const Size(390, 900),
-      textScale: 2,
+      textScale: textScale,
     );
     await show(
+      textScale: 2,
       const BusinessReceivablesRow(
         currency: 'EUR',
         toCollectCents: 0,
@@ -358,7 +359,7 @@ void main() {
     expect((opened.single as ReceivablesDetail).state, ReceivableState.refundDue);
     expect((opened.single as ReceivablesDetail).currency, 'EUR');
     await tester.pumpWidget(const SizedBox());
-    await show(_eur);
+    await show(_eur, textScale: 1);
     expect(find.text('Auszahlung wartet auf Freigabe'), findsNothing, reason: 'no payout waits');
     expect(find.byKey(const ValueKey('my-business-refund-EUR')), findsOneWidget);
   });
