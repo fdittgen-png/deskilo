@@ -27,6 +27,7 @@ import 'stock_config_text.dart';
 import 'stock_item_form_at.dart';
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_draft.dart';
+import 'stock_item_price_draft.dart';
 import 'stock_item_uses_draft.dart';
 import 'stock_item_uses_section.dart' show stockItemUseName;
 
@@ -62,7 +63,19 @@ class StockItemFormDraft {
         itemId: save.itemId ?? '', unit: unit, unitCodes: {for (final u in setup.units) u.code}, currency: setup.currency,
         config: start?.config, stored: start?.values.more,
       ));
-      if (uses?.group case final group?) _followGroup(group);
+      if (uses?.group case final group?) {
+        _followGroup(group);
+        final pricing = this.pricing = StockItemPriceDraft(
+          group,
+          fields[StockItemFormField.price],
+          (unit: () => unit, vatPercent: () => setup.chargesVat ? rate?.percent : 0),
+          currency: setup.currency,
+          format: format,
+          units: setup.units,
+          config: start?.config,
+        );
+        group.saysPrice = () => sold && pricing.proposal != null;
+      }
     }
   }
 
@@ -106,6 +119,9 @@ class StockItemFormDraft {
 
   /// What is done with the item beside selling and buying it; null where that is not shown.
   StockItemUsesDraft? uses;
+
+  /// The price the group proposes; null in a business without groups.
+  StockItemPriceDraft? pricing;
 
   /// Whether the last save stored only some parts of a new item, which is not on sale since.
   bool unfinished = false;
@@ -356,6 +372,7 @@ class StockItemFormDraft {
   void dispose() {
     fields.dispose();
     uses?.dispose();
+    pricing?.dispose();
     movedValues.dispose();
   }
 

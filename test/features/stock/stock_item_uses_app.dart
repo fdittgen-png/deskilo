@@ -50,6 +50,18 @@ class UsesShop extends OneItemServer {
     return super.assign(workspaceId, requestId: requestId, itemId: itemId, expectedRevision: expectedRevision, groupId: groupId, apply: apply);
   }
 
+  /// What suppliers sell the stored item for.
+  List<SupplierItemMapping> articles = const [];
+
+  /// How often these were read.
+  int articlesRead = 0;
+
+  @override
+  Future<List<SupplierItemMapping>> mappings(String workspaceId) async {
+    articlesRead++;
+    return articles;
+  }
+
   /// The refusal of the next variants, once.
   StockConfigRefused? refusesVariants;
 
@@ -133,7 +145,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
   await Future.wait([variants.read(), compositions.read()]);
   final group = shop.drinks?.isEmpty ?? false
       ? null
-      : StockItemGroupSetup(groups: StockFormRead(() => shop.groups('ws-1')), effective: stored == null ? null : StockFormRead(() async => [await shop.effective('ws-1', 'i-1')]), mayPrices: mayPrices);
+      : StockItemGroupSetup(groups: StockFormRead(() => shop.groups('ws-1')), effective: stored == null ? null : StockFormRead(() async => [await shop.effective('ws-1', 'i-1')]), costs: stored == null || !mayPrices ? null : StockFormRead(() => shop.mappings('ws-1')), mayPrices: mayPrices);
   await group?.read();
   fails = false;
   await pumpApp(

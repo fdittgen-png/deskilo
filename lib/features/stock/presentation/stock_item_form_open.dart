@@ -69,13 +69,15 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
   final made = itemId == null || !recipes ? null : StockFormRead<ItemComposition>(() => compositions.compositions(workspaceId, itemId));
   final groups = features.contains(WorkspaceFeature.stockItemGroups) ? container.read(itemGroupsProvider) : null;
   final held = container.read(myPermissionsProvider);
+  // the two rights the server asks for before a price moves
+  final mayPrices = held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances);
   final group = groups == null
       ? null
       : StockItemGroupSetup(
           groups: StockFormRead(() => StockReads(commands, groups: groups).itemGroups(workspaceId)),
           effective: itemId == null ? null : StockFormRead(() => StockReads(commands, groups: groups).settingsInForce(workspaceId, itemId)),
-          // the two rights the server asks for before a price moves
-          mayPrices: held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances),
+          costs: itemId == null || !mayPrices ? null : StockFormRead(() => StockReads(commands).articlesOf(workspaceId, itemId)),
+          mayPrices: mayPrices,
         );
   await Future.wait([?variants?.read(), ?made?.read(), ?group?.read()]);
   return StockItemUsesSetup(

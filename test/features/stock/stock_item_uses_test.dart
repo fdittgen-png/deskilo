@@ -80,6 +80,15 @@ void main() {
       expect(usesSource(tester, p.wire) == usesEn.itemGroupFrom('Drinks'), !named, reason: '${p.wire} stands at its field or is named, one of the two');
     }
     expect(usesSource(tester, groupParamSaleUnit), usesEn.itemGroupFrom('Drinks'));
+    // with a cost the margin and the rounding are in the proposed price, which says so: they are no longer the group's alone
+    await tester.ensureVisible(usesKey('stock-item-cost'));
+    await tester.enterText(usesKey('stock-item-cost'), '4');
+    await settleStock(tester);
+    expect(usesKey('stock-item-price-from'), findsOneWidget);
+    final left = tester.widget<Text>(usesKey('stock-item-form-group-only')).data!;
+    for (final p in [ItemGroupParam.targetMargin, ItemGroupParam.priceRounding]) {
+      expect(left, isNot(contains(itemGroupParamLabel(usesEn, p.wire))));
+    }
   });
 
   testWidgets('a group changed meanwhile: nothing is saved, it is told, the typed name stays and the values are read again', (tester) async {

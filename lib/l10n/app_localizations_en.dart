@@ -69812,6 +69812,21 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => 'What do you pay for one?';
+
+  @override
+  String get stockItemCostHelp =>
+      'This only serves to work out the price. It is not saved.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'Before VAT. This only serves to work out the price and is not saved.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'This item has several buying prices. Type the one the price is worked out from.';
+
+  @override
   String get stockItemEditDetails => 'Edit item';
 
   @override
@@ -69987,6 +70002,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemPriceAsk => 'What does it cost? Enter 0 if it is free.';
+
+  @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, rounded to end in $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'From $cost with $margin margin';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'From $cost before VAT with $margin margin and $rate VAT';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, rounded to $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Use the proposal: $price';
+  }
 
   @override
   String get stockItemSectionGroupTags => 'Group and tags';

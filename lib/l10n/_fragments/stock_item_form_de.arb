@@ -38,5 +38,14 @@
   "stockItemGroupMoved": "„{group}“ wurde inzwischen geändert oder gelöscht. Es wurde nichts gespeichert. Ihre Eingaben sind noch da, die Werte der Gruppe wurden neu gelesen. Prüfen Sie sie und speichern Sie noch einmal.",
   "stockItemGroupFinances": "Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „{services}“ und „{finances}“ darf, kann sie wählen.",
   "stockItemGroupRateGone": "Der Mehrwertsteuersatz, den dieser Artikel aus seiner Gruppe übernimmt, wird nicht mehr verwendet. Wählen Sie hier einen Satz oder ändern Sie ihn in der Gruppe.",
-  "stockItemGone": "Diesen Artikel gibt es in diesem Unternehmen nicht mehr."
+  "stockItemGone": "Diesen Artikel gibt es in diesem Unternehmen nicht mehr.",
+  "stockItemCost": "Was zahlen Sie für eins?",
+  "stockItemCostHelp": "Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.",
+  "stockItemCostHelpNet": "Ohne MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.",
+  "stockItemCostSeveral": "Dieser Artikel hat mehrere Einkaufspreise. Geben Sie den ein, aus dem der Preis berechnet wird.",
+  "stockItemPriceFrom": "Aus {cost} mit {margin} Aufschlag",
+  "stockItemPriceFromNet": "Aus {cost} ohne MwSt. mit {margin} Aufschlag und {rate} MwSt.",
+  "stockItemPriceRounded": "{sentence}, gerundet auf {step}",
+  "stockItemPriceEnding": "{sentence}, gerundet auf die Endung {ending}",
+  "stockItemPriceUse": "Vorschlag übernehmen: {price}"
 }
