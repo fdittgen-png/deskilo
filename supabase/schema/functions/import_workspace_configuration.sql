@@ -215,10 +215,11 @@ begin
                         where e.value->>'name' = c.name);
   end if;
 
-  if v_ws ? 'role_permissions' then perform public.role_matrix_import(p_workspace_id, v_ws->'role_permissions'); end if;
+  if v_ws ? 'role_permissions' then
+    v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.role_matrix_import(p_workspace_id, v_ws->'role_permissions'));
+  end if;
   if v_t ? 'workspace_roles' then
-    perform public.workspace_roles_import(
-      p_workspace_id, v_t->'workspace_roles', p_mode);
+    v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.workspace_roles_import(p_workspace_id, v_t->'workspace_roles', p_mode));
   end if;
 
   if v_t ? 'workspace_field_definitions' then

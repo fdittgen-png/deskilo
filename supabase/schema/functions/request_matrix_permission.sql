@@ -9,21 +9,20 @@ AS $function$
 declare
   v_actor public.members;
   v_now text[];
+  v_right text[];
 begin
   v_actor := public.my_active_member(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'manageRoles') then
     raise exception 'only role managers may edit permissions' using errcode = 'DKN01';
   end if;
   perform public.require_feature(p_workspace_id, 'roleManagement');
-  if p_role not in ('co_owner', 'admin', 'member') then
+  if p_role is null or p_role not in ('co_owner', 'admin', 'member') then
     raise exception 'unknown role';
   end if;
-  if not (p_permission = any(public.role_permission_catalog())) then
-    raise exception 'unknown permission %', p_permission;
-  end if;
+  v_right := public.known_rights(jsonb_build_array(p_permission));
   select public.role_rights_in(role_permissions, p_role) into v_now
     from public.workspaces where id = p_workspace_id for no key update;
   return public.base_role_change(p_workspace_id, v_actor.id, p_role,
-    array_remove(v_now, p_permission) || case when p_enabled then array[p_permission] else '{}'::text[] end, p_permission);
+    array_remove(v_now, p_permission) || case when p_enabled then v_right else '{}'::text[] end, p_permission);
 end
 $function$

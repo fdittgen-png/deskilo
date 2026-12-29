@@ -24,7 +24,11 @@ begin
       using errcode = 'DK409', detail = '{"reason": "asker_may_no_longer", "rights": []}';
   end if;
 
+  if not v_own and (v_asked ->> 'role' in ('co_owner', 'admin', 'member')) is not true then
+    raise exception 'unknown role' using errcode = 'DKN02', detail = 'role';
+  end if;
   if v_asked ? 'permission' then
+    perform public.known_rights(jsonb_build_array(v_asked -> 'permission'));
     if (v_asked ->> 'enabled')::boolean and not (v_asked ->> 'permission') = any (public.role_rights_in(v_matrix, v_asked ->> 'role')) then
       perform public.require_rights_handed_on(v_giver.id, array[v_asked ->> 'permission'], true);
     end if;
@@ -32,7 +36,7 @@ begin
     return;
   end if;
 
-  v_after := array(select jsonb_array_elements_text(case when jsonb_typeof(v_asked -> 'after') = 'array' then v_asked -> 'after' else '[]'::jsonb end));
+  v_after := public.known_rights(v_asked -> 'after');
   if v_own then
     select * into v_role from public.workspace_roles r where r.workspace_id = p_event.workspace_id and r.key = v_asked ->> 'role_key';
     if (v_role.id is null) <> (jsonb_typeof(v_asked -> 'before') = 'null')

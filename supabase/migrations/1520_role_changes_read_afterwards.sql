@@ -160,6 +160,51 @@ end
 $fn$;
 
 -- ── 2. what moves ────────────────────────────────────────────────────────
+-- The rights [p_list] names, each once and in the order given; refuses anything but a list of texts.
+create or replace function public.rights_in_form(p_list jsonb)
+returns text[] language plpgsql immutable set search_path = public as $fn$
+begin
+  if p_list is null or jsonb_typeof(p_list) <> 'array' or jsonb_path_exists(p_list, 'strict $[*] ? (@.type() <> "string")') then
+    raise exception 'the rights of a role are a list of names' using errcode = 'DKN02', detail = 'configuration';
+  end if;
+  return array(select x from jsonb_array_elements_text(p_list) with ordinality l(x, n) group by x order by min(n));
+end
+$fn$;
+revoke execute on function public.rights_in_form(jsonb) from public, anon, authenticated;
+
+-- The same for rights a person chose: one this server does not know is refused by name.
+create or replace function public.known_rights(p_list jsonb)
+returns text[] language plpgsql immutable set search_path = public as $fn$
+declare
+  v_rights text[] := public.rights_in_form(p_list);
+  v_unknown text[] := public.rights_beyond(v_rights, public.role_permission_catalog());
+begin
+  if cardinality(v_unknown) > 0 then
+    raise exception 'unknown permission %', v_unknown[1] using errcode = 'DKN02', detail = 'permission';
+  end if;
+  return v_rights;
+end
+$fn$;
+revoke execute on function public.known_rights(jsonb) from public, anon, authenticated;
+
+-- The matrix [p_matrix] of a setup, built again from what it says: a list of rights for each base role it names. A right this
+-- server does not know is left out, since a setup may come from another version; any other form is refused.
+create or replace function public.role_matrix_in_form(p_matrix jsonb)
+returns jsonb language plpgsql immutable set search_path = public as $fn$
+begin
+  if p_matrix is null or jsonb_typeof(p_matrix) <> 'object' then
+    raise exception 'the rights of the roles are a list for each role' using errcode = 'DKN02', detail = 'configuration';
+  end if;
+  if p_matrix - array['co_owner', 'admin', 'member'] <> '{}'::jsonb then
+    raise exception 'unknown role' using errcode = 'DKN02', detail = 'role';
+  end if;
+  return (select coalesce(jsonb_object_agg(r.key, to_jsonb(array(
+            select x from unnest(public.rights_in_form(r.value)) with ordinality l(x, n) where x = any (public.role_permission_catalog()) order by n))), '{}'::jsonb)
+            from jsonb_each(p_matrix) r);
+end
+$fn$;
+revoke execute on function public.role_matrix_in_form(jsonb) from public, anon, authenticated;
+
 -- What the base role [p_role] may do in the matrix [p_matrix]: the list kept for it, or its usual rights where none is kept.
 create or replace function public.role_rights_in(p_matrix jsonb, p_role text)
 returns text[] language sql immutable set search_path = public as $fn$
@@ -255,22 +300,21 @@ returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_actor public.members;
   v_now text[];
+  v_right text[];
 begin
   v_actor := public.my_active_member(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'manageRoles') then
     raise exception 'only role managers may edit permissions' using errcode = 'DKN01';
   end if;
   perform public.require_feature(p_workspace_id, 'roleManagement');
-  if p_role not in ('co_owner', 'admin', 'member') then
+  if p_role is null or p_role not in ('co_owner', 'admin', 'member') then
     raise exception 'unknown role';
   end if;
-  if not (p_permission = any(public.role_permission_catalog())) then
-    raise exception 'unknown permission %', p_permission;
-  end if;
+  v_right := public.known_rights(jsonb_build_array(p_permission));
   select public.role_rights_in(role_permissions, p_role) into v_now
     from public.workspaces where id = p_workspace_id for no key update;
   return public.base_role_change(p_workspace_id, v_actor.id, p_role,
-    array_remove(v_now, p_permission) || case when p_enabled then array[p_permission] else '{}'::text[] end, p_permission);
+    array_remove(v_now, p_permission) || case when p_enabled then v_right else '{}'::text[] end, p_permission);
 end
 $fn$;
 
@@ -279,7 +323,6 @@ create or replace function public.request_matrix_change(p_workspace_id uuid, p_r
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_actor public.members;
-  v_unknown text;
 begin
   v_actor := public.my_active_member(p_workspace_id);
   if not public.has_permission(p_workspace_id, 'manageRoles') then
@@ -287,53 +330,58 @@ begin
   end if;
   perform public.require_feature(p_workspace_id, 'roleManagement');
   -- asked here too, so that a change that waits is one that can be made
-  if p_role not in ('co_owner', 'admin', 'member') then raise exception 'unknown role'; end if;
-  select x into v_unknown from unnest(p_permissions) x where x <> all (public.role_permission_catalog()) limit 1;
-  if v_unknown is not null then raise exception 'unknown permission %', v_unknown; end if;
-  return public.base_role_change(p_workspace_id, v_actor.id, p_role, coalesce(p_permissions, '{}'::text[]));
+  if p_role is null or p_role not in ('co_owner', 'admin', 'member') then raise exception 'unknown role'; end if;
+  return public.base_role_change(p_workspace_id, v_actor.id, p_role, public.known_rights(to_jsonb(coalesce(p_permissions, '{}'::text[]))));
 end
 $fn$;
 
--- What becomes of the matrix [p_current] when the setup carries [p_incoming]: kept when it carries none, else the incoming one,
--- for somebody who manages the roles and may hand on every right that comes with it.
+-- What becomes of the matrix [p_current] when the setup carries [p_incoming]: kept when it carries none, else the incoming one in
+-- its own form, for somebody who manages the roles and may hand on every right that comes with it.
 create or replace function public.guarded_role_permissions(p_workspace_id uuid, p_incoming jsonb, p_current jsonb)
 returns jsonb language plpgsql stable security definer set search_path = public as $fn$
 declare
+  v_next jsonb;
   v_added text[];
 begin
   if p_incoming is null then return p_current; end if;
-  if p_incoming is distinct from p_current then
+  v_next := public.role_matrix_in_form(p_incoming);
+  if v_next is distinct from p_current then
     if auth.uid() is null or not public.has_permission(p_workspace_id, 'manageRoles') then
       raise exception 'only somebody who manages the roles changes what a role may do';
     end if;
     select array_agg(x) into v_added from unnest(array['co_owner', 'admin', 'member']) r,
-      unnest(public.rights_beyond(public.role_rights_in(p_incoming, r), public.role_rights_in(p_current, r))) x;
+      unnest(public.rights_beyond(public.role_rights_in(v_next, r), public.role_rights_in(p_current, r))) x;
     perform public.require_rights_handed_on((public.my_active_member(p_workspace_id)).id, v_added);
   end if;
-  return p_incoming;
+  return v_next;
 end
 $fn$;
 
 -- Brings in the matrix of a setup: one entry for each base role it changes. A role whose change waits for a second person keeps
--- what it had until then.
+-- what it had until then. Answers what did not arrive: a right this server does not know, and the roles that wait.
 create or replace function public.role_matrix_import(p_workspace_id uuid, p_incoming jsonb)
-returns void language plpgsql security definer set search_path = public as $fn$
+returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   v_current jsonb;
   v_next jsonb;
   v_actor uuid;
   v_role text;
+  v_left jsonb;
 begin
   select role_permissions into v_current from public.workspaces where id = p_workspace_id for no key update;
   v_next := public.guarded_role_permissions(p_workspace_id, p_incoming, v_current);
-  if v_next is not distinct from v_current then return; end if;
+  select coalesce(jsonb_agg(jsonb_build_object('entity', 'roles', 'code', 'unknown_here', 'name', x, 'field', r.key) order by r.key, x), '[]'::jsonb) into v_left
+    from jsonb_each(p_incoming) r, unnest(public.rights_beyond(public.rights_in_form(r.value), public.role_permission_catalog())) x;
+  if v_next is not distinct from v_current then return v_left; end if;
   v_actor := (public.my_active_member(p_workspace_id)).id;
   foreach v_role in array array['co_owner', 'admin', 'member'] loop
     if (public.base_role_change(p_workspace_id, v_actor, v_role, public.role_rights_in(v_next, v_role), null, true) ->> 'pending')::boolean then
       v_next := (v_next - v_role) || case when v_current ? v_role then jsonb_build_object(v_role, v_current -> v_role) else '{}'::jsonb end;
+      v_left := v_left || jsonb_build_object('entity', 'roles', 'code', 'waits', 'field', v_role);
     end if;
   end loop;
   update public.workspaces set role_permissions = v_next where id = p_workspace_id;
+  return v_left;
 end
 $fn$;
 revoke execute on function public.role_matrix_import(uuid, jsonb) from public, anon, authenticated;
@@ -396,7 +444,7 @@ create or replace function public.request_workspace_role(
   p_workspace_id uuid, p_key text, p_permissions text[], p_names jsonb default '{}'::jsonb, p_sort_order integer default 0, p_active boolean default true)
 returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
-  v_perm text;
+  v_rights text[];
   v_locale text;
 begin
   if auth.uid() is null or not public.is_owner_of(p_workspace_id) then
@@ -411,11 +459,7 @@ begin
   if p_key in ('owner', 'co_owner', 'admin', 'member') then
     raise exception 'the built-in roles are not redefined here';
   end if;
-  foreach v_perm in array coalesce(p_permissions, '{}'::text[]) loop
-    if not (v_perm = any(public.role_permission_catalog())) then
-      raise exception 'unknown permission %', v_perm;
-    end if;
-  end loop;
+  v_rights := public.known_rights(to_jsonb(coalesce(p_permissions, '{}'::text[])));
   for v_locale in select jsonb_object_keys(coalesce(p_names, '{}'::jsonb)) loop
     if v_locale not in ('en','fr','de','es','it') then
       raise exception 'unsupported locale %', v_locale;
@@ -426,7 +470,7 @@ begin
     end if;
   end loop;
   return public.own_role_change(p_workspace_id, (public.my_active_member(p_workspace_id)).id, p_key,
-    coalesce(p_permissions, '{}'::text[]), coalesce(p_names, '{}'::jsonb), coalesce(p_sort_order, 0), coalesce(p_active, true), false);
+    v_rights, coalesce(p_names, '{}'::jsonb), coalesce(p_sort_order, 0), coalesce(p_active, true), false);
 end
 $fn$;
 revoke execute on function public.request_workspace_role(uuid, text, text[], jsonb, integer, boolean) from public, anon;
@@ -440,37 +484,32 @@ returns uuid language sql security definer set search_path = public as $fn$
 $fn$;
 
 -- Brings in the roles of a setup, for an owner when one of them differs; one entry for each role whose rights change. A mirrored setup
--- puts aside the roles it does not name.
--- restates 0665: 47 of 82 lines change
-create or replace function public.workspace_roles_import(p_workspace_id uuid, p_roles jsonb, p_mode text)
-returns void language plpgsql security definer set search_path = public as $fn$
+-- puts aside the roles it does not name. Answers the roles whose change waits for a second person.
+drop function public.workspace_roles_import(uuid, jsonb, text);
+create function public.workspace_roles_import(p_workspace_id uuid, p_roles jsonb, p_mode text)
+returns jsonb language plpgsql security definer set search_path = public as $fn$
 declare
   e jsonb;
-  v_perm text;
+  v_rights text[];
+  v_left jsonb := '[]';
   v_changes boolean := false;
   v_current public.workspace_roles;
   v_actor uuid;
 begin
-  if p_roles is null then return; end if;
+  if p_roles is null then return v_left; end if;
 
   for e in select jsonb_array_elements(p_roles) loop
     if e->>'key' in ('owner', 'co_owner', 'admin', 'member') then
       raise exception 'the built-in roles are not redefined here';
     end if;
-    for v_perm in select jsonb_array_elements_text(coalesce(e->'permissions', '[]'::jsonb)) loop
-      if not (v_perm = any(public.role_permission_catalog())) then
-        raise exception 'unknown permission %', v_perm;
-      end if;
-    end loop;
+    v_rights := public.known_rights(case when e ? 'permissions' then e->'permissions' else '[]'::jsonb end);
 
     select * into v_current from public.workspace_roles r
      where r.workspace_id = p_workspace_id and r.key = e->>'key';
 
     if not found then
       v_changes := true;
-    elsif v_current.permissions is distinct from
-            coalesce((select array_agg(value)
-                        from jsonb_array_elements_text(e->'permissions')), '{}'::text[])
+    elsif v_current.permissions is distinct from v_rights
        or v_current.names is distinct from coalesce(e->'names', '{}'::jsonb)
        or v_current.sort_order is distinct from coalesce((e->>'sort_order')::int, 0)
        or v_current.active is distinct from coalesce((e->>'active')::boolean, true)
@@ -495,13 +534,16 @@ begin
     raise exception 'only an owner defines the roles of a workspace';
   end if;
 
-  if not v_changes then return; end if;
+  if not v_changes then return v_left; end if;
   v_actor := (public.my_active_member(p_workspace_id)).id;
 
   for e in select jsonb_array_elements(p_roles) loop
-    perform public.own_role_change(p_workspace_id, v_actor, e->>'key',
-      coalesce((select array_agg(value) from jsonb_array_elements_text(e->'permissions')), '{}'::text[]),
-      coalesce(e->'names', '{}'::jsonb), coalesce((e->>'sort_order')::int, 0), coalesce((e->>'active')::boolean, true), true);
+    if (public.own_role_change(p_workspace_id, v_actor, e->>'key',
+          public.known_rights(case when e ? 'permissions' then e->'permissions' else '[]'::jsonb end),
+          coalesce(e->'names', '{}'::jsonb), coalesce((e->>'sort_order')::int, 0), coalesce((e->>'active')::boolean, true), true)
+          ->> 'pending')::boolean then
+      v_left := v_left || jsonb_build_object('entity', 'workspace_roles', 'code', 'waits', 'name', e->>'key');
+    end if;
   end loop;
 
   if p_mode = 'mirror' then
@@ -509,12 +551,16 @@ begin
                       where r.workspace_id = p_workspace_id and r.active and not r.builtin and r.key <> 'personal_data_admin'
                         and not exists (select 1 from jsonb_array_elements(p_roles) x where x.value->>'key' = r.key)
                       order by r.key loop
-      perform public.own_role_change(p_workspace_id, v_actor, v_current.key, v_current.permissions, v_current.names,
-        v_current.sort_order, false, true);
+      if (public.own_role_change(p_workspace_id, v_actor, v_current.key, v_current.permissions, v_current.names,
+            v_current.sort_order, false, true) ->> 'pending')::boolean then
+        v_left := v_left || jsonb_build_object('entity', 'workspace_roles', 'code', 'waits', 'name', v_current.key);
+      end if;
     end loop;
   end if;
+  return v_left;
 end
 $fn$;
+revoke execute on function public.workspace_roles_import(uuid, jsonb, text) from public, anon, authenticated;
 
 -- ── 5. a change that waited ──────────────────────────────────────────────
 -- Makes the change of rights [p_event] somebody else agreed to. It is refused, and stays as it waits, when whoever asked may no
@@ -540,7 +586,11 @@ begin
       using errcode = 'DK409', detail = '{"reason": "asker_may_no_longer", "rights": []}';
   end if;
 
+  if not v_own and (v_asked ->> 'role' in ('co_owner', 'admin', 'member')) is not true then
+    raise exception 'unknown role' using errcode = 'DKN02', detail = 'role';
+  end if;
   if v_asked ? 'permission' then
+    perform public.known_rights(jsonb_build_array(v_asked -> 'permission'));
     if (v_asked ->> 'enabled')::boolean and not (v_asked ->> 'permission') = any (public.role_rights_in(v_matrix, v_asked ->> 'role')) then
       perform public.require_rights_handed_on(v_giver.id, array[v_asked ->> 'permission'], true);
     end if;
@@ -548,7 +598,7 @@ begin
     return;
   end if;
 
-  v_after := array(select jsonb_array_elements_text(case when jsonb_typeof(v_asked -> 'after') = 'array' then v_asked -> 'after' else '[]'::jsonb end));
+  v_after := public.known_rights(v_asked -> 'after');
   if v_own then
     select * into v_role from public.workspace_roles r where r.workspace_id = p_event.workspace_id and r.key = v_asked ->> 'role_key';
     if (v_role.id is null) <> (jsonb_typeof(v_asked -> 'before') = 'null')
@@ -611,8 +661,15 @@ select pg_temp.patch('public.import_workspace_configuration(uuid, jsonb, text)',
   array[$a$    role_permissions = case when v_ws ? 'role_permissions' then public.guarded_role_permissions(p_workspace_id, v_ws->'role_permissions', w.role_permissions) else w.role_permissions end,
 $a$, ''],
   array[$a$  if v_t ? 'workspace_roles' then
-$a$, $a$  if v_ws ? 'role_permissions' then perform public.role_matrix_import(p_workspace_id, v_ws->'role_permissions'); end if;
+    perform public.workspace_roles_import(
+      p_workspace_id, v_t->'workspace_roles', p_mode);
+  end if;
+$a$, $a$  if v_ws ? 'role_permissions' then
+    v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.role_matrix_import(p_workspace_id, v_ws->'role_permissions'));
+  end if;
   if v_t ? 'workspace_roles' then
+    v_fence := jsonb_set(v_fence, '{refused}', (v_fence->'refused') || public.workspace_roles_import(p_workspace_id, v_t->'workspace_roles', p_mode));
+  end if;
 $a$]]);
 
 -- ── 6. nobody writes the rights by hand ──────────────────────────────────
@@ -657,5 +714,26 @@ begin
   return new;
 end
 $fn$;
+
+-- ── 7. the matrix has one form ───────────────────────────────────────────
+-- A list of names for each base role that has one of its own. A matrix kept in another form is written as the rights it was read
+-- as, so nobody's rights move: the names of an object, a single text as the one name it is, and nothing for anything else.
+update public.workspaces w
+   set role_permissions = (
+         select coalesce(jsonb_object_agg(r, case jsonb_typeof(w.role_permissions -> r)
+                  when 'array' then (select coalesce(jsonb_agg(x), '[]'::jsonb) from jsonb_array_elements(w.role_permissions -> r) x where jsonb_typeof(x) = 'string')
+                  when 'object' then (select coalesce(jsonb_agg(k), '[]'::jsonb) from jsonb_object_keys(w.role_permissions -> r) k)
+                  when 'string' then jsonb_build_array(w.role_permissions -> r)
+                  else '[]'::jsonb end), '{}'::jsonb)
+           from unnest(array['co_owner', 'admin', 'member']) r where w.role_permissions ? r)
+ where jsonb_typeof(w.role_permissions) <> 'object'
+    or w.role_permissions - array['co_owner', 'admin', 'member'] <> '{}'::jsonb
+    or jsonb_path_exists(w.role_permissions, 'strict $.* ? (@.type() <> "array")')
+    or jsonb_path_exists(w.role_permissions, 'strict $.*[*] ? (@.type() <> "string")', '{}', true);
+alter table public.workspaces add constraint workspaces_role_permissions_form check (
+  jsonb_typeof(role_permissions) = 'object'
+  and role_permissions - array['co_owner', 'admin', 'member'] = '{}'::jsonb
+  and not jsonb_path_exists(role_permissions, 'strict $.* ? (@.type() <> "array")')
+  and not coalesce(jsonb_path_exists(role_permissions, 'strict $.*[*] ? (@.type() <> "string")', '{}', true), true));
 
 select public.set_deskilo_schema_version(1520);

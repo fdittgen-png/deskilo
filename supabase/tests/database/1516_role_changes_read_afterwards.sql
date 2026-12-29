@@ -4,7 +4,7 @@
 -- holds can be handed on, taking away is free, one change leaves one entry with before and after, and where the business asks
 -- for a second person nothing changes until they agree, and nothing that moved meanwhile is overwritten.
 begin;
-select plan(99);
+select plan(152);
 
 -- a1 the owner, a2 a co-owner, a3 manages the roles without owning, a4 a member, a5 the administrator who decides
 insert into auth.users(id,instance_id,aud,role,email,encrypted_password,email_confirmed_at,created_at,updated_at)
@@ -257,6 +257,97 @@ select is((pg_temp.does('a1', format('select public.request_workspace_role(%L, '
           || ' ' || pg_temp.readers_are(lost), 'true Guests viewCalendar,issueInvoices', 'another name is there at once, the rights wait') from more;
 select is(pg_temp.does('a1', pg_temp.way('setup', born, 'viewFinances', true)) || ' ' || pg_temp.story('setup', born), 'done may applied',
   'a business that is being created waits for nobody') from more;
+
+-- ── the matrix is taken only in its own form ──
+create temp table form as select pg_temp.business() as ws, pg_temp.business(true) as later;
+create temp table shapes(n int, says text, value jsonb) on commit drop;
+insert into shapes values (1, 'an object', '{"viewFinances": true}'), (2, 'a text', '"viewFinances"'), (3, 'a list in a list', '[["viewFinances"]]'),
+  (4, 'a number', '5'), (5, 'null', 'null'), (6, 'a list with a number', '["viewCalendar", 5]'), (7, 'a list with an object', '[{"viewFinances": true}]');
+create function pg_temp.brings(p_ws uuid, p_configuration jsonb) returns text language sql as $$
+  select format('select public.import_workspace_configuration(%L, %L, ''merge'') -> ''refused''', p_ws, p_configuration);
+$$;
+-- what is kept for the roles of [p_ws], and whether its member may see the money of the business
+create function pg_temp.kept(p_ws uuid) returns text language sql as $$
+  select concat_ws(' ', (select role_permissions::text from public.workspaces where id = p_ws),
+    (select permissions::text from public.workspace_roles where workspace_id = p_ws and key = 'readers'),
+    public.member_has_permission(pg_temp.member(p_ws, 'a4'), 'viewFinances'), pg_temp.entries(p_ws));
+$$;
+create temp table unmoved as select pg_temp.kept(ws) as ws, pg_temp.kept(later) as later from form;
+select is(left(pg_temp.does('a1', pg_temp.brings(f.ws, jsonb_build_object('workspace', jsonb_build_object('role_permissions', jsonb_build_object('member', value))))), 7)
+          || ' ' || pg_temp.kept(f.ws), 'refused ' || u.ws, 'setup, a role: ' || says) from shapes, form f, unmoved u order by n;
+select is(left(pg_temp.does('a1', pg_temp.brings(f.ws, jsonb_build_object('workspace', jsonb_build_object('role_permissions', value)))), 7)
+          || ' ' || pg_temp.kept(f.ws), 'refused ' || u.ws, 'setup, the matrix: ' || says) from shapes, form f, unmoved u where n in (1, 2, 3, 4, 5) order by n;
+select is(left(pg_temp.does('a1', pg_temp.brings(f.ws, jsonb_build_object('tables', jsonb_build_object('workspace_roles', jsonb_build_array(
+            jsonb_build_object('key', 'readers', 'names', '{"en": "Readers"}'::jsonb, 'sort_order', 2, 'permissions', value)))))), 7)
+          || ' ' || pg_temp.kept(f.ws), 'refused ' || u.ws, 'import: ' || says) from shapes, form f, unmoved u order by n;
+select is(left(pg_temp.does('a1', format(c.sql_, f.ws)), 7) || ' ' || pg_temp.kept(f.ws), 'refused ' || u.ws, c.says) from form f, unmoved u, (values
+  (1, 'list: a list in a list', 'select public.request_matrix_change(%L, ''member'', array[array[''viewFinances'']])'),
+  (2, 'list: null among the rights', 'select public.request_matrix_change(%L, ''member'', array[''viewFinances'', null])'),
+  (3, 'list: an unknown right', 'select public.request_matrix_change(%L, ''member'', array[''unheardOf''])'),
+  (4, 'list: an unknown role', 'select public.request_matrix_change(%L, ''nobody'', array[''viewFinances''])'),
+  (5, 'list: no role', 'select public.request_matrix_change(%L, null, array[''viewFinances''])'),
+  (6, 'switch: no right', 'select public.request_matrix_permission(%L, ''member'', null, true)'),
+  (7, 'switch: no role', 'select public.request_matrix_permission(%L, null, ''viewFinances'', true)'),
+  (8, 'page: a list in a list', 'select public.set_workspace_role(%L, ''readers'', array[array[''viewFinances'']], ''{"en": "Readers"}'', 2, true)'),
+  (9, 'page: null among the rights', 'select public.set_workspace_role(%L, ''readers'', array[''viewFinances'', null], ''{"en": "Readers"}'', 2, true)'),
+  (10, 'page: an unknown right', 'select public.set_workspace_role(%L, ''readers'', array[''unheardOf''], ''{"en": "Readers"}'', 2, true)')) c(n, says, sql_) order by c.n;
+select is(left(pg_temp.does('a1', pg_temp.brings(f.ws, '{"tables": {"workspace_roles": [{"key": "readers", "permissions": ["unheardOf"]}]}}')), 7)
+          || ' ' || pg_temp.kept(f.ws), 'refused ' || u.ws, 'import: an unknown right') from form f, unmoved u;
+select is(left(pg_temp.does('a1', pg_temp.brings(f.ws, '{"workspace": {"role_permissions": {"member": ["viewMyMoney"], "nobody": ["viewFinances"]}}}')), 7)
+          || ' ' || pg_temp.kept(f.ws), 'refused ' || u.ws, 'setup: an unknown role') from form f, unmoved u;
+-- a request that waits is read the same way when somebody agrees
+create function pg_temp.agreed(p_ws uuid, p_payload jsonb) returns text language plpgsql as $$
+declare v uuid;
+begin
+  insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
+  values (p_ws, 'matrix_change', 'submitted', pg_temp.member(p_ws, 'a1'), pg_temp.member(p_ws, 'a1'), p_payload, 'pending') returning id into v;
+  p_payload := to_jsonb(left(pg_temp.does('a5', format('select ''done'' from (select public.respond_to_event(%L, true)) x', v)), 7));
+  delete from public.event_decisions where event_id = v;
+  delete from public.events where id = v;
+  return p_payload #>> '{}';
+end;
+$$;
+select is(pg_temp.agreed(f.later, jsonb_build_object('role', 'member', 'after', value)) || ' ' || pg_temp.kept(f.later), 'refused ' || u.later, 'agreed: ' || says)
+  from shapes, form f, unmoved u order by n;
+select is(pg_temp.agreed(f.later, c.payload) || ' ' || pg_temp.kept(f.later), 'refused ' || u.later, c.says) from form f, unmoved u, (values
+  (1, 'agreed: an unknown role', '{"role": "nobody", "after": ["viewFinances"]}'::jsonb),
+  (2, 'agreed: an unknown right', '{"role": "member", "after": ["unheardOf"]}'),
+  (3, 'agreed, a role of the business: an object', '{"role_key": "readers", "before": ["issueInvoices", "viewCalendar"], "active_before": true, "active_after": true, "after": {"viewFinances": true}}')) c(n, says, payload) order by c.n;
+-- a setup of another version may know a right this server does not: it is left out and named, the rest arrives
+select is(pg_temp.does('a1', pg_temp.brings(ws, '{"workspace": {"role_permissions": {"member": ["viewStock", "unheardOf", "viewStock"], "admin": ["manageMembers"]}}}'))::jsonb,
+  '[{"entity": "roles", "code": "unknown_here", "name": "unheardOf", "field": "member"}]'::jsonb, 'setup: a right this server does not know is left out and named') from form;
+select is((select role_permissions from public.workspaces where id = ws), '{"member": ["viewStock"], "admin": ["manageMembers"]}'::jsonb,
+  'what is kept is what was judged, each right once') from form;
+select throws_ok(format($$update public.workspaces set role_permissions = %L where id = %L$$, v, ws), '23514', null, 'the table keeps the matrix in its own form only: ' || v)
+  from form, unnest(array['[]', '{"member": {"viewFinances": true}}', '{"member": "viewFinances"}', '{"member": [5]}', '{"nobody": []}']) v;
+
+-- ── a matrix kept in another form is written as the rights it was read as ──
+create temp table old_forms as select n, v, pg_temp.business() as ws, null::text as read
+  from (values (1, '{"member": {"viewFinances": true}, "admin": "viewStock"}'::jsonb), (2, '{"member": [5, "viewStock"], "admin": null, "nobody": ["viewStock"]}'), (3, '"admin"'), (4, '[]')) o(n, v);
+alter table public.workspaces drop constraint workspaces_role_permissions_form;
+update public.workspaces w set role_permissions = o.v from old_forms o where w.id = o.ws;
+create function pg_temp.read_as(p_ws uuid) returns text language sql as $$
+  select string_agg(m.user_id || ' ' || p, ',' order by m.user_id, p collate "C") from public.members m, unnest(public.role_permission_catalog()) p
+   where m.workspace_id = p_ws and public.member_has_permission(m.id, p);
+$$;
+update old_forms set read = pg_temp.read_as(ws);
+-- BEGIN UPGRADE 1520
+update public.workspaces w
+   set role_permissions = (
+         select coalesce(jsonb_object_agg(r, case jsonb_typeof(w.role_permissions -> r)
+                  when 'array' then (select coalesce(jsonb_agg(x), '[]'::jsonb) from jsonb_array_elements(w.role_permissions -> r) x where jsonb_typeof(x) = 'string')
+                  when 'object' then (select coalesce(jsonb_agg(k), '[]'::jsonb) from jsonb_object_keys(w.role_permissions -> r) k)
+                  when 'string' then jsonb_build_array(w.role_permissions -> r)
+                  else '[]'::jsonb end), '{}'::jsonb)
+           from unnest(array['co_owner', 'admin', 'member']) r where w.role_permissions ? r)
+ where jsonb_typeof(w.role_permissions) <> 'object'
+    or w.role_permissions - array['co_owner', 'admin', 'member'] <> '{}'::jsonb
+    or jsonb_path_exists(w.role_permissions, 'strict $.* ? (@.type() <> "array")')
+    or jsonb_path_exists(w.role_permissions, 'strict $.*[*] ? (@.type() <> "string")', '{}', true);
+-- END UPGRADE
+select is(pg_temp.read_as(ws), read, 'nobody may do more or less than before: ' || v::text) from old_forms order by n;
+select is(array(select role_permissions::text from public.workspaces w join old_forms o on o.ws = w.id order by n),
+  array['{"admin": ["viewStock"], "member": ["viewFinances"]}', '{"admin": [], "member": ["viewStock"]}', '{"admin": []}', '{}'], 'and every matrix has its own form');
 
 -- ── who may give which role is answered as before ──
 create function pg_temp.gave(p_giver uuid, p_role public.workspace_roles) returns boolean language plpgsql as $$
