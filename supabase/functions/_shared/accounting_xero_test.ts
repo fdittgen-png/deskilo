@@ -26,6 +26,7 @@ import {
 import { type Posting, type PostingParty, postingSha256, postingsOf } from "./accounting_postings.ts";
 import { CONNECTIONS_URL, IDEMPOTENCY_KEY_LENGTH, signedInTenant, xeroAccounting } from "./accounting_xero.ts";
 import { asFetch } from "./testing/as_fetch.ts";
+import { receiptOn, tillDay, tillPayments, tillWithoutCustomer } from "./testing/till_entries.ts";
 
 /** The rules of `record_accounting_delivery` the kit relies on. */
 class Log implements DeliveryStore {
@@ -81,6 +82,8 @@ const ACCOUNTS: Row[] = [
   { AccountID: "a-820", Code: "820", Class: "LIABILITY", Type: "CURRLIAB", Status: "ACTIVE" },
   { AccountID: "a-835", Code: "835", Class: "LIABILITY", Type: "CURRLIAB", Status: "ACTIVE" },
   { AccountID: "a-480", Code: "480", Class: "EXPENSE", Type: "EXPENSE", Status: "ACTIVE" },
+  { AccountID: "a-095", Code: "095", Class: "ASSET", Type: "CURRENT", Status: "ACTIVE", EnablePaymentsToAccount: true },
+  { AccountID: "a-096", Code: "096", Class: "ASSET", Type: "CURRENT", Status: "ACTIVE" },
 ];
 
 /** A Xero organisation keeping what it is sent, answering a repeated
@@ -559,4 +562,55 @@ Deno.test("an acknowledged document with another content is refused by the log",
   }
   assertEquals(code, "23514");
   assertEquals(x.held.Invoices.length, 1);
+});
+
+/** The mappings with the accounts of the till: the drawer and the provider
+ * take payments in this organisation, the card receipts do not. */
+const tillMaps: AccountingMap[] = [
+  ...maps,
+  { kind: "account", key: "cash", remoteId: "", remoteCode: "095" },
+  { kind: "account", key: "card_receipts", remoteId: "", remoteCode: "096" },
+  { kind: "account", key: "clearing:stripe", remoteId: "", remoteCode: "095" },
+  { kind: "account", key: "cash_difference", remoteId: "", remoteCode: "480" },
+  { kind: "account", key: "vat_output:standard", remoteId: "", remoteCode: "820" },
+];
+const errorOf = (log: Log) => [...log.rows.values()].map((r) => r.error).join(" | ");
+
+Deno.test("money on one account other than the bank reaches the Xero account of its role, whole", async () => {
+  for (const key of ["cash", "clearing:stripe"]) {
+    const x = organisation();
+    const log = new Log();
+    assertEquals((await run(x, log, [year[0], receiptOn(year[0], { [key]: 6000 })], { maps: tillMaps })).statuses, ["acknowledged", "acknowledged"], errorOf(log));
+    assertEquals([(x.held.Payments[0].Account as Row).Code, x.held.Payments[0].Amount], ["095", 60]);
+  }
+});
+
+Deno.test("a payment Xero cannot hold as one is not sent, and says why and what to do", async () => {
+  for (
+    const [money, why, useMaps] of [
+      [{ cash: 3000, card_receipts: 2000 }, "cash 30.00, card_receipts 20.00", tillMaps],
+      // The reason stands there at once, not a missing account first.
+      [{ cash: 3000, card_receipts: 2000 }, "cash 30.00, card_receipts 20.00", maps],
+      [{ card_receipts: 6000 }, "Xero takes no payment on it", tillMaps],
+    ] as [Record<string, number>, string, AccountingMap[]][]
+  ) {
+    const x = organisation();
+    const log = new Log();
+    await run(x, log, [year[0]], { maps: tillMaps });
+    const before = writes(x).length;
+    assertEquals((await run(x, log, [receiptOn(year[0], money)], { maps: useMaps })).statuses, ["failed"]);
+    assertEquals(writes(x).length, before);
+    assert(errorOf(log).includes(why), errorOf(log));
+    assert(errorOf(log).includes("Enter this payment in Xero by hand"), errorOf(log));
+  }
+});
+
+Deno.test("every entry of the till is a balanced journal in Xero", async () => {
+  const x = organisation();
+  const log = new Log();
+  const till = [tillDay("GBP"), ...tillWithoutCustomer("GBP"), ...tillPayments(year[0])];
+  assertEquals((await run(x, log, till, { maps: tillMaps })).statuses, till.map(() => "acknowledged"), errorOf(log));
+  for (const j of x.held.ManualJournals) {
+    assertEquals((j.JournalLines as Row[]).reduce((sum, l) => sum + cents(l.LineAmount), 0), 0);
+  }
 });

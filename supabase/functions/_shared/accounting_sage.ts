@@ -17,7 +17,9 @@
 //   * a receipt as a `contact_payment` (CUSTOMER_RECEIPT) allocated to the
 //     invoice of its number, a refund as one (CUSTOMER_REFUND) allocated to
 //     the credit note of its number, both on the bank account of the ledger
-//     account the bank role is mapped to; the document allocated to is
+//     account the role of its money is mapped to (the bank, the drawer, the
+//     card receipts, a provider); money on several accounts is not one
+//     payment and is refused with its amounts; the document allocated to is
 //     looked up first, and a missing one creates nothing, not even a
 //     contact;
 //   * every other event (write-off, purchases, a member's receipt and its
@@ -57,6 +59,9 @@ import { type AccountingMap, type CreateOutcome, DETAIL_LENGTH, type MapNeed, ty
 import {
   accountNeeds,
   type AdapterContext,
+  enterPaymentByHand,
+  paymentMoney,
+  paymentNeeds,
   type Posting,
   type PostingAdapter,
   type PostingLine,
@@ -246,10 +251,12 @@ function problemOfPosting(p: Posting, maps: AccountingMap[], business: Business)
     return "deferred tax (vat_pending): a document taxed on its tax point is not delivered to Sage";
   }
   const entity = entityOf(p.kind);
+  const money = entity === "ContactPayment" ? paymentMoney(p, "Sage") : null;
+  if (money && "refused" in money) return money.refused;
   const accountKeys = entity === "SalesInvoice" || entity === "SalesCreditNote"
     ? revenueLines(p).map(roleKey)
-    : entity === "ContactPayment"
-    ? [ROLE.bank]
+    : money
+    ? [money.key]
     : p.lines.map(roleKey);
   for (const key of new Set(accountKeys)) {
     if (!ledgerOf(business, maps, key)) return `account ${key}: not a ledger account of this Sage business`;
@@ -262,10 +269,10 @@ function problemOfPosting(p: Posting, maps: AccountingMap[], business: Business)
     const orphan = p.lines.find((l) => isTax(l) && amountOf(l) > 0 && !groups.has(l.qualifier));
     if (orphan) return `the tax of ${roleKey(orphan)} has no sale line of its rate group`;
   }
-  if (entity === "ContactPayment") {
-    const ledger = ledgerOf(business, maps, ROLE.bank)!;
+  if (money) {
+    const ledger = ledgerOf(business, maps, money.key)!;
     if (!business.bankAccounts.some((b) => idOf(b.ledger_account) === ledger.id)) {
-      return `account ${ROLE.bank}: ledger account ${ledger.nominal_code ?? ledger.id} is no bank account of this Sage business`;
+      return `account ${money.key}: ledger account ${ledger.nominal_code ?? ledger.id} is no bank account of this Sage business. ${enterPaymentByHand("Sage")}`;
     }
   }
   return null;
@@ -533,6 +540,8 @@ export function sageAccounting(ctx: AdapterContext): PostingAdapter {
   }
 
   async function createPayment(p: Posting, key: string, party: PostingParty | undefined, maps: AccountingMap[]) {
+    const money = paymentMoney(p, "Sage");
+    if ("refused" in money) return refused(money.refused);
     const refund = p.kind === "refund";
     // The document allocated to first: a payment that cannot be allocated
     // creates nothing.
@@ -543,9 +552,8 @@ export function sageAccounting(ctx: AdapterContext): PostingAdapter {
     const known = await findContact(party);
     if (typeof known !== "string") return known.failure;
     if (known !== contact) return refused(`Sage holds ${p.documentNumber} for another contact than ${party?.number ?? "this one"}`);
-    const ledger = ledgerOf(business!, maps, ROLE.bank)!;
+    const ledger = ledgerOf(business!, maps, money.key)!;
     const bank = business!.bankAccounts.find((b) => idOf(b.ledger_account) === ledger.id)!;
-    const amount = p.lines.filter((l) => l.role === ROLE.bank).reduce((s, l) => s + amountOf(l), 0);
     const sent = await sage("contact_payments", {
       method: "POST",
       body: JSON.stringify({
@@ -554,9 +562,9 @@ export function sageAccounting(ctx: AdapterContext): PostingAdapter {
           contact_id: contact,
           bank_account_id: bank.id,
           date: p.date,
-          total_amount: major(amount, p.currency),
+          total_amount: major(money.cents, p.currency),
           reference: `${NOTE_PREFIX}${key}`,
-          allocated_artefacts: [{ artefact_id: artefact.id, amount: major(amount, p.currency) }],
+          allocated_artefacts: [{ artefact_id: artefact.id, amount: major(money.cents, p.currency) }],
         },
       }),
     });
@@ -639,7 +647,7 @@ export function sageAccounting(ctx: AdapterContext): PostingAdapter {
           ];
         }
         case "ContactPayment":
-          return [{ kind: "account" as const, key: ROLE.bank }];
+          return paymentNeeds(p, "Sage");
         case "Journal":
           return accountNeeds(p);
       }

@@ -313,6 +313,12 @@ export type ServiceDb = {
   rpc: (fn: string, args: Record<string, unknown>) => PromiseLike<{ data: unknown; error: unknown }>;
 };
 
+/** What this kit tells the log about itself with every record, beside the
+ * remote document: it sends a payment whole to the one account its money lies
+ * on, or not at all. A log that knows the word hands an entry whose money is
+ * not on the bank only to a kit that says it; one that does not ignores it. */
+export const KIT_SENDS = { payment_accounts: true } as const;
+
 /** The store over `record_accounting_delivery`. A refused record throws:
  * a delivery that cannot be recorded is never sent. [inFlightSeconds] is
  * the longest a run holding a delivery can still be working (the
@@ -332,8 +338,8 @@ export function databaseStore(db: ServiceDb, options: { inFlightSeconds?: number
         p_payload_sha256: job.payloadSha256,
         p_status: status,
         p_remote: remote
-          ? { id: remote.id, number: remote.number ?? "", version: remote.version ?? "", state: remote.state ?? "" }
-          : {},
+          ? { ...KIT_SENDS, id: remote.id, number: remote.number ?? "", version: remote.version ?? "", state: remote.state ?? "" }
+          : { ...KIT_SENDS },
         p_error: error ?? "",
         p_in_flight_seconds: options.inFlightSeconds ?? 0,
       });

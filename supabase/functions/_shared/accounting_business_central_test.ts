@@ -27,6 +27,7 @@ import {
 import { type Posting, type PostingParty, postingSha256 } from "./accounting_postings.ts";
 import { businessCentral, EXTERNAL_NUMBER_LENGTH, PARTY_NUMBER_LENGTH } from "./accounting_business_central.ts";
 import { asFetch } from "./testing/as_fetch.ts";
+import { receiptOn, tillDay, tillPayments, tillWithoutCustomer } from "./testing/till_entries.ts";
 
 /** The rules of `record_accounting_delivery` the kit relies on, with the
  * remote id and version a `sent` draft leaves. */
@@ -108,7 +109,7 @@ function company(
     generalLedgerEntries: [],
   };
   const calls: { method: string; path: string; headers: Record<string, string>; body?: unknown }[] = [];
-  const st: { writes: number; limitAfter?: number; postAnswer: string } = {
+  const st: { writes: number; limitAfter?: number; postAnswer: string; unreadableJournal?: string; postAfterNextRead?: boolean } = {
     writes: 0,
     limitAfter: opts.limitAfter,
     postAnswer: opts.postAnswer ?? "posted",
@@ -164,6 +165,14 @@ function company(
     return done;
   };
   const companyPath = `companies(${opts.companyId ?? COMPANY})`;
+  /** Posts every waiting payment, as the journal's post does. */
+  const postPayments = () => {
+    for (const pay of held.customerPayments.splice(0)) {
+      const amount = -cents(pay.amount);
+      settle(pay.appliesToInvoiceId, amount);
+      ledger(String(pay.documentNumber), [{ account: "1200", amount }, { account: "1400", amount: -amount }]);
+    }
+  };
   const fetcher = asFetch((input: string | URL | Request, init?: RequestInit) => {
     const url = new URL(String(input));
     const method = init?.method ?? "GET";
@@ -194,19 +203,37 @@ function company(
       return Response.json({ responses: answers });
     }
     if (!path.startsWith(companyPath)) return problem(404, "BadRequest_ResourceNotFound", "Resource not found");
-    const rest = path.slice(companyPath.length).replace(/^\//, "");
+    // The payment journals of the played company answer alike, each its own lines.
+    const payJournal = /\((pay-\w+)\)/.exec(path)?.[1];
+    const rest = path.slice(companyPath.length).replace(/^\//, "").replace(/\(pay-(ka|st)\)/, "(pay-bq)");
+    if (method === "GET" && st.postAfterNextRead && (rest === "generalLedgerEntries" || rest.endsWith("/customerPayments"))) {
+      // This read answers what stood there; then a person posts the journal.
+      st.postAfterNextRead = false;
+      const seen = rest === "generalLedgerEntries"
+        ? held.generalLedgerEntries
+        : held.customerPayments.filter((r) => (r.journal ?? "pay-bq") === payJournal);
+      const answer = list(where(seen, url));
+      postPayments();
+      return answer;
+    }
     if (method === "GET") {
       if (rest === "") return Response.json({ id: COMPANY, name: "CRONUS" });
       if (rest === "companyInformation") {
         return list([{ countryRegionCode: opts.country ?? "DE", currencyCode: LOCAL_CURRENCY[opts.country ?? "DE"] }]);
       }
       if (rest === "accounts") {
-        return list(["8400", "8300", "1400", "6930", "4970", "1200"].map((n) => ({ id: `acc-${n}`, number: n, blocked: false, accountType: "Posting" })));
+        return list(["8400", "8300", "1400", "6930", "4970", "1200", "1000", "1460", "1361", "1776", "2300"].map((n) => ({ id: `acc-${n}`, number: n, blocked: false, accountType: "Posting" })));
       }
       if (rest === "bankAccounts") return list([{ id: "bank-1", number: "B010" }]);
       if (rest === "taxGroups") return list(Object.keys(RATES).map((code) => ({ id: `tax-${code}`, code })));
       if (rest === "journals") return list([{ id: "jnl-od", code: opts.journalCodes?.other ?? "OD" }, { id: "jnl-bq", code: opts.journalCodes?.bank ?? "BQ" }]);
-      if (rest === "customerPaymentJournals") return list([{ id: "pay-bq", code: opts.journalCodes?.bank ?? "BQ" }]);
+      if (rest === "customerPaymentJournals") {
+        return list([
+          { id: "pay-bq", code: opts.journalCodes?.bank ?? "BQ", balancingAccountNumber: "B010" },
+          { id: "pay-ka", code: "KA", balancingAccountNumber: "1000" },
+          { id: "pay-st", code: "ST", balancingAccountNumber: "1361" },
+        ]);
+      }
       if (rest === "customers" || rest === "vendors" || rest === "generalLedgerEntries") return list(where(held[rest], url));
       if (rest === "salesInvoices" || rest === "salesCreditMemos") return list(where(held[rest], url));
       const one = /^(salesInvoices|salesCreditMemos)\((.+)\)$/.exec(rest);
@@ -214,7 +241,12 @@ function company(
         const doc = held[one[1]].find((d) => d.id === one[2]);
         return doc ? Response.json(doc) : problem(404, "BadRequest_NotFound", "not found");
       }
-      if (rest === "customerPaymentJournals(pay-bq)/customerPayments") return list(where(held.customerPayments, url));
+      if (rest === "customerPaymentJournals(pay-bq)/customerPayments" && st.unreadableJournal === payJournal) {
+        return problem(500, "Internal", "the journal could not be read");
+      }
+      if (rest === "customerPaymentJournals(pay-bq)/customerPayments") {
+        return list(where(held.customerPayments.filter((r) => (r.journal ?? "pay-bq") === payJournal), url));
+      }
       if (rest === "journals(jnl-od)/journalLines" || rest === "journals(jnl-bq)/journalLines") {
         return list(where(held.journalLines, url));
       }
@@ -241,11 +273,7 @@ function company(
       return new Response(null, { status: 204 });
     }
     if (rest === "customerPaymentJournals(pay-bq)/Microsoft.NAV.post") {
-      for (const pay of held.customerPayments.splice(0)) {
-        const amount = -cents(pay.amount);
-        settle(pay.appliesToInvoiceId, amount);
-        ledger(String(pay.documentNumber), [{ account: "1200", amount }, { account: "1400", amount: -amount }]);
-      }
+      postPayments();
       write();
       return new Response(null, { status: 204 });
     }
@@ -281,7 +309,7 @@ function company(
     }
     if (rest === "customerPaymentJournals(pay-bq)/customerPayments") {
       const row = { ...body, id: id(), "@odata.etag": etag() };
-      held.customerPayments.push(row);
+      held.customerPayments.push({ ...row, journal: payJournal });
       write();
       return Response.json(row, { status: 201 });
     }
@@ -655,4 +683,143 @@ Deno.test("with no journals set the standard codes are looked up, and a business
   const result = await run(s, log, [invoice, writeOff], { journals: ownJournals });
   assertEquals(result.statuses, ["acknowledged", "failed"]);
   assert(errorOf(log).includes("Business Central holds no general journal DIV"), errorOf(log));
+});
+
+/** The mappings with the accounts of the till: the drawer and the provider
+ * have a customer payment journal of their own, the card receipts have none. */
+const tillMaps: AccountingMap[] = [
+  ...maps,
+  { kind: "account", key: "cash", remoteId: "", remoteCode: "1000" },
+  { kind: "account", key: "card_receipts", remoteId: "", remoteCode: "1460" },
+  { kind: "account", key: "clearing:stripe", remoteId: "", remoteCode: "1361" },
+  { kind: "account", key: "cash_difference", remoteId: "", remoteCode: "2300" },
+  { kind: "account", key: "vat_output:standard", remoteId: "", remoteCode: "1776" },
+];
+
+Deno.test("money on one account other than the bank goes through the payment journal of that account, whole", async () => {
+  for (const [key, journal] of [["cash", "pay-ka"], ["clearing:stripe", "pay-st"]]) {
+    const s = company();
+    const log = new Log();
+    const paid = receiptOn(invoice, { [key]: 6000 });
+    assertEquals((await run(s, log, [invoice, paid], { maps: tillMaps })).statuses, ["acknowledged", "acknowledged"], errorOf(log));
+    const sent = writes(s).filter((c) => c.path.includes("/customerPaymentJournals("));
+    assertEquals(sent.map((c) => c.path.includes(`(${journal})`)), [true, true]);
+    assertEquals((sent[0].body as Row).amount, -60);
+  }
+});
+
+Deno.test("a payment Business Central cannot hold as one is not sent, and says why and what to do", async () => {
+  for (
+    const [money, why] of [
+      [{ cash: 3000, card_receipts: 2000 }, "cash 30.00, card_receipts 20.00"],
+      [{ bank: 1000, "clearing:stripe": 5000 }, "bank 10.00, clearing:stripe 50.00"],
+      [{ card_receipts: 6000 }, "no customer payment journal of this company balances to account 1460"],
+    ] as [Record<string, number>, string][]
+  ) {
+    const s = company();
+    const log = new Log();
+    await run(s, log, [invoice], { maps: tillMaps });
+    const before = writes(s).length;
+    for (const _ of [1, 2]) {
+      assertEquals((await run(s, log, [receiptOn(invoice, money)], { maps: tillMaps })).statuses, ["failed"]);
+      assertEquals(writes(s).length, before);
+      assert(errorOf(log).includes(why), errorOf(log));
+      assert(errorOf(log).includes("Enter this payment in Business Central by hand"), errorOf(log));
+    }
+  }
+});
+
+Deno.test("a payment in cash without an account in Business Central is held back, never sent as 0.00", async () => {
+  const s = company();
+  const log = new Log();
+  await run(s, log, [invoice]);
+  const before = writes(s).length;
+  assertEquals((await run(s, log, [receiptOn(invoice, { cash: 6000 })])).statuses, ["blocked"]);
+  assertEquals(writes(s).length, before);
+  assert(errorOf(log).includes("unmapped: account cash"), errorOf(log));
+});
+
+Deno.test("an entry of the till is a balanced journal, and one that owes an unnamed customer is refused with what to do", async () => {
+  const s = company();
+  const log = new Log();
+  const [paid, back] = tillPayments(invoice);
+  assertEquals((await run(s, log, [invoice, tillDay("EUR"), paid, back], { maps: tillMaps })).statuses, Array(4).fill("acknowledged"), errorOf(log));
+  const before = writes(s).length;
+  for (const p of tillWithoutCustomer("EUR")) {
+    const own = new Log();
+    // No party stands behind a document of the till.
+    const adapterParty = { kind: "", number: "", name: "" };
+    assertEquals((await run(s, own, [p], { maps: tillMaps, party: adapterParty })).statuses, ["failed"]);
+    assert(errorOf(own).includes("the till names no customer"), errorOf(own));
+    assert(errorOf(own).includes("Enter it in Business Central by hand"), errorOf(own));
+  }
+  assertEquals(writes(s).length, before);
+});
+
+Deno.test("a payment lying in the bank's journal from before is not entered a second time in the drawer's", async () => {
+  // Writes: the customer, the invoice, its post, then the payment whose
+  // answer is lost: the fourth. Its draft stays in the bank's journal.
+  const s = company({ loseWrite: 4 });
+  const log = new Log();
+  assertEquals((await run(s, log, [invoice, receiptOn(invoice, { bank: 6000 })], { maps: tillMaps })).statuses, ["acknowledged", "conflict"]);
+  assertEquals(s.held.customerPayments.length, 1);
+  // Since then the books say the money came into the drawer.
+  assertEquals((await run(s, log, [receiptOn(invoice, { cash: 6000 })], { maps: tillMaps })).statuses, ["conflict"]);
+  assertEquals(s.held.customerPayments.length, 1);
+  assert(errorOf(log).includes("the customer payment journal BQ already holds it"), errorOf(log));
+});
+
+/** [tillMaps] with the drawer mapped to the account [number] since. */
+const drawerOn = (number: string) => tillMaps.map((m) => m.key === "cash" ? { ...m, remoteCode: number } : m);
+
+Deno.test("a payment still waiting in the journal of the account mapped before is not entered a second time", async () => {
+  // The fourth write, the payment, gets no answer: its line waits in KA.
+  const s = company({ loseWrite: 4 });
+  const log = new Log();
+  const paid = receiptOn(invoice, { cash: 6000 });
+  assertEquals((await run(s, log, [invoice, paid], { maps: tillMaps })).statuses, ["acknowledged", "conflict"]);
+  // The drawer is mapped to the account of another journal since, and then to one without a journal.
+  for (const number of ["1361", "1460"]) {
+    assertEquals((await run(s, log, [paid], { maps: drawerOn(number) })).statuses, ["conflict"]);
+    assertEquals(s.held.customerPayments.map((r) => r.journal), ["pay-ka"]);
+    assert(errorOf(log).includes("the customer payment journal KA already holds it"), errorOf(log));
+  }
+  // Mapped as before, the same line is posted.
+  assertEquals((await run(s, log, [paid], { maps: tillMaps })).statuses, ["acknowledged"], errorOf(log));
+});
+
+Deno.test("a posted payment is found though no journal takes its account today", async () => {
+  // The fifth write, the journal's post, gets no answer: the payment is posted.
+  const s = company({ loseWrite: 5 });
+  const log = new Log();
+  const paid = receiptOn(invoice, { cash: 6000 });
+  assertEquals((await run(s, log, [invoice, paid], { maps: tillMaps })).statuses, ["acknowledged", "conflict"]);
+  const before = writes(s).length;
+  assertEquals((await run(s, log, [paid], { maps: drawerOn("1460") })).statuses, ["acknowledged"], errorOf(log));
+  assertEquals(writes(s).length, before);
+});
+
+Deno.test("a payment journal that cannot be read is a failed readback, never a payment that is not there", async () => {
+  const s = company({ loseWrite: 4 });
+  const log = new Log();
+  const paid = receiptOn(invoice, { cash: 6000 });
+  await run(s, log, [invoice, paid], { maps: tillMaps });
+  s.st.unreadableJournal = "pay-ka";
+  const before = writes(s).length;
+  assertEquals((await run(s, log, [paid], { maps: drawerOn("1361") })).statuses, ["conflict"]);
+  assertEquals(writes(s).length, before);
+  assert(errorOf(log).includes("readback failed"), errorOf(log));
+});
+
+Deno.test("a payment somebody posts between two reads is found, and nothing is created", async () => {
+  // The fourth write, the payment, gets no answer: its line waits in KA.
+  const s = company({ loseWrite: 4 });
+  const log = new Log();
+  const paid = receiptOn(invoice, { cash: 6000 });
+  await run(s, log, [invoice, paid], { maps: tillMaps });
+  s.st.postAfterNextRead = true;
+  const before = writes(s).length;
+  assertEquals((await run(s, log, [paid], { maps: tillMaps })).statuses, ["acknowledged"], errorOf(log));
+  assertEquals(writes(s).length, before);
+  assertEquals(s.held.customerPayments.length, 0);
 });
