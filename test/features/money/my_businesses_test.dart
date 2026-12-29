@@ -353,6 +353,7 @@ void main() {
     expect(tester.widget<Text>(find.byKey(const ValueKey('my-business-refund-waits-EUR'))).data, contains('30.00'));
     final line = find.byKey(const ValueKey('my-business-refund-waits-EUR-rows'));
     await tester.ensureVisible(line);
+    await tester.pumpAndSettle();
     await tester.tap(line);
     expect((opened.single as ReceivablesDetail).state, ReceivableState.refundDue);
     expect((opened.single as ReceivablesDetail).currency, 'EUR');

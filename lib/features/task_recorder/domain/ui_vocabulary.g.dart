@@ -10005,6 +10005,7 @@ const List<String> uiKeyPatterns = [
   'my-business-payable-{}',
   'my-business-payables-note-{}',
   'my-business-payables-{}',
+  'my-business-refund-waits-{}',
   'my-business-refund-{}',
   'my-business-retry-{}',
   'my-business-unavailable-{}',

@@ -138,6 +138,7 @@ String _kindText(AppLocalizations l10n, ProjectDocument document) => switch (doc
 };
 
 /// Where [document] stands, in the words its own page has for it; null when nothing is said of it.
+@visibleForTesting
 String? projectDocumentStateLabel(AppLocalizations l10n, ProjectDocument document) {
   final state = document.state;
   if (state == null) return null;

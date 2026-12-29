@@ -2,6 +2,7 @@
 //
 // Giving up the rest of an invoice in the Demo, as the server decides it: approved, the match says so and nothing is owed
 // any more; refused, everything stays; and while a payment waits it is neither asked for nor approved.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/decision_effects.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_apply.dart';
@@ -96,14 +97,14 @@ void main() {
 
   test('while a payment waits it is not asked for', () async {
     payMore();
-    await expectLater(events.requestInvoiceWriteoff('part'), _refused('DKI17'));
+    await expectLater(events.requestInvoiceWriteoff('part'), _refused(DkCode.dki17));
     expect(events.events.where((e) => e.type == EventType.invoiceWriteoff), isEmpty);
   });
 
   test('asked before the payment came, it is not approved until that is decided', () async {
     final id = await events.requestInvoiceWriteoff('part');
     payMore();
-    await expectLater(decide(id, accept: true), _refused('DKI17'));
+    await expectLater(decide(id, accept: true), _refused(DkCode.dki17));
     expect(events.events.firstWhere((e) => e.id == id).isPending, isTrue, reason: 'it goes on waiting');
     expect(money.invoiceMatchesStore['part']!.writeoffAt, isNull);
     // the payment refused, the rest can be given up again
