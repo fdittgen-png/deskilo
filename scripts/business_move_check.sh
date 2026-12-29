@@ -106,6 +106,58 @@ move "$b" look "$scratch/copy" --owner "$owner"
 ends 'the copy fits an empty server' 0 'fits'
 [[ "$before" == "$(sql "$b" "$all_rows") $(find "$scratch/copy" | wc -l)" ]] || fail 'looking left something behind'
 
+# The copy may come from somebody else: nothing in it is trusted. psql stands behind a door that keeps what it is asked.
+mkdir "$scratch/door"
+printf '#!/bin/sh\ntee -a "%s" | "%s" "$@"\n' "$scratch/asked" "$(command -v psql)" > "$scratch/door/psql"
+chmod +x "$scratch/door/psql"
+# Text with a quote, a command of psql and a line break is a value like any other: it is found on the other server, and no more.
+value="it's \\\\! touch $scratch/ran
+\\! touch $scratch/ran
+\\\\'; drop table smuggled; --"
+for side in "$a $business" "$b $elsewhere"; do
+  sql "${side% *}" "begin;
+set local session_replication_role = replica;
+insert into public.events (workspace_id, type, action, actor_member_id, subject_member_id, company_id, payload)
+select id, 'stock_low', 'created', gen_random_uuid(), gen_random_uuid(), company_id, jsonb_build_object('point', \$value\$$value\$value\$::text) from public.workspaces
+ where id = '${side##* }';
+commit;"
+done
+move "$a" out "$business" "$scratch/values"
+ends 'a text that looks like a command is copied' 0
+PATH="$scratch/door:$PATH" move "$b" look "$scratch/values" --owner "$owner"
+ends 'and is compared as a value' 1 "events ((payload ->> 'point'::text)): 1"
+[[ ! -e "$scratch/ran" ]] && ! grep -q 'touch' "$scratch/asked" || fail 'a value of the copy was taken for a command'
+sql "$b" "delete from public.events where workspace_id = '$elsewhere';"
+# spoiled LABEL WORDS PYTHON: the copy changed so, with its sums made right again, is refused before anything of it is asked.
+spoiled() {
+  rm -rf "$scratch/spoiled" "$scratch/asked"
+  cp -R "$scratch/copy" "$scratch/spoiled"
+  python3 - "$scratch/spoiled" "$3" << 'PY'
+import hashlib, json, pathlib, sys
+folder = pathlib.Path(sys.argv[1])
+manifest = json.loads((folder / 'manifest.json').read_text())
+levels, columns, file = manifest['tables']['levels'], manifest['columns']['levels'], folder / 'tables/levels.copy'
+def sign():
+    manifest['fingerprint'] = hashlib.sha256(json.dumps(manifest['columns'], sort_keys=True).encode()).hexdigest()
+exec(sys.argv[2])
+(folder / 'manifest.json').write_text(json.dumps(manifest))
+PY
+  PATH="$scratch/door:$PATH" move "$b" look "$scratch/spoiled" --owner "$owner"
+  ends "$1" 2 "$2"
+  ! grep -qE 'smuggled|jsonb_array_elements' "$scratch/asked" 2> /dev/null || fail "$1: something of the copy was asked"
+}
+bad="'text) as x from (select 1) y; create table smuggled (); --'"
+spoiled 'a type with a command in it' 'levels' "levels['types'][levels['columns'].index('name')] = $bad"
+spoiled 'the same in both places' 'columns' "levels['types'][levels['columns'].index('name')] = columns['name'][0] = $bad; sign()"
+spoiled 'a table name with a quote' 'tables' "manifest['tables']['levels\" smuggled'] = manifest['tables'].pop('levels'); file.rename(file.with_name('levels\" smuggled.copy'))"
+spoiled 'a column too many' 'levels' "levels['columns'].append('smuggled'); levels['types'].append('text'); file.write_text(file.read_text().replace('\n', '\tx\n')); levels['sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()"
+spoiled 'a value too many' 'levels' "file.write_text(file.read_text().replace('\n', '\tx\n')); levels['sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()"
+spoiled 'a file name with a path' 'tables' "manifest['tables']['../smuggled'] = manifest['tables'].pop('levels'); file.rename(folder / 'smuggled.copy')"
+spoiled 'a link in place of a file' 'levels' "file.rename(folder.parent / 'smuggled.copy'); file.symlink_to(folder.parent / 'smuggled.copy')"
+spoiled 'a file nobody expects' 'files' "(folder / 'tables/smuggled.copy').write_text('x')"
+spoiled 'a changed fingerprint' 'fingerprint' "manifest['fingerprint'] = '0' * 64"
+spoiled 'a manifest without end' 'manifest' "manifest['more'] = 'x' * 20_000_000"
+
 # What does not fit.
 move "$b" look "$scratch/copy"
 ends 'no owner is named' 1 '--owner'

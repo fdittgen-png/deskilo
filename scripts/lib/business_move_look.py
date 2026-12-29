@@ -1,14 +1,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""look: says what is missing before a copy fits on a server. See scripts/business_move.py for how it is called."""
+"""look: says what is missing before a copy fits on a server. See scripts/business_move.py for how it is called.
+
+The copy comes from another operator, so nothing in it is trusted. The names of tables and columns and their types come from the
+lists and from the catalogue of the server looked at; the manifest is only compared with them, before the first statement that
+carries a value of the copy. The values go in as data (as_data).
+"""
 import hashlib
 import json
+import os
 from pathlib import Path
 import re
+import stat
+import uuid
 
-from lib.business_copy import COLUMNS, CannotLook, fingerprint, literal, quoted
+from lib.business_copy import COLUMNS, CannotLook, as_data, fingerprint, lists, literal, parts_of, plain, quoted
 
-# So many rows go into one question.
-ROWS = 5000
+# So many rows go into one question, and so many bytes are a manifest: today's has less than one million.
+ROWS, MANIFEST = 5000, 16_000_000
 # Unique values that get a new one when the business is written there: worth a word at most, no obstacle.
 MADE_ANEW = {'workspaces (invite_code)': 'the code to join is taken there: the business gets a new one, printed ones have to be replaced',
              'workspaces (network_id)': None, 'guest_participation_audit (id)': None}
@@ -38,25 +46,95 @@ ROOM = """select jsonb_build_object('new_businesses', public.setting_value(null,
   'limit', public.setting_value(null, 'instance.max_businesses') #>> '{}', 'count', public.instance_business_count())::text;"""
 
 
-class Copy:
-    """A folder that out has finished, checked against its manifest."""
+def regular(path):
+    """The size of the file [path]; a link, a folder or nothing at all is no file of a copy."""
+    try:
+        info = os.lstat(path)
+    except OSError:
+        info = None
+    if not info or not stat.S_ISREG(info.st_mode):
+        raise CannotLook(f'the copy has no file {path.name}: make a new copy')
+    return info.st_size
 
-    def __init__(self, path):
-        self.folder = Path(path)
+
+def number(value):
+    """Whether [value] is a count."""
+    return type(value) is int and 0 <= value < 2 ** 63
+
+
+class Copy:
+    """A folder that out has finished. Everything the manifest says is compared before any of it is used."""
+
+    def __init__(self, path, rule):
+        self.folder, self.rule = Path(path), rule
+        self.manifest = self._manifest()
+        self.schema, self.files = self.manifest['schema'], sum(self.manifest['files_not_here'].values())
+        self.names = [*rule.copied(), 'people']
+        self._files()
+        # What the values are is known once the server has said it: see fits_catalogue.
+        self.tables = {}
+
+    def _manifest(self):
+        """The manifest, if each of its parts is of the kind it has to be and its fingerprint is that of its columns."""
+        file = self.folder / 'manifest.json'
+        if not os.path.lexists(file):
+            raise CannotLook('the folder has no manifest, so it is no finished copy: make a new one')
+        if regular(file) > MANIFEST:
+            raise CannotLook('the manifest is longer than any this script writes')
         try:
-            self.manifest = json.loads((self.folder / 'manifest.json').read_text())
-        except (OSError, ValueError):
-            raise CannotLook('the folder has no manifest, so it is no finished copy: make a new one') from None
-        if self.manifest.get('format') != 1:
-            raise CannotLook('the copy was made by another version of this script')
-        self.tables = {name: t for name, t in self.manifest['tables'].items() if t['rows']}
-        for name, table in self.tables.items():
+            m = json.loads(file.read_text(encoding='utf-8'))
+            if m['format'] != 1:
+                raise CannotLook('the copy was made by another version of this script')
+            counts = [m['schema'], *m['sequences'].values(), *m['files_not_here'].values(), *m['left_behind'].values(), *(t['rows'] for t in m['tables'].values())]
+            whole = all(map(number, counts)) and all(str(uuid.UUID(b)) == b for b in m['businesses']) and m['businesses']
+            same = fingerprint(m['columns']) == m['fingerprint']
+        except (OSError, ValueError, KeyError, TypeError, AttributeError, RecursionError):
+            raise CannotLook('the manifest is not one this script writes: make a new copy') from None
+        if not whole:
+            raise CannotLook('the manifest has a value that cannot be: make a new copy')
+        if not same:
+            raise CannotLook('the fingerprint in the manifest is not that of its columns: make a new copy')
+        return m
+
+    def _files(self):
+        """Compares the files with the lists and the check sums. Only names the lists expect are opened, and no link is followed."""
+        held, place = self.manifest['tables'], self.folder / 'tables'
+        if set(held) != set(self.names):
+            raise CannotLook('the tables of the copy are not those of the lists: use the script of the same version')
+        if place.is_symlink() or not place.is_dir():
+            raise CannotLook('the copy has no folder with its tables: make a new copy')
+        if {f.name for f in place.iterdir()} != {f'{t}.copy' for t in self.names if held[t]['rows']}:
+            raise CannotLook('the files of the copy are not those its manifest counts: make a new copy')
+        for table in self.names:
+            if not held[table]['rows']:
+                continue
+            regular(place / f'{table}.copy')
+            digest, rows, fields = hashlib.sha256(), 0, set()
             try:
-                same = hashlib.sha256((self.folder / 'tables' / f'{name}.copy').read_bytes()).hexdigest() == table['sha256']
-            except OSError:
-                same = False
-            if not same:
-                raise CannotLook(f'{name} is not as it was copied: make a new copy')
+                with open(place / f'{table}.copy', encoding='utf-8', newline='\n') as file:
+                    for line in file:
+                        digest.update(line.encode())
+                        rows += 1
+                        fields.add(line.count('\t') + 1)
+            except UnicodeDecodeError:
+                raise CannotLook(f'{table} is no text: make a new copy') from None
+            if digest.hexdigest() != held[table]['sha256'] or rows != held[table]['rows'] or fields != {len(held[table]['columns'])}:
+                raise CannotLook(f'{table} is not as it was copied: make a new copy')
+
+    def fits_catalogue(self, there):
+        """Takes the columns and their types from the server and refuses a copy that says anything else. Same schema number only."""
+        ours, theirs = self.manifest['columns'], there['columns']
+        if ours != theirs:
+            other = sorted(t for t in theirs if ours.get(t) != theirs[t]) or ['a table the server does not have']
+            raise CannotLook('the same schema number, but not the columns of this server; compare the migrations of both: ' + ', '.join(other[:10]))
+        if set(self.manifest['sequences']) != set(there['sequences']):
+            raise CannotLook('the same schema number, but not the sequences of this server')
+        for table, names, types in parts_of(self.rule, theirs):
+            held = self.manifest['tables'][table]
+            if held['columns'] != names or held['types'] != types:
+                raise CannotLook(f'the manifest describes {table} otherwise than this server: make a new copy')
+            if held['rows']:
+                self.tables[table] = {'columns': names, 'types': types}
 
     def holds(self, table, columns):
         """Whether the copy has rows of [table] with all these columns."""
@@ -83,7 +161,7 @@ class Copy:
         """SQL for these values, each as the type of its column."""
         kinds = dict(zip(self.tables[table]['columns'], self.tables[table]['types']))
         typed = ', '.join(f'(r.v ->> {n})::{kinds[c]} as {quoted(c)}' for n, c in enumerate(columns))
-        return f'(select {typed} from jsonb_array_elements({literal(json.dumps(chunk))}::jsonb) r(v))'
+        return f'(select {typed} from jsonb_array_elements({as_data(chunk)}) r(v))'
 
 
 def taken(copy, indexes):
@@ -102,7 +180,7 @@ def taken(copy, indexes):
 def unknown(copy, keys):
     """One question per key to a list of the server and chunk: how many values that list does not have."""
     for table, columns, parent, there in keys:
-        if parent in copy.manifest['tables'] or parent in NOT_A_LIST or not copy.holds(table, columns):
+        if parent in copy.names or parent in NOT_A_LIST or not copy.holds(table, columns):
             continue
         same = ' and '.join(f'x.{quoted(b)} = c.{quoted(a)}' for a, b in zip(columns, there))
         filled = ' and '.join(f'c.{quoted(a)} is not null' for a in columns)
@@ -125,15 +203,11 @@ def counted(db, asked):
 
 
 def versions(copy, there):
-    """What is different in the two databases themselves."""
-    ours, schema = copy.manifest['columns'], copy.manifest['schema']
-    if there['schema'] < schema:
-        yield f"the server has schema {there['schema']}, the copy {schema}: bring the server to the same version"
-    elif there['schema'] > schema:
-        yield f"the server has schema {there['schema']}, the copy {schema}: bring the old server to the same version, then copy again"
-    elif fingerprint(there['columns']) != copy.manifest['fingerprint']:
-        other = sorted(t for t in {*ours, *there['columns']} if ours.get(t) != there['columns'].get(t))
-        yield 'the same schema number, but other columns; compare the migrations of both servers: ' + ', '.join(other[:10])
+    """What to do when the two databases are not of the same version."""
+    if there['schema'] < copy.schema:
+        yield f"the server has schema {there['schema']}, the copy {copy.schema}: bring the server to the same version"
+    elif there['schema'] > copy.schema:
+        yield f"the server has schema {there['schema']}, the copy {copy.schema}: bring the old server to the same version, then copy again"
 
 
 def room(there):
@@ -163,25 +237,26 @@ def inside(db, copy):
 
 def look(db, path, owner):
     """Compares the copy with the server and prints what is missing. Returns the exit: 0 fits, 1 does not."""
-    copy = Copy(path)
+    copy = Copy(path, lists())
     there = json.loads(db.ask(f"select jsonb_build_object('schema', (select max(version) from public.deskilo_schema_version), 'columns', {COLUMNS}, "
+                              "'sequences', (select coalesce(jsonb_agg(sequencename), '[]') from pg_catalog.pg_sequences where schemaname = 'public'), "
                               "'owner', exists (select 1 from auth.users u where u.id::text = " + literal(owner or '') +
                               " and u.email_confirmed_at is not null and to_jsonb(u) ->> 'deleted_at' is null))::text;")[0])
     missing, notes = list(versions(copy, there)), []
     if missing:
         notes.append('room, ids and names are looked at once both servers have the same version')
     else:
+        copy.fits_catalogue(there)
         missing, notes = inside(db, copy)
     if not there['owner']:
         missing.append('no confirmed sign-in with the user id given as --owner: the owner signs up on the server first' if owner else
                        "the owner's sign-in on the server is not named: the owner signs up there, then --owner USER_ID")
-    files = sum(copy.manifest['files_not_here'].values())
-    if files:
-        notes.append(f'{files} files of the business are not in the copy')
+    if copy.files:
+        notes.append(f'{copy.files} files of the business are not in the copy')
     for line in missing:
-        print(f'- {line}')
+        print(f'- {plain(line)}')
     for line in notes:
-        print(f'  to know: {line}')
+        print(f'  to know: {plain(line)}')
     print(f'does not fit yet: {len(missing)} point(s)' if missing else
           'fits: the server has the same version, room and the owner, and none of the ids and names of the copy')
     return 1 if missing else 0

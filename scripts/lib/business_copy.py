@@ -5,6 +5,7 @@ The lists and the question for columns that may hold a key are read from the pgT
 catalogue. The address of the database reaches psql through its environment, so no list of processes shows it, and what psql
 says about a failure is never repeated: it names the server and may name values.
 """
+import base64
 import contextlib
 import hashlib
 import json
@@ -21,8 +22,11 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 
 RULE = Path(__file__).resolve().parents[2] / 'supabase/tests/database/899_what_a_moving_business_takes.sql'
 ADDRESS = 'BUSINESS_MOVE_DATABASE_URL'
+# What names a member on paper. The rest of a profile is the person's own and stays.
+PERSON = ['first_name', 'last_name', 'display_name', 'courtesy', 'company', 'street', 'postal_code', 'city', 'subdivision', 'country_code', 'address']
 # One snapshot for the whole session, and no right to write. Row security off: a role it applies to would silently see less.
 READ_ONLY = r"""begin transaction isolation level repeatable read read only;
+set local standard_conforming_strings = on;
 set local row_security = off;
 set local statement_timeout = 0;
 set local timezone = 'UTC';
@@ -105,6 +109,28 @@ def quoted(name):
 def literal(text):
     """An SQL text."""
     return "'" + text.replace("'", "''") + "'"
+
+
+
+def as_data(value):
+    """SQL for [value] as JSON. It is written in letters and figures only, so no quote, backslash or line break of it can end a
+    statement or be read as a command of psql."""
+    return f"convert_from(decode('{base64.b64encode(json.dumps(value).encode()).decode()}', 'base64'), 'UTF8')::jsonb"
+
+
+def plain(text):
+    """[text] without control characters, to be printed."""
+    return ''.join(c if c.isprintable() else '?' for c in str(text))
+
+
+def parts_of(rule, columns):
+    """What a copy consists of on a server with these [columns]: per file its name, its columns and their types."""
+    parts = []
+    for table in rule.copied():
+        # A generated column is computed again; one that stays is left out.
+        names = [n for n in sorted(columns.get(table, {})) if not columns[table][n][2] and rule.columns.get(f'{table}.{n}') != 'stays']
+        parts.append((table, names, [columns[table][n][0] for n in names]))
+    return [*parts, ('people', ['member_id', *PERSON], ['uuid'] + ['text'] * len(PERSON))]
 
 
 class Database:

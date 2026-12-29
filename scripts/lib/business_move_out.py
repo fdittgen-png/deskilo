@@ -5,10 +5,8 @@ import json
 import re
 import time
 
-from lib.business_copy import COLUMNS, READ_ONLY, CannotLook, Refused, fingerprint, lists, literal, new_folder, quoted
+from lib.business_copy import COLUMNS, PERSON, READ_ONLY, CannotLook, Refused, fingerprint, lists, literal, new_folder, parts_of, quoted
 
-# What names a member on paper. The rest of a profile is the person's own and stays.
-PERSON = ['first_name', 'last_name', 'display_name', 'courtesy', 'company', 'street', 'postal_code', 'city', 'subdivision', 'country_code', 'address']
 
 
 def stored(table, secret):
@@ -105,17 +103,11 @@ class Search:
 
 def questions(rule, known, businesses):
     """Per part of the copy: its name, its columns with their types, and the query for its rows."""
-    parts = []
-    for table in rule.copied():
-        columns = known['columns'][table]
-        # A generated column is computed again; one that stays is left out.
-        names = [n for n in sorted(columns) if not columns[n][2] and rule.columns.get(f'{table}.{n}') != 'stays']
-        parts.append((table, names, [columns[n][0] for n in names],
-                      f"select {', '.join(map(quoted, names))} from public.{quoted(table)} where {rule.condition(table, businesses)}"))
-    parts.append(('people', ['member_id', *PERSON], ['uuid'] + ['text'] * len(PERSON),
-                  'select m.id, ' + ', '.join(f'p.{n}' for n in PERSON) +
-                  f' from public.members m join public.profiles p on p.id = m.user_id where m.workspace_id = any({businesses})'))
-    return parts
+    people = ('select m.id, ' + ', '.join(f'p.{n}' for n in PERSON) +
+              f' from public.members m join public.profiles p on p.id = m.user_id where m.workspace_id = any({businesses})')
+    return [(table, names, types, people if table == 'people' else
+             f"select {', '.join(map(quoted, names))} from public.{quoted(table)} where {rule.condition(table, businesses)}")
+            for table, names, types in parts_of(rule, known['columns'])]
 
 
 def read_rows(answer, parts, folder, search):

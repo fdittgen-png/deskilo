@@ -156,7 +156,7 @@ python3 -B scripts/business_move.py look ~/moves/house --owner <user id of the o
 - `out` changes nothing. A business that belongs to an organisation or is linked with another one on the same server is
   refused, with the reason. A text that holds a stored key is named, and no copy is made.
 - `look` changes nothing either. It lists what is missing: the same version, room, the owner's sign-in, ids and names that
-  are taken. Exit 0: it fits. 1: it does not. 2: it could not look, which proves nothing.
+  are taken. Exit 0: it fits. 1: it does not. 2: it could not look, or the copy was altered, which proves nothing.
 - **The folder holds personal data in plain text** and is readable by your user only. To hand it to the operator of the
   other server, pack it with [age](https://age-encryption.org) for their public key (you install it yourself):
   `tar -c -C ~/moves house | age -r <their public key> > house.tar.age`.

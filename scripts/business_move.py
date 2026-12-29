@@ -11,7 +11,7 @@ The address of the database is read from the environment only and never said. Fo
 out reads in one snapshot and writes a new folder for its owner only. What travels stands in the pgTAP file that
 scripts/lib/business_copy.py names; keys, codes and devices do not. The folder then holds personal data in plain text. If the
 run is stopped or breaks off, it removes the folder; a copy without its manifest is not one.
-look writes nothing anywhere. --owner is the user id of the owner's sign-in on the server looked at.
+look writes nothing anywhere, and trusts nothing in the folder: it may come from somebody else. --owner is the user id of the owner's sign-in on the server looked at.
 
 Exit 0: the copy is made, or it fits. 1: no, and the lines say why. 2: it could not look, so nothing is proven.
 The steps stand in scripts/lib/business_move_out.py and scripts/lib/business_move_look.py.
@@ -20,7 +20,7 @@ import argparse
 import sys
 import uuid
 
-from lib.business_copy import CannotLook, Database, Interrupted, Refused, stop_cleanly
+from lib.business_copy import CannotLook, Database, Interrupted, Refused, plain, stop_cleanly
 from lib.business_move_look import look
 from lib.business_move_out import out
 
@@ -47,10 +47,10 @@ def main():
         return look(db, args.folder, args.owner and str(args.owner))
     except Refused as e:
         for line in e.args:
-            print(f'::error::business move: {line}')
+            print(f'::error::business move: {plain(line)}')
         return 1
     except CannotLook as e:
-        print(f'::error::business move: could not do it: {e}')
+        print(f'::error::business move: could not do it: {plain(e)}')
     except Interrupted:
         print('::error::business move: stopped')
     except Exception as e:  # the text of an unknown error may hold a value of the business
