@@ -40479,6 +40479,7 @@
   "vatReturnChooseBox": "Wählen Sie ein Feld: seine Belege stehen dann hier.",
   "vatReturnDocumentsDiffer": "Erklärt {declared} · Belege heute {today} · {difference} {direction, select, more{mehr} other{weniger}} seit der Erklärung",
   "vatReturnDocumentsTitle": "Belege dieses Zeitraums zu diesem Satz",
+  "vatReturnHoldsTill": "Dieses Feld enthält auch Verkäufe an der Kasse, zu denen hier kein Beleg steht. Darunter stehen nur seine Rechnungen, sie ergeben zusammen nicht den Betrag des Feldes.",
   "vatReturnNotCompared": "Dieses Feld besteht aus Einkäufen, einer Kategorie oder einer Berichtigung: seine Belege werden hier nicht addiert.",
   "vatReturnOpen": "Erklärung öffnen",
   "vatSaved": "Steuersätze gespeichert.",

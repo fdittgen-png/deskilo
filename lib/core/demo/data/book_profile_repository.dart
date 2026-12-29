@@ -275,8 +275,14 @@ class FakeBookProfileRepository implements BookProfileRepository {
       book: book,
       groupOf: (percent) => ActiveTaxReference.current.groupOfRate(country, percent.toDouble(), 'S'),
     );
+    // The closed days of the till, and the corrections of their sales.
+    final till = [
+      for (final x in m.till()?.postings(book, (percent) => ActiveTaxReference.current.groupOfRate(country, percent.toDouble(), 'S')) ??
+          const <Posting>[])
+        if (inPeriod(x.date)) x,
+    ];
     return PostingSet(
-      [...sold, ...bought, ...acquired, ...banked]..sort(comparePostings),
+      [...sold, ...bought, ...acquired, ...banked, ...till]..sort(comparePostings),
       book.blockers,
     );
   }

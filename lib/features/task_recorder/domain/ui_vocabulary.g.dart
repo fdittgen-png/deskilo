@@ -28254,6 +28254,7 @@ const Set<String> uiLabelKeys = {
   'vatReportTotals',
   'vatReturnChooseBox',
   'vatReturnDocumentsTitle',
+  'vatReturnHoldsTill',
   'vatReturnNotCompared',
   'vatReturnOpen',
   'vatSaved',

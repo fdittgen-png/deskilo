@@ -121105,6 +121105,12 @@ abstract class AppLocalizations {
   /// **'Documents of this period at this rate'**
   String get vatReturnDocumentsTitle;
 
+  /// Under a box of a VAT return that also holds sales at the till: its invoices are listed, not compared with the box
+  ///
+  /// In en, this message translates to:
+  /// **'This box also holds sales at the till, which have no document here. Below are its invoices alone, so they do not add up to it.'**
+  String get vatReturnHoldsTill;
+
   /// #3616 a VAT box the issued invoices alone do not make: no sum is shown
   ///
   /// In en, this message translates to:

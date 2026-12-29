@@ -3,7 +3,10 @@
 // The Demo counts the sales its own till made, by the server's rule: the business's days,
 // the corrections beside the sales,
 // an invoice paid at the till left aside.
+import 'package:deskilo/features/money/domain/till_in_returns.dart';
+
 import 'demo_till_domain.dart';
+import 'demo_till_figures.dart';
 
 /// Counts over the receipts of one business's till.
 class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
@@ -12,6 +15,7 @@ class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
     required this.siteOfTill,
     required this.defaultSite,
     required this.dayOf,
+    this.leftOut,
   });
 
   /// The receipts of the business's book.
@@ -26,6 +30,18 @@ class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
   /// The business's own day of a moment.
   final DateTime Function(DateTime at) dayOf;
 
+  /// Which receipts are left out; every one where null.
+  final bool Function(CounterBookReceipt receipt)? leftOut;
+
+  /// The same count over only the receipts [leftOut] names.
+  DemoTillSalesLeftOut where(bool Function(CounterBookReceipt receipt) leftOut) => DemoTillSalesLeftOut(
+    receipts: receipts,
+    siteOfTill: siteOfTill,
+    defaultSite: defaultSite,
+    dayOf: dayOf,
+    leftOut: leftOut,
+  );
+
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {
     final all = await receipts(period.workspaceId);
@@ -35,6 +51,7 @@ class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
     for (final r in all) {
       final at = r.finalizedAt;
       if (at == null || r.state != 'finalized' || (r.kind != 'sale' && r.kind != 'correction')) continue;
+      if (!(leftOut?.call(r) ?? true)) continue;
       final day = dayOf(at);
       if (day.isBefore(period.from) || day.isAfter(period.to)) continue;
       if (period.issuerSiteId case final issuer?) {
@@ -54,4 +71,42 @@ class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
     }
     return [for (final c in sums.keys.toList()..sort()) sums[c]!];
   }
+}
+
+/// Everything a page of the Demo asks of the till: the returns hold all of it, the books the closed days, the files written
+/// from the documents nothing.
+class DemoTillSalesCounts implements TillSalesCounts {
+  const DemoTillSalesCounts(this._all, this._figures);
+
+  final DemoTillSalesLeftOut _all;
+  final DemoTillFigures _figures;
+
+  @override
+  Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async => const [];
+
+  @override
+  TillSalesLeftOutReader get ofBooks => _all.where((r) => !_figures.inBooks(r));
+
+  @override
+  TillSalesLeftOutReader get ofDocuments => _all;
+
+  @override
+  TillInReturnsReader get inReturns => _DemoTillInReturns(_figures);
+}
+
+/// What the Demo's returns hold of the till.
+class _DemoTillInReturns implements TillInReturnsReader {
+  const _DemoTillInReturns(this._figures);
+
+  final DemoTillFigures _figures;
+
+  @override
+  Future<TillInReturns?> read(TillReturnPeriod period) async => _figures.inReturns(period.from, period.to);
+
+  @override
+  Future<List<DateTime>> months(String workspaceId) async => _figures.months;
+
+  /// No return of the Demo was declared without its till.
+  @override
+  Future<void> takeIn(String declarationId) => throw StateError('no return was declared without the till');
 }

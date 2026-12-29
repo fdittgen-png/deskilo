@@ -40479,6 +40479,7 @@
   "vatReturnChooseBox": "Elija una casilla: sus documentos se listan aquí.",
   "vatReturnDocumentsDiffer": "Declarado {declared} · documentos hoy {today} · {difference} {direction, select, more{más} other{menos}} desde la declaración",
   "vatReturnDocumentsTitle": "Documentos de este periodo a este tipo",
+  "vatReturnHoldsTill": "Esta casilla contiene también ventas en caja, que no tienen documento aquí. Debajo están solo sus facturas, por lo que no suman el importe de la casilla.",
   "vatReturnNotCompared": "Esta casilla se compone de compras, de una categoría o de una corrección: sus documentos no se suman aquí.",
   "vatReturnOpen": "Abrir la declaración",
   "vatSaved": "Tipos de IVA guardados.",

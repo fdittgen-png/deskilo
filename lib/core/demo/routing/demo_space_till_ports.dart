@@ -8,6 +8,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:meta/meta.dart' show visibleForTesting;
 
 import '../../settings/settings.dart' show SettingScope, SettingVersion;
+import '../data/demo_money.dart';
 import '../data/demo_till.dart';
 import '../data/demo_till_drawer.dart';
 import '../data/demo_till_saturday.dart' show seedDemoSaturday;
@@ -83,6 +84,9 @@ class DemoTills {
 
   final DemoSpaces<DemoTill> _tills;
 
+  /// Hands [money], the money of the business [key], its till: the return, the books and the figures read it there.
+  void join(DemoSpaceKey key, DemoMoney money) => money.till = () => _tills.at(key).figures;
+
   /// The till of the open business as [ref]'s container looks at it. Whatever a sale or its drawer asks of the person
   /// and the settings is handed over again each time: any port of the till may be the first a container reads.
   DemoTill of(Ref ref) {
@@ -134,11 +138,14 @@ List<Override> demoTillOverrides(DemoTills tills, DemoStocks stocks) => [
   counterBookPortProvider.overrideWith((ref) => tills.of(ref)),
   tillSalesLeftOutReaderProvider.overrideWith((ref) {
     final till = tills.of(ref);
-    return DemoTillSalesLeftOut(
-      receipts: (ws) async => (await till.book(ws)).receipts,
-      siteOfTill: (ws, id) async => (await till.drawer!.tills(ws)).where((t) => t.id == id).firstOrNull?.siteId,
-      defaultSite: () async => (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
-      dayOf: ref.read(invoicingBusinessProvider).dayOf,
+    return DemoTillSalesCounts(
+      DemoTillSalesLeftOut(
+        receipts: (ws) async => (await till.book(ws)).receipts,
+        siteOfTill: (ws, id) async => (await till.drawer!.tills(ws)).where((t) => t.id == id).firstOrNull?.siteId,
+        defaultSite: () async => (await ref.read(sitesProvider.future)).where((s) => s.isDefault).firstOrNull?.id,
+        dayOf: ref.read(invoicingBusinessProvider).dayOf,
+      ),
+      till.figures,
     );
   }),
   tillDrawerPortProvider.overrideWith((ref) => tills.of(ref).drawer!),

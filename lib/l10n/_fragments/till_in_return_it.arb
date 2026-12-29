@@ -10,5 +10,6 @@
   "tillTakeInBody": "Questa dichiarazione è stata presentata senza queste vendite e resta com’è. La prossima dichiarazione le conterrà come rettifica. Lo faccia solo se non le ha dichiarate in altro modo, per esempio dai rapporti di giornata. L’operazione non si può annullare.",
   "tillTakenIn": "La prossima dichiarazione conterrà le vendite alla cassa come rettifica.",
   "frEReportingReceiptBusiness": "{number}: uno scontrino della cassa per un’azienda; annulli la vendita alla cassa ed emetta una fattura",
-  "frEReportingReceiptCustomerUnknown": "{number}: uno scontrino della cassa per un cliente registrato né come azienda né come privato; lo indichi nella scheda del cliente"
+  "frEReportingReceiptCustomerUnknown": "{number}: uno scontrino della cassa per un cliente registrato né come azienda né come privato; lo indichi nella scheda del cliente",
+  "vatReturnHoldsTill": "Questa casella contiene anche vendite alla cassa, che qui non hanno un documento. Sotto ci sono solo le sue fatture, quindi la loro somma non è l'importo della casella."
 }

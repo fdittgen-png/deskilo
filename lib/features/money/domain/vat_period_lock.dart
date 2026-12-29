@@ -75,6 +75,9 @@ class VatDeclaredAmount {
   final int netCents;
 }
 
+/// How the id of an amount begins that a till sold on one day; the day follows it, never the id of a receipt.
+const vatTillDocument = 'till:';
+
 /// One amount of a return: the period's own, or a correction of the
 /// filed return [corrects] names.
 class VatReturnAmount {
@@ -104,6 +107,9 @@ class VatReturnAmount {
 
   int get vatCents => grossCents - netCents;
   bool get isCorrection => corrects.isNotEmpty;
+
+  /// Whether it is what a till sold on a day, which is no document of the return.
+  bool get isTill => invoiceId.startsWith(vatTillDocument);
 }
 
 /// The amounts the return of [start]..[end] declares, given the whole
@@ -248,7 +254,8 @@ List<VatDeclarationLine> vatReturnLinesOf(
           grossCents: at.fold(0, (s, a) => s + a.grossCents),
           netCents: at.fold(0, (s, a) => s + a.netCents),
           vatCents: at.fold(0, (s, a) => s + a.vatCents),
-          invoiceCount: {for (final a in at) a.invoiceId}.length,
+          invoiceCount: {for (final a in at) if (!a.isTill) a.invoiceId}.length,
+          tillGrossCents: at.fold(0, (s, a) => a.isTill ? s + a.grossCents : s),
           corrects: corrects,
           correctsStart: corrected?.periodStart,
           correctsEnd: corrected?.periodEnd,
@@ -263,7 +270,7 @@ List<VatDeclarationLine> vatReturnLinesOf(
 /// abroad.
 Set<String> vatDocumentsOf(Iterable<VatReturnAmount> amounts) => {
   for (final a in amounts)
-    if (a.direction == _output && a.category != VatInputAmount.acquisitionCategory && a.category != vatAbroadCategory) a.invoiceId,
+    if (!a.isTill && a.direction == _output && a.category != VatInputAmount.acquisitionCategory && a.category != vatAbroadCategory) a.invoiceId,
 };
 
 /// The totals of a return of [lines]: the net of the sales without work on buildings abroad, and the tax due less the tax deducted.

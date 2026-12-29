@@ -80118,6 +80118,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Documentos de este periodo a este tipo';
 
   @override
+  String get vatReturnHoldsTill =>
+      'Esta casilla contiene también ventas en caja, que no tienen documento aquí. Debajo están solo sus facturas, por lo que no suman el importe de la casilla.';
+
+  @override
   String get vatReturnNotCompared =>
       'Esta casilla se compone de compras, de una categoría o de una corrección: sus documentos no se suman aquí.';
 

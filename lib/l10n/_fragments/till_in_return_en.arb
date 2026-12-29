@@ -85,5 +85,9 @@
         "type": "String"
       }
     }
+  },
+  "vatReturnHoldsTill": "This box also holds sales at the till, which have no document here. Below are its invoices alone, so they do not add up to it.",
+  "@vatReturnHoldsTill": {
+    "description": "Under a box of a VAT return that also holds sales at the till: its invoices are listed, not compared with the box"
   }
 }

@@ -11271,6 +11271,7 @@ Map<String, _Getter> _part15() => {
   'vatDeclFilingItDeclarantRoleHelp': (l) => l.vatDeclFilingItDeclarantRoleHelp,
   'vatDeclGenerate': (l) => l.vatDeclGenerate,
   'vatRegisterActivityInvalid': (l) => l.vatRegisterActivityInvalid,
+  'vatReturnHoldsTill': (l) => l.vatReturnHoldsTill,
   'visibilityConflictReview': (l) => l.visibilityConflictReview,
   'visibilityPreviewTitle': (l) => l.visibilityPreviewTitle,
   'whatsappGroupPurposeInvalid': (l) => l.whatsappGroupPurposeInvalid,

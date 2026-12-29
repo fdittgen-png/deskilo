@@ -80246,6 +80246,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Documenti di questo periodo a questa aliquota';
 
   @override
+  String get vatReturnHoldsTill =>
+      'Questa casella contiene anche vendite alla cassa, che qui non hanno un documento. Sotto ci sono solo le sue fatture, quindi la loro somma non è l\'importo della casella.';
+
+  @override
   String get vatReturnNotCompared =>
       'Questa casella è fatta di acquisti, di una categoria o di una rettifica: i suoi documenti non sono sommati qui.';
 

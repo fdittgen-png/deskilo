@@ -226,7 +226,7 @@ class _Documents extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
             child: Text(line, key: const ValueKey('vat-return-comparison')),
           ),
-        if (b.today != null)
+        if (b.today != null || b.holdsTill)
           for (final p in b.documents)
             _document(context, p, invoices[p.invoiceId]),
       ],
@@ -247,6 +247,7 @@ class _Documents extends ConsumerWidget {
     VatBoxDocuments b,
     MoneyFormat money,
   ) {
+    if (b.holdsTill) return l.vatReturnHoldsTill;
     final difference = b.difference;
     if (difference == null) return l.vatReturnNotCompared;
     if (difference == 0) return null;

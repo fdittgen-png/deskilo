@@ -86,6 +86,24 @@ void main() {
     }
   });
 
+  test('a box that also holds sales at the till lists its invoices and is not compared with them', () {
+    final sold = [
+      for (final l in vatDeclarationLinesOf(filed, _start, _end))
+        VatDeclarationLine(
+          percent: l.percent,
+          grossCents: l.grossCents + 11900,
+          netCents: l.netCents + 10000,
+          vatCents: l.vatCents + 1900,
+          invoiceCount: l.invoiceCount,
+          tillGrossCents: 11900,
+        ),
+    ];
+    final held = _boxes(_return(sold), filed).where((b) => b.holdsTill).toList();
+    expect(held, isNotEmpty);
+    expect(held.map((b) => b.difference).toSet(), {null}, reason: 'the till is no difference since the return');
+    expect(held.first.documents, hasLength(2));
+  });
+
   test('a box fed by purchases is not compared', () {
     final d = _return([
       ...vatDeclarationLinesOf(filed, _start, _end),

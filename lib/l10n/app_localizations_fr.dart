@@ -80566,6 +80566,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get vatReturnDocumentsTitle => 'Documents de cette période à ce taux';
 
   @override
+  String get vatReturnHoldsTill =>
+      'Cette case contient aussi des ventes en caisse, qui n\'ont pas de document ici. Dessous figurent seulement ses factures : leur somme n\'est pas le montant de la case.';
+
+  @override
   String get vatReturnNotCompared =>
       'Cette case est faite d’achats, d’une catégorie ou d’une correction : ses documents ne sont pas additionnés ici.';
 

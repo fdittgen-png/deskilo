@@ -21,6 +21,7 @@ class VatBoxDocuments {
     required this.box,
     required this.documents,
     required this.today,
+    this.holdsTill = false,
   });
 
   /// The box as the return declared it.
@@ -32,6 +33,10 @@ class VatBoxDocuments {
   /// The box filled from the documents today; null when the box is not
   /// compared (it is made of purchases, a category or a correction).
   final VatFormBox? today;
+
+  /// Whether the box holds sales at the till: they have no document in the list, so its documents alone say nothing
+  /// against what was declared.
+  final bool holdsTill;
 
   /// The box's declared figure: its base where it has one, else its tax.
   int get declared => box.hasBase ? box.netCents : box.vatCents;
@@ -93,7 +98,8 @@ List<VatBoxDocuments> vatBoxDocuments(
     for (final box in declared)
       () {
         final lines = feeding[box.code] ?? const <VatDeclarationLine>[];
-        final compared = lines.isNotEmpty && lines.every(_plainSale);
+        final holdsTill = lines.any((l) => l.tillGrossCents != 0);
+        final compared = !holdsTill && lines.isNotEmpty && lines.every(_plainSale);
         return VatBoxDocuments(
           box: box,
           documents: [
@@ -101,6 +107,7 @@ List<VatBoxDocuments> vatBoxDocuments(
               if (_standsBehind(a, lines)) a,
           ],
           today: compared ? today[box.code] ?? _empty(box) : null,
+          holdsTill: holdsTill,
         );
       }(),
   ];

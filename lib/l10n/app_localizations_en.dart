@@ -79543,6 +79543,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatReturnDocumentsTitle => 'Documents of this period at this rate';
 
   @override
+  String get vatReturnHoldsTill =>
+      'This box also holds sales at the till, which have no document here. Below are its invoices alone, so they do not add up to it.';
+
+  @override
   String get vatReturnNotCompared =>
       'This box is made of purchases, a category or a correction: its documents are not added up here.';
 

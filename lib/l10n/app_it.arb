@@ -40479,6 +40479,7 @@
   "vatReturnChooseBox": "Scelga una casella: i suoi documenti sono elencati qui.",
   "vatReturnDocumentsDiffer": "Dichiarato {declared} · documenti oggi {today} · {difference} {direction, select, more{in più} other{in meno}} dalla dichiarazione",
   "vatReturnDocumentsTitle": "Documenti di questo periodo a questa aliquota",
+  "vatReturnHoldsTill": "Questa casella contiene anche vendite alla cassa, che qui non hanno un documento. Sotto ci sono solo le sue fatture, quindi la loro somma non è l'importo della casella.",
   "vatReturnNotCompared": "Questa casella è fatta di acquisti, di una categoria o di una rettifica: i suoi documenti non sono sommati qui.",
   "vatReturnOpen": "Apri la dichiarazione",
   "vatSaved": "Aliquote IVA salvate.",

@@ -80383,6 +80383,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Belege dieses Zeitraums zu diesem Satz';
 
   @override
+  String get vatReturnHoldsTill =>
+      'Dieses Feld enthält auch Verkäufe an der Kasse, zu denen hier kein Beleg steht. Darunter stehen nur seine Rechnungen, sie ergeben zusammen nicht den Betrag des Feldes.';
+
+  @override
   String get vatReturnNotCompared =>
       'Dieses Feld besteht aus Einkäufen, einer Kategorie oder einer Berichtigung: seine Belege werden hier nicht addiert.';
 
