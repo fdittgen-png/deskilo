@@ -96,8 +96,7 @@ class DemoFinanceKpiRepository implements FinanceKpiRepository {
       currency: currency,
       invoicedMinor: invoiced,
       creditNotesMinor: creditNotes,
-      collectedMinor: collected,
-      till: money.till()?.kpi(fromMonth, toMonth),
+      collectedMinor: collected, till: money.till()?.kpi(fromMonth, toMonth),
       invoices: invoices,
       matches: matches,
       quality: {

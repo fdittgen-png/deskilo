@@ -123,14 +123,7 @@ FakeWorkspaceRepository _workspacesOf(Ref ref, DemoSpaceParts space) =>
 /// first read (#3846): nothing here builds the others.
 List<Override> demoSpaceOverrides(DemoFixture fixture) {
   final tills = DemoTills.on(fixture);
-  // the business looked at has its till beside its money, whichever page asks first
-  DemoSpaceParts open(Ref ref) {
-    final key = demoOpenSpace(ref);
-    final space = fixture.space(key);
-    tills.join(key, space.money);
-    return space;
-  }
-
+  DemoSpaceParts open(Ref ref) => tills.spaceWithTill(fixture, demoOpenSpace(ref));
   DemoMoney money(Ref ref) => open(ref).money;
   // One of each per space, made when the space is first read in this scope.
   final actions = demoSpacesOf(

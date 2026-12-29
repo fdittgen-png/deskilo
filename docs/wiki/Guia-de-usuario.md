@@ -9414,7 +9414,9 @@ Un tipo cambia a partir de una fecha determinada. Las operaciones antiguas conse
 
 Quiere el IVA de un periodo calculado a partir de sus facturas y cobros, listo para presentarlo ante la administración tributaria o entregarlo a su gestor. Quien lee las finanzas abre la página, lee las declaraciones y exporta sus archivos; solo el propietario prepara y presenta una declaración.
 
-Lo que usted vende en caja todavía no está en las cifras de la declaración. La página dice cuántas ventas y correcciones del período faltan y su total; **Abrir los informes del día** muestra las cifras para sus libros.
+Lo que usted vende en caja está en las cifras de la declaración, cada venta y cada corrección en su día y con el tipo de su recibo. El dinero devuelto no cambia nada en el impuesto: lo hace la corrección anterior. Una factura pagada en caja cuenta una vez, como factura. También cuenta un día que nadie cerró, y la página lo nombra con su caja y su importe, porque todavía falta en sus libros. Una casilla con ventas en caja no se compara con sus facturas.
+
+Una declaración que usted presentó antes de que la caja estuviera en ella no cambia. La página dice cuántas ventas y correcciones faltan en ella y su total. Si usted no las ha declarado de otra forma, un propietario pulsa **Incluirlas en la próxima declaración**: la declaración siguiente las contiene entonces como corrección. Una venta que llega al servidor después de presentada la declaración pasa por sí sola a la siguiente.
 
 <p><img src="images/user-money-vat-declaration.es.b8fa17aa9.jpg" width="280"></p>
 
@@ -10637,7 +10639,7 @@ Algunos países dicen dónde guarda una empresa sus libros, y quiere saber qué 
 - **El dinero en tránsito** contiene también el dinero llevado al banco, una compra pagada desde la caja con su documento y el efectivo de una venta rechazada. El dinero llevado al banco permanece ahí: no se puede conciliar con el movimiento del banco. Una factura de compra pagada desde la caja también sigue pendiente. **¿Cuadra el periodo?** nombra lo que queda ahí, con su motivo y su importe.
 - **En los archivos.** Sage 50 recibe el día como líneas de diario sin código de impuesto; por eso la declaración de IVA de Sage no contiene el impuesto de la caja. El SAF-T de Luxemburgo rechaza un periodo con cobros con tarjeta o una diferencia de caja y dice qué cuenta no tiene lugar en la lista oficial.
 - **Por una conexión**, un pago se envía entero o no se envía. Una factura pagada en parte en efectivo y en parte con tarjeta no se envía: la aplicación le indica que la introduzca a mano. Mientras el operador no haya actualizado la parte del servidor de la conexión, los asientos de la caja y los pagos en la caja o a través de un proveedor de pagos esperan: **Transferencias** lo indica en cada uno, y después usted envía de nuevo el período.
-- **La declaración de IVA y la declaración francesa de ventas dejan fuera las ventas de la caja.** Dicen cuántas son y cuánto suman.
+- **La declaración de IVA y la declaración francesa de ventas contienen las ventas de la caja**, también las de un día que nadie cerró. La francesa las da por día, por bienes o servicios y por tipo, con el número de recibos, y el dinero cobrado por servicios. Un recibo para una empresa detiene la declaración y se nombra: anule la venta en caja y haga una factura por ella. La declaración del impuesto sobre ventas de Estados Unidos no contiene nada de la caja y lo dice.
 
 **Véase también:** [Transferencias: el vínculo digital con su sistema contable](#transferencias-el-vínculo-digital-con-su-sistema-contable)
 
@@ -10685,6 +10687,7 @@ Observa cómo rinde el espacio.
 
 - Solo ve los análisis que tiene permiso para leer.
 - Cobrado son los pagos conciliados con facturas. No es un beneficio: en la cifra no entra ningún coste.
+- Lo que usted vendió en caja está en una línea propia bajo **Facturado**, con las correcciones descontadas, y lo que la caja cobró, bajo **Cobrado**. Ninguno de los dos se suma a la cifra. Una factura pagada en caja está en **Cobrado** y no en la línea.
 - El periodo actual es parcial; sus cifras todavía cambian.
 - Debajo de una cifra hay como máximo una línea: la que cambia su significado, por ejemplo que el periodo no ha terminado o que algo no se cuenta.
 - **Cómo se cuenta**, al final de la página, abre todo lo demás: primero, una sola vez, lo que las cifras tienen en común, y después las notas propias de cada cifra bajo su nombre. El PDF imprime las notas junto a cada cifra.

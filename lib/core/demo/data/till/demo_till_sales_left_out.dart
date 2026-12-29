@@ -42,17 +42,21 @@ class DemoTillSalesLeftOut implements TillSalesLeftOutReader {
     leftOut: leftOut,
   );
 
+  /// Whether [r] is a finished sale or correction this count is about.
+  bool _counts(CounterBookReceipt r) =>
+      r.finalizedAt != null &&
+      r.state == 'finalized' &&
+      (r.kind == 'sale' || r.kind == 'correction') &&
+      (leftOut?.call(r) ?? true);
+
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {
     final all = await receipts(period.workspaceId);
     final byId = {for (final r in all) r.id: r};
     final fallback = await defaultSite();
     final sums = <String, TillSalesLeftOut>{};
-    for (final r in all) {
-      final at = r.finalizedAt;
-      if (at == null || r.state != 'finalized' || (r.kind != 'sale' && r.kind != 'correction')) continue;
-      if (!(leftOut?.call(r) ?? true)) continue;
-      final day = dayOf(at);
+    for (final r in all.where(_counts)) {
+      final day = dayOf(r.finalizedAt!);
       if (day.isBefore(period.from) || day.isAfter(period.to)) continue;
       if (period.issuerSiteId case final issuer?) {
         final till = r.tillId ?? byId[r.correctsId]?.tillId;

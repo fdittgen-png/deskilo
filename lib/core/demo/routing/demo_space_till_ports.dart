@@ -87,6 +87,13 @@ class DemoTills {
   /// Hands [money], the money of the business [key], its till: the return, the books and the figures read it there.
   void join(DemoSpaceKey key, DemoMoney money) => money.till = () => _tills.at(key).figures;
 
+  /// The business [key] of [fixture] with its till beside its money, whichever page asks first.
+  DemoSpaceParts spaceWithTill(DemoFixture fixture, DemoSpaceKey key) {
+    final space = fixture.space(key);
+    join(key, space.money);
+    return space;
+  }
+
   /// The till of the open business as [ref]'s container looks at it. Whatever a sale or its drawer asks of the person
   /// and the settings is handed over again each time: any port of the till may be the first a container reads.
   DemoTill of(Ref ref) {

@@ -8978,7 +8978,9 @@ Ein Satz ändert sich ab einem bestimmten Datum. Frühere Leistungen behalten de
 
 Sie möchten die Umsatzsteuer eines Zeitraums aus Ihren Rechnungen und Zahlungseingängen berechnet haben, bereit zur Abgabe beim Finanzamt oder zur Übergabe an Ihre Buchhaltung. Wer die Finanzen lesen darf, öffnet die Seite, liest die Erklärungen und exportiert ihre Dateien; nur der Eigentümer erstellt und reicht eine Erklärung ein.
 
-Was Sie an der Kasse verkaufen, steht noch nicht in den Zahlen der Meldung. Die Seite sagt, wie viele Verkäufe und Korrekturen des Zeitraums fehlen und wie hoch ihre Summe ist; **Tagesberichte öffnen** zeigt die Zahlen für Ihre Bücher.
+Was Sie an der Kasse verkaufen, steht in den Zahlen der Meldung, jeder Verkauf und jede Korrektur an ihrem Tag und mit dem Satz ihres Bons. Zurückgegebenes Geld ändert an der Steuer nichts, das tut die Korrektur davor. Eine an der Kasse bezahlte Rechnung zählt einmal, als Rechnung. Auch ein Tag, den niemand abgeschlossen hat, zählt mit, und die Seite nennt ihn mit Kasse und Betrag, weil er in Ihren Büchern noch fehlt. Ein Feld mit Verkäufen an der Kasse wird nicht mit seinen Rechnungen verglichen.
+
+Eine Meldung, die Sie abgegeben haben, bevor die Kasse darin stand, ändert sich nicht. Die Seite sagt, wie viele Verkäufe und Korrekturen darin fehlen und wie hoch ihre Summe ist. Haben Sie sie nicht auf anderem Weg gemeldet, tippt ein Inhaber auf **In die nächste Voranmeldung aufnehmen**: Die nächste Meldung enthält sie dann als Berichtigung. Ein Verkauf, der den Server erst nach der Abgabe erreicht, kommt von selbst in die nächste Meldung.
 
 ![](assets/help/images/user-money-vat-declaration.de.b8fa17aa9.jpg)
 
@@ -10109,7 +10111,7 @@ Manche Länder schreiben vor, wo ein Unternehmen seine Bücher aufbewahrt, und S
 - **Geld unterwegs** enthält auch das zur Bank gebrachte Geld, einen mit Beleg aus der Kasse bezahlten Einkauf und das Bargeld eines abgelehnten Verkaufs. Zur Bank gebrachtes Geld bleibt dort: Es lässt sich der Bewegung bei der Bank nicht zuordnen. Auch eine aus der Kasse bezahlte Eingangsrechnung bleibt offen. **Geht der Zeitraum auf?** nennt mit Grund und Summe, was dort übrig ist.
 - **In den Dateien.** Sage 50 erhält den Tag als Journalzeilen ohne Steuerschlüssel; die Umsatzsteuererklärung von Sage enthält die Steuer der Kasse deshalb nicht. SAF-T für Luxemburg lehnt einen Zeitraum mit Kartenzahlungen oder einer Kassendifferenz an der Kasse ab und sagt, welches Konto in der amtlichen Liste keinen Platz hat.
 - **Über eine Verbindung** wird eine Zahlung ganz oder gar nicht gesendet. Eine Rechnung, die teils bar und teils mit Karte bezahlt wurde, wird nicht gesendet: Die App sagt, dass Sie sie von Hand eintragen. Solange der Betreiber den Serverteil der Verbindung nicht aktualisiert hat, warten die Buchungen der Kasse und die Zahlungen an der Kasse oder über einen Zahlungsdienst: **Übertragungen** sagt es bei jeder davon, und danach übertragen Sie den Zeitraum erneut.
-- **Die Umsatzsteuererklärung und die französische Umsatzmeldung lassen die Verkäufe an der Kasse aus.** Sie sagen, wie viele es sind und welche Summe sie ergeben.
+- **Die Umsatzsteuererklärung und die französische Umsatzmeldung enthalten die Verkäufe an der Kasse**, auch die eines nicht abgeschlossenen Tages. Die französische Meldung gibt sie nach Tag, nach Waren oder Leistungen und nach Satz an, mit der Zahl der Bons, dazu das für Leistungen eingenommene Geld. Ein Bon für ein Unternehmen hält die Meldung an und wird genannt: Nehmen Sie den Verkauf an der Kasse zurück und schreiben Sie dafür eine Rechnung. Die Sales-Tax-Meldung der USA enthält nichts von der Kasse und sagt das.
 
 **Siehe auch:** [Übertragungen: die digitale Verbindung zu Ihrem Buchhaltungssystem](help:user.invoicing.transfers)
 
@@ -10155,6 +10157,7 @@ Sie sehen sich an, wie der Workspace abschneidet.
 
 - Sie sehen nur Analysen, die Sie lesen dürfen.
 - Eingenommen sind Zahlungen, die Rechnungen zugeordnet sind. Es ist kein Gewinn: Es sind keine Kosten in der Zahl.
+- Was Sie an der Kasse verkauft haben, steht in einer eigenen Zeile unter **Fakturiert**, Korrekturen abgezogen; was die Kasse eingenommen hat, unter **Eingenommen**. Beides ist in der Zahl darüber nicht enthalten. Eine an der Kasse bezahlte Rechnung steht unter **Eingenommen** und nicht in der Zeile.
 - Der laufende Zeitraum ist unvollständig; seine Zahlen ändern sich noch.
 - Unter einer Zahl steht höchstens eine Zeile: die, die ihre Bedeutung ändert, etwa dass der Zeitraum noch läuft oder dass etwas nicht mitgezählt ist.
 - **So wird gezählt** am Ende der Seite öffnet alles Übrige: zuerst, einmal, was die Zahlen gemeinsam haben, dann die eigenen Hinweise jeder Zahl unter ihrem Namen. Das PDF druckt die Hinweise bei jeder Zahl.

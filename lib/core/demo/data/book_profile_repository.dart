@@ -275,17 +275,15 @@ class FakeBookProfileRepository implements BookProfileRepository {
       book: book,
       groupOf: (percent) => ActiveTaxReference.current.groupOfRate(country, percent.toDouble(), 'S'),
     );
-    // The closed days of the till, and the corrections of their sales.
-    final till = [
-      for (final x in m.till()?.postings(book, (percent) => ActiveTaxReference.current.groupOfRate(country, percent.toDouble(), 'S')) ??
-          const <Posting>[])
-        if (inPeriod(x.date)) x,
-    ];
     return PostingSet(
-      [...sold, ...bought, ...acquired, ...banked, ...till]..sort(comparePostings),
+      [...sold, ...bought, ...acquired, ...banked, ..._fromTill(m, book).where((x) => inPeriod(x.date))]..sort(comparePostings),
       book.blockers,
     );
   }
+
+  /// The closed days of the till, and the corrections of their sales.
+  List<Posting> _fromTill(DemoMoney m, PostingBook book) =>
+      m.till()?.postings(book, (percent) => ActiveTaxReference.current.groupOfRate(country, percent.toDouble(), 'S')) ?? const [];
 
   /// #2376 — the demo's invoices name their member; its purchases none.
   @override
