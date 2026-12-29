@@ -5,8 +5,7 @@
 // Every generated tree in this repository has a drift gate, and the gate
 // runs in CI. A generator forgotten locally therefore costs a full CI
 // round trip to learn something the working tree already knew: that
-// `lib/l10n/app_en.arb` lacks the string just added to a fragment, or
-// that `assets/instance/bundle.json` is a migration behind. This maps
+// `lib/l10n/app_en.arb` lacks the string just added to a fragment. This maps
 // an authoritative input to the generator that owns its output, so the
 // round trip happens on the laptop instead.
 //
@@ -18,7 +17,7 @@
 //
 // Bump [preflightVersion] whenever a rule changes.
 
-const String preflightVersion = '6';
+const String preflightVersion = '7';
 
 /// One generator, and why this change reached it.
 class Step {
@@ -96,10 +95,6 @@ const List<({String command, String owns})> _order = [
     command: 'dart run tool/record_applied_migrations.dart',
     owns: 'supabase/APPLIED.sha256',
   ),
-  (
-    command: 'dart run tool/build_instance.dart',
-    owns: 'assets/instance/bundle.json',
-  ),
   (command: 'dart run tool/l10n_audit.dart', owns: 'docs/testing/L10N_AUDIT.md'),
   (
     command: 'dart run tool/dependency_map.dart',
@@ -167,12 +162,10 @@ List<Step> preflightSteps(
       select('dart run tool/build_process_catalogue.dart', p);
       select('dart run tool/build_process_labels.dart', p);
     }
-    // #1609 — the operation contract renders into Dart, TypeScript, the
-    // MCP tool list and an OpenAPI fragment; the TypeScript is an edge
-    // function file, so the instance bundle follows it.
+    // The operation contract renders into Dart, TypeScript, the MCP tool list
+    // and an OpenAPI fragment.
     if (p == 'contracts/mcp/operations.json' || p.startsWith('tool/mcp_contract/')) {
       select('dart run tool/build_mcp_contract.dart', p);
-      select('dart run tool/build_instance.dart', p);
     }
     // #1847 — the public network contract renders into the external and
     // internal OpenAPI documents and the Dart adapter catalogue. The
@@ -191,7 +184,6 @@ List<Step> preflightSteps(
     if (p.startsWith('tool/contract_common/')) {
       select('dart run tool/build_mcp_contract.dart', p);
       select('dart run tool/build_public_network_contract.dart', p);
-      select('dart run tool/build_instance.dart', p);
     }
     if (p.startsWith('docs/guide/') && p.endsWith('.md')) {
       select('dart run tool/build_user_guide.dart', p);
@@ -212,11 +204,6 @@ List<Step> preflightSteps(
     }
     if (p.startsWith('supabase/migrations/')) {
       select('dart run tool/record_applied_migrations.dart', p);
-      select('dart run tool/build_instance.dart', p);
-    }
-    // The instance bundle carries the edge functions and the seed too.
-    if (p.startsWith('supabase/functions/') || p.startsWith('supabase/restore/')) {
-      select('dart run tool/build_instance.dart', p);
     }
     // Any hand-written lib/ file can add a user-facing literal, or a key the
     // recorder names a control by.

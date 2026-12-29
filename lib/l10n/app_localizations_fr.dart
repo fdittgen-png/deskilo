@@ -10879,6 +10879,124 @@ class AppLocalizationsFr extends AppLocalizations {
       'Envoi d\'e-mails, dans les paramètres de l\'entreprise';
 
   @override
+  String get businessMoveAgree => 'Donner mon accord';
+
+  @override
+  String businessMoveAgreed(String name, String address, String date) {
+    return 'Vous avez donné votre accord pour $name, $address, le $date.';
+  }
+
+  @override
+  String get businessMoveAgreedNext =>
+      'Rien n’a encore déménagé. Tant que ce serveur n’a pas laissé partir l’entreprise, vous pouvez accepter une autre place.';
+
+  @override
+  String get businessMoveCheck => 'Vérifier le serveur';
+
+  @override
+  String get businessMoveEnter => 'Saisir la ligne du nouveau serveur';
+
+  @override
+  String get businessMoveIntro =>
+      'L’opérateur du nouveau serveur vous donne une ligne de texte pour cette entreprise. Collez-la ici et donnez votre accord. Les opérateurs des deux serveurs font le reste.';
+
+  @override
+  String get businessMoveLine => 'Ligne du nouveau serveur';
+
+  @override
+  String get businessMoveLineHelp =>
+      'Son opérateur vous la donne. Collez la ligne entière.';
+
+  @override
+  String get businessMoveLocked =>
+      'Vous voyez où en est le déménagement après un code de votre application d’authentification.';
+
+  @override
+  String get businessMoveMeansBack =>
+      'Jusque-là, vous pouvez revenir en arrière.';
+
+  @override
+  String get businessMoveMeansEnd =>
+      'À partir de la dernière étape, plus personne ne peut écrire ici.';
+
+  @override
+  String get businessMoveMeansWhole => 'L’entreprise y va tout entière.';
+
+  @override
+  String get businessMoveMembers =>
+      'Une entreprise avec des membres ne déménage pas encore.';
+
+  @override
+  String businessMoveNoAnswer(String address) {
+    return 'Aucun serveur DesKilo ne répond à $address. Aucun accord n’a été donné. Vérifiez votre connexion et réessayez, ou demandez à l’opérateur du nouveau serveur.';
+  }
+
+  @override
+  String get businessMoveNoHttps =>
+      'L’adresse de cette ligne ne commence pas par https. Rien n’a été envoyé. Demandez une nouvelle ligne à l’opérateur du nouveau serveur.';
+
+  @override
+  String get businessMoveNotCertain =>
+      'Il n’est pas certain que votre accord soit arrivé. Fermez ce formulaire : la page derrière dit ce que le serveur sait.';
+
+  @override
+  String get businessMoveNotDone =>
+      'Votre accord n’a pas été enregistré et rien n’a changé. Réessayez.';
+
+  @override
+  String get businessMoveNothing =>
+      'Vous n’avez donné votre accord à aucun déménagement.';
+
+  @override
+  String get businessMoveOther => 'Accepter une autre place';
+
+  @override
+  String businessMoveOtherServer(String address) {
+    return 'À $address répond un autre serveur que celui de la ligne. Aucun accord n’a été donné. Demandez à l’opérateur du nouveau serveur.';
+  }
+
+  @override
+  String get businessMovePassAction => 'Passe pour la ligne de commande';
+
+  @override
+  String get businessMovePassText =>
+      'Les étapes d’un déménagement entre deux serveurs demandent ce passe. Il est valable 15 minutes et n’est montré qu’une fois. Ne le donnez à personne : avec lui, l’outil agit en votre nom.';
+
+  @override
+  String get businessMoveReleaseCopy => 'Copier le code';
+
+  @override
+  String get businessMoveReleaseUse =>
+      'Donnez ce code à l’opérateur du nouveau serveur : il y ouvre la copie, une seule fois.';
+
+  @override
+  String get businessMoveReleased => 'Ce serveur a laissé partir l’entreprise';
+
+  @override
+  String businessMoveReleasedTo(String name, String address, String date) {
+    return 'Elle va vers $name, $address. Partie le $date.';
+  }
+
+  @override
+  String get businessMoveRowHint =>
+      'Où va cette entreprise, et ce que vous faites pour cela en tant que propriétaire.';
+
+  @override
+  String get businessMoveShow => 'Afficher le déménagement';
+
+  @override
+  String businessMoveStandsIn(String country) {
+    return 'Il se trouve dans ce pays : $country';
+  }
+
+  @override
+  String get businessMoveTitle => 'Déménager vers un autre serveur';
+
+  @override
+  String get businessMoveUnknownHere =>
+      'Ce serveur ne peut pas encore laisser partir une entreprise. Son opérateur doit d’abord le mettre à jour.';
+
+  @override
   String get businessRestAlready => 'Cette entreprise est déjà au repos.';
 
   @override
@@ -11015,6 +11133,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get businessRestLook => 'Montrer l’entreprise';
+
+  @override
+  String get businessRestMoved => 'Elle a quitté ce serveur';
+
+  @override
+  String get businessRestMovedWhy =>
+      'Ce serveur a laissé partir l’entreprise. Elle ne reprend ici qu’avec le code que donne le nouveau serveur en rendant la copie.';
 
   @override
   String get businessRestMoving => 'Elle déménage vers un autre serveur';
@@ -28737,6 +28862,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String instanceBlockersList(String blockers) {
     return 'Il manque encore : $blockers';
   }
+
+  @override
+  String get instanceBundleUnusable =>
+      'Cette installation de l’application est incomplète : le fichier avec lequel elle installe et contrôle un serveur appartient à une autre version. Installez la version la plus récente de l’application, puis réessayez.';
 
   @override
   String get instanceBusinessesClosed =>
@@ -54027,6 +54156,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'La devise et le pays sont figés dès que l\'espace a émis un document ou enregistré de l\'argent. Rien n\'a été enregistré.';
 
   @override
+  String get refusalMoveNotOwner =>
+      'Seul le propriétaire décide où va l’entreprise.';
+
+  @override
+  String get refusalMoveOtherBusiness =>
+      'Cette place a été préparée pour une autre entreprise.';
+
+  @override
+  String get refusalMovePlaceTaken =>
+      'Cette place est prise ou a déjà servi. Demandez-en une nouvelle à l’exploitant du nouveau serveur.';
+
+  @override
+  String get refusalMovePlaceText =>
+      'Ce n’est pas la ligne du nouveau serveur, ou pas toute la ligne. Copiez-la en entier.';
+
+  @override
+  String get refusalMoveReleased =>
+      'Ce serveur a déjà laissé partir l’entreprise.';
+
+  @override
+  String get refusalMoveSameServer =>
+      'Cette place se trouve sur ce serveur même.';
+
+  @override
+  String get refusalMoveSecondFactor =>
+      'Confirmez d’abord avec votre second facteur.';
+
+  @override
   String get refusalNothingToRefund =>
       'Rien n\'est à rembourser sur cet avoir : il diminue ce qui reste dû sur sa facture.';
 
@@ -59048,7 +59205,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation, commande';
+      'autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation, commande, déménagement, nouveau serveur, laisser partir';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>
@@ -59294,6 +59451,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceLinks =>
       'autre serveur, adresse du serveur, connecter, invitation, message';
+
+  @override
+  String get searchWordsSettingInstanceMoveRest =>
+      'déménagement, autre serveur, dernière copie, repos';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency =>
@@ -63695,6 +63856,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Combien d\'entreprises ce serveur accepte. L\'exploitant du serveur le modifie sous Diagnostic.';
 
   @override
+  String get settingHintInstanceMoveRestMinutes =>
+      'Une entreprise qui déménage vers un autre serveur se repose ce temps avant sa dernière copie. Un envoi de fichier permis avant le repos peut encore finir pendant ce temps.';
+
+  @override
   String get settingHintInstanceNewBusinesses =>
       'Si ce serveur accepte de nouvelles entreprises. L\'exploitant du serveur le modifie sous Diagnostic.';
 
@@ -64537,6 +64702,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingLabelInstanceMaxBusinesses => 'Entreprises sur ce serveur';
+
+  @override
+  String get settingLabelInstanceMoveRestMinutes =>
+      'Minutes de repos d’une entreprise avant sa dernière copie';
 
   @override
   String get settingLabelInstanceNewBusinesses =>

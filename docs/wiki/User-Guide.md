@@ -7581,6 +7581,27 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **See also:** [Draw rooms, desks and seats](#draw-rooms-desks-and-seats)
 
+<!-- anchor: user.workspace.settings.move -->
+### Move a business to another server
+
+**Audience:** Owner
+
+You let your business move to another DesKilo server from the settings of the business. The operators of the two servers do the rest.
+
+1. Switch on **Businesses on other servers** in the features.
+2. Open **Workspace**, **Business**, **Move to another server**.
+3. Press **Enter the line of the new server**, paste the whole line and press **Check the server**. The app asks the server at that address who it is.
+4. Read the name, the address and the country. Press **Agree** and confirm with your second factor.
+
+**Good to know**
+
+- A business with members is not moved yet.
+- Nothing moves when you agree. Until the old server lets the business go, you can agree to another place, and the business can go on where it is.
+- After the last step nobody can write on the old server.
+- The code opens the copy once. The app shows it on this page only and keeps it nowhere on your device.
+
+**See also:** [Who does what](Setup-Guide#move-a-business-to-another-server)
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Public workspace page
 

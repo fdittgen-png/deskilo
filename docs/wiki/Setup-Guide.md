@@ -395,6 +395,26 @@ You want to know whom to call for what. Three people can be involved, and the re
 
 **See also:** [Decide who may do what](User-Guide#the-role-matrix) · [Deploy permissions](User-Guide#who-may-deploy-and-enter-the-real-side)
 
+<!-- anchor: setup.owner.move -->
+### Move a business to another server
+
+**Audience:** Owner · Operator
+
+A business can go to another DesKilo server whole, with everything in it. The owner agrees to it in the app; the operators of the two servers carry it out.
+
+| Who | What they do |
+|---|---|
+| **Operator of the new server** | Makes a place for this one business and gives the owner one line of text. |
+| **Owner** | Agrees to the new server in the app. |
+| **Operator of the old server** | Puts the business to rest and makes the last copy. |
+| **Operator of the new server** | Brings the copy in and hands back a receipt. |
+| **Operator of the old server** | Lets the business go with that receipt. |
+| **Owner** | Reads the code on the same page and gives it to the operator of the new server, who starts the business with it. |
+
+A business with members is not moved yet.
+
+**See also:** [The steps of the owner](User-Guide#move-a-business-to-another-server)
+
 <!-- anchor: setup.place.overview -->
 ## Build the place
 

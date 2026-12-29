@@ -11,6 +11,9 @@ enum RestReason {
 
   /// A copy from another server that has not started: only its move starts it, and nobody chooses this reason.
   arrived('arrived'),
+
+  /// This server has let it go: only the code of the hand-back wakes it here, and nobody chooses this reason.
+  movedAway('moved_away'),
   other('other');
 
   const RestReason(this.wire);

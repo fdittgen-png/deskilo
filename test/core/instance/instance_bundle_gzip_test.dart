@@ -1,18 +1,17 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #3102 — the build gzips the instance bundle (asset transformer
-// deskilo_asset_gzip); a run without the transformer reads the plain file.
-// Either form gives the same bundle.
+// Each build packs the bundle it makes from supabase/ (deskilo_asset_gzip). The app reads the packed form and gets the same
+// bundle, at a fraction of the size.
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:deskilo/core/instance/instance_bundle_asset.dart';
 import 'package:deskilo_asset_gzip/deskilo_asset_gzip.dart';
+import 'package:deskilo_asset_gzip/instance_bundle_source.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  final plain = File('assets/instance/bundle.json').readAsBytesSync();
+  final plain = Uint8List.fromList(instanceBundleBytes(buildInstanceBundle('.')));
 
   test('the gzipped and the plain asset give the same bundle', () {
     final fromPlain = decodeInstanceBundleAsset(plain);

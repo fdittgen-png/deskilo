@@ -7244,6 +7244,26 @@ You drew the plan over a photograph and want the room to show through the furnit
 
 **See also:** [Draw rooms, desks and seats](help:user.space.editor.rooms)
 
+### Move a business to another server
+
+**Audience:** Owner
+
+You let your business move to another DesKilo server from the settings of the business. The operators of the two servers do the rest.
+
+1. Switch on **Businesses on other servers** in the features.
+2. Open **Workspace**, **Business**, **Move to another server**.
+3. Press **Enter the line of the new server**, paste the whole line and press **Check the server**. The app asks the server at that address who it is.
+4. Read the name, the address and the country. Press **Agree** and confirm with your second factor.
+
+**Good to know**
+
+- A business with members is not moved yet.
+- Nothing moves when you agree. Until the old server lets the business go, you can agree to another place, and the business can go on where it is.
+- After the last step nobody can write on the old server.
+- The code opens the copy once. The app shows it on this page only and keeps it nowhere on your device.
+
+**See also:** [Who does what](help:setup.owner.move)
+
 ### Public workspace page
 
 **Audience:** Owner
@@ -11566,6 +11586,25 @@ You want to know whom to call for what. Three people can be involved, and the re
 - Whether the server does its regular work, such as reminders and invoices, stands in Diagnostics under **Jobs**: [The jobs of the installation](help:user.advanced.jobs).
 
 **See also:** [Decide who may do what](help:user.roles.matrix) · [Deploy permissions](help:user.advanced.deploy-permissions)
+
+### Move a business to another server
+
+**Audience:** Owner · Operator
+
+A business can go to another DesKilo server whole, with everything in it. The owner agrees to it in the app; the operators of the two servers carry it out.
+
+| Who | What they do |
+|---|---|
+| **Operator of the new server** | Makes a place for this one business and gives the owner one line of text. |
+| **Owner** | Agrees to the new server in the app. |
+| **Operator of the old server** | Puts the business to rest and makes the last copy. |
+| **Operator of the new server** | Brings the copy in and hands back a receipt. |
+| **Operator of the old server** | Lets the business go with that receipt. |
+| **Owner** | Reads the code on the same page and gives it to the operator of the new server, who starts the business with it. |
+
+A business with members is not moved yet.
+
+**See also:** [The steps of the owner](help:user.workspace.settings.move)
 
 ## Build the place
 
