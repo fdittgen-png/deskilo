@@ -197,7 +197,6 @@ String stockProblemText(AppLocalizations l10n, Object error, {StockSubject subje
       StockTagRefused(code: DkCode.dkg25) => l10n.refusalStockNamePieces,
       StockTagRefused(code: DkCode.dkg26) => l10n.refusalStockPieceWhere,
       StockTagRefused(code: DkCode.dkg04) when subject == StockSubject.tag => l10n.stockTagNotInForce,
-      StockTagRefused(code: DkCode.dkg04) => l10n.refusalStockItem,
       StockConfigRefused(reason: StockRefusal.codeDuplicate, holder: (id: _, :final name)) => l10n.stockItemCodeTakenBy(name),
       StockConfigRefused(:final reason) => stockRefusalText(l10n, reason, subject: subject, notDone: notDone),
       _ =>

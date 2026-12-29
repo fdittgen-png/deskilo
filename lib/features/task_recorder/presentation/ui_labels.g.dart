@@ -12730,6 +12730,7 @@ Map<String, _Getter> _part17() => {
   'stockExpiryGroup': (l) => l.stockExpiryGroup,
   'stockExpiryHorizon': (l) => l.stockExpiryHorizon,
   'stockItemAddOpenServices': (l) => l.stockItemAddOpenServices,
+  'stockItemGone': (l) => l.stockItemGone,
   'stockItemPartOnSale': (l) => l.stockItemPartOnSale,
   'stockItemSectionStock': (l) => l.stockItemSectionStock,
   'stockItemSellInDetails': (l) => l.stockItemSellInDetails,

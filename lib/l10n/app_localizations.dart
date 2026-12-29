@@ -106026,6 +106026,12 @@ abstract class AppLocalizations {
   /// **'Unit, barcode, home place, sale unit, and whether you sell or buy it, are changed by someone with the permission “{permission}”.'**
   String stockItemFormStockBy(String permission);
 
+  /// Refusal in the form of an item: somebody else deleted the item while the form was open.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer in this business.'**
+  String get stockItemGone;
+
   /// Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.
   ///
   /// In en, this message translates to:

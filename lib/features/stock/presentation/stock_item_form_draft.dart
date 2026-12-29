@@ -275,6 +275,8 @@ class StockItemFormDraft {
     if (uses?.group?.moved case final name?) return l10n.stockItemGroupMoved(name);
     if (_groupNeedsFinances(e)) return l10n.stockItemGroupFinances(l10n.permManageServices, l10n.permViewFinances);
     if (save.moved case final moved?) return _takeOver(l10n, moved, _theirs);
+    // the two commands of the group name nothing else by its id: what they do not find is the item
+    if (e is StockTagRefused && e.code == DkCode.dkg04 && const [StockItemPart.group, StockItemPart.groupValues].contains(save.open(values).firstOrNull)) return l10n.stockItemGone;
     if (e is StockServiceMoved) return l10n.refusalChangedMeanwhile;
     return stockProblemText(l10n, e, notDone: save.saved.isEmpty ? null : '');
   }

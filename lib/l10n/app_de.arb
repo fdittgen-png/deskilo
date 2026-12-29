@@ -34660,6 +34660,7 @@
   "stockItemFormServiceSettings": "Kategorie, Aktion und öffentliche Seite",
   "stockItemFormServicesBy": "Name, Preis, Steuersatz und Beschreibung ändert, wer die Berechtigung „{permission}“ hat.",
   "stockItemFormStockBy": "Einheit, Barcode, Heimatort, Verkaufseinheit und ob Sie ihn verkaufen oder einkaufen, ändert, wer die Berechtigung „{permission}“ hat.",
+  "stockItemGone": "Diesen Artikel gibt es in diesem Unternehmen nicht mehr.",
   "stockItemGroupFinances": "Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „{services}“ und „{finances}“ darf, kann sie wählen.",
   "stockItemGroupMoved": "„{group}“ wurde inzwischen geändert oder gelöscht. Es wurde nichts gespeichert. Ihre Eingaben sind noch da, die Werte der Gruppe wurden neu gelesen. Prüfen Sie sie und speichern Sie noch einmal.",
   "stockItemGroupOnly": "Nur in der Gruppe festgelegt: {values}",

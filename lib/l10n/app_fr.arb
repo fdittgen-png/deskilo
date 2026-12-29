@@ -34660,6 +34660,7 @@
   "stockItemFormServiceSettings": "Catégorie, promotion et page publique",
   "stockItemFormServicesBy": "Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement, l’unité de vente et le fait de vendre ou d’acheter l’article sont modifiés par une personne qui a le droit « {permission} ».",
+  "stockItemGone": "Cet article n’existe plus dans cette entreprise.",
   "stockItemGroupFinances": "Ce groupe change le prix de vente de l’article. Seule une personne ayant les droits « {services} » et « {finances} » peut le choisir.",
   "stockItemGroupMoved": "« {group} » a été modifié ou supprimé entre-temps. Rien n’a été enregistré. Votre saisie est toujours là et les valeurs du groupe ont été relues. Vérifiez-les et enregistrez à nouveau.",
   "stockItemGroupOnly": "Défini uniquement dans le groupe : {values}",

@@ -91133,6 +91133,10 @@
       }
     }
   },
+  "stockItemGone": "This item is no longer in this business.",
+  "@stockItemGone": {
+    "description": "Refusal in the form of an item: somebody else deleted the item while the form was open."
+  },
   "stockItemGroupFinances": "This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.",
   "@stockItemGroupFinances": {
     "description": "Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.",

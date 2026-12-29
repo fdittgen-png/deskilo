@@ -44,7 +44,7 @@ void main() {
   final finances = usesEn.stockItemGroupFinances(usesEn.permManageServices, usesEn.permViewFinances);
   for (final (name, refusal, reason) in [
     ('groups that are switched off', const PostgrestException(message: 'item groups are off in this business', code: DkCode.dkg01), usesEn.refusalStockOff),
-    ('an item that is gone', const PostgrestException(message: 'not an item of this business', code: DkCode.dkg04), usesEn.refusalStockItem),
+    ('an item that is gone', const PostgrestException(message: 'not an item of this business', code: DkCode.dkg04), usesEn.stockItemGone),
     ('a defect', const Defect('broken'), causeUnknown(usesEn, '').trim()),
   ]) {
     testWidgets('$name: the refused group says that, not a missing right, and what is saved', (tester) async {

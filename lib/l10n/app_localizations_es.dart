@@ -70035,6 +70035,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get stockItemGone => 'Este artículo ya no existe en esta empresa.';
+
+  @override
   String stockItemGroupFinances(String services, String finances) {
     return 'Este grupo cambia el precio al que se vende el artículo. Solo puede elegirlo quien tenga los permisos «$services» y «$finances».';
   }

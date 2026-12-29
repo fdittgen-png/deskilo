@@ -26316,6 +26316,7 @@ const Set<String> uiLabelKeys = {
   'stockItemFixedOnceMoved',
   'stockItemFormPriceVat',
   'stockItemFormServiceSettings',
+  'stockItemGone',
   'stockItemGroupRateGone',
   'stockItemNewBarcode',
   'stockItemNewHome',
