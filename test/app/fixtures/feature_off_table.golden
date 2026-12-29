@@ -930,6 +930,7 @@ workspaceOverview:
   page closes: /consent -> /calendar
   page closes: /kiosk -> /calendar
   page closes: /kiosk-gate -> /calendar
+  page closes: /moved -> /calendar
   page closes: /pending -> /calendar
   page closes: /server-update -> /calendar
   page closes: /workspace-overview -> /calendar

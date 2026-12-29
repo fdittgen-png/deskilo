@@ -33,6 +33,15 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
   @override
   Future<BusinessMove> move(String workspaceId) async => current;
 
+  /// Where the business is once it has moved; null while it is here.
+  BusinessMoved? gone;
+
+  /// What reading where it is fails with; null when it is read.
+  Exception? unread;
+
+  @override
+  Future<BusinessMoved?> moved(String workspaceId) async => unread == null ? gone : throw unread!;
+
   @override
   Future<void> agree(String workspaceId, NewServerPlace place) async {
     current = BusinessMove(agreedAt: _now(), name: place.name, address: place.address, country: place.country);

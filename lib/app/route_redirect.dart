@@ -18,6 +18,7 @@ import '../core/instance/schema_compatibility.dart';
 import '../core/navigation/routes.dart' show Routes, kHomeAddress;
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
+import '../features/mcp/providers/business_moved_providers.dart';
 import '../features/members/domain/whatsapp_group_address.dart';
 import '../features/money/application/arrived_accounting_sign_in.dart';
 import '../features/money/domain/accounting_sign_in_return.dart';
@@ -165,6 +166,7 @@ RouteFacts _factsOf(
             KioskModeDecision.accepted => KioskFact.locked,
             KioskModeDecision.rejected => KioskFact.released,
           },
+    moved: ref.read(movedFactProvider),
     featureEnabled: env.featureEnabled,
     home: _asksNothing(intent) ? env.home : intent!.destination!,
   );

@@ -10882,6 +10882,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'This server cannot let a business go yet. Its operator has to update it first.';
 
   @override
+  String get businessMovedCopy => 'Copy the address';
+
+  @override
+  String get businessMovedData => 'Get my data';
+
+  @override
+  String get businessMovedLook => 'See the business as it was';
+
+  @override
+  String get businessMovedMeans =>
+      'Nothing can be changed here any more. What you see here is the state of that day.';
+
+  @override
+  String get businessMovedNot => 'This business has not moved.';
+
+  @override
+  String get businessMovedSignIn =>
+      'To go on with the business, sign in on the new server with its address.';
+
+  @override
+  String get businessMovedTitle => 'This business has moved';
+
+  @override
+  String businessMovedTo(String name, String address, String date) {
+    return 'This business is now at $name, $address, since $date.';
+  }
+
+  @override
   String get businessRestAlready => 'This business is at rest already.';
 
   @override

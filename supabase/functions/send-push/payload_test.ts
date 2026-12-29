@@ -16,6 +16,8 @@ import {
   recipientLocale,
   referenceData,
   resetTokenCacheForTests,
+  GENERIC_KIND,
+  SUPPORTED_LOCALES,
 } from "./index.ts";
 
 const SENTINELS = [
@@ -29,7 +31,7 @@ const SENTINELS = [
 type Row = Record<string, unknown>;
 
 /** A read-only stand-in for the service-role client: filters rows by the
- * calls the function makes; deletes and rpc answer empty. */
+ * calls the function makes; deletes answer empty, and so does an rpc whose answers do not stand in the table `rpc:<name>`, each given once. */
 function fakeSupabase(tables: Record<string, Row[]>) {
   // deno-lint-ignore no-explicit-any
   const query = (table: string): any => {
@@ -79,7 +81,10 @@ function fakeSupabase(tables: Record<string, Row[]>) {
   };
   return {
     from: query,
-    rpc: () => Promise.resolve({ data: [], error: null }),
+    rpc: (name: string) => {
+      const answers = tables[`rpc:${name}`];
+      return Promise.resolve({ data: answers ? answers.shift() ?? null : [], error: null });
+    },
   };
 }
 
@@ -334,6 +339,22 @@ Deno.test("a booking the desk changed reaches its holder, with neither the place
   const message = only(sent);
   assertEquals((message.notification as { body: string }).body, notificationText("reservation_changed", "it").body);
   assertNoSentinel(sent);
+});
+
+Deno.test("a business that has moved tells each member the server names, once, without its name or address", async () => {
+  const rows = tables();
+  rows["rpc:business_moved_recipients_v1"] = [{ workspace_id: WORKSPACE, members: ["m-it"] }];
+  const { sent } = await run({ departure_id: "dep-1" }, true, 202, rows);
+  const message = only(sent);
+  assertEquals((message.notification as { body: string }).body, notificationText("business_moved", "it").body);
+  assertEquals((message.data as Record<string, string>).kind, "business_moved");
+  assertEquals(Object.keys(message.data as object).sort(), ALLOWED_DATA_KEYS);
+  assertNoSentinel(sent);
+  const again = await run({ departure_id: "dep-1" }, true, 202, rows);
+  assertEquals(again.sent, []);
+  for (const locale of SUPPORTED_LOCALES) {
+    assert(notificationText("business_moved", locale).body !== notificationText(GENERIC_KIND, locale).body, locale);
+  }
 });
 
 Deno.test("a test side says so before every line, in the reader's language", async () => {
