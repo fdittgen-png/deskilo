@@ -35,6 +35,7 @@ import 'package:deskilo/core/capture/capture_providers.dart';
 import 'package:deskilo/core/demo/data/account_activity_repository.dart';
 import 'package:deskilo/core/demo/data/action_confirmation_repository.dart';
 import 'package:deskilo/core/demo/data/auth_repository.dart';
+import 'package:deskilo/core/demo/data/business_move_repository.dart';
 import 'package:deskilo/core/demo/data/company_lookup_repository.dart';
 import 'package:deskilo/core/demo/data/connected_installations.dart';
 import 'package:deskilo/core/demo/data/demo_kiosk_devices.dart';
@@ -131,6 +132,7 @@ import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/help/domain/guide_index.dart';
 import 'package:deskilo/features/help/providers/help_providers.dart';
 import 'package:deskilo/features/mcp/providers/assistant_setup_providers.dart';
+import 'package:deskilo/features/mcp/providers/business_move_providers.dart';
 import 'package:deskilo/features/mcp/providers/mcp_providers.dart';
 import 'package:deskilo/features/me/providers/me_providers.dart';
 import 'package:deskilo/features/members/data/in_memory_whatsapp_groups.dart';
@@ -415,6 +417,7 @@ List<Override> standardTestOverrides({
   FakeMcpAdminRepository? mcpAdmin,
   FakeMcpOnboardingRepository? mcpOnboarding,
   FakeInstanceRepository? instance,
+  FakeBusinessMoveRepository? businessMove,
   FakeRemoteLinks? remoteLinks,
   FakeRemoteOrders? remoteOrders,
   FakeLocalSetupRepository? localSetup,
@@ -705,6 +708,7 @@ List<Override> standardTestOverrides({
     mcpOnboardingRepositoryProvider
         .overrideWithValue(mcpOnboarding ?? FakeMcpOnboardingRepository()),
     instanceRepositoryProvider.overrideWithValue(instance ?? FakeInstanceRepository()),
+    businessMoveRepositoryProvider.overrideWithValue(businessMove ?? FakeBusinessMoveRepository()),
     activeMcpTargetProvider
         .overrideWith((ref) => fixedMcpTarget(ref, kTestInstallationId)),
     localSetupRepositoryProvider.overrideWithValue(localSetup ?? FakeLocalSetupRepository()),

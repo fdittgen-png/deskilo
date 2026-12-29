@@ -10767,11 +10767,119 @@ class AppLocalizationsEn extends AppLocalizations {
       'E-mail sending, in the business settings';
 
   @override
+  String get businessMoveAgree => 'Agree';
+
+  @override
+  String businessMoveAgreed(String name, String address, String date) {
+    return 'You agreed to $name, $address, on $date.';
+  }
+
+  @override
+  String get businessMoveAgreedNext =>
+      'Nothing has moved yet. Until this server lets the business go, you can agree to another place.';
+
+  @override
+  String get businessMoveCheck => 'Check the server';
+
+  @override
+  String get businessMoveEnter => 'Enter the line of the new server';
+
+  @override
+  String get businessMoveIntro =>
+      'The operator of the new server gives you one line of text for this business. Paste it here and agree. The operators of the two servers do the rest.';
+
+  @override
+  String get businessMoveLine => 'Line of the new server';
+
+  @override
+  String get businessMoveLineHelp =>
+      'Its operator gives it to you. Paste the whole line.';
+
+  @override
+  String get businessMoveLocked =>
+      'You see how far the move is after a code from your authenticator app.';
+
+  @override
+  String get businessMoveMeansBack => 'Until then you can go back.';
+
+  @override
+  String get businessMoveMeansEnd =>
+      'From the last step on, nobody can write here.';
+
+  @override
+  String get businessMoveMeansWhole => 'The business goes there whole.';
+
+  @override
+  String get businessMoveMembers => 'A business with members is not moved yet.';
+
+  @override
+  String businessMoveNoAnswer(String address) {
+    return 'No DesKilo server answers at $address. Nothing was agreed. Check your connection and try again, or ask the operator of the new server.';
+  }
+
+  @override
+  String get businessMoveNoHttps =>
+      'The address in this line does not begin with https. Nothing was sent. Ask the operator of the new server for a new line.';
+
+  @override
+  String get businessMoveNotCertain =>
+      'It is not certain that your yes arrived. Close this form: the page behind it says what the server knows.';
+
+  @override
+  String get businessMoveNotDone =>
+      'Your yes was not kept, and nothing changed. Try again.';
+
+  @override
+  String get businessMoveNothing => 'You have not agreed to any move.';
+
+  @override
+  String get businessMoveOther => 'Agree to another place';
+
+  @override
+  String businessMoveOtherServer(String address) {
+    return 'At $address another server answers than the one in the line. Nothing was agreed. Ask the operator of the new server.';
+  }
+
+  @override
   String get businessMovePassAction => 'Pass for the command line';
 
   @override
   String get businessMovePassText =>
       'The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.';
+
+  @override
+  String get businessMoveReleaseCopy => 'Copy the code';
+
+  @override
+  String get businessMoveReleaseUse =>
+      'Give this code to the operator of the new server: it opens the copy there, once.';
+
+  @override
+  String get businessMoveReleased => 'This server has let the business go';
+
+  @override
+  String businessMoveReleasedTo(String name, String address, String date) {
+    return 'It goes to $name, $address. Let go on $date.';
+  }
+
+  @override
+  String get businessMoveRowHint =>
+      'Where this business goes, and what you do for it as its owner.';
+
+  @override
+  String get businessMoveShow => 'Show the move';
+
+  @override
+  String businessMoveStandsIn(String country) {
+    return 'It stands in: $country';
+  }
+
+  @override
+  String get businessMoveTitle => 'Move to another server';
+
+  @override
+  String get businessMoveUnknownHere =>
+      'This server cannot let a business go yet. Its operator has to update it first.';
 
   @override
   String get businessRestAlready => 'This business is at rest already.';
@@ -58372,7 +58480,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'other server, own server, connect, supplier, customer, partner, invitation, order';
+      'other server, own server, connect, supplier, customer, partner, invitation, order, move, new server, let go';
 
   @override
   String get searchWordsFunctionCalendarFileExport => 'ical, outlook';

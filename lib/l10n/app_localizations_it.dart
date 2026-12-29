@@ -10848,11 +10848,122 @@ class AppLocalizationsIt extends AppLocalizations {
       'Invio e-mail, nelle impostazioni dell\'attività';
 
   @override
+  String get businessMoveAgree => 'Do il mio accordo';
+
+  @override
+  String businessMoveAgreed(String name, String address, String date) {
+    return 'Ha dato il Suo accordo per $name, $address, il $date.';
+  }
+
+  @override
+  String get businessMoveAgreedNext =>
+      'Non è ancora stato trasferito nulla. Finché questo server non lascia andare l’attività, può accettare un altro posto.';
+
+  @override
+  String get businessMoveCheck => 'Verifica il server';
+
+  @override
+  String get businessMoveEnter => 'Inserisci la riga del nuovo server';
+
+  @override
+  String get businessMoveIntro =>
+      'Il gestore del nuovo server Le dà una riga di testo per questa attività. La incolli qui e dia il Suo accordo. I gestori dei due server fanno il resto.';
+
+  @override
+  String get businessMoveLine => 'Riga del nuovo server';
+
+  @override
+  String get businessMoveLineHelp =>
+      'Il suo gestore gliela dà. Incolli la riga intera.';
+
+  @override
+  String get businessMoveLocked =>
+      'Vede a che punto è il trasferimento dopo un codice della Sua app di autenticazione.';
+
+  @override
+  String get businessMoveMeansBack => 'Fino ad allora può tornare indietro.';
+
+  @override
+  String get businessMoveMeansEnd =>
+      'Dall’ultimo passo in poi, qui nessuno può più scrivere.';
+
+  @override
+  String get businessMoveMeansWhole => 'L’attività va lì tutta intera.';
+
+  @override
+  String get businessMoveMembers =>
+      'Un’attività con membri non viene ancora trasferita.';
+
+  @override
+  String businessMoveNoAnswer(String address) {
+    return 'Nessun server DesKilo risponde a $address. Non è stato dato alcun accordo. Controlli la connessione e riprovi, o chieda al gestore del nuovo server.';
+  }
+
+  @override
+  String get businessMoveNoHttps =>
+      'L’indirizzo in questa riga non comincia con https. Non è stato inviato nulla. Chieda una nuova riga al gestore del nuovo server.';
+
+  @override
+  String get businessMoveNotCertain =>
+      'Non è certo che il Suo accordo sia arrivato. Chiuda questo modulo: la pagina dietro dice che cosa sa il server.';
+
+  @override
+  String get businessMoveNotDone =>
+      'Il Suo accordo non è stato salvato e nulla è cambiato. Riprovi.';
+
+  @override
+  String get businessMoveNothing =>
+      'Non ha dato il Suo accordo ad alcun trasferimento.';
+
+  @override
+  String get businessMoveOther => 'Accetta un altro posto';
+
+  @override
+  String businessMoveOtherServer(String address) {
+    return 'A $address risponde un server diverso da quello della riga. Non è stato dato alcun accordo. Chieda al gestore del nuovo server.';
+  }
+
+  @override
   String get businessMovePassAction => 'Pass per la riga di comando';
 
   @override
   String get businessMovePassText =>
       'I passaggi di un trasferimento tra due server chiedono questo pass. Vale 15 minuti e viene mostrato una sola volta. Non lo dia a nessuno: con esso lo strumento agisce a Suo nome.';
+
+  @override
+  String get businessMoveReleaseCopy => 'Copia il codice';
+
+  @override
+  String get businessMoveReleaseUse =>
+      'Dia questo codice al gestore del nuovo server: lì apre la copia, una sola volta.';
+
+  @override
+  String get businessMoveReleased =>
+      'Questo server ha lasciato andare l’attività';
+
+  @override
+  String businessMoveReleasedTo(String name, String address, String date) {
+    return 'Va a $name, $address. Partita il $date.';
+  }
+
+  @override
+  String get businessMoveRowHint =>
+      'Dove va questa attività e che cosa fa Lei per questo come titolare.';
+
+  @override
+  String get businessMoveShow => 'Mostra il trasferimento';
+
+  @override
+  String businessMoveStandsIn(String country) {
+    return 'Si trova in: $country';
+  }
+
+  @override
+  String get businessMoveTitle => 'Trasferire su un altro server';
+
+  @override
+  String get businessMoveUnknownHere =>
+      'Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.';
 
   @override
   String get businessRestAlready => 'Questa azienda è già a riposo.';
@@ -58847,7 +58958,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine';
+      'altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine, trasferimento, nuovo server, lasciar andare';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

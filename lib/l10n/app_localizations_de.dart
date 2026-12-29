@@ -10871,11 +10871,120 @@ class AppLocalizationsDe extends AppLocalizations {
       'E-Mail-Versand, in den Unternehmenseinstellungen';
 
   @override
+  String get businessMoveAgree => 'Zustimmen';
+
+  @override
+  String businessMoveAgreed(String name, String address, String date) {
+    return 'Sie haben am $date $name, $address, zugestimmt.';
+  }
+
+  @override
+  String get businessMoveAgreedNext =>
+      'Noch ist nichts umgezogen. Bis dieser Server den Betrieb abgibt, können Sie einem anderen Platz zustimmen.';
+
+  @override
+  String get businessMoveCheck => 'Server prüfen';
+
+  @override
+  String get businessMoveEnter => 'Zeile des neuen Servers eingeben';
+
+  @override
+  String get businessMoveIntro =>
+      'Der Betreiber des neuen Servers gibt Ihnen eine Zeile Text für diesen Betrieb. Fügen Sie sie hier ein und stimmen Sie zu. Den Rest erledigen die Betreiber der beiden Server.';
+
+  @override
+  String get businessMoveLine => 'Zeile des neuen Servers';
+
+  @override
+  String get businessMoveLineHelp =>
+      'Sein Betreiber gibt sie Ihnen. Fügen Sie die ganze Zeile ein.';
+
+  @override
+  String get businessMoveLocked =>
+      'Wie weit der Umzug ist, sehen Sie nach einem Code aus Ihrer Authenticator-App.';
+
+  @override
+  String get businessMoveMeansBack => 'Bis dahin können Sie zurück.';
+
+  @override
+  String get businessMoveMeansEnd =>
+      'Ab dem letzten Schritt kann hier niemand mehr etwas ändern.';
+
+  @override
+  String get businessMoveMeansWhole => 'Der Betrieb geht ganz dorthin.';
+
+  @override
+  String get businessMoveMembers =>
+      'Ein Betrieb mit Mitgliedern zieht noch nicht um.';
+
+  @override
+  String businessMoveNoAnswer(String address) {
+    return 'Unter $address antwortet kein DesKilo-Server. Es wurde nichts zugestimmt. Prüfen Sie Ihre Verbindung und versuchen Sie es noch einmal, oder fragen Sie den Betreiber des neuen Servers.';
+  }
+
+  @override
+  String get businessMoveNoHttps =>
+      'Die Adresse in dieser Zeile beginnt nicht mit https. Es wurde nichts gesendet. Bitten Sie den Betreiber des neuen Servers um eine neue Zeile.';
+
+  @override
+  String get businessMoveNotCertain =>
+      'Es ist nicht sicher, dass Ihre Zustimmung angekommen ist. Schließen Sie dieses Formular: Die Seite dahinter sagt, was der Server weiß.';
+
+  @override
+  String get businessMoveNotDone =>
+      'Ihre Zustimmung wurde nicht gespeichert, und nichts hat sich geändert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get businessMoveNothing => 'Sie haben keinem Umzug zugestimmt.';
+
+  @override
+  String get businessMoveOther => 'Einem anderen Platz zustimmen';
+
+  @override
+  String businessMoveOtherServer(String address) {
+    return 'Unter $address antwortet ein anderer Server als der in der Zeile. Es wurde nichts zugestimmt. Fragen Sie den Betreiber des neuen Servers.';
+  }
+
+  @override
   String get businessMovePassAction => 'Pass für die Befehlszeile';
 
   @override
   String get businessMovePassText =>
       'Die Schritte eines Umzugs zwischen zwei Servern fragen nach diesem Pass. Er gilt 15 Minuten und wird einmal gezeigt. Geben Sie ihn niemandem: Mit ihm handelt das Werkzeug in Ihrem Namen.';
+
+  @override
+  String get businessMoveReleaseCopy => 'Code kopieren';
+
+  @override
+  String get businessMoveReleaseUse =>
+      'Geben Sie diesen Code dem Betreiber des neuen Servers: Er öffnet dort die Kopie, ein einziges Mal.';
+
+  @override
+  String get businessMoveReleased => 'Dieser Server hat den Betrieb abgegeben';
+
+  @override
+  String businessMoveReleasedTo(String name, String address, String date) {
+    return 'Er geht zu $name, $address. Abgegeben am $date.';
+  }
+
+  @override
+  String get businessMoveRowHint =>
+      'Wohin dieser Betrieb geht und was Sie als Inhaber dafür tun.';
+
+  @override
+  String get businessMoveShow => 'Umzug anzeigen';
+
+  @override
+  String businessMoveStandsIn(String country) {
+    return 'Er steht in: $country';
+  }
+
+  @override
+  String get businessMoveTitle => 'Umzug auf einen anderen Server';
+
+  @override
+  String get businessMoveUnknownHere =>
+      'Dieser Server kann noch keinen Betrieb abgeben. Sein Betreiber muss ihn erst aktualisieren.';
 
   @override
   String get businessRestAlready => 'Dieser Betrieb ruht schon.';
@@ -58946,7 +59055,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung, Bestellung';
+      'anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung, Bestellung, Umzug, neuer Server, abgeben';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

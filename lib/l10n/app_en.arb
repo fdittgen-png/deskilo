@@ -14240,6 +14240,107 @@
   "@businessMailSenderWhere": {
     "description": "#3673 the business's one e-mail sender"
   },
+  "businessMoveAgree": "Agree",
+  "@businessMoveAgree": {
+    "description": "The button with which the owner agrees to the move."
+  },
+  "businessMoveAgreed": "You agreed to {name}, {address}, on {date}.",
+  "@businessMoveAgreed": {
+    "description": "To which server the owner agreed, and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMoveAgreedNext": "Nothing has moved yet. Until this server lets the business go, you can agree to another place.",
+  "@businessMoveAgreedNext": {
+    "description": "Under the server the owner agreed to."
+  },
+  "businessMoveCheck": "Check the server",
+  "@businessMoveCheck": {
+    "description": "The button that asks the new server who it is."
+  },
+  "businessMoveEnter": "Enter the line of the new server",
+  "@businessMoveEnter": {
+    "description": "The button that opens the form."
+  },
+  "businessMoveIntro": "The operator of the new server gives you one line of text for this business. Paste it here and agree. The operators of the two servers do the rest.",
+  "@businessMoveIntro": {
+    "description": "What happens on the move page, at its top."
+  },
+  "businessMoveLine": "Line of the new server",
+  "@businessMoveLine": {
+    "description": "The field for the text of the new server."
+  },
+  "businessMoveLineHelp": "Its operator gives it to you. Paste the whole line.",
+  "@businessMoveLineHelp": {
+    "description": "Under the field for the text of the new server."
+  },
+  "businessMoveLocked": "You see how far the move is after a code from your authenticator app.",
+  "@businessMoveLocked": {
+    "description": "Shown while the session has no second factor."
+  },
+  "businessMoveMeansBack": "Until then you can go back.",
+  "@businessMoveMeansBack": {
+    "description": "What agreeing means, third sentence."
+  },
+  "businessMoveMeansEnd": "From the last step on, nobody can write here.",
+  "@businessMoveMeansEnd": {
+    "description": "What agreeing means, second sentence."
+  },
+  "businessMoveMeansWhole": "The business goes there whole.",
+  "@businessMoveMeansWhole": {
+    "description": "What agreeing means, first sentence."
+  },
+  "businessMoveMembers": "A business with members is not moved yet.",
+  "@businessMoveMembers": {
+    "description": "A limit of today, on the move page."
+  },
+  "businessMoveNoAnswer": "No DesKilo server answers at {address}. Nothing was agreed. Check your connection and try again, or ask the operator of the new server.",
+  "@businessMoveNoAnswer": {
+    "description": "The new server gave no answer.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMoveNoHttps": "The address in this line does not begin with https. Nothing was sent. Ask the operator of the new server for a new line.",
+  "@businessMoveNoHttps": {
+    "description": "The address in the text is not a secure one."
+  },
+  "businessMoveNotCertain": "It is not certain that your yes arrived. Close this form: the page behind it says what the server knows.",
+  "@businessMoveNotCertain": {
+    "description": "No answer came after the yes was sent."
+  },
+  "businessMoveNotDone": "Your yes was not kept, and nothing changed. Try again.",
+  "@businessMoveNotDone": {
+    "description": "The server refused the yes for a reason the app has no words for."
+  },
+  "businessMoveNothing": "You have not agreed to any move.",
+  "@businessMoveNothing": {
+    "description": "The server answered that nobody agreed to a move."
+  },
+  "businessMoveOther": "Agree to another place",
+  "@businessMoveOther": {
+    "description": "The button that opens the form when the owner agreed before."
+  },
+  "businessMoveOtherServer": "At {address} another server answers than the one in the line. Nothing was agreed. Ask the operator of the new server.",
+  "@businessMoveOtherServer": {
+    "description": "The server at the address has another installation id than the text.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
   "businessMovePassAction": "Pass for the command line",
   "@businessMovePassAction": {
     "description": "Button and title: a code with which the tool on the command line acts for the operator"
@@ -14247,6 +14348,58 @@
   "businessMovePassText": "The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.",
   "@businessMovePassText": {
     "description": "Under the pass for the command line"
+  },
+  "businessMoveReleaseCopy": "Copy the code",
+  "@businessMoveReleaseCopy": {
+    "description": "The button that copies the release."
+  },
+  "businessMoveReleaseUse": "Give this code to the operator of the new server: it opens the copy there, once.",
+  "@businessMoveReleaseUse": {
+    "description": "What the release is for."
+  },
+  "businessMoveReleased": "This server has let the business go",
+  "@businessMoveReleased": {
+    "description": "Heading: the old server let go."
+  },
+  "businessMoveReleasedTo": "It goes to {name}, {address}. Let go on {date}.",
+  "@businessMoveReleasedTo": {
+    "description": "Where the business went, and when.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMoveRowHint": "Where this business goes, and what you do for it as its owner.",
+  "@businessMoveRowHint": {
+    "description": "Under the row of the settings that opens the move page."
+  },
+  "businessMoveShow": "Show the move",
+  "@businessMoveShow": {
+    "description": "The button that asks for the second factor and shows how far the move is."
+  },
+  "businessMoveStandsIn": "It stands in: {country}",
+  "@businessMoveStandsIn": {
+    "description": "The country of the new server.",
+    "placeholders": {
+      "country": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMoveTitle": "Move to another server",
+  "@businessMoveTitle": {
+    "description": "The title of the page on which the owner lets the business move to another server."
+  },
+  "businessMoveUnknownHere": "This server cannot let a business go yet. Its operator has to update it first.",
+  "@businessMoveUnknownHere": {
+    "description": "The server is older than the move."
   },
   "businessRestAlready": "This business is at rest already.",
   "@businessRestAlready": {
@@ -77016,7 +77169,7 @@
   "@searchWordsFunctionBillingCustomers": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Billing customers\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order",
+  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order, move, new server, let go",
   "@searchWordsFunctionBusinessesOnOtherServers": {
     "description": "search words of the function businessesOnOtherServers"
   },

@@ -15979,6 +15979,126 @@ abstract class AppLocalizations {
   /// **'E-mail sending, in the business settings'**
   String get businessMailSenderWhere;
 
+  /// The button with which the owner agrees to the move.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree'**
+  String get businessMoveAgree;
+
+  /// To which server the owner agreed, and when.
+  ///
+  /// In en, this message translates to:
+  /// **'You agreed to {name}, {address}, on {date}.'**
+  String businessMoveAgreed(String name, String address, String date);
+
+  /// Under the server the owner agreed to.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing has moved yet. Until this server lets the business go, you can agree to another place.'**
+  String get businessMoveAgreedNext;
+
+  /// The button that asks the new server who it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the server'**
+  String get businessMoveCheck;
+
+  /// The button that opens the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the line of the new server'**
+  String get businessMoveEnter;
+
+  /// What happens on the move page, at its top.
+  ///
+  /// In en, this message translates to:
+  /// **'The operator of the new server gives you one line of text for this business. Paste it here and agree. The operators of the two servers do the rest.'**
+  String get businessMoveIntro;
+
+  /// The field for the text of the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'Line of the new server'**
+  String get businessMoveLine;
+
+  /// Under the field for the text of the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'Its operator gives it to you. Paste the whole line.'**
+  String get businessMoveLineHelp;
+
+  /// Shown while the session has no second factor.
+  ///
+  /// In en, this message translates to:
+  /// **'You see how far the move is after a code from your authenticator app.'**
+  String get businessMoveLocked;
+
+  /// What agreeing means, third sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'Until then you can go back.'**
+  String get businessMoveMeansBack;
+
+  /// What agreeing means, second sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'From the last step on, nobody can write here.'**
+  String get businessMoveMeansEnd;
+
+  /// What agreeing means, first sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'The business goes there whole.'**
+  String get businessMoveMeansWhole;
+
+  /// A limit of today, on the move page.
+  ///
+  /// In en, this message translates to:
+  /// **'A business with members is not moved yet.'**
+  String get businessMoveMembers;
+
+  /// The new server gave no answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No DesKilo server answers at {address}. Nothing was agreed. Check your connection and try again, or ask the operator of the new server.'**
+  String businessMoveNoAnswer(String address);
+
+  /// The address in the text is not a secure one.
+  ///
+  /// In en, this message translates to:
+  /// **'The address in this line does not begin with https. Nothing was sent. Ask the operator of the new server for a new line.'**
+  String get businessMoveNoHttps;
+
+  /// No answer came after the yes was sent.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not certain that your yes arrived. Close this form: the page behind it says what the server knows.'**
+  String get businessMoveNotCertain;
+
+  /// The server refused the yes for a reason the app has no words for.
+  ///
+  /// In en, this message translates to:
+  /// **'Your yes was not kept, and nothing changed. Try again.'**
+  String get businessMoveNotDone;
+
+  /// The server answered that nobody agreed to a move.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not agreed to any move.'**
+  String get businessMoveNothing;
+
+  /// The button that opens the form when the owner agreed before.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to another place'**
+  String get businessMoveOther;
+
+  /// The server at the address has another installation id than the text.
+  ///
+  /// In en, this message translates to:
+  /// **'At {address} another server answers than the one in the line. Nothing was agreed. Ask the operator of the new server.'**
+  String businessMoveOtherServer(String address);
+
   /// Button and title: a code with which the tool on the command line acts for the operator
   ///
   /// In en, this message translates to:
@@ -15990,6 +16110,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.'**
   String get businessMovePassText;
+
+  /// The button that copies the release.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get businessMoveReleaseCopy;
+
+  /// What the release is for.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this code to the operator of the new server: it opens the copy there, once.'**
+  String get businessMoveReleaseUse;
+
+  /// Heading: the old server let go.
+  ///
+  /// In en, this message translates to:
+  /// **'This server has let the business go'**
+  String get businessMoveReleased;
+
+  /// Where the business went, and when.
+  ///
+  /// In en, this message translates to:
+  /// **'It goes to {name}, {address}. Let go on {date}.'**
+  String businessMoveReleasedTo(String name, String address, String date);
+
+  /// Under the row of the settings that opens the move page.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this business goes, and what you do for it as its owner.'**
+  String get businessMoveRowHint;
+
+  /// The button that asks for the second factor and shows how far the move is.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the move'**
+  String get businessMoveShow;
+
+  /// The country of the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'It stands in: {country}'**
+  String businessMoveStandsIn(String country);
+
+  /// The title of the page on which the owner lets the business move to another server.
+  ///
+  /// In en, this message translates to:
+  /// **'Move to another server'**
+  String get businessMoveTitle;
+
+  /// The server is older than the move.
+  ///
+  /// In en, this message translates to:
+  /// **'This server cannot let a business go yet. Its operator has to update it first.'**
+  String get businessMoveUnknownHere;
 
   /// the business rests already
   ///
@@ -88781,7 +88955,7 @@ abstract class AppLocalizations {
   /// search words of the function businessesOnOtherServers
   ///
   /// In en, this message translates to:
-  /// **'other server, own server, connect, supplier, customer, partner, invitation, order'**
+  /// **'other server, own server, connect, supplier, customer, partner, invitation, order, move, new server, let go'**
   String get searchWordsFunctionBusinessesOnOtherServers;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation
