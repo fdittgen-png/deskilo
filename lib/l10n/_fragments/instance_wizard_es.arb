@@ -192,5 +192,6 @@
   "instanceDoctorRun": "Ejecutar la comprobación de seguridad",
   "instanceDoctorProtected": "Protegido",
   "instanceDoctorAttention": "Requiere atención",
-  "instanceDoctorPassed": "{count, plural, one{1 comprobación superada} other{{count} comprobaciones superadas}}"
+  "instanceDoctorPassed": "{count, plural, one{1 comprobación superada} other{{count} comprobaciones superadas}}",
+  "instanceBundleUnusable": "Esta instalación de la aplicación está incompleta: el archivo con el que configura y comprueba un servidor pertenece a otra versión. Instale la versión más reciente de la aplicación y vuelva a intentarlo."
 }

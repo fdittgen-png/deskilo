@@ -22,14 +22,25 @@ void main() {
     expect(_commands(['test/features/money/refund_test.dart']), isEmpty);
   });
 
-  test('a migration selects the kinds of business, the DK codes, the applied baseline and the instance '
-      'bundle, in that order — the bundle reads the baseline and the codes', () {
+  test('a migration selects the kinds of business, the DK codes and the applied baseline, in that order', () {
     expect(_commands(['supabase/migrations/0248_example.sql']), [
       'dart run tool/build_business_kinds.dart',
       'dart run tool/build_dk_codes.dart',
       'dart run tool/record_applied_migrations.dart',
-      'dart run tool/build_instance.dart',
     ]);
+  });
+
+  test('nothing writes the file that sets up a server again: each build of the app makes it', () {
+    for (final path in [
+      'supabase/migrations/0248_example.sql',
+      'supabase/functions/stripe-webhook/index.ts',
+      'supabase/functions/exposure.json',
+      'contracts/mcp/operations.json',
+      'tool/contract_common/primitives.dart',
+      'assets/instance/bundle.json',
+    ]) {
+      expect(_commands([path]).where((c) => c.contains('build_instance')), isEmpty, reason: path);
+    }
   });
 
   test('a feature flag selects the SQL registry and the builtin templates',
