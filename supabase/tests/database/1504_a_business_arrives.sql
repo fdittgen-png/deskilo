@@ -102,6 +102,7 @@ select is(pg_temp.writes(format('update public.levels set name = ''First'' where
 select is(pg_temp.writes(format('insert into public.record_origins (move_id, workspace_id, table_name, record_id) values (%L, %L, ''levels'', %L)', pg_temp.u(42), pg_temp.shop('Moved shop'), pg_temp.u(23))),
   'DKR24', 'nor to what is kept of the move');
 select is(pg_temp.as_user(1, format('select public.operator_wake_business_v1(%L)::text', pg_temp.shop('Moved shop'))), 'ERR DKR26 arrived', 'and it is not woken before it is switched over');
+-- business_move_people_v1 has the word as a key of its answer and asks for no reason.
 -- The reason is looked at by the calls of the operator and by what tells it, and by nothing that lets a business work.
 -- business_move_people_v1 asks for no reason: the word is the name of a line in its answer.
 select is((select string_agg(p.proname, ', ' order by p.proname collate "C") from pg_proc p where p.pronamespace = 'public'::regnamespace and p.prosrc ~ '''arrived'''),

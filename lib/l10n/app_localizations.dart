@@ -45328,6 +45328,12 @@ abstract class AppLocalizations {
   /// **'Compare the memberships with people\'s home servers'**
   String get instanceJobNameMembershipSnapshotTick;
 
+  /// Server page, list of nightly jobs: the job that deletes, after thirty days, the values from before somebody took over a member record after a business moved
+  ///
+  /// In en, this message translates to:
+  /// **'Empty what was kept to undo a wrong arrival after a move'**
+  String get instanceJobNameMoveBefore;
+
   /// Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row.
   ///
   /// In en, this message translates to:
@@ -62508,11 +62514,23 @@ abstract class AppLocalizations {
   /// **'{free}/{total}'**
   String monthFreeCount(int free, int total);
 
+  /// Told to the person whose membership the business ended. Neutral: no reason, nobody blamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: The business has ended this membership. If that is a mistake, ask the business.'**
+  String moveAccessEnded(String name);
+
   /// A person who confirmed with the code.
   ///
   /// In en, this message translates to:
   /// **'Came on {date}'**
   String movePeopleCode(String date);
+
+  /// At a person who has not come: a code of the owner is good until this day.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code waits until {date}'**
+  String movePeopleCodeUntil(String date);
 
   /// How many of the people of the business have come with the code of the old server. The owner is not counted.
   ///
@@ -62526,17 +62544,113 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{{count} person} other{{count} people}} without a code'**
   String movePeopleCountWithout(int count);
 
+  /// Button of the owner: ends the membership of a wrong person.
+  ///
+  /// In en, this message translates to:
+  /// **'End this membership'**
+  String get movePeopleEnd;
+
+  /// The membership was not ended, for a reason the app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'The membership was not ended. Check your connection and try again.'**
+  String get movePeopleEndFailed;
+
+  /// What the owner has to know before ending the membership.
+  ///
+  /// In en, this message translates to:
+  /// **'After this only a new code from you lets the person in, and what is personal from the old server never comes back.'**
+  String get movePeopleEndForGood;
+
+  /// What ending the membership does.
+  ///
+  /// In en, this message translates to:
+  /// **'This account loses the business at once, and the member record is as it was before. Its badges end too: make new ones. What the account did stays in the history under its name.'**
+  String get movePeopleEndMeans;
+
+  /// Label of the field for the reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason, for the history'**
+  String get movePeopleEndReason;
+
+  /// Title of that dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'End the membership of {name}?'**
+  String movePeopleEndTitle(String name);
+
+  /// The day and the reason of an ended membership.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended on {date}. {reason}'**
+  String movePeopleEndedOn(String date, String reason);
+
+  /// Heading over the memberships the owner ended after the move.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended memberships'**
+  String get movePeopleEndedTitle;
+
   /// A person of whom no name is known.
   ///
   /// In en, this message translates to:
   /// **'Without a name'**
   String get movePeopleNameless;
 
+  /// Button of the owner at a person who has not come after the move.
+  ///
+  /// In en, this message translates to:
+  /// **'New code'**
+  String get movePeopleNewCode;
+
+  /// The code could not be made, for a reason the app does not know.
+  ///
+  /// In en, this message translates to:
+  /// **'No code was made. Check your connection and try again.'**
+  String get movePeopleNewCodeFailed;
+
+  /// Button that makes the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the code'**
+  String get movePeopleNewCodeMake;
+
+  /// What a code of the owner gives, before it is made.
+  ///
+  /// In en, this message translates to:
+  /// **'With this code somebody becomes a member here without the old server. It works once and for seven days, and a newer code ends it. What is personal, such as stars and favourites, waits for the code of the old server.'**
+  String get movePeopleNewCodeMeans;
+
+  /// Warning in the same dialog, when the member record has administrative rights.
+  ///
+  /// In en, this message translates to:
+  /// **'This person has administrative rights. Whoever types the code gets them.'**
+  String get movePeopleNewCodeRights;
+
+  /// Under the code of the owner. {page} is the title of the page on which it is typed.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is shown only now and is good until {date}. Give it to the person yourself. They type it on the page “{page}”.'**
+  String movePeopleNewCodeShown(String date, String page);
+
+  /// Title of the dialog in which the owner makes a code for one person.
+  ///
+  /// In en, this message translates to:
+  /// **'New code for {name}'**
+  String movePeopleNewCodeTitle(String name);
+
   /// The search found nobody.
   ///
   /// In en, this message translates to:
   /// **'Nobody has this name.'**
   String get movePeopleNone;
+
+  /// At a person who came with a code of the owner, when another account gave the code of the old server.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody else has the code of this person. Ask who came.'**
+  String get movePeopleOther;
 
   /// A paused member who has not confirmed yet.
   ///
@@ -82171,11 +82285,23 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// DKR36, reason expired: a code of the owner after seven days.
+  ///
+  /// In en, this message translates to:
+  /// **'This code was good until {day}. Ask the owner of the business for a new one.'**
+  String refusalMoveCodeExpired(String day);
+
   /// DKR30, reason member_already
   ///
   /// In en, this message translates to:
   /// **'This account is a member of the business already. Sign in with the account the code belongs to.'**
   String get refusalMoveCodeMember;
+
+  /// DKR36, reason replaced.
+  ///
+  /// In en, this message translates to:
+  /// **'There is a newer code. Ask the owner of the business for it.'**
+  String get refusalMoveCodeReplaced;
 
   /// DKR31: the business rests on the new server
   ///
@@ -82207,6 +82333,36 @@ abstract class AppLocalizations {
   /// **'This code was used on {day}. If that was not you, tell the owner of the business.'**
   String refusalMoveCodeUsed(String day);
 
+  /// DKR36, reason too_late.
+  ///
+  /// In en, this message translates to:
+  /// **'This is possible for thirty days after somebody came. End the membership in the member list.'**
+  String get refusalMoveEndLate;
+
+  /// DKR36, reason not_here.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody came for this person with a code in the last thirty days.'**
+  String get refusalMoveEndNotHere;
+
+  /// DKR36, reason reason_missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Say in a few words why this membership ends.'**
+  String get refusalMoveEndReason;
+
+  /// DKR36, reason self.
+  ///
+  /// In en, this message translates to:
+  /// **'The membership of an owner is not ended here.'**
+  String get refusalMoveEndSelf;
+
+  /// DKR35, reason ended: a code of a membership the owner ended.
+  ///
+  /// In en, this message translates to:
+  /// **'The business has ended this membership. If that is a mistake, ask the business.'**
+  String get refusalMoveEnded;
+
   /// DKR35: the membership ended meanwhile, or a rule of the business refuses it
   ///
   /// In en, this message translates to:
@@ -82230,6 +82386,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This place was made for another business.'**
   String get refusalMoveOtherBusiness;
+
+  /// DKR36, reason taken: somebody holds the member record.
+  ///
+  /// In en, this message translates to:
+  /// **'Somebody has come for this person meanwhile. Read the list again.'**
+  String get refusalMoveOwnerTaken;
+
+  /// DKR36, reason unknown: the owner asks for a code for somebody who did not come with the business.
+  ///
+  /// In en, this message translates to:
+  /// **'This person did not come with the business. Invite them instead.'**
+  String get refusalMoveOwnerUnknown;
 
   /// DKR34, reason paused: on the old server
   ///

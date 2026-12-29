@@ -65,16 +65,52 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
     return answers[code] ?? const MoveRefused(DkCode.dkr28, '{"reason": "unknown"}');
   }
 
-  /// Who has come: the owner, one with their code, one without, and one who has not.
+  /// Who has come: the owner, one with their code, one without, whom the owner can still send away, and two who have not: for one of them
+  /// a code of the owner waits.
   List<MovedPerson>? come = [
     MovedPerson(memberId: 'demo-moved-1', name: 'Camille Laurent', arrival: MoveArrival.code, cameAt: DateTime.utc(2026, 11, 3, 9)),
-    MovedPerson(memberId: 'demo-moved-2', name: 'Jonas Weber', arrival: MoveArrival.withoutCode, cameAt: DateTime.utc(2026, 11, 4, 9), room: MoveRoom.live),
+    MovedPerson(memberId: 'demo-moved-2', name: 'Jonas Weber', arrival: MoveArrival.withoutCode, cameAt: DateTime.utc(2026, 11, 4, 9), room: MoveRoom.live,
+        somebodyElse: true, endUntil: DateTime.utc(2026, 12, 4, 9)),
     const MovedPerson(memberId: 'demo-moved-3', name: 'Marta Ruiz', arrival: MoveArrival.waiting),
+    MovedPerson(memberId: 'demo-moved-5', name: 'Nadia Benali', arrival: MoveArrival.waiting, rights: true, codeUntil: DateTime.utc(2026, 11, 11, 9)),
     MovedPerson(memberId: 'demo-moved-4', name: 'Olga Owner', arrival: MoveArrival.you, cameAt: DateTime.utc(2026, 11, 2, 9)),
   ];
 
   @override
-  Future<List<MovedPerson>?> people(String workspaceId) async => come;
+  Future<MovedPeople?> people(String workspaceId) async => come == null ? null : MovedPeople(come!, ended: ended);
+
+  /// The memberships the owner ended.
+  List<EndedMembership> ended = [];
+
+  /// The records the owner made a code for, and what the next step of the owner is refused with.
+  final List<String> codesMade = [];
+  Exception? ownerRefused;
+
+  @override
+  Future<OwnerCode> ownerCode(String workspaceId, String memberId) async {
+    if (ownerRefused case final refused?) throw refused;
+    codesMade.add(memberId);
+    final until = DateTime.utc(2026, 11, 12, 9);
+    _change(memberId, (p) => MovedPerson(memberId: p.memberId, name: p.name, arrival: p.arrival, rights: p.rights, codeUntil: until));
+    return OwnerCode('c41d7e90ab3358f26d0b9e17f5a2c864', until);
+  }
+
+  @override
+  Future<void> endMembership(String workspaceId, String memberId, String reason) async {
+    if (ownerRefused case final refused?) throw refused;
+    ended = [EndedMembership(name: come!.firstWhere((p) => p.memberId == memberId).name, endedAt: DateTime.utc(2026, 11, 5, 9), reason: reason), ...ended];
+    _change(memberId, (p) => MovedPerson(memberId: p.memberId, name: p.name, arrival: MoveArrival.waiting, rights: p.rights));
+  }
+
+  /// Puts what [next] makes of the person with the record [memberId] in their place.
+  void _change(String memberId, MovedPerson Function(MovedPerson person) next) =>
+      come = come!.map((p) => p.memberId == memberId ? next(p) : p).toList();
+
+  /// The businesses that ended a membership of the person who is signed in.
+  List<String> endedFor = [];
+
+  @override
+  Future<List<String>> endedAccess() async => endedFor;
 
   @override
   Future<void> agree(String workspaceId, NewServerPlace place) async {

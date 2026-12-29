@@ -167,7 +167,17 @@ abstract interface class BusinessMoveRepository {
   Future<MoveAnswer> confirm(String code);
 
   /// Who of the business of [workspaceId] has come, for its owner; null when it did not come from another server.
-  Future<List<MovedPerson>?> people(String workspaceId);
+  Future<MovedPeople?> people(String workspaceId);
+
+  /// Makes a code with which somebody takes the record [memberId] within seven days, without the old server. For the owner; it ends an
+  /// older one.
+  Future<OwnerCode> ownerCode(String workspaceId, String memberId);
+
+  /// Ends the membership a wrong person took with a code, for the owner, with the [reason] that stands in the history.
+  Future<void> endMembership(String workspaceId, String memberId, String reason);
+
+  /// The names of the businesses that ended a membership of the caller in the last thirty days.
+  Future<List<String>> endedAccess();
 
   /// Agrees that this business goes to [place].
   Future<void> agree(String workspaceId, NewServerPlace place);

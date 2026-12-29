@@ -9,7 +9,10 @@ AS $function$
 declare v_person uuid;
 begin
   if tg_op = 'UPDATE' then
-    if new.person_id is distinct from old.person_id then
+    if new.person_id is distinct from old.person_id
+       and not (old.user_id is not null and new.user_id is null
+                and exists (select 1 from public.business_move_before b where b.member_id = new.id and b.user_id = old.user_id
+                                                                         and b.member ->> 'person_id' = new.person_id::text)) then
       raise exception 'person identity is server managed';
     end if;
     if old.user_id is not null and new.user_id is not null

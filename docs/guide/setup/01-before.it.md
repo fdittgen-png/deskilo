@@ -232,4 +232,17 @@ Un’attività può andare tutta intera su un altro server DesKilo, con tutto ci
 
 Un’attività con membri non viene ancora trasferita.
 
+**Quando qualcuno non può leggere un codice sul vecchio server**
+
+Nella pagina **Trasferire su un altro server** il titolare vede le persone dell’attività e chi è arrivato. Accanto a ogni persona che non è arrivata c’è **Nuovo codice**. Questo codice vale una sola volta, solo per quella persona e per sette giorni; uno più recente lo annulla. L’app lo mostra una sola volta: lo consegni di persona, non in un gruppo. La persona lo scrive nella stessa pagina **Ero già membro**. L’elenco indica che è arrivata senza un codice del vecchio server. Stelle, preferiti e altre cose personali attendono finché la persona scrive anche il suo codice del vecchio server.
+
+**Quando è arrivata la persona sbagliata**
+
+1. Prema **Termina l’iscrizione** accanto a quella persona. È possibile per trenta giorni dopo il suo arrivo.
+2. Legga che cosa succede: l’account perde subito l’attività, su ogni dispositivo e per ogni assistente. Termina anche ciò che aveva collegato, come dispositivi, inviti spediti e i badge della scheda del membro. Crei nuovi badge per la persona giusta.
+3. Scriva il motivo. Resta nella cronologia sotto l’elenco.
+4. Crei un nuovo codice per la persona giusta. I vecchi codici di questa scheda non valgono mai più, e ciò che è personale sul vecchio server non tornerà più.
+
+**Qualcun altro ha il codice di questa persona** accanto a un nome significa che un altro account ha scritto il codice giusto del vecchio server. Chieda chi è arrivato e termini l’iscrizione se era la persona sbagliata.
+
 **Vedi anche:** [I passi del proprietario](Guida-utente#trasferire-unattività-su-un-altro-server)

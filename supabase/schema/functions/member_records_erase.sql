@@ -11,6 +11,8 @@ declare
 begin
   foreach v_id in array public.member_records(p_member) loop
     delete from public.member_notes where from_member_id = v_id;
+    delete from public.business_move_before where member_id = v_id;
+    update public.business_move_undone set reason = '', user_id = null where member_id = v_id;
     delete from public.workspace_whatsapp_group_marks where member_id = v_id;
     perform public.customer_addresses_erase(p_workspace, v_id);
     perform public.customer_vat_numbers_erase(p_workspace, v_id);

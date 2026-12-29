@@ -100,6 +100,18 @@ void main() {
     }
   });
 
+  test('a deadlock while the migrations are applied starts once more and names the migration', () {
+    final run = _run(_steps(_yaml(_actionFile)['runs'] as YamlMap).firstWhere((s) => _run(s).contains('supabase start')));
+    // Without a migration under way the deadlock is not this case and falls through to the failure.
+    expect(run, contains(r'''if [ -n "$migration" ] && grep -q 'deadlock detected' "$RUNNER_TEMP/stack-start.log"; then'''));
+    expect(run, contains(r'::warning::local stack: deadlock detected at migration $migration'));
+    final second = run.indexOf(r'if [ "$deadlocks" -gt 1 ]; then');
+    expect(second, isNonNegative);
+    final refused = run.substring(second, run.indexOf('fi', second));
+    expect(refused, contains(r'::error::local stack: deadlock detected again, at migration $migration'));
+    expect(refused, contains('exit 1'), reason: 'a second deadlock is a failure');
+  });
+
   for (final id in _databaseJobs) {
   test('$id: the job starts it once, as the replay, and every consumer '
       'takes the address from that step', () {

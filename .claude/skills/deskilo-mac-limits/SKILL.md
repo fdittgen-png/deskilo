@@ -18,6 +18,7 @@ python3 ~/.claude/lane-tools/ram.py status   # who holds what, who waits, what i
 - Never: `git gc`, `git repack`, `git maintenance`, bare `flutter test`, bare `dart analyze`, local Android builds, loops that ask GitHub.
 - Automatic git maintenance stays off (`maintenance.auto=false`, `gc.auto=0`). Only the Lead packs, at the start and in the middle of the day, with `git_tidy.sh`.
 - A waiting job is normal. Never start a second copy, never stop another session's job.
+- Stop a program only by the process id you started, never by a pattern (`pkill`, `killall`): on 29 December 2026 `pkill -f 'sleep 60' -P 1` read `-P` and `1` as patterns too and ended two other sessions.
 
 | Exit | Meaning |
 |---|---|

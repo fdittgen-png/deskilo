@@ -594,11 +594,27 @@ constraint business_kinds.business_kinds_feature_profile_check CHECK ((jsonb_typ
 constraint business_kinds.business_kinds_pkey PRIMARY KEY (code)
 constraint business_kinds.business_kinds_profile_version_check CHECK ((profile_version >= 1))
 constraint business_kinds.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint business_move_before.business_move_before_member_of_business FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint business_move_before.business_move_before_pkey PRIMARY KEY (member_id)
+constraint business_move_before.business_move_before_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
+constraint business_move_before.business_move_before_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint business_move_before.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint business_move_before.system_company_present CHECK ((company_id IS NOT NULL))
 constraint business_move_codes.business_move_codes_code_check CHECK ((code ~ '^[0-9a-f]{32}$'::text))
 constraint business_move_codes.business_move_codes_departure_id_fkey FOREIGN KEY (departure_id) REFERENCES business_departures(id) ON DELETE CASCADE
 constraint business_move_codes.business_move_codes_pkey PRIMARY KEY (departure_id, user_id)
 constraint business_move_codes.business_move_codes_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 constraint business_move_codes.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint business_move_owner_codes.business_move_owner_codes_code_print_check CHECK ((code_print ~ '^[0-9a-f]{64}$'::text))
+constraint business_move_owner_codes.business_move_owner_codes_code_print_key UNIQUE (code_print)
+constraint business_move_owner_codes.business_move_owner_codes_ended CHECK (((ended_at IS NULL) = (ended_how IS NULL)))
+constraint business_move_owner_codes.business_move_owner_codes_ended_how_check CHECK ((ended_how = ANY (ARRAY['replaced'::text, 'taken'::text, 'undone'::text])))
+constraint business_move_owner_codes.business_move_owner_codes_member_of_business FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint business_move_owner_codes.business_move_owner_codes_pkey PRIMARY KEY (id)
+constraint business_move_owner_codes.business_move_owner_codes_used_by_fkey FOREIGN KEY (used_by) REFERENCES auth.users(id) ON DELETE SET NULL
+constraint business_move_owner_codes.business_move_owner_codes_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint business_move_owner_codes.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint business_move_owner_codes.system_company_present CHECK ((company_id IS NOT NULL))
 constraint business_move_passes.business_move_passes_operator_fkey FOREIGN KEY (operator) REFERENCES auth.users(id) ON DELETE CASCADE
 constraint business_move_passes.business_move_passes_pass_print_key UNIQUE (pass_print)
 constraint business_move_passes.business_move_passes_pkey PRIMARY KEY (operator)
@@ -606,6 +622,14 @@ constraint business_move_passes.system_columns_order CHECK ((modified_datetime >
 constraint business_move_tries.business_move_tries_pkey PRIMARY KEY (user_id)
 constraint business_move_tries.business_move_tries_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE CASCADE
 constraint business_move_tries.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint business_move_undone.business_move_undone_ended_by_fkey FOREIGN KEY (ended_by) REFERENCES auth.users(id) ON DELETE SET NULL
+constraint business_move_undone.business_move_undone_member_of_business FOREIGN KEY (workspace_id, member_id) REFERENCES members(workspace_id, id) ON DELETE CASCADE
+constraint business_move_undone.business_move_undone_pkey PRIMARY KEY (id)
+constraint business_move_undone.business_move_undone_reason_check CHECK ((char_length(reason) <= 500))
+constraint business_move_undone.business_move_undone_user_id_fkey FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL
+constraint business_move_undone.business_move_undone_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint business_move_undone.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint business_move_undone.system_company_present CHECK ((company_id IS NOT NULL))
 constraint business_moves.business_moves_copy_fingerprint_check CHECK ((copy_fingerprint ~ '^[0-9a-f]{64}$'::text))
 constraint business_moves.business_moves_pkey PRIMARY KEY (id, workspace_id)
 constraint business_moves.business_moves_row_counts_check CHECK ((jsonb_typeof(row_counts) = 'object'::text))
@@ -5870,6 +5894,7 @@ routine public.booking_place_hidden(p_member uuid, p_seat uuid, p_desk uuid, p_o
 routine public.booking_prices(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> TABLE(reservation_id uuid, member_id uuid, kind text, amount_cents integer, currency text) | function | definer | stable | exec:authenticated,service_role | body:c711f5263cb7
 routine public.branding_clean(p_incoming jsonb, p_strict boolean) -> jsonb | function | invoker | immutable | exec:authenticated,service_role | body:d4ef2aaa9fd9
 routine public.building_vat_category(p_treatment text, p_seller_regime text, p_seller_country text, p_place_country text, p_place_known boolean, p_place_reviewed boolean, p_buyer_capacity text) -> text | function | invoker | stable | exec:service_role | body:287f556d3770
+routine public.business_access_ended_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f2562118c6cd
 routine public.business_at_rest(p_workspace_id uuid) -> boolean | function | definer | stable | exec:service_role | body:755addfb0e46
 routine public.business_card_follows_the_move() -> trigger | function | definer | volatile | exec:service_role | body:13d9a1975eb7
 routine public.business_card_of(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:d83818e7b557
@@ -5900,38 +5925,53 @@ routine public.business_message_methods() -> text[] | function | invoker | immut
 routine public.business_message_verify(p_method text, p_path text, p_headers jsonb, p_raw bytea) -> jsonb | function | definer | stable | exec:service_role | body:0e7e6b8a68f1
 routine public.business_move_agree_v1(p_workspace_id uuid, p_place jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:50a51cd2a0f0
 routine public.business_move_arrive(p_place uuid, p_server uuid, p_rooms uuid[], p_move uuid, p_copy_print text, p_release_print text) -> text | function | definer | volatile | exec: | body:5ad52faba2d4
+routine public.business_move_before_purge() -> integer | function | definer | volatile | exec:service_role | body:0e5c761e0cc5
+routine public.business_move_came(p_members uuid[]) -> jsonb | function | definer | stable | exec: | body:6aa0e7ce3d5b
 routine public.business_move_code_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ea17458ff165
 routine public.business_move_codes_make(p_departure uuid, p_rooms uuid[]) -> jsonb | function | definer | volatile | exec: | body:18811f627517
 routine public.business_move_codes_problem(p_rooms uuid[]) -> text | function | definer | stable | exec: | body:730a09ca2f85
 routine public.business_move_codes_void(p_members uuid[]) -> void | function | definer | volatile | exec: | body:508f2947d00b
-routine public.business_move_confirm(p_code text) -> jsonb | function | definer | volatile | exec: | body:b35ebc112970
-routine public.business_move_confirm_v1(p_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:5cac8508a610
+routine public.business_move_confirm(p_code text) -> jsonb | function | definer | volatile | exec: | body:f410e0d5b70f
+routine public.business_move_confirm_let_in(p_print text) -> jsonb | function | definer | volatile | exec: | body:70594a159959
+routine public.business_move_confirm_v1(p_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:9e27fa5b1443
 routine public.business_move_confirmed(p_print text) -> jsonb | function | definer | stable | exec: | body:ee35aa921b18
 routine public.business_move_copied(p_business uuid, p_place uuid, p_release_print text, p_copy_print text, p_rows bigint, p_files bigint) -> jsonb | function | definer | volatile | exec: | body:621b1ec461af
+routine public.business_move_ended(p_rooms uuid[]) -> jsonb | function | definer | stable | exec: | body:a485b0791e96
 routine public.business_move_hand_back(p_pass text, p_place uuid) -> jsonb | function | definer | volatile | exec: | body:fc92b12ac4ed
 routine public.business_move_hand_back_code(p_pass text, p_place uuid) -> jsonb | function | definer | volatile | exec: | body:095d344c6572
+routine public.business_move_keep_before(p_who uuid, p_members uuid[]) -> void | function | definer | volatile | exec: | body:be41e0beb1b6
 routine public.business_move_last_copy(p_pass text, p_business uuid, p_place uuid) -> jsonb | function | definer | volatile | exec: | body:4fffefa1fd48
 routine public.business_move_left(p_left jsonb) -> jsonb | function | definer | stable | exec: | body:9c6cf2725cf1
 routine public.business_move_let_go(p_pass text, p_receipt jsonb) -> jsonb | function | definer | volatile | exec: | body:5eef6152cb4a
-routine public.business_move_member_taken() -> trigger | function | definer | volatile | exec: | body:7b76c60dd227
+routine public.business_move_let_in(p_members uuid[], p_who uuid) -> boolean | function | definer | stable | exec: | body:6e55faf53da5
+routine public.business_move_lines(p_members uuid[]) -> SETOF moved_people | function | definer | stable | exec: | body:cb23530124b3
+routine public.business_move_member_taken() -> trigger | function | definer | volatile | exec: | body:747871f61f80
 routine public.business_move_no(p_reason text, p_said text) -> jsonb | function | invoker | immutable | exec: | body:8d9e6744aa72
 routine public.business_move_no_pass() -> jsonb | function | invoker | immutable | exec: | body:b3875670cd9b
 routine public.business_move_note(p_action text, p_detail jsonb) -> void | function | definer | volatile | exec: | body:d3b5ee1aa603
+routine public.business_move_note_other(p_code text) -> void | function | definer | volatile | exec: | body:43159e9d0ea1
+routine public.business_move_owner_code_v1(p_workspace_id uuid, p_member_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:85d3d5470a11
 routine public.business_move_owner_require(p_workspace_id uuid) -> uuid | function | definer | stable | exec: | body:1a92638a16ec
+routine public.business_move_owner_step(p_workspace_id uuid) -> uuid[] | function | definer | stable | exec: | body:564fcf2108bd
 routine public.business_move_pass_good(p_pass text) -> boolean | function | definer | volatile | exec: | body:5766958db666
 routine public.business_move_people_columns() -> TABLE(table_name text, column_name text, how text, key_name text, columns text[], behind text, behind_column text, belongs text) | function | invoker | immutable | exec: | body:82291f1e18b4
-routine public.business_move_people_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5a5003f4744e
+routine public.business_move_people_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fdca8b06448c
 routine public.business_move_person(p_rooms uuid[], p_old uuid, OUT account uuid, OUT last_move uuid, OUT last_old uuid) -> record | function | definer | stable | exec: | body:20d4570bdbf9
+routine public.business_move_person_more(p_member uuid, p_how text) -> jsonb | function | definer | stable | exec: | body:e4112b683d3d
+routine public.business_move_personal_back(p_move uuid, p_old uuid, p_who uuid) -> void | function | definer | volatile | exec: | body:d6fa8c7d7d13
 routine public.business_move_place(p_pass text, p_business uuid, p_label text, p_country text, p_key text) -> jsonb | function | definer | volatile | exec: | body:d099354dc22a
 routine public.business_move_place_problem(p_place uuid, p_server uuid, p_rooms uuid[]) -> text | function | definer | stable | exec: | body:a693df9bcf4f
 routine public.business_move_places_fill(p_move uuid, p_old uuid, p_who uuid) -> void | function | definer | volatile | exec: | body:45f0418519c7
 routine public.business_move_print(p_code text) -> text | function | invoker | immutable | exec: | body:a142177019b1
 routine public.business_move_profile_fill(p_who uuid, p_members uuid[]) -> void | function | definer | volatile | exec: | body:87161d403860
+routine public.business_move_records(p_member uuid) -> uuid[] | function | definer | stable | exec: | body:aac07406a29e
 routine public.business_move_release(p_pass text, p_business uuid, p_place uuid) -> jsonb | function | definer | volatile | exec: | body:3e8e0e8aafc4
 routine public.business_move_rest_state(p_rooms uuid[]) -> jsonb | function | definer | stable | exec: | body:bdf8b2b090fc
 routine public.business_move_row_place(p_row moved_rows_waiting, p_who uuid) -> text | function | definer | volatile | exec: | body:0b0c694df214
 routine public.business_move_secret() -> text | function | invoker | volatile | exec: | body:c34c23726685
+routine public.business_move_setup_end(p_rooms uuid[], p_members uuid[], p_who uuid) -> void | function | definer | volatile | exec: | body:d42d007cbcb2
 routine public.business_move_start(p_pass text, p_place uuid, p_release text) -> jsonb | function | definer | volatile | exec: | body:ee42ddc12293
+routine public.business_move_undo_v1(p_workspace_id uuid, p_member_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:592a0faec9e5
 routine public.business_move_unfinished(p_businesses uuid[]) -> SETOF text | function | definer | stable | exec: | body:9548474d2b75
 routine public.business_move_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:03f9c0b16cae
 routine public.business_move_wake(p_pass text, p_business uuid, p_place uuid, p_code text) -> jsonb | function | definer | volatile | exec: | body:d8b005964978
@@ -7482,7 +7522,7 @@ routine public.member_credit_balance_of(p_member_id uuid, p_at timestamp with ti
 routine public.member_credit_uses_in_period(p_member_id uuid, p_from timestamp with time zone, p_to timestamp with time zone) -> integer | function | definer | stable | exec:service_role | body:dd7a8dd4c7cb
 routine public.member_custom_permissions(p_member_id uuid) -> text[] | function | definer | stable | exec:service_role | body:8a1e975b7bd9
 routine public.member_deal_in(p_member_id uuid, p_day date) -> price_negotiations | function | definer | stable | exec:service_role | body:bc7746872e23
-routine public.member_directory_person() -> trigger | function | definer | volatile | exec:service_role | body:b7697b26f360
+routine public.member_directory_person() -> trigger | function | definer | volatile | exec:service_role | body:8addd41f347c
 routine public.member_einvoice_address(p_member_id uuid) -> jsonb | function | invoker | stable | exec:service_role | body:85f8e523c2db
 routine public.member_emails(p_workspace_id uuid) -> TABLE(member_id uuid, email text) | function | definer | stable | exec:authenticated,service_role | body:40a6b7c165b4
 routine public.member_employment_status(p_member uuid, p_employed boolean) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:344ee43d47a2
@@ -7518,7 +7558,7 @@ routine public.member_profiles(p_workspace_id uuid, p_user_ids uuid[]) -> jsonb 
 routine public.member_quota_shortfall(p_member_id uuid, p_at timestamp with time zone) -> integer | function | definer | stable | exec:service_role | body:334c9d333f06
 routine public.member_record_kept(p_member uuid) -> uuid | function | definer | stable | exec:service_role | body:125cb80079fd
 routine public.member_records(p_member uuid) -> uuid[] | function | definer | stable | exec:service_role | body:d75c231d12dc
-routine public.member_records_erase(p_workspace uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:55045ab19a51
+routine public.member_records_erase(p_workspace uuid, p_member uuid) -> void | function | definer | volatile | exec:service_role | body:97d8f838709f
 routine public.member_reimbursements_page_v1(p_workspace_id uuid, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:d93e1d4e432f
 routine public.member_reimbursements_summary_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:97c943a9df62
 routine public.member_return_as_new(p_member uuid) -> void | function | definer | volatile | exec:service_role | body:dd5ccbdb32f5
@@ -8464,7 +8504,7 @@ routine public.save_workspace_public_page(p_workspace uuid, p_document jsonb, p_
 routine public.save_workspace_settings(p_workspace_id uuid, p_expected_modified timestamp with time zone, p_settings jsonb) -> jsonb | function | invoker | volatile | exec:authenticated,service_role | body:5a33659f3d52
 routine public.schedule_member_pause(p_member_id uuid, p_from date, p_to date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:450aca7cfd83
 routine public.schedule_member_share_change(p_member_id uuid, p_pct integer, p_effective_on date, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7daa1245c0c6
-routine public.scheduled_jobs() -> TABLE(job text, schedule text, command text, records text[], secret text, by_app boolean) | function | invoker | immutable | exec:service_role | body:320c7440af7c
+routine public.scheduled_jobs() -> TABLE(job text, schedule text, command text, records text[], secret text, by_app boolean) | function | invoker | immutable | exec:service_role | body:3daa4c99f3a6
 routine public.scor_reference_of(p_text text) -> text | function | invoker | immutable | exec:service_role | body:acef6676d347
 routine public.search_available_accounts(p_query text, p_before uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4165707cabe2
 routine public.search_workspace_templates(p_query text, p_required text[], p_excluded text[], p_limit integer, p_cursor text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:deb0a8ca3a71
@@ -9959,9 +9999,24 @@ trigger business_inbox.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_
 trigger business_kinds.business_kinds_profile_check CREATE TRIGGER business_kinds_profile_check BEFORE INSERT OR UPDATE OF feature_profile ON public.business_kinds FOR EACH ROW EXECUTE FUNCTION business_kinds_profile_check()
 trigger business_kinds.business_kinds_profile_version CREATE TRIGGER business_kinds_profile_version BEFORE INSERT OR UPDATE OF feature_profile ON public.business_kinds FOR EACH ROW EXECUTE FUNCTION business_kinds_profile_version()
 trigger business_kinds.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_kinds FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger business_move_before.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.business_move_before FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_before.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.business_move_before FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_before.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.business_move_before FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
+trigger business_move_before.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.business_move_before FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_before.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_move_before FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger business_move_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_move_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger business_move_owner_codes.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.business_move_owner_codes FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_owner_codes.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.business_move_owner_codes FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_owner_codes.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.business_move_owner_codes FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
+trigger business_move_owner_codes.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.business_move_owner_codes FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_owner_codes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_move_owner_codes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger business_move_passes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_move_passes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger business_move_tries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_move_tries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger business_move_undone.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.business_move_undone FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_undone.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.business_move_undone FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_undone.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.business_move_undone FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
+trigger business_move_undone.zy_rest_update CREATE TRIGGER zy_rest_update BEFORE UPDATE ON public.business_move_undone FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND ((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text) OR (old.workspace_id IS DISTINCT FROM new.workspace_id)))) EXECUTE FUNCTION business_rest_guard()
+trigger business_move_undone.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.business_move_undone FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger business_moves.zy_rest_delete CREATE TRIGGER zy_rest_delete BEFORE DELETE ON public.business_moves FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (old.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger business_moves.zy_rest_insert CREATE TRIGGER zy_rest_insert BEFORE INSERT ON public.business_moves FOR EACH ROW WHEN (((current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM '-'::text) AND (current_setting('deskilo.at_rest'::text, true) IS DISTINCT FROM (new.workspace_id)::text))) EXECUTE FUNCTION business_rest_guard()
 trigger business_moves.zy_rest_truncate CREATE TRIGGER zy_rest_truncate BEFORE TRUNCATE ON public.business_moves FOR EACH STATEMENT EXECUTE FUNCTION business_rest_guard_truncate()
