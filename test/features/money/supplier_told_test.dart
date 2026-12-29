@@ -2,6 +2,7 @@
 //
 // What a supplier is told of its invoices, where a person of the buyer meets it: the switch at the link, and the dialog that
 // refuses an invoice.
+import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/einvoice_inbox_repository.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
@@ -180,7 +181,7 @@ void main() {
 
     testWidgets('says at itself why the server refused, and stays off', (tester) async {
       final server = _Server(told: (on: false, maySet: true))
-        ..refusal = const PostgrestException(message: 'the link is not confirmed', code: 'DKQ22', details: 'no_link');
+        ..refusal = const PostgrestException(message: 'the link is not confirmed', code: DkCode.dkq22, details: 'no_link');
       await _openLink(tester, server);
       await tester.ensureVisible(_key('link-refusal-told'));
       await tester.tap(find.descendant(of: _key('link-refusal-told'), matching: find.byType(Switch)));

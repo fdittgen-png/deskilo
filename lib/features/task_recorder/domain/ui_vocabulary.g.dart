@@ -3376,6 +3376,7 @@ const Set<String> uiKeys = {
   'inbox-muted',
   'inbox-pinned',
   'inbox-reject-cancel',
+  'inbox-reject-changed',
   'inbox-reject-confirm',
   'inbox-reject-reason',
   'inbox-reject-supplier-reads',
