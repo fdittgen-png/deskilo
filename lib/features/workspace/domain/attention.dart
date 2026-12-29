@@ -155,6 +155,12 @@ enum AttentionAction {
   /// Look at a message to a business on another server that did not arrive.
   checkOtherServerMessage,
 
+  /// Confirm or decline an order a business on another server sent; [Attention.business] names it.
+  answerOtherServerOrder,
+
+  /// Look at an order between two servers about which the two may not agree; [Attention.business] names the other side.
+  checkOtherServerOrder,
+
   /// Renew my assistant access before it ends.
   renewAssistantAccess,
 
@@ -205,6 +211,7 @@ class Attention {
     this.owed,
     this.document,
     this.leaver,
+    this.business = '',
     this.done,
   });
 
@@ -264,6 +271,9 @@ class Attention {
 
   /// The one person who is to be taken out of a group; null for every other line.
   final AttentionLeaver? leaver;
+
+  /// The business on another server whose order the line is about; empty for every other line.
+  final String business;
 
   /// Says that the work of the line is done, for a line the person ends here with one tap; null for a line that ends elsewhere.
   final Future<void> Function()? done;

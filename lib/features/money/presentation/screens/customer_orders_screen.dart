@@ -39,9 +39,11 @@ import '../../domain/order_next_step.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/customer_order_providers.dart';
 import '../../providers/money_workspace_seam.dart' show joinedRecordsProvider;
+import '../../providers/remote_order_providers.dart';
 import '../orders/counterpart_proposals.dart';
 import '../orders/order_backlog_view.dart';
 import '../orders/order_text.dart';
+import '../other_server/remote_order_words.dart';
 import '../quotes/quote_text.dart';
 import 'customer_order_screen.dart';
 import 'money_view_data.dart';
@@ -202,6 +204,7 @@ class _BodyState extends ConsumerState<_Body> {
         state: orders.hasValue ? RecordsState.ready : RecordsState.loading,
         names: names,
         deliveriesOn: deliveriesOn,
+        remote: remoteOrdersListed(ref, workspaceId, remoteSaleRight),
       ),
     };
   }
@@ -267,9 +270,13 @@ class _OrdersTable extends StatelessWidget {
     required this.state,
     required this.names,
     required this.deliveriesOn,
+    required this.remote,
   });
 
   final List<CustomerOrder> orders;
+
+  /// The orders that came from customers on other servers; empty where there are none, and then no row says anything of it.
+  final List<RemoteOrder> remote;
 
   /// How many orders each state holds, as the server counted them with the list; null: no number is said.
   final OrderCounts? counts;
@@ -372,6 +379,7 @@ class _OrdersTable extends StatelessWidget {
           sortKey: (o) => o.status.index,
           cell: (_, o) => Align(alignment: AlignmentDirectional.centerStart, child: orderRowChip(context, o, deliveriesOn: deliveriesOn)),
         ),
+        if (remote.isNotEmpty) remoteOrderColumn(l10n, (o) => remoteOrderOf(remote, o.id)),
         if (deliveriesOn) _deliveryColumn(l10n),
         // whether the order's invoice was paid, read from the invoice; empty before there is one
         RecordColumn(
@@ -443,6 +451,7 @@ class _OrdersTable extends StatelessWidget {
     final l10n = context.l10n;
     final facts = [
       if (wanted.isNotEmpty) Text(l10n.orderWantedBy(wanted)),
+      if (remoteOrderOf(remote, o.id) case final sent?) RemoteOrderChip(order: sent),
       ?standing ?? (deliveriesOn ? orderDeliveryChip(l10n, o.delivery) : null),
       if (standing == null || o.amendment != null) ?orderPaymentChip(context, o),
     ];

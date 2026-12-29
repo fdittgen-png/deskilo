@@ -7,12 +7,15 @@
 // the profile, the money nor the workspace imports another for it
 // (attention_wiring.dart registers them).
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
 import '../../core/navigation/routes.dart';
 import '../../features/members/application/whatsapp_group_commands.dart';
 import '../../features/members/providers/whatsapp_group_providers.dart';
 import '../../features/money/domain/billing_party_link.dart';
 import '../../features/money/providers/billing_customer_providers.dart';
 import '../../features/money/providers/remote_link_providers.dart';
+import '../../features/money/providers/remote_order_providers.dart';
 import '../../features/profile/application/privacy_admin.dart';
 import '../../features/workspace/domain/attention.dart';
 import '../../features/workspace/domain/waiting_figures.dart';
@@ -29,6 +32,7 @@ final peopleAttentionSources = [
   _whatsappLeaversAttention,
   _otherServerSuppliersAttention,
   _otherServerCustomersAttention,
+  _otherServerOrdersAttention,
 ];
 
 /// The data-subject requests still waiting for an answer (received or
@@ -123,8 +127,9 @@ final _otherServerCustomersAttention = _otherServersAttention(
 
 /// The connections of one [side] with businesses on other servers that need this business: one line for an agreement that
 /// waits and one for a message that did not arrive, each leading to the supplier or the customer it is about. It has no
-/// figure, because every line names its record. Only an admin agrees, so only an admin is asked to. Each side is a source of
-/// its own, because a source opens only for who holds all its rights and most people keep one of the two lists.
+/// figure, because every line names its record. Only an admin agrees, so only an admin is asked to. The suppliers' source also
+/// names each order to them that nobody looked at. Each side is a source of its own, because a source opens only for who holds
+/// all its rights and most people keep one of the two lists.
 AttentionSource _otherServersAttention({
   required String id,
   required RemoteSide side,
@@ -133,12 +138,14 @@ AttentionSource _otherServersAttention({
   id: id,
   feature: WorkspaceFeature.businessesOnOtherServers,
   permissions: {permission},
-  reads: [remoteLinksProvider],
+  reads: side == RemoteSide.buyer ? [remoteLinksProvider, remoteOrdersProvider] : [remoteLinksProvider],
   lines: (ref) async {
     final workspaceId = await currentWorkspaceId(ref);
     if (workspaceId == null || !ref.mounted) return const [];
     final read = await ref.watch(remoteLinksProvider(workspaceId).future);
+    if (!ref.mounted) return const [];
     return [
+      if (side == RemoteSide.buyer) ...await _ordersThatNeedUs(ref, workspaceId, side, id),
       for (final link in read.waiting)
         if (link.side == side) ...[
           if (link.waitsForUs && read.mayAgree)
@@ -162,6 +169,42 @@ AttentionSource _otherServersAttention({
     ];
   },
 );
+
+/// The orders from customers on other servers that need an answer or a look, for whoever makes the invoices. They are a source
+/// of their own beside the customers, because the page of a sales order opens with another right than the list of customers.
+final _otherServerOrdersAttention = AttentionSource(
+  id: 'otherServerOrders',
+  feature: WorkspaceFeature.businessesOnOtherServers,
+  permissions: const {WorkspacePermission.issueInvoices},
+  reads: [remoteOrdersProvider],
+  lines: (ref) async {
+    final workspaceId = await currentWorkspaceId(ref);
+    if (workspaceId == null || !ref.mounted) return const [];
+    return _ordersThatNeedUs(ref, workspaceId, RemoteSide.seller, 'otherServerOrders');
+  },
+);
+
+/// One line for each order of [side] that waits for this business: to be answered, or to be looked at. Each leads to its order.
+Future<List<Attention>> _ordersThatNeedUs(Ref ref, String workspaceId, RemoteSide side, String subject) async => [
+  for (final order in await ref.watch(remoteOrdersProvider(workspaceId).future))
+    if (order.side == side && order.waitsForUs)
+      Attention(
+        kind: AttentionKind.person,
+        subject: subject,
+        action: order.state == RemoteOrderState.open
+            ? AttentionAction.answerOtherServerOrder
+            : AttentionAction.checkOtherServerOrder,
+        record: order.id,
+        route: switch ((side, order.documentId)) {
+          (RemoteSide.buyer, final id?) => Routes.purchaseOrder(id),
+          (RemoteSide.buyer, null) => '/money/purchase-orders',
+          (RemoteSide.seller, final id?) => Routes.moneyOrder(id),
+          (RemoteSide.seller, null) => Routes.moneyOrders,
+        },
+        waitingSince: order.since,
+        business: order.business,
+      ),
+];
 
 /// The page of the supplier or the customer [link] belongs to.
 String _recordOf(RemoteLink link) => link.side == RemoteSide.buyer
