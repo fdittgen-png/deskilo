@@ -15365,7 +15365,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String datevProblemBooksBlocked(String subjects) {
-    return 'Los libros no pudieron contabilizar las compras: $subjects';
+    return 'Los libros no pudieron contabilizar todos los asientos: $subjects';
   }
 
   @override

@@ -15431,7 +15431,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String datevProblemBooksBlocked(String subjects) {
-    return 'Les écritures n\'ont pas pu comptabiliser les achats : $subjects';
+    return 'La comptabilité n\'a pas pu passer toutes les écritures : $subjects';
   }
 
   @override

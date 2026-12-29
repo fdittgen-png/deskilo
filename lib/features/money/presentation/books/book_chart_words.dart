@@ -54,6 +54,14 @@ String bookKindLabel(AppLocalizations l10n, BookRole role, String? qualifier) {
   return '${bookRoleLabel(l10n, role)} · $words';
 }
 
+/// The entry kind the server names [wire] (`cash`, `clearing:cash_deposit`) in words; one this build has no words for
+/// as sent.
+String bookWireLabel(AppLocalizations l10n, String wire) {
+  final [name, ...rest] = wire.split(':');
+  final role = BookRole.values.where((r) => r.wire == name).firstOrNull;
+  return role == null ? wire : bookKindLabel(l10n, role, rest.isEmpty ? null : rest.join(':'));
+}
+
 /// The account type [t] in the reader's words.
 String bookAccountTypeLabel(AppLocalizations l10n, AccountType t) => switch (t) {
   AccountType.asset => l10n.bookTypeAsset,

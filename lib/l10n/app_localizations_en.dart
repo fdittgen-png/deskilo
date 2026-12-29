@@ -15280,7 +15280,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String datevProblemBooksBlocked(String subjects) {
-    return 'The books could not post the purchases: $subjects';
+    return 'The books could not post every entry: $subjects';
   }
 
   @override

@@ -15429,7 +15429,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String datevProblemBooksBlocked(String subjects) {
-    return 'Die Buchführung konnte die Einkäufe nicht buchen: $subjects';
+    return 'Die Buchführung konnte nicht alles buchen: $subjects';
   }
 
   @override

@@ -24,9 +24,9 @@
       }
     }
   },
-  "datevProblemBooksBlocked": "I libri non hanno potuto registrare gli acquisti: {subjects}",
+  "datevProblemBooksBlocked": "I libri non hanno potuto registrare tutte le scritture: {subjects}",
   "@datevProblemBooksBlocked": {
-    "description": "DATEV export (#2375): the books could not post the purchases, with the missing roles or rates",
+    "description": "DATEV export (#2375): the books could not post a purchase or a payment, with the missing accounts or rates in words",
     "placeholders": {
       "subjects": {
         "type": "String"

@@ -7547,9 +7547,9 @@
   },
   "datevProblemAccountLength": "le compte {account} n'a pas {length} chiffres",
   "datevProblemAutomatic": "{percent} serait comptabilisé sur {account}, le compte automatique d'un autre taux",
-  "datevProblemBooksBlocked": "Les écritures n'ont pas pu comptabiliser les achats : {subjects}",
+  "datevProblemBooksBlocked": "La comptabilité n'a pas pu passer toutes les écritures : {subjects}",
   "@datevProblemBooksBlocked": {
-    "description": "DATEV export (#2375): the books could not post the purchases, with the missing roles or rates",
+    "description": "DATEV export (#2375): the books could not post a purchase or a payment, with the missing accounts or rates in words",
     "placeholders": {
       "subjects": {
         "type": "String"

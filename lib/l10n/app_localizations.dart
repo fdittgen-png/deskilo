@@ -22990,10 +22990,10 @@ abstract class AppLocalizations {
   /// **'{percent} would be booked to {account}, the automatic account of another rate'**
   String datevProblemAutomatic(String percent, String account);
 
-  /// DATEV export (#2375): the books could not post the purchases, with the missing roles or rates
+  /// DATEV export (#2375): the books could not post a purchase or a payment, with the missing accounts or rates in words
   ///
   /// In en, this message translates to:
-  /// **'The books could not post the purchases: {subjects}'**
+  /// **'The books could not post every entry: {subjects}'**
   String datevProblemBooksBlocked(String subjects);
 
   /// DATEV export (#2375): the client number is out of range
