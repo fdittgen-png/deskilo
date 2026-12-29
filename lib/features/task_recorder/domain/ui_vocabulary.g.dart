@@ -7545,7 +7545,6 @@ const Set<String> uiKeys = {
   'stock-value-total',
   'stock-variants-add',
   'stock-variants-no-dimensions',
-  'stock-variants-save',
   'stock-where',
   'stock-where-date',
   'stock-where-item',

@@ -94465,15 +94465,6 @@
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsTitle": "Variants of {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "stockWhenLabel": "When",
   "@stockWhenLabel": {
     "description": "#4161 when a movement happened"

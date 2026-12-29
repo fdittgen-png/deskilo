@@ -248,15 +248,6 @@
   "@stockReasonOther": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockVariantsTitle": "Variantes de {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "stockVariantsHint": "Una variante es un valor de cada dimensión, por ejemplo rojo y talla M. Las existencias se llevan por variante.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"

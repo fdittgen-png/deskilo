@@ -233,7 +233,7 @@ class StockItemUsesDraft {
       await setup.dimensions.read();
       final dimensions = setup.dimensions.value;
       if (dimensions == null || variants != null) return;
-      variants = VariantsDraft(setup.commands, setup.workspaceId, null, dimensions, stored.variants, format);
+      variants = VariantsDraft(setup.commands, setup.workspaceId, dimensions, stored.variants, format);
       if (stored.variants.isEmpty && dimensions.any((d) => d.active)) variants!.rows.add(VariantRow(format: format));
     }
     if (use == StockItemUse.components && components == null) {

@@ -248,15 +248,6 @@
   "@stockReasonOther": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockVariantsTitle": "Variants of {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "stockVariantsHint": "A variant is one value of each dimension, such as red and size M. Stock is kept per variant.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"

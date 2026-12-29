@@ -36139,15 +36139,6 @@
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockVariantsTitle": "Varianti di {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "stockWhenLabel": "Quando",
   "stockWhereIsAway": "Uscito o venuto dall'esterno",
   "stockWhereIsCameIn": "{quantity} entrato/i",

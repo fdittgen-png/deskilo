@@ -109887,12 +109887,6 @@ abstract class AppLocalizations {
   /// **'Add a dimension, such as colour or size, first.'**
   String get stockVariantsNoDimensions;
 
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Variants of {item}'**
-  String stockVariantsTitle(String item);
-
   /// #4161 when a movement happened
   ///
   /// In en, this message translates to:

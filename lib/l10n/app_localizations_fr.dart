@@ -72885,11 +72885,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ajoutez d’abord une dimension, comme la couleur ou la taille.';
 
   @override
-  String stockVariantsTitle(String item) {
-    return 'Variantes de $item';
-  }
-
-  @override
   String get stockWhenLabel => 'Quand';
 
   @override
