@@ -331,7 +331,7 @@ create function pg_temp.read_as(p_ws uuid) returns text language sql as $$
    where m.workspace_id = p_ws and public.member_has_permission(m.id, p);
 $$;
 update old_forms set read = pg_temp.read_as(ws);
--- BEGIN UPGRADE 1521
+-- BEGIN UPGRADE 1521_role_changes_read_afterwards.sql
 update public.workspaces w
    set role_permissions = (
          select coalesce(jsonb_object_agg(r, case jsonb_typeof(w.role_permissions -> r)
