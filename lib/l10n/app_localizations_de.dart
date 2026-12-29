@@ -776,7 +776,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String acctDeliverInFlight(int count) {
-    return 'Wird noch von einem anderen Lauf übermittelt: $count. Versuchen Sie es in einigen Minuten erneut.';
+    return 'Diesmal nicht gesendet: $count. Ein anderer Lauf übermittelt sie noch, oder sie warten auf ein Update des Servers; die Liste der Übertragungen zeigt, was zutrifft.';
   }
 
   @override
@@ -847,6 +847,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get acctDeliverySent => 'Gesendet, wartet auf die Antwort';
+
+  @override
+  String get acctDeliveryWaiting => 'Wartet auf ein Update';
+
+  @override
+  String get acctDeliveryWaitsForServer =>
+      'Wartet: Der Serverteil dieser Verbindung (accounting-connect) ist noch nicht aktualisiert. Es wurde nichts gesendet. Sobald der Betreiber ihn aktualisiert hat, übertragen Sie den Zeitraum erneut.';
 
   @override
   String get acctEntraBody =>

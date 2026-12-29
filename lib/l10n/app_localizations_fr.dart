@@ -778,7 +778,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String acctDeliverInFlight(int count) {
-    return 'Encore en cours d\'envoi par une autre exécution : $count. Réessayez dans quelques minutes.';
+    return 'Non envoyées cette fois : $count. Une autre exécution les envoie encore, ou elles attendent une mise à jour du serveur ; la liste des transferts le précise.';
   }
 
   @override
@@ -849,6 +849,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get acctDeliverySent => 'Envoyé, en attente de la réponse';
+
+  @override
+  String get acctDeliveryWaiting => 'En attente d\'une mise à jour';
+
+  @override
+  String get acctDeliveryWaitsForServer =>
+      'En attente : la partie serveur de cette connexion (accounting-connect) n\'est pas encore à jour. Rien n\'a été envoyé. Dès que l\'exploitant l\'a mise à jour, envoyez de nouveau la période.';
 
   @override
   String get acctEntraBody =>

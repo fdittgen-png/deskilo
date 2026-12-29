@@ -308,6 +308,10 @@ class AccountingDelivery {
   final DeliveryStatus status;
   final String error;
   final int attempts;
+
+  /// Whether it was not sent because the connection's server part is older
+  /// than the database: the server ends the reason with this word.
+  bool get waitsForServerPart => error.endsWith('[older_accounting_connect]');
 }
 
 /// One file handed out, with the documents it carried.

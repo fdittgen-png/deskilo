@@ -771,7 +771,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String acctDeliverInFlight(int count) {
-    return 'Still being delivered by another run: $count. Try again in a few minutes.';
+    return 'Not sent this time: $count. Another run is still sending them, or they wait for an update of the server; the list of transfers says which.';
   }
 
   @override
@@ -840,6 +840,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get acctDeliverySent => 'Sent, waiting for the answer';
+
+  @override
+  String get acctDeliveryWaiting => 'Waiting for an update';
+
+  @override
+  String get acctDeliveryWaitsForServer =>
+      'Waiting: the server part of this connection (accounting-connect) has not been updated yet. Nothing was sent. Once the operator has updated it, deliver the period again.';
 
   @override
   String get acctEntraBody =>

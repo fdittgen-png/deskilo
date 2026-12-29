@@ -1382,10 +1382,10 @@ abstract class AppLocalizations {
   /// **'The delivery did not go through. Nothing more was sent; try again later.'**
   String get acctDeliverFailed;
 
-  /// #2370 Snack: documents another run of the same delivery is still sending; nothing was read back or sent for them. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
+  /// Snack: documents nothing was read back or sent for, because another run of the same delivery is still sending them or because they wait for the update of the server part; the transfers list names the reason of the latter. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]
   ///
   /// In en, this message translates to:
-  /// **'Still being delivered by another run: {count}. Try again in a few minutes.'**
+  /// **'Not sent this time: {count}. Another run is still sending them, or they wait for an update of the server; the list of transfers says which.'**
   String acctDeliverInFlight(int count);
 
   /// #2370 Snack: the mapping keys documents wait for.
@@ -1477,6 +1477,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sent, waiting for the answer'**
   String get acctDeliverySent;
+
+  /// The state of a document in the transfers list that was not sent, because the server part of the connection is older than the database and cannot send it whole.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for an update'**
+  String get acctDeliveryWaiting;
+
+  /// Transfers list, after the state: why the document was not sent and what to do. accounting-connect is the name of the server function the operator updates and stays as it is.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting: the server part of this connection (accounting-connect) has not been updated yet. Nothing was sent. Once the operator has updated it, deliver the period again.'**
+  String get acctDeliveryWaitsForServer;
 
   /// #2374 Business Central connection dialog: how the application is registered, what posting needs, how the secret is kept.
   ///

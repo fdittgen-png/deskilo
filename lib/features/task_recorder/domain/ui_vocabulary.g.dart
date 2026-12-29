@@ -12109,6 +12109,8 @@ const Set<String> uiLabelKeys = {
   'acctDeliveryGenerated',
   'acctDeliveryRemoteDraft',
   'acctDeliverySent',
+  'acctDeliveryWaiting',
+  'acctDeliveryWaitsForServer',
   'acctEntraBody',
   'acctEntraClientId',
   'acctEntraCompany',

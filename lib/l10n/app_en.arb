@@ -1027,9 +1027,9 @@
   "@acctDeliverFailed": {
     "description": "#2370 Snack: the delivery request itself failed."
   },
-  "acctDeliverInFlight": "Still being delivered by another run: {count}. Try again in a few minutes.",
+  "acctDeliverInFlight": "Not sent this time: {count}. Another run is still sending them, or they wait for an update of the server; the list of transfers says which.",
   "@acctDeliverInFlight": {
-    "description": "#2370 Snack: documents another run of the same delivery is still sending; nothing was read back or sent for them. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]",
+    "description": "Snack: documents nothing was read back or sent for, because another run of the same delivery is still sending them or because they wait for the update of the server part; the transfers list names the reason of the latter. The number is not a count: it is a figure after a label and a colon or in brackets, read as a value; the sentence has no noun to agree with. [not a count: count]",
     "placeholders": {
       "count": {
         "type": "int"
@@ -1139,6 +1139,14 @@
   "acctDeliverySent": "Sent, waiting for the answer",
   "@acctDeliverySent": {
     "description": "#2370 Delivery state: sent, no answer recorded yet."
+  },
+  "acctDeliveryWaiting": "Waiting for an update",
+  "@acctDeliveryWaiting": {
+    "description": "The state of a document in the transfers list that was not sent, because the server part of the connection is older than the database and cannot send it whole."
+  },
+  "acctDeliveryWaitsForServer": "Waiting: the server part of this connection (accounting-connect) has not been updated yet. Nothing was sent. Once the operator has updated it, deliver the period again.",
+  "@acctDeliveryWaitsForServer": {
+    "description": "Transfers list, after the state: why the document was not sent and what to do. accounting-connect is the name of the server function the operator updates and stays as it is."
   },
   "acctEntraBody": "Register an application for this company's tenant in Microsoft Entra ID, add it in Business Central under Microsoft Entra Applications with a permission set limited to sales documents, customer payments and journals, and create a client secret for it. Documents are created as drafts and posted only where that permission set allows posting. The secret is kept encrypted on the server and never shown again.",
   "@acctEntraBody": {
