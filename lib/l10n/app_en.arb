@@ -50898,6 +50898,36 @@
   "@meCalendarDownload": {
     "description": "#4735 M2 the person's calendar: save the period on screen as an .ics file"
   },
+  "meCalendarDueSettled": "{number} · nothing left to pay",
+  "@meCalendarDueSettled": {
+    "description": "the due day of an invoice on which nothing is to pay any more",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueToPay": "{number} · {amount} still to pay",
+  "@meCalendarDueToPay": {
+    "description": "the due day of an invoice of which something is still to pay; amount is formatted",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "meCalendarDueWaits": "{number} · the payment waits for approval",
+  "@meCalendarDueWaits": {
+    "description": "the due day of an invoice whose last payment waits for the business to accept it",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
   "meCalendarEmpty": "Nothing on these days.",
   "@meCalendarEmpty": {
     "description": "#4735 a period with no item"

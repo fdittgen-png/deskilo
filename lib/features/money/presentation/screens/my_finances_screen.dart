@@ -13,11 +13,14 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/page_spec.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
+import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/adaptive/window_class.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/board/board_tools.dart';
 import '../../../../core/ui/me_kit/me_narrow.dart';
 import '../../../../core/ui/me_kit/me_page.dart';
+import '../../../../core/ui/me_kit/me_peek.dart';
 import '../../../../core/ui/me_kit/me_says.dart';
 import '../../../../core/ui/me_kit/me_tokens.dart';
 import '../../domain/account_activity.dart';
@@ -28,6 +31,7 @@ import '../../domain/finance_overview.dart';
 import '../../domain/finance_selection.dart';
 import '../../domain/invoice_groups.dart';
 import '../../providers/account_activity_providers.dart';
+import '../../providers/asked_invoice_provider.dart';
 import '../../providers/billing_customer_providers.dart';
 import '../../providers/business_receivables_providers.dart';
 import '../../providers/finance_overview_provider.dart';
@@ -39,6 +43,7 @@ import '../own_finance_export.dart';
 import '../widgets/billed_section.dart';
 import '../widgets/billing_access_accept_sheet.dart';
 import '../widgets/business_detail_sheet.dart';
+import '../widgets/finance_invoice_peek.dart';
 import '../widgets/finance_selection_bar.dart';
 import '../widgets/finances_lists.dart';
 import '../widgets/finances_narrowing.dart';
@@ -71,6 +76,37 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
   String? _groupId;
   FinancesShown _shown = FinancesShown.outstanding;
 
+  /// Whether the invoice another page asked for is none the person can open.
+  bool _askedUnreadable = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_showAsked()));
+  }
+
+  /// Shows the invoice another page asked for, from what is read now, or says that it can no longer be read. A read that fails
+  /// is said by the page itself.
+  Future<void> _showAsked() async {
+    final asked = mounted ? ref.read(askedInvoiceProvider.notifier).take() : null;
+    if (asked == null) return;
+    setState(() => _askedUnreadable = false);
+    try {
+      await refreshMyFinances(ref);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('money', 'the invoice asked for was not read', error: e, stackTrace: st);
+      return;
+    }
+    if (!mounted) return;
+    final read = ref.read(financeOverviewProvider).settled;
+    if (read == null) return;
+    final invoice = [...read.billed, ...read.invoices]
+        .where((i) => i.id == asked.invoiceId && i.workspaceId == asked.workspaceId)
+        .firstOrNull;
+    if (invoice == null) return setState(() => _askedUnreadable = true);
+    await MePeek.show<void>(context, builder: (_) => FinanceInvoicePeek(invoice: invoice));
+  }
+
   @override
   void didUpdateWidget(MyFinancesScreen old) {
     super.didUpdateWidget(old);
@@ -81,6 +117,9 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    ref.listen(askedInvoiceProvider, (_, asked) {
+      if (asked != null) unawaited(_showAsked());
+    });
     final overview = ref.watch(financeOverviewProvider);
     final all = overview.value ?? const FinanceOverview(); // empty-ok: the page shows it only on data; loading and a failure have their own faces (below)
     // Me is production. A development space's documents are test data:
@@ -124,6 +163,8 @@ class _MyFinancesState extends ConsumerState<MyFinancesScreen> with FinancePayin
         ),
       ],
       said: [
+        if (_askedUnreadable)
+          MeNotice(key: const ValueKey('finances-asked-unreadable'), text: l10n.invoicePageUnreadable),
         if (FinancesSourceBanners.says(all)) FinancesSourceBanners(overview: all),
         // a failed read is said, with Try again: never an absence of groups
         if (groups case AsyncError(:final error) when !groups.hasValue)
