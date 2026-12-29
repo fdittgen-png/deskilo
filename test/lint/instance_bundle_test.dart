@@ -1,28 +1,51 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
-// #977 — the instance bundle the wizard installs must never lag the
-// migrations or the functions: a new migration without a rebuilt bundle
-// would leave a freshly created instance one step behind the app.
+// The file that sets up a server is made by each build of the app and never committed: the repository holds a small fixed
+// file in its place. What the build makes has to hold every migration and every server function, or a freshly created
+// server would lack something the app relies on.
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:deskilo/core/instance/instance_bundle.dart';
+import 'package:deskilo_asset_gzip/instance_bundle_transformer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/build_instance.dart';
 import 'lint_sources.dart';
 
+/// The bundle of this repository, as every build of the app makes it.
+final _bundle = jsonDecode(utf8.decode(instanceBundleBytes(buildInstanceBundle('.')))) as Map<String, dynamic>;
+
 void main() {
-  test('assets/instance/bundle.json equals a fresh build '
-      '(run: dart run tool/build_instance.dart)', () {
-    final fresh = encodeInstanceBundle(buildInstanceBundle('.'));
-    final onDisk = File('assets/instance/bundle.json').readAsStringSync();
-    expect(onDisk.trimRight(), fresh.trimRight(),
-        reason: 'stale bundle — run: dart run tool/build_instance.dart');
-    final decoded = jsonDecode(onDisk) as Map<String, dynamic>;
-    final schema = decoded['schema'] as List;
-    expect(schema.length, sqlFiles('supabase/migrations').length);
-    expect((schema.first as Map)['name'], startsWith('0001_'));
-    final functions = decoded['functions'] as List;
+  test('the repository holds the small fixed file and nothing else', () {
+    final text = File(InstanceBundle.assetPath).readAsStringSync();
+    expect(isInstanceBundlePlaceholder(text), isTrue,
+        reason: '${InstanceBundle.assetPath} is ${text.length} characters of something else. The file that sets up a '
+            'server is made from supabase/ by each build of the app and is never committed. Put the small file back '
+            'with: dart run tool/build_instance.dart');
+  });
+
+  test('the small fixed file is refused as a bundle', () {
+    expect(() => parseInstanceBundle(instanceBundlePlaceholder), throwsA(isA<InstanceBundleUnusable>()));
+  });
+
+  test('the app and the build mean the same place', () {
+    expect(instanceBundleAsset, InstanceBundle.assetPath);
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    expect(pubspec, contains('    - path: ${InstanceBundle.assetPath}\n      transformers:\n        - package: deskilo_asset_gzip\n'),
+        reason: 'without the step of the build the app would carry the small file');
+  });
+
+  test('the bundle holds every migration and every function', () {
+    final schema = _bundle['schema'] as List;
+    expect([for (final m in schema) (m as Map)['name']],
+        [for (final f in sqlFiles('supabase/migrations')) f.uri.pathSegments.last]..sort());
+    for (final m in schema) {
+      final name = (m as Map)['name'] as String;
+      expect(m['sql'] == File('supabase/migrations/$name').readAsStringSync(), isTrue, reason: name);
+    }
+    expect(() => checkInstanceSources('.', InstanceSourceList.of('.')), returnsNormally);
+    final functions = _bundle['functions'] as List;
     expect(functions.map((f) => (f as Map)['slug']),
         containsAll(functionVerifyJwt.keys),
         reason: 'every function of the repository is in the bundle');
@@ -33,14 +56,12 @@ void main() {
   });
 
   test('#1137 — every function carries the shared modules, path-named', () {
-    final decoded = jsonDecode(
-        File('assets/instance/bundle.json').readAsStringSync()) as Map;
     final shared = filesWithExtension('supabase/functions/_shared', '.ts')
         .where((f) => !f.path.endsWith('_test.ts'))
         .map((f) => '_shared/${f.uri.pathSegments.last}')
         .toSet();
     expect(shared, isNotEmpty, reason: 'money.ts lives there');
-    for (final f in decoded['functions'] as List) {
+    for (final f in _bundle['functions'] as List) {
       final slug = (f as Map)['slug'] as String;
       final names = (f['files'] as List).map((x) => (x as Map)['name']).toSet();
       expect(names, contains('$slug/index.ts'),
@@ -95,10 +116,8 @@ void main() {
   });
 
   test('#3329 — the real bundle resolves every relative import too', () {
-    final decoded = jsonDecode(
-        File('assets/instance/bundle.json').readAsStringSync()) as Map;
-    expect(_unresolvedImports(decoded['functions'] as List), isEmpty);
-    for (final fn in decoded['functions'] as List) {
+    expect(_unresolvedImports(_bundle['functions'] as List), isEmpty);
+    for (final fn in _bundle['functions'] as List) {
       for (final x in (fn as Map)['files'] as List) {
         expect((x as Map)['name'] as String, isNot(endsWith('_test.ts')),
             reason: 'tests never deploy: ${fn['slug']}');

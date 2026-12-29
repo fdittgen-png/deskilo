@@ -5128,6 +5128,18 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 - **I buy this** offers the item on a purchase order and on a supplier bill.
 - A line that has the item already keeps it and says **No longer sold** or **No longer bought**. Nothing you have written changes.
 
+**What do you do with it?** Below these fields each use of the item has a switch, and a use you switch on opens its own fields in the same form.
+
+- **I keep it in stock**: its home place.
+- **It has batches or a best-before date**: by lot or by expiry date, and the shelf life.
+- **In boxes or packs**: each pack with the number it holds, its price and its code.
+- **In sizes or colours**: one line for each size or colour.
+- **Made of other items**: what goes in, and how much.
+
+**The group.** Choose the **Group** of the item, and what the group says goes into the fields: how goods are told apart, the shelf life, the unit, the VAT rate, the sale unit and, for a new item, the home place. Where the group says nothing, the group above it counts. Under such a field stands **From Drinks**. Change the value and the line says **Own value**; **Use the group’s value** takes it back. What you typed before you chose the group stays. What the group gives without a field in this form is listed under it.
+
+**Save** stores all of it. A new item with further uses goes on sale last. If a part is refused, the form names it, says what is saved already, and **Save** goes on from there. If you close the form before that, the item stays in the list, not on sale. A use you switch off says what the save takes away.
+
 **The price.** An item you sell needs one. If you leave it empty, the form asks: *What does it cost? Enter 0 if it is free.* With 0 the item is free of charge: the list, the item's page, the till and your public page say **Free of charge**. An invoice, a quote and a receipt show the amount.
 
 **What stays as it is.** Once stock has moved, you can no longer change what the item is counted in, nor its tracking. The form and **Edit units, codes and tracking** say since when.

@@ -69,6 +69,9 @@ const _exceptionClassCeiling = <String, int>{
   'features/task_recorder': 7,
   'features/workspace': 19,
   'lib': 1,
+  // Why the build cannot make the file that sets up a server: it ends the build step with its sentence. The package runs
+  // in the build, not in the app, and does not know the app's TypedRefusal.
+  'packages/deskilo_asset_gzip': 1,
   'packages/deskilo_document_model': 1,
   'packages/deskilo_invoice_model': 2,
   'packages/deskilo_jurisdiction_api': 1,

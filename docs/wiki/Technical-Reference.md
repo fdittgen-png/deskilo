@@ -619,7 +619,7 @@ More on how the pieces fit: [Architecture](Architecture).
 | Tests | 159 pgTAP files in `supabase/tests/database`, run in the `quality · database` job on a replay of every migration from an empty database. |
 | System columns | Six on every table: `created_datetime`, `modified_datetime`, `company_id`, `site_id`, `created_by_user`, `modified_by_user`. A trigger stamps them; the client cannot forge them (ADR 0018, `system_columns_test`). |
 | Registries in SQL | The feature, KPI and template-field registries are generated from the Dart sources and checked for drift. |
-| Instance bundle | `assets/instance/bundle.json` carries every migration and edge function so the in-app wizard can build a new instance. `contract.txt`, `policies.txt` and `grants.txt` (who may read or write a table or a column) sit beside it; `instance_bundle_test` fails when the bundle lags. |
+| Instance bundle | Every migration and edge function, so the in-app wizard can build a new instance. Each build of the app makes it from `supabase/` (`packages/deskilo_asset_gzip`) and packs it at `assets/instance/bundle.json`, where the repository holds a small fixed file. The build ends with an error when the sources are missing or the newest migration is not `requiredSchemaVersion`; the app refuses a bundle of another version. `contract.txt`, `policies.txt` and `grants.txt` (who may read or write a table or a column) sit beside it; `instance_bundle_test` checks what the build makes. |
 | Templates | `supabase/templates`: built-in workspace templates (for example an association template). |
 
 <details>

@@ -195,6 +195,12 @@ jobs:
         shell: pwsh
         run: Remove-Item -LiteralPath "$env:RUNNER_TEMP\codesign.pfx" -Force -ErrorAction SilentlyContinue
 
+      - name: Check the file that sets up a server in this package
+        # The installer is packed from this folder and is not opened again.
+        # An older commit has no such script.
+        if: hashFiles('tool/check_packaged_bundle.dart') != ''
+        run: dart run tool/check_packaged_bundle.dart build/windows/x64/runner/Release
+
       - uses: actions/upload-artifact@v7
         with:
           name: DesKilo-${{ steps.version.outputs.raw }}-windows-msi

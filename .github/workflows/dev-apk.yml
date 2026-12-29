@@ -63,6 +63,11 @@ jobs:
           flutter pub get
           flutter build apk --debug --target-platform android-arm64
 
+      - name: Check the file that sets up a server in this package
+        # An older commit has no such script.
+        if: hashFiles('tool/check_packaged_bundle.dart') != ''
+        run: dart run tool/check_packaged_bundle.dart build/app/outputs/flutter-apk/app-debug.apk
+
       - uses: actions/upload-artifact@v7
         with:
           name: deskilo-arm64-${{ inputs.ref }}-${{ github.sha }}

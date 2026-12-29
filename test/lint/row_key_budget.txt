@@ -56,7 +56,7 @@
 12 lib/core/instance/installation_enrolment.dart
 8 lib/core/instance/instance_auth_check.dart
 4 lib/core/instance/instance_builder.dart
-8 lib/core/instance/instance_bundle.dart
+6 lib/core/instance/instance_bundle.dart
 1 lib/core/instance/instance_bundle_asset.dart
 1 lib/core/instance/instance_doctor.dart
 3 lib/core/instance/instance_readiness.dart
@@ -172,11 +172,11 @@
 2 lib/features/stock/presentation/stock_count_task_screen.dart
 2 lib/features/stock/presentation/stock_counts_screen.dart
 7 lib/features/stock/presentation/stock_cycle_plan_sheet.dart
+1 lib/features/stock/presentation/stock_dimensions_sheet.dart
 2 lib/features/stock/presentation/stock_move_sheets.dart
 3 lib/features/stock/presentation/stock_place_editor.dart
 4 lib/features/stock/presentation/stock_reorder_point_sheet.dart
 2 lib/features/stock/presentation/stock_reversal_sheet.dart
-1 lib/features/stock/presentation/stock_variants_editor.dart
 10 lib/features/task_recorder/package/storyboard_review.dart
 19 lib/features/task_recorder/package/task_package.dart
 1 lib/features/task_recorder/presentation/recorder_labels.dart

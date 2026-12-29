@@ -230,6 +230,12 @@ jobs:
             echo "Notarised: opens on a double-click."
           fi
 
+      - name: Check the file that sets up a server in this package
+        # The disk image is packed from this folder and is not opened again.
+        # An older commit has no such script.
+        if: ${{ inputs.sync_certs != true && hashFiles('tool/check_packaged_bundle.dart') != '' }}
+        run: dart run tool/check_packaged_bundle.dart build/macos/Build/Products/Release/DesKilo.app
+
       - uses: actions/upload-artifact@v7
         if: ${{ inputs.sync_certs != true }}
         with:
