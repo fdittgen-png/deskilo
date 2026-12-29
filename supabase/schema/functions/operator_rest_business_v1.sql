@@ -12,8 +12,9 @@ declare
   v public.businesses_at_rest;
 begin
   perform public.instance_operator_require(true);
-  if p_reason is null or p_reason not in ('moving_away', 'arrived', 'other') then
-    perform public.refuse('DKR26', jsonb_build_object('reason', 'reason_missing'), 'say why: moving_away, arrived or other');
+  -- 'arrived' is written by the load of a copy alone: chosen here it would leave a business that nobody can wake
+  if p_reason is null or p_reason not in ('moving_away', 'other') then
+    perform public.refuse('DKR26', jsonb_build_object('reason', 'reason_missing'), 'say why: moving_away or other');
   end if;
   if char_length(coalesce(p_note, '')) > 500 then
     perform public.refuse('DKR26', jsonb_build_object('reason', 'note_too_long'), 'the note has at most 500 characters');

@@ -5798,6 +5798,7 @@ routine public.business_receivables_summary_v1(p_workspace_id uuid) -> jsonb | f
 routine public.business_rest_guard() -> trigger | function | definer | volatile | exec:service_role | body:df94d4c3fe37
 routine public.business_rest_guard_truncate() -> trigger | function | definer | volatile | exec:service_role | body:e8c643465e30
 routine public.business_rest_lock(p_businesses uuid[]) -> void | function | definer | volatile | exec:service_role | body:4595cf3b424f
+routine public.business_rest_main_room(p_rooms uuid[]) -> uuid | function | definer | stable | exec:service_role | body:e385017ab61c
 routine public.business_rest_note(p_businesses uuid[], p_action text, p_detail jsonb) -> void | function | definer | volatile | exec:service_role | body:a416179ca102
 routine public.business_rest_obstacles(p_businesses uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:a02691d5d321
 routine public.business_rest_rooms(p_workspace_id uuid) -> uuid[] | function | definer | stable | exec:service_role | body:c75e7225bbfe
@@ -7491,6 +7492,8 @@ routine public.open_service_fulfilment_v1(p_workspace_id uuid, p_request_id uuid
 routine public.open_standalone_payment_intent_v1(p_workspace_id uuid, p_financial_subject_id uuid, p_provider text, p_amount_cents integer, p_currency text, p_request_id uuid, p_invoice_ids uuid[]) -> TABLE(id uuid, reference text, status text, order_id text, created_at timestamp with time zone, reused boolean) | function | definer | volatile | exec:authenticated,service_role | body:8257bee14f67
 routine public.operator_activate_mcp_runtime(p_installation_id uuid, p_epoch integer, p_fingerprint text) -> jsonb | function | definer | volatile | exec:service_role | body:8d021c2c8498
 routine public.operator_approve_mcp_client(p_client_id text, p_name text, p_active boolean) -> jsonb | function | definer | volatile | exec:service_role | body:7edcf1c6a5bc
+routine public.operator_business_look_v1(p_business text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:3e52ff77e31c
+routine public.operator_businesses_at_rest_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4a56d4655cc9
 routine public.operator_disable_mcp_runtime(p_installation_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:service_role | body:bd6a3393d787
 routine public.operator_enrol_installation(p_installation_id uuid, p_origin text, p_publishable_key text, p_roles text[], p_capability_versions text[], p_accepting_new_workspaces boolean) -> jsonb | function | definer | volatile | exec: | body:54d909f38124
 routine public.operator_enrolled_installations() -> TABLE(installation_id uuid, origin text, roles text[], capability_versions text[], accepting_new_workspaces boolean, enabled boolean, enrolled_at timestamp with time zone, revoked_at timestamp with time zone) | function | definer | stable | exec: | body:b2ebe2e1a4de
@@ -7500,7 +7503,7 @@ routine public.operator_mcp_runtime_status() -> jsonb | function | definer | sta
 routine public.operator_record_instance_owner_claim(p_email text) -> void | function | definer | volatile | exec:service_role | body:ae45adf23e44
 routine public.operator_register_identity_federation_client(p_client_id uuid, p_target_installation_id uuid, p_target_auth_url text) -> void | function | definer | volatile | exec: | body:e7964eef61e4
 routine public.operator_reset_mcp_authority(p_installation_id uuid, p_reason text) -> jsonb | function | definer | volatile | exec:service_role | body:22d43b34dfd3
-routine public.operator_rest_business_v1(p_workspace_id uuid, p_reason text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ba3c403e7b96
+routine public.operator_rest_business_v1(p_workspace_id uuid, p_reason text, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8a7e989f2aec
 routine public.operator_retire_federation_key(p_peer uuid, p_direction text, p_purpose text, p_key_id text) -> jsonb | function | definer | volatile | exec: | body:43ff4f9369a1
 routine public.operator_revoke_database_admin(p_target uuid) -> jsonb | function | definer | volatile | exec:service_role | body:e0e61a0c3fc6
 routine public.operator_revoke_installation(p_installation_id uuid) -> jsonb | function | definer | volatile | exec: | body:6aca7ad43e58

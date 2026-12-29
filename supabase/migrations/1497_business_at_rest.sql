@@ -608,8 +608,9 @@ declare
   v public.businesses_at_rest;
 begin
   perform public.instance_operator_require(true);
-  if p_reason is null or p_reason not in ('moving_away', 'arrived', 'other') then
-    perform public.refuse('DKR26', jsonb_build_object('reason', 'reason_missing'), 'say why: moving_away, arrived or other');
+  -- 'arrived' is written by the load of a copy alone: chosen here it would leave a business that nobody can wake
+  if p_reason is null or p_reason not in ('moving_away', 'other') then
+    perform public.refuse('DKR26', jsonb_build_object('reason', 'reason_missing'), 'say why: moving_away or other');
   end if;
   if char_length(coalesce(p_note, '')) > 500 then
     perform public.refuse('DKR26', jsonb_build_object('reason', 'note_too_long'), 'the note has at most 500 characters');
@@ -673,5 +674,58 @@ revoke execute on function public.operator_wake_business_v1(uuid) from public, a
 grant execute on function public.operator_wake_business_v1(uuid) to authenticated;
 comment on function public.operator_wake_business_v1(uuid) is
   'For the operator of the server, with the second factor: the business and its test room go on. Refused for a copy that has not started.';
+
+-- ── 7. what the operator reads ──────────────────────────────────────────────────────────────────────────────────────
+-- The live room of the rooms [p_rooms], or the only one: by it the operator's page names a business.
+create function public.business_rest_main_room(p_rooms uuid[])
+returns uuid language sql stable security definer set search_path = public as $fn$
+  select w.id from public.workspaces w where w.id = any (p_rooms) order by (w.environment = 'prod') desc, w.id limit 1
+$fn$;
+revoke execute on function public.business_rest_main_room(uuid[]) from public, anon, authenticated;
+comment on function public.business_rest_main_room(uuid[]) is 'The live room of a business, or its only one: the operator''s page names the business by it.';
+
+-- What is at rest on this server, the oldest first. A business and its test room are one entry; what was used in either is added up.
+create function public.operator_businesses_at_rest_v1()
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+begin
+  perform public.instance_operator_require(true);
+  return (select coalesce(jsonb_agg(jsonb_build_object('business_id', x.main, 'name', w.name, 'since', x.since, 'reason', x.reason, 'note', x.note,
+                                                       'rights_used', x.used, 'right_last_at', x.last_at) order by x.since, w.name, x.main), '[]'::jsonb)
+            from (select y.main, min(y.rested_at) as since, min(y.reason) as reason, min(y.note) as note,
+                         sum(y.rights_used) as used, max(y.right_last_at) as last_at
+                    from (select r.*, public.business_rest_main_room(public.business_rest_rooms(r.workspace_id)) as main
+                            from public.businesses_at_rest r) y
+                   group by y.main) x
+            join public.workspaces w on w.id = x.main);
+end
+$fn$;
+revoke execute on function public.operator_businesses_at_rest_v1() from public, anon;
+grant execute on function public.operator_businesses_at_rest_v1() to authenticated;
+comment on function public.operator_businesses_at_rest_v1() is
+  'For the operator of the server, with the second factor: the businesses at rest with name, since when, why, the note and how many rights were used.';
+
+-- One business before it is put to rest, found by the number a person pasted. A number nobody has and a text that is no number
+-- get the same answer.
+create function public.operator_business_look_v1(p_business text)
+returns jsonb language plpgsql stable security definer set search_path = public as $fn$
+declare
+  v_typed text := lower(btrim(coalesce(p_business, '')));
+  v_rooms uuid[];
+  v_main uuid;
+begin
+  perform public.instance_operator_require(true);
+  if v_typed !~ '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' then
+    perform public.refuse('DKR26', jsonb_build_object('reason', 'unknown_business'), 'there is no business with this id on this server');
+  end if;
+  v_rooms := public.business_rest_rooms(v_typed::uuid);
+  v_main := public.business_rest_main_room(v_rooms);
+  return jsonb_build_object('business_id', v_main, 'name', (select w.name from public.workspaces w where w.id = v_main),
+                            'has_test_room', cardinality(v_rooms) > 1, 'left', public.business_rest_obstacles(v_rooms));
+end
+$fn$;
+revoke execute on function public.operator_business_look_v1(text) from public, anon;
+grant execute on function public.operator_business_look_v1(text) to authenticated;
+comment on function public.operator_business_look_v1(text) is
+  'For the operator of the server, with the second factor: the name of one business, whether it has a test room and what of it is half done.';
 
 select public.set_deskilo_schema_version(1497);

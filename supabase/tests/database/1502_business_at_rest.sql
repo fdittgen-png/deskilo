@@ -3,7 +3,7 @@
 -- to rest and wakes, a person who leaves or is erased does not wait, and the marks of a reader are left out without an error.
 -- Two transactions at once are tested in scripts/business_rest_race.sh. Rolled back.
 begin;
-select plan(76);
+select plan(98);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8502-%s', lpad(n::text, 12, '0'))::uuid
@@ -46,7 +46,7 @@ declare r text;
 begin
   insert into auth.users (id, instance_id, aud, role, email, encrypted_password, email_confirmed_at, created_at, updated_at)
   select pg_temp.u(n), '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'rest-' || n || '@test.example', '', now(), now(), now()
-    from generate_series(1, 5) n;
+    from generate_series(1, 6) n;
   insert into public.platform_admins (user_id) values (pg_temp.u(1));
   r := pg_temp.as_user(2, format('select public.create_workspace_once(%L, ''Rest shop'', ''FR'', ''EUR'', ''Europe/Paris'', ''dev'', true, ''{"environmentPairs": true}'')::text', pg_temp.u(11)));
   if r like 'ERR%' then raise exception 'fixture: %', r; end if;
@@ -106,12 +106,39 @@ create or replace function pg_temp.wake(n int, p_aal text default 'aal2') return
 $f$;
 select is(pg_temp.rest(2), 'ERR P0001', 'the owner of the business does not put it to rest');
 select is(pg_temp.rest(1, 'Rest shop', 'moving_away', 'aal1'), 'ERR P0001', 'nor the operator without the second factor');
-select is(pg_temp.rest(1, 'Rest shop', 'holiday'), 'ERR DKR26 reason_missing', 'the reason is one of three');
+select is(pg_temp.rest(1, 'Rest shop', 'holiday'), 'ERR DKR26 reason_missing', 'the reason is one of two');
+select is(pg_temp.rest(1, 'Rest shop', 'arrived'), 'ERR DKR26 reason_missing', 'and nobody says that a business arrived: the load of a copy writes that');
+-- what the operator reads: all that rests, and one business before it is put to rest
+create or replace function pg_temp.list(n int default 1, p_aal text default 'aal2') returns text language sql as $f$
+  select pg_temp.as_user(n, 'select public.operator_businesses_at_rest_v1()::text', p_aal)
+$f$;
+create or replace function pg_temp.look(p_id text, n int default 1, p_aal text default 'aal2') returns text language sql as $f$
+  select pg_temp.as_user(n, format('select public.operator_business_look_v1(%L)::text', p_id), p_aal)
+$f$;
+-- the live room of a shop, by which the operator's list names it
+create or replace function pg_temp.live(p_name text) returns uuid language sql stable as $f$
+  select w.id from public.workspaces w, public.workspaces d
+   where d.id = pg_temp.shop(p_name) and (w.id = d.id or w.pair_id = d.pair_id) order by (w.environment = 'prod') desc limit 1
+$f$;
+select is(pg_temp.list(2), 'ERR P0001', 'the owner of a business does not read what rests');
+select is(pg_temp.list(1, 'aal1'), 'ERR P0001', 'nor the operator without the second factor');
+select is(pg_temp.list(), '[]', 'nothing rests');
+select is(pg_temp.look(pg_temp.shop('Rest shop')::text, 2), 'ERR P0001', 'the owner of a business does not look');
+select is(pg_temp.look(pg_temp.shop('Rest shop')::text, 1, 'aal1'), 'ERR P0001', 'nor the operator without the second factor');
+select is(pg_temp.look(pg_temp.u(99)::text), 'ERR DKR26 unknown_business', 'a number nobody has');
+select is(pg_temp.look('Rest shop'), 'ERR DKR26 unknown_business', 'what is no number at all gets the same answer');
+select is(pg_temp.look(null), 'ERR DKR26 unknown_business', 'and so does nothing');
+select is(pg_temp.look(' ' || pg_temp.shop('Rest shop') || ' ')::jsonb,
+  jsonb_build_object('business_id', pg_temp.live('Rest shop'), 'name', (select name from public.workspaces where id = pg_temp.live('Rest shop')), 'has_test_room', true, 'left', '[]'::jsonb),
+  'the look names the business, says that it has a test room, and nothing else');
+select is(pg_temp.look(pg_temp.live('Rest shop')::text), pg_temp.look(pg_temp.shop('Rest shop')::text), 'either room is the same business');
+select is(pg_temp.look(pg_temp.shop('Open shop')::text)::jsonb ->> 'has_test_room', 'false', 'a business of one room has no test room');
 select is(pg_temp.rest(1, 'No such shop'), 'ERR DKR26 unknown_business', 'an id nobody has');
 select is(pg_temp.wake(1), 'ERR DKR26 not_at_rest', 'nothing to wake');
 insert into public.take_on_batches (workspace_id, kind, file_name, sha256, state) values (pg_temp.shop('Rest shop'), 'items', 'a.csv', repeat('a', 64), 'applying');
 select is(pg_temp.rest(1), 'ERR DKR26 half_done', 'an import under way is waited for');
 select is(public.business_rest_obstacles(array[pg_temp.shop('Rest shop')]), '[{"kind": "import", "count": 1}]', 'and it is named with its number');
+select is(pg_temp.look(pg_temp.live('Rest shop')::text)::jsonb -> 'left', '[{"kind": "import", "count": 1}]', 'the look names it before anybody asks for the rest');
 update public.take_on_batches set state = 'applied' where workspace_id = pg_temp.shop('Rest shop');
 
 insert into public.member_notes (id, workspace_id, from_member_id, to_member_id, body)
@@ -120,6 +147,9 @@ insert into public.rest_probe (workspace_id, note) values (pg_temp.shop('Rest sh
 select is(pg_temp.rest(1), 'true', 'the operator puts it to rest');
 select is(pg_temp.rest(1), 'true', 'asked again it answers the same');
 select is((select count(*)::int from public.businesses_at_rest), 2, 'the live room and the test room rest');
+select is((select string_agg((e - 'since')::text || ' ' || (e ->> 'since' is not null), '; ') from jsonb_array_elements(pg_temp.list()::jsonb) e),
+  (jsonb_build_object('business_id', pg_temp.live('Rest shop'), 'name', (select name from public.workspaces where id = pg_temp.live('Rest shop')), 'reason', 'moving_away',
+     'note', 'to the new house', 'rights_used', 0, 'right_last_at', null))::text || ' true', 'the list has one entry for both rooms, with the note');
 select is((select count(*)::int || ' ' || min(payload ->> 'reason') || ' ' || bool_or(payload::text ~ 'new house') from public.events where type = 'business_rest' and payload ->> 'change' = 'rested'),
   '2 moving_away false', 'the activity log of both rooms says it once, without the note');
 select is((select count(*)::int || ' ' || min(detail ->> 'note') from public.database_authority_audit where action = 'business_rested'),
@@ -192,6 +222,8 @@ select is((select max(rights_used) || ' ' || (max(right_last_at) is not null) fr
 select is(pg_temp.as_user(3, format('select public.erase_my_membership(%L)::text', pg_temp.shop('Rest shop'))), 'ERR DKK28', 'a stranger erases nothing');
 select is(pg_temp.as_user(2, format('select public.customer_contact_erase_v1(%L, %L, %L)::text', pg_temp.shop('Rest shop'), gen_random_uuid(), gen_random_uuid())), 'ERR DKQ06', 'a contact that is not there is unknown, as ever');
 select is((select max(rights_used) from public.businesses_at_rest), 0, 'neither is counted');
+-- a sign-in deleted in the dashboard of the database takes the rows of that person along
+select is(pg_temp.writes(format('delete from auth.users where id = %L', pg_temp.u(4))), 'DKR24', 'the sign-in of a member is not deleted while the business rests');
 select is(pg_temp.as_user(4, format('select public.leave_workspace(%L)::text', pg_temp.shop('Rest shop'))), '', 'a person leaves');
 select throws_ok(format('insert into public.rest_probe (workspace_id) values (%L)', pg_temp.shop('Rest shop')), 'DKR24', null, 'the next write of the same transaction is refused');
 select is(pg_temp.as_user(4, format('select public.leave_workspace(%L)::text', pg_temp.shop('Rest shop'))), '', 'leaving twice is no error');
@@ -204,16 +236,23 @@ select is((select string_agg(pg_temp.as_user(2, format('select public.customer_c
 select throws_ok(format('insert into public.rest_probe (workspace_id) values (%L)', pg_temp.shop('Rest shop')), 'DKR24', null, 'and opens nothing for later');
 select is((select string_agg(status, ' ') from public.members where id in (pg_temp.person('Rest shop', 4), pg_temp.person('Rest shop', 5))), 'exited exited', 'both are gone');
 select is((select max(rights_used) || ' ' || (max(right_last_at) is not null) from public.businesses_at_rest), '3 true', 'each counted once with the time, without a name');
+select is((select string_agg((e ->> 'rights_used') || ' ' || (e ->> 'right_last_at' is not null), '; ') from jsonb_array_elements(pg_temp.list()::jsonb) e), '3 true', 'and the operator reads how often and when last');
+select is(pg_temp.writes(format('delete from auth.users where id = %L', pg_temp.u(5))), 'DKR24', 'nor that of a person who was erased there: their row is still with the business');
+select is((select count(*)::int from auth.users where id in (pg_temp.u(4), pg_temp.u(5))), 2, 'both sign-ins are there as before');
+select is(pg_temp.writes(format('delete from auth.users where id = %L', pg_temp.u(6))), '1', 'the sign-in of a person who has nothing to do with it goes');
 select is(pg_temp.on('Rest shop', 'insert into public.rest_probe (workspace_id) values (%L)'), 'DKR24', 'and the business still rests');
 
 -- ── awake ───────────────────────────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.wake(2), 'ERR P0001', 'the owner does not wake it');
 select is(pg_temp.wake(1, 'aal1'), 'ERR P0001', 'nor the operator without the second factor');
 update public.businesses_at_rest set reason = 'arrived';
+select is(pg_temp.list()::jsonb #>> '{0,reason}', 'arrived', 'the list says that a copy arrived');
 select is(pg_temp.wake(1), 'ERR DKR26 arrived', 'a copy that has not started is not started this way');
 update public.businesses_at_rest set reason = 'moving_away';
 select is(pg_temp.wake(1), 'false', 'the operator wakes it');
 select is((select count(*)::int from public.businesses_at_rest), 0, 'both rooms');
+select is(pg_temp.list(), '[]', 'and the list is empty again');
+select is(pg_temp.writes(format('delete from auth.users where id = %L', pg_temp.u(5))), '1', 'the sign-in is deleted now');
 select is(pg_temp.on('Rest shop', 'update public.rest_probe set note = ''again'' where workspace_id = %L'), '1', 'it is written again');
 select is(pg_temp.paid() || ' ' || pg_temp.paid(), '1 1', 'the payment comes again, and once more');
 select is((select count(*) || ' ' || sum(l.amount_cents) from public.ledger_entries l where l.workspace_id = pg_temp.shop('Rest shop')), '1 1000', 'and is booked once');
