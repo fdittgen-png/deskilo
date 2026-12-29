@@ -119,7 +119,17 @@ language sql stable security definer set search_path = public as $fn$
    order by x.n nulls last, x.tax_point, x.credit_note, x.percent desc, x.category collate "C"
 $fn$;
 
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text)
+returns text language plpgsql as $f$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end;
+$f$;
+
 do $patch$
+declare
+  v_def text;
 begin
   -- how much of a line was sold at the till; a line without such a sale stays as it was
   execute pg_temp.anchor_replace(pg_temp.anchor_replace(pg_get_functiondef('public.vat_return_summary(uuid, date, date)'::regprocedure),
@@ -133,10 +143,11 @@ $a$, $n$                          then jsonb_build_object('direction', 'input')
                           else '{}'::jsonb end
                      || case when j.till <> 0 then jsonb_build_object('till_gross_cents', j.till) else '{}'::jsonb end
 $n$);
-  execute pg_temp.anchor_replace(pg_get_functiondef('public.kpi_finance_summary(uuid, text, text)'::regprocedure),
-    $a$    'computed_at', now());
-$a$, $n$    'computed_at', now()) || public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency);
-$n$);
+  -- by place, not by line: the function is older than the text it is kept as
+  v_def := pg_temp.place_replace(pg_get_functiondef('public.kpi_finance_summary(uuid, text, text)'::regprocedure),
+    $p$'computed_at',\s*now\(\)\s*\);$p$, $n$'computed_at', now()) || public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency);$n$);
+  if v_def is null then raise exception 'place not found once: computed_at' using errcode = 'DKN02'; end if;
+  execute v_def;
 end
 $patch$;
 
