@@ -1007,10 +1007,11 @@ You find the electronic invoices of your suppliers in one place and decide about
 
 **Good to know**
 
-- An invoice addressed to another company is set aside, and so is one that is already here: the same supplier, the same number. It waits there until a person decides.
+- An invoice addressed to another company is set aside, and so is one that is already here: the same invoice once more, or one whose number you recorded yourself with a bill of this supplier. It waits there until a person decides.
+- **Same number, but not the same.** Two invoices can have the same number, day and total and still differ, for example in the due date, the lines or the bank details. The later one then says **Same number as the invoice of …, but …** and names what differs. Nothing was put aside: both stand here, and a person decides which one holds.
 - A file that cannot be read stays there with its reason: a PDF without invoice data, a damaged file, totals that do not add up. Save the file and enter the invoice by hand.
 - A PDF may be 10 MB at the most. If you add the same PDF again, it is not stored twice.
-- Your supplier does not learn from DesKilo that you rejected an invoice. Refuse it on your platform too.
+- A supplier who is a linked business learns that you rejected its invoice only if you have switched that on: see [Refuse an invoice and tell the supplier](help:user.money.purchases.refusal). Any other supplier does not learn it from DesKilo. Refuse the invoice on your platform too.
 - Whoever sees the finances can read this page without looking after the connections. Filing, matching and rejecting also needs the permission **Approve expenses**: what arrived waits until someone who has both opens the page.
 
 **See also:** [Receive your suppliers' e-invoices](help:user.money.einvoice.receive) · [The e-invoicing platform](help:user.money.einvoice.overview)

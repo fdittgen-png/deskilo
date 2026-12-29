@@ -1007,10 +1007,11 @@ Vous trouvez les factures électroniques de vos fournisseurs au même endroit et
 
 **Bon à savoir**
 
-- Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : même fournisseur, même numéro. Elle y attend qu'une personne décide.
+- Une facture adressée à une autre entreprise est mise de côté, tout comme une facture déjà présente : la même une seconde fois, ou une facture dont vous avez saisi vous-même le numéro avec une facture de ce fournisseur. Elle y attend qu’une personne décide.
+- **Même numéro, mais pas la même.** Deux factures peuvent avoir le même numéro, le même jour et le même total et différer quand même, par exemple par l’échéance, les lignes ou les coordonnées bancaires. La seconde affiche alors **Même numéro que la facture du …, mais …** et nomme ce qui diffère. Rien n’a été mis de côté : les deux sont ici, et une personne décide laquelle est la bonne.
 - Un fichier illisible y reste avec sa raison : un PDF sans données de facture, un fichier endommagé, des totaux qui ne concordent pas. Enregistrez le fichier et saisissez la facture à la main.
 - Un PDF peut peser 10 Mo au plus. Si vous ajoutez à nouveau le même PDF, il n'est pas gardé deux fois.
-- Votre fournisseur n'apprend pas par DesKilo que vous avez rejeté une facture. Refusez-la aussi sur votre plateforme.
+- Un fournisseur qui est une entreprise liée n’apprend votre refus que si vous l’avez activé : voir [Refuser une facture et prévenir le fournisseur](help:user.money.purchases.refusal). Tout autre fournisseur ne l’apprend pas par DesKilo. Refusez la facture aussi sur votre plateforme.
 - Qui voit les finances peut lire cette page sans s'occuper des connexions. Pour classer, rapprocher et rejeter, il faut aussi l'autorisation **Approuver les dépenses** : ce qui est arrivé attend qu'une personne ayant les deux ouvre la page.
 
 **Voir aussi:** [Recevoir les factures électroniques de vos fournisseurs](help:user.money.einvoice.receive) · [La plateforme de facturation électronique](help:user.money.einvoice.overview)

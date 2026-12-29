@@ -1,4 +1,8 @@
 {
+  "helpTopicSupplierTold": "What a supplier is told",
+  "@helpTopicSupplierTold": {
+    "description": "The name of the help symbol at the switch that tells a supplier of a refused invoice."
+  },
   "supplierToldSwitch": "Tell {business} when you refuse an invoice",
   "@supplierToldSwitch": {
     "description": "The switch at the link with a supplier; off from the start.",

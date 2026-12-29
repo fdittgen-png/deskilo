@@ -18702,10 +18702,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eInvoiceDiffersDueOther => 'avec une autre échéance';
 
   @override
-  String get eInvoiceDiffersLines => 'avec d\'autres lignes';
+  String get eInvoiceDiffersLines => 'avec d’autres lignes';
 
   @override
-  String get eInvoiceDiffersPayTo => 'avec d\'autres coordonnées bancaires';
+  String get eInvoiceDiffersPayTo => 'avec d’autres coordonnées bancaires';
 
   @override
   String get eInvoiceDocumentUnconfirmed =>
@@ -28280,6 +28280,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpTopicSettings => 'Réglages et profil';
 
   @override
+  String get helpTopicSupplierTold => 'Ce qu’un fournisseur apprend';
+
+  @override
   String get helpTopicTrace => 'Le journal';
 
   @override
@@ -36544,7 +36547,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String linkedBecameHandedOverHint(String business) {
-    return '$business a la facture. Rien de plus n\'est dit ici.';
+    return '$business a la facture. Rien de plus n’est dit ici.';
   }
 
   @override
@@ -36552,7 +36555,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String linkedBecameRefusedHint(String business) {
-    return '$business n\'accepte pas cette facture et donne ce motif :';
+    return '$business n’accepte pas cette facture et donne ce motif :';
   }
 
   @override
@@ -36561,11 +36564,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get linkedBecameUnopened => 'Ouverte par personne pour l\'instant';
+  String get linkedBecameUnopened => 'Ouverte par personne pour l’instant';
 
   @override
   String linkedBecameUnopenedHint(String business) {
-    return 'La facture est dans la boîte de réception de $business et personne ne l\'y a ouverte jusqu\'ici.';
+    return 'La facture est dans la boîte de réception de $business et personne ne l’y a ouverte jusqu’ici.';
   }
 
   @override
@@ -74531,16 +74534,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get supplierToldChanged =>
-      'Rien n\'a été refusé : le fait que le fournisseur lise le motif vient de changer. Choisissez de nouveau Refuser.';
+      'Rien n’a été refusé : le fait que le fournisseur lise le motif vient de changer. Choisissez de nouveau Rejeter.';
 
   @override
   String supplierToldHint(String business) {
-    return '$business lit alors le motif que vous donnez et le jour, et si une facture a été ouverte. Rien d\'autre n\'est dit : ni qui a refusé, ni si une facture est comptabilisée ou payée. Cela vaut à partir de l\'activation.';
+    return '$business lit alors le motif que vous donnez et le jour, et si une facture a été ouverte. Rien d’autre n’est dit : ni qui a refusé, ni si une facture est comptabilisée ou payée. Cela vaut à partir de l’activation.';
   }
 
   @override
   String get supplierToldNotYours =>
-      'C\'est réglé par la personne qui traite les factures reçues.';
+      'C’est réglé par la personne qui traite les factures reçues.';
 
   @override
   String supplierToldSwitch(String business) {

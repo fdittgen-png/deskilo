@@ -4,6 +4,8 @@
 // refuses an invoice.
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/einvoice_inbox_repository.dart';
+import 'package:deskilo/core/help/help_anchors_money.dart';
+import 'package:deskilo/core/help/help_dot.dart';
 import 'package:deskilo/features/money/domain/einvoice_inbox.dart';
 import 'package:deskilo/features/money/domain/party_link.dart';
 import 'package:deskilo/features/money/domain/supplier_told.dart';
@@ -67,12 +69,14 @@ class _Server implements SupplierToldRepository {
   }
 }
 
-/// Opens the task that manages the link of a party that is a [kind], in [state].
+/// Opens the task that manages the link of a party that is a [kind], in [state]; [inbox] holds the functions of the business
+/// that give it the inbox of supplier invoices.
 Future<void> _openLink(
   WidgetTester tester,
   _Server server, {
   PartyLinkKind kind = PartyLinkKind.supplier,
   BillingPartyLinkState state = BillingPartyLinkState.confirmed,
+  Set<WorkspaceFeature> inbox = const {WorkspaceFeature.invoicing, WorkspaceFeature.einvoiceCustomerDelivery},
 }) async {
   await pumpApp(
     tester,
@@ -83,7 +87,7 @@ Future<void> _openLink(
     overrides: [
       ...standardTestOverrides(),
       enabledFeaturesProvider.overrideWith(
-        (ref) async => {WorkspaceFeature.purchases, WorkspaceFeature.interWorkspaceOrders},
+        (ref) async => {WorkspaceFeature.purchases, WorkspaceFeature.interWorkspaceOrders, ...inbox},
       ),
       myPermissionsProvider.overrideWithValue(const {WorkspacePermission.managePurchases}),
       supplierToldRepositoryProvider.overrideWithValue(server),
@@ -199,6 +203,38 @@ void main() {
       await _openLink(tester, _Server(told: (on: true, maySet: false)));
       expect(_switch(tester).onChanged, isNull);
       expect(find.textContaining(_en.supplierToldNotYours), findsOneWidget);
+    });
+
+    testWidgets('is not offered where the business has no inbox of supplier invoices', (tester) async {
+      for (final missing in [WorkspaceFeature.invoicing, WorkspaceFeature.einvoiceCustomerDelivery]) {
+        await _openLink(
+          tester,
+          _Server(told: (on: false, maySet: true)),
+          inbox: {WorkspaceFeature.invoicing, WorkspaceFeature.einvoiceCustomerDelivery}..remove(missing),
+        );
+        expect(_key('party-link-end'), findsOneWidget, reason: 'the link itself is there');
+        expect(_key('link-refusal-told'), findsNothing, reason: 'nobody can refuse without ${missing.name}');
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
+    testWidgets('stays where it is on without that inbox, until it is switched off', (tester) async {
+      final server = _Server(told: (on: true, maySet: true));
+      await _openLink(tester, server, inbox: const {});
+      expect(_switch(tester).value, isTrue);
+      await tester.ensureVisible(_key('link-refusal-told'));
+      await tester.tap(find.descendant(of: _key('link-refusal-told'), matching: find.byType(Switch)));
+      await tester.pumpAndSettle();
+      expect(server.told?.on, isFalse);
+      expect(_key('link-refusal-told'), findsNothing);
+    });
+
+    testWidgets('has a help symbol that opens its section of the guide', (tester) async {
+      await _openLink(tester, _Server(told: (on: false, maySet: true)));
+      final dot = tester.widget<HelpDot>(
+        find.byWidgetPredicate((w) => w is HelpDot && w.anchor == MoneyHelpAnchor.moneyPurchasesRefusal),
+      );
+      expect(dot.topic, _en.helpTopicSupplierTold);
     });
 
     testWidgets('is not there for a teacher, a link that waits, or a server that tells nothing', (tester) async {

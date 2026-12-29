@@ -618,14 +618,38 @@ A linked business that supplies you sends its invoice straight to you. Nobody ty
 
 **Good to know**
 
-- **To check** names what to look at: another invoice with this number is here, the tax number is not the one you have recorded, or the invoice came twice with different accounts to pay to. You can take the invoice over all the same.
+- **To check** names what to look at: another invoice with this number is here (if it is almost the same, what differs is named), the tax number is not the one you have recorded, or the invoice came twice with different accounts to pay to. You can take the invoice over all the same.
 - **New account.** The app says **New account. Ask … before you pay** with the name of the business when you never decided on an invoice of this business with this account. Ask by a way you already know, not with the details on the invoice. **Write** sends a message to the business: the invoice stays open as you left it, and **Open the conversation** takes you there. The supplier's record is not changed. The note also stands on the page of the purchase until it is approved or rejected.
 - **A credit note** opens with the bill it corrects. If the app finds no approved bill of yours, choose it under **Which bill does it correct?**. Then save it as you do in [Record a supplier's credit note](help:user.money.purchases.credit-note).
 - **Taken over once.** If somebody was faster, the app says so and opens that draft.
 - **Without the right to record purchases** (**Capture supplier bills**) you can read the invoice, and somebody who manages the purchases takes it over. To see it at all you need **View workspace finances**.
-- Nothing is approved, booked or paid by itself, and the seller is not told what you do with the invoice.
+- Nothing is approved, booked or paid by itself. The seller is not told what you do with the invoice, unless you switch on that it learns when you refuse one: see [Refuse an invoice and tell the supplier](help:user.money.purchases.refusal).
 
 **See also:** [Send an invoice straight to a linked business](help:user.money.invoices.linked) · [Work with a linked business](help:user.money.customers.link) · [A supplier bill, from capture to approval](help:user.money.purchases.bills)
+
+<!-- anchor: user.money.purchases.refusal -->
+### Refuse an invoice and tell the supplier
+
+**Audience:** Administrator · Owner
+
+An invoice of a linked business is wrong, and the supplier should read why without a call from you. A switch at the link does that. It is off at first.
+
+**Steps**
+
+1. Open the supplier and choose **Manage** under **Linked business**.
+2. Switch on **Tell … when you refuse an invoice**; the name of the supplier stands in it.
+3. If an invoice is wrong, open **Received e-invoices** from [Accounting & VAT](app:/money/accounting), look for it under **Supplier invoices** and tap **Reject**.
+4. Write the **Reason**. Before the button you read **The supplier will read this reason.** Then tap **Reject**.
+
+**Good to know**
+
+- **What the supplier reads.** Your reason and the day, and whether an invoice was opened. Nothing else is ever told: not who refused it, and not whether an invoice is booked or paid.
+- **From when it counts.** From the moment you switch it on. What you refused before stays untold, and whether an invoice was opened is told only of those that arrive afterwards. A refusal that was told stays with the supplier, also when you switch it off or the link ends.
+- **While it is off,** the supplier reads **Handed over** for every invoice, whether you opened it, refused it or did neither.
+- **Refuse before you take over.** An invoice that is already a purchase of yours cannot be rejected there any more, and a rejection cannot be taken back. The supplier corrects a refused invoice with a credit note and sends a new one.
+- **Who may do it.** You need **Approve expenses** and **View workspace finances**. The switch is there only where your business has **Received e-invoices**, that is with **Invoices** and **E-invoice delivery to customers** in [Features](app:/features). If it is on already, it stays until you switch it off. For a business on another server there is no such switch.
+
+**See also:** [An invoice of a linked business](help:user.money.purchases.linked) · [Received e-invoices](help:user.money.einvoice.received) · [Work with a linked business](help:user.money.customers.link)
 
 <!-- anchor: user.money.purchases.category -->
 ### The category of a supplier bill
@@ -1265,6 +1289,7 @@ When a customer, a supplier or a teacher of yours is a business that also uses D
 - **Write.** **Write** on the record sends a message to the person who agreed to the link. The menu of an invoice, an order or a supplier's bill has it too, and the message then starts with the number of the document.
 - **Business with this customer.** A customer's record shows **Owes** (still due, before payments not yet matched), **Open orders** (drafts and confirmed ones) and **New**, which starts a quote, an order or an invoice for this customer.
 - **Orders of a linked business.** At the link of a customer or a supplier, a switch takes over by itself what that business sends about orders. It is off at first: see [Take over by itself what a linked business sends](help:user.money.orders.automatic).
+- **Refused invoices.** At the link of a supplier, a second switch tells that business when you refuse one of its invoices, and why. It is off at first: see [Refuse an invoice and tell the supplier](help:user.money.purchases.refusal).
 - **What you rent.** If a business holds you as its linked customer, **Linked businesses** shows under **What you rent from linked businesses** each place booked as a rental or with a rental charge, the time and what was charged, from the day the link was confirmed. Reading it needs the right to manage purchases.
 - Asking needs the right to manage billing customers for a customer, purchases for a supplier, and services for a teacher.
 - A code that is mistyped, used, expired or revoked is refused with the same words. Asking again after a lost answer asks once; after a refusal, use a new code.
@@ -1557,10 +1582,35 @@ When your customer is a linked business, you want your invoice to arrive there w
 - **The credit note follows its invoice.** It goes to the business that has the invoice, and the app does not ask again.
 - **When the link has ended.** The business keeps the invoice it has. A credit note for it says **Does not go to …: the link has ended**, with the name of the business, and goes to no other business. Send it as a PDF.
 - **Several invoices at once.** Each customer has a line of its own, and the invoices are delivered one after the other. Those that were not delivered are named.
-- You see that the invoice was delivered and nothing else: whether the other business has read, approved or paid it, it tells you itself.
+- Below **Delivered to** one word says what became of the invoice: see [What became of an invoice you sent](help:user.money.invoices.became). Whether it is approved or paid, the other business tells you itself.
 - The line is missing while the link waits for its answer. A cancelled invoice cannot be sent.
 
 **See also:** [Work with a linked business](help:user.money.customers.link) · [A customer invoice without a month](help:user.money.invoices.standalone) · [An invoice of a linked business](help:user.money.purchases.linked)
+
+<!-- anchor: user.money.invoices.became -->
+### What became of an invoice you sent
+
+**Audience:** Administrator · Owner
+
+You sent an invoice to a linked business and want to know whether it has arrived and whether the business takes it.
+
+**Steps**
+
+1. Open the invoice. Below **Delivered to**, with the name and the day, stands one of three words:
+   - **Handed over**: the business has the invoice. More is not told.
+   - **Opened by nobody yet**: the invoice lies there, and nobody has opened it so far.
+   - **Refused**, with the day: the business does not take the invoice. The reason it gives stands below.
+2. If the invoice was refused and the business is right, correct it: choose **More** → **Corrections** → **Issue a credit note** and take back the whole invoice (see [Credit notes](help:user.money.invoices.credit-note)). The credit note goes to the same business.
+3. Write a new invoice with the right figures. It is delivered like any other.
+
+**Good to know**
+
+- **None of the three words says that the invoice is paid.** You see payments in your own business only.
+- **Handed over** says no more than that. You read it also when the business does not tell you more, even if it has opened or refused the invoice. The other business decides that at its link with you.
+- **A refusal changes nothing by itself.** The invoice stays issued and open until you correct it.
+- **When the link has ended,** you still read a refusal that was told before. A credit note then says **Does not go to …: the link has ended**, with the name of the business. Send it another way: open it, save the PDF and pass it on yourself.
+
+**See also:** [Send an invoice straight to a linked business](help:user.money.invoices.linked) · [Credit notes](help:user.money.invoices.credit-note) · [Refuse an invoice and tell the supplier](help:user.money.purchases.refusal)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### A customer invoice without a month

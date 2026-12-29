@@ -618,14 +618,38 @@ Una empresa vinculada que le suministra le envía su factura directamente. Nadie
 
 **Conviene saber**
 
-- **Por comprobar** nombra lo que hay que mirar: ya hay otra factura con este número, el número fiscal no es el que tiene registrado, o la factura llegó dos veces con cuentas de pago distintas. Aun así puede registrar la factura.
+- **Por comprobar** nombra lo que hay que mirar: ya hay otra factura con este número (si es casi igual, se nombra lo que difiere), el número fiscal no es el que tiene registrado, o la factura llegó dos veces con cuentas de pago distintas. Aun así puede registrar la factura.
 - **Cuenta nueva.** La aplicación dice **Cuenta nueva. Pregunte a … antes de pagar** con el nombre de la empresa cuando todavía no ha decidido sobre ninguna factura de esta empresa con esta cuenta. Pregunte por un medio que ya conozca, no con los datos de la factura. **Escribir** envía un mensaje a la empresa: la factura sigue abierta como la dejó, y **Abrir la conversación** le lleva allí. La ficha del proveedor no se modifica. El aviso está también en la página de la compra hasta que se aprueba o se rechaza.
 - **Una nota de abono** se abre con la factura que corrige. Si la aplicación no encuentra ninguna factura suya aprobada, elíjala en **¿Qué factura corrige?**. Guárdela después como en [Registrar el abono de un proveedor](help:user.money.purchases.credit-note).
 - **Se registra una vez.** Si alguien fue más rápido, la aplicación lo dice y abre ese borrador.
 - **Sin el derecho a registrar compras** (**Registrar facturas de proveedor**) puede leer la factura, y la registra quien gestiona las compras. Para verla necesita **Ver las finanzas del espacio**.
-- Nada se aprueba, se contabiliza ni se paga solo, y el vendedor no se entera de lo que usted hace con la factura.
+- Nada se aprueba, se contabiliza ni se paga solo. El vendedor no se entera de lo que usted hace con la factura, salvo que active que se le avise de un rechazo: vea [Rechazar una factura y avisar al proveedor](help:user.money.purchases.refusal).
 
 **Véase también:** [Enviar una factura directamente a una empresa vinculada](help:user.money.invoices.linked) · [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de proveedor, del registro a la aprobación](help:user.money.purchases.bills)
+
+<!-- anchor: user.money.purchases.refusal -->
+### Rechazar una factura y avisar al proveedor
+
+**Público:** Administrador/a · Propietario
+
+Una factura de una empresa vinculada está mal, y el proveedor debe leer por qué sin que usted lo llame. Un interruptor en el vínculo se encarga de ello. Está desactivado al principio.
+
+**Pasos**
+
+1. Abra el proveedor y elija **Gestionar** en **Empresa vinculada**.
+2. Active **Avisar a … cuando rechace una factura**; en él figura el nombre del proveedor.
+3. Si una factura está mal, abra **Facturas electrónicas recibidas** desde [Contabilidad e IVA](app:/money/accounting), búsquela en **Facturas de proveedores** y pulse **Rechazar**.
+4. Escriba el **Motivo**. Antes del botón lee **El proveedor leerá este motivo.** Después pulse **Rechazar**.
+
+**Conviene saber**
+
+- **Lo que lee el proveedor.** Su motivo y el día, y si una factura se ha abierto. Nunca se dice nada más: ni quién la rechazó, ni si una factura está contabilizada o pagada.
+- **Desde cuándo vale.** Desde que lo activa. Lo que rechazó antes no se dice, y el proveedor solo sabe si se ha abierto una factura de las que llegan después. Un rechazo que se dijo permanece en el proveedor, también si usted lo desactiva o el vínculo termina.
+- **Mientras está desactivado,** el proveedor lee **Entregada** en cada factura, tanto si usted la ha abierto o rechazado como si no.
+- **Rechace antes de registrar.** Una factura que ya es una compra suya no se puede rechazar allí, y un rechazo no se puede retirar. El proveedor corrige una factura rechazada con una factura rectificativa y envía una nueva.
+- **Quién puede hacerlo.** Necesita **Aprobar gastos** y **Ver las finanzas del espacio**. El interruptor solo está donde su empresa tiene **Facturas electrónicas recibidas**, es decir, con **Facturas** y **Entrega de facturas al cliente** en [Funciones](app:/features). Si ya está activado, permanece hasta que usted lo desactive. Para una empresa en otro servidor no existe este interruptor.
+
+**Véase también:** [Una factura de una empresa vinculada](help:user.money.purchases.linked) · [Facturas electrónicas recibidas](help:user.money.einvoice.received) · [Trabajar con una empresa vinculada](help:user.money.customers.link)
 
 <!-- anchor: user.money.purchases.category -->
 ### La categoría de una factura de proveedor
@@ -1265,6 +1289,7 @@ Cuando un cliente, un proveedor o un profesor suyo es una empresa que también u
 - **Escribir.** **Escribir** en la ficha envía un mensaje a la persona que aceptó el vínculo. También está en el menú de una factura, un pedido o una factura de proveedor; el mensaje empieza entonces con el número del documento.
 - **Negocios con este cliente.** La ficha de un cliente muestra **Debe** (lo pendiente, antes de los pagos aún sin asignar), **Pedidos abiertos** (borradores y confirmados) y **Nuevo**, que empieza un presupuesto, un pedido o una factura para ese cliente.
 - **Pedidos de una empresa vinculada.** En el vínculo de un cliente o de un proveedor, un interruptor incorpora automáticamente lo que esa empresa envía sobre pedidos. Está desactivado al principio: vea [Incorporar automáticamente lo que envía una empresa vinculada](help:user.money.orders.automatic).
+- **Facturas rechazadas.** En el vínculo de un proveedor, un segundo interruptor avisa a esa empresa cuando usted rechaza una de sus facturas, y le dice por qué. Está desactivado al principio: vea [Rechazar una factura y avisar al proveedor](help:user.money.purchases.refusal).
 - **Lo que alquila.** Si una empresa le tiene como cliente vinculado, **Empresas vinculadas** muestra en **Lo que alquila a empresas vinculadas** cada lugar reservado en alquiler o con un cargo de alquiler, el horario y lo cobrado, desde el día en que se confirmó el vínculo. Para leerlo necesita el permiso de gestionar compras.
 - Solicitar requiere el permiso de gestionar clientes facturados para un cliente, compras para un proveedor y servicios para un profesor.
 - Un código mal escrito, usado, caducado o revocado se rechaza con las mismas palabras. Repetir la solicitud tras una respuesta perdida pregunta una sola vez; después de un rechazo, use un código nuevo.
@@ -1557,10 +1582,35 @@ Su cliente es una empresa vinculada y quiere que su factura llegue allí sin pas
 - **El abono sigue a su factura.** Va a la empresa que tiene la factura, y la aplicación no vuelve a preguntar.
 - **Cuando el vínculo ha terminado.** La empresa conserva la factura que tiene. Un abono de esa factura dice **No va a …: el vínculo ha terminado**, con el nombre de la empresa, y no va a ninguna otra. Envíelo en PDF.
 - **Varias facturas a la vez.** Cada cliente tiene su propia línea, y las facturas se entregan una tras otra. Las que no se entregaron se nombran.
-- Usted ve que la factura se entregó y nada más: si la otra empresa la ha leído, aprobado o pagado, se lo dice ella misma.
+- Debajo de **Entregada a**, unas palabras dicen qué ha sido de la factura: vea [Qué ha sido de una factura enviada](help:user.money.invoices.became). Si está aprobada o pagada, se lo dice la otra empresa misma.
 - La línea falta mientras el vínculo espera su respuesta. Una factura anulada no se puede enviar.
 
 **Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Una factura de cliente sin mes](help:user.money.invoices.standalone) · [Una factura de una empresa vinculada](help:user.money.purchases.linked)
+
+<!-- anchor: user.money.invoices.became -->
+### Qué ha sido de una factura enviada
+
+**Público:** Administrador/a · Propietario
+
+Usted ha enviado una factura a una empresa vinculada y quiere saber si ha llegado y si la empresa la acepta.
+
+**Pasos**
+
+1. Abra la factura. Debajo de **Entregada a**, con el nombre y el día, figura una de estas tres indicaciones:
+   - **Entregada**: la empresa tiene la factura. No se dice más.
+   - **Nadie la ha abierto todavía**: la factura está allí y nadie la ha abierto hasta ahora.
+   - **Rechazada**, con el día: la empresa no acepta la factura. El motivo que da figura debajo.
+2. Si la factura fue rechazada y la empresa tiene razón, corríjala: elija **Más** → **Correcciones** → **Emitir una factura rectificativa** y abone la factura entera (vea [Facturas rectificativas](help:user.money.invoices.credit-note)). La rectificativa va a la misma empresa.
+3. Escriba una factura nueva con los datos correctos. Se entrega como cualquier otra.
+
+**Conviene saber**
+
+- **Ninguna de las tres indicaciones dice que la factura esté pagada.** Los pagos los ve solo en su propia empresa.
+- **Entregada** no dice más que eso. También lo lee cuando la empresa no le cuenta más, aunque haya abierto o rechazado la factura. Eso lo decide la otra empresa en su vínculo con usted.
+- **Un rechazo no cambia nada por sí solo.** La factura sigue emitida y abierta hasta que usted la corrija.
+- **Cuando el vínculo ha terminado,** sigue leyendo un rechazo que se dijo antes. Una factura rectificativa dice entonces **No va a …: el vínculo ha terminado**, con el nombre de la empresa. Envíela por otro medio: ábrala, guarde el PDF y hágalo llegar usted.
+
+**Véase también:** [Enviar una factura directamente a una empresa vinculada](help:user.money.invoices.linked) · [Facturas rectificativas](help:user.money.invoices.credit-note) · [Rechazar una factura y avisar al proveedor](help:user.money.purchases.refusal)
 
 <!-- anchor: user.money.invoices.standalone -->
 ### Una factura de cliente sin mes

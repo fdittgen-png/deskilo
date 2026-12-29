@@ -1,4 +1,5 @@
 {
+  "helpTopicSupplierTold": "Lo que sabe un proveedor",
   "supplierToldSwitch": "Avisar a {business} cuando rechace una factura",
   "supplierToldHint": "{business} lee entonces el motivo que usted da y el día, y si una factura se ha abierto. No se dice nada más: ni quién la rechazó, ni si una factura está contabilizada o pagada. Vale desde que lo activa.",
   "supplierToldNotYours": "Lo ajusta quien atiende la bandeja de facturas.",

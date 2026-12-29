@@ -1007,10 +1007,11 @@ Sie finden die elektronischen Rechnungen Ihrer Lieferanten an einem Ort und ents
 
 **Gut zu wissen**
 
-- Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: derselbe Lieferant, dieselbe Nummer. Sie wartet dort, bis jemand entscheidet.
+- Eine Rechnung an ein anderes Unternehmen wird beiseitegelegt, ebenso eine, die schon da ist: dieselbe Rechnung noch einmal, oder eine, deren Nummer Sie selbst mit einer Rechnung dieses Lieferanten erfasst haben. Sie wartet dort, bis jemand entscheidet.
+- **Gleiche Nummer, aber nicht gleich.** Zwei Rechnungen können dieselbe Nummer, denselben Tag und denselben Gesamtbetrag haben und sich trotzdem unterscheiden, zum Beispiel im Fälligkeitstag, in den Positionen oder in der Bankverbindung. Die spätere sagt dann **Gleiche Nummer wie die Rechnung vom …, aber …** und nennt, was abweicht. Nichts wurde beiseitegelegt: Beide stehen hier, und ein Mensch entscheidet, welche gilt.
 - Eine Datei, die sich nicht lesen lässt, bleibt mit ihrem Grund dort: ein PDF ohne Rechnungsdaten, eine beschädigte Datei, Summen, die nicht stimmen. Speichern Sie die Datei und geben Sie die Rechnung von Hand ein.
 - Ein PDF darf höchstens 10 MB groß sein. Fügen Sie dasselbe PDF noch einmal hinzu, wird es nicht zweimal abgelegt.
-- Ihr Lieferant erfährt nicht durch DesKilo, dass Sie eine Rechnung abgelehnt haben. Lehnen Sie sie auch auf Ihrer Plattform ab.
+- Ein Lieferant, der ein verknüpftes Unternehmen ist, erfährt von Ihrer Ablehnung nur, wenn Sie das eingeschaltet haben: siehe [Eine Rechnung ablehnen und es dem Lieferanten sagen](help:user.money.purchases.refusal). Jeder andere Lieferant erfährt es nicht durch DesKilo. Lehnen Sie die Rechnung auch auf Ihrer Plattform ab.
 - Wer die Finanzen sieht, kann diese Seite lesen, ohne sich um die Verbindungen zu kümmern. Zum Ablegen, Zuordnen und Ablehnen braucht es auch die Berechtigung **Ausgaben genehmigen**: Was angekommen ist, wartet, bis jemand mit beiden die Seite öffnet.
 
 **Siehe auch:** [E-Rechnungen Ihrer Lieferanten empfangen](help:user.money.einvoice.receive) · [Die E-Rechnungs-Plattform](help:user.money.einvoice.overview)

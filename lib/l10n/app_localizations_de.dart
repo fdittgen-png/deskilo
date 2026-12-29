@@ -28258,6 +28258,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get helpTopicSettings => 'Einstellungen & Profil';
 
   @override
+  String get helpTopicSupplierTold => 'Was ein Lieferant erfährt';
+
+  @override
   String get helpTopicTrace => 'Das Protokoll';
 
   @override

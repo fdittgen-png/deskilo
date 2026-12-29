@@ -28156,6 +28156,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get helpTopicSettings => 'Ajustes y perfil';
 
   @override
+  String get helpTopicSupplierTold => 'Lo que sabe un proveedor';
+
+  @override
   String get helpTopicTrace => 'El registro';
 
   @override

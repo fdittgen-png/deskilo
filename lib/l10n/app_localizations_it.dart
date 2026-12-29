@@ -18648,7 +18648,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get eInvoiceDiffersDueOther => 'con un\'altra scadenza';
+  String get eInvoiceDiffersDueOther => 'con un’altra scadenza';
 
   @override
   String get eInvoiceDiffersLines => 'con altre righe';
@@ -28199,6 +28199,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get helpTopicSettings => 'Impostazioni e profilo';
 
   @override
+  String get helpTopicSupplierTold => 'Che cosa sa un fornitore';
+
+  @override
   String get helpTopicTrace => 'Il registro';
 
   @override
@@ -36471,7 +36474,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String linkedBecameUnopenedHint(String business) {
-    return 'La fattura è tra quelle ricevute da $business e lì finora nessuno l\'ha aperta.';
+    return 'La fattura è tra quelle ricevute da $business e lì finora nessuno l’ha aperta.';
   }
 
   @override
@@ -74299,7 +74302,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get supplierToldChanged =>
-      'Nulla è stato rifiutato: è appena cambiato se il fornitore legge il motivo. Scelga di nuovo Rifiuta.';
+      'Nulla è stato rifiutato: è appena cambiato se il fornitore legge il motivo. Scelga di nuovo Respingi.';
 
   @override
   String supplierToldHint(String business) {

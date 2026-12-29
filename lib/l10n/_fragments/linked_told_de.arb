@@ -1,4 +1,5 @@
 {
+  "helpTopicSupplierTold": "Was ein Lieferant erfährt",
   "supplierToldSwitch": "{business} sagen, wenn Sie eine Rechnung ablehnen",
   "supplierToldHint": "{business} liest dann Ihren Grund und den Tag, und ob eine Rechnung geöffnet wurde. Sonst wird nichts gesagt: nicht, wer abgelehnt hat, und nicht, ob eine Rechnung gebucht oder bezahlt ist. Es gilt ab dem Einschalten.",
   "supplierToldNotYours": "Das stellt ein, wer den Rechnungseingang bearbeitet.",

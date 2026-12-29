@@ -284,6 +284,7 @@ Map<String, _Getter> _part0() => {
   'helpHintValidation': (l) => l.helpHintValidation,
   'helpSearchLabel': (l) => l.helpSearchLabel,
   'helpTopicBookingLimits': (l) => l.helpTopicBookingLimits,
+  'helpTopicSupplierTold': (l) => l.helpTopicSupplierTold,
   'hmrcConnected': (l) => l.hmrcConnected,
   'holidayImportRetry': (l) => l.holidayImportRetry,
   'hubPurchasesSubtitle': (l) => l.hubPurchasesSubtitle,

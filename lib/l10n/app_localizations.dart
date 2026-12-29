@@ -42773,6 +42773,12 @@ abstract class AppLocalizations {
   /// **'Settings & profile'**
   String get helpTopicSettings;
 
+  /// The name of the help symbol at the switch that tells a supplier of a refused invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'What a supplier is told'**
+  String get helpTopicSupplierTold;
+
   /// Shown as the topic of a help symbol in developer screen (profile).
   ///
   /// In en, this message translates to:

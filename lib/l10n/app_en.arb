@@ -37389,6 +37389,10 @@
   "@helpTopicSettings": {
     "description": "Shown as a text in settings screen (profile), and 17 other places."
   },
+  "helpTopicSupplierTold": "What a supplier is told",
+  "@helpTopicSupplierTold": {
+    "description": "The name of the help symbol at the switch that tells a supplier of a refused invoice."
+  },
   "helpTopicTrace": "The trace",
   "@helpTopicTrace": {
     "description": "Shown as the topic of a help symbol in developer screen (profile)."

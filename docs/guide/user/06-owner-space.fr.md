@@ -1552,6 +1552,7 @@ Votre entreprise a des sites à l'étranger, dans un autre pays ou une autre dev
 - Dans Mes lieux, les maisons sont regroupées sous le nom de l'organisation : la tête d'abord, puis par pays.
 - Dans une maison, touchez le nom de l'entreprise en haut pour passer à une autre maison de l'organisation.
 - Les montants dans des devises différentes sont affichés côte à côte et jamais additionnés.
+- **Vue d’ensemble** met les chiffres des maisons côte à côte. Dès qu’il y a plus d’une maison, on lit sous **Totaux par devise** : **Comprend ce que ces entreprises se sont facturé entre elles.** Si une maison facture quelque chose à une autre, ce montant est dans le total et n’en est pas retiré.
 - La tête part en dernier : retirez d'abord les autres maisons.
 - Seul un propriétaire de l'entreprise et de la tête peut modifier l'organisation.
 

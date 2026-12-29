@@ -99,6 +99,9 @@ abstract final class MoneyHelpAnchor {
   static const moneyOrdersDiffer = 'user.money.orders.differ';
   static const moneyOrdersAutomatic = 'user.money.orders.automatic';
 
+  /// The switch at the link with a supplier: it is told when its invoice is refused, and whether it was opened.
+  static const moneyPurchasesRefusal = 'user.money.purchases.refusal';
+
   /// #4510 — a line of a quote or an invoice picked from the service catalogue.
   static const moneyLineService = 'user.money.lines.service';
   static const moneyEngagements = 'user.money.engagements';

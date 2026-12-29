@@ -27979,6 +27979,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTopicSettings => 'Settings & profile';
 
   @override
+  String get helpTopicSupplierTold => 'What a supplier is told';
+
+  @override
   String get helpTopicTrace => 'The trace';
 
   @override
