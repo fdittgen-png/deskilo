@@ -124,8 +124,8 @@ abstract final class HelpAnchor {
   /// What a business a person joins can see of them (#3594).
   static const privacyBusinessSees = 'user.privacy.business-sees';
 
-  /// The move of a business to another server: what its owner does and what the two operators do.
-  static const setupOwnerMove = 'setup.owner.move';
+  /// The move of a business to another server: what its owner does.
+  static const workspaceMove = 'user.workspace.settings.move';
 
   /// What an error report carries and where it goes (#4416).
   static const privacyErrorReports = 'user.privacy.error-reports';

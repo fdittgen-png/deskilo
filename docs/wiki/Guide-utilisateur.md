@@ -7556,6 +7556,27 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 **Voir aussi:** [Dessiner pièces, tables et places](#dessiner-pièces-tables-et-places)
 
+<!-- anchor: user.workspace.settings.move -->
+### Déménager une entreprise vers un autre serveur
+
+**Public:** Propriétaire
+
+Depuis les réglages de votre entreprise, vous la laissez déménager vers un autre serveur DesKilo. Les opérateurs des deux serveurs font le reste.
+
+1. Activez **Entreprises sur d'autres serveurs** dans les fonctions.
+2. Ouvrez **Espace**, **Activité**, **Déménager vers un autre serveur**.
+3. Appuyez sur **Saisir la ligne du nouveau serveur**, collez la ligne entière et appuyez sur **Vérifier le serveur**. L’application demande au serveur de cette adresse qui il est.
+4. Lisez le nom, l’adresse et le pays. Appuyez sur **Donner mon accord** et confirmez avec votre second facteur.
+
+**Bon à savoir**
+
+- Une entreprise avec des membres ne déménage pas encore.
+- Rien ne déménage quand vous donnez votre accord. Tant que l’ancien serveur n’a pas laissé partir l’entreprise, vous pouvez accepter une autre place, et l’entreprise peut rester où elle est.
+- Après la dernière étape, plus personne ne peut écrire sur l’ancien serveur.
+- Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
+
+**Voir aussi :** [Qui fait quoi](Guide-de-demarrage#déménager-une-entreprise-vers-un-autre-serveur)
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Page publique de l'espace
 

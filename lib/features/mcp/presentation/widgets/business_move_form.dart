@@ -85,18 +85,13 @@ class _BusinessMoveFormState extends ConsumerState<BusinessMoveForm> {
       _place = null;
       _problem = null;
     });
-    NewServerPlace? place;
-    String? problem;
-    try {
-      place = NewServerPlace.parse(asked);
-      problem = await _ask(l10n, place);
-    } on PlaceTextRefused catch (refused) {
-      // trace-exempt: the person reads what to do, and a pasted text is not repeated in a report
-      problem = switch (refused.problem) {
-        PlaceTextProblem.notAPlace => l10n.refusalMovePlaceText,
-        PlaceTextProblem.notHttps => l10n.businessMoveNoHttps,
-      };
-    }
+    final read = ref.read(readPlaceLineProvider)(asked);
+    final place = read.place;
+    final problem = switch (read.problem) {
+      PlaceTextProblem.notAPlace => l10n.refusalMovePlaceText,
+      PlaceTextProblem.notHttps => l10n.businessMoveNoHttps,
+      null => await _ask(l10n, place!),
+    };
     if (!mounted) return;
     setState(() {
       _asking = false;

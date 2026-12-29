@@ -7556,6 +7556,27 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](#disegnare-stanze-scrivanie-e-posti)
 
+<!-- anchor: user.workspace.settings.move -->
+### Trasferire un’attività su un altro server
+
+**Destinatari:** Proprietario
+
+Dalle impostazioni della sua attività lei la lascia trasferire su un altro server DesKilo. I gestori dei due server fanno il resto.
+
+1. Attivi **Aziende su altri server** nelle funzioni.
+2. Apra **Spazio di lavoro**, **Attività**, **Trasferire su un altro server**.
+3. Prema **Inserisci la riga del nuovo server**, incolli la riga intera e prema **Verifica il server**. L’app chiede al server di quell’indirizzo chi è.
+4. Legga il nome, l’indirizzo e il Paese. Prema **Do il mio accordo** e confermi con il suo secondo fattore.
+
+**Da sapere**
+
+- Un’attività con membri non viene ancora trasferita.
+- Quando dà il suo accordo non si sposta nulla. Finché il vecchio server non lascia andare l’attività, può accettare un altro posto, e l’attività può restare dov’è.
+- Dopo l’ultimo passo nessuno può più scrivere sul vecchio server.
+- Il codice apre la copia una sola volta. L’app lo mostra solo in questa pagina e non lo conserva sul suo dispositivo.
+
+**Vedi anche:** [Chi fa che cosa](Guida-di-avvio#trasferire-unattività-su-un-altro-server)
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Pagina pubblica dello spazio
 

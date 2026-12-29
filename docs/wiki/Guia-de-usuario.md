@@ -7556,6 +7556,27 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 **Véase también:** [Dibujar salas, mesas y asientos](#dibujar-salas-mesas-y-asientos)
 
+<!-- anchor: user.workspace.settings.move -->
+### Trasladar un negocio a otro servidor
+
+**Público:** Propietario
+
+Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo. Los operadores de los dos servidores hacen el resto.
+
+1. Active **Empresas en otros servidores** en las funciones.
+2. Abra **Espacio**, **Negocio**, **Trasladar a otro servidor**.
+3. Pulse **Introducir la línea del nuevo servidor**, pegue la línea entera y pulse **Comprobar el servidor**. La aplicación pregunta al servidor de esa dirección quién es.
+4. Lea el nombre, la dirección y el país. Pulse **Dar mi acuerdo** y confirme con su segundo factor.
+
+**Conviene saber**
+
+- Un negocio con miembros aún no se traslada.
+- Nada se traslada cuando da su acuerdo. Hasta que el servidor antiguo deje ir el negocio, puede aceptar otro lugar, y el negocio puede quedarse donde está.
+- Después del último paso, nadie puede escribir en el servidor antiguo.
+- El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
+
+**Véase también:** [Quién hace qué](Guia-de-puesta-en-marcha#trasladar-un-negocio-a-otro-servidor)
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Página pública del espacio
 

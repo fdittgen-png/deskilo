@@ -7,6 +7,7 @@ import 'help_anchors.dart';
 /// family and that no declared anchor is missing here.
 const helpAnchorIndex = <String>{
   HelpAnchor.workspacePublicPage,
+  HelpAnchor.workspaceMove,
   HelpAnchor.privacyBusinessSees,
   HelpAnchor.privacyErrorReports,
   HelpAnchor.advancedErrorReports,

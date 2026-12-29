@@ -49,7 +49,7 @@ class _Server extends FakeBusinessMoveRepository {
   int reads = 0;
 
   @override
-  Future<BusinessMove?> move(String workspaceId) async {
+  Future<BusinessMove> move(String workspaceId) async {
     reads++;
     if (readFailure case final failure?) Error.throwWithStackTrace(failure, StackTrace.current);
     return super.move(workspaceId);
@@ -57,7 +57,7 @@ class _Server extends FakeBusinessMoveRepository {
 
   @override
   Future<void> agree(String workspaceId, NewServerPlace place) async {
-    sent.add(place.toJson());
+    sent.add(place.line);
     if (refusal case final refusal?) Error.throwWithStackTrace(refusal, StackTrace.current);
     return super.agree(workspaceId, place);
   }
@@ -262,7 +262,7 @@ void main() {
     expect(find.byType(SecondFactorSheet), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox());
-    await _open(tester, _Server()..current = null);
+    await _open(tester, _Server()..readFailure = const PostgrestException(message: 'no', code: 'PGRST202'));
     expect(find.text(l10n.businessMoveUnknownHere), findsOneWidget);
   });
 

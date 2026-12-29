@@ -10852,7 +10852,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String businessMoveAgreed(String name, String address, String date) {
-    return 'Ha dato il Suo accordo per $name, $address, il $date.';
+    return 'Ha dato il suo accordo per $name, $address, il $date.';
   }
 
   @override
@@ -10867,7 +10867,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get businessMoveIntro =>
-      'Il gestore del nuovo server Le dà una riga di testo per questa attività. La incolli qui e dia il Suo accordo. I gestori dei due server fanno il resto.';
+      'Il gestore del nuovo server Le dà una riga di testo per questa attività. La incolli qui e dia il suo accordo. I gestori dei due server fanno il resto.';
 
   @override
   String get businessMoveLine => 'Riga del nuovo server';
@@ -10878,7 +10878,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get businessMoveLocked =>
-      'Vede a che punto è il trasferimento dopo un codice della Sua app di autenticazione.';
+      'Vede a che punto è il trasferimento dopo un codice della sua app di autenticazione.';
 
   @override
   String get businessMoveMeansBack => 'Fino ad allora può tornare indietro.';
@@ -10905,15 +10905,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get businessMoveNotCertain =>
-      'Non è certo che il Suo accordo sia arrivato. Chiuda questo modulo: la pagina dietro dice che cosa sa il server.';
+      'Non è certo che il suo accordo sia arrivato. Chiuda questo modulo: la pagina dietro dice che cosa sa il server.';
 
   @override
   String get businessMoveNotDone =>
-      'Il Suo accordo non è stato salvato e nulla è cambiato. Riprovi.';
+      'Il suo accordo non è stato salvato e nulla è cambiato. Riprovi.';
 
   @override
   String get businessMoveNothing =>
-      'Non ha dato il Suo accordo ad alcun trasferimento.';
+      'Non ha dato il suo accordo ad alcun trasferimento.';
 
   @override
   String get businessMoveOther => 'Accetta un altro posto';
@@ -10948,7 +10948,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get businessMoveRowHint =>
-      'Dove va questa attività e che cosa fa Lei per questo come titolare.';
+      'Dove va questa attività e che cosa fa lei per questo come titolare.';
 
   @override
   String get businessMoveShow => 'Mostra il trasferimento';

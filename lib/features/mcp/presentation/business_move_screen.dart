@@ -30,8 +30,8 @@ class BusinessMoveScreen extends ConsumerWidget {
   const BusinessMoveScreen({super.key});
 
   /// Asks for the second factor and reads the move with it.
-  Future<void> _show(BuildContext context, WidgetRef ref, String workspaceId) async {
-    if (await SecondFactorSheet.ask(context, ref) && context.mounted) ref.invalidate(businessMoveProvider(workspaceId));
+  Future<void> _show(BuildContext context, WidgetRef ref, VoidCallback readAgain) async {
+    if (await SecondFactorSheet.ask(context, ref) && context.mounted) readAgain();
   }
 
   @override
@@ -62,12 +62,13 @@ class BusinessMoveScreen extends ConsumerWidget {
   /// What the owner reads: what to do, then how far the move is.
   List<Widget> _ofOwner(BuildContext context, WidgetRef ref, String workspaceId) {
     final l10n = context.l10n;
+    void readAgain() => ref.invalidate(businessMoveProvider(workspaceId));
     return [
       Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(child: Text(l10n.businessMoveIntro)),
-          HelpDot(l10n.businessMoveTitle, anchor: HelpAnchor.setupOwnerMove),
+          HelpDot(l10n.businessMoveTitle, anchor: HelpAnchor.workspaceMove),
         ],
       ),
       const SizedBox(height: AppSpacing.sm),
@@ -75,7 +76,7 @@ class BusinessMoveScreen extends ConsumerWidget {
       const SizedBox(height: AppSpacing.lg),
       AsyncReadBody<BusinessMoveSeen>.part(
         value: ref.watch(businessMoveProvider(workspaceId)),
-        onRetry: () => ref.invalidate(businessMoveProvider(workspaceId)),
+        onRetry: readAgain,
         retryKey: const ValueKey('business-move-retry'),
         refusal: (error) => knownRefusalText(l10n, error),
         data: (seen) => Column(
@@ -86,7 +87,7 @@ class BusinessMoveScreen extends ConsumerWidget {
               const SizedBox(height: AppSpacing.sm),
               OutlinedButton(
                 key: const ValueKey('business-move-show'),
-                onPressed: () => _show(context, ref, workspaceId),
+                onPressed: () => _show(context, ref, readAgain),
                 child: Text(l10n.businessMoveShow),
               ),
             ],

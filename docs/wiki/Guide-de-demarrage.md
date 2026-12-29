@@ -395,6 +395,26 @@ Vous voulez savoir qui appeler pour quoi. Trois personnes peuvent intervenir, et
 
 **Voir aussi :** [Décider qui peut faire quoi](Guide-utilisateur#la-matrice-des-rôles) · [Permissions de déploiement](Guide-utilisateur#qui-peut-déployer-et-entrer-du-côté-réel)
 
+<!-- anchor: setup.owner.move -->
+### Déménager une entreprise vers un autre serveur
+
+**Public:** Propriétaire · Opérateur·rice
+
+Une entreprise peut aller tout entière sur un autre serveur DesKilo, avec tout ce qu’elle contient. Le propriétaire donne son accord dans l’application ; les opérateurs des deux serveurs font le travail.
+
+| Qui | Ce qu’il fait |
+|---|---|
+| **Opérateur du nouveau serveur** | Prépare une place pour cette seule entreprise et donne au propriétaire une ligne de texte. |
+| **Propriétaire** | Donne son accord pour le nouveau serveur dans l’application. |
+| **Opérateur de l’ancien serveur** | Met l’entreprise au repos et fait la dernière copie. |
+| **Opérateur du nouveau serveur** | Installe la copie et renvoie un reçu. |
+| **Opérateur de l’ancien serveur** | Laisse partir l’entreprise avec ce reçu. |
+| **Propriétaire** | Lit le code sur la même page et le donne à l’opérateur du nouveau serveur, qui démarre l’entreprise avec lui. |
+
+Une entreprise avec des membres ne déménage pas encore.
+
+**Voir aussi :** [Les étapes du propriétaire](Guide-utilisateur#déménager-une-entreprise-vers-un-autre-serveur)
+
 <!-- anchor: setup.place.overview -->
 ## Construire le lieu
 

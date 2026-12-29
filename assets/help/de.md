@@ -7220,6 +7220,26 @@ Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch d
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](help:user.space.editor.rooms)
 
+### Einen Betrieb auf einen anderen Server umziehen
+
+**Zielgruppe:** Inhaber
+
+In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Server umziehen. Den Rest erledigen die Betreiber der beiden Server.
+
+1. Schalten Sie in den Funktionen **Betriebe auf anderen Servern** ein.
+2. Öffnen Sie **Workspace**, **Betrieb**, **Umzug auf einen anderen Server**.
+3. Drücken Sie **Zeile des neuen Servers eingeben**, fügen Sie die ganze Zeile ein und drücken Sie **Server prüfen**. Die App fragt den Server unter dieser Adresse, wer er ist.
+4. Lesen Sie Name, Adresse und Land. Drücken Sie **Zustimmen** und bestätigen Sie mit Ihrem zweiten Faktor.
+
+**Gut zu wissen**
+
+- Ein Betrieb mit Mitgliedern zieht noch nicht um.
+- Mit Ihrer Zustimmung zieht noch nichts um. Bis der alte Server den Betrieb abgibt, können Sie einem anderen Platz zustimmen, und der Betrieb kann bleiben, wo er ist.
+- Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
+- Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
+
+**Siehe auch:** [Wer was tut](help:setup.owner.move)
+
 ### Öffentliche Workspace-Seite
 
 **Zielgruppe:** Inhaber
@@ -11515,6 +11535,25 @@ Sie möchten wissen, wen Sie wofür ansprechen. Drei Personen können beteiligt 
 - Ob der Server seine regelmäßige Arbeit erledigt, etwa Erinnerungen und Rechnungen, steht in der Diagnose unter **Aufträge**: [Die Aufträge der Installation](help:user.advanced.jobs).
 
 **Siehe auch:** [Festlegen, wer was darf](help:user.roles.matrix) · [Berechtigungen für Deployments](help:user.advanced.deploy-permissions)
+
+### Einen Betrieb auf einen anderen Server umziehen
+
+**Zielgruppe:** Inhaber · Betreiber:in
+
+Ein Betrieb kann ganz auf einen anderen DesKilo-Server gehen, mit allem, was darin ist. Der Inhaber stimmt in der App zu, die Betreiber der beiden Server führen es aus.
+
+| Wer | Was zu tun ist |
+|---|---|
+| **Betreiber des neuen Servers** | Legt einen Platz für diesen einen Betrieb an und gibt dem Inhaber eine Zeile Text. |
+| **Inhaber** | Stimmt dem neuen Server in der App zu. |
+| **Betreiber des alten Servers** | Legt den Betrieb still und macht die letzte Kopie. |
+| **Betreiber des neuen Servers** | Spielt die Kopie ein und gibt eine Quittung zurück. |
+| **Betreiber des alten Servers** | Gibt den Betrieb mit dieser Quittung ab. |
+| **Inhaber** | Liest den Code auf derselben Seite und gibt ihn dem Betreiber des neuen Servers, der den Betrieb damit startet. |
+
+Ein Betrieb mit Mitgliedern zieht noch nicht um.
+
+**Siehe auch:** [Die Schritte des Inhabers](help:user.workspace.settings.move)
 
 ## Den Ort aufbauen
 

@@ -11,6 +11,7 @@ import 'data/business_move_repository.dart';
 List<Override> demoMoveOverrides() => [
   businessMoveRepositoryProvider.overrideWithValue(FakeBusinessMoveRepository()),
   installationAtProvider.overrideWithValue((_) async => demoNewServer),
-  offeredPlaceLineProvider.overrideWithValue(demoPlaceLine),
+  // the businesses of the Demo have names for numbers, which no server would take: the line carries an invented one
+  offeredPlaceLineProvider.overrideWithValue((_) => demoPlaceLine('0d9c7a44-2b63-4e19-8c5d-6a7e21b3f402')),
   moveAsksSecondFactorProvider.overrideWithValue(false),
 ];

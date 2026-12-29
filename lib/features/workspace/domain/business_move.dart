@@ -2,12 +2,8 @@
 //
 // A business that moves to another server, as its owner sees it: the line of text the new server gave out, and how far the move
 // is on this server. Pure.
-import 'dart:convert';
-
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
-
-import '../../../core/backend/backend_endpoint.dart';
 
 /// Why a pasted text is no place on another server.
 enum PlaceTextProblem {
@@ -18,78 +14,35 @@ enum PlaceTextProblem {
   notHttps,
 }
 
-/// A pasted text that is no place on another server.
-class PlaceTextRefused implements Exception {
-  const PlaceTextRefused(this.problem);
-
-  final PlaceTextProblem problem;
-
-  /// The kind of the problem alone, never the pasted text.
-  @override
-  String toString() => 'PlaceTextRefused(${problem.name})';
-}
-
 /// The place a new server made for one business, read from its line of text.
 @immutable
 class NewServerPlace {
-  const NewServerPlace._(this._fields);
-
-  /// Reads the pasted [text] by the rules of the server; throws [PlaceTextRefused].
-  factory NewServerPlace.parse(String text) {
-    const refused = PlaceTextRefused(PlaceTextProblem.notAPlace);
-    final Object? json;
-    try {
-      json = jsonDecode(text.trim());
-    } on FormatException {
-      // trace-exempt: a pasted text is not repeated in a report, the form says what to do
-      throw refused;
-    }
-    if (json is! Map || json['format'] != 1) throw refused;
-    final fields = <String, String>{};
-    for (final name in _names) {
-      final value = json[name];
-      if (value is! String) throw refused;
-      fields[name] = value;
-    }
-    final place = NewServerPlace._(fields);
-    if (![fields['place'], fields['business'], place.server].every((id) => _id.hasMatch(id!)) ||
-        !_print.hasMatch(fields['hand_back']!) ||
-        !_country.hasMatch(place.country) ||
-        place.name.isEmpty ||
-        place.name.length > 200) {
-      throw refused;
-    }
-    if (Uri.tryParse(place.address)?.scheme != 'https') throw const PlaceTextRefused(PlaceTextProblem.notHttps);
-    if (canonicalBackendUrl(place.address) != place.address || validateBackendEndpoint(place.address, place.key) != null) {
-      throw refused;
-    }
-    return place;
-  }
-
-  static const _names = ['place', 'business', 'server', 'address', 'key', 'name', 'country', 'hand_back'];
-  static final _id = RegExp(r'^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$');
-  static final _print = RegExp(r'^[0-9a-f]{64}$');
-  static final _country = RegExp(r'^[A-Z]{2}$');
-
-  final Map<String, String> _fields;
+  const NewServerPlace({
+    required this.server,
+    required this.address,
+    required this.key,
+    required this.name,
+    required this.country,
+    required this.line,
+  });
 
   /// The installation id of the new server.
-  String get server => _fields['server']!;
+  final String server;
 
   /// Where it answers, an https origin.
-  String get address => _fields['address']!;
+  final String address;
 
   /// Its public key.
-  String get key => _fields['key']!;
+  final String key;
 
   /// What it calls itself.
-  String get name => _fields['name']!;
+  final String name;
 
   /// The country it stands in, two capitals.
-  String get country => _fields['country']!;
+  final String country;
 
   /// What the own server gets when the owner agrees: exactly what was read, and nothing the page did not know.
-  Map<String, Object> toJson() => {'format': 1, ..._fields};
+  final Map<String, Object> line;
 }
 
 /// How far the move of a business is on this server.
@@ -104,8 +57,10 @@ class BusinessMove {
   factory BusinessMove.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'business_move_v1');
     // an answer without a yes or a no is a failed read, never "nothing agreed"
-    if (r.json['agreed'] is! bool) throw const FormatException('business_move_v1 did not say whether a move is agreed');
-    if (!r.isTrue('agreed')) return none;
+    if (r.stringOrNull('agreed_at') == null) {
+      if (r.boolOr('agreed', fallback: true)) throw const FormatException('business_move_v1 did not say whether a move is agreed');
+      return none;
+    }
     return BusinessMove(
       agreedAt: r.dateTime('agreed_at'),
       name: r.string('name'),
@@ -147,8 +102,8 @@ class BusinessMove {
 
 /// What the owner of a business reads and does about its move. Both ask for the second factor.
 abstract interface class BusinessMoveRepository {
-  /// How far the move of the business of [workspaceId] is; null from a server that does not know it yet.
-  Future<BusinessMove?> move(String workspaceId);
+  /// How far the move of the business of [workspaceId] is. A server from before the move refuses the call as unknown.
+  Future<BusinessMove> move(String workspaceId);
 
   /// Agrees that this business goes to [place].
   Future<void> agree(String workspaceId, NewServerPlace place);

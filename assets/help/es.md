@@ -7220,6 +7220,26 @@ Usted dibujó el plano sobre una fotografía y quiere que la sala se transparent
 
 **Véase también:** [Dibujar salas, mesas y asientos](help:user.space.editor.rooms)
 
+### Trasladar un negocio a otro servidor
+
+**Público:** Propietario
+
+Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo. Los operadores de los dos servidores hacen el resto.
+
+1. Active **Empresas en otros servidores** en las funciones.
+2. Abra **Espacio**, **Negocio**, **Trasladar a otro servidor**.
+3. Pulse **Introducir la línea del nuevo servidor**, pegue la línea entera y pulse **Comprobar el servidor**. La aplicación pregunta al servidor de esa dirección quién es.
+4. Lea el nombre, la dirección y el país. Pulse **Dar mi acuerdo** y confirme con su segundo factor.
+
+**Conviene saber**
+
+- Un negocio con miembros aún no se traslada.
+- Nada se traslada cuando da su acuerdo. Hasta que el servidor antiguo deje ir el negocio, puede aceptar otro lugar, y el negocio puede quedarse donde está.
+- Después del último paso, nadie puede escribir en el servidor antiguo.
+- El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
+
+**Véase también:** [Quién hace qué](help:setup.owner.move)
+
 ### Página pública del espacio
 
 **Público:** Propietario
@@ -11515,6 +11535,25 @@ Usted quiere saber a quién acudir para cada cosa. Pueden intervenir tres person
 - Si el servidor hace su trabajo habitual, como los recordatorios y las facturas, se ve en Diagnóstico, en **Tareas**: [Las tareas de la instalación](help:user.advanced.jobs).
 
 **Véase también:** [Decida quién puede hacer qué](help:user.roles.matrix) · [Permisos de despliegue](help:user.advanced.deploy-permissions)
+
+### Trasladar un negocio a otro servidor
+
+**Público:** Propietario · Operador/a
+
+Un negocio puede ir entero a otro servidor DesKilo, con todo lo que contiene. El propietario da su acuerdo en la aplicación; los operadores de los dos servidores lo llevan a cabo.
+
+| Quién | Qué hace |
+|---|---|
+| **Operador del nuevo servidor** | Prepara un lugar para este único negocio y da al propietario una línea de texto. |
+| **Propietario** | Da su acuerdo para el nuevo servidor en la aplicación. |
+| **Operador del servidor antiguo** | Pone el negocio en reposo y hace la última copia. |
+| **Operador del nuevo servidor** | Instala la copia y devuelve un recibo. |
+| **Operador del servidor antiguo** | Deja ir el negocio con ese recibo. |
+| **Propietario** | Lee el código en la misma página y lo da al operador del nuevo servidor, que inicia el negocio con él. |
+
+Un negocio con miembros aún no se traslada.
+
+**Véase también:** [Los pasos del propietario](help:user.workspace.settings.move)
 
 ## Construir el lugar
 

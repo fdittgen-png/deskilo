@@ -6,7 +6,8 @@ import '../../../features/workspace/domain/business_move.dart';
 /// The line the made-up new server of the Demo gave out for the business [business].
 String demoPlaceLine(String business) =>
     '{"format": 1, "place": "7a1d5c60-3b2e-4f7a-9c18-52d0e6b4a901", "business": "$business", '
-    '"server": "$demoNewServer", "address": "https://new-server.example.com", "key": "sb_publishable_demo0new0server0only000", '
+    '"server": "$demoNewServer", "address": "https://new-server.example.com", '
+    '"key": "sb_publishable_demo0new0server0only000", '
     '"name": "Nordlicht Server", "country": "DE", "hand_back": "${'0' * 64}"}';
 
 /// The installation id of the made-up new server.
@@ -18,11 +19,11 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
 
   final DateTime Function() _now;
 
-  /// How far the move is; null: this server does not know moves.
-  BusinessMove? current = BusinessMove.none;
+  /// How far the move is.
+  BusinessMove current = BusinessMove.none;
 
   @override
-  Future<BusinessMove?> move(String workspaceId) async => current;
+  Future<BusinessMove> move(String workspaceId) async => current;
 
   @override
   Future<void> agree(String workspaceId, NewServerPlace place) async {

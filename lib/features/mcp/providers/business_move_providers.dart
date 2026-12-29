@@ -7,9 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/backend/backend_settings.dart';
 import '../../../core/backend/installation_asked.dart';
 import '../../../core/codes/dk_code.dart';
+import '../../../core/codes/pg_code.dart';
 import '../../../core/data/server_error.dart';
 import '../../../core/privacy/recording_privacy.dart';
 import '../../../core/privacy/recording_providers.dart';
+import '../../../core/trace/trace_logger.dart';
+import '../../workspace/data/new_server_line.dart';
 import '../../workspace/data/supabase_business_move_repository.dart';
 import '../../workspace/domain/business_move.dart';
 import '../../workspace/providers/operation_context_providers.dart';
@@ -17,6 +20,11 @@ import '../../workspace/providers/operation_context_providers.dart';
 /// The move on the server the selected business is on.
 final businessMoveRepositoryProvider = Provider<BusinessMoveRepository>(
   (ref) => SupabaseBusinessMoveRepository(ref.watch(selectedWorkspaceClientProvider)),
+);
+
+/// Reads the line a new server gave out: the place it names, or why it names none.
+final readPlaceLineProvider = Provider<({NewServerPlace? place, PlaceTextProblem? problem}) Function(String text)>(
+  (ref) => readNewServerLine,
 );
 
 /// Asks the server at an address which installation it is.
@@ -53,17 +61,21 @@ final businessMoveProvider = FutureProvider.autoDispose.family<BusinessMoveSeen,
     final repository = ref.watch(businessMoveRepositoryProvider);
     try {
       final move = await repository.move(workspaceId);
-      if (move == null) return const BusinessMoveSeen.unknownHere();
       if (!filmed || move.agreedAt == null) return BusinessMoveSeen(move);
       return BusinessMoveSeen(move.shownAs(
         name: recordingName(move.address, move.name),
         address: recordingReference(move.address),
         release: switch (move.release) { null => null, final release => recordingReference(release) },
       ));
-    } on Object catch (error) {
-      // trace-exempt: only the missing second factor is taken here, any other failure goes on
-      if (_asksSecondFactor(error)) return const BusinessMoveSeen.locked();
-      rethrow;
+    } on Object catch (error, st) {
+      final seen = _asksSecondFactor(error)
+          ? const BusinessMoveSeen.locked()
+          : serverErrorCode(error) == PgCode.pgrstFunctionNotFound
+          ? const BusinessMoveSeen.unknownHere()
+          : null;
+      if (seen == null) rethrow;
+      TraceLogger.instance.log(TraceLevel.info, 'instance', 'the move is not told yet', error: error, stackTrace: st);
+      return seen;
     }
   },
   retry: (_, _) => null,

@@ -7220,6 +7220,26 @@ Ha disegnato la piantina sopra una fotografia e vuole che la stanza si veda attr
 
 **Vedi anche:** [Disegnare stanze, scrivanie e posti](help:user.space.editor.rooms)
 
+### Trasferire un’attività su un altro server
+
+**Destinatari:** Proprietario
+
+Dalle impostazioni della sua attività lei la lascia trasferire su un altro server DesKilo. I gestori dei due server fanno il resto.
+
+1. Attivi **Aziende su altri server** nelle funzioni.
+2. Apra **Spazio di lavoro**, **Attività**, **Trasferire su un altro server**.
+3. Prema **Inserisci la riga del nuovo server**, incolli la riga intera e prema **Verifica il server**. L’app chiede al server di quell’indirizzo chi è.
+4. Legga il nome, l’indirizzo e il Paese. Prema **Do il mio accordo** e confermi con il suo secondo fattore.
+
+**Da sapere**
+
+- Un’attività con membri non viene ancora trasferita.
+- Quando dà il suo accordo non si sposta nulla. Finché il vecchio server non lascia andare l’attività, può accettare un altro posto, e l’attività può restare dov’è.
+- Dopo l’ultimo passo nessuno può più scrivere sul vecchio server.
+- Il codice apre la copia una sola volta. L’app lo mostra solo in questa pagina e non lo conserva sul suo dispositivo.
+
+**Vedi anche:** [Chi fa che cosa](help:setup.owner.move)
+
 ### Pagina pubblica dello spazio
 
 **Destinatari:** Proprietario
@@ -11515,6 +11535,25 @@ Vuole sapere a chi rivolgersi per che cosa. Possono essere coinvolte tre persone
 - Se il server fa il suo lavoro regolare, come i solleciti e le fatture, si vede in Diagnostica sotto **Attività**: [Le attività dell'installazione](help:user.advanced.jobs).
 
 **Vedi anche:** [Decidere chi può fare che cosa](help:user.roles.matrix) · [Permessi di rilascio](help:user.advanced.deploy-permissions)
+
+### Trasferire un’attività su un altro server
+
+**Destinatari:** Proprietario · Operatore
+
+Un’attività può andare tutta intera su un altro server DesKilo, con tutto ciò che contiene. Il proprietario dà il suo accordo nell’app; i gestori dei due server fanno il lavoro.
+
+| Chi | Che cosa fa |
+|---|---|
+| **Gestore del nuovo server** | Prepara un posto per questa sola attività e dà al proprietario una riga di testo. |
+| **Proprietario** | Dà il suo accordo per il nuovo server nell’app. |
+| **Gestore del vecchio server** | Mette a riposo l’attività e fa l’ultima copia. |
+| **Gestore del nuovo server** | Installa la copia e restituisce una ricevuta. |
+| **Gestore del vecchio server** | Lascia andare l’attività con quella ricevuta. |
+| **Proprietario** | Legge il codice nella stessa pagina e lo dà al gestore del nuovo server, che con esso avvia l’attività. |
+
+Un’attività con membri non viene ancora trasferita.
+
+**Vedi anche:** [I passi del proprietario](help:user.workspace.settings.move)
 
 ## Costruire il luogo
 

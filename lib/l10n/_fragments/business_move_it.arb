@@ -1,12 +1,12 @@
 {
   "businessMoveTitle": "Trasferire su un altro server",
-  "businessMoveRowHint": "Dove va questa attività e che cosa fa Lei per questo come titolare.",
-  "businessMoveIntro": "Il gestore del nuovo server Le dà una riga di testo per questa attività. La incolli qui e dia il Suo accordo. I gestori dei due server fanno il resto.",
+  "businessMoveRowHint": "Dove va questa attività e che cosa fa lei per questo come titolare.",
+  "businessMoveIntro": "Il gestore del nuovo server Le dà una riga di testo per questa attività. La incolli qui e dia il suo accordo. I gestori dei due server fanno il resto.",
   "businessMoveMembers": "Un’attività con membri non viene ancora trasferita.",
-  "businessMoveLocked": "Vede a che punto è il trasferimento dopo un codice della Sua app di autenticazione.",
+  "businessMoveLocked": "Vede a che punto è il trasferimento dopo un codice della sua app di autenticazione.",
   "businessMoveShow": "Mostra il trasferimento",
-  "businessMoveNothing": "Non ha dato il Suo accordo ad alcun trasferimento.",
-  "businessMoveAgreed": "Ha dato il Suo accordo per {name}, {address}, il {date}.",
+  "businessMoveNothing": "Non ha dato il suo accordo ad alcun trasferimento.",
+  "businessMoveAgreed": "Ha dato il suo accordo per {name}, {address}, il {date}.",
   "businessMoveAgreedNext": "Non è ancora stato trasferito nulla. Finché questo server non lascia andare l’attività, può accettare un altro posto.",
   "businessMoveUnknownHere": "Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.",
   "businessMoveReleased": "Questo server ha lasciato andare l’attività",
@@ -26,6 +26,6 @@
   "businessMoveMeansEnd": "Dall’ultimo passo in poi, qui nessuno può più scrivere.",
   "businessMoveMeansBack": "Fino ad allora può tornare indietro.",
   "businessMoveAgree": "Do il mio accordo",
-  "businessMoveNotDone": "Il Suo accordo non è stato salvato e nulla è cambiato. Riprovi.",
-  "businessMoveNotCertain": "Non è certo che il Suo accordo sia arrivato. Chiuda questo modulo: la pagina dietro dice che cosa sa il server."
+  "businessMoveNotDone": "Il suo accordo non è stato salvato e nulla è cambiato. Riprovi.",
+  "businessMoveNotCertain": "Non è certo che il suo accordo sia arrivato. Chiuda questo modulo: la pagina dietro dice che cosa sa il server."
 }
