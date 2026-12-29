@@ -192,20 +192,26 @@ set local session_replication_role = replica;
 insert into public.till_terminals (id, workspace_id, company_id, till_id, device_id, board_profile, fingerprint, firmware, protocol, secret_hash, status, code_id, approved_by, approved_at)
 values (pg_temp.u(60), pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(61), pg_temp.u(64), 'lcdwiki_e32r40t_v1', 'ABCD-1234', '1', 'v1', repeat('d', 64), 'paired', pg_temp.u(62), pg_temp.u(104), now());
 set local session_replication_role = origin;
--- badges of Anna's record: one from before the move, one person 17 made, and one the owner made while person 17 held the record
+-- badges of Anna's record: one of each kind from before the move and one person 17 made; and one of Ben, whom nobody ends
 set local session_replication_role = replica;
 insert into public.members (id, workspace_id, company_id, user_id, status, is_kiosk, person_id) values (pg_temp.u(119), pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(19), 'active', true, gen_random_uuid());
 set local session_replication_role = origin;
 update public.workspaces set feature_flags = coalesce(feature_flags, '{}') || '{"kioskMode": true, "qrBadges": true}' where id = pg_temp.shop('New live');
 insert into public.member_badges (workspace_id, company_id, member_id, token_hash, label, created_at, auth_enabled)
 values (pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(104), public.badge_token_hash('from before'), 'Old', now() - interval '1 year', true);
-insert into keep values ('own badge', pg_temp.as_user(17, format('select public.issue_my_badge(%L, ''Mine'') ->> ''token''', pg_temp.shop('New live')))),
-  ('given badge', pg_temp.as_user(3, format('select public.issue_member_badge(%L, %L, ''Given'') ->> ''token''', pg_temp.shop('New live'), pg_temp.u(104))));
+insert into public.member_badges (workspace_id, company_id, member_id, token_hash, label, kind, created_at)
+values (pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(104), public.badge_token_hash('04a1b2c3'), 'Old card', 'nfc', now() - interval '1 year'),
+  (pg_temp.shop('New live'), pg_temp.shop('New live'), pg_temp.u(105), public.badge_token_hash('of ben'), 'Ben', 'qr', now() - interval '1 year');
+insert into keep values ('own badge', pg_temp.as_user(17, format('select public.issue_my_badge(%L, ''Mine'') ->> ''token''', pg_temp.shop('New live'))));
 -- whom the kiosk of the business sees for a badge
 create or replace function pg_temp.kiosk(p_token text) returns text language sql as $f$
   select right(pg_temp.as_user(19, format('select public.kiosk_identify(%L, %L) ->> ''member_id''', pg_temp.shop('New live'), p_token)), 9)
 $f$;
-select is(pg_temp.kiosk(pg_temp.kept('own badge')) || ' ' || pg_temp.kiosk(pg_temp.kept('given badge')) || ' ' || pg_temp.kiosk('from before'), '000000104 000000104 000000104', 'the kiosk knows the three badges of the record');
+-- all four badges, as the kiosk answers for them
+create or replace function pg_temp.badges() returns text language sql as $f$
+  select concat_ws(' ', pg_temp.kiosk('from before'), pg_temp.kiosk('04a1b2c3'), pg_temp.kiosk(pg_temp.kept('own badge')), pg_temp.kiosk('of ben'))
+$f$;
+select is(pg_temp.badges(), '000000104 000000104 000000104 000000105', 'the kiosk knows the badges');
 -- the assistant of person 17, connected as the app does it
 insert into auth.identities (id, user_id, provider_id, identity_data, provider, created_at, updated_at)
 select gen_random_uuid(), pg_temp.u(n), 'google-' || n, jsonb_build_object('sub', 'google-' || n), 'google', now(), now() from unnest(array[3, 17]) n;
@@ -265,9 +271,7 @@ select is((select format('%s %s %s %s', (select count(*) from public.invitations
              (select count(*) from public.push_endpoints where member_id = pg_temp.u(104)), (select status from public.till_terminals where id = pg_temp.u(60)))),
   '0 0 0 revoked', 'their invitation, the device and the till board they connected and the messages to their phone end');
 select is((select default_workspace_id from public.profiles where id = pg_temp.u(17)), null, 'the app does not open this business for them');
-select is(pg_temp.kiosk(pg_temp.kept('own badge')) || ', ' || pg_temp.kiosk(pg_temp.kept('given badge')), 'ERR DKK47, ERR DKK47', 'the kiosk refuses the badges made while the wrong person held the record, whoever made them');
-select is(pg_temp.kiosk('from before'), '000000104', 'a badge from before stays with the record: only its print is here, so nobody could read it out');
-select is((select auth_enabled from public.member_badges where label = 'Old'), false, 'but it signs nobody in until the next holder switches that on');
+select is(pg_temp.badges(), 'ERR DKK47 ERR DKK47 ERR DKK47 000000105', 'the kiosk refuses every badge of the record, old or new, of either kind, and still knows the one of somebody else');
 select is(pg_temp.annas(), '- -', 'the place is free in both rooms');
 select is((select string_agg(managed_name || ' ' || coalesce(claimed_at::text, 'never'), ', ') from public.members where id in (pg_temp.u(104), pg_temp.u(114))), 'Anna Old never, Anna Old never', 'with the name from before');
 select is((select count(*)::int from public.members m join public.profiles p on p.person_id = m.person_id where m.id in (pg_temp.u(104), pg_temp.u(114)))
