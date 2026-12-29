@@ -388,10 +388,18 @@ exception when numeric_value_out_of_range then
 end;
 $function$;
 
-revoke execute on function public.unit_quantity(numeric, bigint, bigint), public.pack_price(bigint, bigint, bigint, bigint),
-  public.stock_kept(numeric), public.part_with_waste(numeric, numeric), public.item_example_whole(jsonb),
-  public.item_example_factor(uuid, jsonb, jsonb, text), public.item_example_unreadable(uuid, jsonb),
-  public.item_example_parts(uuid, jsonb) from public, anon, authenticated;
+revoke execute on function public.item_unit_price_from(uuid, uuid, text, bigint, boolean) from public, anon;
+revoke execute on function public.unit_convert(uuid, uuid, text, text, numeric) from public, anon;
+revoke execute on function public.item_parts_of_one(uuid, uuid, date) from public, anon;
+revoke execute on function public.item_parts_on_day(uuid, uuid, numeric, date) from public, anon;
+revoke execute on function public.unit_quantity(numeric, bigint, bigint) from public, anon, authenticated;
+revoke execute on function public.pack_price(bigint, bigint, bigint, bigint) from public, anon, authenticated;
+revoke execute on function public.stock_kept(numeric) from public, anon, authenticated;
+revoke execute on function public.part_with_waste(numeric, numeric) from public, anon, authenticated;
+revoke execute on function public.item_example_whole(jsonb) from public, anon, authenticated;
+revoke execute on function public.item_example_factor(uuid, jsonb, jsonb, text) from public, anon, authenticated;
+revoke execute on function public.item_example_unreadable(uuid, jsonb) from public, anon, authenticated;
+revoke execute on function public.item_example_parts(uuid, jsonb) from public, anon, authenticated;
 revoke execute on function public.item_example_v1(uuid, jsonb) from public, anon;
 grant execute on function public.item_example_v1(uuid, jsonb) to authenticated;
 

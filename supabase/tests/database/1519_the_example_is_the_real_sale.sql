@@ -65,7 +65,7 @@ begin
       jsonb_build_object('invoice_id', (select n.id from public.invoices n where n.workspace_id = pg_temp.u(101)))));
     if v_got like 'ERR%' then return v_got; end if;
     v_all := v_all || ', ' || pg_temp.held(p_item, p_variant) || ' ' || trim_scale(100 * (public.document_line_price(pg_temp.u(101), null, pg_temp.u(p_item),
-      pg_temp.u(p_variant), p_units[i], current_date, 'EUR') ->> 'unit_price')::numeric)::text;
+      pg_temp.u(p_variant), p_units[i], public.workspace_today(pg_temp.u(101)), 'EUR') ->> 'unit_price')::numeric)::text;
   end loop;
   return v_all;
 end
@@ -126,7 +126,7 @@ select is(pg_temp.example(pg_temp.form(304) || jsonb_build_object('components', 
 insert into public.item_compositions (id, workspace_id, item_id, revision, valid_from) values (pg_temp.u(701), pg_temp.u(101), pg_temp.u(304), 1, '2020-01-01');
 insert into public.item_composition_parts (workspace_id, composition_id, position, component_item_id, quantity, unit, waste_percent) values
   (pg_temp.u(101), pg_temp.u(701), 1, pg_temp.u(303), 3, 'carton', 10), (pg_temp.u(101), pg_temp.u(701), 2, pg_temp.u(301), 2, 'bottle', 0);
-select is((select string_agg(trim_scale(c.quantity)::text, ', ' order by c.item_id desc) from public.sold_components(pg_temp.u(304), null, 'piece', 1, current_date) c),
+select is((select string_agg(trim_scale(c.quantity)::text, ', ' order by c.item_id desc) from public.sold_components(pg_temp.u(304), null, 'piece', 1, public.workspace_today(pg_temp.u(101))) c),
   '1.1, 2', 'and the real sale takes the same');
 
 -- the money before VAT, and who sees it: a box of 12 is bought for 18.00
