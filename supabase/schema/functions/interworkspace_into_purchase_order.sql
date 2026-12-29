@@ -48,23 +48,24 @@ begin
         update public.purchase_order_lines l set quantity = (x.sale ->> 'quantity')::numeric, unit_price_cents = (x.sale ->> 'unit_price_cents')::bigint
          where l.id = v_line and (l.quantity, l.unit_price_cents) is distinct from ((x.sale ->> 'quantity')::numeric, (x.sale ->> 'unit_price_cents')::bigint);
       else
-        select f.item_id, u.known, left(public.interworkspace_line_text(x.sale, u.known), 500) as said, case when u.known then coalesce(x.sale #>> '{unit,code}', '') else '' end as unit,
+        select f.item_id, y.id as variant_id, u.known, left(public.interworkspace_line_text(x.sale, u.known), 500) as said, case when u.known then coalesce(x.sale #>> '{unit,code}', '') else '' end as unit,
                r.id as rate_id, r.percent into k
           from (select 1) one
           left join lateral public.interworkspace_line_item(p_order.buyer_workspace_id, v_supplier, p_order.items, x.sale) f on true
+          left join public.item_variants y on y.id = f.variant_id and y.item_id = f.item_id and y.active
           left join public.services s on s.id = f.item_id
           left join public.vat_rates r on r.id = s.vat_rate_id and r.active
          cross join lateral (select public.unit_is_pickable(p_order.buyer_workspace_id, x.sale #>> '{unit,code}', f.item_id)
                                 and public.unit_is_convertible(p_order.buyer_workspace_id, f.item_id, x.sale #>> '{unit,code}') as known) u;
         if x.purchase is null then
-          insert into public.purchase_order_lines (workspace_id, order_id, line_no, service_id, description, quantity, unit, unit_price_cents, vat_rate_percent, vat_rate_id)
-          values (v_order.workspace_id, v_order.id, v_next, k.item_id, k.said, (x.sale ->> 'quantity')::numeric, k.unit, (x.sale ->> 'unit_price_cents')::bigint, k.percent, k.rate_id)
+          insert into public.purchase_order_lines (workspace_id, order_id, line_no, service_id, description, quantity, unit, unit_price_cents, vat_rate_percent, vat_rate_id, variant_id)
+          values (v_order.workspace_id, v_order.id, v_next, k.item_id, k.said, (x.sale ->> 'quantity')::numeric, k.unit, (x.sale ->> 'unit_price_cents')::bigint, k.percent, k.rate_id, k.variant_id)
           returning id into v_line;
           v_first := coalesce(v_first, v_next);
           v_next := v_next + 1;
         else
           v_line := (x.purchase ->> 'id')::uuid;
-          update public.purchase_order_lines l set service_id = k.item_id, description = k.said, unit = k.unit, quantity = (x.sale ->> 'quantity')::numeric,
+          update public.purchase_order_lines l set service_id = k.item_id, variant_id = k.variant_id, description = k.said, unit = k.unit, quantity = (x.sale ->> 'quantity')::numeric,
               unit_price_cents = (x.sale ->> 'unit_price_cents')::bigint,
               vat_rate_id = case when k.rate_id is null then l.vat_rate_id else k.rate_id end, vat_rate_percent = coalesce(k.percent, l.vat_rate_percent)
            where l.id = v_line;
