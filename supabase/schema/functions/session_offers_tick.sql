@@ -12,6 +12,10 @@ declare
   v_rules jsonb;
   v_lapsed int := 0;
   v_called int := 0;
+  v_id uuid;
+  v_n int;
+  v_started timestamptz := clock_timestamp();
+  v_failures jsonb := '[]'::jsonb;
 begin
   for v_s in select s.* from public.sessions s
               where s.state = 'scheduled'
@@ -19,44 +23,60 @@ begin
                                                                       and b.offered_until <= now())
               order by s.id
   loop
-    perform 1 from public.sessions s where s.id = v_s.id for update;
-    for v_b in select * from public.session_bookings b
-                where b.session_id = v_s.id and b.state = 'offered' and b.offered_until <= now() for update
-    loop
-      update public.session_bookings
-         set state = 'cancelled', offered_until = null, cancelled_at = now(), cancelled_late = false
-       where id = v_b.id;
-      v_lapsed := v_lapsed + 1;
-      perform public.session_promote_first(v_s.workspace_id, v_s.id);
-    end loop;
+    v_id := v_s.id;
+    v_n := 0;
+    begin
+      perform 1 from public.sessions s where s.id = v_s.id for update;
+      for v_b in select * from public.session_bookings b
+                  where b.session_id = v_s.id and b.state = 'offered' and b.offered_until <= now() for update
+      loop
+        update public.session_bookings
+           set state = 'cancelled', offered_until = null, cancelled_at = now(), cancelled_late = false
+         where id = v_b.id;
+        v_n := v_n + 1;
+        perform public.session_promote_first(v_s.workspace_id, v_s.id);
+      end loop;
+      -- counted when the class is through: what an undone one counted is undone with it
+      v_lapsed := v_lapsed + v_n;
+    exception when others then
+      if public.maintenance_run_ends(sqlstate) then raise; end if;
+      v_failures := v_failures || public.maintenance_failure('session', v_id::text, sqlstate);
+    end;
   end loop;
   for v_s in select s.* from public.sessions s where s.state = 'scheduled' and s.starts_at > now() order by s.id
   loop
-    v_rules := public.session_booking_rules(v_s.workspace_id, v_s.service_id);
-    continue when (v_rules ->> 'min_participants')::int = 0
-               or now() < v_s.starts_at - make_interval(hours => (v_rules ->> 'min_check_hours')::int);
-    select * into v_s from public.sessions s where s.id = v_s.id for update;
-    continue when v_s.state <> 'scheduled'
-               or (select count(*) from public.session_bookings b where b.session_id = v_s.id
-                                                                       and b.state in ('booked', 'held', 'attended'))
-                  >= (v_rules ->> 'min_participants')::int;
-    update public.sessions set state = 'cancelled', state_reason = 'below_minimum' where id = v_s.id;
-    for v_b in select * from public.session_bookings b
-                where b.session_id = v_s.id and b.state <> 'cancelled' for update
-    loop
-      update public.session_bookings
-         set state = 'cancelled', waiting_position = null, offered_until = null, held_until = null,
-             cancelled_at = now(), cancelled_late = false
-       where id = v_b.id;
-      perform public.session_entitlement_give_back(v_s.workspace_id, v_b.id);
-      perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
-      if public.session_course_keeps_invoice(v_b.id) then
-        v_b.paid_kind := null;
-      end if;
-      perform public.session_notice(v_b, 'session_called_off', v_s.id::text);
-    end loop;
-    v_called := v_called + 1;
+    v_id := v_s.id;
+    begin
+      v_rules := public.session_booking_rules(v_s.workspace_id, v_s.service_id);
+      continue when (v_rules ->> 'min_participants')::int = 0
+                 or now() < v_s.starts_at - make_interval(hours => (v_rules ->> 'min_check_hours')::int);
+      select * into v_s from public.sessions s where s.id = v_s.id for update;
+      continue when v_s.state <> 'scheduled'
+                 or (select count(*) from public.session_bookings b where b.session_id = v_s.id
+                                                                         and b.state in ('booked', 'held', 'attended'))
+                    >= (v_rules ->> 'min_participants')::int;
+      update public.sessions set state = 'cancelled', state_reason = 'below_minimum' where id = v_s.id;
+      for v_b in select * from public.session_bookings b
+                  where b.session_id = v_s.id and b.state <> 'cancelled' for update
+      loop
+        update public.session_bookings
+           set state = 'cancelled', waiting_position = null, offered_until = null, held_until = null,
+               cancelled_at = now(), cancelled_late = false
+         where id = v_b.id;
+        perform public.session_entitlement_give_back(v_s.workspace_id, v_b.id);
+        perform public.session_enrolment_follow(v_b.enrolment_id, 'business');
+        if public.session_course_keeps_invoice(v_b.id) then
+          v_b.paid_kind := null;
+        end if;
+        perform public.session_notice(v_b, 'session_called_off', v_s.id::text);
+      end loop;
+      v_called := v_called + 1;
+    exception when others then
+      if public.maintenance_run_ends(sqlstate) then raise; end if;
+      v_failures := v_failures || public.maintenance_failure('session', v_id::text, sqlstate);
+    end;
   end loop;
+  perform public.maintenance_run_keep('session-offers', v_started, v_lapsed + v_called, v_failures);
   return jsonb_build_object('offers_lapsed', v_lapsed, 'sessions_called_off', v_called);
 end;
 $function$
