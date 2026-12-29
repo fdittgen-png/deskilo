@@ -72,7 +72,7 @@ void main() {
       final candidate = find.byWidgetPredicate((w) => w.key is ValueKey<String> && (w.key! as ValueKey<String>).value.startsWith('stock-item-candidate-'));
       expect(candidate, findsWidgets, reason: 'the business has services that are not items yet');
       await _tap(tester, candidate.first);
-      await _tap(tester, find.byKey(const ValueKey('stock-item-save')));
+      await _tap(tester, find.byKey(const ValueKey('stock-new-item-save')));
       final added = (await kept()).difference(before);
       expect(added, hasLength(1), reason: 'the service is an item now');
       expect(

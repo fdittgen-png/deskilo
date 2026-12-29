@@ -27,12 +27,12 @@ String? businessRestRefusalText(AppLocalizations l10n, Object error) {
     DkCode.dkr27 when details.contains('"same_server"') => l10n.refusalMoveSameServer,
     DkCode.dkr27 when details.contains('"place_taken"') => l10n.refusalMovePlaceTaken,
     DkCode.dkr27 when details.contains('"released"') => l10n.refusalMoveReleased,
-    _ => _moveCodeText(l10n, error, details),
+    final code => moveCodeRefusalText(l10n, code, details),
   };
 }
 
 /// The sentence of a refused code of a move, on the old server that shows it and on the new one that asks for it.
-String? _moveCodeText(AppLocalizations l10n, Object error, String details) => switch (serverErrorCode(error)) {
+String? moveCodeRefusalText(AppLocalizations l10n, String? code, String details) => switch (code) {
     DkCode.dkr28 => l10n.refusalMoveCodeUnknown,
     DkCode.dkr29 when details.contains('"taken"') => l10n.refusalMoveCodeTaken(_dayOf(l10n, details)),
     DkCode.dkr29 => l10n.refusalMoveCodeUsed(_dayOf(l10n, details)),

@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/failure/app_failure.dart';
 import '../../../../core/help/help_anchors_money.dart';
 import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/app_format.dart';
@@ -9,11 +10,15 @@ import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/realtime/saved_to.dart';
 import '../../../../core/ui/form_commit_controls.dart';
+import '../../application/counterpart_commands.dart';
 import '../../domain/counterpart.dart';
 import '../../providers/counterpart_providers.dart';
 import '../orders/counterpart_answer.dart';
+import '../orders/link_limit_sheet.dart';
+import '../orders/link_limit_words.dart';
 import '../screens/money_view_data.dart';
 import 'billing_party_link_texts.dart';
+import 'link_limit_seen_button.dart';
 
 /// The switch at a confirmed link: what the linked business sends about orders is taken over by itself. Shown to
 /// whoever writes these orders. Where linked orders are switched off it shows only while it is on, to switch it off.
@@ -40,7 +45,15 @@ class LinkAutoAcceptRow extends ConsumerWidget {
   final LinkAutoAccept? auto;
 
   /// Saves [on] and reads the links again; what was refused, in words, or null when it is saved.
-  Future<String?> _save(BuildContext context, WidgetRef ref, {required bool on}) async {
+  Future<String?> _save(BuildContext context, WidgetRef ref, {required bool on}) =>
+      _run(context, ref, (commands) => commands.setAutoAccept(workspaceId, linkId, on: on));
+
+  /// Runs [command] and reads the links again; what was refused, in words, or null when it is done.
+  Future<String?> _run(
+    BuildContext context,
+    WidgetRef ref,
+    Future<CommandOutcome<Object?>> Function(CounterpartCommands commands) command,
+  ) async {
     final l10n = context.l10n;
     final saves = SavedTables(ref, [
       switch (side) {
@@ -48,7 +61,7 @@ class LinkAutoAcceptRow extends ConsumerWidget {
         CounterpartSide.buyer => 'party_links',
       },
     ]);
-    final outcome = await ref.read(counterpartCommandProvider).setAutoAccept(workspaceId, linkId, on: on);
+    final outcome = await command(ref.read(counterpartCommandProvider));
     // after a refusal too: the link may have ended
     await saves.readAgain();
     return counterpartSaid(l10n, outcome);
@@ -64,7 +77,7 @@ class LinkAutoAcceptRow extends ConsumerWidget {
     };
     if (!may || (!exchanges && on == null)) return const SizedBox.shrink();
     final name = filmedName(ref, subjectId, business);
-    return Row(
+    final switchRow = Row(
       children: [
         Expanded(
           child: AppCommitSwitchRow(
@@ -81,6 +94,38 @@ class LinkAutoAcceptRow extends ConsumerWidget {
         HelpDot(l10n.linkAutoAccept(name), anchor: MoneyHelpAnchor.moneyOrdersAutomatic),
       ],
     );
+    if (on == null) return switchRow;
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [switchRow, ..._limit(context, ref, on.limit, notice: on.notice)]);
+  }
+
+  /// Up to where changes are taken over and the way to set it, below the switch while it is on. With [notice] it says first
+  /// that changes ask since the limit came, until somebody confirms that or sets a limit.
+  List<Widget> _limit(BuildContext context, WidgetRef ref, LinkAutoLimit limit, {required bool notice}) {
+    final l10n = context.l10n;
+    return [
+      if (notice) Text(l10n.linkAutoLimitNotice(appFormatOf(context).ratePercent(0)), key: const ValueKey('link-limit-notice')),
+      Text(
+        limit.isEmpty ? l10n.linkAutoLimitNone : l10n.linkAutoLimitSome(linkLimitWords(l10n, appFormatOf(context), limit)),
+        key: const ValueKey('link-limit'),
+      ),
+      Wrap(
+        children: [
+          TextButton(
+            key: const ValueKey('link-limit-set'),
+            onPressed: () => askLinkLimit(
+              context,
+              limit: limit,
+              save: (next) => _run(context, ref, (commands) => commands.setAutoLimit(workspaceId, linkId, next)),
+            ),
+            child: Text(l10n.linkAutoLimitSet),
+          ),
+          if (notice)
+            LinkLimitSeenButton(
+              onConfirm: () => _run(context, ref, (commands) => commands.confirmAutoLimit(workspaceId, linkId)),
+            ),
+        ],
+      ),
+    ];
   }
 
   /// Since when it is [on], and by whom where that person is still known.

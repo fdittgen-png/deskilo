@@ -3797,6 +3797,12 @@ abstract class AppLocalizations {
   /// **'Yours'**
   String get attentionKindYours;
 
+  /// Line of What needs you: since the limit came, changes of orders with this linked business ask; the line opens the record where the limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up to where changes from {business} are taken over by themselves'**
+  String attentionLinkLimit(String business);
+
   /// Line of What needs you: one delivered credit note (number: a reference; amount: arrives formatted)
   ///
   /// In en, this message translates to:
@@ -16165,6 +16171,30 @@ abstract class AppLocalizations {
   /// **'This server cannot let a business go yet. Its operator has to update it first.'**
   String get businessMoveUnknownHere;
 
+  /// The button that copies the own code.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy the code'**
+  String get businessMovedCodeCopy;
+
+  /// Asking for the own code failed for another reason than a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'The code could not be read. Check your connection and try again.'**
+  String get businessMovedCodeFailed;
+
+  /// Under the own code: what to do with it. page is the name of the page on the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'With this code the new server knows that it is you. Sign in there, open \"{page}\" and type it.'**
+  String businessMovedCodeMeans(String page);
+
+  /// The button on the old server that asks for the own code.
+  ///
+  /// In en, this message translates to:
+  /// **'Show my code'**
+  String get businessMovedCodeShow;
+
   /// The button that copies the address of the new server.
   ///
   /// In en, this message translates to:
@@ -16176,6 +16206,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get my data'**
   String get businessMovedData;
+
+  /// The button that opens the new server of a moved business.
+  ///
+  /// In en, this message translates to:
+  /// **'Go there'**
+  String get businessMovedGo;
+
+  /// The new server did not answer.
+  ///
+  /// In en, this message translates to:
+  /// **'No DesKilo server answers at {address}. Check your connection and try again.'**
+  String businessMovedGoNoAnswer(String address);
+
+  /// The address answers as another installation than the one the business went to.
+  ///
+  /// In en, this message translates to:
+  /// **'At {address} another server answers than the one your business went to. Do not sign in there. Ask the owner of the business.'**
+  String businessMovedGoOther(String address);
 
   /// The button that goes on into the business that has moved; it can only be read.
   ///
@@ -16195,7 +16243,7 @@ abstract class AppLocalizations {
   /// **'This business has not moved.'**
   String get businessMovedNot;
 
-  /// How a member goes on: there is no button that opens the new server yet.
+  /// How a member goes on: with the button that opens the new server, or by hand with the address.
   ///
   /// In en, this message translates to:
   /// **'To go on with the business, sign in on the new server with its address.'**
@@ -20980,6 +21028,12 @@ abstract class AppLocalizations {
   /// **'Taken over by itself.'**
   String get counterpartTakenByItself;
 
+  /// On an order: the last change was within the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken over by itself, within your limit of {limit}.'**
+  String counterpartTakenWithin(String limit);
+
   /// the card of an order shared with a linked business, on its quote, sales order or purchase order
   ///
   /// In en, this message translates to:
@@ -21039,6 +21093,93 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Wanted on {now}, was {before}'**
   String counterpartWantedChanged(String now, String before);
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'The currency is another one. That always asks you.'**
+  String get counterpartWhyCurrency;
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is no longer on the order. That always asks you.'**
+  String counterpartWhyLineGone(String line);
+
+  /// Why a change asks.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is a new line. That always asks you.'**
+  String counterpartWhyLineNew(String line);
+
+  /// Why a change asks: no limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'You have set no limit, so every change asks you.'**
+  String get counterpartWhyNoLimit;
+
+  /// Why a change asks: the price of one line.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyPrice(String line, String was, String now, String limit);
+
+  /// Why a change asks: what the new price of one line comes to, in money. The amounts arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The price of {line} goes from {was} to {now}. For the quantity first sent, that comes to more than the {limit} you take over by yourself.'**
+  String counterpartWhyPriceCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
+  /// Why a change asks: the quantity of one line.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {line} goes from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyQuantity(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
+  /// Why a change asks: what the new quantity of one line comes to, in money. The amounts arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'The quantity of {line} goes from {was} to {now}. At the price first sent, that comes to more than the {limit} you take over by yourself.'**
+  String counterpartWhyQuantityCost(
+    String line,
+    String was,
+    String now,
+    String limit,
+  );
+
+  /// Why a change asks: another item, variant or unit.
+  ///
+  /// In en, this message translates to:
+  /// **'{line} is another item, variant or unit than before. That always asks you.'**
+  String counterpartWhyThing(String line);
+
+  /// Why a change asks: the total.
+  ///
+  /// In en, this message translates to:
+  /// **'The total falls from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyTotalDown(String was, String now, String limit);
+
+  /// Why a change asks: the total.
+  ///
+  /// In en, this message translates to:
+  /// **'The total rises from {was} to {now}. That is more than the {limit} you take over by yourself.'**
+  String counterpartWhyTotalUp(String was, String now, String limit);
+
+  /// Why a change asks: it cannot be measured.
+  ///
+  /// In en, this message translates to:
+  /// **'Something changed that no limit measures. That always asks you.'**
+  String get counterpartWhyUnknown;
 
   /// a change a business asks of an order it shares with a linked business, and who reads the reason of a cancellation
   ///
@@ -50107,12 +50248,6 @@ abstract class AppLocalizations {
   /// **'No group'**
   String get itemGroupAssignNone;
 
-  /// #4361 G12 item groups: itemGroupAssignTitle
-  ///
-  /// In en, this message translates to:
-  /// **'Group of {item}'**
-  String itemGroupAssignTitle(String item);
-
   /// #4361 G12 item groups: itemGroupClose
   ///
   /// In en, this message translates to:
@@ -50237,24 +50372,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Minimum age for a sale'**
   String get itemGroupMinAge;
-
-  /// #4361 G12 item groups: itemGroupMove
-  ///
-  /// In en, this message translates to:
-  /// **'Move'**
-  String get itemGroupMove;
-
-  /// #4361 G12 item groups: itemGroupMoveReaches
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, one{Moving it changes 1 setting.} other{Moving it changes {count} settings.}}'**
-  String itemGroupMoveReaches(int count);
-
-  /// #4361 G12 item groups: itemGroupMoved
-  ///
-  /// In en, this message translates to:
-  /// **'The item is in its new group.'**
-  String get itemGroupMoved;
 
   /// #4361 G12 item groups: itemGroupName
   ///
@@ -50548,6 +50665,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the group’s value'**
   String get itemGroupUseGroup;
+
+  /// Title of the sheet with the settings an item takes from its group and its form has no field for; the item is its name
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group values of {item}'**
+  String itemGroupValuesTitle(String item);
 
   /// #4361 G12 item groups: itemGroupYes
   ///
@@ -54762,7 +54885,7 @@ abstract class AppLocalizations {
   /// the switch at a link: what the linked business sends about orders is taken over by itself
   ///
   /// In en, this message translates to:
-  /// **'Off at first. When it is on, an order from {business} or a change to one is accepted without anyone pressing a button. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.'**
+  /// **'Off at first. When it is on, an order from {business} is accepted without anyone pressing a button, and so is a change to one within the limit you set. You are asked about every other change. A quote always waits for a person. Nothing is confirmed by itself. What cannot be taken over waits for you.'**
   String linkAutoAcceptHint(String business);
 
   /// the switch at a link: what the linked business sends about orders is taken over by itself
@@ -54782,6 +54905,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'On since {date}, switched on by {person}.'**
   String linkAutoAcceptSinceBy(String date, String person);
+
+  /// Field for the amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to which amount'**
+  String get linkAutoLimitAmountField;
+
+  /// Two limits that both count: a percent and an amount, both arrive formatted.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent} and {amount}'**
+  String linkAutoLimitBoth(String percent, String amount);
+
+  /// How the limit is measured, above its two fields.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured against the order as it was first sent, up and down. The percent counts for the total and for the quantity and price of every line. The amount counts for the total and, line by line, for what a new price and a new quantity cost or save. Leave both empty to be asked about every change. Another currency, item, variant or unit, and a line that comes or goes, always ask you.'**
+  String get linkAutoLimitMeasure;
+
+  /// Below the switch: no limit is set.
+  ///
+  /// In en, this message translates to:
+  /// **'No limit is set: every change of a line or a price asks you.'**
+  String get linkAutoLimitNone;
+
+  /// Shown until confirmed on a link that was switched on before the limit existed.
+  ///
+  /// In en, this message translates to:
+  /// **'New: changes to linked orders ask you now, because the limit starts at {limit}. Here you set what is taken over by itself.'**
+  String linkAutoLimitNotice(String limit);
+
+  /// Field for the percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to how many percent'**
+  String get linkAutoLimitPercentField;
+
+  /// Under the field for the percent.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a percent between 0 and 100 with at most one decimal.'**
+  String get linkAutoLimitPercentWrong;
+
+  /// Confirms the notice about the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Understood'**
+  String get linkAutoLimitSeen;
+
+  /// Button and title of the form for the limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the limit'**
+  String get linkAutoLimitSet;
+
+  /// Below the switch: up to which limit a change is taken over.
+  ///
+  /// In en, this message translates to:
+  /// **'A change of up to {limit} is taken over by itself. A larger one asks you.'**
+  String linkAutoLimitSome(String limit);
 
   /// Snack: a link to a web page, an e-mail or a telephone number was not opened by the system
   ///
@@ -60171,6 +60354,72 @@ abstract class AppLocalizations {
   /// **'Badges'**
   String get memberBadgesTooltip;
 
+  /// The button that sends the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get memberBeforeConfirm;
+
+  /// The code was right.
+  ///
+  /// In en, this message translates to:
+  /// **'It is confirmed: you are a member of {name} again.'**
+  String memberBeforeConfirmed(String name);
+
+  /// Sending the code or opening the business failed, for another reason than a refusal.
+  ///
+  /// In en, this message translates to:
+  /// **'That did not work. Check your connection and try again; you can use the same code.'**
+  String get memberBeforeFailed;
+
+  /// The field for the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Code of the old server'**
+  String get memberBeforeField;
+
+  /// Under the field: how exactly the code has to be typed.
+  ///
+  /// In en, this message translates to:
+  /// **'Spaces, hyphens, small and large letters do not matter.'**
+  String get memberBeforeHelp;
+
+  /// What the page is for. button is the name of the button on the old server.
+  ///
+  /// In en, this message translates to:
+  /// **'Your business came here from another server. Open the business there, press \"{button}\" and type the code here.'**
+  String memberBeforeIntro(String button);
+
+  /// The field was left empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Type the code first.'**
+  String get memberBeforeMissing;
+
+  /// The button that opens the business.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get memberBeforeOpen;
+
+  /// The page on the new server on which a person confirms with the code of the old one, and the way to it.
+  ///
+  /// In en, this message translates to:
+  /// **'I was a member before'**
+  String get memberBeforeTitle;
+
+  /// After a wrong code: how the wrong ones are counted.
+  ///
+  /// In en, this message translates to:
+  /// **'After ten wrong codes in an hour you have to wait an hour.'**
+  String get memberBeforeTries;
+
+  /// Added when the person was still waiting for admission before the move.
+  ///
+  /// In en, this message translates to:
+  /// **'The business still has to admit you. Until then you wait here as you did before the move.'**
+  String get memberBeforeWaits;
+
   /// #3618 members at the desk: bookings tab empty
   ///
   /// In en, this message translates to:
@@ -62186,6 +62435,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{free}/{total}'**
   String monthFreeCount(int free, int total);
+
+  /// A person who confirmed with the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date}'**
+  String movePeopleCode(String date);
+
+  /// How many of the people of the business have come with the code of the old server. The owner is not counted.
+  ///
+  /// In en, this message translates to:
+  /// **'{came, plural, one{{came}} other{{came}}} of {all, plural, one{{all} person} other{{all} people}} came with their code'**
+  String movePeopleCount(int came, int all);
+
+  /// Beside the count: how many took their place without a code.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} person} other{{count} people}} without a code'**
+  String movePeopleCountWithout(int count);
+
+  /// A person of whom no name is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a name'**
+  String get movePeopleNameless;
+
+  /// The search found nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody has this name.'**
+  String get movePeopleNone;
+
+  /// A paused member who has not confirmed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not come yet. The membership is paused, so the old server shows no code.'**
+  String get movePeoplePaused;
+
+  /// The search field of the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get movePeopleSearch;
+
+  /// Heading of the list of the owner on the new server.
+  ///
+  /// In en, this message translates to:
+  /// **'Who has come'**
+  String get movePeopleTitle;
+
+  /// A person who has not confirmed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Has not come yet'**
+  String get movePeopleWaiting;
+
+  /// A person who took the place without the code of the old server.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code'**
+  String movePeopleWithout(String date);
+
+  /// The same, in the live room and in the test room.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in both rooms'**
+  String movePeopleWithoutBoth(String date);
+
+  /// The same, where only the record of the live room was taken so.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in the live room'**
+  String movePeopleWithoutLive(String date);
+
+  /// Explains what it means that somebody came without a code.
+  ///
+  /// In en, this message translates to:
+  /// **'Without a code, nothing proves that it is the same person as on the old server. Ask them.'**
+  String get movePeopleWithoutMeans;
+
+  /// The same, where only the record of the test room was taken so.
+  ///
+  /// In en, this message translates to:
+  /// **'Came on {date} without a code, in the test room'**
+  String movePeopleWithoutTest(String date);
 
   /// In movedValueSentence: whether the item is active.
   ///
@@ -106095,12 +106428,6 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Stock settings of {item}'**
-  String stockEditItemTitle(String item);
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
   /// **'Your role may look at the stock but not change it.'**
   String get stockEditNoRight;
 
@@ -106152,12 +106479,6 @@ abstract class AppLocalizations {
   /// **'This changed since you opened it. Close it and open it again.'**
   String get stockEditStale;
 
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Kept in stock'**
-  String get stockEditStockable;
-
   /// #4169 the stock editors: a label of the lots and expiry tracking
   ///
   /// In en, this message translates to:
@@ -106182,23 +106503,11 @@ abstract class AppLocalizations {
   /// **'Not tracked'**
   String get stockEditTrackingNone;
 
-  /// #4546 the empty unit picker of an item of a group: the group's unit
-  ///
-  /// In en, this message translates to:
-  /// **'Group: {unit}'**
-  String stockEditUnitGroup(String unit);
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package unit'**
   String get stockEditUnitName;
-
-  /// The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock
-  ///
-  /// In en, this message translates to:
-  /// **'None: the unit of the stock'**
-  String get stockEditUnitNone;
 
   /// #4479 the price of one of an item's units
   ///
@@ -106218,23 +106527,11 @@ abstract class AppLocalizations {
   /// **'A package holds a number of inventory units; a third of a litre is 1 divided by 3.'**
   String get stockEditUnitsHint;
 
-  /// The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
-  ///
-  /// In en, this message translates to:
-  /// **'The item was saved, but its units were not changed.'**
-  String get stockEditUnitsNotSaved;
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package units'**
   String get stockEditUnitsTitle;
-
-  /// The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group
-  ///
-  /// In en, this message translates to:
-  /// **'Use the group\'s'**
-  String get stockEditUseGroupUnit;
 
   /// #4161 empty stock, no filter
   ///
@@ -106494,17 +106791,17 @@ abstract class AppLocalizations {
   /// **'Change group'**
   String get stockItemEditGroup;
 
+  /// Button on the group card of an item's page: opens the sheet with its tag, its label format and what else its group gives
+  ///
+  /// In en, this message translates to:
+  /// **'Label and group values'**
+  String get stockItemEditGroupValues;
+
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
   ///
   /// In en, this message translates to:
   /// **'Change home place'**
   String get stockItemEditHome;
-
-  /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit units, codes and tracking'**
-  String get stockItemEditSettings;
 
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
   ///
@@ -106517,12 +106814,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Edit tags'**
   String get stockItemEditTags;
-
-  /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit variants'**
-  String get stockItemEditVariants;
 
   /// #4480 the page of one stock item: the label above one of its facts
   ///
@@ -106755,6 +107046,12 @@ abstract class AppLocalizations {
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
+  /// **'purchase unit'**
+  String get stockItemPartPurchaseUnit;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
   /// **'sale unit'**
   String get stockItemPartSaleUnit;
 
@@ -106824,12 +107121,6 @@ abstract class AppLocalizations {
   /// **'See every place'**
   String get stockItemSeeWhere;
 
-  /// Under the switch "I sell this" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price
-  ///
-  /// In en, this message translates to:
-  /// **'Switch it on in the details of the item, where its price is asked for.'**
-  String get stockItemSellInDetails;
-
   /// Under how the goods of an item are told apart (lots, expiry), which can no longer be changed; {date} is the day of the first movement of its stock
   ///
   /// In en, this message translates to:
@@ -106841,6 +107132,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock has moved since {date}, so the unit stays.'**
   String stockItemUnitStays(String date);
+
+  /// Page of an item: the button of a use that opens the form at that use
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get stockItemUseChange;
 
   /// A use of an item: it is made of components.
   ///
@@ -106859,6 +107156,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It has batches or a best-before date'**
   String get stockItemUseLots;
+
+  /// Page of an item: no reorder point is set for it
+  ///
+  /// In en, this message translates to:
+  /// **'No reorder point'**
+  String get stockItemUseNoReorder;
 
   /// Under a use that was switched off: what the save does.
   ///
@@ -106890,11 +107193,23 @@ abstract class AppLocalizations {
   /// **'When you save, its sizes and colours are removed. One that has stock cannot be removed.'**
   String get stockItemUseOffVariants;
 
+  /// Page of an item: how much a pack holds, e.g. 1 box = 6 piece
+  ///
+  /// In en, this message translates to:
+  /// **'1 {unit} = {factor} {base}'**
+  String stockItemUsePackHolds(String unit, String factor, String base);
+
   /// A use of an item: it comes in packs, each with its number of pieces and its code.
   ///
   /// In en, this message translates to:
   /// **'In boxes or packs'**
   String get stockItemUsePacks;
+
+  /// Page of an item: how many sizes or colours it has
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 size or colour} other{{count} sizes or colours}}'**
+  String stockItemUseVariantCount(int count);
 
   /// A use of an item: it comes in variants.
   ///
@@ -110120,12 +110435,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add a dimension, such as colour or size, first.'**
   String get stockVariantsNoDimensions;
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Variants of {item}'**
-  String stockVariantsTitle(String item);
 
   /// #4161 when a movement happened
   ///

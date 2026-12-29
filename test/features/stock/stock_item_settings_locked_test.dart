@@ -2,6 +2,8 @@
 //
 // What the stock settings of an item show and do not let anybody change: the tracking once stock has moved, with since
 // when, and "I sell this" while the item is not sold, with the way to where its price is asked for.
+import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/presentation/stock_items_screen.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
@@ -37,7 +39,7 @@ Future<void> _open(WidgetTester tester, StockItemConfig wine) async {
     router: stockItemsRouter(list: const StockItemsScreen()),
     size: const Size(390, 844),
     overrides: [
-      ...standardTestOverrides(),
+      ...standardTestOverrides(money: DemoMoney()..services.add(const ServiceItem(id: 'i-Wine', workspaceId: 'ws-1', name: 'Wine', priceCents: 1250, active: true))),
       stockQueriesProvider.overrideWithValue(FakeItemQueries()),
       stockConfigCommandsProvider.overrideWithValue(_Wine(wine)),
       stockRegistryProvider.overrideWithValue(FakeItemRegistry()),
@@ -48,12 +50,26 @@ Future<void> _open(WidgetTester tester, StockItemConfig wine) async {
   );
   await settleStock(tester);
   await openStockItem(tester, 'i-Wine');
-  await tapItemAction(tester, 'stock-edit-item-i-Wine');
+  await tapItemAction(tester, 'stock-item-change-lots');
 }
 
 void main() {
-  testWidgets('once stock has moved the tracking is shown, cannot be changed, and says since when', (tester) async {
+  testWidgets('once stock has moved an item without batches says why none can be followed, and since when', (tester) async {
     await _open(tester, FakeItemConfig.wine.withMovedSince(DateTime.utc(2026, 12, 3, 9)));
+    final lots = find.byKey(const ValueKey('stock-item-use-lots'));
+    await tester.ensureVisible(lots);
+    expect(tester.widget<SwitchListTile>(lots).onChanged, isNull);
+    expect(find.text(_en.stockItemTrackingStays('Dec 3, 2026')), findsOneWidget);
+  });
+
+  testWidgets('once stock has moved the way it is followed is shown, cannot be changed, and says since when', (tester) async {
+    await _open(
+      tester,
+      StockItemConfig(
+        itemId: 'i-Wine', revision: 4, stockable: true, purchasable: true, sellable: true, inventoryUnit: 'l', tracking: 'lot',
+        shelfLifeDays: null, units: const [], codes: const [], movedSince: DateTime.utc(2026, 12, 3, 9),
+      ),
+    );
     final tracking = find.byKey(const ValueKey('stock-item-tracking'));
     await tester.ensureVisible(tracking);
     expect(tester.widget<SegmentedButton<String>>(tracking).onSelectionChanged, isNull);
@@ -62,20 +78,11 @@ void main() {
 
   testWidgets('before the first movement the tracking can be chosen', (tester) async {
     await _open(tester, FakeItemConfig.wine);
+    final lots = find.byKey(const ValueKey('stock-item-use-lots'));
+    await tester.ensureVisible(lots);
+    await tester.tap(lots);
+    await settleStock(tester);
     final tracking = find.byKey(const ValueKey('stock-item-tracking'));
     expect(tester.widget<SegmentedButton<String>>(tracking).onSelectionChanged, isNotNull);
-  });
-
-  testWidgets('an item that is not sold is put on sale in its details, and the switch here says so', (tester) async {
-    await _open(
-      tester,
-      const StockItemConfig(
-        itemId: 'i-Wine', revision: 4, stockable: true, purchasable: true, sellable: false, inventoryUnit: 'l', tracking: 'none',
-        shelfLifeDays: null, units: [], codes: [],
-      ),
-    );
-    final sold = find.byKey(const ValueKey('stock-item-sellable'));
-    expect(tester.widget<SwitchListTile>(sold).onChanged, isNull);
-    expect(find.descendant(of: sold, matching: find.text(_en.stockItemSellInDetails)), findsOneWidget);
   });
 }

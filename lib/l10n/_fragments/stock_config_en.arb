@@ -1,18 +1,5 @@
 {
   "@@locale": "en",
-  "stockEditItemTitle": "Stock settings of {item}",
-  "@stockEditItemTitle": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    },
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditStockable": "Kept in stock",
-  "@stockEditStockable": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditPurchasable": "I buy this",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
@@ -261,15 +248,6 @@
   "@stockReasonOther": {
     "description": "#4169 the stock editors: a text under a field the server refused"
   },
-  "stockVariantsTitle": "Variants of {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
-  },
   "stockVariantsHint": "A variant is one value of each dimension, such as red and size M. Stock is kept per variant.",
   "@stockVariantsHint": {
     "description": "#4169 the stock editors: a label or message"
@@ -474,10 +452,6 @@
   "stockReasonPackageUnit": "A packaging unit has no general conversion: its factor is set on the item.",
   "@stockReasonPackageUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"
-  },
-  "stockEditUnitsNotSaved": "The item was saved, but its units were not changed.",
-  "@stockEditUnitsNotSaved": {
-    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "stockPlaceKindOther": "Another kind of place",
   "@stockPlaceKindOther": {

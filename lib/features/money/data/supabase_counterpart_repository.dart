@@ -193,4 +193,23 @@ class SupabaseCounterpartRepository implements CounterpartRepository {
     );
     return LinkAutoAccept.of(JsonReader.of(answer, context: fn));
   }
+
+  @override
+  Future<void> setAutoLimit(String workspaceId, String linkId, LinkAutoLimit limit, {required String requestId}) =>
+      _client.rpc<Object?>(
+        'set_counterpart_limit_v1',
+        params: {
+          'p_workspace_id': workspaceId,
+          'p_link_id': linkId,
+          'p_percent': limit.percent,
+          'p_cents': limit.cents,
+          'p_request_id': requestId,
+        },
+      );
+
+  @override
+  Future<void> confirmAutoLimit(String workspaceId, String linkId, {required String requestId}) => _client.rpc<Object?>(
+    'confirm_counterpart_limit_v1',
+    params: {'p_workspace_id': workspaceId, 'p_link_id': linkId, 'p_request_id': requestId},
+  );
 }

@@ -213,7 +213,7 @@ const List<RouteRule> routeRules = [
   RouteRule('/help/support-bundle', RouteClass.publicEntry, measure: PageMeasure.reading),
   RouteRule('/server/new-instance/first-start', RouteClass.operator, measure: PageMeasure.reading),
   RouteRule('/onboarding', RouteClass.nativeAccount, measure: PageMeasure.reading),
-  RouteRule('/scan-join', RouteClass.nativeAccount, measure: PageMeasure.reading),
+  RouteRule('/scan-join', RouteClass.nativeAccount, measure: PageMeasure.reading), RouteRule('/member-before', RouteClass.nativeAccount, measure: PageMeasure.form),
   RouteRule('/mcp/confirm/:id', RouteClass.nativeAccount),
   RouteRule('/oauth/consent', RouteClass.nativeAccount),
   RouteRule('/assistants', RouteClass.nativeAccount),

@@ -41,6 +41,22 @@ class _Server implements CounterpartRepository {
   final bool loses;
   PostgrestException? refusal;
 
+  /// The limits that were sent, in order.
+  final List<LinkAutoLimit> limits = [];
+
+  @override
+  Future<void> setAutoLimit(String workspaceId, String linkId, LinkAutoLimit limit, {required String requestId}) async {
+    limits.add(limit);
+    if (refusal case final refused?) throw refused;
+    auto = LinkAutoAccept(since: auto!.since, by: auto!.by, limit: limit);
+  }
+
+  @override
+  Future<void> confirmAutoLimit(String workspaceId, String linkId, {required String requestId}) async {
+    if (refusal case final refused?) throw refused;
+    auto = LinkAutoAccept(since: auto!.since, by: auto!.by, limit: auto!.limit);
+  }
+
   /// What was asked, in order.
   final List<({String link, bool on, String request})> asked = [];
 
@@ -231,6 +247,67 @@ void main() {
     await _press(tester);
     expect(server.asked.single.on, isFalse);
     expect(_row, findsNothing);
+  });
+
+  /// Opens the form of the limit, types [percent] and [amount] and saves.
+  Future<void> limitTo(WidgetTester tester, String percent, String amount) async {
+    await tester.ensureVisible(_key('link-limit-set'));
+    await tester.tap(_key('link-limit-set'));
+    await _settle(tester);
+    await tester.enterText(_key('link-limit-percent'), percent);
+    await tester.enterText(_key('link-limit-amount'), amount);
+    await tester.tap(_key('link-limit-save'));
+    await _settle(tester);
+  }
+
+  for (final (percent, amount, limit) in [
+    ('2.5', '', const LinkAutoLimit(percentTenths: 25)),
+    ('', '50', const LinkAutoLimit(cents: 5000)),
+    ('5', '50.25', const LinkAutoLimit(percentTenths: 50, cents: 5025)),
+    ('', '', const LinkAutoLimit()),
+  ]) {
+    testWidgets('the limit "$percent" percent and "$amount" is saved and said below the switch', (tester) async {
+      final server = _Server(auto: LinkAutoAccept(since: DateTime(2026, 12, 26), limit: const LinkAutoLimit(percentTenths: 70)));
+      await _open(tester, server);
+      await limitTo(tester, percent, amount);
+      expect((server.limits.single.percentTenths, server.limits.single.cents), (limit.percentTenths, limit.cents));
+      expect(_key('link-limit-save'), findsNothing);
+      expect(tester.widget<Text>(_key('link-limit')).data, limit.isEmpty ? _en.linkAutoLimitNone : isNot(contains('7%')));
+    });
+  }
+
+  testWidgets('a percent that is none is said at its field and nothing is sent', (tester) async {
+    final server = _Server(auto: LinkAutoAccept(since: DateTime(2026, 12, 26)));
+    await _open(tester, server);
+    await limitTo(tester, '2.55', '');
+    expect(find.text(_en.linkAutoLimitPercentWrong), findsWidgets);
+    expect(server.limits, isEmpty);
+  });
+
+  testWidgets('a limit the server refuses is said and the form stays', (tester) async {
+    final server = _Server(auto: LinkAutoAccept(since: DateTime(2026, 12, 26)))
+      ..refusal = const PostgrestException(message: 'no', code: DkCode.dkq22, details: 'no_link');
+    await _open(tester, server);
+    await limitTo(tester, '5', '');
+    expect(find.text(_en.linkedOrderRefusedNoLink), findsOneWidget);
+    expect(_key('link-limit-save'), findsOneWidget);
+  });
+
+  testWidgets('the notice of a link of before stays until it is confirmed', (tester) async {
+    final server = _Server(
+      auto: LinkAutoAccept(since: DateTime(2026, 12, 26), limit: const LinkAutoLimit(percentTenths: 0), notice: true),
+    )..refusal = const PostgrestException(message: 'no', code: DkCode.dkn01);
+    await _open(tester, server);
+    await tester.ensureVisible(_key('link-limit-seen'));
+    await tester.tap(_key('link-limit-seen'));
+    await _settle(tester);
+    expect(_key('link-limit-notice'), findsOneWidget);
+    expect(_key('link-limit-seen-refused'), findsOneWidget, reason: 'why it is refused stands at the button');
+    server.refusal = null;
+    await tester.tap(_key('link-limit-seen'));
+    await _settle(tester);
+    expect((_key('link-limit-notice').evaluate().length, _key('link-limit-seen').evaluate().length), (0, 0));
+    expect(server.auto?.limit.percentTenths, 0, reason: 'the limit stays');
   });
 
   testWidgets('a refusal is said and the switch goes back', (tester) async {

@@ -4654,19 +4654,22 @@ Eine Änderung wurde abgelehnt, oder eines der beiden Dokumente konnte sie nicht
 
 **Zielgruppe:** Administrator:in · Inhaber
 
-Sie nehmen ohnehin jede Bestellung und jede Änderung eines verbundenen Betriebs an. Ein Schalter an der Verknüpfung erledigt das, ohne dass jemand eine Taste drückt.
+Sie nehmen die Bestellungen und die kleinen Änderungen eines verbundenen Betriebs ohnehin an. Ein Schalter an der Verknüpfung erledigt das, ohne dass jemand eine Taste drückt, bis zu der Grenze, die Sie festlegen.
 
 **Schritte**
 
 1. Öffnen Sie den Kunden oder den Lieferanten und wählen Sie **Verwalten** unter **Verknüpftes Unternehmen**.
 2. Schalten Sie **Von selbst übernehmen, was … zu Bestellungen sendet** ein. Darunter steht, seit wann es eingeschaltet ist und von wem.
-3. Schalten Sie es an derselben Stelle aus, wann immer Sie möchten.
+3. Wählen Sie **Grenze festlegen** und geben Sie an, bis zu wie viel Prozent, bis zu welchem Betrag oder beides. Ohne Grenze werden Sie bei jeder Änderung gefragt.
+4. Schalten Sie es an derselben Stelle aus, wann immer Sie möchten.
 
 **Gut zu wissen**
 
 - **Wer es schalten darf.** Es ist anfangs ausgeschaltet. Bei einem Kunden brauchen Sie das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, bei einem Lieferanten das Recht **Lieferantenrechnungen erfassen**.
-- **Was übernommen wird.** Eine Bestellung oder ein Auftrag, der ankommt, wird Ihr Entwurf. Die Änderung eines Lieferanten kommt in Ihre Bestellung; aus der Änderung eines Kunden wird ein geänderter Entwurf Ihres Auftrags. Einer Stornierung wird gefolgt. Die Karte sagt dann **Von selbst übernommen.**
-- **Was auf Sie wartet.** Ein Angebot immer, und nichts wird von selbst bestätigt. Auch was nicht übernommen werden kann, wartet, zum Beispiel eine Änderung an Ware, die auf einer Rechnung steht, und alles, sobald die Person, die es eingeschaltet hat, nicht mehr da ist oder das Recht verloren hat.
+- **Was übernommen wird.** Eine Bestellung oder ein Auftrag, der ankommt, wird Ihr Entwurf. Die Änderung eines Lieferanten innerhalb der Grenze kommt in Ihre Bestellung; aus der Änderung eines Kunden wird ein geänderter Entwurf Ihres Auftrags. Einer Stornierung wird gefolgt. Die Karte sagt dann **Von selbst übernommen**, bei einer Änderung mit der Grenze, innerhalb der sie lag.
+- **Wie die Grenze gemessen wird.** Immer an der Bestellung, wie sie zuerst gesendet wurde, nach oben und nach unten; viele kleine Änderungen summieren sich also nicht unbemerkt. Die Prozente gelten für die Summe und für Menge und Preis jeder Zeile. Der Betrag gilt für die Summe und Zeile für Zeile für das, was ein neuer Preis und eine neue Menge mehr oder weniger kosten. So fällt ein höherer Preis bei kleinerer Menge auch auf, wenn die Summe gleich bleibt.
+- **Was auf Sie wartet.** Ein Angebot immer, und nichts wird von selbst bestätigt. Eine Änderung über die Grenze hinaus wartet, und die Karte sagt, warum. Eine andere Währung, ein anderer Artikel, eine andere Variante oder Einheit und eine Zeile, die dazukommt oder wegfällt, warten immer. Auch was nicht übernommen werden kann, wartet, zum Beispiel eine Änderung an Ware, die auf einer Rechnung steht, und alles, sobald die Person, die es eingeschaltet hat, nicht mehr da ist oder das Recht verloren hat.
+- **Eingeschaltet, bevor es eine Grenze gab.** Die Grenze beginnt dann bei 0 %, bei Änderungen werden Sie also gefragt. Ein Hinweis an der Verknüpfung sagt das, bis Sie **Verstanden** wählen oder eine Grenze festlegen.
 - **Wann es endet.** Es endet mit der Verknüpfung.
 
 **Siehe auch:** [Mit einem verknüpften Unternehmen arbeiten](help:user.money.customers.link) · [Wenn sich eine gemeinsame Bestellung ändert](help:user.money.orders.changes)
@@ -4844,8 +4847,8 @@ Sie möchten eine Liste, die für jeden Artikel und jede Variante sagt, was es i
 
 Sie möchten eine Sache an einem Artikel ändern – seinen Preis, seinen Lagerort, seine Gruppe –, ohne seine Seite zu öffnen.
 
-- **Auf einem Telefon** endet jede Karte mit einer Reihe von Chips, jeder ein Symbol mit einem Wort: **Bearbeiten** (Name, Preis und MwSt.), **Lagerort**, **Gruppe**, **Tags**, **Einstellungen**, **Varianten** und **Lieferanten**. Wischen Sie die Reihe seitwärts, wenn sie nicht passt. Ein Chip öffnet denselben Editor wie die Seite des Artikels; tippen Sie die Karte selbst an, um die Seite zu öffnen.
-- **Auf einem quer gehaltenen Tablet oder einem Computer** haken Sie das Kästchen am Anfang einer Zeile an. Die Leiste über der Tabelle nennt dann den Artikel und bietet **Artikel bearbeiten**, **Lagerort**, **Gruppe**, **Tags**, **Lagereinstellungen**, **Varianten**, **Lieferantenartikel** und **Öffnen**. Das Kästchen wählt den Artikel nur für die Leiste; ein Klick auf jede andere Stelle der Zeile öffnet den Artikel neben der Liste. Die Pfeiltasten gehen durch die Zeilen, die Leertaste hakt eine an und die Eingabetaste öffnet sie; **Auswahl aufheben** nimmt das Häkchen weg. Dieselben Aktionen stehen im Menü jeder Zeile: Klicken Sie auf ihre drei Punkte oder mit der rechten Maustaste auf die Zeile.
+- **Auf einem Telefon** endet jede Karte mit einer Reihe von Chips, jeder ein Symbol mit einem Wort: **Bearbeiten** (Name, Preis und MwSt.), **Lagerort**, **Gruppe**, **Tags**, **Varianten** und **Lieferanten**. Wischen Sie die Reihe seitwärts, wenn sie nicht passt. Ein Chip öffnet denselben Editor wie die Seite des Artikels; tippen Sie die Karte selbst an, um die Seite zu öffnen.
+- **Auf einem quer gehaltenen Tablet oder einem Computer** haken Sie das Kästchen am Anfang einer Zeile an. Die Leiste über der Tabelle nennt dann den Artikel und bietet **Artikel bearbeiten**, **Lagerort**, **Gruppe**, **Tags**, **Varianten**, **Lieferantenartikel** und **Öffnen**. Das Kästchen wählt den Artikel nur für die Leiste; ein Klick auf jede andere Stelle der Zeile öffnet den Artikel neben der Liste. Die Pfeiltasten gehen durch die Zeilen, die Leertaste hakt eine an und die Eingabetaste öffnet sie; **Auswahl aufheben** nimmt das Häkchen weg. Dieselben Aktionen stehen im Menü jeder Zeile: Klicken Sie auf ihre drei Punkte oder mit der rechten Maustaste auf die Zeile.
 - Ist nichts angehakt, sagt die Leiste *Haken Sie einen Artikel an, um ihn zu bearbeiten* und bietet **Artikel hinzufügen**. Suche, Lagerort und *Ohne festen Lagerort* stehen links in ihr.
 
 **Gut zu wissen**
@@ -4865,10 +4868,11 @@ Sie möchten alles über einen Artikel an einem Ort sehen und jeden Teil dort ä
 Tippen Sie auf einem Telefon die Karte eines Artikels unter **Lager → Artikel** an: Er öffnet sich als eigene Seite. Auf einem quer gehaltenen Tablet oder einem Computer klicken Sie auf seine Zeile oder drücken auf ihr die Eingabetaste: Er öffnet sich neben der Liste, die ihre Suche, Filter und das Häkchen behält. Die Adresse nennt den geöffneten Artikel: Ein Link oder erneutes Laden öffnet denselben, und Zurück schließt ihn. Jeder Teil der Seite hat seine eigene Aktion, benannt nach dem, was sie ändert:
 
 - **Übersicht**: Preis, MwSt., Einheit, Barcode und zuletzt bekannte Kosten. **Artikel bearbeiten** öffnet [das Formular mit demselben Namen](help:user.money.stock.item-form).
-- **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. **Einheiten, Codes und Verfolgung bearbeiten** öffnet die Lagereinstellungen des Artikels.
-- **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** verschiebt ihn und zeigt, woher jede Einstellung kommt; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
-- **Varianten**: die Varianten im Verkauf mit ihren eigenen Preisen. **Varianten bearbeiten** fügt welche hinzu oder ändert sie.
-- **Besteht aus**, wo der Betrieb es nutzt: die Bestandteile eines Gerichts oder eines Sets und wie viele sich noch machen lassen. **Bestandteile bearbeiten** ändert sie. Lesen Sie [Woraus ein Artikel besteht](help:user.money.stock.composition).
+- **Eine Karte für jede Verwendung**: **Ich verkaufe das**, **Ich kaufe das ein**, **Ich halte ihn auf Lager**, **Er hat Chargen oder ein Mindesthaltbarkeitsdatum** und **In Kisten oder Packungen**. Jede zeigt, was dafür gespeichert ist: den Preis und die Verkaufseinheit, die Einkaufseinheit, den festen Lagerort und den Meldebestand, jede Packung mit ihrem Preis und ihrem Code. Eine Verwendung, die der Artikel nicht hat, sagt **Nein**. Unter einem Wert, den die Gruppe vorschlägt, steht **Von Getränke** oder **Eigener Wert**. **Ändern** öffnet [das Formular des Artikels](help:user.money.stock.item-form) an dieser Stelle.
+- **Bestand**: der Bestand und der feste Lagerort des Artikels oder jeder Variante, und **Wo er liegt**: die ersten Orte, an denen er liegt (**Alle Orte ansehen** zeigt alle). **Festen Lagerort ändern** sagt, wohin der Artikel gehört: Gang, Fach oder Behälter. Es ist ein Hinweis für Einlagerung, Zählung und Kommissionierung: Bestand kann anderswo liegen, und eine Änderung bewegt nichts. Bei einem Artikel öffnet sich das Formular, bei einer einzelnen Größe ein kleines Blatt.
+- **Gruppe und Tags**, wo das Unternehmen sie nutzt: die Gruppe des Artikels. **Gruppe ändern** öffnet das Formular an dieser Stelle; **Etikett und Gruppenwerte** zeigt, was die Gruppe sonst noch gibt und seit wann, etwa das Etikett und sein Format; **Tags bearbeiten** bindet seine Tags oder nimmt sie außer Dienst.
+- **In Größen oder Farben**: die Größen und Farben im Verkauf mit ihren eigenen Preisen. **Ändern** fügt welche hinzu oder ändert sie.
+- **Besteht aus**, wo der Betrieb es nutzt: die Bestandteile eines Gerichts oder eines Sets und wie viele sich noch machen lassen. **Ändern** öffnet das Formular an dieser Stelle, und **Bestandteile bearbeiten** unter einer Größe ändert die dieser Größe. Lesen Sie [Woraus ein Artikel besteht](help:user.money.stock.composition).
 - **Lieferantenartikel**: die Artikel von Lieferanten, die auf diesen Artikel verweisen. **Lieferantenartikel bearbeiten** ordnet einen weiteren zu. Ein Artikel ohne eigene Einheit folgt der Einheit, in der die Gruppe seines Artikels einkauft; die erste Wahl der Liste, **Von der Artikelgruppe**, führt zurück zur Gruppe. **Was zu bestellen ist** und der daraus erzeugte Bestellentwurf kaufen in dieser Einheit, in ganzen Einheiten. Der Preis steht in der Währung der Bestellungen bei diesem Lieferanten, sonst in der Ihres Betriebs; **Andere Währung** ändert sie. Die Liste sagt, was jeder Lieferant verlangt, zum Beispiel **Atelier Plume · AP-204 · 215,00 € je Stück · 5 Tage**. **Diesen Artikel nicht mehr verwenden** gilt sofort, und **Rückgängig** nimmt es zurück: Ein solcher Artikel steht unter **Nicht mehr verwendet**, schlägt weder Preis noch Bestellung vor, und **Diesen Artikel wieder verwenden** holt ihn zurück.
 
 **Gut zu wissen**
@@ -4939,7 +4943,7 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 
 **Der Preis.** Ein Artikel, den Sie verkaufen, braucht einen. Lassen Sie ihn leer, fragt das Formular: *Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.* Mit 0 ist der Artikel kostenlos: Die Liste, die Seite des Artikels, die Kasse und Ihre öffentliche Seite sagen **Kostenlos**. Eine Rechnung, ein Angebot und ein Beleg zeigen den Betrag.
 
-**Was bleibt, wie es ist.** Sobald sich der Bestand bewegt hat, können Sie nicht mehr ändern, worin der Artikel gezählt wird, und auch seine Nachverfolgung nicht. Das Formular und **Einheiten, Codes und Verfolgung bearbeiten** sagen, seit wann.
+**Was bleibt, wie es ist.** Sobald sich der Bestand bewegt hat, können Sie nicht mehr ändern, worin der Artikel gezählt wird, und auch seine Nachverfolgung nicht. Das Formular sagt, seit wann.
 
 **Ein Code, der schon vergeben ist.** Hat ein anderer Artikel den Code bereits, nennt das Formular diesen Artikel. **Öffnen** zeigt ihn über Ihrem Formular, das behält, was Sie eingegeben haben.
 
@@ -4962,7 +4966,7 @@ Sie möchten einmal festlegen, was eine Familie von Artikeln gemeinsam hat – w
 
 Öffnen Sie **Lager → Einrichtung → Artikelgruppen** (dafür ist die Funktion *Artikelgruppen* unter der Lagerverwaltung nötig). Eine Gruppe hat einen Namen, steht oben oder in einer anderen Gruppe (eine Ebene Untergruppen, nicht mehr) und trägt die Einstellungen, die Sie wählen: **Nachverfolgung**, **Haltbarkeit**, **Tag-Modus**, **Lagereinheit**, **Zählen alle n Tage**, **Mindestalter** und **Nach Gewicht verkauft**. Eine Einstellung, die Sie auf *Nicht festgelegt* lassen, wird auf dieser Ebene nicht entschieden.
 
-- **Ein Artikel folgt seiner Gruppe, solange er keinen eigenen Wert hat.** Es gilt der eigene Wert des Artikels, sonst der seiner Untergruppe, sonst der seiner Gruppe. Öffnen Sie einen Artikel unter **Lager → Artikel** und wählen Sie **Gruppe ändern**, um zu sehen, woher jede Einstellung kommt (*Von Getränke seit 3. Dez.* oder *Eigener Wert*), ihn in eine andere Gruppe zu verschieben und einen eigenen Wert mit **Wert der Gruppe verwenden** zurückzugeben. In den **Lagereinstellungen** des Artikels steht *Eigener Wert* neben einer Einstellung, bei der der Artikel gegenüber seiner Gruppe einen eigenen Wert behält (Nachverfolgung, Haltbarkeit, Bestandseinheit).
+- **Ein Artikel folgt seiner Gruppe, solange er keinen eigenen Wert hat.** Es gilt der eigene Wert des Artikels, sonst der seiner Untergruppe, sonst der seiner Gruppe. Öffnen Sie einen Artikel unter **Lager → Artikel** und wählen Sie **Gruppe ändern**, um ihn in eine andere Gruppe zu verschieben; unter jedem Feld des Formulars steht *Von Getränke* oder *Eigener Wert*, und **Wert der Gruppe verwenden** gibt einen eigenen Wert zurück. **Etikett und Gruppenwerte** auf derselben Seite zeigt, wofür das Formular kein Feld hat, und seit wann die Gruppe einen Wert gibt (*Von Getränke seit 3. Dez.*).
 - **Jede Änderung wird vorab gezeigt.** Beim Speichern einer Gruppe sehen Sie zuerst, was die Änderung erreicht: *gilt für 1, 1 behalten ihren eigenen Wert, 0 sind nicht erreichbar*. Erst das zweite Speichern wendet sie an; jede Änderung dazwischen verlangt eine neue Vorschau. Ein Artikel, den die Änderung nicht erreichen kann (etwa eine Einheit bei einem Artikel mit Bewegungen), wird aufgeführt, und die Änderung der Gruppe wird für die anderen trotzdem gespeichert.
 - **Vorschläge und Preise.** Eine Gruppe kann einem neuen Artikel eine **Standard-Einkaufseinheit** mit ihrem Faktor (eine Zahl oder ein Bruch wie 1/3), einen **Meldebestand und eine Nachbestellmenge** und eine **Lagerzone** vorschlagen: Sie werden als Ausgangswert in einen neuen Artikel kopiert und erreichen keinen bestehenden. **Steuersatz**, **Leistungsart**, **Preisrundung** und **Zielmarge auf die Kosten** zeigt und setzt nur, wer Leistungen verwalten und die Finanzen sehen darf; für alle anderen werden sie weder angezeigt noch durch ein Speichern geändert.
 - **Steuer und Wareneingangseinheit.** Eine Gruppe nennt auch die **Umsatzsteuer beim Verkauf**, die **Vorsteuer beim Einkauf** (je aus den Sätzen des Betriebs gewählt) und die **Einheit beim Wareneingang** mit ihrem Faktor. Wie die Einheiten der Gruppe werden sie live befolgt: Ein Artikel ohne eigenen Wert liest den aktuellen der Gruppe und sagt es, eine Änderung der Gruppe erreicht ihn sofort, und ein Artikel kann einen eigenen nehmen und der Gruppe zurückgeben. Eine neue Bestell- oder Rechnungszeile für den Artikel beginnt unter diesem Satz, und ein Wareneingang bietet die Eingangseinheit neben den Einheiten der Zeile an. Sie werden nur von wem Leistungen verwalten und die Finanzen sehen darf angezeigt und gesetzt.
@@ -4981,7 +4985,7 @@ Dafür braucht es die Funktion *Regaletiketten und Preisschilder* unter der Lage
 - **Regaletiketten, A4, 2 × 7** und **Regaletiketten, A4, 3 × 8**: ein Bogen Etiketten, als PDF erstellt und an Drucken oder Teilen des Systems gegeben.
 - **Preisschild, 58-mm-Rolle** und **Preisschild, 80-mm-Rolle**: Schilder, die nacheinander auf dem Kassendrucker dieses Geräts gedruckt werden.
 
-Wählen Sie das Format im Blatt der Gruppe (**Etikettenformat**) oder für einen Artikel unter **Gruppe ändern** (**Etikettenformat dieses Artikels**). Ein Artikel folgt dem Format seiner Gruppe, außer er behält ein eigenes.
+Wählen Sie das Format im Blatt der Gruppe (**Etikettenformat**) oder für einen Artikel unter **Etikett und Gruppenwerte** auf seiner Seite (**Etikettenformat dieses Artikels**). Ein Artikel folgt dem Format seiner Gruppe, außer er behält ein eigenes.
 
 Zum Drucken öffnen Sie **Lager → Artikel** und wählen **Etiketten drucken**. Haken Sie die Artikel an (oder **Alle angezeigten**), stellen Sie die Exemplare je Artikel ein (standardmäßig eines) und prüfen Sie das **Format dieses Drucks**: Es beginnt mit dem Format, das die meisten angehakten Artikel haben. **Vorschau** zeigt die Etiketten so, wie sie gedruckt werden — die A4-Seiten im Raster des Formats oder die Schilder in der Breite der Rolle — und **Drucken** druckt sie.
 
@@ -5281,7 +5285,7 @@ Sie verkaufen Waren mit einem Etikett, eines pro Stück oder eines pro Charge, u
 
 Sie entscheiden, ob ein Tag an einem Artikel eine Charge oder ein einzelnes Stück bezeichnet und was ein Massenlesen zählt.
 
-Mit der Funktion *Tags* hat ein Artikel einen **Tag-Modus**, der an seiner Gruppe steht und beim Artikel bleibt, solange er keinen eigenen Wert hat. Öffnen Sie die Gruppeneinstellungen eines Artikels (**Gruppe ändern** auf seiner Seite unter **Lager → Artikel**) und lesen Sie **Etikett an diesem Artikel**: Es sagt, woher der Wert kommt (*Von Drinks seit 3. Dez.* oder *Eigener Wert*), lässt dem Artikel einen eigenen Wert geben, und **Wert der Gruppe verwenden** gibt ihn zurück.
+Mit der Funktion *Tags* hat ein Artikel einen **Tag-Modus**, der an seiner Gruppe steht und beim Artikel bleibt, solange er keinen eigenen Wert hat. Öffnen Sie die Gruppenwerte eines Artikels (**Etikett und Gruppenwerte** auf seiner Seite unter **Lager → Artikel**) und lesen Sie **Etikett an diesem Artikel**: Es sagt, woher der Wert kommt (*Von Drinks seit 3. Dez.* oder *Eigener Wert*), lässt dem Artikel einen eigenen Wert geben, und **Wert der Gruppe verwenden** gibt ihn zurück.
 
 - **Keine Tags.** Der Artikel trägt kein Tag.
 - **Ein Tag pro Charge.** Ein Tag bezeichnet eine Charge oder eine Verpackung: eine Kiste, einen Eimer, einen Karton. Beim Lesen zählt eine Charge, nie ein Stück.
@@ -7282,6 +7286,8 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 - Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
 - Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
 
+Auf dem neuen Server zeigt dieselbe Seite dem Inhaber, **wer gekommen ist**: wer mit seinem Code bestätigt hat, wer seinen Platz ohne Code eingenommen hat und wer noch nicht gekommen ist.
+
 **Siehe auch:** [Wer was tut](help:setup.owner.move)
 
 ### Wenn Ihr Betrieb umgezogen ist
@@ -7290,11 +7296,25 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 
 Ein Betrieb kann auf einen anderen DesKilo-Server umziehen. Öffnen Sie ihn danach hier, sagt Ihnen zuerst eine Seite, wo er jetzt ist und seit wann. Hier lässt sich nichts mehr ändern; was Sie sehen, ist der Stand dieses Tages.
 
-1. Drücken Sie **Adresse kopieren** und melden Sie sich damit auf dem neuen Server an.
-2. Drücken Sie **Meine Daten holen**, um herunterzuladen, was hier über Sie gespeichert ist.
-3. Drücken Sie **Den Betrieb ansehen, wie er war**, um ihn anzusehen. Sie können lesen, nicht ändern.
+1. Drücken Sie **Meinen Code zeigen**. Die Seite zeigt einen Code, der nur Ihnen gehört. Kopieren Sie ihn, oder schreiben Sie ihn auf.
+2. Drücken Sie **Dorthin gehen** und melden Sie sich auf dem neuen Server an, oder drücken Sie **Adresse kopieren** und geben Sie sie von Hand ein.
+3. Öffnen Sie auf dem neuen Server **Ich war schon Mitglied** und geben Sie den Code ein.
+4. Drücken Sie **Meine Daten holen**, um herunterzuladen, was hier über Sie gespeichert ist.
+5. Drücken Sie **Den Betrieb ansehen, wie er war**, um ihn anzusehen. Sie können lesen, nicht ändern.
 
 Der Inhaber findet dort auch den Weg zu **Umzug auf einen anderen Server**.
+
+### Ich war schon Mitglied
+
+**Zielgruppe:** Alle
+
+Ihr Betrieb kam von einem anderen Server hierher. Mit dem Code vom alten Server nehmen Sie Ihren Platz darin wieder ein, mit Ihren Buchungen und Dokumenten.
+
+1. Drücken Sie auf der Seite, auf der Sie eine Einladung eingeben, **Ich war schon Mitglied**.
+2. Geben Sie den Code ein. Leerzeichen, Bindestriche, Groß- und Kleinschreibung sind egal.
+3. Drücken Sie **Bestätigen**, dann **Öffnen**.
+
+Mussten Sie vor dem Umzug noch aufgenommen werden, warten Sie hier weiter. Nach zehn falschen Codes in einer Stunde müssen Sie eine Stunde warten. Eine pausierte Mitgliedschaft hat keinen Code: Fragen Sie den Inhaber.
 
 ### Öffentliche Workspace-Seite
 
@@ -11633,6 +11653,7 @@ Ein Betrieb kann ganz auf einen anderen DesKilo-Server gehen, mit allem, was dar
 | **Betreiber des neuen Servers** | Spielt die Kopie ein und gibt eine Quittung zurück. |
 | **Betreiber des alten Servers** | Gibt den Betrieb mit dieser Quittung ab. |
 | **Inhaber** | Liest den Code auf derselben Seite und gibt ihn dem Betreiber des neuen Servers, der den Betrieb damit startet. |
+| **Mitglieder** | Lesen jeweils einen Code auf dem alten Server und geben ihn auf dem neuen unter **Ich war schon Mitglied** ein. |
 
 Ein Betrieb mit Mitgliedern zieht noch nicht um.
 
@@ -12105,7 +12126,7 @@ Sie verkaufen Waren oder führen ein Lager und möchten wissen, wo Artikel, Orte
 |---|---|---|
 | 1 | Schalten Sie **Lager: Artikel, Orte, Lieferungen, Bewegungen** ein (unter **Leistungen**). | Im Menü erscheint eine Gruppe **Lager**: Lager (mit dem Reiter Bewegungen), Umlagerungen und Artikel sofort, Orte und Lagereinstellungen unter **Einrichtung**. |
 | 2 | Legen Sie Ihren ersten Ort an: **Lager → Einrichtung → Orte → Ort hinzufügen** (zum Beispiel das Hauptlager, dann die Regale darin). | **Lager → Einrichtung → Orte** |
-| 3 | Legen Sie Ihren ersten Artikel an: **Lager → Artikel → Artikel hinzufügen**. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie sie, und ihre Lagereinstellungen öffnen sich mit eingeschalteter Einstellung (Einheit, Verpackungseinheiten, Codes). Legen Sie die Leistung zuerst unter **Leistungen** an, falls sie fehlt. | **Lager → Artikel** |
+| 3 | Legen Sie Ihren ersten Artikel an: **Lager → Artikel → Artikel hinzufügen**. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie sie, und ihr Formular öffnet sich, **Ich halte ihn auf Lager** schon eingeschaltet (Einheit, Packungen, Codes). Legen Sie die Leistung zuerst unter **Leistungen** an, falls sie fehlt. | **Lager → Artikel** |
 | 4 | Schalten Sie **Einkäufe** und **Bei Lieferanten bestellen** ein, um Ware zu bestellen, dann **Wareneingang ins Lager**, um eine Lieferung aus ihrer Bestellung einzulagern. | **Einkauf & Lieferanten → Bestellungen**, dann **Lieferung erfassen** |
 | 5 | Schalten Sie **Ware entnehmen** ein für das, was das Lager verlässt (verkauft, verbraucht, verloren), **Chargen und Verfall** für Ware mit Chargen oder Mindesthaltbarkeit und **Meldebestände**, um zu erfahren, was knapp ist. | **Lager → Bewegungen** (Entnahme), **Lager → Nachbestellen** |
 

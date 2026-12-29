@@ -20,6 +20,9 @@ import 'waiting_figures_app.dart';
 
 typedef _Row = Map<String, Object?>;
 
+/// The sources a server without the figures has a list for. It knows no limit of a link, so it has no notice about one.
+final _sources = attentionWrites.keys.toSet().difference({'supplierLinkLimits', 'customerLinkLimits'});
+
 /// What the server holds when [n] things wait at each source, by the table or the function the app reads. A table gives only
 /// the rows its read selects.
 Map<String, Object?> _rows(int n) {
@@ -333,7 +336,7 @@ void main() {
       final byFigure = await linesBySource(openWaiting(_server(n, figures: true)));
 
       expect(unreadPartsOf([...byList.values, ...byFigure.values]).map((l) => l.subject), isEmpty);
-      expect(byList.keys.toSet(), n == 0 ? isEmpty : attentionWrites.keys.toSet());
+      expect(byList.keys.toSet(), n == 0 ? isEmpty : _sources);
       expect(byFigure.keys.toSet(), byList.keys.toSet());
       for (final source in byList.keys) {
         expect(_said(byFigure[source]!), _said(byList[source]!), reason: source);

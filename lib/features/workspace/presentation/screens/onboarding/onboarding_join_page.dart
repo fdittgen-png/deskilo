@@ -2,8 +2,10 @@
 //
 // Joining a workspace instead of creating one: the same page with the field for the invitation.
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../../core/l10n/context_l10n.dart';
+import '../../../../../core/navigation/routes.dart';
 import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../../core/ui/kit/page_bar.dart';
@@ -39,7 +41,16 @@ class OnboardingJoinPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: AppSpacing.xl,
-            children: [modeSwitch, InvitationJoinPanel(code: code, navigation: navigation)],
+            children: [
+              modeSwitch,
+              InvitationJoinPanel(code: code, navigation: navigation),
+              TextButton(
+                key: const ValueKey('onboarding-member-before'),
+                // not on top of this page: its guard against leaving would hold the person when the business opens
+                onPressed: () => context.go(Routes.memberBefore),
+                child: Text(context.l10n.memberBeforeTitle),
+              ),
+            ],
           ),
         ),
       ),

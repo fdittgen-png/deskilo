@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart' show FormErrorsScope;
 import '../../workspace/domain/workspace_feature.dart';
@@ -26,20 +25,6 @@ List<WorkspaceUnit> _unitsOffered(WidgetRef ref, String workspaceId) {
 
 /// Whether [code] (empty: none) is one of [units].
 bool _isListed(List<WorkspaceUnit> units, String code) => code.isEmpty || units.any((u) => u.code == code);
-
-/// The codes a unit input of [workspaceId] offers, read when a sheet opens, for the sheet's own check before it saves: a unit that is not
-/// among them (a name typed before) cannot be saved. A business whose units cannot be read is offered the six of before.
-Future<Set<String>> stockUnitCodes(BuildContext context, String workspaceId) async {
-  final container = ProviderScope.containerOf(context);
-  final on = container.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.unitsOfMeasure);
-  final all = await guardRead<List<WorkspaceUnit>>(
-    domain: 'stock',
-    message: 'the units could not be read for a sheet',
-    read: () => container.read(workspaceUnitListProvider(workspaceId).future),
-    fallback: (_) => builtInUnits,
-  );
-  return {for (final u in pickableUnits(all, unitsOn: on)) u.code};
-}
 
 class StockUnitPicker extends ConsumerWidget {
   const StockUnitPicker({super.key, required this.workspaceId, required this.value, required this.onChanged, required this.label, this.none, this.fieldKey});

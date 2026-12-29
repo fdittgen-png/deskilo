@@ -55,10 +55,6 @@
   "@stockItemNoSuppliers": {
     "description": "#4480 the page of one stock item: a line or a message"
   },
-  "stockItemEditSettings": "Edit units, codes and tracking",
-  "@stockItemEditSettings": {
-    "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
-  },
   "stockItemEditHome": "Change home place",
   "@stockItemEditHome": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
@@ -67,12 +63,12 @@
   "@stockItemEditGroup": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
   },
+  "stockItemEditGroupValues": "Label and group values",
+  "@stockItemEditGroupValues": {
+    "description": "Button on the group card of an item's page: opens the sheet with its tag, its label format and what else its group gives"
+  },
   "stockItemEditTags": "Edit tags",
   "@stockItemEditTags": {
-    "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
-  },
-  "stockItemEditVariants": "Edit variants",
-  "@stockItemEditVariants": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
   },
   "stockItemEditSuppliers": "Edit supplier items",
@@ -98,5 +94,37 @@
   "stockItemsSelectHint": "Tick an item to act on it",
   "@stockItemsSelectHint": {
     "description": "#4483 the desk's toolbar above the items grid while no row is selected: how to act on an item"
+  },
+  "stockItemUseChange": "Change",
+  "@stockItemUseChange": {
+    "description": "Page of an item: the button of a use that opens the form at that use"
+  },
+  "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
+  "@stockItemUsePackHolds": {
+    "description": "Page of an item: how much a pack holds, e.g. 1 box = 6 piece",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "factor": {
+        "type": "String"
+      },
+      "base": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemUseNoReorder": "No reorder point",
+  "@stockItemUseNoReorder": {
+    "description": "Page of an item: no reorder point is set for it"
+  },
+  "stockItemUseVariantCount": "{count, plural, one{1 size or colour} other{{count} sizes or colours}}",
+  "@stockItemUseVariantCount": {
+    "description": "Page of an item: how many sizes or colours it has",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

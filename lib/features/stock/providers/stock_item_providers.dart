@@ -12,6 +12,7 @@ import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
 import '../domain/item_groups.dart';
+import '../domain/stock_config.dart';
 import '../domain/stock_reorder.dart';
 import '../domain/stock_sites.dart';
 import '../domain/stock_variants.dart';
@@ -60,6 +61,24 @@ final stockItemVariantsProvider = FutureProvider.autoDispose
           StockReads(ref.watch(stockConfigCommandsProvider))
               .activeVariants(key.workspaceId, key.itemId),
       name: 'stockItemVariantsProvider',
+    );
+
+/// The stock settings of the item as they are stored and, where the business has groups, where each value comes from and the groups themselves: what
+/// the item's page says of its uses. No config: the item has no stock side the reader may see.
+final stockItemSettingsProvider = FutureProvider.autoDispose
+    .family<({StockItemConfig? config, ItemEffective? inForce, List<ItemGroup> groups}), ({String workspaceId, String itemId})>(
+      (ref, key) async {
+        final reads = StockReads(
+          ref.watch(stockConfigCommandsProvider),
+          groups: ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockItemGroups) ? ref.watch(itemGroupsProvider) : null,
+        );
+        final config = reads.item(key.workspaceId, key.itemId);
+        final inForce = reads.settingsInForce(key.workspaceId, key.itemId);
+        final groups = reads.itemGroups(key.workspaceId);
+        return (config: await config, inForce: (await inForce).firstOrNull, groups: await groups);
+      },
+      retry: (_, _) => null,
+      name: 'stockItemSettingsProvider',
     );
 
 /// The supplier articles of the item, with the suppliers they name, invented while the app is filmed, and the unit its

@@ -410,6 +410,7 @@ A business can go to another DesKilo server whole, with everything in it. The ow
 | **Operator of the new server** | Brings the copy in and hands back a receipt. |
 | **Operator of the old server** | Lets the business go with that receipt. |
 | **Owner** | Reads the code on the same page and gives it to the operator of the new server, who starts the business with it. |
+| **Members** | Each of them reads a code on the old server and types it on the new one under **I was a member before**. |
 
 A business with members is not moved yet.
 
@@ -900,7 +901,7 @@ You sell goods or keep stock, and want to find where to put items, places, deliv
 |---|---|---|
 | 1 | Switch on **Stock: items, places, deliveries, moves** (under **Services**). | A **Stock** group appears in the menu: Stock (with its tab Movements), Transfers and Items at once, Places and Stock settings under **Setup**. |
 | 2 | Add your first place: **Stock → Setup → Places → Add a place** (for example the main store, then the shelves inside it). | **Stock → Setup → Places** |
-| 3 | Add your first item: **Stock → Items → Add an item**. An item is a service you keep in stock: choose it and its stock settings open with the setting already on (its unit, package units, codes). Add the service first under **Services** if it does not exist. | **Stock → Items** |
+| 3 | Add your first item: **Stock → Items → Add an item**. An item is a service you keep in stock: choose it and its form opens with **I keep it in stock** already on (its unit, its packs, its codes). Add the service first under **Services** if it does not exist. | **Stock → Items** |
 | 4 | Switch on **Purchases** and **Order from suppliers** to order goods, then **Receiving into stock** to put a delivery away from its order. | **Purchases & suppliers → Purchase orders**, then **Record delivery** |
 | 5 | Switch on **Taking goods out** for what leaves (sold, used, lost), **Lots and expiry** for goods with lots or a best-before date, and **Reorder points** to be told what is low. | **Stock → Movements** (take out), **Stock → Reorder** |
 

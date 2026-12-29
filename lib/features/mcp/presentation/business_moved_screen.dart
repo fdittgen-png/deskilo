@@ -24,6 +24,8 @@ import '../../workspace/domain/business_move.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/business_moved_providers.dart';
+import 'widgets/moved_code.dart';
+import 'widgets/moved_go_there.dart';
 
 /// Where the selected business is now, for each of its members.
 class BusinessMovedScreen extends ConsumerWidget {
@@ -64,7 +66,7 @@ class BusinessMovedScreen extends ConsumerWidget {
                     value: ref.watch(businessMovedProvider(workspace.id)),
                     onRetry: () => ref.read(readMovedAgainProvider)(workspace.id),
                     retryKey: const ValueKey('business-moved-retry'),
-                    data: (moved) => moved == null ? Text(l10n.businessMovedNot) : _WhereNow(moved),
+                    data: (moved) => moved == null ? Text(l10n.businessMovedNot) : _WhereNow(workspace.id, moved),
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   TextButton(
@@ -81,8 +83,9 @@ class BusinessMovedScreen extends ConsumerWidget {
 
 /// The new server of the business and what the person can do.
 class _WhereNow extends ConsumerWidget {
-  const _WhereNow(this.moved);
+  const _WhereNow(this.workspaceId, this.moved);
 
+  final String workspaceId;
   final BusinessMoved moved;
 
   /// Puts the address on the clipboard and says so.
@@ -111,7 +114,10 @@ class _WhereNow extends ConsumerWidget {
         const SizedBox(height: AppSpacing.sm),
         Text(l10n.businessMovedSignIn),
         const SizedBox(height: AppSpacing.md),
-        FilledButton.icon(
+        MovedCode(workspaceId),
+        const SizedBox(height: AppSpacing.md),
+        if (moved.canOpen) ...[MovedGoThere(moved), const SizedBox(height: AppSpacing.sm)],
+        OutlinedButton.icon(
           key: const ValueKey('business-moved-copy'),
           onPressed: () => _copy(context),
           icon: const Icon(Icons.copy_outlined),

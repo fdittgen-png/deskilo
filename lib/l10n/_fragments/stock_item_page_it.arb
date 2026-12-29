@@ -13,15 +13,18 @@
   "stockItemSeeWhere": "Tutte le ubicazioni",
   "stockItemNoVariants": "Questo articolo non ha varianti.",
   "stockItemNoSuppliers": "Nessun articolo del fornitore indica ancora questo articolo.",
-  "stockItemEditSettings": "Modifica unità, codici e tracciamento",
   "stockItemEditHome": "Modifica l’ubicazione abituale",
   "stockItemEditGroup": "Modifica il gruppo",
+  "stockItemEditGroupValues": "Etichetta e valori del gruppo",
   "stockItemEditTags": "Modifica i tag",
-  "stockItemEditVariants": "Modifica le varianti",
   "stockItemEditSuppliers": "Modifica gli articoli del fornitore",
   "stockItemAttentionLow": "Scorta bassa",
   "stockItemAttentionNoPrice": "Senza prezzo",
   "stockItemFilterAll": "Tutti gli articoli",
   "stockItemFilterNoHome": "Senza ubicazione abituale",
-  "stockItemsSelectHint": "Spunti un articolo per agire su di esso"
+  "stockItemsSelectHint": "Spunti un articolo per agire su di esso",
+  "stockItemUseChange": "Modifica",
+  "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
+  "stockItemUseNoReorder": "Nessun punto di riordino",
+  "stockItemUseVariantCount": "{count, plural, one{1 taglia o colore} other{{count} taglie o colori}}"
 }

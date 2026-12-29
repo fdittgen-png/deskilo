@@ -51,6 +51,20 @@ Map<String, Object?> _figures() => {
   'goodsProofs': {'count': 2},
   'rightsRequests': {'count': 2, 'since': '2026-12-04T08:00:00Z', 'due': '2026-12-31'},
   'linkRequests': {'count': 2, 'since': '2026-12-05T08:00:00Z'},
+  'supplierLinkLimits': {
+    'count': 1,
+    'links': [
+      {'id': 'link-1', 'subject': 'supplier-1', 'business': 'Atelier Nord'},
+    ],
+  },
+  'customerLinkLimits': {
+    'count': 1,
+    'links': [
+      {'id': 'link-2', 'subject': 'customer-1', 'business': 'Atelier Sud'},
+    ],
+  },
+  // a source of a newer server, which this app never asks for
+  'sourceOfTomorrow': {'count': 1, 'things': <Object?>[]},
   'stockLow': {'count': 2, 'since': '2026-12-06T08:00:00Z'},
   'stockCounts': {'count': 2},
   'stockCountTasks': {
@@ -75,6 +89,8 @@ const _lines = {
   'accountingConnections': ('/money/accounting', 2),
   'rightsRequests': ('/members/privacy', 2),
   'linkRequests': ('/settings/customer-links', 2),
+  'supplierLinkLimits': ('/money/suppliers/supplier-1', 1),
+  'customerLinkLimits': ('/money/customers?customer=customer-1', 1),
   'stockLow': ('/stock/reorder', 2),
   'stockCounts': ('/stock/counts', 2),
   'stockTransfers': ('/stock/transfers', 2),

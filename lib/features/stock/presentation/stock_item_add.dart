@@ -13,18 +13,16 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/context_l10n.dart';
-import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/open_modal.dart';
-import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/stock_reads.dart';
 import '../domain/stock_page.dart';
 import '../providers/stock_providers.dart';
-import 'stock_item_editor.dart';
+import 'stock_item_form_at.dart' show StockItemFormPlace;
 import 'stock_item_form_open.dart';
 
 /// What the add dialog answers: a new item, or the service chosen.
@@ -59,9 +57,7 @@ class StockItemAdd {
     if (chosen == null || !context.mounted) return false;
     // the form for a new item says itself what it wrote
     if (chosen.brandNew) return await StockItemForms.openNew(context, _ref, workspaceId) != null;
-    final saved = await _existing(context, workspaceId, chosen.service!);
-    if (saved && context.mounted) unawaited(savedTo(_ref, const ['services']));
-    return saved;
+    return _existing(context, workspaceId, chosen.service!);
   }
 
   /// The ways to add an item, or where services are made when there is none.
@@ -119,12 +115,7 @@ class StockItemAdd {
     );
   }
 
-  Future<bool> _existing(BuildContext context, String workspaceId, StockItem service) => showStockItemEditor(
-    context,
-    _ref.read(stockConfigCommandsProvider),
-    workspaceId: workspaceId,
-    itemId: service.id,
-    itemName: service.name,
-    options: (lots: _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockLots), keep: true, groups: itemGroupsIfOn(_ref)),
-  );
+  /// Opens the form of the [service] with the stock already switched on; whether something was saved.
+  Future<bool> _existing(BuildContext context, String workspaceId, StockItem service) =>
+      StockItemForms.openItem(context, _ref, workspaceId: workspaceId, itemId: service.id, at: StockItemFormPlace.startKeeping);
 }

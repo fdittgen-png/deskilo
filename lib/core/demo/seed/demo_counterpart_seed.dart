@@ -58,6 +58,7 @@ class _DemoCounterparts {
       names: (id) => demoBusinessNames(_fixture)[id] ?? '',
       clock: () => _sentAt ?? _fixture.seededAt,
       documentOf: _documentOf,
+      startLimit: const LinkAutoLimit(percentTenths: 50),
       make: _make,
       makeItem: _makeItem,
       nameInOrder: _nameInOrder,

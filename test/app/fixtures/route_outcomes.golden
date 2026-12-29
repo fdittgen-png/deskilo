@@ -80,6 +80,7 @@ signed-out on  /me/messages/starred -> /auth
 signed-out on  /me/messages/thread -> /auth
 signed-out on  /me/spaces -> /auth
 signed-out on  /me/spaces/manage -> /auth
+signed-out on  /member-before -> /auth
 signed-out on  /member/:memberId -> /auth
 signed-out on  /members -> /auth
 signed-out on  /members/:id -> /auth
@@ -337,6 +338,7 @@ signed-out off /me/messages/starred -> /auth
 signed-out off /me/messages/thread -> /auth
 signed-out off /me/spaces -> /auth
 signed-out off /me/spaces/manage -> /auth
+signed-out off /member-before -> /auth
 signed-out off /member/:memberId -> /auth
 signed-out off /members -> /auth
 signed-out off /members/:id -> /auth
@@ -594,6 +596,7 @@ no-space on  /me/messages/starred -> (open)
 no-space on  /me/messages/thread -> /me
 no-space on  /me/spaces -> /me
 no-space on  /me/spaces/manage -> /profiles
+no-space on  /member-before -> (open)
 no-space on  /member/:memberId -> /me
 no-space on  /members -> /me
 no-space on  /members/:id -> /me
@@ -851,6 +854,7 @@ no-space off /me/messages/starred -> (open)
 no-space off /me/messages/thread -> /me
 no-space off /me/spaces -> /me
 no-space off /me/spaces/manage -> /profiles
+no-space off /member-before -> (open)
 no-space off /member/:memberId -> /me
 no-space off /members -> /me
 no-space off /members/:id -> /me
@@ -1108,6 +1112,7 @@ member on  /me/messages/starred -> (open)
 member on  /me/messages/thread -> /me
 member on  /me/spaces -> /me
 member on  /me/spaces/manage -> /profiles
+member on  /member-before -> (open)
 member on  /member/:memberId -> (open)
 member on  /members -> /reserve
 member on  /members/:id -> /reserve
@@ -1365,6 +1370,7 @@ member off /me/messages/starred -> (open)
 member off /me/messages/thread -> /me
 member off /me/spaces -> /me
 member off /me/spaces/manage -> /profiles
+member off /member-before -> (open)
 member off /member/:memberId -> /messages
 member off /members -> /messages
 member off /members/:id -> /messages
@@ -1622,6 +1628,7 @@ admin on  /me/messages/starred -> (open)
 admin on  /me/messages/thread -> /me
 admin on  /me/spaces -> /me
 admin on  /me/spaces/manage -> /profiles
+admin on  /member-before -> (open)
 admin on  /member/:memberId -> (open)
 admin on  /members -> (open)
 admin on  /members/:id -> (open)
@@ -1880,6 +1887,7 @@ admin off /me/messages/starred -> (open)
 admin off /me/messages/thread -> /me
 admin off /me/spaces -> /me
 admin off /me/spaces/manage -> /profiles
+admin off /member-before -> (open)
 admin off /member/:memberId -> /messages
 admin off /members -> (open)
 admin off /members/:id -> (open)
@@ -2137,6 +2145,7 @@ owner on  /me/messages/starred -> (open)
 owner on  /me/messages/thread -> /me
 owner on  /me/spaces -> /me
 owner on  /me/spaces/manage -> /profiles
+owner on  /member-before -> (open)
 owner on  /member/:memberId -> (open)
 owner on  /members -> (open)
 owner on  /members/:id -> (open)
@@ -2395,6 +2404,7 @@ owner off /me/messages/starred -> (open)
 owner off /me/messages/thread -> /me
 owner off /me/spaces -> /me
 owner off /me/spaces/manage -> /profiles
+owner off /member-before -> (open)
 owner off /member/:memberId -> /messages
 owner off /members -> (open)
 owner off /members/:id -> (open)

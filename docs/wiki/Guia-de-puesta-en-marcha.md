@@ -410,6 +410,7 @@ Un negocio puede ir entero a otro servidor DesKilo, con todo lo que contiene. El
 | **Operador del nuevo servidor** | Instala la copia y devuelve un recibo. |
 | **Operador del servidor antiguo** | Deja ir el negocio con ese recibo. |
 | **Propietario** | Lee el código en la misma página y lo da al operador del nuevo servidor, que inicia el negocio con él. |
+| **Miembros** | Cada uno lee un código en el servidor anterior y lo escribe en el nuevo en **Ya era miembro**. |
 
 Un negocio con miembros aún no se traslada.
 
@@ -900,7 +901,7 @@ Vende mercancías o lleva existencias y quiere saber dónde están los artículo
 |---|---|---|
 | 1 | Active **Existencias: artículos, ubicaciones, entregas, movimientos** (bajo **Servicios**). | Aparece un grupo **Existencias** en el menú: Existencias (con su pestaña Movimientos), Traspasos y Artículos de inmediato, Ubicaciones y Ajustes de existencias en **Configuración**. |
 | 2 | Añada su primera ubicación: **Existencias → Configuración → Ubicaciones → Añadir una ubicación** (por ejemplo el almacén principal, luego las estanterías dentro). | **Existencias → Configuración → Ubicaciones** |
-| 3 | Añada su primer artículo: **Existencias → Artículos → Añadir un artículo**. Un artículo es un servicio que mantiene en existencias: elíjalo y sus ajustes de existencias se abren con el ajuste ya activado (su unidad, unidades de embalaje, códigos). Añada antes el servicio en **Servicios** si no existe. | **Existencias → Artículos** |
+| 3 | Añada su primer artículo: **Existencias → Artículos → Añadir un artículo**. Un artículo es un servicio que mantiene en existencias: elíjalo y su formulario se abre con **Lo tengo en existencias** ya activado (su unidad, sus paquetes, sus códigos). Añada antes el servicio en **Servicios** si no existe. | **Existencias → Artículos** |
 | 4 | Active **Compras** y **Pedir a proveedores** para pedir mercancías, luego **Recepción en existencias** para guardar una entrega desde su pedido. | **Compras y proveedores → Pedidos**, luego **Registrar la entrega** |
 | 5 | Active **Salida de mercancías** para lo que sale (vendido, usado, perdido), **Lotes y caducidad** para mercancías con lotes o fecha de caducidad y **Puntos de reposición** para saber qué está bajo. | **Existencias → Movimientos** (salida), **Existencias → Reposición** |
 

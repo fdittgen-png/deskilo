@@ -2163,19 +2163,22 @@ Una modifica è stata rifiutata, oppure uno dei due ordini non ha potuto ricever
 
 **Destinatari:** Amministratore · Proprietario
 
-Accetta comunque ogni ordine e ogni modifica di un’azienda collegata. Un interruttore nel collegamento lo fa senza che nessuno prema un pulsante.
+Accetta comunque gli ordini e le piccole modifiche di un’azienda collegata. Un interruttore nel collegamento lo fa senza che nessuno prema un pulsante, fino al limite che Lei stabilisce.
 
 **Passaggi**
 
 1. Apra il cliente o il fornitore e scelga **Gestire** in **Azienda collegata**.
 2. Attivi **Riprendere automaticamente ciò che … invia sugli ordini**. Sotto è scritto da quando è attivo e da chi è stato attivato.
-3. Lo disattivi nello stesso posto quando vuole.
+3. Scelga **Fissa il limite** e indichi fino a quale percentuale, fino a quale importo, o entrambi. Senza limite ogni modifica Le viene chiesta.
+4. Lo disattivi nello stesso posto quando vuole.
 
 **Da sapere**
 
 - **Chi può attivarlo.** All’inizio è disattivato. Per un cliente Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un fornitore il diritto **Registrare le fatture dei fornitori**.
-- **Che cosa viene ripreso.** Un ordine che arriva diventa la Sua bozza. La modifica di un fornitore entra nel Suo ordine di acquisto; quella di un cliente crea una bozza modificata del Suo ordine di vendita. Un annullamento viene seguito. La scheda dice allora **Ripreso automaticamente.**
-- **Che cosa aspetta Lei.** Un preventivo, sempre; e nulla viene confermato automaticamente. Aspetta anche ciò che non si può riprendere, per esempio una modifica di merce che figura su una fattura, e aspetta tutto quando la persona che l’ha attivato non c’è più o ha perso il diritto.
+- **Che cosa viene ripreso.** Un ordine che arriva diventa la Sua bozza. La modifica di un fornitore entro il limite entra nel Suo ordine di acquisto; quella di un cliente crea una bozza modificata del Suo ordine di vendita. Un annullamento viene seguito. La scheda dice allora **Ripreso automaticamente**, per una modifica con il limite entro cui era.
+- **Come si misura il limite.** Sempre rispetto all’ordine come è stato inviato la prima volta, in più e in meno: così molte piccole modifiche non si sommano senza essere viste. La percentuale vale per il totale e per quantità e prezzo di ogni riga. L’importo vale per il totale e, riga per riga, per quanto un nuovo prezzo e una nuova quantità costano in più o in meno. Un prezzo più alto con una quantità minore si vede quindi anche se il totale resta uguale.
+- **Che cosa aspetta Lei.** Un preventivo, sempre; e nulla viene confermato automaticamente. Una modifica oltre il limite aspetta, e la scheda dice perché. Un’altra valuta, un altro articolo, un’altra variante o unità, e una riga aggiunta o tolta aspettano sempre. Aspetta anche ciò che non si può riprendere, per esempio una modifica di merce che figura su una fattura, e aspetta tutto quando la persona che l’ha attivato non c’è più o ha perso il diritto.
+- **Attivato prima che esistesse il limite.** Il limite parte allora da 0 %, e le modifiche Le vengono chieste. Un avviso nel collegamento lo dice finché Lei non sceglie **Ho capito** o stabilisce un limite.
 - **Quando termina.** Termina con il collegamento.
 
 **Vedi anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Quando cambia un ordine condiviso](help:user.money.orders.changes)
@@ -2361,8 +2364,8 @@ Apra **Magazzino → Articoli**. Ogni articolo mostra il suo nome, il suo prezzo
 
 Lei vuole cambiare una cosa di un articolo — il prezzo, l’ubicazione, il gruppo — senza aprirne la pagina.
 
-- **Su un telefono**, ogni scheda termina con una fila di chip, ciascuno un’icona e una parola: **Modifica** (nome, prezzo e IVA), **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni**, **Varianti** e **Fornitori**. Faccia scorrere la fila di lato quando non ci sta. Un chip apre lo stesso editor della pagina dell’articolo; tocchi la scheda stessa per aprire la pagina.
-- **Su un tablet tenuto in orizzontale o su un computer**, spunti la casella all’inizio di una riga. La barra sopra la tabella nomina allora l’articolo e offre **Modifica l’articolo**, **Ubicazione**, **Gruppo**, **Tag**, **Impostazioni del magazzino**, **Varianti**, **Articoli del fornitore** e **Apri**. La casella sceglie soltanto l’articolo per la barra; un clic in qualsiasi altro punto della riga apre l’articolo accanto alla lista. Le frecce scorrono le righe, Spazio ne spunta una e Invio la apre; **Annulla la selezione** toglie la spunta. Le stesse azioni sono nel menu di ogni riga: faccia clic sui suoi tre puntini, o con il tasto destro sulla riga.
+- **Su un telefono**, ogni scheda termina con una fila di chip, ciascuno un’icona e una parola: **Modifica** (nome, prezzo e IVA), **Ubicazione**, **Gruppo**, **Tag**, **Varianti** e **Fornitori**. Faccia scorrere la fila di lato quando non ci sta. Un chip apre lo stesso editor della pagina dell’articolo; tocchi la scheda stessa per aprire la pagina.
+- **Su un tablet tenuto in orizzontale o su un computer**, spunti la casella all’inizio di una riga. La barra sopra la tabella nomina allora l’articolo e offre **Modifica l’articolo**, **Ubicazione**, **Gruppo**, **Tag**, **Varianti**, **Articoli del fornitore** e **Apri**. La casella sceglie soltanto l’articolo per la barra; un clic in qualsiasi altro punto della riga apre l’articolo accanto alla lista. Le frecce scorrono le righe, Spazio ne spunta una e Invio la apre; **Annulla la selezione** toglie la spunta. Le stesse azioni sono nel menu di ogni riga: faccia clic sui suoi tre puntini, o con il tasto destro sulla riga.
 - Senza nulla di spuntato, la barra dice *Spunti un articolo per agire su di esso* e offre **Aggiungi un articolo**. La ricerca, l’ubicazione e *Senza ubicazione abituale* stanno alla sua sinistra.
 
 **Da sapere**
@@ -2383,10 +2386,11 @@ Lei vuole tutto ciò che riguarda un articolo in un solo posto, e modificare ogn
 Su un telefono, tocchi la scheda di un articolo in **Magazzino → Articoli**: si apre come una pagina a sé. Su un tablet tenuto in orizzontale o su un computer, faccia clic sulla sua riga o prema Invio su di essa: si apre accanto alla lista, che conserva la sua ricerca, i suoi filtri e la spunta. L’indirizzo nomina l’articolo aperto: un collegamento o un ricaricamento apre lo stesso, e tornare indietro lo chiude. Ogni parte della pagina ha la sua azione, che porta il nome di ciò che modifica:
 
 - **Panoramica**: il prezzo, l’IVA, l’unità, il codice a barre e l’ultimo costo noto. **Modifica l’articolo** apre [il modulo con lo stesso nome](help:user.money.stock.item-form).
-- **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. **Modifica unità, codici e tracciamento** apre le impostazioni di magazzino dell’articolo.
-- **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** lo sposta e mostra da dove viene ogni impostazione; **Modifica i tag** associa o ritira i suoi tag.
-- **Varianti**: le varianti in vendita, con i loro prezzi. **Modifica le varianti** ne aggiunge o le cambia.
-- **Fatto di**, dove l’azienda lo usa: i componenti di un piatto o di un kit, e quanti se ne possono ancora fare. **Modifica i componenti** li cambia. Legga [Di cosa è fatto un articolo](help:user.money.stock.composition).
+- **Una scheda per ogni uso**: **Vendo questo articolo**, **Acquisto questo articolo**, **Lo tengo a magazzino**, **Ha lotti o una data di scadenza** e **In scatole o confezioni**. Ognuna mostra ciò che è salvato: il prezzo e l’unità di vendita, l’unità di acquisto, l’ubicazione abituale e il punto di riordino, ogni confezione con il suo prezzo e il suo codice. Un uso che l’articolo non ha dice **No**. Sotto un valore che il gruppo propone sta **Dal gruppo Bevande** o **Valore proprio**. **Modifica** apre [il modulo dell’articolo](help:user.money.stock.item-form) in quel punto.
+- **Magazzino**: ciò che è disponibile e l’ubicazione abituale, dell’articolo o di ogni variante, e **Dove si trova**: le prime ubicazioni che lo contengono (**Tutte le ubicazioni** le mostra tutte). **Modifica l’ubicazione abituale** dice dove va l’articolo: la sua corsia, scaffale o cassetto. È un’indicazione per sistemare, contare e prelevare: la merce può stare altrove e cambiarla non sposta nulla. Per un articolo si apre il modulo, per una sola taglia una piccola scheda.
+- **Gruppo e tag**, dove l’attività li usa: il gruppo dell’articolo. **Modifica il gruppo** apre il modulo in quel punto; **Etichetta e valori del gruppo** mostra che cos’altro dà il gruppo e da quando, come l’etichetta e il suo formato; **Modifica i tag** associa o ritira i suoi tag.
+- **In taglie o colori**: le taglie e i colori in vendita, con i loro prezzi. **Modifica** ne aggiunge o li cambia.
+- **Fatto di**, dove l’azienda lo usa: i componenti di un piatto o di un kit, e quanti se ne possono ancora fare. **Modifica** apre il modulo in quel punto, e **Modifica i componenti** sotto una taglia cambia quelli di quella taglia. Legga [Di cosa è fatto un articolo](help:user.money.stock.composition).
 - **Articoli del fornitore**: gli articoli dei fornitori che indicano questo articolo. **Modifica gli articoli del fornitore** ne associa un altro. Un articolo senza unità propria segue l'unità in cui il gruppo del suo articolo lo acquista; la prima scelta dell'elenco, **Dal gruppo dell'articolo**, riporta al gruppo. **Cosa ordinare** e l'ordine in bozza che ne nasce acquistano in quell'unità, in unità intere. Il prezzo è nella valuta degli ordini a quel fornitore, altrimenti in quella della Sua attività; **Altra valuta** la cambia. L'elenco dice che cosa chiede ciascun fornitore, per esempio **Atelier Plume · AP-204 · 215,00 € per pezzo · 5 giorni**. **Non usare più questo articolo** vale subito, e **Annulla** torna indietro: un articolo così sta sotto **Non più usati**, non propone né prezzo né ordine, e **Usare di nuovo questo articolo** lo riporta in uso.
 
 **Da sapere**
@@ -2459,7 +2463,7 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 **Il prezzo.** Un articolo che Lei vende ne ha bisogno. Se lo lascia vuoto, il modulo chiede: *Quanto costa? Inserisca 0 se è gratuito.* Con 0 l’articolo è gratuito: la lista, la pagina dell’articolo, la cassa e la Sua pagina pubblica dicono **Gratuito**. Una fattura, un preventivo e una ricevuta mostrano l’importo.
 
-**Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo e **Modifica unità, codici e tracciamento** dicono da quando.
+**Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo dice da quando.
 
 **Un codice già in uso.** Se un altro articolo ha già il codice, il modulo nomina quell’articolo. **Apra** lo mostra sopra il Suo modulo, che mantiene ciò che ha scritto.
 
@@ -2483,7 +2487,7 @@ Vuole dire una volta ciò che una famiglia di articoli ha in comune — quanto d
 
 Apra **Magazzino → Configurazione → Gruppi di articoli** (serve la funzione *Gruppi di articoli* sotto la gestione del magazzino). Un gruppo ha un nome, sta in alto o dentro un altro gruppo (un solo livello di sottogruppi) e porta le impostazioni che sceglie: **tracciamento**, **durata di conservazione**, **modalità tag**, **unità di magazzino**, **conta ogni n giorni**, **età minima** e **venduto a peso**. Un’impostazione lasciata *Non impostato* non è decisa a questo livello.
 
-- **Un articolo segue il suo gruppo finché non ha un valore proprio.** Vale il valore dell’articolo se ce l’ha, altrimenti quello del suo sottogruppo, altrimenti quello del suo gruppo. Apra un articolo in **Magazzino → Articoli** e scelga **Modifica il gruppo** per vedere da dove viene ogni impostazione (*Dal gruppo Bevande dal 3 dic.* o *Valore proprio*), spostarlo in un altro gruppo e restituire un valore proprio con **Usa il valore del gruppo**. Nelle **impostazioni di magazzino** dell’articolo, *Valore proprio* compare accanto a un’impostazione per cui l’articolo mantiene un valore proprio rispetto al suo gruppo (tracciamento, scadenza, unità di inventario).
+- **Un articolo segue il suo gruppo finché non ha un valore proprio.** Vale il valore dell’articolo se ce l’ha, altrimenti quello del suo sottogruppo, altrimenti quello del suo gruppo. Apra un articolo in **Magazzino → Articoli** e scelga **Modifica il gruppo** per spostarlo in un altro gruppo; sotto ogni campo del modulo sta *Dal gruppo Bevande* o *Valore proprio*, e **Usa il valore del gruppo** restituisce un valore proprio. **Etichetta e valori del gruppo**, sulla stessa pagina, mostra ciò per cui il modulo non ha un campo, e da quando il gruppo dà un valore (*Dal gruppo Bevande dal 3 dic.*).
 - **Ogni modifica è mostrata in anteprima.** Salvando un gruppo vede prima cosa raggiunge la modifica: *si applica a 1, 1 mantengono il proprio valore, 0 non sono raggiungibili*. Nulla viene applicato finché non salva una seconda volta; ogni modifica intermedia chiede una nuova anteprima. Un articolo che la modifica non può raggiungere (ad esempio un’unità su un articolo che ha già movimenti) viene elencato, e la modifica del gruppo viene salvata per gli altri.
 - **Proposte e prezzi.** Un gruppo può proporre a un nuovo articolo un'**unità di acquisto predefinita** con il suo fattore (un numero o una frazione come 1/3), un **punto e una quantità di riordino** e una **zona di giacenza**: vengono copiati in un nuovo articolo come punto di partenza e non raggiungono nessun articolo esistente. L'**aliquota IVA**, il **tipo di operazione**, l'**arrotondamento del prezzo** e il **margine obiettivo sul costo** li mostra e li imposta solo chi può gestire i servizi e vedere le finanze; per tutti gli altri non sono né mostrati né modificati da un salvataggio.
 - **Imposta e unità di ricezione.** Un gruppo indica anche l'**IVA alla vendita**, l'**IVA all'acquisto** (ognuna scelta tra le aliquote dell'azienda) e l'**Unità di ricezione delle merci** con il suo fattore. Come le unità del gruppo, sono seguite in diretta: un articolo senza valore proprio legge quello attuale del suo gruppo e lo dice, una modifica del gruppo lo raggiunge subito, e un articolo può prendere il proprio e restituirlo al gruppo. Una nuova riga d'ordine o di fattura per l'articolo parte con quell'aliquota, e una ricezione di merci propone l'unità di ricezione oltre alle unità della riga. Sono mostrate e modificate solo da chi può gestire i servizi e vedere le finanze.
@@ -2502,7 +2506,7 @@ Serve la funzione *Etichette da scaffale e cartellini prezzo* sotto la gestione 
 - **Etichette da scaffale, A4, 2 × 7** ed **Etichette da scaffale, A4, 3 × 8**: un foglio di etichette, creato come PDF e inviato alla stampa o alla condivisione del sistema.
 - **Cartellino prezzo, rotolo da 58 mm** e **Cartellino prezzo, rotolo da 80 mm**: cartellini stampati uno dopo l'altro sulla stampante di cassa di questo dispositivo.
 
-Scelga il formato nella scheda del gruppo (**Formato di etichetta**), o per un articolo in **Modifica il gruppo** (**Formato di etichetta di questo articolo**). Un articolo segue il formato del suo gruppo, a meno che non mantenga il proprio.
+Scelga il formato nella scheda del gruppo (**Formato di etichetta**), o per un articolo in **Etichetta e valori del gruppo** sulla sua pagina (**Formato di etichetta di questo articolo**). Un articolo segue il formato del suo gruppo, a meno che non mantenga il proprio.
 
 Per stampare, apra **Magazzino → Articoli** e scelga **Stampare etichette**. Selezioni gli articoli (o **Tutti quelli mostrati**), imposti le copie di ciascuno (una per impostazione predefinita) e controlli il **Formato di questa stampa**: parte dal formato che ha la maggior parte degli articoli selezionati. **Anteprima** mostra le etichette come verranno stampate — le pagine A4 nella griglia del formato, o i cartellini alla larghezza del rotolo — e **Stampare** le stampa.
 
@@ -2828,7 +2832,7 @@ Vendete merci che portano un'etichetta, una per pezzo o una per lotto, e volete 
 
 Lei decide se un tag su un articolo indica un lotto o un singolo pezzo, e che cosa conta una lettura massiva.
 
-Con la funzione *Tag* attiva, un articolo ha una **modalità del tag**, impostata sul suo gruppo e mantenuta dall'articolo finché non ha un valore proprio. Apra le impostazioni di gruppo di un articolo (**Modifica il gruppo** sulla sua pagina in **Magazzino → Articoli**) e legga **Etichetta su questo articolo**: dice da dove viene il valore (*Da Bevande dal 3 dic.* oppure *Valore proprio*), permette di dare all'articolo un valore proprio, e **Usa il valore del gruppo** lo restituisce.
+Con la funzione *Tag* attiva, un articolo ha una **modalità del tag**, impostata sul suo gruppo e mantenuta dall'articolo finché non ha un valore proprio. Apra i valori di gruppo di un articolo (**Etichetta e valori del gruppo** sulla sua pagina in **Magazzino → Articoli**) e legga **Etichetta su questo articolo**: dice da dove viene il valore (*Da Bevande dal 3 dic.* oppure *Valore proprio*), permette di dare all'articolo un valore proprio, e **Usa il valore del gruppo** lo restituisce.
 
 - **Nessun tag.** L'articolo non porta tag.
 - **Un tag per lotto.** Un tag indica un lotto o una confezione: una cassa, un secchio, uno scatolone. Leggerlo conta un lotto, mai un pezzo.

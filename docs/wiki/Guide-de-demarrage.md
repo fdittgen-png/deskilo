@@ -410,6 +410,7 @@ Une entreprise peut aller tout entière sur un autre serveur DesKilo, avec tout 
 | **Opérateur du nouveau serveur** | Installe la copie et renvoie un reçu. |
 | **Opérateur de l’ancien serveur** | Laisse partir l’entreprise avec ce reçu. |
 | **Propriétaire** | Lit le code sur la même page et le donne à l’opérateur du nouveau serveur, qui démarre l’entreprise avec lui. |
+| **Membres** | Chacun lit un code sur l’ancien serveur et le saisit sur le nouveau sous **J’étais déjà membre**. |
 
 Une entreprise avec des membres ne déménage pas encore.
 
@@ -900,7 +901,7 @@ Vous vendez des marchandises ou tenez un stock, et voulez savoir où mettre arti
 |---|---|---|
 | 1 | Activez **Stock : articles, emplacements, livraisons, mouvements** (sous **Services**). | Un groupe **Stock** apparaît dans le menu : Stock (avec son onglet Mouvements), Transferts et Articles tout de suite, Emplacements et Réglages du stock sous **Paramétrage**. |
 | 2 | Ajoutez votre premier emplacement : **Stock → Paramétrage → Emplacements → Ajouter un emplacement** (par exemple le magasin principal, puis les étagères qu’il contient). | **Stock → Paramétrage → Emplacements** |
-| 3 | Ajoutez votre premier article : **Stock → Articles → Ajouter un article**. Un article est un service que vous tenez en stock : choisissez-le et ses réglages de stock s’ouvrent avec le réglage déjà activé (son unité, ses unités de conditionnement, ses codes). Ajoutez d’abord le service sous **Services** s’il n’existe pas. | **Stock → Articles** |
+| 3 | Ajoutez votre premier article : **Stock → Articles → Ajouter un article**. Un article est un service que vous tenez en stock : choisissez-le et son formulaire s’ouvre avec **Je le garde en stock** déjà activé (son unité, ses paquets, ses codes). Ajoutez d’abord le service sous **Services** s’il n’existe pas. | **Stock → Articles** |
 | 4 | Activez **Achats** et **Commander aux fournisseurs** pour commander des marchandises, puis **Réception en stock** pour ranger une livraison depuis sa commande. | **Achats et fournisseurs → Commandes**, puis **Enregistrer la livraison** |
 | 5 | Activez **Sorties de marchandises** pour ce qui part (vendu, utilisé, perdu), **Lots et péremption** pour les marchandises avec lots ou date limite, et **Seuils de réapprovisionnement** pour savoir ce qui manque. | **Stock → Mouvements** (sortie), **Stock → Réapprovisionnement** |
 

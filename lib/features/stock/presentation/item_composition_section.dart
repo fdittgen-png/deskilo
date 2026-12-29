@@ -21,18 +21,23 @@ import '../providers/item_composition_providers.dart';
 import '../providers/stock_item_providers.dart';
 import 'item_composition_sheet.dart';
 import 'item_composition_text.dart';
+import 'stock_item_form_at.dart';
 import 'stock_item_sections.dart';
+import 'stock_item_use_sections.dart';
 import 'stock_read_failed.dart';
 
 /// What the item [row] is made of; the form opens for whoever [mayWrite].
 class ItemCompositionSection extends ConsumerWidget {
-  const ItemCompositionSection({super.key, required this.workspaceId, required this.row, required this.mayWrite});
+  const ItemCompositionSection({super.key, required this.workspaceId, required this.row, required this.mayWrite, this.onChange});
 
   final String workspaceId;
 
   /// The item's own row of the registry.
   final StockRegistryRow row;
   final bool mayWrite;
+
+  /// Opens the form for goods at the components; null for whoever may not change the stock.
+  final void Function(StockItemFormPlace place)? onChange;
 
   /// Opens the form of what [target] names.
   void _edit(BuildContext context, WidgetRef ref, CompositionTarget target) =>
@@ -77,13 +82,17 @@ class ItemCompositionSection extends ConsumerWidget {
       ],
       actions: [
         if (mayWrite && all != null)
-          KitActionButton(
-            key: const ValueKey('item-composition-edit'),
-            label: l10n.itemCompositionEdit,
-            tonal: true,
-            showProgress: false,
-            onPressed: () async => _edit(context, ref, (variant: null, read: whole, fallsBack: false)),
-          ),
+          // the form asks for the right to the stock: whoever holds only the one to the services has the sheet
+          if (onChange case final change?)
+            StockItemChangeButton(place: StockItemFormPlace.components, of: l10n.itemCompositionTitle, onChange: change)
+          else
+            KitActionButton(
+              key: const ValueKey('item-composition-edit'),
+              label: l10n.itemCompositionEdit,
+              tonal: true,
+              showProgress: false,
+              onPressed: () async => _edit(context, ref, (variant: null, read: whole, fallsBack: false)),
+            ),
       ],
     );
   }

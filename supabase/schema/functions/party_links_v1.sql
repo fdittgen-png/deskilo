@@ -16,6 +16,7 @@ begin
                      || jsonb_build_object('business', case when l.state = 'confirmed' then w.name end,
                                            'hours_shared', l.hours_shared_at is not null)
                      || case when l.subject_kind = 'supplier' then public.interworkspace_auto_said(l.auto_accept, l.auto_accept_since, l.auto_accept_by)
+                               || public.interworkspace_limit_said(l.auto_limit_percent, l.auto_limit_cents, l.auto_limit_notice)
                              else jsonb_build_object('hours_shared_from', public.party_link_hours_from(l), 'hours_missing', public.party_link_hours_missing(l)) end
                      order by l.requested_at desc, l.id)
       from public.party_links l join public.workspaces w on w.id = l.target_workspace_id

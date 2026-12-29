@@ -1079,6 +1079,7 @@
   "attentionKindSpoken": "{kind}, {count, plural, one{1 riga} other{{count} righe}}",
   "attentionKindWork": "Lavoro che aspetta",
   "attentionKindYours": "Per lei",
+  "attentionLinkLimit": "Stabilire fino a dove le modifiche di {business} sono accettate da sole",
   "attentionLinkedCredit": "Nota di credito {number} di {seller} · {amount}",
   "attentionLinkedInvoice": "Fattura {number} di {seller} · {amount}",
   "attentionLinkedInvoiceDue": "Fattura {number} di {seller} · {amount} · scade il {day}",
@@ -5334,8 +5335,15 @@
   "businessMoveStandsIn": "Si trova in: {country}",
   "businessMoveTitle": "Trasferire su un altro server",
   "businessMoveUnknownHere": "Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.",
+  "businessMovedCodeCopy": "Copia il codice",
+  "businessMovedCodeFailed": "Non è stato possibile leggere il codice. Controlli la connessione e riprovi.",
+  "businessMovedCodeMeans": "Con questo codice il nuovo server la riconosce. Acceda lì, apra «{page}» e lo scriva.",
+  "businessMovedCodeShow": "Mostra il mio codice",
   "businessMovedCopy": "Copia l’indirizzo",
   "businessMovedData": "Ottieni i miei dati",
+  "businessMovedGo": "Vai lì",
+  "businessMovedGoNoAnswer": "Nessun server DesKilo risponde a {address}. Controlli la connessione e riprovi.",
+  "businessMovedGoOther": "A {address} risponde un server diverso da quello in cui è andata la sua attività. Non acceda lì. Chieda al titolare dell’attività.",
   "businessMovedLook": "Vedi l’attività com’era",
   "businessMovedMeans": "Qui non si può più modificare nulla. Ciò che vede qui è lo stato di quel giorno.",
   "businessMovedNot": "Questa attività non si è trasferita.",
@@ -6698,6 +6706,7 @@
   "counterpartTakeSells": "Viene creata una bozza modificata del Suo ordine di vendita. Vale quando qualcuno la conferma.",
   "counterpartTakeTheirs": "Riprendi la loro versione",
   "counterpartTakenByItself": "Ripreso automaticamente.",
+  "counterpartTakenWithin": "Ripreso automaticamente, entro il Suo limite di {limit}.",
   "counterpartTitle": "Con {business}",
   "counterpartTitleSeveral": "Con un’azienda collegata",
   "counterpartTotalChanged": "Totale netto {now}, prima {before}",
@@ -6708,6 +6717,18 @@
   "counterpartVersions": "Versioni",
   "counterpartWaits": "In attesa di {business} dal {date}, versione {version}.",
   "counterpartWantedChanged": "Richiesto per il {now}, prima {before}",
+  "counterpartWhyCurrency": "La valuta è un’altra. Questo Le viene sempre chiesto.",
+  "counterpartWhyLineGone": "{line} non è più nell’ordine. Questo Le viene sempre chiesto.",
+  "counterpartWhyLineNew": "{line} è una riga nuova. Questo Le viene sempre chiesto.",
+  "counterpartWhyNoLimit": "Non ha fissato alcun limite, quindi ogni modifica Le viene chiesta.",
+  "counterpartWhyPrice": "Il prezzo di {line} passa da {was} a {now}. È più del limite di {limit} che riprende automaticamente.",
+  "counterpartWhyPriceCost": "Il prezzo di {line} passa da {was} a {now}. Per la quantità inviata la prima volta supera il limite di {limit} che riprende automaticamente.",
+  "counterpartWhyQuantity": "La quantità di {line} passa da {was} a {now}. È più del limite di {limit} che riprende automaticamente.",
+  "counterpartWhyQuantityCost": "La quantità di {line} passa da {was} a {now}. Al prezzo inviato la prima volta supera il limite di {limit} che riprende automaticamente.",
+  "counterpartWhyThing": "{line} è un altro articolo, un’altra variante o un’altra unità rispetto a prima. Questo Le viene sempre chiesto.",
+  "counterpartWhyTotalDown": "Il totale scende da {was} a {now}. È più del limite di {limit} che riprende automaticamente.",
+  "counterpartWhyTotalUp": "Il totale sale da {was} a {now}. È più del limite di {limit} che riprende automaticamente.",
+  "counterpartWhyUnknown": "È cambiato qualcosa che nessun limite misura. Questo Le viene sempre chiesto.",
   "counterpartWish": "Chiedi una modifica",
   "counterpartWishArrivedMore": "Non meno di quanto è arrivato: {arrived}.",
   "counterpartWishDay": "Desiderato entro il",
@@ -17187,7 +17208,6 @@
   "itemCompositionWasteOnTop": "{quantity}, più {percent} di scarto",
   "itemCompositionWhole": "Tutto l'articolo",
   "itemGroupAssignNone": "Nessun gruppo",
-  "itemGroupAssignTitle": "Gruppo di {item}",
   "itemGroupClose": "Chiudi",
   "itemGroupConfirm": "Controlli cosa raggiunge, poi salvi di nuovo per applicarla.",
   "itemGroupCountEvery": "Conta ogni (giorni)",
@@ -17232,9 +17252,6 @@
     "description": "#4361 G12 finance parameters of an item group"
   },
   "itemGroupMinAge": "Età minima per una vendita",
-  "itemGroupMove": "Sposta",
-  "itemGroupMoveReaches": "{count, plural, one{Spostarlo cambia 1 impostazione.} other{Spostarlo cambia {count} impostazioni.}}",
-  "itemGroupMoved": "L’articolo è nel suo nuovo gruppo.",
   "itemGroupName": "Nome",
   "itemGroupNo": "No",
   "itemGroupNoParent": "Livello superiore",
@@ -17349,6 +17366,7 @@
     "description": "#4479 the group sheet: the units are followed live by the items without their own"
   },
   "itemGroupUseGroup": "Usa il valore del gruppo",
+  "itemGroupValuesTitle": "Etichetta e valori del gruppo di {item}",
   "itemGroupYes": "Sì",
   "itemGroupsAdd": "Aggiungi un gruppo",
   "itemGroupsEmpty": "Ancora nessun gruppo. Un gruppo raccoglie impostazioni che i suoi articoli condividono.",
@@ -19110,10 +19128,20 @@
     "description": "#4545 the title of the choice of the unit to add a conversion for"
   },
   "linkAutoAccept": "Riprendere automaticamente ciò che {business} invia sugli ordini",
-  "linkAutoAcceptHint": "All’inizio è disattivato. Quando è attivo, un ordine di {business} o una sua modifica viene accettato senza che nessuno prema un pulsante. Un preventivo aspetta sempre una persona. Nulla viene confermato automaticamente. Ciò che non si può riprendere aspetta Lei.",
+  "linkAutoAcceptHint": "All’inizio è disattivato. Quando è attivo, un ordine di {business} viene accettato senza che nessuno prema un pulsante, e così una sua modifica entro il limite che Lei stabilisce. Ogni altra modifica Le viene chiesta. Un preventivo aspetta sempre una persona. Nulla viene confermato automaticamente. Ciò che non si può riprendere aspetta Lei.",
   "linkAutoAcceptResting": "Gli ordini collegati sono disattivati qui, quindi ora non viene ripreso nulla. Può comunque disattivare questa impostazione.",
   "linkAutoAcceptSince": "Attivo dal {date}.",
   "linkAutoAcceptSinceBy": "Attivo dal {date}, attivato da {person}.",
+  "linkAutoLimitAmountField": "Fino a quale importo",
+  "linkAutoLimitBoth": "{percent} e {amount}",
+  "linkAutoLimitMeasure": "Si misura rispetto all’ordine come è stato inviato la prima volta, in più e in meno. La percentuale vale per il totale e per quantità e prezzo di ogni riga. L’importo vale per il totale e, riga per riga, per quanto un nuovo prezzo e una nuova quantità costano in più o in meno. Lasci vuoti entrambi perché ogni modifica Le venga chiesta. Un’altra valuta, un altro articolo, un’altra variante o unità, e una riga aggiunta o tolta Le vengono sempre chiesti.",
+  "linkAutoLimitNone": "Non è fissato alcun limite: ogni modifica di una riga o di un prezzo Le viene chiesta.",
+  "linkAutoLimitNotice": "Novità: ora le modifiche degli ordini collegati Le vengono chieste, perché il limite parte da {limit}. Qui stabilisce che cosa viene ripreso automaticamente.",
+  "linkAutoLimitPercentField": "Fino a quale percentuale",
+  "linkAutoLimitPercentWrong": "Inserisca una percentuale tra 0 e 100 con al massimo un decimale.",
+  "linkAutoLimitSeen": "Ho capito",
+  "linkAutoLimitSet": "Fissa il limite",
+  "linkAutoLimitSome": "Una modifica fino a {limit} viene ripresa automaticamente. Una maggiore Le viene chiesta.",
   "linkNotOpened": "Il link non si è aperto. Nessuna app su questo dispositivo lo ha accettato.",
   "linkedAccountsIntro": "Acceda a questo account con un’identità collegata. I provider disponibili dipendono dal suo server.",
   "linkedAccountsLink": "Collega",
@@ -20565,6 +20593,17 @@
   "memberApprove": "Approva l'adesione",
   "memberBadgesTitle": "Badge — {name}",
   "memberBadgesTooltip": "Badge",
+  "memberBeforeConfirm": "Conferma",
+  "memberBeforeConfirmed": "Confermato: è di nuovo membro di {name}.",
+  "memberBeforeFailed": "Non ha funzionato. Controlli la connessione e riprovi; lo stesso codice resta valido.",
+  "memberBeforeField": "Codice del vecchio server",
+  "memberBeforeHelp": "Spazi, trattini, maiuscole e minuscole non contano.",
+  "memberBeforeIntro": "La sua attività è arrivata qui da un altro server. La apra lì, prema «{button}» e scriva qui il codice.",
+  "memberBeforeMissing": "Scriva prima il codice.",
+  "memberBeforeOpen": "Apri",
+  "memberBeforeTitle": "Ero già membro",
+  "memberBeforeTries": "Dopo dieci codici sbagliati in un’ora deve aspettare un’ora.",
+  "memberBeforeWaits": "L’attività deve ancora ammetterla. Fino ad allora attende qui come prima del trasferimento.",
   "memberBookingsNone": "Nessuna prenotazione dal {date}",
   "memberCoOwnerChip": "Comproprietario",
   "memberCoOwnerPassiveChip": "Successore",
@@ -21129,6 +21168,20 @@
   "moneyUsage": "{used} su {included, plural, one{1 mezza giornata usata} other{{included} mezze giornate usate}}",
   "moneyUsageUnlimited": "{used, plural, one{{used} mezza giornata usata} other{{used} mezze giornate usate}}",
   "monthFreeCount": "{free}/{total}",
+  "movePeopleCode": "Arrivato il {date}",
+  "movePeopleCount": "Con il loro codice: {came, plural, one{{came}} other{{came}}} su {all, plural, one{{all} persona} other{{all} persone}}",
+  "movePeopleCountWithout": "{count, plural, one{{count} persona} other{{count} persone}} senza codice",
+  "movePeopleNameless": "Senza nome",
+  "movePeopleNone": "Nessuno ha questo nome.",
+  "movePeoplePaused": "Non è ancora arrivato. L’iscrizione è in pausa, quindi il vecchio server non mostra alcun codice.",
+  "movePeopleSearch": "Cerca per nome",
+  "movePeopleTitle": "Chi è arrivato",
+  "movePeopleWaiting": "Non è ancora arrivato",
+  "movePeopleWithout": "Arrivato il {date} senza codice",
+  "movePeopleWithoutBoth": "Arrivato il {date} senza codice, in entrambi gli spazi",
+  "movePeopleWithoutLive": "Arrivato il {date} senza codice, nello spazio reale",
+  "movePeopleWithoutMeans": "Senza codice nulla prova che sia la stessa persona del vecchio server. Glielo chieda.",
+  "movePeopleWithoutTest": "Arrivato il {date} senza codice, nello spazio di prova",
   "movedValueActive": "{on, select, yes{attivo} other{non attivo}}",
   "movedValueBy": "Modificato da {name} il {date}.",
   "movedValueKeep": "Tieni il mio",
@@ -34697,15 +34750,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditItemTitle": "Impostazioni di magazzino di {item}",
-  "@stockEditItemTitle": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    },
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditNoRight": "Il ruolo consente di vedere il magazzino ma non di modificarlo.",
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
@@ -34742,10 +34786,6 @@
   "@stockEditStale": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditStockable": "Tenuto a magazzino",
-  "@stockEditStockable": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditTracking": "Tracciamento",
   "@stockEditTracking": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
@@ -34762,22 +34802,9 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
-  "stockEditUnitGroup": "Gruppo: {unit}",
-  "@stockEditUnitGroup": {
-    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "stockEditUnitName": "Unità di confezione",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUnitNone": "Nessuna: l'unità della giacenza",
-  "@stockEditUnitNone": {
-    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Prezzo di uno",
   "@stockEditUnitPrice": {
@@ -34791,17 +34818,9 @@
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditUnitsNotSaved": "L'articolo è stato salvato, ma le sue unità non sono state modificate.",
-  "@stockEditUnitsNotSaved": {
-    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
-  },
   "stockEditUnitsTitle": "Unità di confezione",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUseGroupUnit": "Usi quella del gruppo",
-  "@stockEditUseGroupUnit": {
-    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Non c’è ancora nulla in magazzino.",
   "stockEmptyFiltered": "Nulla corrisponde a questi filtri.",
@@ -34912,11 +34931,10 @@
   "stockItemCodeTakenBy": "«{name}» ha già questo codice.",
   "stockItemEditDetails": "Modifica l’articolo",
   "stockItemEditGroup": "Modifica il gruppo",
+  "stockItemEditGroupValues": "Etichetta e valori del gruppo",
   "stockItemEditHome": "Modifica l’ubicazione abituale",
-  "stockItemEditSettings": "Modifica unità, codici e tracciamento",
   "stockItemEditSuppliers": "Modifica gli articoli del fornitore",
   "stockItemEditTags": "Modifica i tag",
-  "stockItemEditVariants": "Modifica le varianti",
   "stockItemFactBarcode": "Codice a barre",
   "stockItemFactCost": "Ultimo costo noto",
   "stockItemFactVat": "IVA",
@@ -34955,6 +34973,7 @@
   "stockItemPartHome": "ubicazione",
   "stockItemPartItem": "il nuovo articolo",
   "stockItemPartOnSale": "la messa in vendita",
+  "stockItemPartPurchaseUnit": "unità di acquisto",
   "stockItemPartSaleUnit": "unità di vendita",
   "stockItemPartService": "nome, prezzo, aliquota IVA e descrizione",
   "stockItemPartSettings": "unità, codice a barre e se si vende o si acquista",
@@ -34967,18 +34986,21 @@
   "stockItemSectionSuppliers": "Articoli del fornitore",
   "stockItemSectionVariants": "Varianti",
   "stockItemSeeWhere": "Tutte le ubicazioni",
-  "stockItemSellInDetails": "Lo attivi nei dettagli dell’articolo, dove viene chiesto il prezzo.",
   "stockItemTrackingStays": "La giacenza si è mossa dal {date}, perciò il tracciamento resta lo stesso.",
   "stockItemUnitStays": "La giacenza si è mossa dal {date}, perciò l’unità resta la stessa.",
+  "stockItemUseChange": "Modifica",
   "stockItemUseComponents": "Fatto di altri articoli",
   "stockItemUseKeep": "Lo tengo a magazzino",
   "stockItemUseLots": "Ha lotti o una data di scadenza",
+  "stockItemUseNoReorder": "Nessun punto di riordino",
   "stockItemUseOffComponents": "Al salvataggio torna un articolo normale, con scorte proprie.",
   "stockItemUseOffKeep": "Al salvataggio non se ne tengono più scorte.",
   "stockItemUseOffLots": "Al salvataggio non si chiedono più lotti e date.",
   "stockItemUseOffPacks": "Al salvataggio le confezioni e i loro codici sono tolti.",
   "stockItemUseOffVariants": "Al salvataggio le taglie e i colori sono tolti. Ciò che ha scorte non si può togliere.",
+  "stockItemUsePackHolds": "1 {unit} = {factor} {base}",
   "stockItemUsePacks": "In scatole o confezioni",
+  "stockItemUseVariantCount": "{count, plural, one{1 taglia o colore} other{{count} taglie o colori}}",
   "stockItemUseVariants": "In taglie o colori",
   "stockItemUsesTitle": "Che cosa ne fa Lei?",
   "stockItemsEmpty": "Nessun articolo per ora. Aggiunga ciò che vende o tiene in magazzino.",
@@ -36296,15 +36318,6 @@
   "stockVariantsNoDimensions": "Aggiungere prima una dimensione, come il colore o la taglia.",
   "@stockVariantsNoDimensions": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockVariantsTitle": "Varianti di {item}",
-  "@stockVariantsTitle": {
-    "description": "#4169 the stock editors: a label or message",
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    }
   },
   "stockWhenLabel": "Quando",
   "stockWhereIsAway": "Uscito o venuto dall'esterno",

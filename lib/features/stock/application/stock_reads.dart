@@ -62,15 +62,6 @@ class StockReads {
   /// The services that may start being kept in stock.
   Future<List<StockItem>> unstocked(String workspaceId) => _readQueries.unstocked(workspaceId);
 
-  /// The settings in which the item keeps a value of its own against its group; none without groups or a group.
-  Future<Set<String>> ownValues(String workspaceId, String itemId) async {
-    final groups = _groups;
-    if (groups == null) return const {};
-    final effective = await groups.effective(workspaceId, itemId);
-    if (effective.groupId == null) return const {};
-    return {for (final e in effective.params.entries) if (e.value.own) e.key};
-  }
-
   /// The item groups of the business; none where it has none.
   Future<List<ItemGroup>> itemGroups(String workspaceId) async => await _groups?.groups(workspaceId) ?? const [];
 

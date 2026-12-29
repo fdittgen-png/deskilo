@@ -410,6 +410,7 @@ Ein Betrieb kann ganz auf einen anderen DesKilo-Server gehen, mit allem, was dar
 | **Betreiber des neuen Servers** | Spielt die Kopie ein und gibt eine Quittung zurück. |
 | **Betreiber des alten Servers** | Gibt den Betrieb mit dieser Quittung ab. |
 | **Inhaber** | Liest den Code auf derselben Seite und gibt ihn dem Betreiber des neuen Servers, der den Betrieb damit startet. |
+| **Mitglieder** | Lesen jeweils einen Code auf dem alten Server und geben ihn auf dem neuen unter **Ich war schon Mitglied** ein. |
 
 Ein Betrieb mit Mitgliedern zieht noch nicht um.
 
@@ -900,7 +901,7 @@ Sie verkaufen Waren oder führen ein Lager und möchten wissen, wo Artikel, Orte
 |---|---|---|
 | 1 | Schalten Sie **Lager: Artikel, Orte, Lieferungen, Bewegungen** ein (unter **Leistungen**). | Im Menü erscheint eine Gruppe **Lager**: Lager (mit dem Reiter Bewegungen), Umlagerungen und Artikel sofort, Orte und Lagereinstellungen unter **Einrichtung**. |
 | 2 | Legen Sie Ihren ersten Ort an: **Lager → Einrichtung → Orte → Ort hinzufügen** (zum Beispiel das Hauptlager, dann die Regale darin). | **Lager → Einrichtung → Orte** |
-| 3 | Legen Sie Ihren ersten Artikel an: **Lager → Artikel → Artikel hinzufügen**. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie sie, und ihre Lagereinstellungen öffnen sich mit eingeschalteter Einstellung (Einheit, Verpackungseinheiten, Codes). Legen Sie die Leistung zuerst unter **Leistungen** an, falls sie fehlt. | **Lager → Artikel** |
+| 3 | Legen Sie Ihren ersten Artikel an: **Lager → Artikel → Artikel hinzufügen**. Ein Artikel ist eine Leistung, die Sie im Lager führen: Wählen Sie sie, und ihr Formular öffnet sich, **Ich halte ihn auf Lager** schon eingeschaltet (Einheit, Packungen, Codes). Legen Sie die Leistung zuerst unter **Leistungen** an, falls sie fehlt. | **Lager → Artikel** |
 | 4 | Schalten Sie **Einkäufe** und **Bei Lieferanten bestellen** ein, um Ware zu bestellen, dann **Wareneingang ins Lager**, um eine Lieferung aus ihrer Bestellung einzulagern. | **Einkauf & Lieferanten → Bestellungen**, dann **Lieferung erfassen** |
 | 5 | Schalten Sie **Ware entnehmen** ein für das, was das Lager verlässt (verkauft, verbraucht, verloren), **Chargen und Verfall** für Ware mit Chargen oder Mindesthaltbarkeit und **Meldebestände**, um zu erfahren, was knapp ist. | **Lager → Bewegungen** (Entnahme), **Lager → Nachbestellen** |
 

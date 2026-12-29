@@ -107,6 +107,18 @@ class CounterpartCommands {
     (request) => _repository.setAutoAccept(workspaceId, linkId, on: on, requestId: request),
   );
 
+  /// Sets up to where a change is taken over by itself at the own link [linkId].
+  Future<CommandOutcome<void>> setAutoLimit(String workspaceId, String linkId, LinkAutoLimit limit) => _ask(
+    ('limit', workspaceId, linkId, limit.percentTenths, limit.cents),
+    (request) => _repository.setAutoLimit(workspaceId, linkId, limit, requestId: request),
+  );
+
+  /// Confirms the notice about the limit at the own link [linkId].
+  Future<CommandOutcome<void>> confirmAutoLimit(String workspaceId, String linkId) => _ask(
+    ('limit-seen', workspaceId, linkId),
+    (request) => _repository.confirmAutoLimit(workspaceId, linkId, requestId: request),
+  );
+
   /// Runs [act] under the request kept for [intent], and lets it go once the server said yes or no.
   Future<CommandOutcome<T>> _ask<T>(Object intent, Future<T> Function(String request) act) async {
     final request = _open[intent] ??= newRequestId();

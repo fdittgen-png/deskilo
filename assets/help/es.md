@@ -4654,19 +4654,22 @@ Se rechazó un cambio, o uno de los dos pedidos no pudo recibirlo. La tarjeta mu
 
 **Público:** Administrador/a · Propietario
 
-De todos modos acepta cada pedido y cada cambio de una empresa vinculada. Un interruptor en el vínculo lo hace sin que nadie pulse un botón.
+De todos modos acepta los pedidos y los cambios pequeños de una empresa vinculada. Un interruptor en el vínculo lo hace sin que nadie pulse un botón, hasta el límite que usted fija.
 
 **Pasos**
 
 1. Abra el cliente o el proveedor y elija **Gestionar** en **Empresa vinculada**.
 2. Active **Incorporar automáticamente lo que … envía sobre pedidos**. Debajo figura desde cuándo está activado y por quién.
-3. Desactívelo en el mismo sitio cuando quiera.
+3. Elija **Fijar el límite** e indique hasta qué porcentaje, hasta qué importe, o ambos. Sin límite se le pregunta por cada cambio.
+4. Desactívelo en el mismo sitio cuando quiera.
 
 **Conviene saber**
 
 - **Quién puede activarlo.** Está desactivado al principio. Para un cliente necesita el derecho **Emitir facturas y conciliar pagos**; para un proveedor, el derecho **Registrar facturas de proveedor**.
-- **Qué se incorpora.** Un pedido que llega pasa a ser su borrador. El cambio de un proveedor entra en su pedido de compra; el de un cliente crea un borrador cambiado de su pedido de venta. Una anulación se sigue. La tarjeta dice entonces **Incorporado automáticamente.**
-- **Lo que le espera a usted.** Un presupuesto, siempre; y nada se confirma automáticamente. Lo que no se puede incorporar también espera, por ejemplo un cambio de mercancía que figura en una factura, y espera todo en cuanto la persona que lo activó ya no está o ha perdido el derecho.
+- **Qué se incorpora.** Un pedido que llega pasa a ser su borrador. El cambio de un proveedor dentro del límite entra en su pedido de compra; el de un cliente crea un borrador cambiado de su pedido de venta. Una anulación se sigue. La tarjeta dice entonces **Incorporado automáticamente**, y en un cambio, dentro de qué límite estaba.
+- **Cómo se mide el límite.** Siempre con respecto al pedido tal como se envió por primera vez, hacia arriba y hacia abajo; así, muchos cambios pequeños no se suman sin que se vean. El porcentaje vale para el total y para la cantidad y el precio de cada línea. El importe vale para el total y, línea por línea, para lo que un precio nuevo y una cantidad nueva cuestan de más o de menos. Un precio más alto con una cantidad menor se ve, por tanto, aunque el total no cambie.
+- **Lo que le espera a usted.** Un presupuesto, siempre; y nada se confirma automáticamente. Un cambio que supera el límite espera, y la tarjeta dice por qué. Otra moneda, otro artículo, otra variante o unidad, y una línea que se añade o se quita esperan siempre. Lo que no se puede incorporar también espera, por ejemplo un cambio de mercancía que figura en una factura, y espera todo en cuanto la persona que lo activó ya no está o ha perdido el derecho.
+- **Activado antes de que existiera el límite.** El límite empieza entonces en 0 %, y se le pregunta por los cambios. Un aviso en el vínculo lo dice hasta que elija **Entendido** o fije un límite.
 - **Cuándo termina.** Termina con el vínculo.
 
 **Véase también:** [Trabajar con una empresa vinculada](help:user.money.customers.link) · [Cuando cambia un pedido compartido](help:user.money.orders.changes)
@@ -4844,8 +4847,8 @@ Abra **Existencias → Artículos**. Cada artículo muestra su nombre, su precio
 
 Quiere cambiar una cosa de un artículo —su precio, su ubicación, su grupo— sin abrir su página.
 
-- **En un teléfono**, cada tarjeta termina con una fila de chips, cada uno un icono y una palabra: **Editar** (nombre, precio e IVA), **Ubicación**, **Grupo**, **Etiquetas**, **Ajustes**, **Variantes** y **Proveedores**. Deslice la fila de lado cuando no cabe. Un chip abre el mismo editor que la página del artículo; toque la tarjeta para abrir la página.
-- **En una tableta en horizontal o un ordenador**, marque la casilla al principio de una línea. La barra sobre la tabla nombra entonces el artículo y ofrece **Editar el artículo**, **Ubicación**, **Grupo**, **Etiquetas**, **Ajustes de existencias**, **Variantes**, **Artículos del proveedor** y **Abrir**. La casilla solo elige el artículo para la barra; un clic en cualquier otro punto de la línea abre el artículo junto a la lista. Las flechas recorren las líneas, Espacio marca una e Intro la abre; **Borrar la selección** quita la marca. Las mismas acciones están en el menú de cada línea: haga clic en sus tres puntos, o con el botón derecho en la línea.
+- **En un teléfono**, cada tarjeta termina con una fila de chips, cada uno un icono y una palabra: **Editar** (nombre, precio e IVA), **Ubicación**, **Grupo**, **Etiquetas**, **Variantes** y **Proveedores**. Deslice la fila de lado cuando no cabe. Un chip abre el mismo editor que la página del artículo; toque la tarjeta para abrir la página.
+- **En una tableta en horizontal o un ordenador**, marque la casilla al principio de una línea. La barra sobre la tabla nombra entonces el artículo y ofrece **Editar el artículo**, **Ubicación**, **Grupo**, **Etiquetas**, **Variantes**, **Artículos del proveedor** y **Abrir**. La casilla solo elige el artículo para la barra; un clic en cualquier otro punto de la línea abre el artículo junto a la lista. Las flechas recorren las líneas, Espacio marca una e Intro la abre; **Borrar la selección** quita la marca. Las mismas acciones están en el menú de cada línea: haga clic en sus tres puntos, o con el botón derecho en la línea.
 - Sin nada marcado, la barra dice *Marque un artículo para actuar sobre él* y ofrece **Añadir un artículo**. La búsqueda, la ubicación y *Sin ubicación habitual* están a su izquierda.
 
 **Conviene saber**
@@ -4865,10 +4868,11 @@ Quiere todo lo de un artículo en un solo sitio, y cambiar cada parte donde la l
 En un teléfono, toque la tarjeta de un artículo en **Existencias → Artículos**: se abre como una página propia. En una tableta en horizontal o un ordenador, haga clic en su línea o pulse Intro sobre ella: se abre junto a la lista, que conserva su búsqueda, sus filtros y la marca. La dirección nombra el artículo abierto: un enlace o una recarga abre el mismo, y volver atrás lo cierra. Cada parte de la página tiene su propia acción, nombrada por lo que cambia:
 
 - **Resumen**: el precio, el IVA, la unidad, el código de barras y el último coste conocido. **Editar el artículo** abre [el formulario del mismo nombre](help:user.money.stock.item-form).
-- **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. **Editar unidades, códigos y seguimiento** abre los ajustes de existencias del artículo.
-- **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** lo mueve y muestra de dónde viene cada ajuste; **Editar etiquetas** vincula o retira sus etiquetas.
-- **Variantes**: las variantes a la venta, con sus propios precios. **Editar variantes** añade o cambia variantes.
-- **Se compone de**, donde el negocio lo usa: los componentes de un plato o de un lote, y cuántos se pueden hacer todavía. **Editar los componentes** los cambia. Lea [De qué se compone un artículo](help:user.money.stock.composition).
+- **Una tarjeta para cada uso**: **Vendo este artículo**, **Compro este artículo**, **Lo tengo en existencias**, **Tiene lotes o fecha de caducidad** y **En cajas o paquetes**. Cada una muestra lo que está guardado: el precio y la unidad de venta, la unidad de compra, la ubicación habitual y el punto de reposición, cada paquete con su precio y su código. Un uso que el artículo no tiene dice **No**. Bajo un valor que propone el grupo figura **Del grupo Bebidas** o **Valor propio**. **Cambiar** abre [el formulario del artículo](help:user.money.stock.item-form) en ese punto.
+- **Existencias**: lo que hay disponible y la ubicación habitual, del artículo o de cada variante, y **Dónde está**: las primeras ubicaciones que lo tienen (**Ver todas las ubicaciones** las muestra todas). **Cambiar la ubicación habitual** dice dónde va el artículo: su pasillo, estante o cajón. Es una indicación para colocar, contar y preparar: el stock puede estar en otro sitio, y cambiarla no mueve nada. Para un artículo se abre el formulario; para una sola talla, una ficha pequeña.
+- **Grupo y etiquetas**, donde el negocio los usa: el grupo del artículo. **Cambiar de grupo** abre el formulario en ese punto; **Etiqueta y valores del grupo** muestra qué más da el grupo y desde cuándo, como la etiqueta y su formato; **Editar etiquetas** vincula o retira sus etiquetas.
+- **En tallas o colores**: las tallas y los colores a la venta, con sus propios precios. **Cambiar** los añade o los cambia.
+- **Se compone de**, donde el negocio lo usa: los componentes de un plato o de un lote, y cuántos se pueden hacer todavía. **Cambiar** abre el formulario en ese punto, y **Editar los componentes** bajo una talla cambia los de esa talla. Lea [De qué se compone un artículo](help:user.money.stock.composition).
 - **Artículos del proveedor**: los artículos de proveedores que designan este artículo. **Editar artículos del proveedor** asocia otro. Un artículo sin unidad propia sigue la unidad en la que el grupo de su artículo lo compra; la primera opción de la lista, **Del grupo del artículo**, vuelve al grupo. **Qué pedir** y el pedido borrador que se hace con la lista compran en esa unidad, en unidades enteras. El precio está en la moneda de los pedidos a ese proveedor, si no en la de su empresa; **Otra moneda** la cambia. La lista dice lo que cobra cada proveedor, por ejemplo **Atelier Plume · AP-204 · 215,00 € por pieza · 5 días**. **Dejar de usar este artículo** vale de inmediato, y **Deshacer** lo revierte: un artículo así figura en **Ya no se usan**, no propone precio ni pedido, y **Volver a usar este artículo** lo recupera.
 
 **Conviene saber**
@@ -4939,7 +4943,7 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 
 **El precio.** Un artículo que usted vende necesita uno. Si lo deja vacío, el formulario pregunta: *¿Cuánto cuesta? Introduzca 0 si es gratuito.* Con 0, el artículo es gratuito: la lista, la página del artículo, la caja y su página pública dicen **Gratuito**. Una factura, un presupuesto y un recibo muestran el importe.
 
-**Lo que ya no cambia.** Una vez que el stock se ha movido, ya no puede cambiar la unidad en que se cuenta el artículo ni su seguimiento. El formulario y **Editar unidades, códigos y seguimiento** dicen desde cuándo.
+**Lo que ya no cambia.** Una vez que el stock se ha movido, ya no puede cambiar la unidad en que se cuenta el artículo ni su seguimiento. El formulario dice desde cuándo.
 
 **Un código que ya se usa.** Si otro artículo ya tiene el código, el formulario nombra ese artículo. **Abrirlo** lo muestra encima de su formulario, que conserva lo que ha escrito.
 
@@ -4962,7 +4966,7 @@ Quiere decir una vez lo que una familia de artículos tiene en común — cuánt
 
 Abra **Stock → Configuración → Grupos de artículos** (requiere la función *Grupos de artículos* bajo la gestión del stock). Un grupo tiene un nombre, está arriba o dentro de otro grupo (un solo nivel de subgrupos) y lleva los ajustes que elija: **seguimiento**, **vida útil**, **modo de etiqueta**, **unidad de inventario**, **contar cada n días**, **edad mínima** y **se vende al peso**. Un ajuste que deja *Sin definir* no se decide en este nivel.
 
-- **Un artículo sigue a su grupo mientras no tenga un valor propio.** Rige el valor del propio artículo si lo tiene, si no el de su subgrupo, si no el de su grupo. Abra un artículo en **Stock → Artículos** y elija **Cambiar de grupo** para ver de dónde viene cada ajuste (*Del grupo Bebidas desde el 3 dic.* o *Valor propio*), moverlo a otro grupo y devolver un valor propio con **Usar el valor del grupo**. En los **ajustes de stock** del artículo, *Valor propio* aparece junto a un ajuste en el que el artículo conserva su propio valor frente a su grupo (seguimiento, caducidad, unidad de inventario).
+- **Un artículo sigue a su grupo mientras no tenga un valor propio.** Rige el valor del propio artículo si lo tiene, si no el de su subgrupo, si no el de su grupo. Abra un artículo en **Stock → Artículos** y elija **Cambiar de grupo** para moverlo a otro grupo; bajo cada campo del formulario figura *Del grupo Bebidas* o *Valor propio*, y **Usar el valor del grupo** devuelve un valor propio. **Etiqueta y valores del grupo**, en la misma página, muestra aquello para lo que el formulario no tiene campo, y desde cuándo el grupo da un valor (*Del grupo Bebidas desde el 3 dic.*).
 - **Cada cambio se previsualiza.** Al guardar un grupo se muestra primero lo que el cambio alcanza: *se aplica a 1, 1 conservan su propio valor, 0 no se pueden alcanzar*. No se aplica nada hasta guardar por segunda vez; cualquier edición intermedia pide una nueva vista previa. Un artículo que el cambio no puede alcanzar (por ejemplo una unidad en un artículo que ya tiene movimientos) se lista, y el cambio del grupo se guarda para los demás.
 - **Propuestas y precios.** Un grupo puede proponer a un artículo nuevo una **unidad de compra por defecto** con su factor (un número o una fracción como 1/3), un **punto y una cantidad de pedido** y una **zona de almacén**: se copian en un artículo nuevo como punto de partida y no alcanzan a ningún artículo existente. El **tipo de IVA**, la **clase de operación**, el **redondeo del precio** y el **margen objetivo sobre el coste** solo los muestra y fija quien puede gestionar servicios y ver las finanzas; para los demás ni se muestran ni los cambia un guardado.
 - **Impuesto y unidad de recepción.** Un grupo nombra también el **IVA en la venta**, el **IVA en la compra** (cada uno elegido entre los tipos de la empresa) y la **Unidad de recepción de mercancías** con su factor. Como las unidades del grupo, se siguen en directo: un artículo sin valor propio lee el actual de su grupo y lo dice, un cambio del grupo lo alcanza al instante, y un artículo puede tomar uno propio y devolverlo al del grupo. Una nueva línea de pedido o de factura del artículo empieza con ese tipo, y una recepción de mercancías ofrece la unidad de recepción además de las unidades de la línea. Solo las muestra y cambia quien puede gestionar los servicios y ver las finanzas.
@@ -4981,7 +4985,7 @@ Necesita la función *Etiquetas de estante y de precio* bajo la gestión de stoc
 - **Etiquetas de estante, A4, 2 × 7** y **Etiquetas de estante, A4, 3 × 8**: una hoja de etiquetas, hecha en PDF y enviada a la impresión o al compartir del sistema.
 - **Etiqueta de precio, rollo de 58 mm** y **Etiqueta de precio, rollo de 80 mm**: etiquetas impresas una tras otra en la impresora de caja de este dispositivo.
 
-Elija el formato en la ficha del grupo (**Formato de etiqueta**), o para un artículo en **Cambiar de grupo** (**Formato de etiqueta de este artículo**). Un artículo sigue el formato de su grupo salvo que conserve el suyo.
+Elija el formato en la ficha del grupo (**Formato de etiqueta**), o para un artículo en **Etiqueta y valores del grupo** en su página (**Formato de etiqueta de este artículo**). Un artículo sigue el formato de su grupo salvo que conserve el suyo.
 
 Para imprimir, abra **Stock → Artículos** y elija **Imprimir etiquetas**. Marque los artículos (o **Todos los mostrados**), indique las copias de cada uno (una por defecto) y compruebe el **Formato de esta impresión**: parte del formato que tienen la mayoría de los artículos marcados. **Vista previa** muestra las etiquetas tal como se imprimirán — las páginas A4 en la cuadrícula del formato, o las etiquetas al ancho del rollo — e **Imprimir** las imprime.
 
@@ -5281,7 +5285,7 @@ Vende mercancías que llevan una etiqueta, una por pieza o una por lote, y quier
 
 Usted decide si una etiqueta de un artículo designa un lote o una pieza, y qué cuenta una lectura masiva.
 
-Con la función *Etiquetas* activada, un artículo tiene un **modo de etiqueta**, fijado en su grupo y conservado por el artículo mientras no tenga valor propio. Abra los ajustes de grupo de un artículo (**Cambiar de grupo** en su página de **Stock → Artículos**) y lea **Etiqueta de este artículo**: dice de dónde viene el valor (*De Bebidas desde el 3 dic.* o *Valor propio*), permite dar al artículo un valor propio, y **Usar el valor del grupo** se lo devuelve.
+Con la función *Etiquetas* activada, un artículo tiene un **modo de etiqueta**, fijado en su grupo y conservado por el artículo mientras no tenga valor propio. Abra los valores de grupo de un artículo (**Etiqueta y valores del grupo** en su página de **Stock → Artículos**) y lea **Etiqueta de este artículo**: dice de dónde viene el valor (*De Bebidas desde el 3 dic.* o *Valor propio*), permite dar al artículo un valor propio, y **Usar el valor del grupo** se lo devuelve.
 
 - **Sin etiquetas.** El artículo no lleva etiqueta.
 - **Una etiqueta por lote.** Una etiqueta designa un lote o un bulto: una caja, un cubo, un cartón. Leerla cuenta un lote, nunca una pieza.
@@ -7282,6 +7286,8 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 - Después del último paso, nadie puede escribir en el servidor antiguo.
 - El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
 
+En el nuevo servidor la misma página muestra al propietario **Quién ha venido**: quién confirmó con su código, quién ocupó su lugar sin él y quién todavía no ha venido.
+
 **Véase también:** [Quién hace qué](help:setup.owner.move)
 
 ### Cuando su negocio se ha mudado
@@ -7290,11 +7296,25 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 
 Un negocio puede mudarse a otro servidor DesKilo. Si después lo abre aquí, una página le dice primero dónde está ahora y desde cuándo. Aquí ya no se puede cambiar nada; lo que ve es el estado de ese día.
 
-1. Pulse **Copiar la dirección** e inicie sesión con ella en el nuevo servidor.
-2. Pulse **Obtener mis datos** para descargar lo que está guardado aquí sobre usted.
-3. Pulse **Ver el negocio como estaba** para consultarlo. Puede leer, no cambiar.
+1. Pulse **Mostrar mi código**. La página muestra un código que es solo suyo. Cópielo o anótelo.
+2. Pulse **Ir allí** e inicie sesión en el nuevo servidor, o pulse **Copiar la dirección** y escríbala a mano.
+3. En el nuevo servidor abra **Ya era miembro** y escriba el código.
+4. Pulse **Obtener mis datos** para descargar lo que está guardado aquí sobre usted.
+5. Pulse **Ver el negocio como estaba** para consultarlo. Puede leer, no cambiar.
 
 El propietario encuentra allí también el acceso a la página de la mudanza.
+
+### Ya era miembro
+
+**Público:** Todos
+
+Su negocio llegó a este servidor desde otro. Con el código del servidor anterior recupera su lugar en él, con sus reservas y documentos.
+
+1. En la página en la que introduce una invitación, pulse **Ya era miembro**.
+2. Escriba el código. No importan los espacios, los guiones ni las mayúsculas y minúsculas.
+3. Pulse **Confirmar** y luego **Abrir**.
+
+Si antes de la mudanza todavía tenían que admitirle, sigue esperando aquí. Después de diez códigos erróneos en una hora tiene que esperar una hora. Una membresía en pausa no tiene código: pregunte al propietario.
 
 ### Página pública del espacio
 
@@ -11633,6 +11653,7 @@ Un negocio puede ir entero a otro servidor DesKilo, con todo lo que contiene. El
 | **Operador del nuevo servidor** | Instala la copia y devuelve un recibo. |
 | **Operador del servidor antiguo** | Deja ir el negocio con ese recibo. |
 | **Propietario** | Lee el código en la misma página y lo da al operador del nuevo servidor, que inicia el negocio con él. |
+| **Miembros** | Cada uno lee un código en el servidor anterior y lo escribe en el nuevo en **Ya era miembro**. |
 
 Un negocio con miembros aún no se traslada.
 
@@ -12105,7 +12126,7 @@ Vende mercancías o lleva existencias y quiere saber dónde están los artículo
 |---|---|---|
 | 1 | Active **Existencias: artículos, ubicaciones, entregas, movimientos** (bajo **Servicios**). | Aparece un grupo **Existencias** en el menú: Existencias (con su pestaña Movimientos), Traspasos y Artículos de inmediato, Ubicaciones y Ajustes de existencias en **Configuración**. |
 | 2 | Añada su primera ubicación: **Existencias → Configuración → Ubicaciones → Añadir una ubicación** (por ejemplo el almacén principal, luego las estanterías dentro). | **Existencias → Configuración → Ubicaciones** |
-| 3 | Añada su primer artículo: **Existencias → Artículos → Añadir un artículo**. Un artículo es un servicio que mantiene en existencias: elíjalo y sus ajustes de existencias se abren con el ajuste ya activado (su unidad, unidades de embalaje, códigos). Añada antes el servicio en **Servicios** si no existe. | **Existencias → Artículos** |
+| 3 | Añada su primer artículo: **Existencias → Artículos → Añadir un artículo**. Un artículo es un servicio que mantiene en existencias: elíjalo y su formulario se abre con **Lo tengo en existencias** ya activado (su unidad, sus paquetes, sus códigos). Añada antes el servicio en **Servicios** si no existe. | **Existencias → Artículos** |
 | 4 | Active **Compras** y **Pedir a proveedores** para pedir mercancías, luego **Recepción en existencias** para guardar una entrega desde su pedido. | **Compras y proveedores → Pedidos**, luego **Registrar la entrega** |
 | 5 | Active **Salida de mercancías** para lo que sale (vendido, usado, perdido), **Lotes y caducidad** para mercancías con lotes o fecha de caducidad y **Puntos de reposición** para saber qué está bajo. | **Existencias → Movimientos** (salida), **Existencias → Reposición** |
 
