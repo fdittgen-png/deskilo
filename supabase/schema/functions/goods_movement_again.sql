@@ -6,8 +6,5 @@ CREATE OR REPLACE FUNCTION public.goods_movement_again(p_workspace_id uuid, p_mo
  STABLE SECURITY DEFINER
  SET search_path TO ''
 AS $function$
-  select coalesce(sum(r.quantity - coalesce((select sum(c.quantity) from public.stock_reversals c
-           where c.workspace_id = r.workspace_id and c.source_movement_id = r.movement_id), 0)), 0)
-    from public.stock_reversals r
-   where r.workspace_id = p_workspace_id and r.source_movement_id = p_movement_id and r.goods_again;
+  select coalesce(sum(b.quantity), 0) from public.goods_movement_back(p_workspace_id, p_movement_id) b where b.goods_again;
 $function$

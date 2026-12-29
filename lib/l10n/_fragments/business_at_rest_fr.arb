@@ -62,5 +62,14 @@
   "refusalMoveOtherBusiness": "Cette place a été préparée pour une autre entreprise.",
   "refusalMoveSameServer": "Cette place se trouve sur ce serveur même.",
   "refusalMovePlaceTaken": "Cette place est prise ou a déjà servi. Demandez-en une nouvelle à l’exploitant du nouveau serveur.",
-  "refusalMoveReleased": "Ce serveur a déjà laissé partir l’entreprise."
+  "refusalMoveReleased": "Ce serveur a déjà laissé partir l’entreprise.",
+  "refusalMoveCodeUnknown": "Personne n’attend ici avec ce code. Relisez-le sur l’ancien serveur.",
+  "refusalMoveCodeUsed": "Ce code a été utilisé le {day}. Si ce n’était pas vous, prévenez le propriétaire de l’entreprise.",
+  "refusalMoveCodeTaken": "Un autre compte a pris votre place le {day}. Prévenez le propriétaire de l’entreprise.",
+  "refusalMoveCodeMember": "Ce compte est déjà membre de l’entreprise. Connectez-vous avec le compte auquel appartient le code.",
+  "refusalMoveCodeRests": "L’entreprise ne travaille pas ici pour le moment. Réessayez plus tard.",
+  "refusalMoveCodeTries": "Trop de codes erronés. Attendez une heure, puis réessayez.",
+  "refusalMoveNoCode": "Il n’y a pas de code pour vous ici : l’entreprise n’a pas déménagé, ou elle l’a fait sans code. Demandez au propriétaire.",
+  "refusalMovePaused": "Votre adhésion est en pause, il n’y a donc pas de code pour vous. Demandez au propriétaire de l’entreprise.",
+  "refusalMoveGone": "L’entreprise n’accepte plus cette adhésion. Demandez au propriétaire."
 }

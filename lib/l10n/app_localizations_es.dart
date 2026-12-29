@@ -15019,6 +15019,43 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return '¿Marcar la factura rectificativa $number como errónea? Esta acción no se puede deshacer.';
+  }
+
+  @override
+  String get creditVoidGoodsAgain =>
+      'Lo que se queda aquí puede enviarse de nuevo o incluirse en una nueva factura rectificativa.';
+
+  @override
+  String get creditVoidGoodsCreditOnly =>
+      'Solo puede incluirse en una nueva factura rectificativa.';
+
+  @override
+  String get creditVoidGoodsGone => 'Volvió a salir';
+
+  @override
+  String get creditVoidGoodsHere => 'Se queda aquí';
+
+  @override
+  String creditVoidGoodsNotThere(String goods, String place) {
+    return 'Ya no está en $place: $goods. No se ha anulado nada.';
+  }
+
+  @override
+  String creditVoidGoodsOrderClosed(String number) {
+    return 'El pedido $number está cerrado. «Se queda aquí» lo abre de nuevo.';
+  }
+
+  @override
+  String creditVoidGoodsPlace(String place) {
+    return 'Lugar: $place';
+  }
+
+  @override
+  String get creditVoided => 'Factura rectificativa marcada como errónea.';
+
+  @override
   String get customerAddressAdd => 'Nueva dirección';
 
   @override
@@ -20596,6 +20633,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get eventOpenSource => 'Abrir el documento de compra';
 
   @override
+  String eventOrderOpenAgain(String number) {
+    return 'El pedido $number está abierto de nuevo';
+  }
+
+  @override
   String get eventOutcomeApplied => 'Hecho';
 
   @override
@@ -21211,6 +21253,28 @@ class AppLocalizationsEs extends AppLocalizations {
       locale: localeName,
       other: 'Mercancía de $lines líneas: ha vuelto',
       one: 'Mercancía de una línea: ha vuelto',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsGone(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Mercancía de $lines líneas: volvió a salir',
+      one: 'Mercancía de una línea: volvió a salir',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsHere(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Mercancía de $lines líneas: se queda aquí',
+      one: 'Mercancía de una línea: se queda aquí',
     );
     return '$_temp0';
   }
@@ -42500,6 +42564,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderEventOther => 'Modificado';
 
   @override
+  String get orderEventReopened => 'Resto abierto de nuevo';
+
+  @override
+  String orderEventReopenedBy(String number) {
+    return 'Resto abierto de nuevo: factura rectificativa $number anulada';
+  }
+
+  @override
   String get orderEventTracked =>
       'Transportista o número de seguimiento de una entrega actualizado';
 
@@ -53960,12 +54032,50 @@ class AppLocalizationsEs extends AppLocalizations {
       'La moneda y el país quedan fijados en cuanto el espacio ha emitido un documento o registrado dinero. No se ha guardado nada.';
 
   @override
+  String get refusalMoveCodeMember =>
+      'Esta cuenta ya es miembro de la empresa. Inicie sesión con la cuenta a la que pertenece el código.';
+
+  @override
+  String get refusalMoveCodeRests =>
+      'La empresa no trabaja aquí en este momento. Inténtelo más tarde.';
+
+  @override
+  String refusalMoveCodeTaken(String day) {
+    return 'Otra cuenta ocupó su lugar el $day. Avise al propietario de la empresa.';
+  }
+
+  @override
+  String get refusalMoveCodeTries =>
+      'Demasiados códigos incorrectos. Espere una hora y vuelva a intentarlo.';
+
+  @override
+  String get refusalMoveCodeUnknown =>
+      'Aquí nadie espera con este código. Vuelva a leerlo en el servidor anterior.';
+
+  @override
+  String refusalMoveCodeUsed(String day) {
+    return 'Este código se usó el $day. Si no fue usted, avise al propietario de la empresa.';
+  }
+
+  @override
+  String get refusalMoveGone =>
+      'La empresa ya no admite esta membresía. Pregunte al propietario.';
+
+  @override
+  String get refusalMoveNoCode =>
+      'Aquí no hay ningún código para usted: la empresa no se ha trasladado, o lo hizo sin código. Pregunte al propietario.';
+
+  @override
   String get refusalMoveNotOwner =>
       'Solo el propietario decide adónde va la empresa.';
 
   @override
   String get refusalMoveOtherBusiness =>
       'Este lugar se preparó para otra empresa.';
+
+  @override
+  String get refusalMovePaused =>
+      'Su membresía está en pausa, por eso no hay código para usted. Pregunte al propietario de la empresa.';
 
   @override
   String get refusalMovePlaceTaken =>
@@ -59136,7 +59246,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, almacén, productos, armario, trastero, entregado sin facturar, mercancía aún con el cliente, recibido de vuelta, mercancía de una factura anulada';
+      'inventario, almacén, productos, armario, trastero, entregado sin facturar, mercancía aún con el cliente, recibido de vuelta, mercancía de una factura anulada, mercancía de una rectificativa anulada, reabrir un pedido';
 
   @override
   String get searchWordsFunctionStockRecipes =>

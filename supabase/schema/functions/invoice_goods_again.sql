@@ -43,9 +43,8 @@ begin
     select jsonb_agg(jsonb_strip_nulls(jsonb_build_object('item_id', m.item_id, 'variant_id', m.variant_id, 'lot_id', m.lot_id,
              'composition_id', m.composition_id, 'from', m.from_location_id, 'to', m.to_location_id, 'quantity', trim_scale(g.still_out)::text,
              'invoice_line_id', v_line, 'expired_ack', true,
-             'units', (select jsonb_agg(jsonb_build_object('piece_id', mu.unit_id) order by mu.unit_id) from public.stock_movement_units mu
-                         join public.stock_tagged_units tu on tu.workspace_id = p_workspace_id and tu.id = mu.unit_id
-                        where mu.movement_id = m.id and tu.location_id = m.to_location_id))) order by m.id), min(m.occurred_at)
+             'units', (select jsonb_agg(jsonb_build_object('piece_id', mu.unit_id) order by mu.unit_id)
+                         from public.stock_movement_pieces_left(p_workspace_id, m.id) mu))) order by m.id), min(m.occurred_at)
       into v_parts, v_since
       from public.invoice_goods_out(p_workspace_id, v_of) g join public.stock_movements m on m.workspace_id = p_workspace_id and m.id = g.movement_id
      where g.invoice_line_id::text = v_line and g.still_out > 0;

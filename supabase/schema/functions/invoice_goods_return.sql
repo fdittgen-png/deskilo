@@ -32,9 +32,7 @@ begin
            'invoice_line_id', (select sm.invoice_line_id from public.invoice_goods_out(p_workspace_id, p_invoice_id) sm
                                 where sm.movement_id = m.id),
            'units', case when v_tags then (select jsonb_agg(jsonb_build_object('piece_id', mu.unit_id) order by mu.unit_id)
-                                              from public.stock_movement_units mu
-                                              join public.stock_tagged_units tu on tu.workspace_id = p_workspace_id and tu.id = mu.unit_id
-                                             where mu.movement_id = m.id and tu.location_id = m.to_location_id) end))
+                                              from public.stock_movement_pieces_left(p_workspace_id, m.id) mu) end))
            order by m.rn), '[]'::jsonb),
          coalesce(jsonb_agg(jsonb_build_object('line_no', m.rn, 'source', m.id, 'quantity', trim_scale(m.still_out)::text)
            order by m.rn), '[]'::jsonb)

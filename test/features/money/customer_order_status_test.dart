@@ -282,7 +282,7 @@ void main() {
   });
 
   test('an event of a kind this app does not know is read as unknown, never as another', () {
-    final e = OrderEvent.fromJson(const {'kind': 'reopened', 'at': '2026-12-20T09:00:00Z'});
+    final e = OrderEvent.fromJson(const {'kind': 'a kind of later', 'at': '2026-12-20T09:00:00Z'});
     expect(e.kind, OrderEventKind.unknown);
     expect(orderEventText(_en, e), _en.orderEventOther);
   });
