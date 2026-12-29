@@ -330,7 +330,7 @@ Une entreprise sous le seuil des petites entreprises ne facture pas la TVA. DesK
 
 **Bon à savoir**
 
-- Vos factures et les ventes de votre caisse comptent, hors TVA, selon les jours de votre entreprise. Les avoirs et les corrections à la caisse sont déduits. Une vente à la caisse devenue facture compte une seule fois.
+- Vos factures et les ventes de votre caisse comptent, hors TVA, selon les jours de votre entreprise. Les avoirs et les corrections à la caisse sont déduits. Une facture payée à la caisse compte une fois, comme facture.
 - L’avis apparaît pour les entreprises en Allemagne et en France. Un chiffre d’affaires exactement égal à la limite ne l’a pas dépassée.
 - En Allemagne, la première limite met fin à la franchise avec l’année, la seconde dès le jour où elle est dépassée.
 - En France, une entreprise qui vend des biens a deux paires de limites : tout ce qu’elle vend face aux limites des biens, et ses services seuls face aux limites des services. Sans vente de biens, seules les limites des services s’appliquent.

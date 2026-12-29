@@ -1,4 +1,4 @@
 # restates tax_reference_valid from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which carries
 # the patches of 1276 (the withdrawal period) and 1412 (the goods of a tax point). Against it two effects of a threshold are new:
-# goods_next_year and goods_immediate. pgTAP 1501 reads the rows that have them.
-tax_reference_valid@1501
+# goods_next_year and goods_immediate. pgTAP 1502 reads the rows that have them.
+tax_reference_valid@1502
