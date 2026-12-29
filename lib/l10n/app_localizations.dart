@@ -76720,6 +76720,30 @@ abstract class AppLocalizations {
   /// **'Unit price before VAT'**
   String get purchaseOrderUnitPrice;
 
+  /// Helper under the variant of an order line that is no longer offered for new lines.
+  ///
+  /// In en, this message translates to:
+  /// **'This variant is no longer in use.'**
+  String get purchaseOrderVariantGone;
+
+  /// Helper under the variant of an order line that is still open.
+  ///
+  /// In en, this message translates to:
+  /// **'Left open, the variant is asked when the goods arrive.'**
+  String get purchaseOrderVariantLater;
+
+  /// Choice in the form of a purchase order: the line does not name a variant of its item yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet'**
+  String get purchaseOrderVariantOpen;
+
+  /// Problem under the variant of an order line the server refused.
+  ///
+  /// In en, this message translates to:
+  /// **'This variant does not belong to the item, or it is no longer in use. Choose another one.'**
+  String get purchaseOrderVariantUnknown;
+
   /// #3307 purchase orders
   ///
   /// In en, this message translates to:
@@ -106440,6 +106464,42 @@ abstract class AppLocalizations {
   /// **'Unit, barcode, home place, sale unit, and whether you sell or buy it, are changed by someone with the permission “{permission}”.'**
   String stockItemFormStockBy(String permission);
 
+  /// Refusal in the form of an item: somebody else deleted the item while the form was open.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer in this business.'**
+  String get stockItemGone;
+
+  /// Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.'**
+  String stockItemGroupFinances(String services, String finances);
+
+  /// The chosen group was changed or deleted by somebody else while the form of an item was open.
+  ///
+  /// In en, this message translates to:
+  /// **'“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.'**
+  String stockItemGroupMoved(String group);
+
+  /// Under the group in the form of an item: the values the group gives that this form has no field for, as one list.
+  ///
+  /// In en, this message translates to:
+  /// **'Set in the group only: {values}'**
+  String stockItemGroupOnly(String values);
+
+  /// Under the VAT rate in the form of an item: the item follows its group, whose rate the business has switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.'**
+  String get stockItemGroupRateGone;
+
+  /// Said when the form of a half-saved new item is closed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stays in the list of items, not on sale. Open it there to finish it.'**
+  String stockItemKeptUnfinished(String name);
+
   /// #4350 a new item from the Stock page
   ///
   /// In en, this message translates to:
@@ -106512,11 +106572,29 @@ abstract class AppLocalizations {
   /// **'This item has no variants.'**
   String get stockItemNoVariants;
 
+  /// After a save that stored only some parts of a new item.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not on sale yet. Save again to finish it.'**
+  String get stockItemNotOnSaleYet;
+
   /// #4480 the page of one stock item: a line or a message
   ///
   /// In en, this message translates to:
   /// **'None of it is in stock.'**
   String get stockItemNothingOnHand;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'what it is made of'**
+  String get stockItemPartComponents;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'group'**
+  String get stockItemPartGroup;
 
   /// A part of an item, in the list of what was saved
   ///
@@ -106529,6 +106607,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the new item'**
   String get stockItemPartItem;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'that it is for sale'**
+  String get stockItemPartOnSale;
 
   /// A part of an item, in the list of what was saved
   ///
@@ -106547,6 +106631,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unit, barcode, and whether you sell or buy it'**
   String get stockItemPartSettings;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'sizes and colours'**
+  String get stockItemPartVariants;
 
   /// #4480 the page of one stock item: a line or a message
   ///
@@ -106613,6 +106703,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock has moved since {date}, so the unit stays.'**
   String stockItemUnitStays(String date);
+
+  /// A use of an item: it is made of components.
+  ///
+  /// In en, this message translates to:
+  /// **'Made of other items'**
+  String get stockItemUseComponents;
+
+  /// A use of an item: stock is kept of it.
+  ///
+  /// In en, this message translates to:
+  /// **'I keep it in stock'**
+  String get stockItemUseKeep;
+
+  /// A use of an item: it is followed by batch or by date.
+  ///
+  /// In en, this message translates to:
+  /// **'It has batches or a best-before date'**
+  String get stockItemUseLots;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, it is an ordinary item again, with stock of its own.'**
+  String get stockItemUseOffComponents;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, no stock is kept of it any more.'**
+  String get stockItemUseOffKeep;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, batches and dates are no longer asked for.'**
+  String get stockItemUseOffLots;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, its packs and their codes are removed.'**
+  String get stockItemUseOffPacks;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, its sizes and colours are removed. One that has stock cannot be removed.'**
+  String get stockItemUseOffVariants;
+
+  /// A use of an item: it comes in packs, each with its number of pieces and its code.
+  ///
+  /// In en, this message translates to:
+  /// **'In boxes or packs'**
+  String get stockItemUsePacks;
+
+  /// A use of an item: it comes in variants.
+  ///
+  /// In en, this message translates to:
+  /// **'In sizes or colours'**
+  String get stockItemUseVariants;
+
+  /// Heading over the uses of an item in its form.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do with it?'**
+  String get stockItemUsesTitle;
 
   /// the stock pages and group (#4299)
   ///
@@ -107489,6 +107645,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is left to put away.'**
   String get stockPutAwayNothing;
+
+  /// Put-away of a delivery: the variant the order names; another one may have arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered: {variant}'**
+  String stockPutAwayOrdered(String variant);
 
   /// Hint of the place field when the lines go to different places
   ///

@@ -120,7 +120,7 @@ class PurchaseOrderReceiptLine extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(line.description, style: theme.titleSmall),
+        Text(line.text, style: theme.titleSmall),
         Text(
           l10n.purchaseOrderReceiveOrdered(
             purchaseQuantityInUnit(l10n, format, line.ordered, line.unit),

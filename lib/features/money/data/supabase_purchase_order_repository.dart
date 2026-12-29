@@ -19,7 +19,7 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
   @override
   Future<List<PurchaseOrder>> fetchOrders(String workspaceId) async {
     final rows = await fetchAllPages(table: 'purchase_orders', build: () => _client.from('purchase_orders')
-        .select('*, purchase_order_lines(*), suppliers(name)')
+        .select('*, purchase_order_lines(*, variant:purchase_line_variant), suppliers(name)')
         .eq('workspace_id', workspaceId)
         .order('year', ascending: false)
         .order('number', ascending: false)
@@ -284,7 +284,7 @@ class SupabasePurchaseOrderRepository implements PurchaseOrderRepository {
   Future<OrderBills?> fetchOrderBills(String workspaceId, String orderId) async {
     final order = await _client
         .from('purchase_orders')
-        .select('*, purchase_order_lines(*), suppliers(name)')
+        .select('*, purchase_order_lines(*, variant:purchase_line_variant), suppliers(name)')
         .eq('workspace_id', workspaceId)
         .eq('id', orderId)
         .maybeSingle();

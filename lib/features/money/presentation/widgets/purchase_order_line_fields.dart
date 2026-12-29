@@ -21,6 +21,7 @@ import '../screens/money_view_data.dart';
 import 'line_unit_picker.dart';
 import 'master_data_pickers.dart';
 import 'purchase_order_form.dart';
+import 'purchase_order_variant_field.dart';
 import 'service_sheet.dart';
 
 /// The fields of line [index] of [form].
@@ -68,6 +69,12 @@ class PurchaseOrderLineFields {
         onChanged: (id) => unawaited(form.chooseItem(context, ref, index, id == _freeText ? null : id, refresh)),
       );
     },
+  );
+
+  /// The item, and under it the variant of it that is ordered.
+  Widget itemAndVariant(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [item(context), PurchaseOrderVariantField(form: form, index: index, refresh: refresh)],
   );
 
   /// What an item that is no longer offered is called: its own name, else what the line says of it; null for neither.

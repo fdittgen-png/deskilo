@@ -7,6 +7,7 @@ library;
 
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 
+import 'order_line_variant.dart';
 import 'purchase_match.dart';
 
 /// One line: a catalogue item or free text, how many, in what unit, at what
@@ -18,6 +19,8 @@ class PurchaseOrderLine {
     required this.quantity,
     required this.unitPriceCents,
     this.serviceId,
+    this.variantId,
+    this.variant = '',
     this.unit = '',
     this.vatRatePercent,
     this.vatRateId,
@@ -35,6 +38,8 @@ class PurchaseOrderLine {
     return PurchaseOrderLine(
       lineNo: r.integer('line_no'),
       serviceId: r.stringOrNull('service_id'),
+      variantId: r.stringOrNull('variant_id'),
+      variant: r.stringOr('variant'),
       description: r.stringOr('description'),
       quantity: r.doubleOrNull('quantity') ?? 0,
       unit: r.stringOr('unit'),
@@ -51,7 +56,16 @@ class PurchaseOrderLine {
 
   final int lineNo;
   final String? serviceId;
+
+  /// The variant that is ordered; null where the order leaves it open, and then it is asked at the receipt.
+  final String? variantId;
+
+  /// What the variant is called ("Colour: Red"); empty without one.
+  final String variant;
   final String description;
+
+  /// The words of the line on a page and on paper: its description with the variant.
+  String get text => withVariantName(description, variant);
   final double quantity;
   final String unit;
   final int unitPriceCents;

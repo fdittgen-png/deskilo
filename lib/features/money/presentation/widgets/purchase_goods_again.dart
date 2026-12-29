@@ -142,7 +142,7 @@ class _PurchaseGoodsAgainActionsState extends ConsumerState<PurchaseGoodsAgainAc
   Future<bool> _sure(PurchaseOrderLine line, String quantity) async {
     final answer = await showAppDialog<bool>(
       context: context,
-      builder: (_) => StopGoodsAgainDialog(quantity: quantity, item: line.description),
+      builder: (_) => StopGoodsAgainDialog(quantity: quantity, item: line.text),
     );
     return answer ?? false;
   }
@@ -185,7 +185,7 @@ class _PurchaseGoodsAgainActionsState extends ConsumerState<PurchaseGoodsAgainAc
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (line.refusedForGood > ExactQuantity.zero) ...[
-          Text(l10n.purchaseGoodsAgainClosedLine(words(line.refusedForGood), line.description)),
+          Text(l10n.purchaseGoodsAgainClosedLine(words(line.refusedForGood), line.text)),
           TextButton(
             key: ValueKey('purchase-order-again-open-$n'),
             onPressed: _busy ? null : () => unawaited(_say(line, line.rejectedQuantity)),
@@ -193,7 +193,7 @@ class _PurchaseGoodsAgainActionsState extends ConsumerState<PurchaseGoodsAgainAc
           ),
         ],
         if (line.stillComesAgain > ExactQuantity.zero) ...[
-          Text(l10n.purchaseGoodsAgainOpenLine(words(line.stillComesAgain), line.description)),
+          Text(l10n.purchaseGoodsAgainOpenLine(words(line.stillComesAgain), line.text)),
           TextButton(
             key: ValueKey('purchase-order-again-stop-$n'),
             onPressed: _busy ? null : () => unawaited(_stop(line, words(line.stillComesAgain))),

@@ -17,6 +17,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/kit/copy_value.dart';
 import '../../../../core/ui/kit/kit_card.dart';
 import '../../domain/counterpart.dart';
+import '../../domain/order_line_variant.dart';
 import '../../domain/purchase_order.dart';
 import '../../providers/counterpart_providers.dart';
 import '../screens/money_view_data.dart';
@@ -50,7 +51,7 @@ class PurchaseOrderSellerDays extends StatelessWidget {
           ),
         for (final a in apart)
           Text(
-            l10n.purchaseOrderSellerShipsLine(a.line.description, dates.format(a.day)),
+            l10n.purchaseOrderSellerShipsLine(a.line.text, dates.format(a.day)),
             key: ValueKey('purchase-order-seller-ships-${a.line.lineNo}'),
           ),
       ],
@@ -93,7 +94,7 @@ class PurchaseOrderOnItsWay extends ConsumerWidget {
               ],
             ),
             Text(l10n.purchaseOrderOnItsWayHint(order.supplierName)),
-            for (final d in shipment.deliveries) _SentDeliveryView(delivery: d, order: order, filmed: filmed),
+            for (final d in shipment.deliveries) _SentDeliveryView(delivery: d, order: order, variants: shipment.variants, filmed: filmed),
           ],
         ),
       ),
@@ -103,13 +104,19 @@ class PurchaseOrderOnItsWay extends ConsumerWidget {
 
 /// One delivery: its day, how much of which line, what went back, and how to follow it.
 class _SentDeliveryView extends StatelessWidget {
-  const _SentDeliveryView({required this.delivery, required this.order, required this.filmed});
+  const _SentDeliveryView({required this.delivery, required this.order, required this.variants, required this.filmed});
 
   final SentDelivery delivery;
   final PurchaseOrder order;
 
+  /// The variants the seller sends, for a line that leaves its own open.
+  final Map<int, String> variants;
+
   /// Whether the app is being filmed: the tracking code, which leads to an address, is then a reference.
   final bool filmed;
+
+  /// The words of [line]; where it names no variant, with the one that is sent.
+  String _named(PurchaseOrderLine line) => line.variant.isEmpty ? withVariantName(line.text, variants[line.lineNo] ?? '') : line.text;
 
   @override
   Widget build(BuildContext context) {
@@ -134,7 +141,7 @@ class _SentDeliveryView extends StatelessWidget {
         for (final sent in delivery.lines)
           // a line the page has not read yet comes with the next reading of the order
           if (lines[sent.lineNo] case final line?) ...[
-            Text(l10n.labelWithValue(line.description, purchaseQuantityInUnit(l10n, format, sent.quantity, line.unit))),
+            Text(l10n.labelWithValue(_named(line), purchaseQuantityInUnit(l10n, format, sent.quantity, line.unit))),
             if (!delivery.takenBack && !sent.takenBack.isZero)
               Text(l10n.purchaseOrderSentBack(purchaseQuantityInUnit(l10n, format, sent.takenBack, line.unit))),
           ],

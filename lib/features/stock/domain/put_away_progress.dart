@@ -49,7 +49,7 @@ List<DeliveredLineProgress> progressOfDelivery(
     if ((receipt.lines[line.lineNo] ?? ExactQuantity.zero) > ExactQuantity.zero)
       DeliveredLineProgress(
         lineNo: line.lineNo,
-        description: line.description,
+        description: line.text,
         unit: line.unit,
         serviceId: line.serviceId,
         received: receipt.lines[line.lineNo]!,

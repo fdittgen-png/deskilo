@@ -122,7 +122,7 @@ class PurchaseLineMatchView extends StatelessWidget {
     return ListTile(
       key: ValueKey('purchase-match-line-$no'),
       contentPadding: EdgeInsets.zero,
-      title: Text(c.line.description),
+      title: Text(c.line.text),
       subtitle: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
