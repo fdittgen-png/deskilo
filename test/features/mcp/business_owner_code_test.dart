@@ -10,14 +10,18 @@ import 'package:deskilo/features/mcp/presentation/business_move_screen.dart';
 import 'package:deskilo/features/mcp/presentation/member_before_screen.dart';
 import 'package:deskilo/features/mcp/presentation/widgets/business_move_person.dart';
 import 'package:deskilo/features/mcp/providers/business_move_providers.dart';
+import 'package:deskilo/features/me/providers/personal_shell_providers.dart';
 import 'package:deskilo/features/workspace/domain/business_move_people.dart';
+import 'package:deskilo/features/workspace/presentation/screens/onboarding/onboarding_join_page.dart';
 import 'package:deskilo/features/workspace/presentation/widgets/ended_access.dart';
+import 'package:deskilo/features/workspace/providers/ended_access_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
+import '../../features/me/me_app.dart';
 
 Finder _key(String key) => find.byKey(ValueKey(key));
 
@@ -114,6 +118,25 @@ void main() {
     await _open(tester, const Material(child: EndedAccess()), FakeBusinessMoveRepository());
     expect(_key('ended-access-0'), findsNothing);
   });
+
+  testWidgets('the sentence also stands where somebody without a business joins one', (tester) async {
+    final code = TextEditingController();
+    addTearDown(code.dispose);
+    await _open(tester, OnboardingJoinPage(actions: const [], modeSwitch: const SizedBox(), code: code, navigation: null),
+        FakeBusinessMoveRepository()..endedFor = ['Nordlicht', 'Altbau']);
+    expect(find.textContaining('The business has ended this membership'), findsNWidgets(2));
+  });
+
+  for (final shell in [true, false]) {
+    testWidgets('and first on the Me home, ${shell ? 'as an overview' : 'as a list'}', (tester) async {
+      final router = await pumpMeApp(tester, extraOverrides: [
+        personalShellEnabledProvider.overrideWithValue(shell),
+        endedAccessProvider.overrideWith((ref) async => ['Nordlicht']),
+      ]);
+      await goTo(tester, router, '/me');
+      expect(_key('ended-access-0'), findsOneWidget);
+    });
+  }
 
   for (final width in [390.0, 1440.0]) {
     testWidgets('the list and both dialogs hold German and large text at ${width.toInt()} px', (tester) async {
