@@ -1504,4 +1504,4 @@ end;
 $function$;
 revoke execute on function public.maintenance_finish_v1(text, uuid, timestamptz, jsonb, jsonb) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1494);
+select public.set_deskilo_schema_version(1493);
