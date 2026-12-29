@@ -48,5 +48,19 @@
   "refusalRestHalfDone": "Algo de esta empresa está a medias y tiene que terminar antes.",
   "refusalRestNotAtRest": "Esta empresa ya no está en reposo.",
   "refusalRestNote": "La nota es demasiado larga. Caben 500 caracteres.",
-  "refusalRestReason": "Diga por qué reposa la empresa."
+  "refusalRestReason": "Diga por qué reposa la empresa.",
+  "businessRestMoved": "Ha dejado este servidor",
+  "businessRestMovedWhy": "Este servidor ha dejado marchar la empresa. Solo sigue aquí con el código que da el nuevo servidor al devolver la copia.",
+  "businessMovePassAction": "Pase para la línea de comandos",
+  "businessMovePassText": "Los pasos de una mudanza entre dos servidores piden este pase. Vale 15 minutos y se muestra una sola vez. No se lo dé a nadie: con él la herramienta actúa en su nombre.",
+  "settingLabelInstanceMoveRestMinutes": "Minutos que reposa una empresa antes de su última copia",
+  "settingHintInstanceMoveRestMinutes": "Una empresa que se muda a otro servidor reposa este tiempo antes de su última copia. Una subida permitida antes del reposo aún puede terminar en ese tiempo.",
+  "searchWordsSettingInstanceMoveRest": "mudanza, otro servidor, última copia, reposo",
+  "refusalMoveNotOwner": "Solo el propietario decide adónde va la empresa.",
+  "refusalMoveSecondFactor": "Confirme primero con su segundo factor.",
+  "refusalMovePlaceText": "Esta no es la línea del nuevo servidor, o no está completa. Copie la línea entera.",
+  "refusalMoveOtherBusiness": "Este lugar se preparó para otra empresa.",
+  "refusalMoveSameServer": "Este lugar está en este mismo servidor.",
+  "refusalMovePlaceTaken": "Este lugar está ocupado o ya se usó. Pida uno nuevo al operador del nuevo servidor.",
+  "refusalMoveReleased": "Este servidor ya ha dejado marchar la empresa."
 }

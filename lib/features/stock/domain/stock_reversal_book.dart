@@ -99,16 +99,21 @@ class StockReversalBook {
 
   /// A return, a supplier return or a correction of one movement per line, bounded by what that movement still
   /// allows. The same return sent again answers what it recorded; other content under its identity is refused
-  /// (0867:292-303, DKG16).
-  StockReturnResult makeReturn(String returnId, StockReturnKind kind, List<StockReturnLineDraft> lines) {
+  /// (0867:292-303, DKG16). It happened [at], or now: never later than now, nor before what it reverses. It
+  /// belongs to [invoiceId], or to the invoice of what it reverses.
+  StockReturnResult makeReturn(String returnId, StockReturnKind kind, List<StockReturnLineDraft> lines, {DateTime? at, String? invoiceId}) {
     if (lines.isEmpty || lines.length > 200) throw const StockCodeRefused(DkCode.dkg07, 'a return has lines');
-    final digest = '${kind.wire}|${[for (final l in lines) '${l.lineId}:${l.sourceMovementId}:${l.quantity}:${l.locationId}:${l.again}'].join(',')}';
+    final digest = '${kind.wire}|${[for (final l in lines) '${l.lineId}:${l.sourceMovementId}:${l.quantity}:${l.locationId}:${l.again}'].join(',')}|${at?.toUtc().toIso8601String()}';
     if (_returns[returnId] case final known?) {
       if (known.digest != digest) throw const StockCodeRefused(DkCode.dkg16, 'this return was already recorded with other content');
       return known.result;
     }
     // everything is checked before anything moves: a refusal moves nothing
+    if (at != null && at.isAfter(_ledger.today)) throw const StockCodeRefused(DkCode.dkg07, 'a command is not in the future');
     final planned = _plan(kind, lines);
+    if (at != null && planned.any((p) => at.isBefore(p.source.occurredAt))) {
+      throw const StockCodeRefused(DkCode.dkg07, 'a reversal is not dated before the movement it reverses');
+    }
     final movementIds = <String>[];
     var remaining = ExactQuantity.zero;
     for (final p in planned) {
@@ -131,6 +136,8 @@ class StockReversalBook {
           lotId: p.source.lotId,
           lotCode: p.source.lotCode,
           variantId: p.source.variantId,
+          causes: {'invoice': ?(invoiceId ?? p.source.invoiceId)},
+          at: at,
         ),
       );
       movementIds.add(row.id);
@@ -213,8 +220,8 @@ class StockReversalBook {
     final places = _ledger.places;
     switch (kind) {
       case StockReturnKind.customer:
-        // the sale went to a place of the customer kind (0867:338-341)
-        if (source.reason != 'sale' || places[source.toLocationId]?.kind != 'customer') {
+        // the sale went to a place of the customer kind, and so do goods a corrected return put back with the customer
+        if (!const {'sale', 'correction'}.contains(source.reason) || places[source.toLocationId]?.kind != 'customer') {
           throw const StockCodeRefused(DkCode.dkg18, 'a customer return follows a sale');
         }
         if (!_ledger.isReal(l.locationId)) throw const StockCodeRefused(DkCode.dkg05, 'the goods come back to a real place');

@@ -14,8 +14,16 @@ String? businessRestRefusalText(AppLocalizations l10n, Object error) {
     DkCode.dkr26 when details.contains('"half_done"') => l10n.refusalRestHalfDone,
     DkCode.dkr26 when details.contains('"not_at_rest"') => l10n.refusalRestNotAtRest,
     DkCode.dkr26 when details.contains('"arrived"') => l10n.businessRestArrivedWhy,
+    DkCode.dkr26 when details.contains('"moved_away"') => l10n.businessRestMovedWhy,
     DkCode.dkr26 when details.contains('"note_too_long"') => l10n.refusalRestNote,
     DkCode.dkr26 when details.contains('"reason_missing"') => l10n.refusalRestReason,
+    DkCode.dkr27 when details.contains('"not_owner"') => l10n.refusalMoveNotOwner,
+    DkCode.dkr27 when details.contains('"second_factor"') => l10n.refusalMoveSecondFactor,
+    DkCode.dkr27 when details.contains('"place_text"') => l10n.refusalMovePlaceText,
+    DkCode.dkr27 when details.contains('"other_business"') => l10n.refusalMoveOtherBusiness,
+    DkCode.dkr27 when details.contains('"same_server"') => l10n.refusalMoveSameServer,
+    DkCode.dkr27 when details.contains('"place_taken"') => l10n.refusalMovePlaceTaken,
+    DkCode.dkr27 when details.contains('"released"') => l10n.refusalMoveReleased,
     _ => null,
   };
 }

@@ -14,7 +14,7 @@ begin
            where x.workspace_id = any (p_businesses) and x.is_owner
            order by x.workspace_id, x.created_datetime, x.id) m;
   insert into public.database_authority_audit (installation_id, action, actor, detail)
-  values (public.installation_id(), 'business_' || p_action, 'instance_operator:' || auth.uid(),
+  values (public.installation_id(), 'business_' || p_action, 'instance_operator:' || coalesce(auth.uid()::text, nullif(current_setting('deskilo.move_operator', true), '')),
           p_detail || jsonb_build_object('businesses', to_jsonb(p_businesses)));
 end
 $function$

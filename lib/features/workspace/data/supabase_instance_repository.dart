@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/backend/schema_version.dart';
@@ -137,6 +138,10 @@ class SupabaseInstanceRepository implements InstanceRepository {
   @override
   Future<void> wakeBusiness(String id) =>
       _client.rpc<Object?>('operator_wake_business_v1', params: {'p_workspace_id': id});
+
+  @override
+  Future<String> movePass() async =>
+      JsonReader.of(await _client.rpc<Object?>('operator_move_pass_v1'), context: 'operator_move_pass_v1').string('pass');
 
   // the window's end: far enough ahead that what arrives while the page is open is read too
   static String _until() => DateTime.utc(9999).toIso8601String();

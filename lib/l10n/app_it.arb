@@ -5303,6 +5303,37 @@
   "businessLinksAskedTitle": "Aziende collegate",
   "businessMailSenderSubtitle": "Il mittente dei suoi ordini e dei solleciti via e-mail",
   "businessMailSenderWhere": "Invio e-mail, nelle impostazioni dell'attività",
+  "businessMoveAgree": "Do il mio accordo",
+  "businessMoveAgreed": "Ha dato il suo accordo per {name}, {address}, il {date}.",
+  "businessMoveAgreedNext": "Non è ancora stato trasferito nulla. Finché questo server non lascia andare l’attività, può accettare un altro posto.",
+  "businessMoveCheck": "Verifica il server",
+  "businessMoveEnter": "Inserisci la riga del nuovo server",
+  "businessMoveIntro": "Il gestore del nuovo server Le dà una riga di testo per questa attività. La incolli qui e dia il suo accordo. I gestori dei due server fanno il resto.",
+  "businessMoveLine": "Riga del nuovo server",
+  "businessMoveLineHelp": "Il suo gestore gliela dà. Incolli la riga intera.",
+  "businessMoveLocked": "Vede a che punto è il trasferimento dopo un codice della sua app di autenticazione.",
+  "businessMoveMeansBack": "Fino ad allora può tornare indietro.",
+  "businessMoveMeansEnd": "Dall’ultimo passo in poi, qui nessuno può più scrivere.",
+  "businessMoveMeansWhole": "L’attività va lì tutta intera.",
+  "businessMoveMembers": "Un’attività con membri non viene ancora trasferita.",
+  "businessMoveNoAnswer": "Nessun server DesKilo risponde a {address}. Non è stato dato alcun accordo. Controlli la connessione e riprovi, o chieda al gestore del nuovo server.",
+  "businessMoveNoHttps": "L’indirizzo in questa riga non comincia con https. Non è stato inviato nulla. Chieda una nuova riga al gestore del nuovo server.",
+  "businessMoveNotCertain": "Non è certo che il suo accordo sia arrivato. Chiuda questo modulo: la pagina dietro dice che cosa sa il server.",
+  "businessMoveNotDone": "Il suo accordo non è stato salvato e nulla è cambiato. Riprovi.",
+  "businessMoveNothing": "Non ha dato il suo accordo ad alcun trasferimento.",
+  "businessMoveOther": "Accetta un altro posto",
+  "businessMoveOtherServer": "A {address} risponde un server diverso da quello della riga. Non è stato dato alcun accordo. Chieda al gestore del nuovo server.",
+  "businessMovePassAction": "Pass per la riga di comando",
+  "businessMovePassText": "I passaggi di un trasferimento tra due server chiedono questo pass. Vale 15 minuti e viene mostrato una sola volta. Non lo dia a nessuno: con esso lo strumento agisce a Suo nome.",
+  "businessMoveReleaseCopy": "Copia il codice",
+  "businessMoveReleaseUse": "Dia questo codice al gestore del nuovo server: lì apre la copia, una sola volta.",
+  "businessMoveReleased": "Questo server ha lasciato andare l’attività",
+  "businessMoveReleasedTo": "Va a {name}, {address}. Partita il {date}.",
+  "businessMoveRowHint": "Dove va questa attività e che cosa fa lei per questo come titolare.",
+  "businessMoveShow": "Mostra il trasferimento",
+  "businessMoveStandsIn": "Si trova in: {country}",
+  "businessMoveTitle": "Trasferire su un altro server",
+  "businessMoveUnknownHere": "Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.",
   "businessRestAlready": "Questa azienda è già a riposo.",
   "businessRestArrived": "È arrivata da un altro server",
   "businessRestArrivedWhy": "Questa copia è arrivata da un altro server e non è partita. Parte quando il trasferimento è concluso, non risvegliandola.",
@@ -5322,6 +5353,8 @@
   "businessRestLeftUnknown": "{count, plural, one{{count} altra operazione non è conclusa. Aggiorni l'app per leggere quale} other{{count} altre operazioni non sono concluse. Aggiorni l'app per leggere quali}}",
   "businessRestLocked": "Vedrà questo elenco dopo un codice della sua app di autenticazione.",
   "businessRestLook": "Mostra l'azienda",
+  "businessRestMoved": "Ha lasciato questo server",
+  "businessRestMovedWhy": "Questo server ha lasciato andare l’azienda. Riprende qui solo con il codice che il nuovo server dà quando restituisce la copia.",
   "businessRestMoving": "Si trasferisce su un altro server",
   "businessRestNoTest": "Non ha uno spazio di prova.",
   "businessRestNotDone": "Non è certo che sia stato fatto. Guardi l'elenco, poi riprovi.",
@@ -10766,6 +10799,24 @@
   "eventValidatedBy": "Convalidato da {name} · {when}",
   "eventValidationStage": "Convalida {stage} su {required} richiesta",
   "eventValidations": "{current}/{required, plural, one{1 convalida} other{{required} convalide}}",
+  "eventVoidGoodsBack": "{lines, plural, one{Merce di una riga: tornata} other{Merce di {lines} righe: tornata}}",
+  "@eventVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsOut": "{lines, plural, one{Merce di una riga: ancora dal cliente} other{Merce di {lines} righe: ancora dal cliente}}",
+  "@eventVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: eventVoidGoodsOut",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
   "eventWhatsappLinkBroken": "Alcune persone segnalano che il link del gruppo WhatsApp {name} non funziona. Ne copi uno nuovo in WhatsApp e lo sostituisca nelle impostazioni.",
   "eventWhatsappLinkBrokenEnded": "Sostituito",
   "eventsDecisionsHidden": "{count, plural, one{{count} altra decisione, nascosta dal filtro. Mostra tutto} other{{count} altre decisioni, nascoste dal filtro. Mostra tutto}}",
@@ -11174,6 +11225,7 @@
   "exportSheetNameServiceCatalog": "Prezzi dei servizi",
   "exportSheetNameServices": "Servizi usati",
   "exportSheetNameSettingValues": "Impostazioni",
+  "exportSheetNameSmallBusinessTillTold": "Limiti superati con la cassa",
   "exportSheetNameTakeOnBatches": "File importati",
   "exportSheetNameTakeOnRows": "Righe importate",
   "exportSheetNameTaxExemptionCertificates": "Certificati di esenzione",
@@ -13170,6 +13222,10 @@
   "goodsAbroadWhySenderCustomer": "La merce che lascia l’Unione europea è senza IVA solo se la spedisce Lei o se ordina Lei il trasporto. In tal caso lo scelga come mittente.",
   "goodsAbroadWhyTerritory": "La merce parte da un luogo o va in un luogo con regole IVA proprie, per esempio un’isola o Monaco. DesKilo non le conosce. Chieda al Suo commercialista come fatturare questa vendita.",
   "goodsAbroadWhyThirdCountry": "La merce va in un paese diverso da quello del cliente. DesKilo non può ancora fatturarla. La faccia consegnare nel paese del cliente o chieda al Suo commercialista.",
+  "goodsAgainFailed": "La merce non è stata fatturata di nuovo. Nulla è cambiato; riprovi.",
+  "@goodsAgainFailed": {
+    "description": "said when drafting the invoice of kept goods failed for a reason nobody can name"
+  },
   "goodsBackAction": "Riprendere la merce",
   "goodsBackNothing": "Tutto di questa consegna è già tornato.",
   "goodsBackWhich": "Quale merce torna indietro?",
@@ -13548,6 +13604,10 @@
       }
     }
   },
+  "goodsInvoiceAgain": "Fattura di nuovo",
+  "@goodsInvoiceAgain": {
+    "description": "Goods of a cancelled invoice: goodsInvoiceAgain"
+  },
   "goodsLineAgain": "{quantity} sono tornati e vengono inviati di nuovo",
   "goodsLineDone": "Consegnato per intero",
   "@goodsLineDone": {
@@ -13573,6 +13633,24 @@
         "type": "String"
       }
     }
+  },
+  "goodsNotOut": "Questa merce non è più dal cliente. L’elenco viene riletto.",
+  "@goodsNotOut": {
+    "description": "Goods of a cancelled invoice: goodsNotOut"
+  },
+  "goodsOutAgain": "La merce della fattura annullata {number} è di nuovo dal cliente.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain; the number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Mostra l’elenco",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
   },
   "goodsProofAdd": "Aggiungi un documento",
   "goodsProofBy": "Da avere entro il {day}",
@@ -13631,6 +13709,10 @@
   "goodsProofWithdrawnOn": "Ritirato il {day}: {reason}",
   "goodsProofsWaitingNone": "A nessuna fattura mancano documenti di trasporto.",
   "goodsProofsWaitingTitle": "Fatture senza tutti i documenti di trasporto",
+  "goodsReceivedBack": "Ricevuto indietro",
+  "@goodsReceivedBack": {
+    "description": "Goods of a cancelled invoice: goodsReceivedBack"
+  },
   "goodsToDeliverTitle": "Da consegnare",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -13638,6 +13720,34 @@
   "goodsUnitCodesCopy": "Copia tutto",
   "goodsUnitCodesCount": "{count, plural, one{1 codice} other{{count} codici}}",
   "goodsUnitCodesTitle": "Codici delle unità",
+  "goodsWithCustomerOf": "Dalla fattura annullata {number}",
+  "@goodsWithCustomerOf": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerOf; the number is the invoice reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsWithCustomerSince": "Dal {day}, dalla fattura annullata {number}",
+  "@goodsWithCustomerSince": {
+    "description": "Goods of a cancelled invoice: goodsWithCustomerSince; the number is the invoice reference, the day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String",
+        "description": "the day, arrives formatted"
+      },
+      "number": {
+        "type": "String",
+        "description": "the number of the cancelled invoice, a reference"
+      }
+    }
+  },
+  "goodsWithCustomerTitle": "Consegnato, non fatturato",
+  "@goodsWithCustomerTitle": {
+    "description": "title of the list of goods a customer has though their invoice was cancelled"
+  },
   "groupAnnounceOnly": "Solo gli admin possono scrivere",
   "@groupAnnounceOnly": {
     "description": "workspace groups: rename, description, admins, info"
@@ -16457,6 +16567,26 @@
     "description": "#4558 the credit note of an issued invoice"
   },
   "invoiceVoidDepositDeducted": "La fattura {number} detrae questo acconto, quindi questa non può essere segnata come errata. Accrediti prima la fattura {number}.",
+  "invoiceVoidGoodsBack": "È tornata",
+  "@invoiceVoidGoodsBack": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsBack"
+  },
+  "invoiceVoidGoodsHint": "Ciò che resta dal cliente è elencato nella pagina del cliente come «Consegnato, non fatturato».",
+  "@invoiceVoidGoodsHint": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsHint"
+  },
+  "invoiceVoidGoodsOut": "Ancora dal cliente",
+  "@invoiceVoidGoodsOut": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsOut"
+  },
+  "invoiceVoidGoodsTitle": "Dove si trova la merce?",
+  "@invoiceVoidGoodsTitle": {
+    "description": "the question for each line of goods when an invoice is cancelled"
+  },
+  "invoiceVoidGoodsUnanswered": "Indichi per ogni riga dove si trova la merce.",
+  "@invoiceVoidGoodsUnanswered": {
+    "description": "Goods of a cancelled invoice: invoiceVoidGoodsUnanswered"
+  },
   "invoiceVoided": "Fattura contrassegnata come errata.",
   "invoiceVoidedChip": "Errata",
   "invoiceWizardAction": "Assistente di chiusura mensile",
@@ -26320,6 +26450,13 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveNotOwner": "Solo il proprietario decide dove va l’azienda.",
+  "refusalMoveOtherBusiness": "Questo posto è stato preparato per un’altra azienda.",
+  "refusalMovePlaceTaken": "Questo posto è occupato o è già stato usato. Ne chieda uno nuovo al gestore del nuovo server.",
+  "refusalMovePlaceText": "Questa non è la riga del nuovo server, o non è completa. Copi la riga intera.",
+  "refusalMoveReleased": "Questo server ha già lasciato andare l’azienda.",
+  "refusalMoveSameServer": "Questo posto è su questo stesso server.",
+  "refusalMoveSecondFactor": "Confermi prima con il Suo secondo fattore.",
   "refusalNothingToRefund": "Non c'è nulla da rimborsare su questa nota di credito: riduce quanto resta dovuto sulla sua fattura.",
   "@refusalNothingToRefund": {
     "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
@@ -29582,7 +29719,7 @@
   "searchWordsFunctionBadgeSignIn": "tessera, chiave, entrare",
   "searchWordsFunctionBankImport": "riconciliazione, conto bancario, bonifico, spese bancarie, commissione bancaria, commissione carta, commissioni pos, interessi, da chiarire, pagamento non identificato",
   "searchWordsFunctionBillingCustomers": "rubrica, anagrafica, indirizzario, rendere membro",
-  "searchWordsFunctionBusinessesOnOtherServers": "altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine",
+  "searchWordsFunctionBusinessesOnOtherServers": "altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine, trasferimento, nuovo server, lasciar andare",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",
@@ -29626,7 +29763,7 @@
   "searchWordsFunctionSessions": "orario, yoga, palestra, insegnante, istruttore",
   "searchWordsFunctionSpaceRental": "affittare una sala, affittare, noleggiare",
   "searchWordsFunctionStandaloneInvoicing": "margine per progetto, ore per progetto, redditività dei progetti",
-  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio",
+  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata",
   "searchWordsFunctionStockRecipes": "ricetta, ingredienti, distinta base, kit, confezione, piatto, menù, componenti, porzioni",
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionSubscriptionInvoices": "ricorrente, ogni mese, mensile",
@@ -29653,6 +29790,7 @@
   "searchWordsSettingDunningFirstAfterDays": "scaduto, non pagato, insoluto, in ritardo",
   "searchWordsSettingInstanceBusinesses": "server pieno, capacità, limite, quante, nuova azienda, chiudere il server, tenant",
   "searchWordsSettingInstanceLinks": "altro server, indirizzo del server, collegare, invito, messaggio",
+  "searchWordsSettingInstanceMoveRest": "trasferimento, altro server, ultima copia, riposo",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franco svizzero, sterlina, dollaro",
   "searchWordsSettingMenuMemberFirstActivity": "pagina iniziale, home, prima pagina",
   "searchWordsSettingMenuStaffFirstActivity": "pagina iniziale, home, prima pagina",
@@ -31598,6 +31736,7 @@
   "settingHintInstanceLinkTellAfterDays": "Se un altro server non risponde per questo tempo, il collegamento lo indica. L'invio del messaggio continua a essere tentato.",
   "settingHintInstanceLinkedServers": "Le aziende di questo server possono collegarsi solo con aziende su questi server. Il gestore del server modifica l'elenco.",
   "settingHintInstanceMaxBusinesses": "Quante aziende accetta questo server. Il gestore del server lo modifica in Diagnostica.",
+  "settingHintInstanceMoveRestMinutes": "Un’azienda che si trasferisce su un altro server riposa per questo tempo prima della sua ultima copia. Un caricamento permesso prima del riposo può ancora finire in questo tempo.",
   "settingHintInstanceNewBusinesses": "Se questo server accetta nuove aziende. Il gestore del server lo modifica in Diagnostica.",
   "settingHintKpiCapacityRangeDays": "Fissato dalla piattaforma: il periodo più lungo che un indicatore di capacità può coprire. Delimita la richiesta.",
   "@settingHintKpiCapacityRangeDays": {
@@ -32012,6 +32151,7 @@
   "settingLabelInstanceLinkTellAfterDays": "Giorni prima di segnalare un messaggio che non arriva",
   "settingLabelInstanceLinkedServers": "Altri server con cui lavora questo server",
   "settingLabelInstanceMaxBusinesses": "Aziende su questo server",
+  "settingLabelInstanceMoveRestMinutes": "Minuti di riposo di un’azienda prima della sua ultima copia",
   "settingLabelInstanceNewBusinesses": "Nuove aziende su questo server",
   "settingLabelKpiCapacityRangeDays": "Periodo dell’indicatore di capacità",
   "@settingLabelKpiCapacityRangeDays": {
@@ -33085,7 +33225,7 @@
   "setupNotificationsWho": "Chi viene avvisato di cosa",
   "setupObligationNone": "I dati fiscali verificati non contengono ancora nulla per questo paese — chieda al Suo commercialista cosa si applica.",
   "setupObligationSource": "Fonte: {source}",
-  "setupObligationThreshold": "{effect, select, immediate{Il regime IVA delle piccole imprese termina con l’operazione che porta il fatturato netto dell’anno oltre {limit}.} other{Il regime IVA delle piccole imprese termina con l’anno il cui fatturato netto supera {limit}.}}",
+  "setupObligationThreshold": "{effect, select, immediate{Il regime IVA delle piccole imprese termina quando il fatturato netto dell’anno supera {limit}.} goods_immediate{Se la Sua impresa vende beni: il regime IVA delle piccole imprese termina quando il fatturato netto dell’anno supera {limit}.} goods_next_year{Se la Sua impresa vende beni: il regime IVA delle piccole imprese termina con l’anno il cui fatturato netto supera {limit}.} other{Il regime IVA delle piccole imprese termina con l’anno il cui fatturato netto supera {limit}.}}",
   "setupObligationUnconfirmed": "Non confermato per questo paese — chieda al Suo commercialista.",
   "setupObligationsTitle": "Cosa chiede la legge in {country}",
   "setupOnlineKeyInstallation": "Impostata dall’installazione, che questa prova non può leggere",
@@ -33480,55 +33620,21 @@
   "@sitesSubtitle": {
     "description": "#945 sites: sitesSubtitle"
   },
+  "smallBusinessEndedOnDay": "{measures, select, services{Il Suo fatturato di servizi nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è terminato, ma la Sua impresa risulta qui ancora esente.",
+  "smallBusinessEndedWithYear": "{measures, select, services{Il Suo fatturato di servizi nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è terminato con quell’anno, ma la Sua impresa risulta qui ancora esente.",
+  "smallBusinessHelpTitle": "Il limite delle piccole imprese",
   "smallBusinessMessageUnconfirmed": "{message} Questo limite è l'ultimo verificato: confermi l'importo vigente con l'ufficio delle imposte.",
-  "smallBusinessNearImmediate": "Il suo fatturato netto di quest'anno ({turnover}) si avvicina al limite di {limit}. Superarlo pone fine all'esenzione con l'operazione stessa che lo supera.",
-  "@smallBusinessNearImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessNearImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessNearNextYear": "Il suo fatturato netto di quest'anno ({turnover}) si avvicina al limite del regime di franchigia di {limit}. Se l'anno si chiude sopra, l'esenzione termina con quest'anno.",
-  "@smallBusinessNearNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessNearNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedImmediate": "Il suo fatturato netto di quest'anno ({turnover}) ha superato il limite di {limit}: l'esenzione è terminata, applichi l'IVA dall'operazione che lo ha superato.",
-  "@smallBusinessPassedImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessPassedImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedNextYear": "Il suo fatturato netto di quest'anno ({turnover}) ha superato il limite di franchigia di {limit}: l'esenzione termina con quest'anno, applichi l'IVA dal nuovo anno.",
-  "@smallBusinessPassedNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessPassedNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
+  "smallBusinessNearImmediate": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA, vicino al limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA, vicino al limite di {limit}.}} Il regime delle piccole imprese termina dal giorno in cui questo limite viene superato.",
+  "smallBusinessNearNextYear": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA, vicino al limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA, vicino al limite di {limit}.}} Se a fine anno lo supera, il regime delle piccole imprese termina con quest’anno.",
+  "smallBusinessNotCounted": "Fuori dal Suo fatturato del {year}: {documents}{more, plural, =0{} one{ e 1 altro} other{ e altri {more}}}. Questi documenti sono in un’altra valuta o non dicono che cosa è stato venduto.",
+  "smallBusinessPassedImmediate": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è così terminato. Chieda all’ufficio delle imposte da quale vendita applicare l’IVA.",
+  "smallBusinessPassedNextYear": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese termina con quest’anno: applichi l’IVA dal nuovo anno.",
+  "smallBusinessTillNews": "Le vendite della cassa contano ora per il limite delle piccole imprese. Con esse, il Suo fatturato ha superato {limit} il {day}.",
+  "smallBusinessTillNewsRead": "Ho letto questo",
+  "smallBusinessTillNotCounted": "Il fatturato per il limite delle piccole imprese non comprende ancora le vendite della cassa.",
+  "smallBusinessTillPart": "Di questi, {amount} vengono dalla cassa.",
+  "smallBusinessUnknown": "Il Suo fatturato per il limite delle piccole imprese non è noto, perché non è stato possibile leggerlo.",
+  "smallBusinessUnsaid": "{amount} contano come servizi perché le fatture non dicono che cosa è stato venduto.",
   "soleDecisionWhat": "{what, select, billApproved{Fattura approvata} billRejected{Fattura respinta} holdReleased{Fattura bloccata sbloccata} creditApplied{Nota di credito applicata} billWithdrawn{Documento ritirato a favore della fattura} claimOffset{Proprio rimborso compensato} claimPaid{Proprio rimborso pagato} paymentReversed{Pagamento del proprio rimborso annullato} billPaid{Fattura pagata} billTaxStated{IVA della fattura indicata} requestAccepted{Propria richiesta accettata} requestDeclined{Propria richiesta rifiutata} tillRefund{Denaro restituito alla cassa} cashDifference{Cassa chiusa con una differenza} other{Deciso}}",
   "spaceAlreadyCheckedInHere": "È già registrato qui. Scelga « Registra l'uscita » per liberare il posto.",
   "spaceBackToMe": "Torna a Io",
@@ -33772,6 +33878,10 @@
   "standaloneFieldGoodsOff": "la gestione delle scorte, disattivata in questa attività",
   "@standaloneFieldGoodsOff": {
     "description": "#4433 goods sold on an invoice: standaloneFieldGoodsOff"
+  },
+  "standaloneFieldGoodsOut": "la merce ancora dal cliente, intera e invariata",
+  "@standaloneFieldGoodsOut": {
+    "description": "Goods of a cancelled invoice: standaloneFieldGoodsOut"
   },
   "standaloneFieldItem": "un articolo tenuto a scorta e in vendita",
   "@standaloneFieldItem": {
@@ -35711,10 +35821,28 @@
   "stockReversalAgainYes": "Viene inviata di nuovo",
   "stockReversalAgainYesHint": "La quantità è di nuovo aperta nell'ordine. Non serve una nota di credito.",
   "stockReversalBackTo": "La merce torna a",
+  "stockReversalCondition": "Stato della merce (facoltativo)",
+  "@stockReversalCondition": {
+    "description": "Goods of a cancelled invoice: stockReversalCondition"
+  },
   "stockReversalCorrectionOpen": "Correggi questo movimento",
   "stockReversalCorrectionTitle": "Correggere un movimento",
   "stockReversalCustomerOpen": "Reso dal cliente",
   "stockReversalCustomerTitle": "Reso dal cliente",
+  "stockReversalDay": "Giorno del rientro",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Scelga un giorno dal {first} a oggi: la merce è uscita il {first}.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String",
+        "description": "the day the goods left, arrives formatted"
+      }
+    }
+  },
   "stockReversalEntry": "{kind}: {quantity} {unit}",
   "stockReversalFully": "Questo movimento è completamente annullato.",
   "stockReversalKindCorrection": "Corretto",

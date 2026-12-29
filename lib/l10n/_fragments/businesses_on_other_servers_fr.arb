@@ -24,7 +24,7 @@
   "refusalLinkedServersAddress": "L'adresse d'un serveur se compose de https:// et de son nom, par exemple https://desk.example.org, sans rien après.",
   "refusalLinkedServersOwn": "C'est l'adresse de ce serveur. Saisissez les adresses d'autres serveurs.",
   "refusalLinkedServersTooMany": "Il y a plus de serveurs que la liste ne peut en contenir. Retirez ceux dont vous n'avez plus besoin.",
-  "searchWordsFunctionBusinessesOnOtherServers": "autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation, commande",
+  "searchWordsFunctionBusinessesOnOtherServers": "autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation, commande, déménagement, nouveau serveur, laisser partir",
   "settingLabelInstanceLinkedServers": "Autres serveurs avec lesquels ce serveur travaille",
   "settingHintInstanceLinkedServers": "Les entreprises d'ici ne peuvent se connecter qu'à des entreprises sur ces serveurs. L'exploitant du serveur modifie la liste.",
   "settingLabelInstanceLinkInvitationDays": "Jours de validité d'une invitation vers un autre serveur",

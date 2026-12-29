@@ -115,7 +115,10 @@ in it:
 - a right or a role taken back, a member who left, an administrator removed;
 - a record disposed of or anonymised;
 - a connection ended: an assistant, a linked installation, a provider key
-  that was replaced.
+  that was replaced;
+- **a business that left this server**: the copy has it as it was before, awake, while it works on its new server. Run
+  `python3 -B scripts/business_move.py left` against the copy before anybody signs in. It compares the copy with your own file
+  `~/.deskilo/businesses-that-left.json` and names each business you have to put to rest at once.
 
 Two lists say what that was. `database_authority_audit` holds the decisions about the installation: its administrators,
 its keys, its connections. The activity log of each workspace (the **Events** tab, table `events`) holds what was
@@ -240,6 +243,53 @@ may read no reason: the file simply stays. An address for an upload that was mad
   the step that is due then, not for every day that was missed.
 - A device that worked offline: sales of the till and check-ins to a session wait on the device and are sent after waking. A
   check-in that arrives after its attendance was closed becomes a late check-in, which somebody confirms.
+
+## Moving a business to another server
+
+> **Do not move a business with members yet.** The people cannot confirm their sign-in on the new server, and the page on which the
+> owner agrees (step 2) is not in the app. Both come with the next versions. Until then this section says how the switch works;
+> rehearse with `out` and `in` as above, without a place.
+
+At any moment at most one of the two servers can change the business. The old server lets go in one step that cannot be undone there,
+and only that step shows the **release**, the code with which the new server starts. Whoever holds the password of a database can
+write past every rule: the steps protect against mistakes, breaks and repeats, not against that.
+
+Every step of the tool asks for a **pass**. Take it on the server you are working on, in the app: **Diagnostics, Businesses, At rest,
+"Pass for the command line"**, with your second factor. It works for 15 minutes, and the audit names you for what is done with it.
+
+| | Who, where | What to do | Who can write |
+|---|---|---|---|
+| 1 | Operator, new server | `business_move.py place <business id> --name "<name of this server>" --country DE --key <publishable key>` prints one line. Give it to the owner | the old server |
+| 2 | Owner, old server | Reads name, address and country, and agrees with the second factor | the old server |
+| 3 | Operator, old server | Puts the business to rest with the reason "it moves to another server" | nobody |
+| 4 | Operator, old server, more than two hours later | `business_move.py out <business id> <folder> --last <place>` makes the last copy, with the files, and the first sheet for the owner. Every older copy is worthless from then on | nobody |
+| 5 | Operator, new server | `business_move.py in <folder> --owner <user id>` prints the receipt and writes the second sheet for the owner | nobody |
+| | Owner | **Reads both sheets, side by side, and says yes.** Without that yes nobody gives the release | nobody |
+| | Operator, new server | **Make a backup of the new server now.** If it is lost after step 6, only this backup brings the business back | nobody |
+| 6 | Operator, old server | `business_move.py release '<receipt>'` lets the business go, for good, and shows the release | nobody |
+| 7 | Operator, new server | `business_move.py start <place>` asks for the release. The business works, and its jobs go on from the last day they did | the new server |
+
+- **The sheets for the owner.** `out` writes `owner-sheet-old-server.txt` into the folder of the copy, `in` writes
+  `owner-sheet-new-server.txt` beside it; each names the file at its end. They are one page each, in the language of the business:
+  how many people, bookings, invoices, payments, goods, entries and files there are, the balance of the books, the value of the stock,
+  the open amounts of customers and the last number of each kind of document. Each server counts for itself, and only the lines
+  "Server" and "Day" may differ. When another figure differs, `in` marks the line with "!", names what the old server had, keeps
+  nothing and ends with exit 1. Print both, or send them to the owner over a way you would use for a balance sheet: no name of a
+  member or customer is on them, but the figures of the business are. Delete them together with the folder.
+- **The answer was lost**: call the same step again. It writes nothing twice and shows the same.
+- **Step 4 refuses** while the business rests for less than the setting "Minutes a business rests before its last copy" (120), while
+  a message waits for a partner, which it names, or while something is half done.
+- **Step 6 refuses** when something changed after the last copy began: somebody left or was erased, a record was read, a file
+  changed. Hand the copy back, make a new place and go on from step 2.
+- **Back, before step 6**: press "Wake" on the old server. The last copy can never start after that. Take it away on the new one
+  with `hand-back`.
+- **Back, after step 6 and before step 7**: `business_move.py hand-back <place> --folder <folder>` on the new server takes the copy
+  away, closes the place for good and shows a code. `business_move.py wake <business id> <place>` on the old server asks for it.
+- **After step 7** only a new move leads back.
+- **The old server keeps its rows**, closed. Nothing deletes them yet.
+- **Your own file.** Step 6 writes the business, the place and the day to `~/.deskilo/businesses-that-left.json` on your machine
+  (`BUSINESS_MOVE_LEFT_FILE` names another one). Keep it apart from the database: a restored backup from before step 6 has the
+  business awake, and only this file knows better. See "What a restore does not undo".
 
 ## Rollback
 

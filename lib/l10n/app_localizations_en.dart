@@ -10767,6 +10767,121 @@ class AppLocalizationsEn extends AppLocalizations {
       'E-mail sending, in the business settings';
 
   @override
+  String get businessMoveAgree => 'Agree';
+
+  @override
+  String businessMoveAgreed(String name, String address, String date) {
+    return 'You agreed to $name, $address, on $date.';
+  }
+
+  @override
+  String get businessMoveAgreedNext =>
+      'Nothing has moved yet. Until this server lets the business go, you can agree to another place.';
+
+  @override
+  String get businessMoveCheck => 'Check the server';
+
+  @override
+  String get businessMoveEnter => 'Enter the line of the new server';
+
+  @override
+  String get businessMoveIntro =>
+      'The operator of the new server gives you one line of text for this business. Paste it here and agree. The operators of the two servers do the rest.';
+
+  @override
+  String get businessMoveLine => 'Line of the new server';
+
+  @override
+  String get businessMoveLineHelp =>
+      'Its operator gives it to you. Paste the whole line.';
+
+  @override
+  String get businessMoveLocked =>
+      'You see how far the move is after a code from your authenticator app.';
+
+  @override
+  String get businessMoveMeansBack => 'Until then you can go back.';
+
+  @override
+  String get businessMoveMeansEnd =>
+      'From the last step on, nobody can write here.';
+
+  @override
+  String get businessMoveMeansWhole => 'The business goes there whole.';
+
+  @override
+  String get businessMoveMembers => 'A business with members is not moved yet.';
+
+  @override
+  String businessMoveNoAnswer(String address) {
+    return 'No DesKilo server answers at $address. Nothing was agreed. Check your connection and try again, or ask the operator of the new server.';
+  }
+
+  @override
+  String get businessMoveNoHttps =>
+      'The address in this line does not begin with https. Nothing was sent. Ask the operator of the new server for a new line.';
+
+  @override
+  String get businessMoveNotCertain =>
+      'It is not certain that your yes arrived. Close this form: the page behind it says what the server knows.';
+
+  @override
+  String get businessMoveNotDone =>
+      'Your yes was not kept, and nothing changed. Try again.';
+
+  @override
+  String get businessMoveNothing => 'You have not agreed to any move.';
+
+  @override
+  String get businessMoveOther => 'Agree to another place';
+
+  @override
+  String businessMoveOtherServer(String address) {
+    return 'At $address another server answers than the one in the line. Nothing was agreed. Ask the operator of the new server.';
+  }
+
+  @override
+  String get businessMovePassAction => 'Pass for the command line';
+
+  @override
+  String get businessMovePassText =>
+      'The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.';
+
+  @override
+  String get businessMoveReleaseCopy => 'Copy the code';
+
+  @override
+  String get businessMoveReleaseUse =>
+      'Give this code to the operator of the new server: it opens the copy there, once.';
+
+  @override
+  String get businessMoveReleased => 'This server has let the business go';
+
+  @override
+  String businessMoveReleasedTo(String name, String address, String date) {
+    return 'It goes to $name, $address. Let go on $date.';
+  }
+
+  @override
+  String get businessMoveRowHint =>
+      'Where this business goes, and what you do for it as its owner.';
+
+  @override
+  String get businessMoveShow => 'Show the move';
+
+  @override
+  String businessMoveStandsIn(String country) {
+    return 'It stands in: $country';
+  }
+
+  @override
+  String get businessMoveTitle => 'Move to another server';
+
+  @override
+  String get businessMoveUnknownHere =>
+      'This server cannot let a business go yet. Its operator has to update it first.';
+
+  @override
   String get businessRestAlready => 'This business is at rest already.';
 
   @override
@@ -10902,6 +11017,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessRestLook => 'Show business';
+
+  @override
+  String get businessRestMoved => 'It has left this server';
+
+  @override
+  String get businessRestMovedWhy =>
+      'This server has let the business go. It goes on here only with the code the new server gives out when it hands the copy back.';
 
   @override
   String get businessRestMoving => 'It moves to another server';
@@ -20922,6 +21044,28 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String eventVoidGoodsBack(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: are back',
+      one: 'Goods of one line: are back',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsOut(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: still with the customer',
+      one: 'Goods of one line: still with the customer',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventWhatsappLinkBroken(String name) {
     return 'People say that the link of the WhatsApp group $name does not work. Copy a new one in WhatsApp and replace it in the settings.';
   }
@@ -21790,6 +21934,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportSheetNameSettingValues => 'Settings';
+
+  @override
+  String get exportSheetNameSmallBusinessTillTold =>
+      'Limits passed by the till';
 
   @override
   String get exportSheetNameTakeOnBatches => 'Files taken over';
@@ -25688,6 +25836,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.';
 
   @override
+  String get goodsAgainFailed =>
+      'The goods could not be invoiced again. Nothing was changed; please try again.';
+
+  @override
   String get goodsBackAction => 'Take goods back';
 
   @override
@@ -26057,6 +26209,9 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get goodsInvoiceAgain => 'Invoice again';
+
+  @override
   String goodsLineAgain(String quantity) {
     return '$quantity came back and are sent again';
   }
@@ -26073,6 +26228,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String goodsLineWhole(String source) {
     return 'delivered whole ($source)';
   }
+
+  @override
+  String get goodsNotOut =>
+      'These goods are no longer with the customer. The list is read again.';
+
+  @override
+  String goodsOutAgain(String number) {
+    return 'The goods of cancelled invoice $number are with the customer again.';
+  }
+
+  @override
+  String get goodsOutAgainShow => 'Show the list';
 
   @override
   String get goodsProofAdd => 'Add a paper';
@@ -26283,6 +26450,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get goodsProofsWaitingTitle => 'Invoices without all transport papers';
 
   @override
+  String get goodsReceivedBack => 'Received back';
+
+  @override
   String get goodsToDeliverTitle => 'To deliver';
 
   @override
@@ -26301,6 +26471,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get goodsUnitCodesTitle => 'Codes of the units';
+
+  @override
+  String goodsWithCustomerOf(String number) {
+    return 'From cancelled invoice $number';
+  }
+
+  @override
+  String goodsWithCustomerSince(String day, String number) {
+    return 'Since $day, from cancelled invoice $number';
+  }
+
+  @override
+  String get goodsWithCustomerTitle => 'Delivered, not invoiced';
 
   @override
   String get groupAnnounceOnly => 'Only admins can post';
@@ -32093,6 +32276,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String invoiceVoidDepositDeducted(String number) {
     return 'Invoice $number takes this deposit off, so this one cannot be marked erroneous. Credit invoice $number first.';
   }
+
+  @override
+  String get invoiceVoidGoodsBack => 'Are back';
+
+  @override
+  String get invoiceVoidGoodsHint =>
+      'What stays with the customer is listed on the customer’s page as “Delivered, not invoiced”.';
+
+  @override
+  String get invoiceVoidGoodsOut => 'Still with the customer';
+
+  @override
+  String get invoiceVoidGoodsTitle => 'Where are the goods?';
+
+  @override
+  String get invoiceVoidGoodsUnanswered =>
+      'Please say for each line where its goods are.';
 
   @override
   String get invoiceVoided => 'Invoice marked as erroneous.';
@@ -53379,6 +53579,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 
   @override
+  String get refusalMoveNotOwner =>
+      'Only the owner decides where the business goes.';
+
+  @override
+  String get refusalMoveOtherBusiness =>
+      'This place was made for another business.';
+
+  @override
+  String get refusalMovePlaceTaken =>
+      'This place is taken or was used before. Ask the operator of the new server for a new one.';
+
+  @override
+  String get refusalMovePlaceText =>
+      'This is not the line from the new server, or not all of it. Copy the whole line.';
+
+  @override
+  String get refusalMoveReleased =>
+      'This server has let the business go already.';
+
+  @override
+  String get refusalMoveSameServer => 'This place is on this very server.';
+
+  @override
+  String get refusalMoveSecondFactor =>
+      'Confirm with your second factor first.';
+
+  @override
   String get refusalNothingToRefund =>
       'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.';
 
@@ -58345,7 +58572,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'other server, own server, connect, supplier, customer, partner, invitation, order';
+      'other server, own server, connect, supplier, customer, partner, invitation, order, move, new server, let go';
 
   @override
   String get searchWordsFunctionCalendarFileExport => 'ical, outlook';
@@ -58492,7 +58719,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventory, warehouse, products, cupboard, storage room';
+      'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -58577,6 +58804,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceLinks =>
       'other server, server address, connect, invitation, message';
+
+  @override
+  String get searchWordsSettingInstanceMoveRest =>
+      'move, other server, last copy, rest';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
@@ -62922,6 +63153,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many businesses this server takes. The server\'s operator changes it under Diagnostics.';
 
   @override
+  String get settingHintInstanceMoveRestMinutes =>
+      'A business that moves to another server rests this long before its last copy is made. An upload that was allowed before the rest can still end in this time.';
+
+  @override
   String get settingHintInstanceNewBusinesses =>
       'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.';
 
@@ -63751,6 +63986,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelInstanceMaxBusinesses => 'Businesses on this server';
+
+  @override
+  String get settingLabelInstanceMoveRestMinutes =>
+      'Minutes a business rests before its last copy';
 
   @override
   String get settingLabelInstanceNewBusinesses =>
@@ -66090,7 +66329,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String setupObligationThreshold(String effect, String limit) {
     String _temp0 = intl.Intl.selectLogic(effect, {
       'immediate':
-          'The small-business VAT exemption ends on the supply that takes the net turnover of the year past $limit.',
+          'The small-business VAT exemption ends when the net turnover of the year passes $limit.',
+      'goods_immediate':
+          'If your business sells goods: the small-business VAT exemption ends when the net turnover of the year passes $limit.',
+      'goods_next_year':
+          'If your business sells goods: the small-business VAT exemption ends with the year whose net turnover passes $limit.',
       'other':
           'The small-business VAT exemption ends with the year whose net turnover passes $limit.',
     });
@@ -67339,28 +67582,145 @@ class AppLocalizationsEn extends AppLocalizations {
       'Addresses, the levels at each, and who calls which home';
 
   @override
+  String smallBusinessEndedOnDay(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services in $year was $turnover without VAT. On $day it passed the limit of $limit for services.',
+      'other':
+          'Your turnover in $year was $turnover without VAT. On $day it passed the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses has ended, but your business is still set as exempt here.';
+  }
+
+  @override
+  String smallBusinessEndedWithYear(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services in $year was $turnover without VAT. On $day it passed the limit of $limit for services.',
+      'other':
+          'Your turnover in $year was $turnover without VAT. On $day it passed the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses ended with that year, but your business is still set as exempt here.';
+  }
+
+  @override
+  String get smallBusinessHelpTitle => 'The limit for small businesses';
+
+  @override
   String smallBusinessMessageUnconfirmed(String message) {
     return '$message This limit is the last one verified: check the current figure with your tax office.';
   }
 
   @override
-  String smallBusinessNearImmediate(String turnover, String limit) {
-    return 'Your net turnover this year ($turnover) is close to the limit of $limit. Passing it ends the exemption on the very supply that passes it.';
+  String smallBusinessNearImmediate(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services this year is $turnover without VAT, close to the limit of $limit for services.',
+      'other':
+          'Your turnover this year is $turnover without VAT, close to the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses ends from the day this limit is passed.';
   }
 
   @override
-  String smallBusinessNearNextYear(String turnover, String limit) {
-    return 'Your net turnover this year ($turnover) is close to the small-business limit of $limit. If the year ends above it, the exemption ends with this year.';
+  String smallBusinessNearNextYear(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services this year is $turnover without VAT, close to the limit of $limit for services.',
+      'other':
+          'Your turnover this year is $turnover without VAT, close to the limit of $limit.',
+    });
+    return '$_temp0 If the year ends above it, the exemption for small businesses ends with this year.';
   }
 
   @override
-  String smallBusinessPassedImmediate(String turnover, String limit) {
-    return 'Your net turnover this year ($turnover) has passed the limit of $limit: the exemption has ended, so charge VAT from the supply that passed it.';
+  String smallBusinessNotCounted(String year, String documents, int more) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' and $more more',
+      one: ' and 1 more',
+      zero: '',
+    );
+    return 'Not in your turnover of $year: $documents$_temp0. They are in another currency or do not say what was sold.';
   }
 
   @override
-  String smallBusinessPassedNextYear(String turnover, String limit) {
-    return 'Your net turnover this year ($turnover) has passed the small-business limit of $limit: the exemption ends with this year, so charge VAT from the new year.';
+  String smallBusinessPassedImmediate(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services this year is $turnover without VAT. On $day it passed the limit of $limit for services.',
+      'other':
+          'Your turnover this year is $turnover without VAT. On $day it passed the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses ended with that. Ask your tax office from which sale you charge VAT.';
+  }
+
+  @override
+  String smallBusinessPassedNextYear(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Your turnover from services this year is $turnover without VAT. On $day it passed the limit of $limit for services.',
+      'other':
+          'Your turnover this year is $turnover without VAT. On $day it passed the limit of $limit.',
+    });
+    return '$_temp0 The exemption for small businesses ends with this year: charge VAT from the new year.';
+  }
+
+  @override
+  String smallBusinessTillNews(String limit, String day) {
+    return 'The sales of the till now count towards the small-business limit. With them, your turnover passed $limit on $day.';
+  }
+
+  @override
+  String get smallBusinessTillNewsRead => 'I have read this';
+
+  @override
+  String get smallBusinessTillNotCounted =>
+      'The turnover for the small-business limit does not include the sales of the till yet.';
+
+  @override
+  String smallBusinessTillPart(String amount) {
+    return '$amount of it comes from the till.';
+  }
+
+  @override
+  String get smallBusinessUnknown =>
+      'Your turnover for the small-business limit is not known, because it could not be read.';
+
+  @override
+  String smallBusinessUnsaid(String amount) {
+    return '$amount counts as services because the invoices do not say what they sold.';
   }
 
   @override
@@ -67989,6 +68349,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get standaloneFieldGoodsOff =>
       'the goods ledger, which is off in this business';
+
+  @override
+  String get standaloneFieldGoodsOut =>
+      'the goods still with the customer, whole and unchanged';
 
   @override
   String get standaloneFieldItem => 'an item kept in stock and on sale';
@@ -70922,6 +71286,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockReversalBackTo => 'Goods come back to';
 
   @override
+  String get stockReversalCondition => 'Condition of the goods (optional)';
+
+  @override
   String get stockReversalCorrectionOpen => 'Correct this movement';
 
   @override
@@ -70932,6 +71299,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReversalCustomerTitle => 'Return from the customer';
+
+  @override
+  String get stockReversalDay => 'Day the goods came back';
+
+  @override
+  String stockReversalDayRange(String first) {
+    return 'Choose a day from $first to today: the goods left on $first.';
+  }
 
   @override
   String stockReversalEntry(String kind, String quantity, String unit) {

@@ -11,6 +11,8 @@ from lib.business_copy import COLUMNS, PERSON, READ_ONLY, CannotLook, Refused, a
 from lib.business_files import ADDRESS, KEY, Service, moment_of
 from lib.business_move_files import after_the_rest, enough_room, fetch_all, note_missing
 from lib.business_move_look import MANIFEST
+from lib.business_move_sheet import OLD, of_out, printable, question as figures_question, save
+from lib.business_move_switch import begin_last, end_last, figures
 
 
 
@@ -163,8 +165,8 @@ def report(folder, manifest, missing, unsought, seconds):
     print('Delete it as soon as you have looked, at the latest when the business has moved.')
 
 
-def out(db, business, path):
-    """Copies the business to the new folder [path] and says what lies there."""
+def out(db, business, path, place=None):
+    """Copies the business to the new folder [path] and says what lies there. With a [place] it is the last copy, made for that place."""
     start, rule, service = time.monotonic(), lists(), Service.of_environment()
     businesses, question = facts(rule, business)
     mark = lambda name: f"\\echo '\\\\@{name}'\n"
@@ -172,21 +174,26 @@ def out(db, business, path):
         with db.session(READ_ONLY + mark('facts') + question + '\nrollback;\n') as answer:
             known = part(answer, 'facts')
         may_go(rule, known)
+        if place and known['files'] and not service:
+            raise Refused(f'the last copy takes the files along: give {ADDRESS} and {KEY}')
+        move = begin_last(db, business, place) if place else None
         if service:
             enough_room(service, known['businesses'], folder)
         parts = questions(rule, known, businesses)
         (folder / 'tables').mkdir(mode=0o700)
         rooms = 'array[' + ', '.join(map(literal, known['businesses'])) + ']::uuid[]'
+        # The stock is valued for one moment, on both servers the same: the next whole second, so that what was just booked counts.
+        figures_at = f"{moment_of(known['now']) + timedelta(seconds=1):%Y-%m-%dT%H:%M:%SZ}"
         asked = answers(rooms, known.get('owner') or str(uuid.UUID(int=0)), computed(known['columns']))
         # The same facts once more, now in the snapshot of the rows: what changed in between would not fit the queries.
         with db.session(READ_ONLY + mark('facts') + question + '\n' + mark('secrets') + SECRETS + '\n' +
-                        mark('answers') + asked + '\n' + ''.join(
+                        mark('answers') + asked + '\n' + mark('figures') + figures_question(rule, known['columns'], known['businesses'], figures_at) + '\n' + ''.join(
                 f'{mark(table)}copy ({query}) to stdout;\n' for table, _, _, query in parts) + mark('end') + 'rollback;\n') as answer:
             now, asked_at = part(answer, 'facts'), time.monotonic()
             if any(now[k] != known[k] for k in ('schema', 'columns', 'businesses', 'stops', 'owner') if k in known):
                 raise CannotLook('the server changed while it was read: start again')
             search = Search(part(answer, 'secrets'))
-            said = part(answer, 'answers')
+            said, seen = part(answer, 'answers'), printable(part(answer, 'figures'))
             held = read_rows(answer, parts, folder, search)
         if search.found:
             raise Refused(*(f'{name} holds a value this server keeps as a secret: take it out there, change the key, then copy again'
@@ -200,7 +207,7 @@ def out(db, business, path):
             listed_at = moment.strftime('%Y-%m-%dT%H:%M:%SZ')
             missing = note_missing(rule, folder, held, files) + after_the_rest(listing, now['at_rest'], f'{moment:%Y-%m-%dT%H:%M:%SZ}')
         manifest = {
-            'files': files, 'buckets': buckets, 'files_listed_at': listed_at, 'format': 3, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
+            'files': files, 'buckets': buckets, 'files_listed_at': listed_at, 'format': 5, 'figures': seen, 'move': move, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
             'fingerprint': fingerprint(now['columns']), 'columns': now['columns'], 'businesses': now['businesses'],
             'sequences': now['sequences'], 'files_not_here': {} if service else now['files'], 'left_behind': now['left'], 'tables': held,
             # Who rested when this was read, and the tables that grow at rest all the same: a comparison of two copies expects
@@ -212,4 +219,9 @@ def out(db, business, path):
             raise CannotLook('the business has more files than a manifest holds')
         with open(folder / 'manifest.json', 'x') as file:
             file.write(said)
+        print_of_copy = fingerprint(json.loads(said))
+        sheet = save(folder, OLD, of_out(manifest, print_of_copy))
         report(folder, manifest, missing, search.unsought, time.monotonic() - start)
+        if move:
+            end_last(db, move, print_of_copy, *figures(manifest))
+        print(f'The sheet for the owner: {sheet}. It holds counts and sums, to be compared with the one that in writes.')

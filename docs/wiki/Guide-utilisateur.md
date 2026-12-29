@@ -4303,11 +4303,36 @@ Une ligne marquée **Vendu depuis le stock** sur une facture sans mois (ou sur u
 
 - L'émission fait sortir les biens. Quand vous choisissez **Émettre la facture**, les biens partent du lieu nommé dans **Réglages du stock** → **Règles du stock** → **Lieu d’où partent les biens vendus sur facture**, dans la même étape que la numérotation de la facture. Un article suivi par lot part du lot que la ligne nomme, sinon de la date de péremption la plus proche ; un article suivi pièce par pièce part avec les pièces que la ligne nomme.
 - Un manque est signalé avant l'émission. **Vérifier la facture** nomme la ligne dont les biens ne sont pas disponibles. Son émission est refusée, et rien n'est numéroté, sauf si l'entreprise autorise **Le stock peut passer sous zéro**. Même alors, un article suivi par lot ou pièce par pièce ne passe jamais sous zéro.
-- Marquer la facture comme erronée fait revenir les biens. **Marquer comme erronée** les ramène au lieu d'où ils sont partis, avec leur lot et leurs pièces, enregistrés comme un retour client de cette facture. Les biens que le client a déjà rendus par le stock ne reviennent pas une seconde fois.
+- Annuler la facture demande où sont ses biens. Ce qui est revenu retourne au lieu d'où il est parti, avec son lot et ses pièces, enregistré comme un retour client de cette facture ; ce que le client garde figure sur sa page. Rien n'est demandé pour les biens déjà rendus par le stock. Voir [La marchandise d'une facture annulée](#la-marchandise-dune-facture-annulée).
 - Une facture mensuelle ne porte aucun article en stock, et son stock n'est pas touché.
 - La marchandise qui part dans un autre pays, ou chez un client sans pays, est vérifiée avant l’émission. [Commandes clients](#commandes-clients) dit ce qui est demandé et qui peut répondre.
 
 **Voir aussi:** [Une facture client sans mois](#une-facture-client-sans-mois) · [Choisir une ligne parmi vos services](#choisir-une-ligne-parmi-vos-services)
+
+<!-- anchor: user.money.invoices.goods-cancelled -->
+### La marchandise d'une facture annulée
+
+**Public:** Administrateur·rice · Propriétaire
+
+Vous annulez une facture dont la marchandise est déjà partie. Vous dites où elle se trouve, et rien de ce que le client garde n'est oublié.
+
+**Étapes**
+
+1. Ouvrez la facture et choisissez **Plus** → **Corrections** → **Annuler cette facture, émise par erreur**.
+2. Répondez à **Où est la marchandise ?** pour chaque ligne : **Est revenue** ou **Encore chez le client**. Si la marchandise est partie avec la facture, **Est revenue** est déjà choisi. Si elle est partie avec une livraison, rien n'est choisi d'avance.
+3. Touchez **Marquer comme erronée**. Ce n'est possible qu'une fois chaque ligne renseignée. Ce qui est revenu retourne au lieu d'où il est parti, avec son lot et ses pièces.
+4. Ouvrez le client dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices). Ce qu'il garde figure sous **Livré, non facturé**, avec le jour du départ et le numéro de la facture annulée.
+5. Si le client garde la marchandise, touchez **Facturer à nouveau** : un brouillon avec cette marchandise s'ouvre, et vous l'émettez comme d'habitude.
+6. Si la marchandise revient plus tard, touchez **Reçu en retour**. Choisissez le lieu sous **Les marchandises reviennent à** et le **Jour du retour**, décrivez l'**État de la marchandise (facultatif)** et touchez **Enregistrer**.
+
+**Bon à savoir**
+
+- Facturer la marchandise à nouveau ne la sort pas du stock une seconde fois. Laissez l'article, l'unité et la quantité de ces lignes tels quels, sinon la facture ne peut pas être émise. Jusqu'à son émission, la marchandise reste dans la liste.
+- Si une annulation doit être approuvée, la personne qui l'approuve lit pour combien de lignes la marchandise est revenue et pour combien elle est encore chez le client.
+- Vous avez répondu **Est revenue** par erreur ? Corrigez ce retour dans **Stock → Mouvements** : la marchandise est alors de nouveau chez le client et figure dans la liste. **Voir la liste** vous y mène.
+- **Facturer à nouveau** demande le droit d'émettre des factures. **Reçu en retour** demande le droit de déplacer du stock et la fonction *Retours et corrections*.
+
+**Voir aussi:** [Des biens sur une facture](#des-biens-sur-une-facture) · [Retours, corrections et comptages](#retours-corrections-et-comptages) · [La page d'un client et son relevé](#la-page-dun-client-et-son-relevé)
 
 <!-- anchor: user.money.invoices.credit-note -->
 ### Avoirs
@@ -4862,7 +4887,7 @@ Sur un devis et sur une facture sans mois, chaque ligne peut être choisie dans 
 
 Vous facturez des marchandises maintenant et les remettez plus tard, en une fois ou en plusieurs, ou vous les livrez sur un devis accepté avant de le facturer.
 
-Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Annuler la facture ou avoir une ligne ne fait revenir que ce qui a été livré.
+Avec **Livraisons de marchandises** activé (avec le stock), émettre une facture ne sort rien du stock : chaque ligne de marchandise garde sa quantité **À livrer**. La facture émise et le devis accepté listent leurs lignes de marchandise avec ce qui reste de chacune, et une personne qui émet des factures appuie sur **Livrer**, saisit ce qui part maintenant sur chaque ligne et confirme. Une ligne ne prend pas plus que ce qui reste ; une quantité nulle n'est simplement pas livrée. Les marchandises sortent du stock avec la livraison, comme la facture les sortait, et les livraisons sont listées sous les lignes. Les marchandises livrées sur un devis comptent quand le devis devient sa facture, qui ne sort alors plus rien. Un avoir sur une ligne ne fait revenir que ce qui a été livré. Quand vous annulez la facture, vous dites pour chaque ligne livrée si sa marchandise est revenue : voir [La marchandise d'une facture annulée](#la-marchandise-dune-facture-annulée).
 
 Certains clients veulent un code à eux sur chaque unité reçue. Cela s’active sur le code du client pour l’article : sur la page de l’article sous **Codes des clients** ou dans la fiche du client sous **Codes propres**, ouvrez le code, activez **Code préféré** puis **Un code sur chaque unité**. À la livraison, sous une telle ligne figurent alors **Code de chaque unité** et le nombre déjà saisi, par exemple 2 sur 3 : scannez ou tapez un code et appuyez sur Entrée, puis le suivant, ou collez une liste entière. Ces codes sont la numérotation du client et ne sont pas cherchés parmi les vôtres ; chacun figure une seule fois dans une livraison, et il en faut autant que d’unités qui partent. Ensuite, la ligne de la liste des **Livraisons** indique par exemple 3 codes ; ouvrez-les pour les copier ensemble ou choisissez **Imprimer des étiquettes** : une étiquette par unité avec le nom de l’article et le code en code-barres, aux formats d’étiquette que vous utilisez déjà, sans prix. Un code qui ne tient dans aucun code-barres s’imprime en texte, et la fenêtre le dit avant. Dans la démo, Atelier Lumi veut un code sur chaque tasse.
 
@@ -5563,7 +5588,7 @@ Ouvrez un mouvement (**Stock → Mouvements**) et lisez **D’où cela vient** :
 
 Vous voulez reprendre des marchandises, annuler un mouvement ou corriger un chiffre faux sur l’étagère, sans réécrire l’historique.
 
-Ouvrez un mouvement dans **Stock → Mouvements**. Là où la fonction *Retours et corrections* est activée et où votre rôle peut déplacer du stock, la page dit combien de ce mouvement peut encore être annulé et propose : **Retour du client** (pour une vente), **Retour au fournisseur** (pour une livraison) ou **Corriger ce mouvement** (pour les autres). Le formulaire montre ce qui a bougé et ce qui reste avant de confirmer. Un retour au fournisseur part du lieu où se trouvent les marchandises ; celles qui reviennent d’un client rentrent au lieu que vous choisissez. Une correction est un mouvement inverse, et une correction peut elle-même être corrigée.
+Ouvrez un mouvement dans **Stock → Mouvements**. Là où la fonction *Retours et corrections* est activée et où votre rôle peut déplacer du stock, la page dit combien de ce mouvement peut encore être annulé et propose : **Retour du client** (pour une vente), **Retour au fournisseur** (pour une livraison) ou **Corriger ce mouvement** (pour les autres). Le formulaire montre ce qui a bougé et ce qui reste avant de confirmer. Un retour au fournisseur part du lieu où se trouvent les marchandises ; celles qui reviennent d’un client rentrent au lieu que vous choisissez, au jour que vous indiquez, et vous pouvez noter leur état. Une correction est un mouvement inverse, et une correction peut elle-même être corrigée. Si vous corrigez le retour de la marchandise d’une facture annulée, le client l’a de nouveau : voir [La marchandise d'une facture annulée](#la-marchandise-dune-facture-annulée).
 
 Si les marchandises sont parties avec une livraison d'une commande qui accepte encore des livraisons, un retour du client demande aussi **Que deviennent ces marchandises ?** Avec **Elles sont livrées de nouveau**, la quantité est de nouveau ouverte sur la commande ; avec **L'affaire est close**, non. Le mouvement liste chaque retour et dit quelles marchandises sont livrées de nouveau. Le même formulaire s'ouvre depuis la commande : voir [Commandes clients](#commandes-clients).
 
@@ -7557,6 +7582,27 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 **Voir aussi:** [Dessiner pièces, tables et places](#dessiner-pièces-tables-et-places)
 
+<!-- anchor: user.workspace.settings.move -->
+### Déménager une entreprise vers un autre serveur
+
+**Public:** Propriétaire
+
+Depuis les réglages de votre entreprise, vous la laissez déménager vers un autre serveur DesKilo. Les opérateurs des deux serveurs font le reste.
+
+1. Activez **Entreprises sur d'autres serveurs** dans les fonctions.
+2. Ouvrez **Espace**, **Activité**, **Déménager vers un autre serveur**.
+3. Appuyez sur **Saisir la ligne du nouveau serveur**, collez la ligne entière et appuyez sur **Vérifier le serveur**. L’application demande au serveur de cette adresse qui il est.
+4. Lisez le nom, l’adresse et le pays. Appuyez sur **Donner mon accord** et confirmez avec votre second facteur.
+
+**Bon à savoir**
+
+- Une entreprise avec des membres ne déménage pas encore.
+- Rien ne déménage quand vous donnez votre accord. Tant que l’ancien serveur n’a pas laissé partir l’entreprise, vous pouvez accepter une autre place, et l’entreprise peut rester où elle est.
+- Après la dernière étape, plus personne ne peut écrire sur l’ancien serveur.
+- Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
+
+**Voir aussi :** [Qui fait quoi](Guide-de-demarrage#déménager-une-entreprise-vers-un-autre-serveur)
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Page publique de l'espace
 
@@ -9198,6 +9244,34 @@ Vous déclarez la situation de votre organisation au regard de la TVA. Ce choix 
 
 **Voir aussi:** [Numéro de TVA](#numéro-de-tva) · [Numéro d'immatriculation](#numéro-dimmatriculation)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### La limite des petites entreprises
+
+**Public:** Propriétaire
+
+Une entreprise sous le seuil des petites entreprises ne facture pas la TVA. DesKilo compare votre chiffre d’affaires de l’année aux limites de votre pays et vous prévient quand il s’en approche ou en dépasse une.
+
+**Étapes**
+
+1. Ouvrez [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices) et dépliez **Mentions légales**. Si vous vendez à une caisse, le même avis se trouve sur la page **Clôture de la journée**.
+2. Lisez votre chiffre d’affaires, la part de la caisse, la limite et le jour où elle a été dépassée.
+3. Si l’avis dit que les ventes de la caisse comptent maintenant, touchez **J’ai lu ceci**. Il ne revient plus pour cette limite et cette année.
+4. Quand votre franchise prend fin, changez votre réponse à **Facturez-vous la TVA ?** dans [Identité légale et facturation électronique](https://fdittgen-png.github.io/deskilo/#/legal-identity).
+
+**Bon à savoir**
+
+- Vos factures et les ventes de votre caisse comptent, hors TVA, selon les jours de votre entreprise. Les avoirs et les corrections à la caisse sont déduits. Une facture payée à la caisse compte une fois, comme facture.
+- L’avis apparaît pour les entreprises en Allemagne et en France. Un chiffre d’affaires exactement égal à la limite ne l’a pas dépassée.
+- En Allemagne, la première limite met fin à la franchise avec l’année, la seconde dès le jour où elle est dépassée.
+- En France, une entreprise qui vend des biens a deux paires de limites : tout ce qu’elle vend face aux limites des biens, et ses services seuls face aux limites des services. Sans vente de biens, seules les limites des services s’appliquent.
+- Les factures qui ne disent pas si elles portent sur des biens ou un service comptent comme services. Les repas pris sur place et l’hébergement comptent avec les biens en France, mais l’app ne les reconnaît pas.
+- Les factures et les tickets dans une autre monnaie sont nommés et ne comptent pas. La vente de matériel que vous utilisiez compte ici, alors que la loi française l’écarte : déduisez-la vous-même.
+- Le droit allemand compte selon le jour du paiement, alors que l’app compte les factures selon leur jour d’émission.
+- En France, l’année où vous commencez, les limites sont réduites aux jours restants de l’année. L’app ne connaît pas votre premier jour d’activité et montre les limites entières.
+- L’app ne change jamais votre réglage de TVA d’elle-même et ne décide pas quelle vente est la première avec TVA. Demandez à votre service des impôts.
+
+**Voir aussi:** [Motif de non-application de la TVA](#motif-de-non-application-de-la-tva) · [Régime de TVA](#régime-de-tva)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Régime forfaitaire en Italie
 
@@ -10285,7 +10359,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 - Quand la page dit que le client n'a pas d'adresse, ou qu'une adresse n'est pas complète, **Saisir l'adresse e-mail** ouvre la fiche où elle se saisit. Un client qui a un compte tient lui-même son adresse à jour.
 - Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](#à-quoi-sert-un-espace-de-test).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
-- Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais.
+- Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais. Si sa marchandise est partie, l'annulation demande où elle est : voir [La marchandise d'une facture annulée](#la-marchandise-dune-facture-annulée).
 - Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent **Attend une seconde validation**.
 - **Règles fiscales appliquées**, replié sous les montants, nomme les règles fiscales datées selon lesquelles la facture ou l'avoir a été établi : la règle, le jour où sa version commence et le jour auquel elle a été lue. Un avoir nomme celles de la facture qu'il corrige. Un document plus ancien n'a pas cette partie. Pour imprimer ces lignes, placez le champ `tax_rules` dans votre modèle de facture ; aucun modèle prêt à l'emploi ne les imprime.
 
@@ -10422,7 +10496,7 @@ Vous voulez tout sur un client : ce qu'il doit, ses factures et un relevé à lu
 **Étapes**
 
 1. Dans [Facturation](https://fdittgen-png.github.io/deskilo/#/invoices), touchez le client.
-2. Lisez ce qu'il **Doit**, ou **Rien à payer**, et son avoir éventuel : les paiements qu'aucune facture n'a encore pris.
+2. Lisez ce qu'il **Doit**, ou **Rien à payer**, et son avoir éventuel : les paiements qu'aucune facture n'a encore pris. Ce qu'il garde d'une facture annulée y figure sous **Livré, non facturé** : voir [La marchandise d'une facture annulée](#la-marchandise-dune-facture-annulée).
 3. Lisez les **Factures** et l'**Historique** : émissions, paiements, relances partagées, paiements déclarés.
 4. Touchez **Relevé de compte** pour les éléments ouverts à ce jour, ou **Relevé sur une période** pour les mouvements entre deux dates avec le solde d'ouverture et de clôture.
 

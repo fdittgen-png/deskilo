@@ -314,6 +314,34 @@ You declare how your organisation stands with VAT. The choice decides which numb
 
 **See also:** [VAT number](help:user.money.vat.number) · [Company registration number](help:user.money.legal.legal-id)
 
+<!-- anchor: user.money.vat.small-business-limit -->
+### The limit for small businesses
+
+**Audience:** Owner
+
+A business below the limit for small businesses charges no VAT. DesKilo compares your turnover of the year with the limits of your country and tells you when it comes close to one or passes it.
+
+**Steps**
+
+1. Open [Invoicing](app:/invoices) and unfold **Legal notes**. If you sell at a till, the same notice stands on the page **Day close**.
+2. Read your turnover, the part of it from the till, the limit and the day it was passed.
+3. If the notice says that the sales of the till now count, tap **I have read this**. It does not come back for that limit and year.
+4. When your exemption ends, change your answer under **Do you charge VAT?** in [Legal identity & e-invoicing](app:/legal-identity).
+
+**Good to know**
+
+- Your invoices and the sales of your till count, without VAT, on the days of your business. Credit notes and corrections at the till are taken off. An invoice paid at the till counts once, as an invoice.
+- The notice appears for businesses in Germany and in France. A turnover exactly at the limit has not passed it.
+- In Germany the first limit ends the exemption with the year, the second one from the day it is passed.
+- In France a business that sells goods has two pairs of limits: everything it sells against the limits for goods, and its services alone against the limits for services. A business without goods has the limits for services only.
+- Invoices that do not say whether they sold goods or a service count as services. Food eaten on your premises and lodging belong to the goods in France, but the app does not recognise them.
+- Invoices and receipts in another currency are named and not counted. The sale of equipment you used yourself counts here, though French law leaves it out: take it off yourself.
+- German law counts by the day of payment, while the app counts invoices by their day of issue.
+- In France, in the year you start, the limits are reduced to the days left in the year. The app does not know your first day of business and shows the full limits.
+- The app never changes your VAT setting by itself, and it does not decide which sale is the first with VAT. Ask your tax office.
+
+**See also:** [Reason no VAT is charged](help:user.money.vat.exemption-reason) · [VAT regime](help:user.money.vat.regime)
+
 <!-- anchor: user.money.vat.flat-rate -->
 ### Flat-rate regime in Italy
 
@@ -1401,7 +1429,7 @@ You open an invoice and see where it stands, what happened and the one thing to 
 - Where the page says that the customer has no address, or that an address is not complete, **Enter the e-mail address** opens the record it is entered on. A customer with an account keeps the address themselves.
 - From the test side the invoice goes to you, not to the customer, and the page says so before you send it: see [What a test space is for](help:user.advanced.test-space).
 - On hold, no reminder goes out until you release it.
-- A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited.
+- A replacement or a cancellation is offered while nothing is matched to the invoice, **Write off the rest** once part of it was paid. An invoice is never edited. If its goods have left, the cancellation asks where they are: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 - A customer who says they paid waits for you: check your bank, then **Confirm payment** or **Not received**. Only a person who may decide it now has these buttons; everybody else reads **Waits for a second approval**.
 - **Tax rules applied**, folded under the amounts, names the dated tax rules the invoice or credit note was made under: the rule, the day its version starts and the day it was read on. A credit note names those of the invoice it corrects. An older document has no such part. To print the lines, put the `tax_rules` field in your invoice design; no ready-made design prints them.
 
@@ -1538,7 +1566,7 @@ You want everything about one customer: what they owe, their invoices and a stat
 **Steps**
 
 1. In [Invoicing](app:/invoices), tap the customer.
-2. Read what they **Owes**, or **Nothing owed**, and any credit: payments no invoice has taken yet.
+2. Read what they **Owes**, or **Nothing owed**, and any credit: payments no invoice has taken yet. What they keep of a cancelled invoice stands there as **Delivered, not invoiced**: see [Goods of a cancelled invoice](help:user.money.invoices.goods-cancelled).
 3. Read **Invoices** and the **Story**: issued, paid, reminders shared, payments declared.
 4. Tap **Statement of account** for the open items as of today, or **Statement for a period** for the movements between two dates with the opening and closing balance.
 

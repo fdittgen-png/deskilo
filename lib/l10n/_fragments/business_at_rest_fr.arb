@@ -48,5 +48,19 @@
   "refusalRestHalfDone": "Quelque chose dans cette entreprise n’est pas terminé et doit d’abord se terminer.",
   "refusalRestNotAtRest": "Cette entreprise n’est plus au repos.",
   "refusalRestNote": "La note est trop longue. Elle contient 500 caractères au plus.",
-  "refusalRestReason": "Dites pourquoi l’entreprise se repose."
+  "refusalRestReason": "Dites pourquoi l’entreprise se repose.",
+  "businessRestMoved": "Elle a quitté ce serveur",
+  "businessRestMovedWhy": "Ce serveur a laissé partir l’entreprise. Elle ne reprend ici qu’avec le code que donne le nouveau serveur en rendant la copie.",
+  "businessMovePassAction": "Passe pour la ligne de commande",
+  "businessMovePassText": "Les étapes d’un déménagement entre deux serveurs demandent ce passe. Il est valable 15 minutes et n’est montré qu’une fois. Ne le donnez à personne : avec lui, l’outil agit en votre nom.",
+  "settingLabelInstanceMoveRestMinutes": "Minutes de repos d’une entreprise avant sa dernière copie",
+  "settingHintInstanceMoveRestMinutes": "Une entreprise qui déménage vers un autre serveur se repose ce temps avant sa dernière copie. Un envoi de fichier permis avant le repos peut encore finir pendant ce temps.",
+  "searchWordsSettingInstanceMoveRest": "déménagement, autre serveur, dernière copie, repos",
+  "refusalMoveNotOwner": "Seul le propriétaire décide où va l’entreprise.",
+  "refusalMoveSecondFactor": "Confirmez d’abord avec votre second facteur.",
+  "refusalMovePlaceText": "Ce n’est pas la ligne du nouveau serveur, ou pas toute la ligne. Copiez-la en entier.",
+  "refusalMoveOtherBusiness": "Cette place a été préparée pour une autre entreprise.",
+  "refusalMoveSameServer": "Cette place se trouve sur ce serveur même.",
+  "refusalMovePlaceTaken": "Cette place est prise ou a déjà servi. Demandez-en une nouvelle à l’exploitant du nouveau serveur.",
+  "refusalMoveReleased": "Ce serveur a déjà laissé partir l’entreprise."
 }

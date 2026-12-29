@@ -12,7 +12,7 @@ PRINT = re.compile(r'[0-9a-f]{32}')
 NAME = re.compile(r'[a-z_][a-z0-9_-]*')
 MOMENT = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ')
 PARTS = {'format', 'made_at', 'server', 'schema', 'fingerprint', 'columns', 'businesses', 'owner', 'answers', 'sequences', 'files_not_here',
-         'left_behind', 'tables', 'at_rest', 'written_at_rest', 'files', 'buckets', 'files_listed_at'}
+         'left_behind', 'tables', 'at_rest', 'written_at_rest', 'files', 'buckets', 'files_listed_at', 'move', 'figures'}
 
 
 def number(value):
@@ -53,6 +53,19 @@ def many(value, content):
     return type(value) is list and all(map(content, value))
 
 
+def figures(value):
+    """Whether [value] holds the figures of the sheet for the owner (business_move_sheet.py). Of which businesses is compared with the rows."""
+    name, words = lambda v: text(v, NAME), lambda v: type(v) is str and v.isprintable()
+    currency = lambda v: text(v, re.compile('[A-Z]{3}'))
+    amounts = lambda v: each(v, currency, lambda n: type(n) is int and abs(n) < 2 ** 63)
+    one = lambda f: (type(f) is dict and set(f) == {'name', 'language', 'environment', 'counts', 'uncosted', 'money', 'digits', 'numbers'}
+                     and words(f['name']) and words(f['language']) and words(f['environment']) and each(f['counts'], name, number)
+                     and number(f['uncosted']) and type(f['money']) is dict and set(f['money']) == {'books', 'stock', 'open', 'refund'}
+                     and all(map(amounts, f['money'].values())) and each(f['digits'], currency, lambda n: number(n) and n < 10)
+                     and each(f['numbers'], name, words))
+    return type(value) is dict and set(value) == {'at', 'rooms'} and moment(value['at']) and each(value['rooms'], an_id, one)
+
+
 def whole(m):
     """Whether [m] is a manifest in every part. Sums and names are compared with the files and the server afterwards."""
     name, words = lambda v: text(v, NAME), lambda v: type(v) is str and v.isprintable()
@@ -60,13 +73,17 @@ def whole(m):
     table = lambda t: (type(t) is dict and set(t) == {'rows', 'columns', 'types', 'sha256'} and number(t['rows']) and many(t['columns'], name)
                        and many(t['types'], words) and text(t['sha256'], SUM))
     rest = lambda r: (type(r) is dict and set(r) == {'business', 'since', 'reason', 'rights_used'} and r['business'] in m['businesses']
-                      and words(r['since']) and r['reason'] in ('moving_away', 'arrived', 'other') and number(r['rights_used']))
+                      and words(r['since']) and r['reason'] in ('moving_away', 'moved_away', 'arrived', 'other') and number(r['rights_used']))
     file = lambda f: (type(f) is dict and set(f) == {'bucket', 'path', 'size', 'type', 'sha256'} and type(f['bucket']) is str
                       and good_path(f['bucket'], f['path'], m['businesses']) and number(f['size']) and words(f['type']) and text(f['sha256'], SUM))
     bucket = lambda b: type(b) is list and len(b) == 2 and (b[0] is None or number(b[0])) and many(b[1], words)
+    # The place a last copy was made for; people is empty until their codes travel with it.
+    move = lambda v: v is None or (type(v) is dict and set(v) == {'business', 'place', 'server', 'release', 'people'}
+                                   and v['business'] in m['businesses'] and an_id(v['place'])
+                                   and an_id(v['server']) and text(v['release'], SUM) and v['people'] == {})
     said = m.get('answers')
     return (
-        set(m) == PARTS and moment(m['made_at']) and an_id(m['server']) and number(m['schema']) and text(m['fingerprint'], SUM)
+        set(m) == PARTS and move(m['move']) and moment(m['made_at']) and an_id(m['server']) and number(m['schema']) and text(m['fingerprint'], SUM)
         and many(m['businesses'], an_id) and 1 <= len(set(m['businesses'])) == len(m['businesses']) <= 2
         and (m['owner'] is None or an_id(m['owner']))
         and all(each(m[part], name, number) for part in ('sequences', 'files_not_here', 'left_behind'))
@@ -74,6 +91,6 @@ def whole(m):
         and many(m['at_rest'], rest) and many(m['written_at_rest'], name)
         and (m['files'] is None or many(m['files'], file) and len({(f['bucket'], f['path']) for f in m['files']}) == len(m['files']))
         and each(m['buckets'], name, bucket) and (m['files_listed_at'] is None or moment(m['files_listed_at']))
-        and type(said) is dict and set(said) == {'signatures', 'books', 'computed'}
+        and figures(m['figures']) and type(said) is dict and set(said) == {'signatures', 'books', 'computed'}
         and each(said['signatures'], an_id, lambda v: v in ('verified', 'altered', 'unverifiable')) and many(said['books'], lambda v: text(v, PRINT))
         and each(said['computed'], lambda k: type(k) is str and all(map(name, k.split('.'))), lambda v: text(v, PRINT)))

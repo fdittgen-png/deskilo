@@ -1,51 +1,17 @@
 {
-  "smallBusinessNearNextYear": "Il suo fatturato netto di quest'anno ({turnover}) si avvicina al limite del regime di franchigia di {limit}. Se l'anno si chiude sopra, l'esenzione termina con quest'anno.",
-  "@smallBusinessNearNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessNearNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedNextYear": "Il suo fatturato netto di quest'anno ({turnover}) ha superato il limite di franchigia di {limit}: l'esenzione termina con quest'anno, applichi l'IVA dal nuovo anno.",
-  "@smallBusinessPassedNextYear": {
-    "description": "#2440 small-business threshold: smallBusinessPassedNextYear",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessNearImmediate": "Il suo fatturato netto di quest'anno ({turnover}) si avvicina al limite di {limit}. Superarlo pone fine all'esenzione con l'operazione stessa che lo supera.",
-  "@smallBusinessNearImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessNearImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessPassedImmediate": "Il suo fatturato netto di quest'anno ({turnover}) ha superato il limite di {limit}: l'esenzione è terminata, applichi l'IVA dall'operazione che lo ha superato.",
-  "@smallBusinessPassedImmediate": {
-    "description": "#2440 small-business threshold: smallBusinessPassedImmediate",
-    "placeholders": {
-      "turnover": {
-        "type": "String"
-      },
-      "limit": {
-        "type": "String"
-      }
-    }
-  },
-  "smallBusinessMessageUnconfirmed": "{message} Questo limite è l'ultimo verificato: confermi l'importo vigente con l'ufficio delle imposte."
+  "smallBusinessNearNextYear": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA, vicino al limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA, vicino al limite di {limit}.}} Se a fine anno lo supera, il regime delle piccole imprese termina con quest’anno.",
+  "smallBusinessPassedNextYear": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese termina con quest’anno: applichi l’IVA dal nuovo anno.",
+  "smallBusinessNearImmediate": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA, vicino al limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA, vicino al limite di {limit}.}} Il regime delle piccole imprese termina dal giorno in cui questo limite viene superato.",
+  "smallBusinessPassedImmediate": "{measures, select, services{Il Suo fatturato di servizi quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato quest’anno è di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è così terminato. Chieda all’ufficio delle imposte da quale vendita applicare l’IVA.",
+  "smallBusinessEndedWithYear": "{measures, select, services{Il Suo fatturato di servizi nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è terminato con quell’anno, ma la Sua impresa risulta qui ancora esente.",
+  "smallBusinessEndedOnDay": "{measures, select, services{Il Suo fatturato di servizi nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit} per i servizi.} other{Il Suo fatturato nel {year} è stato di {turnover} senza IVA. Il {day} ha superato il limite di {limit}.}} Il regime delle piccole imprese è terminato, ma la Sua impresa risulta qui ancora esente.",
+  "smallBusinessTillPart": "Di questi, {amount} vengono dalla cassa.",
+  "smallBusinessUnsaid": "{amount} contano come servizi perché le fatture non dicono che cosa è stato venduto.",
+  "smallBusinessMessageUnconfirmed": "{message} Questo limite è l'ultimo verificato: confermi l'importo vigente con l'ufficio delle imposte.",
+  "smallBusinessNotCounted": "Fuori dal Suo fatturato del {year}: {documents}{more, plural, =0{} one{ e 1 altro} other{ e altri {more}}}. Questi documenti sono in un’altra valuta o non dicono che cosa è stato venduto.",
+  "smallBusinessTillNotCounted": "Il fatturato per il limite delle piccole imprese non comprende ancora le vendite della cassa.",
+  "smallBusinessTillNews": "Le vendite della cassa contano ora per il limite delle piccole imprese. Con esse, il Suo fatturato ha superato {limit} il {day}.",
+  "smallBusinessTillNewsRead": "Ho letto questo",
+  "smallBusinessUnknown": "Il Suo fatturato per il limite delle piccole imprese non è noto, perché non è stato possibile leggerlo.",
+  "smallBusinessHelpTitle": "Il limite delle piccole imprese"
 }

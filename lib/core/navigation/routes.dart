@@ -52,6 +52,9 @@ abstract final class Routes {
   /// #3631 -- the closure days and public holidays, for a business that books places or gives sessions.
   static const openingDays = '/opening-days';
   static const badgeKiosks = '/badge-kiosks';
+
+  /// The move of the business to another server, for its owner.
+  static const businessMove = '/settings/business-move';
   static const bi = '/bi';
   // the figures of the sites side by side; outside the analytics, because rentals and goods ask for other rights
   static const siteFigures = '/site-figures';

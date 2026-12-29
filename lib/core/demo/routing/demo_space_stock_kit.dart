@@ -34,6 +34,7 @@ import '../data/demo_workspace_units.dart';
 import '../data/money/demo_consumed_goods.dart';
 import '../data/money/demo_delivery_store.dart';
 import '../data/money/demo_goods_delivery.dart' show DemoGoodsDelivery, demoGoodsDeliveryOf;
+import '../data/money/demo_goods_with_customer.dart';
 import '../demo_fixture.dart';
 import '../demo_plan_places.dart';
 import '../demo_space_orders.dart'
@@ -162,7 +163,7 @@ class DemoStock {
 
     reorder = DemoStockReorder(id, ledger, config, orders: orders, promised: promised);
     supply = DemoOrderSupply(ledger, config, reorder, orders, promised, now);
-    reversals = DemoStockReversals(ledger);
+    goodsKept = DemoGoodsWithCustomer(money, ledger, reversals = DemoStockReversals(ledger));
     itemGroups = DemoItemGroups(id, config, now);
     tags = DemoStockTags(
       tagModeOf: (item) async =>
@@ -274,6 +275,9 @@ class DemoStock {
   late final DemoOrderSupply supply;
   late final DemoStockOperations operations;
   late final DemoStockReversals reversals;
+
+  /// What customers keep of invoiced goods.
+  late final DemoGoodsWithCustomer goodsKept;
   late final DemoItemGroups itemGroups;
   late final DemoStockTags tags;
   late final DemoStockExpiry expiry;

@@ -61,3 +61,6 @@ final wakeBusinessProvider = Provider<Future<void> Function(String id)>(
     }
   },
 );
+
+/// Takes a pass with which the tool on the command line acts for the operator.
+final movePassProvider = Provider<Future<String> Function()>((ref) => () => ref.read(instanceRepositoryProvider).movePass());

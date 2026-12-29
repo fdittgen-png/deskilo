@@ -25,6 +25,7 @@ import 'second_factor_sheet.dart';
 String restReasonText(AppLocalizations l10n, RestReason reason) => switch (reason) {
   RestReason.movingAway => l10n.businessRestMoving,
   RestReason.arrived => l10n.businessRestArrived,
+  RestReason.movedAway => l10n.businessRestMoved,
   RestReason.other => l10n.businessRestOther,
 };
 
@@ -45,6 +46,22 @@ class BusinessesAtRestSection extends ConsumerWidget {
       size: TaskSize.standard,
       builder: (_) => RestBusinessForm(resting: {for (final b in now.businesses) b.id}),
     );
+  }
+
+  /// Asks for the second factor, takes a pass for the command line and shows it once.
+  Future<void> _pass(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    if (!await SecondFactorSheet.ask(context, ref) || !context.mounted) return;
+    String? pass;
+    final problem = await guardSave(
+      domain: 'instance',
+      message: 'no pass for the command line',
+      action: () async => pass = await ref.read(movePassProvider)(),
+      problem: (error) => knownRefusalText(l10n, error) ?? l10n.businessRestNotDone,
+    );
+    if (!context.mounted) return;
+    if (problem != null) return AppSnack.error(context, problem);
+    if (pass case final pass?) await showMovePass(context, pass);
   }
 
   /// Says what waking [business] means, and does it.
@@ -94,6 +111,12 @@ class BusinessesAtRestSection extends ConsumerWidget {
                     onPressed: () => _put(context, ref, now),
                     child: Text(l10n.businessRestPut),
                   ),
+                if (!now.locked)
+                  TextButton(
+                    key: const ValueKey('business-move-pass'),
+                    onPressed: () => _pass(context, ref),
+                    child: Text(l10n.businessMovePassAction),
+                  ),
               ],
             ),
     );
@@ -126,6 +149,8 @@ class _Entry extends StatelessWidget {
             Text(l10n.businessRestRights(business.rightsUsed, format.date(last))),
           if (arrived)
             Text(l10n.businessRestArrivedWhy, key: ValueKey('business-arrived-${business.id}'))
+          else if (business.reason == RestReason.movedAway)
+            Text(l10n.businessRestMovedWhy, key: ValueKey('business-moved-${business.id}'))
           else
             TextButton(
               key: ValueKey('business-wake-${business.id}'),
@@ -137,6 +162,33 @@ class _Entry extends StatelessWidget {
     );
   }
 }
+
+/// Shows the [pass] for the command line, to be copied by hand.
+@visibleForTesting
+Future<void> showMovePass(BuildContext context, String pass) => showAppDialog<void>(
+  context: context,
+  builder: (shown) => AlertDialog(
+    key: const ValueKey('business-move-pass-shown'),
+    scrollable: true,
+    title: Text(shown.l10n.businessMovePassAction),
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        SelectableText(pass, key: const ValueKey('business-move-pass-text')),
+        const SizedBox(height: AppSpacing.sm),
+        Text(shown.l10n.businessMovePassText),
+      ],
+    ),
+    actions: [
+      TextButton(
+        key: const ValueKey('business-move-pass-close'),
+        onPressed: () => Navigator.of(shown).pop(),
+        child: Text(shown.l10n.commonClose),
+      ),
+    ],
+  ),
+);
 
 /// Says what waking the business called [name] means; true when the person wants it.
 @visibleForTesting

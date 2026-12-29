@@ -1,7 +1,7 @@
 {
   "@@locale": "it",
   "setupObligationsTitle": "Cosa chiede la legge in {country}",
-  "setupObligationThreshold": "{effect, select, immediate{Il regime IVA delle piccole imprese termina con l’operazione che porta il fatturato netto dell’anno oltre {limit}.} other{Il regime IVA delle piccole imprese termina con l’anno il cui fatturato netto supera {limit}.}}",
+  "setupObligationThreshold": "{effect, select, immediate{Il regime IVA delle piccole imprese termina quando il fatturato netto dell’anno supera {limit}.} goods_immediate{Se la Sua impresa vende beni: il regime IVA delle piccole imprese termina quando il fatturato netto dell’anno supera {limit}.} goods_next_year{Se la Sua impresa vende beni: il regime IVA delle piccole imprese termina con l’anno il cui fatturato netto supera {limit}.} other{Il regime IVA delle piccole imprese termina con l’anno il cui fatturato netto supera {limit}.}}",
   "setupObligationUnconfirmed": "Non confermato per questo paese — chieda al Suo commercialista.",
   "setupObligationNone": "I dati fiscali verificati non contengono ancora nulla per questo paese — chieda al Suo commercialista cosa si applica.",
   "setupObligationSource": "Fonte: {source}",

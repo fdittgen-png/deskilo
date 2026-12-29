@@ -27,6 +27,7 @@ import '../../domain/cash_reason.dart';
 import '../../domain/till_day.dart';
 import '../../providers/business_day_provider.dart';
 import '../../providers/till_drawer_providers.dart';
+import '../widgets/small_business_notice.dart';
 import 'day_report_view.dart';
 import 'drawer_text.dart';
 
@@ -141,6 +142,11 @@ class _TillDayScreenState extends ConsumerState<TillDayScreen> {
                         ],
                       ),
                     ),
+                  ),
+                  // a business that sells only here never opens Invoicing; the notice scrolls, so the days keep their place
+                  ConstrainedBox(
+                    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height / 3),
+                    child: const SingleChildScrollView(child: OpenBusinessSmallBusinessNotice()),
                   ),
                   const FormGap(),
                   Expanded(child: _Closes(workspaceId: workspaceId, onRead: (r) => _read(workspaceId, r))),

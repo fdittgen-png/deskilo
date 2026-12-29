@@ -10848,6 +10848,124 @@ class AppLocalizationsIt extends AppLocalizations {
       'Invio e-mail, nelle impostazioni dell\'attività';
 
   @override
+  String get businessMoveAgree => 'Do il mio accordo';
+
+  @override
+  String businessMoveAgreed(String name, String address, String date) {
+    return 'Ha dato il suo accordo per $name, $address, il $date.';
+  }
+
+  @override
+  String get businessMoveAgreedNext =>
+      'Non è ancora stato trasferito nulla. Finché questo server non lascia andare l’attività, può accettare un altro posto.';
+
+  @override
+  String get businessMoveCheck => 'Verifica il server';
+
+  @override
+  String get businessMoveEnter => 'Inserisci la riga del nuovo server';
+
+  @override
+  String get businessMoveIntro =>
+      'Il gestore del nuovo server Le dà una riga di testo per questa attività. La incolli qui e dia il suo accordo. I gestori dei due server fanno il resto.';
+
+  @override
+  String get businessMoveLine => 'Riga del nuovo server';
+
+  @override
+  String get businessMoveLineHelp =>
+      'Il suo gestore gliela dà. Incolli la riga intera.';
+
+  @override
+  String get businessMoveLocked =>
+      'Vede a che punto è il trasferimento dopo un codice della sua app di autenticazione.';
+
+  @override
+  String get businessMoveMeansBack => 'Fino ad allora può tornare indietro.';
+
+  @override
+  String get businessMoveMeansEnd =>
+      'Dall’ultimo passo in poi, qui nessuno può più scrivere.';
+
+  @override
+  String get businessMoveMeansWhole => 'L’attività va lì tutta intera.';
+
+  @override
+  String get businessMoveMembers =>
+      'Un’attività con membri non viene ancora trasferita.';
+
+  @override
+  String businessMoveNoAnswer(String address) {
+    return 'Nessun server DesKilo risponde a $address. Non è stato dato alcun accordo. Controlli la connessione e riprovi, o chieda al gestore del nuovo server.';
+  }
+
+  @override
+  String get businessMoveNoHttps =>
+      'L’indirizzo in questa riga non comincia con https. Non è stato inviato nulla. Chieda una nuova riga al gestore del nuovo server.';
+
+  @override
+  String get businessMoveNotCertain =>
+      'Non è certo che il suo accordo sia arrivato. Chiuda questo modulo: la pagina dietro dice che cosa sa il server.';
+
+  @override
+  String get businessMoveNotDone =>
+      'Il suo accordo non è stato salvato e nulla è cambiato. Riprovi.';
+
+  @override
+  String get businessMoveNothing =>
+      'Non ha dato il suo accordo ad alcun trasferimento.';
+
+  @override
+  String get businessMoveOther => 'Accetta un altro posto';
+
+  @override
+  String businessMoveOtherServer(String address) {
+    return 'A $address risponde un server diverso da quello della riga. Non è stato dato alcun accordo. Chieda al gestore del nuovo server.';
+  }
+
+  @override
+  String get businessMovePassAction => 'Pass per la riga di comando';
+
+  @override
+  String get businessMovePassText =>
+      'I passaggi di un trasferimento tra due server chiedono questo pass. Vale 15 minuti e viene mostrato una sola volta. Non lo dia a nessuno: con esso lo strumento agisce a Suo nome.';
+
+  @override
+  String get businessMoveReleaseCopy => 'Copia il codice';
+
+  @override
+  String get businessMoveReleaseUse =>
+      'Dia questo codice al gestore del nuovo server: lì apre la copia, una sola volta.';
+
+  @override
+  String get businessMoveReleased =>
+      'Questo server ha lasciato andare l’attività';
+
+  @override
+  String businessMoveReleasedTo(String name, String address, String date) {
+    return 'Va a $name, $address. Partita il $date.';
+  }
+
+  @override
+  String get businessMoveRowHint =>
+      'Dove va questa attività e che cosa fa lei per questo come titolare.';
+
+  @override
+  String get businessMoveShow => 'Mostra il trasferimento';
+
+  @override
+  String businessMoveStandsIn(String country) {
+    return 'Si trova in: $country';
+  }
+
+  @override
+  String get businessMoveTitle => 'Trasferire su un altro server';
+
+  @override
+  String get businessMoveUnknownHere =>
+      'Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.';
+
+  @override
   String get businessRestAlready => 'Questa azienda è già a riposo.';
 
   @override
@@ -10983,6 +11101,13 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get businessRestLook => 'Mostra l\'azienda';
+
+  @override
+  String get businessRestMoved => 'Ha lasciato questo server';
+
+  @override
+  String get businessRestMovedWhy =>
+      'Questo server ha lasciato andare l’azienda. Riprende qui solo con il codice che il nuovo server dà quando restituisce la copia.';
 
   @override
   String get businessRestMoving => 'Si trasferisce su un altro server';
@@ -21099,6 +21224,28 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String eventVoidGoodsBack(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Merce di $lines righe: tornata',
+      one: 'Merce di una riga: tornata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsOut(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Merce di $lines righe: ancora dal cliente',
+      one: 'Merce di una riga: ancora dal cliente',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String eventWhatsappLinkBroken(String name) {
     return 'Alcune persone segnalano che il link del gruppo WhatsApp $name non funziona. Ne copi uno nuovo in WhatsApp e lo sostituisca nelle impostazioni.';
   }
@@ -21972,6 +22119,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get exportSheetNameSettingValues => 'Impostazioni';
+
+  @override
+  String get exportSheetNameSmallBusinessTillTold =>
+      'Limiti superati con la cassa';
 
   @override
   String get exportSheetNameTakeOnBatches => 'File importati';
@@ -25893,6 +26044,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'La merce va in un paese diverso da quello del cliente. DesKilo non può ancora fatturarla. La faccia consegnare nel paese del cliente o chieda al Suo commercialista.';
 
   @override
+  String get goodsAgainFailed =>
+      'La merce non è stata fatturata di nuovo. Nulla è cambiato; riprovi.';
+
+  @override
   String get goodsBackAction => 'Riprendere la merce';
 
   @override
@@ -26264,6 +26419,9 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get goodsInvoiceAgain => 'Fattura di nuovo';
+
+  @override
   String goodsLineAgain(String quantity) {
     return '$quantity sono tornati e vengono inviati di nuovo';
   }
@@ -26280,6 +26438,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String goodsLineWhole(String source) {
     return 'da consegnare per intero ($source)';
   }
+
+  @override
+  String get goodsNotOut =>
+      'Questa merce non è più dal cliente. L’elenco viene riletto.';
+
+  @override
+  String goodsOutAgain(String number) {
+    return 'La merce della fattura annullata $number è di nuovo dal cliente.';
+  }
+
+  @override
+  String get goodsOutAgainShow => 'Mostra l’elenco';
 
   @override
   String get goodsProofAdd => 'Aggiungi un documento';
@@ -26493,6 +26663,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Fatture senza tutti i documenti di trasporto';
 
   @override
+  String get goodsReceivedBack => 'Ricevuto indietro';
+
+  @override
   String get goodsToDeliverTitle => 'Da consegnare';
 
   @override
@@ -26511,6 +26684,19 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get goodsUnitCodesTitle => 'Codici delle unità';
+
+  @override
+  String goodsWithCustomerOf(String number) {
+    return 'Dalla fattura annullata $number';
+  }
+
+  @override
+  String goodsWithCustomerSince(String day, String number) {
+    return 'Dal $day, dalla fattura annullata $number';
+  }
+
+  @override
+  String get goodsWithCustomerTitle => 'Consegnato, non fatturato';
 
   @override
   String get groupAnnounceOnly => 'Solo gli admin possono scrivere';
@@ -32361,6 +32547,23 @@ class AppLocalizationsIt extends AppLocalizations {
   String invoiceVoidDepositDeducted(String number) {
     return 'La fattura $number detrae questo acconto, quindi questa non può essere segnata come errata. Accrediti prima la fattura $number.';
   }
+
+  @override
+  String get invoiceVoidGoodsBack => 'È tornata';
+
+  @override
+  String get invoiceVoidGoodsHint =>
+      'Ciò che resta dal cliente è elencato nella pagina del cliente come «Consegnato, non fatturato».';
+
+  @override
+  String get invoiceVoidGoodsOut => 'Ancora dal cliente';
+
+  @override
+  String get invoiceVoidGoodsTitle => 'Dove si trova la merce?';
+
+  @override
+  String get invoiceVoidGoodsUnanswered =>
+      'Indichi per ogni riga dove si trova la merce.';
 
   @override
   String get invoiceVoided => 'Fattura contrassegnata come errata.';
@@ -53812,6 +54015,33 @@ class AppLocalizationsIt extends AppLocalizations {
       'La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.';
 
   @override
+  String get refusalMoveNotOwner =>
+      'Solo il proprietario decide dove va l’azienda.';
+
+  @override
+  String get refusalMoveOtherBusiness =>
+      'Questo posto è stato preparato per un’altra azienda.';
+
+  @override
+  String get refusalMovePlaceTaken =>
+      'Questo posto è occupato o è già stato usato. Ne chieda uno nuovo al gestore del nuovo server.';
+
+  @override
+  String get refusalMovePlaceText =>
+      'Questa non è la riga del nuovo server, o non è completa. Copi la riga intera.';
+
+  @override
+  String get refusalMoveReleased =>
+      'Questo server ha già lasciato andare l’azienda.';
+
+  @override
+  String get refusalMoveSameServer => 'Questo posto è su questo stesso server.';
+
+  @override
+  String get refusalMoveSecondFactor =>
+      'Confermi prima con il Suo secondo fattore.';
+
+  @override
   String get refusalNothingToRefund =>
       'Non c\'è nulla da rimborsare su questa nota di credito: riduce quanto resta dovuto sulla sua fattura.';
 
@@ -58820,7 +59050,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine';
+      'altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine, trasferimento, nuovo server, lasciar andare';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>
@@ -58977,7 +59207,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, giacenza, prodotti, armadio, ripostiglio';
+      'inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -59069,6 +59299,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceLinks =>
       'altro server, indirizzo del server, collegare, invito, messaggio';
+
+  @override
+  String get searchWordsSettingInstanceMoveRest =>
+      'trasferimento, altro server, ultima copia, riposo';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency =>
@@ -63447,6 +63681,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Quante aziende accetta questo server. Il gestore del server lo modifica in Diagnostica.';
 
   @override
+  String get settingHintInstanceMoveRestMinutes =>
+      'Un’azienda che si trasferisce su un altro server riposa per questo tempo prima della sua ultima copia. Un caricamento permesso prima del riposo può ancora finire in questo tempo.';
+
+  @override
   String get settingHintInstanceNewBusinesses =>
       'Se questo server accetta nuove aziende. Il gestore del server lo modifica in Diagnostica.';
 
@@ -64288,6 +64526,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingLabelInstanceMaxBusinesses => 'Aziende su questo server';
+
+  @override
+  String get settingLabelInstanceMoveRestMinutes =>
+      'Minuti di riposo di un’azienda prima della sua ultima copia';
 
   @override
   String get settingLabelInstanceNewBusinesses =>
@@ -66664,7 +66906,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String setupObligationThreshold(String effect, String limit) {
     String _temp0 = intl.Intl.selectLogic(effect, {
       'immediate':
-          'Il regime IVA delle piccole imprese termina con l’operazione che porta il fatturato netto dell’anno oltre $limit.',
+          'Il regime IVA delle piccole imprese termina quando il fatturato netto dell’anno supera $limit.',
+      'goods_immediate':
+          'Se la Sua impresa vende beni: il regime IVA delle piccole imprese termina quando il fatturato netto dell’anno supera $limit.',
+      'goods_next_year':
+          'Se la Sua impresa vende beni: il regime IVA delle piccole imprese termina con l’anno il cui fatturato netto supera $limit.',
       'other':
           'Il regime IVA delle piccole imprese termina con l’anno il cui fatturato netto supera $limit.',
     });
@@ -67927,28 +68173,145 @@ class AppLocalizationsIt extends AppLocalizations {
       'Indirizzi, i piani di ciascuna e la sede di ogni socio';
 
   @override
+  String smallBusinessEndedOnDay(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Il Suo fatturato di servizi nel $year è stato di $turnover senza IVA. Il $day ha superato il limite di $limit per i servizi.',
+      'other':
+          'Il Suo fatturato nel $year è stato di $turnover senza IVA. Il $day ha superato il limite di $limit.',
+    });
+    return '$_temp0 Il regime delle piccole imprese è terminato, ma la Sua impresa risulta qui ancora esente.';
+  }
+
+  @override
+  String smallBusinessEndedWithYear(
+    String measures,
+    String year,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Il Suo fatturato di servizi nel $year è stato di $turnover senza IVA. Il $day ha superato il limite di $limit per i servizi.',
+      'other':
+          'Il Suo fatturato nel $year è stato di $turnover senza IVA. Il $day ha superato il limite di $limit.',
+    });
+    return '$_temp0 Il regime delle piccole imprese è terminato con quell’anno, ma la Sua impresa risulta qui ancora esente.';
+  }
+
+  @override
+  String get smallBusinessHelpTitle => 'Il limite delle piccole imprese';
+
+  @override
   String smallBusinessMessageUnconfirmed(String message) {
     return '$message Questo limite è l\'ultimo verificato: confermi l\'importo vigente con l\'ufficio delle imposte.';
   }
 
   @override
-  String smallBusinessNearImmediate(String turnover, String limit) {
-    return 'Il suo fatturato netto di quest\'anno ($turnover) si avvicina al limite di $limit. Superarlo pone fine all\'esenzione con l\'operazione stessa che lo supera.';
+  String smallBusinessNearImmediate(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Il Suo fatturato di servizi quest’anno è di $turnover senza IVA, vicino al limite di $limit per i servizi.',
+      'other':
+          'Il Suo fatturato quest’anno è di $turnover senza IVA, vicino al limite di $limit.',
+    });
+    return '$_temp0 Il regime delle piccole imprese termina dal giorno in cui questo limite viene superato.';
   }
 
   @override
-  String smallBusinessNearNextYear(String turnover, String limit) {
-    return 'Il suo fatturato netto di quest\'anno ($turnover) si avvicina al limite del regime di franchigia di $limit. Se l\'anno si chiude sopra, l\'esenzione termina con quest\'anno.';
+  String smallBusinessNearNextYear(
+    String measures,
+    String turnover,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Il Suo fatturato di servizi quest’anno è di $turnover senza IVA, vicino al limite di $limit per i servizi.',
+      'other':
+          'Il Suo fatturato quest’anno è di $turnover senza IVA, vicino al limite di $limit.',
+    });
+    return '$_temp0 Se a fine anno lo supera, il regime delle piccole imprese termina con quest’anno.';
   }
 
   @override
-  String smallBusinessPassedImmediate(String turnover, String limit) {
-    return 'Il suo fatturato netto di quest\'anno ($turnover) ha superato il limite di $limit: l\'esenzione è terminata, applichi l\'IVA dall\'operazione che lo ha superato.';
+  String smallBusinessNotCounted(String year, String documents, int more) {
+    String _temp0 = intl.Intl.pluralLogic(
+      more,
+      locale: localeName,
+      other: ' e altri $more',
+      one: ' e 1 altro',
+      zero: '',
+    );
+    return 'Fuori dal Suo fatturato del $year: $documents$_temp0. Questi documenti sono in un’altra valuta o non dicono che cosa è stato venduto.';
   }
 
   @override
-  String smallBusinessPassedNextYear(String turnover, String limit) {
-    return 'Il suo fatturato netto di quest\'anno ($turnover) ha superato il limite di franchigia di $limit: l\'esenzione termina con quest\'anno, applichi l\'IVA dal nuovo anno.';
+  String smallBusinessPassedImmediate(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Il Suo fatturato di servizi quest’anno è di $turnover senza IVA. Il $day ha superato il limite di $limit per i servizi.',
+      'other':
+          'Il Suo fatturato quest’anno è di $turnover senza IVA. Il $day ha superato il limite di $limit.',
+    });
+    return '$_temp0 Il regime delle piccole imprese è così terminato. Chieda all’ufficio delle imposte da quale vendita applicare l’IVA.';
+  }
+
+  @override
+  String smallBusinessPassedNextYear(
+    String measures,
+    String turnover,
+    String day,
+    String limit,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(measures, {
+      'services':
+          'Il Suo fatturato di servizi quest’anno è di $turnover senza IVA. Il $day ha superato il limite di $limit per i servizi.',
+      'other':
+          'Il Suo fatturato quest’anno è di $turnover senza IVA. Il $day ha superato il limite di $limit.',
+    });
+    return '$_temp0 Il regime delle piccole imprese termina con quest’anno: applichi l’IVA dal nuovo anno.';
+  }
+
+  @override
+  String smallBusinessTillNews(String limit, String day) {
+    return 'Le vendite della cassa contano ora per il limite delle piccole imprese. Con esse, il Suo fatturato ha superato $limit il $day.';
+  }
+
+  @override
+  String get smallBusinessTillNewsRead => 'Ho letto questo';
+
+  @override
+  String get smallBusinessTillNotCounted =>
+      'Il fatturato per il limite delle piccole imprese non comprende ancora le vendite della cassa.';
+
+  @override
+  String smallBusinessTillPart(String amount) {
+    return 'Di questi, $amount vengono dalla cassa.';
+  }
+
+  @override
+  String get smallBusinessUnknown =>
+      'Il Suo fatturato per il limite delle piccole imprese non è noto, perché non è stato possibile leggerlo.';
+
+  @override
+  String smallBusinessUnsaid(String amount) {
+    return '$amount contano come servizi perché le fatture non dicono che cosa è stato venduto.';
   }
 
   @override
@@ -68582,6 +68945,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get standaloneFieldGoodsOff =>
       'la gestione delle scorte, disattivata in questa attività';
+
+  @override
+  String get standaloneFieldGoodsOut =>
+      'la merce ancora dal cliente, intera e invariata';
 
   @override
   String get standaloneFieldItem => 'un articolo tenuto a scorta e in vendita';
@@ -71540,6 +71907,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockReversalBackTo => 'La merce torna a';
 
   @override
+  String get stockReversalCondition => 'Stato della merce (facoltativo)';
+
+  @override
   String get stockReversalCorrectionOpen => 'Correggi questo movimento';
 
   @override
@@ -71550,6 +71920,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockReversalCustomerTitle => 'Reso dal cliente';
+
+  @override
+  String get stockReversalDay => 'Giorno del rientro';
+
+  @override
+  String stockReversalDayRange(String first) {
+    return 'Scelga un giorno dal $first a oggi: la merce è uscita il $first.';
+  }
 
   @override
   String stockReversalEntry(String kind, String quantity, String unit) {
