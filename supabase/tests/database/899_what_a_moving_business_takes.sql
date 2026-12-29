@@ -26,6 +26,7 @@ travels | conversation_whatsapp_groups, conversations, workspace_whatsapp_group_
 travels | workspace_whatsapp_group_roles, workspace_whatsapp_groups | its conversations and the groups it named
 travels | workspace_whatsapp_links_replaced | its conversations and the groups it named
 travels | remote_business_links | a link to another server, agreed again there; its keys stay
+travels | remote_orders | the orders with a business on another server, beside the link they came over
 travels | accounting_connections | its deliveries name it; signed in again on the new server
 travels | capability_states, configuration_choice_events, configuration_row_origins | its settings and how they came about
 travels | deployments, sample_data_batches, sample_data_records, setting_values | its settings and how they came about
@@ -183,6 +184,7 @@ select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as decision, btrim
   from regexp_split_to_table($columns$
 stays | remote_business_links.out_secret_id, remote_business_links.in_secret_id | names a stored key of this server
 stays | purchase_order_mail_settings.has_api_key | says that this server holds a key
+travels | remote_orders.fingerprint | says whether two sides hold the same order, no key
 travels | remote_business_links.keys_since, remote_business_links.out_key_id | the name or the date of a key, never the key
 travels | remote_business_links.in_key_id | the name or the date of a key, never the key
 travels | accounting_connections.token_expires_at | a date, not the token
