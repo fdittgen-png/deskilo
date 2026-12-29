@@ -9,7 +9,7 @@ AS $function$
   select gl.line_id, sum(gl.quantity - case when exists (
            select 1 from public.goods_delivery_movements gm
              join public.stock_reversals r on r.workspace_id = gm.workspace_id and r.source_movement_id = gm.movement_id
-            where gm.workspace_id = gl.workspace_id and gm.delivery_line_id = gl.id and r.goods_again)
+            where gm.workspace_id = gl.workspace_id and gm.delivery_line_id = gl.id)
          then public.goods_delivery_line_again(gl) else 0 end)
     from public.goods_delivery_chain(p_workspace_id, p_source_kind, p_source_id) c
     join public.goods_deliveries d on d.workspace_id = p_workspace_id and d.source_kind = c.kind and d.source_id = c.id

@@ -9,6 +9,8 @@ import 'credit_providers.dart' show moneyClientProvider;
 
 // what a customer has is what the deliveries brought: whoever keeps the one keeps the other
 export '../domain/goods_with_customer.dart';
+// a cancellation asks about the goods of an invoice and of a credit note alike
+export 'credit_note_goods_providers.dart';
 export 'goods_delivery_providers.dart';
 
 /// Reads the goods and drafts their invoice.

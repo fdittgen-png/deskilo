@@ -47,7 +47,7 @@
   "searchWordsFunctionCustomerQuotes": "stima, proposta, acconto, caparra, anticipo",
   "searchWordsFunctionSalesOrders": "ordinazione, prenotare merce, vendita all’estero, vendita senza IVA, cessione intracomunitaria, prova del trasporto, lettera di vettura",
   "searchWordsFunctionSupplyExpenses": "scontrino, ricevuta, rimborso",
-  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata",
+  "searchWordsFunctionStockManagement": "inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata, merce di una nota di credito annullata, riaprire un ordine",
   "searchWordsFunctionStockReorder": "scorta minima, esaurito, rifornire",
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",

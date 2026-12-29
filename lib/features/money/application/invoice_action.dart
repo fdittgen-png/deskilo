@@ -15,6 +15,7 @@ import '../../../core/data/app_failure_from.dart';
 import '../../../core/failure/app_failure.dart';
 import '../../../core/trace/trace_logger.dart';
 import '../domain/command_receipt.dart';
+import '../domain/credit_note_goods.dart';
 import '../domain/goods_with_customer.dart';
 import '../domain/invoice_action_commands.dart';
 import '../domain/invoice_queries.dart';
@@ -33,6 +34,7 @@ final class InvoiceActionAttempt {
     this.day,
     this.way,
     this.goods,
+    this.creditGoods,
   });
 
   final String workspaceId;
@@ -48,6 +50,9 @@ final class InvoiceActionAttempt {
 
   /// Of a cancellation: where the goods of each line are; null where nobody was asked.
   final GoodsAnswers? goods;
+
+  /// Of the cancellation of a credit note: where the goods it brought in are; null where nobody was asked.
+  final CreditGoodsAnswers? creditGoods;
 }
 
 /// The validators declined (or let expire) the held act: nothing changed.
@@ -77,6 +82,7 @@ class InvoiceReceiptActions {
             requestId: attempt.requestId,
             reason: attempt.note,
             goods: attempt.goods,
+            creditGoods: attempt.creditGoods,
           );
         case InvoiceActionKind.refundCreditNote:
           await _commands.settleCreditInvoice(

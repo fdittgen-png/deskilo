@@ -6,7 +6,7 @@ CREATE OR REPLACE FUNCTION public.goods_again_movements(p_workspace_id uuid, p_k
  STABLE SECURITY DEFINER
  SET search_path TO ''
 AS $function$
-  select distinct coalesce(r.source_movement_id, (e ->> 'source_movement_id')::uuid)
+  select distinct public.goods_first_left(p_workspace_id, (e ->> 'source_movement_id')::uuid)
     from jsonb_array_elements(p_lines) e
     left join public.stock_reversals r on p_kind = 'correction' and r.workspace_id = p_workspace_id
      and r.movement_id = (e ->> 'source_movement_id')::uuid and r.goods_again

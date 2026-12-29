@@ -15044,6 +15044,43 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return 'Segnare la nota di credito $number come errata? L\'operazione è irreversibile.';
+  }
+
+  @override
+  String get creditVoidGoodsAgain =>
+      'Ciò che resta qui può essere rispedito o inserito in una nuova nota di credito.';
+
+  @override
+  String get creditVoidGoodsCreditOnly =>
+      'Può solo essere inserita in una nuova nota di credito.';
+
+  @override
+  String get creditVoidGoodsGone => 'È uscita di nuovo';
+
+  @override
+  String get creditVoidGoodsHere => 'Resta qui';
+
+  @override
+  String creditVoidGoodsNotThere(String goods, String place) {
+    return 'Non è più in $place: $goods. Non è stato annullato nulla.';
+  }
+
+  @override
+  String creditVoidGoodsOrderClosed(String number) {
+    return 'L’ordine $number è chiuso. «Resta qui» lo riapre.';
+  }
+
+  @override
+  String creditVoidGoodsPlace(String place) {
+    return 'Luogo: $place';
+  }
+
+  @override
+  String get creditVoided => 'Nota di credito contrassegnata come errata.';
+
+  @override
   String get customerAddressAdd => 'Nuovo indirizzo';
 
   @override
@@ -20633,6 +20670,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventOpenSource => 'Apri il documento di acquisto';
 
   @override
+  String eventOrderOpenAgain(String number) {
+    return 'L’ordine $number è di nuovo aperto';
+  }
+
+  @override
   String get eventOutcomeApplied => 'Fatto';
 
   @override
@@ -21258,6 +21300,28 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Merce di $lines righe: tornata',
       one: 'Merce di una riga: tornata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsGone(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Merce di $lines righe: è uscita di nuovo',
+      one: 'Merce di una riga: è uscita di nuovo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsHere(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Merce di $lines righe: resta qui',
+      one: 'Merce di una riga: resta qui',
     );
     return '$_temp0';
   }
@@ -42579,6 +42643,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderEventOther => 'Modificato';
 
   @override
+  String get orderEventReopened => 'Resto di nuovo aperto';
+
+  @override
+  String orderEventReopenedBy(String number) {
+    return 'Resto di nuovo aperto: nota di credito $number annullata';
+  }
+
+  @override
   String get orderEventTracked =>
       'Corriere o codice di tracciamento di una consegna aggiornato';
 
@@ -59277,7 +59349,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata';
+      'inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata, merce di una nota di credito annullata, riaprire un ordine';
 
   @override
   String get searchWordsFunctionStockRecipes =>

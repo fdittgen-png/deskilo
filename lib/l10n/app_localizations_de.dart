@@ -15076,6 +15076,42 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return 'Gutschrift $number als fehlerhaft markieren? Das kann nicht rückgängig gemacht werden.';
+  }
+
+  @override
+  String get creditVoidGoodsAgain =>
+      'Was hier bleibt, kann erneut versendet oder neu gutgeschrieben werden.';
+
+  @override
+  String get creditVoidGoodsCreditOnly => 'Kann nur neu gutgeschrieben werden.';
+
+  @override
+  String get creditVoidGoodsGone => 'Ging wieder hinaus';
+
+  @override
+  String get creditVoidGoodsHere => 'Bleibt hier';
+
+  @override
+  String creditVoidGoodsNotThere(String goods, String place) {
+    return 'Nicht mehr am Ort $place: $goods. Es wurde nichts storniert.';
+  }
+
+  @override
+  String creditVoidGoodsOrderClosed(String number) {
+    return 'Auftrag $number ist abgeschlossen. „Bleibt hier“ öffnet ihn wieder.';
+  }
+
+  @override
+  String creditVoidGoodsPlace(String place) {
+    return 'Ort: $place';
+  }
+
+  @override
+  String get creditVoided => 'Gutschrift als fehlerhaft markiert.';
+
+  @override
   String get customerAddressAdd => 'Neue Adresse';
 
   @override
@@ -20670,6 +20706,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get eventOpenSource => 'Einkaufsbeleg öffnen';
 
   @override
+  String eventOrderOpenAgain(String number) {
+    return 'Auftrag $number ist wieder offen';
+  }
+
+  @override
   String get eventOutcomeApplied => 'Erledigt';
 
   @override
@@ -21295,6 +21336,28 @@ class AppLocalizationsDe extends AppLocalizations {
       locale: localeName,
       other: 'Ware von $lines Zeilen: ist zurück',
       one: 'Ware einer Zeile: ist zurück',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsGone(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Ware von $lines Zeilen: ging wieder hinaus',
+      one: 'Ware einer Zeile: ging wieder hinaus',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsHere(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Ware von $lines Zeilen: bleibt hier',
+      one: 'Ware einer Zeile: bleibt hier',
     );
     return '$_temp0';
   }
@@ -42643,6 +42706,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderEventOther => 'Geändert';
 
   @override
+  String get orderEventReopened => 'Rest wieder offen';
+
+  @override
+  String orderEventReopenedBy(String number) {
+    return 'Rest wieder offen: Gutschrift $number storniert';
+  }
+
+  @override
   String get orderEventTracked =>
       'Transporteur oder Sendungsnummer einer Lieferung aktualisiert';
 
@@ -59376,7 +59447,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventar, inventur, produkte, schrank, lagerraum, geliefert, nicht berechnet, Ware noch beim Kunden, zurückerhalten, Ware einer stornierten Rechnung';
+      'inventar, inventur, produkte, schrank, lagerraum, geliefert, nicht berechnet, Ware noch beim Kunden, zurückerhalten, Ware einer stornierten Rechnung, Ware einer stornierten Gutschrift, Auftrag wieder öffnen';
 
   @override
   String get searchWordsFunctionStockRecipes =>

@@ -106,6 +106,9 @@ enum OrderEventKind {
 
   /// The rest was closed: nothing more is delivered.
   closed,
+
+  /// The rest is open again: a credit note was cancelled whose goods stay here.
+  reopened,
   cancelled,
   unknown;
 
