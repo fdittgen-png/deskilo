@@ -24,6 +24,20 @@ begin
 end
 $f$;
 
+-- A floor in that business: the level u(801) with the room u(811), its desk u(821) and the seats u(831) and u(832). It is open
+-- at every hour of every day.
+create function pg_temp.a_floor() returns void language sql as $f$
+  update public.workspaces set booking_rules = '{"simultaneous_reservations": 2, "open_weekdays": [1,2,3,4,5,6,7], "granularity": "flexible",
+    "work_start_minutes": 0, "work_end_minutes": 1440, "min_duration_minutes": 1}' where id = pg_temp.u(101);
+  insert into public.levels (id, workspace_id, name) values (pg_temp.u(801), pg_temp.u(101), 'Floor');
+  insert into public.offices (id, workspace_id, level_id, name, bookable_as_whole, x, y, w, h)
+  values (pg_temp.u(811), pg_temp.u(101), pg_temp.u(801), 'Room', true, 0, 0, 10, 10);
+  insert into public.desks (id, workspace_id, office_id, name, x, y, w, h)
+  values (pg_temp.u(821), pg_temp.u(101), pg_temp.u(811), 'Desk', 1, 1, 4, 2);
+  insert into public.seats (id, workspace_id, desk_id, name, x, y)
+  values (pg_temp.u(831), pg_temp.u(101), pg_temp.u(821), 'A1', 1, 1), (pg_temp.u(832), pg_temp.u(101), pg_temp.u(821), 'A2', 2, 1)
+$f$;
+
 -- A studio in that business: the class u(301) with two places, on the timetable u(701) from p_day on, once a week at p_at; the
 -- free class u(302) an hour later, whose teacher u(503) is not named in public; the appointment u(303) with a deposit, every day; the rooms u(401) and u(402); the
 -- teachers u(501), there on every day, and u(502), who helps.
