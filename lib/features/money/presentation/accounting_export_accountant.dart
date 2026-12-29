@@ -57,6 +57,7 @@ extension AccountantAccountingExports on AccountingExportRun {
           report,
           check: check,
           tillSales: TillSalesLeftOutSection(
+            documents: true,
             period: (workspaceId: workspace.id, from: DateTime(year), to: DateTime(year, 12, 31), issuerSiteId: null),
           ),
         )) {
@@ -66,7 +67,7 @@ extension AccountantAccountingExports on AccountingExportRun {
         final business = businessDocumentLocale(ref);
         final note = await tillSalesNote(
           // the folder is written from the documents, which hold no sale of the till, with a book or without
-          ref.read(tillSalesLeftOutReaderProvider),
+          ref.read(tillSalesNotInDocumentsReaderProvider),
           await l10nForLanguage(business.language),
           workspaceId: workspace.id,
           year: year,

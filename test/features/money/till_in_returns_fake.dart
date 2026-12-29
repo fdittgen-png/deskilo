@@ -1,0 +1,37 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// A till as the pages of the returns see it, scripted by a test.
+import 'package:deskilo/features/money/domain/till_in_returns.dart';
+import 'package:deskilo/features/money/domain/till_sales_left_out.dart';
+
+/// A till with two sales that a declared return left out, until they are taken in.
+class FakeTill implements TillSalesCounts {
+  final FakeTillInReturns inside = FakeTillInReturns();
+
+  @override
+  TillSalesLeftOutReader get ofBooks => this;
+  @override
+  TillSalesLeftOutReader get ofDocuments => this;
+  @override
+  TillInReturnsReader get inReturns => inside;
+
+  @override
+  Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async =>
+      inside.taken ? const [] : [(currency: 'EUR', sales: 2, salesMinor: 2400, corrections: 0, correctionsMinor: 0)];
+}
+
+/// What the returns hold of that till, as the test sets it.
+class FakeTillInReturns implements TillInReturnsReader {
+  bool taken = false;
+  bool refuses = false;
+  bool unreadable = false;
+  List<DateTime> ofMonths = const [];
+  TillInReturns? held = const TillInReturns(currency: 'EUR');
+
+  @override
+  Future<TillInReturns?> read(TillReturnPeriod period) async => unreadable ? throw StateError('no answer') : held;
+  @override
+  Future<List<DateTime>> months(String workspaceId) async => ofMonths;
+  @override
+  Future<void> takeIn(String declarationId) async => refuses ? throw StateError('refused') : taken = true;
+}

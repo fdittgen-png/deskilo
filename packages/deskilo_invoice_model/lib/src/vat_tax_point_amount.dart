@@ -13,6 +13,9 @@ class TaxPointPayment {
   final int cents;
 }
 
+/// How the id of an amount begins that a till sold on one day; the day follows it, never the id of a receipt.
+const vatTillDocument = 'till:';
+
 /// One dated amount of one invoice at one rate.
 class VatTaxPointAmount {
   const VatTaxPointAmount({

@@ -122,7 +122,8 @@ FakeWorkspaceRepository _workspacesOf(Ref ref, DemoSpaceParts space) =>
 /// answers with the space being looked at, and that space is built when it is
 /// first read (#3846): nothing here builds the others.
 List<Override> demoSpaceOverrides(DemoFixture fixture) {
-  DemoSpaceParts open(Ref ref) => fixture.space(demoOpenSpace(ref));
+  final tills = DemoTills.on(fixture);
+  DemoSpaceParts open(Ref ref) => tills.spaceWithTill(fixture, demoOpenSpace(ref));
   DemoMoney money(Ref ref) => open(ref).money;
   // One of each per space, made when the space is first read in this scope.
   final actions = demoSpacesOf(
@@ -138,7 +139,6 @@ List<Override> demoSpaceOverrides(DemoFixture fixture) {
   final myReservations = _myReservations(fixture);
   // the session's, not this container's: what a visitor put away and sold stands whoever they look as
   final stocks = DemoStocks.on(fixture);
-  final tills = DemoTills.on(fixture);
   // #3865 — each space's last bank statement lives on the fixture.
   final banks = demoMapSpaces(fixture.stores, (s) => s.bank);
   // #3853 — the stored originals, one store for the Demo's invoices.

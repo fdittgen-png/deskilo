@@ -11,6 +11,7 @@ import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
 import 'till_quantity.dart';
 
+export 'till_in_returns.dart';
 export 'till_sales_left_out.dart';
 
 /// The longest reason a correction or a return carries.

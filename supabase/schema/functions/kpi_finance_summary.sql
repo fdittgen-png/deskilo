@@ -85,6 +85,6 @@ begin
     'quality', to_jsonb(v_quality),
     'reasons', to_jsonb(v_reasons),
     'last_change_at', v_last,
-    'computed_at', now());
+    'computed_at', now()) || public.kpi_till_figures(p_workspace_id, v_start, v_end, v_currency);
 end
 $function$

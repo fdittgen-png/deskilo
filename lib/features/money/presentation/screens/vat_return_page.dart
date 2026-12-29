@@ -10,6 +10,7 @@
 // a category or a correction lists no sum it cannot hold, and says so.
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart'
     show Invoice, VatTaxPointAmount;
+import 'package:deskilo_vat_declaration/deskilo_vat_declaration.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -24,9 +25,11 @@ import '../../../../l10n/app_localizations.dart';
 import '../../domain/vat_return_documents.dart';
 import '../../providers/credit_providers.dart';
 import '../../providers/recorded_invoices.dart';
+import '../../providers/till_sales_left_out_providers.dart';
 import '../../providers/vat_declaration_providers.dart';
 import '../vat_tax_point_labels.dart';
 import '../widgets/order_payments_left_out_section.dart';
+import '../widgets/till_in_return_section.dart';
 import '../widgets/till_sales_left_out_section.dart';
 import '../widgets/vat_left_out_section.dart';
 
@@ -43,6 +46,10 @@ class VatReturnPage extends ConsumerStatefulWidget {
 class _VatReturnPageState extends ConsumerState<VatReturnPage> {
   /// The box whose documents are shown.
   final ValueNotifier<String?> _chosen = ValueNotifier(null);
+
+  /// The days of [declaration], as the till is asked about them.
+  TillReturnPeriod _till(VatDeclaration declaration) =>
+      (workspaceId: ref.watch(invoicingBusinessProvider).id, from: declaration.periodStart, to: declaration.periodEnd);
 
   @override
   void dispose() {
@@ -79,6 +86,12 @@ class _VatReturnPageState extends ConsumerState<VatReturnPage> {
                 issuerSiteId: null,
               ),
             ),
+            TillInReturnSection(period: _till(r.declaration), storedMinor: r.declaration.tillGrossCents),
+            if (r.declaration.isFiled && r.declaration.tillLeftOut && ref.watch(ownsBusinessProvider))
+              TillTakeInButton(
+                declarationId: r.declaration.id,
+                period: _till(r.declaration),
+              ),
             VatLeftOutSection(
               workspaceId: ref.watch(invoicingBusinessProvider).id,
               start: r.declaration.periodStart,
@@ -213,7 +226,7 @@ class _Documents extends ConsumerWidget {
             padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
             child: Text(line, key: const ValueKey('vat-return-comparison')),
           ),
-        if (b.today != null)
+        if (b.today != null || b.holdsTill)
           for (final p in b.documents)
             _document(context, p, invoices[p.invoiceId]),
       ],
@@ -234,6 +247,17 @@ class _Documents extends ConsumerWidget {
     VatBoxDocuments b,
     MoneyFormat money,
   ) {
+    if (b.holdsTill) {
+      final invoices = b.besideTill;
+      if (invoices == null || invoices.today == invoices.declared) return l.vatReturnHoldsTill;
+      final changed = l.vatReturnTillInvoicesDiffer(
+        money.formatMinor(invoices.declared),
+        money.formatMinor(invoices.today),
+        money.formatMinor((invoices.today - invoices.declared).abs()),
+        invoices.today > invoices.declared ? 'more' : 'less',
+      );
+      return '${l.vatReturnHoldsTill} $changed';
+    }
     final difference = b.difference;
     if (difference == null) return l.vatReturnNotCompared;
     if (difference == 0) return null;

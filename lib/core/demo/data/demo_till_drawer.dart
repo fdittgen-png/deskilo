@@ -35,6 +35,18 @@ class DemoTillDrawer implements TillDrawerPort {
   late final _lists = DemoDrawerLists(_s);
   late final _day = DemoDrawerDay(_t, _s);
 
+  /// The reports of the closed days, the oldest first.
+  List<DayReport> get closedDays => [for (final (_, report) in _s.closes) report];
+
+  /// The numbers of the receipts the close [dayCloseId] holds.
+  Set<String> receiptsOf(String dayCloseId) => _s.closeReceipts[dayCloseId] ?? const {};
+
+  /// The numbers of the receipts of every closed day.
+  Set<String> get closedReceipts => {for (final numbers in _s.closeReceipts.values) ...numbers};
+
+  /// What the till [tillId] is called; '' for one that is not in the list.
+  String nameOfTill(String? tillId) => tillId == null ? '' : _s.till(tillId)?.name ?? '';
+
   /// #4511 -- the business currency, whose notes and coins the tills count in.
   String get currency => _t.currency;
 

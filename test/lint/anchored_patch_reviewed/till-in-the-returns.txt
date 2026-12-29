@@ -1,0 +1,4 @@
+# restates vat_return_amounts from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# carries every earlier patch: the grouped amounts of the invoices are the same statement in the same order, and the rows of the
+# till stand after them. pgTAP 166, 169, 971 and 1453 run the invoices alone, 1499 the two together.
+vat_return_amounts@1499

@@ -27,14 +27,17 @@ class DemoTaxReporting implements TaxReportingRepository {
   List<VatReturnAmount> _vatReturn(DateTime start, DateTime end) {
     final books = demoBooksOf(_m);
     return vatReturnAmountsOf(
-      vatTaxPointLedger(
-        books.invoices,
-        matches: books.matches,
-        instalments: books.instalments,
-        basis: _m.vatReturnBasis,
-        reference: demoTaxReference(),
-        dayOf: demoDayOf,
-      ),
+      [
+        ...vatTaxPointLedger(
+          books.invoices,
+          matches: books.matches,
+          instalments: books.instalments,
+          basis: _m.vatReturnBasis,
+          reference: demoTaxReference(),
+          dayOf: demoDayOf,
+        ),
+        ...?_m.till()?.taxPoints,
+      ],
       start: start,
       end: end,
       locks: vatPeriodLocksOf(_m.vatDeclarations),

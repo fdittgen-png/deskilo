@@ -9888,6 +9888,18 @@ abstract class AppLocalizations {
   /// **'The same rules as the workspace status report, computed once on the server.'**
   String get biFinanceSameAsReport;
 
+  /// Under the collected amount on the analysis page: the money the till took in for its own sales; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Received for sales at the till, not in this figure: {amount}. An invoice paid at the till is in this figure.'**
+  String biFinanceTillReceived(String amount);
+
+  /// Under the invoiced amount on the analysis page: what the till sold, a line of its own; the amounts arrive formatted, amount already without the corrections
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Sales at the till, not in this figure: {amount}, with corrections of {corrections} taken off} one{Sales at the till, not in this figure: {amount} from 1 sale, with corrections of {corrections} taken off} other{Sales at the till, not in this figure: {amount} from {count} sales, with corrections of {corrections} taken off}}'**
+  String biFinanceTillSales(int count, String amount, String corrections);
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:
@@ -38600,6 +38612,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{number}: a line this version cannot read'**
   String frEReportingDocumentUnsupportedCommercialLine(String number);
+
+  /// One entry in the list of documents that stop the French sales report: a receipt of the till for a business; number is the reference of the receipt
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: a receipt from the till for a business; take the sale back at the till and make an invoice for it'**
+  String frEReportingReceiptBusiness(String number);
+
+  /// One entry in the list of documents that stop the French sales report: a receipt of the till for a customer whose kind is not recorded; number is the reference of the receipt
+  ///
+  /// In en, this message translates to:
+  /// **'{number}: a receipt from the till for a customer who is recorded neither as a business nor as a private person; record it with the customer'**
+  String frEReportingReceiptCustomerUnknown(String number);
 
   /// under an address field of another French platform that is empty
   ///
@@ -116185,6 +116209,12 @@ abstract class AppLocalizations {
   /// **'No day has been closed yet.'**
   String get tillDayNone;
 
+  /// Beside a VAT return or the French sales report: a day of a till nobody closed; day arrives as a full date, till is the name of the till, amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {till}: not closed. What it sold, {amount}, is in here and not yet in the books.'**
+  String tillDayNotClosed(String day, String till, String amount);
+
   /// #4367 till sessions: the cash drawer
   ///
   /// In en, this message translates to:
@@ -117286,6 +117316,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'not accepted'**
   String get tillGapUnknown;
+
+  /// After the sentence about the sales at the till that are in the figures: the corrections that are in them; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} correction at the till, which took back {amount}, is in here.} other{{count} corrections at the till, which took back {amount} in total, are in here.}}'**
+  String tillInReturnCorrections(int count, String amount);
+
+  /// Beside a VAT return or the French sales report: the sales at the till these figures hold; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} sale at the till, {amount} in total, is in here.} other{{count} sales at the till, {amount} in total, are in here.}}'**
+  String tillInReturnSales(int count, String amount);
+
+  /// On a VAT return that was prepared or declared: how much of its sales came from the till; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} of this return was sold at the till, VAT included.'**
+  String tillInReturnStored(String amount);
+
+  /// Where the till's part of a return should stand when it could not be read
+  ///
+  /// In en, this message translates to:
+  /// **'What the till adds in here could not be read.'**
+  String get tillInReturnUnread;
 
   /// Counter readiness: how many items the till can sell; count is a number, a value.
   ///
@@ -119137,6 +119191,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sold'**
   String get tillSoldTitle;
+
+  /// Button under the sentence about the sales at the till a declared VAT return does not hold: the next return corrects them
+  ///
+  /// In en, this message translates to:
+  /// **'Take them into the next return'**
+  String get tillTakeIn;
+
+  /// What it means to take the sales at the till of a declared VAT return into the next one
+  ///
+  /// In en, this message translates to:
+  /// **'This return was declared without these sales and stays as it was declared. The next return will hold them as a correction. Do this only if you have not declared them in another way, for example from the day reports. It cannot be undone.'**
+  String get tillTakeInBody;
+
+  /// Title of the question before the sales at the till are taken into the next VAT return
+  ///
+  /// In en, this message translates to:
+  /// **'Take the sales at the till into the next return?'**
+  String get tillTakeInTitle;
+
+  /// Said after the sales at the till were taken into the next VAT return
+  ///
+  /// In en, this message translates to:
+  /// **'The next return will hold the sales at the till as a correction.'**
+  String get tillTakenIn;
 
   /// #4366 the till
   ///
@@ -122539,6 +122617,12 @@ abstract class AppLocalizations {
   /// **'Documents of this period at this rate'**
   String get vatReturnDocumentsTitle;
 
+  /// Under a box of a VAT return that also holds sales at the till: its invoices are listed, not compared with the box
+  ///
+  /// In en, this message translates to:
+  /// **'This box also holds sales at the till, which have no document here. Below are its invoices alone, so they do not add up to it.'**
+  String get vatReturnHoldsTill;
+
   /// #3616 a VAT box the issued invoices alone do not make: no sum is shown
   ///
   /// In en, this message translates to:
@@ -122550,6 +122634,17 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open the return'**
   String get vatReturnOpen;
+
+  /// Under a box of a VAT return that also holds sales at the till, when its invoices alone came to another amount when it was declared; direction is more or less
+  ///
+  /// In en, this message translates to:
+  /// **'The invoices, tax included: declared {declared} · today {today} · {difference} {direction, select, more{more} other{less}} since the return.'**
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  );
 
   /// Confirmation after saving the rates
   ///

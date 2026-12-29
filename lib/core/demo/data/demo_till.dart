@@ -23,6 +23,7 @@ import 'demo_tse_signer.dart';
 import 'money/demo_use_catalogue.dart' show DemoUseCatalogue;
 import 'till/demo_till_correction.dart';
 import 'till/demo_till_domain.dart';
+import 'till/demo_till_figures.dart';
 import 'till/demo_till_goods.dart';
 import 'till/demo_till_passes.dart';
 import 'till/demo_till_rules.dart' show demoTillReadiness;
@@ -85,6 +86,9 @@ class DemoTill with DemoApprovals implements TillPort, TillOfflinePort, CounterB
   late final _correction = DemoTillCorrection(_setup, _s, _passes, () => goods?.call());
   late final _tenders = DemoTillTenders(_setup, _s, _sale, _line);
   late final _seeded = DemoTillSeed(_setup, _s);
+
+  /// What this till is to the return, the books, the French sales report and the figures.
+  late final figures = DemoTillFigures(_setup, _s, drawer);
 
   /// The traced lines sold so far, oldest first: what the trace finds from a track ID (#4436).
   List<DemoSoldLine> get soldLines => List.unmodifiable(_s.soldLines);

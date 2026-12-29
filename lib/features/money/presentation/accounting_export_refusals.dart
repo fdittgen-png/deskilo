@@ -287,6 +287,7 @@ ExportFix? eReportingFixOf(List<FrUnresolved> unresolved) => _first([
       FrUnresolvedReason.noFrozenCapacity ||
       FrUnresolvedReason.capacityUnknown ||
       FrUnresolvedReason.buyerCountryMissing ||
+      FrUnresolvedReason.tillCustomerUnknown ||
       FrUnresolvedReason.buyerVatIdMissing => ExportFix.customers,
       _ => null,
     },

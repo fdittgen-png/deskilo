@@ -22,6 +22,7 @@ import 'package:flutter_test/flutter_test.dart';
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
 import 'goods_due_fixture.dart';
+import 'till_in_returns_fake.dart';
 
 const _month = ValueKey('sales-report-month');
 
@@ -38,7 +39,7 @@ Invoice _service(String id, DateTime day, int gross) =>
 
 /// The app of a French business with [invoices], December's half paid in January, its invoice register open. What it
 /// saves goes to the list that is returned.
-Future<List<_Saved>> _register(WidgetTester tester, List<Invoice> invoices, {double width = 800}) async {
+Future<List<_Saved>> _register(WidgetTester tester, List<Invoice> invoices, {double width = 800, FakeTillInReturns? sold}) async {
   tester.view
     ..physicalSize = Size(width, 1600)
     ..devicePixelRatio = 1;
@@ -62,6 +63,8 @@ Future<List<_Saved>> _register(WidgetTester tester, List<Invoice> invoices, {dou
     ProviderScope(
       overrides: [
         ...standardTestOverrides(money: money, workspace: workspace),
+        tillSalesLeftOutReaderProvider.overrideWithValue(FakeTill()),
+        tillInReturnsReaderProvider.overrideWithValue(sold ?? FakeTillInReturns()),
         bookPeriodRepositoryProvider.overrideWithValue(FakeBookPeriodRepository(today: DateTime(2027, 2, 15))),
         fileSaverProvider.overrideWithValue(keep),
         typedFileSaverProvider.overrideWithValue(typedSaverOf(keep)),
@@ -159,6 +162,25 @@ void main() {
     expect(find.byKey(_month), findsNothing);
     await _tap(tester, find.byKey(const ValueKey('accounting-export-fr_ereporting')));
     expect(_days(saved.single.content), ['Transaction 2027-02-03 100.00']);
+  });
+
+  testWidgets('a month with nothing but sales at the till is offered and reported', (tester) async {
+    final march = DateTime(2027, 3, 6);
+    final sold = FakeTillInReturns()
+      ..ofMonths = [DateTime(2027, 3)]
+      ..held = TillInReturns(
+        currency: 'EUR',
+        sales: 40,
+        salesMinor: 12000,
+        days: [(day: march, goods: true, percent: 20, netCents: 10000, taxCents: 2000, receipts: 40)],
+      );
+    final saved = await _register(tester, [three.last], sold: sold);
+    await _openSheet(tester);
+    expect(find.textContaining('40 sales at the till'), findsWidgets);
+    await _tap(tester, find.byKey(const ValueKey('accounting-export-fr_ereporting')));
+    expect(saved.single.name, contains('2027-03'));
+    expect(_days(saved.single.content), ['Transaction 2027-03-06 100.00']);
+    expect(saved.single.content, contains('<Category>TLB1</Category>'));
   });
 
   testWidgets('a month that cannot be reported is offered and says why, and the others are still made', (tester) async {

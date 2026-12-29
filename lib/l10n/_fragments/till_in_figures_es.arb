@@ -1,0 +1,5 @@
+{
+  "@@locale": "es",
+  "biFinanceTillSales": "{count, plural, =0{Ventas en caja, no incluidas en esta cifra: {amount}, descontadas correcciones por {corrections}} one{Ventas en caja, no incluidas en esta cifra: {amount} de 1 venta, descontadas correcciones por {corrections}} other{Ventas en caja, no incluidas en esta cifra: {amount} de {count} ventas, descontadas correcciones por {corrections}}}",
+  "biFinanceTillReceived": "Cobrado por ventas en caja, no incluido en esta cifra: {amount}. Una factura pagada en caja sí está en esta cifra."
+}

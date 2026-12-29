@@ -53,9 +53,13 @@ class VatDeclarationLine {
     this.components = const [],
     this.group = '',
     this.optedNetCents = 0,
+    this.tillGrossCents = 0,
   });
 
   final double percent;
+
+  /// The part of [grossCents] that was sold at the till, corrections taken off; it has no invoice behind it.
+  final int tillGrossCents;
 
   /// The part of [netCents] that is an exempt letting the seller opted to
   /// tax (CH art. 22 MWSTG, Ziffer 205), as the server computed it; 0 on
@@ -93,6 +97,7 @@ class VatDeclarationLine {
         components: components,
         group: group,
         optedNetCents: optedNetCents,
+        tillGrossCents: tillGrossCents,
       );
 
   /// #2357 — the UNCL5305 category the server keeps apart at one rate
@@ -131,6 +136,7 @@ class VatDeclarationLine {
         'vat_cents': vatCents,
         'invoice_count': invoiceCount,
         if (optedNetCents != 0) 'opted_net_cents': optedNetCents,
+        if (tillGrossCents != 0) 'till_gross_cents': tillGrossCents,
         if (isInput) 'direction': 'input',
         if (components.isNotEmpty)
           'components': [for (final c in components) c.toJson()],
@@ -158,6 +164,7 @@ class VatDeclarationLine {
       direction: row.stringOr('direction') == 'input' ? 'input' : 'output',
       components: row.objects('components', VatComponent.fromReader),
       optedNetCents: row.intOrNull('opted_net_cents') ?? 0,
+      tillGrossCents: row.intOrNull('till_gross_cents') ?? 0,
     );
   }
 }
@@ -187,6 +194,7 @@ class VatDeclaration implements SystemStamped {
     this.submittedReceipt = '',
     this.number = '',
     this.filer,
+    this.tillLeftOut = false,
     this.system = SystemColumns.none,
   });
 
@@ -218,6 +226,12 @@ class VatDeclaration implements SystemStamped {
 
   /// #4533 — who files it, as recorded when it was prepared; null on a return prepared before 1038 (its facts were not recorded).
   final VatReturnFiler? filer;
+
+  /// Declared before the till stood in returns: its sales of the period are not in the figures, and no later return corrects them.
+  final bool tillLeftOut;
+
+  /// What the till sold of this return, tax included, with the corrections of earlier returns.
+  int get tillGrossCents => lines.fold(0, (sum, l) => sum + l.tillGrossCents);
 
   /// The net amount of the work on buildings abroad, the corrections of earlier returns with it; 0 where there is none.
   int get abroadNetCents => lines.where((l) => l.isAbroad).fold(0, (sum, l) => sum + l.netCents);
@@ -254,6 +268,7 @@ class VatDeclaration implements SystemStamped {
         submittedChannel: row['submitted_channel'] as String? ?? '',
         submittedReceipt: row['submitted_receipt'] as String? ?? '',
         number: row['number'] as String? ?? '',
+        tillLeftOut: row['till_left_out'] == true,
         filer: VatReturnFiler.fromJson(JsonReader.of(row, context: 'vat_declarations').objectOrEmpty('filer')),
       );
 }
