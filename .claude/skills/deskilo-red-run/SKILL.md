@@ -26,6 +26,7 @@ Goal: one more run, not three.
 | Kind | Sign | Do |
 |---|---|---|
 | No verdict | runner lost, time limit, download, no failing test | one rerun; the same again is not the network |
+| Deadlock at the start | `deadlock detected` while the migrations are applied, no test has run | the start repeats itself once; red after that: read both processes in the log group of the step, then Coordinator1 |
 | The item | failing tests touch what it changed | fix |
 | Old expectation | a test states the former value | change the test only if the new behaviour is the wanted one |
 | The base | same failure on int without the item | revert the culprit on int, tell its lane |
