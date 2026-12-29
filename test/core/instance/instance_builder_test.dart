@@ -226,7 +226,7 @@ void main() {
               'tables_without_rls': '',
               'open_policyless': '',
               'anon_definers': '',
-              'buckets': 'avatars, floor-plans',
+              'buckets': 'avatars, floor-plans, bank-statements, invoice-originals',
             },
           ];
         }
