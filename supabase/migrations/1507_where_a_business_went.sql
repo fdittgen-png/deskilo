@@ -167,4 +167,4 @@ select pg_temp.patch('public.business_move_let_go(text, jsonb)', array[
   $a$  perform public.business_moved_push(v.id);
   perform public.business_move_note('let_go',$a$]]);
 
-select public.set_deskilo_schema_version(1506);
+select public.set_deskilo_schema_version(1507);
