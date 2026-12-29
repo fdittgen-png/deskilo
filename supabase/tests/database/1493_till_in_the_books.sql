@@ -4,7 +4,7 @@
 --   31 January: goods and a service at one rate, corrected and given back on 1 February without a sale; and a sale at
 --   23:59 in a session closed at 00:05. 5 February: a day at the second site that is not closed.
 begin;
-select plan(39);
+select plan(42);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -255,5 +255,15 @@ select pg_temp.session(557, 403, 857, '2027-04-01', 0, 0);
 select pg_temp.receipt(679, 'sale', '2027-04-01 10:00+02', 557, null, '[[19, 100, 19, "service"]]', '[["cash", 119]]');
 select is(pg_temp.books('2027-04-01', '2027-04-30'), null, 'a day at a till nobody answers for is in no issuer''s books');
 select is(pg_temp.blocks('2027-04-01', '2027-04-30'), 'documents_without_issuer:Z857', 'and does not vanish: the export is refused and names its close');
+-- the suggested charts: a number where the country's sources agree on one, none where they do not
+create function pg_temp.chart(p_country text) returns text language sql as $$
+  select string_agg((value->>'role') || ' ' || (value->>'account'), ', ' order by key collate "C")
+    from public.tax_reference where domain = 'account_map' and country = p_country and key ~ '^coa/3[0-9]-' $$;
+select is(pg_temp.chart('DE'), 'cash 1000, card_receipts 1363, cash_difference 2300, clearing:cash_deposit 1364', 'the German chart names the four accounts of the till');
+select is(pg_temp.chart('PT') || '; ' || coalesce(pg_temp.chart('IT'), 'none'), 'cash 11; none', 'where no number is agreed on the chart names none');
+select is((select string_agg(country || ' ' || (value->>'role') || ' ' || (value->>'account'), ', ' order by country collate "C", key collate "C")
+             from public.tax_reference where domain = 'account_map' and key in ('saf_t/cash', 'saf_t/card_receipts', 'saf_t/cash_difference')),
+          'AT card_receipts 2885, AT cash 2700, AT cash_difference 7840, LU cash 516, NO card_receipts 1570, NO cash 1900, NO cash_difference 7700, RO card_receipts 5125, RO cash 5311, RO cash_difference 6588',
+          'a SAF-T file states the till under the numbers of the official lists; Luxembourg''s has one for the cash alone');
 select * from finish();
 rollback;

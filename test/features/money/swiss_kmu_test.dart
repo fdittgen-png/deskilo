@@ -404,6 +404,10 @@ void main() {
         'fees:paypal': '6941',
         'fees:mollie': '6942',
         'other_income': '6950',
+        'cash': '1000',
+        'card_receipts': '1045',
+        'cash_difference': '6590',
+        'clearing:cash_deposit': '1093',
       },
     );
     final codes = _chart.accounts.map((a) => a.code).toList();

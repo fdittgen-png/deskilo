@@ -35,9 +35,9 @@ const _pcg = <BookRole, (String, String)>{
   BookRole.revenueGoods: ('707000', 'Ventes de marchandises'),
   BookRole.purchasesGoods: ('607000', 'Achats de marchandises'),
   BookRole.otherIncome: ('768000', 'Autres produits financiers'),
-  BookRole.cash: ('530000', 'Caisse'),
-  BookRole.cardReceipts: ('511000', "Valeurs à l'encaissement"),
-  BookRole.cashDifference: ('658000', 'Charges diverses de gestion courante'),
+  BookRole.cash: ('531000', 'Caisse'),
+  BookRole.cardReceipts: ('511500', 'Cartes bancaires à encaisser'),
+  BookRole.cashDifference: ('658000', 'Pénalités et autres charges'),
 };
 
 /// Adds the chart and the mappings of the main space's book to [books].
