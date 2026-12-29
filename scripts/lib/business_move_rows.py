@@ -110,6 +110,8 @@ class Rows:
     def _changed(self, table, name, record):
         """What the field [name] of [record] becomes on the new server."""
         how, held = self.changes.get(f'{table}.{name}'), record[name]
+        if how == 'empty':
+            return NULL
         if how == 'owner':
             return self.owner
         if how == 'person':

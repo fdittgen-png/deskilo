@@ -1144,6 +1144,9 @@ storage.objects.avatars_select
 storage.objects.avatars_update
 storage.objects.bank_originals_insert
 storage.objects.bank_originals_select
+storage.objects.business_rest_delete
+storage.objects.business_rest_insert
+storage.objects.business_rest_update
 storage.objects.floor_plans_delete
 storage.objects.floor_plans_delete_designs
 storage.objects.floor_plans_delete_sites
