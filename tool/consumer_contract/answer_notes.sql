@@ -1,3 +1,4 @@
+-- SPDX-License-Identifier: AGPL-3.0-or-later
 -- What the notes are held by: written into each file of answers, the same text in all of them.
 -- Ids that read as numbers, so that a case can name a person or a thing.
 create function pg_temp.u(n int) returns uuid language sql immutable as $f$

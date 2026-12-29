@@ -54,6 +54,9 @@ String testOfArea(String area) => Directory('supabase/tests/database')
     .map((f) => f.path)
     .singleWhere((p) => RegExp('/\\d+_answers_$area\\.sql\$').hasMatch(p));
 
+/// The first line of the template, which each file of tests already has.
+final _licence = RegExp(r'^-- SPDX-License-Identifier: .*\n');
+
 /// The block of [area]: its notes as a table, then the shared functions.
 String blockOf(String area) {
   final functions = functionsOf(area);
@@ -63,7 +66,7 @@ String blockOf(String area) {
   return '$blockBegins\n'
       'create temp table answer_notes (notes jsonb) on commit drop;\n'
       'insert into answer_notes values (\$notes\${\n$notes\n}\$notes\$);\n'
-      '${File('tool/consumer_contract/answer_notes.sql').readAsStringSync()}'
+      '${File('tool/consumer_contract/answer_notes.sql').readAsStringSync().replaceFirst(_licence, '')}'
       '$blockEnds\n';
 }
 
