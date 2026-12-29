@@ -36,7 +36,7 @@ insert into judged (job, verdict, because) values
   ('deskilo-trace-timings-retention', 'needs_none', 'deletes the old time spans in one statement'),
   ('deskilo-einvoice-receive', 'needs_none', 'posts to the function receive-e-invoice, which claims each business and keeps its own record'),
   ('deskilo-take-on-values', 'needs_none', 'empties the old files that were brought along in one statement for the lines and one for the files'),
-  ('deskilo-old-records', 'goes_on', '1517_old_records.sql'),
+  ('deskilo-old-records', 'goes_on', '1522_old_records.sql'),
   ('deskilo-move-before', 'needs_none', 'deletes what member records held before somebody came, after thirty days, in one statement'),
   ('deskilo-whatsapp-group-marks', 'needs_none', 'deletes the old marks in one statement'),
   ('deskilo-business-outbox', 'needs_none', 'posts to the function business-outbox when a message is due; it takes each message under a lease of its own and books each answer'),

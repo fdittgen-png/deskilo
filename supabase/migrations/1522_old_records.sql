@@ -1049,4 +1049,4 @@ revoke execute on function public.business_old_records_go(integer, integer) from
 grant execute on function public.business_old_records_go(integer, integer) to service_role;
 comment on function public.business_old_records_go(integer, integer) is 'The nightly job: one short step of asking and deleting.';
 
-select public.set_deskilo_schema_version(1517);
+select public.set_deskilo_schema_version(1522);
