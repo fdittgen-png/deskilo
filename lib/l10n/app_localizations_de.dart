@@ -29151,7 +29151,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get instanceJobKindDeposit => 'Anzahlung';
 
   @override
-  String get instanceJobKindFile => 'Datei';
+  String get instanceJobKindFile => 'Rechnungsdatei';
 
   @override
   String get instanceJobKindIdentityStatus => 'Nachricht über ein Konto';
@@ -29181,7 +29181,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Zustellung einer Nachricht zu einem Kurs';
 
   @override
-  String get instanceJobKindPerson => 'Person';
+  String get instanceJobKindPerson => 'Konto';
 
   @override
   String get instanceJobKindPlacePurchase => 'Kauf eines Kursplatzes';

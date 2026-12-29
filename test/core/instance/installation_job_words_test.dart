@@ -5,7 +5,6 @@
 import 'dart:io';
 
 import 'package:deskilo/core/instance/installation_job_words.dart';
-import 'package:deskilo/core/instance/instance_jobs.dart';
 import 'package:deskilo/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -49,7 +48,10 @@ void main() {
   for (final locale in AppLocalizations.supportedLocales) {
     test('every job, kind and reason has its words in ${locale.languageCode}', () {
       final l10n = lookupAppLocalizations(locale);
-      final names = {for (final job in jobs.keys) jobName(job): installationJobTitle(l10n, jobName(job))};
+      final names = {
+        for (final job in jobs.keys)
+          job.replaceFirst('deskilo-', ''): installationJobTitle(l10n, job.replaceFirst('deskilo-', '')),
+      };
       expect([for (final n in names.entries) if (n.key == n.value) n.key], isEmpty, reason: 'give the job its words in installation_job_words.dart');
       expect(names.values.toSet(), hasLength(names.length), reason: 'two jobs with the same words cannot be told apart');
       expect(kinds.length, greaterThan(10));

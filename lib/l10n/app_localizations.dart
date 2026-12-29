@@ -44062,7 +44062,7 @@ abstract class AppLocalizations {
   /// Diagnostics, Jobs, one stuck record: the kind of record file.
   ///
   /// In en, this message translates to:
-  /// **'File'**
+  /// **'Invoice file'**
   String get instanceJobKindFile;
 
   /// Diagnostics, Jobs, one stuck record: the kind of record identity_status.
@@ -44116,7 +44116,7 @@ abstract class AppLocalizations {
   /// Diagnostics, Jobs, one stuck record: the kind of record person.
   ///
   /// In en, this message translates to:
-  /// **'Person'**
+  /// **'Account'**
   String get instanceJobKindPerson;
 
   /// Diagnostics, Jobs, one stuck record: the kind of record place_purchase.

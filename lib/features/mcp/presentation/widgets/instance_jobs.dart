@@ -7,7 +7,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/help/help_anchors.dart';
-import '../../../../core/help/help_dot.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/instance/installation_job_words.dart';
 import '../../../../core/instance/instance_jobs.dart';
@@ -15,6 +14,7 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../core/ui/async_read_body.dart';
+import '../../../../core/ui/help_row.dart';
 import '../../../../core/ui/kit/copy_value.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../workspace/providers/instance_providers.dart';
@@ -32,13 +32,12 @@ class InstanceJobsTab extends ConsumerWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            HelpDotTitle(
-              l10n.instanceJobsTab,
-              l10n.instanceJobsTab,
+            HelpRow(
+              title: l10n.instanceJobsTab,
+              subtitle: Text(l10n.instanceJobsIntro),
+              topic: l10n.instanceJobsTab,
               anchor: HelpAnchor.advancedJobs,
-              style: Theme.of(context).textTheme.titleMedium,
             ),
-            Text(l10n.instanceJobsIntro),
             const SizedBox(height: AppSpacing.lg),
             AsyncReadBody<InstallationJobs?>.part(
               value: ref.watch(instanceJobsProvider),

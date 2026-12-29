@@ -6899,7 +6899,7 @@ routine public.item_units_archived_guard() -> trigger | function | invoker | vol
 routine public.item_units_save_v1(p_workspace_id uuid, p_request_id uuid, p_item_id uuid, p_expected_revision integer, p_units jsonb) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:41035344de63
 routine public.job_failure_reason(p_message text) -> text | function | invoker | immutable | exec:service_role | body:fb65d5fa42ef
 routine public.job_history_bound() -> integer | function | invoker | immutable | exec:service_role | body:858d7f47214a
-routine public.job_interval(p_schedule text) -> interval | function | invoker | immutable | exec:service_role | body:e6ce02bcaa3b
+routine public.job_interval(p_schedule text) -> interval | function | invoker | immutable | exec:service_role | body:208f624421f7
 routine public.jobs_state(p_now timestamp with time zone, p_items integer) -> jsonb | function | definer | stable | exec:service_role | body:6f3c17725b5f
 routine public.jobs_without_scheduler() -> jsonb | function | invoker | immutable | exec:service_role | body:28a662a4a834
 routine public.join_by_invitation(p_code text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:ad163de0b3f1

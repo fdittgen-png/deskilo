@@ -4,6 +4,8 @@
 // stuck, switched off or not scheduled. Pure Dart, as every check of the doctor.
 import 'dart:convert';
 
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
 import 'doctor_finding.dart';
 import 'instance_jobs.dart';
 
@@ -45,9 +47,9 @@ select case when to_regprocedure('public.jobs_state(timestamptz,integer)') is nu
 
 /// One finding for each thing that is wrong, with the jobs it is about; one line when nothing is.
 List<DoctorFinding> checkJobs(List<Map<String, Object?>> rows) {
-  final cell = rows.isEmpty ? null : rows.first['jobs'];
+  final cell = rows.isEmpty ? null : JsonReader.of(rows.first, context: 'the jobs of the doctor').stringOrNull('jobs');
   if (cell == null) return [_finding(DoctorLevel.warn, JobCheck.unanswered, const [], 0)];
-  final answer = InstallationJobs.fromJson(cell is String ? jsonDecode(cell) : cell);
+  final answer = InstallationJobs.fromJson(jsonDecode(cell));
   if (!answer.scheduler) {
     return [_finding(DoctorLevel.warn, JobCheck.noScheduler, [for (final j in answer.jobs) if (j.byApp) j], answer.jobs.length)];
   }

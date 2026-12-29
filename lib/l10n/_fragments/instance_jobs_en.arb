@@ -324,7 +324,7 @@
   "@instanceJobKindNoticeDelivery": {
     "description": "Diagnostics, Jobs, one stuck record: the kind of record notice_delivery."
   },
-  "instanceJobKindPerson": "Person",
+  "instanceJobKindPerson": "Account",
   "@instanceJobKindPerson": {
     "description": "Diagnostics, Jobs, one stuck record: the kind of record person."
   },
@@ -344,7 +344,7 @@
   "@instanceJobKindTransmission": {
     "description": "Diagnostics, Jobs, one stuck record: the kind of record transmission."
   },
-  "instanceJobKindFile": "File",
+  "instanceJobKindFile": "Invoice file",
   "@instanceJobKindFile": {
     "description": "Diagnostics, Jobs, one stuck record: the kind of record file."
   },

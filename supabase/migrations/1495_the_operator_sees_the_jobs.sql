@@ -55,10 +55,10 @@ comment on function public.scheduled_jobs() is
 create function public.job_interval(p_schedule text)
 returns interval language sql immutable set search_path = public as $function$
   select case
-    when p_schedule = '* * * * *' then interval '1 minute'
+    when p_schedule = '* * * * *' then make_interval(mins => 1)
     when p_schedule ~ '^\*/[1-9][0-9]? \* \* \* \*$' then make_interval(mins => substring(p_schedule from '^\*/([0-9]+)')::integer)
-    when p_schedule ~ '^[0-9]{1,2} \* \* \* \*$' then interval '1 hour'
-    when p_schedule ~ '^[0-9]{1,2} [0-9]{1,2} \* \* \*$' then interval '1 day' end
+    when p_schedule ~ '^[0-9]{1,2} \* \* \* \*$' then make_interval(hours => 1)
+    when p_schedule ~ '^[0-9]{1,2} [0-9]{1,2} \* \* \*$' then make_interval(days => 1) end
 $function$;
 revoke execute on function public.job_interval(text) from public, anon, authenticated;
 comment on function public.job_interval(text) is

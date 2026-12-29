@@ -5,6 +5,8 @@
 // answer. Pure Dart: the operator's command line reads it too.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 
+import '../text/collation.dart';
+
 /// What stands about one job, by the word the server says it with. The order is the order in which the page lists them:
 /// first what somebody has to look at.
 enum JobState {
@@ -73,7 +75,7 @@ class InstallationJob {
 
   /// One job of the answer. Its name, its state and its counts must be there; a time that is not known is null.
   factory InstallationJob.read(JsonReader r) => InstallationJob(
-    name: jobName(r.string('job')),
+    name: _jobName(r.string('job')),
     state: JobState.of(r.string('state')),
     byApp: r.boolOr('by_app', fallback: false),
     lastRun: r.dateTimeOrNull('last_run'),
@@ -126,7 +128,7 @@ class InstallationJobs {
   factory InstallationJobs.fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'instance_jobs_v1');
     final jobs = r.objects('jobs', InstallationJob.read)
-      ..sort((a, b) => a.state != b.state ? a.state.index - b.state.index : a.name.compareTo(b.name));
+      ..sort((a, b) => a.state != b.state ? a.state.index - b.state.index : compareNames(a.name, b.name));
     return InstallationJobs(
       scheduler: r.boolOr('scheduler', fallback: false),
       historySince: r.dateTimeOrNull('history_since'),
@@ -144,4 +146,4 @@ class InstallationJobs {
 }
 
 /// The name of a job without the word every job of DesKilo begins with.
-String jobName(String job) => job.startsWith('deskilo-') ? job.substring('deskilo-'.length) : job;
+String _jobName(String job) => job.startsWith('deskilo-') ? job.substring('deskilo-'.length) : job;

@@ -28846,7 +28846,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get instanceJobKindDeposit => 'Deposit';
 
   @override
-  String get instanceJobKindFile => 'File';
+  String get instanceJobKindFile => 'Invoice file';
 
   @override
   String get instanceJobKindIdentityStatus => 'Message about an account';
@@ -28875,7 +28875,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Delivery of a message about a class';
 
   @override
-  String get instanceJobKindPerson => 'Person';
+  String get instanceJobKindPerson => 'Account';
 
   @override
   String get instanceJobKindPlacePurchase => 'Purchase of a class place';
