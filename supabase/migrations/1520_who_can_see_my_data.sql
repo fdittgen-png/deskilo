@@ -228,4 +228,4 @@ revoke execute on function public.who_can_access_me(uuid) from public, anon;
 comment on function public.who_can_access_me(uuid) is
   'For the signed-in member: who can see their data in this business now, by the rules of the rows. A line that does not apply is absent; an empty one means nobody else.';
 
-select public.set_deskilo_schema_version(1519);
+select public.set_deskilo_schema_version(1520);
