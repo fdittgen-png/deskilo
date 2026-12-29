@@ -5969,7 +5969,7 @@ routine public.business_move_people_columns() -> TABLE(table_name text, column_n
 routine public.business_move_people_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fdca8b06448c
 routine public.business_move_person(p_rooms uuid[], p_old uuid, OUT account uuid, OUT last_move uuid, OUT last_old uuid) -> record | function | definer | stable | exec: | body:20d4570bdbf9
 routine public.business_move_person_more(p_member uuid, p_how text) -> jsonb | function | definer | stable | exec: | body:e4112b683d3d
-routine public.business_move_personal_back(p_move uuid, p_old uuid, p_who uuid) -> void | function | definer | volatile | exec: | body:d6fa8c7d7d13
+routine public.business_move_personal_back(p_move uuid, p_old uuid, p_who uuid) -> void | function | definer | volatile | exec: | body:dc9b2f6ae2f2
 routine public.business_move_place(p_pass text, p_business uuid, p_label text, p_country text, p_key text) -> jsonb | function | definer | volatile | exec: | body:d099354dc22a
 routine public.business_move_place_problem(p_place uuid, p_server uuid, p_rooms uuid[]) -> text | function | definer | stable | exec: | body:a693df9bcf4f
 routine public.business_move_places_fill(p_move uuid, p_old uuid, p_who uuid) -> void | function | definer | volatile | exec: | body:45f0418519c7
