@@ -193,6 +193,20 @@ void main() {
     expect(said, isNot(contains(null)));
   });
 
+  test('each refused code of a move has its own sentence, and a used one says the day', () {
+    final said = {
+      for (final (code, reason) in [
+        (DkCode.dkr28, 'unknown'), (DkCode.dkr29, 'used'), (DkCode.dkr29, 'taken'), (DkCode.dkr30, 'member_already'), (DkCode.dkr31, 'arrived'),
+        (DkCode.dkr32, 'tries'), (DkCode.dkr33, 'no_code'), (DkCode.dkr34, 'paused'), (DkCode.dkr35, 'gone'), //
+      ])
+        businessRestRefusalText(l10n, _refused(code, reason)),
+    };
+    expect(said, hasLength(9));
+    expect(said, isNot(contains(null)));
+    const used = PostgrestException(message: 'no', code: DkCode.dkr29, details: '{"reason": "used", "day": "2026-12-04"}');
+    expect(businessRestRefusalText(l10n, used), contains('Dec 4, 2026'));
+  });
+
   testWidgets('the pass fits a narrow screen with large text and is gone after closing', (tester) async {
     await _open(tester, _Server(), size: const Size(320, 640), textScale: 2);
     unawaited(showMovePass(tester.element(find.byKey(const ValueKey('businesses-at-rest'))), 'ab12' * 10));

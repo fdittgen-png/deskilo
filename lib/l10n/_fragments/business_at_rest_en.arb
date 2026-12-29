@@ -314,5 +314,51 @@
   "refusalMoveReleased": "This server has let the business go already.",
   "@refusalMoveReleased": {
     "description": "DKR27, reason released"
+  },
+  "refusalMoveCodeUnknown": "Nobody waits here with this code. Read it again on the old server.",
+  "@refusalMoveCodeUnknown": {
+    "description": "DKR28, reason unknown"
+  },
+  "refusalMoveCodeUsed": "This code was used on {day}. If that was not you, tell the owner of the business.",
+  "@refusalMoveCodeUsed": {
+    "description": "DKR29, reason used: somebody confirmed with this code before; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalMoveCodeTaken": "Another account took your place on {day}. Tell the owner of the business.",
+  "@refusalMoveCodeTaken": {
+    "description": "DKR29, reason taken: another account got this membership without the code; day arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "refusalMoveCodeMember": "This account is a member of the business already. Sign in with the account the code belongs to.",
+  "@refusalMoveCodeMember": {
+    "description": "DKR30, reason member_already"
+  },
+  "refusalMoveCodeRests": "The business does not work here at the moment. Try again later.",
+  "@refusalMoveCodeRests": {
+    "description": "DKR31: the business rests on the new server"
+  },
+  "refusalMoveCodeTries": "Too many wrong codes. Wait an hour, then try again.",
+  "@refusalMoveCodeTries": {
+    "description": "DKR32, reason tries"
+  },
+  "refusalMoveNoCode": "There is no code for you here: the business has not moved, or it moved without one. Ask its owner.",
+  "@refusalMoveNoCode": {
+    "description": "DKR33, reason no_code: on the old server"
+  },
+  "refusalMovePaused": "Your membership is paused, so there is no code for you. Ask the owner of the business.",
+  "@refusalMovePaused": {
+    "description": "DKR34, reason paused: on the old server"
+  },
+  "refusalMoveGone": "The business does not let this membership in any more. Ask its owner.",
+  "@refusalMoveGone": {
+    "description": "DKR35: the membership ended meanwhile, or a rule of the business refuses it"
   }
 }

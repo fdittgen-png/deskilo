@@ -81652,6 +81652,54 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// DKR30, reason member_already
+  ///
+  /// In en, this message translates to:
+  /// **'This account is a member of the business already. Sign in with the account the code belongs to.'**
+  String get refusalMoveCodeMember;
+
+  /// DKR31: the business rests on the new server
+  ///
+  /// In en, this message translates to:
+  /// **'The business does not work here at the moment. Try again later.'**
+  String get refusalMoveCodeRests;
+
+  /// DKR29, reason taken: another account got this membership without the code; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Another account took your place on {day}. Tell the owner of the business.'**
+  String refusalMoveCodeTaken(String day);
+
+  /// DKR32, reason tries
+  ///
+  /// In en, this message translates to:
+  /// **'Too many wrong codes. Wait an hour, then try again.'**
+  String get refusalMoveCodeTries;
+
+  /// DKR28, reason unknown
+  ///
+  /// In en, this message translates to:
+  /// **'Nobody waits here with this code. Read it again on the old server.'**
+  String get refusalMoveCodeUnknown;
+
+  /// DKR29, reason used: somebody confirmed with this code before; day arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'This code was used on {day}. If that was not you, tell the owner of the business.'**
+  String refusalMoveCodeUsed(String day);
+
+  /// DKR35: the membership ended meanwhile, or a rule of the business refuses it
+  ///
+  /// In en, this message translates to:
+  /// **'The business does not let this membership in any more. Ask its owner.'**
+  String get refusalMoveGone;
+
+  /// DKR33, reason no_code: on the old server
+  ///
+  /// In en, this message translates to:
+  /// **'There is no code for you here: the business has not moved, or it moved without one. Ask its owner.'**
+  String get refusalMoveNoCode;
+
   /// DKR27, reason not_owner
   ///
   /// In en, this message translates to:
@@ -81663,6 +81711,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This place was made for another business.'**
   String get refusalMoveOtherBusiness;
+
+  /// DKR34, reason paused: on the old server
+  ///
+  /// In en, this message translates to:
+  /// **'Your membership is paused, so there is no code for you. Ask the owner of the business.'**
+  String get refusalMovePaused;
 
   /// DKR27, reason place_taken
   ///
