@@ -77,6 +77,12 @@ final Set<String> _exported = {
 /// quietly becomes partial, so each one is an argument somebody has to
 /// disagree with in review.
 const Map<String, String> _notExported = {
+  'businesses_at_rest': 'that the operator of the server put the business to rest, why, and their own note: a state of this server, which nobody in the business reads and a copy must not carry',
+  'business_moves': 'from which server the business came to this one, and when: written by the move alone; a copy of the business carries it on, a workbook has no use for it',
+  'record_origins': 'which record came with which move, so that a reference of the old server still finds it: ids only, written by the move and carried on by the next copy of the business',
+  'moved_people': 'who the sign-ins of the old server were: it names persons and is read by nobody who is signed in. A copy of the business carries it on',
+  'moved_people_places': 'in which fields a sign-in of the old server stood: the server\'s own list for giving a person their fields back, read by nobody who is signed in',
+  'moved_rows_waiting': 'rows that wait until their person confirms who they are on this server, such as favourites: read by nobody who is signed in, and written back when the person is there',
   'business_inbox': 'the messages of businesses on other servers as they arrived, with what was answered: transport, kept to recognise a repeat. What a message did is in the records it changed',
   'business_outbox': 'the messages that wait for businesses on other servers: transport, each signed when it is sent. What it is about is in the records it was made from',
   'remote_business_links': 'a connection with a business on another server: it names keys kept in Vault and is authority, so a copy must not claim a connection the copy never made. The customer or supplier it belongs to is exported',

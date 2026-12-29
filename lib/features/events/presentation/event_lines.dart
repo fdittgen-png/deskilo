@@ -323,7 +323,7 @@ String _otherLine(
   EventType.einvoiceOutcomeUnknown => _einvoiceOutcomeUnknownLine(l10n, event),
   EventType.stockLow => stockLowLine(l10n, event, names),
   EventType.stockCountOverdue => _stockCountOverdueLine(l10n, event),
-  EventType.billingPartyLinkRequested || EventType.whatsappLinkBroken => _linkNoticeLine(l10n, event),
+  EventType.billingPartyLinkRequested || EventType.whatsappLinkBroken || EventType.businessRest => _noticeLine(l10n, event),
   EventType.supplierPartyLink => _supplierPartyLine(l10n, event, actor),
   EventType.memberRolesLeft => _memberRolesLeftLine(l10n, event, actor),
   EventType.soleDecision => soleDecisionLine(l10n, event, actor, currency),
@@ -361,10 +361,14 @@ String _einvoiceOutcomeUnknownLine(AppLocalizations l10n, WorkspaceEvent event) 
   return _untilEnded(event, line, l10n.eventEinvoiceNoticeEnded);
 }
 
-/// The two notices about a link: one asked of the business, and one of a WhatsApp group that does not work.
-String _linkNoticeLine(AppLocalizations l10n, WorkspaceEvent event) => event.type == EventType.whatsappLinkBroken
-    ? _untilEnded(event, l10n.eventWhatsappLinkBroken(event.whatsappGroupName), l10n.eventWhatsappLinkBrokenEnded)
-    : _billingPartyLinkLine(l10n, event);
+/// The notices that need no name of a person: a link asked of the business, a WhatsApp group whose link does not work, and the
+/// business that was put to rest or goes on again.
+String _noticeLine(AppLocalizations l10n, WorkspaceEvent event) => switch (event.type) {
+      EventType.whatsappLinkBroken =>
+        _untilEnded(event, l10n.eventWhatsappLinkBroken(event.whatsappGroupName), l10n.eventWhatsappLinkBrokenEnded),
+      EventType.businessRest => event.businessWoken ? l10n.eventBusinessWoken : l10n.eventBusinessRested,
+      _ => _billingPartyLinkLine(l10n, event),
+    };
 
 /// #4168 — a business that bills this one asks to confirm its customer is this
 /// business; once the request is answered or withdrawn, says so. It names

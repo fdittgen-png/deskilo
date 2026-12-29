@@ -51,6 +51,14 @@ void main() {
     expect(knownRefusalOf(_refused(DkCode.dki15)), KnownRefusal.einvoiceAccountTaken);
   });
 
+  test('a change to a business at rest is refused with its own sentence, and an older view with look again', () {
+    for (final language in _languages) {
+      final l10n = lookupAppLocalizations(Locale(language));
+      expect(knownRefusalText(l10n, _refused(DkCode.dkr24, details: '{"reason": "at_rest"}')), l10n.refusalBusinessAtRest, reason: language);
+      expect(knownRefusalText(l10n, _refused(DkCode.dkr25, details: '{"reason": "older_view"}')), l10n.refusalChangedMeanwhile, reason: language);
+    }
+  });
+
   test('a refused connection with a business on another server has a sentence of its own for each reason', () {
     for (final language in _languages) {
       final l10n = lookupAppLocalizations(Locale(language));

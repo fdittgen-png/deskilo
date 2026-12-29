@@ -9,6 +9,7 @@ import '../../../core/trace/guarded.dart';
 import '../../../core/ui/app_snack.dart';
 import '../domain/fr_ereporting.dart';
 import '../providers/fr_report_providers.dart';
+import '../providers/till_sales_left_out_providers.dart';
 import 'accounting_export_refusals.dart';
 import 'accounting_export_run.dart';
 import 'accounting_export_till_sales.dart';
@@ -26,9 +27,12 @@ extension EReportingAccountingExports on AccountingExportRun {
         if (!context.mounted) return;
         if (events == null) return AppSnack.error(context, l10n.accountingSourceRefused);
         // a month that has lost its last entry since it was chosen gives way to the latest, as on the page
-        final chosen = events.months.contains(reportMonth) ? reportMonth : events.months.firstOrNull;
+        final months = (await ref.read(frReportMonthsProvider(workspace.id).future)).months ?? events.months;
+        final chosen = months.contains(reportMonth) ? reportMonth : months.firstOrNull;
         final month = salesReportMonth(chosen, invoices);
-        final report = frEReportOf(events, start: month.from, end: month.to, currency: workspace.currencyCode);
+        final till = await ref.read(tillInReturnsReaderProvider)?.read((workspaceId: workspace.id, from: month.from, to: month.to));
+        if (!context.mounted) return;
+        final report = frEReportOf(events, start: month.from, end: month.to, currency: workspace.currencyCode, till: till);
         // #4163 -- a report that cannot sort a document is not written.
         if (!report.isComplete) {
           return AppSnack.error(

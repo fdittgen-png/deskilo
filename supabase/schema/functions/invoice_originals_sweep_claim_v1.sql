@@ -43,6 +43,7 @@ begin
              where o.bucket_id = 'invoice-originals'
                and o.name ~ '^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/[0-9a-f]{64}\.pdf$'
                and o.created_at < now() - public.invoice_original_orphan_age()
+               and not public.business_at_rest(split_part(o.name, '/', 1)::uuid)
                and ($1 is null or (o.created_at, o.name) > ($1, $2))
                and not exists (select 1 from (%s) n where n.p = o.name)
              order by o.created_at, o.name

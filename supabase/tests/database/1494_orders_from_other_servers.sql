@@ -2,7 +2,7 @@
 -- An order from a customer on another server, seen from the supplier; the buyer's server is imitated. One draft for one order however
 -- often it is told, the lines a person has to choose, the confirmation of exactly the terms, the refusal, the way back. Rolled back.
 begin;
-select plan(66);
+select plan(70);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8492-%s', lpad(n::text, 12, '0'))::uuid
@@ -203,6 +203,13 @@ do $do$ begin update public.remote_business_links set they_paused_at = now(); en
 select is(pg_temp.confirmed(106) || ' ' || pg_temp.taken(), 'confirmed nothing', 'over a pause the answer waits');
 do $do$ begin update public.remote_business_links set they_paused_at = null; end $do$;
 select is(pg_temp.taken() || ' ' || pg_temp.settled('applied'), 'order.confirmed delivered', 'and goes when it is over');
+-- the business rests: nothing is taken and nothing refused, so the other server brings the same message again
+do $do$ begin perform set_config('deskilo.at_rest', '', true); insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.v('ws')::uuid, 'moving_away'); end $do$;
+select is(pg_temp.place(190, 90, jsonb_build_array(pg_temp.line(1, 'ONE'))), '{"outcome": "at_rest"}'::jsonb, 'at rest: an answer that ends nothing');
+select is((select count(*)::int from public.remote_orders where order_ref = pg_temp.u(190)) + (select count(*)::int from public.business_inbox where event_id = pg_temp.u(90)), 0, 'and nothing is kept');
+do $do$ begin delete from public.businesses_at_rest; perform set_config('deskilo.at_rest', '', true); end $do$;
+select is(pg_temp.place(190, 90, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 'outcome' || ' ' || pg_temp.stands(190), 'applied open draft', 'awake: the same message makes the order');
+select is(pg_temp.place(190, 90, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 'outcome', 'duplicate', 'once');
 do $do$ begin perform public.remote_link_end(pg_temp.u(50), false); end $do$;
 select is(pg_temp.stands(107) || ', ' || pg_temp.stands(106), 'check link_ended draft, confirmed confirmed', 'the end: an open order is looked at, a confirmed one stays');
 select ok(pg_temp.command('select public.discard_customer_order_draft_v1(%L, %L)::text', 107) like '%"discarded": true%', 'its draft is the supplier''s own now');

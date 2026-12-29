@@ -16,47 +16,8 @@ cd "$(dirname "${BASH_SOURCE[0]}")/.."
 scratch=$(mktemp -d)
 owner=00000000-0000-4000-8000-00000000d0e1
 elsewhere=00000000-0000-4000-8000-00000000d0e2
-
-# sql DATABASE TEXT: what the text answers.
-sql() { psql "$1" -X -qAt -v ON_ERROR_STOP=1 <<< "$2"; }
-fail() { echo "::error::business move: $*" >&2; exit 1; }
-# move DATABASE ARGUMENT...: runs the script there; its words in said, its exit in code.
-move() {
-  local db=$1
-  shift
-  code=0
-  said=$(BUSINESS_MOVE_DATABASE_URL="$db" python3 -B scripts/business_move.py "$@" 2>&1) || code=$?
-}
-# ends LABEL CODE [WORDS]: the last run ended so and said these words.
-ends() {
-  [[ "$code" == "$2" && "$said" == *"${3:-}"* ]] || fail "$1: expected exit $2 with '${3:-}', got exit $code: $said"
-  echo "$1: as expected"
-}
-# take_away DATABASE: removes what this script puts there. Its posted records refuse a delete, so for this one transaction no
-# trigger runs; only on a disposable copy.
-take_away() {
-  sql "$1" "begin;
-set local session_replication_role = replica;
-do \$\$
-declare
-  gone uuid[] := array(select id from public.workspaces where name in ('Restore A', 'Restore B', 'Move elsewhere'));
-  members uuid[] := array(select id from public.members where workspace_id = any(gone));
-  people uuid[] := array(select id from auth.users where email in ('restore-a@deskilo.test', 'restore-b@deskilo.test', 'move-owner@deskilo.test'));
-  t record;
-begin
-  for t in select c.relname as name, bool_or(a.attname = 'workspace_id') as its_own from pg_class c join pg_attribute a on a.attrelid = c.oid
-            where c.relnamespace = 'public'::regnamespace and c.relkind = 'r' and a.attname in ('workspace_id', 'member_id') and not a.attisdropped
-            group by c.relname loop
-    if t.its_own then execute format('delete from public.%I where workspace_id = any(\$1)', t.name) using gone;
-    else execute format('delete from public.%I where member_id = any(\$1)', t.name) using members; end if;
-  end loop;
-  delete from public.workspaces where id = any(gone);
-  delete from public.profiles where id = any(people);
-  delete from auth.users where id = any(people);
-end \$\$;
-delete from vault.secrets where name = 'business_move_check';
-commit;" > /dev/null
-}
+# shellcheck source=scripts/lib/business_move_shared.sh
+check='business move' && . scripts/lib/business_move_shared.sh
 limit=$(sql "$b" "select public.setting_value(null, 'instance.max_businesses');")
 schema=$(sql "$b" "select version from public.deskilo_schema_version;")
 # there_again: the other database takes businesses and says its number as before.
@@ -97,6 +58,16 @@ done
 grep -rq 'qr-print-of-the-check' "$scratch/copy" || fail 'the badge with a random code is not in the copy'
 ! grep -rq 'nfc-print-of-the-check' "$scratch/copy" || fail 'the print of a card is in the copy'
 [[ -z "$(find "$scratch/copy" -perm +077 2> /dev/null || find "$scratch/copy" -perm /077)" ]] || fail 'others can read the copy'
+
+# A business at rest is copied like any other, and its copy says that it rested. The first copy says that it did not.
+rests() { python3 -c "import json, sys; m = json.load(open(sys.argv[1])); print([(r['business'], r['reason']) for r in m['at_rest']], 'data_access_log' in m['written_at_rest'])" "$1/manifest.json"; }
+[[ "$(rests "$scratch/copy")" == '[] True' ]] || fail "the first copy says $(rests "$scratch/copy")"
+sql "$a" "insert into public.businesses_at_rest (workspace_id, reason) values ('$business', 'moving_away');"
+move "$a" out "$business" "$scratch/resting"
+ends 'a business at rest is copied' 0 'member_badges: 1 rows stay behind'
+[[ "$(rests "$scratch/resting")" == "[('$business', 'moving_away')] True" ]] || fail "the copy says $(rests "$scratch/resting")"
+sql "$a" "delete from public.businesses_at_rest where workspace_id = '$business';"
+rm -r "$scratch/resting"
 
 # It fits, and looking changes nothing. Every table is counted, before and after.
 all_rows="select md5(string_agg(c.relname || (xpath('/row/n/text()', query_to_xml(format('select count(*) as n from public.%I', c.relname), false, true, '')))[1]::text, ',' order by c.relname))
@@ -149,10 +120,10 @@ PY
 bad="'text) as x from (select 1) y; create table smuggled (); --'"
 spoiled 'a type with a command in it' 'levels' "levels['types'][levels['columns'].index('name')] = $bad"
 spoiled 'the same in both places' 'columns' "levels['types'][levels['columns'].index('name')] = columns['name'][0] = $bad; sign()"
-spoiled 'a table name with a quote' 'tables' "manifest['tables']['levels\" smuggled'] = manifest['tables'].pop('levels'); file.rename(file.with_name('levels\" smuggled.copy'))"
+spoiled 'a table name with a quote' 'manifest' "manifest['tables']['levels\" smuggled'] = manifest['tables'].pop('levels'); file.rename(file.with_name('levels\" smuggled.copy'))"
 spoiled 'a column too many' 'levels' "levels['columns'].append('smuggled'); levels['types'].append('text'); file.write_text(file.read_text().replace('\n', '\tx\n')); levels['sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()"
 spoiled 'a value too many' 'levels' "file.write_text(file.read_text().replace('\n', '\tx\n')); levels['sha256'] = hashlib.sha256(file.read_bytes()).hexdigest()"
-spoiled 'a file name with a path' 'tables' "manifest['tables']['../smuggled'] = manifest['tables'].pop('levels'); file.rename(folder / 'smuggled.copy')"
+spoiled 'a file name with a path' 'manifest' "manifest['tables']['../smuggled'] = manifest['tables'].pop('levels'); file.rename(folder / 'smuggled.copy')"
 spoiled 'a link in place of a file' 'levels' "file.rename(folder.parent / 'smuggled.copy'); file.symlink_to(folder.parent / 'smuggled.copy')"
 spoiled 'a file nobody expects' 'files' "(folder / 'tables/smuggled.copy').write_text('x')"
 spoiled 'a changed fingerprint' 'fingerprint' "manifest['fingerprint'] = '0' * 64"

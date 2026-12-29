@@ -2,7 +2,8 @@
 //
 // The Diagnostics page's third tab: how full the server is. How many businesses it holds of how many it takes, the size of the
 // database, the people and the largest tables; no business is named. Its operator changes the number and opens or closes the
-// server with the second factor; the server refuses anyone else.
+// server with the second factor; the server refuses anyone else. Below stand the other servers and the businesses at rest, which
+// only the operator reads by name.
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,6 +21,7 @@ import '../../../../core/ui/form_kit.dart';
 import '../../../../core/ui/labeled_rows.dart';
 import '../../../workspace/domain/instance_capacity.dart';
 import '../../../workspace/providers/instance_providers.dart';
+import 'instance_businesses_at_rest.dart';
 import 'instance_linked_servers.dart';
 import 'second_factor_sheet.dart';
 
@@ -45,6 +47,7 @@ class InstanceBusinessesTab extends ConsumerWidget {
                 : _Figures(capacity: capacity),
           ),
           const LinkedServersSection(),
+          const BusinessesAtRestSection(),
         ],
       ),
     ),

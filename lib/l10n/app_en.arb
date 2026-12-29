@@ -8870,6 +8870,30 @@
   "@biFinanceSameAsReport": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },
+  "biFinanceTillReceived": "Received for sales at the till, not in this figure: {amount}. An invoice paid at the till is in this figure.",
+  "@biFinanceTillReceived": {
+    "description": "Under the collected amount on the analysis page: the money the till took in for its own sales; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biFinanceTillSales": "{count, plural, =0{Sales at the till, not in this figure: {amount}, with corrections of {corrections} taken off} one{Sales at the till, not in this figure: {amount} from 1 sale, with corrections of {corrections} taken off} other{Sales at the till, not in this figure: {amount} from {count} sales, with corrections of {corrections} taken off}}",
+  "@biFinanceTillSales": {
+    "description": "Under the invoiced amount on the analysis page: what the till sold, a line of its own; the amounts arrive formatted, amount already without the corrections",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "corrections": {
+        "type": "String"
+      }
+    }
+  },
   "biForbidden": "You may not read this analysis in this workspace.",
   "@biForbidden": {
     "description": "#1923 B Web-BI toolbar and module section"
@@ -14215,6 +14239,225 @@
   "businessMailSenderWhere": "E-mail sending, in the business settings",
   "@businessMailSenderWhere": {
     "description": "#3673 the business's one e-mail sender"
+  },
+  "businessRestAlready": "This business is at rest already.",
+  "@businessRestAlready": {
+    "description": "the business rests already"
+  },
+  "businessRestArrived": "It arrived from another server",
+  "@businessRestArrived": {
+    "description": "reason: a copy came from another server"
+  },
+  "businessRestArrivedWhy": "This copy came from another server and has not started. It starts when its move is finished, not by waking it.",
+  "@businessRestArrivedWhy": {
+    "description": "why a copy that arrived cannot be woken"
+  },
+  "businessRestEmpty": "No business is at rest.",
+  "@businessRestEmpty": {
+    "description": "no business is at rest"
+  },
+  "businessRestLeft": "This has to end first. Then show the business again.",
+  "@businessRestLeft": {
+    "description": "heads what is half done"
+  },
+  "businessRestLeftCard": "{count, plural, one{{count} card payment at the till is not finished} other{{count} card payments at the till are not finished}}",
+  "@businessRestLeftCard": {
+    "description": "half done: card payments at the till",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftCompare": "Payments are being compared with the payment provider",
+  "@businessRestLeftCompare": {
+    "description": "half done: payments being compared with the provider"
+  },
+  "businessRestLeftEinvoice": "{count, plural, one{{count} e-invoice is handed over and not answered yet} other{{count} e-invoices are handed over and not answered yet}}",
+  "@businessRestLeftEinvoice": {
+    "description": "half done: e-invoices handed over",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftFetchInvoices": "E-invoices from suppliers are being fetched",
+  "@businessRestLeftFetchInvoices": {
+    "description": "half done: e-invoices being fetched; no number, it says little"
+  },
+  "businessRestLeftImport": "{count, plural, one{{count} import is running} other{{count} imports are running}}",
+  "@businessRestLeftImport": {
+    "description": "half done: imports",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftInvoice": "{count, plural, one{{count} invoice is being sent by e-mail} other{{count} invoices are being sent by e-mail}}",
+  "@businessRestLeftInvoice": {
+    "description": "half done: invoices being sent",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftMessage": "{count, plural, one{{count} message is on its way to another server} other{{count} messages are on their way to another server}}",
+  "@businessRestLeftMessage": {
+    "description": "half done: messages to another server",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftPayouts": "Payouts of the payment provider are being fetched",
+  "@businessRestLeftPayouts": {
+    "description": "half done: payouts being fetched"
+  },
+  "businessRestLeftPurchase": "{count, plural, one{{count} purchase order is being sent} other{{count} purchase orders are being sent}}",
+  "@businessRestLeftPurchase": {
+    "description": "half done: purchase orders being sent",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftReminder": "{count, plural, one{{count} reminder is being sent} other{{count} reminders are being sent}}",
+  "@businessRestLeftReminder": {
+    "description": "half done: reminders being sent",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftTill": "{count, plural, one{{count} till is open} other{{count} tills are open}}",
+  "@businessRestLeftTill": {
+    "description": "half done: open tills",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLeftUnknown": "{count, plural, one{{count} more thing is not finished. Update the app to read what it is} other{{count} more things are not finished. Update the app to read what they are}}",
+  "@businessRestLeftUnknown": {
+    "description": "half done: a kind this app does not know",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "businessRestLocked": "You see this list after a code from your authenticator app.",
+  "@businessRestLocked": {
+    "description": "why the list is not shown yet"
+  },
+  "businessRestLook": "Show business",
+  "@businessRestLook": {
+    "description": "the button that shows the business of the number"
+  },
+  "businessRestMoving": "It moves to another server",
+  "@businessRestMoving": {
+    "description": "reason: the business moves to another server"
+  },
+  "businessRestNoTest": "It has no test room.",
+  "@businessRestNoTest": {
+    "description": "the business has no test room"
+  },
+  "businessRestNotDone": "It is not certain that this was done. Look at the list, then try again.",
+  "@businessRestNotDone": {
+    "description": "an act failed for an unknown reason"
+  },
+  "businessRestNotRead": "The business could not be read. Try again.",
+  "@businessRestNotRead": {
+    "description": "the business could not be read"
+  },
+  "businessRestNote": "Note",
+  "@businessRestNote": {
+    "description": "the field of the note"
+  },
+  "businessRestNoteHelp": "Only the operator of the server reads it.",
+  "@businessRestNoteHelp": {
+    "description": "who reads the note"
+  },
+  "businessRestNumber": "Number of the business",
+  "@businessRestNumber": {
+    "description": "the number (id) by which the operator finds a business"
+  },
+  "businessRestNumberHelp": "An owner finds it in the app under Workspace, Business, and copies it for you.",
+  "@businessRestNumberHelp": {
+    "description": "where the number of a business is found"
+  },
+  "businessRestNumberHint": "The operator of your server asks for it, for example before a move to another server.",
+  "@businessRestNumberHint": {
+    "description": "under the number of the business in its settings"
+  },
+  "businessRestOther": "Another reason",
+  "@businessRestOther": {
+    "description": "reason: another one, the note says it"
+  },
+  "businessRestPut": "Put to rest",
+  "@businessRestPut": {
+    "description": "the button and title of the form that puts a business to rest"
+  },
+  "businessRestPutHint": "Everything in it can be read, and nothing can be changed until you wake it.",
+  "@businessRestPutHint": {
+    "description": "what putting a business to rest means"
+  },
+  "businessRestReason": "Why does it rest?",
+  "@businessRestReason": {
+    "description": "heads the choice of a reason"
+  },
+  "businessRestRights": "{count, plural, one{Once somebody left or had data erased meanwhile, on {date}} other{{count} times somebody left or had data erased meanwhile, last on {date}}}",
+  "@businessRestRights": {
+    "description": "how often a person left or was erased meanwhile",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessRestShow": "Show what is at rest",
+  "@businessRestShow": {
+    "description": "the button that asks for the second factor and then shows the list"
+  },
+  "businessRestSince": "At rest since {date}",
+  "@businessRestSince": {
+    "description": "since when a business rests",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessRestTitle": "At rest",
+  "@businessRestTitle": {
+    "description": "heading of the businesses at rest on the page of the operator"
+  },
+  "businessRestWake": "Wake",
+  "@businessRestWake": {
+    "description": "the button that wakes a business"
+  },
+  "businessRestWakeAsk": "{business} goes on at once, with its test room: people can change things again, and what waited is sent.",
+  "@businessRestWakeAsk": {
+    "description": "asked before a business is woken",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "businessRestWithTest": "Its test room rests with it.",
+  "@businessRestWithTest": {
+    "description": "the business has a test room"
   },
   "businessesSummaryBookingsToday": "{bookings, plural, =0{No booking today} one{{bookings} booking today} other{{bookings} bookings today}}",
   "@businessesSummaryBookingsToday": {
@@ -26674,6 +26917,14 @@
   "@eventBillingPartyLinkRequested": {
     "description": "#4168 the notice in the business asked; who asks is read on the links screen."
   },
+  "eventBusinessRested": "The operator of the server put this business to rest: everything can be read, nothing can be changed until it goes on.",
+  "@eventBusinessRested": {
+    "description": "The notice to those who manage the settings: the operator of the server put the business to rest."
+  },
+  "eventBusinessWoken": "This business goes on again: everything can be changed as before.",
+  "@eventBusinessWoken": {
+    "description": "The notice that the business at rest goes on again."
+  },
   "eventCommitmentVarianceLine": "{actor} accepts a difference of {amount} on {reference} (due {date}): {reason}",
   "@eventCommitmentVarianceLine": {
     "description": "Events feed (#2575): what the validators decide on",
@@ -27690,6 +27941,10 @@
   "eventTypeBillingPartyLinkRequested": "Customer link request",
   "@eventTypeBillingPartyLinkRequested": {
     "description": "#4168 the type name of the notice in the feed and the validation settings."
+  },
+  "eventTypeBusinessRest": "Business at rest",
+  "@eventTypeBusinessRest": {
+    "description": "The type name of the notice in the feed that a business was put to rest or goes on."
   },
   "eventTypeCommitmentVariance": "Rent difference",
   "@eventTypeCommitmentVariance": {
@@ -33300,6 +33555,24 @@
   "frEReportingDocumentUnsupportedCommercialLine": "{number}: a line this version cannot read",
   "@frEReportingDocumentUnsupportedCommercialLine": {
     "description": "#4163 one document the France e-reporting cannot sort or split, with its reason (unsupportedCommercialLine).",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "frEReportingReceiptBusiness": "{number}: a receipt from the till for a business; take the sale back at the till and make an invoice for it",
+  "@frEReportingReceiptBusiness": {
+    "description": "One entry in the list of documents that stop the French sales report: a receipt of the till for a business; number is the reference of the receipt",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "frEReportingReceiptCustomerUnknown": "{number}: a receipt from the till for a customer who is recorded neither as a business nor as a private person; record it with the customer",
+  "@frEReportingReceiptCustomerUnknown": {
+    "description": "One entry in the list of documents that stop the French sales report: a receipt of the till for a customer whose kind is not recorded; number is the reference of the receipt",
     "placeholders": {
       "number": {
         "type": "String"
@@ -70222,6 +70495,10 @@
   "@refusalBooksClosedPeriodDated": {
     "description": "#4492 Refusal DKB08: a goods movement or a payment is dated inside a closed period of the books."
   },
+  "refusalBusinessAtRest": "This business is at rest. Nothing is lost, and nothing can be changed until it goes on. Ask the operator of the server.",
+  "@refusalBusinessAtRest": {
+    "description": "Told to a person whose change is refused because the business is at rest."
+  },
   "refusalBusinessContract": "This contract cannot be saved: check its supplier, title, amount, rhythm and dates.",
   "@refusalBusinessContract": {
     "description": "#5203 Refusal DKX13: the server refused a value of a contract of the business."
@@ -70787,6 +71064,30 @@
   "refusalRequestOfAnother": "This request was sent by someone else. Nothing was changed; start it again yourself.",
   "@refusalRequestOfAnother": {
     "description": "#4456 DKG31: a request id sent again by a person other than the one who sent it first; nothing happened"
+  },
+  "refusalRestBusy": "The server is busy just now. Nothing was changed. Try again in a moment.",
+  "@refusalRestBusy": {
+    "description": "DKR25, reason busy: somebody was writing for more than two seconds"
+  },
+  "refusalRestHalfDone": "Something of this business is half done and has to end first.",
+  "@refusalRestHalfDone": {
+    "description": "DKR26, reason half_done"
+  },
+  "refusalRestNotAtRest": "This business is not at rest any more.",
+  "@refusalRestNotAtRest": {
+    "description": "DKR26, reason not_at_rest"
+  },
+  "refusalRestNote": "The note is too long. It holds 500 characters.",
+  "@refusalRestNote": {
+    "description": "DKR26, reason note_too_long"
+  },
+  "refusalRestReason": "Say why the business rests.",
+  "@refusalRestReason": {
+    "description": "DKR26, reason reason_missing"
+  },
+  "refusalRestUnknown": "There is no business with this number on this server. Paste the whole number.",
+  "@refusalRestUnknown": {
+    "description": "DKR26, reason unknown_business"
   },
   "refusalRetentionHold": "This hold was not placed: its issuer, its class of record or its reason was refused.",
   "@refusalRetentionHold": {
@@ -99596,6 +99897,21 @@
   "@tillDayNone": {
     "description": "#4367 till sessions: the cash drawer"
   },
+  "tillDayNotClosed": "{day}, {till}: not closed. What it sold, {amount}, is in here and not yet in the books.",
+  "@tillDayNotClosed": {
+    "description": "Beside a VAT return or the French sales report: a day of a till nobody closed; day arrives as a full date, till is the name of the till, amount arrives formatted",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "till": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "tillDayOpen": "Close the day",
   "@tillDayOpen": {
     "description": "#4367 till sessions: the cash drawer"
@@ -100527,6 +100843,43 @@
   "tillGapUnknown": "not accepted",
   "@tillGapUnknown": {
     "description": "#4932 till commissioning"
+  },
+  "tillInReturnCorrections": "{count, plural, one{{count} correction at the till, which took back {amount}, is in here.} other{{count} corrections at the till, which took back {amount} in total, are in here.}}",
+  "@tillInReturnCorrections": {
+    "description": "After the sentence about the sales at the till that are in the figures: the corrections that are in them; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillInReturnSales": "{count, plural, one{{count} sale at the till, {amount} in total, is in here.} other{{count} sales at the till, {amount} in total, are in here.}}",
+  "@tillInReturnSales": {
+    "description": "Beside a VAT return or the French sales report: the sales at the till these figures hold; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillInReturnStored": "{amount} of this return was sold at the till, VAT included.",
+  "@tillInReturnStored": {
+    "description": "On a VAT return that was prepared or declared: how much of its sales came from the till; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "tillInReturnUnread": "What the till adds in here could not be read.",
+  "@tillInReturnUnread": {
+    "description": "Where the till's part of a return should stand when it could not be read"
   },
   "tillItemsCanBeSold": "{count, plural, one{1 item can be sold} other{{count} items can be sold}}",
   "@tillItemsCanBeSold": {
@@ -102176,6 +102529,22 @@
   "tillSoldTitle": "Sold",
   "@tillSoldTitle": {
     "description": "#4366 the till"
+  },
+  "tillTakeIn": "Take them into the next return",
+  "@tillTakeIn": {
+    "description": "Button under the sentence about the sales at the till a declared VAT return does not hold: the next return corrects them"
+  },
+  "tillTakeInBody": "This return was declared without these sales and stays as it was declared. The next return will hold them as a correction. Do this only if you have not declared them in another way, for example from the day reports. It cannot be undone.",
+  "@tillTakeInBody": {
+    "description": "What it means to take the sales at the till of a declared VAT return into the next one"
+  },
+  "tillTakeInTitle": "Take the sales at the till into the next return?",
+  "@tillTakeInTitle": {
+    "description": "Title of the question before the sales at the till are taken into the next VAT return"
+  },
+  "tillTakenIn": "The next return will hold the sales at the till as a correction.",
+  "@tillTakenIn": {
+    "description": "Said after the sales at the till were taken into the next VAT return"
   },
   "tillTaxIncluded": "of which tax {amount}",
   "@tillTaxIncluded": {
@@ -104947,6 +105316,10 @@
   "@vatReturnDocumentsTitle": {
     "description": "#3616 heading of the documents behind a VAT box"
   },
+  "vatReturnHoldsTill": "This box also holds sales at the till, which have no document here. Below are its invoices alone, so they do not add up to it.",
+  "@vatReturnHoldsTill": {
+    "description": "Under a box of a VAT return that also holds sales at the till: its invoices are listed, not compared with the box"
+  },
   "vatReturnNotCompared": "This box is made of purchases, a category or a correction: its documents are not added up here.",
   "@vatReturnNotCompared": {
     "description": "#3616 a VAT box the issued invoices alone do not make: no sum is shown"
@@ -104954,6 +105327,24 @@
   "vatReturnOpen": "Open the return",
   "@vatReturnOpen": {
     "description": "#3616 opens a VAT return with the documents behind each box"
+  },
+  "vatReturnTillInvoicesDiffer": "The invoices, tax included: declared {declared} · today {today} · {difference} {direction, select, more{more} other{less}} since the return.",
+  "@vatReturnTillInvoicesDiffer": {
+    "description": "Under a box of a VAT return that also holds sales at the till, when its invoices alone came to another amount when it was declared; direction is more or less",
+    "placeholders": {
+      "declared": {
+        "type": "String"
+      },
+      "today": {
+        "type": "String"
+      },
+      "difference": {
+        "type": "String"
+      },
+      "direction": {
+        "type": "String"
+      }
+    }
   },
   "vatSaved": "VAT rates saved.",
   "@vatSaved": {

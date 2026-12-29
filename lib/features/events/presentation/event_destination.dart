@@ -28,7 +28,7 @@ String? eventDestination(WorkspaceEvent event) =>
       (EventType.billingPartyLinkRequested || EventType.partyLinkRequested, _) =>
         linkAnswerDestination(event) ?? '/settings/customer-links',
       // the settings of the business, where the link is replaced
-      (EventType.whatsappLinkBroken, _) => '/workspace-settings',
+      (EventType.whatsappLinkBroken || EventType.businessRest, _) => '/workspace-settings',
       // #3855 — the suppliers, where the link is seen and changed.
       (EventType.supplierPartyLink, _) => '/money/suppliers',
       // #4690 — the teachers first when one was left, else the suppliers.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // #4367 -- the Demo shop's Saturday on the front counter, closed with its day: the till opened with 150.00, twenty
-// sales (852.39: 815.04 in cash, 37.35 by card), 12.40 of oat milk paid out of the drawer for its bill
+// sales (821.34 in cash and by card), 12.40 of oat milk paid out of the drawer for its bill
 // ([kDemoSaturdayMilkBill], seeded in demo_purchase_history_seed.dart), counted 952.14 against the 952.64 expected
 // (-0.50, a coin dropped), and the day's report. #4576 -- the morning carries the till's other cases: two baskets with
 // beans weighed at the scale, a discount above the limit a supervisor approved and one refused (that basket sold at its

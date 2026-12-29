@@ -136,7 +136,7 @@ select is((select d->>'number' || ' ' || (d->>'day') || ' ' || (d->>'close_day')
 select is((select sale_count::text || ' ' || sale_minor from public.till_sales_not_in_books_v1(pg_temp.u(101), '2027-02-01', '2027-02-28', pg_temp.u(302))), '1 119',
   'only the open day is still left out of the books');
 select is((select count(*) from public.till_sales_not_in_books_v1(pg_temp.u(101), '2026-12-01', '2027-01-31')), 0::bigint, 'the closed days are not');
-select is((select sale_count from public.till_sales_left_out_v1(pg_temp.u(101), '2026-12-01', '2027-01-31')), 4::bigint, 'the old question answers as before');
+select is((select sale_count from public.till_sales_not_in_documents_v1(pg_temp.u(101), '2026-12-01', '2027-01-31')), 4::bigint, 'and the files written from the documents hold none of them');
 
 select pg_temp.session(531, 401, 831, '2026-12-20', 0, 0);
 insert into public.counter_cash_entries(id, workspace_id, session_id, kind, amount_minor, reason, request_id) values

@@ -1,0 +1,5 @@
+{
+  "@@locale": "fr",
+  "biFinanceTillSales": "{count, plural, =0{Ventes à la caisse, hors de ce chiffre : {amount}, corrections de {corrections} déduites} one{Ventes à la caisse, hors de ce chiffre : {amount} pour 1 vente, corrections de {corrections} déduites} other{Ventes à la caisse, hors de ce chiffre : {amount} pour {count} ventes, corrections de {corrections} déduites}}",
+  "biFinanceTillReceived": "Encaissé pour des ventes à la caisse, hors de ce chiffre : {amount}. Une facture payée à la caisse est dans ce chiffre."
+}

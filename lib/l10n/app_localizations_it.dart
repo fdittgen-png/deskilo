@@ -6758,6 +6758,26 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le stesse regole del rapporto di stato dello spazio, calcolate una volta sul server.';
 
   @override
+  String biFinanceTillReceived(String amount) {
+    return 'Incassato per vendite alla cassa, non compreso in questa cifra: $amount. Una fattura pagata alla cassa è in questa cifra.';
+  }
+
+  @override
+  String biFinanceTillSales(int count, String amount, String corrections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Vendite alla cassa, non comprese in questa cifra: $amount da $count vendite, tolte correzioni per $corrections',
+      one:
+          'Vendite alla cassa, non comprese in questa cifra: $amount da 1 vendita, tolte correzioni per $corrections',
+      zero:
+          'Vendite alla cassa, non comprese in questa cifra: $amount, tolte correzioni per $corrections',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biForbidden => 'Non può leggere questa analisi in questo spazio.';
 
   @override
@@ -10826,6 +10846,222 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get businessMailSenderWhere =>
       'Invio e-mail, nelle impostazioni dell\'attività';
+
+  @override
+  String get businessRestAlready => 'Questa azienda è già a riposo.';
+
+  @override
+  String get businessRestArrived => 'È arrivata da un altro server';
+
+  @override
+  String get businessRestArrivedWhy =>
+      'Questa copia è arrivata da un altro server e non è partita. Parte quando il trasferimento è concluso, non risvegliandola.';
+
+  @override
+  String get businessRestEmpty => 'Nessuna azienda è a riposo.';
+
+  @override
+  String get businessRestLeft =>
+      'Questo deve prima finire. Poi mostri di nuovo l\'azienda.';
+
+  @override
+  String businessRestLeftCard(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pagamenti con carta alla cassa non sono conclusi',
+      one: '$count pagamento con carta alla cassa non è concluso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestLeftCompare =>
+      'Si stanno confrontando i pagamenti con il fornitore di pagamenti';
+
+  @override
+  String businessRestLeftEinvoice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture elettroniche sono consegnate e attendono risposta',
+      one: '$count fattura elettronica è consegnata e attende risposta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestLeftFetchInvoices =>
+      'Si stanno ricevendo fatture elettroniche dei fornitori';
+
+  @override
+  String businessRestLeftImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count importazioni sono in corso',
+      one: '$count importazione è in corso',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftInvoice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fatture sono in corso di invio per e-mail',
+      one: '$count fattura è in corso di invio per e-mail',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messaggi sono in viaggio verso un altro server',
+      one: '$count messaggio è in viaggio verso un altro server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestLeftPayouts =>
+      'Si stanno ricevendo gli accrediti del fornitore di pagamenti';
+
+  @override
+  String businessRestLeftPurchase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ordini di acquisto sono in corso di invio',
+      one: '$count ordine di acquisto è in corso di invio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftReminder(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count solleciti sono in corso di invio',
+      one: '$count sollecito è in corso di invio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftTill(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count casse sono aperte',
+      one: '$count cassa è aperta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftUnknown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count altre operazioni non sono concluse. Aggiorni l\'app per leggere quali',
+      one:
+          '$count altra operazione non è conclusa. Aggiorni l\'app per leggere quale',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestLocked =>
+      'Vedrà questo elenco dopo un codice della sua app di autenticazione.';
+
+  @override
+  String get businessRestLook => 'Mostra l\'azienda';
+
+  @override
+  String get businessRestMoving => 'Si trasferisce su un altro server';
+
+  @override
+  String get businessRestNoTest => 'Non ha uno spazio di prova.';
+
+  @override
+  String get businessRestNotDone =>
+      'Non è certo che sia stato fatto. Guardi l\'elenco, poi riprovi.';
+
+  @override
+  String get businessRestNotRead =>
+      'Non è stato possibile leggere l\'azienda. Riprovi.';
+
+  @override
+  String get businessRestNote => 'Nota';
+
+  @override
+  String get businessRestNoteHelp => 'La legge solo il gestore del server.';
+
+  @override
+  String get businessRestNumber => 'Numero dell\'azienda';
+
+  @override
+  String get businessRestNumberHelp =>
+      'Un proprietario lo trova nell\'app, in «Spazio di lavoro», sotto «Attività», e lo copia per lei.';
+
+  @override
+  String get businessRestNumberHint =>
+      'Il gestore del suo server lo chiede, per esempio prima di un trasferimento su un altro server.';
+
+  @override
+  String get businessRestOther => 'Un altro motivo';
+
+  @override
+  String get businessRestPut => 'Mettere a riposo';
+
+  @override
+  String get businessRestPutHint =>
+      'Tutto resta leggibile e nulla si può cambiare finché non la risveglia.';
+
+  @override
+  String get businessRestReason => 'Perché riposa?';
+
+  @override
+  String businessRestRights(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count volte qualcuno è uscito o ha fatto cancellare i dati nel frattempo, l\'ultima il $date',
+      one:
+          'Una volta qualcuno è uscito o ha fatto cancellare i dati nel frattempo, il $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestShow => 'Mostra cosa è a riposo';
+
+  @override
+  String businessRestSince(String date) {
+    return 'A riposo dal $date';
+  }
+
+  @override
+  String get businessRestTitle => 'A riposo';
+
+  @override
+  String get businessRestWake => 'Risvegliare';
+
+  @override
+  String businessRestWakeAsk(String business) {
+    return '$business riprende subito, con il suo spazio di prova: tutto si può cambiare di nuovo e ciò che attendeva viene inviato.';
+  }
+
+  @override
+  String get businessRestWithTest => 'Il suo spazio di prova riposa con lei.';
 
   @override
   String businessesSummaryBookingsToday(int bookings) {
@@ -20059,6 +20295,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Un’azienda che le fattura chiede di confermare che uno dei suoi clienti è questa azienda.';
 
   @override
+  String get eventBusinessRested =>
+      'Il gestore del server ha messo a riposo questa azienda: tutto si può leggere e nulla si può modificare finché non riprende.';
+
+  @override
+  String get eventBusinessWoken =>
+      'Questa azienda riprende: tutto si può di nuovo modificare come prima.';
+
+  @override
   String eventCommitmentVarianceLine(
     String actor,
     String amount,
@@ -20628,6 +20872,9 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get eventTypeBillingPartyLinkRequested =>
       'Richiesta di collegamento cliente';
+
+  @override
+  String get eventTypeBusinessRest => 'Azienda a riposo';
 
   @override
   String get eventTypeCommitmentVariance => 'Differenza di affitto';
@@ -25068,6 +25315,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String frEReportingDocumentUnsupportedCommercialLine(String number) {
     return '$number: una riga che questa versione non sa leggere';
+  }
+
+  @override
+  String frEReportingReceiptBusiness(String number) {
+    return '$number: uno scontrino della cassa per un’azienda; annulli la vendita alla cassa ed emetta una fattura';
+  }
+
+  @override
+  String frEReportingReceiptCustomerUnknown(String number) {
+    return '$number: uno scontrino della cassa per un cliente registrato né come azienda né come privato; lo indichi nella scheda del cliente';
   }
 
   @override
@@ -53288,6 +53545,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questa data è compresa in un periodo contabile chiuso: nulla è stato registrato. È possibile una data del periodo aperto; solo il proprietario può riaprire il periodo.';
 
   @override
+  String get refusalBusinessAtRest =>
+      'Questa azienda è a riposo. Non è andato perso nulla e nulla può essere modificato finché non riprende. Chieda al gestore del server.';
+
+  @override
   String get refusalBusinessContract =>
       'Questo contratto non può essere salvato: verificate fornitore, titolo, importo, ritmo e date.';
 
@@ -53761,6 +54022,28 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalRequestOfAnother =>
       'Questa richiesta è stata inviata da un’altra persona. Non è stato modificato nulla; la avvii di nuovo Lei.';
+
+  @override
+  String get refusalRestBusy =>
+      'Il server è occupato. Nulla è stato cambiato. Riprovi tra un momento.';
+
+  @override
+  String get refusalRestHalfDone =>
+      'Qualcosa di questa azienda è a metà e deve prima finire.';
+
+  @override
+  String get refusalRestNotAtRest => 'Questa azienda non è più a riposo.';
+
+  @override
+  String get refusalRestNote =>
+      'La nota è troppo lunga. Contiene al massimo 500 caratteri.';
+
+  @override
+  String get refusalRestReason => 'Dica perché l\'azienda riposa.';
+
+  @override
+  String get refusalRestUnknown =>
+      'Su questo server non c\'è un\'azienda con questo numero. Incolli il numero intero.';
 
   @override
   String get refusalRetentionHold =>
@@ -76937,6 +77220,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillDayNone => 'Nessuna giornata è ancora stata chiusa.';
 
   @override
+  String tillDayNotClosed(String day, String till, String amount) {
+    return '$day, $till: non chiusa. Il venduto di quel giorno, $amount, è compreso qui e non ancora nei libri.';
+  }
+
+  @override
   String get tillDayOpen => 'Chiudere la giornata';
 
   @override
@@ -77622,6 +77910,39 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillGapUnknown => 'non accettata';
+
+  @override
+  String tillInReturnCorrections(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count correzioni alla cassa, che hanno tolto $amount in totale, sono comprese qui.',
+      one:
+          '$count correzione alla cassa, che ha tolto $amount, è compresa qui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillInReturnSales(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count vendite alla cassa, $amount in totale, sono comprese qui.',
+      one: '$count vendita alla cassa, $amount in totale, è compresa qui.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillInReturnStored(String amount) {
+    return '$amount di questa dichiarazione sono stati venduti alla cassa, IVA compresa.';
+  }
+
+  @override
+  String get tillInReturnUnread =>
+      'Non è stato possibile leggere quanto la cassa apporta qui.';
 
   @override
   String tillItemsCanBeSold(int count) {
@@ -78853,6 +79174,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tillSoldTitle => 'Venduto';
+
+  @override
+  String get tillTakeIn => 'Riprenderle nella prossima dichiarazione';
+
+  @override
+  String get tillTakeInBody =>
+      'Questa dichiarazione è stata presentata senza queste vendite e resta com’è. La prossima dichiarazione le conterrà come rettifica. Lo faccia solo se non le ha dichiarate in altro modo, per esempio dai rapporti di giornata. L’operazione non si può annullare.';
+
+  @override
+  String get tillTakeInTitle =>
+      'Riprendere le vendite alla cassa nella prossima dichiarazione?';
+
+  @override
+  String get tillTakenIn =>
+      'La prossima dichiarazione conterrà le vendite alla cassa come rettifica.';
 
   @override
   String tillTaxIncluded(String amount) {
@@ -81120,11 +81456,29 @@ class AppLocalizationsIt extends AppLocalizations {
       'Documenti di questo periodo a questa aliquota';
 
   @override
+  String get vatReturnHoldsTill =>
+      'Questa casella contiene anche vendite alla cassa, che qui non hanno un documento. Sotto ci sono solo le sue fatture, quindi la loro somma non è l’importo della casella.';
+
+  @override
   String get vatReturnNotCompared =>
       'Questa casella è fatta di acquisti, di una categoria o di una rettifica: i suoi documenti non sono sommati qui.';
 
   @override
   String get vatReturnOpen => 'Apri la dichiarazione';
+
+  @override
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'more': 'in più',
+      'other': 'in meno',
+    });
+    return 'Le fatture, imposta inclusa: dichiarato $declared · oggi $today · $difference $_temp0 dalla dichiarazione.';
+  }
 
   @override
   String get vatSaved => 'Aliquote IVA salvate.';
