@@ -701,4 +701,4 @@ revoke execute on function public.period_check_till(jsonb, uuid, uuid, date, dat
 revoke execute on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) from public, anon;
 grant execute on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1493);
+select public.set_deskilo_schema_version(1495);
