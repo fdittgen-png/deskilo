@@ -37,5 +37,9 @@
   "refusalOrderDepositUnpaid": "Una factura de anticipo de este pedido sigue pendiente de pago. Registre el pago en esa factura.",
   "@refusalOrderDepositUnpaid": {
     "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
+  },
+  "refusalWriteoffPaymentWaits": "Un pago de esta factura espera su aprobación. Apruébelo o rechácelo primero; después podrá condonar el resto.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
   }
 }

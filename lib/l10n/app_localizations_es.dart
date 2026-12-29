@@ -31889,6 +31889,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'En pausa: no sale ningún recordatorio hasta que la libere';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Otro pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.';
+
+  @override
   String get invoicePageNowRefund => 'La empresa debe este reembolso';
 
   @override
@@ -42629,6 +42633,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get orderPaymentBack => 'Volver al pedido';
 
   @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid pagados, $givenUp condonados';
+  }
+
+  @override
   String get orderPaymentMethodFact =>
       'la forma de pago, que es una de las formas de la lista';
 
@@ -51547,6 +51556,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.';
 
   @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Pagada en parte, $amount condonados';
+  }
+
+  @override
   String get quoteDepositIntro =>
       'El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.';
 
@@ -55140,6 +55154,10 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Esta compra terminó sin pagarse: no hay nada de lo que desistir.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Un pago de esta factura espera su aprobación. Apruébelo o rechácelo primero; después podrá condonar el resto.';
 
   @override
   String get regionalClock => 'Reloj';

@@ -7,11 +7,17 @@
 // THIS invoice's own match; one write-off at a time; no proforma on a
 // part-paid invoice; and Details shows the settlement trail the old sheet did.
 import 'package:deskilo/core/ui/adaptive/task_choice.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
+import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
 import 'package:deskilo/features/money/domain/dunning.dart';
+import 'package:deskilo/features/money/presentation/invoice_journey.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_details_section.dart';
 import 'package:deskilo/features/money/presentation/invoicing/invoice_page_parts.dart';
+import 'package:deskilo/features/money/presentation/invoicing/invoice_story.dart';
+import 'package:deskilo/features/money/presentation/invoicing/receivables_adapter.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -73,6 +79,7 @@ Future<void> _pump(
   Receivable receivable, {
   Map<String, InvoiceMatch> matches = const {},
   bool automatic = false,
+  List<WorkspaceEvent> events = const [],
 }) async {
   _matchesNow.value = matches;
   await pumpApp(
@@ -86,6 +93,7 @@ Future<void> _pump(
     size: const Size(390, 1200),
     overrides: [
       ...standardTestOverrides(),
+      eventsProvider.overrideWith((ref) async => events),
       invoiceMatchesProvider.overrideWith((ref) async => _matchesNow.value),
       dunningRulesProvider.overrideWith(
         (ref) async => DunningRules(automatic: automatic),
@@ -277,5 +285,104 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('Owner'), findsWidgets, reason: 'issued by');
+  });
+
+  testWidgets('while a further payment waits, More offers no write-off', (tester) async {
+    WorkspaceEvent part(String invoiceId) => WorkspaceEvent(
+      id: 'part-$invoiceId',
+      workspaceId: 'ws-1',
+      type: EventType.invoicePayment,
+      action: EventAction.created,
+      actorMemberId: 'owner',
+      subjectMemberId: 'exemple',
+      payload: {'invoice_id': invoiceId, 'paid_cents': 2000, 'additional': true},
+      status: EventStatus.pending,
+      createdAt: DateTime(2026, 9, 10),
+    );
+    await _pump(
+      tester,
+      _invoice('0064'),
+      _receivable('0064', stage: ReceivableStage.partlyPaid),
+      events: [part('0064')],
+    );
+    expect(_entry('invoice-more-writeoff'), findsNothing);
+    // the payment of another invoice holds nothing here
+    await tester.pumpWidget(const SizedBox());
+    await _pump(
+      tester,
+      _invoice('0064'),
+      _receivable('0064', stage: ReceivableStage.partlyPaid),
+      events: [part('0099')],
+    );
+    expect(_entry('invoice-more-writeoff'), findsOneWidget);
+  });
+
+  testWidgets('the page says that the waiting payment holds the reminder and the write-off', (tester) async {
+    await pumpApp(
+      tester,
+      Scaffold(
+        body: InvoiceStory(
+          invoice: _invoice('0064'),
+          receivable: _receivable('0064', stage: ReceivableStage.partlyPaid, awaitingSecondApproval: true),
+          today: DateTime(2026, 10, 25),
+        ),
+      ),
+      overrides: [
+        ...standardTestOverrides(),
+        eventsProvider.overrideWith(
+          (ref) async => [
+            WorkspaceEvent(
+              id: 'part',
+              workspaceId: 'ws-1',
+              type: EventType.invoicePayment,
+              action: EventAction.created,
+              actorMemberId: 'owner',
+              subjectMemberId: 'exemple',
+              payload: const {'invoice_id': '0064', 'paid_cents': 2000, 'additional': true},
+              status: EventStatus.pending,
+              createdAt: DateTime(2026, 9, 10),
+            ),
+          ],
+        ),
+      ],
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(AppLocalizationsEn().invoicePageNowPartWaits), findsOneWidget);
+    expect(find.text(AppLocalizationsEn().invoicePageNowApproval), findsNothing);
+  });
+
+  test('a further payment that waits stops the reminder, and the page says it waits for approval', () {
+    final event = WorkspaceEvent(
+      id: 'part',
+      workspaceId: 'ws-1',
+      type: EventType.invoicePayment,
+      action: EventAction.created,
+      actorMemberId: 'owner',
+      subjectMemberId: 'exemple',
+      payload: const {'invoice_id': '0064', 'paid_cents': 2000, 'additional': 'true'},
+      status: EventStatus.pending,
+      createdAt: DateTime(2026, 9, 10),
+    );
+    final match = InvoiceMatch(
+      invoiceId: '0064',
+      paidCents: 4000,
+      resolution: MatchResolution.underAccepted.wire,
+      matchedAt: DateTime(2026, 9, 5),
+    );
+    Receivable read(List<WorkspaceEvent> events) => ReceivablesReader(
+      matches: {'0064': match},
+      reminders: const {},
+      rules: const DunningRules(),
+      now: DateTime(2026, 10, 25),
+      dayOf: (d) => DateTime(d.year, d.month, d.day),
+      eventFactsOf: (i, m) => (journey: journeyFactsOf(i, m, events), declaration: null),
+    ).read([_invoice('0064')]).single;
+    final today = DateTime(2026, 10, 25);
+    expect(reminderToShare(read(const []), ReminderMode.byHand), isTrue, reason: 'part paid and late');
+    final held = read([event]);
+    expect(reminderToShare(held, ReminderMode.byHand), isFalse);
+    expect(invoiceStatusOf(held, today).kind, InvoiceStatusKind.awaitingSecondApproval);
+    final refused = event.copyWith(status: EventStatus.rejected);
+    expect(reminderToShare(read([refused]), ReminderMode.byHand), isTrue, reason: 'refused: it is asked for again');
   });
 }

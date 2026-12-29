@@ -430,5 +430,9 @@
   "invoicePageAmountsWithSalesTax": "Amounts include sales tax",
   "@invoicePageAmountsWithSalesTax": {
     "description": "Invoice page, above the lines: the amounts shown include the sales tax of the United States"
+  },
+  "invoicePageNowPartWaits": "A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
   }
 }

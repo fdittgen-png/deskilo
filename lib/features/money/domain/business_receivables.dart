@@ -21,6 +21,7 @@ class BusinessReceivablesRow {
     required this.receivedUnmatchedCents,
     required this.awaitingCents,
     required this.refundDueCents,
+    this.refundWaitingCents = 0,
     required this.invoices,
   });
 
@@ -33,6 +34,8 @@ class BusinessReceivablesRow {
       receivedUnmatchedCents: row.integer('received_unmatched_cents'),
       awaitingCents: row.integer('awaiting_cents'),
       refundDueCents: row.integer('refund_due_cents'),
+      // a server before the one balance does not say it
+      refundWaitingCents: row.intOrNull('refund_waiting_cents') ?? 0,
       invoices: row.integer('invoices'),
     );
   }
@@ -45,6 +48,9 @@ class BusinessReceivablesRow {
 
   /// What the business owes its customers back: never part of [receivableCents].
   final int refundDueCents;
+
+  /// What of payouts to customers waits for approval: not in [refundDueCents], and never part of [receivableCents].
+  final int refundWaitingCents;
 
   /// How many invoices (and credit notes) the amounts rest on.
   final int invoices;
@@ -143,6 +149,7 @@ class ReceivableInvoiceRow {
     required this.totalCents,
     required this.stillDueCents,
     required this.awaitingCents,
+    this.refundWaitingCents = 0,
     required this.state,
   });
 
@@ -159,6 +166,7 @@ class ReceivableInvoiceRow {
       totalCents: row.integer('total_cents'),
       stillDueCents: row.integer('still_due_cents'),
       awaitingCents: row.integer('awaiting_cents'),
+      refundWaitingCents: row.intOrNull('refund_waiting_cents') ?? 0,
       state: ReceivableState.of(row.string('state')),
     );
   }
@@ -175,6 +183,9 @@ class ReceivableInvoiceRow {
   final int totalCents;
   final int stillDueCents;
   final int awaitingCents;
+
+  /// What of the payouts of a credit note waits for approval; [stillDueCents] is then only what can be paid back now.
+  final int refundWaitingCents;
   final ReceivableState? state;
 }
 

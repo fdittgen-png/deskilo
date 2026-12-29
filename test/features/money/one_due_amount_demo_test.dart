@@ -4,11 +4,14 @@
 // (`invoice_still_due_cents`, `credit_note_refund_due_cents`; pgTAP 960 holds the same figures).
 import 'package:deskilo/core/codes/dk_code.dart';
 import 'package:deskilo/core/demo/data/demo_money.dart';
+import 'package:deskilo/core/demo/data/event_repository.dart';
 import 'package:deskilo/core/demo/data/fake_business_receivables.dart';
+import 'package:deskilo/core/demo/data/money/demo_credit_note_refund.dart';
 import 'package:deskilo/core/demo/data/money/demo_customer_statement.dart';
 import 'package:deskilo/core/demo/data/money/demo_payment_apply.dart';
 import 'package:deskilo/core/demo/data/workspace_repository.dart';
 import 'package:deskilo/core/demo/demo_spaces.dart';
+import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/money/domain/business_receivables.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -259,5 +262,69 @@ void main() {
       throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dki06)),
       reason: 'settled, it takes no more',
     );
+  });
+
+  test('a credit note paid back in part stays listed with the rest, and a payout that waits is named beside it', () async {
+    final books = await _Books.open();
+    books.issue('a', 10000);
+    await books.pay('a', 10000);
+    books.issue('n', -9000, credits: 'a', day: 1);
+    demoRefundPay(books.money, books.of('n'), amountCents: 4000);
+    final receivables = FakeBusinessReceivablesRepository((_) => books.money);
+    var row = (await receivables.page('ws-1', books.of('n').currency)).rows.single;
+    expect((row.state, row.stillDueCents, row.refundWaitingCents), (ReceivableState.refundDue, 5000, 0));
+    // the whole payout waits for its approval: nothing can be paid back a second time, and the note is not gone
+    books.money.invoiceMatchesStore['n'] = books.money.invoiceMatchesStore['n']!.copyWith(paidCents: -9000, status: 'pending');
+    row = (await receivables.page('ws-1', books.of('n').currency)).rows.single;
+    expect((row.stillDueCents, row.refundWaitingCents), (0, 9000));
+    final sum = (await receivables.summary('ws-1')).rows.single;
+    expect((sum.refundDueCents, sum.refundWaitingCents, sum.receivableCents), (0, 9000, 0));
+  });
+
+  test('what was given up is asked for nowhere', () async {
+    final books = await _Books.open();
+    books.issue('a', 10000);
+    await books.pay('a', 4000, MatchResolution.underAccepted);
+    books.money.invoiceMatchesStore['a'] = books.money.invoiceMatchesStore['a']!.copyWith(writeoffAt: DateTime(2026, 9, 9));
+    final receivables = FakeBusinessReceivablesRepository((_) => books.money);
+    expect(demoInvoiceBalance(books.money, books.of('a')).givenUp, 6000);
+    expect(books.due('a'), 0);
+    expect((await receivables.summary('ws-1')).rows, isEmpty);
+    expect((await receivables.page('ws-1', books.of('a').currency)).rows, isEmpty);
+  });
+
+  test('while a further payment waits no reminder goes out and the rest cannot be given up', () async {
+    final books = await _Books.open();
+    final events = FakeEventRepository();
+    final part = WorkspaceEvent(
+      id: 'part',
+      workspaceId: 'ws-1',
+      type: EventType.invoicePayment,
+      action: EventAction.created,
+      actorMemberId: 'owner',
+      subjectMemberId: 'c',
+      payload: const {'invoice_id': 'a', 'paid_cents': 2000, 'additional': true},
+      status: EventStatus.pending,
+      createdAt: DateTime(2026, 9, 9),
+    );
+    books.issue('a', 10000);
+    await books.pay('a', 4000, MatchResolution.underAccepted);
+    final first = books.money.invoiceMatchesStore['a']!;
+    books.money.invoiceMatchPaymentsStore['a'] = [first, first.copyWith(paidCents: 2000, status: 'pending')];
+    events.events.add(part);
+    final balance = demoInvoiceBalance(books.money, books.of('a'));
+    expect((balance.paid, balance.waiting, balance.toCollect), (4000, 2000, 4000));
+    await expectLater(books.money.invoiceCommands.remindInvoice('a'), throwsStateError);
+    await expectLater(
+      events.requestInvoiceWriteoff('a'),
+      throwsA(isA<PostgrestException>().having((e) => e.code, 'code', DkCode.dki17)),
+    );
+    // refused: it is asked for again, and the rest may be given up
+    books.money.invoiceMatchPaymentsStore['a'] = [first];
+    events.events
+      ..clear()
+      ..add(part.copyWith(status: EventStatus.rejected));
+    await books.money.invoiceCommands.remindInvoice('a');
+    expect(await events.requestInvoiceWriteoff('a'), isNotEmpty);
   });
 }

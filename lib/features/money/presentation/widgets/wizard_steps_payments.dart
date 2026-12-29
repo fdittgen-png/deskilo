@@ -197,6 +197,8 @@ class WizardCloseStep extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // which payments wait; with the feed unread every write-off is offered, and the server refuses with the same words
+    final events = ref.watch(eventsProvider).value ?? const <WorkspaceEvent>[];
     final payBacks = ref.watch(payBackReadProvider);
     final l10n = context.l10n;
     final plan = wiz.close;
@@ -234,14 +236,20 @@ class WizardCloseStep extends ConsumerWidget {
               child: ListTile(
                 leading: const Icon(Icons.rule_outlined),
                 title: Text(invoice.memberName),
-                subtitle: Text(invoiceLine(wiz, invoice)),
+                subtitle: Text(
+                  invoicePartWaits(invoice.id, events)
+                      ? l10n.refusalWriteoffPaymentWaits
+                      : invoiceLine(wiz, invoice),
+                ),
                 trailing: FilledButton.tonal(
                   key: ValueKey('wizard-writeoff-${invoice.id}'),
-                  onPressed: () async {
-                    await requestInvoiceWriteoffDialog(context, ref, invoice);
-                    controller
-                        .bump((t) => t.copyWith(writeoffs: t.writeoffs + 1));
-                  },
+                  onPressed: invoicePartWaits(invoice.id, events)
+                      ? null
+                      : () async {
+                          await requestInvoiceWriteoffDialog(context, ref, invoice);
+                          controller
+                              .bump((t) => t.copyWith(writeoffs: t.writeoffs + 1));
+                        },
                   child: Text(l10n.wizardWriteoff),
                 ),
               ),

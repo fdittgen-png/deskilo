@@ -211,14 +211,20 @@ DemoInvoiceBalance demoInvoiceBalance(DemoMoney m, Invoice document) {
   final counts = !document.isVoided && document.settledByInvoiceId == null;
   if (document.totalCents < 0) {
     final waits = counts && match != null && match.pending && match.settles == MatchResolution.refunded;
+    final first = waits ? match.paidCents.abs() : 0;
+    // the first payout waits as the match too, and is off what is due already; every further one is its part alone
+    final parts = (counts ? m.creditNoteRefundsStore[document.id] ?? const <CreditNoteRefund>[] : const <CreditNoteRefund>[])
+        .where((p) => p.pending)
+        .fold(0, (sum, p) => sum + p.amountCents);
+    final further = max(0, parts - first);
     return (
       total: 0,
       paid: 0,
       givenUp: 0,
       waiting: 0,
       toCollect: 0,
-      toPayBack: demoRefundDue(m, document),
-      payoutWaiting: waits ? match.paidCents.abs() : 0,
+      toPayBack: max(0, demoRefundDue(m, document) - further),
+      payoutWaiting: first + further,
     );
   }
   final credited = _creditNotesOf(m, document).fold(0, (sum, c) => sum - c.totalCents);

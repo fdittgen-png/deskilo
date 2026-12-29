@@ -31936,6 +31936,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sospesa: nessun sollecito parte finché non la libera';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Un altro pagamento attende l\'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.';
+
+  @override
   String get invoicePageNowRefund => 'L’attività deve questo rimborso';
 
   @override
@@ -42708,6 +42712,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderPaymentBack => 'Torna all\'ordine';
 
   @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid pagati, $givenUp abbuonati';
+  }
+
+  @override
   String get orderPaymentMethodFact =>
       'il metodo di pagamento, che è uno dei metodi dell\'elenco';
 
@@ -51640,6 +51649,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.';
 
   @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Pagata in parte, $amount abbuonati';
+  }
+
+  @override
   String get quoteDepositIntro =>
       'L\'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.';
 
@@ -55231,6 +55245,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Questo acquisto è terminato senza pagamento: non c’è nulla da cui recedere.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Un pagamento di questa fattura attende l\'approvazione. Lo approvi o lo rifiuti prima, poi potrà abbuonare il resto.';
 
   @override
   String get regionalClock => 'Orologio';

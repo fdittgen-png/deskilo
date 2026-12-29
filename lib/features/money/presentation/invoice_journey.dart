@@ -113,6 +113,9 @@ typedef InvoiceJourneyFacts = ({
   /// Whether a write-off of the remainder is pending its quorum.
   bool writeoffPending,
 
+  /// Whether a further payment of the invoice, beside its first one, waits for its approval: the reminder is held for it.
+  bool partWaiting,
+
   /// #4892 — the documents the invoice's credit notes are read from (#4558):
   /// what they credited is no longer owed, nor reminded.
   Iterable<Invoice> credits,
@@ -121,6 +124,16 @@ typedef InvoiceJourneyFacts = ({
   Map<String, InvoiceMatch> matches,
 });
 
+/// Whether a further payment of invoice [invoiceId] waits for its approval among [events]. The first one waits as the
+/// match of the invoice itself.
+bool invoicePartWaits(String invoiceId, Iterable<WorkspaceEvent> events) => events.any(
+  (e) =>
+      e.type == EventType.invoicePayment &&
+      e.isPending &&
+      e.payload['invoice_id'] == invoiceId &&
+      '${e.payload['additional']}' == 'true',
+);
+
 /// The facts of an invoice no payment event mentions.
 const InvoiceJourneyFacts noJourneyFacts = (
   declaredCents: 0,
@@ -128,6 +141,7 @@ const InvoiceJourneyFacts noJourneyFacts = (
   memberHasLogin: true,
   registeredCents: 0,
   writeoffPending: false,
+  partWaiting: false,
   credits: <Invoice>[],
   matches: <String, InvoiceMatch>{},
 );
@@ -144,6 +158,7 @@ InvoiceJourneyFacts withCredits(
   memberHasLogin: facts.memberHasLogin,
   registeredCents: facts.registeredCents,
   writeoffPending: facts.writeoffPending,
+  partWaiting: facts.partWaiting,
   credits: all,
   matches: matches,
 );
@@ -170,6 +185,7 @@ InvoiceJourneyFacts journeyFactsOf(
           match.writeoffAt == null
       ? match.matchedAt
       : invoice.issuedAt;
+  final partWaiting = invoicePartWaits(invoice.id, events);
   for (final event in events) {
     if (event.type == EventType.invoiceWriteoff) {
       if (event.isPending &&
@@ -203,6 +219,7 @@ InvoiceJourneyFacts journeyFactsOf(
     memberHasLogin: memberHasLogin,
     registeredCents: registered,
     writeoffPending: writeoffPending,
+    partWaiting: partWaiting,
     credits: const <Invoice>[],
     matches: const {},
   );
@@ -391,6 +408,8 @@ class InvoiceJourney {
     InvoiceLifecycle lifecycle,
     InvoiceJourneyFacts facts,
   ) {
+    // it is decided before anything else is asked for: the server holds the reminder and refuses to give up the rest
+    if (facts.partWaiting) return InvoiceMove.validatorsDecideMatch;
     if (lifecycle == InvoiceLifecycle.partiallyPaid && facts.writeoffPending) {
       return InvoiceMove.validatorsDecideWriteoff;
     }

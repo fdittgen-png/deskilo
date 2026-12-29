@@ -229,8 +229,11 @@ class OrderStanding {
   /// Whether the order delivers goods, so that something is said of them.
   bool get movesGoods => ordered != null;
 
-  /// Whether nothing is left to do: all delivered and the invoice paid.
-  bool get done => allDelivered && invoice != null && payment.state == OrderPaymentState.paid;
+  /// Whether nothing is left to do: all delivered, and the invoice paid or its rest given up.
+  bool get done =>
+      allDelivered &&
+      invoice != null &&
+      (payment.state == OrderPaymentState.paid || payment.state == OrderPaymentState.givenUp);
 }
 
 /// Where [order] stands, from the server's own figures; null when there is nothing to say of it: it is not confirmed, was

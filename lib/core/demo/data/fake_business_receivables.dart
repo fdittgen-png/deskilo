@@ -9,7 +9,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../../features/money/domain/business_receivables.dart';
 import '../../../features/workspace/domain/workspace_permission.dart';
 import 'demo_money.dart';
-import 'money/demo_payment_apply.dart' show demoRefundDue, demoStillDue;
+import 'money/demo_payment_apply.dart' show demoInvoiceBalance;
 
 class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository {
   const FakeBusinessReceivablesRepository(this._moneyOf);
@@ -33,20 +33,22 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
   @override
   Future<BusinessReceivables> summary(String workspaceId) async {
     final money = _readable(workspaceId);
-    final byCurrency = <String, ({int collect, int declared, int refund, int n})>{};
+    final byCurrency = <String, ({int collect, int declared, int refund, int waits, int n})>{};
     final claimed = _claimedInvoiceIds(money);
     for (final Invoice i in money.invoices) {
       if (i.isVoided || i.settledByInvoiceId != null) continue;
       final cents = _openCents(money, i);
-      if (cents <= 0) continue;
-      final was = byCurrency[i.currency] ?? (collect: 0, declared: 0, refund: 0, n: 0);
+      final back = demoInvoiceBalance(money, i).payoutWaiting;
+      if (cents <= 0 && back <= 0) continue;
+      final was = byCurrency[i.currency] ?? (collect: 0, declared: 0, refund: 0, waits: 0, n: 0);
       final isClaimed = i.totalCents >= 0 && claimed.contains(i.id);
       byCurrency[i.currency] = i.totalCents < 0
-          ? (collect: was.collect, declared: was.declared, refund: was.refund + cents, n: was.n + 1)
+          ? (collect: was.collect, declared: was.declared, refund: was.refund + cents, waits: was.waits + back, n: was.n + 1)
           : (
               collect: was.collect + (isClaimed ? 0 : cents),
               declared: was.declared + (isClaimed ? cents : 0),
               refund: was.refund,
+              waits: was.waits,
               n: was.n + 1,
             );
     }
@@ -61,19 +63,19 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
             receivedUnmatchedCents: 0,
             awaitingCents: 0,
             refundDueCents: e.value.refund,
+            refundWaitingCents: e.value.waits,
             invoices: e.value.n,
           ),
       ],
     );
   }
 
-  /// What is still due on invoice [i], or to be paid back on a credit note no payout stands for: the figures a payment
-  /// and a payout are measured against.
-  static int _openCents(DemoMoney money, Invoice i) => i.totalCents >= 0
-      ? demoStillDue(money, i)
-      : money.invoiceMatchesStore.containsKey(i.id)
-      ? 0
-      : demoRefundDue(money, i);
+  /// What may still be collected on invoice [i], or be paid back now on a credit note: the figures a payment and a payout
+  /// are measured against.
+  static int _openCents(DemoMoney money, Invoice i) {
+    final balance = demoInvoiceBalance(money, i);
+    return i.totalCents >= 0 ? balance.toCollect : balance.toPayBack;
+  }
 
   /// The invoices a payment declared and not withdrawn names: the server buckets
   /// them as declared, not to collect (0830).
@@ -100,7 +102,8 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
       }
       final credit = i.totalCents < 0;
       final cents = _openCents(money, i);
-      if (cents <= 0) continue;
+      final back = demoInvoiceBalance(money, i).payoutWaiting;
+      if (cents <= 0 && back <= 0) continue;
       final rowState = credit
           ? ReceivableState.refundDue
           : claimed.contains(i.id)
@@ -119,6 +122,7 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
           totalCents: i.totalCents,
           stillDueCents: cents,
           awaitingCents: 0,
+          refundWaitingCents: back,
           state: rowState,
         ),
       );

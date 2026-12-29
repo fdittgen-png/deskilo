@@ -217,7 +217,8 @@ class DemoInvoiceCommands implements InvoiceCommands {
     }
     final match = _m.invoiceMatchesStore[invoiceId];
     final due = invoiceBalanceOf(invoice, match, all: _m.invoices, matches: _m.invoiceMatchesStore).remainingCents;
-    if (due <= 0 || match?.pending == true) {
+    // any payment that waits holds the whole reminder, a further part as much as the first
+    if (due <= 0 || demoInvoiceBalance(_m, invoice).waiting > 0) {
       throw StateError('no collectible balance');
     }
     final history = _m.invoiceReminders.putIfAbsent(invoiceId, () => []);

@@ -16126,6 +16126,10 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "Eine weitere Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
   "invoicePageNowRefund": "Der Betrieb schuldet diese Erstattung",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -21823,6 +21827,18 @@
   "orderPageTitle": "Auftrag {number}",
   "orderPaymentAlreadySent": "Die Antwort auf die zuerst gesendete Zahlung ging verloren, sie kann schon erfasst sein. Jetzt wurde nichts weiter erfasst. Gehen Sie zum Auftrag zurück und sehen Sie seine Zahlungen an, bevor Sie eine weitere erfassen.",
   "orderPaymentBack": "Zurück zum Auftrag",
+  "orderPaymentGivenUp": "{paid} bezahlt, {givenUp} erlassen",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
   "orderPaymentMethodFact": "die Zahlungsart, die eine der Zahlungsarten der Liste ist",
   "orderPaymentMethodField": "Zahlungsart",
   "orderPaymentMethodFromCustomer": "Die übliche Zahlungsart des Kunden. Ein neuer Auftrag übernimmt sie, außer Sie wählen eine andere.",
@@ -25764,6 +25780,15 @@
   "quoteDepositByShare": "Ein Anteil",
   "quoteDepositCredited": "Davon wurden {amount} gutgeschrieben.",
   "quoteDepositDiffers": "Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.",
+  "quoteDepositGivenUp": "Teilweise bezahlt, {amount} erlassen",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.",
   "quoteDepositInvoiceRest": "Den Rest berechnen",
   "quoteDepositPaid": "Bezahlt.",
@@ -26856,6 +26881,10 @@
   },
   "refusalWithdrawClosed": "Der letzte Tag, hier eine Mitteilung zu diesem Kauf zu senden, ist vorbei.",
   "refusalWithdrawEnded": "Dieser Kauf endete unbezahlt: Es gibt nichts zu widerrufen.",
+  "refusalWriteoffPaymentWaits": "Eine Zahlung zu dieser Rechnung wartet auf ihre Freigabe. Geben Sie sie zuerst frei oder lehnen Sie sie ab, dann können Sie den Rest erlassen.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
+  },
   "regionalClock": "Uhr",
   "@regionalClock": {
     "description": "#711 - globalization"

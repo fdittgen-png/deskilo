@@ -101,6 +101,7 @@ abstract final class DkCode {
   static const dki14 = 'DKI14';
   static const dki15 = 'DKI15';
   static const dki16 = 'DKI16';
+  static const dki17 = 'DKI17';
   static const dkj01 = 'DKJ01';
   static const dkj02 = 'DKJ02';
   static const dkj03 = 'DKJ03';
@@ -330,24 +331,24 @@ abstract final class DkCode {
     dkg20, dkg21, dkg22, dkg23, dkg24, dkg25, dkg26, dkg27, dkg28, dkg29, dkg30, dkg31,
     dkg32, dkg33, dkgzz, dkh01, dkh02, dkh03, dkh04, dkh05, dki01, dki02, dki03, dki04,
     dki05, dki06, dki07, dki08, dki09, dki10, dki11, dki12, dki13, dki14, dki15, dki16,
-    dkj01, dkj02, dkj03, dkj04, dkj05, dkj06, dkj07, dkj08, dkj09, dkj10, dkj11, dkj12,
-    dkj13, dkk01, dkk02, dkk03, dkk04, dkk05, dkk06, dkk07, dkk08, dkk09, dkk10, dkk11,
-    dkk12, dkk13, dkk15, dkk16, dkk17, dkk18, dkk19, dkk20, dkk21, dkk22, dkk23, dkk25,
-    dkk26, dkk27, dkk28, dkk29, dkk30, dkk31, dkk32, dkk33, dkk34, dkk35, dkk36, dkk37,
-    dkk38, dkk39, dkk40, dkk41, dkk42, dkk43, dkk44, dkk45, dkk46, dkk47, dkk48, dkl01,
-    dkl02, dkl03, dkl04, dkl05, dkl06, dkl07, dkl08, dkl09, dkl10, dkl11, dkl12, dkl13,
-    dkl14, dkl15, dkl16, dkl17, dkl18, dkl19, dkl20, dkl21, dkl22, dkl23, dkl24, dkm01,
-    dkn01, dkn02, dkn03, dkn04, dko01, dko02, dko03, dko04, dko05, dko06, dko07, dko08,
-    dko09, dko10, dko11, dko12, dko13, dko14, dko15, dko16, dko17, dko18, dko19, dkp01,
-    dkp02, dkp03, dkp04, dkp05, dkp06, dkp07, dkp08, dkq01, dkq02, dkq03, dkq04, dkq05,
-    dkq06, dkq07, dkq08, dkq09, dkq10, dkq11, dkq12, dkq13, dkq14, dkq15, dkq16, dkq17,
-    dkq18, dkq19, dkq20, dkq21, dkq22, dkq23, dkq24, dkq25, dkr01, dkr02, dkr03, dkr04,
-    dkr05, dkr06, dkr07, dkr08, dkr09, dkr10, dkr11, dkr12, dkr13, dkr14, dkr15, dkr16,
-    dkr17, dkr18, dkr19, dkr20, dkr21, dkr22, dkr23, dkr24, dkr25, dkr26, dkr27, dks01,
-    dks02, dkt01, dku01, dku02, dku03, dku04, dku05, dku06, dku07, dku08, dku09, dku10,
-    dku11, dku12, dku13, dku14, dku15, dku16, dku17, dku18, dku19, dku20, dku21, dku22,
-    dku23, dku24, dku25, dkv01, dkv02, dkv03, dkv04, dkw01, dkx01, dkx02, dkx03, dkx04,
-    dkx05, dkx06, dkx07, dkx08, dkx09, dkx10, dkx11, dkx12, dkx13, dkx14, dky01, dky02,
-    dky03, dkz01,
+    dki17, dkj01, dkj02, dkj03, dkj04, dkj05, dkj06, dkj07, dkj08, dkj09, dkj10, dkj11,
+    dkj12, dkj13, dkk01, dkk02, dkk03, dkk04, dkk05, dkk06, dkk07, dkk08, dkk09, dkk10,
+    dkk11, dkk12, dkk13, dkk15, dkk16, dkk17, dkk18, dkk19, dkk20, dkk21, dkk22, dkk23,
+    dkk25, dkk26, dkk27, dkk28, dkk29, dkk30, dkk31, dkk32, dkk33, dkk34, dkk35, dkk36,
+    dkk37, dkk38, dkk39, dkk40, dkk41, dkk42, dkk43, dkk44, dkk45, dkk46, dkk47, dkk48,
+    dkl01, dkl02, dkl03, dkl04, dkl05, dkl06, dkl07, dkl08, dkl09, dkl10, dkl11, dkl12,
+    dkl13, dkl14, dkl15, dkl16, dkl17, dkl18, dkl19, dkl20, dkl21, dkl22, dkl23, dkl24,
+    dkm01, dkn01, dkn02, dkn03, dkn04, dko01, dko02, dko03, dko04, dko05, dko06, dko07,
+    dko08, dko09, dko10, dko11, dko12, dko13, dko14, dko15, dko16, dko17, dko18, dko19,
+    dkp01, dkp02, dkp03, dkp04, dkp05, dkp06, dkp07, dkp08, dkq01, dkq02, dkq03, dkq04,
+    dkq05, dkq06, dkq07, dkq08, dkq09, dkq10, dkq11, dkq12, dkq13, dkq14, dkq15, dkq16,
+    dkq17, dkq18, dkq19, dkq20, dkq21, dkq22, dkq23, dkq24, dkq25, dkr01, dkr02, dkr03,
+    dkr04, dkr05, dkr06, dkr07, dkr08, dkr09, dkr10, dkr11, dkr12, dkr13, dkr14, dkr15,
+    dkr16, dkr17, dkr18, dkr19, dkr20, dkr21, dkr22, dkr23, dkr24, dkr25, dkr26, dkr27,
+    dks01, dks02, dkt01, dku01, dku02, dku03, dku04, dku05, dku06, dku07, dku08, dku09,
+    dku10, dku11, dku12, dku13, dku14, dku15, dku16, dku17, dku18, dku19, dku20, dku21,
+    dku22, dku23, dku24, dku25, dkv01, dkv02, dkv03, dkv04, dkw01, dkx01, dkx02, dkx03,
+    dkx04, dkx05, dkx06, dkx07, dkx08, dkx09, dkx10, dkx11, dkx12, dkx13, dkx14, dky01,
+    dky02, dky03, dkz01,
   };
 }

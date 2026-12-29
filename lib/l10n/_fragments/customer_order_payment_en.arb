@@ -93,5 +93,26 @@
   "orderAdvanceHint": "Once it is confirmed, this payment is a credit on the customer's account, and you assign it to the invoice later.",
   "@orderAdvanceHint": {
     "description": "at the top of the form that records a payment received before the order is invoiced"
+  },
+  "orderPaymentGivenUp": "{paid} paid, {givenUp} given up",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositGivenUp": "Paid in part, {amount} given up",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
   }
 }

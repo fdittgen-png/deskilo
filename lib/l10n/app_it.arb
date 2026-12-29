@@ -16126,6 +16126,10 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "Un altro pagamento attende l'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
   "invoicePageNowRefund": "L’attività deve questo rimborso",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -21823,6 +21827,18 @@
   "orderPageTitle": "Ordine {number}",
   "orderPaymentAlreadySent": "La risposta al primo pagamento inviato è andata persa, e potrebbe essere già registrato. Ora non è stato registrato altro. Torni all'ordine e guardi i suoi pagamenti prima di registrarne un altro.",
   "orderPaymentBack": "Torna all'ordine",
+  "orderPaymentGivenUp": "{paid} pagati, {givenUp} abbuonati",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
   "orderPaymentMethodFact": "il metodo di pagamento, che è uno dei metodi dell'elenco",
   "orderPaymentMethodField": "Metodo di pagamento",
   "orderPaymentMethodFromCustomer": "Il metodo abituale del cliente. Un nuovo ordine lo prende, salvo che ne scegliate un altro.",
@@ -25764,6 +25780,15 @@
   "quoteDepositByShare": "Una percentuale",
   "quoteDepositCredited": "{amount} sono stati accreditati.",
   "quoteDepositDiffers": "Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.",
+  "quoteDepositGivenUp": "Pagata in parte, {amount} abbuonati",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "L'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.",
   "quoteDepositInvoiceRest": "Fatturare il resto",
   "quoteDepositPaid": "Pagato.",
@@ -26856,6 +26881,10 @@
   },
   "refusalWithdrawClosed": "L’ultimo giorno per inviare qui un avviso per questo acquisto è passato.",
   "refusalWithdrawEnded": "Questo acquisto è terminato senza pagamento: non c’è nulla da cui recedere.",
+  "refusalWriteoffPaymentWaits": "Un pagamento di questa fattura attende l'approvazione. Lo approvi o lo rifiuti prima, poi potrà abbuonare il resto.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
+  },
   "regionalClock": "Orologio",
   "@regionalClock": {
     "description": "#711 - globalization"

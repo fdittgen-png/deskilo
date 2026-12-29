@@ -41865,6 +41865,10 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
   "invoicePageNowRefund": "The business owes this refund",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -56453,6 +56457,18 @@
   "@orderPaymentBack": {
     "description": "Button in the form of an order payment: closes it and shows the order again"
   },
+  "orderPaymentGivenUp": "{paid} paid, {givenUp} given up",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
   "orderPaymentMethodFact": "the payment method, which is one of the methods of the list",
   "@orderPaymentMethodFact": {
     "description": "what an order refused for its payment method lacks, inside the sentence that says the order is not complete"
@@ -68228,6 +68244,15 @@
   "@quoteDepositDiffers": {
     "description": "deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote"
   },
+  "quoteDepositGivenUp": "Paid in part, {amount} given up",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.",
   "@quoteDepositIntro": {
     "description": "deposit on a quote: what the form of a deposit says first"
@@ -72365,6 +72390,10 @@
   "refusalWithdrawEnded": "This purchase ended unpaid: there is nothing to withdraw from.",
   "@refusalWithdrawEnded": {
     "description": "Withdrawing from a pass bought online: refusalWithdrawEnded"
+  },
+  "refusalWriteoffPaymentWaits": "A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
   },
   "regionalClock": "Clock",
   "@regionalClock": {

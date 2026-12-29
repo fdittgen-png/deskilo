@@ -21,7 +21,7 @@ import '../../providers/invoice_mail_providers.dart';
 import '../../providers/money_providers.dart';
 import '../../providers/money_workspace_seam.dart';
 import '../dunning_hold_actions.dart';
-import 'invoice_page_parts.dart';
+import 'invoice_write_off_offer.dart';
 
 /// A story line with the day it is placed by; no day for one that has none.
 typedef _Dated = ({String text, DateTime? on});
@@ -160,13 +160,14 @@ class InvoiceStory extends ConsumerWidget {
     }
     return Story(
       lines: [for (final line in lines) (text: line.text, when: day(line.on))],
-      now: _nowOf(l, day),
+      now: _nowOf(l, day, partWaits: furtherPaymentWaits(ref, invoice)),
     );
   }
 
   /// What is awaited and its day: today for what waits now, the due day for a
-  /// payment not due yet. Null when the story has ended.
-  StoryLine? _nowOf(AppLocalizations l, String Function(DateTime?) day) {
+  /// payment not due yet. Null when the story has ended. With [partWaits] a further payment waits, which holds the
+  /// reminders and the write-off.
+  StoryLine? _nowOf(AppLocalizations l, String Function(DateTime?) day, {required bool partWaits}) {
     final r = receivable;
     StoryLine waits(String text) => (text: text, when: l.invoicePageToday);
     if (r.stage == ReceivableStage.refundOwed) {
@@ -179,7 +180,7 @@ class InvoiceStory extends ConsumerWidget {
     if (!r.isOutstanding) return null;
     if (r.eInvoiceRejected) return waits(l.invoicePageNowRejected);
     if (r.paymentDeclared) return waits(l.invoicePageNowDeclared);
-    if (r.awaitingSecondApproval) return waits(l.invoicePageNowApproval);
+    if (r.awaitingSecondApproval) return waits(partWaits ? l.invoicePageNowPartWaits : l.invoicePageNowApproval);
     if (r.paymentToMatch) return waits(l.invoicePageNowToMatch);
     if (r.awaitingCustomerConfirmation) return waits(l.invoicePageNowCustomer);
     if (r.onHold) {

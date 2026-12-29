@@ -98,7 +98,7 @@ class QuoteDepositHold extends ConsumerWidget {
       QuoteDepositState.partly => l10n.depositHoldPartly(deposit.number, due),
       QuoteDepositState.awaitingApproval => l10n.depositHoldAwaiting(deposit.number),
       // paid between the check and this reading, or a word of a newer server
-      QuoteDepositState.paid || QuoteDepositState.unknown => l10n.depositHoldCheckAgain(deposit.number),
+      QuoteDepositState.paid || QuoteDepositState.givenUp || QuoteDepositState.unknown => l10n.depositHoldCheckAgain(deposit.number),
     };
   }
 

@@ -74,6 +74,7 @@ String? orderStandingText(BuildContext context, CustomerOrder o, {required bool 
     OrderPaymentState.paid => '$number · ${l10n.invoicingStatusPaidUndated}',
     OrderPaymentState.voided => '$number · ${l10n.orderPaymentVoid}',
     OrderPaymentState.credited => '$number · ${l10n.invoicingStatusCredited}',
+    OrderPaymentState.givenUp => '$number · ${_paidAndGivenUp(context, o)}',
     OrderPaymentState.none => number,
   };
   return [?goods, money].join(' · ');
@@ -126,9 +127,18 @@ String orderStepLabel(AppLocalizations l10n, CustomerOrder order, SalesStep step
     };
 
 /// What is open on the invoice of [o], in the order's currency, which is its invoice's.
-String _openAmount(BuildContext context, CustomerOrder o) => personalFormatOf(context)
+String _openAmount(BuildContext context, CustomerOrder o) => _amountOf(context, o, o.payment.openMinor);
+
+/// [minor] as money of the order [o], in the format of the person who reads.
+String _amountOf(BuildContext context, CustomerOrder o, int minor) => personalFormatOf(context)
     .moneyNamed(o.shown?.currency ?? appFormatOf(context).currencyCode)
-    .formatMinor(o.payment.openMinor);
+    .formatMinor(minor);
+
+/// What of the invoice of [o] was paid and what was given up, side by side: one of them alone would read as the whole.
+String _paidAndGivenUp(BuildContext context, CustomerOrder o) => context.l10n.orderPaymentGivenUp(
+  _amountOf(context, o, o.payment.paidMinor),
+  _amountOf(context, o, o.payment.givenUpMinor),
+);
 
 /// The state of the payment of [o]'s invoice as a chip, in the words and tones
 /// the invoices use for the same meaning; null while the order has no invoice:
@@ -143,6 +153,7 @@ StatusChip? orderPaymentChip(BuildContext context, CustomerOrder o, {Key? key}) 
     OrderPaymentState.paid => (l10n.invoicingStatusPaidUndated, InvoiceStatusKind.paid),
     OrderPaymentState.voided => (l10n.orderPaymentVoid, InvoiceStatusKind.cancelled),
     OrderPaymentState.credited => (l10n.invoicingStatusCredited, InvoiceStatusKind.credited),
+    OrderPaymentState.givenUp => (_paidAndGivenUp(context, o), InvoiceStatusKind.settledWithCredit),
   };
   return label == null ? null : StatusChip(key: key, label: label, tone: statusToneOf(kind));
 }

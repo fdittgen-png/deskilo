@@ -32028,6 +32028,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Suspendue : aucune relance ne part tant que vous ne la libérez pas';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Un autre paiement attend sa validation. Tant qu\'il n\'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné.';
+
+  @override
   String get invoicePageNowRefund => 'L’entreprise doit ce remboursement';
 
   @override
@@ -42817,6 +42821,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderPaymentBack => 'Revenir à la commande';
 
   @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid payés, $givenUp abandonnés';
+  }
+
+  @override
   String get orderPaymentMethodFact =>
       'le moyen de paiement, qui est l\'un des moyens de la liste';
 
@@ -51782,6 +51791,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les taux de TVA ont changé depuis l\'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l\'émettre.';
 
   @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Payée en partie, $amount abandonnés';
+  }
+
+  @override
   String get quoteDepositIntro =>
       'L\'acompte fait l\'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n\'est émis avant votre confirmation.';
 
@@ -55384,6 +55398,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Cet achat a pris fin sans paiement : il n’y a rien à rétracter.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Un paiement de cette facture attend sa validation. Validez-le ou refusez-le d\'abord, vous pourrez ensuite abandonner le reste.';
 
   @override
   String get regionalClock => 'Horloge';

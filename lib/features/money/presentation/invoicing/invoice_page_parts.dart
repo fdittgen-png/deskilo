@@ -34,6 +34,7 @@ import '../widgets/linked_invoice_standing.dart' show linkedSendEntries;
 import 'credit_notes_off_seam.dart';
 import 'invoice_credit_note_sheet.dart';
 import 'invoice_original_line.dart';
+import 'invoice_write_off_offer.dart';
 import 'invoicing_words.dart';
 
 /// The invoice's existing actions, run with the page's context.
@@ -264,13 +265,6 @@ class InvoicePdfCard extends ConsumerWidget {
   }
 }
 
-/// A write-off is offered on a part-paid invoice while none already waits for
-/// its approval (one at a time).
-bool invoiceWriteOffOffered(Receivable? r) =>
-    r != null &&
-    r.stage == ReceivableStage.partlyPaid &&
-    !r.awaitingSecondApproval;
-
 /// The proforma asks for the whole total: only while nothing is paid and no
 /// payment is on its way.
 bool _proformaOffered(Receivable? r) =>
@@ -363,7 +357,8 @@ class InvoiceMoreMenu extends ConsumerWidget {
     if (!(r?.isOutstanding ?? false)) return const [];
     return [
       ('invoice-more-reminders', l.invoicePageMoreReminders, null),
-      if (invoice.totalCents > 0)
+      // the server holds the reminder while a further payment waits, and the page's line says so
+      if (invoice.totalCents > 0 && !furtherPaymentWaits(ref, invoice))
         (
           'invoice-more-remind',
           l.invoicePageMoreRemind,
@@ -442,12 +437,7 @@ class InvoiceMoreMenu extends ConsumerWidget {
           _run(context, ref, sheet.InvoiceAction.markErroneous),
         ),
       ],
-      if (invoiceWriteOffOffered(r))
-        (
-          'invoice-more-writeoff',
-          l.invoicePageMoreWriteOff,
-          () => requestInvoiceWriteoffDialog(context, ref, invoice),
-        ),
+      ...writeOffEntries(context, ref, invoice, r),
     ];
   }
 

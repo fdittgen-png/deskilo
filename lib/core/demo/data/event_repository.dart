@@ -692,6 +692,17 @@ class FakeEventRepository implements EventRepository {
     String invoiceId, {
     String reason = '',
   }) async {
+    // the rest is given up only once every payment of the invoice is decided, as the server refuses it
+    final waiting = events
+        .where((e) => e.type == EventType.invoicePayment && e.isPending && e.payload['invoice_id'] == invoiceId)
+        .fold<int>(0, (sum, e) => sum + (e.payload['paid_cents'] as int? ?? 0));
+    if (waiting > 0) {
+      throw PostgrestException(
+        message: 'a payment of this invoice waits for approval',
+        code: DkCode.dki17,
+        details: '{"waiting_cents": $waiting}',
+      );
+    }
     final event = WorkspaceEvent(
       id: 'writeoff-${_nextEventId++}',
       workspaceId: workspaceId,

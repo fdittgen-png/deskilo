@@ -15,5 +15,26 @@
   "orderAssignAdvance": "{amount} dieser Rechnung zuordnen",
   "orderAdvanceTooHigh": "Die Zahlungen eines Auftrags übersteigen nie seine Summe. {amount} können noch erfasst werden.",
   "orderAdvanceVatHint": "Auf dieses Geld kann Umsatzsteuer fällig werden, sobald es eingeht. Die App erstellt in Ihrem Land keinen Beleg dafür. Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen.",
-  "orderAdvanceHint": "Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen."
+  "orderAdvanceHint": "Sobald sie bestätigt ist, ist diese Zahlung ein Guthaben auf dem Konto des Kunden, das Sie später der Rechnung zuordnen.",
+  "orderPaymentGivenUp": "{paid} bezahlt, {givenUp} erlassen",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositGivenUp": "Teilweise bezahlt, {amount} erlassen",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

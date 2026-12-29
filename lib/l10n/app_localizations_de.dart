@@ -32004,6 +32004,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Angehalten: keine Mahnung geht hinaus, bis Sie sie freigeben';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Eine weitere Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
+
+  @override
   String get invoicePageNowRefund => 'Der Betrieb schuldet diese Erstattung';
 
   @override
@@ -42772,6 +42776,11 @@ class AppLocalizationsDe extends AppLocalizations {
   String get orderPaymentBack => 'Zurück zum Auftrag';
 
   @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid bezahlt, $givenUp erlassen';
+  }
+
+  @override
   String get orderPaymentMethodFact =>
       'die Zahlungsart, die eine der Zahlungsarten der Liste ist';
 
@@ -51723,6 +51732,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.';
 
   @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Teilweise bezahlt, $amount erlassen';
+  }
+
+  @override
   String get quoteDepositIntro =>
       'Die Anzahlung erhält eine eigene Rechnung mit ihrer MwSt. Sobald sie bezahlt ist, zieht die Schlussrechnung sie ab. Nichts wird ausgestellt, bevor Sie bestätigen.';
 
@@ -55325,6 +55339,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Dieser Kauf endete unbezahlt: Es gibt nichts zu widerrufen.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Eine Zahlung zu dieser Rechnung wartet auf ihre Freigabe. Geben Sie sie zuerst frei oder lehnen Sie sie ab, dann können Sie den Rest erlassen.';
 
   @override
   String get regionalClock => 'Uhr';
