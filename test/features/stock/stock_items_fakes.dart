@@ -3,7 +3,6 @@
 // #4169, #4293, #4480 -- the stock as the item tests read it: Wine has its home shelf and a known cost, Tea has none;
 // the item configuration of Wine; the places of the business; and a resolver that knows Tea's barcode.
 import 'package:deskilo/core/demo/data/demo_money.dart';
-import 'package:deskilo/features/stock/domain/item_example.dart';
 import 'package:deskilo/features/stock/domain/stock_code_resolver.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';

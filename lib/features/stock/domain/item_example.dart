@@ -44,17 +44,60 @@ class ItemExampleLine {
   }
 }
 
+/// What a hint is about.
+enum ItemExampleHintKind {
+  /// A pack costs more than its single pieces.
+  packDearer('pack_dearer'),
+
+  /// The price before VAT is under the buying price.
+  underCost('under_cost'),
+
+  /// A pack holds no whole number of the counted unit.
+  remainder('remainder'),
+
+  /// A special offer of today counts in the example.
+  promotion('promotion'),
+
+  /// A hint of a later server: it is not shown.
+  unknown('');
+
+  const ItemExampleHintKind(this.wire);
+  final String wire;
+
+  /// The hint the server names [wire].
+  static ItemExampleHintKind of(String wire) => values.firstWhere((k) => k.wire == wire, orElse: () => unknown);
+}
+
+/// A field of the draft that could not be read. The server names a row with its number and column; the form names the kind.
+enum ItemExampleField {
+  price('price'),
+  size('variant'),
+  cost('cost'),
+  vatRate('vat_rate_id'),
+  group('group_id'),
+  inventoryUnit('inventory_unit'),
+  saleUnit('sale_unit'),
+  purchaseUnit('purchase_unit'),
+  part('components'),
+
+  /// A row of the packs.
+  pack('units'),
+
+  /// A field a later server names.
+  unknown('');
+
+  const ItemExampleField(this.wire);
+  final String wire;
+
+  /// The field the server names [wire], as in `units[0].factor_num`.
+  static ItemExampleField of(String wire) => values.firstWhere((f) => f.wire == wire.split(RegExp(r'[\[.]')).first, orElse: () => unknown);
+}
+
 /// Something worth a second look before saving; never a refusal.
 class ItemExampleHint {
-  const ItemExampleHint({required this.code, this.unit = '', this.amountMinor = 0, this.otherMinor = 0, this.num = 0, this.den = 1});
+  const ItemExampleHint({required this.kind, this.unit = '', this.amountMinor = 0, this.otherMinor = 0, this.num = 0, this.den = 1});
 
-  static const packDearer = 'pack_dearer';
-  static const underCost = 'under_cost';
-  static const remainder = 'remainder';
-  static const promotion = 'promotion';
-
-  /// Which hint it is; one this version does not know is not shown.
-  final String code;
+  final ItemExampleHintKind kind;
   final String unit;
 
   /// The amount the hint is about, and the one it is compared with.
@@ -69,7 +112,7 @@ class ItemExampleHint {
   static ItemExampleHint fromJson(Object? json) {
     final r = JsonReader.of(json, context: 'item_example_v1.hints');
     return ItemExampleHint(
-      code: r.string('code'),
+      kind: ItemExampleHintKind.of(r.string('code')),
       unit: r.stringOrNull('unit') ?? '',
       amountMinor: r.intOrNull('amount_minor') ?? 0,
       otherMinor: r.intOrNull('other_minor') ?? 0,
@@ -90,8 +133,8 @@ class ItemExample {
   final List<ItemExampleHint> hints;
   final List<ItemExamplePart> parts;
 
-  /// The fields of the draft that could not be read, by name; with one of them there are no lines.
-  final List<String> unreadable;
+  /// The fields of the draft that could not be read; with one of them there are no lines.
+  final List<ItemExampleField> unreadable;
 
   /// Reads the answer of the server; one of another shape throws and is never shown as an empty example.
   static ItemExample fromJson(Object? json) {
@@ -104,7 +147,7 @@ class ItemExample {
         for (final p in list('parts'))
           if (JsonReader.of(p, context: 'item_example_v1.parts') case final r) (name: r.string('name'), quantity: r.string('quantity'), unit: r.string('unit')),
       ],
-      unreadable: [for (final f in list('unreadable')) '$f'],
+      unreadable: [for (final f in list('unreadable')) ItemExampleField.of('$f')],
     );
   }
 }

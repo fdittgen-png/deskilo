@@ -92502,7 +92502,7 @@
   "@stockItemEditTags": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
   },
-  "stockItemExampleArrives": "{count, plural, =1{1 × {what} arrives} other{{count} × {what} arrive}}: {stock} in stock",
+  "stockItemExampleArrives": "{count, plural, one{{count} × {what} arrives} other{{count} × {what} arrive}}: {stock} in stock",
   "@stockItemExampleArrives": {
     "description": "The first line of the example: count of a unit or pack (what) arrive, and what is in stock then with its unit, as in: 2 × box of 12 arrive: 24 bottle in stock",
     "placeholders": {
@@ -92519,7 +92519,7 @@
   },
   "stockItemExampleEarned": "Earned before VAT: {amount}",
   "@stockItemExampleEarned": {
-    "description": "Under a line about one sold: the price before VAT less the buying price; can be negative",
+    "description": "Under a line about one sold: the price before VAT less the buying price; can be negative. The amount arrives formatted, with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -92528,7 +92528,7 @@
   },
   "stockItemExampleEarnedNoVat": "Earned: {amount}",
   "@stockItemExampleEarnedNoVat": {
-    "description": "Under a line about one sold in a business that charges no VAT: the price less the buying price; can be negative",
+    "description": "Under a line about one sold in a business that charges no VAT: the price less the buying price; can be negative. The amount arrives formatted, with its currency",
     "placeholders": {
       "amount": {
         "type": "String"
@@ -92542,6 +92542,10 @@
   "stockItemExampleFieldCost": "Buying price",
   "@stockItemExampleFieldCost": {
     "description": "What the example calls the buying price when it cannot be read"
+  },
+  "stockItemExampleFieldOther": "A field of this form",
+  "@stockItemExampleFieldOther": {
+    "description": "What the example calls a field that cannot be read and that this version of the app has no name for"
   },
   "stockItemExampleFieldPack": "What a pack holds or costs",
   "@stockItemExampleFieldPack": {
@@ -92573,7 +92577,7 @@
   },
   "stockItemExamplePackDearer": "1 × {unit} costs {amount}. Its pieces one by one cost {other}, which is less. You can save it all the same.",
   "@stockItemExamplePackDearer": {
-    "description": "A hint: a pack costs more than the pieces in it bought one by one (other); saving is still possible",
+    "description": "A hint: a pack costs more than the pieces in it bought one by one (other); saving is still possible. The amounts arrive formatted, with their currency",
     "placeholders": {
       "unit": {
         "type": "String"
@@ -92611,7 +92615,7 @@
   },
   "stockItemExampleSold": "1 × {what} is sold: {stock} left, {amount}",
   "@stockItemExampleSold": {
-    "description": "A line of the example: one unit or pack is sold, what is left in stock with its unit, and what the customer pays",
+    "description": "A line of the example: one unit or pack is sold, what is left in stock with its unit, and what the customer pays. The amount arrives formatted, with its currency",
     "placeholders": {
       "what": {
         "type": "String"
@@ -92626,7 +92630,7 @@
   },
   "stockItemExampleSoldInvoice": "1 × {what} is sold on an invoice: {stock} left, {amount}",
   "@stockItemExampleSoldInvoice": {
-    "description": "As the line about one sold, for a pack in a business with a till: the till sells single pieces only, a pack is sold on an invoice",
+    "description": "As the line about one sold, for a pack in a business with a till: the till sells single pieces only, a pack is sold on an invoice. The amount arrives formatted, with its currency",
     "placeholders": {
       "what": {
         "type": "String"
@@ -92641,7 +92645,7 @@
   },
   "stockItemExampleSoldInvoiceMoney": "1 × {what} is sold on an invoice: {amount}",
   "@stockItemExampleSoldInvoiceMoney": {
-    "description": "As the line about one pack sold on an invoice, without a stock",
+    "description": "As the line about one pack sold on an invoice, without a stock. The amount arrives formatted, with its currency",
     "placeholders": {
       "what": {
         "type": "String"
@@ -92653,7 +92657,7 @@
   },
   "stockItemExampleSoldMoney": "1 × {what} is sold: {amount}",
   "@stockItemExampleSoldMoney": {
-    "description": "A line of the example for something without a stock: one is sold and what the customer pays",
+    "description": "A line of the example for something without a stock: one is sold and what the customer pays. The amount arrives formatted, with its currency",
     "placeholders": {
       "what": {
         "type": "String"
@@ -92669,7 +92673,7 @@
   },
   "stockItemExampleUnderCost": "1 × {unit} brings in {amount} before VAT, but costs you {other}: you lose money on it. You can save it all the same.",
   "@stockItemExampleUnderCost": {
-    "description": "A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible",
+    "description": "A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency",
     "placeholders": {
       "unit": {
         "type": "String"

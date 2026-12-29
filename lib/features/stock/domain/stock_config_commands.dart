@@ -8,6 +8,9 @@ import 'stock_config.dart';
 import 'stock_drafts.dart';
 import 'stock_variants.dart';
 
+// the answer of the port, for whoever implements it
+export 'item_example.dart' show ItemExample;
+
 /// Home places as read: item id to place id, and variant id to place id.
 typedef StockHomes = ({Map<String, String> items, Map<String, String> variants});
 

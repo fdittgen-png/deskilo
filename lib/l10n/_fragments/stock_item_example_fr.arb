@@ -4,7 +4,7 @@
   "stockItemExampleFailed": "L’exemple n’a pas pu être calculé. Vous pouvez quand même enregistrer l’article.",
   "stockItemExampleUnreadable": "Pas encore d’exemple, car ceci est illisible : {fields}",
   "stockItemExamplePack": "{unit} de {holds}",
-  "stockItemExampleArrives": "{count, plural, =1{1 × {what} arrive} other{{count} × {what} arrivent}} : {stock} en stock",
+  "stockItemExampleArrives": "{count, plural, one{{count} × {what} arrive} other{{count} × {what} arrivent}} : {stock} en stock",
   "stockItemExampleSold": "Vente de 1 × {what} : reste {stock}, {amount}",
   "stockItemExampleSoldInvoice": "Vente de 1 × {what} sur une facture : reste {stock}, {amount}",
   "stockItemExampleSoldMoney": "Vente de 1 × {what} : {amount}",
@@ -20,5 +20,6 @@
   "stockItemExampleFieldSize": "Prix d’une taille ou d’une couleur",
   "stockItemExampleFieldCost": "Prix d’achat",
   "stockItemExampleFieldPart": "Un article qui le compose",
-  "stockItemExampleFieldPack": "Contenu ou prix d’un lot"
+  "stockItemExampleFieldPack": "Contenu ou prix d’un lot",
+  "stockItemExampleFieldOther": "Un champ de ce formulaire"
 }

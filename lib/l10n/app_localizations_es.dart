@@ -71051,7 +71051,7 @@ class AppLocalizationsEs extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Llegan $count × $what',
-      one: 'Llega 1 × $what',
+      one: 'Llega $count × $what',
     );
     return '$_temp0: $stock en existencias';
   }
@@ -71072,6 +71072,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get stockItemExampleFieldCost => 'Precio de compra';
+
+  @override
+  String get stockItemExampleFieldOther => 'Un campo de este formulario';
 
   @override
   String get stockItemExampleFieldPack => 'Contenido o precio de un paquete';

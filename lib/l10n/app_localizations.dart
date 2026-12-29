@@ -107430,16 +107430,16 @@ abstract class AppLocalizations {
   /// The first line of the example: count of a unit or pack (what) arrive, and what is in stock then with its unit, as in: 2 × box of 12 arrive: 24 bottle in stock
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{1 × {what} arrives} other{{count} × {what} arrive}}: {stock} in stock'**
+  /// **'{count, plural, one{{count} × {what} arrives} other{{count} × {what} arrive}}: {stock} in stock'**
   String stockItemExampleArrives(int count, String what, String stock);
 
-  /// Under a line about one sold: the price before VAT less the buying price; can be negative
+  /// Under a line about one sold: the price before VAT less the buying price; can be negative. The amount arrives formatted, with its currency
   ///
   /// In en, this message translates to:
   /// **'Earned before VAT: {amount}'**
   String stockItemExampleEarned(String amount);
 
-  /// Under a line about one sold in a business that charges no VAT: the price less the buying price; can be negative
+  /// Under a line about one sold in a business that charges no VAT: the price less the buying price; can be negative. The amount arrives formatted, with its currency
   ///
   /// In en, this message translates to:
   /// **'Earned: {amount}'**
@@ -107456,6 +107456,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Buying price'**
   String get stockItemExampleFieldCost;
+
+  /// What the example calls a field that cannot be read and that this version of the app has no name for
+  ///
+  /// In en, this message translates to:
+  /// **'A field of this form'**
+  String get stockItemExampleFieldOther;
 
   /// What the example calls a pack whose content, unit or price cannot be read
   ///
@@ -107487,7 +107493,7 @@ abstract class AppLocalizations {
   /// **'{unit} of {holds}'**
   String stockItemExamplePack(String unit, String holds);
 
-  /// A hint: a pack costs more than the pieces in it bought one by one (other); saving is still possible
+  /// A hint: a pack costs more than the pieces in it bought one by one (other); saving is still possible. The amounts arrive formatted, with their currency
   ///
   /// In en, this message translates to:
   /// **'1 × {unit} costs {amount}. Its pieces one by one cost {other}, which is less. You can save it all the same.'**
@@ -107515,25 +107521,25 @@ abstract class AppLocalizations {
     String counted,
   );
 
-  /// A line of the example: one unit or pack is sold, what is left in stock with its unit, and what the customer pays
+  /// A line of the example: one unit or pack is sold, what is left in stock with its unit, and what the customer pays. The amount arrives formatted, with its currency
   ///
   /// In en, this message translates to:
   /// **'1 × {what} is sold: {stock} left, {amount}'**
   String stockItemExampleSold(String what, String stock, String amount);
 
-  /// As the line about one sold, for a pack in a business with a till: the till sells single pieces only, a pack is sold on an invoice
+  /// As the line about one sold, for a pack in a business with a till: the till sells single pieces only, a pack is sold on an invoice. The amount arrives formatted, with its currency
   ///
   /// In en, this message translates to:
   /// **'1 × {what} is sold on an invoice: {stock} left, {amount}'**
   String stockItemExampleSoldInvoice(String what, String stock, String amount);
 
-  /// As the line about one pack sold on an invoice, without a stock
+  /// As the line about one pack sold on an invoice, without a stock. The amount arrives formatted, with its currency
   ///
   /// In en, this message translates to:
   /// **'1 × {what} is sold on an invoice: {amount}'**
   String stockItemExampleSoldInvoiceMoney(String what, String amount);
 
-  /// A line of the example for something without a stock: one is sold and what the customer pays
+  /// A line of the example for something without a stock: one is sold and what the customer pays. The amount arrives formatted, with its currency
   ///
   /// In en, this message translates to:
   /// **'1 × {what} is sold: {amount}'**
@@ -107545,7 +107551,7 @@ abstract class AppLocalizations {
   /// **'Example'**
   String get stockItemExampleTitle;
 
-  /// A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible
+  /// A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible. The amounts arrive formatted, with their currency
   ///
   /// In en, this message translates to:
   /// **'1 × {unit} brings in {amount} before VAT, but costs you {other}: you lose money on it. You can save it all the same.'**

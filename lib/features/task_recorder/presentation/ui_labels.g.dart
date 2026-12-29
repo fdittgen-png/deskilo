@@ -10716,6 +10716,7 @@ Map<String, _Getter> _part14() => {
   'stockEmpty': (l) => l.stockEmpty,
   'stockEmptyOrder': (l) => l.stockEmptyOrder,
   'stockItemAttentionLow': (l) => l.stockItemAttentionLow,
+  'stockItemExampleFieldOther': (l) => l.stockItemExampleFieldOther,
   'stockItemExampleTitle': (l) => l.stockItemExampleTitle,
   'stockItemNewNameRequired': (l) => l.stockItemNewNameRequired,
   'stockItemNewTitle': (l) => l.stockItemNewTitle,

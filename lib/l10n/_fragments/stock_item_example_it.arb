@@ -4,7 +4,7 @@
   "stockItemExampleFailed": "Non è stato possibile calcolare l’esempio. Può comunque salvare l’articolo.",
   "stockItemExampleUnreadable": "Ancora nessun esempio, perché questo non è leggibile: {fields}",
   "stockItemExamplePack": "{unit} da {holds}",
-  "stockItemExampleArrives": "{count, plural, =1{Arriva 1 × {what}} other{Arrivano {count} × {what}}}: {stock} in magazzino",
+  "stockItemExampleArrives": "{count, plural, one{Arriva {count} × {what}} other{Arrivano {count} × {what}}}: {stock} in magazzino",
   "stockItemExampleSold": "Vendita di 1 × {what}: restano {stock}, {amount}",
   "stockItemExampleSoldInvoice": "Vendita di 1 × {what} su una fattura: restano {stock}, {amount}",
   "stockItemExampleSoldMoney": "Vendita di 1 × {what}: {amount}",
@@ -20,5 +20,6 @@
   "stockItemExampleFieldSize": "Prezzo di una taglia o di un colore",
   "stockItemExampleFieldCost": "Prezzo d’acquisto",
   "stockItemExampleFieldPart": "Un articolo che lo compone",
-  "stockItemExampleFieldPack": "Contenuto o prezzo di una confezione"
+  "stockItemExampleFieldPack": "Contenuto o prezzo di una confezione",
+  "stockItemExampleFieldOther": "Un campo di questo modulo"
 }

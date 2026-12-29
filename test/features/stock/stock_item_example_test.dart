@@ -136,7 +136,7 @@ void main() {
 
   testWidgets('a field that cannot be read is named in the words of the form, with no line and no zero', (tester) async {
     await usesOpen(tester, UsesShop(), stored: _stored, sizes: const [], example: (d) async =>
-        ItemExample(unreadable: [if (d['price_cents'] == '?') 'price', 'units[0].factor_num']));
+        ItemExample.fromJson({'unreadable': [if (d['price_cents'] == '?') 'price', 'units[0].factor_num'], 'lines': <Object?>[], 'hints': <Object?>[], 'parts': <Object?>[]}));
     await _price(tester, '1.2.3');
     await _pause(tester);
     expect(_said(tester).single, allOf(contains(usesEn.servicesPrice), contains(usesEn.stockItemExampleFieldPack), isNot(contains('0.00'))));

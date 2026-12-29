@@ -48,7 +48,7 @@ class _Words {
   String count(String quantity, String code) => form.format.quantityText(quantity, unit: unit(code));
 
   /// An amount in the currency of the business.
-  String money(int minor) => form.format.moneyIn(form.setup.currency).formatMinor(minor);
+  String shownAmount(int minor) => form.format.moneyIn(form.setup.currency).formatMinor(minor);
 
   /// What [line] does, and under it what is earned.
   List<ItemExampleSaid> line(ItemExampleLine line) {
@@ -57,7 +57,7 @@ class _Words {
       final what = line.holds == null ? unit(line.unit) : l10n.stockItemExamplePack(unit(line.unit), form.format.quantityText(line.holds!));
       return [(text: l10n.stockItemExampleArrives(int.parse(line.quantity), what, stock ?? ''), hint: false)];
     }
-    final what = unit(line.unit), amount = money(line.amountMinor ?? 0);
+    final what = unit(line.unit), amount = shownAmount(line.amountMinor ?? 0);
     // the till sells single pieces only: a pack is sold there on no receipt, so its line names the invoice
     final invoice = form.setup.tillOn && line.unit != form.unit;
     return [
@@ -71,30 +71,31 @@ class _Words {
         hint: false,
       ),
       if (line.earnedMinor case final earned?)
-        (text: form.setup.chargesVat ? l10n.stockItemExampleEarned(money(earned)) : l10n.stockItemExampleEarnedNoVat(money(earned)), hint: true),
+        (text: form.setup.chargesVat ? l10n.stockItemExampleEarned(shownAmount(earned)) : l10n.stockItemExampleEarnedNoVat(shownAmount(earned)), hint: true),
     ];
   }
 
   /// What [hint] means; null for one this version does not know.
-  String? hint(ItemExampleHint hint) => switch (hint.code) {
-    ItemExampleHint.packDearer => l10n.stockItemExamplePackDearer(unit(hint.unit), money(hint.amountMinor), money(hint.otherMinor)),
-    ItemExampleHint.underCost => l10n.stockItemExampleUnderCost(unit(hint.unit), money(hint.amountMinor), money(hint.otherMinor)),
-    ItemExampleHint.remainder => l10n.stockItemExampleRemainder(unit(hint.unit), '${hint.num}/${hint.den}', unit(form.unit)),
-    ItemExampleHint.promotion => l10n.stockItemExamplePromotion,
-    _ => null,
+  String? hint(ItemExampleHint hint) => switch (hint.kind) {
+    ItemExampleHintKind.packDearer => l10n.stockItemExamplePackDearer(unit(hint.unit), shownAmount(hint.amountMinor), shownAmount(hint.otherMinor)),
+    ItemExampleHintKind.underCost => l10n.stockItemExampleUnderCost(unit(hint.unit), shownAmount(hint.amountMinor), shownAmount(hint.otherMinor)),
+    ItemExampleHintKind.remainder => l10n.stockItemExampleRemainder(unit(hint.unit), '${hint.num}/${hint.den}', unit(form.unit)),
+    ItemExampleHintKind.promotion => l10n.stockItemExamplePromotion,
+    ItemExampleHintKind.unknown => null,
   };
 }
 
-/// The field [name] of a draft as the form calls it.
-String _fieldName(AppLocalizations l10n, StockItemFormDraft form, String name) => switch (name) {
-  'price' => form.setup.chargesVat ? l10n.stockItemFormPriceVat : l10n.servicesPrice,
-  'variant.price' || 'variant' => l10n.stockItemExampleFieldSize,
-  'cost' => l10n.stockItemExampleFieldCost,
-  'vat_rate_id' => l10n.vatServiceRate,
-  'group_id' => l10n.taxRefGroup,
-  'inventory_unit' => l10n.stockItemNewUnit,
-  'sale_unit' => l10n.stockEditSaleUnit,
-  'purchase_unit' => l10n.stockEditPurchaseUnit,
-  _ when name.startsWith('components') => l10n.stockItemExampleFieldPart,
-  _ => l10n.stockItemExampleFieldPack,
+/// The [field] of a draft as the form calls it.
+String _fieldName(AppLocalizations l10n, StockItemFormDraft form, ItemExampleField field) => switch (field) {
+  ItemExampleField.price => form.setup.chargesVat ? l10n.stockItemFormPriceVat : l10n.servicesPrice,
+  ItemExampleField.size => l10n.stockItemExampleFieldSize,
+  ItemExampleField.cost => l10n.stockItemExampleFieldCost,
+  ItemExampleField.vatRate => l10n.vatServiceRate,
+  ItemExampleField.group => l10n.taxRefGroup,
+  ItemExampleField.inventoryUnit => l10n.stockItemNewUnit,
+  ItemExampleField.saleUnit => l10n.stockEditSaleUnit,
+  ItemExampleField.purchaseUnit => l10n.stockEditPurchaseUnit,
+  ItemExampleField.part => l10n.stockItemExampleFieldPart,
+  ItemExampleField.pack => l10n.stockItemExampleFieldPack,
+  ItemExampleField.unknown => l10n.stockItemExampleFieldOther,
 };

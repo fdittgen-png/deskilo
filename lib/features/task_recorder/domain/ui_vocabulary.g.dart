@@ -26634,6 +26634,7 @@ const Set<String> uiLabelKeys = {
   'stockItemEditTags',
   'stockItemExampleFailed',
   'stockItemExampleFieldCost',
+  'stockItemExampleFieldOther',
   'stockItemExampleFieldPack',
   'stockItemExampleFieldPart',
   'stockItemExampleFieldSize',

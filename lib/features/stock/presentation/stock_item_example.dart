@@ -8,7 +8,9 @@ import 'dart:convert' show jsonEncode;
 import 'package:flutter/material.dart';
 
 import '../../../core/l10n/context_l10n.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
+import '../../../core/ui/app_durations.dart';
 import '../../../core/ui/form_kit.dart';
 import '../domain/item_example.dart';
 import 'stock_item_example_draft.dart';
@@ -26,7 +28,7 @@ class StockItemExample extends StatefulWidget {
   final ItemExampleAsk ask;
 
   /// How long nothing is typed before the example is worked out.
-  static const pause = Duration(milliseconds: 500);
+  static const pause = AppDurations.exampleDebounce;
 
   @override
   State<StockItemExample> createState() => _StockItemExampleState();
@@ -137,7 +139,7 @@ class _StockItemExampleState extends State<StockItemExample> {
     final said = shown == null ? const <ItemExampleSaid>[] : itemExampleWords(context, widget.form, shown);
     if (_absent || (!_failed && said.isEmpty)) return const SizedBox.shrink();
     return Padding(
-      padding: const EdgeInsets.only(top: 16),
+      padding: const EdgeInsets.only(top: AppSpacing.lg),
       child: Column(
         key: const ValueKey('stock-item-example'),
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -173,7 +175,7 @@ class _StockItemExampleState extends State<StockItemExample> {
                   children: [
                     for (final (i, s) in said.indexed)
                       Padding(
-                        padding: const EdgeInsets.only(bottom: 4),
+                        padding: const EdgeInsets.only(bottom: AppSpacing.xs),
                         child: Text(
                           s.text,
                           key: ValueKey('stock-item-example-$i'),
