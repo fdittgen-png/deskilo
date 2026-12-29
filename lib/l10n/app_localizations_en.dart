@@ -69859,6 +69859,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemPartOnSale => 'that it is for sale';
 
   @override
+  String get stockItemPartPurchaseUnit => 'purchase unit';
+
+  @override
   String get stockItemPartSaleUnit => 'sale unit';
 
   @override

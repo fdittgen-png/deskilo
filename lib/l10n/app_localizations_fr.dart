@@ -70692,6 +70692,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemPartOnSale => 'la mise en vente';
 
   @override
+  String get stockItemPartPurchaseUnit => 'unité d\'achat';
+
+  @override
   String get stockItemPartSaleUnit => 'unité de vente';
 
   @override

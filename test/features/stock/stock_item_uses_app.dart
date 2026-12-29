@@ -83,9 +83,9 @@ const usesPack = StockUnitDraft(unit: 'box', factorNum: 6, factorDen: 1);
 const usesSmall = StockVariant(id: 'v-s', values: {'d-size': 's'}, priceCents: null, active: true, label: 'Size: S');
 
 /// The stored item with a pack, a size and a code on that size.
-StockItemConfig usesStored({int revision = 1, List<StockUnitDraft> units = const [usesPack], DateTime? movedSince}) => StockItemConfig(
+StockItemConfig usesStored({int revision = 1, List<StockUnitDraft> units = const [usesPack], DateTime? movedSince, OwnUnit? ownPurchase}) => StockItemConfig(
   itemId: 'i-1', revision: revision, stockable: true, purchasable: true, sellable: true, inventoryUnit: 'piece', tracking: 'none',
-  shelfLifeDays: null, units: units, codes: const [StockCodeDraft(code: '111', kind: 'own', variantId: 'v-s')], movedSince: movedSince,
+  shelfLifeDays: null, units: units, codes: const [StockCodeDraft(code: '111', kind: 'own', variantId: 'v-s')], movedSince: movedSince, ownPurchase: ownPurchase,
 );
 
 /// The stored item made of [amount] pieces of thread.
@@ -123,7 +123,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
   }
   final values = stored == null
       ? null
-      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', more: StockItemMore.of(stored, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
+      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', purchaseUnit: stored.ownPurchase?.unit ?? '', more: StockItemMore.of(stored, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
   var fails = variantsFail;
   final variants = StockFormRead<StockVariant>(() async => fails ? throw StateError('not read') : shop.kept);
   final compositions = StockFormRead<ItemComposition>(() => compositionsOf.compositions('ws-1', 'i-1'));

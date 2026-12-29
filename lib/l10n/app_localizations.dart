@@ -106545,6 +106545,12 @@ abstract class AppLocalizations {
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
+  /// **'purchase unit'**
+  String get stockItemPartPurchaseUnit;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
   /// **'sale unit'**
   String get stockItemPartSaleUnit;
 

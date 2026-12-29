@@ -128,7 +128,7 @@ extension _ItemFormFields on StockItemFormDraft {
           help: HelpDot(l10n.stockItemsTitle, anchor: MoneyHelpAnchor.moneyStockItemForm),
         ),
       ),
-      if (showStock && uses == null) ...[const FormGap.small(), _uses(refresh)],
+      if (showStock && uses == null) ...[const FormGap.small(), _uses(context, refresh)],
       if (sold) ...[
         const FormGap(),
         // one place for both: beside each other they leave a sentence with two buttons no room on a phone
@@ -154,7 +154,7 @@ extension _ItemFormFields on StockItemFormDraft {
         ?_line(context, ItemGroupParam.inventoryUnit.wire),
         if (uses case final uses?) ...[
           const FormGap(),
-          StockItemUsesSection(uses: uses, trade: _uses(refresh), home: _home(l10n, refresh), enabled: setup.mayStock, refresh: refresh, opening: opening),
+          StockItemUsesSection(uses: uses, trade: _uses(context, refresh), home: _home(l10n, refresh), enabled: setup.mayStock, refresh: refresh, opening: opening),
         ] else
           ..._home(l10n, refresh),
       ],
@@ -179,7 +179,7 @@ extension _ItemFormFields on StockItemFormDraft {
   Widget? _line(BuildContext context, String parameter) => uses?.lineUnder?.call(context, parameter);
 
   /// What the item is for. Putting one on sale asks for its price, so whoever may not name prices cannot do it.
-  Widget _uses(VoidCallback refresh) => StockItemUses(
+  Widget _uses(BuildContext context, VoidCallback refresh) => StockItemUses(
     sold: sold,
     bought: bought,
     opening: opening,
@@ -195,7 +195,46 @@ extension _ItemFormFields on StockItemFormDraft {
             bought = on;
             refresh();
           },
+    boughtIn: _tradeUnit(
+      context,
+      refresh,
+      parameter: groupParamPurchaseUnit,
+      unit: (own: purchaseUnit, follows: followedPurchaseUnit),
+      choose: (v) => purchaseUnit = v,
+    ),
   );
+
+  /// The unit the item is sold or bought in: its own [unit], or while that is empty the one it follows, with where it comes from.
+  Widget _tradeUnit(
+    BuildContext context,
+    VoidCallback refresh, {
+    required String parameter,
+    required ({String own, String follows}) unit,
+    required ValueChanged<String> choose,
+  }) {
+    final selling = parameter == groupParamSaleUnit;
+    final held = unit.own.isEmpty ? unit.follows : unit.own;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        AppDropdownField<String>(
+          key: ValueKey(selling ? 'stock-item-form-sale-unit' : 'stock-item-form-purchase-unit'),
+          label: selling ? context.l10n.stockEditSaleUnit : context.l10n.stockEditPurchaseUnit,
+          value: held,
+          items: unitChoices(context.l10n, held),
+          onChanged: !setup.mayStock
+              ? null
+              : (v) {
+                  // what it follows anyway is no choice of its own
+                  choose(v == null || v == unit.follows ? '' : v);
+                  refresh();
+                },
+        ),
+        ?_line(context, parameter),
+      ],
+    );
+  }
 
   /// The price with what is left of it before VAT, and beside it the rate; the price alone where none is charged.
   Widget _priceAndRate(BuildContext context, AppLocalizations l10n, VoidCallback refresh) {
@@ -319,7 +358,6 @@ extension _ItemFormFields on StockItemFormDraft {
     required bool showStock,
     required Future<void> Function()? onServiceSettings,
   }) {
-    final follows = followedSaleUnit;
     return [
       const FormGap.small(),
       MovedValuePlace(
@@ -334,19 +372,13 @@ extension _ItemFormFields on StockItemFormDraft {
       ),
       if (showStock) ...[
         const FormGap(),
-        AppDropdownField<String>(
-          key: const ValueKey('stock-item-form-sale-unit'),
-          label: l10n.stockEditSaleUnit,
-          value: saleUnit.isEmpty ? follows : saleUnit,
-          items: unitChoices(l10n, saleUnit.isEmpty ? follows : saleUnit),
-          onChanged: !setup.mayStock
-              ? null
-              : (v) {
-                  saleUnit = v == null || v == follows ? '' : v;
-                  refresh();
-                },
+        _tradeUnit(
+          context,
+          refresh,
+          parameter: groupParamSaleUnit,
+          unit: (own: saleUnit, follows: followedSaleUnit),
+          choose: (v) => saleUnit = v,
         ),
-        ?_line(context, groupParamSaleUnit),
       ],
       if (onServiceSettings != null && setup.mayServices)
         Align(

@@ -9,6 +9,7 @@
   "stockItemPartItem": "il nuovo articolo",
   "stockItemPartService": "nome, prezzo, aliquota IVA e descrizione",
   "stockItemPartSettings": "unità, codice a barre e se si vende o si acquista",
+  "stockItemPartPurchaseUnit": "unità di acquisto",
   "stockItemPartSaleUnit": "unità di vendita",
   "stockItemPartHome": "ubicazione",
   "stockItemPartGroup": "gruppo",

@@ -34829,6 +34829,7 @@
   "stockItemPartHome": "ubicación",
   "stockItemPartItem": "el artículo nuevo",
   "stockItemPartOnSale": "que está a la venta",
+  "stockItemPartPurchaseUnit": "unidad de compra",
   "stockItemPartSaleUnit": "unidad de venta",
   "stockItemPartService": "nombre, precio, tipo de IVA y descripción",
   "stockItemPartSettings": "unidad, código de barras y si se vende o se compra",

@@ -70465,6 +70465,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemPartOnSale => 'la messa in vendita';
 
   @override
+  String get stockItemPartPurchaseUnit => 'unità di acquisto';
+
+  @override
   String get stockItemPartSaleUnit => 'unità di vendita';
 
   @override

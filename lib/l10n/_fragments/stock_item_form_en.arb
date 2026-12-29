@@ -69,6 +69,10 @@
   "@stockItemPartSettings": {
     "description": "A part of an item, in the list of what was saved"
   },
+  "stockItemPartPurchaseUnit": "purchase unit",
+  "@stockItemPartPurchaseUnit": {
+    "description": "A part of an item, in the list of what was saved"
+  },
   "stockItemPartSaleUnit": "sale unit",
   "@stockItemPartSaleUnit": {
     "description": "A part of an item, in the list of what was saved"

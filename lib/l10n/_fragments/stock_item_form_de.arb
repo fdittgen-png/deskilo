@@ -9,6 +9,7 @@
   "stockItemPartItem": "der neue Artikel",
   "stockItemPartService": "Name, Preis, Steuersatz und Beschreibung",
   "stockItemPartSettings": "Einheit, Barcode und ob Sie ihn verkaufen oder einkaufen",
+  "stockItemPartPurchaseUnit": "Einkaufseinheit",
   "stockItemPartSaleUnit": "Verkaufseinheit",
   "stockItemPartHome": "Heimatort",
   "stockItemPartGroup": "Gruppe",

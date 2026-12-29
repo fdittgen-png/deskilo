@@ -10633,6 +10633,7 @@ Map<String, _Getter> _part14() => {
   'stockItemAttentionLow': (l) => l.stockItemAttentionLow,
   'stockItemNewNameRequired': (l) => l.stockItemNewNameRequired,
   'stockItemNewTitle': (l) => l.stockItemNewTitle,
+  'stockItemPartPurchaseUnit': (l) => l.stockItemPartPurchaseUnit,
   'stockItemSectionOverview': (l) => l.stockItemSectionOverview,
   'stockPlaceKind': (l) => l.stockPlaceKind,
   'stockPlaceKindShelf': (l) => l.stockPlaceKindShelf,

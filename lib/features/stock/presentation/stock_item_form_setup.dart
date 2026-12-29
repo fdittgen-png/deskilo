@@ -46,6 +46,7 @@ class StockItemFormSetup {
     this.chargesVat = true,
     this.lastRate,
     this.groupSaleUnit,
+    this.groupPurchaseUnit,
     this.mayServices = true,
     this.mayStock = true,
     this.uses,
@@ -70,6 +71,9 @@ class StockItemFormSetup {
 
   /// The sale unit the item's group gives it.
   final String? groupSaleUnit;
+
+  /// The purchase unit the item's group gives it.
+  final String? groupPurchaseUnit;
   final bool mayServices;
   final bool mayStock;
 

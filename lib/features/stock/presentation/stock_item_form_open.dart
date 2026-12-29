@@ -182,7 +182,7 @@ abstract final class StockItemForms {
         final lists = await _lists(context, services, workspaceId, keepRate: facts.vatRateId);
         final chargesVat = await services.chargesVat(workspaceId);
         final config = stock?.config;
-        final units = await _unitsWith(ref, workspaceId, {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit});
+        final units = await _unitsWith(ref, workspaceId, {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit, config?.ownPurchase?.unit, group.purchaseUnit});
         if (!context.mounted) return false;
         final uses = mayStock ? await _usesOf(context, workspaceId, itemId: itemId) : null;
         if (!context.mounted) return false;
@@ -200,6 +200,7 @@ abstract final class StockItemForms {
             unit: start.values.unit,
             chargesVat: chargesVat,
             groupSaleUnit: group.saleUnit,
+            groupPurchaseUnit: group.purchaseUnit,
             mayServices: held.contains(WorkspacePermission.manageServices),
             mayStock: mayStock,
             uses: uses,
@@ -222,7 +223,7 @@ Future<GroupUnitDefaults> _groupUnits(StockReads reads, String workspaceId, Stri
   domain: 'stock',
   message: 'the group units of an item were not read for its form',
   read: () => reads.groupUnits(workspaceId, itemId),
-  fallback: (_) => GroupUnitDefaults.none, // empty-ok: the sale unit then reads as the unit itself
+  fallback: (_) => GroupUnitDefaults.none, // empty-ok: the units of selling and buying then read as the unit itself
 );
 
 /// The units the form offers, those of [kept] among them although they are no longer offered elsewhere.
@@ -251,6 +252,7 @@ StockItemFormStart _startOf(StockServiceFacts facts, ({StockItemConfig config, S
       barcode: barcode?.code ?? '',
       home: stock?.home,
       saleUnit: config?.ownSale?.unit ?? '',
+      purchaseUnit: config?.ownPurchase?.unit ?? '',
       sellable: config?.sellable ?? true,
       purchasable: config?.purchasable ?? true,
       more: uses == null || config == null

@@ -206,7 +206,7 @@ class StockItemSave {
     );
   }
 
-  /// [values] with the unit, the barcode, the sale unit and whether it is sold and bought as [config] has them.
+  /// [values] with the unit, the barcode, the units of selling and buying and whether it is sold and bought as [config] has them.
   static StockItemValues _withSettings(StockItemValues values, StockItemConfig config) => StockItemValues(
     name: values.name,
     priceCents: values.priceCents,
@@ -216,6 +216,7 @@ class StockItemSave {
     home: values.home,
     description: values.description,
     saleUnit: config.ownSale?.unit ?? '',
+    purchaseUnit: config.ownPurchase?.unit ?? '',
     sellable: config.sellable,
     purchasable: config.purchasable,
     more: values.more?.copyWith(settings: StockItemMore.of(config, barcode: itemBarcode(config))),
@@ -306,15 +307,17 @@ class StockItemSave {
           requestId: _request(part, values.more!.componentWords),
           parts: parts,
         );
-      case StockItemPart.saleUnit:
+      case StockItemPart.saleUnit || StockItemPart.purchaseUnit:
         final config = await _settings(item);
-        final unit = values.saleUnit;
+        final selling = part == StockItemPart.saleUnit;
+        final unit = selling ? values.saleUnit : values.purchaseUnit;
+        final change = UnitChange.to(unit.isEmpty ? null : OwnUnit(unit: unit));
         await commands.saveItemUnits(
           workspaceId,
           itemId: item,
           expectedRevision: config.revision,
           requestId: _request(part, unit),
-          change: ItemUnitsChange(sale: UnitChange.to(unit.isEmpty ? null : OwnUnit(unit: unit))),
+          change: selling ? ItemUnitsChange(sale: change) : ItemUnitsChange(purchase: change),
         );
         _config = null;
       case StockItemPart.home:

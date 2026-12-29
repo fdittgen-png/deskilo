@@ -34829,6 +34829,7 @@
   "stockItemPartHome": "Heimatort",
   "stockItemPartItem": "der neue Artikel",
   "stockItemPartOnSale": "dass er zum Verkauf steht",
+  "stockItemPartPurchaseUnit": "Einkaufseinheit",
   "stockItemPartSaleUnit": "Verkaufseinheit",
   "stockItemPartService": "Name, Preis, Steuersatz und Beschreibung",
   "stockItemPartSettings": "Einheit, Barcode und ob Sie ihn verkaufen oder einkaufen",
