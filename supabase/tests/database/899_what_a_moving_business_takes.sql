@@ -9,7 +9,7 @@
 -- A print (hash) of something short counts as the thing itself: it can be guessed back.
 -- When in doubt, stays or anew: a row that is missing can be fetched later, a key that travelled cannot be called back.
 begin;
-select plan(24);
+select plan(25);
 
 create temp table tables_listed as
 select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as decision, btrim(split_part(line, ' | ', 3)) as reason
@@ -137,9 +137,9 @@ anew | kiosk_devices, till_terminals, till_terminal_codes | a key, code or devic
 anew | till_terminal_leases, invitations, billing_access_grants | a key, code or device, connected again on the new server
 anew | billing_party_link_codes, remote_link_handshakes | a key, code or device, connected again on the new server
 anew | remote_link_invitations | a key, code or device, connected again on the new server
-stays | party_links, party_link_decisions, billing_party_links | a row of two businesses, see the stops
-stays | billing_party_link_decisions, interworkspace_orders, interworkspace_changes | a row of two businesses, see the stops
-stays | interworkspace_deliveries, invoice_link_deliveries | a row of two businesses, see the stops
+stays | party_links, party_link_decisions, billing_party_links | a row of two businesses, stays with the one that stays
+stays | billing_party_link_decisions, interworkspace_orders, interworkspace_changes | a row of two businesses, stays with the one that stays
+stays | interworkspace_deliveries, invoice_link_deliveries | a row of two businesses, stays with the one that stays
 stays | organisations, organisation_houses | a group of businesses, see the stops
 stays | directory_people | one person across businesses, made again there
 stays | mcp_action_confirmations, mcp_connection_scopes, mcp_idempotency, mcp_usage | a queue, a limit or a mark of this server
@@ -302,21 +302,29 @@ select split_part(line, ' | ', 1) as name, split_part(line, ' | ', 2) as conditi
 member_badges | kind is distinct from 'qr' | the print of the short number of a card, which can be guessed: the card is registered anew
 $left$, '\n') line where btrim(line) <> '';
 
--- A business with such a row is not copied: the row belongs to another business as well. What stands last is said to the operator.
+-- A business with such a row is not copied: the row ties it to others. What stands last is said to the operator. What it still has open
+-- with another business of the server stops it as well: public.business_move_unfinished answers that, with the numbers of both.
 create temp table stops as
 select split_part(line, ' | ', 1) as name, split_part(line, ' | ', 2) as condition, split_part(line, ' | ', 3) as said
   from regexp_split_to_table($stops$
 workspaces | id = any(:businesses) and organisation_id is not null | it belongs to an organisation: it leaves the organisation first
 organisations | head_workspace_id = any(:businesses) | it is the head of an organisation: the organisation gets another head first
-billing_party_links | workspace_id = any(:businesses) or target_workspace_id = any(:businesses) | it is linked with a customer or a seller on this server
-billing_party_link_decisions | workspace_id = any(:businesses) | it answered a link with another business on this server
-party_links | workspace_id = any(:businesses) or target_workspace_id = any(:businesses) | it is linked with a supplier or a customer on this server
-party_link_decisions | workspace_id = any(:businesses) | it answered a link with another business on this server
-interworkspace_orders | workspace_id = any(:businesses) or buyer_workspace_id = any(:businesses) | it has orders with another business on this server
-interworkspace_changes | workspace_id = any(:businesses) | it has changes to an order with another business
-interworkspace_deliveries | workspace_id = any(:businesses) | it has deliveries from another business
-invoice_link_deliveries | workspace_id = any(:businesses) or target_workspace_id = any(:businesses) | invoices went between it and another business on this server
 $stops$, '\n') line where btrim(line) <> '';
+
+-- Rows of two businesses of one server. They stay there with the one that stays, so the new server has none of the business that came:
+-- the tool looks before it keeps a copy.
+create temp table shared as
+select split_part(line, ' | ', 1) as name, split_part(line, ' | ', 2) as condition
+  from regexp_split_to_table($shared$
+billing_party_links | workspace_id = any(:businesses) or target_workspace_id = any(:businesses)
+billing_party_link_decisions | workspace_id = any(:businesses)
+party_links | workspace_id = any(:businesses) or target_workspace_id = any(:businesses)
+party_link_decisions | workspace_id = any(:businesses)
+interworkspace_orders | workspace_id = any(:businesses) or buyer_workspace_id = any(:businesses)
+interworkspace_changes | workspace_id = any(:businesses)
+interworkspace_deliveries | workspace_id = any(:businesses)
+invoice_link_deliveries | workspace_id = any(:businesses) or target_workspace_id = any(:businesses)
+$shared$, '\n') line where btrim(line) <> '';
 
 -- What changes on the way in, and nothing else: the tool compares every other column with the copy before it commits.
 -- "person" names a sign-in: the owner's becomes the new one, any other is emptied and noted in moved_people. A row that cannot be
@@ -445,6 +453,7 @@ create function pg_temp.conditions_run() returns integer language plpgsql as $$
 declare r record; n integer; total integer := 0;
 begin
   for r in select name, condition from reached union all select name, condition from stops
+           union all select name, condition from shared
            union all select name, '(' || condition || ') and false' from left_behind loop
     execute format('select count(*) from public.%I where %s', r.name, replace(r.condition, ':businesses', 'array[gen_random_uuid()]')) into n;
     total := total + n;
@@ -463,6 +472,8 @@ select is_empty('select * from pg_temp.unreached()', 'each table in the copy has
 select is(pg_temp.conditions_run(), 0, 'each condition runs, and finds nothing for a business that is not there');
 select is_empty($$select s.name from stops s join tables_listed t using (name) where t.decision <> 'stays' and s.name <> 'workspaces'$$,
                 'what belongs to two businesses is not in the copy');
+select results_eq($$select name from shared order by name collate "C"$$, $$select name from tables_listed where reason like 'a row of two businesses%' order by name collate "C"$$,
+                  'each table of two businesses says how its rows are found');
 
 select is_empty($$select l.name from left_behind l left join tables_listed t using (name) where t.decision is null or t.decision not in ('travels', 'waits') or length(l.reason) < 12$$,
                 'only rows of a table in the copy are left behind, with the reason');

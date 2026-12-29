@@ -52,13 +52,14 @@ class Refused(Exception):
 
 
 class Lists:
-    """The decisions of the pgTAP file: tables and columns by name, the way to the rows, the stops, the question for key columns."""
+    """The decisions of the pgTAP file: tables and columns by name, the way to the rows, the stops, what two share, the question for key columns."""
 
     def __init__(self, text):
         self.text = text
         self.tables, self.columns = self._decisions('tables'), self._decisions('columns')
         self.reached = {name: condition for name, condition in self._lines('reached')}
         self.stops = self._lines('stops')
+        self.shared = self._lines('shared')
         self.left = {name: condition for name, condition, _ in self._lines('left')}
         self.flagged = self.block('flagged')
         self.changes = {name.strip(): how for how, names, _ in self._lines('changes') for name in names.split(',')}
