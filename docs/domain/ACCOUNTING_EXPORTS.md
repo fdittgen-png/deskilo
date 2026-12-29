@@ -128,6 +128,16 @@ payment in ... by hand": never sent in part, and never to another account.
 | Pennylane | a whole entry of the ledger, every line on its mapped account | the same |
 | bexio | nothing is sent, see Switzerland | nothing is sent |
 
+The migration that put the till in the books meets installations whose
+`accounting-connect` is older. The function says `"payment_accounts": true` in
+`p_remote` of every `record_accounting_delivery`; to a caller that does not, an
+entry of the till and a receipt whose money is not wholly on the bank
+(`accounting_entry_off_bank`) is answered `in_flight`, the one answer after
+which it neither reads back nor sends. The delivery stands as `failed` with the
+reason, `sent` and `conflict` stay as they are, and any other status such a
+caller names for the entry is refused (DKA03). The updated function finds the
+delivery `existing` and sends it.
+
 An invoice paid in two ways, part in cash and part by card, is refused by every
 target except Pennylane, which takes the entry as it is. Business Central and
 QuickBooks keep what is owed per customer. The till names none, so an entry with a

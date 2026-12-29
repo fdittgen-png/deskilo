@@ -599,8 +599,6 @@ const _foundWhenWidened = {
   'mcp_target@0804',
   'mcp_target@0809',
   'open_payment_intent@0797',
-  'record_accounting_delivery@0693',
-  'record_accounting_delivery@0695',
   'settle_online_payment@0797',
 };
 

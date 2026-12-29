@@ -278,6 +278,17 @@ Deno.test("a delivery another run is still sending stops: no readback, no create
   assertEquals([target.readbacks, target.creates], [0, 0]);
 });
 
+Deno.test("an entry the log held back for an older kit is sent whole by this one, once and without anybody clearing it", async () => {
+  const store = new MemoryStore();
+  const target = new FakeTarget();
+  // What the log leaves when an older kit asked for the entry.
+  await store.record(job(), "failed", undefined, "This entry waits until the server part has been updated.");
+  assertEquals((await deliver(job(), maps, store, target)).status, "acknowledged");
+  assertEquals([target.readbacks, target.creates], [1, 1]);
+  assertEquals((await deliver(job(), maps, store, target)).status, "unchanged");
+  assertEquals(target.creates, 1);
+});
+
 Deno.test("the database store tells the log how long a run may take", async () => {
   const calls: Record<string, unknown>[] = [];
   const row = { status: "sent", idempotency_key: "k", remote_id: "", outcome: "created" };

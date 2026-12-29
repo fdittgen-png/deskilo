@@ -2,7 +2,8 @@
 -- risk: transforming
 -- apps: additive
 -- (one column on book_periods; two indexes on counter_receipts; one new function for apps, till_sales_not_in_books_v1; helpers; compute_postings,
---  invoice_receipts, provider_clearing_lines, period_check_v1, posting_account, save_book_mapping and book_role_account_type patched)
+--  invoice_receipts, invoice_standing_payments, record_accounting_delivery, provider_clearing_lines, period_check_v1, posting_account,
+--  save_book_mapping and book_role_account_type patched)
 -- An app of the last release does not know the entries of the till: it refuses the export of a period that holds one and names the document, until it
 -- is updated.
 --
@@ -14,6 +15,8 @@
 --   * Three roles: cash, card_receipts and cash_difference. Each is asked for only by an entry that needs it.
 --   * A reason of cash put in or taken out can name an account of its own (role cash_reason with the reason's code), of any
 --     type but revenue. Without one its money stays on money in transit, and the check of the period says how much waits.
+--   * A connection to an accounting system whose server part does not know these entries yet leaves them, with the reason
+--     on the delivery; the updated one sends them.
 --   * A period that is closed when this file runs keeps what was filed: no till in it, and its invoices on the bank.
 -- compute_postings: 1 declaration and 2 statements are added around the block of the documents without an issuer,
 -- and the last sort key of the answer is the order the entries were booked in, so that equal ones never change places.
@@ -530,6 +533,100 @@ begin
 end
 $patch$;
 
+-- ── a connection whose server part was not updated yet ───────────────────
+-- Every server applies this file by itself, and its functions are delivered by hand. An accounting-connect from before
+-- would send an invoice paid at the till as nothing, or in part. The one that knows the entries says so with every call.
+
+-- The payments that stand on some invoices, or on all of them for null: invoice_standing_payments, which asks it for all,
+-- with one more argument, so that one entry does not compute the payments of the whole business.
+do $patch$
+declare
+  v_p record;
+  v_def text := pg_get_functiondef('public.invoice_standing_payments(uuid)'::regprocedure);
+begin
+  for v_p in select * from (values
+    ($p$function public\.invoice_standing_payments\(p_workspace_id uuid\)$p$, $n$FUNCTION public.invoice_payments_standing(p_workspace_id uuid, p_payer_ids uuid[])$n$),
+    ($p$where m\.workspace_id = p_workspace_id and m\.status <> 'pending'$p$,
+     $n$where (p_payer_ids is null or m.invoice_id = any(p_payer_ids)) and m.workspace_id = p_workspace_id and m.status <> 'pending'$n$),
+    ($p$where p\.workspace_id = p_workspace_id(\s+\), listed as)$p$,
+     $n$where (p_payer_ids is null or p.invoice_id = any(p_payer_ids)) and p.workspace_id = p_workspace_id\1$n$)) v(pattern, new) loop
+    v_def := pg_temp.place_replace(v_def, v_p.pattern, v_p.new);
+    if v_def is null then raise exception 'place not found once: %', v_p.pattern using errcode = 'DKN02'; end if;
+  end loop;
+  execute v_def;
+end
+$patch$;
+-- restates 1317
+create or replace function public.invoice_standing_payments(p_workspace_id uuid)
+returns table(invoice_id uuid, "position" bigint, cents bigint, paid_at timestamptz, moved_money boolean, from_note boolean,
+              payment_ledger_id uuid, from_cents bigint, to_cents bigint, received_on date)
+language sql stable security definer set search_path = public as $fn$
+  select * from public.invoice_payments_standing(p_workspace_id, null);
+$fn$;
+
+-- Whether the money of an entry lies elsewhere than on the bank, in whole or in part: every entry of the till, and a
+-- receipt of an invoice paid at the till or through a provider. Asked with what a delivery names, the number and the day:
+-- where one day holds a payment on the bank and another one, the answer is yes for both. A refund always leaves the bank.
+create or replace function public.accounting_entry_off_bank(p_workspace_id uuid, p_kind text, p_number text, p_day date)
+returns boolean language sql stable security definer set search_path = public as $fn$
+  select p_kind like 'till\_%' or (p_kind = 'receipt' and exists (
+    select 1
+      from public.invoices i
+      join public.workspaces w on w.id = i.workspace_id
+      cross join lateral (
+        select coalesce(range_agg(daterange(bp.period_from, bp.period_to, '[]')) filter (where bp.days_in_utc), '{}') as utc_days,
+               coalesce(bool_or(bp.receipts_summed and bp.reopened_at is null and p_day between bp.period_from and bp.period_to), false) as summed
+          from public.book_periods bp where bp.workspace_id = p_workspace_id) b
+      cross join lateral public.invoice_payments_standing(p_workspace_id, array[i.id, i.settled_by_invoice_id]) s
+      cross join lateral (select public.posting_day(s.paid_at, coalesce(nullif(w.timezone, ''), 'UTC'), b.utc_days) as day) d
+     where i.workspace_id = p_workspace_id and i.number = p_number and s.moved_money
+       and ((d.day = p_day and public.till_receipt_split(p_workspace_id, s.invoice_id, s.payment_ledger_id, p_day, 0, s.cents) <> '[]'::jsonb)
+         -- One entry can hold several payments through a provider: a credit note's, and those of a period filed as one sum.
+         or ((d.day = p_day or i.total_cents < 0 or (b.summed and d.day <= p_day)) and s.invoice_id = i.id
+             and exists (select 1 from public.payment_intents pi
+                          where pi.ledger_entry_id = s.payment_ledger_id and pi.status in ('captured', 'reversed'))))));
+$fn$;
+
+-- record_accounting_delivery: a caller that does not say it sends a payment whole to the account of its money is told that
+-- somebody else has such an entry in hand, the one answer after which it neither reads back nor sends. The row says why.
+do $patch$
+declare
+  v_p record;
+  v_def text := pg_get_functiondef('public.record_accounting_delivery(uuid, text, uuid, date, text, date, date, text, text, jsonb, text, integer)'::regprocedure);
+begin
+  for v_p in select * from (values
+    ($p$v_corr boolean := false;$p$, $n$v_corr boolean := false;
+  -- An app from before shows this text as it is, a newer one knows it by the word at its end.
+  v_waits constant text := 'This entry waits until the server part of this connection (accounting-connect) has been updated. Nothing was sent. After that, deliver the period again. [older_accounting_connect]';$n$),
+    ($p$if d\.id is null then\s+if c\.revoked_at is not null$p$, $n$if d.status is distinct from 'acknowledged'
+     and not coalesce(p_remote @> '{"payment_accounts": true}'::jsonb, false)
+     and public.accounting_entry_off_bank(c.workspace_id, btrim(p_document_kind), p_document_number, p_event_date) then
+    -- A second lock: whoever comes this far without having prepared the entry must not find its send recorded.
+    if p_status <> 'generated' then
+      raise exception 'this accounting-connect cannot send this entry whole: it has to be updated first'
+        using errcode = 'DKA03', detail = 'older_accounting_connect';
+    end if;
+    if d.id is null then
+      d.id := (public.record_accounting_delivery(p_connection_id, p_document_kind, p_document_id, p_event_date, p_document_number, p_period_from,
+                 p_period_to, p_payload_sha256, p_status, '{"payment_accounts": true}'::jsonb, '') ->> 'id')::uuid;
+    end if;
+    -- An outcome nobody knows stays unknown until a readback.
+    update public.accounting_deliveries set status = 'failed', error = v_waits
+     where id = d.id and status in ('generated', 'failed');
+    select * into d from public.accounting_deliveries where id = d.id;
+    return public.accounting_delivery_json(d) || jsonb_build_object('outcome', 'in_flight');
+  end if;
+  if d.id is null then
+    if c.revoked_at is not null$n$),
+    -- An entry that waited was not sent before.
+    ($p$when v_status = 'sent' and d\.status <> 'generated' then 1$p$, $n$when v_status = 'sent' and d.status <> 'generated' and d.error <> v_waits then 1$n$)) v(pattern, new) loop
+    v_def := pg_temp.place_replace(v_def, v_p.pattern, v_p.new);
+    if v_def is null then raise exception 'place not found once: %', v_p.pattern using errcode = 'DKN02'; end if;
+  end loop;
+  execute v_def;
+end
+$patch$;
+
 -- ── the suggested charts ─────────────────────────────────────────────────
 -- An account for the cash, the card takings, a difference in the drawer and the cash on its way to the bank, where the
 -- usual chart of the country has a number for it. Where the sources agree on none there is no row: the person chooses.
@@ -597,6 +694,9 @@ revoke execute on function public.till_book_day(uuid, date, timestamptz, text) f
 revoke execute on function public.till_book_receipts(uuid, text, date, date) from public, anon, authenticated;
 revoke execute on function public.till_receipt_split(uuid, uuid, uuid, date, bigint, bigint) from public, anon, authenticated;
 revoke execute on function public.till_postings(uuid, uuid, date, date, text, text, text, boolean, datemultirange) from public, anon, authenticated;
+revoke execute on function public.invoice_payments_standing(uuid, uuid[]) from public, anon, authenticated;
+revoke execute on function public.invoice_standing_payments(uuid) from public, anon, authenticated;
+revoke execute on function public.accounting_entry_off_bank(uuid, text, text, date) from public, anon, authenticated;
 revoke execute on function public.period_check_till(jsonb, uuid, uuid, date, date, text) from public, anon, authenticated;
 revoke execute on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) from public, anon;
 grant execute on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) to authenticated;
