@@ -7282,6 +7282,8 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 - Après la dernière étape, plus personne ne peut écrire sur l’ancien serveur.
 - Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
 
+Sur le nouveau serveur, la même page montre au propriétaire **Qui est arrivé** : qui a confirmé avec son code, qui a pris sa place sans code et qui n’est pas encore arrivé.
+
 **Voir aussi :** [Qui fait quoi](help:setup.owner.move)
 
 ### Quand votre établissement a déménagé
@@ -7290,11 +7292,25 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 
 Un établissement peut déménager vers un autre serveur DesKilo. Si vous l’ouvrez ensuite ici, une page vous dit d’abord où il est désormais et depuis quand. Plus rien ne peut être modifié ici ; ce que vous voyez est l’état de ce jour-là.
 
-1. Appuyez sur **Copier l’adresse** et connectez-vous au nouveau serveur avec elle.
-2. Appuyez sur **Obtenir mes données** pour télécharger ce qui est enregistré ici à votre sujet.
-3. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
+1. Appuyez sur **Afficher mon code**. La page affiche un code qui n’appartient qu’à vous. Copiez-le ou notez-le.
+2. Appuyez sur **Y aller** et connectez-vous au nouveau serveur, ou appuyez sur **Copier l’adresse** et saisissez-la à la main.
+3. Sur le nouveau serveur, ouvrez **J’étais déjà membre** et saisissez le code.
+4. Appuyez sur **Obtenir mes données** pour télécharger ce qui est enregistré ici à votre sujet.
+5. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
 
 Le propriétaire y trouve aussi l’accès à la page du déménagement.
+
+### J’étais déjà membre
+
+**Public:** Tout le monde
+
+Votre établissement est arrivé sur ce serveur depuis un autre. Avec le code de l’ancien serveur, vous y retrouvez votre place, avec vos réservations et vos documents.
+
+1. Sur la page où vous saisissez une invitation, appuyez sur **J’étais déjà membre**.
+2. Saisissez le code. Les espaces, les tirets, les minuscules et les majuscules ne comptent pas.
+3. Appuyez sur **Confirmer**, puis sur **Ouvrir**.
+
+Si vous deviez encore être admis avant le déménagement, vous continuez d’attendre ici. Après dix codes faux en une heure, vous devez attendre une heure. Une adhésion en pause n’a pas de code : demandez au propriétaire.
 
 ### Page publique de l'espace
 
@@ -11633,6 +11649,7 @@ Une entreprise peut aller tout entière sur un autre serveur DesKilo, avec tout 
 | **Opérateur du nouveau serveur** | Installe la copie et renvoie un reçu. |
 | **Opérateur de l’ancien serveur** | Laisse partir l’entreprise avec ce reçu. |
 | **Propriétaire** | Lit le code sur la même page et le donne à l’opérateur du nouveau serveur, qui démarre l’entreprise avec lui. |
+| **Membres** | Chacun lit un code sur l’ancien serveur et le saisit sur le nouveau sous **J’étais déjà membre**. |
 
 Une entreprise avec des membres ne déménage pas encore.
 

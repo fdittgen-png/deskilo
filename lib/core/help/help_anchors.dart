@@ -130,6 +130,9 @@ abstract final class HelpAnchor {
   /// Where a business is that has moved to another server.
   static const workspaceMoved = 'user.workspace.moved';
 
+  /// Confirming on the new server with the code of the old one.
+  static const memberBefore = 'user.workspace.member-before';
+
   /// What an error report carries and where it goes (#4416).
   static const privacyErrorReports = 'user.privacy.error-reports';
 

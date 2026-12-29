@@ -228,6 +228,7 @@ Une entreprise peut aller tout entière sur un autre serveur DesKilo, avec tout 
 | **Opérateur du nouveau serveur** | Installe la copie et renvoie un reçu. |
 | **Opérateur de l’ancien serveur** | Laisse partir l’entreprise avec ce reçu. |
 | **Propriétaire** | Lit le code sur la même page et le donne à l’opérateur du nouveau serveur, qui démarre l’entreprise avec lui. |
+| **Membres** | Chacun lit un code sur l’ancien serveur et le saisit sur le nouveau sous **J’étais déjà membre**. |
 
 Une entreprise avec des membres ne déménage pas encore.
 

@@ -7620,6 +7620,8 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 - Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
 - Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
 
+Auf dem neuen Server zeigt dieselbe Seite dem Inhaber, **wer gekommen ist**: wer mit seinem Code bestätigt hat, wer seinen Platz ohne Code eingenommen hat und wer noch nicht gekommen ist.
+
 **Siehe auch:** [Wer was tut](Einrichtungsanleitung#einen-betrieb-auf-einen-anderen-server-umziehen)
 
 <!-- anchor: user.workspace.moved -->
@@ -7629,11 +7631,26 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 
 Ein Betrieb kann auf einen anderen DesKilo-Server umziehen. Öffnen Sie ihn danach hier, sagt Ihnen zuerst eine Seite, wo er jetzt ist und seit wann. Hier lässt sich nichts mehr ändern; was Sie sehen, ist der Stand dieses Tages.
 
-1. Drücken Sie **Adresse kopieren** und melden Sie sich damit auf dem neuen Server an.
-2. Drücken Sie **Meine Daten holen**, um herunterzuladen, was hier über Sie gespeichert ist.
-3. Drücken Sie **Den Betrieb ansehen, wie er war**, um ihn anzusehen. Sie können lesen, nicht ändern.
+1. Drücken Sie **Meinen Code zeigen**. Die Seite zeigt einen Code, der nur Ihnen gehört. Kopieren Sie ihn, oder schreiben Sie ihn auf.
+2. Drücken Sie **Dorthin gehen** und melden Sie sich auf dem neuen Server an, oder drücken Sie **Adresse kopieren** und geben Sie sie von Hand ein.
+3. Öffnen Sie auf dem neuen Server **Ich war schon Mitglied** und geben Sie den Code ein.
+4. Drücken Sie **Meine Daten holen**, um herunterzuladen, was hier über Sie gespeichert ist.
+5. Drücken Sie **Den Betrieb ansehen, wie er war**, um ihn anzusehen. Sie können lesen, nicht ändern.
 
 Der Inhaber findet dort auch den Weg zu **Umzug auf einen anderen Server**.
+
+<!-- anchor: user.workspace.member-before -->
+### Ich war schon Mitglied
+
+**Zielgruppe:** Alle
+
+Ihr Betrieb kam von einem anderen Server hierher. Mit dem Code vom alten Server nehmen Sie Ihren Platz darin wieder ein, mit Ihren Buchungen und Dokumenten.
+
+1. Drücken Sie auf der Seite, auf der Sie eine Einladung eingeben, **Ich war schon Mitglied**.
+2. Geben Sie den Code ein. Leerzeichen, Bindestriche, Groß- und Kleinschreibung sind egal.
+3. Drücken Sie **Bestätigen**, dann **Öffnen**.
+
+Mussten Sie vor dem Umzug noch aufgenommen werden, warten Sie hier weiter. Nach zehn falschen Codes in einer Stunde müssen Sie eine Stunde warten. Eine pausierte Mitgliedschaft hat keinen Code: Fragen Sie den Inhaber.
 
 <!-- anchor: user.workspace.settings.public-page -->
 ### Öffentliche Workspace-Seite

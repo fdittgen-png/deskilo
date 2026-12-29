@@ -14401,6 +14401,27 @@
   "@businessMoveUnknownHere": {
     "description": "The server is older than the move."
   },
+  "businessMovedCodeCopy": "Copy the code",
+  "@businessMovedCodeCopy": {
+    "description": "The button that copies the own code."
+  },
+  "businessMovedCodeFailed": "The code could not be read. Check your connection and try again.",
+  "@businessMovedCodeFailed": {
+    "description": "Asking for the own code failed for another reason than a refusal."
+  },
+  "businessMovedCodeMeans": "With this code the new server knows that it is you. Sign in there, open \"{page}\" and type it.",
+  "@businessMovedCodeMeans": {
+    "description": "Under the own code: what to do with it. page is the name of the page on the new server.",
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMovedCodeShow": "Show my code",
+  "@businessMovedCodeShow": {
+    "description": "The button on the old server that asks for the own code."
+  },
   "businessMovedCopy": "Copy the address",
   "@businessMovedCopy": {
     "description": "The button that copies the address of the new server."
@@ -14408,6 +14429,28 @@
   "businessMovedData": "Get my data",
   "@businessMovedData": {
     "description": "The button that opens the page on which a person downloads their own data."
+  },
+  "businessMovedGo": "Go there",
+  "@businessMovedGo": {
+    "description": "The button that opens the new server of a moved business."
+  },
+  "businessMovedGoNoAnswer": "No DesKilo server answers at {address}. Check your connection and try again.",
+  "@businessMovedGoNoAnswer": {
+    "description": "The new server did not answer.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMovedGoOther": "At {address} another server answers than the one your business went to. Do not sign in there. Ask the owner of the business.",
+  "@businessMovedGoOther": {
+    "description": "The address answers as another installation than the one the business went to.",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
   },
   "businessMovedLook": "See the business as it was",
   "@businessMovedLook": {
@@ -14423,7 +14466,7 @@
   },
   "businessMovedSignIn": "To go on with the business, sign in on the new server with its address.",
   "@businessMovedSignIn": {
-    "description": "How a member goes on: there is no button that opens the new server yet."
+    "description": "How a member goes on: with the button that opens the new server, or by hand with the address."
   },
   "businessMovedTitle": "This business has moved",
   "@businessMovedTitle": {
@@ -52383,6 +52426,60 @@
   "@memberBadgesTooltip": {
     "description": "Tooltip of the badge-manager button on a member row"
   },
+  "memberBeforeConfirm": "Confirm",
+  "@memberBeforeConfirm": {
+    "description": "The button that sends the code."
+  },
+  "memberBeforeConfirmed": "It is confirmed: you are a member of {name} again.",
+  "@memberBeforeConfirmed": {
+    "description": "The code was right.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "memberBeforeFailed": "That did not work. Check your connection and try again; you can use the same code.",
+  "@memberBeforeFailed": {
+    "description": "Sending the code or opening the business failed, for another reason than a refusal."
+  },
+  "memberBeforeField": "Code of the old server",
+  "@memberBeforeField": {
+    "description": "The field for the code."
+  },
+  "memberBeforeHelp": "Spaces, hyphens, small and large letters do not matter.",
+  "@memberBeforeHelp": {
+    "description": "Under the field: how exactly the code has to be typed."
+  },
+  "memberBeforeIntro": "Your business came here from another server. Open the business there, press \"{button}\" and type the code here.",
+  "@memberBeforeIntro": {
+    "description": "What the page is for. button is the name of the button on the old server.",
+    "placeholders": {
+      "button": {
+        "type": "String"
+      }
+    }
+  },
+  "memberBeforeMissing": "Type the code first.",
+  "@memberBeforeMissing": {
+    "description": "The field was left empty."
+  },
+  "memberBeforeOpen": "Open",
+  "@memberBeforeOpen": {
+    "description": "The button that opens the business."
+  },
+  "memberBeforeTitle": "I was a member before",
+  "@memberBeforeTitle": {
+    "description": "The page on the new server on which a person confirms with the code of the old one, and the way to it."
+  },
+  "memberBeforeTries": "After ten wrong codes in an hour you have to wait an hour.",
+  "@memberBeforeTries": {
+    "description": "After a wrong code: how the wrong ones are counted."
+  },
+  "memberBeforeWaits": "The business still has to admit you. Until then you wait here as you did before the move.",
+  "@memberBeforeWaits": {
+    "description": "Added when the person was still waiting for admission before the move."
+  },
   "memberBookingsNone": "No booking since {date}",
   "@memberBookingsNone": {
     "description": "#3618 members at the desk: bookings tab empty",
@@ -54162,6 +54259,100 @@
       },
       "total": {
         "type": "int"
+      }
+    }
+  },
+  "movePeopleCode": "Came on {date}",
+  "@movePeopleCode": {
+    "description": "A person who confirmed with the code.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleCount": "{came, plural, one{{came}} other{{came}}} of {all, plural, one{{all} person} other{{all} people}} came with their code",
+  "@movePeopleCount": {
+    "description": "How many of the people of the business have come with the code of the old server. The owner is not counted.",
+    "placeholders": {
+      "came": {
+        "type": "int"
+      },
+      "all": {
+        "type": "int"
+      }
+    }
+  },
+  "movePeopleCountWithout": "{count, plural, one{{count} person} other{{count} people}} without a code",
+  "@movePeopleCountWithout": {
+    "description": "Beside the count: how many took their place without a code.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "movePeopleNameless": "Without a name",
+  "@movePeopleNameless": {
+    "description": "A person of whom no name is known."
+  },
+  "movePeopleNone": "Nobody has this name.",
+  "@movePeopleNone": {
+    "description": "The search found nobody."
+  },
+  "movePeoplePaused": "Has not come yet. The membership is paused, so the old server shows no code.",
+  "@movePeoplePaused": {
+    "description": "A paused member who has not confirmed yet."
+  },
+  "movePeopleSearch": "Search by name",
+  "@movePeopleSearch": {
+    "description": "The search field of the list."
+  },
+  "movePeopleTitle": "Who has come",
+  "@movePeopleTitle": {
+    "description": "Heading of the list of the owner on the new server."
+  },
+  "movePeopleWaiting": "Has not come yet",
+  "@movePeopleWaiting": {
+    "description": "A person who has not confirmed yet."
+  },
+  "movePeopleWithout": "Came on {date} without a code",
+  "@movePeopleWithout": {
+    "description": "A person who took the place without the code of the old server.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleWithoutBoth": "Came on {date} without a code, in both rooms",
+  "@movePeopleWithoutBoth": {
+    "description": "The same, in the live room and in the test room.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleWithoutLive": "Came on {date} without a code, in the live room",
+  "@movePeopleWithoutLive": {
+    "description": "The same, where only the record of the live room was taken so.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleWithoutMeans": "Without a code, nothing proves that it is the same person as on the old server. Ask them.",
+  "@movePeopleWithoutMeans": {
+    "description": "Explains what it means that somebody came without a code."
+  },
+  "movePeopleWithoutTest": "Came on {date} without a code, in the test room",
+  "@movePeopleWithoutTest": {
+    "description": "The same, where only the record of the test room was taken so.",
+    "placeholders": {
+      "date": {
+        "type": "String"
       }
     }
   },

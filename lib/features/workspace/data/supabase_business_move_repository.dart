@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The move of a business on its own server: how far it is, and the owner's yes.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../domain/business_move.dart';
+import '../domain/business_move_people.dart';
 
 /// Speaks to the server the business is on.
 class SupabaseBusinessMoveRepository implements BusinessMoveRepository {
@@ -18,6 +20,20 @@ class SupabaseBusinessMoveRepository implements BusinessMoveRepository {
   @override
   Future<BusinessMoved?> moved(String workspaceId) async =>
       BusinessMoved.fromJson(await _client.rpc<Object?>('business_moved_v1', params: {'p_workspace_id': workspaceId}));
+
+  @override
+  Future<String> code(String workspaceId) async => JsonReader.of(
+    await _client.rpc<Object?>('business_move_code_v1', params: {'p_workspace_id': workspaceId}),
+    context: 'business_move_code_v1',
+  ).string('code');
+
+  @override
+  Future<MoveAnswer> confirm(String code) async =>
+      MoveAnswer.fromJson(await _client.rpc<Object?>('business_move_confirm_v1', params: {'p_code': code}));
+
+  @override
+  Future<List<MovedPerson>?> people(String workspaceId) async =>
+      movedPeopleFromJson(await _client.rpc<Object?>('business_move_people_v1', params: {'p_workspace_id': workspaceId}));
 
   // the answer holds the release once there is one, so it is dropped here: the page reads it by itself
   @override
