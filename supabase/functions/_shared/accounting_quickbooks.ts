@@ -9,7 +9,8 @@
 //     the posting (net, on the realm `Item` its revenue role is mapped to),
 //     the customer found by name and member number or created;
 //   * a receipt as a `Payment` linked to the invoice of its number, on the
-//     account its debit role is mapped to;
+//     account the role of its money is mapped to; money on several accounts
+//     is not one payment and is refused with its amounts;
 //   * every other event (refund, write-off, purchases, tax release) as a
 //     balanced `JournalEntry` on the mapped accounts.
 //
@@ -50,13 +51,17 @@ import { type AccountingMap, type CreateOutcome, DETAIL_LENGTH, type MapNeed, ty
 import {
   accountNeeds,
   type AdapterContext,
+  enterPaymentByHand,
   mapped,
+  paymentMoney,
+  paymentNeeds,
   type Posting,
   type PostingAdapter,
   type PostingLine,
   type PostingParty,
   roleKey,
   type TaxEntry,
+  tillNamesNoCustomer,
 } from "./accounting_postings.ts";
 import { exponentOf, toMajor, toMinor } from "./money.ts";
 
@@ -648,6 +653,21 @@ export function journalPayload(
   };
 }
 
+/** The account types a payment can be deposited to. spec: Payment —
+ * `DepositToAccountRef` names a Bank or an Other Current Asset account. */
+const DEPOSIT_TYPES = new Set(["Bank", "Other Current Asset"]);
+
+/** Why no payment can be deposited to the account [id] mapped to [key]; null
+ * when it can. The bank's account is taken as mapped, as it always was. */
+async function depositProblem(f: typeof fetch, cfg: Cfg, key: string, id: string): Promise<string | null> {
+  if (key === "bank") return null;
+  const found = await query(f, cfg, "Account", `Id = ${quoted(id)}`);
+  if (typeof found === "string") return found;
+  const type = String(found[0]?.AccountType ?? "");
+  if (DEPOSIT_TYPES.has(type)) return null;
+  return `account ${key}: QuickBooks ${type ? `takes no payment on an account of the type ${type}` : `holds no account ${id}`}. ${enterPaymentByHand("QuickBooks")}`;
+}
+
 /** The QuickBooks Online adapter of the delivery kit. */
 export function quickbooksOnline(ctx: AdapterContext): PostingAdapter {
   const countries = REALM_COUNTRIES[ctx.targetId] ?? [];
@@ -677,7 +697,7 @@ export function quickbooksOnline(ctx: AdapterContext): PostingAdapter {
           ].map((n) => ({ kind: n.slice(0, n.indexOf(" ")) as MapNeed["kind"], key: n.slice(n.indexOf(" ") + 1) }));
         }
         case "Payment":
-          return p.lines.filter((l) => l.debitCents > 0).map((l) => ({ kind: "account" as const, key: roleKey(l) }));
+          return paymentNeeds(p, "QuickBooks");
         case "JournalEntry":
           return accountNeeds(p);
       }
@@ -734,6 +754,8 @@ export function quickbooksOnline(ctx: AdapterContext): PostingAdapter {
             if (typeof sale === "string") return refused(sale);
             body = sale;
           } else if (entity === "Payment") {
+            const money = paymentMoney(p, "QuickBooks");
+            if ("refused" in money) return refused(money.refused);
             // The invoice first: a payment that cannot be linked creates
             // nothing, not even its customer.
             const invoices = await query(f, cfg, "Invoice", `DocNumber = ${quoted(p.documentNumber)}`);
@@ -745,9 +767,11 @@ export function quickbooksOnline(ctx: AdapterContext): PostingAdapter {
                   : `QuickBooks holds ${invoices.length} invoices numbered ${p.documentNumber}`,
               );
             }
+            const depositTo = mapped(maps, "account", money.key);
+            const unfit = await depositProblem(f, cfg, money.key, depositTo);
+            if (unfit) return refused(unfit);
             const customer = await partyRef(f, cfg, party);
             if ("failure" in customer) return customer.failure;
-            const deposit = p.lines.find((l) => l.debitCents > 0)!;
             body = {
               CustomerRef: { value: customer.id },
               TxnDate: p.date,
@@ -755,13 +779,15 @@ export function quickbooksOnline(ctx: AdapterContext): PostingAdapter {
               CurrencyRef: { value: p.currency },
               PrivateNote: `${NOTE_PREFIX}${key}`,
               TotalAmt: major(expected!.total, p.currency),
-              DepositToAccountRef: { value: mapped(maps, "account", roleKey(deposit)) },
+              DepositToAccountRef: { value: depositTo },
               Line: [{
                 Amount: major(expected!.total, p.currency),
                 LinkedTxn: [{ TxnId: String(invoices[0].Id), TxnType: "Invoice" }],
               }],
             };
           } else {
+            const unnamed = tillNamesNoCustomer(p, party, "QuickBooks");
+            if (unnamed) return refused(unnamed);
             const needsParty = p.lines.some((l) => l.role === ROLE.customers || l.role === ROLE.suppliers);
             const ref = needsParty ? await partyRef(f, cfg, party) : undefined;
             if (ref && "failure" in ref) return ref.failure;
