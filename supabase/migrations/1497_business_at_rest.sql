@@ -109,16 +109,25 @@ revoke execute on function public.tables_open_at_rest() from public, anon, authe
 comment on function public.tables_open_at_rest() is
   'The tables that name a business and are written while it rests, each with its reason. A table of a business that is not here has the guard.';
 
--- What a read writes beside it. At rest such a write is left out without an error, so opening and reading work:
--- '{*}' for a table whose new rows only say that somebody read, else the columns that say it.
+-- The records of who read or took data. They are evidence, so a read at rest writes them as always: a new row comes in, none is
+-- changed or taken away. Besides a person's right this is the only thing that comes in at rest; what is written here after the last
+-- copy of a business that moves stays on the old server, and whoever compares two copies reads this list.
+create function public.records_of_access_at_rest()
+returns text[] language sql immutable set search_path = public as $fn$
+  select array['bi_export_evidence', 'book_exports', 'client_record_exports', 'client_record_reads', 'data_access_log',
+               'platform_access_log', 'workspace_recovery_evidence']
+$fn$;
+revoke execute on function public.records_of_access_at_rest() from public, anon, authenticated;
+comment on function public.records_of_access_at_rest() is
+  'The records of who read or took data: they are only added to, and they are added to at rest too.';
+
+-- What a read writes beside it and what is no evidence. At rest it is left out without an error, so opening and reading work:
+-- '{*}' for a table whose new rows are only a measurement, else the columns that say when somebody last looked.
 create function public.read_marks_at_rest(p_table text)
 returns text[] language sql immutable set search_path = public as $fn$
   select case p_table
-    when 'client_record_reads' then '{*}'
-    when 'data_access_log' then '{*}'
-    when 'platform_access_log' then '{*}'
-    when 'bi_export_evidence' then '{*}'
     when 'setup_step_timings' then '{*}'
+    when 'space_inquiry_messages' then '{read_by_requester_at,read_by_hosts_at}'
     when 'member_notes' then '{read_at}'
     when 'conversation_participants' then '{last_read_at}'
     when 'remote_orders' then '{seen_at,seen_by}'
@@ -129,7 +138,7 @@ returns text[] language sql immutable set search_path = public as $fn$
 $fn$;
 revoke execute on function public.read_marks_at_rest(text) from public, anon, authenticated;
 comment on function public.read_marks_at_rest(text) is
-  'Which writes of a table only say that somebody read or looked: at rest they are left out quietly.';
+  'Which writes of a table only say when somebody last looked, and are no evidence: at rest they are left out quietly.';
 
 -- The tables whose business stands in another column, behind a parent, or that name two businesses.
 create function public.tables_with_business_elsewhere()
@@ -224,6 +233,7 @@ begin
     if tg_op = 'DELETE' then return old; end if;
     return new;
   end if;
+  if tg_op = 'INSERT' and tg_table_name = any (public.records_of_access_at_rest()) then return new; end if;
   v_marks := public.read_marks_at_rest(tg_table_name);
   if (tg_op = 'INSERT' and v_marks = '{*}')
      or (tg_op = 'UPDATE' and cardinality(v_marks) > 0
@@ -237,7 +247,7 @@ end
 $fn$;
 revoke execute on function public.business_rest_guard() from public, anon, authenticated;
 comment on function public.business_rest_guard() is
-  'Refuses a write to a business at rest with DKR24, leaves the marks of a reader out quietly, and remembers a free business for the transaction.';
+  'Refuses a write to a business at rest with DKR24, writes the records of access, leaves the marks of a reader out quietly, and remembers a free business for the transaction.';
 
 -- Emptying a whole table would empty it for every business, so it waits until none rests.
 create function public.business_rest_guard_truncate()
@@ -322,7 +332,8 @@ end
 $all$;
 
 -- ── 3. what still goes through ──────────────────────────────────────────────────────────────────────────────────────
--- Lets this one call write to [p_workspace_id] although it rests, because a person leaves or is erased: that right does not wait.
+-- Lets the function that calls it write to [p_workspace_id] although it rests, because a person leaves or is erased: that right does
+-- not wait. The caller asks for it only once the person's own right is certain, and sets deskilo.rest_lets back to empty at its end.
 -- It is noted as a number and a time, so a later comparison of two copies can name it without naming anybody.
 create function public.rest_lets_person(p_workspace_id uuid)
 returns void language plpgsql security definer set search_path = public as $fn$
@@ -339,17 +350,38 @@ comment on function public.rest_lets_person(uuid) is
   'Called by the functions with which a person leaves a business or is erased: they work at rest too, and the row at rest counts them.';
 
 select pg_temp.patch('public.leave_workspace(uuid)', array[
-  [$a$  update public.members set status = 'exited'$a$,
-  $a$  perform public.rest_lets_person(p_workspace_id);
-  update public.members set status = 'exited'$a$]]);
+  [$a$  update public.members set status = 'exited'
+  where workspace_id = p_workspace_id and user_id = auth.uid();$a$,
+  $a$  -- a stranger, or who left before, changes nothing here and is told nothing
+  if not exists (select 1 from public.members m
+                  where m.workspace_id = p_workspace_id and m.user_id = auth.uid() and m.status <> 'exited') then
+    return;
+  end if;
+  perform public.rest_lets_person(p_workspace_id);
+  update public.members set status = 'exited'
+  where workspace_id = p_workspace_id and user_id = auth.uid();
+  perform set_config('deskilo.rest_lets', '', true);$a$]]);
 select pg_temp.patch('public.erase_my_membership(uuid)', array[
   [$a$  update public.reservations set status = 'cancelled'$a$,
   $a$  perform public.rest_lets_person(p_workspace_id);
-  update public.reservations set status = 'cancelled'$a$]]);
+  update public.reservations set status = 'cancelled'$a$],
+  [$a$    delete from public.profile_birthdays where user_id = v_me.user_id;
+  end if;$a$,
+  $a$    delete from public.profile_birthdays where user_id = v_me.user_id;
+  end if;
+  perform set_config('deskilo.rest_lets', '', true);$a$]]);
 select pg_temp.patch('public.customer_contact_erase_v1(uuid, uuid, uuid)', array[
-  [$a$  v_done := public.request_begin($a$,
-  $a$  perform public.rest_lets_person(p_workspace_id);
-  v_done := public.request_begin($a$]]);
+  [$a$  delete from public.customer_contacts where$a$,
+  $a$  if exists (select 1 from public.customer_contacts c where c.id = p_id and c.workspace_id = p_workspace_id) then
+    perform public.rest_lets_person(p_workspace_id);
+  end if;
+  delete from public.customer_contacts where$a$],
+  [$a$  return public.request_finish(p_workspace_id, p_request_id, 'customer_contact_erase', v_digest,
+                               jsonb_build_object('id', v_id, 'erased', true));$a$,
+  $a$  v_done := public.request_finish(p_workspace_id, p_request_id, 'customer_contact_erase', v_digest,
+                                  jsonb_build_object('id', v_id, 'erased', true));
+  perform set_config('deskilo.rest_lets', '', true);
+  return v_done;$a$]]);
 
 -- ── 4. the jobs pass it by ──────────────────────────────────────────────────────────────────────────────────────────
 -- A job that takes each record in a savepoint of its own (1493) meets the guard there: the record is undone whole, and this

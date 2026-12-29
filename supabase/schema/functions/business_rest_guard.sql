@@ -41,6 +41,7 @@ begin
     if tg_op = 'DELETE' then return old; end if;
     return new;
   end if;
+  if tg_op = 'INSERT' and tg_table_name = any (public.records_of_access_at_rest()) then return new; end if;
   v_marks := public.read_marks_at_rest(tg_table_name);
   if (tg_op = 'INSERT' and v_marks = '{*}')
      or (tg_op = 'UPDATE' and cardinality(v_marks) > 0

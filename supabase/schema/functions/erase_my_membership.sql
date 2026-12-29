@@ -69,5 +69,6 @@ begin
      where id = v_me.user_id;
     delete from public.profile_birthdays where user_id = v_me.user_id;
   end if;
+  perform set_config('deskilo.rest_lets', '', true);
 end;
 $function$

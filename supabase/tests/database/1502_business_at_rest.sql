@@ -3,7 +3,7 @@
 -- to rest and wakes, a person who leaves or is erased does not wait, and the marks of a reader are left out without an error.
 -- Two transactions at once are tested in scripts/business_rest_race.sh. Rolled back.
 begin;
-select plan(54);
+select plan(71);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8502-%s', lpad(n::text, 12, '0'))::uuid
@@ -53,6 +53,9 @@ begin
   r := pg_temp.as_user(3, format('select public.create_workspace_once(%L, ''Open shop'', ''FR'', ''EUR'', ''Europe/Paris'', ''dev'', false, ''{}'')::text', pg_temp.u(12)));
   if r like 'ERR%' then raise exception 'fixture: %', r; end if;
   insert into public.members (workspace_id, user_id, status) values (pg_temp.shop('Rest shop'), pg_temp.u(4), 'active'), (pg_temp.shop('Rest shop'), pg_temp.u(5), 'active');
+  update public.workspaces set feature_flags = feature_flags || '{"billingCustomers": true, "invoicing": true, "moneyTab": true, "salesOrders": true, "standaloneInvoicing": true}'
+   where id = pg_temp.shop('Rest shop');
+  insert into public.customer_contacts (id, workspace_id, member_id, name) values (pg_temp.u(22), pg_temp.shop('Rest shop'), pg_temp.person('Rest shop', 2), 'Con Tact');
 end $$;
 
 -- ── every table has it ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -83,7 +86,7 @@ select is((select string_agg(x, ', ') from (select table_name as x from public.t
             where to_regclass('public.' || x) is null), null, 'the two lists name only tables that are there');
 select is((select string_agg(t.proname, ', ' order by t.proname collate "C") from pg_proc t
             where t.pronamespace = 'public'::regnamespace and t.prosrc ~ 'deskilo\.(at_rest|rest_lets)' and t.prosrc ~* 'set_config'),
-  'business_rest_guard, operator_rest_business_v1, operator_wake_business_v1, rest_lets_person',
+  'business_rest_guard, customer_contact_erase_v1, erase_my_membership, leave_workspace, operator_rest_business_v1, operator_wake_business_v1, rest_lets_person',
   'only these functions set what the guard remembers');
 select is((select string_agg(p.oid::regprocedure::text, ', ') from pg_proc p join pg_namespace n on n.oid = p.pronamespace
             where n.nspname in ('public', 'graphql_public') and (p.proname = 'set_config'
@@ -147,17 +150,50 @@ select is(pg_temp.as_user(2, format('update public.workspaces set name = ''Other
 
 -- ── reading ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.on('Rest shop', 'insert into public.data_access_log (workspace_id, actor_member_id, subject_member_id, category) select workspace_id, id, id, ''profile'' from public.members where workspace_id = %L limit 1'),
-  '0', 'the log of who read is left out quietly');
+  '1', 'the record of who read is written');
+select is(pg_temp.on('Rest shop', 'update public.data_access_log set category = ''other'' where workspace_id = %L'), 'DKR24', 'and nobody changes it');
+select is(pg_temp.on('Rest shop', 'delete from public.data_access_log where workspace_id = %L'), 'DKR24', 'nor takes it away');
+select is(pg_temp.as_user(2, format('select (public.record_workspace_export(%L, repeat(''a'', 64), 3)).row_count::text', pg_temp.shop('Rest shop'))), '3', 'who takes a copy gets it');
+select is((select count(*)::int from public.workspace_recovery_evidence where workspace_id = pg_temp.shop('Rest shop')), 1, 'and it is on record');
+-- what may come in like this is only added to, by the server alone, and writes nothing else
+select is((select string_agg(t || ' ' || what, ', ' order by t, what) from unnest(public.records_of_access_at_rest()) t, lateral (
+    select 'is not there' as what where to_regclass('public.' || t) is null
+    union all select 'is written by ' || r from unnest(array['anon', 'authenticated']) r, unnest(array['insert', 'update', 'delete', 'truncate']) x
+               where has_table_privilege(r, 'public.' || t, x)
+    union all select 'is changed by ' || p.proname from pg_proc p where p.pronamespace = 'public'::regnamespace
+               and p.prosrc ~* ('(update|delete from|truncate)\s+(only\s+)?(public\.)?' || t || '\M')
+    union all select 'has a trigger that writes: ' || g.tgname from pg_trigger g join pg_proc p on p.oid = g.tgfoid
+               where g.tgrelid = ('public.' || t)::regclass and not g.tgisinternal
+                 and p.prosrc ~* '(insert into|update public|delete from|http_post|pg_notify|perform public\.(?!refuse))') w), null,
+  'the records of access are only added to and touch nothing else');
+select is((select string_agg(t, ', ') from unnest(public.records_of_access_at_rest()) t where cardinality(public.read_marks_at_rest(t)) > 0), null,
+  'none of them is left out quietly');
 select is(pg_temp.writes(format('update public.member_notes set read_at = now() where id = %L', pg_temp.u(21))), '0', 'and so is the mark that a message was read');
 select is(pg_temp.writes(format('update public.member_notes set read_at = now(), body = ''Other'' where id = %L', pg_temp.u(21))), 'DKR24', 'but not a changed text beside the mark');
 select is(pg_temp.as_user(4, format('select body from public.member_notes where id = %L', pg_temp.u(21))), 'Hello', 'a member reads');
 
+select is((select string_agg(t || '.' || m, ', ') from (select c.relname::text as t, unnest(public.read_marks_at_rest(c.relname::text)) as m from pg_class c
+             where c.relnamespace = 'public'::regnamespace and c.relkind = 'r') x
+            where m <> '*' and not exists (select 1 from information_schema.columns i where i.table_schema = 'public' and i.table_name = x.t and i.column_name = x.m)),
+  null, 'the marks name only columns that are there');
 -- ── the right of a person ───────────────────────────────────────────────────────────────────────────────────────────
+select is(pg_temp.as_user(3, format('select public.leave_workspace(%L)::text', pg_temp.shop('Rest shop'))), '', 'a stranger who leaves gets the answer a stranger always gets');
+select is((select max(rights_used) || ' ' || (max(right_last_at) is not null) from public.businesses_at_rest), '0 false', 'and counts for nothing');
+select is(pg_temp.as_user(3, format('select public.erase_my_membership(%L)::text', pg_temp.shop('Rest shop'))), 'ERR DKK28', 'a stranger erases nothing');
+select is(pg_temp.as_user(2, format('select public.customer_contact_erase_v1(%L, %L, %L)::text', pg_temp.shop('Rest shop'), gen_random_uuid(), gen_random_uuid())), 'ERR DKQ06', 'a contact that is not there is unknown, as ever');
+select is((select max(rights_used) from public.businesses_at_rest), 0, 'neither is counted');
 select is(pg_temp.as_user(4, format('select public.leave_workspace(%L)::text', pg_temp.shop('Rest shop'))), '', 'a person leaves');
+select throws_ok(format('insert into public.rest_probe (workspace_id) values (%L)', pg_temp.shop('Rest shop')), 'DKR24', null, 'the next write of the same transaction is refused');
+select is(pg_temp.as_user(4, format('select public.leave_workspace(%L)::text', pg_temp.shop('Rest shop'))), '', 'leaving twice is no error');
 do $$ begin perform set_config('deskilo.at_rest', '', true), set_config('deskilo.rest_lets', '', true); end $$;
 select is(pg_temp.as_user(5, format('select public.erase_my_membership(%L)::text', pg_temp.shop('Rest shop'))), '', 'a person is erased');
+select throws_ok(format('insert into public.rest_probe (workspace_id) values (%L)', pg_temp.shop('Rest shop')), 'DKR24', null, 'and that opens nothing for later either');
+do $$ begin perform set_config('deskilo.at_rest', '', true), set_config('deskilo.rest_lets', '', true); end $$;
+select is((select string_agg(pg_temp.as_user(2, format('select public.customer_contact_erase_v1(%L, %L, %L) ->> ''erased''', pg_temp.shop('Rest shop'), pg_temp.u(23), pg_temp.u(22))), ' ') from generate_series(1, 2)),
+  'true true', 'a contact is erased, and the same call sent again gets the same answer');
+select throws_ok(format('insert into public.rest_probe (workspace_id) values (%L)', pg_temp.shop('Rest shop')), 'DKR24', null, 'and opens nothing for later');
 select is((select string_agg(status, ' ') from public.members where id in (pg_temp.person('Rest shop', 4), pg_temp.person('Rest shop', 5))), 'exited exited', 'both are gone');
-select is((select max(rights_used) || ' ' || (max(right_last_at) is not null) from public.businesses_at_rest), '2 true', 'counted with the time, without a name');
+select is((select max(rights_used) || ' ' || (max(right_last_at) is not null) from public.businesses_at_rest), '3 true', 'each counted once with the time, without a name');
 select is(pg_temp.on('Rest shop', 'insert into public.rest_probe (workspace_id) values (%L)'), 'DKR24', 'and the business still rests');
 
 -- ── awake ───────────────────────────────────────────────────────────────────────────────────────────────────────────
