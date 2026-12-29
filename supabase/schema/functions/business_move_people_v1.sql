@@ -68,11 +68,11 @@ begin
                       (select nullif(btrim(concat_ws(' ', i.identity ->> 'first_name', i.identity ->> 'last_name')), '')
                          from public.managed_identities i where i.member_id = r.id), '') as name
         from states s join records r on r.id = s.shown)
-    select jsonb_build_object('arrived', true, 'people', coalesce(jsonb_agg(jsonb_build_object(
+    select jsonb_build_object('arrived', true, 'ended', public.business_move_ended(v_rooms), 'people', coalesce(jsonb_agg(jsonb_build_object(
              'member_id', t.id, 'name', t.name, 'status', t.status, 'how', t.how,
              -- in which room somebody took the place without the code; a business with one room has nothing to tell apart
              'rooms', case when t.how = 'without_code' and cardinality(v_rooms) > 1 then to_jsonb(t.unproved_in) end,
-             'came_at', case when t.how = 'without_code' then coalesce(t.unproved_at, t.came_at) else t.came_at end)
+             'came_at', case when t.how = 'without_code' then coalesce(t.unproved_at, t.came_at) else t.came_at end) || public.business_move_person_more(t.id, t.how)
              order by lower(t.name), t.id), '[]'))
       from told t);
 end
