@@ -26877,5 +26877,2376 @@
       "[].event_type",
       "[].names"
     ]
-  }
+  },
+  "answer_kinds": {
+    "app_availability_v1": {
+      "cases": [
+        "nothing recorded",
+        "one receipt corrects the other"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "earliest": "object",
+        "promised": "list",
+        "receipts": {
+          "kind": "list",
+          "least": {
+            "one receipt corrects the other": 2
+          }
+        },
+        "receipts[]": "object",
+        "receipts[].channel": "text",
+        "receipts[].corrects": {
+          "kind": "text",
+          "empty": [
+            "one receipt corrects the other"
+          ]
+        },
+        "receipts[].evidence": "text",
+        "receipts[].id": "text",
+        "receipts[].number": "number",
+        "receipts[].recorded": "text",
+        "receipts[].since": "text",
+        "today": "text",
+        "window_days": "number"
+      }
+    },
+    "apply_payment_to_invoices": {
+      "cases": [
+        "a payment on an invoice"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "invoices": "number",
+        "left_cents": "number"
+      }
+    },
+    "book_appointment_once": {
+      "cases": [
+        "held for a deposit",
+        "without a deposit"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "cancel_deadline": "text",
+        "deposit": {
+          "kind": "object",
+          "missing": [
+            "without a deposit"
+          ]
+        },
+        "deposit.amount_minor": "number",
+        "deposit.currency": "text",
+        "deposit.invoice_id": "text",
+        "deposit.number": "text",
+        "ends_at": "text",
+        "held_until": {
+          "kind": "text",
+          "missing": [
+            "without a deposit"
+          ]
+        },
+        "practitioner_id": "text",
+        "replayed": "flag",
+        "session_id": "text",
+        "starts_at": "text",
+        "state": "text"
+      },
+      "not_seen": [
+        "late",
+        "waiting_position"
+      ]
+    },
+    "book_session_once": {
+      "cases": [
+        "booked",
+        "asked again",
+        "waiting"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "cancel_deadline": {
+          "kind": "text",
+          "empty": [
+            "waiting"
+          ]
+        },
+        "replayed": "flag",
+        "state": "text",
+        "waiting_position": {
+          "kind": "number",
+          "empty": [
+            "asked again",
+            "booked"
+          ]
+        }
+      },
+      "not_seen": [
+        "deposit",
+        "deposit.amount_minor",
+        "deposit.currency",
+        "deposit.invoice_id",
+        "deposit.number",
+        "held_until",
+        "late"
+      ]
+    },
+    "booking_prices": {
+      "cases": [
+        "bookings with a price"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "bookings with a price": 2
+          }
+        },
+        "[]": "object",
+        "[].amount_cents": {
+          "kind": "number",
+          "empty": [
+            "bookings with a price"
+          ]
+        },
+        "[].currency": {
+          "kind": "text",
+          "empty": [
+            "bookings with a price"
+          ]
+        },
+        "[].kind": "text",
+        "[].reservation_id": "text"
+      }
+    },
+    "business_receivables_page_v1": {
+      "cases": [
+        "open invoices",
+        "more on the next page",
+        "nothing in the currency"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "next": {
+          "kind": "object",
+          "empty": [
+            "nothing in the currency",
+            "open invoices"
+          ]
+        },
+        "next.id": "text",
+        "next.issued_at": "text",
+        "rows": {
+          "kind": "list",
+          "least": {
+            "more on the next page": 1,
+            "open invoices": 2
+          }
+        },
+        "rows[]": "object",
+        "rows[].awaiting_cents": "number",
+        "rows[].currency": "text",
+        "rows[].due_on": "text",
+        "rows[].invoice_id": "text",
+        "rows[].issued_at": "text",
+        "rows[].member_id": "text",
+        "rows[].member_name": "text",
+        "rows[].number": "text",
+        "rows[].state": "text",
+        "rows[].still_due_cents": "number",
+        "rows[].total_cents": "number"
+      }
+    },
+    "cancel_session_booking": {
+      "cases": [
+        "a place in a class",
+        "an appointment with a paid deposit"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "late": "flag",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "cancel_deadline",
+        "deposit",
+        "deposit.amount_minor",
+        "deposit.currency",
+        "deposit.invoice_id",
+        "deposit.number",
+        "held_until",
+        "waiting_position"
+      ]
+    },
+    "class_feed_v1": {
+      "cases": [
+        "booked classes",
+        "classes of the business",
+        "no business"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "configure": "flag",
+        "enabled": "flag",
+        "items": {
+          "kind": "list",
+          "least": {
+            "booked classes": 2,
+            "classes of the business": 2
+          }
+        },
+        "items[]": "object",
+        "items[].audience": {
+          "kind": "text",
+          "empty": [
+            "booked classes"
+          ]
+        },
+        "items[].booking": {
+          "kind": "text",
+          "empty": [
+            "classes of the business"
+          ]
+        },
+        "items[].capacity": "number",
+        "items[].currency": {
+          "kind": "text",
+          "empty": [
+            "booked classes",
+            "classes of the business"
+          ]
+        },
+        "items[].deadline": {
+          "kind": "text",
+          "empty": [
+            "classes of the business"
+          ]
+        },
+        "items[].end": "text",
+        "items[].id": "text",
+        "items[].leaders": {
+          "kind": "list",
+          "least": {
+            "classes of the business": 1
+          }
+        },
+        "items[].leaders[]": "object",
+        "items[].leaders[].name": "text",
+        "items[].leaders[].practitioner_id": "text",
+        "items[].leaders[].role": "text",
+        "items[].left": "number",
+        "items[].level": {
+          "kind": "text",
+          "empty": [
+            "booked classes",
+            "classes of the business"
+          ]
+        },
+        "items[].name": "text",
+        "items[].practitioner": {
+          "kind": "text",
+          "empty": [
+            "booked classes"
+          ]
+        },
+        "items[].price": {
+          "kind": "number",
+          "empty": [
+            "booked classes",
+            "classes of the business"
+          ]
+        },
+        "items[].public": "flag",
+        "items[].service": "text",
+        "items[].service_id": "text",
+        "items[].start": "text",
+        "items[].state": {
+          "kind": "text",
+          "empty": [
+            "classes of the business"
+          ]
+        },
+        "items[].teacher": {
+          "kind": "text",
+          "empty": [
+            "booked classes"
+          ]
+        },
+        "items[].time_zone": "text",
+        "items[].workspace": "text",
+        "teachers": {
+          "kind": "list",
+          "elements": "not known"
+        }
+      },
+      "not_seen": [
+        "teachers[].enabled",
+        "teachers[].id",
+        "teachers[].name",
+        "teachers[].workspace"
+      ]
+    },
+    "convert_to_series": {
+      "cases": [
+        "one booking made weekly"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booked": {
+          "kind": "list",
+          "least": {
+            "one booking made weekly": 2
+          }
+        },
+        "series_id": "text",
+        "skipped": "list"
+      }
+    },
+    "counter_day_close_v1": {
+      "cases": [
+        "two sessions, two rates"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "day_close_id": "text",
+        "number": "text",
+        "report": "object",
+        "report.business_date": "text",
+        "report.corrections": "object",
+        "report.corrections.total_minor": "text",
+        "report.deposits_returned_minor": "text",
+        "report.differences_minor": "text",
+        "report.paid_in_minor": "text",
+        "report.paid_out_minor": "text",
+        "report.receipts": "object",
+        "report.receipts.first": "text",
+        "report.receipts.last": "text",
+        "report.refunds": "object",
+        "report.sales_by_rate": {
+          "kind": "list",
+          "least": {
+            "two sessions, two rates": 2
+          }
+        },
+        "report.sales_by_rate[]": "object",
+        "report.sales_by_rate[].category": "text",
+        "report.sales_by_rate[].gross_minor": "text",
+        "report.sales_by_rate[].net_minor": "text",
+        "report.sales_by_rate[].percent": "number",
+        "report.sales_by_rate[].tax_minor": "text",
+        "report.sales_by_tender": "object",
+        "report.sales_total_minor": "text",
+        "report.sessions": {
+          "kind": "list",
+          "least": {
+            "two sessions, two rates": 2
+          }
+        },
+        "report.sessions[]": "object",
+        "report.sessions[].banked_minor": "text",
+        "report.sessions[].counted_minor": "text",
+        "report.sessions[].difference_minor": "text",
+        "report.sessions[].difference_reason": {
+          "kind": "text",
+          "empty": [
+            "two sessions, two rates"
+          ]
+        },
+        "report.sessions[].expected_minor": "text",
+        "report.sessions[].float_minor": "text",
+        "report.sessions[].till": "text",
+        "report.sessions[].unresolved_card_minor": "text"
+      },
+      "not_seen": [
+        "business_date",
+        "report.sessions[].approved_by",
+        "report.sessions[].closed_with_unsent",
+        "report.sessions[].decided_alone",
+        "report.sessions[].unsent_count",
+        "report.sessions[].unsent_minor"
+      ]
+    },
+    "counter_day_report_v1": {
+      "cases": [
+        "two sessions, two rates"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "business_date": "text",
+        "day_close_id": "text",
+        "number": "text",
+        "report": "object",
+        "report.business_date": "text",
+        "report.corrections": "object",
+        "report.corrections.total_minor": "text",
+        "report.deposits_returned_minor": "text",
+        "report.differences_minor": "text",
+        "report.paid_in_minor": "text",
+        "report.paid_out_minor": "text",
+        "report.receipts": "object",
+        "report.receipts.first": "text",
+        "report.receipts.last": "text",
+        "report.refunds": "object",
+        "report.sales_by_rate": {
+          "kind": "list",
+          "least": {
+            "two sessions, two rates": 2
+          }
+        },
+        "report.sales_by_rate[]": "object",
+        "report.sales_by_rate[].category": "text",
+        "report.sales_by_rate[].gross_minor": "text",
+        "report.sales_by_rate[].net_minor": "text",
+        "report.sales_by_rate[].percent": "number",
+        "report.sales_by_rate[].tax_minor": "text",
+        "report.sales_by_tender": "object",
+        "report.sales_total_minor": "text",
+        "report.sessions": {
+          "kind": "list",
+          "least": {
+            "two sessions, two rates": 2
+          }
+        },
+        "report.sessions[]": "object",
+        "report.sessions[].banked_minor": "text",
+        "report.sessions[].counted_minor": "text",
+        "report.sessions[].difference_minor": "text",
+        "report.sessions[].difference_reason": {
+          "kind": "text",
+          "empty": [
+            "two sessions, two rates"
+          ]
+        },
+        "report.sessions[].expected_minor": "text",
+        "report.sessions[].float_minor": "text",
+        "report.sessions[].till": "text",
+        "report.sessions[].unresolved_card_minor": "text"
+      },
+      "not_seen": [
+        "report.sessions[].approved_by",
+        "report.sessions[].closed_with_unsent",
+        "report.sessions[].decided_alone",
+        "report.sessions[].unsent_count",
+        "report.sessions[].unsent_minor"
+      ]
+    },
+    "counter_invoice_payment_v1": {
+      "cases": [
+        "a part of an invoice"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "due_after_minor": "text",
+        "number": "text",
+        "receipt_id": "text",
+        "replayed": "flag"
+      }
+    },
+    "counter_item_lots_v1": {
+      "cases": [
+        "nothing on the shelves",
+        "three lots, one past its date"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "lots": {
+          "kind": "list",
+          "least": {
+            "three lots, one past its date": 2
+          }
+        },
+        "lots[]": "object",
+        "lots[].code": "text",
+        "lots[].expired": "flag",
+        "lots[].expires_on": "text",
+        "lots[].lot_id": "text",
+        "lots[].quantity": "text"
+      }
+    },
+    "counter_readiness_v1": {
+      "cases": [
+        "before the first till",
+        "open",
+        "two tills, papers missing",
+        "one till, papers missing",
+        "the device does not answer"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "commissioning": "object",
+        "commissioning.kinds": {
+          "kind": "list",
+          "least": {
+            "one till, papers missing": 2,
+            "the device does not answer": 2,
+            "two tills, papers missing": 2
+          }
+        },
+        "commissioning.kinds[]": "object",
+        "commissioning.kinds[].binds": "text",
+        "commissioning.kinds[].kind": "text",
+        "commissioning.kinds[].scope": "text",
+        "commissioning.missing": {
+          "kind": "list",
+          "least": {
+            "one till, papers missing": 2,
+            "the device does not answer": 1,
+            "two tills, papers missing": 1
+          }
+        },
+        "commissioning.missing[]": "object",
+        "commissioning.missing[].kind": "text",
+        "commissioning.missing[].reason": "text",
+        "commissioning.missing[].scope": "text",
+        "commissioning.missing[].till_id": {
+          "kind": "text",
+          "missing": [
+            "one till, papers missing",
+            "the device does not answer",
+            "two tills, papers missing"
+          ]
+        },
+        "commissioning.state": "text",
+        "country": "text",
+        "details": "flag",
+        "fiscal_obligation": "text",
+        "mode": "text",
+        "operations": {
+          "kind": "list",
+          "least": {
+            "before the first till": 2,
+            "one till, papers missing": 2,
+            "open": 2,
+            "the device does not answer": 2,
+            "two tills, papers missing": 2
+          }
+        },
+        "operations[]": "object",
+        "operations[].adapter": {
+          "kind": "text",
+          "empty": [
+            "one till, papers missing",
+            "the device does not answer",
+            "two tills, papers missing"
+          ]
+        },
+        "operations[].confirmed": "flag",
+        "operations[].effective_from": "text",
+        "operations[].note": "text",
+        "operations[].operation": "text",
+        "operations[].outcome": "text",
+        "operations[].reason": "text",
+        "operations[].specification": "text",
+        "operations[].specification_version": "text",
+        "operations_ready": "flag",
+        "outages": {
+          "kind": "list",
+          "least": {
+            "the device does not answer": 2
+          }
+        },
+        "outages[]": "object",
+        "outages[].blocked": "flag",
+        "outages[].cutoff_at": "text",
+        "outages[].outage_id": "text",
+        "outages[].reopened_until": {
+          "kind": "not known",
+          "empty": [
+            "the device does not answer"
+          ]
+        },
+        "outages[].started_at": "text",
+        "outages[].till_id": "text",
+        "owner": "flag",
+        "ready": "flag",
+        "tills": {
+          "kind": "list",
+          "least": {
+            "the device does not answer": 2,
+            "two tills, papers missing": 2
+          }
+        },
+        "tills[]": "object",
+        "tills[].missing": {
+          "kind": "list",
+          "least": {
+            "the device does not answer": 1,
+            "two tills, papers missing": 2
+          }
+        },
+        "tills[].missing[]": "object",
+        "tills[].missing[].kind": "text",
+        "tills[].missing[].reason": "text",
+        "tills[].missing[].scope": "text",
+        "tills[].missing[].till_id": "text",
+        "tills[].name": "text",
+        "tills[].state": "text",
+        "tills[].till_id": "text"
+      },
+      "not_seen": [
+        "commissioning.exempt_until",
+        "commissioning.exemption_basis",
+        "commissioning.exemption_lapsed_at",
+        "operations[].evidence"
+      ]
+    },
+    "counter_receipt_draft_v1": {
+      "cases": [
+        "two lines",
+        "to be signed"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "issue_receipt": "text",
+        "lines": {
+          "kind": "list",
+          "least": {
+            "to be signed": 1,
+            "two lines": 2
+          }
+        },
+        "lines[]": "object",
+        "lines[].amount_cents": "number",
+        "lines[].commercial": "object",
+        "lines[].commercial.line_id": "text",
+        "lines[].commercial.quantity": "text",
+        "lines[].label": "text",
+        "note": "text",
+        "receipt_id": "text",
+        "revision": "number",
+        "totals": "object",
+        "totals.currency": "text",
+        "totals.gross_minor": "text",
+        "totals.net_minor": "text",
+        "totals.tax_minor": "text",
+        "tse": {
+          "kind": "object",
+          "missing": [
+            "two lines"
+          ]
+        },
+        "tse.action": "text",
+        "tse.receipt_id": "text"
+      },
+      "not_seen": [
+        "lines[].returned"
+      ]
+    },
+    "counter_receipt_finalize_v1": {
+      "cases": [
+        "paid in cash",
+        "paid by card",
+        "goods with their lots"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "lines": {
+          "kind": "list",
+          "least": {
+            "goods with their lots": 2
+          }
+        },
+        "lines[]": "object",
+        "lines[].line_no": "number",
+        "lines[].tracks": {
+          "kind": "list",
+          "least": {
+            "goods with their lots": 1
+          }
+        },
+        "lines[].tracks[]": "object",
+        "lines[].tracks[].code": "text",
+        "lines[].tracks[].kind": "text",
+        "lines[].tracks[].quantity": "text",
+        "number": "text",
+        "receipt_id": "text",
+        "totals": "object",
+        "totals.currency": "text",
+        "totals.gross_minor": "text",
+        "totals.net_minor": "text",
+        "totals.tax_minor": "text"
+      }
+    },
+    "counter_selling_places_v1": {
+      "cases": [
+        "a place chosen for the till"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "default_code": "text",
+        "places": {
+          "kind": "list",
+          "least": {
+            "a place chosen for the till": 2
+          }
+        },
+        "places[]": "object",
+        "places[].code": "text",
+        "places[].id": "text",
+        "places[].name": "text",
+        "places[].path": {
+          "kind": "list",
+          "least": {
+            "a place chosen for the till": 1
+          }
+        }
+      }
+    },
+    "counter_session_close_v1": {
+      "cases": [
+        "a difference with its reason",
+        "nothing missing"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "banked_minor": "text",
+        "counted_minor": "text",
+        "difference_minor": "text",
+        "expected_minor": "text",
+        "session_id": "text",
+        "unresolved_card_minor": "text"
+      },
+      "not_seen": [
+        "approved_by",
+        "decided_alone"
+      ]
+    },
+    "counter_session_expected_v1": {
+      "cases": [
+        "nothing sold yet",
+        "a card not answered yet",
+        "closed"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "cash_refunds_minor": "number",
+        "cash_sales_minor": "number",
+        "expected_minor": "number",
+        "float_minor": "number",
+        "paid_in_minor": "number",
+        "paid_out_minor": "number",
+        "session_id": "text",
+        "state": "text",
+        "unresolved_card_minor": "number"
+      }
+    },
+    "counter_session_open_v1": {
+      "cases": [
+        "opened"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "float_minor": "text",
+        "session_id": "text",
+        "till_id": "text"
+      }
+    },
+    "counter_tender_request_v1": {
+      "cases": [
+        "a card is asked for"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "amount_minor": "number",
+        "provider_key": "text",
+        "tender_id": "text"
+      }
+    },
+    "counter_tender_resolve_v1": {
+      "cases": [
+        "accepted"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "reconciliation": {
+          "kind": "not known",
+          "empty": [
+            "accepted"
+          ]
+        },
+        "state": "text"
+      }
+    },
+    "create_business_v1": {
+      "cases": [
+        "a business and its twin",
+        "a shop where the till is not offered"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "left_off": {
+          "kind": "list",
+          "least": {
+            "a shop where the till is not offered": 2
+          }
+        },
+        "workspace_id": "text"
+      }
+    },
+    "create_series": {
+      "cases": [
+        "three weeks"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booked": {
+          "kind": "list",
+          "least": {
+            "three weeks": 2
+          }
+        },
+        "series_id": "text",
+        "skipped": "list"
+      }
+    },
+    "customer_statement_v1": {
+      "cases": [
+        "open invoices, payments and a credit",
+        "no invoice"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "as_of": "text",
+        "currencies": {
+          "kind": "list",
+          "least": {
+            "open invoices, payments and a credit": 2
+          }
+        },
+        "currencies[]": "object",
+        "currencies[].balance_cents": "number",
+        "currencies[].credits": "list",
+        "currencies[].credits[]": "object",
+        "currencies[].credits[].category": "text",
+        "currencies[].credits[].description": "text",
+        "currencies[].credits[].ledger_id": "text",
+        "currencies[].credits[].left_cents": "number",
+        "currencies[].credits[].on": "text",
+        "currencies[].currency": "text",
+        "currencies[].invoices": {
+          "kind": "list",
+          "least": {
+            "open invoices, payments and a credit": 1
+          }
+        },
+        "currencies[].invoices[]": "object",
+        "currencies[].invoices[].allocations": "list",
+        "currencies[].invoices[].allocations[]": "object",
+        "currencies[].invoices[].allocations[].amount_cents": "number",
+        "currencies[].invoices[].allocations[].awaiting_approval": "flag",
+        "currencies[].invoices[].allocations[].on": "text",
+        "currencies[].invoices[].allocations[].payment_id": "text",
+        "currencies[].invoices[].credited": "flag",
+        "currencies[].invoices[].due_on": "text",
+        "currencies[].invoices[].invoice_id": "text",
+        "currencies[].invoices[].issued_at": "text",
+        "currencies[].invoices[].number": "text",
+        "currencies[].invoices[].state": "text",
+        "currencies[].invoices[].still_due_cents": "number",
+        "currencies[].invoices[].total_cents": "number",
+        "currencies[].still_due_cents": "number",
+        "currencies[].unapplied_cents": "number",
+        "member_id": "text"
+      }
+    },
+    "enrol_kiosk_device_v1": {
+      "cases": [
+        "a tablet"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "credential": "text",
+        "device_id": "text"
+      }
+    },
+    "feature_choices_v1": {
+      "cases": [
+        "nothing chosen",
+        "two switched on"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "choices": {
+          "kind": "list",
+          "least": {
+            "two switched on": 2
+          }
+        },
+        "choices[]": "object",
+        "choices[].at": "text",
+        "choices[].by": "text",
+        "choices[].key": "text",
+        "choices[].on": "flag",
+        "choices[].source": "text"
+      },
+      "not_seen": [
+        "choices[].kind",
+        "choices[].name",
+        "choices[].place",
+        "choices[].version"
+      ]
+    },
+    "finalize_identity_binding": {
+      "cases": [
+        "no authority is set",
+        "bound"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "bound_at": {
+          "kind": "text",
+          "missing": [
+            "no authority is set"
+          ]
+        },
+        "installation_id": "text",
+        "issuer": {
+          "kind": "text",
+          "missing": [
+            "no authority is set"
+          ]
+        },
+        "reason": {
+          "kind": "text",
+          "missing": [
+            "bound"
+          ]
+        },
+        "status": "text"
+      }
+    },
+    "invitation_preview": {
+      "cases": [
+        "an open invitation",
+        "no such code",
+        "joined before"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "environment": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "member_status": {
+          "kind": "text",
+          "missing": [
+            "an open invitation",
+            "no such code"
+          ]
+        },
+        "offered_role": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "requires_approval": {
+          "kind": "flag",
+          "missing": [
+            "joined before",
+            "no such code"
+          ]
+        },
+        "state": "text",
+        "workspace_id": {
+          "kind": "text",
+          "missing": [
+            "an open invitation",
+            "no such code"
+          ]
+        },
+        "workspace_name": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        }
+      }
+    },
+    "invoice_email_state_v1": {
+      "cases": [
+        "no sender is set",
+        "nothing sent yet",
+        "available with two sends",
+        "no address"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "address_problem": "text",
+        "available": "flag",
+        "reason": "text",
+        "recipient": "text",
+        "sends": {
+          "kind": "list",
+          "least": {
+            "available with two sends": 2
+          }
+        },
+        "sends[]": "object",
+        "sends[].created_at": "text",
+        "sends[].finished_at": {
+          "kind": "text",
+          "empty": [
+            "available with two sends"
+          ]
+        },
+        "sends[].id": "text",
+        "sends[].invoice_id": "text",
+        "sends[].kind": "text",
+        "sends[].reason": "text",
+        "sends[].recipient": "text",
+        "sends[].state": "text"
+      }
+    },
+    "issue_my_badge": {
+      "cases": [
+        "a badge of their own"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "badge_id": "text",
+        "token": "text"
+      }
+    },
+    "issue_standalone_invoice_v1": {
+      "cases": [
+        "issued",
+        "asked again"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "invoice_id": "text",
+        "number": "text",
+        "replayed": "flag"
+      }
+    },
+    "join_by_invitation": {
+      "cases": [
+        "joined",
+        "joined again",
+        "no such code"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "environment": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "member_status": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "offered_role": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "state": "text",
+        "workspace_id": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        },
+        "workspace_name": {
+          "kind": "text",
+          "missing": [
+            "no such code"
+          ]
+        }
+      },
+      "not_seen": [
+        "requires_approval"
+      ]
+    },
+    "kiosk_act": {
+      "cases": [
+        "checked in on a free seat",
+        "checked out",
+        "a whole level waits for a decision"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "pending": {
+          "kind": "flag",
+          "missing": [
+            "checked in on a free seat",
+            "checked out"
+          ]
+        },
+        "reservation_id": "text"
+      }
+    },
+    "kiosk_devices_v1": {
+      "cases": [
+        "no tablet yet",
+        "two tablets, one switched off"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "two tablets, one switched off": 2
+          }
+        },
+        "[]": "object",
+        "[].enrolled_at": "text",
+        "[].enrolled_by": "text",
+        "[].id": "text",
+        "[].last_used_at": {
+          "kind": "text",
+          "empty": [
+            "two tablets, one switched off"
+          ]
+        },
+        "[].name": "text",
+        "[].revoked_at": {
+          "kind": "text",
+          "empty": [
+            "two tablets, one switched off"
+          ]
+        }
+      }
+    },
+    "kiosk_identify": {
+      "cases": [
+        "a member"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "display_name": "text",
+        "has_avatar": "flag",
+        "user_id": "text"
+      }
+    },
+    "list_all_workspaces": {
+      "cases": [
+        "four businesses"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "four businesses": 2
+          }
+        },
+        "[]": "object",
+        "[].environment": "text",
+        "[].id": "text",
+        "[].is_member": "flag",
+        "[].member_count": "number",
+        "[].name": "text",
+        "[].owner_count": "number",
+        "[].pair_id": {
+          "kind": "text",
+          "empty": [
+            "four businesses"
+          ]
+        }
+      },
+      "not_seen": [
+        "[].company_id",
+        "[].created_by_user",
+        "[].created_datetime",
+        "[].modified_by_user",
+        "[].modified_datetime",
+        "[].site_id",
+        "[].workspace_id"
+      ]
+    },
+    "member_account": {
+      "cases": [
+        "nothing yet",
+        "invoices and payments"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "credit_cents": "number",
+        "net_position_cents": "number",
+        "open_invoices": {
+          "kind": "list",
+          "least": {
+            "invoices and payments": 2
+          }
+        },
+        "open_invoices[]": "object",
+        "open_invoices[].invoice_id": "text",
+        "open_invoices[].number": "text",
+        "open_invoices[].paid_cents": "number",
+        "open_invoices[].period": {
+          "kind": "text",
+          "empty": [
+            "invoices and payments"
+          ]
+        },
+        "open_invoices[].remaining_cents": "number",
+        "open_invoices[].total_cents": "number",
+        "open_total_cents": "number",
+        "refunds_due_cents": "number"
+      }
+    },
+    "member_profiles": {
+      "cases": [
+        "as the owner",
+        "as a member"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "as a member": 2,
+            "as the owner": 2
+          }
+        },
+        "[]": "object",
+        "[].*": {
+          "kind": "several kinds",
+          "least": {
+            "as a member": 1,
+            "as the owner": 2
+          }
+        },
+        "[].*.address": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.avatar_path": {
+          "kind": "text",
+          "empty": [
+            "as a member",
+            "as the owner"
+          ],
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.birthday": {
+          "kind": "text",
+          "empty": [
+            "as a member",
+            "as the owner"
+          ],
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.city": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.company": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.country_code": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.courtesy": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.display_name": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.email": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.first_name": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.last_name": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.last_seen_at": {
+          "kind": "not known",
+          "empty": [
+            "as a member",
+            "as the owner"
+          ],
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.legal_id": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.phone": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.postal_code": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.preferred_locale": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.status_text": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.street": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.subdivision": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.vat_id": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].*.whatsapp": {
+          "kind": "text",
+          "missing": [
+            "as a member",
+            "as the owner"
+          ]
+        },
+        "[].community": "object",
+        "[].community.display_name": "text",
+        "[].id": "text",
+        "[].operational": {
+          "kind": "object",
+          "missing": [
+            "as a member"
+          ]
+        },
+        "[].operational.first_name": "text",
+        "[].operational.last_name": "text",
+        "[].purposes": {
+          "kind": "list",
+          "least": {
+            "as a member": 1,
+            "as the owner": 2
+          }
+        }
+      }
+    },
+    "member_statement": {
+      "cases": [
+        "two charges and two payments",
+        "a price of their own"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "accessory_supplement_cents": "number",
+        "balance_cents": "number",
+        "credits_cents": "number",
+        "desk_supplement_cents": "number",
+        "discount_percent": "number",
+        "extra_half_days": "number",
+        "fee_cents": "number",
+        "granted_half_days": "number",
+        "included_half_days": "number",
+        "level_supplement_cents": "number",
+        "negotiated": "object",
+        "negotiated.active": "flag",
+        "negotiated.applied": "flag",
+        "negotiated.default_fee_cents": "number",
+        "negotiated.default_overage_fee_cents": "number",
+        "negotiated.discount_percent": {
+          "kind": "number",
+          "empty": [
+            "two charges and two payments"
+          ]
+        },
+        "negotiated.fee_cents": {
+          "kind": "number",
+          "empty": [
+            "two charges and two payments"
+          ]
+        },
+        "negotiated.overage_fee_cents": {
+          "kind": "number",
+          "empty": [
+            "two charges and two payments"
+          ]
+        },
+        "negotiated.valid_from": {
+          "kind": "text",
+          "empty": [
+            "two charges and two payments"
+          ]
+        },
+        "office_supplement_cents": "number",
+        "open_days": "number",
+        "overage_cents": "number",
+        "overage_policy": "text",
+        "overage_rate_cents": "number",
+        "period": "text",
+        "remaining_half_days": "number",
+        "subscription_pct": "number",
+        "used_half_days": "number"
+      }
+    },
+    "my_database_capabilities": {
+      "cases": [
+        "a person with one business",
+        "a person without a business"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "can_provision": "flag",
+        "database_administrator": "flag",
+        "eligible_until": {
+          "kind": "not known",
+          "empty": [
+            "a person with one business",
+            "a person without a business"
+          ]
+        },
+        "mcp_eligibility": "text",
+        "runtime_enabled": "flag"
+      }
+    },
+    "my_guest_participations": {
+      "cases": [
+        "no visit",
+        "one decided, one asked for, one given back"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "one decided, one asked for, one given back": 2
+          }
+        },
+        "[]": "object",
+        "[].cancelled_at": {
+          "kind": "text",
+          "empty": [
+            "one decided, one asked for, one given back"
+          ]
+        },
+        "[].decided_at": {
+          "kind": "text",
+          "empty": [
+            "one decided, one asked for, one given back"
+          ]
+        },
+        "[].ends_at": "text",
+        "[].id": "text",
+        "[].message": "text",
+        "[].requested_at": "text",
+        "[].revision": "number",
+        "[].site_id": {
+          "kind": "text",
+          "empty": [
+            "one decided, one asked for, one given back"
+          ]
+        },
+        "[].site_name": {
+          "kind": "text",
+          "empty": [
+            "one decided, one asked for, one given back"
+          ]
+        },
+        "[].starts_at": "text",
+        "[].status": "text",
+        "[].workspace_id": "text",
+        "[].workspace_name": "text"
+      }
+    },
+    "my_identity_status": {
+      "cases": [
+        "no authority is set",
+        "not bound yet",
+        "bound"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "bound_at": {
+          "kind": "text",
+          "missing": [
+            "no authority is set",
+            "not bound yet"
+          ]
+        },
+        "installation_id": "text",
+        "issuer": {
+          "kind": "text",
+          "missing": [
+            "no authority is set"
+          ]
+        },
+        "reason": {
+          "kind": "text",
+          "missing": [
+            "bound",
+            "not bound yet"
+          ]
+        },
+        "status": "text"
+      }
+    },
+    "my_reservations_page_v1": {
+      "cases": [
+        "three bookings",
+        "no booking",
+        "more on the next page"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "has_more": "flag",
+        "items": {
+          "kind": "list",
+          "least": {
+            "more on the next page": 2,
+            "three bookings": 2
+          }
+        },
+        "items[]": "object",
+        "items[].checked_in_at": {
+          "kind": "text",
+          "empty": [
+            "more on the next page",
+            "three bookings"
+          ]
+        },
+        "items[].checked_out_at": {
+          "kind": "text",
+          "empty": [
+            "more on the next page",
+            "three bookings"
+          ]
+        },
+        "items[].ends_at": "text",
+        "items[].id": "text",
+        "items[].place_id": "text",
+        "items[].place_kind": "text",
+        "items[].place_label": "text",
+        "items[].rented": "flag",
+        "items[].starts_at": "text",
+        "items[].status": "text",
+        "items[].workspace_id": "text",
+        "items[].workspace_name": "text",
+        "next": {
+          "kind": "object",
+          "empty": [
+            "no booking",
+            "three bookings"
+          ]
+        },
+        "schema_version": "number"
+      }
+    },
+    "my_sessions_page_v1": {
+      "cases": [
+        "booked, waiting and held",
+        "one waited for",
+        "no class",
+        "the place that came free",
+        "more on the next page"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "has_more": "flag",
+        "items": {
+          "kind": "list",
+          "least": {
+            "booked, waiting and held": 2,
+            "more on the next page": 2,
+            "one waited for": 2,
+            "the place that came free": 2
+          }
+        },
+        "items[]": "object",
+        "items[].can_check_in": "flag",
+        "items[].cancel_deadline": {
+          "kind": "text",
+          "empty": [
+            "more on the next page",
+            "one waited for"
+          ]
+        },
+        "items[].ends_at": "text",
+        "items[].id": "text",
+        "items[].leaders": {
+          "kind": "list",
+          "least": {
+            "more on the next page": 1,
+            "one waited for": 1,
+            "the place that came free": 1
+          }
+        },
+        "items[].leaders[]": "object",
+        "items[].leaders[].name": "text",
+        "items[].leaders[].practitioner_id": "text",
+        "items[].leaders[].role": "text",
+        "items[].member_id": "text",
+        "items[].offered_until": {
+          "kind": "text",
+          "empty": [
+            "booked, waiting and held",
+            "more on the next page",
+            "one waited for",
+            "the place that came free"
+          ]
+        },
+        "items[].origin": "text",
+        "items[].practitioner_name": "text",
+        "items[].room_name": "text",
+        "items[].service_id": "text",
+        "items[].service_name": "text",
+        "items[].session_id": "text",
+        "items[].starts_at": "text",
+        "items[].state": "text",
+        "items[].waiting_position": {
+          "kind": "number",
+          "empty": [
+            "booked, waiting and held",
+            "more on the next page",
+            "one waited for",
+            "the place that came free"
+          ]
+        },
+        "items[].workspace_id": "text",
+        "items[].workspace_name": "text",
+        "next": {
+          "kind": "object",
+          "empty": [
+            "booked, waiting and held",
+            "no class",
+            "one waited for",
+            "the place that came free"
+          ]
+        },
+        "next.after_id": "text",
+        "next.after_start": "text",
+        "schema_version": "number"
+      }
+    },
+    "payment_credentials_status": {
+      "cases": [
+        "no provider",
+        "two providers"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "*": "object",
+        "*.configured": "flag",
+        "*.public": "object",
+        "*.secret_keys": {
+          "kind": "list",
+          "least": {
+            "two providers": 2
+          }
+        }
+      }
+    },
+    "payment_invoice_capacity_v1": {
+      "cases": [
+        "a payment not used yet",
+        "a payment used in part"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "a payment not used yet": 2,
+            "a payment used in part": 2
+          }
+        },
+        "[]": "object",
+        "[].can_take": "flag",
+        "[].invoice_id": "text",
+        "[].still_due_cents": "number"
+      }
+    },
+    "preview_invoice": {
+      "cases": [
+        "two charges and two payments",
+        "a price of their own"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "lines": {
+          "kind": "list",
+          "least": {
+            "a price of their own": 1,
+            "two charges and two payments": 2
+          }
+        },
+        "lines[]": "object",
+        "lines[].amount_cents": "number",
+        "lines[].kind": "text",
+        "lines[].label": "text",
+        "lines[].quantity": "number",
+        "lines[].vat_percent": "number",
+        "total_cents": "number"
+      }
+    },
+    "preview_series": {
+      "cases": [
+        "three weeks",
+        "all taken"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booked": {
+          "kind": "list",
+          "least": {
+            "three weeks": 2
+          }
+        },
+        "skipped": {
+          "kind": "list",
+          "least": {
+            "all taken": 2
+          }
+        }
+      }
+    },
+    "preview_standalone_invoice_v1": {
+      "cases": [
+        "a draft without lines",
+        "two lines"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "missing": {
+          "kind": "list",
+          "least": {
+            "a draft without lines": 1
+          }
+        },
+        "preview": {
+          "kind": "object",
+          "empty": [
+            "a draft without lines"
+          ]
+        },
+        "preview.currency": "text",
+        "preview.lines": {
+          "kind": "list",
+          "least": {
+            "two lines": 2
+          }
+        },
+        "preview.lines[]": "object",
+        "preview.lines[].amount_cents": "number",
+        "preview.lines[].commercial": "object",
+        "preview.lines[].commercial.*": "several kinds",
+        "preview.lines[].commercial.*.*": "several kinds",
+        "preview.lines[].commercial.description": "text",
+        "preview.lines[].kind": "text",
+        "preview.lines[].label": "text",
+        "preview.lines[].quantity": "number",
+        "preview.lines[].vat_category": "text",
+        "preview.lines[].vat_percent": "number",
+        "preview.total_cents": "number",
+        "preview.vat_totals": {
+          "kind": "list",
+          "least": {
+            "two lines": 2
+          }
+        },
+        "preview.vat_totals[]": "object",
+        "preview.vat_totals[].category": "text",
+        "preview.vat_totals[].gross_cents": "number",
+        "preview.vat_totals[].net_cents": "number",
+        "preview.vat_totals[].percent": "number",
+        "preview.vat_totals[].vat_cents": "number"
+      },
+      "not_seen": [
+        "preview.lines[].commercial.*.role",
+        "preview.lines[].net_cents",
+        "preview.lines[].sells",
+        "preview.lines[].source_number",
+        "preview.lines[].tax_cents",
+        "preview.lines[].text"
+      ]
+    },
+    "request_invoice_issue_v1": {
+      "cases": [
+        "the first month",
+        "asked again",
+        "it waits for approval"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "event_id": {
+          "kind": "text",
+          "missing": [
+            "asked again",
+            "the first month"
+          ]
+        },
+        "invoice_id": {
+          "kind": "text",
+          "missing": [
+            "it waits for approval"
+          ]
+        },
+        "pending": "flag"
+      }
+    },
+    "reservation_request_outcome": {
+      "cases": [
+        "booked",
+        "never heard of"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "reservation_id": {
+          "kind": "text",
+          "missing": [
+            "never heard of"
+          ]
+        },
+        "reservation_status": {
+          "kind": "text",
+          "missing": [
+            "never heard of"
+          ]
+        },
+        "retention_days": "number",
+        "status": "text"
+      }
+    },
+    "reserve_session_room_once": {
+      "cases": [
+        "a room for an hour"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "ends_at": "text",
+        "reservation_id": "text",
+        "starts_at": "text",
+        "state": "text"
+      },
+      "not_seen": [
+        "late_charge",
+        "sessions_left"
+      ]
+    },
+    "resolve_invoice_email_v1": {
+      "cases": [
+        "the second did not arrive"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "created_at": "text",
+        "finished_at": "text",
+        "id": "text",
+        "invoice_id": "text",
+        "kind": "text",
+        "reason": "text",
+        "recipient": "text",
+        "state": "text"
+      }
+    },
+    "sell_guest_pass": {
+      "cases": [
+        "two days",
+        "paid at the desk"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "amount_cents": "number",
+        "invoice_id": "text",
+        "member_id": "text",
+        "pass_id": "text",
+        "payment_event_id": {
+          "kind": "text",
+          "empty": [
+            "two days"
+          ]
+        },
+        "replayed": "flag",
+        "reservation_ids": {
+          "kind": "list",
+          "least": {
+            "paid at the desk": 1,
+            "two days": 2
+          }
+        },
+        "units": "number"
+      }
+    },
+    "session_check_in_door_v1": {
+      "cases": [
+        "the badge at the tablet",
+        "asked again"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "checked_in_at": "text",
+        "member_id": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "pending"
+      ]
+    },
+    "session_check_in_me_v1": {
+      "cases": [
+        "by themselves"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "cancel_deadline",
+        "deposit",
+        "deposit.amount_minor",
+        "deposit.currency",
+        "deposit.invoice_id",
+        "deposit.number",
+        "held_until",
+        "late",
+        "waiting_position"
+      ]
+    },
+    "session_check_in_v1": {
+      "cases": [
+        "by whoever leads"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "checked_in_at": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "pending"
+      ]
+    },
+    "session_free_times_v1": {
+      "cases": [
+        "a day with free times",
+        "nobody is there"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "a day with free times": 2
+          }
+        },
+        "[]": "object",
+        "[].ends_at": "text",
+        "[].practitioner_id": "text",
+        "[].starts_at": "text"
+      }
+    },
+    "session_late_check_in_v1": {
+      "cases": [
+        "it waits for a decision",
+        "by whoever decides"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "pending": "flag",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "checked_in_at"
+      ]
+    },
+    "session_mark_attendance_v1": {
+      "cases": [
+        "did not come"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "checked_in_at",
+        "pending"
+      ]
+    },
+    "session_places_v1": {
+      "cases": [
+        "nobody booked",
+        "two classes, one waited for"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "nobody booked": 2,
+            "two classes, one waited for": 2
+          }
+        },
+        "[]": "object",
+        "[].session_id": "text",
+        "[].taken": "number",
+        "[].waiting": "number"
+      }
+    },
+    "session_roster_v1": {
+      "cases": [
+        "two booked",
+        "paid by invoice",
+        "one here, one not"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "capacity": "number",
+        "closes_at": "text",
+        "ends_at": "text",
+        "leaders": {
+          "kind": "list",
+          "least": {
+            "one here, one not": 2,
+            "paid by invoice": 1,
+            "two booked": 2
+          }
+        },
+        "leaders[]": "object",
+        "leaders[].name": "text",
+        "leaders[].practitioner_id": "text",
+        "leaders[].role": "text",
+        "places": {
+          "kind": "list",
+          "least": {
+            "one here, one not": 2,
+            "paid by invoice": 1,
+            "two booked": 2
+          }
+        },
+        "places[]": "object",
+        "places[].booking_id": "text",
+        "places[].checked_in_at": {
+          "kind": "text",
+          "empty": [
+            "paid by invoice",
+            "two booked"
+          ]
+        },
+        "places[].checked_in_via": {
+          "kind": "text",
+          "empty": [
+            "paid by invoice",
+            "two booked"
+          ]
+        },
+        "places[].currency": "text",
+        "places[].member_id": "text",
+        "places[].open_minor": {
+          "kind": "number",
+          "empty": [
+            "one here, one not",
+            "paid by invoice",
+            "two booked"
+          ]
+        },
+        "places[].paid_by": {
+          "kind": "object",
+          "empty": [
+            "one here, one not",
+            "two booked"
+          ]
+        },
+        "places[].paid_by.credited": {
+          "kind": "flag",
+          "missing": [
+            "one here, one not",
+            "two booked"
+          ]
+        },
+        "places[].paid_by.kind": "text",
+        "places[].paid_by.left": {
+          "kind": "number",
+          "missing": [
+            "paid by invoice"
+          ]
+        },
+        "places[].paid_by.number": {
+          "kind": "text",
+          "missing": [
+            "one here, one not",
+            "two booked"
+          ]
+        },
+        "places[].pass_held": "flag",
+        "places[].person": "text",
+        "places[].state": "text",
+        "practitioner": "text",
+        "room": "text",
+        "service": "text",
+        "session_id": "text",
+        "starts_at": "text",
+        "state": "text"
+      },
+      "not_seen": [
+        "course_owed",
+        "course_owed[].booking_id",
+        "course_owed[].course",
+        "course_owed[].currency",
+        "course_owed[].member_id",
+        "course_owed[].open_minor",
+        "course_owed[].paid_by",
+        "course_owed[].paid_by.credited",
+        "course_owed[].paid_by.kind",
+        "course_owed[].paid_by.left",
+        "course_owed[].paid_by.number",
+        "course_owed[].pass_held",
+        "course_owed[].person",
+        "places[].course"
+      ]
+    },
+    "session_walk_in_v1": {
+      "cases": [
+        "somebody new"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "checked_in_at": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "pending"
+      ]
+    },
+    "take_invoice_payment_v1": {
+      "cases": [
+        "a part of an invoice",
+        "the rest of it",
+        "asked again",
+        "it waits for approval"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "due_after_cents": "number",
+        "excess_cents": "number",
+        "invoice_id": "text",
+        "matched_cents": "number",
+        "payment_id": "text",
+        "replayed": "flag",
+        "state": "text",
+        "waiting_event_id": {
+          "kind": "text",
+          "empty": [
+            "a part of an invoice",
+            "asked again",
+            "the rest of it"
+          ]
+        }
+      }
+    },
+    "till_terminals_v1": {
+      "cases": [
+        "no till",
+        "four boards, one sold on"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "four boards, one sold on": 2
+          }
+        },
+        "[]": "object",
+        "[].board_profile": "text",
+        "[].cashier_asked": "flag",
+        "[].device_id": "text",
+        "[].fingerprint": "text",
+        "[].firmware": "text",
+        "[].id": "text",
+        "[].last_seen_at": {
+          "kind": "text",
+          "empty": [
+            "four boards, one sold on"
+          ]
+        },
+        "[].lease": {
+          "kind": "object",
+          "empty": [
+            "four boards, one sold on"
+          ]
+        },
+        "[].lease.expires_at": "text",
+        "[].lease.id": "text",
+        "[].lease.member_name": "text",
+        "[].pending": {
+          "kind": "object",
+          "empty": [
+            "four boards, one sold on"
+          ]
+        },
+        "[].pending.receipt_id": "text",
+        "[].pending.since": "text",
+        "[].place_id": {
+          "kind": "text",
+          "empty": [
+            "four boards, one sold on"
+          ]
+        },
+        "[].place_kind": {
+          "kind": "text",
+          "empty": [
+            "four boards, one sold on"
+          ]
+        },
+        "[].place_name": {
+          "kind": "text",
+          "empty": [
+            "four boards, one sold on"
+          ]
+        },
+        "[].purpose": "text",
+        "[].status": "text",
+        "[].tag_item_id": {
+          "kind": "text",
+          "empty": [
+            "four boards, one sold on"
+          ]
+        },
+        "[].tag_item_name": {
+          "kind": "text",
+          "empty": [
+            "four boards, one sold on"
+          ]
+        },
+        "[].till_id": "text",
+        "[].till_name": "text"
+      },
+      "not_seen": [
+        "[].mine",
+        "[].pending.amount_minor",
+        "[].pending.currency",
+        "[].pending.request_id"
+      ]
+    },
+    "workspace_readiness": {
+      "cases": [
+        "a new business",
+        "two sections put off"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "a new business": 2,
+            "two sections put off": 2
+          }
+        },
+        "[]": "object",
+        "[].acknowledged": {
+          "kind": "flag",
+          "missing": [
+            "a new business",
+            "two sections put off"
+          ]
+        },
+        "[].actor": "text",
+        "[].reason": {
+          "kind": "text",
+          "empty": [
+            "a new business",
+            "two sections put off"
+          ],
+          "missing": [
+            "a new business",
+            "two sections put off"
+          ]
+        },
+        "[].recorded_at": {
+          "kind": "not known",
+          "empty": [
+            "a new business",
+            "two sections put off"
+          ],
+          "missing": [
+            "a new business",
+            "two sections put off"
+          ]
+        },
+        "[].required": "flag",
+        "[].route": "text",
+        "[].section": "text",
+        "[].state": "text"
+      }
+    }
+  },
+  "answer_kinds_not_known": []
 }

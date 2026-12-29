@@ -7,6 +7,7 @@
 //
 // Only the paths the app of the release reads count. A name that was added,
 // and a case that is new and leaves a value as it was, are no difference.
+import 'answer_blocks.dart';
 import 'answer_notes.dart';
 
 /// How an answer of today differs from what a release reads.
@@ -99,7 +100,7 @@ Map<String, Set<String>> _readersByPath(Map<String, Object?> readers) {
   final before = then.paths[path]!;
   final today = now?.paths[path];
   if (now == null) return (AnswerDifference.gone, 'no answer of the function is noted any more');
-  if (today == null) return (AnswerDifference.gone, 'was ${before.kind}, is not in the answer any more');
+  if (today == null) return (AnswerDifference.gone, 'was ${before.kind}, no noted answer has it any more');
   if (!const {notKnown, severalKinds}.contains(before.kind) && today.kind != before.kind) {
     return (AnswerDifference.kind, 'was ${before.kind}, is ${today.kind}');
   }
@@ -116,3 +117,34 @@ Map<String, Set<String>> _readersByPath(Map<String, Object?> readers) {
 /// the release knew without it, or a new one when it knew the mark nowhere.
 String? _newCase(Set<String> before, Set<String> today, List<String> known) =>
     today.where((c) => !before.contains(c) && (known.contains(c) || before.isEmpty)).firstOrNull;
+
+/// What is wrong when [found] is held against the lines of answers_meant.json,
+/// [meant]: each difference nobody meant, and each line that is about no
+/// difference. A line without "difference" is about a name that stands nowhere
+/// in the text of its function; scripts/consumer_contract_check.sh reads those.
+List<String> judged(List<AnswerFinding> found, List<Map<String, Object?>> meant) => [
+  for (final f in found)
+    if (!meant.any(f.isMeantBy)) '$f',
+  for (final line in meant)
+    if (line.containsKey('difference') && !found.any((f) => f.isMeantBy(line)))
+      'take the line out, there is no such difference: $line',
+];
+
+/// Puts into [json], the contract of the tree at [root], the notes that stand
+/// in that tree: the database test of the same tree held the answers to them.
+/// A tree without notes takes over what [before], its contract until now, had.
+void putKinds(Map<String, Object?> json, String root, Map<String, Object?>? before) {
+  final areas = noteAreas(root);
+  if (areas.isEmpty) {
+    for (final key in ['answer_kinds', 'answer_kinds_not_known']) {
+      if (before?[key] case final Object kept) json[key] = kept;
+    }
+    return;
+  }
+  final called = json['functions']! as Map<String, Object?>;
+  final notes = {for (final a in areas) ...functionsOf(a, root)};
+  json['answer_kinds'] = {
+    for (final f in notes.keys.where(called.containsKey).toList()..sort()) f: notes[f],
+  };
+  json['answer_kinds_not_known'] = <String>[];
+}

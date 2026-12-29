@@ -27,15 +27,17 @@ List<File> releaseContracts() => Directory('contracts/consumer/releases')
     .toList()
   ..sort((a, b) => a.path.compareTo(b.path));
 
-/// The names of the areas that have notes, sorted.
-List<String> noteAreas() => [
-  for (final f in Directory(notesFolder).listSync())
-    if (f.path.endsWith('.json')) f.uri.pathSegments.last.replaceFirst('.json', ''),
+/// The names of the areas that have notes in the tree at [root], sorted; a
+/// tree from before the notes has none.
+List<String> noteAreas([String root = '.']) => [
+  if (Directory('$root/$notesFolder').existsSync())
+    for (final f in Directory('$root/$notesFolder').listSync())
+      if (f.path.endsWith('.json')) f.uri.pathSegments.last.replaceFirst('.json', ''),
 ]..sort();
 
 /// The functions of [area] with their notes, as they stand in its JSON file.
-Map<String, Object?> functionsOf(String area) {
-  final json = jsonDecode(File('$notesFolder/$area.json').readAsStringSync()) as Map<String, Object?>;
+Map<String, Object?> functionsOf(String area, [String root = '.']) {
+  final json = jsonDecode(File('$root/$notesFolder/$area.json').readAsStringSync()) as Map<String, Object?>;
   return json['functions']! as Map<String, Object?>;
 }
 
@@ -46,7 +48,7 @@ Map<String, AnswerNotes> notesByFunction() => {
 };
 
 /// The database test that holds the notes of [area]: the file of the name
-/// <number>_answers_<area>.sql.
+/// `<number>_answers_<area>.sql`.
 String testOfArea(String area) => Directory('supabase/tests/database')
     .listSync()
     .map((f) => f.path)
