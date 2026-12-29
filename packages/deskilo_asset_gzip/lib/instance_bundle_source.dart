@@ -7,6 +7,7 @@
 // written with "/", and the order comes from the names, never from the file system.
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'function_verify_jwt.dart';
 
@@ -116,8 +117,17 @@ Map<String, Object?> instanceBundleOf(Iterable<InstanceSource> sources) {
 Map<String, Object?> buildInstanceBundle(String root) => instanceBundleOf(InstanceSourceList.of(root).read(root));
 
 /// [bundle] as the bytes the app carries, before they are packed: JSON with one space of indent and a line end.
-List<int> instanceBundleBytes(Map<String, Object?> bundle) =>
-    [...JsonUtf8Encoder(' ').convert(bundle), 0x0a];
+///
+/// Written in large pieces: this runs beside the compiler in every build, and fifty million bytes gathered from small ones
+/// take more than a gigabyte.
+Uint8List instanceBundleBytes(Map<String, Object?> bundle) {
+  final bytes = BytesBuilder(copy: false);
+  JsonUtf8Encoder(' ', null, 1 << 20).startChunkedConversion(ByteConversionSink.withCallback(bytes.add))
+    ..add(bundle)
+    ..close();
+  bytes.addByte(0x0a);
+  return bytes.takeBytes();
+}
 
 /// [bundle] as text, for a reader that wants a string.
 String encodeInstanceBundle(Map<String, Object?> bundle) => const JsonEncoder.withIndent(' ').convert(bundle);
