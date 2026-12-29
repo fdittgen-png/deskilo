@@ -10,7 +10,7 @@ declare v_code text;
 begin
  perform public.mcp_require_native(); if auth.uid() is null then raise exception 'not authenticated'; end if;
  perform public.public_network_require('workspace.profile.request');
- if not exists(select 1 from public.public_workspace_cards where workspace_id=p_workspace) then raise exception 'workspace not published'; end if;
+ if not public.public_card_shown(p_workspace) then raise exception 'workspace not published'; end if;
  select invite_code into strict v_code from public.workspaces where id=p_workspace;
  perform public.join_workspace(v_code);
 end;

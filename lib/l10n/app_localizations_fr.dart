@@ -10997,6 +10997,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce serveur ne peut pas encore laisser partir une entreprise. Son opérateur doit d’abord le mettre à jour.';
 
   @override
+  String get businessMovedCopy => 'Copier l’adresse';
+
+  @override
+  String get businessMovedData => 'Obtenir mes données';
+
+  @override
+  String get businessMovedLook => 'Voir l’établissement tel qu’il était';
+
+  @override
+  String get businessMovedMeans =>
+      'Plus rien ne peut être modifié ici. Ce que vous voyez ici est l’état de ce jour-là.';
+
+  @override
+  String get businessMovedNot => 'Cet établissement n’a pas déménagé.';
+
+  @override
+  String get businessMovedSignIn =>
+      'Pour continuer avec l’établissement, connectez-vous au nouveau serveur avec son adresse.';
+
+  @override
+  String get businessMovedTitle => 'Cet établissement a déménagé';
+
+  @override
+  String businessMovedTo(String name, String address, String date) {
+    return 'Cet établissement est désormais chez $name, $address, depuis le $date.';
+  }
+
+  @override
   String get businessRestAlready => 'Cette entreprise est déjà au repos.';
 
   @override
@@ -70739,6 +70767,34 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get stockItemGone =>
+      'Cet article n’existe plus dans cette entreprise.';
+
+  @override
+  String stockItemGroupFinances(String services, String finances) {
+    return 'Ce groupe change le prix de vente de l’article. Seule une personne ayant les droits « $services » et « $finances » peut le choisir.';
+  }
+
+  @override
+  String stockItemGroupMoved(String group) {
+    return '« $group » a été modifié ou supprimé entre-temps. Rien n’a été enregistré. Votre saisie est toujours là et les valeurs du groupe ont été relues. Vérifiez-les et enregistrez à nouveau.';
+  }
+
+  @override
+  String stockItemGroupOnly(String values) {
+    return 'Défini uniquement dans le groupe : $values';
+  }
+
+  @override
+  String get stockItemGroupRateGone =>
+      'Le taux de TVA que cet article reprend de son groupe n’est plus utilisé. Choisissez un taux ici ou modifiez-le dans le groupe.';
+
+  @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name reste dans la liste des articles, sans être en vente. Ouvrez-le là pour le terminer.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Code-barres (facultatif)';
 
   @override
@@ -70777,13 +70833,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemNoVariants => 'Cet article n’a pas de variantes.';
 
   @override
+  String get stockItemNotOnSaleYet =>
+      'Il n’est pas encore en vente. Enregistrez à nouveau pour le terminer.';
+
+  @override
   String get stockItemNothingOnHand => 'Aucun n’est en stock.';
+
+  @override
+  String get stockItemPartComponents => 'ce qui le compose';
+
+  @override
+  String get stockItemPartGroup => 'groupe';
 
   @override
   String get stockItemPartHome => 'emplacement';
 
   @override
   String get stockItemPartItem => 'le nouvel article';
+
+  @override
+  String get stockItemPartOnSale => 'la mise en vente';
 
   @override
   String get stockItemPartSaleUnit => 'unité de vente';
@@ -70794,6 +70863,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockItemPartSettings =>
       'unité, code-barres et le fait de le vendre ou de l’acheter';
+
+  @override
+  String get stockItemPartVariants => 'tailles et couleurs';
 
   @override
   String get stockItemPlacesTitle => 'Où il se trouve';
@@ -70833,6 +70905,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'Le stock a bougé depuis le $date, l’unité reste donc la même.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Composé d’autres articles';
+
+  @override
+  String get stockItemUseKeep => 'Je le garde en stock';
+
+  @override
+  String get stockItemUseLots => 'Il a des lots ou une date limite';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'À l’enregistrement, il redevient un article ordinaire, avec son propre stock.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'À l’enregistrement, son stock n’est plus suivi.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'À l’enregistrement, les lots et les dates ne sont plus demandés.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'À l’enregistrement, ses paquets et leurs codes sont retirés.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'À l’enregistrement, ses tailles et couleurs sont retirées. Ce qui a du stock ne peut pas être retiré.';
+
+  @override
+  String get stockItemUsePacks => 'En cartons ou en paquets';
+
+  @override
+  String get stockItemUseVariants => 'En tailles ou en couleurs';
+
+  @override
+  String get stockItemUsesTitle => 'Qu’en faites-vous ?';
 
   @override
   String get stockItemsEmpty =>

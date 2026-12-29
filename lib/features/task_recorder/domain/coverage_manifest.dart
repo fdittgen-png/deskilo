@@ -154,6 +154,7 @@ const List<RouteCoverage> routeCoverage = [
   RouteCoverage.excluded('/settings/assistant-setup', ProtectedSurface.provider, title: 'assistantSetupTitle'),
   RouteCoverage.excluded('/kiosk-gate', ProtectedSurface.authentication, title: 'kioskGateTitle'),
   RouteCoverage.excluded('/kiosk', ProtectedSurface.authentication, title: 'memberKioskLabel'),
+  RouteCoverage('/moved', CoverageStatus.planned, owner: '#1881 B', title: 'businessMovedTitle'),
   RouteCoverage('/pending', CoverageStatus.planned, owner: '#1881 B', title: 'pendingApprovalTitle'),
   RouteCoverage.excluded('/messages', ProtectedSurface.messenger, title: 'messagesTitle'),
   RouteCoverage('/calendar', CoverageStatus.recorded, title: 'tabCalendar'),

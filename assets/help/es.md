@@ -4921,6 +4921,18 @@ Quiere decir qué es un artículo, cuánto cuesta y si lo vende, lo compra o amb
 - **Compro este artículo** lo ofrece en un pedido de compra y en una factura de proveedor.
 - Una línea que ya tiene el artículo lo conserva y dice **Ya no se vende** o **Ya no se compra**. Nada de lo que ha escrito cambia.
 
+**¿Qué hace usted con él?** Debajo de estos campos, cada uso del artículo tiene un interruptor. El uso que usted activa abre sus campos en el mismo formulario.
+
+- **Lo tengo en existencias**: su lugar fijo.
+- **Tiene lotes o fecha de caducidad**: por lote o por fecha, y la duración.
+- **En cajas o paquetes**: cada paquete con su cantidad, su precio y su código.
+- **En tallas o colores**: una línea para cada talla o color.
+- **Hecho de otros artículos**: qué lleva y cuánto.
+
+**El grupo.** Elija el **Grupo** del artículo y lo que dice el grupo pasa a los campos: cómo se distingue la mercancía, la duración, la unidad, el tipo de IVA, la unidad de venta y, en un artículo nuevo, su ubicación habitual. Si el grupo no dice nada, cuenta el grupo superior. Debajo de ese campo pone **Del grupo Bebidas**. Si cambia el valor, pone **Valor propio**; **Usar el valor del grupo** lo devuelve. Lo que escribió antes de elegir el grupo se conserva. Lo que el grupo aporta sin un campo en este formulario aparece debajo de él.
+
+**Guardar** lo guarda todo. Un artículo nuevo con más usos sale a la venta al final. Si se rechaza una parte, el formulario la nombra y dice qué está ya guardado; **Guardar** sigue desde ahí. Si usted cierra el formulario antes, el artículo queda en la lista, sin estar a la venta. Un uso desactivado dice qué se quita al guardar.
+
 **El precio.** Un artículo que usted vende necesita uno. Si lo deja vacío, el formulario pregunta: *¿Cuánto cuesta? Introduzca 0 si es gratuito.* Con 0, el artículo es gratuito: la lista, la página del artículo, la caja y su página pública dicen **Gratuito**. Una factura, un presupuesto y un recibo muestran el importe.
 
 **Lo que ya no cambia.** Una vez que el stock se ha movido, ya no puede cambiar la unidad en que se cuenta el artículo ni su seguimiento. El formulario y **Editar unidades, códigos y seguimiento** dicen desde cuándo.
@@ -7267,6 +7279,18 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 - El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
 
 **Véase también:** [Quién hace qué](help:setup.owner.move)
+
+### Cuando su negocio se ha mudado
+
+**Público:** Todos
+
+Un negocio puede mudarse a otro servidor DesKilo. Si después lo abre aquí, una página le dice primero dónde está ahora y desde cuándo. Aquí ya no se puede cambiar nada; lo que ve es el estado de ese día.
+
+1. Pulse **Copiar la dirección** e inicie sesión con ella en el nuevo servidor.
+2. Pulse **Obtener mis datos** para descargar lo que está guardado aquí sobre usted.
+3. Pulse **Ver el negocio como estaba** para consultarlo. Puede leer, no cambiar.
+
+El propietario encuentra allí también el acceso a la página de la mudanza.
 
 ### Página pública del espacio
 

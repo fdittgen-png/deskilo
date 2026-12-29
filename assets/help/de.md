@@ -4921,6 +4921,18 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 - **Ich kaufe das ein** bietet den Artikel in einer Bestellung und in einer Lieferantenrechnung an.
 - Eine Zeile, die den Artikel schon hat, behält ihn und sagt **Wird nicht mehr verkauft** oder **Wird nicht mehr eingekauft**. An dem, was Sie geschrieben haben, ändert sich nichts.
 
+**Was machen Sie damit?** Unter diesen Feldern hat jede Verwendung des Artikels einen Schalter. Was Sie einschalten, öffnet seine Felder im selben Formular.
+
+- **Ich halte ihn auf Lager**: sein fester Platz.
+- **Er hat Chargen oder ein Mindesthaltbarkeitsdatum**: nach Charge oder nach Ablaufdatum, und die Haltbarkeit.
+- **In Kisten oder Packungen**: jede Packung mit ihrer Menge, ihrem Preis und ihrem Code.
+- **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
+- **Aus anderen Artikeln gemacht**: was hineinkommt und wie viel.
+
+**Die Gruppe.** Wählen Sie die **Gruppe** des Artikels, dann kommt in die Felder, was die Gruppe vorgibt: wie die Ware unterschieden wird, die Haltbarkeit, die Einheit, der Steuersatz, die Verkaufseinheit und bei einem neuen Artikel der Stammplatz. Sagt die Gruppe nichts, gilt die Gruppe darüber. Unter einem solchen Feld steht **Von Getränke**. Ändern Sie den Wert, steht dort **Eigener Wert**; **Wert der Gruppe verwenden** nimmt es zurück. Was Sie vor der Wahl der Gruppe eingegeben haben, bleibt. Was die Gruppe ohne ein Feld in diesem Formular vorgibt, steht unter ihr.
+
+**Speichern** sichert alles zusammen. Ein neuer Artikel mit weiteren Verwendungen kommt zuletzt in den Verkauf. Wird ein Teil abgelehnt, nennt ihn das Formular und sagt, was schon gespeichert ist; **Speichern** macht dort weiter. Schließen Sie das Formular vorher, bleibt der Artikel in der Liste, aber nicht im Verkauf. Eine ausgeschaltete Verwendung sagt, was beim Speichern entfernt wird.
+
 **Der Preis.** Ein Artikel, den Sie verkaufen, braucht einen. Lassen Sie ihn leer, fragt das Formular: *Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.* Mit 0 ist der Artikel kostenlos: Die Liste, die Seite des Artikels, die Kasse und Ihre öffentliche Seite sagen **Kostenlos**. Eine Rechnung, ein Angebot und ein Beleg zeigen den Betrag.
 
 **Was bleibt, wie es ist.** Sobald sich der Bestand bewegt hat, können Sie nicht mehr ändern, worin der Artikel gezählt wird, und auch seine Nachverfolgung nicht. Das Formular und **Einheiten, Codes und Verfolgung bearbeiten** sagen, seit wann.
@@ -7267,6 +7279,18 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 - Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
 
 **Siehe auch:** [Wer was tut](help:setup.owner.move)
+
+### Wenn Ihr Betrieb umgezogen ist
+
+**Zielgruppe:** Alle
+
+Ein Betrieb kann auf einen anderen DesKilo-Server umziehen. Öffnen Sie ihn danach hier, sagt Ihnen zuerst eine Seite, wo er jetzt ist und seit wann. Hier lässt sich nichts mehr ändern; was Sie sehen, ist der Stand dieses Tages.
+
+1. Drücken Sie **Adresse kopieren** und melden Sie sich damit auf dem neuen Server an.
+2. Drücken Sie **Meine Daten holen**, um herunterzuladen, was hier über Sie gespeichert ist.
+3. Drücken Sie **Den Betrieb ansehen, wie er war**, um ihn anzusehen. Sie können lesen, nicht ändern.
+
+Der Inhaber findet dort auch den Weg zu **Umzug auf einen anderen Server**.
 
 ### Öffentliche Workspace-Seite
 

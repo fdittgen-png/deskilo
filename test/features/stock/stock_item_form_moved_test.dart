@@ -136,6 +136,8 @@ Future<({DemoMoney money, _Config config, _Terms terms})> _open(
 
 /// Brings [key] into view and taps it.
 Future<void> _tap(WidgetTester tester, String key) async {
+  // what was typed is drawn first: a line it adds moves what stands below it
+  await tester.pump();
   await tester.ensureVisible(_key(key));
   await tester.pump();
   await tester.tap(_key(key));

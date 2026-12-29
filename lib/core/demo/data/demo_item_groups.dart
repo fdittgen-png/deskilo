@@ -9,6 +9,8 @@
 import '../../../features/stock/domain/item_groups.dart';
 import '../../../features/stock/domain/stock_config.dart';
 import '../../../features/stock/domain/stock_config_commands.dart';
+import '../../ids/request_id.dart';
+import 'demo_stock_config_commands.dart';
 
 class _Group {
   _Group(this.id, this.parentId, this.name, this.params);
@@ -26,6 +28,7 @@ class _Group {
 
 class DemoItemGroups implements ItemGroups {
   DemoItemGroups(this._workspaceId, this._config, this._now) {
+    if (_config case final DemoStockConfigCommands config) config.onSettingsChanged = _keepOwn;
     _groups['demo-group-drinks'] = _Group('demo-group-drinks', null, 'Drinks', {'tracking': 'lot', 'shelf_life_days': 180, 'count_every_days': 14, 'vat_rate_id': 'demo-vat-20', 'supply_class': 'general', 'price_rounding': '0.05', 'target_margin_bps': 3500, 'label_template': 'tag_58'});
     _groups['demo-group-hot'] = _Group('demo-group-hot', 'demo-group-drinks', 'Hot drinks', {'shelf_life_days': 365, 'price_rounding': '0.99', 'target_margin_bps': 4200});
     _groups['demo-group-home'] = _Group('demo-group-home', null, 'Homeware', {'tracking': 'none'});
@@ -168,6 +171,43 @@ class DemoItemGroups implements ItemGroups {
     return (impact: impact, skipped: skipped);
   }
 
+  /// Whether a group writes into an item just now: what it writes is not the item's own value.
+  bool _writing = false;
+
+  /// As the server: a setting an item of a group is saved with, and that changed, is its own from then on.
+  void _keepOwn(StockItemConfig old, StockItemConfig now) {
+    if (_writing || _member[now.itemId] == null) return;
+    final own = _own[now.itemId] ??= {};
+    if (old.tracking != now.tracking) own['tracking'] = now.tracking;
+    if (old.shelfLifeDays != now.shelfLifeDays) own['shelf_life_days'] = now.shelfLifeDays;
+    if (old.inventoryUnit != now.inventoryUnit) own['inventory_unit'] = now.inventoryUnit;
+  }
+
+  /// Writes what the group says into the settings of [itemId], as the server does. Goods that moved keep how they are
+  /// counted and told apart.
+  Future<void> _store(String itemId) async {
+    final config = await _config.item(_workspaceId, itemId);
+    if (config == null) return;
+    final own = _own[itemId] ?? const <String, Object?>{};
+    Object? of(String parameter) => own.containsKey(parameter) ? null : _pick(itemId, parameter).value;
+    StockItemConfig told({required bool moved}) => StockItemConfig(
+      itemId: itemId, revision: config.revision,
+      stockable: config.stockable, purchasable: config.purchasable, sellable: config.sellable,
+      inventoryUnit: moved ? config.inventoryUnit : of('inventory_unit') as String? ?? config.inventoryUnit,
+      tracking: moved ? config.tracking : of('tracking') as String? ?? config.tracking,
+      shelfLifeDays: (of('shelf_life_days') as num?)?.toInt() ?? config.shelfLifeDays,
+      units: config.units, codes: config.codes,
+    );
+    final commands = _config;
+    final fixed = config.hasMovements || (commands is DemoStockConfigCommands && commands.isFixed(itemId));
+    _writing = true;
+    try {
+      await _config.saveItem(_workspaceId, told(moved: fixed), newRequestId());
+    } finally {
+      _writing = false;
+    }
+  }
+
   @override
   Future<GroupAssigned> assign(String workspaceId, {required String requestId, required String itemId, required int expectedRevision, required String? groupId, bool apply = true}) async {
     final revision = (await _config.item(workspaceId, itemId))?.revision;
@@ -181,6 +221,8 @@ class DemoItemGroups implements ItemGroups {
     final affected = _params.where((p) => before[p] != _pick(itemId, p).value).length;
     // a preview looks at the new membership without making it
     if (!apply) saved == null ? _member.remove(itemId) : _member[itemId] = saved;
+    if (apply && groupId == null) _own.remove(itemId);
+    if (apply && groupId != null) await _store(itemId);
     return GroupAssigned(applied: apply, affected: affected, skipped: const [], unchanged: false);
   }
 
@@ -201,6 +243,7 @@ class DemoItemGroups implements ItemGroups {
       (_own[change.itemId] ??= {})[parameter] = change.value;
     } else {
       _own[change.itemId]?.remove(parameter);
+      await _store(change.itemId);
     }
     _history.insert(0, GroupHistoryRow(at: _now(), itemId: change.itemId, parameter: parameter, oldValue: before, newValue: _pick(change.itemId, parameter).value, affected: 1, keptOwn: 0, skipped: 0));
   }

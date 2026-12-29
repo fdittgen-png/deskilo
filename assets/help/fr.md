@@ -4921,6 +4921,18 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 - **J’achète cet article** le propose sur un bon de commande et sur une facture fournisseur.
 - Une ligne qui contient déjà l’article le garde et indique **N’est plus vendu** ou **N’est plus acheté**. Rien de ce que vous avez écrit ne change.
 
+**Qu’en faites-vous ?** Sous ces champs, chaque usage de l’article a un interrupteur. Un usage que vous activez ouvre ses champs dans le même formulaire.
+
+- **Je le garde en stock** : sa place habituelle.
+- **Il a des lots ou une date limite** : par lot ou par date, et la durée de conservation.
+- **En cartons ou en paquets** : chaque paquet avec sa quantité, son prix et son code.
+- **En tailles ou en couleurs** : une ligne par taille ou couleur.
+- **Composé d’autres articles** : ce qui entre dedans, et combien.
+
+**Le groupe.** Choisissez le **Groupe** de l’article : ce que dit le groupe va dans les champs, c’est-à-dire la façon de distinguer la marchandise, la durée de conservation, l’unité, le taux de TVA, l’unité de vente et, pour un nouvel article, son emplacement habituel. Si le groupe ne dit rien, le groupe au-dessus compte. Sous un tel champ figure **Du groupe Boissons**. Si vous changez la valeur, la ligne dit **Valeur propre** ; **Utiliser la valeur du groupe** y revient. Ce que vous avez saisi avant de choisir le groupe reste. Ce que le groupe apporte sans champ dans ce formulaire est indiqué sous lui.
+
+**Enregistrer** enregistre le tout. Un nouvel article avec d’autres usages est mis en vente en dernier. Si une partie est refusée, le formulaire la nomme et dit ce qui est déjà enregistré ; **Enregistrer** reprend à cet endroit. Si vous fermez le formulaire avant, l’article reste dans la liste, sans être en vente. Un usage désactivé dit ce que l’enregistrement retire.
+
 **Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.
 
 **Ce qui ne change plus.** Dès que le stock a bougé, vous ne pouvez plus changer l’unité dans laquelle l’article est compté, ni son suivi. Le formulaire et **Modifier les unités, les codes et le suivi** disent depuis quand.
@@ -7267,6 +7279,18 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 - Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
 
 **Voir aussi :** [Qui fait quoi](help:setup.owner.move)
+
+### Quand votre établissement a déménagé
+
+**Public:** Tout le monde
+
+Un établissement peut déménager vers un autre serveur DesKilo. Si vous l’ouvrez ensuite ici, une page vous dit d’abord où il est désormais et depuis quand. Plus rien ne peut être modifié ici ; ce que vous voyez est l’état de ce jour-là.
+
+1. Appuyez sur **Copier l’adresse** et connectez-vous au nouveau serveur avec elle.
+2. Appuyez sur **Obtenir mes données** pour télécharger ce qui est enregistré ici à votre sujet.
+3. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
+
+Le propriétaire y trouve aussi l’accès à la page du déménagement.
 
 ### Page publique de l'espace
 

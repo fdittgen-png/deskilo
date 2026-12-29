@@ -8,6 +8,7 @@ import 'help_anchors.dart';
 const helpAnchorIndex = <String>{
   HelpAnchor.workspacePublicPage,
   HelpAnchor.workspaceMove,
+  HelpAnchor.workspaceMoved,
   HelpAnchor.privacyBusinessSees,
   HelpAnchor.privacyErrorReports,
   HelpAnchor.advancedErrorReports,

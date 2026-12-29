@@ -14401,6 +14401,49 @@
   "@businessMoveUnknownHere": {
     "description": "The server is older than the move."
   },
+  "businessMovedCopy": "Copy the address",
+  "@businessMovedCopy": {
+    "description": "The button that copies the address of the new server."
+  },
+  "businessMovedData": "Get my data",
+  "@businessMovedData": {
+    "description": "The button that opens the page on which a person downloads their own data."
+  },
+  "businessMovedLook": "See the business as it was",
+  "@businessMovedLook": {
+    "description": "The button that goes on into the business that has moved; it can only be read."
+  },
+  "businessMovedMeans": "Nothing can be changed here any more. What you see here is the state of that day.",
+  "@businessMovedMeans": {
+    "description": "What the move means for a member, in two sentences."
+  },
+  "businessMovedNot": "This business has not moved.",
+  "@businessMovedNot": {
+    "description": "Shown on the page of a moved business when it is back on this server."
+  },
+  "businessMovedSignIn": "To go on with the business, sign in on the new server with its address.",
+  "@businessMovedSignIn": {
+    "description": "How a member goes on: there is no button that opens the new server yet."
+  },
+  "businessMovedTitle": "This business has moved",
+  "@businessMovedTitle": {
+    "description": "The title of the page a member meets first when the business has moved to another server."
+  },
+  "businessMovedTo": "This business is now at {name}, {address}, since {date}.",
+  "@businessMovedTo": {
+    "description": "Where the business is now: the name and the address of the new server, and the day it moved.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "businessRestAlready": "This business is at rest already.",
   "@businessRestAlready": {
     "description": "the business rests already"
@@ -91702,6 +91745,58 @@
       }
     }
   },
+  "stockItemGone": "This item is no longer in this business.",
+  "@stockItemGone": {
+    "description": "Refusal in the form of an item: somebody else deleted the item while the form was open."
+  },
+  "stockItemGroupFinances": "This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.",
+  "@stockItemGroupFinances": {
+    "description": "Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.",
+    "placeholders": {
+      "services": {
+        "type": "String",
+        "example": "Manage services"
+      },
+      "finances": {
+        "type": "String",
+        "example": "View finances"
+      }
+    }
+  },
+  "stockItemGroupMoved": "“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.",
+  "@stockItemGroupMoved": {
+    "description": "The chosen group was changed or deleted by somebody else while the form of an item was open.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "Drinks"
+      }
+    }
+  },
+  "stockItemGroupOnly": "Set in the group only: {values}",
+  "@stockItemGroupOnly": {
+    "description": "Under the group in the form of an item: the values the group gives that this form has no field for, as one list.",
+    "placeholders": {
+      "values": {
+        "type": "String",
+        "example": "Minimum age: 18"
+      }
+    }
+  },
+  "stockItemGroupRateGone": "The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.",
+  "@stockItemGroupRateGone": {
+    "description": "Under the VAT rate in the form of an item: the item follows its group, whose rate the business has switched off."
+  },
+  "stockItemKeptUnfinished": "{name} stays in the list of items, not on sale. Open it there to finish it.",
+  "@stockItemKeptUnfinished": {
+    "description": "Said when the form of a half-saved new item is closed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "T-shirt"
+      }
+    }
+  },
   "stockItemNewBarcode": "Barcode (optional)",
   "@stockItemNewBarcode": {
     "description": "#4350 a new item from the Stock page"
@@ -91750,9 +91845,21 @@
   "@stockItemNoVariants": {
     "description": "#4480 the page of one stock item: a line or a message"
   },
+  "stockItemNotOnSaleYet": "It is not on sale yet. Save again to finish it.",
+  "@stockItemNotOnSaleYet": {
+    "description": "After a save that stored only some parts of a new item."
+  },
   "stockItemNothingOnHand": "None of it is in stock.",
   "@stockItemNothingOnHand": {
     "description": "#4480 the page of one stock item: a line or a message"
+  },
+  "stockItemPartComponents": "what it is made of",
+  "@stockItemPartComponents": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartGroup": "group",
+  "@stockItemPartGroup": {
+    "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPartHome": "home place",
   "@stockItemPartHome": {
@@ -91760,6 +91867,10 @@
   },
   "stockItemPartItem": "the new item",
   "@stockItemPartItem": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartOnSale": "that it is for sale",
+  "@stockItemPartOnSale": {
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPartSaleUnit": "sale unit",
@@ -91772,6 +91883,10 @@
   },
   "stockItemPartSettings": "unit, barcode, and whether you sell or buy it",
   "@stockItemPartSettings": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartVariants": "sizes and colours",
+  "@stockItemPartVariants": {
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPlacesTitle": "Where it is",
@@ -91827,6 +91942,50 @@
         "type": "String"
       }
     }
+  },
+  "stockItemUseComponents": "Made of other items",
+  "@stockItemUseComponents": {
+    "description": "A use of an item: it is made of components."
+  },
+  "stockItemUseKeep": "I keep it in stock",
+  "@stockItemUseKeep": {
+    "description": "A use of an item: stock is kept of it."
+  },
+  "stockItemUseLots": "It has batches or a best-before date",
+  "@stockItemUseLots": {
+    "description": "A use of an item: it is followed by batch or by date."
+  },
+  "stockItemUseOffComponents": "When you save, it is an ordinary item again, with stock of its own.",
+  "@stockItemUseOffComponents": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffKeep": "When you save, no stock is kept of it any more.",
+  "@stockItemUseOffKeep": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffLots": "When you save, batches and dates are no longer asked for.",
+  "@stockItemUseOffLots": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffPacks": "When you save, its packs and their codes are removed.",
+  "@stockItemUseOffPacks": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffVariants": "When you save, its sizes and colours are removed. One that has stock cannot be removed.",
+  "@stockItemUseOffVariants": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUsePacks": "In boxes or packs",
+  "@stockItemUsePacks": {
+    "description": "A use of an item: it comes in packs, each with its number of pieces and its code."
+  },
+  "stockItemUseVariants": "In sizes or colours",
+  "@stockItemUseVariants": {
+    "description": "A use of an item: it comes in variants."
+  },
+  "stockItemUsesTitle": "What do you do with it?",
+  "@stockItemUsesTitle": {
+    "description": "Heading over the uses of an item in its form."
   },
   "stockItemsEmpty": "No items yet. Add what you sell or keep in stock.",
   "@stockItemsEmpty": {

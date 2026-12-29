@@ -16,7 +16,7 @@ begin
   end if;
   v_id := public.inquiry_request_outcome('start', p_request_id, v_digest);
   if v_id is not null then return v_id; end if;
-  if not exists (select 1 from public.public_workspace_cards where workspace_id = p_workspace)
+  if not public.public_card_shown(p_workspace)
      or not public.feature_operation_allowed(p_workspace, 'spaceInquiries', 'accept_new') then
     raise exception 'inquiries unavailable';
   end if;

@@ -56,4 +56,4 @@ final class NotificationTapRoutingProvider
 }
 
 String _$notificationTapRoutingHash() =>
-    r'071eab46747f950492a44dcda278228a8d4a57bf';
+    r'395f09ec8e859c43178d1ca660094cb793122641';
