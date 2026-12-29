@@ -52255,6 +52255,34 @@ class AppLocalizationsEn extends AppLocalizations {
       'A deposit invoice of this order is still unpaid. Record the payment on that invoice.';
 
   @override
+  String get refusalOtherOrderChoice =>
+      'This cannot be chosen for the line. Choose an item of this business, with its variant if it has any.';
+
+  @override
+  String get refusalOtherOrderCurrency =>
+      'The supplier takes orders in another currency. Change the currency, or send the order another way.';
+
+  @override
+  String get refusalOtherOrderLinesOpen =>
+      'The order has lines that cannot be told exactly. Choose what is meant on each of them, then confirm.';
+
+  @override
+  String get refusalOtherOrderSize =>
+      'An order to another server has 1 to 100 lines and fits into one message. Split it into several orders.';
+
+  @override
+  String get refusalOtherOrderState =>
+      'This order was already answered, sent or taken back. Open it again to see how it stands.';
+
+  @override
+  String get refusalOtherOrderTerms =>
+      'Only the order as it was sent can be confirmed, and the draft says something else. Put the draft right, or decline with a reason.';
+
+  @override
+  String get refusalOtherOrderUnderWay =>
+      'This order is under way with a business on another server. Wait for the answer, or take the order back.';
+
+  @override
   String get refusalOtherServerCardChanged =>
       'What the other business says about itself has changed. Look at it again before you agree.';
 
@@ -57144,7 +57172,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'other server, own server, connect, supplier, customer, partner, invitation';
+      'other server, own server, connect, supplier, customer, partner, invitation, order';
 
   @override
   String get searchWordsFunctionCalendarFileExport => 'ical, outlook';

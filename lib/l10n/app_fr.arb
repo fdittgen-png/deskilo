@@ -26068,6 +26068,13 @@
   "@refusalOrderDepositUnpaid": {
     "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   },
+  "refusalOtherOrderChoice": "Ce choix n'est pas possible pour la ligne. Choisissez un article de cette entreprise, avec sa variante s'il en a.",
+  "refusalOtherOrderCurrency": "Le fournisseur accepte les commandes dans une autre devise. Changez la devise ou envoyez la commande autrement.",
+  "refusalOtherOrderLinesOpen": "La commande a des lignes qui ne sont pas claires. Choisissez pour chacune ce qui est voulu, puis confirmez.",
+  "refusalOtherOrderSize": "Une commande vers un autre serveur a de 1 à 100 lignes et tient dans un message. Répartissez-la sur plusieurs commandes.",
+  "refusalOtherOrderState": "Cette commande a déjà reçu une réponse, a été envoyée ou retirée. Rouvrez-la pour voir où elle en est.",
+  "refusalOtherOrderTerms": "Seule la commande telle qu'elle a été envoyée peut être confirmée, et le brouillon dit autre chose. Corrigez le brouillon ou refusez avec un motif.",
+  "refusalOtherOrderUnderWay": "Cette commande est en cours auprès d'une entreprise sur un autre serveur. Attendez la réponse ou retirez la commande.",
   "refusalOtherServerCardChanged": "Les informations de l'autre entreprise ont changé. Relisez-les avant de donner votre accord.",
   "refusalOtherServerDeclined": "L'autre serveur ne l'a pas accepté. Demandez à l'autre entreprise de vérifier avec son exploitant.",
   "refusalOtherServerInvitation": "Cette invitation n'est plus valable ou n'est pas complète. Demandez-en une nouvelle à l'autre entreprise.",
@@ -29301,7 +29308,7 @@
   "searchWordsFunctionBadgeSignIn": "carte, clé, accès",
   "searchWordsFunctionBankImport": "compte bancaire, virement, frais bancaires, commission bancaire, agios, frais de carte, terminal de paiement, intérêts, à éclaircir, paiement non identifié",
   "searchWordsFunctionBillingCustomers": "carnet, répertoire, fichier client, faire un membre",
-  "searchWordsFunctionBusinessesOnOtherServers": "autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation",
+  "searchWordsFunctionBusinessesOnOtherServers": "autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation, commande",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google agenda",
   "searchWordsFunctionCounterReceipts": "boutique, magasin, vendre, caisse enregistreuse",
   "searchWordsFunctionCounterTillSessions": "fermer la caisse, compter la caisse, fin de journée",

@@ -79799,6 +79799,48 @@ abstract class AppLocalizations {
   /// **'A deposit invoice of this order is still unpaid. Record the payment on that invoice.'**
   String get refusalOrderDepositUnpaid;
 
+  /// DKR23: the item or variant cannot be chosen for the line
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be chosen for the line. Choose an item of this business, with its variant if it has any.'**
+  String get refusalOtherOrderChoice;
+
+  /// DKR17: the supplier takes another currency
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes orders in another currency. Change the currency, or send the order another way.'**
+  String get refusalOtherOrderCurrency;
+
+  /// DKR20: lines of the order still have to be chosen
+  ///
+  /// In en, this message translates to:
+  /// **'The order has lines that cannot be told exactly. Choose what is meant on each of them, then confirm.'**
+  String get refusalOtherOrderLinesOpen;
+
+  /// DKR18: too many lines or too large for one message
+  ///
+  /// In en, this message translates to:
+  /// **'An order to another server has 1 to 100 lines and fits into one message. Split it into several orders.'**
+  String get refusalOtherOrderSize;
+
+  /// DKR22: the order is not in a state for this
+  ///
+  /// In en, this message translates to:
+  /// **'This order was already answered, sent or taken back. Open it again to see how it stands.'**
+  String get refusalOtherOrderState;
+
+  /// DKR21: the draft or the fingerprint is not that of the order as sent
+  ///
+  /// In en, this message translates to:
+  /// **'Only the order as it was sent can be confirmed, and the draft says something else. Put the draft right, or decline with a reason.'**
+  String get refusalOtherOrderTerms;
+
+  /// DKR19: the order is under way with another server, so no second way
+  ///
+  /// In en, this message translates to:
+  /// **'This order is under way with a business on another server. Wait for the answer, or take the order back.'**
+  String get refusalOtherOrderUnderWay;
+
   /// DKR14: what the other business says of itself changed since it was shown
   ///
   /// In en, this message translates to:
@@ -87096,7 +87138,7 @@ abstract class AppLocalizations {
   /// search words of the function businessesOnOtherServers
   ///
   /// In en, this message translates to:
-  /// **'other server, own server, connect, supplier, customer, partner, invitation'**
+  /// **'other server, own server, connect, supplier, customer, partner, invitation, order'**
   String get searchWordsFunctionBusinessesOnOtherServers;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "Calendar file of a booking"; words a person would type, not a translation

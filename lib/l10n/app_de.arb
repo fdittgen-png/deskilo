@@ -26068,6 +26068,13 @@
   "@refusalOrderDepositUnpaid": {
     "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   },
+  "refusalOtherOrderChoice": "Das lässt sich für die Zeile nicht wählen. Wählen Sie einen Artikel dieses Betriebs, mit seiner Variante, falls er welche hat.",
+  "refusalOtherOrderCurrency": "Der Lieferant nimmt Bestellungen in einer anderen Währung an. Ändern Sie die Währung oder senden Sie die Bestellung auf einem anderen Weg.",
+  "refusalOtherOrderLinesOpen": "Die Bestellung hat Zeilen, die nicht eindeutig sind. Wählen Sie in jeder aus, was gemeint ist, und bestätigen Sie dann.",
+  "refusalOtherOrderSize": "Eine Bestellung an einen anderen Server hat 1 bis 100 Zeilen und passt in eine Nachricht. Teilen Sie sie in mehrere Bestellungen auf.",
+  "refusalOtherOrderState": "Diese Bestellung wurde schon beantwortet, gesendet oder zurückgenommen. Öffnen Sie sie erneut, um den Stand zu sehen.",
+  "refusalOtherOrderTerms": "Nur die Bestellung, wie sie gesendet wurde, lässt sich bestätigen, und der Entwurf sagt etwas anderes. Berichtigen Sie den Entwurf oder lehnen Sie mit einem Grund ab.",
+  "refusalOtherOrderUnderWay": "Diese Bestellung ist zu einem Betrieb auf einem anderen Server unterwegs. Warten Sie die Antwort ab oder nehmen Sie die Bestellung zurück.",
   "refusalOtherServerCardChanged": "Die Angaben des anderen Betriebs haben sich geändert. Sehen Sie sie noch einmal an, bevor Sie zustimmen.",
   "refusalOtherServerDeclined": "Der andere Server hat das nicht angenommen. Bitten Sie den anderen Betrieb, das mit seinem Betreiber zu prüfen.",
   "refusalOtherServerInvitation": "Diese Einladung gilt nicht mehr oder ist nicht vollständig. Bitten Sie den anderen Betrieb um eine neue.",
@@ -29301,7 +29308,7 @@
   "searchWordsFunctionBadgeSignIn": "karte, schlüssel, zugang, einloggen",
   "searchWordsFunctionBankImport": "bankabgleich, zahlungseingang, umsätze, bankspesen, bankgebühr, kontoführung, kartengebühr, kartenterminal, zinsen, zu klären, unklare zahlung",
   "searchWordsFunctionBillingCustomers": "adressbuch, kundenkartei, debitoren, zum mitglied machen",
-  "searchWordsFunctionBusinessesOnOtherServers": "anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung",
+  "searchWordsFunctionBusinessesOnOtherServers": "anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung, Bestellung",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google kalender",
   "searchWordsFunctionCounterReceipts": "registrierkasse, laden, verkaufen, kassenbon",
   "searchWordsFunctionCounterTillSessions": "kassensturz, feierabend",

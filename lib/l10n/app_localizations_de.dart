@@ -52767,6 +52767,34 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Anzahlungsrechnung zu diesem Auftrag ist noch offen. Erfassen Sie die Zahlung bei dieser Rechnung.';
 
   @override
+  String get refusalOtherOrderChoice =>
+      'Das lässt sich für die Zeile nicht wählen. Wählen Sie einen Artikel dieses Betriebs, mit seiner Variante, falls er welche hat.';
+
+  @override
+  String get refusalOtherOrderCurrency =>
+      'Der Lieferant nimmt Bestellungen in einer anderen Währung an. Ändern Sie die Währung oder senden Sie die Bestellung auf einem anderen Weg.';
+
+  @override
+  String get refusalOtherOrderLinesOpen =>
+      'Die Bestellung hat Zeilen, die nicht eindeutig sind. Wählen Sie in jeder aus, was gemeint ist, und bestätigen Sie dann.';
+
+  @override
+  String get refusalOtherOrderSize =>
+      'Eine Bestellung an einen anderen Server hat 1 bis 100 Zeilen und passt in eine Nachricht. Teilen Sie sie in mehrere Bestellungen auf.';
+
+  @override
+  String get refusalOtherOrderState =>
+      'Diese Bestellung wurde schon beantwortet, gesendet oder zurückgenommen. Öffnen Sie sie erneut, um den Stand zu sehen.';
+
+  @override
+  String get refusalOtherOrderTerms =>
+      'Nur die Bestellung, wie sie gesendet wurde, lässt sich bestätigen, und der Entwurf sagt etwas anderes. Berichtigen Sie den Entwurf oder lehnen Sie mit einem Grund ab.';
+
+  @override
+  String get refusalOtherOrderUnderWay =>
+      'Diese Bestellung ist zu einem Betrieb auf einem anderen Server unterwegs. Warten Sie die Antwort ab oder nehmen Sie die Bestellung zurück.';
+
+  @override
   String get refusalOtherServerCardChanged =>
       'Die Angaben des anderen Betriebs haben sich geändert. Sehen Sie sie noch einmal an, bevor Sie zustimmen.';
 
@@ -57706,7 +57734,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung';
+      'anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung, Bestellung';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

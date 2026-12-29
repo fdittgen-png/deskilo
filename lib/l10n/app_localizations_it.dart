@@ -52679,6 +52679,34 @@ class AppLocalizationsIt extends AppLocalizations {
       'Una fattura di acconto di questo ordine non è ancora pagata. Registri il pagamento su quella fattura.';
 
   @override
+  String get refusalOtherOrderChoice =>
+      'Questa scelta non è possibile per la riga. Scelga un articolo di questa azienda, con la sua variante se ne ha.';
+
+  @override
+  String get refusalOtherOrderCurrency =>
+      'Il fornitore accetta ordini in un\'altra valuta. Cambi la valuta o invii l\'ordine in un altro modo.';
+
+  @override
+  String get refusalOtherOrderLinesOpen =>
+      'L\'ordine ha righe che non sono chiare. Scelga in ciascuna che cosa si intende, poi confermi.';
+
+  @override
+  String get refusalOtherOrderSize =>
+      'Un ordine verso un altro server ha da 1 a 100 righe e sta in un messaggio. Lo divida in più ordini.';
+
+  @override
+  String get refusalOtherOrderState =>
+      'Questo ordine ha già avuto risposta, è stato inviato o ritirato. Lo riapra per vedere a che punto è.';
+
+  @override
+  String get refusalOtherOrderTerms =>
+      'Si può confermare solo l\'ordine così come è stato inviato, e la bozza dice altro. Corregga la bozza o rifiuti con un motivo.';
+
+  @override
+  String get refusalOtherOrderUnderWay =>
+      'Questo ordine è in corso presso un\'azienda su un altro server. Attenda la risposta o ritiri l\'ordine.';
+
+  @override
   String get refusalOtherServerCardChanged =>
       'I dati dell\'altra azienda sono cambiati. Li riveda prima di accettare.';
 
@@ -57610,7 +57638,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'altro server, server proprio, collegare, fornitore, cliente, partner, invito';
+      'altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

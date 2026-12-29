@@ -52822,6 +52822,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Une facture d\'acompte de cette commande n\'est pas encore payée. Enregistrez le paiement sur cette facture.';
 
   @override
+  String get refusalOtherOrderChoice =>
+      'Ce choix n\'est pas possible pour la ligne. Choisissez un article de cette entreprise, avec sa variante s\'il en a.';
+
+  @override
+  String get refusalOtherOrderCurrency =>
+      'Le fournisseur accepte les commandes dans une autre devise. Changez la devise ou envoyez la commande autrement.';
+
+  @override
+  String get refusalOtherOrderLinesOpen =>
+      'La commande a des lignes qui ne sont pas claires. Choisissez pour chacune ce qui est voulu, puis confirmez.';
+
+  @override
+  String get refusalOtherOrderSize =>
+      'Une commande vers un autre serveur a de 1 à 100 lignes et tient dans un message. Répartissez-la sur plusieurs commandes.';
+
+  @override
+  String get refusalOtherOrderState =>
+      'Cette commande a déjà reçu une réponse, a été envoyée ou retirée. Rouvrez-la pour voir où elle en est.';
+
+  @override
+  String get refusalOtherOrderTerms =>
+      'Seule la commande telle qu\'elle a été envoyée peut être confirmée, et le brouillon dit autre chose. Corrigez le brouillon ou refusez avec un motif.';
+
+  @override
+  String get refusalOtherOrderUnderWay =>
+      'Cette commande est en cours auprès d\'une entreprise sur un autre serveur. Attendez la réponse ou retirez la commande.';
+
+  @override
   String get refusalOtherServerCardChanged =>
       'Les informations de l\'autre entreprise ont changé. Relisez-les avant de donner votre accord.';
 
@@ -57766,7 +57794,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation';
+      'autre serveur, propre serveur, connecter, fournisseur, client, partenaire, invitation, commande';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

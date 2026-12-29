@@ -5,7 +5,7 @@ begin;
 select plan(85);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8491-%s', lpad(n::text, 12, '0'))::uuid
+  select format('00000000-0000-4000-8492-%s', lpad(n::text, 12, '0'))::uuid
 $f$;
 create temp table kept (k text primary key, v text);
 grant all on kept to public;
@@ -99,7 +99,7 @@ create or replace function pg_temp.says(p_kind text, n int, p_event int, p_more 
     order by o.state in ('declined', 'withdrawn') limit 1) || p_more) ->> 'outcome'); end $f$;
 do $do$
 begin
-  perform pg_temp.keep('ws', pg_temp.business('Buyer 1491', 5)::text);
+  perform pg_temp.keep('ws', pg_temp.business('Buyer 1492', 5)::text);
   insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(11), pg_temp.v('ws')::uuid, 'S-1', 'Other GmbH');
   insert into public.services (id, workspace_id, name, price_cents, stockable, purchasable) values (pg_temp.u(20), pg_temp.v('ws')::uuid, 'Cloths', 9999, true, true);
   insert into public.item_codes (workspace_id, item_id, code, kind) values (pg_temp.v('ws')::uuid, pg_temp.u(20), 'OUR-1', 'own');

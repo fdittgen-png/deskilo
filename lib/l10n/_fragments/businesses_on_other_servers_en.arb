@@ -52,6 +52,34 @@
   "@refusalOtherServerDeclined": {
     "description": "DKR16: the other server refused, for a reason that lies there"
   },
+  "refusalOtherOrderCurrency": "The supplier takes orders in another currency. Change the currency, or send the order another way.",
+  "@refusalOtherOrderCurrency": {
+    "description": "DKR17: the supplier takes another currency"
+  },
+  "refusalOtherOrderSize": "An order to another server has 1 to 100 lines and fits into one message. Split it into several orders.",
+  "@refusalOtherOrderSize": {
+    "description": "DKR18: too many lines or too large for one message"
+  },
+  "refusalOtherOrderUnderWay": "This order is under way with a business on another server. Wait for the answer, or take the order back.",
+  "@refusalOtherOrderUnderWay": {
+    "description": "DKR19: the order is under way with another server, so no second way"
+  },
+  "refusalOtherOrderLinesOpen": "The order has lines that cannot be told exactly. Choose what is meant on each of them, then confirm.",
+  "@refusalOtherOrderLinesOpen": {
+    "description": "DKR20: lines of the order still have to be chosen"
+  },
+  "refusalOtherOrderTerms": "Only the order as it was sent can be confirmed, and the draft says something else. Put the draft right, or decline with a reason.",
+  "@refusalOtherOrderTerms": {
+    "description": "DKR21: the draft or the fingerprint is not that of the order as sent"
+  },
+  "refusalOtherOrderState": "This order was already answered, sent or taken back. Open it again to see how it stands.",
+  "@refusalOtherOrderState": {
+    "description": "DKR22: the order is not in a state for this"
+  },
+  "refusalOtherOrderChoice": "This cannot be chosen for the line. Choose an item of this business, with its variant if it has any.",
+  "@refusalOtherOrderChoice": {
+    "description": "DKR23: the item or variant cannot be chosen for the line"
+  },
   "refusalLinkedServersAddress": "The address of a server is https:// and its name, for example https://desk.example.org, with nothing after it.",
   "@refusalLinkedServersAddress": {
     "description": "DKS02, reason server_address: a text in the list of other servers is no address of a server"
@@ -64,7 +92,7 @@
   "@refusalLinkedServersTooMany": {
     "description": "DKS02, reason too_many: the list of other servers is longer than the server keeps"
   },
-  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation",
+  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order",
   "@searchWordsFunctionBusinessesOnOtherServers": {
     "description": "search words of the function businessesOnOtherServers"
   },

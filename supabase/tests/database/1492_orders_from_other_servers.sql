@@ -5,7 +5,7 @@ begin;
 select plan(61);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
-  select format('00000000-0000-4000-8491-%s', lpad(n::text, 12, '0'))::uuid
+  select format('00000000-0000-4000-8492-%s', lpad(n::text, 12, '0'))::uuid
 $f$;
 create temp table kept (k text primary key, v text);
 grant all on kept to public;
@@ -102,7 +102,7 @@ create or replace function pg_temp.chosen(p_ref int, n int, p_choice text, p_ite
 create or replace function pg_temp.command(p_text text, p_ref int) returns text language plpgsql as $f$ begin return (select pg_temp.as_user(1, format(p_text, pg_temp.v('ws'), pg_temp.sale(p_ref)))); end $f$;
 do $do$
 begin
-  perform pg_temp.keep('ws', pg_temp.business('Seller 1491', 5)::text);
+  perform pg_temp.keep('ws', pg_temp.business('Seller 1492', 5)::text);
   update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery": false}', street = '1 rue du Quai', city = 'Pezenas', postal_code = '34120', address = '1 rue du Quai', vat_regime_confirmed_at = now() where id = pg_temp.v('ws')::uuid;
   insert into public.members (id, workspace_id, status) values (pg_temp.u(12), pg_temp.v('ws')::uuid, 'customer');
   insert into public.billing_parties (member_id, workspace_id, first_name, last_name, country_code) values (pg_temp.u(12), pg_temp.v('ws')::uuid, 'Sophie', 'Martin', 'FR');

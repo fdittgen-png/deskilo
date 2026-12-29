@@ -52587,6 +52587,34 @@ class AppLocalizationsEs extends AppLocalizations {
       'Una factura de anticipo de este pedido sigue pendiente de pago. Registre el pago en esa factura.';
 
   @override
+  String get refusalOtherOrderChoice =>
+      'Esto no se puede elegir para la línea. Elija un artículo de esta empresa, con su variante si la tiene.';
+
+  @override
+  String get refusalOtherOrderCurrency =>
+      'El proveedor acepta pedidos en otra moneda. Cambie la moneda o envíe el pedido de otra forma.';
+
+  @override
+  String get refusalOtherOrderLinesOpen =>
+      'El pedido tiene líneas que no están claras. Elija en cada una lo que se quiere decir y después confirme.';
+
+  @override
+  String get refusalOtherOrderSize =>
+      'Un pedido a otro servidor tiene de 1 a 100 líneas y cabe en un mensaje. Repártalo en varios pedidos.';
+
+  @override
+  String get refusalOtherOrderState =>
+      'Este pedido ya se respondió, se envió o se retiró. Ábralo de nuevo para ver cómo está.';
+
+  @override
+  String get refusalOtherOrderTerms =>
+      'Solo se puede confirmar el pedido tal como se envió, y el borrador dice otra cosa. Corrija el borrador o rechace con un motivo.';
+
+  @override
+  String get refusalOtherOrderUnderWay =>
+      'Este pedido está en curso con una empresa en otro servidor. Espere la respuesta o retire el pedido.';
+
+  @override
   String get refusalOtherServerCardChanged =>
       'Los datos de la otra empresa han cambiado. Revíselos de nuevo antes de aceptar.';
 
@@ -57505,7 +57533,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchWordsFunctionBusinessesOnOtherServers =>
-      'otro servidor, servidor propio, conectar, proveedor, cliente, socio, invitación';
+      'otro servidor, servidor propio, conectar, proveedor, cliente, socio, invitación, pedido';
 
   @override
   String get searchWordsFunctionCalendarFileExport =>

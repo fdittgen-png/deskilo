@@ -26068,6 +26068,13 @@
   "@refusalOrderDepositUnpaid": {
     "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   },
+  "refusalOtherOrderChoice": "Questa scelta non è possibile per la riga. Scelga un articolo di questa azienda, con la sua variante se ne ha.",
+  "refusalOtherOrderCurrency": "Il fornitore accetta ordini in un'altra valuta. Cambi la valuta o invii l'ordine in un altro modo.",
+  "refusalOtherOrderLinesOpen": "L'ordine ha righe che non sono chiare. Scelga in ciascuna che cosa si intende, poi confermi.",
+  "refusalOtherOrderSize": "Un ordine verso un altro server ha da 1 a 100 righe e sta in un messaggio. Lo divida in più ordini.",
+  "refusalOtherOrderState": "Questo ordine ha già avuto risposta, è stato inviato o ritirato. Lo riapra per vedere a che punto è.",
+  "refusalOtherOrderTerms": "Si può confermare solo l'ordine così come è stato inviato, e la bozza dice altro. Corregga la bozza o rifiuti con un motivo.",
+  "refusalOtherOrderUnderWay": "Questo ordine è in corso presso un'azienda su un altro server. Attenda la risposta o ritiri l'ordine.",
   "refusalOtherServerCardChanged": "I dati dell'altra azienda sono cambiati. Li riveda prima di accettare.",
   "refusalOtherServerDeclined": "L'altro server non lo ha accettato. Chieda all'altra azienda di verificare con il suo gestore.",
   "refusalOtherServerInvitation": "Questo invito non è più valido o non è completo. Ne chieda uno nuovo all'altra azienda.",
@@ -29301,7 +29308,7 @@
   "searchWordsFunctionBadgeSignIn": "tessera, chiave, entrare",
   "searchWordsFunctionBankImport": "riconciliazione, conto bancario, bonifico, spese bancarie, commissione bancaria, commissione carta, commissioni pos, interessi, da chiarire, pagamento non identificato",
   "searchWordsFunctionBillingCustomers": "rubrica, anagrafica, indirizzario, rendere membro",
-  "searchWordsFunctionBusinessesOnOtherServers": "altro server, server proprio, collegare, fornitore, cliente, partner, invito",
+  "searchWordsFunctionBusinessesOnOtherServers": "altro server, server proprio, collegare, fornitore, cliente, partner, invito, ordine",
   "searchWordsFunctionCalendarFileExport": "ical, outlook, google calendar",
   "searchWordsFunctionCounterReceipts": "negozio, vendere, registratore di cassa",
   "searchWordsFunctionCounterTillSessions": "chiudere la cassa, contare la cassa, fine giornata",

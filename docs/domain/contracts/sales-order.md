@@ -460,6 +460,24 @@ Goods the customer refused can be sent again on the order they left on, without 
 
 pgTAP 1486 and `three_businesses.sql` run these rules; case G of `scripts/linked_order_race.sh` runs a return beside a delivery and beside a receipt, and its correction beside a cancellation.
 
+## An order with a business on another server
+
+A purchase order goes to a supplier on another DesKilo server, over a link both agreed to, and the answer comes back. Each server keeps
+its own row in `remote_orders` under the same `order_ref`. Both switch on `businessesOnOtherServers`, the seller also `salesOrders`.
+
+| Rule | Where |
+|---|---|
+| Only the terms go over: `reference`, `issued_on`, `wanted_on`, `currency`, `net_cents`, `delivery` and `lines`, with a fingerprint over all of them. No note, no person, no id of the buyer. At most 100 lines | `remote_order_terms`, `remote_order_terms_ok` (DKR18) |
+| Sending gives the order its number and makes it sent. While it is under way or confirmed it goes no other way, by e-mail neither | `remote_order_send_v1`, `remote_order_no_other_way` (DKR19) |
+| The buyer reads `sending`, `received`, `confirmed`, `declined`, `withdrawing`, `withdrawn` or `check`; the seller `open`, `confirmed`, `declined`, `withdrawn` or `check`. `check` names a reason and waits for a person | `remote_orders_v1`, `remote_order_seen_v1`, `my_waiting_v1` |
+| An order makes one draft at the seller, however often it arrives. Another currency makes none and is told; the buyer may then send it another way | `remote_order_placed` |
+| A line finds its item by the code the buyer names. Where it finds `no_item`, `several_items`, a missing variant or an unknown unit, a person chooses, or leaves it as it is written | `remote_order_line_found`, `remote_order_line_choose_v1` (DKR20, DKR23) |
+| The seller confirms the terms it was sent and no others: lines, quantities, prices and days of the draft must be those. VAT rate, notes and address are its own | `remote_order_confirm_v1`, `remote_order_draft_same` (DKR21) |
+| Declining needs a reason, which the buyer reads. The draft is discarded, and the purchase order is a draft again with the same number | `remote_order_decline_v1`, `remote_order_reopen` |
+| The buyer takes back what is not confirmed. Where a withdrawal meets a confirmation, what the seller decided first holds on both sides | `remote_order_withdraw_v1`, `remote_order_withdrawn` (DKR22) |
+| A paused link holds the messages; an ended one closes what is open, and both documents stay. New keys carry an order under way on, and it still counts once | `remote_orders_link_ended`, `business_outbox_take` |
+| Nothing here makes a bill, moves goods or books a payment | `scripts/business_exchange_check.sh` |
+
 ## What is still needed
 
 An order says per goods line what it still needs, before and after it is confirmed. Asking reserves nothing and writes

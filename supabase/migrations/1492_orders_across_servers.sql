@@ -166,6 +166,7 @@ begin
   perform 1 from public.interworkspace_orders o where o.id = v_row.id for update;
 end;
 $fn$;
+revoke execute on function public.interworkspace_hold(uuid, uuid, uuid) from public, anon, authenticated;
 
 -- Refuses a second way for a purchase order that is with a supplier on another server, confirmed or not yet.
 create function public.remote_order_no_other_way(p_purchase_order_id uuid)
@@ -249,7 +250,7 @@ returns boolean language sql stable security definer set search_path = '' as $fn
      and not exists (select 1 from public.remote_orders o where o.purchase_order_id = p_purchase_order_id
                         and o.state in ('sending', 'received', 'confirmed', 'withdrawing'))
 $fn$;
-revoke execute on function public.remote_order_comes_back(uuid) from public, anon;
+revoke execute on function public.remote_order_comes_back(uuid) from public, anon, authenticated;
 
 select pg_temp.patch('public.purchase_orders_guard()', array[[$a$       (old.state = 'draft' and new.state in ('sent', 'cancelled'))$a$,
 $a$       (old.state = 'draft' and new.state in ('sent', 'cancelled'))
@@ -904,4 +905,4 @@ $fn$;
 revoke execute on function public.remote_order_seen_v1(uuid) from public, anon;
 grant execute on function public.remote_order_seen_v1(uuid) to authenticated;
 
-select public.set_deskilo_schema_version(1491);
+select public.set_deskilo_schema_version(1492);

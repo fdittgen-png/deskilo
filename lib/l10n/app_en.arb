@@ -69447,6 +69447,34 @@
   "@refusalOrderDepositUnpaid": {
     "description": "Refusal DKQ23: a payment or a second deposit was entered on an order while a deposit invoice asked on it is unpaid"
   },
+  "refusalOtherOrderChoice": "This cannot be chosen for the line. Choose an item of this business, with its variant if it has any.",
+  "@refusalOtherOrderChoice": {
+    "description": "DKR23: the item or variant cannot be chosen for the line"
+  },
+  "refusalOtherOrderCurrency": "The supplier takes orders in another currency. Change the currency, or send the order another way.",
+  "@refusalOtherOrderCurrency": {
+    "description": "DKR17: the supplier takes another currency"
+  },
+  "refusalOtherOrderLinesOpen": "The order has lines that cannot be told exactly. Choose what is meant on each of them, then confirm.",
+  "@refusalOtherOrderLinesOpen": {
+    "description": "DKR20: lines of the order still have to be chosen"
+  },
+  "refusalOtherOrderSize": "An order to another server has 1 to 100 lines and fits into one message. Split it into several orders.",
+  "@refusalOtherOrderSize": {
+    "description": "DKR18: too many lines or too large for one message"
+  },
+  "refusalOtherOrderState": "This order was already answered, sent or taken back. Open it again to see how it stands.",
+  "@refusalOtherOrderState": {
+    "description": "DKR22: the order is not in a state for this"
+  },
+  "refusalOtherOrderTerms": "Only the order as it was sent can be confirmed, and the draft says something else. Put the draft right, or decline with a reason.",
+  "@refusalOtherOrderTerms": {
+    "description": "DKR21: the draft or the fingerprint is not that of the order as sent"
+  },
+  "refusalOtherOrderUnderWay": "This order is under way with a business on another server. Wait for the answer, or take the order back.",
+  "@refusalOtherOrderUnderWay": {
+    "description": "DKR19: the order is under way with another server, so no second way"
+  },
   "refusalOtherServerCardChanged": "What the other business says about itself has changed. Look at it again before you agree.",
   "@refusalOtherServerCardChanged": {
     "description": "DKR14: what the other business says of itself changed since it was shown"
@@ -75543,7 +75571,7 @@
   "@searchWordsFunctionBillingCustomers": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Billing customers\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation",
+  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation, order",
   "@searchWordsFunctionBusinessesOnOtherServers": {
     "description": "search words of the function businessesOnOtherServers"
   },
