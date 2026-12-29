@@ -32159,6 +32159,14 @@ class AppLocalizationsIt extends AppLocalizations {
       'Sospesa: nessun sollecito parte finché non la libera';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Un altro pagamento attende l\'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'Un pagamento attende l\'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.';
+
+  @override
   String get invoicePageNowRefund => 'L’attività deve questo rimborso';
 
   @override
@@ -41694,6 +41702,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get myBusinessReceived => 'Ricevuto, non ancora abbinato';
 
   @override
+  String get myBusinessRefundWaits => 'Rimborso in attesa di approvazione';
+
+  @override
   String get myBusinessRefunds => 'Rimborsi dovuti ai clienti';
 
   @override
@@ -43383,6 +43394,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Torna all\'ordine';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid pagati, $givenUp abbuonati';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -49020,6 +49036,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get profilesTitle => 'Profili';
 
   @override
+  String get projectDocumentGivenUp => 'Resto abbuonato';
+
+  @override
   String get projectMilestoneAccept => 'Registra accettazione';
 
   @override
@@ -52336,6 +52355,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Pagata in parte, $amount abbuonati';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -56004,6 +56028,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Questo acquisto è terminato senza pagamento: non c’è nulla da cui recedere.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Un pagamento di questa fattura attende l\'approvazione. Lo approvi o lo rifiuti prima, poi potrà abbuonare il resto.';
 
   @override
   String get regionalClock => 'Orologio';
@@ -71097,6 +71125,21 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => 'Quanto paga per un pezzo?';
+
+  @override
+  String get stockItemCostHelp =>
+      'IVA inclusa. Serve solo a calcolare il prezzo e non viene salvato.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'IVA esclusa. Serve solo a calcolare il prezzo e non viene salvato.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'Questo articolo ha più prezzi di acquisto. Inserisca quello da cui si calcola il prezzo.';
+
+  @override
   String get stockItemEditDetails => 'Modifica l’articolo';
 
   @override
@@ -71257,6 +71300,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get stockItemPartPurchaseUnit => 'unità di acquisto';
 
   @override
+  String get stockItemPartReorder => 'punto di riordino';
+
+  @override
   String get stockItemPartSaleUnit => 'unità di vendita';
 
   @override
@@ -71274,6 +71320,40 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockItemPriceAsk => 'Quanto costa? Inserisca 0 se è gratuito.';
+
+  @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, arrotondato per finire in $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'Da $cost con un margine del $margin';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'Da $cost IVA esclusa con un margine del $margin e IVA del $rate';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, arrotondato a $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Usa la proposta: $price';
+  }
+
+  @override
+  String get stockItemReorderHelp =>
+      'Quando ne restano tanti o meno, l\'articolo è nell\'elenco di ciò che va ordinato.';
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Salvato ora: $quantity';
+  }
 
   @override
   String get stockItemSectionGroupTags => 'Gruppo e tag';

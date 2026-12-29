@@ -2,11 +2,12 @@
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
 CREATE OR REPLACE FUNCTION public.invoice_settled_cents(p_invoice_id uuid)
  RETURNS bigint
- LANGUAGE sql
+ LANGUAGE plpgsql
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select (coalesce((select sum(-c.total_cents - coalesce(abs(r.paid_cents), 0))
+begin
+  return (select (coalesce((select sum(-c.total_cents - coalesce(abs(r.paid_cents), 0))
                       from public.invoices c
                       left join public.invoice_matches r on r.invoice_id = c.id and r.resolution = 'refunded'
                      where c.workspace_id = i.workspace_id and c.credit_of_invoice_id = i.id and c.total_cents < 0
@@ -20,5 +21,6 @@ AS $function$
                                        union
                                        select m.credit_ledger_id from public.invoice_matches m
                                         where m.invoice_id = i.id)), 0))::bigint
-    from public.invoices i where i.id = p_invoice_id;
+    from public.invoices i where i.id = p_invoice_id);
+end
 $function$

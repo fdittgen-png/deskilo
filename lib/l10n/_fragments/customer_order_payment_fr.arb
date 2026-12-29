@@ -15,5 +15,26 @@
   "orderAssignAdvance": "Affecter {amount} à cette facture",
   "orderAdvanceTooHigh": "Les paiements d'une commande ne dépassent jamais son total. {amount} peuvent encore être enregistrés.",
   "orderAdvanceVatHint": "La TVA sur cet argent peut être exigible dès qu'il est reçu. L'application n'établit pas de document pour cela dans votre pays. Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture.",
-  "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture."
+  "orderAdvanceHint": "Une fois confirmé, ce paiement est un crédit sur le compte du client, que vous affectez plus tard à la facture.",
+  "orderPaymentGivenUp": "{paid} payés, {givenUp} abandonnés",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
+  "quoteDepositGivenUp": "Payée en partie, {amount} abandonnés",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  }
 }

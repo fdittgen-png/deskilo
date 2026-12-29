@@ -27,6 +27,8 @@ import 'stock_config_text.dart';
 import 'stock_item_form_at.dart';
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_draft.dart';
+import 'stock_item_price_draft.dart';
+import 'stock_item_reorder_fields.dart';
 import 'stock_item_uses_draft.dart';
 import 'stock_item_uses_section.dart' show stockItemUseName;
 
@@ -62,7 +64,27 @@ class StockItemFormDraft {
         itemId: save.itemId ?? '', unit: unit, unitCodes: {for (final u in setup.units) u.code}, currency: setup.currency,
         config: start?.config, stored: start?.values.more,
       ));
-      if (uses?.group case final group?) _followGroup(group);
+      if (save.reorder != null) {
+        final reorder = uses!.reorder = StockItemReorderDraft(
+          save, () => setup.places.value ?? const [], format, // empty-ok: the form says itself that the places were not read
+          unit: () => unit, group: uses!.group, unread: given.reorder?.error,
+        );
+        uses!.group?.saysReorder = () => uses!.isOn(StockItemUse.keep) && reorder.sites.isNotEmpty;
+      }
+      if (uses?.group case final group?) {
+        _followGroup(group);
+        final pricing = this.pricing = StockItemPriceDraft(
+          group,
+          fields[StockItemFormField.price],
+          (unit: () => unit, vatPercent: () => setup.chargesVat ? rate?.percent : 0, percentOf: (id) => rates.where((r) => r.id == id).firstOrNull?.percent),
+          chargesVat: setup.chargesVat,
+          currency: setup.currency,
+          format: format,
+          units: setup.units,
+          config: start?.config,
+        );
+        group.saysPrice = () => sold && pricing.proposal != null;
+      }
     }
   }
 
@@ -106,6 +128,9 @@ class StockItemFormDraft {
 
   /// What is done with the item beside selling and buying it; null where that is not shown.
   StockItemUsesDraft? uses;
+
+  /// The price the group proposes; null in a business without groups.
+  StockItemPriceDraft? pricing;
 
   /// Whether the last save stored only some parts of a new item, which is not on sale since.
   bool unfinished = false;
@@ -202,6 +227,7 @@ class StockItemFormDraft {
     if (fields.text(StockItemFormField.name).trim().isEmpty) StockItemFormField.name: l10n.stockItemNewNameRequired,
     if (sold && setup.mayServices && price == null) StockItemFormField.price: _unpriced ? l10n.stockItemPriceAsk : l10n.stockItemNewPriceInvalid,
     ...?uses?.validate(l10n),
+    if (uses case final uses? when uses.isOn(StockItemUse.keep)) ...?uses.reorder?.validate(l10n),
   };
 
   /// The price a save stores: the one typed while the item is sold. While it is not, and for whoever may not change
@@ -356,6 +382,7 @@ class StockItemFormDraft {
   void dispose() {
     fields.dispose();
     uses?.dispose();
+    pricing?.dispose();
     movedValues.dispose();
   }
 
@@ -422,6 +449,7 @@ class StockItemFormDraft {
         StockItemPart.variants => l10n.stockItemPartVariants,
         StockItemPart.components => l10n.stockItemPartComponents,
         StockItemPart.onSale => l10n.stockItemPartOnSale,
+        StockItemPart.reorder => l10n.stockItemPartReorder,
       },
   ].join(', ');
 }

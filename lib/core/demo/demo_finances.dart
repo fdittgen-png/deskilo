@@ -184,12 +184,13 @@ FinanceOverview _overviewOf(
   );
 }
 
-/// Where [invoice] stands by what was paid on it, [match]. On a credit note that is what was paid back, as the server says
-/// it: open until then, waiting while a second person has yet to approve it.
+/// Where [invoice] stands by what was paid on it, [match]: closed once its rest was given up. On a credit note that is what
+/// was paid back, as the server says it: open until then, waiting while a second person has yet to approve it.
 FinanceState _stateOf(Invoice invoice, InvoiceMatch? match) {
   if (invoice.settledByInvoiceId != null) return FinanceState.closed;
   if (match == null) return FinanceState.open;
   if (invoice.isCreditNote) return match.pending ? FinanceState.awaitingValidation : FinanceState.refunded;
+  if (match.writeoffAt != null) return FinanceState.closed;
   if (match.paidCents <= 0) return FinanceState.open;
   return match.paidCents >= invoice.totalCents ? FinanceState.paid : FinanceState.partiallyPaid;
 }

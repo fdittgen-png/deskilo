@@ -9,18 +9,13 @@ AS $function$
 declare
   v_inv public.invoices;
   v_mat public.invoice_maturities;
-  v_match public.invoice_matches;
+  v_bal record;
   v_rules jsonb;
   v_tz text;
   v_levels int;
   v_between int;
   v_today date;
-  v_credits int;
   v_foreign int;
-  v_refunded int;
-  v_confirmed int := 0;
-  v_pending int := 0;
-  v_written_off boolean := false;
   v_collectible int;
   v_count int;
   v_last timestamptz;
@@ -31,38 +26,21 @@ begin
   select * into v_inv from public.invoices where id = p_invoice_id;
   if v_inv.id is null then raise exception 'unknown invoice' using errcode = 'DKN04'; end if;
   select * into v_mat from public.invoice_maturities where invoice_id = p_invoice_id;
-  select * into v_match from public.invoice_matches where invoice_id = p_invoice_id;
+  select * into v_bal from public.invoice_balance(p_invoice_id);
   select coalesce(w.dunning_rules, '{}'::jsonb), coalesce(nullif(w.timezone, ''), 'UTC')
     into v_rules, v_tz from public.workspaces w where w.id = v_inv.workspace_id;
   v_levels := least(greatest(coalesce((v_rules ->> 'levels')::int, 3), 1), 9);
   v_between := least(greatest(coalesce((v_rules ->> 'between_days')::int, 14), 1), 365);
   v_today := (p_at at time zone v_tz)::date;
 
-  select coalesce(sum(-c.total_cents) filter (where c.currency = v_inv.currency), 0)::int,
-         count(*) filter (where c.currency <> v_inv.currency)::int,
-         -- what was paid back on a credit note no longer lowers the invoice
-         coalesce(sum(abs(m.paid_cents)) filter (where c.currency = v_inv.currency), 0)::int
-    into v_credits, v_foreign, v_refunded
-    from public.invoices c
-    left join public.invoice_matches m
-           on m.invoice_id = c.id and m.resolution = 'refunded' and m.status = 'confirmed'
-   where c.workspace_id = v_inv.workspace_id and c.credit_of_invoice_id = v_inv.id
+  -- a credit note in another currency lowers nothing here: a person looks at it first
+  select count(*) into v_foreign from public.invoices c
+   where c.workspace_id = v_inv.workspace_id and c.credit_of_invoice_id = v_inv.id and c.currency <> v_inv.currency
      and c.total_cents < 0 and c.voided_at is null and c.settled_by_invoice_id is null;
 
-  if v_match.id is not null then
-    if v_match.status = 'confirmed' then
-      v_confirmed := v_match.paid_cents;
-      v_written_off := v_match.writeoff_at is not null;
-    else
-      v_pending := v_match.paid_cents;
-    end if;
-  end if;
-  v_collectible := case
-    when v_inv.voided_at is not null or v_inv.settled_by_invoice_id is not null or v_written_off then 0
-    -- settled, nothing is due; the rest is asked for again once a credit note that lowered it is cancelled
-    when v_match.resolution in ('exact', 'over_forced', 'over_credit_note', 'refunded')
-         and v_match.status = 'confirmed' then public.invoice_still_due_cents(p_invoice_id)
-    else greatest(v_inv.total_cents - v_confirmed - v_credits + v_refunded, 0) end;
+  -- what no confirmed payment has paid and nobody gave up: a payment that waits is in it, and holds the reminder below
+  v_collectible := case when v_inv.voided_at is not null or v_inv.settled_by_invoice_id is not null then 0
+                        else greatest(v_bal.total - v_bal.paid - v_bal.given_up, 0) end;
 
   select count(*), max(sent_at) into v_count, v_last
     from public.invoice_reminders r where r.invoice_id = p_invoice_id;
@@ -71,7 +49,7 @@ begin
    where h.invoice_id = p_invoice_id and h.released_at is null;
   v_hold := coalesce(v_hold,
               case when v_foreign > 0 then 'mixed_currency'
-                   when v_pending > 0 then 'pending_payment' end);
+                   when v_bal.waiting > 0 then 'pending_payment' end);
 
   v_phase := case
     when v_collectible = 0 then 'settled'
@@ -90,10 +68,11 @@ begin
     'invoice_id', v_inv.id,
     'currency', v_inv.currency,
     'total_cents', v_inv.total_cents,
-    'confirmed_cents', v_confirmed,
-    'credited_cents', v_credits,
-    'pending_cents', v_pending,
-    'written_off', v_written_off,
+    'confirmed_cents', v_bal.paid,
+    'credited_cents', v_bal.credited,
+    'pending_cents', v_bal.waiting,
+    'written_off', exists (select 1 from public.invoice_matches m
+                            where m.invoice_id = p_invoice_id and m.status = 'confirmed' and m.writeoff_at is not null),
     'collectible_cents', v_collectible,
     'due_on', v_mat.due_on,
     'maturity_basis', coalesce(v_mat.basis, 'unknown'),

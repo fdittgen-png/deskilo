@@ -21,3 +21,11 @@ List<AskedRefund> askedRefundsOf(Iterable<WorkspaceEvent> events) => [
           },
         ),
 ];
+
+/// The invoices, by id, of which a further payment waits for its approval among [events]. The first payment of an
+/// invoice waits as the match of that invoice and is not named here.
+Set<String> furtherPaymentsOf(Iterable<WorkspaceEvent> events) => {
+  for (final e in events)
+    if (e.type == EventType.invoicePayment && e.status == EventStatus.pending)
+      if ((e.payload['additional'], e.payload['invoice_id']) case (true || 'true', final String invoiceId)) invoiceId,
+};

@@ -37,6 +37,8 @@ void main() {
     final expected = <String, int>{};
     for (final i in money.invoices) {
       if (i.isVoided || i.settledByInvoiceId != null || i.totalCents <= 0) continue;
+      // a rest that was given up is owed no more
+      if (money.invoiceMatchesStore[i.id]?.writeoffAt != null) continue;
       final owed = i.totalCents - (money.invoiceMatchesStore[i.id]?.paidCents ?? 0);
       if (owed > 0) expected[i.currency] = (expected[i.currency] ?? 0) + owed;
     }

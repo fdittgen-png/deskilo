@@ -25,6 +25,7 @@ InvoiceMatch _match(String id, Map<String, Object?> json, {String? resolution}) 
   resolution: resolution ?? json['as']! as String,
   status: json['waits'] == true ? 'pending' : 'confirmed',
   matchedAt: _at(json['day']),
+  writeoffAt: json['givenUp'] == null ? null : _at(json['givenUp']),
 );
 
 void main() {
@@ -73,6 +74,14 @@ void main() {
         final balance = invoiceBalanceOf(invoice, matches['a'], all: all, matches: matches);
         expect(balance.stillDueCents, c['due'], reason: 'the app: still due');
         expect(demoStillDue(money, invoice), c['due'], reason: 'the demo: still due');
+        if (c['balance'] case final Map<String, Object?> b) {
+          final figures = demoInvoiceBalance(money, invoice);
+          expect(
+            {'paid': figures.paid, 'givenUp': figures.givenUp, 'waiting': figures.waiting},
+            b,
+            reason: 'the demo: paid, given up, waiting',
+          );
+        }
         final end = invoiceLifecycleOf(invoice, matches['a'], all: all, matches: matches);
         expect(end.name, c['end'], reason: 'the app: how it ends');
         expect(

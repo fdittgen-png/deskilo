@@ -197,7 +197,7 @@ select is((select coalesce(i.service_date::text, 'none') || '|' || coalesce(i.pe
             where d.order_id = current_setting('dep.a')::uuid), (pg_temp.today() - 40) || '|none|' || (pg_temp.today() - 40) || '|' || (pg_temp.today() - 40), 'its deposit invoice states the day the money came in');
 select is(pg_temp.payment(current_setting('dep.a')) ->> 'advance_minor', '0', 'the payment has nothing left');
 select is((select jsonb_agg(x - 'invoice_id' - 'number' - 'asked_on') from jsonb_array_elements(pg_temp.payment(current_setting('dep.a')) -> 'deposits') x),
-  jsonb_build_array(jsonb_build_object('from_payment', true, 'amount_minor', 30000, 'vat_minor', 5000, 'due_minor', 0)), 'the order names its deposit');
+  jsonb_build_array(jsonb_build_object('from_payment', true, 'amount_minor', 30000, 'vat_minor', 5000, 'due_minor', 0, 'given_up_minor', 0)), 'the order names its deposit');
 select is(pg_temp.pay(current_setting('dep.a'), 90001, 502), 'ERR DKC18 90000', 'what a deposit used still counts against the total');
 do $$ begin perform set_config('dep.f1', pg_temp.final_invoice(current_setting('dep.a'), 601), false); end $$;
 select is((select total_cents from public.invoices where id = current_setting('dep.f1')::uuid), 90000, 'the final invoice leaves 900.00 to pay');

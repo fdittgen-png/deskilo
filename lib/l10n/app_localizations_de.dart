@@ -32226,6 +32226,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Angehalten: keine Mahnung geht hinaus, bis Sie sie freigeben';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Eine weitere Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'Eine Zahlung wartet auf ihre Freigabe. Bis darüber entschieden ist, geht keine Mahnung hinaus und der Rest kann nicht erlassen werden.';
+
+  @override
   String get invoicePageNowRefund => 'Der Betrieb schuldet diese Erstattung';
 
   @override
@@ -41756,6 +41764,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get myBusinessReceived => 'Eingegangen, noch nicht zugeordnet';
 
   @override
+  String get myBusinessRefundWaits => 'Auszahlung wartet auf Freigabe';
+
+  @override
   String get myBusinessRefunds => 'Rückerstattungen an Kunden';
 
   @override
@@ -43446,6 +43457,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Zurück zum Auftrag';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid bezahlt, $givenUp erlassen';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -49089,6 +49105,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get profilesTitle => 'Profile';
 
   @override
+  String get projectDocumentGivenUp => 'Rest erlassen';
+
+  @override
   String get projectMilestoneAccept => 'Abnahme eintragen';
 
   @override
@@ -52418,6 +52437,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Teilweise bezahlt, $amount erlassen';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -56097,6 +56121,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Dieser Kauf endete unbezahlt: Es gibt nichts zu widerrufen.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Eine Zahlung zu dieser Rechnung wartet auf ihre Freigabe. Geben Sie sie zuerst frei oder lehnen Sie sie ab, dann können Sie den Rest erlassen.';
 
   @override
   String get regionalClock => 'Uhr';
@@ -71205,6 +71233,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => 'Was zahlen Sie für eins?';
+
+  @override
+  String get stockItemCostHelp =>
+      'Mit MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'Ohne MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'Dieser Artikel hat mehrere Einkaufspreise. Geben Sie den ein, aus dem der Preis berechnet wird.';
+
+  @override
   String get stockItemEditDetails => 'Artikel bearbeiten';
 
   @override
@@ -71365,6 +71408,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemPartPurchaseUnit => 'Einkaufseinheit';
 
   @override
+  String get stockItemPartReorder => 'Meldebestand';
+
+  @override
   String get stockItemPartSaleUnit => 'Verkaufseinheit';
 
   @override
@@ -71383,6 +71429,40 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockItemPriceAsk =>
       'Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.';
+
+  @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, gerundet auf die Endung $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'Aus $cost mit $margin Aufschlag';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'Aus $cost ohne MwSt. mit $margin Aufschlag und $rate MwSt.';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, gerundet auf $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Vorschlag übernehmen: $price';
+  }
+
+  @override
+  String get stockItemReorderHelp =>
+      'Sind nur noch so viele da oder weniger, steht der Artikel auf der Liste zum Nachbestellen.';
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Jetzt gespeichert: $quantity';
+  }
 
   @override
   String get stockItemSectionGroupTags => 'Gruppe und Tags';

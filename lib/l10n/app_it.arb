@@ -16296,6 +16296,11 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "Un altro pagamento attende l'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "Un pagamento attende l'approvazione. Finché non è deciso, non parte alcun sollecito e il resto non può essere abbuonato.",
   "invoicePageNowRefund": "L’attività deve questo rimborso",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -21339,6 +21344,7 @@
   "myBusinessPayablesRefused": "Ciò che questa attività deve pagare non è accessibile.",
   "myBusinessPayablesUnavailable": "Ciò che questa attività deve pagare non ha potuto essere letto. Non significa che non vi sia nulla da pagare.",
   "myBusinessReceived": "Ricevuto, non ancora abbinato",
+  "myBusinessRefundWaits": "Rimborso in attesa di approvazione",
   "myBusinessRefunds": "Rimborsi dovuti ai clienti",
   "myBusinessRetry": "Riprovare",
   "myBusinessStillOwed": "Ancora dovuto",
@@ -22113,6 +22119,18 @@
   "orderPageTitle": "Ordine {number}",
   "orderPaymentAlreadySent": "La risposta al primo pagamento inviato è andata persa, e potrebbe essere già registrato. Ora non è stato registrato altro. Torni all'ordine e guardi i suoi pagamenti prima di registrarne un altro.",
   "orderPaymentBack": "Torna all'ordine",
+  "orderPaymentGivenUp": "{paid} pagati, {givenUp} abbuonati",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
   "orderPaymentMethodFact": "il metodo di pagamento, che è uno dei metodi dell'elenco",
   "orderPaymentMethodField": "Metodo di pagamento",
   "orderPaymentMethodFromCustomer": "Il metodo abituale del cliente. Un nuovo ordine lo prende, salvo che ne scegliate un altro.",
@@ -24453,6 +24471,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profili",
+  "projectDocumentGivenUp": "Resto abbuonato",
   "projectMilestoneAccept": "Registra accettazione",
   "projectMilestoneAccepted": "Accettato",
   "projectMilestoneAcceptedBy": "Accettato da",
@@ -26059,6 +26078,15 @@
   "quoteDepositByShare": "Una percentuale",
   "quoteDepositCredited": "{amount} sono stati accreditati.",
   "quoteDepositDiffers": "Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.",
+  "quoteDepositGivenUp": "Pagata in parte, {amount} abbuonati",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "L'acconto ha una fattura propria, con la sua IVA. Una volta pagato, la fattura finale lo detrae. Nulla viene emesso finché Lei non conferma.",
   "quoteDepositInvoiceRest": "Fatturare il resto",
   "quoteDepositPaid": "Pagato.",
@@ -27169,6 +27197,10 @@
   },
   "refusalWithdrawClosed": "L’ultimo giorno per inviare qui un avviso per questo acquisto è passato.",
   "refusalWithdrawEnded": "Questo acquisto è terminato senza pagamento: non c’è nulla da cui recedere.",
+  "refusalWriteoffPaymentWaits": "Un pagamento di questa fattura attende l'approvazione. Lo approvi o lo rifiuti prima, poi potrà abbuonare il resto.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
+  },
   "regionalClock": "Orologio",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -35075,6 +35107,10 @@
   "stockItemAttentionNoPrice": "Senza prezzo",
   "stockItemCodeCheckHint": "L’ultima cifra non corrisponde alle altre. Controlli il codice o lo salvi così com’è.",
   "stockItemCodeTakenBy": "«{name}» ha già questo codice.",
+  "stockItemCost": "Quanto paga per un pezzo?",
+  "stockItemCostHelp": "IVA inclusa. Serve solo a calcolare il prezzo e non viene salvato.",
+  "stockItemCostHelpNet": "IVA esclusa. Serve solo a calcolare il prezzo e non viene salvato.",
+  "stockItemCostSeveral": "Questo articolo ha più prezzi di acquisto. Inserisca quello da cui si calcola il prezzo.",
   "stockItemEditDetails": "Modifica l’articolo",
   "stockItemEditGroup": "Modifica il gruppo",
   "stockItemEditGroupValues": "Etichetta e valori del gruppo",
@@ -35120,12 +35156,20 @@
   "stockItemPartItem": "il nuovo articolo",
   "stockItemPartOnSale": "la messa in vendita",
   "stockItemPartPurchaseUnit": "unità di acquisto",
+  "stockItemPartReorder": "punto di riordino",
   "stockItemPartSaleUnit": "unità di vendita",
   "stockItemPartService": "nome, prezzo, aliquota IVA e descrizione",
   "stockItemPartSettings": "unità, codice a barre e se si vende o si acquista",
   "stockItemPartVariants": "taglie e colori",
   "stockItemPlacesTitle": "Dove si trova",
   "stockItemPriceAsk": "Quanto costa? Inserisca 0 se è gratuito.",
+  "stockItemPriceEnding": "{sentence}, arrotondato per finire in {ending}",
+  "stockItemPriceFrom": "Da {cost} con un margine del {margin}",
+  "stockItemPriceFromNet": "Da {cost} IVA esclusa con un margine del {margin} e IVA del {rate}",
+  "stockItemPriceRounded": "{sentence}, arrotondato a {step}",
+  "stockItemPriceUse": "Usa la proposta: {price}",
+  "stockItemReorderHelp": "Quando ne restano tanti o meno, l'articolo è nell'elenco di ciò che va ordinato.",
+  "stockItemReorderNow": "Salvato ora: {quantity}",
   "stockItemSectionGroupTags": "Gruppo e tag",
   "stockItemSectionOverview": "Panoramica",
   "stockItemSectionStock": "Magazzino",

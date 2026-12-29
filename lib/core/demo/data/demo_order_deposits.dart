@@ -190,7 +190,7 @@ class DemoOrderDeposits implements QuoteDepositPort, OrderPaymentsLeftOutReader 
     for (final d in _commands.deposits.standingOf(orderId: o.id, quoteId: o.quoteId)) {
       final invoice = _commands.deposits.invoiceOf(d);
       final due = demoStillDue(_money, invoice);
-      if (demoSettledCents(_money, invoice) < invoice.totalCents && due > 0) {
+      if (due > 0) {
         throw OrderRefusal(OrderRefusalKind.depositUnpaid, missing: [invoice.number, '$due']);
       }
     }

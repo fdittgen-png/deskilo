@@ -4,13 +4,13 @@
             "enums": 0,
             "views": 0,
             "tables": 527,
-            "columns": 8543,
+            "columns": 8550,
             "domains": 0,
             "partitions": 0,
             "foreignKeys": 1454
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "ceca6fd615658262b07e7db0fa7229eaf4b6bb5273ae022ffd748625f7225ce0",
+        "checksum": "16262628bf6dfac30a61d8ceff4ad1a58acb17508e7eb6f1cf2b07595b273ea0",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1510,
+        "schemaMarker": 1512,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -13317,6 +13317,28 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 20
+                },
+                {
+                    "name": "auto_limit_percent",
+                    "type": "numeric(4,1)",
+                    "comment": "Up to how many percent of the order as it was first sent a change is taken over by itself; null gives no such limit. With auto_limit_cents null too, every change waits.",
+                    "notNull": false,
+                    "position": 21
+                },
+                {
+                    "name": "auto_limit_cents",
+                    "type": "bigint",
+                    "comment": "Up to which amount, in the smallest unit of the order's currency, its net total, and what the new price or the new quantity of one line comes to, may differ from the order as it was first sent; null gives no such limit.",
+                    "notNull": false,
+                    "position": 22
+                },
+                {
+                    "name": "auto_limit_notice",
+                    "type": "boolean",
+                    "comment": "Whether it still has to be said that changes ask since the limit came, on a link that was switched on before. Ends when somebody confirms it or sets a limit.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 23
                 }
             ],
             "indexes": [
@@ -13385,6 +13407,28 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((auto_accept = (auto_accept_since IS NOT NULL)) AND (auto_accept OR (auto_accept_by IS NULL))))"
+                },
+                {
+                    "name": "billing_party_links_auto_limit_cents_check",
+                    "type": "check",
+                    "columns": [
+                        "auto_limit_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((auto_limit_cents >= 0) AND (auto_limit_cents <= '100000000000'::bigint)))"
+                },
+                {
+                    "name": "billing_party_links_auto_limit_percent_check",
+                    "type": "check",
+                    "columns": [
+                        "auto_limit_percent"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((auto_limit_percent >= (0)::numeric) AND (auto_limit_percent <= (100)::numeric)))"
                 },
                 {
                     "name": "billing_party_links_check",
@@ -50598,6 +50642,13 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 31
+                },
+                {
+                    "name": "limits",
+                    "type": "jsonb",
+                    "comment": "The limit a change was weighed by (percent, cents) and, where a person is asked, why: asks with was, now and line. Null where no limit was looked at. Read by the side that answers alone.",
+                    "notNull": false,
+                    "position": 32
                 }
             ],
             "comment": "What one of two linked businesses changed or wishes to change on their order, and the answer. workspace_id is the side that made it. Written and read through functions alone.",
@@ -50699,6 +50750,17 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((kind = ANY (ARRAY['revise'::text, 'cancel'::text])))"
+                },
+                {
+                    "name": "interworkspace_changes_limits_check",
+                    "type": "check",
+                    "columns": [
+                        "limits"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((jsonb_typeof(limits) = 'object'::text))"
                 },
                 {
                     "name": "interworkspace_changes_made_by_fkey",
@@ -75873,6 +75935,28 @@
                     "comment": "The first day whose hours the host shares, in its own calendar; empty on a share made before a day could be named, which counts from the day the link was confirmed.",
                     "notNull": false,
                     "position": 25
+                },
+                {
+                    "name": "auto_limit_percent",
+                    "type": "numeric(4,1)",
+                    "comment": "Up to how many percent of the order as it was first sent a change is taken over by itself; null gives no such limit. With auto_limit_cents null too, every change waits.",
+                    "notNull": false,
+                    "position": 26
+                },
+                {
+                    "name": "auto_limit_cents",
+                    "type": "bigint",
+                    "comment": "Up to which amount, in the smallest unit of the order's currency, its net total, and what the new price or the new quantity of one line comes to, may differ from the order as it was first sent; null gives no such limit.",
+                    "notNull": false,
+                    "position": 27
+                },
+                {
+                    "name": "auto_limit_notice",
+                    "type": "boolean",
+                    "comment": "Whether it still has to be said that changes ask since the limit came, on a link that was switched on before. Ends when somebody confirms it or sets a limit.",
+                    "default": "false",
+                    "notNull": true,
+                    "position": 28
                 }
             ],
             "indexes": [
@@ -75942,6 +76026,28 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK (((auto_accept = (auto_accept_since IS NOT NULL)) AND (auto_accept OR (auto_accept_by IS NULL)) AND ((NOT auto_accept) OR (subject_kind = 'supplier'::text))))"
+                },
+                {
+                    "name": "party_links_auto_limit_cents_check",
+                    "type": "check",
+                    "columns": [
+                        "auto_limit_cents"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((auto_limit_cents >= 0) AND (auto_limit_cents <= '100000000000'::bigint)))"
+                },
+                {
+                    "name": "party_links_auto_limit_percent_check",
+                    "type": "check",
+                    "columns": [
+                        "auto_limit_percent"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((auto_limit_percent >= (0)::numeric) AND (auto_limit_percent <= (100)::numeric)))"
                 },
                 {
                     "name": "party_links_check",

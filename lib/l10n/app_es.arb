@@ -16296,6 +16296,11 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "Otro pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "Un pago espera su aprobación. Hasta que se decida, no sale ningún recordatorio y el resto no se puede condonar.",
   "invoicePageNowRefund": "La empresa debe este reembolso",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -21339,6 +21344,7 @@
   "myBusinessPayablesRefused": "Lo que este negocio debe pagar no está disponible para usted.",
   "myBusinessPayablesUnavailable": "No se pudo leer lo que este negocio debe pagar. Eso no significa que no haya nada que pagar.",
   "myBusinessReceived": "Recibido, aún sin conciliar",
+  "myBusinessRefundWaits": "Devolución a la espera de aprobación",
   "myBusinessRefunds": "Reembolsos debidos a clientes",
   "myBusinessRetry": "Reintentar",
   "myBusinessStillOwed": "Aún pendiente",
@@ -22113,6 +22119,18 @@
   "orderPageTitle": "Pedido {number}",
   "orderPaymentAlreadySent": "La respuesta al primer pago enviado se perdió, y puede que ya esté registrado. Ahora no se ha registrado nada más. Vuelva al pedido y mire sus pagos antes de registrar otro.",
   "orderPaymentBack": "Volver al pedido",
+  "orderPaymentGivenUp": "{paid} pagados, {givenUp} condonados",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
   "orderPaymentMethodFact": "la forma de pago, que es una de las formas de la lista",
   "orderPaymentMethodField": "Forma de pago",
   "orderPaymentMethodFromCustomer": "La forma habitual del cliente. Un pedido nuevo la toma, salvo que elija otra.",
@@ -24453,6 +24471,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Perfiles",
+  "projectDocumentGivenUp": "Resto condonado",
   "projectMilestoneAccept": "Registrar la aceptación",
   "projectMilestoneAccepted": "Aceptado",
   "projectMilestoneAcceptedBy": "Aceptado por",
@@ -26059,6 +26078,15 @@
   "quoteDepositByShare": "Un porcentaje",
   "quoteDepositCredited": "Se han abonado {amount} de este importe.",
   "quoteDepositDiffers": "Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.",
+  "quoteDepositGivenUp": "Pagada en parte, {amount} condonados",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "El anticipo tiene su propia factura, con su IVA. Una vez pagado, la factura final lo descuenta. No se emite nada hasta que usted confirme.",
   "quoteDepositInvoiceRest": "Facturar el resto",
   "quoteDepositPaid": "Pagado.",
@@ -27169,6 +27197,10 @@
   },
   "refusalWithdrawClosed": "Ya pasó el último día para enviar aquí un aviso sobre esta compra.",
   "refusalWithdrawEnded": "Esta compra terminó sin pagarse: no hay nada de lo que desistir.",
+  "refusalWriteoffPaymentWaits": "Un pago de esta factura espera su aprobación. Apruébelo o rechácelo primero; después podrá condonar el resto.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
+  },
   "regionalClock": "Reloj",
   "@regionalClock": {
     "description": "#711 - globalization"
@@ -35075,6 +35107,10 @@
   "stockItemAttentionNoPrice": "Sin precio",
   "stockItemCodeCheckHint": "La última cifra no encaja con las demás. Revise el código o guárdelo tal cual.",
   "stockItemCodeTakenBy": "«{name}» ya tiene este código.",
+  "stockItemCost": "¿Cuánto paga por una unidad?",
+  "stockItemCostHelp": "Con IVA. Solo sirve para calcular el precio y no se guarda.",
+  "stockItemCostHelpNet": "Sin IVA. Solo sirve para calcular el precio y no se guarda.",
+  "stockItemCostSeveral": "Este artículo tiene varios precios de compra. Escriba el que sirve para calcular el precio.",
   "stockItemEditDetails": "Editar el artículo",
   "stockItemEditGroup": "Cambiar de grupo",
   "stockItemEditGroupValues": "Etiqueta y valores del grupo",
@@ -35120,12 +35156,20 @@
   "stockItemPartItem": "el artículo nuevo",
   "stockItemPartOnSale": "que está a la venta",
   "stockItemPartPurchaseUnit": "unidad de compra",
+  "stockItemPartReorder": "punto de pedido",
   "stockItemPartSaleUnit": "unidad de venta",
   "stockItemPartService": "nombre, precio, tipo de IVA y descripción",
   "stockItemPartSettings": "unidad, código de barras y si se vende o se compra",
   "stockItemPartVariants": "tallas y colores",
   "stockItemPlacesTitle": "Dónde está",
   "stockItemPriceAsk": "¿Cuánto cuesta? Introduzca 0 si es gratuito.",
+  "stockItemPriceEnding": "{sentence}, redondeado para terminar en {ending}",
+  "stockItemPriceFrom": "A partir de {cost} con un margen de {margin}",
+  "stockItemPriceFromNet": "A partir de {cost} sin IVA con un margen de {margin} y un IVA de {rate}",
+  "stockItemPriceRounded": "{sentence}, redondeado a {step}",
+  "stockItemPriceUse": "Usar la propuesta: {price}",
+  "stockItemReorderHelp": "Cuando quedan esos o menos, el artículo está en la lista de lo que hay que pedir.",
+  "stockItemReorderNow": "Guardado ahora: {quantity}",
   "stockItemSectionGroupTags": "Grupo y etiquetas",
   "stockItemSectionOverview": "Resumen",
   "stockItemSectionStock": "Existencias",

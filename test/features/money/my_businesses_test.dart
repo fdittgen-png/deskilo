@@ -11,6 +11,7 @@ import 'package:deskilo/features/money/domain/business_payables.dart';
 import 'package:deskilo/features/money/domain/business_receivables.dart';
 import 'package:deskilo/features/money/domain/supplier_balance.dart';
 import 'package:deskilo/features/money/domain/supplier_payables_page.dart';
+import 'package:deskilo/features/money/presentation/widgets/business_detail_sheet.dart';
 import 'package:deskilo/features/money/presentation/widgets/my_businesses_face.dart';
 import 'package:deskilo/features/money/providers/business_receivables_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
@@ -309,6 +310,58 @@ void main() {
       expect(second.single.suppliers, isA<PayablesUnavailable<List<SupplierBalance>>>());
       expect(second.single.members, isA<PayablesAnswered<MemberReimbursements>>());
     });
+  });
+
+  testWidgets('a payout that waits for its approval has its own line, also when nothing else is to be paid back; it '
+      'opens the rows of the refunds, in German with large text on a phone', (tester) async {
+    final opened = <BusinessDetail>[];
+    Future<void> show(BusinessReceivablesRow row, {required double textScale}) => pumpApp(
+      tester,
+      Scaffold(
+        body: MyBusinessesFace(
+          sources: [
+            BusinessReceivablesAnswered(
+              _target('inst-1', 'ws-a'),
+              'Studio A',
+              BusinessReceivables(workspaceId: 'ws-a', rows: [row]),
+            ),
+          ],
+          onRetry: () {},
+          onOpen: (_) {},
+          onDetail: opened.add,
+        ),
+      ),
+      locale: const Locale('de'),
+      size: const Size(390, 900),
+      textScale: textScale,
+    );
+    await show(
+      textScale: 2,
+      const BusinessReceivablesRow(
+        currency: 'EUR',
+        toCollectCents: 0,
+        declaredCents: 0,
+        receivedUnmatchedCents: 0,
+        awaitingCents: 0,
+        refundDueCents: 0,
+        refundWaitingCents: 3000,
+        invoices: 1,
+      ),
+    );
+    expect(tester.takeException(), isNull, reason: 'nothing runs over the edge');
+    expect(find.text('Auszahlung wartet auf Freigabe'), findsOneWidget);
+    expect(find.byKey(const ValueKey('my-business-refund-EUR')), findsNothing, reason: 'nothing is due beside it');
+    expect(tester.widget<Text>(find.byKey(const ValueKey('my-business-refund-waits-EUR'))).data, contains('30.00'));
+    final line = find.byKey(const ValueKey('my-business-refund-waits-EUR-rows'));
+    await tester.ensureVisible(line);
+    await tester.pumpAndSettle();
+    await tester.tap(line);
+    expect((opened.single as ReceivablesDetail).state, ReceivableState.refundDue);
+    expect((opened.single as ReceivablesDetail).currency, 'EUR');
+    await tester.pumpWidget(const SizedBox());
+    await show(_eur, textScale: 1);
+    expect(find.text('Auszahlung wartet auf Freigabe'), findsNothing, reason: 'no payout waits');
+    expect(find.byKey(const ValueKey('my-business-refund-EUR')), findsOneWidget);
   });
 }
 

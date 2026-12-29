@@ -42255,6 +42255,14 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.",
+  "@invoicePageNowPaymentWaits": {
+    "description": "the invoice page's line on what is awaited now: the first payment of an invoice waits for its approval"
+  },
   "invoicePageNowRefund": "The business owes this refund",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -55195,6 +55203,10 @@
   "@myBusinessReceived": {
     "description": "Me › My businesses: the receivables of each business (#4167)"
   },
+  "myBusinessRefundWaits": "Payout waits for approval",
+  "@myBusinessRefundWaits": {
+    "description": "Me › My businesses: what the business pays back to its customers and what still waits for its approval, beside its amount"
+  },
   "myBusinessRefunds": "Refunds due to customers",
   "@myBusinessRefunds": {
     "description": "Me › My businesses: the receivables of each business (#4167)"
@@ -57436,6 +57448,18 @@
   "orderPaymentBack": "Back to the order",
   "@orderPaymentBack": {
     "description": "Button in the form of an order payment: closes it and shows the order again"
+  },
+  "orderPaymentGivenUp": "{paid} paid, {givenUp} given up",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
   },
   "orderPaymentMethodFact": "the payment method, which is one of the methods of the list",
   "@orderPaymentMethodFact": {
@@ -64766,6 +64790,10 @@
   "@profilesTitle": {
     "description": "Profile switcher screen (#89): one profile per workspace membership"
   },
+  "projectDocumentGivenUp": "Rest given up",
+  "@projectDocumentGivenUp": {
+    "description": "state of an invoice in the list of a project: a part was paid and the rest was given up"
+  },
   "projectMilestoneAccept": "Record acceptance",
   "@projectMilestoneAccept": {
     "description": "button and form title"
@@ -69245,6 +69273,15 @@
   "@quoteDepositDiffers": {
     "description": "deposit on a quote: shown when the deposit invoice has other VAT than the accepted quote"
   },
+  "quoteDepositGivenUp": "Paid in part, {amount} given up",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "The deposit gets an invoice of its own, with its VAT. Once it is paid, the final invoice takes it off. Nothing is issued until you confirm.",
   "@quoteDepositIntro": {
     "description": "deposit on a quote: what the form of a deposit says first"
@@ -73469,6 +73506,10 @@
   "refusalWithdrawEnded": "This purchase ended unpaid: there is nothing to withdraw from.",
   "@refusalWithdrawEnded": {
     "description": "Withdrawing from a pass bought online: refusalWithdrawEnded"
+  },
+  "refusalWriteoffPaymentWaits": "A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
   },
   "regionalClock": "Clock",
   "@regionalClock": {
@@ -92461,6 +92502,22 @@
       }
     }
   },
+  "stockItemCost": "What do you pay for one?",
+  "@stockItemCost": {
+    "description": "Label of a field in the form of an item: what the business pays for one unit of it. The price is worked out from it."
+  },
+  "stockItemCostHelp": "With VAT. This only serves to work out the price and is not saved.",
+  "@stockItemCostHelp": {
+    "description": "Under the field for the cost of an item, in a business that charges no VAT."
+  },
+  "stockItemCostHelpNet": "Before VAT. This only serves to work out the price and is not saved.",
+  "@stockItemCostHelpNet": {
+    "description": "Under the field for the cost of an item, in a business that charges VAT."
+  },
+  "stockItemCostSeveral": "This item has several buying prices. Type the one the price is worked out from.",
+  "@stockItemCostSeveral": {
+    "description": "Above the field for the cost of an item: suppliers sell it at more than one price, so the app takes none by itself."
+  },
   "stockItemEditDetails": "Edit item",
   "@stockItemEditDetails": {
     "description": "#4470 Stock items: tooltip of the button that opens the service editor for the item"
@@ -92703,6 +92760,10 @@
   "@stockItemPartPurchaseUnit": {
     "description": "A part of an item, in the list of what was saved"
   },
+  "stockItemPartReorder": "reorder point",
+  "@stockItemPartReorder": {
+    "description": "One part of an item that a save stored or did not: the reorder point"
+  },
   "stockItemPartSaleUnit": "sale unit",
   "@stockItemPartSaleUnit": {
     "description": "A part of an item, in the list of what was saved"
@@ -92726,6 +92787,89 @@
   "stockItemPriceAsk": "What does it cost? Enter 0 if it is free.",
   "@stockItemPriceAsk": {
     "description": "An item that is sold was sent without a price: nothing typed is a question, a typed 0 is free of charge"
+  },
+  "stockItemPriceEnding": "{sentence}, rounded to end in {ending}",
+  "@stockItemPriceEnding": {
+    "description": "What a proposed price was worked out from, with what it is rounded to end in.",
+    "placeholders": {
+      "sentence": {
+        "type": "String",
+        "example": "From €4.00 with 50% margin"
+      },
+      "ending": {
+        "type": "String",
+        "example": "€0.99"
+      }
+    }
+  },
+  "stockItemPriceFrom": "From {cost} with {margin} margin",
+  "@stockItemPriceFrom": {
+    "description": "Under the price of an item: what the proposed price was worked out from.",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "example": "€4.00"
+      },
+      "margin": {
+        "type": "String",
+        "example": "50%"
+      }
+    }
+  },
+  "stockItemPriceFromNet": "From {cost} before VAT with {margin} margin and {rate} VAT",
+  "@stockItemPriceFromNet": {
+    "description": "Under the price with VAT of an item: what the proposed price was worked out from.",
+    "placeholders": {
+      "cost": {
+        "type": "String",
+        "example": "€4.00"
+      },
+      "margin": {
+        "type": "String",
+        "example": "50%"
+      },
+      "rate": {
+        "type": "String",
+        "example": "20%"
+      }
+    }
+  },
+  "stockItemPriceRounded": "{sentence}, rounded to {step}",
+  "@stockItemPriceRounded": {
+    "description": "What a proposed price was worked out from, with the step it is rounded to.",
+    "placeholders": {
+      "sentence": {
+        "type": "String",
+        "example": "From €4.00 with 50% margin"
+      },
+      "step": {
+        "type": "String",
+        "example": "€0.10"
+      }
+    }
+  },
+  "stockItemPriceUse": "Use the proposal: {price}",
+  "@stockItemPriceUse": {
+    "description": "Button under the price of an item: puts the proposed price in the place of the one typed.",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "€6.00"
+      }
+    }
+  },
+  "stockItemReorderHelp": "When this many or fewer are left, the item is on the list of what to order.",
+  "@stockItemReorderHelp": {
+    "description": "Help under the reorder point of a site in the form of an item."
+  },
+  "stockItemReorderNow": "Stored now: {quantity}",
+  "@stockItemReorderNow": {
+    "description": "Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
   },
   "stockItemSectionGroupTags": "Group and tags",
   "@stockItemSectionGroupTags": {

@@ -579,13 +579,14 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
   }
 
   /// The last order of [workspaceId], seeded confirmed and then invoiced as [number], with [paidMinor] of its invoice
-  /// paid, [creditedMinor] of it credited, or the invoice cancelled ([voided]): what the order's payment reads, as the
+  /// paid, [creditedMinor] of it credited, [givenUpMinor] of it given up, or the invoice cancelled ([voided]): what the order's payment reads, as the
   /// server reads it from the invoice.
   void seedInvoicedLast(
     String workspaceId,
     String number, {
     int paidMinor = 0,
     int creditedMinor = 0,
+    int givenUpMinor = 0,
     bool voided = false,
   }) {
     _of(workspaceId).last
@@ -593,6 +594,7 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
       ..status = OrderStatus.invoiced
       ..paidMinor = paidMinor
       ..creditedMinor = creditedMinor
+      ..givenUpMinor = givenUpMinor
       ..invoiceVoided = voided;
   }
 

@@ -8,8 +8,9 @@ import 'stock_item_more.dart';
 
 /// The parts an item is saved in, in the order they are sent.
 ///
-/// An item with further parts goes on sale with [onSale], after everything else: nothing unfinished is ever sold.
-enum StockItemPart { item, group, groupValues, service, variants, settings, saleUnit, purchaseUnit, home, components, onSale }
+/// An item with further parts goes on sale with [onSale], after everything else: nothing unfinished is ever sold. When it is
+/// [reorder]ed comes after that, because it takes nothing from the sale.
+enum StockItemPart { item, group, groupValues, service, variants, settings, saleUnit, purchaseUnit, home, components, onSale, reorder }
 
 /// What the form of an item holds, as it is saved.
 class StockItemValues {
@@ -120,7 +121,11 @@ class StockItemValues {
     if (home != stored.home) StockItemPart.home,
     if (_otherComponents(stored)) StockItemPart.components,
     if (saleLast(stored)) StockItemPart.onSale,
+    if (reorderSite(stored) != null) StockItemPart.reorder,
   ];
+
+  /// The next site whose reorder point differs from [stored]; null when there is none.
+  String? reorderSite(StockItemValues stored) => more?.reorder.entries.where((e) => stored.more?.reorder[e.key] != e.value).firstOrNull?.key;
 
   /// Whether the item goes on sale by a part of its own, the last one: whenever its form carries further parts.
   bool saleLast(StockItemValues stored) => more != null && sellable && !stored.sellable;
@@ -179,6 +184,7 @@ class StockItemValues {
       StockItemPart.settings => held.copyWith(settings: sent),
       StockItemPart.variants => held.copyWith(variants: sent.variants),
       StockItemPart.components => held.copyWith(components: sent.components),
+      StockItemPart.reorder => held.copyWith(reorder: {...held.reorder, for (final e in [?sent.reorder.entries.where((e) => held.reorder[e.key] != e.value).firstOrNull]) e.key: e.value}),
       _ => more,
     };
   }

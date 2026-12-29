@@ -5,11 +5,12 @@
 // said what.
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
+import '../domain/stock_variants.dart' show SupplierItemMapping;
 import 'stock_item_form_setup.dart';
 
 /// What the group field of the form needs.
 class StockItemGroupSetup {
-  const StockItemGroupSetup({required this.groups, this.effective, this.mayPrices = false});
+  const StockItemGroupSetup({required this.groups, this.effective, this.costs, this.mayPrices = false});
 
   /// The groups of the business.
   final StockFormRead<ItemGroup> groups;
@@ -17,14 +18,21 @@ class StockItemGroupSetup {
   /// The settings of the stored item with where each comes from: one entry; null for a new item.
   final StockFormRead<ItemEffective>? effective;
 
+  /// What suppliers sell the stored item for; null for a new item and for whoever may not see the finances.
+  final StockFormRead<SupplierItemMapping>? costs;
+
   /// Whether the person may see and change what an item costs and sells for.
   final bool mayPrices;
 
   /// Why the group is not known; null when it is.
   Object? get error => groups.error ?? effective?.error;
 
-  /// Reads what is needed, or reads it again.
-  Future<void> read() => Future.wait([groups.read(), ?effective?.read()]);
+  /// Reads what is needed, or reads it again. The buying prices are read only where a group works out a price from them; that
+  /// they could not be read is said at the price, not at the group.
+  Future<void> read() async {
+    await Future.wait([groups.read(), ?effective?.read()]);
+    if (groups.value?.any((g) => g.params[ItemGroupParam.targetMargin.wire] != null) ?? false) await costs?.read();
+  }
 }
 
 /// One field of the form that a group can fill. A [live] one is empty while the item follows its group, a copied one holds
@@ -166,8 +174,8 @@ class StockItemGroupDraft {
   /// What the group gives that this form has no field for: it counts for the item and is set in the group only.
   List<({String parameter, Object value})> get others => [
     for (final p in [...itemGroupEditable, ...itemGroupUnits, ...itemGroupProposals])
-      if (!_fields.containsKey(p) && !_own.contains(p) && !(_priced.contains(ItemGroupParam.of(p)) && !setup.mayPrices))
-        if (given(p) case final from?) (parameter: p, value: from.value),
+      if (!_fields.containsKey(p) && !_own.contains(p) && !(_priced.contains(ItemGroupParam.of(p)) && (!setup.mayPrices || saysPrice())))
+        if (given(p) case final from? when !(saysReorder() && _reordered.contains(ItemGroupParam.of(p)))) (parameter: p, value: from.value),
   ];
 
   /// The values that say what an item is sold for: only for whoever may see that.
@@ -191,6 +199,15 @@ class StockItemGroupDraft {
       _fields[e.key] = (read: f.read, put: f.put, fixed: f.fixed, live: f.live, base: stored.value);
     }
   }
+
+  /// The values that say when an item is ordered again.
+  static const _reordered = {ItemGroupParam.reorderPointDefault, ItemGroupParam.reorderQuantityDefault};
+
+  /// Whether the form has the fields of the reorder point.
+  bool Function() saysReorder = () => false;
+
+  /// Whether the form says itself what the margin and the rounding make of the price.
+  bool Function() saysPrice = () => false;
 
   /// What the group [id] is called; null where it is not known.
   String? nameOf(String? id) => groups.where((g) => g.id == id).firstOrNull?.name;

@@ -1702,7 +1702,7 @@ L'azienda deve del denaro a un cliente per una nota di credito. Lei registra qua
 
 - Il resto rimane aperto. La nota di credito resta in **Pagare i rimborsi** finché tutto è rimborsato. La sua pagina elenca ogni parte con importo, giorno e modalità.
 - DesKilo registra il rimborso, ma non invia il denaro. Faccia il bonifico presso la Sua banca.
-- Può servire l'approvazione di una seconda persona, secondo la regola per **Rimborso** nelle [Regole di validazione](help:user.validation.overview). Il rimborso conta quando è approvato; fino ad allora non se ne può indicare un altro per questa nota di credito.
+- Può servire l'approvazione di una seconda persona, secondo la regola per **Rimborso** nelle [Regole di validazione](help:user.validation.overview). Il rimborso conta quando è approvato; fino ad allora non se ne può indicare un altro per questa nota di credito. Nel frattempo la nota di credito resta nell'elenco di quanto devono i clienti, con il rimborso in attesa; ne esce quando tutto è rimborsato.
 - Il limite **Solo oltre questo importo** conta insieme tutte le parti di una nota di credito. Anche una parte piccola richiede quindi l'approvazione appena le parti raggiungono il limite.
 
 **Vedi anche:** [Note di credito](help:user.money.invoices.credit-note) · [Tenere l'importo come credito](help:user.money.invoices.keep-credit)
@@ -1777,6 +1777,8 @@ Il suo cliente ha accettato un preventivo e paga una parte prima che Lei cominci
 **Che cosa dice il preventivo.** Il preventivo mostra **Acconto** con il suo importo e la sua fattura, che si apre da lì. L'ordine lo elenca sotto **Acconti**, con la sua IVA. Sotto si legge come è pagato: non ancora pagato e il giorno di scadenza, pagato in parte e ciò che resta da pagare, **Un pagamento è in attesa di approvazione.** oppure il giorno del pagamento.
 
 **Se non è pagato.** Il resto si può fatturare solo quando l'acconto è pagato per intero. Fino ad allora **Controllare la fattura** dice che cosa manca e offre due vie: **Registra un pagamento**, oppure **Annulla la fattura di acconto** con una nota di credito. Poi fattura il tutto o chiede un altro acconto. Se un pagamento è in attesa di approvazione, prima va approvato.
+
+**Quando il suo resto è abbuonato.** Il cliente ha pagato una parte dell'acconto e **Stralcia il resto** sulla sua fattura è stato approvato. L'ordine nomina allora i due importi, per esempio «40,00 pagati, 60,00 abbuonati», non si chiede più nulla e il resto dell'ordine si può fatturare. La fattura finale detrae l'acconto intero, non solo quanto è stato pagato: la parte abbuonata è una perdita della Sua impresa e il cliente non la deve più.
 
 **Restituirlo.** Finché il resto non è fatturato, emetta una nota di credito sulla fattura di acconto e rimborsi il denaro. Dopo si accredita prima la fattura finale: tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l'acconto. Poi si può accreditare la fattura di acconto.
 
@@ -2452,7 +2454,7 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 **Che cosa ne fa Lei?** Sotto questi campi ogni uso dell’articolo ha un interruttore. L’uso che Lei attiva apre i suoi campi nello stesso modulo.
 
-- **Lo tengo a magazzino**: il suo posto fisso.
+- **Lo tengo a magazzino**: il suo posto fisso, e quando va riordinato.
 - **Ha lotti o una data di scadenza**: per lotto o per data, e la durata.
 - **In scatole o confezioni**: ogni confezione con la sua quantità, il suo prezzo e il suo codice.
 - **In taglie o colori**: una riga per ogni taglia o colore.
@@ -2463,6 +2465,10 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 **Salva** salva tutto. Un articolo nuovo con altri usi va in vendita per ultimo. Se una parte è rifiutata, il modulo la nomina e dice che cosa è già salvato; **Salva** riprende da lì. Se Lei chiude il modulo prima, l’articolo resta nell’elenco, non in vendita. Un uso disattivato dice che cosa il salvataggio toglie.
 
 **Il prezzo.** Un articolo che Lei vende ne ha bisogno. Se lo lascia vuoto, il modulo chiede: *Quanto costa? Inserisca 0 se è gratuito.* Con 0 l’articolo è gratuito: la lista, la pagina dell’articolo, la cassa e la Sua pagina pubblica dicono **Gratuito**. Una fattura, un preventivo e una ricevuta mostrano l’importo.
+
+**Un prezzo che il modulo calcola.** Quando il gruppo dell’articolo ha un margine, il modulo chiede **Quanto paga per un pezzo?** e compila il prezzo: ciò che Lei paga, più il margine, arrotondato per eccesso come dice il gruppo. 4,00 € con un margine del 50 % danno 6,00 €. La riga sotto il prezzo dice da dove viene. Se la Sua attività applica l’IVA, inserisca ciò che paga IVA esclusa: il modulo aggiunge l’IVA, 7,20 € al 20 %, perché il Suo prezzo la comprende. Se non la applica, inserisca ciò che paga IVA inclusa, perché non ne recupera nulla. Ciò che inserisce qui serve solo a calcolare il prezzo e non viene salvato. Per un articolo che ha già, il modulo prende il prezzo del Suo fornitore quando ne conosce esattamente uno, altrimenti lo chiede a Lei. Un prezzo inserito da Lei resta, qualunque cosa cambi dopo; **Usa la proposta: 6,00 €** mette l’altro al suo posto. Tutto questo si vede solo con il diritto di gestire i servizi e il diritto di vedere le finanze.
+
+**Quando va riordinato.** Sotto **Lo tengo a magazzino** c’è il **Punto di riordino**: quando ne restano tanti o meno, l’articolo è nella pagina **Riordino**. **Quantità (vuoto: solo segnalare)** dice quanti ordinarne allora. Entrambi valgono per una sede. Se la Sua attività ne ha una sola, i campi sono subito lì; se ne ha più d’una, scelga prima la **Sede**, nessuna è scelta per Lei. Un articolo nuovo prende i due numeri dal suo gruppo, e Lei può inserire i Suoi. Un articolo che ha già mostra ciò che è salvato per ogni sede. Se questa parte non si può salvare, l’articolo è salvato lo stesso: il modulo lo dice, e **Salva** invia solo ciò che manca. Lei vede questi campi se la Sua attività usa i punti di riordino e se ha il diritto di gestire il magazzino.
 
 **Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo dice da quando.
 
