@@ -120,6 +120,10 @@ class ItemSettingsDraft {
   /// The settings the item keeps its own value of, against its group.
   final Set<String> own;
 
+  /// The line under the field of a parameter; by itself it only marks what the item keeps as its own.
+  Widget? Function(BuildContext context, String parameter)? lineUnder;
+
+  /// The mark at a value of the item's own, where nobody gave a line of another kind.
   Widget? _ownMark(AppLocalizations l10n, BuildContext context, String parameter) => own.contains(parameter)
       ? Text(l10n.itemGroupOwn, key: ValueKey('stock-item-own-$parameter'), style: Theme.of(context).textTheme.bodySmall)
       : null;
@@ -336,8 +340,10 @@ class ItemSettingsDraft {
     ],
   ];
 
+  /// What stands under the field of [parameter]; null for nothing.
   List<Widget>? _ownLine(AppLocalizations l10n, BuildContext context, String parameter) {
-    final mark = _ownMark(l10n, context, parameter);
+    final given = lineUnder;
+    final mark = given == null ? _ownMark(l10n, context, parameter) : given(context, parameter);
     return mark == null ? null : [mark];
   }
 

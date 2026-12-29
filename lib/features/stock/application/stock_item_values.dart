@@ -9,7 +9,7 @@ import 'stock_item_more.dart';
 /// The parts an item is saved in, in the order they are sent.
 ///
 /// An item with further parts goes on sale with [onSale], after everything else: nothing unfinished is ever sold.
-enum StockItemPart { item, group, service, variants, settings, saleUnit, home, components, onSale }
+enum StockItemPart { item, group, groupValues, service, variants, settings, saleUnit, home, components, onSale }
 
 /// What the form of an item holds, as it is saved.
 class StockItemValues {
@@ -106,6 +106,7 @@ class StockItemValues {
   List<StockItemPart> changedFrom(StockItemValues stored) => [
     if (stored.sellable && !sellable) StockItemPart.settings,
     if (_otherGroup(stored)) StockItemPart.group,
+    if (backToGroup(stored) != null) StockItemPart.groupValues,
     if (_otherService(stored)) StockItemPart.service,
     if (_otherVariants(stored)) StockItemPart.variants,
     if (saleLast(stored) ? _otherSettingsButSale(stored) : _otherSettings(stored) && (sellable || !stored.sellable)) StockItemPart.settings,
@@ -120,6 +121,9 @@ class StockItemValues {
 
   /// Whether the item goes into another group, or out of its group.
   bool _otherGroup(StockItemValues stored) => more != null && more!.groupId != stored.more?.groupId;
+
+  /// The next setting that goes back to the group and was not told yet; null when there is none.
+  String? backToGroup(StockItemValues stored) => more?.inherited.where((p) => !(stored.more?.inherited.contains(p) ?? false)).firstOrNull;
 
   /// Whether a variant was added, changed or left out.
   bool _otherVariants(StockItemValues stored) => more != null && more!.variantWords != (stored.more ?? const StockItemMore()).variantWords;
@@ -164,6 +168,7 @@ class StockItemValues {
     final held = more ?? const StockItemMore();
     return switch (part) {
       StockItemPart.group => held.copyWith(group: (id: sent.groupId)),
+      StockItemPart.groupValues => held.copyWith(inherited: {...held.inherited, ?sent.inherited.where((p) => !held.inherited.contains(p)).firstOrNull}),
       StockItemPart.settings => held.copyWith(settings: sent),
       StockItemPart.variants => held.copyWith(variants: sent.variants),
       StockItemPart.components => held.copyWith(components: sent.components),

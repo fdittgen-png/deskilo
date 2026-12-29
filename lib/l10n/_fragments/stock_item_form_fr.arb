@@ -33,5 +33,8 @@
   "stockItemUseOffVariants": "À l’enregistrement, ses tailles et couleurs sont retirées. Ce qui a du stock ne peut pas être retiré.",
   "stockItemUseOffComponents": "À l’enregistrement, il redevient un article ordinaire, avec son propre stock.",
   "stockItemNotOnSaleYet": "Il n’est pas encore en vente. Enregistrez à nouveau pour le terminer.",
-  "stockItemKeptUnfinished": "{name} reste dans la liste des articles, sans être en vente. Ouvrez-le là pour le terminer."
+  "stockItemKeptUnfinished": "{name} reste dans la liste des articles, sans être en vente. Ouvrez-le là pour le terminer.",
+  "stockItemGroupOnly": "Défini uniquement dans le groupe : {values}",
+  "stockItemGroupMoved": "« {group} » a été modifié ou supprimé entre-temps. Rien n’a été enregistré. Votre saisie est toujours là et les valeurs du groupe ont été relues. Vérifiez-les et enregistrez à nouveau.",
+  "stockItemGroupFinances": "Ce groupe change le prix de vente de l’article. Seule une personne ayant les droits « {services} » et « {finances} » peut le choisir."
 }

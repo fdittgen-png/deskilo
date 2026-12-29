@@ -177,5 +177,39 @@
         "example": "T-shirt"
       }
     }
+  },
+  "stockItemGroupOnly": "Set in the group only: {values}",
+  "@stockItemGroupOnly": {
+    "description": "Under the group in the form of an item: the values the group gives that this form has no field for, as one list.",
+    "placeholders": {
+      "values": {
+        "type": "String",
+        "example": "Minimum age: 18"
+      }
+    }
+  },
+  "stockItemGroupMoved": "“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.",
+  "@stockItemGroupMoved": {
+    "description": "The chosen group was changed or deleted by somebody else while the form of an item was open.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "Drinks"
+      }
+    }
+  },
+  "stockItemGroupFinances": "This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.",
+  "@stockItemGroupFinances": {
+    "description": "Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.",
+    "placeholders": {
+      "services": {
+        "type": "String",
+        "example": "Manage services"
+      },
+      "finances": {
+        "type": "String",
+        "example": "View finances"
+      }
+    }
   }
 }

@@ -13,6 +13,7 @@ import '../domain/stock_variants.dart';
 class StockItemMore {
   const StockItemMore({
     this.groupId,
+    this.inherited = const {},
     this.stockable = true,
     this.tracking = 'none',
     this.shelfLifeDays,
@@ -23,7 +24,7 @@ class StockItemMore {
   });
 
   /// The parts of a stored item: its settings as [config] has them, without the code the form shows as its barcode.
-  StockItemMore.of(StockItemConfig config, {this.groupId, this.variants = const [], this.components = const [], StockCodeDraft? barcode})
+  StockItemMore.of(StockItemConfig config, {this.groupId, this.inherited = const {}, this.variants = const [], this.components = const [], StockCodeDraft? barcode})
     : stockable = config.stockable,
       tracking = config.tracking,
       shelfLifeDays = config.shelfLifeDays,
@@ -31,6 +32,9 @@ class StockItemMore {
       codes = [for (final c in config.codes) if (!identical(c, barcode)) c];
 
   final String? groupId;
+
+  /// The settings given back to the group since the form was opened, by their name: each is told to the server.
+  final Set<String> inherited;
 
   /// Whether stock is kept of it.
   final bool stockable;
@@ -64,8 +68,9 @@ class StockItemMore {
   bool get isEmpty => groupId == null && settingsWords == const StockItemMore().settingsWords && variants.isEmpty && components.isEmpty;
 
   /// These parts with some of them as given.
-  StockItemMore copyWith({({String? id})? group, StockItemMore? settings, List<StockVariant>? variants, List<CompositionPartDraft>? components}) => StockItemMore(
+  StockItemMore copyWith({({String? id})? group, Set<String>? inherited, StockItemMore? settings, List<StockVariant>? variants, List<CompositionPartDraft>? components}) => StockItemMore(
     groupId: group == null ? groupId : group.id,
+    inherited: inherited ?? this.inherited,
     stockable: (settings ?? this).stockable,
     tracking: (settings ?? this).tracking,
     shelfLifeDays: (settings ?? this).shelfLifeDays,

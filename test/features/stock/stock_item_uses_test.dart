@@ -4,17 +4,21 @@
 // refusal, somebody else's change and a use switched off are each said where they belong.
 import 'package:deskilo/features/stock/application/stock_item_save.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
+import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
+import 'package:deskilo/features/stock/presentation/item_group_text.dart';
 import 'package:deskilo/features/stock/presentation/stock_item_form.dart';
+import 'package:deskilo/features/stock/presentation/stock_item_group_draft.dart';
 import 'package:deskilo/features/stock/presentation/stock_quantity_field.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
 import '../../helpers/pump_app.dart';
 import '../../helpers/screens/stock_items_app.dart' show settleStock;
@@ -24,6 +28,28 @@ final _en = AppLocalizationsEn();
 
 /// The server with one dimension, sizes, which refuses what a test names.
 class _Shop extends OneItemServer {
+  /// The groups of the business; empty where none are used, null while they cannot be read.
+  List<ItemGroup>? drinks = const [];
+
+  /// The settings the stored item keeps as its own in the group Drinks.
+  Map<String, EffectiveParam>? effectiveOf;
+
+  /// Whether the server refuses the group because it changes a price.
+  bool refusesGroup = false;
+
+  @override
+  Future<List<ItemGroup>> groups(String workspaceId) async => drinks ?? (throw StateError('not read'));
+
+  @override
+  Future<ItemEffective> effective(String workspaceId, String itemId) async =>
+      ItemEffective(itemId: itemId, groupId: 'g-drinks', params: effectiveOf ?? const {}, problems: const []);
+
+  @override
+  Future<GroupAssigned> assign(String workspaceId, {required String requestId, required String itemId, required int expectedRevision, required String? groupId, bool apply = true}) async {
+    if (refusesGroup) throw const PostgrestException(message: 'not allowed to change what an item costs or sells for', code: 'DKN01');
+    return super.assign(workspaceId, requestId: requestId, itemId: itemId, expectedRevision: expectedRevision, groupId: groupId, apply: apply);
+  }
+
   /// The refusal of the next variants, once.
   StockConfigRefused? refusesVariants;
 
@@ -65,8 +91,20 @@ ItemComposition _madeOf(String amount, {int revision = 1}) => ItemComposition(
   parts: [CompositionPart(itemId: 'i-2', itemName: 'Thread', quantity: ExactQuantity.parse(amount), unit: 'piece', wastePercent: ExactQuantity.zero)],
 );
 
+/// The group Drinks, which says [params], under the group Goods.
+List<ItemGroup> _drinks([Map<String, Object?> params = const {'tracking': 'lot'}, int revision = 1]) => [
+  const ItemGroup(id: 'g-goods', parentId: null, name: 'Goods', revision: 1, params: {'inventory_unit': 'kg', 'tracking': 'none'}, items: 0),
+  ItemGroup(id: 'g-drinks', parentId: 'g-goods', name: 'Drinks', revision: revision, params: params, items: 0),
+];
+
+/// What the line under the field of [parameter] says; null where there is none.
+String? _source(WidgetTester tester, String parameter) {
+  final line = _key('stock-item-source-$parameter');
+  return line.evaluate().isEmpty ? null : tester.widget<Text>(line).data;
+}
+
 /// Opens the form: for a new item, or for [stored].
-Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, OneItemCompositions? made}) async {
+Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made}) async {
   final vat = StockFormRead<StockVatChoice>(() async => const []);
   final places = StockFormRead<StockPlaceConfig>(() async => const []);
   await Future.wait([vat.read(), places.read()]);
@@ -78,11 +116,15 @@ Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390,
   }
   final values = stored == null
       ? null
-      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', more: StockItemMore.of(stored, variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
+      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', more: StockItemMore.of(stored, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
   var fails = variantsFail;
   final variants = StockFormRead<StockVariant>(() async => fails ? throw StateError('not read') : shop.kept);
   final compositions = StockFormRead<ItemComposition>(() => compositionsOf.compositions('ws-1', 'i-1'));
   await Future.wait([variants.read(), compositions.read()]);
+  final group = shop.drinks?.isEmpty ?? false
+      ? null
+      : StockItemGroupSetup(groups: StockFormRead(() => shop.groups('ws-1')), effective: stored == null ? null : StockFormRead(() async => [await shop.effective('ws-1', 'i-1')]), mayPrices: mayPrices);
+  await group?.read();
   fails = false;
   await pumpApp(
     tester,
@@ -92,14 +134,14 @@ Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390,
           key: const ValueKey('open'),
           onPressed: () => StockItemForm.show(
             context,
-            StockItemSave(services: shop, commands: shop, registry: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
+            StockItemSave(services: shop, commands: shop, registry: shop, groups: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
             StockItemFormSetup(
               vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', chargesVat: false,
               units: [...pickableUnits(builtInUnits, unitsOn: false)],
               uses: StockItemUsesSetup(
                 container: ProviderScope.containerOf(context, listen: false), commands: shop, workspaceId: 'ws-1', lots: lots, components: recipes,
                 dimensions: StockFormRead(() => shop.dimensions('ws-1')), items: StockFormRead(() async => const []),
-                variants: stored == null ? null : variants, compositions: stored == null ? null : compositions,
+                variants: stored == null ? null : variants, compositions: stored == null ? null : compositions, group: group,
               ),
             ),
             start: values == null ? null : (values: values, config: stored),
@@ -138,6 +180,117 @@ Future<void> _shirt(WidgetTester tester) async {
 }
 
 void main() {
+  testWidgets('a group that tracks batches turns that use on and says where it comes from', (tester) async {
+    final shop = _Shop()..drinks = _drinks();
+    await _open(tester, shop);
+    await tester.enterText(_key('stock-new-item-name'), 'Cola');
+    await tester.enterText(_key('stock-new-item-price'), '2');
+    expect(tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value, isFalse);
+    await _choose(tester, 'stock-item-form-group', 'Drinks');
+    expect(tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value, isTrue);
+    expect(_source(tester, 'tracking'), _en.itemGroupFrom('Drinks'));
+    // the group above says what Drinks leaves open
+    expect(_source(tester, 'inventory_unit'), _en.itemGroupFrom('Goods'));
+    await _tap(tester, 'stock-new-item-save');
+    expect(shop.held!.tracking, 'lot');
+    expect(shop.log.where((l) => l.startsWith('settings')), ['settings sellable=true'], reason: 'what the group wrote is not sent as the own value of the item');
+    expect(shop.log.last, 'settings sellable=true');
+  });
+
+  testWidgets('a changed value is the own one, and goes back to the group', (tester) async {
+    final shop = _Shop()..drinks = _drinks();
+    await _open(tester, shop);
+    await _choose(tester, 'stock-item-form-group', 'Drinks');
+    await _tap(tester, 'stock-item-use-lots');
+    expect(_source(tester, 'tracking'), _en.itemGroupOwn);
+    await _tap(tester, 'stock-item-use-group-tracking');
+    expect(tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value, isTrue);
+    expect(_source(tester, 'tracking'), _en.itemGroupFrom('Drinks'));
+    await _tap(tester, 'stock-item-use-lots');
+    await _choose(tester, 'stock-item-form-group', _en.itemGroupAssignNone);
+    await _choose(tester, 'stock-item-form-group', 'Drinks');
+    expect(_source(tester, 'tracking'), _en.itemGroupOwn, reason: 'what the person chose stays');
+  });
+
+  testWidgets('a stored value of its own is given back by a command that says so', (tester) async {
+    final shop = _Shop()
+      ..drinks = _drinks()
+      ..effectiveOf = const {'tracking': EffectiveParam(value: 'none', source: 'item')};
+    await _open(tester, shop, stored: _stored());
+    expect(_source(tester, 'tracking'), _en.itemGroupOwn);
+    await _tap(tester, 'stock-item-use-group-tracking');
+    shop.loses = 'inherit tracking';
+    await _tap(tester, 'stock-new-item-save');
+    expect(_key('stock-new-item-save'), findsOneWidget, reason: 'the answer got lost: the form stays');
+    await _tap(tester, 'stock-new-item-save');
+    expect(shop.log, ['inherit tracking', 'inherit tracking again']);
+    expect(shop.held!.tracking, 'lot');
+  });
+
+  testWidgets('every value a group can set reaches the form, or is named as set in the group only', (tester) async {
+    const values = {
+      'tracking': 'expiry', 'shelf_life_days': 180, 'inventory_unit': 'kg', 'home_zone_id': 'p-1', 'sold_by_weight': true, 'till_shows_stock': true,
+      'tag_mode': 'per_batch', 'supply_class': 'general', 'price_rounding': '0.05', 'vat_rate_id': 'r-1', 'default_purchase_vat_rate_id': 'r-1', 'label_template': 'tag_58',
+    };
+    final shop = _Shop()..drinks = _drinks({for (final p in ItemGroupParam.values) if (p != ItemGroupParam.unknown) p.wire: values[p.wire] ?? 7, groupParamSaleUnit: 'box'});
+    await _open(tester, shop);
+    await _choose(tester, 'stock-item-form-group', 'Drinks');
+    await _tap(tester, 'stock-item-form-more');
+    final only = tester.widget<Text>(_key('stock-item-form-group-only')).data!;
+    // the business charges no VAT and has no places here: these two fields are not shown, so nothing stands under them
+    final unseen = {ItemGroupParam.saleVat, ItemGroupParam.homeZone};
+    for (final p in ItemGroupParam.values.where((p) => p != ItemGroupParam.unknown && !unseen.contains(p))) {
+      final named = only.contains(itemGroupParamLabel(_en, p.wire));
+      expect(_source(tester, p.wire) == _en.itemGroupFrom('Drinks'), !named, reason: '${p.wire} stands at its field or is named, one of the two');
+    }
+    expect(_source(tester, groupParamSaleUnit), _en.itemGroupFrom('Drinks'));
+  });
+
+  testWidgets('a group changed meanwhile: nothing is saved, it is told, the typed name stays and the values are read again', (tester) async {
+    final shop = _Shop()..drinks = _drinks();
+    await _open(tester, shop);
+    await tester.enterText(_key('stock-new-item-name'), 'Cola');
+    await tester.enterText(_key('stock-new-item-price'), '2');
+    await _choose(tester, 'stock-item-form-group', 'Drinks');
+    shop.drinks = _drinks(const {'tracking': 'expiry', 'shelf_life_days': 90}, 2);
+    await _tap(tester, 'stock-new-item-save');
+    expect(shop.log, isEmpty);
+    expect(find.text(_en.stockItemGroupMoved('Drinks')), findsOneWidget);
+    expect(find.text('Cola'), findsOneWidget);
+    expect(find.text('90'), findsOneWidget);
+    shop.drinks = [_drinks().first];
+    await _tap(tester, 'stock-new-item-save');
+    expect(shop.log, isEmpty);
+    expect(tester.widget<SwitchListTile>(_key('stock-item-use-lots')).value, isFalse, reason: 'the group is gone, and with it what it gave');
+    await _tap(tester, 'stock-new-item-save');
+    expect(shop.made, 1);
+  });
+
+  testWidgets('a group that changes the price is refused at its field, with who can choose it', (tester) async {
+    final shop = _Shop()
+      ..drinks = _drinks()
+      ..refusesGroup = true;
+    await _open(tester, shop, mayPrices: false);
+    await tester.enterText(_key('stock-new-item-name'), 'Cola');
+    await tester.enterText(_key('stock-new-item-price'), '2');
+    await _choose(tester, 'stock-item-form-group', 'Drinks');
+    await _tap(tester, 'stock-new-item-save');
+    expect(tester.widget<Text>(_key('stock-item-form-group-refused')).data, contains(_en.stockItemGroupFinances(_en.permManageServices, _en.permViewFinances)));
+    expect(shop.held!.sellable, isFalse);
+  });
+
+  testWidgets('groups that could not be read are unknown, and are read again', (tester) async {
+    final shop = _Shop()..drinks = null;
+    await _open(tester, shop);
+    expect(_key('stock-item-form-group-failed'), findsOneWidget);
+    expect(_key('stock-item-form-group'), findsNothing);
+    shop.drinks = _drinks();
+    await tester.tap(find.descendant(of: _key('stock-item-form-group-failed'), matching: find.byType(TextButton)));
+    await settleStock(tester);
+    await _choose(tester, 'stock-item-form-group', 'Drinks');
+    expect(_source(tester, 'tracking'), _en.itemGroupFrom('Drinks'));
+  });
+
   testWidgets('a use that is switched on opens its fields in the same form, and one Save sends them', (tester) async {
     final shop = _Shop();
     await _open(tester, shop);

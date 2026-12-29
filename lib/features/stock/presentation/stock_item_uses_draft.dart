@@ -22,6 +22,7 @@ import '../domain/stock_page.dart';
 import '../domain/stock_variants.dart';
 import 'item_composition_draft.dart';
 import 'stock_item_form_setup.dart';
+import 'stock_item_group_draft.dart';
 import 'stock_item_settings_draft.dart';
 import 'stock_variants_draft.dart';
 
@@ -40,6 +41,7 @@ class StockItemUsesSetup {
     this.components = false,
     this.variants,
     this.compositions,
+    this.group,
   });
 
   final ProviderContainer container;
@@ -59,6 +61,9 @@ class StockItemUsesSetup {
   /// What is stored of the item, read before the form opens; null for a new item.
   final StockFormRead<StockVariant>? variants;
   final StockFormRead<ItemComposition>? compositions;
+
+  /// The groups items take values from; null where the business has none.
+  final StockItemGroupSetup? group;
 }
 
 /// The item whose uses are shown, as the form was opened with it: its id is empty while it is not made, [stored] is null then
@@ -84,6 +89,7 @@ class StockItemUsesDraft {
       money: (currency: item.currency, locale: format.locale),
     );
     _switchAsStored();
+    if (setup.group case final given?) _followGroup(StockItemGroupDraft(given, made: () => save.itemId != null));
   }
 
   final StockItemUsesSetup setup;
@@ -106,8 +112,37 @@ class StockItemUsesDraft {
 
   final Set<StockItemUse> _on = {};
 
-  /// A line under the field of a [parameter] of the item, as where its value comes from; none while nothing is given.
-  Widget? Function(BuildContext context, String parameter)? lineUnder;
+  /// The group of the item and what it gives; null where the business has none.
+  StockItemGroupDraft? group;
+
+  /// A line under the field of a parameter of the item, as where its value comes from; none while nothing is given.
+  Widget? Function(BuildContext context, String parameter)? get lineUnder => settings.lineUnder;
+  set lineUnder(Widget? Function(BuildContext context, String parameter)? line) => settings.lineUnder = line;
+
+  /// Lets the group fill how the goods are told apart. A business that follows no batches keeps what the group says unseen.
+  void _followGroup(StockItemGroupDraft group) {
+    this.group = group;
+    group
+      ..follow(
+        ItemGroupParam.tracking.wire,
+        read: () => !setup.lots || isOn(StockItemUse.lots) ? settings.tracking : ItemTracking.none.name,
+        put: (v) {
+          settings.tracking = '$v';
+          ItemTracking.of(v) == ItemTracking.none ? _on.remove(StockItemUse.lots) : _on.add(StockItemUse.lots);
+        },
+        fixed: () => settings.config.hasMovements,
+      )
+      ..follow(ItemGroupParam.shelfLifeDays.wire, read: () => settings.shelfLife.text.trim(), put: (v) => settings.shelfLife.text = '${v ?? ''}');
+  }
+
+  /// Reads the groups again; from then on the item is changed from the group it is in.
+  Future<void> readGroups() async {
+    final group = this.group!;
+    await group.readAgain();
+    if (group.setup.error != null || itemId.isEmpty) return;
+    stored = stored.copyWith(group: (id: group.storedGroup));
+    save.learn(group: (id: group.storedGroup));
+  }
 
   /// The uses this business has.
   List<StockItemUse> get offered => [
@@ -219,10 +254,11 @@ class StockItemUsesDraft {
     final followed = setup.lots && (isOn(StockItemUse.lots) || holds(StockItemUse.lots));
     final sizes = isOn(StockItemUse.variants) || unread(StockItemUse.variants) != null;
     return StockItemMore(
-      groupId: stored.groupId,
+      groupId: group == null || group!.setup.error != null ? stored.groupId : group!.groupId,
+      inherited: group?.inherited ?? const {},
       stockable: isOn(StockItemUse.keep),
-      tracking: !followed ? stored.tracking : isOn(StockItemUse.lots) ? typed.tracking : ItemTracking.none.name,
-      shelfLifeDays: !followed ? stored.shelfLifeDays : isOn(StockItemUse.lots) ? typed.shelfLifeDays : null,
+      tracking: !followed ? (setup.lots ? stored.tracking : typed.tracking) : isOn(StockItemUse.lots) ? typed.tracking : ItemTracking.none.name,
+      shelfLifeDays: !setup.lots || isOn(StockItemUse.lots) || group?.given(ItemGroupParam.shelfLifeDays.wire) != null ? typed.shelfLifeDays : followed ? null : stored.shelfLifeDays,
       units: isOn(StockItemUse.packs) ? typed.units : const [],
       codes: [for (final i in _sentCodes(sizes: sizes)) typed.codes[i]],
       variants: _rowsOf(StockItemUse.variants, variants?.variants, stored.variants),
@@ -271,7 +307,7 @@ class StockItemUsesDraft {
   /// the first code sent was the barcode of the form.
   String? placeOf(StockItemPart part, String field, {required bool barcode}) {
     final use = _useOf(part, field);
-    if (use == null) return null;
+    if (use == null) return part == StockItemPart.group || part == StockItemPart.groupValues ? groupField : null;
     final code = RegExp(r'^codes\[(\d+)\]').firstMatch(field);
     if (code != null) {
       final n = int.parse(code.group(1)!) - (barcode ? 1 : 0);
@@ -281,6 +317,9 @@ class StockItemUsesDraft {
     }
     return isOn(use) && field.contains('].') && code == null ? field : refusedKey(use);
   }
+
+  /// The name under which a refusal stands at the group.
+  static const groupField = 'group_id';
 
   /// The name under which a refusal stands beside the switch of [use].
   static String refusedKey(StockItemUse use) => 'use.${use.name}';

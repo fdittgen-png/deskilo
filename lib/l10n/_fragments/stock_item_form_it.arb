@@ -33,5 +33,8 @@
   "stockItemUseOffVariants": "Al salvataggio le taglie e i colori sono tolti. Ciò che ha scorte non si può togliere.",
   "stockItemUseOffComponents": "Al salvataggio torna un articolo normale, con scorte proprie.",
   "stockItemNotOnSaleYet": "Non è ancora in vendita. Salvi di nuovo per completarlo.",
-  "stockItemKeptUnfinished": "{name} resta nell’elenco degli articoli, non in vendita. Lo apra lì per completarlo."
+  "stockItemKeptUnfinished": "{name} resta nell’elenco degli articoli, non in vendita. Lo apra lì per completarlo.",
+  "stockItemGroupOnly": "Impostato solo nel gruppo: {values}",
+  "stockItemGroupMoved": "«{group}» è stato modificato o eliminato nel frattempo. Non è stato salvato nulla. Ciò che ha scritto è ancora qui e i valori del gruppo sono stati riletti. Li controlli e salvi di nuovo.",
+  "stockItemGroupFinances": "Questo gruppo cambia il prezzo a cui si vende l’articolo. Può sceglierlo solo chi ha i permessi «{services}» e «{finances}»."
 }

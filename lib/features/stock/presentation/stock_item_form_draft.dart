@@ -6,6 +6,7 @@ import 'dart:async' show unawaited;
 
 import 'package:flutter/widgets.dart';
 
+import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/failure/item_column.dart';
 import '../../../core/failure/moved_value.dart';
 import '../../../core/i18n/app_format.dart';
@@ -16,12 +17,14 @@ import '../../../core/ui/moved_value_words.dart';
 import '../../../core/ui/moved_values.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
+import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_service_creator.dart';
 import '../domain/stock_sites.dart';
 import 'measure_unit_text.dart';
 import 'stock_config_text.dart';
 import 'stock_item_form_setup.dart';
+import 'stock_item_group_draft.dart';
 import 'stock_item_uses_draft.dart';
 import 'stock_item_uses_section.dart' show stockItemUseName;
 
@@ -56,8 +59,40 @@ class StockItemFormDraft {
         itemId: save.itemId ?? '', unit: unit, unitCodes: {for (final u in setup.units) u.code}, currency: setup.currency,
         config: start?.config, stored: start?.values.more,
       ));
+      if (uses?.group case final group?) _followGroup(group);
     }
   }
+
+  /// Lets the group fill the unit, the rate and the unit it is sold in, and of a new item its home place.
+  void _followGroup(StockItemGroupDraft group) {
+    group
+      ..follow(
+        ItemGroupParam.inventoryUnit.wire,
+        read: () => unit,
+        put: (v) => uses!.settings.inventoryUnit = unit = '$v',
+        fixed: () => settings?.movedSince != null,
+      )
+      ..follow(ItemGroupParam.saleVat.wire, read: () => chosenRate, put: (_) => chosenRate = start?.values.vatRateId == null ? null : '', live: true)
+      ..follow(groupParamSaleUnit, read: () => saleUnit, put: (_) => saleUnit = '', live: true);
+    // a proposal: it is copied into a new item and never followed by a stored one
+    if (start != null) return;
+    group.follow(
+      ItemGroupParam.homeZone.wire,
+      read: () => home,
+      put: (v) {
+        if (v == null || places.any((p) => p.id == v)) home = v as String?;
+      },
+    );
+  }
+
+  /// The unit it is sold in while it has none of its own.
+  String get followedSaleUnit => switch (uses?.group) {
+    final group? when group.setup.error == null => group.given(groupParamSaleUnit)?.value as String? ?? unit,
+    _ => setup.groupSaleUnit ?? unit,
+  };
+
+  /// The rate the item's group gives it; null where it gives none.
+  String? get _groupRate => uses?.group?.given(ItemGroupParam.saleVat.wire)?.value as String?;
 
   /// What is done with the item beside selling and buying it; null where that is not shown.
   StockItemUsesDraft? uses;
@@ -121,13 +156,13 @@ class StockItemFormDraft {
     return [...real, for (final p in read) if (p.id == start?.values.home && !real.contains(p)) p];
   }
 
-  /// The rate the item is taxed at as the form stands: the one chosen, else that of the item made last, else the
-  /// standard one.
+  /// The rate the item is taxed at as the form stands: the one chosen, else its group's, else that of the item made last,
+  /// else the standard one.
   StockVatChoice? get rate {
     StockVatChoice? of(String? id) => rates.where((v) => v.id == id).firstOrNull;
     final chosen = chosenRate;
     if (chosen != null && chosen.isNotEmpty) return of(chosen);
-    return (chosen == null ? of(setup.lastRate) : null) ?? rates.firstOrNull;
+    return of(_groupRate) ?? (chosen == null ? of(setup.lastRate) : null) ?? rates.firstOrNull;
   }
 
   /// Whether the price field is empty: a question, never a price of nothing.
@@ -158,7 +193,8 @@ class StockItemFormDraft {
     priceCents: _priceToSave,
     sellable: sold,
     purchasable: bought,
-    vatRateId: start != null ? chosenRate : (setup.chargesVat ? rate?.id : null),
+    // unnamed where the group gives it, so that the item follows the group
+    vatRateId: start != null || (chosenRate == null && _groupRate != null) ? chosenRate : (setup.chargesVat ? rate?.id : null),
     unit: unit,
     barcode: fields.text(StockItemFormField.barcode).trim(),
     home: home,
@@ -186,6 +222,8 @@ class StockItemFormDraft {
   Future<void> _send() async {
     // first, because the values read next take from what is stored what the person does not see or may not change
     save.tell(movedValues.handOver());
+    final group = uses?.group;
+    if (group != null && (group.groupId != group.storedGroup || group.inherited.isNotEmpty)) await group.verify();
     try {
       await save.save(values);
     } catch (e, st) {
@@ -219,8 +257,14 @@ class StockItemFormDraft {
     return reason;
   }
 
+  /// Whether the group was refused with [e] because it changes what the item is sold for, which this person may not see.
+  bool _groupNeedsFinances(Object e) =>
+      e is! StockConfigFailure && !(uses?.group?.setup.mayPrices ?? true) && !writeMayBeSaved(e) && save.itemId != null && save.open(values).firstOrNull == StockItemPart.group;
+
   /// Why a save was refused with [e], in one sentence.
   String _reason(AppLocalizations l10n, Object e) {
+    if (e case StockItemGroupMoved(:final name)) return l10n.stockItemGroupMoved(name);
+    if (_groupNeedsFinances(e)) return l10n.stockItemGroupFinances(l10n.permManageServices, l10n.permViewFinances);
     if (save.moved case final moved?) return _takeOver(l10n, moved, _theirs);
     if (e is StockServiceMoved) return l10n.refusalChangedMeanwhile;
     return stockProblemText(l10n, e, notDone: save.saved.isEmpty ? null : '');
@@ -233,7 +277,7 @@ class StockItemFormDraft {
       l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim(),
       if (unfinished) l10n.stockItemNotOnSaleYet,
     ].join(' ');
-    if (field != null && field.startsWith(RegExp(r'use\.|units|codes|variants|parts'))) refused = {field: said};
+    if (field != null && field.startsWith(RegExp(r'use\.|group_id|units|codes|variants|parts'))) refused = {field: said};
     return said;
   }
 
@@ -290,6 +334,7 @@ class StockItemFormDraft {
 
   /// The field the refusal [e] is about, where the form has one; remembers the item that holds the code.
   String? _refusedField(Object e, StockItemPart? part) {
+    if (e is StockItemGroupMoved || _groupNeedsFinances(e)) return StockItemUsesDraft.groupField;
     if (e is! StockConfigRefused) return null;
     final barcode = fields.text(StockItemFormField.barcode).trim().isNotEmpty;
     if (part != null) {
@@ -317,7 +362,7 @@ class StockItemFormDraft {
       [
         l10n.labelWithValue(l10n.stockItemNewUnit, named(now.unit)),
         l10n.labelWithValue(l10n.stockItemNewBarcode, now.barcode.isEmpty ? '–' : now.barcode),
-        l10n.labelWithValue(l10n.stockEditSaleUnit, named(now.saleUnit.isEmpty ? setup.groupSaleUnit ?? now.unit : now.saleUnit)),
+        l10n.labelWithValue(l10n.stockEditSaleUnit, named(now.saleUnit.isEmpty ? (uses?.group == null ? setup.groupSaleUnit : followedSaleUnit) ?? now.unit : now.saleUnit)),
         if (now.sellable != before.sellable) l10n.labelWithValue(l10n.stockEditSellable, yesNo(on: now.sellable)),
         if (now.purchasable != before.purchasable) l10n.labelWithValue(l10n.stockEditPurchasable, yesNo(on: now.purchasable)),
         for (final t in theirs) l10n.labelWithValue(stockItemUseName(l10n, t.use), t.now.isEmpty ? '–' : t.now),
@@ -340,7 +385,7 @@ class StockItemFormDraft {
         StockItemPart.settings => l10n.stockItemPartSettings,
         StockItemPart.saleUnit => l10n.stockItemPartSaleUnit,
         StockItemPart.home => l10n.stockItemPartHome,
-        StockItemPart.group => l10n.stockItemPartGroup,
+        StockItemPart.group || StockItemPart.groupValues => l10n.stockItemPartGroup,
         StockItemPart.variants => l10n.stockItemPartVariants,
         StockItemPart.components => l10n.stockItemPartComponents,
         StockItemPart.onSale => l10n.stockItemPartOnSale,

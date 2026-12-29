@@ -110,12 +110,12 @@ class StockItemSave {
   /// is stored, as the price of an item that is not sold.
   void tell(Map<String, Object?> told) => _stored = _stored?.told(told);
 
-  /// Takes in what was read of the variants or the components after the form was opened: they are changed from that.
-  void learn({List<StockVariant>? variants, ItemComposition? made}) {
+  /// Takes in what was read of the variants, the components or the group after the form was opened: they are changed from that.
+  void learn({List<StockVariant>? variants, ItemComposition? made, ({String? id})? group}) {
     final stored = _stored, more = stored?.more;
     if (stored == null || more == null) return;
     if (made != null) _compositionRevision = made.revision;
-    _stored = stored.withMore(more.copyWith(variants: variants, components: made == null ? null : componentDrafts(made)));
+    _stored = stored.withMore(more.copyWith(group: group, variants: variants, components: made == null ? null : componentDrafts(made)));
   }
 
   /// Whether the item is there, is meant to be sold by [values], and is not on sale yet.
@@ -143,7 +143,7 @@ class StockItemSave {
         rethrow;
       }
       _stored = _stored!.withPart(part, sending);
-      if (part == StockItemPart.group) await _afterGroup();
+      if (part == StockItemPart.group || part == StockItemPart.groupValues) await _afterGroup();
       if (!saved.contains(part)) saved.add(part);
     }
   }
@@ -277,6 +277,11 @@ class StockItemSave {
         final to = values.more!.groupId;
         final config = await _settings(item);
         await _port(groups).assign(workspaceId, requestId: _request(part, to), itemId: item, expectedRevision: config.revision, groupId: to);
+        _config = null;
+      case StockItemPart.groupValues:
+        final parameter = values.backToGroup(stored)!;
+        final config = await _settings(item);
+        await _port(groups).setOverride(workspaceId, _request(part, parameter), (itemId: item, expectedRevision: config.revision, parameter: parameter, mode: 'inherit', value: null));
         _config = null;
       case StockItemPart.variants:
         final config = await _settings(item);

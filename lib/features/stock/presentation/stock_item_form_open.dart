@@ -25,6 +25,7 @@ import '../providers/item_composition_providers.dart';
 import '../providers/stock_providers.dart';
 import '../providers/workspace_units_providers.dart';
 import 'stock_item_form.dart';
+import 'stock_item_group_draft.dart';
 
 /// The lists of the form, read; each says for itself when it could not be.
 Future<({StockFormRead<StockVatChoice> vat, StockFormRead<StockPlaceConfig> places})> _lists(
@@ -45,6 +46,7 @@ Future<({StockFormRead<StockVatChoice> vat, StockFormRead<StockPlaceConfig> plac
 StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspaceId, {String? itemId, StockItemFormStart? start, int revision = 0}) => StockItemSave(
   services: services,
   commands: ref.read(stockConfigCommandsProvider),
+  groups: itemGroupsIfOn(ref),
   registry: ref.read(stockRegistryProvider),
   workspaceId: workspaceId,
   itemId: itemId,
@@ -64,7 +66,17 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
   final compositions = container.read(itemCompositionsProvider);
   final variants = itemId == null ? null : StockFormRead<StockVariant>(() => StockReads(commands).variants(workspaceId, itemId));
   final made = itemId == null || !recipes ? null : StockFormRead<ItemComposition>(() => compositions.compositions(workspaceId, itemId));
-  await Future.wait([?variants?.read(), ?made?.read()]);
+  final groups = features.contains(WorkspaceFeature.stockItemGroups) ? container.read(itemGroupsProvider) : null;
+  final held = container.read(myPermissionsProvider);
+  final group = groups == null
+      ? null
+      : StockItemGroupSetup(
+          groups: StockFormRead(() => groups.groups(workspaceId)),
+          effective: itemId == null ? null : StockFormRead(() async => [await groups.effective(workspaceId, itemId)]),
+          // the two rights the server asks for before a price moves
+          mayPrices: held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances),
+        );
+  await Future.wait([?variants?.read(), ?made?.read(), ?group?.read()]);
   return StockItemUsesSetup(
     container: container,
     commands: commands,
@@ -75,6 +87,7 @@ Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {St
     items: StockFormRead(() => container.read(stockItemsProvider(workspaceId).future)),
     variants: variants,
     compositions: made,
+    group: group,
   );
 }
 
@@ -238,7 +251,7 @@ StockItemFormStart _startOf(StockServiceFacts facts, ({StockItemConfig config, S
       purchasable: config?.purchasable ?? true,
       more: uses == null || config == null
           ? null
-          : StockItemMore.of(config, barcode: barcode, variants: uses.variants?.value ?? const [], components: componentDrafts(whole)), // empty-ok: the form says itself that they were not read
+          : StockItemMore.of(config, groupId: uses.group?.effective?.value?.firstOrNull?.groupId, barcode: barcode, variants: uses.variants?.value ?? const [], components: componentDrafts(whole)), // empty-ok: the form says itself that they were not read
     ),
     config: config,
   );

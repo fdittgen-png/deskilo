@@ -9,6 +9,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
+import '../domain/item_group_params.dart';
 import 'stock_item_uses_draft.dart';
 
 /// The name of [use], as its row says it.
@@ -93,6 +94,8 @@ class StockItemUsesSection extends StatelessWidget {
         ),
         if (refused != null)
           Text(refused, key: ValueKey('stock-item-use-${use.name}-refused'), style: TextStyle(color: Theme.of(context).colorScheme.error)),
+        // while it is on, the line stands under the field itself
+        if (use == StockItemUse.lots && !on) ?uses.lineUnder?.call(context, ItemGroupParam.tracking.wire),
       ],
     );
   }
@@ -113,7 +116,7 @@ class StockItemUsesSection extends StatelessWidget {
     }
     if (!uses.isOn(use)) return const [];
     return switch (use) {
-      StockItemUse.keep => [...home, ?uses.lineUnder?.call(context, 'home_location_id')],
+      StockItemUse.keep => [...home, ?uses.lineUnder?.call(context, ItemGroupParam.homeZone.wire)],
       StockItemUse.lots => uses.settings.trackingFields(context, context.l10n, refresh),
       StockItemUse.packs => uses.settings.packFields(context, refresh, variantCodes: false),
       StockItemUse.variants => [

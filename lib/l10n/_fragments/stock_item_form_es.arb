@@ -33,5 +33,8 @@
   "stockItemUseOffVariants": "Al guardar, se quitan sus tallas y colores. Lo que tiene existencias no se puede quitar.",
   "stockItemUseOffComponents": "Al guardar, vuelve a ser un artículo corriente, con existencias propias.",
   "stockItemNotOnSaleYet": "Todavía no está a la venta. Guarde otra vez para terminarlo.",
-  "stockItemKeptUnfinished": "{name} queda en la lista de artículos, sin estar a la venta. Ábralo allí para terminarlo."
+  "stockItemKeptUnfinished": "{name} queda en la lista de artículos, sin estar a la venta. Ábralo allí para terminarlo.",
+  "stockItemGroupOnly": "Definido solo en el grupo: {values}",
+  "stockItemGroupMoved": "«{group}» se ha modificado o eliminado entretanto. No se ha guardado nada. Lo que ha escrito sigue aquí y los valores del grupo se han vuelto a leer. Compruébelos y guarde de nuevo.",
+  "stockItemGroupFinances": "Este grupo cambia el precio al que se vende el artículo. Solo puede elegirlo quien tenga los permisos «{services}» y «{finances}»."
 }

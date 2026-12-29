@@ -105,9 +105,14 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
 
   @override
   Future<GroupAssigned> assign(String workspaceId, {required String requestId, required String itemId, required int expectedRevision, required String? groupId, bool apply = true}) async {
-    _once('group', requestId, '$groupId', expectedRevision, () => _put(tracking: 'lot'));
+    _once('group', requestId, '$groupId', expectedRevision, () => _put(tracking: groupId == null ? null : 'lot'));
     return const GroupAssigned(applied: true, affected: 1, skipped: [], unchanged: false);
   }
+
+  /// Gives a setting back to the group, which tracks lots.
+  @override
+  Future<void> setOverride(String workspaceId, String requestId, ItemOverride change) async =>
+      _once('${change.mode} ${change.parameter}', requestId, '$change', change.expectedRevision, () => _put(tracking: 'lot'));
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);

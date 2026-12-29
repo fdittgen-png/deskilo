@@ -33,5 +33,8 @@
   "stockItemUseOffVariants": "Beim Speichern werden die Größen und Farben entfernt. Was Bestand hat, kann nicht entfernt werden.",
   "stockItemUseOffComponents": "Nach dem Speichern ist er wieder ein gewöhnlicher Artikel mit eigenem Bestand.",
   "stockItemNotOnSaleYet": "Er ist noch nicht im Verkauf. Speichern Sie noch einmal, um ihn fertigzustellen.",
-  "stockItemKeptUnfinished": "{name} bleibt in der Artikelliste, aber nicht im Verkauf. Öffnen Sie ihn dort, um ihn fertigzustellen."
+  "stockItemKeptUnfinished": "{name} bleibt in der Artikelliste, aber nicht im Verkauf. Öffnen Sie ihn dort, um ihn fertigzustellen.",
+  "stockItemGroupOnly": "Nur in der Gruppe festgelegt: {values}",
+  "stockItemGroupMoved": "„{group}“ wurde inzwischen geändert oder gelöscht. Es wurde nichts gespeichert. Ihre Eingaben sind noch da, die Werte der Gruppe wurden neu gelesen. Prüfen Sie sie und speichern Sie noch einmal.",
+  "stockItemGroupFinances": "Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „{services}“ und „{finances}“ darf, kann sie wählen."
 }

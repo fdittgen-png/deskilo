@@ -70116,6 +70116,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String stockItemGroupFinances(String services, String finances) {
+    return 'Diese Gruppe ändert, zu welchem Preis der Artikel verkauft wird. Nur wer „$services“ und „$finances“ darf, kann sie wählen.';
+  }
+
+  @override
+  String stockItemGroupMoved(String group) {
+    return '„$group“ wurde inzwischen geändert oder gelöscht. Es wurde nichts gespeichert. Ihre Eingaben sind noch da, die Werte der Gruppe wurden neu gelesen. Prüfen Sie sie und speichern Sie noch einmal.';
+  }
+
+  @override
+  String stockItemGroupOnly(String values) {
+    return 'Nur in der Gruppe festgelegt: $values';
+  }
+
+  @override
   String stockItemKeptUnfinished(String name) {
     return '$name bleibt in der Artikelliste, aber nicht im Verkauf. Öffnen Sie ihn dort, um ihn fertigzustellen.';
   }

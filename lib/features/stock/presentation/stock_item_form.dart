@@ -24,10 +24,12 @@ import '../../../core/ui/kit/field_pair.dart';
 import '../../../core/ui/moved_values.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
+import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import 'stock_item_form_draft.dart';
 import 'stock_item_form_fields.dart';
 import 'stock_item_form_setup.dart';
+import 'stock_item_group_field.dart';
 import 'stock_item_uses_section.dart';
 
 export 'stock_item_form_setup.dart';
@@ -77,6 +79,11 @@ extension _ItemFormFields on StockItemFormDraft {
   /// The fields, with the notes about what somebody else changed meanwhile.
   List<Widget> build(BuildContext context, VoidCallback refresh, Future<void> Function()? onServiceSettings) {
     this.refresh = refresh;
+    if (uses case final uses?) {
+      if (uses.group case final group?) {
+        uses.lineUnder = (context, parameter) => stockItemSourceLine(context, group, parameter, refresh: setup.mayStock ? refresh : null);
+      }
+    }
     return [
       MovedValuesScope(
         key: scope,
@@ -122,10 +129,16 @@ extension _ItemFormFields on StockItemFormDraft {
         const FormGap(),
         // one place for both: beside each other they leave a sentence with two buttons no room on a phone
         MovedValuePlace(columns: const {ItemColumn.price, ItemColumn.vatRate}, child: _priceAndRate(context, l10n, refresh)),
+        if (setup.chargesVat) ?_line(context, ItemGroupParam.saleVat.wire),
       ],
       if (showStock) ...[
+        if (uses case final uses? when uses.group != null) ...[
+          const FormGap(),
+          StockItemGroupField(uses: uses, enabled: setup.mayStock, refresh: refresh),
+        ],
         const FormGap(),
         FieldPair(first: _unit(l10n, refresh), second: _barcodeField(refresh)),
+        ?_line(context, ItemGroupParam.inventoryUnit.wire),
         if (uses case final uses?) ...[
           const FormGap(),
           StockItemUsesSection(uses: uses, trade: _uses(refresh), home: _home(l10n, refresh), enabled: setup.mayStock, refresh: refresh),
@@ -148,6 +161,9 @@ extension _ItemFormFields on StockItemFormDraft {
       if (more) ..._more(context, l10n, refresh, showStock: showStock, onServiceSettings: onServiceSettings),
     ];
   }
+
+  /// Where the value of [parameter] comes from; null where no group says anything of it.
+  Widget? _line(BuildContext context, String parameter) => uses?.lineUnder?.call(context, parameter);
 
   /// What the item is for. Putting one on sale asks for its price, so whoever may not name prices cannot do it.
   Widget _uses(VoidCallback refresh) => StockItemUses(
@@ -289,7 +305,7 @@ extension _ItemFormFields on StockItemFormDraft {
     required bool showStock,
     required Future<void> Function()? onServiceSettings,
   }) {
-    final follows = setup.groupSaleUnit ?? unit;
+    final follows = followedSaleUnit;
     return [
       const FormGap.small(),
       MovedValuePlace(
@@ -316,6 +332,7 @@ extension _ItemFormFields on StockItemFormDraft {
                   refresh();
                 },
         ),
+        ?_line(context, groupParamSaleUnit),
       ],
       if (onServiceSettings != null && setup.mayServices)
         Align(

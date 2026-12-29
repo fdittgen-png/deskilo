@@ -105930,6 +105930,24 @@ abstract class AppLocalizations {
   /// **'Unit, barcode, home place, sale unit, and whether you sell or buy it, are changed by someone with the permission “{permission}”.'**
   String stockItemFormStockBy(String permission);
 
+  /// Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.'**
+  String stockItemGroupFinances(String services, String finances);
+
+  /// The chosen group was changed or deleted by somebody else while the form of an item was open.
+  ///
+  /// In en, this message translates to:
+  /// **'“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.'**
+  String stockItemGroupMoved(String group);
+
+  /// Under the group in the form of an item: the values the group gives that this form has no field for, as one list.
+  ///
+  /// In en, this message translates to:
+  /// **'Set in the group only: {values}'**
+  String stockItemGroupOnly(String values);
+
   /// Said when the form of a half-saved new item is closed.
   ///
   /// In en, this message translates to:
