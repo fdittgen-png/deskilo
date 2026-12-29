@@ -3,6 +3,7 @@
 // Saving an item of the stock from its form. A new item is one command. A change goes through the commands the
 // business already has (its service, its stock settings, its sale unit, its home place), each only when its part
 // changed. When one is refused after another went through, what is saved is remembered and only the rest is sent next.
+import '../../../core/backend/sent_requests.dart';
 import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/failure/item_column.dart';
 import '../../../core/ids/request_id.dart';
@@ -135,7 +136,8 @@ class StockItemSave {
       // held back until its last part, whatever else is sent before
       final sending = part == StockItemPart.settings && values.saleLast(_stored!) ? values.heldBack : values;
       try {
-        await _send(part, sending);
+        // after a part that went through, a part the server stopped is not "nothing was saved"
+        await (saved.isEmpty ? _send(part, sending) : afterFirstWrite(() => _send(part, sending)));
       } on StockConfigStale {
         _requests.remove(part);
         moved = await _readMoved(part);

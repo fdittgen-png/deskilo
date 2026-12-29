@@ -21,7 +21,6 @@
   "stockItemTrackingStays": "La giacenza si è mossa dal {date}, perciò il tracciamento resta lo stesso.",
   "stockItemCodeTakenBy": "«{name}» ha già questo codice.",
   "stockItemCodeCheckHint": "L’ultima cifra non corrisponde alle altre. Controlli il codice o lo salvi così com’è.",
-  "stockItemSellInDetails": "Lo attivi nei dettagli dell’articolo, dove viene chiesto il prezzo.",
   "stockItemUsesTitle": "Che cosa ne fa Lei?",
   "stockItemUseKeep": "Lo tengo a magazzino",
   "stockItemUseLots": "Ha lotti o una data di scadenza",

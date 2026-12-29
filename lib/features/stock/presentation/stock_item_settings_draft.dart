@@ -5,24 +5,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-import '../../../core/backend/sent_requests.dart';
 import '../../../core/format/amount_input.dart';
 import '../../../core/i18n/format_controller.dart';
-import '../../../core/ids/request_id.dart';
 import '../../../core/l10n/context_l10n.dart';
 import '../../../core/theme/app_spacing.dart';
-import '../../../core/trace/guarded.dart';
 import '../../../core/ui/dropdown_field.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
-import '../domain/group_unit_defaults.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
-import '../domain/stock_config_commands.dart';
 import 'stock_config_text.dart';
 import 'stock_item_form_fields.dart';
-import 'stock_item_units_section.dart';
 import 'stock_unit_picker.dart';
 
 /// The fields of the stock settings no group sets, by the name a refusal gives them.
@@ -88,15 +82,12 @@ class ItemCodeRow {
   void dispose() => code.dispose();
 }
 
-/// The stock settings of one item while they are typed: its own editor shows all of them, the form for goods those of a use.
+/// The stock settings of one item while they are typed; the form for goods shows those of each use.
 class ItemSettingsDraft {
-  ItemSettingsDraft(this.config, {required GroupUnitDefaults groupUnits, required this.workspaceId, required this.unitCodes, required this.lotsOn, bool keepInStock = false, this.own = const {}, required this.money})
+  ItemSettingsDraft(this.config, {required this.workspaceId, required this.unitCodes, required this.lotsOn, required this.money})
     : tracking = config.tracking,
       shelfLife = TextEditingController(text: config.shelfLifeDays?.toString() ?? ''),
-      stockable = keepInStock || config.stockable,
-      purchasable = config.purchasable,
-      sellable = config.sellable,
-      unitsDraft = ItemUnitsDraft(config, groupUnits),
+      stockable = config.stockable,
       units = [for (final u in config.units) ItemPackRow(u, money)],
       codes = [for (final c in config.codes) ItemCodeRow(c)];
 
@@ -117,26 +108,14 @@ class ItemSettingsDraft {
   /// Whether lots and expiry are asked for in this business (stockLots).
   final bool lotsOn;
 
-  /// The settings the item keeps its own value of, against its group.
-  final Set<String> own;
-
-  /// The line under the field of a parameter; by itself it only marks what the item keeps as its own.
+  /// The line under the field of a parameter, as where its value comes from; none while nothing is given.
   Widget? Function(BuildContext context, String parameter)? lineUnder;
 
-  /// The mark at a value of the item's own, where nobody gave a line of another kind.
-  Widget? _ownMark(AppLocalizations l10n, BuildContext context, String parameter) => own.contains(parameter)
-      ? Text(l10n.itemGroupOwn, key: ValueKey('stock-item-own-$parameter'), style: Theme.of(context).textTheme.bodySmall)
-      : null;
   String tracking;
   final TextEditingController shelfLife;
 
-  /// One per editor: a retry of the same save answers once.
-  final String requestId = newRequestId();
   bool stockable;
-  bool purchasable;
-  bool sellable;
   final List<ItemPackRow> units;
-  final ItemUnitsDraft unitsDraft;
   final List<ItemCodeRow> codes;
 
   void dispose() {
@@ -149,8 +128,16 @@ class ItemSettingsDraft {
     }
   }
 
+  /// The packs as they are stored.
+  late List<StockUnitDraft> _stored = config.units;
+
+  /// Whether the pack [typed] says what a stored one says, whatever its price is.
+  bool _isStored(StockUnitDraft typed) =>
+      _stored.any((s) => (s.unit, s.factorNum, s.factorDen) == (typed.unit, typed.factorNum, typed.factorDen));
+
   /// Puts the stored [units] and [codes] in the place of the rows.
   void takeRows(List<StockUnitDraft> units, List<StockCodeDraft> codes) {
+    _stored = units;
     for (final u in this.units) {
       u.dispose();
     }
@@ -169,8 +156,8 @@ class ItemSettingsDraft {
     itemId: config.itemId,
     revision: config.revision,
     stockable: stockable,
-    purchasable: purchasable,
-    sellable: sellable,
+    purchasable: config.purchasable,
+    sellable: config.sellable,
     inventoryUnit: config.inventoryUnit,
     tracking: tracking,
     shelfLifeDays: int.tryParse(shelfLife.text.trim()),
@@ -186,79 +173,15 @@ class ItemSettingsDraft {
       codes: [for (final c in codes) c.draft],
     ).entries)
       e.key: stockRefusalText(l10n, e.value),
-    // #4471 -- an extra unit is one of the business's units, never a name typed
+    // #4471 -- an extra unit is one of the business's units, never a name typed; a pack nobody touched keeps what it has
     for (final (i, u) in units.indexed)
-      if (u.unit.text.trim().isNotEmpty && !unitCodes.contains(u.unit.text.trim())) stockUnitField(i, 'unit'): l10n.masterDataUnlisted,
+      if (u.unit.text.trim().isNotEmpty && !unitCodes.contains(u.unit.text.trim()) && !_isStored(u.draft)) stockUnitField(i, 'unit'): l10n.masterDataUnlisted,
     for (final (i, u) in units.indexed)
       if (u.priceProblem) stockUnitField(i, 'price_cents'): stockRefusalText(l10n, StockRefusal.priceInvalid),
   };
 
-  Future<String?> save(AppLocalizations l10n, StockConfigCommands commands, String workspaceId) async {
-    var itemSaved = false;
-    return guardSave(
-      domain: 'stock',
-      message: 'the stock settings of an item were not saved',
-      requestId: requestId,
-      action: () async {
-        final saved = await commands.saveItem(workspaceId, current, requestId);
-        itemSaved = true;
-        final change = unitsDraft.change;
-        if (!change.isEmpty) {
-          await afterFirstWrite(
-            () => commands.saveItemUnits(workspaceId, itemId: config.itemId, expectedRevision: saved.revision, requestId: '$requestId-units', change: change),
-          );
-        }
-      },
-      problem: (e) => stockProblemText(l10n, e, notDone: itemSaved ? l10n.stockEditUnitsNotSaved : null),
-    );
-  }
-
-  List<Widget> fields(BuildContext context, VoidCallback refresh) {
-    final l10n = context.l10n;
-    return [
-      SwitchListTile(
-        key: const ValueKey('stock-item-stockable'),
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockEditStockable),
-        subtitle: Text(stockable ? l10n.itemKindProduct : l10n.itemKindService, key: const ValueKey('stock-item-kind')), // #4547
-        value: stockable,
-        onChanged: (v) {
-          stockable = v;
-          refresh();
-        },
-      ),
-      SwitchListTile(
-        key: const ValueKey('stock-item-purchasable'),
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockEditPurchasable),
-        value: purchasable,
-        onChanged: (v) {
-          purchasable = v;
-          refresh();
-        },
-      ),
-      SwitchListTile(
-        key: const ValueKey('stock-item-sellable'),
-        contentPadding: EdgeInsets.zero,
-        title: Text(l10n.stockEditSellable),
-        // putting an item on sale asks for its price, which stands in the form of the item, not here
-        subtitle: config.sellable ? null : Text(l10n.stockItemSellInDetails),
-        value: sellable,
-        onChanged: !config.sellable
-            ? null
-            : (v) {
-                sellable = v;
-                refresh();
-              },
-      ),
-      ...unitsDraft.fields(context, refresh, workspaceId),
-      if (lotsOn) ...trackingFields(context, l10n, refresh),
-      ...packFields(context, refresh),
-    ];
-  }
-
-  /// The packs and the codes. Without [variantCodes] a code that names a variant is not among them.
-  List<Widget> packFields(BuildContext context, VoidCallback refresh, {bool variantCodes = true}) {
+  /// The packs and the codes; a code that names a size is not among them.
+  List<Widget> packFields(BuildContext context, VoidCallback refresh) {
     final l10n = context.l10n;
     final unitNames = _unitNames;
     return [
@@ -285,7 +208,7 @@ class ItemSettingsDraft {
         title: l10n.stockEditCodesTitle,
         children: [
           for (var i = 0; i < codes.length; i++)
-            if (variantCodes || codes[i].variantId == null) ..._codeRow(context, l10n, i, unitNames, refresh),
+            if (codes[i].variantId == null) ..._codeRow(context, l10n, i, unitNames, refresh),
           TextButton.icon(
             key: const ValueKey('stock-item-add-code'),
             icon: const Icon(Icons.add),
@@ -340,7 +263,7 @@ class ItemSettingsDraft {
       key: const ValueKey('stock-item-tracking-fixed'),
       style: Theme.of(context).textTheme.bodySmall,
     ),
-    ...?_ownLine(l10n, context, 'tracking'),
+    ...?_lineUnder(context, 'tracking'),
     if (ItemTracking.of(tracking).asksExpiry) ...[
       const FormGap.small(),
       AppTextField(
@@ -351,14 +274,13 @@ class ItemSettingsDraft {
         keyboardType: TextInputType.number,
         inputFormatters: [FilteringTextInputFormatter.digitsOnly],
       ),
-      ...?_ownLine(l10n, context, 'shelf_life_days'),
+      ...?_lineUnder(context, 'shelf_life_days'),
     ],
   ];
 
   /// What stands under the field of [parameter]; null for nothing.
-  List<Widget>? _ownLine(AppLocalizations l10n, BuildContext context, String parameter) {
-    final given = lineUnder;
-    final mark = given == null ? _ownMark(l10n, context, parameter) : given(context, parameter);
+  List<Widget>? _lineUnder(BuildContext context, String parameter) {
+    final mark = lineUnder?.call(context, parameter);
     return mark == null ? null : [mark];
   }
 

@@ -16,7 +16,6 @@ import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/presentation/item_group_assign_dialog.dart';
 import 'package:deskilo/features/stock/presentation/item_groups_screen.dart';
-import 'package:deskilo/features/stock/presentation/stock_item_editor.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
@@ -447,57 +446,6 @@ void main() {
         await tester.enterText(find.byKey(const ValueKey('item-group-margin')), '40');
         await _tap(tester, 'item-group-save');
         expect((await w.groups('ws-1')).firstWhere((g) => g.id == 'demo-group-drinks').params['target_margin_bps'], 4000);
-      });
-
-      // #4547 -- an item's type follows its stock management: the editor says it under the switch
-      testWidgets('the item editor says the item\'s type, which follows its stock management', (tester) async {
-        await _open(
-          tester,
-          size,
-          home: Consumer(
-            builder: (context, ref, _) => Scaffold(
-              body: TextButton(
-                key: const ValueKey('open'),
-                onPressed: () => showStockItemEditor(context, ref.read(stockConfigCommandsProvider), workspaceId: 'ws-1', itemId: 'demo-item-milk', itemName: 'Milk'),
-                child: const Text('open'),
-              ),
-            ),
-          ),
-        );
-        await tester.tap(find.byKey(const ValueKey('open')));
-        await _frames(tester);
-        Text kind() => tester.widget<Text>(find.byKey(const ValueKey('stock-item-kind')));
-        expect(kind().data, _en.itemKindProduct, reason: 'the milk\'s stock is managed');
-        await tester.tap(find.byKey(const ValueKey('stock-item-stockable')));
-        await _frames(tester);
-        expect(kind().data, _en.itemKindService);
-      });
-
-      testWidgets('the item editor marks a setting the item keeps of its own against its group, and only that one', (tester) async {
-        final w = await _open(
-          tester,
-          size,
-          home: Consumer(
-            builder: (context, ref, _) => Scaffold(
-              body: TextButton(
-                key: const ValueKey('open'),
-                onPressed: () => showStockItemEditor(context, ref.read(stockConfigCommandsProvider), workspaceId: 'ws-1', itemId: 'demo-item-milk', itemName: 'Milk', options: (lots: true, keep: false, groups: ref.read(itemGroupsProvider))),
-                child: const Text('open'),
-              ),
-            ),
-          ),
-        );
-        await tester.tap(find.byKey(const ValueKey('open')));
-        await _frames(tester);
-        expect(find.byKey(const ValueKey('stock-item-own-tracking')), findsNothing, reason: 'the milk follows its group');
-        Navigator.of(tester.element(find.byType(Scaffold).last)).pop();
-        await _frames(tester);
-        final config = await ProviderScope.containerOf(tester.element(find.byType(Scaffold).first)).read(stockConfigCommandsProvider).item('ws-1', 'demo-item-milk');
-        await w.setOverride('ws-1', 'r-own', (itemId: 'demo-item-milk', expectedRevision: config!.revision, parameter: 'tracking', mode: 'set', value: 'lot'));
-        await tester.tap(find.byKey(const ValueKey('open')));
-        await _frames(tester);
-        expect(find.byKey(const ValueKey('stock-item-own-tracking')), findsOneWidget);
-        expect(find.text(_en.itemGroupOwn), findsOneWidget);
       });
 
       testWidgets('an item shows where each setting comes from, an own value goes back to the group, a move is previewed', (tester) async {

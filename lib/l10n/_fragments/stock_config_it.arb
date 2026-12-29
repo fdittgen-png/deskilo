@@ -1,18 +1,5 @@
 {
   "@@locale": "it",
-  "stockEditItemTitle": "Impostazioni di magazzino di {item}",
-  "@stockEditItemTitle": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    },
-    "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditStockable": "Tenuto a magazzino",
-  "@stockEditStockable": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditPurchasable": "Acquisto questo articolo",
   "@stockEditPurchasable": {
     "description": "#4169 the stock editors: a label or message"
@@ -471,10 +458,6 @@
   "stockReasonPackageUnit": "Una confezione non ha una conversione generale: il fattore si imposta sull'articolo.",
   "@stockReasonPackageUnit": {
     "description": "#4479 the units of measure: a text under a field the server refused"
-  },
-  "stockEditUnitsNotSaved": "L'articolo è stato salvato, ma le sue unità non sono state modificate.",
-  "@stockEditUnitsNotSaved": {
-    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
   },
   "stockPlaceKindOther": "Altro tipo di ubicazione",
   "stockPlaceStands": "Dove si trova",

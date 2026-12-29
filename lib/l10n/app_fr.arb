@@ -34571,15 +34571,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditItemTitle": "Réglages du stock de {item}",
-  "@stockEditItemTitle": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    },
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditNoRight": "Votre rôle peut consulter le stock mais pas le modifier.",
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
@@ -34616,10 +34607,6 @@
   "@stockEditStale": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditStockable": "Tenu en stock",
-  "@stockEditStockable": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditTracking": "Suivi",
   "@stockEditTracking": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
@@ -34636,22 +34623,9 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
-  "stockEditUnitGroup": "Groupe : {unit}",
-  "@stockEditUnitGroup": {
-    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "stockEditUnitName": "Unité de conditionnement",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUnitNone": "Aucune : l'unité du stock",
-  "@stockEditUnitNone": {
-    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Prix d'un",
   "@stockEditUnitPrice": {
@@ -34665,17 +34639,9 @@
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditUnitsNotSaved": "L'article a été enregistré, mais ses unités n'ont pas été modifiées.",
-  "@stockEditUnitsNotSaved": {
-    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
-  },
   "stockEditUnitsTitle": "Unités de conditionnement",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUseGroupUnit": "Reprendre celle du groupe",
-  "@stockEditUseGroupUnit": {
-    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Rien n’est encore en stock.",
   "stockEmptyFiltered": "Rien ne correspond à ces filtres.",
@@ -34787,7 +34753,6 @@
   "stockItemEditDetails": "Modifier l’article",
   "stockItemEditGroup": "Changer de groupe",
   "stockItemEditHome": "Changer l’emplacement de rangement",
-  "stockItemEditSettings": "Modifier les unités, les codes et le suivi",
   "stockItemEditSuppliers": "Modifier les articles fournisseur",
   "stockItemEditTags": "Modifier les puces",
   "stockItemEditVariants": "Modifier les variantes",
@@ -34842,7 +34807,6 @@
   "stockItemSectionSuppliers": "Articles fournisseur",
   "stockItemSectionVariants": "Variantes",
   "stockItemSeeWhere": "Voir tous les emplacements",
-  "stockItemSellInDetails": "Activez-le dans les détails de l’article, où le prix est demandé.",
   "stockItemTrackingStays": "Le stock a bougé depuis le {date}, le suivi reste donc le même.",
   "stockItemUnitStays": "Le stock a bougé depuis le {date}, l’unité reste donc la même.",
   "stockItemUseChange": "Modifier",

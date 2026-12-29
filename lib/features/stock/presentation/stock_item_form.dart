@@ -31,6 +31,7 @@ import 'stock_item_form_draft.dart';
 import 'stock_item_form_fields.dart';
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_field.dart';
+import 'stock_item_uses_draft.dart' show StockItemUse;
 import 'stock_item_uses_section.dart';
 
 export 'stock_item_form_setup.dart';
@@ -55,6 +56,7 @@ abstract final class StockItemForm {
       // the unit an item is sold in stands under "More"
       ..more = setup.at == StockItemFormPlace.sell;
     await draft.uses?.openStored();
+    if (setup.at == StockItemFormPlace.startKeeping) draft.uses?.turn(StockItemUse.keep, on: true, refresh: () {});
     if (!context.mounted) {
       draft.dispose();
       return false;

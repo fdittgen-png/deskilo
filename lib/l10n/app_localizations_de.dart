@@ -70190,11 +70190,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Lagereinheit';
 
   @override
-  String stockEditItemTitle(String item) {
-    return 'Lagereinstellungen von $item';
-  }
-
-  @override
   String get stockEditNoRight =>
       'Ihre Rolle darf den Bestand ansehen, aber nicht ändern.';
 
@@ -70224,9 +70219,6 @@ class AppLocalizationsDe extends AppLocalizations {
       'Das hat sich seit dem Öffnen geändert. Schließen und neu öffnen.';
 
   @override
-  String get stockEditStockable => 'Auf Lager geführt';
-
-  @override
   String get stockEditTracking => 'Nachverfolgung';
 
   @override
@@ -70239,15 +70231,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockEditTrackingNone => 'Nicht verfolgt';
 
   @override
-  String stockEditUnitGroup(String unit) {
-    return 'Gruppe: $unit';
-  }
-
-  @override
   String get stockEditUnitName => 'Verpackungseinheit';
-
-  @override
-  String get stockEditUnitNone => 'Keine: die Einheit des Bestands';
 
   @override
   String get stockEditUnitPrice => 'Preis von einem';
@@ -70261,14 +70245,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Verpackung enthält eine Anzahl Lagereinheiten; ein Drittel Liter ist 1 geteilt durch 3.';
 
   @override
-  String get stockEditUnitsNotSaved =>
-      'Der Artikel wurde gespeichert, seine Einheiten wurden aber nicht geändert.';
-
-  @override
   String get stockEditUnitsTitle => 'Verpackungseinheiten';
-
-  @override
-  String get stockEditUseGroupUnit => 'Die der Gruppe übernehmen';
 
   @override
   String get stockEmpty => 'Es ist noch nichts auf Lager.';
@@ -70420,10 +70397,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemEditHome => 'Festen Lagerort ändern';
-
-  @override
-  String get stockItemEditSettings =>
-      'Einheiten, Codes und Verfolgung bearbeiten';
 
   @override
   String get stockItemEditSuppliers => 'Lieferantenartikel bearbeiten';
@@ -70613,10 +70586,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockItemSeeWhere => 'Alle Orte ansehen';
-
-  @override
-  String get stockItemSellInDetails =>
-      'Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt.';
 
   @override
   String stockItemTrackingStays(String date) {

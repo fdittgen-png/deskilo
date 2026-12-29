@@ -12,7 +12,6 @@ import '../../../core/i18n/app_format.dart';
 import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
-import '../domain/group_unit_defaults.dart';
 import '../domain/item_composition.dart';
 import '../domain/item_group_params.dart';
 import '../domain/stock_config.dart';
@@ -82,9 +81,8 @@ class StockItemUsesDraft {
         itemId: itemId, revision: 0, stockable: from.stockable, purchasable: true, sellable: true, inventoryUnit: unit,
         tracking: from.tracking, shelfLifeDays: from.shelfLifeDays, units: from.units, codes: from.codes, movedSince: item.config?.movedSince,
       ),
-      groupUnits: GroupUnitDefaults.none,
       workspaceId: setup.workspaceId,
-      unitCodes: {...item.unitCodes, for (final u in from.units) u.unit},
+      unitCodes: item.unitCodes,
       lotsOn: setup.lots,
       money: (currency: item.currency, locale: format.locale),
     );

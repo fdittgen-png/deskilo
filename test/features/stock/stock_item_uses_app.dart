@@ -77,6 +77,9 @@ class UsesShop extends OneItemServer {
 /// What has the key [key].
 Finder usesKey(String key) => find.byKey(ValueKey(key));
 
+/// The box, a pack this business has among its units.
+const _box = WorkspaceUnit(code: 'box', dimension: UnitDimension.package, factorNum: 1, factorDen: 1);
+
 /// A box of six.
 const usesPack = StockUnitDraft(unit: 'box', factorNum: 6, factorDen: 1);
 /// The size S of the stored item.
@@ -144,7 +147,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
             StockItemSave(services: shop, commands: shop, registry: shop, groups: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
             StockItemFormSetup(
               vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', chargesVat: rates != null, lastRate: lastRate,
-              units: [...pickableUnits(builtInUnits, unitsOn: false)],
+              units: pickableUnits(const [...builtInUnits, _box], unitsOn: false),
               uses: StockItemUsesSetup(
                 container: ProviderScope.containerOf(context, listen: false), commands: shop, workspaceId: 'ws-1', lots: lots, components: recipes,
                 dimensions: StockFormRead(() => shop.dimensions('ws-1')), items: StockFormRead(() async => const []),

@@ -55,10 +55,6 @@
   "@stockItemNoSuppliers": {
     "description": "#4480 the page of one stock item: a line or a message"
   },
-  "stockItemEditSettings": "Edit units, codes and tracking",
-  "@stockItemEditSettings": {
-    "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
-  },
   "stockItemEditHome": "Change home place",
   "@stockItemEditHome": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"

@@ -266,14 +266,6 @@ class StockItemView extends ConsumerWidget {
             showProgress: false,
             onPressed: () => acts.enterOpening(_main),
           ),
-        if (mayManage)
-          KitActionButton(
-            key: stockItemActionKey(StockItemActionKind.settings, _main),
-            label: l10n.stockItemEditSettings,
-            tonal: true,
-            showProgress: false,
-            onPressed: () => acts.editSettings(_main),
-          ),
       ],
     );
   }

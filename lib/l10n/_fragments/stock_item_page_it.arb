@@ -13,7 +13,6 @@
   "stockItemSeeWhere": "Tutte le ubicazioni",
   "stockItemNoVariants": "Questo articolo non ha varianti.",
   "stockItemNoSuppliers": "Nessun articolo del fornitore indica ancora questo articolo.",
-  "stockItemEditSettings": "Modifica unità, codici e tracciamento",
   "stockItemEditHome": "Modifica l’ubicazione abituale",
   "stockItemEditGroup": "Modifica il gruppo",
   "stockItemEditTags": "Modifica i tag",

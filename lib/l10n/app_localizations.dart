@@ -105885,12 +105885,6 @@ abstract class AppLocalizations {
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
-  /// **'Stock settings of {item}'**
-  String stockEditItemTitle(String item);
-
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
   /// **'Your role may look at the stock but not change it.'**
   String get stockEditNoRight;
 
@@ -105942,12 +105936,6 @@ abstract class AppLocalizations {
   /// **'This changed since you opened it. Close it and open it again.'**
   String get stockEditStale;
 
-  /// #4169 the stock editors: a label or message
-  ///
-  /// In en, this message translates to:
-  /// **'Kept in stock'**
-  String get stockEditStockable;
-
   /// #4169 the stock editors: a label of the lots and expiry tracking
   ///
   /// In en, this message translates to:
@@ -105972,23 +105960,11 @@ abstract class AppLocalizations {
   /// **'Not tracked'**
   String get stockEditTrackingNone;
 
-  /// #4546 the empty unit picker of an item of a group: the group's unit
-  ///
-  /// In en, this message translates to:
-  /// **'Group: {unit}'**
-  String stockEditUnitGroup(String unit);
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package unit'**
   String get stockEditUnitName;
-
-  /// The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock
-  ///
-  /// In en, this message translates to:
-  /// **'None: the unit of the stock'**
-  String get stockEditUnitNone;
 
   /// #4479 the price of one of an item's units
   ///
@@ -106008,23 +105984,11 @@ abstract class AppLocalizations {
   /// **'A package holds a number of inventory units; a third of a litre is 1 divided by 3.'**
   String get stockEditUnitsHint;
 
-  /// The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known.
-  ///
-  /// In en, this message translates to:
-  /// **'The item was saved, but its units were not changed.'**
-  String get stockEditUnitsNotSaved;
-
   /// #4169 the stock editors: a label or message
   ///
   /// In en, this message translates to:
   /// **'Package units'**
   String get stockEditUnitsTitle;
-
-  /// The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group
-  ///
-  /// In en, this message translates to:
-  /// **'Use the group\'s'**
-  String get stockEditUseGroupUnit;
 
   /// #4161 empty stock, no filter
   ///
@@ -106289,12 +106253,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Change home place'**
   String get stockItemEditHome;
-
-  /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
-  ///
-  /// In en, this message translates to:
-  /// **'Edit units, codes and tracking'**
-  String get stockItemEditSettings;
 
   /// #4480 the page of one stock item: a section's worded action, which opens that section's editor
   ///
@@ -106619,12 +106577,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See every place'**
   String get stockItemSeeWhere;
-
-  /// Under the switch "I sell this" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price
-  ///
-  /// In en, this message translates to:
-  /// **'Switch it on in the details of the item, where its price is asked for.'**
-  String get stockItemSellInDetails;
 
   /// Under how the goods of an item are told apart (lots, expiry), which can no longer be changed; {date} is the day of the first movement of its stock
   ///

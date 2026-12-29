@@ -21,7 +21,6 @@
   "stockItemTrackingStays": "Der Bestand bewegt sich seit dem {date}, deshalb bleibt die Verfolgung.",
   "stockItemCodeTakenBy": "„{name}“ hat diesen Code bereits.",
   "stockItemCodeCheckHint": "Die letzte Ziffer passt nicht zu den anderen. Prüfen Sie den Code oder speichern Sie ihn so.",
-  "stockItemSellInDetails": "Schalten Sie es in den Details des Artikels ein; dort wird nach dem Preis gefragt.",
   "stockItemUsesTitle": "Was machen Sie damit?",
   "stockItemUseKeep": "Ich halte ihn auf Lager",
   "stockItemUseLots": "Er hat Chargen oder ein Mindesthaltbarkeitsdatum",

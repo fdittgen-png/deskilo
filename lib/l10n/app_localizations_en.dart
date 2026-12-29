@@ -69479,11 +69479,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Inventory unit';
 
   @override
-  String stockEditItemTitle(String item) {
-    return 'Stock settings of $item';
-  }
-
-  @override
   String get stockEditNoRight =>
       'Your role may look at the stock but not change it.';
 
@@ -69513,9 +69508,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'This changed since you opened it. Close it and open it again.';
 
   @override
-  String get stockEditStockable => 'Kept in stock';
-
-  @override
   String get stockEditTracking => 'Tracking';
 
   @override
@@ -69528,15 +69520,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockEditTrackingNone => 'Not tracked';
 
   @override
-  String stockEditUnitGroup(String unit) {
-    return 'Group: $unit';
-  }
-
-  @override
   String get stockEditUnitName => 'Package unit';
-
-  @override
-  String get stockEditUnitNone => 'None: the unit of the stock';
 
   @override
   String get stockEditUnitPrice => 'Price of one';
@@ -69550,14 +69534,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'A package holds a number of inventory units; a third of a litre is 1 divided by 3.';
 
   @override
-  String get stockEditUnitsNotSaved =>
-      'The item was saved, but its units were not changed.';
-
-  @override
   String get stockEditUnitsTitle => 'Package units';
-
-  @override
-  String get stockEditUseGroupUnit => 'Use the group\'s';
 
   @override
   String get stockEmpty => 'Nothing is in stock yet.';
@@ -69708,9 +69685,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemEditHome => 'Change home place';
-
-  @override
-  String get stockItemEditSettings => 'Edit units, codes and tracking';
 
   @override
   String get stockItemEditSuppliers => 'Edit supplier items';
@@ -69897,10 +69871,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockItemSeeWhere => 'See every place';
-
-  @override
-  String get stockItemSellInDetails =>
-      'Switch it on in the details of the item, where its price is asked for.';
 
   @override
   String stockItemTrackingStays(String date) {

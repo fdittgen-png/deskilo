@@ -21,7 +21,6 @@
   "stockItemTrackingStays": "El stock se ha movido desde el {date}, por eso el seguimiento se mantiene.",
   "stockItemCodeTakenBy": "«{name}» ya tiene este código.",
   "stockItemCodeCheckHint": "La última cifra no encaja con las demás. Revise el código o guárdelo tal cual.",
-  "stockItemSellInDetails": "Actívelo en los detalles del artículo, donde se pide el precio.",
   "stockItemUsesTitle": "¿Qué hace usted con él?",
   "stockItemUseKeep": "Lo tengo en existencias",
   "stockItemUseLots": "Tiene lotes o fecha de caducidad",

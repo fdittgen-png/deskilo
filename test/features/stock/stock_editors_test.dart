@@ -47,7 +47,7 @@ Future<void> _open(
     router: stockItemsRouter(list: screen),
     size: size,
     overrides: [
-      ...standardTestOverrides(money: money),
+      ...standardTestOverrides(money: money ?? _money()),
       stockQueriesProvider.overrideWithValue(FakeItemQueries()),
       stockConfigCommandsProvider.overrideWithValue(config),
       stockRegistryProvider.overrideWithValue(registry ?? FakeItemRegistry()),
@@ -67,6 +67,19 @@ Future<void> _act(WidgetTester tester, String rowKey, String action) async {
   await openStockItem(tester, rowKey);
   await tapItemAction(tester, action);
 }
+
+/// Presses Save in the form of the item.
+Future<void> _press(WidgetTester tester) async {
+  await tester.ensureVisible(find.byKey(const ValueKey('stock-new-item-save')));
+  await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
+}
+
+/// The services the wine and the tea are; the form of an item reads its name and price there.
+DemoMoney _money() => DemoMoney()
+  ..services.addAll(const [
+    ServiceItem(id: 'i-Wine', workspaceId: 'ws-1', name: 'Wine', priceCents: 1250, active: true),
+    ServiceItem(id: 'i-Tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true),
+  ]);
 
 const _manage = {WorkspacePermission.viewStock, WorkspacePermission.manageStock};
 
@@ -103,8 +116,7 @@ void main() {
         expect(find.descendant(of: edit, matching: find.text(_en.stockItemEditDetails)), findsOneWidget, reason: 'the edit says what it edits');
         await tapItemAction(tester, 'stock-item-edit-i-Tea');
         await tester.enterText(find.byKey(const ValueKey('stock-new-item-price')), '15');
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-new-item-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
+        await _press(tester);
         await _settle(tester);
         expect(money.services.singleWhere((s) => s.id == 'i-Tea').priceCents, 1500);
         final overview = find.byKey(const ValueKey('stock-item-section-overview'));
@@ -116,7 +128,7 @@ void main() {
           ..services.add(const ServiceItem(id: 'i-Tea', workspaceId: 'ws-1', name: 'Tea', priceCents: 300, active: true));
         await _open(tester, FakeItemConfig(), size, held: _manage, money: money, registry: FakeItemRegistry(money: money));
         await openStockItem(tester, 'i-Tea');
-        expect(itemAction('stock-edit-item-i-Tea'), findsOneWidget, reason: 'the stock settings stay');
+        expect(itemAction('stock-item-change-keep'), findsOneWidget, reason: 'the stock is changed from the page too');
         await tapItemAction(tester, 'stock-item-edit-i-Tea');
         expect(find.byKey(const ValueKey('stock-item-form-services-by')), findsOneWidget, reason: 'it says who changes the price');
         final price = find.descendant(of: find.byKey(const ValueKey('stock-new-item-price')), matching: find.byType(TextField));
@@ -241,51 +253,51 @@ void main() {
       testWidgets('a person who may only look sees no editor', (tester) async {
         await _open(tester, FakeItemConfig(), size, held: {WorkspacePermission.viewStock});
         await openStockItem(tester, 'i-Wine');
-        expect(itemAction('stock-edit-item-i-Wine'), findsNothing);
+        expect(itemAction('stock-item-edit-i-Wine'), findsNothing);
+        expect(itemAction('stock-item-change-keep'), findsNothing);
       });
 
       testWidgets('a mistake is shown under its field and nothing is sent; the fixed save sends the complete lists at the revision read', (tester) async {
         final config = FakeItemConfig();
         await _open(tester, config, size, held: _manage);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
         await tester.enterText(find.byKey(const ValueKey('stock-unit-0-den')), '0');
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _press(tester);
         await _settle(tester);
         expect(find.text(_en.stockReasonFactorInvalid), findsOneWidget);
         expect(config.savedItems, isEmpty, reason: 'a mistake the screen can see is not sent');
-        await tester.enterText(find.byKey(const ValueKey('stock-unit-0-den')), '3');
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await tester.enterText(find.byKey(const ValueKey('stock-unit-0-den')), '4');
+        await _press(tester);
         await _settle(tester);
         final (saved, _) = config.savedItems.single;
         expect(saved.revision, 4, reason: 'the revision that was read');
-        expect(saved.units.single.factorDen, 3);
+        expect(saved.units.single.factorDen, 4);
         expect(saved.codes.single.code, 'OWN-1', reason: 'the lists sent are the complete lists');
-        expect(find.byKey(const ValueKey('stock-item-save')), findsNothing, reason: 'saved: the sheet closes');
+        expect(find.byKey(const ValueKey('stock-new-item-save')), findsNothing, reason: 'saved: the sheet closes');
       });
 
       testWidgets('a stale revision and a refusal are said in the sheet, which stays open', (tester) async {
         final config = FakeItemConfig()..failWith = const StockConfigStale();
         await _open(tester, config, size, held: _manage);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
+        await tester.enterText(find.byKey(const ValueKey('stock-unit-0-den')), '4');
+        await _press(tester);
         await _settle(tester);
-        expect(find.text(_en.stockEditStale), findsOneWidget);
+        expect(find.textContaining('Somebody else changed this item'), findsOneWidget);
         config.failWith = const StockConfigRefused('codes[0].code', StockRefusal.codeDuplicate);
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _press(tester);
         await _settle(tester);
         expect(find.text(_en.stockReasonCodeDuplicate), findsOneWidget);
-        expect(find.byKey(const ValueKey('stock-item-save')), findsOneWidget, reason: 'nothing was saved: the sheet stays');
+        expect(find.byKey(const ValueKey('stock-new-item-save')), findsOneWidget, reason: 'nothing was saved: the sheet stays');
       });
 
-      testWidgets('the sale unit is picked, saved as the item\'s own, and an unchanged unit sends no block (#4546)', (tester) async {
+      testWidgets('units of selling and buying nobody changed are not sent with the packs (#4546)', (tester) async {
         final config = FakeItemConfig();
         await _open(tester, config, size, held: _manage);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
-        expect(find.byKey(const ValueKey('stock-item-sale-unit')), findsOneWidget);
-        expect(find.byKey(const ValueKey('stock-item-purchase-unit')), findsOneWidget);
-        expect(find.byKey(const ValueKey('stock-item-sale-unit-group')), findsNothing, reason: 'nothing of its own yet: no way back to show');
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
+        expect(find.byKey(const ValueKey('stock-item-form-purchase-unit')), findsOneWidget);
+        await tester.enterText(find.byKey(const ValueKey('stock-unit-0-den')), '4');
+        await _press(tester);
         await _settle(tester);
         expect(config.savedItems, hasLength(1));
         expect(config.savedUnits, isEmpty, reason: 'no unit was changed: no block is sent');
@@ -294,41 +306,41 @@ void main() {
       testWidgets('an item saved whose units the server stopped is not said to be unsaved', (tester) async {
         final config = FakeItemConfig()..stopsUnits = const PostgrestException(message: 'stopped', code: PgCode.queryCanceled);
         await _open(tester, config, size, held: _manage);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-sale-unit')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-sale-unit')));
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
+        await tester.enterText(find.byKey(const ValueKey('stock-unit-0-den')), '4');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-form-purchase-unit')));
+        await tester.tap(find.byKey(const ValueKey('stock-item-form-purchase-unit')));
         await _settle(tester);
-        await tester.tap(find.text('l').last);
+        await tester.tap(find.text('g').last);
         await _settle(tester);
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _press(tester);
         await _settle(tester);
         expect(config.savedItems, hasLength(1));
-        expect(find.text(_en.failureServerNoAnswer), findsOneWidget);
-        expect(find.text(_en.failureServerTooSlow), findsNothing);
+        expect(find.textContaining(_en.failureServerNoAnswer), findsOneWidget);
+        expect(find.textContaining(_en.failureServerTooSlow), findsNothing);
       });
 
       testWidgets('an item saved whose units were refused for an unknown cause says that the item was saved', (tester) async {
         final config = FakeItemConfig()..stopsUnits = const PostgrestException(message: 'refused', code: 'not-a-code');
         await _open(tester, config, size, held: _manage);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-sale-unit')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-sale-unit')));
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
+        await tester.enterText(find.byKey(const ValueKey('stock-unit-0-den')), '4');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-form-purchase-unit')));
+        await tester.tap(find.byKey(const ValueKey('stock-item-form-purchase-unit')));
         await _settle(tester);
-        await tester.tap(find.text('l').last);
+        await tester.tap(find.text('g').last);
         await _settle(tester);
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _press(tester);
         await _settle(tester);
         expect(config.savedItems, hasLength(1));
-        expect(find.textContaining('The item was saved'), findsOneWidget);
+        expect(find.textContaining('Saved: '), findsOneWidget);
         expect(find.textContaining('Nothing was saved'), findsNothing);
       });
 
       testWidgets('a package unit and a code are added to the lists the save sends', (tester) async {
         final config = FakeItemConfig();
         await _open(tester, config, size, held: _manage);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
         await tester.ensureVisible(find.byKey(const ValueKey('stock-item-add-unit')));
         await tester.tap(find.byKey(const ValueKey('stock-item-add-unit')));
         await _settle(tester);
@@ -338,24 +350,23 @@ void main() {
         await tester.tap(find.text('l').last);
         await _settle(tester);
         await tester.enterText(find.byKey(const ValueKey('stock-unit-1-num')), '12');
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _press(tester);
         await _settle(tester);
         final (saved, _) = config.savedItems.single;
         expect(saved.units.map((u) => (u.unit, u.factorNum, u.factorDen)), [('kg', 1, 3), ('l', 12, 1)]);
       });
 
-      testWidgets('#4471 an old free extra unit is shown, flagged and must be replaced from the list before the item is saved', (tester) async {
+      testWidgets('#4471 an old free extra unit is shown and flagged; once its pack is changed it must be replaced from the list before the item is saved', (tester) async {
         final config = FakeItemConfig(legacyUnit: true);
         await _open(tester, config, size, held: _manage);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
         expect(tester.takeException(), isNull);
         final unit = find.byKey(const ValueKey('stock-unit-0-name'));
         await tester.ensureVisible(unit);
         expect(find.descendant(of: unit, matching: find.text('third')), findsWidgets);
         expect(find.descendant(of: unit, matching: find.text(_en.masterDataUnlisted)), findsOneWidget);
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await tester.enterText(find.byKey(const ValueKey('stock-unit-0-num')), '2');
+        await _press(tester);
         await _settle(tester);
         expect(config.savedItems, isEmpty, reason: 'nothing was saved: the name is no unit');
         await tester.tap(unit);
@@ -363,29 +374,30 @@ void main() {
         await tester.tap(find.text('g').last);
         await _settle(tester);
         expect(find.text(_en.masterDataUnlisted), findsNothing);
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _press(tester);
         await _settle(tester);
-        expect(config.savedItems.single.$1.units.map((u) => (u.unit, u.factorNum, u.factorDen)), [('g', 1, 3)]);
+        expect(config.savedItems.single.$1.units.map((u) => (u.unit, u.factorNum, u.factorDen)), [('g', 2, 3)]);
       });
 
       testWidgets('lots and expiry are offered only when asked for, and saved with the shelf life', (tester) async {
         final off = FakeItemConfig();
         await _open(tester, off, size, held: _manage);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
-        expect(find.byKey(const ValueKey('stock-item-tracking')), findsNothing, reason: 'stockLots off: no tracking is offered');
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
+        expect(find.byKey(const ValueKey('stock-item-use-lots')), findsNothing, reason: 'stockLots off: no tracking is offered');
       });
 
       testWidgets('with stockLots on the tracking and its shelf life are sent', (tester) async {
         final config = FakeItemConfig();
         await _open(tester, config, size, held: _manage, lots: true);
-        await _act(tester, 'i-Wine', 'stock-edit-item-i-Wine');
+        await _act(tester, 'i-Wine', 'stock-item-change-packs');
+        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-use-lots')));
+        await tester.tap(find.byKey(const ValueKey('stock-item-use-lots')));
+        await _settle(tester);
         await tester.ensureVisible(find.byKey(const ValueKey('stock-item-tracking')));
         await tester.tap(find.text(_en.stockEditTrackingExpiry));
         await _settle(tester);
         await tester.enterText(find.byKey(const ValueKey('stock-item-shelf-life')), '30');
-        await tester.ensureVisible(find.byKey(const ValueKey('stock-item-save')));
-        await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+        await _press(tester);
         await _settle(tester);
         final (saved, _) = config.savedItems.single;
         expect((saved.tracking, saved.shelfLifeDays), ('expiry', 30));

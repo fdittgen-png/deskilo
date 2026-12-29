@@ -278,19 +278,19 @@ void main() {
               findsOneWidget,
               reason: 'its group',
             );
-            await tapItemAction(tester, 'stock-edit-item-i-Wine');
+            await tapItemAction(tester, 'stock-item-change-keep');
             expect(
-              find.byKey(const ValueKey('stock-item-save')),
+              find.byKey(const ValueKey('stock-new-item-save')),
               findsOneWidget,
-              reason: 'the stock settings editor',
+              reason: 'the form of the item',
             );
             await tester.ensureVisible(
-              find.byKey(const ValueKey('stock-item-save')),
+              find.byKey(const ValueKey('stock-new-item-save')),
             );
-            await tester.tap(find.byKey(const ValueKey('stock-item-save')));
+            await tester.tap(find.byKey(const ValueKey('stock-new-item-save')));
             await settleStock(tester);
             expect(
-              find.byKey(const ValueKey('stock-item-save')),
+              find.byKey(const ValueKey('stock-new-item-save')),
               findsNothing,
               reason: 'saved: back on the item',
             );
@@ -343,7 +343,7 @@ void main() {
             ).pop();
             await settleStock(tester);
             for (final key in [
-              'stock-edit-item-i-Wine',
+              'stock-item-edit-i-Wine',
               'stock-item-change-keep',
               'stock-item-change-variants',
               'stock-edit-mappings-i-Wine',

@@ -24,12 +24,10 @@ import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
 import 'item_group_assign_dialog.dart';
 import 'stock_home_sheet.dart';
-import 'stock_item_editor.dart';
 import 'stock_item_form_at.dart' show StockItemFormPlace;
 import 'stock_item_form_open.dart';
 import 'stock_mapping_editor.dart';
 import 'stock_tags_dialog.dart';
-import 'stock_variants_editor.dart';
 
 /// Reads the registry again, from its first page: the list and the item's page show what was saved.
 void _reloadStockRegistry(WidgetRef ref) =>
@@ -42,7 +40,6 @@ enum StockItemActionKind {
   home,
   group,
   tags,
-  settings,
   variants,
   suppliers,
 }
@@ -58,7 +55,6 @@ ValueKey<String> stockItemActionKey(
   StockItemActionKind.home => ValueKey('stock-home-${row.key}'),
   StockItemActionKind.group => ValueKey('stock-item-group-${row.itemId}'),
   StockItemActionKind.tags => ValueKey('stock-tags-${row.itemId}'),
-  StockItemActionKind.settings => ValueKey('stock-edit-item-${row.itemId}'),
   StockItemActionKind.variants => ValueKey('stock-edit-variants-${row.itemId}'),
   StockItemActionKind.suppliers => ValueKey(
     'stock-edit-mappings-${row.itemId}',
@@ -191,10 +187,6 @@ class StockItemActions {
           word: l10n.stockTagsOpen,
           label: l10n.stockTagsOpen,
         ), () => editTags(row)),
-      action(StockItemActionKind.settings, Icons.tune, (
-        word: l10n.settingsTitle,
-        label: l10n.stockSettingsTitle,
-      ), () => editSettings(row)),
       action(StockItemActionKind.variants, Icons.style_outlined, (
         word: l10n.stockItemSectionVariants,
         label: l10n.stockItemSectionVariants,
@@ -243,25 +235,6 @@ class StockItemActions {
           ref.read(stockPlaceConfigsProvider(workspaceId)).value ??
           const <StockPlaceConfig>[], // empty-ok: a choice
       separator: ref.read(stockAddressSeparatorProvider),
-    );
-    if (saved && context.mounted) _reloadStockRegistry(ref);
-  }
-
-  /// The units, codes and tracking of the item.
-  Future<void> editSettings(StockRegistryRow row) async {
-    final saved = await showStockItemEditor(
-      context,
-      ref.read(stockConfigCommandsProvider),
-      workspaceId: workspaceId,
-      itemId: row.itemId,
-      itemName: nameOf(row),
-      options: (
-        lots: ref
-            .read(enabledFeaturesSyncProvider)
-            .contains(WorkspaceFeature.stockLots),
-        keep: false,
-        groups: itemGroupsIfOn(ref),
-      ),
     );
     if (saved && context.mounted) _reloadStockRegistry(ref);
   }

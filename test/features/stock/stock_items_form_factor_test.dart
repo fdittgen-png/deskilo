@@ -267,7 +267,6 @@ void main() {
                 'stock-home-i-Wine',
                 'stock-item-group-i-Wine',
                 'stock-tags-i-Wine',
-                'stock-edit-item-i-Wine',
                 'stock-edit-variants-i-Wine',
                 'stock-edit-mappings-i-Wine',
               ]) {
@@ -397,7 +396,6 @@ void main() {
                 'stock-home-i-Wine',
                 'stock-item-group-i-Wine',
                 'stock-tags-i-Wine',
-                'stock-edit-item-i-Wine',
                 'stock-edit-variants-i-Wine',
                 'stock-edit-mappings-i-Wine',
                 'stock-items-open',
@@ -440,7 +438,6 @@ void main() {
               for (final key in [
                 'stock-item-edit-i-Wine',
                 'stock-home-i-Wine',
-                'stock-edit-item-i-Wine',
               ]) {
                 expect(_enabled(tester, _tool(key)), isFalse, reason: key);
               }

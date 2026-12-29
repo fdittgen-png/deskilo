@@ -91023,15 +91023,6 @@
   "@stockEditInventoryUnitChoice": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditItemTitle": "Stock settings of {item}",
-  "@stockEditItemTitle": {
-    "placeholders": {
-      "item": {
-        "type": "String"
-      }
-    },
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditNoRight": "Your role may look at the stock but not change it.",
   "@stockEditNoRight": {
     "description": "#4169 the stock editors: a label or message"
@@ -91068,10 +91059,6 @@
   "@stockEditStale": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditStockable": "Kept in stock",
-  "@stockEditStockable": {
-    "description": "#4169 the stock editors: a label or message"
-  },
   "stockEditTracking": "Tracking",
   "@stockEditTracking": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
@@ -91088,22 +91075,9 @@
   "@stockEditTrackingNone": {
     "description": "#4169 the stock editors: a label of the lots and expiry tracking"
   },
-  "stockEditUnitGroup": "Group: {unit}",
-  "@stockEditUnitGroup": {
-    "description": "#4546 the empty unit picker of an item of a group: the group's unit",
-    "placeholders": {
-      "unit": {
-        "type": "String"
-      }
-    }
-  },
   "stockEditUnitName": "Package unit",
   "@stockEditUnitName": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUnitNone": "None: the unit of the stock",
-  "@stockEditUnitNone": {
-    "description": "The words of an empty unit picker for an item with no group unit: the item then follows the unit of its stock"
   },
   "stockEditUnitPrice": "Price of one",
   "@stockEditUnitPrice": {
@@ -91117,17 +91091,9 @@
   "@stockEditUnitsHint": {
     "description": "#4169 the stock editors: a label or message"
   },
-  "stockEditUnitsNotSaved": "The item was saved, but its units were not changed.",
-  "@stockEditUnitsNotSaved": {
-    "description": "The settings of a stock item were saved, and the change of its units that follows was refused for a reason the app does not know. Followed by the sentence that the cause is not known."
-  },
   "stockEditUnitsTitle": "Package units",
   "@stockEditUnitsTitle": {
     "description": "#4169 the stock editors: a label or message"
-  },
-  "stockEditUseGroupUnit": "Use the group's",
-  "@stockEditUseGroupUnit": {
-    "description": "The button under a unit the item states itself, in its stock editor: gives the unit back to the item's group"
   },
   "stockEmpty": "Nothing is in stock yet.",
   "@stockEmpty": {
@@ -91342,10 +91308,6 @@
   },
   "stockItemEditHome": "Change home place",
   "@stockItemEditHome": {
-    "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
-  },
-  "stockItemEditSettings": "Edit units, codes and tracking",
-  "@stockItemEditSettings": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
   },
   "stockItemEditSuppliers": "Edit supplier items",
@@ -91625,10 +91587,6 @@
   "stockItemSeeWhere": "See every place",
   "@stockItemSeeWhere": {
     "description": "#4480 the page of one stock item: a line or a message"
-  },
-  "stockItemSellInDetails": "Switch it on in the details of the item, where its price is asked for.",
-  "@stockItemSellInDetails": {
-    "description": "Under the switch \"I sell this\" in the stock settings of an item that is not sold: it is switched on in the form that asks for the price"
   },
   "stockItemTrackingStays": "Stock has moved since {date}, so the tracking stays.",
   "@stockItemTrackingStays": {

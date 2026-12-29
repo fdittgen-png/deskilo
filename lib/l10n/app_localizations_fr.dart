@@ -70306,11 +70306,6 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEditInventoryUnitChoice => 'Unité de stock';
 
   @override
-  String stockEditItemTitle(String item) {
-    return 'Réglages du stock de $item';
-  }
-
-  @override
   String get stockEditNoRight =>
       'Votre rôle peut consulter le stock mais pas le modifier.';
 
@@ -70340,9 +70335,6 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ceci a changé depuis son ouverture. Fermez-le et rouvrez-le.';
 
   @override
-  String get stockEditStockable => 'Tenu en stock';
-
-  @override
   String get stockEditTracking => 'Suivi';
 
   @override
@@ -70355,15 +70347,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockEditTrackingNone => 'Sans suivi';
 
   @override
-  String stockEditUnitGroup(String unit) {
-    return 'Groupe : $unit';
-  }
-
-  @override
   String get stockEditUnitName => 'Unité de conditionnement';
-
-  @override
-  String get stockEditUnitNone => 'Aucune : l\'unité du stock';
 
   @override
   String get stockEditUnitPrice => 'Prix d\'un';
@@ -70377,14 +70361,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Un conditionnement contient un nombre d’unités de stock ; un tiers de litre est 1 divisé par 3.';
 
   @override
-  String get stockEditUnitsNotSaved =>
-      'L\'article a été enregistré, mais ses unités n\'ont pas été modifiées.';
-
-  @override
   String get stockEditUnitsTitle => 'Unités de conditionnement';
-
-  @override
-  String get stockEditUseGroupUnit => 'Reprendre celle du groupe';
 
   @override
   String get stockEmpty => 'Rien n’est encore en stock.';
@@ -70538,10 +70515,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemEditHome => 'Changer l’emplacement de rangement';
-
-  @override
-  String get stockItemEditSettings =>
-      'Modifier les unités, les codes et le suivi';
 
   @override
   String get stockItemEditSuppliers => 'Modifier les articles fournisseur';
@@ -70731,10 +70704,6 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockItemSeeWhere => 'Voir tous les emplacements';
-
-  @override
-  String get stockItemSellInDetails =>
-      'Activez-le dans les détails de l’article, où le prix est demandé.';
 
   @override
   String stockItemTrackingStays(String date) {

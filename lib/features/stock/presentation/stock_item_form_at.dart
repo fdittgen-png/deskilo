@@ -3,12 +3,13 @@
 // Where the form for goods opens: "Change" on an item's page names a place, and the form shows it with the focus on it.
 import 'package:flutter/material.dart';
 
-/// The places of the form an item's page leads to: one for each use, and the group.
-enum StockItemFormPlace { sell, buy, group, keep, lots, packs, variants, components }
+/// The places of the form an item's page leads to: one for each use, and the group. [startKeeping] is the place of [keep] for
+/// a service that becomes an item of the stock: that use is switched on as the form opens.
+enum StockItemFormPlace { sell, buy, group, keep, startKeeping, lots, packs, variants, components }
 
 /// The place one form opens at. It is gone to once: a use switched off and on later does not take the focus again.
 class StockItemOpening {
-  StockItemOpening(this._place);
+  StockItemOpening(StockItemFormPlace? place) : _place = place == StockItemFormPlace.startKeeping ? StockItemFormPlace.keep : place;
 
   StockItemFormPlace? _place;
 
