@@ -1014,6 +1014,24 @@ class FakeCustomerOrderRepository implements CustomerOrderRepository {
         null => (closed: false, cancelled: false),
       };
 
+  /// The number of the order [orderId] when its rest is closed; null for every other order.
+  String? closedNumber(String workspaceId, String orderId) => switch (_of(workspaceId).byId(orderId)) {
+    final o? when o.closed != null => o.reference ?? '',
+    _ => null,
+  };
+
+  /// Opens the closed order [orderId] again, because the credit note [creditNumber] was cancelled, and answers its number with
+  /// the reason it had been closed for. The revision its closing wrote stays in force, so only what came back is open and not
+  /// the rest that was closed; its history keeps the closing beside this.
+  Future<({String number, String reason})> openAgain(String workspaceId, String orderId, String creditNumber) async {
+    final o = _find(workspaceId, orderId);
+    final reason = o.closed?.reason ?? '';
+    o.closed = null;
+    _story.note(o.id, OrderEventKind.reopened, invoiceNumber: creditNumber, by: actor?.call());
+    await onChanged?.call(workspaceId, orderId, '');
+    return (number: o.reference ?? '', reason: reason);
+  }
+
   /// Cancels [o] with its [reason]; only a confirmed one is.
   void _cancel(DemoOrderRow o, String reason) {
     if (o.status != OrderStatus.confirmed) throw const OrderRefusal(OrderRefusalKind.state);

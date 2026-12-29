@@ -232,8 +232,11 @@ class BillComparison {
 }) {
   if (l.advance) return (line: null, quantity: l.quantity, why: LineMatchSkip.advance);
   final text = l.description.trim().toLowerCase();
+  final ofItem = lines.where((o) => l.serviceId != null && o.serviceId == l.serviceId);
+  // two variants of one item are two lines of an order: the words of the bill tell which one it charges
   final line =
-      lines.where((o) => l.serviceId != null && o.serviceId == l.serviceId).firstOrNull ??
+      ofItem.where((o) => o.text.trim().toLowerCase() == text).firstOrNull ??
+      ofItem.firstOrNull ??
       lines.where((o) => l.serviceId == null && o.serviceId == null && text.isNotEmpty && o.description.trim().toLowerCase() == text).firstOrNull;
   if (line == null) return (line: null, quantity: l.quantity, why: LineMatchSkip.notOnOrder);
   if (l.unit.isEmpty || line.unit.isEmpty || l.unit == line.unit) return (line: line, quantity: l.quantity, why: null);
@@ -328,7 +331,7 @@ PurchaseLineDraft _billLine(PurchaseOrderLine l, double quantity, int netCents, 
     grossCents: netCents + tax,
     percent: l.vatRatePercent ?? 0,
     deductiblePct: use.deductiblePct,
-    description: l.description,
+    description: l.text,
     recognitionKind: use.purpose.wire,
   ).withPrintedTax(tax, deductiblePct: use.deductiblePct).charging(
     isService: use.isService,

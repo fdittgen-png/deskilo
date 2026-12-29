@@ -143,6 +143,7 @@ final Map<String, ProviderBase<AsyncValue<Object?>>> _followers = {
 /// Those asked for with a key that names the business or the one file: the
 /// answer under the key of ws-a is never shown for ws-b.
 const _keyed = {
+  'businessMovedProvider': 'the id of the business',
   'memberAvatarProvider': 'the path of the photo',
   'planImageProvider': 'the id of the image',
   'sessionPlanDraftProvider': 'the id of the business',

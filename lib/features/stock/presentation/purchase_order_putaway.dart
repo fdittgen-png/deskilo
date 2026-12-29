@@ -47,10 +47,24 @@ class PutAwayDraft {
               // the order's price is a cost only in the business's own currency; in another one nobody has said the rate
               cost: order.currency == context.currency ? PutAwayCostChoice.order : PutAwayCostChoice.unknown),
       ] {
+    for (final p in parts) {
+      p.variant = _receivedAs(p.line.lineNo);
+    }
     also = followsDelivery && parts.isNotEmpty && context.places.isNotEmpty;
     asksPlace = parts.any((p) => placeOf(p) == null);
     opened = {for (final p in parts) if (_asksMore(p)) p.line.lineNo};
   }
+
+  /// Line [lineNo] of the order; null where the order has none with that number.
+  PurchaseOrderLine? _ordered(int lineNo) => order.lines.where((l) => l.lineNo == lineNo).firstOrNull;
+
+  /// What the ordered variant of line [lineNo] is called; empty where the order leaves it open.
+  String orderedVariant(int lineNo) => _ordered(lineNo)?.variant ?? '';
+
+  /// The variant line [lineNo] starts with: the ordered one; null where the order leaves it open or it is out of use, because goods
+  /// are received as a variant in use. Then the person is asked.
+  String? _receivedAs(int lineNo) =>
+      context.variants[lineNo]?.where((v) => v.id == _ordered(lineNo)?.variantId).firstOrNull?.id;
 
   /// The place chosen for the whole delivery; null: each line goes where it belongs.
   String? _chosenPlace;

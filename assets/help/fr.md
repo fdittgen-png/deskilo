@@ -3118,6 +3118,7 @@ Les marchandises d’une commande sont arrivées ; vous voulez dire ce qui est a
 - Une commande dans une autre devise n’a pas de coût connu : saisissez le total dans votre devise, ou laissez-le.
 - Si la connexion se coupe pendant l’enregistrement, le formulaire dit que la livraison est peut-être enregistrée. Touchez **Vérifier** : la commande est relue.
 - La page de la commande montre chaque article une fois : ce qui est commandé, reçu, refusé et en stock, son prix et son total hors TVA, ou taxe comprise si l’entreprise n’est pas assujettie à la TVA. Touchez la quantité en stock pour voir où sont allées les marchandises.
+- **La variante commandée.** Si un article existe en plusieurs couleurs ou tailles, la ligne demande laquelle vous voulez ; la commande, sa page imprimée et la réception l’indiquent. À l’arrivée, le formulaire part de la variante commandée ; choisissez-en une autre si autre chose est arrivé, la commande ne change pas. Avec une entreprise liée, la variante est transmise : si le fournisseur en choisit une autre, votre accord est demandé, et s’il n’a pas de code pour la vôtre, il la choisit avant de confirmer.
 - Un brouillon n’a pas encore de numéro. Il indique le jour où il a été commencé, ses lignes et son total, pour distinguer deux brouillons.
 - Dès que des marchandises sont acceptées et qu’aucune facture ne nomme la commande, **Saisir la facture du fournisseur** ouvre la facture avec le fournisseur et la commande choisis.
 - Une facture enregistrée pour la commande figure sur sa page avec son numéro, son état et son montant, tout comme un avoir. Touchez-la pour l’ouvrir ; **Retour** ramène à la commande. Une facture retirée n’est pas nommée.
@@ -4147,6 +4148,13 @@ Vous annulez une facture dont la marchandise est déjà partie. Vous dites où e
 - Si une annulation doit être approuvée, la personne qui l'approuve lit pour combien de lignes la marchandise est revenue et pour combien elle est encore chez le client.
 - Vous avez répondu **Est revenue** par erreur ? Corrigez ce retour dans **Stock → Mouvements** : la marchandise est alors de nouveau chez le client et figure dans la liste. **Voir la liste** vous y mène.
 - **Facturer à nouveau** demande le droit d'émettre des factures. **Reçu en retour** demande le droit de déplacer du stock et la fonction *Retours et corrections*.
+
+**Un avoir.** Vous annulez un avoir dont la marchandise se trouve dans votre stock. La même question se pose pour chaque ligne, avec le lieu où se trouve la marchandise :
+
+- **Reste ici** : rien ne bouge. Ce qui est parti avec une livraison peut être renvoyé ou faire l’objet d’un nouvel avoir ; le reste ne peut faire l’objet que d’un nouvel avoir, et la fenêtre l’indique.
+- **Est repartie** : la marchandise est transférée de ce lieu vers le client. Si elle ne s’y trouve plus, rien n’est annulé, et le message nomme la marchandise et le lieu.
+
+Si la commande de cette marchandise est soldée, la fenêtre la nomme : **Reste ici** la rouvre. Son historique montre la clôture et la réouverture.
 
 **Voir aussi:** [Des biens sur une facture](help:user.money.invoices.goods) · [Retours, corrections et comptages](help:user.money.stock.reversals) · [La page d'un client et son relevé](help:user.invoicing.customer)
 
@@ -7275,6 +7283,18 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 - Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
 
 **Voir aussi :** [Qui fait quoi](help:setup.owner.move)
+
+### Quand votre établissement a déménagé
+
+**Public:** Tout le monde
+
+Un établissement peut déménager vers un autre serveur DesKilo. Si vous l’ouvrez ensuite ici, une page vous dit d’abord où il est désormais et depuis quand. Plus rien ne peut être modifié ici ; ce que vous voyez est l’état de ce jour-là.
+
+1. Appuyez sur **Copier l’adresse** et connectez-vous au nouveau serveur avec elle.
+2. Appuyez sur **Obtenir mes données** pour télécharger ce qui est enregistré ici à votre sujet.
+3. Appuyez sur **Voir l’établissement tel qu’il était** pour le consulter. Vous pouvez lire, pas modifier.
+
+Le propriétaire y trouve aussi l’accès à la page du déménagement.
 
 ### Page publique de l'espace
 

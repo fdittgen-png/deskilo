@@ -1,0 +1,45 @@
+{
+  "businessMovedTitle": "This business has moved",
+  "@businessMovedTitle": {
+    "description": "The title of the page a member meets first when the business has moved to another server."
+  },
+  "businessMovedTo": "This business is now at {name}, {address}, since {date}.",
+  "@businessMovedTo": {
+    "description": "Where the business is now: the name and the address of the new server, and the day it moved.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "businessMovedMeans": "Nothing can be changed here any more. What you see here is the state of that day.",
+  "@businessMovedMeans": {
+    "description": "What the move means for a member, in two sentences."
+  },
+  "businessMovedSignIn": "To go on with the business, sign in on the new server with its address.",
+  "@businessMovedSignIn": {
+    "description": "How a member goes on: there is no button that opens the new server yet."
+  },
+  "businessMovedCopy": "Copy the address",
+  "@businessMovedCopy": {
+    "description": "The button that copies the address of the new server."
+  },
+  "businessMovedData": "Get my data",
+  "@businessMovedData": {
+    "description": "The button that opens the page on which a person downloads their own data."
+  },
+  "businessMovedLook": "See the business as it was",
+  "@businessMovedLook": {
+    "description": "The button that goes on into the business that has moved; it can only be read."
+  },
+  "businessMovedNot": "This business has not moved.",
+  "@businessMovedNot": {
+    "description": "Shown on the page of a moved business when it is back on this server."
+  }
+}

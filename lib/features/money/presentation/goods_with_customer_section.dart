@@ -35,9 +35,12 @@ final _draftPage = PageSpec<Map<String, Object?>>(
 );
 
 /// How much of [goods] is out, in the reader's own way of writing numbers.
-String goodsAmount(BuildContext context, GoodsWithCustomer goods) {
-  final shown = appFormatOf(context).shownQuantity(ExactQuantity.parse(goods.quantity));
-  return goods.unit.isEmpty ? shown : '$shown ${goods.unit}';
+String goodsAmount(BuildContext context, GoodsWithCustomer goods) => amountOfGoods(context, goods.quantity, goods.unit);
+
+/// [quantity], exact decimal text, with its [unit] where it has one, as the person writes numbers.
+String amountOfGoods(BuildContext context, String quantity, String unit) {
+  final shown = appFormatOf(context).shownQuantity(ExactQuantity.parse(quantity));
+  return unit.isEmpty ? shown : '$shown $unit';
 }
 
 /// The goods [customerId] keeps of cancelled invoices, one entry for each line.

@@ -5,7 +5,7 @@
 -- The card is what anyone already reads (public_workspace_cards); the business's member list is never read. Asked by
 -- the issuer, in the app, while sales orders are on. Rolled back.
 begin;
-select plan(14);
+select plan(16);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00508910' || lpad(n::text, 4, '0'))::uuid;
@@ -130,6 +130,13 @@ select is((select array_agg(distinct k order by k)
   'a person of the card carries the name the card publishes and nothing else');
 select is(pg_temp.names(current_setting('s.c')), null, 'a revoked link adds nothing');
 select is(pg_temp.suggest(1, current_setting('s.d')), '[]', 'a customer with no contact and no link is suggested nobody');
+insert into public.businesses_at_rest (workspace_id, reason) values (pg_temp.u(102), 'moved_away');
+select is(pg_temp.names(current_setting('s.a')), 'contact:Yann Petit,contact:Zoe Martin',
+  'a business that has moved to another server adds nobody');
+delete from public.businesses_at_rest where workspace_id = pg_temp.u(102);
+select is(pg_temp.names(current_setting('s.a')),
+  'contact:Yann Petit,contact:Zoe Martin,card:Lena Berg,card:Omar Haddad',
+  'and adds them again when it is back');
 delete from public.public_workspace_cards where workspace_id = pg_temp.u(102);
 select is(pg_temp.names(current_setting('s.a')), 'contact:Yann Petit,contact:Zoe Martin',
   'a business whose card is withdrawn adds nobody');

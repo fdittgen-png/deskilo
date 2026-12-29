@@ -3118,6 +3118,7 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 - Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
 - Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
 - Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. oder, wenn das Unternehmen nicht für die Umsatzsteuer registriert ist, inklusive Steuer. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
+- **Die bestellte Variante.** Gibt es einen Artikel in mehreren Farben oder Größen, fragt die Zeile, welche Sie möchten. Die Bestellung, ihr Ausdruck und der Wareneingang nennen sie. Kommt die Ware an, beginnt das Formular mit der bestellten Variante; wählen Sie eine andere, wenn etwas anderes gekommen ist, die Bestellung bleibt, wie sie war. An ein verknüpftes Unternehmen geht die Variante mit: Wählt der Lieferant eine andere, werden Sie zuerst gefragt, und hat er für Ihre keinen Code, wählt er sie, bevor er bestätigt.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
 - Eine zur Bestellung erfasste Rechnung steht auf ihrer Seite mit Nummer, Status und Betrag, ebenso eine Gutschrift. Tippen Sie darauf, um sie zu öffnen; **Zurück** führt wieder zur Bestellung. Eine zurückgezogene Rechnung wird nicht genannt.
@@ -4147,6 +4148,13 @@ Sie stornieren eine Rechnung, deren Ware schon hinausgegangen ist. Sie sagen, wo
 - Muss eine Stornierung genehmigt werden, liest die Person, die sie genehmigt, von wie vielen Zeilen die Ware zurück ist und von wie vielen sie noch beim Kunden ist.
 - Haben Sie irrtümlich **Ist zurück** gesagt? Korrigieren Sie diese Rückgabe unter **Lager → Bewegungen**: Die Ware ist dann wieder beim Kunden und steht in der Liste. **Liste zeigen** führt Sie dorthin.
 - **Erneut berechnen** braucht das Recht, Rechnungen auszustellen. **Zurückerhalten** braucht das Recht, Ware zu bewegen, und die Funktion *Rückgaben und Korrekturen*.
+
+**Eine Gutschrift.** Sie stornieren eine Gutschrift, deren Ware in Ihrem Lager liegt. Dieselbe Frage steht bei jeder Zeile, mit dem Ort, an dem die Ware liegt:
+
+- **Bleibt hier**: Es bewegt sich nichts. Ware, die mit einer Lieferung abging, kann erneut versendet oder neu gutgeschrieben werden; andere kann nur neu gutgeschrieben werden, und der Dialog sagt es.
+- **Ging wieder hinaus**: Die Ware wird von diesem Ort zurück zum Kunden gebucht. Liegt sie nicht mehr dort, wird nichts storniert, und die Meldung nennt Ware und Ort.
+
+Ist der Auftrag dieser Ware abgeschlossen, nennt ihn der Dialog: **Bleibt hier** öffnet ihn wieder. Sein Verlauf zeigt das Abschließen und das Öffnen.
 
 **Siehe auch:** [Waren auf einer Rechnung](help:user.money.invoices.goods) · [Rückgaben, Korrekturen und Zählungen](help:user.money.stock.reversals) · [Die Seite eines Kunden und sein Kontoauszug](help:user.invoicing.customer)
 
@@ -7275,6 +7283,18 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 - Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
 
 **Siehe auch:** [Wer was tut](help:setup.owner.move)
+
+### Wenn Ihr Betrieb umgezogen ist
+
+**Zielgruppe:** Alle
+
+Ein Betrieb kann auf einen anderen DesKilo-Server umziehen. Öffnen Sie ihn danach hier, sagt Ihnen zuerst eine Seite, wo er jetzt ist und seit wann. Hier lässt sich nichts mehr ändern; was Sie sehen, ist der Stand dieses Tages.
+
+1. Drücken Sie **Adresse kopieren** und melden Sie sich damit auf dem neuen Server an.
+2. Drücken Sie **Meine Daten holen**, um herunterzuladen, was hier über Sie gespeichert ist.
+3. Drücken Sie **Den Betrieb ansehen, wie er war**, um ihn anzusehen. Sie können lesen, nicht ändern.
+
+Der Inhaber findet dort auch den Weg zu **Umzug auf einen anderen Server**.
 
 ### Öffentliche Workspace-Seite
 

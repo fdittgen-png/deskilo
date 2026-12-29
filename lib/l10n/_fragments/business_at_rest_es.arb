@@ -62,5 +62,14 @@
   "refusalMoveOtherBusiness": "Este lugar se preparó para otra empresa.",
   "refusalMoveSameServer": "Este lugar está en este mismo servidor.",
   "refusalMovePlaceTaken": "Este lugar está ocupado o ya se usó. Pida uno nuevo al operador del nuevo servidor.",
-  "refusalMoveReleased": "Este servidor ya ha dejado marchar la empresa."
+  "refusalMoveReleased": "Este servidor ya ha dejado marchar la empresa.",
+  "refusalMoveCodeUnknown": "Aquí nadie espera con este código. Vuelva a leerlo en el servidor anterior.",
+  "refusalMoveCodeUsed": "Este código se usó el {day}. Si no fue usted, avise al propietario de la empresa.",
+  "refusalMoveCodeTaken": "Otra cuenta ocupó su lugar el {day}. Avise al propietario de la empresa.",
+  "refusalMoveCodeMember": "Esta cuenta ya es miembro de la empresa. Inicie sesión con la cuenta a la que pertenece el código.",
+  "refusalMoveCodeRests": "La empresa no trabaja aquí en este momento. Inténtelo más tarde.",
+  "refusalMoveCodeTries": "Demasiados códigos incorrectos. Espere una hora y vuelva a intentarlo.",
+  "refusalMoveNoCode": "Aquí no hay ningún código para usted: la empresa no se ha trasladado, o lo hizo sin código. Pregunte al propietario.",
+  "refusalMovePaused": "Su membresía está en pausa, por eso no hay código para usted. Pregunte al propietario de la empresa.",
+  "refusalMoveGone": "La empresa ya no admite esta membresía. Pregunte al propietario."
 }

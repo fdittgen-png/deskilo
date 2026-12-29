@@ -10966,6 +10966,34 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.';
 
   @override
+  String get businessMovedCopy => 'Copia l’indirizzo';
+
+  @override
+  String get businessMovedData => 'Ottieni i miei dati';
+
+  @override
+  String get businessMovedLook => 'Vedi l’attività com’era';
+
+  @override
+  String get businessMovedMeans =>
+      'Qui non si può più modificare nulla. Ciò che vede qui è lo stato di quel giorno.';
+
+  @override
+  String get businessMovedNot => 'Questa attività non si è trasferita.';
+
+  @override
+  String get businessMovedSignIn =>
+      'Per continuare con l’attività, acceda al nuovo server con il suo indirizzo.';
+
+  @override
+  String get businessMovedTitle => 'Questa attività si è trasferita';
+
+  @override
+  String businessMovedTo(String name, String address, String date) {
+    return 'Questa attività è ora presso $name, $address, dal $date.';
+  }
+
+  @override
   String get businessRestAlready => 'Questa azienda è già a riposo.';
 
   @override
@@ -15014,6 +15042,43 @@ class AppLocalizationsIt extends AppLocalizations {
   String creditStoryToPayBack(String amount) {
     return '$amount da rimborsare';
   }
+
+  @override
+  String creditVoidConfirm(String number) {
+    return 'Segnare la nota di credito $number come errata? L\'operazione è irreversibile.';
+  }
+
+  @override
+  String get creditVoidGoodsAgain =>
+      'Ciò che resta qui può essere rispedito o inserito in una nuova nota di credito.';
+
+  @override
+  String get creditVoidGoodsCreditOnly =>
+      'Può solo essere inserita in una nuova nota di credito.';
+
+  @override
+  String get creditVoidGoodsGone => 'È uscita di nuovo';
+
+  @override
+  String get creditVoidGoodsHere => 'Resta qui';
+
+  @override
+  String creditVoidGoodsNotThere(String goods, String place) {
+    return 'Non è più in $place: $goods. Non è stato annullato nulla.';
+  }
+
+  @override
+  String creditVoidGoodsOrderClosed(String number) {
+    return 'L’ordine $number è chiuso. «Resta qui» lo riapre.';
+  }
+
+  @override
+  String creditVoidGoodsPlace(String place) {
+    return 'Luogo: $place';
+  }
+
+  @override
+  String get creditVoided => 'Nota di credito contrassegnata come errata.';
 
   @override
   String get customerAddressAdd => 'Nuovo indirizzo';
@@ -20605,6 +20670,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get eventOpenSource => 'Apri il documento di acquisto';
 
   @override
+  String eventOrderOpenAgain(String number) {
+    return 'L’ordine $number è di nuovo aperto';
+  }
+
+  @override
   String get eventOutcomeApplied => 'Fatto';
 
   @override
@@ -21230,6 +21300,28 @@ class AppLocalizationsIt extends AppLocalizations {
       locale: localeName,
       other: 'Merce di $lines righe: tornata',
       one: 'Merce di una riga: tornata',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsGone(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Merce di $lines righe: è uscita di nuovo',
+      one: 'Merce di una riga: è uscita di nuovo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsHere(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Merce di $lines righe: resta qui',
+      one: 'Merce di una riga: resta qui',
     );
     return '$_temp0';
   }
@@ -42551,6 +42643,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get orderEventOther => 'Modificato';
 
   @override
+  String get orderEventReopened => 'Resto di nuovo aperto';
+
+  @override
+  String orderEventReopenedBy(String number) {
+    return 'Resto di nuovo aperto: nota di credito $number annullata';
+  }
+
+  @override
   String get orderEventTracked =>
       'Corriere o codice di tracciamento di una consegna aggiornato';
 
@@ -50630,6 +50730,20 @@ class AppLocalizationsIt extends AppLocalizations {
   String get purchaseOrderUnitPrice => 'Prezzo unitario IVA esclusa';
 
   @override
+  String get purchaseOrderVariantGone => 'Questa variante non è più in uso.';
+
+  @override
+  String get purchaseOrderVariantLater =>
+      'Se resta aperta, la variante viene chiesta al ricevimento della merce.';
+
+  @override
+  String get purchaseOrderVariantOpen => 'Non ancora scelta';
+
+  @override
+  String get purchaseOrderVariantUnknown =>
+      'Questa variante non è dell’articolo o non è più in uso. Ne scelga un’altra.';
+
+  @override
   String get purchaseOrderVatRate => 'Aliquota IVA (%)';
 
   @override
@@ -54005,12 +54119,50 @@ class AppLocalizationsIt extends AppLocalizations {
       'La valuta e il paese sono fissati non appena lo spazio ha emesso un documento o registrato denaro. Non è stato salvato nulla.';
 
   @override
+  String get refusalMoveCodeMember =>
+      'Questo account è già membro dell’azienda. Acceda con l’account a cui appartiene il codice.';
+
+  @override
+  String get refusalMoveCodeRests =>
+      'L’azienda al momento non lavora qui. Riprovi più tardi.';
+
+  @override
+  String refusalMoveCodeTaken(String day) {
+    return 'Un altro account ha preso il Suo posto il $day. Avvisi il titolare dell’azienda.';
+  }
+
+  @override
+  String get refusalMoveCodeTries =>
+      'Troppi codici errati. Attenda un’ora, poi riprovi.';
+
+  @override
+  String get refusalMoveCodeUnknown =>
+      'Qui nessuno attende con questo codice. Lo rilegga sul vecchio server.';
+
+  @override
+  String refusalMoveCodeUsed(String day) {
+    return 'Questo codice è stato usato il $day. Se non è stato Lei, avvisi il titolare dell’azienda.';
+  }
+
+  @override
+  String get refusalMoveGone =>
+      'L’azienda non ammette più questa iscrizione. Chieda al titolare.';
+
+  @override
+  String get refusalMoveNoCode =>
+      'Qui non c’è un codice per Lei: l’azienda non si è trasferita, o lo ha fatto senza codice. Chieda al titolare.';
+
+  @override
   String get refusalMoveNotOwner =>
       'Solo il proprietario decide dove va l’azienda.';
 
   @override
   String get refusalMoveOtherBusiness =>
       'Questo posto è stato preparato per un’altra azienda.';
+
+  @override
+  String get refusalMovePaused =>
+      'La Sua iscrizione è in pausa, quindi non c’è un codice per Lei. Chieda al titolare dell’azienda.';
 
   @override
   String get refusalMovePlaceTaken =>
@@ -59197,7 +59349,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata';
+      'inventario, giacenza, prodotti, armadio, ripostiglio, consegnato non fatturato, merce ancora dal cliente, ricevuto indietro, merce di una fattura annullata, merce di una nota di credito annullata, riaprire un ordine';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -71111,6 +71263,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'Non resta nulla da collocare.';
+
+  @override
+  String stockPutAwayOrdered(String variant) {
+    return 'Ordinato: $variant';
+  }
 
   @override
   String get stockPutAwayOwnPlaces => 'Ogni articolo al suo posto';

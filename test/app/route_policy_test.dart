@@ -9,6 +9,7 @@
 import 'package:deskilo/app/route_policy.dart';
 import 'package:deskilo/core/instance/app_compatibility.dart';
 import 'package:deskilo/core/instance/schema_compatibility.dart';
+import 'package:deskilo/features/mcp/providers/business_moved_providers.dart' show MovedFact;
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -18,6 +19,7 @@ const out = RouteFacts(auth: AuthFact.signedOut);
 const member = RouteFacts(auth: AuthFact.signedIn);
 const zero = RouteFacts(auth: AuthFact.signedIn, workspaces: WorkspacesFact.none);
 const noSpace = RouteFacts(auth: AuthFact.signedIn, space: SpaceFact.none);
+const movedAway = RouteFacts(auth: AuthFact.signedIn, moved: MovedFact.pageFirst);
 const pendingA = RouteFacts(auth: AuthFact.signedIn, membership: MembershipFact.pending);
 const unconsented = RouteFacts(auth: AuthFact.signedIn, privacy: PrivacyFact.notAccepted);
 const profileDown = RouteFacts(auth: AuthFact.signedIn, privacy: PrivacyFact.unavailable);
@@ -121,6 +123,16 @@ final rows = <Row>[
   stay('pending: the help stays open', '/help', pendingA),
   stay('pending: the account pages stay open', '/profiles', pendingA),
   stay('pending: switching identity stays open', '/linked-accounts', pendingA),
+  // a business that has moved to another server
+  go('moved: its page comes before anything of the business', '/money', movedAway, '/moved', RouteReason.businessMoved),
+  stay('moved: its page stays', '/moved', movedAway),
+  stay('moved: the page of the move stays open for its owner', '/settings/business-move', movedAway),
+  stay('moved: the data of the person stays open', '/me/data', movedAway),
+  stay('moved: the account pages stay open', '/profiles', movedAway),
+  go('moved: whoever still waits reads it too', '/pending', const RouteFacts(auth: AuthFact.signedIn, membership: MembershipFact.pending, moved: MovedFact.pageFirst), '/moved', RouteReason.businessMoved),
+  stay('moved and looked into: the business opens', '/money', const RouteFacts(auth: AuthFact.signedIn, moved: MovedFact.lookedInto)),
+  go('not moved, at rest or not: the page of a move bounces home', '/moved', const RouteFacts(auth: AuthFact.signedIn, moved: MovedFact.here), '/reserve', RouteReason.notMoved),
+  stay('not known yet: nobody is sent anywhere', '/money', const RouteFacts(auth: AuthFact.signedIn)),
   go('active in B: the waiting room bounces home', '/pending', member, '/reserve', RouteReason.notPending),
   stay('no membership row: nothing moves', '/reserve', const RouteFacts(auth: AuthFact.signedIn, membership: MembershipFact.none)),
   // #1823 — a space is entered, never assumed

@@ -3118,6 +3118,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
 - The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT, or including the tax in a business that is not registered for VAT. Tap the quantity in stock to see where the goods went.
+- **The variant you order.** If an item comes in several colours or sizes, the line asks which one you want, and the order, its printed page and the receipt say it. When the goods arrive, the form starts with the ordered variant; choose another one if something else came, and the order stays as it was. With a linked business the variant goes along: if the supplier picks another one, you are asked first, and what the supplier has no code for the supplier chooses before it confirms.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
 - A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
@@ -4147,6 +4148,13 @@ You cancel an invoice whose goods have already left. You say where they are, and
 - If a cancellation has to be approved, whoever approves it reads how many lines are back and how many are still with the customer.
 - Did you say **Are back** by mistake? Correct that return in **Stock → Movements**: the goods are then with the customer again and stand in the list. **Show the list** takes you there.
 - **Invoice again** needs the right to issue invoices. **Received back** needs the right to move stock and the feature *Returns and corrections*.
+
+**A credit note.** You cancel a credit note whose goods lie in your stock. The same question stands for each line, with the place the goods lie at:
+
+- **Stay here**: nothing moves. Goods that left on a delivery can be sent again or credited anew; others can only be credited anew, and the dialog says so.
+- **Went out again**: the goods are booked from that place back to the customer. If they no longer lie there, nothing is cancelled, and the message names the goods and the place.
+
+If the order of these goods is closed, the dialog names it: **Stay here** opens it again. Its history shows the closing and the opening.
 
 **See also:** [Goods on an invoice](help:user.money.invoices.goods) · [Returns, corrections and counts](help:user.money.stock.reversals) · [A customer's page and statement](help:user.invoicing.customer)
 
@@ -7275,6 +7283,18 @@ You let your business move to another DesKilo server from the settings of the bu
 - The code opens the copy once. The app shows it on this page only and keeps it nowhere on your device.
 
 **See also:** [Who does what](help:setup.owner.move)
+
+### When your business has moved
+
+**Audience:** Everyone
+
+A business can move to another DesKilo server. When you open it here afterwards, a page tells you first where it is now and since when. Nothing can be changed here any more; what you see is the state of that day.
+
+1. Press **Copy the address** and sign in on the new server with it.
+2. Press **Get my data** to download what is stored about you here.
+3. Press **See the business as it was** to look at it. You can read, not change.
+
+The owner also finds the way to **Move to another server** there.
 
 ### Public workspace page
 

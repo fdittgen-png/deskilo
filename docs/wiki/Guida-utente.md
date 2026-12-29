@@ -3259,6 +3259,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
 - Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
 - La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA, o imposte incluse se l’azienda non è registrata ai fini IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
+- **La variante ordinata.** Se un articolo esiste in più colori o taglie, la riga chiede quale si vuole; l’ordine, la sua pagina stampata e il ricevimento la indicano. All’arrivo della merce il modulo parte dalla variante ordinata; se è arrivato altro se ne sceglie un’altra e l’ordine resta com’era. Con un’azienda collegata la variante viene trasmessa: se il fornitore ne sceglie un’altra, prima viene chiesto il consenso, e se non ha un codice per quella ordinata la sceglie prima di confermare.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
 - Una fattura registrata per l’ordine sta nella sua pagina con numero, stato e importo, e così una nota di credito. La tocchi per aprirla; **Indietro** riporta all’ordine. Una fattura ritirata non viene nominata.
@@ -4330,6 +4331,13 @@ Annulla una fattura la cui merce è già uscita. Lei dice dove si trova, e nulla
 - Se un annullamento deve essere approvato, chi lo approva legge per quante righe la merce è tornata e per quante è ancora dal cliente.
 - Ha risposto **È tornata** per errore? Corregga quel reso in **Magazzino → Movimenti**: la merce è allora di nuovo dal cliente ed è nell'elenco. **Mostra l’elenco** lo apre.
 - **Fattura di nuovo** richiede il diritto di emettere fatture. **Ricevuto indietro** richiede il diritto di muovere il magazzino e la funzione *Resi e correzioni*.
+
+**Una nota di credito.** Lei annulla una nota di credito la cui merce si trova nel Suo magazzino. La stessa domanda compare per ogni riga, con il luogo in cui si trova la merce:
+
+- **Resta qui**: non si sposta nulla. Ciò che è uscito con una consegna può essere rispedito o inserito in una nuova nota di credito; il resto può solo essere inserito in una nuova nota di credito, e la finestra lo dice.
+- **È uscita di nuovo**: la merce passa da quel luogo al cliente. Se non è più lì, non viene annullato nulla, e il messaggio indica la merce e il luogo.
+
+Se l’ordine di questa merce è chiuso, la finestra lo nomina: **Resta qui** lo riapre. La sua cronologia mostra la chiusura e la riapertura.
 
 **Vedere anche:** [Beni su una fattura](#beni-su-una-fattura) · [Resi, correzioni e conteggi](#resi-correzioni-e-conteggi) · [La pagina di un cliente e il suo estratto conto](#la-pagina-di-un-cliente-e-il-suo-estratto-conto)
 
@@ -7613,6 +7621,19 @@ Dalle impostazioni della sua attività lei la lascia trasferire su un altro serv
 - Il codice apre la copia una sola volta. L’app lo mostra solo in questa pagina e non lo conserva sul suo dispositivo.
 
 **Vedi anche:** [Chi fa che cosa](Guida-di-avvio#trasferire-unattività-su-un-altro-server)
+
+<!-- anchor: user.workspace.moved -->
+### Quando la sua attività si è trasferita
+
+**Destinatari:** Tutti
+
+Un’attività può trasferirsi su un altro server DesKilo. Se poi la apre qui, una pagina le dice prima dove si trova ora e da quando. Qui non si può più modificare nulla; ciò che vede è lo stato di quel giorno.
+
+1. Prema **Copia l’indirizzo** e acceda con esso al nuovo server.
+2. Prema **Ottieni i miei dati** per scaricare ciò che è conservato qui su di lei.
+3. Prema **Vedi l’attività com’era** per consultarla. Può leggere, non modificare.
+
+Il titolare vi trova anche l’accesso alla pagina del trasferimento.
 
 <!-- anchor: user.workspace.settings.public-page -->
 ### Pagina pubblica dello spazio

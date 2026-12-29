@@ -255,7 +255,12 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
     final left = unit == lineUnit || unitFactor == null || lineFactor == null
         ? leftInLine
         : leftInLine.scaled(lineFactor.num * unitFactor.den, lineFactor.den * unitFactor.num, round: true).value ?? leftInLine;
-    final variants = item != null && (await _config.variants(workspaceId, item.itemId)).any((v) => v.active);
+    // the variant the order names stands where the put-away names none
+    final variant = a.variantId ?? line.variantId;
+    final variants =
+        item != null &&
+        variant == null &&
+        (await _config.variants(workspaceId, item.itemId)).any((v) => v.active);
     final (entered: qty, :inventory) = _ledger.core.putAwayPart(
       i,
       item: item,
@@ -270,7 +275,7 @@ class DemoStockReceivingCommands implements StockReceivingCommands {
       id: 'demo-alloc-$n',
       receiptLineId: '${receipt.id}:${a.lineNo}',
       itemId: item!.itemId,
-      variantId: a.variantId,
+      variantId: variant,
       lotId: 'demo-lot-$n',
       locationId: a.locationId,
       movementId: 'demo-movement-$n',

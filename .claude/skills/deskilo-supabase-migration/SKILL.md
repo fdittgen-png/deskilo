@@ -14,8 +14,8 @@ under "Testing rules".
 2. No SQL on the hosted dev project, ever. While writing, run `python3 ~/.claude/lane-tools/db.py 961 341` (your pgTAP
    numbers): a database of this machine answers in seconds (§3).
 3. It writes `contract.txt`, `policies.txt` and the function snapshots into the worktree: commit them, never edit them (§4).
-4. `dart run tool/build_instance.dart`; check `bundle.json` names every migration. `after_merge.sh` applies merged
-   migrations; an agent never applies one.
+4. Set `requiredSchemaVersion` to the newest migration of the branch; the build makes `bundle.json`, the repository keeps
+   only a placeholder. `after_merge.sh` applies merged migrations; an agent never applies one.
 
 Idioms and incidents: [reference.md](reference.md).
 
@@ -40,8 +40,8 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
 - Files are `supabase/migrations/NNNN_name.sql`; pgTAP files `supabase/tests/database/NN_name.sql`.
 - Work under a provisional number. At READY, N is the lowest free number: above the int tip's latest migration and
   every `refs/mig/*` on origin. Re-check the int tip immediately before the push, rename the file, its
-  `set_deskilo_schema_version(N)` and `requiredSchemaVersion` (`lib/core/instance/schema_compatibility.dart`), run
-  `build_instance`, then push `refs/mig/N`, `refs/migby/N/<branch>` and `refs/ready/<branch>` in ONE
+  `set_deskilo_schema_version(N)` and `requiredSchemaVersion` (`lib/core/instance/schema_compatibility.dart`),
+  then push `refs/mig/N`, `refs/migby/N/<branch>` and `refs/ready/<branch>` in ONE
   `git push --atomic` with create-only leases. Never a `refs/mig` in a wip push; never force.
 
 ## 2. The file
@@ -95,8 +95,15 @@ last release does after the change. Rules: AGENT_RULES, "Every migration ends wi
   file of a dropped function.
 - `docs/database/dictionary.json` drift only WARNS on a train (#2089);
   `CI · Dictionary refresh` regenerates it after the merge. Do not chase it.
-- After a rebase onto the int tip, run `dart run tool/build_instance.dart`
-  yourself (preflight did not) and check `bundle.json` names every migration.
+- After a conflict on `assets/instance/bundle.json` run `dart run tool/build_instance.dart`: it writes the placeholder again.
+- Lists that name every new thing, and that `rules.py` does not run; run the ones your change touches before the check:
+  a table or key column: `899_what_a_moving_business_takes.sql` (travels, waits, anew or stays) and
+  `workspace_export_coverage_test`; a country column: `889_country_values_audit.sql`; a route: `feature_off_table_test`,
+  `desk_guard_pages_test`; a provider that lives on: `business_switch_test`; a changed privacy text: a migration that publishes it.
+- Never open a new `security definer` function to `anon`: the server doctor alarms, and only the merge run shows it. Put what a
+  policy asks into a column instead.
+- After a change of the number alone, `python3 ~/.claude/lane-tools/number_only.py OLD_SHA NEW_SHA` says YES: then `db.py` and
+  `rules.py` are enough, no second whole check.
 - A migration that restates a ready-made template (`workspace_templates`, for a new function in `association_fr`) carries
   the text of `supabase/templates/<key>.json` as it is after every take-in of the int tip: the older text would undo what
   another branch repaired in it. `993_create_business.sql` finds an older floor plan; nothing finds the rest.

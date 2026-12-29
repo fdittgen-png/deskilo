@@ -28,6 +28,8 @@ declare
   v_rate_id uuid;
   v_project uuid := nullif(p_payload ->> 'project_id', '')::uuid;
   v_closed date;
+  v_was jsonb := '[]';
+  v_variant uuid;
 begin
   v_me := p_actor;
   if p_request_id is null or p_payload is null or jsonb_typeof(p_payload) <> 'object' then
@@ -90,6 +92,7 @@ begin
         note = left(coalesce(p_payload ->> 'note', ''), 1000), recipient_email = v_email
       where id = v_order.id
       returning * into v_order;
+    select coalesce(jsonb_agg(to_jsonb(l) order by l.line_no), '[]') into v_was from public.purchase_order_lines l where l.order_id = v_order.id;
     delete from public.purchase_order_lines where order_id = v_order.id;
   end if;
 
@@ -106,12 +109,23 @@ begin
     update public.purchase_orders set project_id = v_project where id = v_order.id;
   end if;
 
-  for e in select value from jsonb_array_elements(p_payload -> 'lines') loop
+  -- an app of before does not send the key: its lines keep the variant they had
+  for e in select value from jsonb_array_elements(public.purchase_lines_keep_variants(v_was, p_payload -> 'lines')) loop
     n := n + 1;
     v_item := nullif(e ->> 'service_id', '')::uuid;
     if v_item is not null and not exists (
          select 1 from public.services s where s.id = v_item and s.workspace_id = p_workspace_id) then
       perform public.refuse('DKG11', jsonb_build_object('field', format('lines[%s].service_id', n - 1), 'reason', 'unknown'), 'unknown item');
+    end if;
+    if not pg_input_is_valid(coalesce(e ->> 'variant_id', ''), 'uuid') and nullif(e ->> 'variant_id', '') is not null then
+      perform public.stock_config_refuse(format('lines[%s].variant_id', n - 1), 'variant_unknown');
+    end if;
+    v_variant := nullif(e ->> 'variant_id', '')::uuid;
+    -- a variant out of use is not ordered anew; the line that has it keeps it
+    if v_variant is not null and not exists (
+         select 1 from public.item_variants x where x.id = v_variant and x.item_id = v_item and x.workspace_id = p_workspace_id
+            and (x.active or exists (select 1 from jsonb_array_elements(v_was) w where w ->> 'variant_id' = x.id::text))) then
+      perform public.stock_config_refuse(format('lines[%s].variant_id', n - 1), 'variant_unknown');
     end if;
     v_desc := btrim(coalesce(e ->> 'description', ''));
     if v_desc = '' and v_item is not null then
@@ -148,9 +162,9 @@ begin
     end if;
     insert into public.purchase_order_lines
       (workspace_id, order_id, line_no, service_id, description, quantity, unit,
-       unit_price_cents, vat_rate_percent, vat_rate_id)
+       unit_price_cents, vat_rate_percent, vat_rate_id, variant_id)
     values (p_workspace_id, v_order.id, n, v_item, left(v_desc, 500), v_qty,
-            left(btrim(coalesce(e ->> 'unit', '')), 20), v_price, v_rate, v_rate_id);
+            left(btrim(coalesce(e ->> 'unit', '')), 20), v_price, v_rate, v_rate_id, v_variant);
   end loop;
 
   return public.purchase_request_end(p_workspace_id, p_request_id, 'order_save', v_digest,

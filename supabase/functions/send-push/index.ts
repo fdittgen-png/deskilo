@@ -44,6 +44,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     reservation_cancelled: "A reservation was removed by an admin.",
     reservation_changed: "One of your bookings was changed.",
     member_note: "You have a new message.",
+    business_moved: "A business you belong to has moved. Update the app and open it.",
     // #2216 -- someone named you in a group conversation.
     member_mention: "You were mentioned in a conversation.",
     // #726 -- automatic dunning: the subject member, nobody else.
@@ -77,6 +78,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     reservation_cancelled: "Une réservation a été retirée par un admin.",
     reservation_changed: "Une de vos réservations a été modifiée.",
     member_note: "Vous avez un nouveau message.",
+    business_moved: "Un établissement dont vous êtes membre a déménagé. Mettez l'application à jour et ouvrez-la.",
     member_mention: "Vous avez été mentionné dans une conversation.",
     invoice_reminder: "Un rappel de paiement vous attend.",
     invoice_issued: "Une nouvelle facture vous attend.",
@@ -101,6 +103,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     reservation_cancelled: "Eine Reservierung wurde von einem Admin entfernt.",
     reservation_changed: "Eine Ihrer Buchungen wurde geändert.",
     member_note: "Sie haben eine neue Nachricht.",
+    business_moved: "Ein Betrieb, zu dem Sie gehören, ist umgezogen. Aktualisieren Sie die App und öffnen Sie sie.",
     member_mention: "Sie wurden in einer Unterhaltung erwähnt.",
     invoice_reminder: "Eine Zahlungserinnerung wartet auf Sie.",
     invoice_issued: "Eine neue Rechnung wartet auf Sie.",
@@ -125,6 +128,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     reservation_cancelled: "Un admin eliminó una reserva.",
     reservation_changed: "Se ha cambiado una de sus reservas.",
     member_note: "Tiene un mensaje nuevo.",
+    business_moved: "Un negocio al que pertenece se ha mudado. Actualice la aplicación y ábrala.",
     member_mention: "Le han mencionado en una conversación.",
     invoice_reminder: "Tiene un recordatorio de pago.",
     invoice_issued: "Tiene una factura nueva.",
@@ -149,6 +153,7 @@ const BODIES: Record<Locale, Record<string, string>> = {
     reservation_cancelled: "Una prenotazione è stata rimossa da un admin.",
     reservation_changed: "Una delle sue prenotazioni è stata modificata.",
     member_note: "Ha un nuovo messaggio.",
+    business_moved: "Un'attività di cui fa parte si è trasferita. Aggiorni l'app e la apra.",
     member_mention: "È stato menzionato in una conversazione.",
     invoice_reminder: "La attende un promemoria di pagamento.",
     invoice_issued: "La attende una nuova fattura.",
@@ -616,8 +621,8 @@ async function deliver(
   }
   const sa = JSON.parse(saRaw);
 
-  const { event_id, note_id, session_delivery_id } = body ?? {};
-  if (!event_id && !note_id && !session_delivery_id) {
+  const { event_id, note_id, session_delivery_id, departure_id } = body ?? {};
+  if (!event_id && !note_id && !session_delivery_id && !departure_id) {
     return null;
   }
 
@@ -642,6 +647,14 @@ async function deliver(
     workspaceId = delivery.workspace_id;
     object = { kind: "event", id: delivery.event_id ?? delivery.id };
     recipients = [{ id: delivery.member_id }];
+  } else if (departure_id) {
+    // A business this server has let go: the database gives its members out once, so a repeated call tells nobody again.
+    const { data: moved } = await supabase.rpc("business_moved_recipients_v1", { p_departure: departure_id });
+    if (!moved) return null;
+    kind = "business_moved";
+    workspaceId = moved.workspace_id;
+    object = { kind: "event", id: departure_id };
+    recipients = (moved.members as string[]).map((id) => ({ id }));
   } else if (note_id) {
     // Member note (#456): load it ourselves — recipient is the target;
     // a GROUP message (#1822) goes to the conversation's current

@@ -33,6 +33,7 @@ const Map<String, String> _structural = {
   '/messages': 'the landing and fallback route; pending requests arrive here',
   '/plan': 'alias of /reserve',
   '/pending': 'the waiting room exists before a membership, so no flag is read',
+  '/moved': 'the server let the business go, so its page shows whatever functions the business had switched on',
   '/workspace-code': 'joining by invitation is infrastructure (#917, #1652)',
   '/whatsapp-group/:workspaceId/:groupId':
       'the printed code can name another business than the open one: the server asks that one for the function, and the page says so',
@@ -56,8 +57,9 @@ const Map<String, String> _structural = {
 };
 
 /// The structural routes a deep link never stays on: the alias resolves
-/// to its target, and the waiting room opens only for a pending member.
-const Set<String> _structuralRedirects = {'/plan', '/pending'};
+/// to its target, the waiting room opens only for a pending member, and the page of a
+/// move only for a business that has moved.
+const Set<String> _structuralRedirects = {'/plan', '/pending', '/moved'};
 
 /// The routes outside any workspace, by class: an account page (the
 /// person's own, no workspace decides it), a device page, a public entry
