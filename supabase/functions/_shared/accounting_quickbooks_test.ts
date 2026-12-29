@@ -96,6 +96,7 @@ function realm(opts: {
     Payment: [],
     JournalEntry: [],
     Customer: [],
+    Vendor: [],
     Account: [
       { Id: "AC-10", AccountType: "Bank" },
       { Id: "AC-11", AccountType: "Accounts Receivable" },
@@ -793,4 +794,37 @@ Deno.test("an entry of the till is a balanced entry in QuickBooks, and one that 
     assert(errorOf(own).includes("Enter it in QuickBooks by hand"), errorOf(own));
   }
   assertEquals(q.st.posts, before);
+});
+
+/** Money brought from the till to the bank, and a bill paid from the drawer:
+ * the second lies on money in transit, never on the bank. */
+const deposit = posting("till_deposit", "66666666-6666-4666-8666-666666666666", "Z801", "2026-03-14", [
+  line("bank", null, 10000, 0),
+  line("clearing", "cash_deposit", 0, 10000),
+]);
+const drawerBill = posting("supplier_payment", "77777777-7777-4777-8777-777777777777", "B1101", "2026-03-14", [
+  line("suppliers", null, 3500, 0),
+  line("clearing", "supplier_bill", 0, 3500),
+]);
+const bakery: PostingParty = { kind: "supplier", number: "1", name: "Bakery" };
+const matchedMaps: AccountingMap[] = [
+  ...maps.filter((m) => m.key !== "bank"),
+  { kind: "account", key: "bank", remoteId: "AC-10", remoteCode: "" },
+  { kind: "account", key: "clearing:cash_deposit", remoteId: "AC-12", remoteCode: "" },
+  { kind: "account", key: "clearing:supplier_bill", remoteId: "AC-12", remoteCode: "" },
+  { kind: "account", key: "suppliers", remoteId: "AC-11", remoteCode: "" },
+];
+
+Deno.test("the till's money at the bank and a bill paid from the drawer reach QuickBooks whole", async () => {
+  const q = realm();
+  const log = new Log();
+  assertEquals((await run(q, log, [deposit, drawerBill], "quickbooks_online_ca", matchedMaps, bakery)).statuses, ["acknowledged", "acknowledged"]);
+  type JournalLine = { Amount: number; JournalEntryLineDetail: { PostingType: string; AccountRef: { value: string } } };
+  assertEquals(q.held.JournalEntry.map((j) =>
+    (j.Line as JournalLine[]).map((l) => [l.JournalEntryLineDetail.AccountRef.value, l.JournalEntryLineDetail.PostingType, l.Amount])
+  ), [
+    [["AC-10", "Debit", 100], ["AC-12", "Credit", 100]],
+    [["AC-11", "Debit", 35], ["AC-12", "Credit", 35]],
+  ]);
+  assertEquals(q.held.Payment, []);
 });

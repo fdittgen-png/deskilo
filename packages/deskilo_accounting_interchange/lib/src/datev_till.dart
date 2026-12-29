@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The till in a DATEV export: the posting engine's entries of closed days, of
-// corrections and of money given back, as rows. Revenue goes gross to the
+// corrections, of money given back and of money brought to the bank, as rows. Revenue goes gross to the
 // account a sale of its rate has in an invoice, so DATEV works out the tax the
 // same way for both. Every other line stays on the account of the books. A row
 // of DATEV has two accounts, so the debits of an entry are laid against its
@@ -22,6 +22,7 @@ const _texts = {
   PostingKind.tillDay: 'Kassentag',
   PostingKind.tillCorrection: 'Kassenkorrektur',
   PostingKind.tillRefund: 'Kassenrückzahlung',
+  PostingKind.tillDeposit: 'Bareinzahlung Bank',
 };
 
 /// One side of a row that is not laid against the other yet.

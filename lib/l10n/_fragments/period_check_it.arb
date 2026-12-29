@@ -83,5 +83,5 @@
   "periodCheckTillTransitOut": "{what}: {amount} usciti dalla cassa attendono sul conto del denaro in transito.",
   "periodCheckTillTransitIn": "{what}: {amount} entrati in cassa attendono sul conto del denaro in transito.",
   "periodCheckTillTransitReasonHelp": "Scelga un conto per questo motivo nei motivi di contante. Vale dal giorno che Lei stabilisce.",
-  "periodCheckTillTransitDepositHelp": "L’importo resta lì: l’app non lo abbina al movimento della banca."
+  "periodCheckTillTransitDepositHelp": "Apra la banca e abbini questo contante al movimento che lo ha portato."
 }

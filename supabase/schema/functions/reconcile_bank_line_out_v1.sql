@@ -34,6 +34,9 @@ begin
   if v_pay.id is null then
     raise exception 'unknown outgoing payment' using errcode = 'DKB02';
   end if;
+  if public.outgoing_payment_from_till(v_pay.id) then
+    raise exception 'this bill was paid from the drawer of the till: no movement of the bank answers it' using errcode = 'DKB02';
+  end if;
   if v_pay.state <> 'reported' then
     raise exception 'only a payment reported as made is reconciled' using errcode = 'DKB02';
   end if;

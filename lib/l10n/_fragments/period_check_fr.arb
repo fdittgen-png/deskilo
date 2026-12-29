@@ -83,5 +83,5 @@
   "periodCheckTillTransitOut": "{what} : {amount} sortis de la caisse attendent sur le compte de l’argent en transit.",
   "periodCheckTillTransitIn": "{what} : {amount} entrés dans la caisse attendent sur le compte de l’argent en transit.",
   "periodCheckTillTransitReasonHelp": "Choisissez un compte pour ce motif dans les motifs d’espèces. Il vaut à partir du jour que vous fixez.",
-  "periodCheckTillTransitDepositHelp": "Le montant y reste : l’application ne le rapproche pas du mouvement à la banque."
+  "periodCheckTillTransitDepositHelp": "Ouvrez la banque et rapprochez ces espèces du mouvement qui les a apportées."
 }

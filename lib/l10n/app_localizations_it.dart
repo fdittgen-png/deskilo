@@ -947,6 +947,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get acctKindTillDay => 'Giornata di cassa';
 
   @override
+  String get acctKindTillDeposit => 'Denaro della cassa in banca';
+
+  @override
   String get acctKindTillPayment => 'Fattura pagata alla cassa';
 
   @override
@@ -4375,6 +4378,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'È arrivato un versamento di un fornitore di pagamenti';
 
   @override
+  String get bankMatchAsTillDeposit => 'Sono arrivati contanti da una cassa';
+
+  @override
   String get bankMatchConfirm => 'Confermi';
 
   @override
@@ -5201,6 +5207,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get bankTakeBackTitle => 'Ritirare questo pagamento?';
 
   @override
+  String bankTillDeposit(String till, String day) {
+    return 'Contanti da $till, $day';
+  }
+
+  @override
+  String get bankTillDepositBody =>
+      'Scelga la chiusura di cassa da cui proviene questo denaro. Abbinato, il movimento salda il denaro in transito; non registra alcun ricavo e non paga alcuna fattura.';
+
+  @override
+  String get bankTillDepositRest => 'Registra il resto come ricavo';
+
+  @override
+  String get bankTillDepositSuggested =>
+      'Suggerimento: importo e giorno corrispondono';
+
+  @override
+  String get bankTillDepositTitle => 'Contanti di una cassa?';
+
+  @override
+  String get bankTillDepositUndated => 'Contanti della cassa';
+
+  @override
+  String get bankTillDepositUndo => 'Annulla l\'abbinamento con la cassa';
+
+  @override
   String get bankUnattachedAssign => 'Aggiungere a un conto';
 
   @override
@@ -5260,6 +5291,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get bankUndoSupplierRefundBody =>
       'Il movimento è di nuovo aperto e il fornitore deve di nuovo l\'importo. L\'annullamento resta registrato.';
+
+  @override
+  String get bankUndoTillDepositBody =>
+      'Il movimento è di nuovo aperto e i contanti sono di nuovo in viaggio verso la banca. L\'annullamento resta registrato.';
 
   @override
   String get bankUndoTitle => 'Annullare questa riconciliazione?';
@@ -21927,6 +21962,12 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get exportSheetNameTaxExemptionCertificates =>
       'Certificati di esenzione';
+
+  @override
+  String get exportSheetNameTillBillPayments => 'Fatture pagate dalla cassa';
+
+  @override
+  String get exportSheetNameTillDepositMatches => 'Denaro della cassa in banca';
 
   @override
   String get exportSheetNameUsageRecords => 'Utilizzo';
@@ -45388,8 +45429,12 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get periodCheckTillTransitBillHelp =>
+      'Del contante è uscito dalla cassa per delle fatture e non è ancora registrato come loro pagamento. Apra le fatture pagate dalla cassa.';
+
+  @override
   String get periodCheckTillTransitDepositHelp =>
-      'L’importo resta lì: l’app non lo abbina al movimento della banca.';
+      'Apra la banca e abbini questo contante al movimento che lo ha portato.';
 
   @override
   String periodCheckTillTransitIn(String what, String amount) {
@@ -54824,6 +54869,22 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get refusalSupplierRefundClosedPeriod =>
       'Questo movimento ha una data compresa in un periodo contabile chiuso: non può essere abbinato alla nota di credito. Nulla è stato modificato; solo il proprietario può riaprire il periodo.';
+
+  @override
+  String get refusalTillDepositClosedPeriod =>
+      'Il movimento ha una data in un periodo chiuso dei libri. L’abbinamento può cambiare solo quando il proprietario riapre quel periodo.';
+
+  @override
+  String get refusalTillDepositDayNotInBooks =>
+      'Questa giornata si trova in un periodo chiuso i cui libri non contengono registrazioni della cassa. Chi ha chiuso il periodo può riaprirlo, oppure Lei registra il movimento in altro modo.';
+
+  @override
+  String get refusalTillDepositDayOpen =>
+      'Questa giornata di cassa non è ancora chiusa: ciò che è andato in banca può ancora cambiare. Chiuda prima la giornata, poi abbini il movimento.';
+
+  @override
+  String get refusalTillDepositUsedUp =>
+      'Un altro movimento ha già portato questo contante in banca. L’elenco mostra ciò che resta.';
 
   @override
   String get refusalTillEnforceByCommand =>
@@ -76683,6 +76744,92 @@ class AppLocalizationsIt extends AppLocalizations {
   String get tillBasketTitle => 'Carrello';
 
   @override
+  String get tillBillCurrency =>
+      'La fattura è in una valuta diversa da quella della cassa. Registri il suo pagamento a mano nella fattura.';
+
+  @override
+  String get tillBillHeld =>
+      'La fattura è trattenuta. Prima la sblocca chi approva le spese.';
+
+  @override
+  String tillBillLine(String day, String amount) {
+    return 'Pagata dalla cassa il $day, $amount, non ancora registrata per questa fattura';
+  }
+
+  @override
+  String tillBillLink(String day, String amount) {
+    return 'È il pagamento registrato il $day, $amount';
+  }
+
+  @override
+  String get tillBillNotAllowed =>
+      'Registrare un pagamento richiede il diritto di registrare i pagamenti in uscita. Chi ha questo diritto trova la fattura nella pagina degli acquisti.';
+
+  @override
+  String get tillBillNotApproved =>
+      'La fattura non è ancora approvata. Una volta approvata, chi può registrare i pagamenti in uscita registra questo denaro.';
+
+  @override
+  String get tillBillNotOpen =>
+      'La fattura non è più aperta: è stata ritirata o annullata. Chieda il denaro al fornitore o corregga la fattura.';
+
+  @override
+  String get tillBillNotThisMoney =>
+      'Questo pagamento non è il denaro della cassa: l’importo è diverso o è stato annullato. L’elenco mostra ciò che corrisponde ora.';
+
+  @override
+  String get tillBillOtherPerson =>
+      'Un’altra persona deve registrare questo pagamento, come chiedono le impostazioni di questa attività.';
+
+  @override
+  String get tillBillPaid =>
+      'Di questa fattura non resta nulla da pagare. Se il suo pagamento è stato registrato a mano, indichi quale.';
+
+  @override
+  String get tillBillPeriodClosed =>
+      'Il denaro è uscito dalla cassa in un periodo chiuso dei libri. Il proprietario può riaprire quel periodo.';
+
+  @override
+  String get tillBillRecord => 'Registra come pagata';
+
+  @override
+  String tillBillRecorded(String amount) {
+    return '$amount registrati come pagamento della fattura.';
+  }
+
+  @override
+  String tillBillRecordedRest(String amount, String left) {
+    return '$amount registrati come pagamento della fattura. $left sono più del dovuto e restano nel denaro in transito.';
+  }
+
+  @override
+  String get tillBillRefused =>
+      'Non è stato possibile registrare il pagamento. Riprovi dalle fatture pagate dalla cassa.';
+
+  @override
+  String get tillBillsIntro =>
+      'Questo denaro è uscito da una cassa per una fattura e non è ancora registrato come suo pagamento.';
+
+  @override
+  String get tillBillsNone =>
+      'Ogni fattura pagata da una cassa è registrata come pagata.';
+
+  @override
+  String get tillBillsTitle => 'Fatture pagate dalla cassa';
+
+  @override
+  String tillBillsWait(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count fatture pagate dalla cassa non sono registrate come pagate',
+      one: '1 fattura pagata dalla cassa non è registrata come pagata',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get tillCashExact => 'Importo esatto';
 
   @override
@@ -77145,6 +77292,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get tillDrawerBankedHelp =>
       'La parte dei contanti contati portata in banca. Lasciare vuoto se nessuna.';
+
+  @override
+  String get tillDrawerBillWaits =>
+      'Il movimento di contanti è registrato: il denaro è uscito dalla cassa.';
+
+  @override
+  String get tillDrawerBillWaitsTitle =>
+      'La fattura non è registrata come pagata';
 
   @override
   String tillDrawerBreakdown(

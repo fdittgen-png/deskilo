@@ -83,5 +83,5 @@
   "periodCheckTillTransitOut": "{what}: {amount} salidos de la caja esperan en la cuenta de dinero en tránsito.",
   "periodCheckTillTransitIn": "{what}: {amount} entrados en la caja esperan en la cuenta de dinero en tránsito.",
   "periodCheckTillTransitReasonHelp": "Elija una cuenta para este motivo en los motivos de efectivo. Vale desde el día que usted fije.",
-  "periodCheckTillTransitDepositHelp": "El importe permanece ahí: la aplicación no lo concilia con el movimiento del banco."
+  "periodCheckTillTransitDepositHelp": "Abra el banco y concilie este efectivo con el movimiento que lo trajo."
 }

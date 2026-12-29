@@ -148,6 +148,7 @@ class _OpenIndex {
   List<BankMatchSuggestion> suggest(StoredBankLine line, int windowDays) {
     final matchable =
         line.isMoneyIn &&
+        !line.tillMoney.carries &&
         (line.status == BankLineStatus.open ||
             line.status == BankLineStatus.recorded);
     if (!matchable) return const [];

@@ -263,7 +263,11 @@ String? _whyOf(
   }
   if (f.reason == PeriodCheckReason.tillInTransit) {
     if (f.cashReason != null) return l.periodCheckTillTransitReasonHelp;
-    return f.waiting == PeriodCheckWaiting.cashDeposit ? l.periodCheckTillTransitDepositHelp : null;
+    return switch (f.waiting) {
+      PeriodCheckWaiting.cashDeposit => l.periodCheckTillTransitDepositHelp,
+      PeriodCheckWaiting.supplierBill => l.periodCheckTillTransitBillHelp,
+      _ => null,
+    };
   }
   if (f.reason != PeriodCheckReason.capturedNotCredited) return null;
   final reference = factLine(l, [f.reference]);
@@ -300,7 +304,14 @@ String? _pathOf(PeriodCheckFinding f) {
   if (f.customerId case final id?) {
     return '$customersPath/${Uri.encodeComponent(id)}';
   }
-  if (f.reason == PeriodCheckReason.tillInTransit && f.cashReason != null) return Routes.tillCashReasons;
+  if (f.reason == PeriodCheckReason.tillInTransit) {
+    if (f.cashReason != null) return Routes.tillCashReasons;
+    return switch (f.waiting) {
+      PeriodCheckWaiting.cashDeposit => Routes.moneyBankToMatch,
+      PeriodCheckWaiting.supplierBill => Routes.tillBills,
+      _ => null,
+    };
+  }
   if (f.reason == PeriodCheckReason.feeKindMissing) {
     return booksStepPath(BookStep.fees);
   }

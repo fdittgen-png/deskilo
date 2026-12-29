@@ -66,7 +66,7 @@ void main() {
         for (final r in [BookRole.cash, BookRole.cardReceipts, BookRole.cashDifference]) bookRoleLabel(l, r),
         for (final k in PostingKind.values.where((k) => k.wire.startsWith('till_'))) postingKindLabel(l, k),
       ];
-      expect(words.toSet().length, 8);
+      expect(words.toSet().length, 9);
       expect(words.any((w) => w.contains('till_')), isFalse);
       for (final (role, q) in [
         (BookRole.cardReceipts, 'other'),

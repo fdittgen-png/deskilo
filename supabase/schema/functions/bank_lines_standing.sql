@@ -33,6 +33,9 @@ AS $function$
     select r.line_id, 'refund', r.amount_cents, false
       from public.purchase_supplier_refunds r join moved m on m.id = r.line_id where m.amount_cents > 0
     union all
+    select d.line_id, 'deposit', d.amount_cents, false
+      from public.till_deposit_matches d join moved m on m.id = d.line_id
+    union all
     -- the entries that stand: an income of money in and a cost of money out take their amount, a fee gives it
     select e.line_id, 'entry', case when (e.direction = 'income') = (m.amount_cents > 0) then e.amount_cents else -e.amount_cents end, false
       from public.bank_line_entries e join moved m on m.id = e.line_id
