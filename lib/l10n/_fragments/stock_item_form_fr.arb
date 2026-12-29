@@ -49,5 +49,6 @@
   "stockItemPriceEnding": "{sentence}, arrondi pour finir par {ending}",
   "stockItemPartReorder": "seuil de réapprovisionnement",
   "stockItemReorderNow": "Enregistré maintenant : {quantity}",
-  "stockItemPriceUse": "Utiliser la proposition : {price}"
+  "stockItemPriceUse": "Utiliser la proposition : {price}",
+  "stockItemReorderHelp": "Quand il en reste autant ou moins, l'article est sur la liste de ce qu'il faut commander."
 }

@@ -224,7 +224,13 @@ class StockItemReorderFields extends StatelessWidget {
           label: label,
           suffixText: draft.unit(),
           enabled: enabled,
-          helper: moved && isPoint ? l10n.stockItemReorderNow(draft.format.quantity(now.reorderPoint)) : upTo && !isPoint ? l10n.stockReorderPointModeTarget : null,
+          helper: isPoint
+              ? moved
+                    ? l10n.stockItemReorderNow(draft.format.quantity(now.reorderPoint))
+                    : l10n.stockItemReorderHelp
+              : upTo
+              ? l10n.stockReorderPointModeTarget
+              : null,
           onChanged: (_) => refresh(),
         ),
         if (proposal != null && v.field.text.isNotEmpty)

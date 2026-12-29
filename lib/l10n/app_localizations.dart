@@ -107145,6 +107145,12 @@ abstract class AppLocalizations {
   /// **'Use the proposal: {price}'**
   String stockItemPriceUse(String price);
 
+  /// Help under the reorder point of a site in the form of an item.
+  ///
+  /// In en, this message translates to:
+  /// **'When this many or fewer are left, the item is on the list of what to order.'**
+  String get stockItemReorderHelp;
+
   /// Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted
   ///
   /// In en, this message translates to:

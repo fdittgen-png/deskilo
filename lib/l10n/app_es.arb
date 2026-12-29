@@ -34990,6 +34990,7 @@
   "stockItemPriceFromNet": "A partir de {cost} sin IVA con un margen de {margin} y un IVA de {rate}",
   "stockItemPriceRounded": "{sentence}, redondeado a {step}",
   "stockItemPriceUse": "Usar la propuesta: {price}",
+  "stockItemReorderHelp": "Cuando quedan esos o menos, el artículo está en la lista de lo que hay que pedir.",
   "stockItemReorderNow": "Guardado ahora: {quantity}",
   "stockItemSectionGroupTags": "Grupo y etiquetas",
   "stockItemSectionOverview": "Resumen",

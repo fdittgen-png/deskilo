@@ -34990,6 +34990,7 @@
   "stockItemPriceFromNet": "Aus {cost} ohne MwSt. mit {margin} Aufschlag und {rate} MwSt.",
   "stockItemPriceRounded": "{sentence}, gerundet auf {step}",
   "stockItemPriceUse": "Vorschlag übernehmen: {price}",
+  "stockItemReorderHelp": "Sind nur noch so viele da oder weniger, steht der Artikel auf der Liste zum Nachbestellen.",
   "stockItemReorderNow": "Jetzt gespeichert: {quantity}",
   "stockItemSectionGroupTags": "Gruppe und Tags",
   "stockItemSectionOverview": "Übersicht",

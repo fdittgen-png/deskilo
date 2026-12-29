@@ -4931,7 +4931,7 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 
 **Qu’en faites-vous ?** Sous ces champs, chaque usage de l’article a un interrupteur. Un usage que vous activez ouvre ses champs dans le même formulaire.
 
-- **Je le garde en stock** : sa place habituelle.
+- **Je le garde en stock** : sa place habituelle, et quand il est commandé de nouveau.
 - **Il a des lots ou une date limite** : par lot ou par date, et la durée de conservation.
 - **En cartons ou en paquets** : chaque paquet avec sa quantité, son prix et son code.
 - **En tailles ou en couleurs** : une ligne par taille ou couleur.
@@ -4942,6 +4942,10 @@ Vous voulez dire ce qu’est un article, combien il coûte, et si vous le vendez
 **Enregistrer** enregistre le tout. Un nouvel article avec d’autres usages est mis en vente en dernier. Si une partie est refusée, le formulaire la nomme et dit ce qui est déjà enregistré ; **Enregistrer** reprend à cet endroit. Si vous fermez le formulaire avant, l’article reste dans la liste, sans être en vente. Un usage désactivé dit ce que l’enregistrement retire.
 
 **Le prix.** Un article que vous vendez en a besoin. Si vous le laissez vide, le formulaire demande : *Combien coûte-t-il ? Saisissez 0 s’il est gratuit.* Avec 0, l’article est gratuit : la liste, la page de l’article, la caisse et votre page publique indiquent **Gratuit**. Une facture, un devis et un ticket affichent le montant.
+
+**Un prix calculé par le formulaire.** Quand le groupe de l’article a une marge, le formulaire demande **Combien payez-vous pour une unité ?** et remplit le prix : ce que vous payez, plus la marge, arrondi vers le haut comme le dit le groupe. 4,00 € avec une marge de 50 % donnent 6,00 €. La ligne sous le prix dit d’où il vient. Si votre entreprise est assujettie à la TVA, saisissez ce que vous payez hors TVA : le formulaire ajoute la TVA, soit 7,20 € à 20 %, car votre prix la comprend. Si elle ne l’est pas, saisissez ce que vous payez TVA comprise, car vous n’en récupérez rien. Ce que vous saisissez ici sert uniquement à calculer le prix et n’est pas enregistré. Pour un article que vous avez déjà, le formulaire prend le prix de votre fournisseur quand il en connaît un seul, sinon il vous le demande. Un prix que vous avez saisi vous-même reste, quoi que vous changiez ensuite ; **Utiliser la proposition : 6,00 €** met l’autre à sa place. Vous ne voyez tout cela qu’avec le droit de gérer les services et le droit de voir les finances.
+
+**Quand il est commandé de nouveau.** Sous **Je le garde en stock** se trouve le **Seuil de réapprovisionnement** : quand il en reste autant ou moins, l’article est sur la page **Réapprovisionnement**. **Quantité (vide : signaler seulement)** dit combien en commander alors. Les deux valent pour un site. Si votre entreprise n’en a qu’un, les champs sont là tout de suite ; si elle en a plusieurs, choisissez d’abord le **Site**, aucun n’est choisi pour vous. Un nouvel article prend les deux nombres de son groupe, et vous pouvez saisir les vôtres. Un article que vous avez déjà montre ce qui est enregistré pour chaque site. Si cette partie ne peut pas être enregistrée, l’article l’est quand même : le formulaire le dit, et **Enregistrer** n’envoie que ce qui manque. Vous voyez ces champs si votre entreprise utilise les seuils de réapprovisionnement et si vous avez le droit de gérer le stock.
 
 **Ce qui ne change plus.** Dès que le stock a bougé, vous ne pouvez plus changer l’unité dans laquelle l’article est compté, ni son suivi. Le formulaire dit depuis quand.
 

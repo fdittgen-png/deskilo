@@ -70303,6 +70303,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockItemReorderHelp =>
+      'When this many or fewer are left, the item is on the list of what to order.';
+
+  @override
   String stockItemReorderNow(String quantity) {
     return 'Stored now: $quantity';
   }

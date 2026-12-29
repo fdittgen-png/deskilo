@@ -92289,6 +92289,10 @@
       }
     }
   },
+  "stockItemReorderHelp": "When this many or fewer are left, the item is on the list of what to order.",
+  "@stockItemReorderHelp": {
+    "description": "Help under the reorder point of a site in the form of an item."
+  },
   "stockItemReorderNow": "Stored now: {quantity}",
   "@stockItemReorderNow": {
     "description": "Under the reorder point in the form of an item, after somebody else changed it: the value stored now; quantity arrives formatted",

@@ -318,5 +318,9 @@
         "example": "€6.00"
       }
     }
+  },
+  "stockItemReorderHelp": "When this many or fewer are left, the item is on the list of what to order.",
+  "@stockItemReorderHelp": {
+    "description": "Help under the reorder point of a site in the form of an item."
   }
 }

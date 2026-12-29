@@ -5142,7 +5142,7 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 
 **Che cosa ne fa Lei?** Sotto questi campi ogni uso dell’articolo ha un interruttore. L’uso che Lei attiva apre i suoi campi nello stesso modulo.
 
-- **Lo tengo a magazzino**: il suo posto fisso.
+- **Lo tengo a magazzino**: il suo posto fisso, e quando va riordinato.
 - **Ha lotti o una data di scadenza**: per lotto o per data, e la durata.
 - **In scatole o confezioni**: ogni confezione con la sua quantità, il suo prezzo e il suo codice.
 - **In taglie o colori**: una riga per ogni taglia o colore.
@@ -5153,6 +5153,10 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 **Salva** salva tutto. Un articolo nuovo con altri usi va in vendita per ultimo. Se una parte è rifiutata, il modulo la nomina e dice che cosa è già salvato; **Salva** riprende da lì. Se Lei chiude il modulo prima, l’articolo resta nell’elenco, non in vendita. Un uso disattivato dice che cosa il salvataggio toglie.
 
 **Il prezzo.** Un articolo che Lei vende ne ha bisogno. Se lo lascia vuoto, il modulo chiede: *Quanto costa? Inserisca 0 se è gratuito.* Con 0 l’articolo è gratuito: la lista, la pagina dell’articolo, la cassa e la Sua pagina pubblica dicono **Gratuito**. Una fattura, un preventivo e una ricevuta mostrano l’importo.
+
+**Un prezzo che il modulo calcola.** Quando il gruppo dell’articolo ha un margine, il modulo chiede **Quanto paga per un pezzo?** e compila il prezzo: ciò che Lei paga, più il margine, arrotondato per eccesso come dice il gruppo. 4,00 € con un margine del 50 % danno 6,00 €. La riga sotto il prezzo dice da dove viene. Se la Sua attività è registrata ai fini IVA, inserisca ciò che paga IVA esclusa: il modulo aggiunge l’IVA, 7,20 € al 20 %, perché il Suo prezzo la comprende. Se non lo è, inserisca ciò che paga IVA inclusa, perché non ne recupera nulla. Ciò che inserisce qui serve solo a calcolare il prezzo e non viene salvato. Per un articolo che ha già, il modulo prende il prezzo del Suo fornitore quando ne conosce esattamente uno, altrimenti lo chiede a Lei. Un prezzo inserito da Lei resta, qualunque cosa cambi dopo; **Usa la proposta: 6,00 €** mette l’altro al suo posto. Tutto questo si vede solo con il diritto di gestire i servizi e il diritto di vedere le finanze.
+
+**Quando va riordinato.** Sotto **Lo tengo a magazzino** c’è il **Punto di riordino**: quando ne restano tanti o meno, l’articolo è nella pagina **Riordino**. **Quantità (vuoto: solo segnalare)** dice quanti ordinarne allora. Entrambi valgono per una sede. Se la Sua attività ne ha una sola, i campi sono subito lì; se ne ha più d’una, scelga prima la **Sede**, nessuna è scelta per Lei. Un articolo nuovo prende i due numeri dal suo gruppo, e Lei può inserire i Suoi. Un articolo che ha già mostra ciò che è salvato per ogni sede. Se questa parte non si può salvare, l’articolo è salvato lo stesso: il modulo lo dice, e **Salva** invia solo ciò che manca. Lei vede questi campi se la Sua attività usa i punti di riordino e se ha il diritto di gestire il magazzino.
 
 **Che cosa resta com’è.** Dopo il primo movimento di magazzino non può più cambiare l’unità in cui l’articolo è contato, né il suo tracciamento. Il modulo dice da quando.
 

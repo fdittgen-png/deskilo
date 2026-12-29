@@ -49,5 +49,6 @@
   "stockItemPriceEnding": "{sentence}, gerundet auf die Endung {ending}",
   "stockItemPartReorder": "Meldebestand",
   "stockItemReorderNow": "Jetzt gespeichert: {quantity}",
-  "stockItemPriceUse": "Vorschlag übernehmen: {price}"
+  "stockItemPriceUse": "Vorschlag übernehmen: {price}",
+  "stockItemReorderHelp": "Sind nur noch so viele da oder weniger, steht der Artikel auf der Liste zum Nachbestellen."
 }

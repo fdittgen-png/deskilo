@@ -2069,6 +2069,7 @@ Map<String, _Getter> _part2() => {
   'stockCycleTabTasks': (l) => l.stockCycleTabTasks,
   'stockItemPartSaleUnit': (l) => l.stockItemPartSaleUnit,
   'stockItemPartService': (l) => l.stockItemPartService,
+  'stockItemReorderHelp': (l) => l.stockItemReorderHelp,
   'stockItemUseOffComponents': (l) => l.stockItemUseOffComponents,
   'stockItemUseOffLots': (l) => l.stockItemUseOffLots,
   'stockMappingNoLongerUsed': (l) => l.stockMappingNoLongerUsed,

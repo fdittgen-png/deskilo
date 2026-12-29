@@ -68,6 +68,7 @@ void main() {
     await _type(tester, 'stock-new-item-price', '2');
     await usesChoose(tester, 'stock-item-form-group', 'Drinks');
     expect((_text(tester, _key('point')), _text(tester, _key('quantity'))), ('12', '24'));
+    expect(find.descendant(of: usesKey(_key('point')), matching: find.text(usesEn.stockItemReorderHelp)), findsOneWidget, reason: 'the field says what its number does');
     expect(tester.widget<Text>(usesKey('stock-item-form-reorder-point-from')).data, usesEn.itemGroupFrom('Drinks'));
     await _type(tester, _key('point'), '5');
     expect(tester.widget<Text>(usesKey('stock-item-form-reorder-point-from')).data, usesEn.itemGroupOwn);

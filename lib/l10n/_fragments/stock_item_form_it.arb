@@ -49,5 +49,6 @@
   "stockItemPriceEnding": "{sentence}, arrotondato per finire in {ending}",
   "stockItemPartReorder": "punto di riordino",
   "stockItemReorderNow": "Salvato ora: {quantity}",
-  "stockItemPriceUse": "Usa la proposta: {price}"
+  "stockItemPriceUse": "Usa la proposta: {price}",
+  "stockItemReorderHelp": "Quando ne restano tanti o meno, l'articolo è nell'elenco di ciò che va ordinato."
 }

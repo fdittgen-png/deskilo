@@ -34990,6 +34990,7 @@
   "stockItemPriceFromNet": "À partir de {cost} hors TVA avec une marge de {margin} et une TVA de {rate}",
   "stockItemPriceRounded": "{sentence}, arrondi à {step}",
   "stockItemPriceUse": "Utiliser la proposition : {price}",
+  "stockItemReorderHelp": "Quand il en reste autant ou moins, l'article est sur la liste de ce qu'il faut commander.",
   "stockItemReorderNow": "Enregistré maintenant : {quantity}",
   "stockItemSectionGroupTags": "Groupe et puces",
   "stockItemSectionOverview": "Aperçu",
