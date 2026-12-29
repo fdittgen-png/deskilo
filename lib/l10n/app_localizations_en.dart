@@ -10712,6 +10712,222 @@ class AppLocalizationsEn extends AppLocalizations {
       'E-mail sending, in the business settings';
 
   @override
+  String get businessRestAlready => 'This business is at rest already.';
+
+  @override
+  String get businessRestArrived => 'It arrived from another server';
+
+  @override
+  String get businessRestArrivedWhy =>
+      'This copy came from another server and has not started. It starts when its move is finished, not by waking it.';
+
+  @override
+  String get businessRestEmpty => 'No business is at rest.';
+
+  @override
+  String get businessRestLeft =>
+      'This has to end first. Then show the business again.';
+
+  @override
+  String businessRestLeftCard(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count card payments at the till are not finished',
+      one: '$count card payment at the till is not finished',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestLeftCompare =>
+      'Payments are being compared with the payment provider';
+
+  @override
+  String businessRestLeftEinvoice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count e-invoices are handed over and not answered yet',
+      one: '$count e-invoice is handed over and not answered yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestLeftFetchInvoices =>
+      'E-invoices from suppliers are being fetched';
+
+  @override
+  String businessRestLeftImport(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count imports are running',
+      one: '$count import is running',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftInvoice(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count invoices are being sent by e-mail',
+      one: '$count invoice is being sent by e-mail',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftMessage(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages are on their way to another server',
+      one: '$count message is on its way to another server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestLeftPayouts =>
+      'Payouts of the payment provider are being fetched';
+
+  @override
+  String businessRestLeftPurchase(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count purchase orders are being sent',
+      one: '$count purchase order is being sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftReminder(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reminders are being sent',
+      one: '$count reminder is being sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftTill(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tills are open',
+      one: '$count till is open',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String businessRestLeftUnknown(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count more things are not finished. Update the app to read what they are',
+      one:
+          '$count more thing is not finished. Update the app to read what it is',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestLocked =>
+      'You see this list after a code from your authenticator app.';
+
+  @override
+  String get businessRestLook => 'Show business';
+
+  @override
+  String get businessRestMoving => 'It moves to another server';
+
+  @override
+  String get businessRestNoTest => 'It has no test room.';
+
+  @override
+  String get businessRestNotDone =>
+      'It is not certain that this was done. Look at the list, then try again.';
+
+  @override
+  String get businessRestNotRead =>
+      'The business could not be read. Try again.';
+
+  @override
+  String get businessRestNote => 'Note';
+
+  @override
+  String get businessRestNoteHelp =>
+      'Only the operator of the server reads it.';
+
+  @override
+  String get businessRestNumber => 'Number of the business';
+
+  @override
+  String get businessRestNumberHelp =>
+      'An owner finds it in the app under Workspace, Business, and copies it for you.';
+
+  @override
+  String get businessRestNumberHint =>
+      'The operator of your server asks for it, for example before a move to another server.';
+
+  @override
+  String get businessRestOther => 'Another reason';
+
+  @override
+  String get businessRestPut => 'Put to rest';
+
+  @override
+  String get businessRestPutHint =>
+      'Everything in it can be read, and nothing can be changed until you wake it.';
+
+  @override
+  String get businessRestReason => 'Why does it rest?';
+
+  @override
+  String businessRestRights(int count, String date) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count times somebody left or had data erased meanwhile, last on $date',
+      one: 'Once somebody left or had data erased meanwhile, on $date',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get businessRestShow => 'Show what is at rest';
+
+  @override
+  String businessRestSince(String date) {
+    return 'At rest since $date';
+  }
+
+  @override
+  String get businessRestTitle => 'At rest';
+
+  @override
+  String get businessRestWake => 'Wake';
+
+  @override
+  String businessRestWakeAsk(String business) {
+    return '$business goes on at once, with its test room: people can change things again, and what waited is sent.';
+  }
+
+  @override
+  String get businessRestWithTest => 'Its test room rests with it.';
+
+  @override
   String businessesSummaryBookingsToday(int bookings) {
     String _temp0 = intl.Intl.pluralLogic(
       bookings,
@@ -53224,6 +53440,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalRequestOfAnother =>
       'This request was sent by someone else. Nothing was changed; start it again yourself.';
+
+  @override
+  String get refusalRestBusy =>
+      'The server is busy just now. Nothing was changed. Try again in a moment.';
+
+  @override
+  String get refusalRestHalfDone =>
+      'Something of this business is half done and has to end first.';
+
+  @override
+  String get refusalRestNotAtRest => 'This business is not at rest any more.';
+
+  @override
+  String get refusalRestNote =>
+      'The note is too long. It holds 500 characters.';
+
+  @override
+  String get refusalRestReason => 'Say why the business rests.';
+
+  @override
+  String get refusalRestUnknown =>
+      'There is no business with this number on this server. Paste the whole number.';
 
   @override
   String get refusalRetentionHold =>

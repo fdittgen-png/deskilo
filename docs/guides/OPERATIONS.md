@@ -168,32 +168,26 @@ python3 -B scripts/business_move.py look ~/moves/house --owner <user id of the o
 You can put one business to rest: everything in it can be read, and nothing can be changed until you wake it. Before a move that
 is what makes the last copy complete. Its test room rests with it; the other businesses on the server work on.
 
-Only the operator can do it, with the second factor. The app has no page for it yet: you call the server yourself, on your own
-computer.
+Only the operator can do it, with the second factor, in the app: **Diagnostics, Businesses, At rest**.
 
-```bash
-export URL=https://PROJECT-REF.supabase.co KEY=<the public key of the app>
-call() { curl -sS -X POST "$URL/$1" -H "apikey: $KEY" -H "Authorization: Bearer ${TOKEN:-$KEY}" -H 'Content-Type: application/json' -d @-; }
-# Sign in as the operator, then confirm with the code of your authenticator app. The answers carry access_token, user.factors[0].id and id.
-read -r MAIL; read -rs PASSWORD
-jq -n --arg e "$MAIL" --arg p "$PASSWORD" '{email: $e, password: $p}' | call 'auth/v1/token?grant_type=password' > signin.json
-TOKEN=$(jq -r .access_token signin.json); FACTOR=$(jq -r '.user.factors[0].id' signin.json); rm signin.json
-CHALLENGE=$(echo '{}' | call "auth/v1/factors/$FACTOR/challenge" | jq -r .id)
-read -r CODE; TOKEN=$(jq -n --arg c "$CHALLENGE" --arg o "$CODE" '{challenge_id: $c, code: $o}' | call "auth/v1/factors/$FACTOR/verify" | jq -r .access_token)
-# Rest (the reason is moving_away, arrived or other; the note is for you and is shown to nobody in the business), and later wake.
-echo '{"p_workspace_id": "<business id>", "p_reason": "moving_away", "p_note": ""}' | call rest/v1/rpc/operator_rest_business_v1
-echo '{"p_workspace_id": "<business id>"}' | call rest/v1/rpc/operator_wake_business_v1
-```
+1. Ask the owner for the number of the business. It stands in the app under Workspace, Business, with a button that copies it.
+2. Press "Put to rest", paste the number and press "Show business". Check the name.
+3. Choose why it rests: it moves to another server, or another reason. The note is for you; nobody in the business reads it.
+4. Press "Put to rest". To let the business go on, press "Wake" at its entry in the list.
 
-- **DKR26, half_done**: something has to end first, and the answer names it: a payment, an e-invoice or an e-mail being sent, a
-  message to another server. Wait for it, then ask again.
-- **DKR25, busy**: somebody was writing for more than two seconds. Nothing was changed; ask again in a moment. A backup that is
-  running makes the server answer this until it has ended.
-- **DKR26, arrived**: a copy that came from another server does not start by waking it. It starts with the switch of its move.
+- **Something is half done**: the form lists it, for example a payment at the till, an e-invoice or an e-mail being sent, or a
+  message to another server. Wait until it has ended, then show the business again.
+- **The server is busy**: somebody was writing for more than two seconds. Nothing was changed; try again in a moment. A backup
+  that is running makes the server answer this until it has ended.
+- **It arrived from another server**: such a copy has no "Wake". It starts when its move is finished. The load of the copy writes
+  this reason; you cannot choose it.
 
 **What people see.** Reading, searching, printing and exporting work as before. Whoever changes something reads that the business
 is at rest, that nothing is lost and that you can be asked. The activity log says when it was put to rest and when it went on.
 A person can still leave the business and have their data erased: that right does not wait, and the server counts it without a name.
+Deleting the sign-in of such a person in the Supabase dashboard does not work while a business they belong to, or belonged to,
+is at rest: the server refuses it and nothing is deleted. Do it after waking. What the person does in the app, leaving and having
+their data erased, works all the time.
 Who read or exported personal data is recorded at rest too. **What is recorded after the last copy stays on the old server.**
 
 **What arrives meanwhile.**
@@ -205,8 +199,8 @@ Who read or exported personal data is recorded at rest too. **What is recorded a
 - E-invoices from suppliers stay with the e-invoicing service and are fetched after waking.
 - Jobs pass the business by. After waking, recurring invoices and entries are made up for each month or date they were due, once; a reminder goes out for
   the step that is due then, not for every day that was missed.
-- A device that worked offline: sales of the till wait on the device. A check-in to a session is refused when the device sends it,
-  and is not sent again: enter it by hand after waking.
+- A device that worked offline: sales of the till and check-ins to a session wait on the device and are sent after waking. A
+  check-in that arrives after its attendance was closed becomes a late check-in, which somebody confirms.
 
 ## Rollback
 
