@@ -12,12 +12,10 @@ begin
   if v_block is not null then return jsonb_build_object('settled', false, 'reason', v_block); end if;
   begin
     return public.till_bill_settle(e, p_member_id, p_request_id);
-  exception when others then
-    -- a rule of the payment's own command; a fault of the server is not one and goes up
-    if sqlstate like 'DK%' or sqlstate in ('P0001', '42501', '0A000') then
-      return jsonb_build_object('settled', false, 'reason', 'refused');
-    end if;
-    raise;
+  -- only the refusals of the two commands: a fault of the server is not one and goes up
+  exception when raise_exception or insufficient_privilege or feature_not_supported or sqlstate 'DKN01' or sqlstate 'DKG11'
+      or sqlstate 'DKD01' or sqlstate 'DKX10' or sqlstate 'DKX11' or sqlstate 'DK409' then
+    return jsonb_build_object('settled', false, 'reason', 'refused');
   end;
 end;
 $function$

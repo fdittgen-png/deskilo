@@ -362,6 +362,7 @@ constraint bank_statement_lines.bank_statement_lines_kind_check CHECK (((kind IS
 constraint bank_statement_lines.bank_statement_lines_line_hash_check CHECK ((line_hash ~ '^[0-9a-f]{64}$'::text))
 constraint bank_statement_lines.bank_statement_lines_matched_by_member_id_fkey FOREIGN KEY (matched_by_member_id) REFERENCES members(id) ON DELETE SET NULL
 constraint bank_statement_lines.bank_statement_lines_movement_hash_check CHECK ((movement_hash ~ '^[0-9a-f]{64}$'::text))
+constraint bank_statement_lines.bank_statement_lines_of_workspace UNIQUE (workspace_id, id)
 constraint bank_statement_lines.bank_statement_lines_outgoing_payment_id_fkey FOREIGN KEY (outgoing_payment_id) REFERENCES outgoing_payments(id) ON DELETE SET NULL
 constraint bank_statement_lines.bank_statement_lines_paired CHECK (((paired_line_id IS NULL) OR ((state = 'set_aside'::text) AND (paired_line_id <> id))))
 constraint bank_statement_lines.bank_statement_lines_paired_line_id_fkey FOREIGN KEY (paired_line_id) REFERENCES bank_statement_lines(id) ON DELETE SET NULL
@@ -4977,13 +4978,13 @@ constraint till_deposit_matches.system_company_present CHECK ((company_id IS NOT
 constraint till_deposit_matches.till_deposit_matches_amount_cents_check CHECK ((amount_cents <> 0))
 constraint till_deposit_matches.till_deposit_matches_check CHECK (((original_match_id IS NULL) = (amount_cents > 0)))
 constraint till_deposit_matches.till_deposit_matches_check1 CHECK (((original_match_id IS NULL) = (reason = ''::text)))
-constraint till_deposit_matches.till_deposit_matches_line_id_fkey FOREIGN KEY (line_id) REFERENCES bank_statement_lines(id) ON DELETE CASCADE
 constraint till_deposit_matches.till_deposit_matches_once UNIQUE (original_match_id)
 constraint till_deposit_matches.till_deposit_matches_pkey PRIMARY KEY (id)
 constraint till_deposit_matches.till_deposit_matches_reason_check CHECK ((char_length(reason) <= 300))
 constraint till_deposit_matches.till_deposit_matches_workspace_id_actor_member_id_fkey FOREIGN KEY (workspace_id, actor_member_id) REFERENCES members(workspace_id, id)
 constraint till_deposit_matches.till_deposit_matches_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
 constraint till_deposit_matches.till_deposit_matches_workspace_id_id_key UNIQUE (workspace_id, id)
+constraint till_deposit_matches.till_deposit_matches_workspace_id_line_id_fkey FOREIGN KEY (workspace_id, line_id) REFERENCES bank_statement_lines(workspace_id, id) ON DELETE CASCADE
 constraint till_deposit_matches.till_deposit_matches_workspace_id_original_match_id_fkey FOREIGN KEY (workspace_id, original_match_id) REFERENCES till_deposit_matches(workspace_id, id)
 constraint till_deposit_matches.till_deposit_matches_workspace_id_session_id_fkey FOREIGN KEY (workspace_id, session_id) REFERENCES counter_till_sessions(workspace_id, id) ON DELETE CASCADE
 constraint till_layouts.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -9119,7 +9120,7 @@ routine public.till_bill_hand_payments(e counter_cash_entries) -> SETOF outgoing
 routine public.till_bill_left(e counter_cash_entries) -> bigint | function | definer | stable | exec:service_role | body:f5bd3e5a1364
 routine public.till_bill_link_v1(p_cash_entry_id uuid, p_payment_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8de1e6452ede
 routine public.till_bill_settle(e counter_cash_entries, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:ba19cd63e03f
-routine public.till_bill_settle_at_drawer(e counter_cash_entries, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:1f5441dd38e2
+routine public.till_bill_settle_at_drawer(e counter_cash_entries, p_member_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:2ee5f2cb41b6
 routine public.till_bill_settle_v1(p_cash_entry_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:f47af7fe0b8a
 routine public.till_bills_waiting_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6ed8bedb667b
 routine public.till_board_reaches_item(p_workspace_id uuid, p_layout jsonb) -> boolean | function | definer | stable | exec:service_role | body:588658a8029f

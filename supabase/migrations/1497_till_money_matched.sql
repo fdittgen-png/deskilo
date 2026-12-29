@@ -19,12 +19,14 @@ language sql as $$
 $$;
 
 -- ── money brought to the bank ───────────────────────────────────────────────
+-- The key of a movement with its business, so that a match can never name another business's.
+alter table public.bank_statement_lines add constraint bank_statement_lines_of_workspace unique (workspace_id, id);
 -- One row is money of a session that arrived with a movement; a taking-back is a row of its own with the sign turned.
 create table public.till_deposit_matches (
   id uuid primary key default gen_random_uuid(),
   workspace_id uuid not null references public.workspaces(id) on delete cascade,
   session_id uuid not null,
-  line_id uuid not null references public.bank_statement_lines(id) on delete cascade,
+  line_id uuid not null,
   amount_cents bigint not null check (amount_cents <> 0),
   received_on date not null,
   original_match_id uuid,
@@ -34,6 +36,7 @@ create table public.till_deposit_matches (
   unique (workspace_id, id),
   constraint till_deposit_matches_once unique (original_match_id),
   foreign key (workspace_id, session_id) references public.counter_till_sessions (workspace_id, id) on delete cascade,
+  foreign key (workspace_id, line_id) references public.bank_statement_lines (workspace_id, id) on delete cascade,
   foreign key (workspace_id, original_match_id) references public.till_deposit_matches (workspace_id, id),
   foreign key (workspace_id, actor_member_id) references public.members (workspace_id, id),
   check ((original_match_id is null) = (amount_cents > 0)),
@@ -341,12 +344,10 @@ begin
   if v_block is not null then return jsonb_build_object('settled', false, 'reason', v_block); end if;
   begin
     return public.till_bill_settle(e, p_member_id, p_request_id);
-  exception when others then
-    -- a rule of the payment's own command; a fault of the server is not one and goes up
-    if sqlstate like 'DK%' or sqlstate in ('P0001', '42501', '0A000') then
-      return jsonb_build_object('settled', false, 'reason', 'refused');
-    end if;
-    raise;
+  -- only the refusals of the two commands: a fault of the server is not one and goes up
+  exception when raise_exception or insufficient_privilege or feature_not_supported or sqlstate 'DKN01' or sqlstate 'DKG11'
+      or sqlstate 'DKD01' or sqlstate 'DKX10' or sqlstate 'DKX11' or sqlstate 'DK409' then
+    return jsonb_build_object('settled', false, 'reason', 'refused');
   end;
 end;
 $fn$;
@@ -632,6 +633,12 @@ grant execute on function public.unmatch_bank_line_till_deposit_v1(uuid, text, u
 grant execute on function public.till_bill_settle_v1(uuid, uuid) to authenticated;
 grant execute on function public.till_bill_link_v1(uuid, uuid, uuid) to authenticated;
 grant execute on function public.till_bills_waiting_v1(uuid) to authenticated;
+
+-- Both columns say who matched the money, not whose it is.
+insert into public.member_column_decisions (table_name, column_name, decision, new_row_when, reason) values
+('till_deposit_matches', 'actor_member_id', 'stays', null, 'says who did it, not whose it is'),
+('till_bill_payments', 'actor_member_id', 'stays', null, 'says who did it, not whose it is');
+select public.member_column_guards_set();
 
 notify pgrst, 'reload schema';
 select public.set_deskilo_schema_version(1497);
