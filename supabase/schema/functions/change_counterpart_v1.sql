@@ -60,6 +60,7 @@ begin
       end if;
       v_lines := v_lines || jsonb_build_array(jsonb_strip_nulls(jsonb_build_object('id', gen_random_uuid(), 'description', btrim(e ->> 'description'),
         'quantity', trim_scale((e ->> 'quantity')::numeric)::text, 'article_code', nullif(left(btrim(e ->> 'article_code'), 64), ''),
+        'variant', (select public.stock_variant_label(f.variant_id) from public.interworkspace_buyer_item(p_workspace_id, v_purchase.supplier_id, e ->> 'article_code') f),
         'unit', case when v_unit is not null then jsonb_build_object('code', v_unit, 'label', coalesce(
           (select u.label from public.workspace_units u where u.workspace_id = p_workspace_id and u.code = v_unit), v_unit)) end)));
     end if;

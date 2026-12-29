@@ -210,6 +210,8 @@ class PurchaseOrderLineDraft {
     required this.quantity,
     required this.unitPriceCents,
     this.serviceId,
+    this.variantId,
+    this.saysVariant = false,
     this.description = '',
     this.unit = '',
     this.vatRatePercent,
@@ -218,6 +220,12 @@ class PurchaseOrderLineDraft {
   });
 
   final String? serviceId;
+
+  /// The variant that is ordered; null while it is open.
+  final String? variantId;
+
+  /// Whether the form shows the choice of the variant. Only then is it sent: a line without it keeps the one that is stored.
+  final bool saysVariant;
   final String description;
   final double quantity;
   final String unit;
@@ -245,6 +253,7 @@ class PurchaseOrderLineDraft {
 
   Map<String, Object?> toJson() => {
     'service_id': ?serviceId,
+    if (saysVariant) 'variant_id': variantId,
     'description': description.trim(),
     'quantity': quantity,
     'unit': unit.trim(),

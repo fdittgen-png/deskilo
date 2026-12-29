@@ -22306,6 +22306,60 @@ abstract class AppLocalizations {
   /// **'{amount} to pay back'**
   String creditStoryToPayBack(String amount);
 
+  /// Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice. number is the reference of the credit note.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark credit note {number} as erroneous? This cannot be undone.'**
+  String creditVoidConfirm(String number);
+
+  /// below the answers, when goods that stay can be sent again
+  ///
+  /// In en, this message translates to:
+  /// **'What stays here can be sent again or credited anew.'**
+  String get creditVoidGoodsAgain;
+
+  /// Below a line of goods of a credit note to cancel whose goods cannot be sent again.
+  ///
+  /// In en, this message translates to:
+  /// **'Can only be credited anew.'**
+  String get creditVoidGoodsCreditOnly;
+
+  /// answer: those goods left again for the customer
+  ///
+  /// In en, this message translates to:
+  /// **'Went out again'**
+  String get creditVoidGoodsGone;
+
+  /// answer: the goods a cancelled credit note brought in stay in the stock
+  ///
+  /// In en, this message translates to:
+  /// **'Stay here'**
+  String get creditVoidGoodsHere;
+
+  /// why a credit note was not cancelled: goods said to have left lie elsewhere
+  ///
+  /// In en, this message translates to:
+  /// **'No longer at {place}: {goods}. Nothing was cancelled.'**
+  String creditVoidGoodsNotThere(String goods, String place);
+
+  /// Below a line of goods of a credit note to cancel that left on a closed order; number is the reference of the order. The words in quotes are the answer creditVoidGoodsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is closed. “Stay here” opens it again.'**
+  String creditVoidGoodsOrderClosed(String number);
+
+  /// the place the goods lie at, under the line
+  ///
+  /// In en, this message translates to:
+  /// **'Place: {place}'**
+  String creditVoidGoodsPlace(String place);
+
+  /// Said once a credit note was marked erroneous.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note marked as erroneous.'**
+  String get creditVoided;
+
   /// the other addresses in a customer's record: a label, a hint or a refusal
   ///
   /// In en, this message translates to:
@@ -31186,6 +31240,12 @@ abstract class AppLocalizations {
   /// **'Open the purchase document'**
   String get eventOpenSource;
 
+  /// the line of an event: cancelling a credit note opened a closed order again; the number is the order reference
+  ///
+  /// In en, this message translates to:
+  /// **'Order {number} is open again'**
+  String eventOrderOpenAgain(String number);
+
   /// #3067 the name of the status mark on an event row
   ///
   /// In en, this message translates to:
@@ -32091,6 +32151,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{lines, plural, one{Goods of one line: are back} other{Goods of {lines} lines: are back}}'**
   String eventVoidGoodsBack(int lines);
+
+  /// what whoever approves the cancellation of a credit note reads
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, one{Goods of one line: went out again} other{Goods of {lines} lines: went out again}}'**
+  String eventVoidGoodsGone(int lines);
+
+  /// what whoever approves the cancellation of a credit note reads
+  ///
+  /// In en, this message translates to:
+  /// **'{lines, plural, one{Goods of one line: stay here} other{Goods of {lines} lines: stay here}}'**
+  String eventVoidGoodsHere(int lines);
 
   /// Goods of a cancelled invoice: eventVoidGoodsOut
   ///
@@ -65061,6 +65133,18 @@ abstract class AppLocalizations {
   /// **'Changed'**
   String get orderEventOther;
 
+  /// the history of an order: its closed rest is open again
+  ///
+  /// In en, this message translates to:
+  /// **'Rest open again'**
+  String get orderEventReopened;
+
+  /// the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference
+  ///
+  /// In en, this message translates to:
+  /// **'Rest open again: credit note {number} cancelled'**
+  String orderEventReopenedBy(String number);
+
   /// A step in the history of an order.
   ///
   /// In en, this message translates to:
@@ -77019,6 +77103,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unit price before VAT'**
   String get purchaseOrderUnitPrice;
+
+  /// Helper under the variant of an order line that is no longer offered for new lines.
+  ///
+  /// In en, this message translates to:
+  /// **'This variant is no longer in use.'**
+  String get purchaseOrderVariantGone;
+
+  /// Helper under the variant of an order line that is still open.
+  ///
+  /// In en, this message translates to:
+  /// **'Left open, the variant is asked when the goods arrive.'**
+  String get purchaseOrderVariantLater;
+
+  /// Choice in the form of a purchase order: the line does not name a variant of its item yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen yet'**
+  String get purchaseOrderVariantOpen;
+
+  /// Problem under the variant of an order line the server refused.
+  ///
+  /// In en, this message translates to:
+  /// **'This variant does not belong to the item, or it is no longer in use. Choose another one.'**
+  String get purchaseOrderVariantUnknown;
 
   /// #3307 purchase orders
   ///
@@ -89765,7 +89873,7 @@ abstract class AppLocalizations {
   /// never shown: everyday words, separated by commas, that lead the search to the function "Stock: items, places, deliveries, moves"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
-  /// **'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice'**
+  /// **'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice, goods of a cancelled credit note, open an order again'**
   String get searchWordsFunctionStockManagement;
 
   /// never shown: everyday words, separated by commas, that lead the search to the function "What an item is made of"; words a person would type, not a translation
@@ -106848,6 +106956,42 @@ abstract class AppLocalizations {
   /// **'Unit, barcode, home place, sale unit, and whether you sell or buy it, are changed by someone with the permission “{permission}”.'**
   String stockItemFormStockBy(String permission);
 
+  /// Refusal in the form of an item: somebody else deleted the item while the form was open.
+  ///
+  /// In en, this message translates to:
+  /// **'This item is no longer in this business.'**
+  String get stockItemGone;
+
+  /// Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.
+  ///
+  /// In en, this message translates to:
+  /// **'This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.'**
+  String stockItemGroupFinances(String services, String finances);
+
+  /// The chosen group was changed or deleted by somebody else while the form of an item was open.
+  ///
+  /// In en, this message translates to:
+  /// **'“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.'**
+  String stockItemGroupMoved(String group);
+
+  /// Under the group in the form of an item: the values the group gives that this form has no field for, as one list.
+  ///
+  /// In en, this message translates to:
+  /// **'Set in the group only: {values}'**
+  String stockItemGroupOnly(String values);
+
+  /// Under the VAT rate in the form of an item: the item follows its group, whose rate the business has switched off.
+  ///
+  /// In en, this message translates to:
+  /// **'The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.'**
+  String get stockItemGroupRateGone;
+
+  /// Said when the form of a half-saved new item is closed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} stays in the list of items, not on sale. Open it there to finish it.'**
+  String stockItemKeptUnfinished(String name);
+
   /// #4350 a new item from the Stock page
   ///
   /// In en, this message translates to:
@@ -106920,11 +107064,29 @@ abstract class AppLocalizations {
   /// **'This item has no variants.'**
   String get stockItemNoVariants;
 
+  /// After a save that stored only some parts of a new item.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not on sale yet. Save again to finish it.'**
+  String get stockItemNotOnSaleYet;
+
   /// #4480 the page of one stock item: a line or a message
   ///
   /// In en, this message translates to:
   /// **'None of it is in stock.'**
   String get stockItemNothingOnHand;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'what it is made of'**
+  String get stockItemPartComponents;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'group'**
+  String get stockItemPartGroup;
 
   /// A part of an item, in the list of what was saved
   ///
@@ -106937,6 +107099,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'the new item'**
   String get stockItemPartItem;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'that it is for sale'**
+  String get stockItemPartOnSale;
 
   /// A part of an item, in the list of what was saved
   ///
@@ -106955,6 +107123,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unit, barcode, and whether you sell or buy it'**
   String get stockItemPartSettings;
+
+  /// A part of an item, in the list of what was saved
+  ///
+  /// In en, this message translates to:
+  /// **'sizes and colours'**
+  String get stockItemPartVariants;
 
   /// #4480 the page of one stock item: a line or a message
   ///
@@ -107021,6 +107195,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stock has moved since {date}, so the unit stays.'**
   String stockItemUnitStays(String date);
+
+  /// A use of an item: it is made of components.
+  ///
+  /// In en, this message translates to:
+  /// **'Made of other items'**
+  String get stockItemUseComponents;
+
+  /// A use of an item: stock is kept of it.
+  ///
+  /// In en, this message translates to:
+  /// **'I keep it in stock'**
+  String get stockItemUseKeep;
+
+  /// A use of an item: it is followed by batch or by date.
+  ///
+  /// In en, this message translates to:
+  /// **'It has batches or a best-before date'**
+  String get stockItemUseLots;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, it is an ordinary item again, with stock of its own.'**
+  String get stockItemUseOffComponents;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, no stock is kept of it any more.'**
+  String get stockItemUseOffKeep;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, batches and dates are no longer asked for.'**
+  String get stockItemUseOffLots;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, its packs and their codes are removed.'**
+  String get stockItemUseOffPacks;
+
+  /// Under a use that was switched off: what the save does.
+  ///
+  /// In en, this message translates to:
+  /// **'When you save, its sizes and colours are removed. One that has stock cannot be removed.'**
+  String get stockItemUseOffVariants;
+
+  /// A use of an item: it comes in packs, each with its number of pieces and its code.
+  ///
+  /// In en, this message translates to:
+  /// **'In boxes or packs'**
+  String get stockItemUsePacks;
+
+  /// A use of an item: it comes in variants.
+  ///
+  /// In en, this message translates to:
+  /// **'In sizes or colours'**
+  String get stockItemUseVariants;
+
+  /// Heading over the uses of an item in its form.
+  ///
+  /// In en, this message translates to:
+  /// **'What do you do with it?'**
+  String get stockItemUsesTitle;
 
   /// the stock pages and group (#4299)
   ///
@@ -107897,6 +108137,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nothing is left to put away.'**
   String get stockPutAwayNothing;
+
+  /// Put-away of a delivery: the variant the order names; another one may have arrived.
+  ///
+  /// In en, this message translates to:
+  /// **'Ordered: {variant}'**
+  String stockPutAwayOrdered(String variant);
 
   /// Hint of the place field when the lines go to different places
   ///

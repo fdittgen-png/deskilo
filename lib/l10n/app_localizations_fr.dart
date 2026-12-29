@@ -15114,6 +15114,42 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return 'Marquer l’avoir $number comme erroné ? Cette action est irréversible.';
+  }
+
+  @override
+  String get creditVoidGoodsAgain =>
+      'Ce qui reste ici peut être renvoyé ou faire l’objet d’un nouvel avoir.';
+
+  @override
+  String get creditVoidGoodsCreditOnly => 'Seul un nouvel avoir est possible.';
+
+  @override
+  String get creditVoidGoodsGone => 'Est repartie';
+
+  @override
+  String get creditVoidGoodsHere => 'Reste ici';
+
+  @override
+  String creditVoidGoodsNotThere(String goods, String place) {
+    return 'N’est plus à l’emplacement $place : $goods. Rien n’a été annulé.';
+  }
+
+  @override
+  String creditVoidGoodsOrderClosed(String number) {
+    return 'La commande $number est soldée. « Reste ici » la rouvre.';
+  }
+
+  @override
+  String creditVoidGoodsPlace(String place) {
+    return 'Lieu : $place';
+  }
+
+  @override
+  String get creditVoided => 'Avoir marqué comme erroné.';
+
+  @override
   String get customerAddressAdd => 'Nouvelle adresse';
 
   @override
@@ -20717,6 +20753,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get eventOpenSource => 'Ouvrir le document d\'achat';
 
   @override
+  String eventOrderOpenAgain(String number) {
+    return 'La commande $number est de nouveau ouverte';
+  }
+
+  @override
   String get eventOutcomeApplied => 'Fait';
 
   @override
@@ -21341,6 +21382,28 @@ class AppLocalizationsFr extends AppLocalizations {
       locale: localeName,
       other: 'Marchandise de $lines lignes : revenue',
       one: 'Marchandise de $lines ligne : revenue',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsGone(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Marchandise de $lines lignes : est repartie',
+      one: 'Marchandise de $lines ligne : est repartie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsHere(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Marchandise de $lines lignes : reste ici',
+      one: 'Marchandise de $lines ligne : reste ici',
     );
     return '$_temp0';
   }
@@ -42905,6 +42968,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get orderEventOther => 'Modifiée';
 
   @override
+  String get orderEventReopened => 'Reste de nouveau ouvert';
+
+  @override
+  String orderEventReopenedBy(String number) {
+    return 'Reste de nouveau ouvert : avoir $number annulé';
+  }
+
+  @override
   String get orderEventTracked =>
       'Transporteur ou numéro de suivi d’une livraison mis à jour';
 
@@ -51015,6 +51086,20 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get purchaseOrderUnitPrice => 'Prix unitaire HT';
+
+  @override
+  String get purchaseOrderVariantGone => 'Cette variante n’est plus utilisée.';
+
+  @override
+  String get purchaseOrderVariantLater =>
+      'Si elle reste ouverte, la variante est demandée à la réception.';
+
+  @override
+  String get purchaseOrderVariantOpen => 'Pas encore choisie';
+
+  @override
+  String get purchaseOrderVariantUnknown =>
+      'Cette variante n’appartient pas à l’article ou n’est plus utilisée. Choisissez-en une autre.';
 
   @override
   String get purchaseOrderVatRate => 'Taux de TVA (%)';
@@ -59682,7 +59767,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée';
+      'inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée, marchandise d’un avoir annulé, rouvrir une commande';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -70925,6 +71010,34 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get stockItemGone =>
+      'Cet article n’existe plus dans cette entreprise.';
+
+  @override
+  String stockItemGroupFinances(String services, String finances) {
+    return 'Ce groupe change le prix de vente de l’article. Seule une personne ayant les droits « $services » et « $finances » peut le choisir.';
+  }
+
+  @override
+  String stockItemGroupMoved(String group) {
+    return '« $group » a été modifié ou supprimé entre-temps. Rien n’a été enregistré. Votre saisie est toujours là et les valeurs du groupe ont été relues. Vérifiez-les et enregistrez à nouveau.';
+  }
+
+  @override
+  String stockItemGroupOnly(String values) {
+    return 'Défini uniquement dans le groupe : $values';
+  }
+
+  @override
+  String get stockItemGroupRateGone =>
+      'Le taux de TVA que cet article reprend de son groupe n’est plus utilisé. Choisissez un taux ici ou modifiez-le dans le groupe.';
+
+  @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name reste dans la liste des articles, sans être en vente. Ouvrez-le là pour le terminer.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Code-barres (facultatif)';
 
   @override
@@ -70963,13 +71076,26 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemNoVariants => 'Cet article n’a pas de variantes.';
 
   @override
+  String get stockItemNotOnSaleYet =>
+      'Il n’est pas encore en vente. Enregistrez à nouveau pour le terminer.';
+
+  @override
   String get stockItemNothingOnHand => 'Aucun n’est en stock.';
+
+  @override
+  String get stockItemPartComponents => 'ce qui le compose';
+
+  @override
+  String get stockItemPartGroup => 'groupe';
 
   @override
   String get stockItemPartHome => 'emplacement';
 
   @override
   String get stockItemPartItem => 'le nouvel article';
+
+  @override
+  String get stockItemPartOnSale => 'la mise en vente';
 
   @override
   String get stockItemPartSaleUnit => 'unité de vente';
@@ -70980,6 +71106,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockItemPartSettings =>
       'unité, code-barres et le fait de le vendre ou de l’acheter';
+
+  @override
+  String get stockItemPartVariants => 'tailles et couleurs';
 
   @override
   String get stockItemPlacesTitle => 'Où il se trouve';
@@ -71019,6 +71148,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'Le stock a bougé depuis le $date, l’unité reste donc la même.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Composé d’autres articles';
+
+  @override
+  String get stockItemUseKeep => 'Je le garde en stock';
+
+  @override
+  String get stockItemUseLots => 'Il a des lots ou une date limite';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'À l’enregistrement, il redevient un article ordinaire, avec son propre stock.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'À l’enregistrement, son stock n’est plus suivi.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'À l’enregistrement, les lots et les dates ne sont plus demandés.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'À l’enregistrement, ses paquets et leurs codes sont retirés.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'À l’enregistrement, ses tailles et couleurs sont retirées. Ce qui a du stock ne peut pas être retiré.';
+
+  @override
+  String get stockItemUsePacks => 'En cartons ou en paquets';
+
+  @override
+  String get stockItemUseVariants => 'En tailles ou en couleurs';
+
+  @override
+  String get stockItemUsesTitle => 'Qu’en faites-vous ?';
 
   @override
   String get stockItemsEmpty =>
@@ -71581,6 +71748,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'Il n’y a plus rien à ranger.';
+
+  @override
+  String stockPutAwayOrdered(String variant) {
+    return 'Commandé : $variant';
+  }
 
   @override
   String get stockPutAwayOwnPlaces => 'Chaque article à sa place';

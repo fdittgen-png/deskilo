@@ -3,17 +3,14 @@
 // What the Demo's customers have of invoiced goods, as goods_with_customer_v1 lists it (1504): the question of a cancellation, the
 // list "Delivered, not invoiced", and the draft that invoices what was kept again. The goods themselves move on the Demo's one
 // ledger, each return through its book of returns.
-import 'dart:convert';
-
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
-import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 
-import '../../../codes/dk_code.dart';
 import '../demo_money.dart';
 import '../demo_sold_parts.dart';
 import '../demo_stock_ids.dart' show DemoStockPlace;
 import '../demo_stock_ledger.dart';
 import '../demo_stock_reversals.dart';
+import 'demo_credit_note_goods.dart' show demoVoidRefused;
 import 'demo_deliveries_domain.dart';
 import 'standalone/demo_standalone_domain.dart';
 
@@ -53,7 +50,7 @@ class DemoGoodsWithCustomer implements GoodsWithCustomerPort {
       final sold = apart ? open : open.take(1);
       claimed.addAll(sold);
       final moved = [for (final s in sold) ...s.movements];
-      final parts = [for (final m in moved) ..._returns.stillOut(m.movementId, other: m.back)];
+      final parts = [for (final m in moved) ..._ledger.stillOut(m.movementId, other: m.back)];
       if (parts.isEmpty) continue;
       final all = moved.fold(ExactQuantity.zero, (a, m) => a + m.quantity);
       final left = parts.fold(ExactQuantity.zero, (a, p) => a + p.left);
@@ -94,17 +91,13 @@ class DemoGoodsWithCustomer implements GoodsWithCustomerPort {
         if (i.isVoided && i.memberId == memberId && i.creditOfInvoiceId == null) ..._listed(i.id),
   ];
 
-  /// A refusal as the server gives it, for [reason].
-  PostgrestException _refused(String reason) =>
-      PostgrestException(message: reason, code: DkCode.dki04, details: jsonEncode({'reason': reason}));
-
   /// Checks what was answered for the goods of [invoiceId], and gives back what moves them once the invoice is cancelled.
   /// Without an answer all of them come back.
   Future<Future<void> Function()> _atVoid(String invoiceId, GoodsAnswers? answers) async {
     final out = _outOf(invoiceId);
     final lines = {for (final o in out) o.line.lineId!};
     if (answers != null && (answers.length != lines.length || !lines.containsAll(answers.keys))) {
-      throw _refused('goods_unanswered');
+      throw demoVoidRefused('goods_unanswered');
     }
     final back = [
       for (final o in out)
@@ -118,7 +111,7 @@ class DemoGoodsWithCustomer implements GoodsWithCustomerPort {
     final commands = _money.standaloneInvoiceCommands;
     final out = {for (final o in _outOf(invoiceId)) o.line.lineId: o};
     final invoice = _money.invoices.where((i) => i.id == invoiceId && i.isVoided).firstOrNull;
-    if (out.isEmpty || invoice == null) throw _refused('goods_not_out');
+    if (out.isEmpty || invoice == null) throw demoVoidRefused('goods_not_out');
     final before = _draftOf.entries
         .where((e) => e.value == invoiceId && commands.drafts[e.key]?.invoiceId == null)
         .firstOrNull;

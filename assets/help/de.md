@@ -3118,6 +3118,7 @@ Die Ware einer Bestellung ist gekommen, und Sie wollen festhalten, was angekomme
 - Eine Bestellung in anderer Währung hat keine bekannten Kosten: Geben Sie den Gesamtbetrag in Ihrer Währung ein oder lassen Sie es.
 - Bricht die Verbindung beim Speichern ab, sagt das Formular, dass die Lieferung gespeichert sein kann. Tippen Sie auf **Prüfen**: Die Bestellung wird neu gelesen.
 - Die Seite der Bestellung zeigt jeden Artikel einmal: was bestellt, erhalten, abgelehnt und im Lager ist, den Preis und die Summe vor MwSt. oder, wenn das Unternehmen nicht für die Umsatzsteuer registriert ist, inklusive Steuer. Tippen Sie auf die Menge im Lager, um zu sehen, wohin die Ware ging.
+- **Die bestellte Variante.** Gibt es einen Artikel in mehreren Farben oder Größen, fragt die Zeile, welche Sie möchten. Die Bestellung, ihr Ausdruck und der Wareneingang nennen sie. Kommt die Ware an, beginnt das Formular mit der bestellten Variante; wählen Sie eine andere, wenn etwas anderes gekommen ist, die Bestellung bleibt, wie sie war. An ein verknüpftes Unternehmen geht die Variante mit: Wählt der Lieferant eine andere, werden Sie zuerst gefragt, und hat er für Ihre keinen Code, wählt er sie, bevor er bestätigt.
 - Ein Entwurf hat noch keine Nummer. Er nennt den Tag, an dem er begonnen wurde, seine Zeilen und seine Summe, damit Sie zwei Entwürfe unterscheiden.
 - Sobald Ware angenommen ist und keine Rechnung die Bestellung nennt, öffnet **Lieferantenrechnung erfassen** die Rechnung mit Lieferant und Bestellung.
 - Eine zur Bestellung erfasste Rechnung steht auf ihrer Seite mit Nummer, Status und Betrag, ebenso eine Gutschrift. Tippen Sie darauf, um sie zu öffnen; **Zurück** führt wieder zur Bestellung. Eine zurückgezogene Rechnung wird nicht genannt.
@@ -4148,6 +4149,13 @@ Sie stornieren eine Rechnung, deren Ware schon hinausgegangen ist. Sie sagen, wo
 - Haben Sie irrtümlich **Ist zurück** gesagt? Korrigieren Sie diese Rückgabe unter **Lager → Bewegungen**: Die Ware ist dann wieder beim Kunden und steht in der Liste. **Liste zeigen** führt Sie dorthin.
 - **Erneut berechnen** braucht das Recht, Rechnungen auszustellen. **Zurückerhalten** braucht das Recht, Ware zu bewegen, und die Funktion *Rückgaben und Korrekturen*.
 
+**Eine Gutschrift.** Sie stornieren eine Gutschrift, deren Ware in Ihrem Lager liegt. Dieselbe Frage steht bei jeder Zeile, mit dem Ort, an dem die Ware liegt:
+
+- **Bleibt hier**: Es bewegt sich nichts. Ware, die mit einer Lieferung abging, kann erneut versendet oder neu gutgeschrieben werden; andere kann nur neu gutgeschrieben werden, und der Dialog sagt es.
+- **Ging wieder hinaus**: Die Ware wird von diesem Ort zurück zum Kunden gebucht. Liegt sie nicht mehr dort, wird nichts storniert, und die Meldung nennt Ware und Ort.
+
+Ist der Auftrag dieser Ware abgeschlossen, nennt ihn der Dialog: **Bleibt hier** öffnet ihn wieder. Sein Verlauf zeigt das Abschließen und das Öffnen.
+
 **Siehe auch:** [Waren auf einer Rechnung](help:user.money.invoices.goods) · [Rückgaben, Korrekturen und Zählungen](help:user.money.stock.reversals) · [Die Seite eines Kunden und sein Kontoauszug](help:user.invoicing.customer)
 
 ### Gutschriften
@@ -4916,6 +4924,18 @@ Sie möchten festlegen, was ein Artikel ist, was er kostet und ob Sie ihn verkau
 - **Ich verkaufe das** bietet den Artikel in einer Rechnung, einem Angebot und einem Auftrag an, und an der Kasse. Schalten Sie es aus für das, was Sie selbst verbrauchen: Das Formular fragt dann nach keinem Preis, und die Liste sagt **Nicht verkauft**. Ein früherer Preis bleibt erhalten und steht wieder da, wenn Sie den Schalter einschalten.
 - **Ich kaufe das ein** bietet den Artikel in einer Bestellung und in einer Lieferantenrechnung an.
 - Eine Zeile, die den Artikel schon hat, behält ihn und sagt **Wird nicht mehr verkauft** oder **Wird nicht mehr eingekauft**. An dem, was Sie geschrieben haben, ändert sich nichts.
+
+**Was machen Sie damit?** Unter diesen Feldern hat jede Verwendung des Artikels einen Schalter. Was Sie einschalten, öffnet seine Felder im selben Formular.
+
+- **Ich halte ihn auf Lager**: sein fester Platz.
+- **Er hat Chargen oder ein Mindesthaltbarkeitsdatum**: nach Charge oder nach Ablaufdatum, und die Haltbarkeit.
+- **In Kisten oder Packungen**: jede Packung mit ihrer Menge, ihrem Preis und ihrem Code.
+- **In Größen oder Farben**: eine Zeile für jede Größe oder Farbe.
+- **Aus anderen Artikeln gemacht**: was hineinkommt und wie viel.
+
+**Die Gruppe.** Wählen Sie die **Gruppe** des Artikels, dann kommt in die Felder, was die Gruppe vorgibt: wie die Ware unterschieden wird, die Haltbarkeit, die Einheit, der Steuersatz, die Verkaufseinheit und bei einem neuen Artikel der Stammplatz. Sagt die Gruppe nichts, gilt die Gruppe darüber. Unter einem solchen Feld steht **Von Getränke**. Ändern Sie den Wert, steht dort **Eigener Wert**; **Wert der Gruppe verwenden** nimmt es zurück. Was Sie vor der Wahl der Gruppe eingegeben haben, bleibt. Was die Gruppe ohne ein Feld in diesem Formular vorgibt, steht unter ihr.
+
+**Speichern** sichert alles zusammen. Ein neuer Artikel mit weiteren Verwendungen kommt zuletzt in den Verkauf. Wird ein Teil abgelehnt, nennt ihn das Formular und sagt, was schon gespeichert ist; **Speichern** macht dort weiter. Schließen Sie das Formular vorher, bleibt der Artikel in der Liste, aber nicht im Verkauf. Eine ausgeschaltete Verwendung sagt, was beim Speichern entfernt wird.
 
 **Der Preis.** Ein Artikel, den Sie verkaufen, braucht einen. Lassen Sie ihn leer, fragt das Formular: *Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.* Mit 0 ist der Artikel kostenlos: Die Liste, die Seite des Artikels, die Kasse und Ihre öffentliche Seite sagen **Kostenlos**. Eine Rechnung, ein Angebot und ein Beleg zeigen den Betrag.
 

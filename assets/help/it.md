@@ -3118,6 +3118,7 @@ La merce di un ordine è arrivata e vuoi annotare ciò che è arrivato e averlo 
 - Un ordine in un’altra valuta non ha un costo noto: inserisci il totale nella tua valuta, o lascialo.
 - Se la connessione cade durante il salvataggio, il modulo dice che la consegna può essere salvata. Tocca **Controlla**: l’ordine viene riletto.
 - La pagina dell’ordine mostra ogni articolo una volta: quanto è ordinato, ricevuto, rifiutato e a magazzino, il prezzo e il totale senza IVA, o imposte incluse se l’azienda non è registrata ai fini IVA. Tocchi la quantità a magazzino per vedere dove è andata la merce.
+- **La variante ordinata.** Se un articolo esiste in più colori o taglie, la riga chiede quale si vuole; l’ordine, la sua pagina stampata e il ricevimento la indicano. All’arrivo della merce il modulo parte dalla variante ordinata; se è arrivato altro se ne sceglie un’altra e l’ordine resta com’era. Con un’azienda collegata la variante viene trasmessa: se il fornitore ne sceglie un’altra, prima viene chiesto il consenso, e se non ha un codice per quella ordinata la sceglie prima di confermare.
 - Una bozza non ha ancora un numero. Indica il giorno in cui è stata iniziata, le righe e il totale, per distinguere due bozze.
 - Quando della merce è stata accettata e nessuna fattura nomina l’ordine, **Registrare la fattura del fornitore** apre la fattura con il fornitore e l’ordine scelti.
 - Una fattura registrata per l’ordine sta nella sua pagina con numero, stato e importo, e così una nota di credito. La tocchi per aprirla; **Indietro** riporta all’ordine. Una fattura ritirata non viene nominata.
@@ -4148,6 +4149,13 @@ Annulla una fattura la cui merce è già uscita. Lei dice dove si trova, e nulla
 - Ha risposto **È tornata** per errore? Corregga quel reso in **Magazzino → Movimenti**: la merce è allora di nuovo dal cliente ed è nell'elenco. **Mostra l’elenco** lo apre.
 - **Fattura di nuovo** richiede il diritto di emettere fatture. **Ricevuto indietro** richiede il diritto di muovere il magazzino e la funzione *Resi e correzioni*.
 
+**Una nota di credito.** Lei annulla una nota di credito la cui merce si trova nel Suo magazzino. La stessa domanda compare per ogni riga, con il luogo in cui si trova la merce:
+
+- **Resta qui**: non si sposta nulla. Ciò che è uscito con una consegna può essere rispedito o inserito in una nuova nota di credito; il resto può solo essere inserito in una nuova nota di credito, e la finestra lo dice.
+- **È uscita di nuovo**: la merce passa da quel luogo al cliente. Se non è più lì, non viene annullato nulla, e il messaggio indica la merce e il luogo.
+
+Se l’ordine di questa merce è chiuso, la finestra lo nomina: **Resta qui** lo riapre. La sua cronologia mostra la chiusura e la riapertura.
+
 **Vedere anche:** [Beni su una fattura](help:user.money.invoices.goods) · [Resi, correzioni e conteggi](help:user.money.stock.reversals) · [La pagina di un cliente e il suo estratto conto](help:user.invoicing.customer)
 
 ### Note di credito
@@ -4916,6 +4924,18 @@ Lei vuole dire che cos’è un articolo, quanto costa e se lo vende, lo acquista
 - **Vendo questo articolo** lo propone in una fattura, in un preventivo e in un ordine cliente, e alla cassa. Lo disattivi per ciò che consuma Lei: il modulo non chiede allora alcun prezzo e la lista dice **Non in vendita**. Un prezzo precedente resta conservato e ricompare quando lo riattiva.
 - **Acquisto questo articolo** lo propone in un ordine di acquisto e in una fattura fornitore.
 - Una riga che ha già l’articolo lo mantiene e dice **Non più venduto** o **Non più acquistato**. Nulla di ciò che ha scritto cambia.
+
+**Che cosa ne fa Lei?** Sotto questi campi ogni uso dell’articolo ha un interruttore. L’uso che Lei attiva apre i suoi campi nello stesso modulo.
+
+- **Lo tengo a magazzino**: il suo posto fisso.
+- **Ha lotti o una data di scadenza**: per lotto o per data, e la durata.
+- **In scatole o confezioni**: ogni confezione con la sua quantità, il suo prezzo e il suo codice.
+- **In taglie o colori**: una riga per ogni taglia o colore.
+- **Fatto di altri articoli**: che cosa contiene e quanto.
+
+**Il gruppo.** Scelga il **Gruppo** dell’articolo e ciò che dice il gruppo va nei campi: come si distingue la merce, la durata, l’unità, l’aliquota IVA, l’unità di vendita e, per un nuovo articolo, il posto abituale. Se il gruppo non dice nulla, vale il gruppo superiore. Sotto un campo così c’è **Dal gruppo Bevande**. Se cambia il valore, la riga dice **Valore proprio**; **Usa il valore del gruppo** lo riporta indietro. Ciò che ha scritto prima di scegliere il gruppo resta. Ciò che il gruppo dà senza un campo in questo modulo è elencato sotto di esso.
+
+**Salva** salva tutto. Un articolo nuovo con altri usi va in vendita per ultimo. Se una parte è rifiutata, il modulo la nomina e dice che cosa è già salvato; **Salva** riprende da lì. Se Lei chiude il modulo prima, l’articolo resta nell’elenco, non in vendita. Un uso disattivato dice che cosa il salvataggio toglie.
 
 **Il prezzo.** Un articolo che Lei vende ne ha bisogno. Se lo lascia vuoto, il modulo chiede: *Quanto costa? Inserisca 0 se è gratuito.* Con 0 l’articolo è gratuito: la lista, la pagina dell’articolo, la cassa e la Sua pagina pubblica dicono **Gratuito**. Una fattura, un preventivo e una ricevuta mostrano l’importo.
 

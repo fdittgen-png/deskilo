@@ -20067,6 +20067,70 @@
       }
     }
   },
+  "creditVoidConfirm": "Mark credit note {number} as erroneous? This cannot be undone.",
+  "@creditVoidConfirm": {
+    "description": "Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice. number is the reference of the credit note.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the credit note, a reference"
+      }
+    }
+  },
+  "creditVoidGoodsAgain": "What stays here can be sent again or credited anew.",
+  "@creditVoidGoodsAgain": {
+    "description": "below the answers, when goods that stay can be sent again"
+  },
+  "creditVoidGoodsCreditOnly": "Can only be credited anew.",
+  "@creditVoidGoodsCreditOnly": {
+    "description": "Below a line of goods of a credit note to cancel whose goods cannot be sent again."
+  },
+  "creditVoidGoodsGone": "Went out again",
+  "@creditVoidGoodsGone": {
+    "description": "answer: those goods left again for the customer"
+  },
+  "creditVoidGoodsHere": "Stay here",
+  "@creditVoidGoodsHere": {
+    "description": "answer: the goods a cancelled credit note brought in stay in the stock"
+  },
+  "creditVoidGoodsNotThere": "No longer at {place}: {goods}. Nothing was cancelled.",
+  "@creditVoidGoodsNotThere": {
+    "description": "why a credit note was not cancelled: goods said to have left lie elsewhere",
+    "placeholders": {
+      "goods": {
+        "type": "String",
+        "description": "the name of the goods"
+      },
+      "place": {
+        "type": "String",
+        "description": "the name of the place"
+      }
+    }
+  },
+  "creditVoidGoodsOrderClosed": "Order {number} is closed. “Stay here” opens it again.",
+  "@creditVoidGoodsOrderClosed": {
+    "description": "Below a line of goods of a credit note to cancel that left on a closed order; number is the reference of the order. The words in quotes are the answer creditVoidGoodsHere.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
+  "creditVoidGoodsPlace": "Place: {place}",
+  "@creditVoidGoodsPlace": {
+    "description": "the place the goods lie at, under the line",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "the name of the place, or several"
+      }
+    }
+  },
+  "creditVoided": "Credit note marked as erroneous.",
+  "@creditVoided": {
+    "description": "Said once a credit note was marked erroneous."
+  },
   "customerAddressAdd": "New address",
   "@customerAddressAdd": {
     "description": "the other addresses in a customer's record: a label, a hint or a refusal"
@@ -27508,6 +27572,16 @@
   "@eventOpenSource": {
     "description": "#2573 open the purchase an expense request was filed as"
   },
+  "eventOrderOpenAgain": "Order {number} is open again",
+  "@eventOrderOpenAgain": {
+    "description": "the line of an event: cancelling a credit note opened a closed order again; the number is the order reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
   "eventOutcomeApplied": "Done",
   "@eventOutcomeApplied": {
     "description": "#3067 the name of the status mark on an event row"
@@ -28515,6 +28589,24 @@
   "eventVoidGoodsBack": "{lines, plural, one{Goods of one line: are back} other{Goods of {lines} lines: are back}}",
   "@eventVoidGoodsBack": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsGone": "{lines, plural, one{Goods of one line: went out again} other{Goods of {lines} lines: went out again}}",
+  "@eventVoidGoodsGone": {
+    "description": "what whoever approves the cancellation of a credit note reads",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsHere": "{lines, plural, one{Goods of one line: stay here} other{Goods of {lines} lines: stay here}}",
+  "@eventVoidGoodsHere": {
+    "description": "what whoever approves the cancellation of a credit note reads",
     "placeholders": {
       "lines": {
         "type": "int"
@@ -56573,6 +56665,20 @@
   "@orderEventOther": {
     "description": "sales orders: history, an event this version of the app does not know"
   },
+  "orderEventReopened": "Rest open again",
+  "@orderEventReopened": {
+    "description": "the history of an order: its closed rest is open again"
+  },
+  "orderEventReopenedBy": "Rest open again: credit note {number} cancelled",
+  "@orderEventReopenedBy": {
+    "description": "the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the credit note, a reference"
+      }
+    }
+  },
   "orderEventTracked": "Carrier or tracking code of a delivery updated",
   "@orderEventTracked": {
     "description": "A step in the history of an order."
@@ -67201,6 +67307,22 @@
   "purchaseOrderUnitPrice": "Unit price before VAT",
   "@purchaseOrderUnitPrice": {
     "description": "#3307 purchase orders"
+  },
+  "purchaseOrderVariantGone": "This variant is no longer in use.",
+  "@purchaseOrderVariantGone": {
+    "description": "Helper under the variant of an order line that is no longer offered for new lines."
+  },
+  "purchaseOrderVariantLater": "Left open, the variant is asked when the goods arrive.",
+  "@purchaseOrderVariantLater": {
+    "description": "Helper under the variant of an order line that is still open."
+  },
+  "purchaseOrderVariantOpen": "Not chosen yet",
+  "@purchaseOrderVariantOpen": {
+    "description": "Choice in the form of a purchase order: the line does not name a variant of its item yet."
+  },
+  "purchaseOrderVariantUnknown": "This variant does not belong to the item, or it is no longer in use. Choose another one.",
+  "@purchaseOrderVariantUnknown": {
+    "description": "Problem under the variant of an order line the server refused."
   },
   "purchaseOrderVatRate": "VAT rate (%)",
   "@purchaseOrderVatRate": {
@@ -77866,7 +77988,7 @@
   "@searchWordsFunctionStandaloneInvoicing": {
     "description": "Words a person may type to find the function of the customers' projects and invoices; never shown"
   },
-  "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice",
+  "searchWordsFunctionStockManagement": "inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice, goods of a cancelled credit note, open an order again",
   "@searchWordsFunctionStockManagement": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Stock: items, places, deliveries, moves\"; words a person would type, not a translation"
   },
@@ -91875,6 +91997,58 @@
       }
     }
   },
+  "stockItemGone": "This item is no longer in this business.",
+  "@stockItemGone": {
+    "description": "Refusal in the form of an item: somebody else deleted the item while the form was open."
+  },
+  "stockItemGroupFinances": "This group changes what the item is sold for. Only someone who may “{services}” and “{finances}” can choose it.",
+  "@stockItemGroupFinances": {
+    "description": "Refusal at the group field: the person may not see the finances. The placeholders are the names of the two permissions.",
+    "placeholders": {
+      "services": {
+        "type": "String",
+        "example": "Manage services"
+      },
+      "finances": {
+        "type": "String",
+        "example": "View finances"
+      }
+    }
+  },
+  "stockItemGroupMoved": "“{group}” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.",
+  "@stockItemGroupMoved": {
+    "description": "The chosen group was changed or deleted by somebody else while the form of an item was open.",
+    "placeholders": {
+      "group": {
+        "type": "String",
+        "example": "Drinks"
+      }
+    }
+  },
+  "stockItemGroupOnly": "Set in the group only: {values}",
+  "@stockItemGroupOnly": {
+    "description": "Under the group in the form of an item: the values the group gives that this form has no field for, as one list.",
+    "placeholders": {
+      "values": {
+        "type": "String",
+        "example": "Minimum age: 18"
+      }
+    }
+  },
+  "stockItemGroupRateGone": "The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.",
+  "@stockItemGroupRateGone": {
+    "description": "Under the VAT rate in the form of an item: the item follows its group, whose rate the business has switched off."
+  },
+  "stockItemKeptUnfinished": "{name} stays in the list of items, not on sale. Open it there to finish it.",
+  "@stockItemKeptUnfinished": {
+    "description": "Said when the form of a half-saved new item is closed.",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "T-shirt"
+      }
+    }
+  },
   "stockItemNewBarcode": "Barcode (optional)",
   "@stockItemNewBarcode": {
     "description": "#4350 a new item from the Stock page"
@@ -91923,9 +92097,21 @@
   "@stockItemNoVariants": {
     "description": "#4480 the page of one stock item: a line or a message"
   },
+  "stockItemNotOnSaleYet": "It is not on sale yet. Save again to finish it.",
+  "@stockItemNotOnSaleYet": {
+    "description": "After a save that stored only some parts of a new item."
+  },
   "stockItemNothingOnHand": "None of it is in stock.",
   "@stockItemNothingOnHand": {
     "description": "#4480 the page of one stock item: a line or a message"
+  },
+  "stockItemPartComponents": "what it is made of",
+  "@stockItemPartComponents": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartGroup": "group",
+  "@stockItemPartGroup": {
+    "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPartHome": "home place",
   "@stockItemPartHome": {
@@ -91933,6 +92119,10 @@
   },
   "stockItemPartItem": "the new item",
   "@stockItemPartItem": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartOnSale": "that it is for sale",
+  "@stockItemPartOnSale": {
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPartSaleUnit": "sale unit",
@@ -91945,6 +92135,10 @@
   },
   "stockItemPartSettings": "unit, barcode, and whether you sell or buy it",
   "@stockItemPartSettings": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartVariants": "sizes and colours",
+  "@stockItemPartVariants": {
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPlacesTitle": "Where it is",
@@ -92000,6 +92194,50 @@
         "type": "String"
       }
     }
+  },
+  "stockItemUseComponents": "Made of other items",
+  "@stockItemUseComponents": {
+    "description": "A use of an item: it is made of components."
+  },
+  "stockItemUseKeep": "I keep it in stock",
+  "@stockItemUseKeep": {
+    "description": "A use of an item: stock is kept of it."
+  },
+  "stockItemUseLots": "It has batches or a best-before date",
+  "@stockItemUseLots": {
+    "description": "A use of an item: it is followed by batch or by date."
+  },
+  "stockItemUseOffComponents": "When you save, it is an ordinary item again, with stock of its own.",
+  "@stockItemUseOffComponents": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffKeep": "When you save, no stock is kept of it any more.",
+  "@stockItemUseOffKeep": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffLots": "When you save, batches and dates are no longer asked for.",
+  "@stockItemUseOffLots": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffPacks": "When you save, its packs and their codes are removed.",
+  "@stockItemUseOffPacks": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUseOffVariants": "When you save, its sizes and colours are removed. One that has stock cannot be removed.",
+  "@stockItemUseOffVariants": {
+    "description": "Under a use that was switched off: what the save does."
+  },
+  "stockItemUsePacks": "In boxes or packs",
+  "@stockItemUsePacks": {
+    "description": "A use of an item: it comes in packs, each with its number of pieces and its code."
+  },
+  "stockItemUseVariants": "In sizes or colours",
+  "@stockItemUseVariants": {
+    "description": "A use of an item: it comes in variants."
+  },
+  "stockItemUsesTitle": "What do you do with it?",
+  "@stockItemUsesTitle": {
+    "description": "Heading over the uses of an item in its form."
   },
   "stockItemsEmpty": "No items yet. Add what you sell or keep in stock.",
   "@stockItemsEmpty": {
@@ -92731,6 +92969,16 @@
   "stockPutAwayNothing": "Nothing is left to put away.",
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
+  },
+  "stockPutAwayOrdered": "Ordered: {variant}",
+  "@stockPutAwayOrdered": {
+    "description": "Put-away of a delivery: the variant the order names; another one may have arrived.",
+    "placeholders": {
+      "variant": {
+        "type": "String",
+        "example": "Colour: Red"
+      }
+    }
   },
   "stockPutAwayOwnPlaces": "Each item into its own place",
   "@stockPutAwayOwnPlaces": {

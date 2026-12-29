@@ -7260,6 +7260,69 @@
   "creditStoryPaidBack": "{amount} remboursés",
   "creditStoryPayBackWaits": "{amount} à rembourser, en attente de la seconde validation",
   "creditStoryToPayBack": "{amount} à rembourser",
+  "creditVoidConfirm": "Marquer l’avoir {number} comme erroné ? Cette action est irréversible.",
+  "@creditVoidConfirm": {
+    "description": "Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "creditVoidGoodsAgain": "Ce qui reste ici peut être renvoyé ou faire l’objet d’un nouvel avoir.",
+  "@creditVoidGoodsAgain": {
+    "description": "below the answers, when goods that stay can be sent again"
+  },
+  "creditVoidGoodsCreditOnly": "Seul un nouvel avoir est possible.",
+  "@creditVoidGoodsCreditOnly": {
+    "description": "Below a line of goods of a credit note to cancel whose goods cannot be sent again."
+  },
+  "creditVoidGoodsGone": "Est repartie",
+  "@creditVoidGoodsGone": {
+    "description": "answer: those goods left again for the customer"
+  },
+  "creditVoidGoodsHere": "Reste ici",
+  "@creditVoidGoodsHere": {
+    "description": "answer: the goods a cancelled credit note brought in stay in the stock"
+  },
+  "creditVoidGoodsNotThere": "N’est plus à l’emplacement {place} : {goods}. Rien n’a été annulé.",
+  "@creditVoidGoodsNotThere": {
+    "description": "why a credit note was not cancelled: goods said to have left lie elsewhere",
+    "placeholders": {
+      "goods": {
+        "type": "String",
+        "description": "the name of the goods"
+      },
+      "place": {
+        "type": "String",
+        "description": "the name of the place"
+      }
+    }
+  },
+  "creditVoidGoodsOrderClosed": "La commande {number} est soldée. « Reste ici » la rouvre.",
+  "@creditVoidGoodsOrderClosed": {
+    "description": "Below a line of goods of a credit note to cancel that left on a closed order. The words in quotes are the answer creditVoidGoodsHere.",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
+  "creditVoidGoodsPlace": "Lieu : {place}",
+  "@creditVoidGoodsPlace": {
+    "description": "the place the goods lie at, under the line",
+    "placeholders": {
+      "place": {
+        "type": "String",
+        "description": "the name of the place, or several"
+      }
+    }
+  },
+  "creditVoided": "Avoir marqué comme erroné.",
+  "@creditVoided": {
+    "description": "Said once a credit note was marked erroneous."
+  },
   "customerAddressAdd": "Nouvelle adresse",
   "customerAddressArchivedRefused": "Une adresse archivée ne peut pas être celle par défaut. Reprenez-la d’abord.",
   "customerAddressCountryUnknown": "Choisissez un pays dans la liste.",
@@ -10542,6 +10605,16 @@
   "eventMemberAbsenceLine": "Absence de {person}",
   "eventMemberRolesLeft": "{actor} est parti : {roles}. Ils restent sans cette personne.",
   "eventOpenSource": "Ouvrir le document d'achat",
+  "eventOrderOpenAgain": "La commande {number} est de nouveau ouverte",
+  "@eventOrderOpenAgain": {
+    "description": "the line of an event: cancelling a credit note opened a closed order again; the number is the order reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the order, a reference"
+      }
+    }
+  },
   "eventOutcomeApplied": "Fait",
   "eventOutcomeConfirmed": "Confirmé",
   "eventOutcomePending": "En attente d'une décision",
@@ -10817,6 +10890,24 @@
   "eventVoidGoodsBack": "{lines, plural, one{Marchandise de {lines} ligne : revenue} other{Marchandise de {lines} lignes : revenue}}",
   "@eventVoidGoodsBack": {
     "description": "Goods of a cancelled invoice: eventVoidGoodsBack",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsGone": "{lines, plural, one{Marchandise de {lines} ligne : est repartie} other{Marchandise de {lines} lignes : est repartie}}",
+  "@eventVoidGoodsGone": {
+    "description": "what whoever approves the cancellation of a credit note reads",
+    "placeholders": {
+      "lines": {
+        "type": "int"
+      }
+    }
+  },
+  "eventVoidGoodsHere": "{lines, plural, one{Marchandise de {lines} ligne : reste ici} other{Marchandise de {lines} lignes : reste ici}}",
+  "@eventVoidGoodsHere": {
+    "description": "what whoever approves the cancellation of a credit note reads",
     "placeholders": {
       "lines": {
         "type": "int"
@@ -21803,6 +21894,20 @@
   "orderEventDelivered": "Marchandises livrées",
   "orderEventInvoiced": "Facturée sous le n° {number}",
   "orderEventOther": "Modifiée",
+  "orderEventReopened": "Reste de nouveau ouvert",
+  "@orderEventReopened": {
+    "description": "the history of an order: its closed rest is open again"
+  },
+  "orderEventReopenedBy": "Reste de nouveau ouvert : avoir {number} annulé",
+  "@orderEventReopenedBy": {
+    "description": "the history of an order: its closed rest is open again, with the credit note whose cancellation did it; the number is the credit note reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the number of the credit note, a reference"
+      }
+    }
+  },
   "orderEventTracked": "Transporteur ou numéro de suivi d’une livraison mis à jour",
   "orderEventWhenWho": "{when} · {who}",
   "orderFeatureOff": "Les commandes clients sont désactivées dans cette entreprise.",
@@ -25020,6 +25125,10 @@
   "purchaseOrderSupplier": "Fournisseur",
   "purchaseOrderUnit": "Unité (p. ex. carton)",
   "purchaseOrderUnitPrice": "Prix unitaire HT",
+  "purchaseOrderVariantGone": "Cette variante n’est plus utilisée.",
+  "purchaseOrderVariantLater": "Si elle reste ouverte, la variante est demandée à la réception.",
+  "purchaseOrderVariantOpen": "Pas encore choisie",
+  "purchaseOrderVariantUnknown": "Cette variante n’appartient pas à l’article ou n’est plus utilisée. Choisissez-en une autre.",
   "purchaseOrderVatRate": "Taux de TVA (%)",
   "purchaseOrderVatUndecided": "Choisissez un taux de TVA, ou Sans TVA.",
   "purchaseOrdersEmpty": "Aucun bon de commande pour l’instant. Une nouvelle commande commence en brouillon, que vous pouvez modifier, imprimer et envoyer.",
@@ -29836,7 +29945,7 @@
   "searchWordsFunctionSessions": "leçon, planning, yoga, atelier, professeur, enseignant",
   "searchWordsFunctionSpaceRental": "louer une salle, louer, bail",
   "searchWordsFunctionStandaloneInvoicing": "marge par projet, heures par projet, rentabilité des projets",
-  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée",
+  "searchWordsFunctionStockManagement": "inventaire, entrepôt, produits, placard, réserve, livré non facturé, marchandise encore chez le client, reçu en retour, marchandise d’une facture annulée, marchandise d’un avoir annulé, rouvrir une commande",
   "searchWordsFunctionStockRecipes": "recette, ingrédients, nomenclature, fiche technique, lot, kit, plat, menu, composants, portions",
   "searchWordsFunctionStockReorder": "rupture, réassort",
   "searchWordsFunctionSubscriptionInvoices": "récurrent, tous les mois, mensuel",
@@ -34880,6 +34989,12 @@
   "stockItemFormServiceSettings": "Catégorie, promotion et page publique",
   "stockItemFormServicesBy": "Le nom, le prix, le taux de TVA et la description sont modifiés par une personne qui a le droit « {permission} ».",
   "stockItemFormStockBy": "L’unité, le code-barres, l’emplacement, l’unité de vente et le fait de vendre ou d’acheter l’article sont modifiés par une personne qui a le droit « {permission} ».",
+  "stockItemGone": "Cet article n’existe plus dans cette entreprise.",
+  "stockItemGroupFinances": "Ce groupe change le prix de vente de l’article. Seule une personne ayant les droits « {services} » et « {finances} » peut le choisir.",
+  "stockItemGroupMoved": "« {group} » a été modifié ou supprimé entre-temps. Rien n’a été enregistré. Votre saisie est toujours là et les valeurs du groupe ont été relues. Vérifiez-les et enregistrez à nouveau.",
+  "stockItemGroupOnly": "Défini uniquement dans le groupe : {values}",
+  "stockItemGroupRateGone": "Le taux de TVA que cet article reprend de son groupe n’est plus utilisé. Choisissez un taux ici ou modifiez-le dans le groupe.",
+  "stockItemKeptUnfinished": "{name} reste dans la liste des articles, sans être en vente. Ouvrez-le là pour le terminer.",
   "stockItemNewBarcode": "Code-barres (facultatif)",
   "stockItemNewHome": "Emplacement d’origine (facultatif)",
   "stockItemNewName": "Nom",
@@ -34892,12 +35007,17 @@
   "stockItemNoGroup": "Dans aucun groupe",
   "stockItemNoSuppliers": "Aucun article fournisseur ne désigne encore cet article.",
   "stockItemNoVariants": "Cet article n’a pas de variantes.",
+  "stockItemNotOnSaleYet": "Il n’est pas encore en vente. Enregistrez à nouveau pour le terminer.",
   "stockItemNothingOnHand": "Aucun n’est en stock.",
+  "stockItemPartComponents": "ce qui le compose",
+  "stockItemPartGroup": "groupe",
   "stockItemPartHome": "emplacement",
   "stockItemPartItem": "le nouvel article",
+  "stockItemPartOnSale": "la mise en vente",
   "stockItemPartSaleUnit": "unité de vente",
   "stockItemPartService": "nom, prix, taux de TVA et description",
   "stockItemPartSettings": "unité, code-barres et le fait de le vendre ou de l’acheter",
+  "stockItemPartVariants": "tailles et couleurs",
   "stockItemPlacesTitle": "Où il se trouve",
   "stockItemPriceAsk": "Combien coûte-t-il ? Saisissez 0 s’il est gratuit.",
   "stockItemSectionGroupTags": "Groupe et puces",
@@ -34909,6 +35029,17 @@
   "stockItemSellInDetails": "Activez-le dans les détails de l’article, où le prix est demandé.",
   "stockItemTrackingStays": "Le stock a bougé depuis le {date}, le suivi reste donc le même.",
   "stockItemUnitStays": "Le stock a bougé depuis le {date}, l’unité reste donc la même.",
+  "stockItemUseComponents": "Composé d’autres articles",
+  "stockItemUseKeep": "Je le garde en stock",
+  "stockItemUseLots": "Il a des lots ou une date limite",
+  "stockItemUseOffComponents": "À l’enregistrement, il redevient un article ordinaire, avec son propre stock.",
+  "stockItemUseOffKeep": "À l’enregistrement, son stock n’est plus suivi.",
+  "stockItemUseOffLots": "À l’enregistrement, les lots et les dates ne sont plus demandés.",
+  "stockItemUseOffPacks": "À l’enregistrement, ses paquets et leurs codes sont retirés.",
+  "stockItemUseOffVariants": "À l’enregistrement, ses tailles et couleurs sont retirées. Ce qui a du stock ne peut pas être retiré.",
+  "stockItemUsePacks": "En cartons ou en paquets",
+  "stockItemUseVariants": "En tailles ou en couleurs",
+  "stockItemUsesTitle": "Qu’en faites-vous ?",
   "stockItemsEmpty": "Aucun article pour l’instant. Ajoutez ce que vous vendez ou tenez en stock.",
   "@stockItemsEmpty": {
     "description": "the stock pages and group (#4299)"
@@ -35378,6 +35509,7 @@
   "@stockPutAwayNothing": {
     "description": "#4171 receiving into stock: a label or message"
   },
+  "stockPutAwayOrdered": "Commandé : {variant}",
   "stockPutAwayOwnPlaces": "Chaque article à sa place",
   "@stockPutAwayOwnPlaces": {
     "description": "Hint of the place field when the lines go to different places"

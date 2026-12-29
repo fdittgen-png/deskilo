@@ -14963,6 +14963,42 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String creditVoidConfirm(String number) {
+    return 'Mark credit note $number as erroneous? This cannot be undone.';
+  }
+
+  @override
+  String get creditVoidGoodsAgain =>
+      'What stays here can be sent again or credited anew.';
+
+  @override
+  String get creditVoidGoodsCreditOnly => 'Can only be credited anew.';
+
+  @override
+  String get creditVoidGoodsGone => 'Went out again';
+
+  @override
+  String get creditVoidGoodsHere => 'Stay here';
+
+  @override
+  String creditVoidGoodsNotThere(String goods, String place) {
+    return 'No longer at $place: $goods. Nothing was cancelled.';
+  }
+
+  @override
+  String creditVoidGoodsOrderClosed(String number) {
+    return 'Order $number is closed. “Stay here” opens it again.';
+  }
+
+  @override
+  String creditVoidGoodsPlace(String place) {
+    return 'Place: $place';
+  }
+
+  @override
+  String get creditVoided => 'Credit note marked as erroneous.';
+
+  @override
   String get customerAddressAdd => 'New address';
 
   @override
@@ -20495,6 +20531,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eventOpenSource => 'Open the purchase document';
 
   @override
+  String eventOrderOpenAgain(String number) {
+    return 'Order $number is open again';
+  }
+
+  @override
   String get eventOutcomeApplied => 'Done';
 
   @override
@@ -21106,6 +21147,28 @@ class AppLocalizationsEn extends AppLocalizations {
       locale: localeName,
       other: 'Goods of $lines lines: are back',
       one: 'Goods of one line: are back',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsGone(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: went out again',
+      one: 'Goods of one line: went out again',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String eventVoidGoodsHere(int lines) {
+    String _temp0 = intl.Intl.pluralLogic(
+      lines,
+      locale: localeName,
+      other: 'Goods of $lines lines: stay here',
+      one: 'Goods of one line: stay here',
     );
     return '$_temp0';
   }
@@ -42441,6 +42504,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderEventOther => 'Changed';
 
   @override
+  String get orderEventReopened => 'Rest open again';
+
+  @override
+  String orderEventReopenedBy(String number) {
+    return 'Rest open again: credit note $number cancelled';
+  }
+
+  @override
   String get orderEventTracked =>
       'Carrier or tracking code of a delivery updated';
 
@@ -50459,6 +50530,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get purchaseOrderUnitPrice => 'Unit price before VAT';
+
+  @override
+  String get purchaseOrderVariantGone => 'This variant is no longer in use.';
+
+  @override
+  String get purchaseOrderVariantLater =>
+      'Left open, the variant is asked when the goods arrive.';
+
+  @override
+  String get purchaseOrderVariantOpen => 'Not chosen yet';
+
+  @override
+  String get purchaseOrderVariantUnknown =>
+      'This variant does not belong to the item, or it is no longer in use. Choose another one.';
 
   @override
   String get purchaseOrderVatRate => 'VAT rate (%)';
@@ -59030,7 +59115,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchWordsFunctionStockManagement =>
-      'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice';
+      'inventory, warehouse, products, cupboard, storage room, delivered not invoiced, goods still with the customer, received back, goods of a cancelled invoice, goods of a cancelled credit note, open an order again';
 
   @override
   String get searchWordsFunctionStockRecipes =>
@@ -70094,6 +70179,33 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get stockItemGone => 'This item is no longer in this business.';
+
+  @override
+  String stockItemGroupFinances(String services, String finances) {
+    return 'This group changes what the item is sold for. Only someone who may “$services” and “$finances” can choose it.';
+  }
+
+  @override
+  String stockItemGroupMoved(String group) {
+    return '“$group” was changed or deleted meanwhile. Nothing was saved. What you typed is still here and the values of the group were read again. Check them and save again.';
+  }
+
+  @override
+  String stockItemGroupOnly(String values) {
+    return 'Set in the group only: $values';
+  }
+
+  @override
+  String get stockItemGroupRateGone =>
+      'The VAT rate this item takes from its group is no longer in use. Choose a rate here, or change it in the group.';
+
+  @override
+  String stockItemKeptUnfinished(String name) {
+    return '$name stays in the list of items, not on sale. Open it there to finish it.';
+  }
+
+  @override
   String get stockItemNewBarcode => 'Barcode (optional)';
 
   @override
@@ -70131,13 +70243,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stockItemNoVariants => 'This item has no variants.';
 
   @override
+  String get stockItemNotOnSaleYet =>
+      'It is not on sale yet. Save again to finish it.';
+
+  @override
   String get stockItemNothingOnHand => 'None of it is in stock.';
+
+  @override
+  String get stockItemPartComponents => 'what it is made of';
+
+  @override
+  String get stockItemPartGroup => 'group';
 
   @override
   String get stockItemPartHome => 'home place';
 
   @override
   String get stockItemPartItem => 'the new item';
+
+  @override
+  String get stockItemPartOnSale => 'that it is for sale';
 
   @override
   String get stockItemPartSaleUnit => 'sale unit';
@@ -70148,6 +70273,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get stockItemPartSettings =>
       'unit, barcode, and whether you sell or buy it';
+
+  @override
+  String get stockItemPartVariants => 'sizes and colours';
 
   @override
   String get stockItemPlacesTitle => 'Where it is';
@@ -70186,6 +70314,44 @@ class AppLocalizationsEn extends AppLocalizations {
   String stockItemUnitStays(String date) {
     return 'Stock has moved since $date, so the unit stays.';
   }
+
+  @override
+  String get stockItemUseComponents => 'Made of other items';
+
+  @override
+  String get stockItemUseKeep => 'I keep it in stock';
+
+  @override
+  String get stockItemUseLots => 'It has batches or a best-before date';
+
+  @override
+  String get stockItemUseOffComponents =>
+      'When you save, it is an ordinary item again, with stock of its own.';
+
+  @override
+  String get stockItemUseOffKeep =>
+      'When you save, no stock is kept of it any more.';
+
+  @override
+  String get stockItemUseOffLots =>
+      'When you save, batches and dates are no longer asked for.';
+
+  @override
+  String get stockItemUseOffPacks =>
+      'When you save, its packs and their codes are removed.';
+
+  @override
+  String get stockItemUseOffVariants =>
+      'When you save, its sizes and colours are removed. One that has stock cannot be removed.';
+
+  @override
+  String get stockItemUsePacks => 'In boxes or packs';
+
+  @override
+  String get stockItemUseVariants => 'In sizes or colours';
+
+  @override
+  String get stockItemUsesTitle => 'What do you do with it?';
 
   @override
   String get stockItemsEmpty =>
@@ -70741,6 +70907,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockPutAwayNothing => 'Nothing is left to put away.';
+
+  @override
+  String stockPutAwayOrdered(String variant) {
+    return 'Ordered: $variant';
+  }
 
   @override
   String get stockPutAwayOwnPlaces => 'Each item into its own place';

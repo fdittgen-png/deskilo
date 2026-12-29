@@ -9,6 +9,7 @@ enum PurchaseOrderRefusedField {
   project('project_id'),
   order('order_id'),
   item('service_id'),
+  variant('variant_id'),
   description('description'),
   quantity('quantity'),
   price('unit_price_cents'),
