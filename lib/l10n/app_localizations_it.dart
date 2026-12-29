@@ -291,7 +291,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get absenceWithdrawn => 'È ritirato.';
 
   @override
+  String get accessAssistants => 'Assistenti e app collegate';
+
+  @override
+  String get accessAssistantsHint => 'Veda quali ha collegato.';
+
+  @override
+  String accessBesidesYou(String people) {
+    return 'Oltre a Lei: $people.';
+  }
+
+  @override
+  String get accessKindClientRecords => 'Schede clienti';
+
+  @override
   String get accessKindNegotiations => 'Negoziazioni di prezzo';
+
+  @override
+  String get accessKindOutside => 'Documenti di fatturazione: accessi concessi';
+
+  @override
+  String get accessKindPay => 'Impiego e retribuzione';
+
+  @override
+  String get accessKindPersonal => 'Dati personali';
 
   @override
   String get accessKindProfile => 'il suo profilo';
@@ -309,15 +332,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get accessLogTitle => 'Chi ha consultato i suoi dati';
 
   @override
-  String get accessNobodyElse => 'nessun altro';
+  String get accessOnlyYou => 'Solo Lei.';
+
+  @override
+  String accessRuleClientRecords(String who) {
+    return 'Le schede tenute su di Lei come cliente. $who Un appuntamento successivo può aggiungere qualcuno.';
+  }
 
   @override
   String get accessRuleEvents => 'Lei, il membro che ha agito e gli admin.';
-
-  @override
-  String accessRuleFinances(String people) {
-    return 'Lei e chi ha il permesso finanze: $people.';
-  }
 
   @override
   String accessRuleManagedProfile(String people) {
@@ -329,12 +352,24 @@ class AppLocalizationsIt extends AppLocalizations {
       'Solo le persone nella conversazione — nessun ruolo può leggere una conversazione di cui non fa parte.';
 
   @override
-  String accessRuleNegotiations(String people) {
-    return 'Lei, i proprietari e gli admin finanze: $people. Ogni lettura da parte di altri è registrata qui sotto.';
+  String accessRuleNegotiations(String who) {
+    return '$who Ogni lettura da parte di altri è registrata qui sotto.';
   }
 
   @override
-  String get accessRuleReminders => 'Solo Lei.';
+  String accessRuleOutside(String people) {
+    return 'Hanno ricevuto accesso ai Suoi documenti di fatturazione: $people.';
+  }
+
+  @override
+  String accessRulePay(String who) {
+    return 'Le condizioni del Suo impiego e la Sua retribuzione. $who';
+  }
+
+  @override
+  String accessRulePersonal(String who) {
+    return 'Il Suo indirizzo, i Suoi recapiti o il Suo compleanno. $who';
+  }
 
   @override
   String get accessRuleReservations =>

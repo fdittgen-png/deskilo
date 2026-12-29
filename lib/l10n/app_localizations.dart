@@ -590,11 +590,53 @@ abstract class AppLocalizations {
   /// **'It is withdrawn.'**
   String get absenceWithdrawn;
 
+  /// a line of the panel Who can see my data that opens the page of the assistants and apps the reader connected
+  ///
+  /// In en, this message translates to:
+  /// **'Assistants and connected apps'**
+  String get accessAssistants;
+
+  /// under the line that opens the page of assistants and connected apps
+  ///
+  /// In en, this message translates to:
+  /// **'See the ones you have connected.'**
+  String get accessAssistantsHint;
+
+  /// under a kind of data in the panel Who can see my data: the people who can read it besides the reader, by name
+  ///
+  /// In en, this message translates to:
+  /// **'Besides you: {people}.'**
+  String accessBesidesYou(String people);
+
+  /// title of a line in the panel Who can see my data: the records kept about the reader as a client
+  ///
+  /// In en, this message translates to:
+  /// **'Client records'**
+  String get accessKindClientRecords;
+
   /// Shown as a title in access sheet (calendar), and 1 other place.
   ///
   /// In en, this message translates to:
   /// **'Price negotiations'**
   String get accessKindNegotiations;
+
+  /// title of a line in the panel Who can see my data: billing documents to which somebody was given access of their own
+  ///
+  /// In en, this message translates to:
+  /// **'Billing documents: access given'**
+  String get accessKindOutside;
+
+  /// title of a line in the panel Who can see my data: employment and pay
+  ///
+  /// In en, this message translates to:
+  /// **'Employment and pay'**
+  String get accessKindPay;
+
+  /// title of a line in the panel Who can see my data: address, contact details, birthday
+  ///
+  /// In en, this message translates to:
+  /// **'Personal details'**
+  String get accessKindPersonal;
 
   /// #914 managed profile access: accessKindProfile
   ///
@@ -620,23 +662,23 @@ abstract class AppLocalizations {
   /// **'Who accessed your data'**
   String get accessLogTitle;
 
-  /// #718/#719 - calendar hub
+  /// under a kind of data in the panel Who can see my data: nobody but the reader can read it
   ///
   /// In en, this message translates to:
-  /// **'nobody else'**
-  String get accessNobodyElse;
+  /// **'Only you.'**
+  String get accessOnlyYou;
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou), then that the list can grow
+  ///
+  /// In en, this message translates to:
+  /// **'The records kept about you as a client. {who} A later appointment can add somebody.'**
+  String accessRuleClientRecords(String who);
 
   /// #718/#719 - calendar hub
   ///
   /// In en, this message translates to:
   /// **'You, the member who acted, and the admins.'**
   String get accessRuleEvents;
-
-  /// #718/#719 - calendar hub
-  ///
-  /// In en, this message translates to:
-  /// **'You, and those with the finance permission: {people}.'**
-  String accessRuleFinances(String people);
 
   /// #914 access rule: profile
   ///
@@ -653,14 +695,26 @@ abstract class AppLocalizations {
   /// Shown as the line under a title in access sheet (calendar). Placeholders: {people} (String).
   ///
   /// In en, this message translates to:
-  /// **'You, the owners and the finance admins: {people}. Every read by someone else is on the record below.'**
-  String accessRuleNegotiations(String people);
+  /// **'{who} Every read by someone else is on the record below.'**
+  String accessRuleNegotiations(String who);
 
-  /// #718/#719 - calendar hub
+  /// the people who were given access to the reader's billing documents, by name
   ///
   /// In en, this message translates to:
-  /// **'Only you.'**
-  String get accessRuleReminders;
+  /// **'Given access to your billing documents: {people}.'**
+  String accessRuleOutside(String people);
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)
+  ///
+  /// In en, this message translates to:
+  /// **'The terms of your employment and your pay. {who}'**
+  String accessRulePay(String who);
+
+  /// what the line is about, then the sentence that names who can read it (accessBesidesYou or accessOnlyYou)
+  ///
+  /// In en, this message translates to:
+  /// **'Your address, contact details or birthday. {who}'**
+  String accessRulePersonal(String who);
 
   /// #718/#719 - calendar hub
   ///

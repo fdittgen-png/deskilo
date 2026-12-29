@@ -2416,11 +2416,13 @@ Sie möchten wissen, wer was über Sie lesen kann und wer tatsächlich nachgeseh
 
 1. Öffnen Sie [Datenschutz & Daten](https://fdittgen-png.github.io/deskilo/#/privacy).
 2. Tippen Sie auf **Wer meine Daten sehen kann**. Gehören Sie zu mehreren Betrieben, öffnen Sie **Datenschutz & Daten** aus Ich und wählen Sie dort zuerst den Betrieb: Die Übersicht nennt ihn und gilt für ihn, egal welcher geöffnet ist.
-3. Lesen Sie die Regel für jede Kategorie, die Personen, die sie heute nennt, und **Wer auf Ihre Daten zugegriffen hat**.
+3. Lesen Sie jede Zeile: worum es geht und, mit Namen, wer es heute außer Ihnen lesen kann. **Nur Sie.** heißt, dass es niemand sonst kann. **Beschäftigung und Vergütung**, **Kundenakten** und **Abrechnungsunterlagen: erteilter Zugang** stehen nur dort, wenn sie Sie betreffen.
+4. Lesen Sie darunter **Wer auf Ihre Daten zugegriffen hat**. Nutzt der Betrieb Assistenten, öffnet **Assistenten und verbundene Apps** die Seite mit denen, die Sie verbunden haben.
 
 **Gut zu wissen**
 
 - Ihre Daten werden nie verfolgt oder verkauft. Rollen entscheiden, wer sie liest, und der Server setzt das durch.
+- Die Namen sind die von heute: Eine neue Rolle oder ein späterer Termin kann jemanden hinzufügen.
 - Das Blatt nennt die Regel; es gibt daran nichts einzuschalten. Um zu wählen, was andere Mitglieder von Ihrem Profil sehen, nutzen Sie [Wer mich sieht](#wählen-wer-mich-sieht).
 
 **Siehe auch:** [Wer mich sieht](#wählen-wer-mich-sieht) · [Ihre Daten, Ihre Rechte](#ihre-daten-ihre-rechte)
