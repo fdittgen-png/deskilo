@@ -17,6 +17,10 @@ runner_fault() {
   awk '/\033\[36;1m/ || /##\[group\]Run / { next }
     match($0, /did not finish \(cancelled|address already in use|failed to set up container networking|runner has received a shutdown signal/) {
       print "\"" substr($0, RSTART, RLENGTH) "\" in line " NR; f = 1; exit }
+    # A fetch that git gave up as too slow counts only when it ended the job: checkout tries again by itself, and a job
+    # that got its code on a later try and is red for another reason must not run again for this one.
+    match($0, /Operation too slow\. Less than [0-9]+ bytes\/sec/) { slow = substr($0, RSTART, RLENGTH); at = NR }
+    slow != "" && /##\[error\].*git.* failed with exit code/ { print "\"" slow "\" in line " at; f = 1; exit }
     END { exit !f }'
 }
 open_pr() { # $1 = batch
