@@ -4,6 +4,10 @@
   "@featureBusinessesOnOtherServersTitle": {
     "description": "the name of the feature switch businessesOnOtherServers"
   },
+  "attentionOtherServersUnread": "The connections with businesses on other servers could not be read",
+  "@attentionOtherServersUnread": {
+    "description": "Needs you: the connections with businesses on other servers could not be read"
+  },
   "featureBusinessesOnOtherServersDesc": "Connect a supplier or a customer with their business on another DesKilo server. This is being tried out.",
   "@featureBusinessesOnOtherServersDesc": {
     "description": "what the feature switch businessesOnOtherServers does, on the features page"

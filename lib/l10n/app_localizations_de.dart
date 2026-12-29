@@ -2500,6 +2500,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Eine Nachricht an ein Unternehmen auf einem anderen Server kam nicht an';
 
   @override
+  String get attentionOtherServersUnread =>
+      'Die Verbindungen mit Unternehmen auf anderen Servern konnten nicht gelesen werden';
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2738,10 +2742,6 @@ class AppLocalizationsDe extends AppLocalizations {
           'Die Umlagerungen unterwegs konnten nicht gelesen werden',
       'rightsRequests': 'Die Anfragen zu personenbezogenen Daten konnten nicht gelesen werden',
       'linkRequests': 'Die Verknüpfungsanfragen konnten nicht gelesen werden',
-      'otherServers':
-          'Die Lieferanten auf anderen Servern konnten nicht gelesen werden',
-      'otherServerCustomers':
-          'Die Kunden auf anderen Servern konnten nicht gelesen werden',
       'assistantAccess': 'Ihr Assistentenzugang konnte nicht gelesen werden',
       'other': 'Ein Teil dieser Liste konnte nicht gelesen werden',
     });
@@ -12930,6 +12930,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get consentRightsTitle => 'Ihre Rechte';
 
   @override
+  String get consentServersBody =>
+      'Verbindet sich ein Unternehmen hier mit einem auf einem anderen Server, erhält dieser Server den Namen, das Land und die Steuernummer des Unternehmens, die Adresse seines Servers und ob es ein Test-Unternehmen ist, später auch die Bestellungen zwischen den beiden. Bevor beide zugestimmt haben, gehen nur diese Angaben hinaus: Wer eine Einladung des Unternehmens hat, kann sie lesen, und ein Admin, der einer Einladung zustimmt, sendet sie an den Server, von dem die Einladung kommt.';
+
+  @override
+  String get consentServersTitle => 'Unternehmen auf anderen Servern';
+
+  @override
   String get consentTitle => 'Ihre Daten, Ihre Rechte';
 
   @override
@@ -12949,7 +12956,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get consentWhoBody =>
-      'Der Zugriff folgt den Rollen und wird serverseitig durchgesetzt: Buchungen sieht der Space (der Plan zeigt die Belegung); Ihre Finanzen und Ihre Geschäftsvereinbarung nur Sie, die Inhaber und die Admins mit der passenden Berechtigung. Jede Angabe Ihres Profils sieht nur das Publikum, das Sie unter Wer mich sieht wählen; nichts ist öffentlich, wenn Sie es nicht wählen. Verbindet sich ein Unternehmen hier mit einem auf einem anderen Server, erhält dieser Server den Namen, das Land und die Steuernummer des Unternehmens, die Adresse seines Servers und ob es ein Test-Unternehmen ist, später auch die Bestellungen zwischen den beiden. Bevor beide zugestimmt haben, gehen nur diese Angaben hinaus: Wer eine Einladung des Unternehmens hat, kann sie lesen, und ein Admin, der einer Einladung zustimmt, sendet sie an den Server, von dem die Einladung kommt.';
+      'Der Zugriff folgt den Rollen und wird serverseitig durchgesetzt: Buchungen sieht der Space (der Plan zeigt die Belegung); Ihre Finanzen und Ihre Geschäftsvereinbarung nur Sie, die Inhaber und die Admins mit der passenden Berechtigung. Jede Angabe Ihres Profils sieht nur das Publikum, das Sie unter Wer mich sieht wählen; nichts ist öffentlich, wenn Sie es nicht wählen.';
 
   @override
   String get consentWhoBodyPublic =>

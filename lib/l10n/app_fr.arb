@@ -1087,6 +1087,7 @@
   },
   "attentionOtherServerAgree": "Donner votre accord à la connexion avec une entreprise sur un autre serveur",
   "attentionOtherServerMessage": "Un message à une entreprise sur un autre serveur n’est pas arrivé",
+  "attentionOtherServersUnread": "Les connexions avec des entreprises sur d’autres serveurs n’ont pas pu être lues",
   "attentionPayMyDocuments": "{count, plural, one{Payer {count} de vos documents} other{Payer {count} de vos documents}}",
   "attentionPayOutRefunds": "{count, plural, one{Verser {count} remboursement} other{Verser {count} remboursements}}",
   "@attentionPayOutRefunds": {
@@ -1152,7 +1153,7 @@
   "@attentionUnreadMoney": {
     "description": "What needs you: a row saying which part of money's work could not be read; a tap reads it again. {part} is the part's id, never printed."
   },
-  "attentionUnreadWork": "{part, select, stockLow{Les articles à commander n’ont pas pu être lus} stockCounts{Les inventaires à approuver n’ont pas pu être lus} stockCountTasks{Les comptages tournants dus n’ont pas pu être lus} stockTransfers{Les transferts en route n’ont pas pu être lus} rightsRequests{Les demandes sur les données personnelles n’ont pas pu être lues} linkRequests{Les demandes de liaison n’ont pas pu être lues} otherServers{Les fournisseurs sur d’autres serveurs n’ont pas pu être lus} otherServerCustomers{Les clients sur d’autres serveurs n’ont pas pu être lus} assistantAccess{Votre accès aux assistants n’a pas pu être lu} other{Une partie de cette liste n’a pas pu être lue}}",
+  "attentionUnreadWork": "{part, select, stockLow{Les articles à commander n’ont pas pu être lus} stockCounts{Les inventaires à approuver n’ont pas pu être lus} stockCountTasks{Les comptages tournants dus n’ont pas pu être lus} stockTransfers{Les transferts en route n’ont pas pu être lus} rightsRequests{Les demandes sur les données personnelles n’ont pas pu être lues} linkRequests{Les demandes de liaison n’ont pas pu être lues} assistantAccess{Votre accès aux assistants n’a pas pu être lu} other{Une partie de cette liste n’a pas pu être lue}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   },
@@ -6329,12 +6330,14 @@
   "consentReviewTitle": "Relisez-le quand vous voulez",
   "consentRightsBody": "Accès, rectification, export (art. 20), effacement (art. 17) et opposition — chacun est un bouton dans Réglages → Confidentialité et données. Pour le reste : fdittgen@gmail.com. Vous pouvez retirer ce consentement à tout moment en quittant l'espace et en effaçant vos données.",
   "consentRightsTitle": "Vos droits",
+  "consentServersBody": "Si une entreprise d'ici se connecte à une entreprise sur un autre serveur, ce serveur reçoit le nom, le pays et le numéro fiscal de l'entreprise, l'adresse de son serveur et s'il s'agit d'une entreprise de test, et plus tard les commandes échangées entre les deux. Avant l'accord des deux, seules ces données sortent : quiconque a une invitation de l'entreprise peut les lire, et un admin qui accepte une invitation les envoie au serveur d'où elle vient.",
+  "consentServersTitle": "Entreprises sur d'autres serveurs",
   "consentTitle": "Vos données, vos droits",
   "consentVersion": "Version",
   "consentVersionNumber": "Version {version}",
   "consentWhatBody": "Votre compte (e-mail, nom affiché, mot de passe haché), votre profil tel que vous le remplissez (photo, statut, adresse, numéro WhatsApp — chacun facultatif), et ce que vous faites dans un espace : réservations et pointages, messages, dépenses et consommations, votre abonnement, factures et paiements. Tout est stocké sur le serveur où vit votre espace : sur le serveur de référence partagé, dans l'UE (Supabase, eu-central-1) ; sur un serveur qu'une communauté fait tourner elle-même, là où son opérateur l'a choisi. Réglages → Confidentialité et données affiche la notice de ce serveur : qui le fait tourner, où sont les données et qui les reçoit.",
   "consentWhatTitle": "Ce que DesKilo traite",
-  "consentWhoBody": "L'accès suit les rôles et est appliqué côté serveur : les réservations sont visibles de l'espace (le plan montre l'occupation) ; vos finances et votre accord commercial seulement de vous, des propriétaires et des admins qui détiennent la permission correspondante. Chaque élément de votre profil n'est montré qu'au public que vous choisissez sous Qui me voit ; rien n'est public sans votre choix. Si une entreprise d'ici se connecte à une entreprise sur un autre serveur, ce serveur reçoit le nom, le pays et le numéro fiscal de l'entreprise, l'adresse de son serveur et s'il s'agit d'une entreprise de test, et plus tard les commandes échangées entre les deux. Avant l'accord des deux, seules ces données sortent : quiconque a une invitation de l'entreprise peut les lire, et un admin qui accepte une invitation les envoie au serveur d'où elle vient.",
+  "consentWhoBody": "L'accès suit les rôles et est appliqué côté serveur : les réservations sont visibles de l'espace (le plan montre l'occupation) ; vos finances et votre accord commercial seulement de vous, des propriétaires et des admins qui détiennent la permission correspondante. Chaque élément de votre profil n'est montré qu'au public que vous choisissez sous Qui me voit ; rien n'est public sans votre choix.",
   "consentWhoBodyPublic": "Un profil public reste éteint tant que vous ne le publiez pas : ensuite, toute personne qui a le lien lit votre nom, votre profession et votre bio — jamais vos coordonnées, votre présence ni vos espaces — jusqu'à ce que vous le retiriez. Réglages → Confidentialité et données nomme les personnes et liste qui a réellement consulté.",
   "consentWhoTitle": "Qui peut voir quoi",
   "consumptionAdd": "Ajouter une consommation",

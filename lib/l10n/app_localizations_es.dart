@@ -2493,6 +2493,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un mensaje a una empresa en otro servidor no ha llegado';
 
   @override
+  String get attentionOtherServersUnread =>
+      'No se pudieron leer las conexiones con empresas en otros servidores';
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2730,9 +2734,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'rightsRequests':
           'No se pudieron leer las solicitudes sobre datos personales',
       'linkRequests': 'No se pudieron leer las solicitudes de vínculo',
-      'otherServers': 'No se pudieron leer los proveedores en otros servidores',
-      'otherServerCustomers':
-          'No se pudieron leer los clientes en otros servidores',
       'assistantAccess': 'No se pudo leer su acceso a los asistentes',
       'other': 'No se pudo leer una parte de esta lista',
     });
@@ -12877,6 +12878,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get consentRightsTitle => 'Sus derechos';
 
   @override
+  String get consentServersBody =>
+      'Si una empresa de aquí se conecta con una en otro servidor, ese servidor recibe el nombre, el país y el número fiscal de la empresa, la dirección de su servidor y si es una empresa de prueba, y más adelante los pedidos que intercambien las dos. Antes de que ambas acepten, solo salen estos datos: quien tenga una invitación de la empresa puede leerlos, y un admin que acepta una invitación los envía al servidor del que viene.';
+
+  @override
+  String get consentServersTitle => 'Empresas en otros servidores';
+
+  @override
   String get consentTitle => 'Sus datos, sus derechos';
 
   @override
@@ -12896,7 +12904,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get consentWhoBody =>
-      'El acceso sigue los roles y se aplica en el servidor: las reservas las ve el espacio (el plano muestra la ocupación); sus finanzas y su acuerdo comercial solo usted, los propietarios y los admins con el permiso correspondiente. Cada dato de su perfil solo lo ve el público que elige en Quién me ve; nada es público si usted no lo elige. Si una empresa de aquí se conecta con una en otro servidor, ese servidor recibe el nombre, el país y el número fiscal de la empresa, la dirección de su servidor y si es una empresa de prueba, y más adelante los pedidos que intercambien las dos. Antes de que ambas acepten, solo salen estos datos: quien tenga una invitación de la empresa puede leerlos, y un admin que acepta una invitación los envía al servidor del que viene.';
+      'El acceso sigue los roles y se aplica en el servidor: las reservas las ve el espacio (el plano muestra la ocupación); sus finanzas y su acuerdo comercial solo usted, los propietarios y los admins con el permiso correspondiente. Cada dato de su perfil solo lo ve el público que elige en Quién me ve; nada es público si usted no lo elige.';
 
   @override
   String get consentWhoBodyPublic =>

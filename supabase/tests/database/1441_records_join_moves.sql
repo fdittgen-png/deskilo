@@ -197,7 +197,7 @@ insert into each_one values
 insert into each_one values (0, 'session_bookings', 'member_id', 'goes', 'both_booked'), (0, 'reservations', 'member_id', 'goes', 'place_booked'), (0, 'customer_quotes', 'subject_member_id', 'goes', 'quote_open'),
   (0, 'customer_orders', 'subject_member_id', 'goes', 'order_open'), (0, 'session_practitioners', 'member_id', 'either', 'teaches'), (0, 'member_employment', 'member_id', 'either', 'works_here'),
   (0, 'client_records', 'member_id', 'either', 'legal_hold'),
-  -- these two have their cases in 1490_joined_records_link.sql
+  -- these two have their cases in 1491_joined_records_link.sql
   (0, 'remote_business_links', 'member_id', 'goes', 'both_connected'), (0, 'remote_link_invitations', 'member_id', 'goes', 'both_connected');
 select is((select string_agg(d.table_name || '.' || d.column_name, ' ' order by d.table_name collate "C") from public.member_column_decisions d where d.stops_when is not null
              and not exists (select 1 from each_one e where e.t = d.table_name and e.c = d.column_name and e.reason = d.stops_for)), null, 'every column that stops a joining has a case here');

@@ -44,6 +44,10 @@ List<PrivacySection> privacySections(AppLocalizations l10n) => [
         l10n.consentWhoBodyPublic,
       ),
       PrivacySection(
+        l10n.consentServersTitle,
+        l10n.consentServersBody,
+      ),
+      PrivacySection(
         l10n.messagesTitle,
         l10n.consentMessagesBody,
       ),

@@ -150,7 +150,7 @@
   "@attentionRenewAssistantAccess": {
     "description": "What needs you: the line saying my approved assistant access ends soon and should be asked for again"
   },
-  "attentionUnreadWork": "{part, select, stockLow{No se pudieron leer los artículos que pedir} stockCounts{No se pudieron leer los recuentos que aprobar} stockCountTasks{No se pudieron leer los recuentos cíclicos pendientes} stockTransfers{No se pudieron leer los traspasos en camino} rightsRequests{No se pudieron leer las solicitudes sobre datos personales} linkRequests{No se pudieron leer las solicitudes de vínculo} otherServers{No se pudieron leer los proveedores en otros servidores} otherServerCustomers{No se pudieron leer los clientes en otros servidores} assistantAccess{No se pudo leer su acceso a los asistentes} other{No se pudo leer una parte de esta lista}}",
+  "attentionUnreadWork": "{part, select, stockLow{No se pudieron leer los artículos que pedir} stockCounts{No se pudieron leer los recuentos que aprobar} stockCountTasks{No se pudieron leer los recuentos cíclicos pendientes} stockTransfers{No se pudieron leer los traspasos en camino} rightsRequests{No se pudieron leer las solicitudes sobre datos personales} linkRequests{No se pudieron leer las solicitudes de vínculo} assistantAccess{No se pudo leer su acceso a los asistentes} other{No se pudo leer una parte de esta lista}}",
   "@attentionUnreadWork": {
     "description": "What needs you: a row saying that one part of the list (stock, people or assistant work) could not be read; part is the source's id"
   }

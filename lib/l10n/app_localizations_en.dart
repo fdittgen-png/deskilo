@@ -2476,6 +2476,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A message to a business on another server did not arrive';
 
   @override
+  String get attentionOtherServersUnread =>
+      'The connections with businesses on other servers could not be read';
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -2705,9 +2709,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'stockTransfers': 'The transfers on their way could not be read',
       'rightsRequests': 'The personal data requests could not be read',
       'linkRequests': 'The link requests could not be read',
-      'otherServers': 'The suppliers on other servers could not be read',
-      'otherServerCustomers':
-          'The customers on other servers could not be read',
       'assistantAccess': 'Your assistant access could not be read',
       'other': 'A part of this list could not be read',
     });
@@ -12799,6 +12800,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentRightsTitle => 'Your rights';
 
   @override
+  String get consentServersBody =>
+      'If a business here connects with one on another server, that server receives the name, country and tax number of the business, the address of its server and whether it is a test business, and later the orders the two exchange. Before both have agreed, only these details go out: whoever holds an invitation of the business can read them, and an admin who agrees to an invitation sends them to the server it came from.';
+
+  @override
+  String get consentServersTitle => 'Businesses on other servers';
+
+  @override
   String get consentTitle => 'Your data, your rights';
 
   @override
@@ -12818,7 +12826,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get consentWhoBody =>
-      'Access follows roles and is enforced on the server: bookings are visible to the space (the floor plan shows occupancy); your finances and your commercial agreement only to you, the owners and the admins holding the matching permission. Each item of your profile is shown only to the audience you pick under Who sees me; nothing is public unless you choose it. If a business here connects with one on another server, that server receives the name, country and tax number of the business, the address of its server and whether it is a test business, and later the orders the two exchange. Before both have agreed, only these details go out: whoever holds an invitation of the business can read them, and an admin who agrees to an invitation sends them to the server it came from.';
+      'Access follows roles and is enforced on the server: bookings are visible to the space (the floor plan shows occupancy); your finances and your commercial agreement only to you, the owners and the admins holding the matching permission. Each item of your profile is shown only to the audience you pick under Who sees me; nothing is public unless you choose it.';
 
   @override
   String get consentWhoBodyPublic =>
