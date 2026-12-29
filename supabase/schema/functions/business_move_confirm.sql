@@ -22,6 +22,7 @@ begin
   perform 1 from public.moved_people p where p.code_print = v_print order by p.workspace_id for update;
   select p.* into v_line from public.moved_people p where p.code_print = v_print or p.void_print = v_print order by p.void_print nulls last, p.workspace_id limit 1;
   if v_line.move_id is null then
+    if exists (select 1 from public.business_move_owner_codes c where c.code_print = v_print) then return public.business_move_confirm_let_in(v_print); end if;
     perform public.refuse('DKR28', jsonb_build_object('reason', 'unknown'), 'nobody waits here with this code');
   end if;
   v_rooms := array(select w.id from public.workspaces w
@@ -34,6 +35,7 @@ begin
   v_here := exists (select 1 from public.members m where m.workspace_id = any (v_rooms) and m.user_id = v_who);
   if v_line.void_print is not null then
     if v_here then perform public.refuse('DKR30', jsonb_build_object('reason', 'member_already'), 'this account is a member of the business already'); end if;
+    if v_line.undone_at is not null then perform public.refuse('DKR35', jsonb_build_object('reason', 'ended'), 'the business ended this membership'); end if;
     perform public.refuse('DKR29', jsonb_build_object('reason', 'taken', 'day', to_char(v_line.voided_at at time zone v_zone, c_day)), 'somebody took this place already');
   end if;
   if v_line.confirmed_at is not null then
@@ -60,9 +62,10 @@ begin
   if found then
     perform public.refuse('DKR29', jsonb_build_object('reason', 'taken', 'day', to_char(v_taken at time zone v_zone, c_day)), 'somebody took this place already');
   end if;
-  if v_here then perform public.refuse('DKR30', jsonb_build_object('reason', 'member_already'), 'this account is a member of the business already'); end if;
+  -- the owner let this account in before: now it brings the code of the old server, and with it what is personal
+  if v_here and not public.business_move_let_in(v_members, v_who) then perform public.refuse('DKR30', jsonb_build_object('reason', 'member_already'), 'this account is a member of the business already'); end if;
 
-  perform public.business_move_profile_fill(v_who, v_members);
+  perform public.business_move_keep_before(v_who, v_members);
   delete from public.managed_identities where member_id = any (v_members);
   -- before the member record, which ends every code that is not marked as used
   update public.moved_people set new_user_id = v_who, confirmed_at = now(), used_code = v_code where code_print = v_print;

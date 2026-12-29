@@ -28,7 +28,7 @@ begin
     return '{"outcome": "malformed"}';
   elsif v_kind like 'order.%' and l.state = 'active' then
     return public.remote_order_taken(l, p_body);
-  elsif v_kind not in ('link.agreed', 'link.paused', 'link.resumed') then
+  elsif v_kind not in ('link.agreed', 'link.paused', 'link.resumed', 'link.moved') then
     return jsonb_build_object('outcome', case when l.state = 'active' then 'unknown_kind' else 'link_paused' end);
   elsif v_kind = 'link.agreed' then
     -- it goes before older messages that still wait, so it does not pass over them
@@ -42,9 +42,13 @@ begin
     return '{"outcome": "link_paused"}';
   elsif v_sequence <= l.sequence_in then
     return '{"outcome": "superseded"}';
+  elsif v_kind = 'link.moved' and (public.server_origin_valid(p_body ->> 'address') and p_body ->> 'address' <> l.peer_origin) is not true then
+    return '{"outcome": "malformed"}';
   end if;
   update public.remote_business_links set sequence_in = v_sequence,
-         they_paused_at = case v_kind when 'link.paused' then now() when 'link.resumed' then null else they_paused_at end
+         they_paused_at = case v_kind when 'link.paused' then now() when 'link.resumed' then null else they_paused_at end,
+         -- a business that pauses or goes on with these keys is at home again
+         moved_to = case v_kind when 'link.moved' then p_body ->> 'address' end, moved_said_at = case v_kind when 'link.moved' then now() end
    where link_id = p_link_id;
   return '{"outcome": "applied"}';
 end;

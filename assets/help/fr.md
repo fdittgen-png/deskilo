@@ -3909,6 +3909,7 @@ La fiche du fournisseur ou du client montre où en est la connexion avec l’aut
 - **Un autre serveur.** La page indique alors **Cette entreprise a maintenant un autre serveur.** et montre l’ancienne adresse et la nouvelle. Interrogez l’entreprise sur la nouvelle adresse par un contact que vous connaissez avant de donner votre accord.
 - **Un message n’est pas arrivé.** Si l’autre serveur se tait longtemps, le message est renvoyé tout seul : demandez à l’entreprise si son serveur fonctionne. Si l’autre serveur n’a pas accepté le message, demandez à l’entreprise de voir cela avec son exploitant ; de nouvelles clés aident souvent.
 - **Suspendre** et **Terminer la connexion** restent possibles après l’arrêt de **Entreprises sur d'autres serveurs**.
+- Quand l’autre entreprise a déménagé, la fiche indique où elle est maintenant et qu’il vous faut sa nouvelle invitation. L’adresse est un texte à comparer : demandez par un contact que vous connaissez avant d’ouvrir l’invitation. Les commandes attendent que les deux aient accepté à nouveau.
 
 **Voir aussi:** [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server) · [Ce qui passe entre deux serveurs](help:user.money.customers.other-server.exchange)
 
@@ -7282,6 +7283,11 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 **Bon à savoir**
 
 - Une entreprise avec des membres ne déménage pas encore.
+- La page indique ce que vous reconnectez sur le nouveau serveur : compte de paiement, factures électroniques, caisses, bornes et autres. Une ligne passe d’elle-même à **De nouveau connecté**.
+- Avant le démarrage, elle indique combien de factures, de relances et d’écritures récurrentes le premier passage crée.
+- Si un prestataire signale encore un paiement à l’ancien serveur, il figure là-bas sous **Arrivé en retard**. Le nouveau serveur le comptabilise de lui-même. Vous comparez à la main les remboursements et les rétrofacturations.
+- **Partenaires sur d’autres serveurs** indique pour chaque entreprise connectée si l’ancien serveur lui a dit où vous êtes maintenant. **Pas joint** signifie : prévenez-la vous-même.
+- Les clés ne déménagent pas. Sur le nouveau serveur, choisissez **Créer l’invitation** à côté de chaque partenaire et envoyez-la par un contact qu’il connaît. Quand les deux ont accepté, les commandes en cours reprennent d’elles-mêmes.
 - Rien ne déménage quand vous donnez votre accord. Tant que l’ancien serveur n’a pas laissé partir l’entreprise, vous pouvez accepter une autre place, et l’entreprise peut rester où elle est.
 - Après la dernière étape, plus personne ne peut écrire sur l’ancien serveur.
 - Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
@@ -7315,6 +7321,10 @@ Votre établissement est arrivé sur ce serveur depuis un autre. Avec le code de
 3. Appuyez sur **Confirmer**, puis sur **Ouvrir**.
 
 Si vous deviez encore être admis avant le déménagement, vous continuez d’attendre ici. Après dix codes faux en une heure, vous devez attendre une heure. Une adhésion en pause n’a pas de code : demandez au propriétaire.
+
+**Si l’établissement vous a donné lui-même un code,** saisissez-le au même endroit. Il est valable sept jours. Vous êtes alors de nouveau membre, mais vos étoiles, vos favoris et le reste de ce qui est personnel attendent : saisissez ici aussi votre code de l’ancien serveur, et ils arrivent à leur tour.
+
+Si une page dit que l’établissement a mis fin à cette adhésion et que vous pensez que c’est une erreur, adressez-vous à l’établissement.
 
 ### Page publique de l'espace
 
@@ -11656,6 +11666,19 @@ Une entreprise peut aller tout entière sur un autre serveur DesKilo, avec tout 
 | **Membres** | Chacun lit un code sur l’ancien serveur et le saisit sur le nouveau sous **J’étais déjà membre**. |
 
 Une entreprise avec des membres ne déménage pas encore.
+
+**Quand quelqu’un ne peut pas lire de code sur l’ancien serveur**
+
+Sur la page **Déménager vers un autre serveur**, le propriétaire voit les personnes de l’entreprise et qui est venu. À côté de chaque personne qui n’est pas venue se trouve **Nouveau code**. Ce code sert une seule fois, pour cette personne seulement et pendant sept jours ; un code plus récent y met fin. L’application ne l’affiche qu’une fois : remettez-le vous-même à la personne, pas dans un groupe. La personne le saisit sur la même page **J’étais déjà membre**. La liste indique qu’elle est venue sans code de l’ancien serveur. Les étoiles, les favoris et le reste de ce qui est personnel attendent que la personne saisisse aussi son code de l’ancien serveur.
+
+**Quand la mauvaise personne est venue**
+
+1. Appuyez sur **Mettre fin à l’adhésion** à côté de cette personne. C’est possible pendant trente jours après son arrivée.
+2. Lisez ce qui se passe : le compte perd aussitôt l’entreprise, sur chaque appareil et pour chaque assistant. Ce qu’il avait relié prend fin aussi, comme les appareils, les invitations envoyées et les badges de la fiche du membre. Créez de nouveaux badges pour la bonne personne.
+3. Écrivez le motif. Il figure dans l’historique sous la liste.
+4. Créez un nouveau code pour la bonne personne. Les anciens codes de cette fiche ne servent plus jamais, et ce qui est personnel sur l’ancien serveur ne reviendra jamais.
+
+**Quelqu’un d’autre a le code de cette personne** à côté d’un nom signifie qu’un autre compte a saisi le bon code de l’ancien serveur. Demandez qui est venu, et mettez fin à l’adhésion si c’était la mauvaise personne.
 
 **Voir aussi :** [Les étapes du propriétaire](help:user.workspace.settings.move)
 

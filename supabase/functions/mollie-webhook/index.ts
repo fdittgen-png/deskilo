@@ -27,6 +27,7 @@ import { mollieApi } from "../_shared/providers.ts";
 import { type Intent, mismatch, reversalOf } from "../_shared/mollie_payment_rules.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
 import { attachOrder, INTENT_KEY, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
+import { type LateKind, tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { guard } from "../_shared/serve.ts";
 
@@ -175,6 +176,12 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
   if (payment.id !== paymentId) {
     logLine("error", FN, "answered_for_another_payment", { paymentId, got: payment.id });
     return respond("payment_mismatch", 409);
+  }
+  // a payment that is not the intent's goes on below, where it is refused
+  const paidNow = payment.status === "paid";
+  if (!paidNow || !mismatch(intent, payment, key, deps.allowTest())) {
+    const kind = !paidNow ? "none" : (reversalOf(payment)?.split(" ")[0] ?? "payment") as LateKind;
+    if (await tookLate(admin, FN, { provider: intent.provider, number: paymentId, kind, intent: attach })) return respond("ok", 200);
   }
   if (attach) {
     // The payment must carry the intent the address named: an address can

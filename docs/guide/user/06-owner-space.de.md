@@ -1834,6 +1834,11 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 **Gut zu wissen**
 
 - Ein Betrieb mit Mitgliedern zieht noch nicht um.
+- Die Seite nennt, was Sie auf dem neuen Server neu verbinden: Zahlungskonto, E-Rechnungen, Kassen, Tafeln und anderes. Eine Zeile wechselt von selbst auf **Wieder verbunden**.
+- Vor dem Start steht dort, wie viele Rechnungen, Mahnungen und wiederkehrende Einträge der erste Lauf macht.
+- Meldet ein Zahlungsanbieter dem alten Server noch eine Zahlung, steht sie dort unter **Spät angekommen**. Der neue Server bucht sie von selbst. Erstattungen und Rückbuchungen vergleichen Sie von Hand.
+- **Partner auf anderen Servern** sagt für jedes verbundene Unternehmen, ob der alte Server ihm Ihre neue Adresse mitgeteilt hat. **Nicht erreicht** heißt: Sagen Sie es dort selbst.
+- Schlüssel ziehen nicht mit um. Wählen Sie auf dem neuen Server neben jedem Partner **Einladung erstellen** und senden Sie sie über einen Kontakt, den er kennt. Haben beide zugestimmt, laufen offene Bestellungen von selbst weiter.
 - Mit Ihrer Zustimmung zieht noch nichts um. Bis der alte Server den Betrieb abgibt, können Sie einem anderen Platz zustimmen, und der Betrieb kann bleiben, wo er ist.
 - Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
 - Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
@@ -1869,6 +1874,10 @@ Ihr Betrieb kam von einem anderen Server hierher. Mit dem Code vom alten Server 
 3. Drücken Sie **Bestätigen**, dann **Öffnen**.
 
 Mussten Sie vor dem Umzug noch aufgenommen werden, warten Sie hier weiter. Nach zehn falschen Codes in einer Stunde müssen Sie eine Stunde warten. Eine pausierte Mitgliedschaft hat keinen Code: Fragen Sie den Inhaber.
+
+**Wenn der Betrieb Ihnen selbst einen Code gegeben hat,** geben Sie ihn an derselben Stelle ein. Er gilt sieben Tage. Damit sind Sie wieder Mitglied, aber Ihre Sterne, Favoriten und anderes Persönliches warten: Geben Sie hier auch Ihren Code des alten Servers ein, dann kommen sie dazu.
+
+Wenn eine Seite sagt, dass der Betrieb diese Mitgliedschaft beendet hat, und Sie das für einen Irrtum halten, fragen Sie den Betrieb.
 
 <!-- anchor: user.workspace.settings.public-page -->
 ### Öffentliche Workspace-Seite

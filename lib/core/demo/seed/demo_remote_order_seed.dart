@@ -95,6 +95,7 @@ FakeRemoteOrders _seed(DemoFixture fixture) {
         documentId: asked.id,
         partyId: demoConnectedCustomerId,
         business: 'Atelier Lumi',
+        partnerMoved: true,
         fingerprint: 'demo-terms-lumi',
         delivery: (
           name: 'Atelier Lumi',

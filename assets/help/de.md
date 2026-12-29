@@ -3909,6 +3909,7 @@ Beim Lieferanten oder Kunden steht, wie es um die Verbindung mit dem anderen Ser
 - **Ein anderer Server.** Die Seite sagt dann **Dieses Unternehmen hat jetzt einen anderen Server.** und zeigt die alte und die neue Adresse. Fragen Sie das Unternehmen über einen Kontakt, den Sie kennen, nach der neuen Adresse, bevor Sie zustimmen.
 - **Eine Nachricht kam nicht an.** Schweigt der andere Server lange, wird die Nachricht von selbst noch einmal gesendet: Fragen Sie das Unternehmen, ob sein Server läuft. Hat der andere Server die Nachricht nicht angenommen, bitten Sie das Unternehmen, das mit seinem Betreiber anzusehen; neue Schlüssel helfen oft.
 - **Anhalten** und **Verbindung beenden** gehen auch, nachdem **Betriebe auf anderen Servern** ausgeschaltet wurde.
+- Ist das andere Unternehmen umgezogen, steht dort, wo es jetzt ist und dass Sie seine neue Einladung brauchen. Die Adresse ist Text zum Vergleichen: Fragen Sie über einen Kontakt nach, den Sie kennen, bevor Sie die Einladung öffnen. Bestellungen warten, bis beide neu zugestimmt haben.
 
 **Siehe auch:** [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server) · [Was zwischen zwei Servern hin und her geht](help:user.money.customers.other-server.exchange)
 
@@ -7282,6 +7283,11 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 **Gut zu wissen**
 
 - Ein Betrieb mit Mitgliedern zieht noch nicht um.
+- Die Seite nennt, was Sie auf dem neuen Server neu verbinden: Zahlungskonto, E-Rechnungen, Kassen, Tafeln und anderes. Eine Zeile wechselt von selbst auf **Wieder verbunden**.
+- Vor dem Start steht dort, wie viele Rechnungen, Mahnungen und wiederkehrende Einträge der erste Lauf macht.
+- Meldet ein Zahlungsanbieter dem alten Server noch eine Zahlung, steht sie dort unter **Spät angekommen**. Der neue Server bucht sie von selbst. Erstattungen und Rückbuchungen vergleichen Sie von Hand.
+- **Partner auf anderen Servern** sagt für jedes verbundene Unternehmen, ob der alte Server ihm Ihre neue Adresse mitgeteilt hat. **Nicht erreicht** heißt: Sagen Sie es dort selbst.
+- Schlüssel ziehen nicht mit um. Wählen Sie auf dem neuen Server neben jedem Partner **Einladung erstellen** und senden Sie sie über einen Kontakt, den er kennt. Haben beide zugestimmt, laufen offene Bestellungen von selbst weiter.
 - Mit Ihrer Zustimmung zieht noch nichts um. Bis der alte Server den Betrieb abgibt, können Sie einem anderen Platz zustimmen, und der Betrieb kann bleiben, wo er ist.
 - Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
 - Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
@@ -7315,6 +7321,10 @@ Ihr Betrieb kam von einem anderen Server hierher. Mit dem Code vom alten Server 
 3. Drücken Sie **Bestätigen**, dann **Öffnen**.
 
 Mussten Sie vor dem Umzug noch aufgenommen werden, warten Sie hier weiter. Nach zehn falschen Codes in einer Stunde müssen Sie eine Stunde warten. Eine pausierte Mitgliedschaft hat keinen Code: Fragen Sie den Inhaber.
+
+**Wenn der Betrieb Ihnen selbst einen Code gegeben hat,** geben Sie ihn an derselben Stelle ein. Er gilt sieben Tage. Damit sind Sie wieder Mitglied, aber Ihre Sterne, Favoriten und anderes Persönliches warten: Geben Sie hier auch Ihren Code des alten Servers ein, dann kommen sie dazu.
+
+Wenn eine Seite sagt, dass der Betrieb diese Mitgliedschaft beendet hat, und Sie das für einen Irrtum halten, fragen Sie den Betrieb.
 
 ### Öffentliche Workspace-Seite
 
@@ -11656,6 +11666,19 @@ Ein Betrieb kann ganz auf einen anderen DesKilo-Server gehen, mit allem, was dar
 | **Mitglieder** | Lesen jeweils einen Code auf dem alten Server und geben ihn auf dem neuen unter **Ich war schon Mitglied** ein. |
 
 Ein Betrieb mit Mitgliedern zieht noch nicht um.
+
+**Wenn jemand auf dem alten Server keinen Code lesen kann**
+
+Auf der Seite **Umzug auf einen anderen Server** sieht der Inhaber die Personen des Betriebs und wer gekommen ist. Bei jeder Person, die noch nicht gekommen ist, steht **Neuer Code**. Dieser Code gilt einmal, nur für diese Person und sieben Tage lang; ein neuerer beendet ihn. Die App zeigt ihn nur einmal: Geben Sie ihn der Person selbst, nicht in einer Gruppe. Die Person gibt ihn auf derselben Seite **Ich war schon Mitglied** ein. In der Liste steht bei ihr, dass sie ohne einen Code des alten Servers gekommen ist. Sterne, Favoriten und anderes Persönliches warten, bis die Person auch ihren Code des alten Servers eingibt.
+
+**Wenn die falsche Person gekommen ist**
+
+1. Drücken Sie bei dieser Person **Mitgliedschaft beenden**. Das geht dreißig Tage lang, nachdem sie gekommen ist.
+2. Lesen Sie, was geschieht: Das Konto verliert den Betrieb sofort, auf jedem Gerät und für jeden Assistenten. Auch was es verbunden hatte, endet, etwa Geräte, verschickte Einladungen und die Ausweise des Mitgliedseintrags. Erstellen Sie neue Ausweise für die richtige Person.
+3. Schreiben Sie den Grund. Er steht im Verlauf unter der Liste.
+4. Erstellen Sie einen neuen Code für die richtige Person. Die alten Codes dieses Mitgliedseintrags gelten nie wieder, und das Persönliche vom alten Server kommt nie mehr.
+
+**Jemand anderes hat den Code dieser Person** bei einem Namen heißt: Ein anderes Konto hat den richtigen Code des alten Servers eingegeben. Fragen Sie nach, wer gekommen ist, und beenden Sie die Mitgliedschaft, wenn es die falsche Person war.
 
 **Siehe auch:** [Die Schritte des Inhabers](help:user.workspace.settings.move)
 

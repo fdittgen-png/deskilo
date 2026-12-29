@@ -16,7 +16,7 @@ begin
   elsif l.state <> 'waiting_us' and not v_renews then
     return jsonb_build_object('link_id', p_link_id, 'state', l.state, 'replayed', true);
   end if;
-  if p_seen is distinct from (select public.remote_link_seen(h) from public.remote_link_handshakes h where h.link_id = p_link_id) then
+  if p_seen is null or p_seen is distinct from (select public.remote_link_seen(h) from public.remote_link_handshakes h where h.link_id = p_link_id) then
     perform public.refuse('DKR14', null, 'what the other business says has changed, look again');
   end if;
   if v_renews then

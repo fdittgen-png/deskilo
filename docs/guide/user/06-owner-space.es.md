@@ -1834,6 +1834,11 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 **Conviene saber**
 
 - Un negocio con miembros aún no se traslada.
+- La página indica lo que vuelve a conectar en el nuevo servidor: cuenta de pagos, facturas electrónicas, cajas, paneles y más. Una línea cambia sola a **Conectado de nuevo**.
+- Antes de empezar indica cuántas facturas, recordatorios y apuntes periódicos hace la primera ejecución.
+- Si un proveedor comunica aún un pago al servidor antiguo, aparece allí en **Llegó tarde**. El nuevo servidor lo contabiliza solo. Los reembolsos y los contracargos los compara usted a mano.
+- **Socios en otros servidores** indica, para cada empresa conectada, si el servidor antiguo le dijo dónde está usted ahora. **No se le pudo avisar** significa: avísele usted.
+- Las claves no se trasladan. En el nuevo servidor elija **Crear la invitación** junto a cada socio y envíela por un contacto que conozca. Cuando ambos han aceptado, los pedidos abiertos siguen solos.
 - Nada se traslada cuando da su acuerdo. Hasta que el servidor antiguo deje ir el negocio, puede aceptar otro lugar, y el negocio puede quedarse donde está.
 - Después del último paso, nadie puede escribir en el servidor antiguo.
 - El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
@@ -1869,6 +1874,10 @@ Su negocio llegó a este servidor desde otro. Con el código del servidor anteri
 3. Pulse **Confirmar** y luego **Abrir**.
 
 Si antes de la mudanza todavía tenían que admitirle, sigue esperando aquí. Después de diez códigos erróneos en una hora tiene que esperar una hora. Una membresía en pausa no tiene código: pregunte al propietario.
+
+**Si el propio negocio le ha dado un código,** escríbalo en el mismo lugar. Vale durante siete días. Con él vuelve a ser miembro, pero sus estrellas, sus favoritos y otras cosas personales esperan: escriba aquí también su código del servidor anterior y llegarán.
+
+Si una página dice que el negocio ha terminado esta afiliación y cree que es un error, pregunte al negocio.
 
 <!-- anchor: user.workspace.settings.public-page -->
 ### Página pública del espacio

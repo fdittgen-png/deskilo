@@ -2418,13 +2418,14 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     (w) async {
       final links = demoRemoteLinks(w.f, () => w.now);
       final before = await links.of(demoFirstSpaceId);
-      final waiting = before.waiting.single;
+      // her customer Atelier Lumi, which has moved, waits as well, for another thing
+      final waiting = before.waiting.singleWhere((l) => l.waitsForUs);
       await links.agree(waiting.id, waiting.toAgree.seen!);
       final after = await links.of(demoFirstSpaceId);
       return before.linkOf(demoConnectedSupplierId)!.isLive &&
           before.invitationOf(demoInvitedCustomerId) != null &&
           after.linkOf(demoWaitingSupplierId)!.state == RemoteLinkState.active &&
-          after.waiting.isEmpty;
+          after.waiting.map((l) => l.partyId).single == demoConnectedCustomerId;
     },
   ),
   // Kessler Conseil's quote for the mats reached the owner twice, 3,500.00 net and then 3,114.00; her yes makes the

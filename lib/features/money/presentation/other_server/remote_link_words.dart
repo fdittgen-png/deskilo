@@ -40,6 +40,19 @@ String remoteLinkAttentionText(AppLocalizations l10n, RemoteLinkTrouble attentio
   RemoteLinkTrouble.refused => l10n.otherServerNotArrivedRefused,
 };
 
+/// Says that an order waits because [business] is on another server now.
+class PartnerMovedNote extends StatelessWidget {
+  const PartnerMovedNote(this.business, {super.key});
+
+  final String business;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(top: AppSpacing.sm),
+    child: Text(context.l10n.partnerMovedOrderWaits(business), key: const ValueKey('remote-order-partner-moved')),
+  );
+}
+
 /// The labels of what differs between two readings of the same business.
 List<String> changedDetails(AppLocalizations l10n, OtherBusiness before, OtherBusiness now) => [
   if (before.name != now.name) l10n.suppliersFieldName,

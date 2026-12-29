@@ -51,6 +51,7 @@
   "instanceJobNameSessionRoomHire": "Fatturare le sale noleggiate dagli insegnanti",
   "instanceJobNameTraceTimingsRetention": "Eliminare i vecchi tempi dei moduli",
   "instanceJobNameEinvoiceReceive": "Recuperare le fatture elettroniche dei fornitori",
+  "instanceJobNameMoveBefore": "Svuotare ciò che era conservato per annullare un arrivo dopo un trasferimento",
   "instanceJobNameTakeOnValues": "Svuotare i vecchi file portati da un altro sistema",
   "instanceJobNameWhatsappGroupMarks": "Eliminare le note dei gruppi WhatsApp di chi se n'è andato",
   "instanceJobNameBusinessOutbox": "Inviare messaggi alle aziende su altri server",

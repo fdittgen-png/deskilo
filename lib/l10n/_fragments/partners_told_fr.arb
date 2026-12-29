@@ -1,0 +1,17 @@
+{
+  "partnerMovedSays": "{name} dit être maintenant à l’adresse {address}. Demandez-leur par un contact que vous connaissez, puis ouvrez leur nouvelle invitation.",
+  "partnerMovedOrdersWait": "Les commandes avec cette entreprise attendent que vous ayez tous deux accepté à nouveau. Rien n’est perdu.",
+  "partnerMovedOrderWaits": "{name} dit avoir changé de serveur. Cette commande attend que vous ayez tous deux accepté à nouveau.",
+  "partnerNeedsInvitation": "A besoin d’une nouvelle invitation",
+  "partnerNeedsInvitationDo": "Les clés de cette connexion ne sont pas sur ce serveur. Créez de nouvelles clés ci-dessous et remettez l’invitation à l’autre entreprise. Les commandes en cours attendent jusque-là.",
+  "attentionPartnerInvite": "Réinviter {name} : la connexion a besoin de nouvelles clés",
+  "movePartnersTitle": "Partenaires sur d’autres serveurs",
+  "movePartnersIntroLeft": "Ce serveur dit une fois à chaque partenaire où se trouve maintenant votre entreprise.",
+  "movePartnersIntroArrived": "Chaque partenaire accepte ce serveur une fois. Créez une invitation pour chacun et envoyez-la par un contact qu’il connaît.",
+  "movePartnerTold": "Informé le {day}",
+  "movePartnerOnItsWay": "Le message est en route",
+  "movePartnerNotReached": "Pas joint. Veuillez le prévenir vous-même.",
+  "movePartnerUnknown": "Seul votre ancien serveur sait si ce partenaire est informé. Regardez là-bas ou prévenez-le vous-même.",
+  "movePartnerAgreed": "A accepté à nouveau",
+  "movePartnerInvite": "Créer l’invitation pour {name}"
+}

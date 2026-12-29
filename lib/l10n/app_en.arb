@@ -3378,6 +3378,15 @@
   "@attentionOtherServersUnread": {
     "description": "Needs you: the connections with businesses on other servers could not be read"
   },
+  "attentionPartnerInvite": "Invite {name} again: the connection needs new keys",
+  "@attentionPartnerInvite": {
+    "description": "Partners on other servers of a business that moved: attentionPartnerInvite.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "attentionPayMyDocuments": "{count, plural, one{Pay 1 document of yours} other{Pay {count} documents of yours}}",
   "@attentionPayMyDocuments": {
     "description": "What needs you: the line for the person's own documents of this business still to pay",
@@ -39598,6 +39607,10 @@
   "@instanceJobNameMembershipSnapshotTick": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job membership-snapshot-tick does, as the name of its row."
   },
+  "instanceJobNameMoveBefore": "Empty what was kept to undo a wrong arrival after a move",
+  "@instanceJobNameMoveBefore": {
+    "description": "Server page, list of nightly jobs: the job that deletes, after thirty days, the values from before somebody took over a member record after a business moved"
+  },
   "instanceJobNamePaymentReconcile": "Find out what became of open online payments",
   "@instanceJobNamePaymentReconcile": {
     "description": "Diagnostics, Jobs, and the check of the installation: what the job payment-reconcile does, as the name of its row."
@@ -54495,9 +54508,276 @@
       }
     }
   },
+  "moveAccessEnded": "{name}: The business has ended this membership. If that is a mistake, ask the business.",
+  "@moveAccessEnded": {
+    "description": "Told to the person whose membership the business ended. Neutral: no reason, nobody blamed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveConnAccounting": "Accounting program",
+  "@moveConnAccounting": {
+    "description": "The list of what a moved business connects again: moveConnAccounting."
+  },
+  "moveConnAccountingDo": "The books come along. You sign in to the program again.",
+  "@moveConnAccountingDo": {
+    "description": "The list of what a moved business connects again: moveConnAccountingDo."
+  },
+  "moveConnAgain": "Connected again",
+  "@moveConnAgain": {
+    "description": "The list of what a moved business connects again: moveConnAgain."
+  },
+  "moveConnAssistantsDo": "Each person allows their assistant again on the new server.",
+  "@moveConnAssistantsDo": {
+    "description": "The list of what a moved business connects again: moveConnAssistantsDo."
+  },
+  "moveConnAtRest": "Nothing can be connected until the business has started here.",
+  "@moveConnAtRest": {
+    "description": "The list of what a moved business connects again: moveConnAtRest."
+  },
+  "moveConnBadges": "Cards of the members",
+  "@moveConnBadges": {
+    "description": "The list of what a moved business connects again: moveConnBadges."
+  },
+  "moveConnBadgesDo": "Printed codes stay good. Each card is read in once more.",
+  "@moveConnBadgesDo": {
+    "description": "The list of what a moved business connects again: moveConnBadgesDo."
+  },
+  "moveConnBoards": "Boards for badges",
+  "@moveConnBoards": {
+    "description": "The list of what a moved business connects again: moveConnBoards."
+  },
+  "moveConnBoardsDo": "What they show comes along. You set up each board again with a new code.",
+  "@moveConnBoardsDo": {
+    "description": "The list of what a moved business connects again: moveConnBoardsDo."
+  },
+  "moveConnCalendars": "Calendars people subscribed to",
+  "@moveConnCalendars": {
+    "description": "The list of what a moved business connects again: moveConnCalendars."
+  },
+  "moveConnCalendarsDo": "The appointments come along. Each person adds their calendar address again.",
+  "@moveConnCalendarsDo": {
+    "description": "The list of what a moved business connects again: moveConnCalendarsDo."
+  },
+  "moveConnEinvoices": "Account for electronic invoices",
+  "@moveConnEinvoices": {
+    "description": "The list of what a moved business connects again: moveConnEinvoices."
+  },
+  "moveConnEinvoicesDo": "Invoices and what became of them come along. You enter the key of the account.",
+  "@moveConnEinvoicesDo": {
+    "description": "The list of what a moved business connects again: moveConnEinvoicesDo."
+  },
+  "moveConnGroupAssistants": "Assistants and calendars",
+  "@moveConnGroupAssistants": {
+    "description": "The list of what a moved business connects again: moveConnGroupAssistants."
+  },
+  "moveConnGroupEinvoices": "Electronic invoices",
+  "@moveConnGroupEinvoices": {
+    "description": "The list of what a moved business connects again: moveConnGroupEinvoices."
+  },
+  "moveConnGroupOthers": "Partners and invitations",
+  "@moveConnGroupOthers": {
+    "description": "The list of what a moved business connects again: moveConnGroupOthers."
+  },
+  "moveConnGroupTills": "Tills and boards",
+  "@moveConnGroupTills": {
+    "description": "The list of what a moved business connects again: moveConnGroupTills."
+  },
+  "moveConnIntroArrived": "Keys, codes and devices stayed on the old server. A line changes by itself once the connection is there.",
+  "@moveConnIntroArrived": {
+    "description": "The list of what a moved business connects again: moveConnIntroArrived."
+  },
+  "moveConnIntroLeaving": "Keys, codes and devices do not move with the business. After the move you connect this again on the new server.",
+  "@moveConnIntroLeaving": {
+    "description": "The list of what a moved business connects again: moveConnIntroLeaving."
+  },
+  "moveConnInvitations": "Open invitations",
+  "@moveConnInvitations": {
+    "description": "The list of what a moved business connects again: moveConnInvitations."
+  },
+  "moveConnInvitationsDo": "Codes that were given out are no longer good. You invite these people again.",
+  "@moveConnInvitationsDo": {
+    "description": "The list of what a moved business connects again: moveConnInvitationsDo."
+  },
+  "moveConnNone": "Nothing has to be connected again.",
+  "@moveConnNone": {
+    "description": "The list of what a moved business connects again: moveConnNone."
+  },
+  "moveConnOpen": "Open: {name}",
+  "@moveConnOpen": {
+    "description": "The list of what a moved business connects again: moveConnOpen.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "moveConnPart": "{now, plural, one{{now}} other{{now}}} of {had, plural, one{{had}} other{{had}}} connected again",
+  "@moveConnPart": {
+    "description": "The list of what a moved business connects again: moveConnPart.",
+    "placeholders": {
+      "now": {
+        "type": "int"
+      },
+      "had": {
+        "type": "int"
+      }
+    }
+  },
+  "moveConnPartners": "Businesses on other servers",
+  "@moveConnPartners": {
+    "description": "The list of what a moved business connects again: moveConnPartners."
+  },
+  "moveConnPartnersDo": "Orders come along. You send each partner a new invitation, and they agree to the new server.",
+  "@moveConnPartnersDo": {
+    "description": "The list of what a moved business connects again: moveConnPartnersDo."
+  },
+  "moveConnPayments": "Payment account",
+  "@moveConnPayments": {
+    "description": "The list of what a moved business connects again: moveConnPayments."
+  },
+  "moveConnPaymentsDo": "Payments already made and open ones come along. You enter the keys and, at Stripe and PayPal, the new address for notices.",
+  "@moveConnPaymentsDo": {
+    "description": "The list of what a moved business connects again: moveConnPaymentsDo."
+  },
+  "moveConnPublicPageDo": "The text comes along. You publish the page here, and point an address of your own to this server.",
+  "@moveConnPublicPageDo": {
+    "description": "The list of what a moved business connects again: moveConnPublicPageDo."
+  },
+  "moveConnTerminals": "Till displays",
+  "@moveConnTerminals": {
+    "description": "The list of what a moved business connects again: moveConnTerminals."
+  },
+  "moveConnTerminalsDo": "Receipts and the journal come along. You pair each device with a new code. Ask your tax adviser what else has to be done.",
+  "@moveConnTerminalsDo": {
+    "description": "The list of what a moved business connects again: moveConnTerminalsDo."
+  },
+  "moveConnTitleArrived": "Connected again",
+  "@moveConnTitleArrived": {
+    "description": "The list of what a moved business connects again: moveConnTitleArrived."
+  },
+  "moveConnTitleLeaving": "What you will connect again",
+  "@moveConnTitleLeaving": {
+    "description": "The list of what a moved business connects again: moveConnTitleLeaving."
+  },
+  "moveConnTse": "Security device of the till (TSE)",
+  "@moveConnTse": {
+    "description": "The list of what a moved business connects again: moveConnTse."
+  },
+  "moveConnTseDo": "The journal and its signatures come along. You connect the device again. Ask your tax adviser what else has to be done.",
+  "@moveConnTseDo": {
+    "description": "The list of what a moved business connects again: moveConnTseDo."
+  },
+  "moveConnUnknown": "The copy does not say what the business was connected to. Look at payments, electronic invoices and tills yourself.",
+  "@moveConnUnknown": {
+    "description": "The list of what a moved business connects again: moveConnUnknown."
+  },
+  "moveConnWaits": "Waits",
+  "@moveConnWaits": {
+    "description": "The list of what a moved business connects again: moveConnWaits."
+  },
+  "moveLateByItself": "The new server books it by itself.",
+  "@moveLateByItself": {
+    "description": "The list of what a moved business connects again: moveLateByItself."
+  },
+  "moveLateChargeback": "Chargeback",
+  "@moveLateChargeback": {
+    "description": "The list of what a moved business connects again: moveLateChargeback."
+  },
+  "moveLateCompare": "Compare it by hand with the books on the new server.",
+  "@moveLateCompare": {
+    "description": "The list of what a moved business connects again: moveLateCompare."
+  },
+  "moveLateIntro": "A payment provider still reported this here after the business had left.",
+  "@moveLateIntro": {
+    "description": "The list of what a moved business connects again: moveLateIntro."
+  },
+  "moveLateLine": "{kind} {number}, {provider}, {day}",
+  "@moveLateLine": {
+    "description": "One notice that arrived late: what it is, the number of the payment (a reference of the provider), the provider and the formatted day.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "provider": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "moveLatePayout": "Payout to your bank",
+  "@moveLatePayout": {
+    "description": "The list of what a moved business connects again: moveLatePayout."
+  },
+  "moveLateTitle": "Arrived late",
+  "@moveLateTitle": {
+    "description": "The list of what a moved business connects again: moveLateTitle."
+  },
+  "movePartnerAgreed": "Has agreed again",
+  "@movePartnerAgreed": {
+    "description": "Partners on other servers of a business that moved: movePartnerAgreed."
+  },
+  "movePartnerInvite": "Make the invitation for {name}",
+  "@movePartnerInvite": {
+    "description": "Partners on other servers of a business that moved: movePartnerInvite.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movePartnerNotReached": "Not reached. Please tell them yourself.",
+  "@movePartnerNotReached": {
+    "description": "Partners on other servers of a business that moved: movePartnerNotReached."
+  },
+  "movePartnerOnItsWay": "The message is on its way",
+  "@movePartnerOnItsWay": {
+    "description": "Partners on other servers of a business that moved: movePartnerOnItsWay."
+  },
+  "movePartnerTold": "Told on {day}",
+  "@movePartnerTold": {
+    "description": "Partners on other servers of a business that moved: movePartnerTold.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "movePartnerUnknown": "Only your old server knows whether they were told. Look there, or tell them yourself.",
+  "@movePartnerUnknown": {
+    "description": "Partners on other servers of a business that moved: movePartnerUnknown."
+  },
+  "movePartnersIntroArrived": "Each partner agrees to this server once. Make an invitation for each and send it over a contact they know.",
+  "@movePartnersIntroArrived": {
+    "description": "Partners on other servers of a business that moved: movePartnersIntroArrived."
+  },
+  "movePartnersIntroLeft": "This server tells each partner once where your business is now.",
+  "@movePartnersIntroLeft": {
+    "description": "Partners on other servers of a business that moved: movePartnersIntroLeft."
+  },
+  "movePartnersTitle": "Partners on other servers",
+  "@movePartnersTitle": {
+    "description": "Partners on other servers of a business that moved: movePartnersTitle."
+  },
   "movePeopleCode": "Came on {date}",
   "@movePeopleCode": {
     "description": "A person who confirmed with the code.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleCodeUntil": "A new code waits until {date}",
+  "@movePeopleCodeUntil": {
+    "description": "At a person who has not come: a code of the owner is good until this day.",
     "placeholders": {
       "date": {
         "type": "String"
@@ -54525,13 +54805,103 @@
       }
     }
   },
+  "movePeopleEnd": "End this membership",
+  "@movePeopleEnd": {
+    "description": "Button of the owner: ends the membership of a wrong person."
+  },
+  "movePeopleEndFailed": "The membership was not ended. Check your connection and try again.",
+  "@movePeopleEndFailed": {
+    "description": "The membership was not ended, for a reason the app does not know."
+  },
+  "movePeopleEndForGood": "After this only a new code from you lets the person in, and what is personal from the old server never comes back.",
+  "@movePeopleEndForGood": {
+    "description": "What the owner has to know before ending the membership."
+  },
+  "movePeopleEndMeans": "This account loses the business at once, and the member record is as it was before. Its badges end too: make new ones. What the account did stays in the history under its name.",
+  "@movePeopleEndMeans": {
+    "description": "What ending the membership does."
+  },
+  "movePeopleEndReason": "Reason, for the history",
+  "@movePeopleEndReason": {
+    "description": "Label of the field for the reason."
+  },
+  "movePeopleEndTitle": "End the membership of {name}?",
+  "@movePeopleEndTitle": {
+    "description": "Title of that dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleEndedOn": "Ended on {date}. {reason}",
+  "@movePeopleEndedOn": {
+    "description": "The day and the reason of an ended membership.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleEndedTitle": "Ended memberships",
+  "@movePeopleEndedTitle": {
+    "description": "Heading over the memberships the owner ended after the move."
+  },
   "movePeopleNameless": "Without a name",
   "@movePeopleNameless": {
     "description": "A person of whom no name is known."
   },
+  "movePeopleNewCode": "New code",
+  "@movePeopleNewCode": {
+    "description": "Button of the owner at a person who has not come after the move."
+  },
+  "movePeopleNewCodeFailed": "No code was made. Check your connection and try again.",
+  "@movePeopleNewCodeFailed": {
+    "description": "The code could not be made, for a reason the app does not know."
+  },
+  "movePeopleNewCodeMake": "Make the code",
+  "@movePeopleNewCodeMake": {
+    "description": "Button that makes the code."
+  },
+  "movePeopleNewCodeMeans": "With this code somebody becomes a member here without the old server. It works once and for seven days, and a newer code ends it. What is personal, such as stars and favourites, waits for the code of the old server.",
+  "@movePeopleNewCodeMeans": {
+    "description": "What a code of the owner gives, before it is made."
+  },
+  "movePeopleNewCodeRights": "This person has administrative rights. Whoever types the code gets them.",
+  "@movePeopleNewCodeRights": {
+    "description": "Warning in the same dialog, when the member record has administrative rights."
+  },
+  "movePeopleNewCodeShown": "This code is shown only now and is good until {date}. Give it to the person yourself. They type it on the page “{page}”.",
+  "@movePeopleNewCodeShown": {
+    "description": "Under the code of the owner. {page} is the title of the page on which it is typed.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleNewCodeTitle": "New code for {name}",
+  "@movePeopleNewCodeTitle": {
+    "description": "Title of the dialog in which the owner makes a code for one person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "movePeopleNone": "Nobody has this name.",
   "@movePeopleNone": {
     "description": "The search found nobody."
+  },
+  "movePeopleOther": "Somebody else has the code of this person. Ask who came.",
+  "@movePeopleOther": {
+    "description": "At a person who came with a code of the owner, when another account gave the code of the old server."
   },
   "movePeoplePaused": "Has not come yet. The membership is paused, so the old server shows no code.",
   "@movePeoplePaused": {
@@ -54585,6 +54955,34 @@
     "description": "The same, where only the record of the test room was taken so.",
     "placeholders": {
       "date": {
+        "type": "String"
+      }
+    }
+  },
+  "moveRunCounts": "When the business starts here, these are due. Invoices: {invoices, plural, one{{invoices}} other{{invoices}}}. Reminders: {reminders, plural, one{{reminders}} other{{reminders}}}. Recurring entries: {entries, plural, one{{entries}} other{{entries}}}.",
+  "@moveRunCounts": {
+    "description": "The list of what a moved business connects again: moveRunCounts.",
+    "placeholders": {
+      "invoices": {
+        "type": "int"
+      },
+      "reminders": {
+        "type": "int"
+      },
+      "entries": {
+        "type": "int"
+      }
+    }
+  },
+  "moveRunTitle": "What the first run does",
+  "@moveRunTitle": {
+    "description": "The list of what a moved business connects again: moveRunTitle."
+  },
+  "moveRunWaits": "This waits until it is connected again: {names}.",
+  "@moveRunWaits": {
+    "description": "The list of what a moved business connects again: moveRunWaits.",
+    "placeholders": {
+      "names": {
         "type": "String"
       }
     }
@@ -59276,6 +59674,39 @@
   "partialDeliveryStop": "Stopped: delivered whole",
   "@partialDeliveryStop": {
     "description": "partial deliveries are stopped"
+  },
+  "partnerMovedOrderWaits": "{name} says it has moved to another server. This order waits until you have both agreed again.",
+  "@partnerMovedOrderWaits": {
+    "description": "Partners on other servers of a business that moved: partnerMovedOrderWaits.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerMovedOrdersWait": "Orders with this business wait until you have both agreed again. Nothing is lost.",
+  "@partnerMovedOrdersWait": {
+    "description": "Partners on other servers of a business that moved: partnerMovedOrdersWait."
+  },
+  "partnerMovedSays": "{name} says it is now at {address}. Ask them over a contact you know, then open their new invitation.",
+  "@partnerMovedSays": {
+    "description": "Beside a connection, and under What needs you: what a business on another server said about its new address.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "address": {
+        "type": "String"
+      }
+    }
+  },
+  "partnerNeedsInvitation": "Needs a new invitation",
+  "@partnerNeedsInvitation": {
+    "description": "Partners on other servers of a business that moved: partnerNeedsInvitation."
+  },
+  "partnerNeedsInvitationDo": "The keys of this connection are not on this server. Make new keys below and give the invitation to the other business. Open orders wait until then.",
+  "@partnerNeedsInvitationDo": {
+    "description": "Partners on other servers of a business that moved: partnerNeedsInvitationDo."
   },
   "partyLinkAskedSupplier": "{host} asks to link its supplier {name} to this business",
   "@partyLinkAskedSupplier": {
@@ -71658,9 +72089,22 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveCodeExpired": "This code was good until {day}. Ask the owner of the business for a new one.",
+  "@refusalMoveCodeExpired": {
+    "description": "DKR36, reason expired: a code of the owner after seven days.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "refusalMoveCodeMember": "This account is a member of the business already. Sign in with the account the code belongs to.",
   "@refusalMoveCodeMember": {
     "description": "DKR30, reason member_already"
+  },
+  "refusalMoveCodeReplaced": "There is a newer code. Ask the owner of the business for it.",
+  "@refusalMoveCodeReplaced": {
+    "description": "DKR36, reason replaced."
   },
   "refusalMoveCodeRests": "The business does not work here at the moment. Try again later.",
   "@refusalMoveCodeRests": {
@@ -71692,6 +72136,26 @@
       }
     }
   },
+  "refusalMoveEndLate": "This is possible for thirty days after somebody came. End the membership in the member list.",
+  "@refusalMoveEndLate": {
+    "description": "DKR36, reason too_late."
+  },
+  "refusalMoveEndNotHere": "Nobody came for this person with a code in the last thirty days.",
+  "@refusalMoveEndNotHere": {
+    "description": "DKR36, reason not_here."
+  },
+  "refusalMoveEndReason": "Say in a few words why this membership ends.",
+  "@refusalMoveEndReason": {
+    "description": "DKR36, reason reason_missing."
+  },
+  "refusalMoveEndSelf": "The membership of an owner is not ended here.",
+  "@refusalMoveEndSelf": {
+    "description": "DKR36, reason self."
+  },
+  "refusalMoveEnded": "The business has ended this membership. If that is a mistake, ask the business.",
+  "@refusalMoveEnded": {
+    "description": "DKR35, reason ended: a code of a membership the owner ended."
+  },
   "refusalMoveGone": "The business does not let this membership in any more. Ask its owner.",
   "@refusalMoveGone": {
     "description": "DKR35: the membership ended meanwhile, or a rule of the business refuses it"
@@ -71707,6 +72171,14 @@
   "refusalMoveOtherBusiness": "This place was made for another business.",
   "@refusalMoveOtherBusiness": {
     "description": "DKR27, reason other_business"
+  },
+  "refusalMoveOwnerTaken": "Somebody has come for this person meanwhile. Read the list again.",
+  "@refusalMoveOwnerTaken": {
+    "description": "DKR36, reason taken: somebody holds the member record."
+  },
+  "refusalMoveOwnerUnknown": "This person did not come with the business. Invite them instead.",
+  "@refusalMoveOwnerUnknown": {
+    "description": "DKR36, reason unknown: the owner asks for a code for somebody who did not come with the business."
   },
   "refusalMovePaused": "Your membership is paused, so there is no code for you. Ask the owner of the business.",
   "@refusalMovePaused": {

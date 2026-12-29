@@ -1834,6 +1834,11 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 **Bon à savoir**
 
 - Une entreprise avec des membres ne déménage pas encore.
+- La page indique ce que vous reconnectez sur le nouveau serveur : compte de paiement, factures électroniques, caisses, bornes et autres. Une ligne passe d’elle-même à **De nouveau connecté**.
+- Avant le démarrage, elle indique combien de factures, de relances et d’écritures récurrentes le premier passage crée.
+- Si un prestataire signale encore un paiement à l’ancien serveur, il figure là-bas sous **Arrivé en retard**. Le nouveau serveur le comptabilise de lui-même. Vous comparez à la main les remboursements et les rétrofacturations.
+- **Partenaires sur d’autres serveurs** indique pour chaque entreprise connectée si l’ancien serveur lui a dit où vous êtes maintenant. **Pas joint** signifie : prévenez-la vous-même.
+- Les clés ne déménagent pas. Sur le nouveau serveur, choisissez **Créer l’invitation** à côté de chaque partenaire et envoyez-la par un contact qu’il connaît. Quand les deux ont accepté, les commandes en cours reprennent d’elles-mêmes.
 - Rien ne déménage quand vous donnez votre accord. Tant que l’ancien serveur n’a pas laissé partir l’entreprise, vous pouvez accepter une autre place, et l’entreprise peut rester où elle est.
 - Après la dernière étape, plus personne ne peut écrire sur l’ancien serveur.
 - Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
@@ -1869,6 +1874,10 @@ Votre établissement est arrivé sur ce serveur depuis un autre. Avec le code de
 3. Appuyez sur **Confirmer**, puis sur **Ouvrir**.
 
 Si vous deviez encore être admis avant le déménagement, vous continuez d’attendre ici. Après dix codes faux en une heure, vous devez attendre une heure. Une adhésion en pause n’a pas de code : demandez au propriétaire.
+
+**Si l’établissement vous a donné lui-même un code,** saisissez-le au même endroit. Il est valable sept jours. Vous êtes alors de nouveau membre, mais vos étoiles, vos favoris et le reste de ce qui est personnel attendent : saisissez ici aussi votre code de l’ancien serveur, et ils arrivent à leur tour.
+
+Si une page dit que l’établissement a mis fin à cette adhésion et que vous pensez que c’est une erreur, adressez-vous à l’établissement.
 
 <!-- anchor: user.workspace.settings.public-page -->
 ### Page publique de l'espace

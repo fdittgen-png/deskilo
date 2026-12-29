@@ -17,6 +17,7 @@
 // `has_more`/`starting_after`) -- field names as documented, not verified
 // against a live account.
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
+import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 
 const FN = "stripe-webhook";
@@ -128,6 +129,9 @@ export async function handlePayout(
   const currency = String(payout.currency ?? "").toUpperCase();
   if (!payoutId || !Number.isSafeInteger(amount) || !currency) {
     logLine("error", FN, "payout_malformed_payout_ignoring");
+    return new Response("ok", { status: 200 });
+  }
+  if (await tookLate(admin, FN, { provider: "stripe", number: payoutId, kind: "payout", workspace: workspaceId })) {
     return new Response("ok", { status: 200 });
   }
   if (!key) {

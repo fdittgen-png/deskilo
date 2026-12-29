@@ -112,6 +112,12 @@ const Map<String, String> _notExported = {
   'business_move_codes': 'the code with which the person takes their membership to the server the business moved to: they read it with '
       'business_move_code_v1, and a file of exported data that opens a membership would be a danger to them',
   'business_move_tries': 'how many wrong codes of a move an account gave within the hour: a brake on guessing, with nothing else about them',
+  'business_move_owner_codes': 'the print of a code the owner made so that somebody can take a member record, and which account used it: '
+      'a key to a membership, with nothing else about them',
+  'business_move_before': 'how the member record and the empty fields of the profile were before the person came with a code, kept for '
+      'thirty days to undo it: the record and the profile themselves are exported',
+  'business_move_undone': 'that the business ended the membership and why, in the words of the owner about somebody who is no member any '
+      'more: the person reads in the app that it ended and is sent to the business for the rest',
   'moved_people': 'which account of a server the business left belongs to which member here: a number the person never saw, '
       'with nothing else about them; what they did and own is exported from the tables it stands in',
   'session_practitioner_accounts': 'who linked a teacher to the person\'s account, and since when: kept for the server\'s own rule '

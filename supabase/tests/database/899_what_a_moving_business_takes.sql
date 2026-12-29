@@ -9,7 +9,7 @@
 -- A print (hash) of something short counts as the thing itself: it can be guessed back.
 -- When in doubt, stays or anew: a row that is missing can be fetched later, a key that travelled cannot be called back.
 begin;
-select plan(30);
+select plan(31);
 
 create temp table tables_listed as
 select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as decision, btrim(split_part(line, ' | ', 3)) as reason
@@ -148,6 +148,9 @@ stays | business_inbox, business_outbox, realtime_deletions, public_availability
 stays | public_workspace_cards, provider_settlement_polls, payment_reconciliation_state | a queue, a limit or a mark of this server
 stays | einvoice_receive_states, workspace_licences, readiness_acknowledgements | a queue, a limit or a mark of this server
 stays | push_endpoints | the address of a device that signed in here
+stays | business_move_owner_codes, business_move_before | the way of an owner to let somebody in, good for days on this server
+travels | business_move_undone | which memberships the owner ended, and why
+stays | business_late_payments | what a provider still said here of a business that had left
 stays | businesses_at_rest | says who rests on this server; the copy names the state in its manifest
 travels | business_moves, record_origins | where its records came from, for good: the next move adds lines
 travels | moved_people, moved_people_places, moved_rows_waiting | who its people were, and what still waits for them
@@ -334,6 +337,7 @@ $shared$, '\n') line where btrim(line) <> '';
 create temp table changed as
 select btrim(name) as name, btrim(split_part(line, ' | ', 1)) as how, btrim(split_part(line, ' | ', 3)) as reason
   from regexp_split_to_table($changes$
+person | business_move_undone.user_id, business_move_undone.ended_by | the sign-in is one of the old server
 person | account_field_audience_spaces.user_id, bi_export_evidence.user_id, bi_views.user_id | the sign-in is one of the old server
 person | class_guest_keys.account_id, class_teacher_opt_ins.account_id | the sign-in is one of the old server
 person | guest_participations.decided_by, guest_participations.guest_user_id | the sign-in is one of the old server
@@ -381,6 +385,7 @@ select btrim(name) as name, btrim(split_part(line, ' | ', 2)) as reason
   from regexp_split_to_table($empty$
 members.user_id | the membership itself, which the confirmation takes with claimed_at
 bi_export_evidence.user_id | the evidence of an export is append-only and only ever forgets its person
+business_move_undone.user_id, business_move_undone.ended_by | the person is told on the server where it happened; the history keeps the reason
 rights_requests.decided_by | stands on a closed request, and a closed request stays as it is
 $empty$, '\n') line, regexp_split_to_table(split_part(line, ' | ', 1), ',') name where btrim(line) <> '';
 
@@ -480,6 +485,10 @@ select is_empty('select name from (select name from tables_listed union all sele
 select is_empty($$select name from tables_listed where decision not in ('travels', 'waits', 'anew', 'stays') or length(reason) < 12
                   union all select name from columns_listed where decision not in ('travels', 'stays') or length(reason) < 12$$,
                 'each line has one of the decisions and its reason');
+-- what is made anew stands in the list the owner reads after the move
+select is_empty($$select name from tables_listed where decision = 'anew'
+                  except select unnest(tables) from public.business_connection_kinds()$$,
+                'each table that is made anew has its place in business_connection_kinds');
 select is_empty('select * from pg_temp.unreached()', 'each table in the copy has a way from the business to its rows');
 select is(pg_temp.conditions_run(), 0, 'each condition runs, and finds nothing for a business that is not there');
 select is_empty($$select s.name from stops s join tables_listed t using (name) where t.decision <> 'stays' and s.name <> 'workspaces'$$,

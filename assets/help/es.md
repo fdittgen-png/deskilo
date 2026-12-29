@@ -3909,6 +3909,7 @@ El proveedor o el cliente muestra en qué punto está la conexión con el otro s
 - **Otro servidor.** La página dice entonces **Esta empresa tiene ahora otro servidor.** y muestra la dirección anterior y la nueva. Pregunte a la empresa por la dirección nueva, por un contacto que conoce, antes de aceptar.
 - **Un mensaje no ha llegado.** Si el otro servidor calla mucho tiempo, el mensaje se envía de nuevo solo: pregunte a la empresa si su servidor funciona. Si el otro servidor no aceptó el mensaje, pida a la empresa que lo mire con su operador; unas claves nuevas suelen ayudar.
 - **Pausar** y **Terminar la conexión** también funcionan después de desactivar **Empresas en otros servidores**.
+- Si la otra empresa se ha mudado, la ficha indica dónde está ahora y que necesita su nueva invitación. La dirección es un texto para comparar: pregunte por un contacto que usted conozca antes de abrir la invitación. Los pedidos esperan hasta que ambos hayan aceptado de nuevo.
 
 **Véase también:** [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server) · [Qué pasa entre dos servidores](help:user.money.customers.other-server.exchange)
 
@@ -7282,6 +7283,11 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 **Conviene saber**
 
 - Un negocio con miembros aún no se traslada.
+- La página indica lo que vuelve a conectar en el nuevo servidor: cuenta de pagos, facturas electrónicas, cajas, paneles y más. Una línea cambia sola a **Conectado de nuevo**.
+- Antes de empezar indica cuántas facturas, recordatorios y apuntes periódicos hace la primera ejecución.
+- Si un proveedor comunica aún un pago al servidor antiguo, aparece allí en **Llegó tarde**. El nuevo servidor lo contabiliza solo. Los reembolsos y los contracargos los compara usted a mano.
+- **Socios en otros servidores** indica, para cada empresa conectada, si el servidor antiguo le dijo dónde está usted ahora. **No se le pudo avisar** significa: avísele usted.
+- Las claves no se trasladan. En el nuevo servidor elija **Crear la invitación** junto a cada socio y envíela por un contacto que conozca. Cuando ambos han aceptado, los pedidos abiertos siguen solos.
 - Nada se traslada cuando da su acuerdo. Hasta que el servidor antiguo deje ir el negocio, puede aceptar otro lugar, y el negocio puede quedarse donde está.
 - Después del último paso, nadie puede escribir en el servidor antiguo.
 - El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
@@ -7315,6 +7321,10 @@ Su negocio llegó a este servidor desde otro. Con el código del servidor anteri
 3. Pulse **Confirmar** y luego **Abrir**.
 
 Si antes de la mudanza todavía tenían que admitirle, sigue esperando aquí. Después de diez códigos erróneos en una hora tiene que esperar una hora. Una membresía en pausa no tiene código: pregunte al propietario.
+
+**Si el propio negocio le ha dado un código,** escríbalo en el mismo lugar. Vale durante siete días. Con él vuelve a ser miembro, pero sus estrellas, sus favoritos y otras cosas personales esperan: escriba aquí también su código del servidor anterior y llegarán.
+
+Si una página dice que el negocio ha terminado esta afiliación y cree que es un error, pregunte al negocio.
 
 ### Página pública del espacio
 
@@ -11656,6 +11666,19 @@ Un negocio puede ir entero a otro servidor DesKilo, con todo lo que contiene. El
 | **Miembros** | Cada uno lee un código en el servidor anterior y lo escribe en el nuevo en **Ya era miembro**. |
 
 Un negocio con miembros aún no se traslada.
+
+**Cuando alguien no puede leer un código en el servidor anterior**
+
+En la página **Trasladar a otro servidor** el propietario ve a las personas del negocio y quién ha venido. Junto a cada persona que no ha venido está **Código nuevo**. Este código sirve una sola vez, solo para esa persona y durante siete días; uno más reciente lo anula. La aplicación lo muestra una sola vez: entrégueselo usted mismo a la persona, no en un grupo. La persona lo escribe en la misma página **Ya era miembro**. La lista indica que ha venido sin un código del servidor anterior. Las estrellas, los favoritos y otras cosas personales esperan hasta que la persona escriba también su código del servidor anterior.
+
+**Cuando ha venido la persona equivocada**
+
+1. Pulse **Terminar la afiliación** junto a esa persona. Es posible durante treinta días después de su llegada.
+2. Lea lo que ocurre: la cuenta pierde el negocio de inmediato, en todos los dispositivos y para todos los asistentes. También termina lo que había conectado, como dispositivos, invitaciones enviadas y las credenciales de la ficha del miembro. Cree credenciales nuevas para la persona correcta.
+3. Escriba el motivo. Queda en el historial debajo de la lista.
+4. Cree un código nuevo para la persona correcta. Los códigos anteriores de esta ficha no vuelven a servir, y lo personal del servidor anterior no volverá nunca.
+
+**Otra persona tiene el código de esta persona** junto a un nombre significa que otra cuenta ha escrito el código correcto del servidor anterior. Pregunte quién ha venido y termine la afiliación si era la persona equivocada.
 
 **Véase también:** [Los pasos del propietario](help:user.workspace.settings.move)
 

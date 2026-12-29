@@ -2567,6 +2567,11 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les connexions avec des entreprises sur d’autres serveurs n’ont pas pu être lues';
 
   @override
+  String attentionPartnerInvite(String name) {
+    return 'Réinviter $name : la connexion a besoin de nouvelles clés';
+  }
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -30085,6 +30090,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Comparer les adhésions avec les serveurs d\'origine des personnes';
 
   @override
+  String get instanceJobNameMoveBefore =>
+      'Vider ce qui était conservé pour annuler une arrivée après un déménagement';
+
+  @override
   String get instanceJobNamePaymentReconcile =>
       'Vérifier ce que sont devenus les paiements en ligne ouverts';
 
@@ -41260,8 +41269,222 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String moveAccessEnded(String name) {
+    return '$name : L’établissement a mis fin à cette adhésion. S’il s’agit d’une erreur, adressez-vous à l’établissement.';
+  }
+
+  @override
+  String get moveConnAccounting => 'Logiciel de comptabilité';
+
+  @override
+  String get moveConnAccountingDo =>
+      'Les livres suivent. Vous vous connectez à nouveau au logiciel.';
+
+  @override
+  String get moveConnAgain => 'De nouveau connecté';
+
+  @override
+  String get moveConnAssistantsDo =>
+      'Chaque personne autorise à nouveau son assistant sur le nouveau serveur.';
+
+  @override
+  String get moveConnAtRest =>
+      'Vous ne pouvez rien connecter avant le démarrage de l’entreprise ici.';
+
+  @override
+  String get moveConnBadges => 'Cartes des membres';
+
+  @override
+  String get moveConnBadgesDo =>
+      'Les codes imprimés restent valables. Chaque carte est lue une nouvelle fois.';
+
+  @override
+  String get moveConnBoards => 'Bornes à badges';
+
+  @override
+  String get moveConnBoardsDo =>
+      'Ce qu’elles affichent suit. Vous configurez chaque borne avec un nouveau code.';
+
+  @override
+  String get moveConnCalendars => 'Agendas abonnés';
+
+  @override
+  String get moveConnCalendarsDo =>
+      'Les rendez-vous suivent. Chaque personne ajoute à nouveau l’adresse de son agenda.';
+
+  @override
+  String get moveConnEinvoices => 'Compte de factures électroniques';
+
+  @override
+  String get moveConnEinvoicesDo =>
+      'Les factures et leur état suivent. Vous saisissez la clé du compte.';
+
+  @override
+  String get moveConnGroupAssistants => 'Assistants et agendas';
+
+  @override
+  String get moveConnGroupEinvoices => 'Factures électroniques';
+
+  @override
+  String get moveConnGroupOthers => 'Partenaires et invitations';
+
+  @override
+  String get moveConnGroupTills => 'Caisses et bornes';
+
+  @override
+  String get moveConnIntroArrived =>
+      'Les clés, les codes et les appareils sont restés sur l’ancien serveur. Une ligne change d’elle-même dès que la connexion existe.';
+
+  @override
+  String get moveConnIntroLeaving =>
+      'Les clés, les codes et les appareils ne déménagent pas. Après le déménagement, vous reconnectez ceci sur le nouveau serveur.';
+
+  @override
+  String get moveConnInvitations => 'Invitations en cours';
+
+  @override
+  String get moveConnInvitationsDo =>
+      'Les codes déjà donnés ne sont plus valables. Vous invitez à nouveau ces personnes.';
+
+  @override
+  String get moveConnNone => 'Rien n’est à reconnecter.';
+
+  @override
+  String moveConnOpen(String name) {
+    return 'Ouvrir : $name';
+  }
+
+  @override
+  String moveConnPart(int now, int had) {
+    String _temp0 = intl.Intl.pluralLogic(
+      now,
+      locale: localeName,
+      other: '$now',
+      one: '$now',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      had,
+      locale: localeName,
+      other: '$had',
+      one: '$had',
+    );
+    return '$_temp0 sur $_temp1 de nouveau connectés';
+  }
+
+  @override
+  String get moveConnPartners => 'Entreprises sur d’autres serveurs';
+
+  @override
+  String get moveConnPartnersDo =>
+      'Les commandes suivent. Vous envoyez une nouvelle invitation à chaque partenaire, qui accepte le nouveau serveur.';
+
+  @override
+  String get moveConnPayments => 'Compte de paiement';
+
+  @override
+  String get moveConnPaymentsDo =>
+      'Les paiements faits et en cours suivent. Vous saisissez les clés et, chez Stripe et PayPal, la nouvelle adresse des notifications.';
+
+  @override
+  String get moveConnPublicPageDo =>
+      'Le contenu suit. Vous publiez la page ici et dirigez votre propre adresse vers ce serveur.';
+
+  @override
+  String get moveConnTerminals => 'Appareils de caisse';
+
+  @override
+  String get moveConnTerminalsDo =>
+      'Les tickets et le journal suivent. Vous associez chaque appareil avec un nouveau code. Demandez à votre conseiller fiscal ce qu’il reste à faire.';
+
+  @override
+  String get moveConnTitleArrived => 'À reconnecter';
+
+  @override
+  String get moveConnTitleLeaving => 'Ce que vous reconnecterez';
+
+  @override
+  String get moveConnTse => 'Dispositif de sécurité de la caisse (TSE)';
+
+  @override
+  String get moveConnTseDo =>
+      'Le journal et ses signatures suivent. Vous reconnectez le dispositif. Demandez à votre conseiller fiscal ce qu’il reste à faire.';
+
+  @override
+  String get moveConnUnknown =>
+      'La copie ne dit pas à quoi l’entreprise était connectée. Vérifiez vous-même les paiements, les factures électroniques et les caisses.';
+
+  @override
+  String get moveConnWaits => 'En attente';
+
+  @override
+  String get moveLateByItself =>
+      'Le nouveau serveur le comptabilise de lui-même.';
+
+  @override
+  String get moveLateChargeback => 'Rétrofacturation';
+
+  @override
+  String get moveLateCompare =>
+      'Comparez-le à la main avec les livres du nouveau serveur.';
+
+  @override
+  String get moveLateIntro =>
+      'Un prestataire de paiement a encore signalé ceci ici après le départ de l’entreprise.';
+
+  @override
+  String moveLateLine(String kind, String number, String provider, String day) {
+    return '$kind $number, $provider, $day';
+  }
+
+  @override
+  String get moveLatePayout => 'Versement à votre banque';
+
+  @override
+  String get moveLateTitle => 'Arrivé en retard';
+
+  @override
+  String get movePartnerAgreed => 'A accepté à nouveau';
+
+  @override
+  String movePartnerInvite(String name) {
+    return 'Créer l’invitation pour $name';
+  }
+
+  @override
+  String get movePartnerNotReached =>
+      'Pas joint. Veuillez le prévenir vous-même.';
+
+  @override
+  String get movePartnerOnItsWay => 'Le message est en route';
+
+  @override
+  String movePartnerTold(String day) {
+    return 'Informé le $day';
+  }
+
+  @override
+  String get movePartnerUnknown =>
+      'Seul votre ancien serveur sait si ce partenaire est informé. Regardez là-bas ou prévenez-le vous-même.';
+
+  @override
+  String get movePartnersIntroArrived =>
+      'Chaque partenaire accepte ce serveur une fois. Créez une invitation pour chacun et envoyez-la par un contact qu’il connaît.';
+
+  @override
+  String get movePartnersIntroLeft =>
+      'Ce serveur dit une fois à chaque partenaire où se trouve maintenant votre entreprise.';
+
+  @override
+  String get movePartnersTitle => 'Partenaires sur d’autres serveurs';
+
+  @override
   String movePeopleCode(String date) {
     return 'Arrivé le $date';
+  }
+
+  @override
+  String movePeopleCodeUntil(String date) {
+    return 'Un nouveau code est valable jusqu’au $date';
   }
 
   @override
@@ -41293,10 +41516,73 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get movePeopleEnd => 'Mettre fin à l’adhésion';
+
+  @override
+  String get movePeopleEndFailed =>
+      'L’adhésion n’a pas pris fin. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get movePeopleEndForGood =>
+      'Ensuite, seul un nouveau code de votre part permet d’entrer, et ce qui est personnel sur l’ancien serveur ne reviendra jamais.';
+
+  @override
+  String get movePeopleEndMeans =>
+      'Ce compte perd aussitôt l’établissement, et la fiche du membre redevient comme avant. Ses badges ne sont plus valables : créez-en de nouveaux. Ce que le compte a fait reste à son nom dans l’historique.';
+
+  @override
+  String get movePeopleEndReason => 'Motif, pour l’historique';
+
+  @override
+  String movePeopleEndTitle(String name) {
+    return 'Mettre fin à l’adhésion de $name ?';
+  }
+
+  @override
+  String movePeopleEndedOn(String date, String reason) {
+    return 'Terminée le $date. $reason';
+  }
+
+  @override
+  String get movePeopleEndedTitle => 'Adhésions terminées';
+
+  @override
   String get movePeopleNameless => 'Sans nom';
 
   @override
+  String get movePeopleNewCode => 'Nouveau code';
+
+  @override
+  String get movePeopleNewCodeFailed =>
+      'Aucun code n’a été créé. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get movePeopleNewCodeMake => 'Créer le code';
+
+  @override
+  String get movePeopleNewCodeMeans =>
+      'Avec ce code, une personne devient membre ici sans l’ancien serveur. Il sert une seule fois, pendant sept jours, et un code plus récent y met fin. Ce qui est personnel, comme les étoiles et les favoris, attend le code de l’ancien serveur.';
+
+  @override
+  String get movePeopleNewCodeRights =>
+      'Cette personne a des droits d’administration. Qui saisit le code les obtient.';
+
+  @override
+  String movePeopleNewCodeShown(String date, String page) {
+    return 'Ce code ne s’affiche que maintenant et reste valable jusqu’au $date. Remettez-le vous-même à la personne. Elle le saisit sur la page « $page ».';
+  }
+
+  @override
+  String movePeopleNewCodeTitle(String name) {
+    return 'Nouveau code pour $name';
+  }
+
+  @override
   String get movePeopleNone => 'Personne ne porte ce nom.';
+
+  @override
+  String get movePeopleOther =>
+      'Quelqu’un d’autre a le code de cette personne. Demandez qui est venu.';
 
   @override
   String get movePeoplePaused =>
@@ -41333,6 +41619,37 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String movePeopleWithoutTest(String date) {
     return 'Arrivé le $date sans code, dans l’espace de test';
+  }
+
+  @override
+  String moveRunCounts(int invoices, int reminders, int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      invoices,
+      locale: localeName,
+      other: '$invoices',
+      one: '$invoices',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      reminders,
+      locale: localeName,
+      other: '$reminders',
+      one: '$reminders',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: '$entries',
+      one: '$entries',
+    );
+    return 'Au démarrage de l’entreprise ici, sont dus : factures : $_temp0. Relances : $_temp1. Écritures récurrentes : $_temp2.';
+  }
+
+  @override
+  String get moveRunTitle => 'Ce que fait le premier passage';
+
+  @override
+  String moveRunWaits(String names) {
+    return 'Ceci attend d’être reconnecté : $names.';
   }
 
   @override
@@ -44891,6 +45208,27 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get partialDeliveryStop => 'Interdite : livraison complète';
+
+  @override
+  String partnerMovedOrderWaits(String name) {
+    return '$name dit avoir changé de serveur. Cette commande attend que vous ayez tous deux accepté à nouveau.';
+  }
+
+  @override
+  String get partnerMovedOrdersWait =>
+      'Les commandes avec cette entreprise attendent que vous ayez tous deux accepté à nouveau. Rien n’est perdu.';
+
+  @override
+  String partnerMovedSays(String name, String address) {
+    return '$name dit être maintenant à l’adresse $address. Demandez-leur par un contact que vous connaissez, puis ouvrez leur nouvelle invitation.';
+  }
+
+  @override
+  String get partnerNeedsInvitation => 'A besoin d’une nouvelle invitation';
+
+  @override
+  String get partnerNeedsInvitationDo =>
+      'Les clés de cette connexion ne sont pas sur ce serveur. Créez de nouvelles clés ci-dessous et remettez l’invitation à l’autre entreprise. Les commandes en cours attendent jusque-là.';
 
   @override
   String partyLinkAskedSupplier(String host, String name) {
@@ -54523,8 +54861,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'La devise et le pays sont figés dès que l\'espace a émis un document ou enregistré de l\'argent. Rien n\'a été enregistré.';
 
   @override
+  String refusalMoveCodeExpired(String day) {
+    return 'Ce code était valable jusqu’au $day. Demandez-en un nouveau au propriétaire de l’établissement.';
+  }
+
+  @override
   String get refusalMoveCodeMember =>
       'Ce compte est déjà membre de l’entreprise. Connectez-vous avec le compte auquel appartient le code.';
+
+  @override
+  String get refusalMoveCodeReplaced =>
+      'Il existe un code plus récent. Demandez-le au propriétaire de l’établissement.';
 
   @override
   String get refusalMoveCodeRests =>
@@ -54549,6 +54896,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalMoveEndLate =>
+      'C’est possible pendant trente jours après l’arrivée. Mettez fin à l’adhésion dans la liste des membres.';
+
+  @override
+  String get refusalMoveEndNotHere =>
+      'Personne n’est venu avec un code pour cette personne ces trente derniers jours.';
+
+  @override
+  String get refusalMoveEndReason =>
+      'Dites en quelques mots pourquoi cette adhésion prend fin.';
+
+  @override
+  String get refusalMoveEndSelf =>
+      'L’adhésion d’un propriétaire ne prend pas fin ici.';
+
+  @override
+  String get refusalMoveEnded =>
+      'L’établissement a mis fin à cette adhésion. S’il s’agit d’une erreur, adressez-vous à l’établissement.';
+
+  @override
   String get refusalMoveGone =>
       'L’entreprise n’accepte plus cette adhésion. Demandez au propriétaire.';
 
@@ -54563,6 +54930,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalMoveOtherBusiness =>
       'Cette place a été préparée pour une autre entreprise.';
+
+  @override
+  String get refusalMoveOwnerTaken =>
+      'Quelqu’un est venu entre-temps pour cette personne. Relisez la liste.';
+
+  @override
+  String get refusalMoveOwnerUnknown =>
+      'Cette personne n’est pas venue avec l’établissement. Invitez-la plutôt.';
 
   @override
   String get refusalMovePaused =>

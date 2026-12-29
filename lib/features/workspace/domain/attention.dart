@@ -155,6 +155,12 @@ enum AttentionAction {
   /// Look at a message to a business on another server that did not arrive.
   checkOtherServerMessage,
 
+  /// Ask a business that says it moved for its new invitation; [Attention.business] and [Attention.address] say who and where.
+  askMovedPartner,
+
+  /// Invite a business on another server again, because the keys of the connection are not on this one.
+  invitePartnerAgain,
+
   /// Confirm or decline an order a business on another server sent; [Attention.business] names it.
   answerOtherServerOrder,
 
@@ -215,6 +221,7 @@ class Attention {
     this.document,
     this.leaver,
     this.business = '',
+    this.address = '',
     this.done,
   });
 
@@ -274,6 +281,9 @@ class Attention {
 
   /// The one person who is to be taken out of a group; null for every other line.
   final AttentionLeaver? leaver;
+
+  /// Where a business on another server says it is now, to be read; empty for every other line.
+  final String address;
 
   /// The linked business, or the one on another server whose order the line is about; empty for every other line.
   final String business;
