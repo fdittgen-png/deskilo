@@ -768,4 +768,4 @@ end;
 $function$;
 revoke execute on function public.business_outbox_take(integer, uuid) from public, anon, authenticated;
 
-select public.set_deskilo_schema_version(1500);
+select public.set_deskilo_schema_version(1501);

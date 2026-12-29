@@ -1,6 +1,6 @@
-# 1500 restates each of these from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
+# 1501 restates each of these from its snapshot (supabase/schema/functions, pg_get_functiondef of the replayed schema), which
 # carries every patch made at an anchor since. The text was made from the snapshot by replacing named places, each found once. The
 # only change is the order in which records that wait have their turn, and the mark a record that could not be done gets. pgTAP 273,
 # 283, 285, 509, 1498 and 1504 run the facts, 759, 760, 899, 946, 947, 958, 1496 and 1505 the notices.
-membership_fact_drain@1500
-session_notices_dispatch@1500
+membership_fact_drain@1501
+session_notices_dispatch@1501
