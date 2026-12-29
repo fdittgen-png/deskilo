@@ -31,7 +31,8 @@ printf '\\@facts\n%s\n' "$FACTS"
 case "$in" in *'\\@secrets'*) ;; *) exit 0 ;; esac
 printf '\\@secrets\n%s\n' "$SECRETS"
 printf '\\@answers\n%s\n' '{"signatures": {}, "books": [], "computed": {}}'
-printf '%s\n' "$in" | sed -n "s/^.echo '..@\(.*\)'$/\1/p" | tail -n +4 | while read -r table; do
+printf '\\@figures\n%s\n' "$FIGURES"
+printf '%s\n' "$in" | sed -n "s/^.echo '..@\(.*\)'$/\1/p" | tail -n +5 | while read -r table; do
   printf '\\@%s\n' "$table"
   case "$table" in
     workspaces) printf '00000000-0000-4000-8000-000000000001\tHouse\n' ;;
@@ -53,6 +54,12 @@ Map<String, Object> _columns() {
   };
 }
 
+/// The figures of the business for the sheet of its owner.
+const _figures = {
+  'name': 'House', 'language': 'de', 'environment': 'prod', 'counts': {'people': 3, 'rest': 1}, 'uncosted': 0,
+  'money': {'books': {'EUR': 1250}, 'stock': <String, int>{}, 'open': <String, int>{}, 'refund': <String, int>{}}, 'digits': {'EUR': 2}, 'numbers': <String, String>{},
+};
+
 /// Runs the script with [arguments] against the stand-in.
 Future<StandInRun> _run(List<String> arguments, {String level = 'Ground', Map<String, Object> facts = const {}, Map<String, String> more = const {}}) =>
     runWithStandIns(
@@ -66,6 +73,7 @@ Future<StandInRun> _run(List<String> arguments, {String level = 'Ground', Map<St
           'now': '2026-12-28T12:00:00+00:00', 'left': {'member_badges': 2}, 'at_rest': <Object>[], 'written_at_rest': ['data_access_log'], ...facts,
         }),
         'SECRETS': jsonEncode([_secret]),
+        'FIGURES': jsonEncode({'at': '2026-12-28T12:00:00Z', 'rooms': {_business: _figures}}),
         'LEVEL': level,
         ...more,
       },
@@ -101,6 +109,18 @@ void main() {
     expect((manifest['tables'] as Map)['levels'], containsPair('rows', 1));
     expect(manifest['at_rest'], isEmpty, reason: 'it did not rest, and the copy says so');
     expect(manifest['written_at_rest'], ['data_access_log']);
+  });
+
+  test('the copy has a sheet for the owner, named at the end and not printed, with the figures the manifest keeps', () async {
+    final run = await _run(['out', _business, copy()]);
+    _ended(run, 0, allOf(contains('owner-sheet-old-server.txt'), isNot(contains('12,50'))));
+    final sheet = File('${copy()}/owner-sheet-old-server.txt');
+    expect(sheet.statSync().mode & 0x1ff, 0x180, reason: 'read and written by its owner only');
+    final text = sheet.readAsStringSync();
+    expect(text, startsWith('House\n'));
+    expect(text, allOf(contains('alter Server, ${_business.substring(0, 8)}'), contains('eine Probe'), contains(RegExp(r'Personen +3\n')), contains(RegExp(r' 12,50 EUR\n'))));
+    final manifest = jsonDecode(File('${copy()}/manifest.json').readAsStringSync()) as Map<String, dynamic>;
+    expect((manifest['figures'] as Map)['rooms'], {_business: _figures});
   });
 
   test('a folder that is there, and one in a git working tree, are refused and stay as they are', () async {
@@ -203,7 +223,7 @@ print(sorted(tied(Talk(), rule, 'array[]::uuid[]')) == sorted(name for name, _ i
     final good = file.readAsStringSync();
     final changes = <String, Object?>{
       'server': '${_business.replaceAll('-', '')}\n', 'made_at': 'yesterday', 'owner': 7, 'schema': '1493', 'businesses': ['x'],
-      'sequences': {'a b': 1}, 'files_not_here': {'levels': -1}, 'answers': <String>[], 'at_rest': [<String, Object>{}], 'more': 1, 'buckets': {'floor-plans': [1]},
+      'sequences': {'a b': 1}, 'files_not_here': {'levels': -1}, 'answers': <String>[], 'at_rest': [<String, Object>{}], 'more': 1, 'figures': {'at': "2026'", 'rooms': {_business: _figures}}, 'buckets': {'floor-plans': [1]},
       'files': [{'bucket': 'floor-plans', 'path': '$_business/../plan', 'size': 1, 'type': 'image/png', 'sha256': 'a' * 64}],
     };
     for (final MapEntry(key: name, value: part) in changes.entries) {

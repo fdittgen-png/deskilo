@@ -23,6 +23,7 @@ from lib.business_move_files import bring_files, in_database, service_for
 from lib.business_move_look import KEYS, ROOM, Copy, asked, room
 from lib.business_move_proof import answered, read_back, tied, without_target
 from lib.business_move_rows import NULL, Rows
+from lib.business_move_sheet import NEW, of_in, save
 from lib.business_move_switch import place_free, print_receipt, take_place
 
 WRITE = """begin transaction isolation level read committed read write;
@@ -140,6 +141,27 @@ def refuse_faults(faults, end):
         raise Refused(*faults[:40], end)
 
 
+def figures_fit(talk, copy, there, print_of_copy, faults, end):
+    """Refuses the [faults], and figures that are not those of the old server: then the sheet that marks them stays in the folder. Returns
+    the text of a sheet without a mark, to be written once the business is in."""
+    try:
+        text, apart = of_in(talk, copy, there, print_of_copy)
+    except CannotLook:
+        # Rows that do not fit together may have no figures; the fault says why.
+        refuse_faults(faults, end)
+        raise
+    if apart:
+        path = save(copy.folder, NEW, text)
+        faults = [*faults[:39], f"the sheet for the owner differs from the old server in {', '.join(apart[:20])}: {path}"]
+    refuse_faults(faults, end)
+    return text
+
+
+def say_sheet(copy, text):
+    """Writes the sheet of the new server into the folder of the copy and says where it is."""
+    print(f'The sheet for the owner: {save(copy.folder, NEW, text)}. Its figures are those of the old server.')
+
+
 def files_first(db, copy, owner, print_of_copy):
     """Brings the files before the transaction of the rows begins, once the questions of look have found nothing. A break from here to the
     commit leaves files below a folder no business owns, and nothing else. Returns how many were written."""
@@ -180,10 +202,12 @@ def bring(db, path, owner):
             for table in rows.tables():
                 for _ in rows.written(table):
                     pass
-            refuse_faults(faults_of(talk, rows, keys), f'the move {done} is finished, but the business is no longer as it came: nothing was written')
+            sheet = figures_fit(talk, copy, there, print_of_copy, faults_of(talk, rows, keys),
+                                f'the move {done} is finished, but the business is no longer as it came: nothing was written')
             print(f'already here: move {done}, every row as in the copy; nothing was written')
             if copy.manifest['move']:
                 print_receipt(copy.manifest, print_of_copy)
+            say_sheet(copy, sheet)
             return 0
         if rows.pair and int(talk.ask(f"select count(*) from public.workspaces where pair_id::text = {as_data(rows.pair)} #>> '{{}}';")[0]):
             raise Refused('another business of this server has the same pair of rooms: nothing was written')
@@ -192,7 +216,7 @@ def bring(db, path, owner):
             talk.load(table, rows.written_columns(table), rows.written(table))
         people = sorted({new for t in ('members', 'suppliers') for new in persons(rows, t)})
         talk.load('directory_people', ['id'], (f'{p}\n' for p in people))
-        refuse_faults(faults_of(talk, rows, keys), 'the server is as before: nothing was kept')
+        sheet = figures_fit(talk, copy, there, print_of_copy, faults_of(talk, rows, keys), 'the server is as before: nothing was kept')
         note_the_move(talk, rows, print_of_copy)
         lay_to_rest(talk, rows)
         if copy.manifest['move']:
@@ -214,6 +238,7 @@ def bring(db, path, owner):
         print_receipt(copy.manifest, print_of_copy)
     for line in [*notes, *(f'{name} was lifted to the value of the old server' for name in lifted)]:
         print(f'  to know: {plain(line)}')
+    say_sheet(copy, sheet)
     return 0
 
 

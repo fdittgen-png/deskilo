@@ -133,6 +133,9 @@ refused 'another business in a text' 1 'levels.name' "put('levels', 'name', 'of 
 refused 'a key that leads nowhere' 1 'seats (desk_id)' "put('seats', 'desk_id', '00000000-0000-4000-8000-00000000d0f9')"
 refused 'an old sign-in where no list expects it' 1 'levels.name' "put('levels', 'name', 'by $anna')"
 refused 'an invoice that was changed' 1 'signature' "put('invoices', 'total_cents', '999999')"
+# A sum changed in the copy: every row is as in the copy, and only the figures of the old server know better.
+refused 'a sum that was changed' 1 'the sheet for the owner differs' "put('ledger_entries', 'amount_cents', '7')"
+[[ "$(grep -c '^! ' "$scratch/changed/owner-sheet-new-server.txt")" -ge 1 ]] || fail 'the sheet does not mark the sum that differs'
 refused 'a counter far away' 1 'invoice_qrr_seq' "m['sequences']['invoice_qrr_seq'] = 2 ** 62"
 refused 'a value the table does not take' 2 '23514' "put('members', 'status', 'king')"
 # A group and a person of this server.
@@ -175,6 +178,18 @@ own="select concat_ws('|', (select p.reference || ' ' || p.state from public.pur
   (select i.invoice_number || ' ' || i.gross_cents || ' ' || i.source_invoice_id from public.einvoice_inbox i where i.workspace_id = '$business' and i.origin = 'linked'));"
 [[ "$(sql "$b" "$own")" == '2026-9004 received|NEIGHBOUR-1 1200 '?* && "$(sql "$b" "$own")" == "$(sql "$a" "$own")" ]] || fail 'its own documents of the finished order did not come'
 [[ "$(sql "$b" "select (select count(*) from public.interworkspace_orders) + (select count(*) from public.party_links where workspace_id = '$business');")" == 0 ]] || fail 'a row of two businesses came along'
+# The two sheets for the owner: the same but for the lines of server and day, and with the figures the app shows.
+diff <(sed 4,5d "$scratch/copy/owner-sheet-old-server.txt") <(sed 4,5d "$scratch/copy/owner-sheet-new-server.txt") || fail 'the two sheets for the owner differ'
+[[ -z "$(find "$scratch/copy" -name 'owner-sheet-*' -perm +077 2> /dev/null || find "$scratch/copy" -name 'owner-sheet-*' -perm /077)" ]] || fail 'others can read the sheet'
+shown=$(sql "$b" "begin;
+do \$\$ begin perform set_config('request.jwt.claims', '{\"sub\": \"$owner\", \"role\": \"authenticated\"}', true); end \$\$;
+select (public.stock_valuation_v1('$business') ->> 'known_total_minor')::bigint || ' ' || (select coalesce(sum((r ->> 'receivable_cents')::bigint), 0)
+  from jsonb_array_elements(public.business_receivables_summary_v1('$business') -> 'rows') r);
+rollback;")
+on_sheet=$(python3 -c "import json, sys
+money = json.load(open(sys.argv[1]))['figures']['rooms'][sys.argv[2]]['money']
+print(*(sum(money[k].values()) for k in ('stock', 'open')))" "$scratch/copy/manifest.json" "$business")
+[[ "$shown" == "$on_sheet" ]] || fail "stock and open amounts are $shown in the app and $on_sheet on the sheet"
 [[ "$(sql "$b" "select reason from public.businesses_at_rest where workspace_id = '$business';")" == arrived ]] || fail 'it does not rest'
 [[ "$(sql "$b" "select nextval('public.invoice_qrr_seq');")" -gt "$high" ]] || fail 'a counter went back'
 [[ "$(sql "$b" "select user_id is null, managed_name <> '', (select identity ->> 'first_name' from public.managed_identities where member_id = m.id) from public.members m where id = '$place';")" == 't|t|An\na' ]] || fail 'a member did not come with name and address'
