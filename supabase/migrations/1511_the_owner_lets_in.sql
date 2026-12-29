@@ -32,7 +32,7 @@ create table public.business_move_owner_codes (
   good_until timestamptz not null,
   used_at timestamptz, used_by uuid references auth.users(id) on delete set null,
   ended_at timestamptz, ended_how text check (ended_how in ('replaced', 'taken', 'undone')),
-  constraint business_move_owner_codes_member_same_workspace foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade,
+  constraint business_move_owner_codes_member_of_business foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade,
   constraint business_move_owner_codes_ended check ((ended_at is null) = (ended_how is null))
 );
 create index business_move_owner_codes_workspace on public.business_move_owner_codes (workspace_id);
@@ -47,7 +47,7 @@ create table public.business_move_before (
   user_id uuid not null references auth.users(id) on delete cascade,
   came_at timestamptz not null default now(),
   member jsonb not null, identity jsonb, profile jsonb not null default '{}',
-  constraint business_move_before_member_same_workspace foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade
+  constraint business_move_before_member_of_business foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade
 );
 create index business_move_before_workspace on public.business_move_before (workspace_id);
 create index business_move_before_user on public.business_move_before (user_id);
@@ -63,7 +63,7 @@ create table public.business_move_undone (
   ended_by uuid references auth.users(id) on delete set null,
   ended_at timestamptz not null default now(),
   reason text not null check (char_length(reason) <= 500),
-  constraint business_move_undone_member_same_workspace foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade
+  constraint business_move_undone_member_of_business foreign key (workspace_id, member_id) references public.members(workspace_id, id) on delete cascade
 );
 create index business_move_undone_workspace on public.business_move_undone (workspace_id);
 create index business_move_undone_member on public.business_move_undone (member_id);
