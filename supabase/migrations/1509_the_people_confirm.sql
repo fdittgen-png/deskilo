@@ -497,4 +497,4 @@ revoke execute on function public.business_move_confirm(text) from public, anon,
 revoke execute on function public.business_move_confirm_v1(text) from public, anon;
 grant execute on function public.business_move_confirm_v1(text) to authenticated;
 
-select public.set_deskilo_schema_version(1508);
+select public.set_deskilo_schema_version(1509);
