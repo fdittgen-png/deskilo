@@ -10,7 +10,7 @@ declare
   v_subject public.members;
   v_role public.workspace_roles;
   v_actor uuid;
-  v_perm text;
+  v_held_back text[];
 begin
   select * into v_subject from public.members m where m.id = p_member_id;
   if v_subject.id is null then raise exception 'unknown member'; end if;
@@ -19,7 +19,7 @@ begin
     raise exception 'that role belongs to another workspace';
   end if;
   -- The Administrator goes through the validation quorum, as the member
-  -- page always did: `request_role_change` asks for the owner, refuses
+  -- page always did: request_role_change asks for the owner, refuses
   -- the owner as a target and a change that changes nothing.
   if v_role.builtin then
     if v_subject.user_id = auth.uid() then
@@ -40,17 +40,15 @@ begin
     raise exception 'custom roles are off in this workspace';
   end if;
 
-  -- #2085 -- the owner gives anything; anybody else only what they hold,
-  -- and never the power to give roles.
-  if not public.is_owner_of(v_subject.workspace_id) then
-    if 'manageRoles' = any(v_role.permissions) then
-      raise exception 'only an owner gives a role that manages roles';
-    end if;
-    foreach v_perm in array v_role.permissions loop
-      if not public.has_permission(v_subject.workspace_id, v_perm) then
-        raise exception 'a role is given only by someone who holds what it gives';
-      end if;
-    end loop;
+  select m.id into v_actor from public.members m
+   where m.workspace_id = v_subject.workspace_id and m.user_id = auth.uid()
+     and m.status = 'active';
+  -- taking a role back asks the same: what one could not give is not one's own to withdraw either
+  v_held_back := public.rights_not_handed_on(v_actor, v_role.permissions);
+  if 'manageRoles' = any (v_held_back) then
+    raise exception 'only an owner gives a role that manages roles';
+  elsif cardinality(v_held_back) > 0 then
+    raise exception 'a role is given only by someone who holds what it gives';
   end if;
 
   if p_assign then
@@ -61,10 +59,6 @@ begin
       raise exception 'that role was put aside';
     end if;
   end if;
-
-  select m.id into v_actor from public.members m
-   where m.workspace_id = v_subject.workspace_id and m.user_id = auth.uid()
-     and m.status = 'active';
 
   if p_assign then
     insert into public.workspace_role_members (workspace_id, role_id, member_id)
@@ -84,4 +78,5 @@ begin
       jsonb_build_object('role_key', v_role.key, 'role_id', v_role.id,
                          'role_names', v_role.names, 'assign', p_assign));
   end if;
-end $function$
+end
+$function$

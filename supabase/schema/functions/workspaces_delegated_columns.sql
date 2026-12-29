@@ -10,6 +10,9 @@ declare
   v_allowed text[] := '{}';
   v_col text;
 begin
+  if current_user = 'authenticated' and new.role_permissions is distinct from old.role_permissions then
+    raise exception 'what a role may do is changed on the page of the roles' using errcode = '42501';
+  end if;
   if current_user <> 'authenticated' or public.is_owner_of(old.id) then
     return new;
   end if;
@@ -37,4 +40,5 @@ begin
     end if;
   end loop;
   return new;
-end $function$
+end
+$function$

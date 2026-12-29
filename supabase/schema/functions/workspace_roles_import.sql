@@ -10,7 +10,8 @@ declare
   e jsonb;
   v_perm text;
   v_changes boolean := false;
-  v_current public.workspace_roles%rowtype;
+  v_current public.workspace_roles;
+  v_actor uuid;
 begin
   if p_roles is null then return; end if;
 
@@ -57,27 +58,22 @@ begin
   end if;
 
   if not v_changes then return; end if;
+  v_actor := (public.my_active_member(p_workspace_id)).id;
 
   for e in select jsonb_array_elements(p_roles) loop
-    insert into public.workspace_roles
-      (workspace_id, key, permissions, names, sort_order, active)
-    values (p_workspace_id, e->>'key',
-            coalesce((select array_agg(value) from jsonb_array_elements_text(e->'permissions')),
-                     '{}'::text[]),
-            coalesce(e->'names', '{}'::jsonb),
-            coalesce((e->>'sort_order')::int, 0),
-            coalesce((e->>'active')::boolean, true))
-    on conflict (workspace_id, key) do update
-      set permissions = excluded.permissions, names = excluded.names,
-          sort_order = excluded.sort_order, active = excluded.active;
+    perform public.own_role_change(p_workspace_id, v_actor, e->>'key',
+      coalesce((select array_agg(value) from jsonb_array_elements_text(e->'permissions')), '{}'::text[]),
+      coalesce(e->'names', '{}'::jsonb), coalesce((e->>'sort_order')::int, 0), coalesce((e->>'active')::boolean, true), true);
   end loop;
 
   if p_mode = 'mirror' then
-    update public.workspace_roles r set active = false
-     where r.workspace_id = p_workspace_id
-       and not r.builtin
-       and r.key <> 'personal_data_admin'
-       and not exists (select 1 from jsonb_array_elements(p_roles) e
-                        where e.value->>'key' = r.key);
+    for v_current in select * from public.workspace_roles r
+                      where r.workspace_id = p_workspace_id and r.active and not r.builtin and r.key <> 'personal_data_admin'
+                        and not exists (select 1 from jsonb_array_elements(p_roles) x where x.value->>'key' = r.key)
+                      order by r.key loop
+      perform public.own_role_change(p_workspace_id, v_actor, v_current.key, v_current.permissions, v_current.names,
+        v_current.sort_order, false, true);
+    end loop;
   end if;
-end $function$
+end
+$function$
