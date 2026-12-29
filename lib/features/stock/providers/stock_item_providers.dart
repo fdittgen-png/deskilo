@@ -63,10 +63,10 @@ final stockItemVariantsProvider = FutureProvider.autoDispose
       name: 'stockItemVariantsProvider',
     );
 
-/// The stock settings of the item as they are stored and, where the business has groups, where each value comes from: what
+/// The stock settings of the item as they are stored and, where the business has groups, where each value comes from and the groups themselves: what
 /// the item's page says of its uses. No config: the item has no stock side the reader may see.
 final stockItemSettingsProvider = FutureProvider.autoDispose
-    .family<({StockItemConfig? config, ItemEffective? inForce}), ({String workspaceId, String itemId})>(
+    .family<({StockItemConfig? config, ItemEffective? inForce, List<ItemGroup> groups}), ({String workspaceId, String itemId})>(
       (ref, key) async {
         final reads = StockReads(
           ref.watch(stockConfigCommandsProvider),
@@ -74,7 +74,8 @@ final stockItemSettingsProvider = FutureProvider.autoDispose
         );
         final config = reads.item(key.workspaceId, key.itemId);
         final inForce = reads.settingsInForce(key.workspaceId, key.itemId);
-        return (config: await config, inForce: (await inForce).firstOrNull);
+        final groups = reads.itemGroups(key.workspaceId);
+        return (config: await config, inForce: (await inForce).firstOrNull, groups: await groups);
       },
       retry: (_, _) => null,
       name: 'stockItemSettingsProvider',

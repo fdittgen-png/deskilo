@@ -139,14 +139,22 @@ void main() {
   testWidgets('the page says where a value comes from', (tester) async {
     final shop = _PageShop()
       ..held = _packed
-      ..drinks = usesDrinks()
+      ..drinks = usesDrinks(const {'tracking': 'lot', 'shelf_life_days': 20, 'target_margin_bps': 4000})
       ..group = 'g-drinks'
       ..effectiveOf = const {
+        'inventory_unit': EffectiveParam(value: 'kg', source: 'group', group: 'Goods'),
+        'default_sale_unit': EffectiveParam(value: 'box', source: 'item'),
         'tracking': EffectiveParam(value: 'lot', source: 'group', group: 'Drinks'),
         'shelf_life_days': EffectiveParam(value: 30, source: 'item'),
       };
     await _page(tester, shop);
     expect(_said(tester, 'lots'), allOf(contains(usesEn.itemGroupFrom('Drinks')), contains(usesEn.itemGroupOwn)));
+    expect(_said(tester, 'keep'), contains(usesEn.itemGroupFrom('Goods')), reason: 'the group above speaks where the nearer one is silent');
+    expect(_said(tester, 'sell'), isNot(contains(usesEn.itemGroupOwn)), reason: 'no group says anything of the unit it is sold in');
+    expect(_said(tester, 'sell'), isNot(contains('40')), reason: 'the margin is not for whoever may not see the finances');
+    await tester.pumpWidget(const SizedBox());
+    await _page(tester, shop, held: const {WorkspacePermission.viewStock, WorkspacePermission.manageServices, WorkspacePermission.viewFinances});
+    expect(_said(tester, 'sell'), contains('40'), reason: 'the margin of the group works out the price');
   });
 
   for (final width in [390.0, 1024.0]) {

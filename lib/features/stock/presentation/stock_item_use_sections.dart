@@ -12,18 +12,23 @@ import '../../../core/l10n/context_l10n.dart';
 import '../../../core/state/settled_value.dart';
 import '../../../core/ui/kit/kit_action_button.dart';
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_registry.dart';
 import '../providers/stock_item_providers.dart';
 import '../providers/stock_providers.dart';
+import 'item_group_text.dart';
 import 'stock_item_form_at.dart';
 import 'stock_item_sections.dart';
 import 'stock_item_uses_draft.dart' show StockItemUse;
 import 'stock_item_uses_section.dart' show stockItemUseName;
 import 'stock_place_text.dart';
 import 'stock_read_failed.dart';
+
+/// What is in force for an item, and the groups of the business that say where it comes from.
+typedef _InGroup = ({ItemEffective? inForce, List<ItemGroup> groups});
 
 /// "Change" of one use on the item's page; it opens the form at [place].
 class StockItemChangeButton extends StatelessWidget {
@@ -79,15 +84,16 @@ class StockItemUseSections extends ConsumerWidget {
     final key = (workspaceId: workspaceId, itemId: itemId);
     final read = ref.watch(stockItemSettingsProvider(key)).settledRead;
     if (read.value case final held?) {
-      return held.config == null ? const SizedBox.shrink() : _sections(context, ref, held.config!, held.inForce);
+      return held.config == null ? const SizedBox.shrink() : _sections(context, ref, held.config!, (inForce: held.inForce, groups: held.groups));
     }
     return read.error == null
         ? const LinearProgressIndicator()
         : StockReadFailed(keyName: 'stock-item-uses', error: read.error!, onRetry: () => ref.invalidate(stockItemSettingsProvider(key)));
   }
 
-  /// The cards of the uses, from the stored [config] and what is [inForce] for the item.
-  Widget _sections(BuildContext context, WidgetRef ref, StockItemConfig config, ItemEffective? inForce) {
+  /// The cards of the uses, from the stored [config] and what is in force for the item in its group, as [read].
+  Widget _sections(BuildContext context, WidgetRef ref, StockItemConfig config, _InGroup read) {
+    final inForce = read.inForce;
     final l10n = context.l10n;
     final format = appFormatOf(context);
     final features = ref.watch(enabledFeaturesSyncProvider);
@@ -105,19 +111,20 @@ class StockItemUseSections extends ConsumerWidget {
       children: [
         _use(context, StockItemFormPlace.sell, l10n.stockEditSellable, on: config.sellable, facts: [
           StockItemFact(label: price.label, value: price.value),
-          _fact(context, inForce, groupParamSaleUnit, l10n.stockEditSaleUnit, sale == null ? inForceUnit(groupParamSaleUnit) : unit(sale)),
-        ]),
+          _fact(context, read, groupParamSaleUnit, l10n.stockEditSaleUnit, sale == null ? inForceUnit(groupParamSaleUnit) : unit(sale)),
+        ], more: [?_groupPrice(context, ref, read)]),
         _use(context, StockItemFormPlace.buy, l10n.stockEditPurchasable, on: config.purchasable, facts: [
-          _fact(context, inForce, groupParamPurchaseUnit, l10n.stockEditPurchaseUnit, purchase == null ? inForceUnit(groupParamPurchaseUnit) : unit(purchase)),
+          _fact(context, read, groupParamPurchaseUnit, l10n.stockEditPurchaseUnit, purchase == null ? inForceUnit(groupParamPurchaseUnit) : unit(purchase)),
         ]),
         _use(context, StockItemFormPlace.keep, stockItemUseName(l10n, StockItemUse.keep), on: config.stockable, facts: [
-          _fact(context, inForce, ItemGroupParam.inventoryUnit.wire, l10n.stockEditInventoryUnit, unit(config.inventoryUnit)),
-          _fact(context, inForce, ItemGroupParam.homeZone.wire, l10n.stockRegistryHomePlace, home ?? l10n.stockRegistryHomeNone),
+          _fact(context, read, ItemGroupParam.inventoryUnit.wire, l10n.stockEditInventoryUnit, unit(config.inventoryUnit)),
+          // the group only proposes it to a new item: a stored one never follows it
+          StockItemFact(label: l10n.stockRegistryHomePlace, value: home ?? l10n.stockRegistryHomeNone),
         ], more: [if (features.contains(WorkspaceFeature.stockReorder)) _ReorderPoints(workspaceId: workspaceId, itemId: itemId, rows: rows, unit: config.inventoryUnit)]),
         if (lots)
           _use(context, StockItemFormPlace.lots, stockItemUseName(l10n, StockItemUse.lots), on: tracking != ItemTracking.none, facts: [
-            _fact(context, inForce, ItemGroupParam.tracking.wire, l10n.stockEditTracking, tracking == ItemTracking.lot ? l10n.stockEditTrackingLot : l10n.stockEditTrackingExpiry),
-            if (days != null) _fact(context, inForce, ItemGroupParam.shelfLifeDays.wire, l10n.stockEditShelfLife, '$days'),
+            _fact(context, read, ItemGroupParam.tracking.wire, l10n.stockEditTracking, tracking == ItemTracking.lot ? l10n.stockEditTrackingLot : l10n.stockEditTrackingExpiry),
+            if (days != null) _fact(context, read, ItemGroupParam.shelfLifeDays.wire, l10n.stockEditShelfLife, '$days'),
           ]),
         _use(context, StockItemFormPlace.packs, stockItemUseName(l10n, StockItemUse.packs), on: packs.isNotEmpty || codes.isNotEmpty, more: [
           for (final u in packs)
@@ -157,25 +164,34 @@ class StockItemUseSections extends ConsumerWidget {
     ],
   );
 
-  /// A value with where it comes from: the item's group, or the item itself; nothing in an item without a group.
-  Widget _fact(BuildContext context, ItemEffective? inForce, String parameter, String label, String value) {
+  /// A value with where it comes from, as the form says it; nothing where the item's group says nothing of it.
+  Widget _fact(BuildContext context, _InGroup read, String parameter, String label, String value) {
     final l10n = context.l10n;
-    final from = inForce?.groupId == null ? null : inForce!.params[parameter];
-    final source = from == null
-        ? null
-        : from.own
-        ? l10n.itemGroupOwn
-        : from.group == null
-        ? null
-        : l10n.itemGroupFrom(from.group!);
+    final stored = read.inForce?.params[parameter];
+    final source = itemValueSource(itemGroupProposal(read.groups, read.inForce?.groupId, parameter), stored?.value, own: stored?.own ?? false);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
       children: [
         StockItemFact(label: label, value: value),
-        if (source != null) Text(source, key: ValueKey('stock-item-from-$parameter'), style: Theme.of(context).textTheme.bodySmall),
+        if (source != null)
+          Text(source.group == null ? l10n.itemGroupOwn : l10n.itemGroupFrom(source.group!), key: ValueKey('stock-item-from-$parameter'), style: Theme.of(context).textTheme.bodySmall),
       ],
     );
+  }
+
+  /// What the group says of the price, in the words of the form: it is set in the group only. The margin and the rounding
+  /// are for whoever may see what goods earn; null where there is nothing to say.
+  Widget? _groupPrice(BuildContext context, WidgetRef ref, _InGroup read) {
+    final l10n = context.l10n;
+    final held = ref.watch(myPermissionsProvider);
+    final mayPrices = held.contains(WorkspacePermission.manageServices) && held.contains(WorkspacePermission.viewFinances);
+    final said = [
+      for (final p in [groupParamSalePrice, if (mayPrices) ...[ItemGroupParam.targetMargin.wire, ItemGroupParam.priceRounding.wire]])
+        if (!(read.inForce?.params[p]?.own ?? false))
+          if (itemGroupProposal(read.groups, read.inForce?.groupId, p) case final from?) l10n.labelWithValue(itemGroupParamLabel(l10n, p), itemGroupValueText(l10n, p, from.value)),
+    ];
+    return said.isEmpty ? null : Text(l10n.stockItemGroupOnly(said.join(' · ')), key: const ValueKey('stock-item-price-group'), style: Theme.of(context).textTheme.bodySmall);
   }
 }
 

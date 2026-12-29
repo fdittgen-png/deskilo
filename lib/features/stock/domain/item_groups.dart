@@ -165,6 +165,25 @@ class GroupSaved {
   }
 }
 
+/// What the group [groupId] says of [parameter] and which group it is: its own word before that of the one above it. Null
+/// when neither says anything, and without a group.
+({Object value, String group})? itemGroupProposal(List<ItemGroup> groups, String? groupId, String parameter) {
+  ItemGroup? of(String? id) => groups.where((g) => g.id == id).firstOrNull;
+  final chosen = of(groupId);
+  for (final g in [?chosen, ?of(chosen?.parentId)]) {
+    if (g.params[parameter] case final value?) return (value: value, group: g.name);
+  }
+  return null;
+}
+
+/// Where a [value] of an item comes from, for its form and its page alike: the name of the group that proposes it, or a null
+/// name where the item has its [own]. Null where no group [proposal] stands behind it: then there is nothing to tell apart.
+({String? group})? itemValueSource(({Object value, String group})? proposal, Object? value, {required bool own}) {
+  if (proposal == null) return null;
+  // goods that moved already keep how they were counted: such a value stays although nobody chose it
+  return (group: !own && '$value' == '${proposal.value}' ? proposal.group : null);
+}
+
 /// One parameter of an item as it is in force: its value, where it comes from (`item`, `group`, `subgroup`,
 /// `business`, `system`, `none`, `hidden`), the group that gave it and since when.
 class EffectiveParam {
