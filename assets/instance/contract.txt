@@ -6475,7 +6475,7 @@ routine public.customer_order_json(o customer_orders) -> jsonb | function | defi
 routine public.customer_order_late(o customer_orders) -> boolean | function | invoker | stable | exec:service_role | body:00d6ffe3c1a9
 routine public.customer_order_line_customer_code(o customer_orders, r customer_order_revisions) -> jsonb | function | definer | stable | exec:service_role | body:0623c76b24f5
 routine public.customer_order_line_dates(o customer_orders, r customer_order_revisions) -> jsonb | function | invoker | stable | exec:service_role | body:ced67464fc33
-routine public.customer_order_line_origins(o customer_orders, p_lines jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:9f1522bb57f3
+routine public.customer_order_line_origins(o customer_orders, p_lines jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:9f1523bb57f3
 routine public.customer_order_line_origins_kept(p_sent jsonb, p_lines jsonb, p_stored jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:83b64ef0b091
 routine public.customer_order_line_tracking(o customer_orders, r customer_order_revisions) -> jsonb | function | definer | stable | exec:service_role | body:b66ea3c22e47
 routine public.customer_order_lines_from_quote(p_rev customer_quote_revisions) -> jsonb | function | invoker | immutable | exec:service_role | body:42c3badae0b4
