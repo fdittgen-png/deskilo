@@ -294,6 +294,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   Map<String, StockPlaceConfig> get placeMap => _places;
   List<StockUnitDraft> unitsOf(String itemId) => _items[itemId]?.units ?? const [];
 
+  /// Whether goods of [itemId] moved already: how they are counted and told apart then stays.
+  bool isFixed(String itemId) => _withHistory.contains(itemId);
+
+  /// Told of each saved item as it was and as it is: the groups remember which settings became its own.
+  void Function(StockItemConfig old, StockItemConfig now)? onSettingsChanged;
+
   @override
   Future<StockSaved> saveItem(String workspaceId, StockItemConfig config, String requestId) async {
     final old = _mine(workspaceId) ? await item(workspaceId, config.itemId) : null;
@@ -313,7 +319,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
     final revision = old.revision + 1;
     // the unit is fixed by the first movement; a service that has none yet takes the one chosen
     final turnsOn = config.stockable && !old.stockable;
-    final unit = turnsOn ? config.inventoryUnit : old.inventoryUnit;
+    final unit = turnsOn || !moved ? config.inventoryUnit : old.inventoryUnit;
     _items[config.itemId] = StockItemConfig(
       itemId: config.itemId, revision: revision, stockable: config.stockable,
       purchasable: config.purchasable, sellable: config.sellable,
@@ -321,6 +327,7 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
       units: config.units, codes: config.codes,
       ownSale: old.ownSale, ownPurchase: old.ownPurchase, ownReceive: old.ownReceive, movedSince: old.movedSince,
     );
+    onSettingsChanged?.call(old, _items[config.itemId]!);
     onItemSaved?.call(_items[config.itemId]!);
     // a service turned into an item joins the goods ledger the other pages read
     final turnedOn = candidates;
