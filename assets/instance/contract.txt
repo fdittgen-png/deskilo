@@ -3190,6 +3190,7 @@ constraint purchase_orders.purchase_orders_state_check CHECK ((state = ANY (ARRA
 constraint purchase_orders.purchase_orders_supplier_id_fkey FOREIGN KEY (supplier_id) REFERENCES suppliers(id)
 constraint purchase_orders.purchase_orders_workspace_id_created_by_member_id_fkey FOREIGN KEY (workspace_id, created_by_member_id) REFERENCES members(workspace_id, id)
 constraint purchase_orders.purchase_orders_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint purchase_orders.purchase_orders_workspace_id_id_key UNIQUE (workspace_id, id)
 constraint purchase_orders.purchase_orders_workspace_id_year_number_key UNIQUE (workspace_id, year, number)
 constraint purchase_orders.purchase_orders_year_check CHECK (((year >= 2000) AND (year <= 2999)))
 constraint purchase_orders.system_columns_order CHECK ((modified_datetime >= created_datetime))
@@ -3356,6 +3357,25 @@ constraint remote_link_invitations.remote_link_invitations_workspace_id_request_
 constraint remote_link_invitations.remote_link_invitations_workspace_id_supplier_id_fkey FOREIGN KEY (workspace_id, supplier_id) REFERENCES suppliers(workspace_id, id) ON DELETE CASCADE
 constraint remote_link_invitations.system_columns_order CHECK ((modified_datetime >= created_datetime))
 constraint remote_link_invitations.system_company_present CHECK ((company_id IS NOT NULL))
+constraint remote_orders.remote_orders_check CHECK (
+CASE side
+    WHEN 'buyer'::text THEN ((state = ANY (ARRAY['sending'::text, 'received'::text, 'confirmed'::text, 'declined'::text, 'withdrawing'::text, 'withdrawn'::text, 'check'::text])) AND (sales_order_id IS NULL))
+    ELSE ((state = ANY (ARRAY['open'::text, 'confirmed'::text, 'declined'::text, 'withdrawn'::text, 'check'::text])) AND (purchase_order_id IS NULL))
+END)
+constraint remote_orders.remote_orders_check1 CHECK (((state = 'check'::text) = (reason IS NOT NULL)))
+constraint remote_orders.remote_orders_generation_check CHECK ((generation >= 1))
+constraint remote_orders.remote_orders_pkey PRIMARY KEY (id)
+constraint remote_orders.remote_orders_side_check CHECK ((side = ANY (ARRAY['buyer'::text, 'seller'::text])))
+constraint remote_orders.remote_orders_workspace_id_acted_by_fkey FOREIGN KEY (workspace_id, acted_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (acted_by)
+constraint remote_orders.remote_orders_workspace_id_fkey FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE
+constraint remote_orders.remote_orders_workspace_id_link_id_fkey FOREIGN KEY (workspace_id, link_id) REFERENCES remote_business_links(workspace_id, link_id) ON DELETE CASCADE
+constraint remote_orders.remote_orders_workspace_id_link_id_order_ref_key UNIQUE (workspace_id, link_id, order_ref)
+constraint remote_orders.remote_orders_workspace_id_purchase_order_id_fkey FOREIGN KEY (workspace_id, purchase_order_id) REFERENCES purchase_orders(workspace_id, id) ON DELETE SET NULL (purchase_order_id)
+constraint remote_orders.remote_orders_workspace_id_request_id_key UNIQUE (workspace_id, request_id)
+constraint remote_orders.remote_orders_workspace_id_sales_order_id_fkey FOREIGN KEY (workspace_id, sales_order_id) REFERENCES customer_orders(workspace_id, id) ON DELETE SET NULL (sales_order_id)
+constraint remote_orders.remote_orders_workspace_id_seen_by_fkey FOREIGN KEY (workspace_id, seen_by) REFERENCES members(workspace_id, id) ON DELETE SET NULL (seen_by)
+constraint remote_orders.system_columns_order CHECK ((modified_datetime >= created_datetime))
+constraint remote_orders.system_company_present CHECK ((company_id IS NOT NULL))
 constraint reservation_charges.reservation_charges_amount_cents_check CHECK ((amount_cents > 0))
 constraint reservation_charges.reservation_charges_check CHECK ((amount_cents = (units * unit_fee_cents)))
 constraint reservation_charges.reservation_charges_check1 CHECK (((ledger_reversal_id IS NULL) = (reversed_at IS NULL)))
@@ -5630,7 +5650,7 @@ routine public.bank_statements_attach(p_workspace_id uuid) -> integer | function
 routine public.bank_statements_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4cc374d5340d
 routine public.banking_scheme_of(p_country text, p_on date) -> text | function | invoker | stable | exec:authenticated,service_role | body:2acaf06fb8d4
 routine public.begin_invoice_email_v1(p_workspace_id uuid, p_invoice_id uuid, p_kind text, p_language text, p_attempt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:fe0e22f87cc0
-routine public.begin_purchase_order_send_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_attempt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:8328d8f3f940
+routine public.begin_purchase_order_send_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_attempt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:34ef2d116f5d
 routine public.begin_reminder_email_v1(p_workspace_id uuid, p_invoice_id uuid, p_level integer, p_language text, p_attempt_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:35cc5b8c7772
 routine public.bi_batch_limit(p_workspace_id uuid) -> integer | function | definer | stable | exec:authenticated,service_role | body:5670ad62691e
 routine public.bi_batch_time_budget_ms(p_workspace_id uuid) -> integer | function | definer | stable | exec:service_role | body:b13385b30322
@@ -5755,8 +5775,8 @@ routine public.business_outbox_origin(o business_outbox) -> text | function | de
 routine public.business_outbox_pause(p_attempts integer) -> interval | function | invoker | volatile | exec:service_role | body:9e0b8c5694bb
 routine public.business_outbox_put(p_link_id uuid, p_kind text, p_content jsonb) -> uuid | function | definer | volatile | exec:service_role | body:5f503b18511e
 routine public.business_outbox_recall(p_link_id uuid) -> void | function | definer | volatile | exec:service_role | body:2f910e8794c0
-routine public.business_outbox_settle(p_event_id uuid, p_lease_token uuid, p_result jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:b179b1b67905
-routine public.business_outbox_take(p_lease_seconds integer, p_event_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:4bc401c85cbd
+routine public.business_outbox_settle(p_event_id uuid, p_lease_token uuid, p_result jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:12998e1e9be4
+routine public.business_outbox_take(p_lease_seconds integer, p_event_id uuid) -> jsonb | function | definer | volatile | exec:service_role | body:9e819b36e08f
 routine public.business_outbox_tick() -> text | function | definer | volatile | exec:service_role | body:fb7cffe2d3c6
 routine public.business_payables_page_v1(p_workspace_id uuid, p_currency text, p_creditor_kind text, p_after_created timestamp with time zone, p_after_id uuid, p_limit integer) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7b7a2823cdb3
 routine public.business_receivable_rows(p_workspace_id uuid) -> TABLE(id uuid, number text, issued_at timestamp with time zone, due_on date, member_id uuid, member_name text, currency text, total_cents bigint, still_due_cents bigint, awaiting_cents bigint, bucket text) | function | definer | stable | exec:service_role | body:b6435079265b
@@ -6655,7 +6675,7 @@ routine public.interworkspace_current(p_order interworkspace_orders) -> boolean 
 routine public.interworkspace_door(p_purchase_order_id uuid) -> boolean | function | definer | stable | exec:service_role | body:a3e9f7f6ce64
 routine public.interworkspace_firm(p_order interworkspace_orders, p_side text, OUT state text, OUT terms jsonb) -> record | function | definer | stable | exec:service_role | body:0a5dd0276efc
 routine public.interworkspace_goods_back() -> trigger | function | definer | volatile | exec:service_role | body:f18e713c3fc2
-routine public.interworkspace_hold(p_workspace_id uuid, p_sales_order_id uuid, p_purchase_order_id uuid) -> void | function | definer | volatile | exec:service_role | body:270088361c47
+routine public.interworkspace_hold(p_workspace_id uuid, p_sales_order_id uuid, p_purchase_order_id uuid) -> void | function | definer | volatile | exec:service_role | body:77e2e3d94c38
 routine public.interworkspace_hold_orders(p_ids uuid[]) -> void | function | definer | volatile | exec:service_role | body:f25720df5833
 routine public.interworkspace_hold_source(p_workspace_id uuid, p_source_kind text, p_source_id uuid) -> void | function | definer | volatile | exec:service_role | body:57452c26f33b
 routine public.interworkspace_into_purchase_order(p_order interworkspace_orders, p_change_id uuid, p_terms jsonb, p_by uuid, p_request_id uuid, OUT refusal text, OUT detail jsonb) -> record | function | definer | volatile | exec:service_role | body:966477dfa365
@@ -7013,7 +7033,7 @@ routine public.mark_instance_notice_read(p_id uuid) -> jsonb | function | define
 routine public.mark_member_notes_read(p_workspace_id uuid, p_from_member_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:4d0a83c717a6
 routine public.mark_payment_failed(p_provider text, p_order_id text) -> void | function | definer | volatile | exec:service_role | body:75d9d37905a1
 routine public.mark_payment_reversed(p_provider text, p_order_id text, p_reason text) -> text | function | definer | volatile | exec:service_role | body:4201610c1a6f
-routine public.mark_purchase_order_sent_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e48709aaf82e
+routine public.mark_purchase_order_sent_v1(p_workspace_id uuid, p_order_id uuid, p_revision integer, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e5837c713217
 routine public.mark_settlement_review_handled_v1(p_review_id uuid, p_note text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:c126f2bf0a11
 routine public.mark_vat_declaration_submitted(p_declaration_id uuid, p_channel text, p_receipt text) -> void | function | definer | volatile | exec:authenticated,service_role | body:97151b4a926c
 routine public.master_reference_known(p_kind text, p_value text) -> boolean | function | invoker | stable | exec:service_role | body:d9773975387c
@@ -7387,7 +7407,7 @@ routine public.my_settings(p_workspace uuid) -> jsonb | function | definer | sta
 routine public.my_starred_messages() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:6910f2684291
 routine public.my_visibility() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c2c7385c78e7
 routine public.my_visibility_network_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:780dba879d48
-routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4a9cf5db14d1
+routine public.my_waiting_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:4a7080cf10f5
 routine public.my_whatsapp_groups_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:bc2033c1bdba
 routine public.my_whatsapp_shares_v1() -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0723a76842e9
 routine public.my_workspace_applications(p_before_at timestamp with time zone, p_before_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:dce9aefcef2b
@@ -7771,7 +7791,7 @@ routine public.purchase_order_mail_secret_name(p_workspace_id uuid) -> text | fu
 routine public.purchase_order_no_send_in_flight(p_order_id uuid) -> void | function | definer | stable | exec:service_role | body:17a410476245
 routine public.purchase_order_number_at_send() -> trigger | function | definer | volatile | exec:service_role | body:eea459609954
 routine public.purchase_order_send_json(p_send uuid) -> jsonb | function | definer | stable | exec:service_role | body:2830e58ccebe
-routine public.purchase_orders_guard() -> trigger | function | invoker | volatile | exec:service_role | body:1b0e571832c7
+routine public.purchase_orders_guard() -> trigger | function | invoker | volatile | exec:service_role | body:06f12cf25cb0
 routine public.purchase_orders_keep_receipts() -> trigger | function | invoker | volatile | exec:service_role | body:2bf15bedb9ed
 routine public.purchase_orders_rest_final() -> trigger | function | invoker | volatile | exec:service_role | body:de9060b134d8
 routine public.purchase_own_limit_units(p_workspace_id uuid) -> bigint | function | definer | stable | exec:service_role | body:05f9a020ebfc
@@ -7935,9 +7955,45 @@ routine public.remote_link_set_state_v1(p_link_id uuid, p_state text) -> jsonb |
 routine public.remote_link_state(l remote_business_links) -> text | function | invoker | immutable | exec:service_role | body:b5b67ada42ed
 routine public.remote_link_state_here() -> trigger | function | definer | volatile | exec:service_role | body:4ecd194ebe79
 routine public.remote_link_text_read(p_workspace_id uuid, p_link_text text) -> TABLE(origin text, link_id uuid, ticket text) | function | definer | stable | exec:service_role | body:d61865e9e7d5
-routine public.remote_link_told(p_link_id uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:13e5c2021c5e
+routine public.remote_link_told(p_link_id uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:89fcbed1798b
 routine public.remote_link_withdraw_v1(p_link_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:6ae4c6970b2a
 routine public.remote_links_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:42450c3bc677
+routine public.remote_order_answer(p_id uuid, p_state text, p_fingerprint text, p_content jsonb) -> text | function | definer | volatile | exec:service_role | body:1dacedabad94
+routine public.remote_order_cancelled() -> trigger | function | definer | volatile | exec:service_role | body:50cdde02e883
+routine public.remote_order_check(p_id uuid, p_reason text) -> void | function | definer | volatile | exec:service_role | body:deab99149914
+routine public.remote_order_comes_back(p_purchase_order_id uuid) -> boolean | function | definer | stable | exec:service_role | body:2252d24fbfbe
+routine public.remote_order_confirm_v1(p_sales_order_id uuid, p_fingerprint text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:d86f71cbba1c
+routine public.remote_order_confirmation(o remote_orders) -> jsonb | function | definer | stable | exec:service_role | body:71f326682e07
+routine public.remote_order_decline_v1(p_sales_order_id uuid, p_reason text, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:b73aa9077b34
+routine public.remote_order_draft_goes(p_id uuid) -> void | function | definer | volatile | exec:service_role | body:086e7632957a
+routine public.remote_order_draft_plain(p_sales_order_id uuid) -> customer_order_revisions | function | definer | volatile | exec:service_role | body:bd5ee22e6a55
+routine public.remote_order_draft_same(o remote_orders, p_rev customer_order_revisions) -> boolean | function | definer | stable | exec:service_role | body:942ece0f3c6f
+routine public.remote_order_fingerprint(p_terms jsonb) -> text | function | invoker | immutable | exec:service_role | body:bb973b311f7f
+routine public.remote_order_hold(p_workspace_id uuid, p_sales_order_id uuid, p_purchase_order_id uuid) -> void | function | definer | volatile | exec:service_role | body:b9d321882c83
+routine public.remote_order_json(o remote_orders) -> jsonb | function | definer | stable | exec:service_role | body:1c0969ddd6c4
+routine public.remote_order_kept() -> trigger | function | definer | volatile | exec:service_role | body:28583b052ec9
+routine public.remote_order_line_choose_v1(p_sales_order_id uuid, p_line_id text, p_choice text, p_item_id uuid, p_variant_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e4fa690a1365
+routine public.remote_order_line_code(p_workspace_id uuid, p_customer uuid, p_line jsonb) -> text | function | definer | stable | exec:service_role | body:a399684515cc
+routine public.remote_order_line_found(p_workspace_id uuid, p_customer uuid, p_line jsonb) -> jsonb | function | definer | stable | exec:service_role | body:c37132d1e649
+routine public.remote_order_line_here(p_workspace_id uuid, p_customer uuid, p_line jsonb) -> jsonb | function | definer | stable | exec:service_role | body:ec49cfbacd0e
+routine public.remote_order_max_lines() -> integer | function | invoker | immutable | exec:service_role | body:34b3fa664e6f
+routine public.remote_order_mine(p_document_id uuid) -> remote_orders | function | definer | volatile | exec:service_role | body:369a71f74639
+routine public.remote_order_no_other_way(p_purchase_order_id uuid) -> void | function | definer | stable | exec:service_role | body:e062f416727b
+routine public.remote_order_placed(l remote_business_links, p_ref uuid, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:3c8c7e30f881
+routine public.remote_order_reopen(p_id uuid) -> void | function | definer | volatile | exec:service_role | body:bd4231a7e663
+routine public.remote_order_seen_v1(p_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:4d879540a032
+routine public.remote_order_send_v1(p_purchase_order_id uuid, p_request_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:47405acfb80b
+routine public.remote_order_settled(o business_outbox, p_outcome text, p_answer jsonb) -> boolean | function | definer | volatile | exec:service_role | body:dc383e93c840
+routine public.remote_order_taken(l remote_business_links, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:50659b423e4b
+routine public.remote_order_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:602dbe33246c
+routine public.remote_order_terms_ok(p_terms jsonb) -> boolean | function | invoker | stable | exec:service_role | body:0086a9c648bd
+routine public.remote_order_to_answer(p_sales_order_id uuid) -> remote_orders | function | definer | volatile | exec:service_role | body:90cb7472265d
+routine public.remote_order_unit_known(p_workspace_id uuid, p_item uuid, p_unit text) -> boolean | function | definer | stable | exec:service_role | body:1dc3e48eb78a
+routine public.remote_order_withdraw_v1(p_purchase_order_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:13810a79c18c
+routine public.remote_order_withdrawn(l remote_business_links, p_ref uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3e89939ba323
+routine public.remote_orders_link_ended() -> trigger | function | definer | volatile | exec:service_role | body:00edc82b06dd
+routine public.remote_orders_v1(p_workspace_id uuid, p_document_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0fa310681f9e
+routine public.remote_orders_waiting(p_link_id uuid) -> SETOF timestamp with time zone | function | definer | stable | exec:service_role | body:09c2f9b3fddd
 routine public.remove_account_group_member(p_group uuid, p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:54961220ca5d
 routine public.remove_business_from_organisation(p_business uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:06dbf45f67d2
 routine public.remove_conversation_participant(p_conversation_id uuid, p_member_id uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:695b1773b84f
@@ -9599,6 +9655,7 @@ trigger customer_order_invoicings.zz_system_columns_stamp CREATE TRIGGER zz_syst
 trigger customer_order_payments.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_order_payments FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_order_revisions.customer_order_revisions_frozen CREATE TRIGGER customer_order_revisions_frozen BEFORE DELETE OR UPDATE ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION customer_order_frozen()
 trigger customer_order_revisions.customer_order_revisions_line_numbers CREATE TRIGGER customer_order_revisions_line_numbers BEFORE INSERT OR UPDATE OF lines ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION document_revision_lines_numbered()
+trigger customer_order_revisions.customer_order_revisions_remote_kept CREATE TRIGGER customer_order_revisions_remote_kept BEFORE INSERT ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION remote_order_kept()
 trigger customer_order_revisions.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_order_revisions FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_order_ship_dates.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_order_ship_dates FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_orders.customer_orders_frozen CREATE TRIGGER customer_orders_frozen BEFORE DELETE ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION customer_order_frozen()
@@ -9606,6 +9663,8 @@ trigger customer_orders.customer_orders_interworkspace CREATE TRIGGER customer_o
 trigger customer_orders.customer_orders_interworkspace_changed CREATE TRIGGER customer_orders_interworkspace_changed AFTER UPDATE OF status, closed_at ON public.customer_orders FOR EACH ROW WHEN ((((new.status = 'cancelled'::text) AND (old.status <> 'cancelled'::text)) OR ((new.status = 'confirmed'::text) AND (old.status = ANY (ARRAY['draft'::text, 'confirmed'::text]))))) EXECUTE FUNCTION interworkspace_sale_changed()
 trigger customer_orders.customer_orders_number CREATE TRIGGER customer_orders_number BEFORE INSERT ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION customer_document_number_at_creation('order')
 trigger customer_orders.customer_orders_origin_kept CREATE TRIGGER customer_orders_origin_kept BEFORE UPDATE OF origin_quote_id ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION customer_order_origin_kept()
+trigger customer_orders.customer_orders_remote_cancelled CREATE TRIGGER customer_orders_remote_cancelled AFTER UPDATE OF status ON public.customer_orders FOR EACH ROW WHEN (((new.status = 'cancelled'::text) AND (old.status <> 'cancelled'::text))) EXECUTE FUNCTION remote_order_cancelled()
+trigger customer_orders.customer_orders_remote_kept CREATE TRIGGER customer_orders_remote_kept BEFORE DELETE ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION remote_order_kept()
 trigger customer_orders.member_not_joined_subject_member_id CREATE TRIGGER member_not_joined_subject_member_id BEFORE INSERT OR UPDATE OF subject_member_id ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION member_not_joined('subject_member_id')
 trigger customer_orders.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.customer_orders FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger customer_quote_conversions.customer_quote_conversions_frozen CREATE TRIGGER customer_quote_conversions_frozen BEFORE DELETE OR UPDATE ON public.customer_quote_conversions FOR EACH ROW EXECUTE FUNCTION customer_quote_frozen()
@@ -9759,6 +9818,7 @@ trigger instance_owner_claims.zz_system_columns_stamp CREATE TRIGGER zz_system_c
 trigger interworkspace_changes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.interworkspace_changes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger interworkspace_deliveries.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.interworkspace_deliveries FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger interworkspace_orders.interworkspace_orders_pair_kept CREATE TRIGGER interworkspace_orders_pair_kept BEFORE UPDATE ON public.interworkspace_orders FOR EACH ROW EXECUTE FUNCTION interworkspace_orders_pair_kept()
+trigger interworkspace_orders.interworkspace_orders_remote_kept CREATE TRIGGER interworkspace_orders_remote_kept BEFORE INSERT ON public.interworkspace_orders FOR EACH ROW EXECUTE FUNCTION remote_order_kept()
 trigger interworkspace_orders.interworkspace_orders_shipment CREATE TRIGGER interworkspace_orders_shipment AFTER UPDATE OF state, sync_state, line_matches ON public.interworkspace_orders FOR EACH ROW WHEN ((new.state = 'linked'::text)) EXECUTE FUNCTION interworkspace_order_shipment()
 trigger interworkspace_orders.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.interworkspace_orders FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger invitations.customer_subject_refused CREATE TRIGGER customer_subject_refused BEFORE INSERT OR UPDATE OF member_id ON public.invitations FOR EACH ROW EXECUTE FUNCTION reject_customer_subject('member_id')
@@ -10086,6 +10146,7 @@ trigger purchase_orders.purchase_orders_interworkspace_changed CREATE TRIGGER pu
 trigger purchase_orders.purchase_orders_interworkspace_sent CREATE TRIGGER purchase_orders_interworkspace_sent AFTER UPDATE OF state ON public.purchase_orders FOR EACH ROW WHEN (((old.state = 'draft'::text) AND (new.state = 'sent'::text))) EXECUTE FUNCTION interworkspace_purchase_sent()
 trigger purchase_orders.purchase_orders_keep_receipts CREATE TRIGGER purchase_orders_keep_receipts BEFORE DELETE ON public.purchase_orders FOR EACH ROW EXECUTE FUNCTION purchase_orders_keep_receipts()
 trigger purchase_orders.purchase_orders_number_at_send CREATE TRIGGER purchase_orders_number_at_send BEFORE UPDATE ON public.purchase_orders FOR EACH ROW EXECUTE FUNCTION purchase_order_number_at_send()
+trigger purchase_orders.purchase_orders_remote_cancelled CREATE TRIGGER purchase_orders_remote_cancelled AFTER UPDATE OF state ON public.purchase_orders FOR EACH ROW WHEN (((new.state = 'cancelled'::text) AND (old.state <> 'cancelled'::text))) EXECUTE FUNCTION remote_order_cancelled()
 trigger purchase_orders.purchase_orders_rest_final CREATE TRIGGER purchase_orders_rest_final BEFORE UPDATE ON public.purchase_orders FOR EACH ROW WHEN ((old.closed_at IS NOT NULL)) EXECUTE FUNCTION purchase_orders_rest_final()
 trigger purchase_orders.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_orders FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger purchase_requests.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.purchase_requests FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
@@ -10118,12 +10179,16 @@ trigger reminder_intents.zz_system_columns_stamp CREATE TRIGGER zz_system_column
 trigger remote_business_links.member_not_joined_member_id CREATE TRIGGER member_not_joined_member_id BEFORE INSERT OR UPDATE OF member_id ON public.remote_business_links FOR EACH ROW EXECUTE FUNCTION member_not_joined('member_id')
 trigger remote_business_links.remote_link_secrets_go CREATE TRIGGER remote_link_secrets_go AFTER DELETE OR UPDATE ON public.remote_business_links FOR EACH ROW EXECUTE FUNCTION remote_link_secrets_go()
 trigger remote_business_links.remote_link_state_here CREATE TRIGGER remote_link_state_here BEFORE INSERT OR UPDATE ON public.remote_business_links FOR EACH ROW EXECUTE FUNCTION remote_link_state_here()
+trigger remote_business_links.remote_orders_link_ended CREATE TRIGGER remote_orders_link_ended AFTER UPDATE OF ended_at ON public.remote_business_links FOR EACH ROW WHEN (((new.ended_at IS NOT NULL) AND (old.ended_at IS NULL))) EXECUTE FUNCTION remote_orders_link_ended()
 trigger remote_business_links.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.remote_business_links FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger remote_link_handshakes.remote_link_secrets_go CREATE TRIGGER remote_link_secrets_go AFTER DELETE OR UPDATE ON public.remote_link_handshakes FOR EACH ROW EXECUTE FUNCTION remote_link_secrets_go()
 trigger remote_link_handshakes.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.remote_link_handshakes FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger remote_link_invitations.member_not_joined_member_id CREATE TRIGGER member_not_joined_member_id BEFORE INSERT OR UPDATE OF member_id ON public.remote_link_invitations FOR EACH ROW EXECUTE FUNCTION member_not_joined('member_id')
 trigger remote_link_invitations.remote_link_secrets_go CREATE TRIGGER remote_link_secrets_go AFTER DELETE OR UPDATE ON public.remote_link_invitations FOR EACH ROW EXECUTE FUNCTION remote_link_secrets_go()
 trigger remote_link_invitations.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.remote_link_invitations FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
+trigger remote_orders.member_not_joined_acted_by CREATE TRIGGER member_not_joined_acted_by BEFORE INSERT OR UPDATE OF acted_by ON public.remote_orders FOR EACH ROW EXECUTE FUNCTION member_not_joined('acted_by')
+trigger remote_orders.member_not_joined_seen_by CREATE TRIGGER member_not_joined_seen_by BEFORE INSERT OR UPDATE OF seen_by ON public.remote_orders FOR EACH ROW EXECUTE FUNCTION member_not_joined('seen_by')
+trigger remote_orders.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.remote_orders FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger reservation_charges.member_not_joined_member_id CREATE TRIGGER member_not_joined_member_id BEFORE INSERT OR UPDATE OF member_id ON public.reservation_charges FOR EACH ROW EXECUTE FUNCTION member_not_joined('member_id')
 trigger reservation_charges.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.reservation_charges FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
 trigger reservation_origins.zz_system_columns_stamp CREATE TRIGGER zz_system_columns_stamp BEFORE INSERT OR UPDATE ON public.reservation_origins FOR EACH ROW EXECUTE FUNCTION system_columns_stamp()
