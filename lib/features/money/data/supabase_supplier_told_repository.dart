@@ -2,6 +2,9 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/codes/dk_code.dart';
+import '../../../core/data/server_error.dart';
+import '../../../core/trace/trace_logger.dart';
 import '../domain/supplier_told.dart';
 
 /// What suppliers are told, asked of the server.
@@ -29,9 +32,10 @@ class SupabaseSupplierToldRepository implements SupplierToldRepository {
         params: {'p_inbox_id': documentId, 'p_reason': reason, 'p_supplier_reads': supplierReads},
       );
       return true;
-    } on PostgrestException catch (e) {
-      if (e.code == 'DK409') return false;
-      rethrow;
+    } on Object catch (e, st) {
+      if (serverErrorCode(e) != DkCode.dk409) rethrow;
+      TraceLogger.instance.warn('money', 'what the supplier reads has changed', error: e, stackTrace: st);
+      return false;
     }
   }
 

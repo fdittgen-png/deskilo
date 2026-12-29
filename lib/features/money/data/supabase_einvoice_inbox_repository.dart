@@ -54,9 +54,9 @@ class SupabaseEInvoiceInboxRepository implements EInvoiceInboxRepository {
       const linked = '$known, origin, source_invoice_id, syntax, check_reasons';
       try {
         return await read('$linked, same_number_as');
-      } on PostgrestException catch (e) {
-        // 42703: a server of before does not say what differs
-        if (e.code != '42703') rethrow;
+      } on Object catch (e, st) {
+        if (serverErrorCode(e) != PgCode.undefinedColumn) rethrow;
+        TraceLogger.instance.warn('money', 'this server does not say what differs', error: e, stackTrace: st);
         return await read(linked);
       }
     } on Object catch (e, st) {

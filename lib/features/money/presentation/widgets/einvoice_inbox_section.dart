@@ -13,7 +13,6 @@ import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/text/text_limits.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/trace/guarded.dart';
-import '../../../../core/trace/trace_logger.dart';
 import '../../../../core/ui/app_snack.dart';
 import '../../../../core/ui/async_read_body.dart';
 import '../../../../core/ui/form_kit.dart';
@@ -177,11 +176,7 @@ class EInvoiceInboxSection extends ConsumerWidget {
     // not known: it is refused as by an app of before, which the server tells no supplier
     bool? supplierReads;
     if (doc.isDelivered) {
-      try {
-        supplierReads = await ref.read(supplierToldRepositoryProvider).readsRefusal(doc.id);
-      } on Object catch (e, st) {
-        TraceLogger.instance.warn('money', 'whether the supplier reads a refusal is not known', error: e, stackTrace: st);
-      }
+      supplierReads = await ref.read(supplierToldCommandProvider).readsRefusal(doc.id);
       if (!context.mounted) return;
     }
     final text = await showAppDialog<String>(

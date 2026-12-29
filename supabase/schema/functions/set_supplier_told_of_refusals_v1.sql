@@ -10,7 +10,7 @@ declare
   v_link public.party_links;
 begin
   perform public.interworkspace_request(p_request_id);
-  if not public.may_tell_supplier_refusals(p_workspace_id) then
+  if public.has_permission(p_workspace_id, 'approveExpenses') is not true or not public.may_tell_supplier_refusals(p_workspace_id) then
     raise exception 'what a supplier is told is settled by whoever answers the inbox of bills' using errcode = 'DKN01';
   end if;
   if p_on is null then raise exception 'on or off is required' using errcode = 'DKQ06', detail = 'on'; end if;
