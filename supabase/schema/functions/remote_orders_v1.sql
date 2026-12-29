@@ -16,6 +16,6 @@ begin
   return coalesce((select jsonb_agg(public.remote_order_json(o) order by o.created_datetime desc, o.id)
     from (select r.* from public.remote_orders r where r.workspace_id = p_workspace_id and (r.side = 'buyer' and v_buys or r.side = 'seller' and v_sells)
              and (p_document_id is null or p_document_id in (r.purchase_order_id, r.sales_order_id))
-           order by r.created_datetime desc, r.id limit 100) o), '[]');
+           order by (r.state = 'open' or r.state = 'check' and r.seen_at is null) desc, r.created_datetime desc, r.id limit 100) o), '[]');
 end;
 $function$

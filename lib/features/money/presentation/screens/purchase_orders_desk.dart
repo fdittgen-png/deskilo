@@ -177,7 +177,7 @@ class _OrdersTable extends StatelessWidget {
             child: purchaseOrderStateChip(l, o, format: format),
           ),
         ),
-        if (remote.isNotEmpty) remoteOrderColumn(l, (o) => remoteOrderOf(remote, o.id)),
+        if (remote.isNotEmpty) remoteOrderColumn(l, (o) => remoteOrderOf(remote, o.id, draft: o.state == PurchaseOrderState.draft)),
         RecordColumn(
           id: 'expected',
           label: l.purchaseOrderExpected,
@@ -214,7 +214,7 @@ class _OrdersTable extends StatelessWidget {
             ),
             // how much came of a closed order takes a line of its own
             if (o.state == PurchaseOrderState.closed) purchaseOrderStateChip(l, o, format: format),
-            if (remoteOrderOf(remote, o.id) case final sent?) RemoteOrderChip(order: sent),
+            if (remoteOrderOf(remote, o.id, draft: o.state == PurchaseOrderState.draft) case final sent?) RemoteOrderChip(order: sent),
           ],
         ),
         // A state this app does not know is said with the server's text,

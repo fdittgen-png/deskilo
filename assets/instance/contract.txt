@@ -7992,7 +7992,7 @@ routine public.remote_order_unit_known(p_workspace_id uuid, p_item uuid, p_unit 
 routine public.remote_order_withdraw_v1(p_purchase_order_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:13810a79c18c
 routine public.remote_order_withdrawn(l remote_business_links, p_ref uuid) -> jsonb | function | definer | volatile | exec:service_role | body:3e89939ba323
 routine public.remote_orders_link_ended() -> trigger | function | definer | volatile | exec:service_role | body:00edc82b06dd
-routine public.remote_orders_v1(p_workspace_id uuid, p_document_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0fa310681f9e
+routine public.remote_orders_v1(p_workspace_id uuid, p_document_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:934aca864c74
 routine public.remote_orders_waiting(p_link_id uuid) -> SETOF timestamp with time zone | function | definer | stable | exec:service_role | body:09c2f9b3fddd
 routine public.remove_account_group_member(p_group uuid, p_user uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:54961220ca5d
 routine public.remove_business_from_organisation(p_business uuid) -> void | function | definer | volatile | exec:authenticated,service_role | body:06dbf45f67d2

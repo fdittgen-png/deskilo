@@ -239,14 +239,21 @@ class RemoteOrder {
     _ => false,
   };
 
+  /// The two agreed that nothing comes of it: declined or taken back.
+  bool get isOver => state == RemoteOrderState.declined || state == RemoteOrderState.withdrawn;
+
   /// Something is to be done for it here: answer it, or look at it.
   bool get waitsForUs => state == RemoteOrderState.open || state == RemoteOrderState.check && !seen;
 }
 
 /// What stands for the document [documentId] in [orders], newest first as the server lists them: the round under way or
-/// confirmed, else the last one.
-RemoteOrder? remoteOrderOf(List<RemoteOrder> orders, String documentId) {
-  final own = [for (final o in orders) if (o.documentId == documentId) o];
+/// confirmed, else the last one. A round that was declined or taken back counts only while the document is a [draft] again:
+/// once it went another way, that round says nothing of it any more.
+RemoteOrder? remoteOrderOf(List<RemoteOrder> orders, String documentId, {bool draft = true}) {
+  final own = [
+    for (final o in orders)
+      if (o.documentId == documentId && (draft || !o.isOver)) o,
+  ];
   return own.where((o) => o.underWay || o.state == RemoteOrderState.confirmed).firstOrNull ?? own.firstOrNull;
 }
 

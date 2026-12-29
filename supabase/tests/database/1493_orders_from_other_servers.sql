@@ -2,7 +2,7 @@
 -- An order from a customer on another server, seen from the supplier; the buyer's server is imitated. One draft for one order however
 -- often it is told, the lines a person has to choose, the confirmation of exactly the terms, the refusal, the way back. Rolled back.
 begin;
-select plan(61);
+select plan(62);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8492-%s', lpad(n::text, 12, '0'))::uuid
@@ -190,6 +190,11 @@ select is(pg_temp.place(105, 17, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 
 do $do$ begin update public.business_outbox set state = 'cancelled' where kind = 'order.declined' or (kind = 'order.confirmed' and body::jsonb ->> 'order_ref' <> pg_temp.u(105)::text and state = 'pending'); end $do$;
 select is(pg_temp.taken() || ' ' || pg_temp.settled('order_differs') || ' ' || pg_temp.stands(105), 'order.confirmed refused check order_differs confirmed', 'an answer that does not fit there is looked at here');
 select is(pg_temp.place(106, 18, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 'outcome' || ' ' || (pg_temp.place(107, 19, jsonb_build_array(pg_temp.line(1, 'ONE'))) ->> 'outcome'), 'applied applied', 'two more');
+insert into public.remote_orders (id, workspace_id, link_id, order_ref, generation, side, state)
+  select format('00000000-0000-0000-0000-%s', lpad(n::text, 12, '0'))::uuid, l.workspace_id, l.link_id, gen_random_uuid(), l.generation, 'seller', 'withdrawn'
+    from public.remote_business_links l, generate_series(1, 101) n where l.link_id = pg_temp.u(50);
+select is(pg_temp.as_user(1, format('select jsonb_array_length(l) || '' '' || jsonb_array_length(jsonb_path_query_array(l, ''$[*] ? (@.state == "open")'')) from public.remote_orders_v1(%L) l', pg_temp.v('ws'))), '100 2',
+  'what waits is among the hundred, however many others there are');
 do $do$ begin update public.remote_business_links set they_paused_at = now(); end $do$;
 select is(pg_temp.confirmed(106) || ' ' || pg_temp.taken(), 'confirmed nothing', 'over a pause the answer waits');
 do $do$ begin update public.remote_business_links set they_paused_at = null; end $do$;

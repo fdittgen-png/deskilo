@@ -180,6 +180,15 @@ void main() {
     _stands(_l10n.otherOrderSending);
   });
 
+  testWidgets('a declined order that went another way since says nothing of the refusal any more', (tester) async {
+    final buyer = await _Buyer.withRounds((id) => [_round(id, RemoteOrderState.declined, because: 'Sold out')]);
+    await buyer.orders.markSentByLink(buyer.order.id, buyer.orders.orders.byId(buyer.order.id)!.revision, 'another-way');
+    await buyer.pump(tester);
+    expect(find.byKey(const ValueKey('remote-purchase-part')), findsNothing);
+    expect(remoteOrderOf(buyer.server.orders, buyer.order.id, draft: false), isNull);
+    expect(remoteOrderOf(buyer.server.orders, buyer.order.id), isNotNull);
+  });
+
   testWidgets('please check gives every reason in its own words, until somebody looked at it', (tester) async {
     final said = <String>{};
     for (final reason in RemoteOrderCheck.values) {

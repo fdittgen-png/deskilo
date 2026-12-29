@@ -119,9 +119,11 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
       );
     }
     if (!read.hasValue || !linksRead.hasValue) return const SizedBox.shrink();
-    final round = read.value;
-    final link = linksRead.requireValue.linkOf(widget.order.supplierId);
     final draft = widget.order.state == PurchaseOrderState.draft;
+    final last = read.value;
+    // declined or taken back, and sent another way since: that round says nothing of the order any more
+    final round = last != null && last.isOver && !draft ? null : last;
+    final link = linksRead.requireValue.linkOf(widget.order.supplierId);
     final sending = draft && (round == null || round.canSendAgain);
     final children = [
       if (round != null) ..._round(round, draft: draft),
