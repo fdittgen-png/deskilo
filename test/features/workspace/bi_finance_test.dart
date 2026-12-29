@@ -59,6 +59,9 @@ Map<String, dynamic> _row({
 class _Finance implements FinanceKpiRepository {
   final calls = <(String, String)>[];
   String comparedCurrency = 'EUR';
+
+  /// The fields a server with a till in its figures adds.
+  Map<String, Object?> till = const {};
   Exception? failure;
 
   @override
@@ -78,7 +81,7 @@ class _Finance implements FinanceKpiRepository {
               collected: '0',
               currency: comparedCurrency,
             )
-          : _row(from: fromMonth, to: toMonth),
+          : {..._row(from: fromMonth, to: toMonth), ...till},
     );
   }
 }
@@ -88,11 +91,12 @@ Future<_Finance> _pump(
   Set<WorkspacePermission>? permissions,
   bool capacity = false,
   ValueNotifier<Set<WorkspacePermission>>? live,
+  Map<String, Object?> till = const {},
 }) async {
   tester.view.physicalSize = const Size(1200, 2600);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
-  final finance = _Finance();
+  final finance = _Finance()..till = till;
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
@@ -263,6 +267,28 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('bi-how-counted')));
     await tester.pumpAndSettle();
     expect(find.textContaining('Not a profit'), findsOneWidget);
+  });
+
+  testWidgets('the till is a line of its own under each figure, and the figures stay what they were', (tester) async {
+    await _pump(
+      tester,
+      till: {'till_sales_minor': '82134', 'till_corrections_minor': '500', 'till_sales': 20, 'till_received_minor': '81000'},
+    );
+    await _open(tester, '/bi');
+    expect(_in(tester, 'finance.invoiced', 'bi-value'), '€1,234.56');
+    expect(_in(tester, 'finance.collected', 'bi-value'), '€987.65');
+    expect(
+      find.textContaining('Sales at the till, not in this figure: €821.34 from 20 sales, with corrections of €5.00 taken off'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('Received for sales at the till, not in this figure: €810.00'), findsOneWidget);
+  });
+
+  test('without a till, from an older server or with an amount too large, there is no line of the till', () {
+    expect(financeSummaryFromJson(_row()).till, isNull);
+    final large = financeSummaryFromJson({..._row(), 'till_sales_minor': '9007199254740992', 'till_corrections_minor': '0', 'till_received_minor': '0'});
+    expect(large.till, isNull);
+    expect(large.invoicedMinor, 123456, reason: 'the other figures stand');
   });
 
   testWidgets('different currencies suppress amounts, basis and percentage changes', (tester) async {

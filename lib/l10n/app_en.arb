@@ -8804,6 +8804,30 @@
   "@biFinanceSameAsReport": {
     "description": "#1924 finance KPI / #1923 analyses picker"
   },
+  "biFinanceTillReceived": "Received for sales at the till, not in this figure: {amount}. An invoice paid at the till is in this figure.",
+  "@biFinanceTillReceived": {
+    "description": "Under the collected amount on the analysis page: the money the till took in for its own sales; amount arrives formatted",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "biFinanceTillSales": "{count, plural, =0{Sales at the till, not in this figure: {amount}, with corrections of {corrections} taken off} one{Sales at the till, not in this figure: {amount} from 1 sale, with corrections of {corrections} taken off} other{Sales at the till, not in this figure: {amount} from {count} sales, with corrections of {corrections} taken off}}",
+  "@biFinanceTillSales": {
+    "description": "Under the invoiced amount on the analysis page: what the till sold, a line of its own; the amounts arrive formatted, amount already without the corrections",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "corrections": {
+        "type": "String"
+      }
+    }
+  },
   "biForbidden": "You may not read this analysis in this workspace.",
   "@biForbidden": {
     "description": "#1923 B Web-BI toolbar and module section"

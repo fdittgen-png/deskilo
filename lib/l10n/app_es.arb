@@ -3479,6 +3479,8 @@
   "biFinanceNotProfit": "No es un beneficio: esta cifra no incluye costes y las dos cifras no se restan entre sí.",
   "biFinancePartial": "El periodo no ha terminado: estas cifras aún cambiarán.",
   "biFinanceSameAsReport": "Las mismas reglas que el informe de estado del espacio, calculadas una vez en el servidor.",
+  "biFinanceTillReceived": "Cobrado por ventas en caja, no incluido en esta cifra: {amount}. Una factura pagada en caja sí está en esta cifra.",
+  "biFinanceTillSales": "{count, plural, =0{Ventas en caja, no incluidas en esta cifra: {amount}, descontadas correcciones por {corrections}} one{Ventas en caja, no incluidas en esta cifra: {amount} de 1 venta, descontadas correcciones por {corrections}} other{Ventas en caja, no incluidas en esta cifra: {amount} de {count} ventas, descontadas correcciones por {corrections}}}",
   "biForbidden": "No puede leer este análisis en este espacio.",
   "biForecastDefinition": "Lo que se debe a los proveedores al final de los meses, más lo que los arrendamientos y las salas alquiladas aún prevén en ellos. Una factura ya conciliada con un contrato cuenta una sola vez: en lo debido.",
   "biForecastTitle": "Previsto a pagar (debido + contratos)",

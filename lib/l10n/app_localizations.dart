@@ -9816,6 +9816,18 @@ abstract class AppLocalizations {
   /// **'The same rules as the workspace status report, computed once on the server.'**
   String get biFinanceSameAsReport;
 
+  /// Under the collected amount on the analysis page: the money the till took in for its own sales; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'Received for sales at the till, not in this figure: {amount}. An invoice paid at the till is in this figure.'**
+  String biFinanceTillReceived(String amount);
+
+  /// Under the invoiced amount on the analysis page: what the till sold, a line of its own; the amounts arrive formatted, amount already without the corrections
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Sales at the till, not in this figure: {amount}, with corrections of {corrections} taken off} one{Sales at the till, not in this figure: {amount} from 1 sale, with corrections of {corrections} taken off} other{Sales at the till, not in this figure: {amount} from {count} sales, with corrections of {corrections} taken off}}'**
+  String biFinanceTillSales(int count, String amount, String corrections);
+
   /// #1923 B Web-BI toolbar and module section
   ///
   /// In en, this message translates to:

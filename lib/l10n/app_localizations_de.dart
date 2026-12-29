@@ -6722,6 +6722,26 @@ class AppLocalizationsDe extends AppLocalizations {
       'Dieselben Regeln wie der Statusbericht des Arbeitsbereichs, einmal auf dem Server berechnet.';
 
   @override
+  String biFinanceTillReceived(String amount) {
+    return 'Für Verkäufe an der Kasse eingenommen, nicht in dieser Zahl: $amount. Eine an der Kasse bezahlte Rechnung ist in dieser Zahl.';
+  }
+
+  @override
+  String biFinanceTillSales(int count, String amount, String corrections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Verkäufe an der Kasse, nicht in dieser Zahl: $amount aus $count Verkäufen, Korrekturen über $corrections abgezogen',
+      one:
+          'Verkäufe an der Kasse, nicht in dieser Zahl: $amount aus 1 Verkauf, Korrekturen über $corrections abgezogen',
+      zero:
+          'Verkäufe an der Kasse, nicht in dieser Zahl: $amount, Korrekturen über $corrections abgezogen',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biForbidden =>
       'Sie dürfen diese Analyse in diesem Arbeitsbereich nicht lesen.';
 

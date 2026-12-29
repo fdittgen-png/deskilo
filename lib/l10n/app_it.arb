@@ -3479,6 +3479,8 @@
   "biFinanceNotProfit": "Non è un utile: questa cifra non comprende costi e le due cifre non si sottraggono tra loro.",
   "biFinancePartial": "Il periodo non è concluso: queste cifre cambieranno ancora.",
   "biFinanceSameAsReport": "Le stesse regole del rapporto di stato dello spazio, calcolate una volta sul server.",
+  "biFinanceTillReceived": "Incassato per vendite alla cassa, non compreso in questa cifra: {amount}. Una fattura pagata alla cassa è in questa cifra.",
+  "biFinanceTillSales": "{count, plural, =0{Vendite alla cassa, non comprese in questa cifra: {amount}, tolte correzioni per {corrections}} one{Vendite alla cassa, non comprese in questa cifra: {amount} da 1 vendita, tolte correzioni per {corrections}} other{Vendite alla cassa, non comprese in questa cifra: {amount} da {count} vendite, tolte correzioni per {corrections}}}",
   "biForbidden": "Non può leggere questa analisi in questo spazio.",
   "biForecastDefinition": "Ciò che è dovuto ai fornitori alla fine dei mesi, più ciò che le locazioni e le sale prese in affitto prevedono ancora in quei mesi. Una fattura già abbinata a un contratto conta una volta sola: nel dovuto.",
   "biForecastTitle": "Previsto da pagare (dovuto + contratti)",

@@ -6724,6 +6724,26 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les mêmes règles que le rapport d’état de l’espace, calculées une fois sur le serveur.';
 
   @override
+  String biFinanceTillReceived(String amount) {
+    return 'Encaissé pour des ventes à la caisse, hors de ce chiffre : $amount. Une facture payée à la caisse est dans ce chiffre.';
+  }
+
+  @override
+  String biFinanceTillSales(int count, String amount, String corrections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Ventes à la caisse, hors de ce chiffre : $amount pour $count ventes, corrections de $corrections déduites',
+      one:
+          'Ventes à la caisse, hors de ce chiffre : $amount pour 1 vente, corrections de $corrections déduites',
+      zero:
+          'Ventes à la caisse, hors de ce chiffre : $amount, corrections de $corrections déduites',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biForbidden =>
       'Vous ne pouvez pas lire cette analyse dans cet espace.';
 

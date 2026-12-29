@@ -359,6 +359,27 @@ abstract interface class KpiRepository {
 /// exactly: beyond it a minor-unit amount is refused, never rounded.
 const int _maxExactMinor = 9007199254740991;
 
+/// The till beside the invoices: [salesMinor] with the corrections already
+/// taken off, and the money it took in for its sales. An invoice paid at the
+/// till is not in it; that money is collected on the invoice.
+typedef FinanceTillKpi = ({int salesMinor, int correctionsMinor, int sales, int receivedMinor});
+
+/// The till's figures of [json]; null where there are none or one of them
+/// could not travel exactly.
+FinanceTillKpi? _tillOf(Map<String, dynamic> json) => switch ((
+  exactMinor(json['till_sales_minor']),
+  exactMinor(json['till_corrections_minor']),
+  exactMinor(json['till_received_minor']),
+)) {
+  (final sales?, final corrections?, final received?) => (
+    salesMinor: sales,
+    correctionsMinor: corrections,
+    sales: _count(json['till_sales']),
+    receivedMinor: received,
+  ),
+  _ => null,
+};
+
 /// What `kpi_finance_summary` returned, typed (#1924). Amounts are minor
 /// units of [currency], read from decimal strings; one beyond
 /// [_maxExactMinor] makes the figure unavailable rather than wrong.
@@ -376,7 +397,11 @@ class FinanceSummaryKpi {
     required this.reasons,
     required this.computedAt,
     this.lastChangeAt,
+    this.till,
   });
+
+  /// What the till sold and took in; null for a business that never sold at one, and from an older server.
+  final FinanceTillKpi? till;
 
   final String fromMonth;
   final String toMonth;
@@ -432,6 +457,7 @@ FinanceSummaryKpi financeSummaryFromJson(Map<String, dynamic> json) {
     invoicedMinor: invoiced,
     creditNotesMinor: credit,
     collectedMinor: collected,
+    till: _tillOf(json),
     invoices: _count(json['invoices']),
     matches: _count(json['matches']),
     quality: {

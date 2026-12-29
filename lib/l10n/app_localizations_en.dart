@@ -6649,6 +6649,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'The same rules as the workspace status report, computed once on the server.';
 
   @override
+  String biFinanceTillReceived(String amount) {
+    return 'Received for sales at the till, not in this figure: $amount. An invoice paid at the till is in this figure.';
+  }
+
+  @override
+  String biFinanceTillSales(int count, String amount, String corrections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sales at the till, not in this figure: $amount from $count sales, with corrections of $corrections taken off',
+      one:
+          'Sales at the till, not in this figure: $amount from 1 sale, with corrections of $corrections taken off',
+      zero:
+          'Sales at the till, not in this figure: $amount, with corrections of $corrections taken off',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biForbidden => 'You may not read this analysis in this workspace.';
 
   @override

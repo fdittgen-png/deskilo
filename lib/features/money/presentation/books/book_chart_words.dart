@@ -7,6 +7,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../application/save_book_profile.dart';
 import '../../domain/book_chart.dart';
+import '../../domain/cash_reason.dart';
 import '../till_drawer/cash_reason_text.dart';
 import '../vat_tax_point_labels.dart';
 import '../widgets/vat_rate_editor.dart' show vatGroupName;
@@ -38,22 +39,33 @@ String bookRoleLabel(AppLocalizations l10n, BookRole r) => switch (r) {
   BookRole.cashReason => l10n.bookRoleCashReason,
 };
 
-/// What a qualifier of the till says beside [role]: which money waits there, or which built-in cash reason it is for. Null
-/// for one without words, such as the name of a payment provider or a reason of the business's own.
-String? tillQualifierLabel(AppLocalizations l10n, BookRole role, String qualifier) => switch ((role, qualifier)) {
+/// What a qualifier of the till says beside [role]: which money waits there, or which cash reason it is for, one of the
+/// business's own by its name in [reasons]. Null for one without words, such as the name of a payment provider.
+String? tillQualifierLabel(
+  AppLocalizations l10n,
+  BookRole role,
+  String qualifier, {
+  Iterable<CashReason> reasons = const [],
+}) => switch ((role, qualifier)) {
   (BookRole.cardReceipts, 'other') => l10n.bookQualifierOther,
   (BookRole.clearing, 'cash_deposit') => l10n.bookQualifierCashDeposit,
   (BookRole.clearing, 'supplier_bill') => l10n.bookQualifierSupplierBill,
   (BookRole.clearing, 'refused_sale') => l10n.bookQualifierRefusedSale,
-  (BookRole.cashReason, final code) => builtinCashReasonName(l10n, code),
+  (BookRole.cashReason, final code) => cashReasonText(l10n, code, reasons),
   _ => null,
 };
 
-/// The entry kind [role] of the rate group [qualifier] (`reduced` → "Reduced"), named in words.
-String bookKindLabel(AppLocalizations l10n, BookRole role, String? qualifier) {
+/// The entry kind [role] of the rate group [qualifier] (`reduced` → "Reduced"), named in words; [reasons] name the cash
+/// reasons of the business.
+String bookKindLabel(
+  AppLocalizations l10n,
+  BookRole role,
+  String? qualifier, {
+  Iterable<CashReason> reasons = const [],
+}) {
   if (qualifier == null) return bookRoleLabel(l10n, role);
   final group = VatGroup.values.where((g) => g.wire == qualifier).firstOrNull;
-  final words = group == null ? tillQualifierLabel(l10n, role, qualifier) ?? qualifier : vatGroupName(l10n, group);
+  final words = group == null ? tillQualifierLabel(l10n, role, qualifier, reasons: reasons) ?? qualifier : vatGroupName(l10n, group);
   return '${bookRoleLabel(l10n, role)} · $words';
 }
 
