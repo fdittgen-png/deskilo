@@ -1487,7 +1487,7 @@
   "@acctTargetsTitle": {
     "description": "#2370 Accounting systems sheet: title and the door to it."
   },
-  "acctTillReceipts": "{count, plural, one{receipt {first}} other{receipts {first} to {last} ({count})}}",
+  "acctTillReceipts": "{count, plural, one{{count} receipt, {first}} other{{count} receipts, {first} to {last}}}",
   "@acctTillReceipts": {
     "description": "Accounting: the till receipts an entry of the books sums up, after its number and kind.",
     "placeholders": {
@@ -58575,6 +58575,43 @@
         "type": "String"
       }
     }
+  },
+  "periodCheckTillDayOpen": "{day}, {till}: not closed. {count, plural, one{{count} sale, {amount}, is not in the books.} other{{count} sales, {amount}, are not in the books.}}",
+  "@periodCheckTillDayOpen": {
+    "description": "period check: the sales at one till on a day that nobody closed, so the books do not hold them; amount arrives formatted",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "day": {
+        "type": "String"
+      },
+      "till": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillDayOtherDate": "Day report {number} was closed on {closed}. Its sales of {day} are booked on {day}.",
+  "@periodCheckTillDayOtherDate": {
+    "description": "period check, a known point: a till session over midnight, whose sales stand on their own day; number is the reference of the day report",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "closed": {
+        "type": "String"
+      },
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "periodCheckTillUnnamed": "the till",
+  "@periodCheckTillUnnamed": {
+    "description": "period check: in place of the name of a till that has none"
   },
   "periodCheckTitle": "Does the period add up?",
   "@periodCheckTitle": {

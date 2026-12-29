@@ -1130,8 +1130,8 @@ class AppLocalizationsEn extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'receipts $first to $last ($count)',
-      one: 'receipt $first',
+      other: '$count receipts, $first to $last',
+      one: '$count receipt, $first',
     );
     return '$_temp0';
   }
@@ -43787,6 +43787,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String periodCheckTaxOtherMonth(String number, String amount) {
     return '$number: $amount of tax belongs to another month.';
   }
+
+  @override
+  String periodCheckTillDayOpen(
+    int count,
+    String day,
+    String till,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales, $amount, are not in the books.',
+      one: '$count sale, $amount, is not in the books.',
+    );
+    return '$day, $till: not closed. $_temp0';
+  }
+
+  @override
+  String periodCheckTillDayOtherDate(String number, String closed, String day) {
+    return 'Day report $number was closed on $closed. Its sales of $day are booked on $day.';
+  }
+
+  @override
+  String get periodCheckTillUnnamed => 'the till';
 
   @override
   String get periodCheckTitle => 'Does the period add up?';

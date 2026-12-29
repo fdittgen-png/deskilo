@@ -76,5 +76,8 @@
   "handoffAcceptUnchecked": "Enviar el archivo sin una comprobación completa. El archivo lo indica.",
   "handoffCheckAgain": "Repita la comprobación antes de guardar el archivo.",
   "handoffCheckFailed": "No se pudo leer la comprobación. Repítala.",
-  "handoffCheckOutdated": "Los libros han cambiado desde esta comprobación. Repítala."
+  "handoffCheckOutdated": "Los libros han cambiado desde esta comprobación. Repítala.",
+  "periodCheckTillDayOpen": "{day}, {till}: sin cerrar. {count, plural, one{{count} venta, {amount}, no está en los libros.} other{{count} ventas, {amount}, no están en los libros.}}",
+  "periodCheckTillUnnamed": "la caja",
+  "periodCheckTillDayOtherDate": "El informe de caja {number} se cerró el {closed}. Sus ventas del {day} están contabilizadas el {day}."
 }

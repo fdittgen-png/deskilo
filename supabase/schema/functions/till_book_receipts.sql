@@ -17,7 +17,7 @@ AS $function$
     union
     -- a period closed before its last days were over: two days cover every change of the clock
     select r.id, r.till_session_id from shut p join public.counter_receipts r
-        on r.workspace_id = p_workspace_id and r.state = 'finalized' and r.finalized_at >= p.closed_at - interval '2 days' and r.finalized_at < p.over
+        on r.workspace_id = p_workspace_id and r.state = 'finalized' and r.finalized_at >= p.closed_at - make_interval(days => 2) and r.finalized_at < p.over
   ), ran as materialized (
     -- the days a session can hold entries of
     select s.id, s.day_close_id, least((s.opened_at at time zone p_tz)::date, c.business_date) as first_day,

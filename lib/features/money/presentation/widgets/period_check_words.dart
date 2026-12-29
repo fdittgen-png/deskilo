@@ -122,6 +122,7 @@ PeriodCheckLine periodCheckLine(
       PeriodCheckReason.feeOtherCurrency ||
       PeriodCheckReason.feeKindMissing ||
       PeriodCheckReason.feeVatToCheck => _feeLine(l, f, amount),
+      PeriodCheckReason.tillDayOpen || PeriodCheckReason.tillDayOtherDate => _tillWords(l, format, f, number, amount),
       PeriodCheckReason.unknown => l.periodCheckUnknown,
     },
     why: _whyOf(l, format, f, number),
@@ -156,6 +157,21 @@ String _feeLine(AppLocalizations l, PeriodCheckFinding f, String amount) =>
       ),
       _ => l.periodCheckFeeVatToCheck(amount),
     };
+
+/// What the check says about the till: the sales of [amount] on a day nobody closed, or the day report [number] that was
+/// closed on another day than the sales it holds.
+String _tillWords(AppLocalizations l, AppFormat format, PeriodCheckFinding f, String number, String amount) {
+  final day = f.day;
+  if (day == null) return l.periodCheckUnknown;
+  final dates = format.dates(DateShape.weekdayDate);
+  if (f.reason == PeriodCheckReason.tillDayOpen) {
+    return l.periodCheckTillDayOpen(f.documents ?? 0, dates.format(day), f.till ?? l.periodCheckTillUnnamed, amount);
+  }
+  final closed = f.closeDay;
+  return closed == null
+      ? l.periodCheckUnknown
+      : l.periodCheckTillDayOtherDate(number, dates.format(closed), dates.format(day));
+}
 
 /// The provider [f] is about, by its name; one this build does not know as the server names it.
 String _providerName(AppLocalizations l, PeriodCheckFinding f) =>

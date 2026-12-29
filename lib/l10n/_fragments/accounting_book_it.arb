@@ -137,6 +137,6 @@
   "acctKindTillRefund": "Rimborso alla cassa",
   "acctKindTillPayment": "Fattura pagata alla cassa",
   "acctKindTillPaymentReversed": "Pagamento alla cassa annullato",
-  "acctTillReceipts": "{count, plural, one{scontrino {first}} other{scontrini da {first} a {last} ({count})}}",
+  "acctTillReceipts": "{count, plural, one{{count} scontrino, {first}} other{{count} scontrini, da {first} a {last}}}",
   "acctTillSoldOn": "venduto il {day}"
 }

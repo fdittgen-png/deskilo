@@ -682,7 +682,7 @@
   "@acctKindTillPaymentReversed": {
     "description": "Accounting: the posting kind of a payment of an invoice taken back at the till."
   },
-  "acctTillReceipts": "{count, plural, one{receipt {first}} other{receipts {first} to {last} ({count})}}",
+  "acctTillReceipts": "{count, plural, one{{count} receipt, {first}} other{{count} receipts, {first} to {last}}}",
   "@acctTillReceipts": {
     "description": "Accounting: the till receipts an entry of the books sums up, after its number and kind.",
     "placeholders": {

@@ -1955,7 +1955,7 @@ abstract class AppLocalizations {
   /// Accounting: the till receipts an entry of the books sums up, after its number and kind.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, one{receipt {first}} other{receipts {first} to {last} ({count})}}'**
+  /// **'{count, plural, one{{count} receipt, {first}} other{{count} receipts, {first} to {last}}}'**
   String acctTillReceipts(int count, String first, String last);
 
   /// Accounting: the day of a sale at the till that is booked on a later day, after the number and kind of its entry.
@@ -67091,6 +67091,29 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{number}: {amount} of tax belongs to another month.'**
   String periodCheckTaxOtherMonth(String number, String amount);
+
+  /// period check: the sales at one till on a day that nobody closed, so the books do not hold them; amount arrives formatted
+  ///
+  /// In en, this message translates to:
+  /// **'{day}, {till}: not closed. {count, plural, one{{count} sale, {amount}, is not in the books.} other{{count} sales, {amount}, are not in the books.}}'**
+  String periodCheckTillDayOpen(
+    int count,
+    String day,
+    String till,
+    String amount,
+  );
+
+  /// period check, a known point: a till session over midnight, whose sales stand on their own day; number is the reference of the day report
+  ///
+  /// In en, this message translates to:
+  /// **'Day report {number} was closed on {closed}. Its sales of {day} are booked on {day}.'**
+  String periodCheckTillDayOtherDate(String number, String closed, String day);
+
+  /// period check: in place of the name of a till that has none
+  ///
+  /// In en, this message translates to:
+  /// **'the till'**
+  String get periodCheckTillUnnamed;
 
   /// heading of the check on the accounting page and in the hand-over: whether the figures of a period agree
   ///

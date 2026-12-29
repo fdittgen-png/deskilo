@@ -47,33 +47,11 @@ class DatevTill {
     final currencies = <String>{};
     var owed = false;
     for (final p in till) {
-      final debit = <_Leg>[];
-      final credit = <_Leg>[];
-      PostingLine? sale;
-      for (final l in p.lines) {
-        currencies.add(l.debit.currency.toUpperCase());
-        final cents = l.debit.minor - l.credit.minor;
-        if (cents == 0) continue;
-        final side = cents > 0 ? debit : credit;
-        final revenue = l.role == BookRole.revenue || l.role == BookRole.revenueGoods;
-        final taxed = l.role == BookRole.vatOutput ? sale : null;
-        sale = revenue ? l : null;
-        if (taxed != null && (taxed.debit.minor > 0) == (cents > 0)) {
-          // The tax follows its revenue on the same side: one gross row.
-          final (:account, :taxKey, cents: net) = side.removeLast();
-          side.add((account: account, taxKey: taxKey, cents: net + cents.abs()));
-        } else if (revenue) {
-          final percent = _percentOf(accounts, l.qualifier, p.date);
-          percents.add(percent);
-          final target = accounts.revenueTargetAt(percent);
-          side.add((account: target.account, taxKey: target.taxKey, cents: cents.abs()));
-        } else {
-          final third = l.role == BookRole.customers;
-          owed = owed || third;
-          side.add((account: third ? customers : l.accountCode, taxKey: '', cents: cents.abs()));
-        }
-      }
-      bookings.addAll(_rowsOf(p, debit, credit));
+      final sides = _sidesOf(p, accounts, customers);
+      percents.addAll(sides.percents);
+      currencies.addAll([for (final l in p.lines) l.debit.currency.toUpperCase()]);
+      owed = owed || p.lines.any((l) => l.role == BookRole.customers);
+      bookings.addAll(_rowsOf(p, sides.debit, sides.credit));
     }
     final holder = members.entries.where((e) => e.value == customers).firstOrNull;
     if (owed && holder != null) problems.add(DatevDebtorClash(customers, [holder.key, _customersName]));
@@ -107,6 +85,39 @@ double _percentOf(DatevAccounts accounts, String? qualifier, DateTime day) => [
   for (final row in accounts.reference.ownRows(TaxDomain.rate, accounts.chartCountry, asOf: isoDay(day)))
     if (row.value case RateValue(:final group, :final percent) when group == qualifier) percent,
 ].firstOrNull ?? 0;
+
+bool _isRevenue(PostingLine? l) => l?.role == BookRole.revenue || l?.role == BookRole.revenueGoods;
+
+/// The debits and the credits of [p], revenue gross on the account of its rate
+/// and the till's customers on [customers], and the rates that were used.
+({List<_Leg> debit, List<_Leg> credit, Set<double> percents}) _sidesOf(
+  Posting p,
+  DatevAccounts accounts,
+  String customers,
+) {
+  final debit = <_Leg>[];
+  final credit = <_Leg>[];
+  final percents = <double>{};
+  PostingLine? before;
+  for (final l in p.lines) {
+    final net = l.debit.minor - l.credit.minor;
+    final side = net > 0 ? debit : credit;
+    if (l.role == BookRole.vatOutput && _isRevenue(before) && (before!.debit.minor > 0) == (net > 0)) {
+      // The tax follows its revenue on the same side: one gross row.
+      final (:account, :taxKey, :cents) = side.removeLast();
+      side.add((account: account, taxKey: taxKey, cents: cents + net.abs()));
+    } else if (_isRevenue(l)) {
+      final percent = _percentOf(accounts, l.qualifier, p.date);
+      percents.add(percent);
+      final target = accounts.revenueTargetAt(percent);
+      side.add((account: target.account, taxKey: target.taxKey, cents: net.abs()));
+    } else {
+      side.add((account: l.role == BookRole.customers ? customers : l.accountCode, taxKey: '', cents: net.abs()));
+    }
+    before = l;
+  }
+  return (debit: debit, credit: credit, percents: percents);
+}
 
 /// [debit] against [credit] of the entry [p], each pair as much as the smaller
 /// of the two still holds. The rows are as balanced as the entry.

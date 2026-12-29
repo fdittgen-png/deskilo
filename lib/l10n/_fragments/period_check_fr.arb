@@ -76,5 +76,8 @@
   "handoffAcceptUnchecked": "Envoyer le fichier sans vérification complète. Le fichier l’indique.",
   "handoffCheckAgain": "Relancez la vérification avant d’enregistrer le fichier.",
   "handoffCheckFailed": "La vérification n’a pas pu être lue. Relancez-la.",
-  "handoffCheckOutdated": "Les comptes ont changé depuis cette vérification. Relancez-la."
+  "handoffCheckOutdated": "Les comptes ont changé depuis cette vérification. Relancez-la.",
+  "periodCheckTillDayOpen": "{day}, {till} : non clôturée. {count, plural, one{{count} vente, {amount}, n’est pas dans les livres.} other{{count} ventes, {amount}, ne sont pas dans les livres.}}",
+  "periodCheckTillUnnamed": "la caisse",
+  "periodCheckTillDayOtherDate": "Le rapport de caisse {number} a été clôturé le {closed}. Ses ventes du {day} sont comptabilisées au {day}."
 }

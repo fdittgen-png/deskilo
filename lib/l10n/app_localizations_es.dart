@@ -1137,8 +1137,8 @@ class AppLocalizationsEs extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'tiques $first a $last ($count)',
-      one: 'tique $first',
+      other: '$count tiques, $first a $last',
+      one: '$count tique, $first',
     );
     return '$_temp0';
   }
@@ -44065,6 +44065,30 @@ class AppLocalizationsEs extends AppLocalizations {
   String periodCheckTaxOtherMonth(String number, String amount) {
     return '$number: $amount de impuesto corresponden a otro mes.';
   }
+
+  @override
+  String periodCheckTillDayOpen(
+    int count,
+    String day,
+    String till,
+    String amount,
+  ) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ventas, $amount, no están en los libros.',
+      one: '$count venta, $amount, no está en los libros.',
+    );
+    return '$day, $till: sin cerrar. $_temp0';
+  }
+
+  @override
+  String periodCheckTillDayOtherDate(String number, String closed, String day) {
+    return 'El informe de caja $number se cerró el $closed. Sus ventas del $day están contabilizadas el $day.';
+  }
+
+  @override
+  String get periodCheckTillUnnamed => 'la caja';
 
   @override
   String get periodCheckTitle => '¿Cuadra el periodo?';

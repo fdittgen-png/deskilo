@@ -3,6 +3,8 @@
 -- apps: additive
 -- (one column on book_periods; two indexes on counter_receipts; one new function for apps, till_sales_not_in_books_v1; helpers; compute_postings,
 --  invoice_receipts, provider_clearing_lines, period_check_v1 and book_role_account_type patched)
+-- An app of the last release does not know the entries of the till: it refuses the export of a period that holds one and names the document, until it
+-- is updated.
 --
 -- What is sold at the till stands in the books.
 --   * A closed day at the till is one entry per day it holds receipts of, numbered with the day close. A till without
@@ -102,7 +104,7 @@ language sql stable security definer set search_path = public as $fn$
     union
     -- a period closed before its last days were over: two days cover every change of the clock
     select r.id, r.till_session_id from shut p join public.counter_receipts r
-        on r.workspace_id = p_workspace_id and r.state = 'finalized' and r.finalized_at >= p.closed_at - interval '2 days' and r.finalized_at < p.over
+        on r.workspace_id = p_workspace_id and r.state = 'finalized' and r.finalized_at >= p.closed_at - make_interval(days => 2) and r.finalized_at < p.over
   ), ran as materialized (
     -- the days a session can hold entries of
     select s.id, s.day_close_id, least((s.opened_at at time zone p_tz)::date, c.business_date) as first_day,
@@ -427,13 +429,13 @@ begin
 end
 $patch$;
 
-revoke all on function public.till_day_left_out(uuid, date) from public, anon, authenticated;
-revoke all on function public.till_book_day(uuid, date, timestamptz, text) from public, anon, authenticated;
-revoke all on function public.till_book_receipts(uuid, text, date, date) from public, anon, authenticated;
-revoke all on function public.till_receipt_split(uuid, uuid, uuid, date, bigint, bigint) from public, anon, authenticated;
-revoke all on function public.till_postings(uuid, uuid, date, date, text, text, text, boolean, datemultirange) from public, anon, authenticated;
-revoke all on function public.period_check_till(jsonb, uuid, uuid, date, date, text) from public, anon, authenticated;
-revoke all on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) from public, anon;
+revoke execute on function public.till_day_left_out(uuid, date) from public, anon, authenticated;
+revoke execute on function public.till_book_day(uuid, date, timestamptz, text) from public, anon, authenticated;
+revoke execute on function public.till_book_receipts(uuid, text, date, date) from public, anon, authenticated;
+revoke execute on function public.till_receipt_split(uuid, uuid, uuid, date, bigint, bigint) from public, anon, authenticated;
+revoke execute on function public.till_postings(uuid, uuid, date, date, text, text, text, boolean, datemultirange) from public, anon, authenticated;
+revoke execute on function public.period_check_till(jsonb, uuid, uuid, date, date, text) from public, anon, authenticated;
+revoke execute on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) from public, anon;
 grant execute on function public.till_sales_not_in_books_v1(uuid, date, date, uuid) to authenticated;
 
 select public.set_deskilo_schema_version(1493);

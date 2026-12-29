@@ -137,6 +137,6 @@
   "acctKindTillRefund": "Rückzahlung an der Kasse",
   "acctKindTillPayment": "Rechnung an der Kasse bezahlt",
   "acctKindTillPaymentReversed": "Zahlung an der Kasse zurückgenommen",
-  "acctTillReceipts": "{count, plural, one{Bon {first}} other{Bons {first} bis {last} ({count})}}",
+  "acctTillReceipts": "{count, plural, one{{count} Bon, {first}} other{{count} Bons, {first} bis {last}}}",
   "acctTillSoldOn": "verkauft am {day}"
 }

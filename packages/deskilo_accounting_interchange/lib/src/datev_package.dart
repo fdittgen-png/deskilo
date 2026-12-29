@@ -99,6 +99,15 @@ String _batchName(DatevJournal journal, String name) => switch (journal) {
   DatevJournal.purchases => 'Eingang $name',
 };
 
+/// The till of [p]'s books. Its customers have the Debitor of counter 0, which
+/// no member of a series that starts at 1 holds.
+DatevTill _tillOf(DatevPackageRequest p, DatevDebtors debtors) => DatevTill.of(
+  p.purchases?.postings ?? const [],
+  accounts: p.request.accounts,
+  customers: '${p.debtorBase}',
+  members: debtors.accounts,
+);
+
 DatevPackage buildDatevPackage(DatevPackageRequest p) {
   final r = p.request;
   final header = _numberProblems(r);
@@ -123,16 +132,9 @@ DatevPackage buildDatevPackage(DatevPackageRequest p) {
     purchases ?? const DatevPurchases(creditorBase: 0),
     accountLength: r.accountLength,
   );
-  if (creditors.problems.isNotEmpty) {
-    return DatevPackage._(problems: creditors.problems);
-  }
-  final till = DatevTill.of(
-    purchases?.postings ?? const [],
-    accounts: r.accounts,
-    customers: '${p.debtorBase}',
-    members: debtors.accounts,
-  );
-  if (till.problems.isNotEmpty) return DatevPackage._(problems: till.problems);
+  final till = _tillOf(p, debtors);
+  final stopped = [...creditors.problems, ...till.problems];
+  if (stopped.isNotEmpty) return DatevPackage._(problems: stopped);
   final detailed = r
       .withDebtors(debtors.accounts)
       .withSupplierBookings([...creditors.bookings, ...till.bookings]);

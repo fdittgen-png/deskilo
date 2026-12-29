@@ -66,6 +66,12 @@ enum PeriodCheckReason {
   /// Fees for services from abroad on days the business charged no VAT: a question for its accountant.
   feeVatToCheck('fee_vat_to_check'),
 
+  /// Sales at a till on a day nobody closed: the books do not hold them yet.
+  tillDayOpen('till_day_open'),
+
+  /// Sales booked on their own day although their session was closed on another one.
+  tillDayOtherDate('till_day_other_date'),
+
   /// A reason this build does not know: what it stands for is not checked.
   unknown('');
 

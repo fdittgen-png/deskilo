@@ -76,5 +76,8 @@
   "handoffAcceptUnchecked": "Die Datei ohne vollständige Prüfung senden. In der Datei steht das.",
   "handoffCheckAgain": "Führen Sie die Prüfung erneut aus, bevor Sie die Datei speichern.",
   "handoffCheckFailed": "Die Prüfung konnte nicht gelesen werden. Führen Sie sie erneut aus.",
-  "handoffCheckOutdated": "Die Bücher haben sich seit dieser Prüfung geändert. Führen Sie sie erneut aus."
+  "handoffCheckOutdated": "Die Bücher haben sich seit dieser Prüfung geändert. Führen Sie sie erneut aus.",
+  "periodCheckTillDayOpen": "{day}, {till}: nicht abgeschlossen. {count, plural, one{{count} Verkauf, {amount}, steht nicht in den Büchern.} other{{count} Verkäufe, {amount}, stehen nicht in den Büchern.}}",
+  "periodCheckTillUnnamed": "die Kasse",
+  "periodCheckTillDayOtherDate": "Tagesbericht {number} wurde am {closed} abgeschlossen. Seine Verkäufe vom {day} sind auf {day} gebucht."
 }

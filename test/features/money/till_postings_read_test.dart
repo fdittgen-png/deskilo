@@ -88,7 +88,7 @@ void main() {
       'postings': [{...tillDayJson(), 'receipts': {'first': 'T-1', 'last': 'T-1', 'count': 1}}],
       'blockers': const <Object?>[],
     }).postings.single;
-    expect(postingText(l, one), 'Z-2026-1 Day at the till, receipt T-1');
+    expect(postingText(l, one), 'Z-2026-1 Day at the till, 1 receipt, T-1');
     expect(postingTillText(l, tillPostings().last), '');
     expect(bookKindLabel(l, BookRole.clearing, 'stripe'), endsWith('· stripe'));
   });

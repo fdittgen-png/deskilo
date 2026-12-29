@@ -109,7 +109,7 @@ void main() {
         journal.rows.where((r) => account(r).isNotEmpty).fold(0, (s, r) => s + r.amount.minor);
     expect((on((r) => r.debit), on((r) => r.credit)), (13170, 13170));
     expect(journal.rows.fold(0, (s, r) => s + (r.vat?.minor ?? 0)), 1970);
-    expect(journal.rows.first.text, 'Z-2026-1 Day at the till, receipts T-1 to T-7 (7)');
+    expect(journal.rows.first.text, 'Z-2026-1 Day at the till, 7 receipts, T-1 to T-7');
   });
 
   /// Sage's audit trail of [postings], which stand in pounds.
@@ -131,7 +131,7 @@ void main() {
     expect(trail.blockers, isEmpty);
     int of(String type) => trail.rows.where((r) => r.type == type).fold(0, (s, r) => s + r.netMinor);
     expect((of('JD'), of('JC')), (_total, _total));
-    expect(trail.rows.first.details, startsWith('Z-2026-1 Day at the till, receipts T-1'));
+    expect(trail.rows.first.details, startsWith('Z-2026-1 Day at the till, 7 receipts, T-1'));
   });
 
   test('Sage: an invoice paid at the till in two ways keeps both, on their accounts', () {
@@ -176,7 +176,7 @@ void main() {
     final rows = file.table.skip(1).toList();
     expect(rows.length, 13);
     expect(rows.fold(0, (s, r) => s + ((r[7]! as XlsxAmount).value * 100).round()), 0);
-    expect(rows.first[6], contains('receipts T-1 to T-7 (7)'));
+    expect(rows.first[6], contains('7 receipts, T-1 to T-7'));
   });
 
   // The profile without a country has no standard accounts, so it shows the file whole.

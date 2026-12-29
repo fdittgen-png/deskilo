@@ -58,9 +58,10 @@ class ExportTillSales extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        TillSalesLeftOutSection(period: whole, heading: '$year'),
+        TillSalesLeftOutSection(period: whole, heading: '$year', books: local != null),
         if (apart)
           TillSalesLeftOutSection(
+            books: true,
             period: (workspaceId: workspaceId, from: own.from, to: own.to, issuerSiteId: local!.issuerSiteId),
             heading: [
               for (final s in sites)
@@ -154,6 +155,11 @@ String _periodName(BuildContext context, DateTime from, DateTime to) {
   final format = appFormatOf(context);
   return context.l10n.bankPreviewPeriodValue(format.calendarDay(from), format.calendarDay(to));
 }
+
+/// Whether the business keeps its own book in [year], so that its closed days at the till stand in what is written.
+bool booksHoldTheTill(WidgetRef ref, int year) =>
+    featureOn(ref.read(enabledFeatureKeysProvider), accountingBookKey, byDefault: false) &&
+    localBookOf(ref.read(bookProfilesProvider).settled ?? const [], year) != null; // empty-ok: then every sale is said
 
 /// What the accountant's folder says about the till's sales of [year], in the business's language [l10n]: null when there
 /// are none; a count that could not be read is said too, so the folder never looks complete.

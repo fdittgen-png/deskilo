@@ -12,7 +12,22 @@ final tillSalesLeftOutReaderProvider = Provider<TillSalesLeftOutReader>(
   (ref) => SupabaseTillSalesLeftOut(ref.watch(moneyClientProvider)),
 );
 
-/// What the books of a period leave out of the till: the one reading behind every page that says it.
+/// Who counts the sales the books do not hold. A reader that is not the server's, such as the Demo's, has no till in its
+/// books and counts every sale for both.
+final tillSalesNotInBooksReaderProvider = Provider<TillSalesLeftOutReader>(
+  (ref) => switch (ref.watch(tillSalesLeftOutReaderProvider)) {
+    final SupabaseTillSalesLeftOut server => server.ofBooks,
+    final other => other,
+  },
+);
+
+/// What a file or a check that reads the books of a period does not hold.
+final tillSalesNotInBooksProvider = FutureProvider.autoDispose.family<List<TillSalesLeftOut>, TillSalesPeriod>(
+  (ref, period) => ref.watch(tillSalesNotInBooksReaderProvider).read(period),
+  name: 'tillSalesNotInBooksProvider',
+);
+
+/// What the returns of a period leave out of the till: the one reading behind every page that says it.
 final tillSalesLeftOutProvider = FutureProvider.autoDispose.family<List<TillSalesLeftOut>, TillSalesPeriod>(
   (ref, period) => ref.watch(tillSalesLeftOutReaderProvider).read(period),
   name: 'tillSalesLeftOutProvider',
