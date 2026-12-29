@@ -65,6 +65,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
   /// Whether the item [id] is kept in sizes or colours that are in use.
   bool keepsVariants(String id) => (_variants[id] ?? const []).any((v) => v.active);
 
+  /// The ids of the sizes and colours of the item [id], in use or not.
+  Set<String> variantIds(String id) => {for (final v in _variants[id] ?? const <StockVariant>[]) ?v.id};
+
+  /// What the size or colour [variantId] of the item [id] is called; null when it has none of that id.
+  String? variantLabel(String id, String variantId) => (_variants[id] ?? const []).where((v) => v.id == variantId).firstOrNull?.label;
+
   final Map<String, StockItemConfig> _items = {
     'demo-item-beans': const StockItemConfig(
       itemId: 'demo-item-beans', revision: 1, stockable: true, purchasable: true, sellable: true,

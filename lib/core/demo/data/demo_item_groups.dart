@@ -84,6 +84,17 @@ class DemoItemGroups implements ItemGroups {
     return null;
   }
 
+  /// What the group [id] says, with what the group above it says where it is silent; null for a group nobody knows.
+  Map<String, Object?>? valuesOf(String id) {
+    final group = _groups[id];
+    if (group == null) return null;
+    return {
+      for (final g in [?_groups[group.parentId], group])
+        for (final e in g.params.entries)
+          if (e.value != null) e.key: e.value,
+    };
+  }
+
   @override
   Future<List<ItemGroup>> groups(String workspaceId) async => workspaceId != _workspaceId
       ? const []

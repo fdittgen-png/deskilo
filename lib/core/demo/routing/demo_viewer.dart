@@ -3,6 +3,7 @@
 // Who looks at the Demo now. "View as" ends one container and opens the next over the same session, and what a visitor
 // made outlives both: a rule those records ask of the person or of the settings goes through the viewer of the container
 // that is open, never through a ref of the one that is gone.
+import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show VatRegime, vatRegimeFromWire;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../settings/settings.dart' show SettingsSet;
@@ -38,6 +39,20 @@ class DemoViewer {
   /// Whether the open business says what its items are made of.
   bool get namesComponents =>
       _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockRecipes);
+
+  /// Whether the open business has special offers on.
+  bool get usesPromotions =>
+      _ref.mounted && _ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.promotions);
+
+  /// Whether the open business charges VAT.
+  bool get chargesVat =>
+      _ref.mounted && vatRegimeFromWire(_ref.read(currentWorkspaceProvider).value?.vatRegime ?? '') == VatRegime.vatRegistered;
+
+  /// Whether they may read what the business earns.
+  bool get seesFinances => permissions.contains(WorkspacePermission.viewFinances);
+
+  /// Whether they may set up an item: its price or its stock.
+  bool get setsUpItems => permissions.any(const {WorkspacePermission.manageServices, WorkspacePermission.manageStock}.contains);
 
   /// Whether they may record their own time on projects.
   bool get recordsTime => permissions.contains(WorkspacePermission.recordProjectTime);

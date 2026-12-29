@@ -8,11 +8,14 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../features/stock/domain/item_example.dart' show ItemExample;
 import '../../time/clock.dart';
 import '../data/demo_customer_item_codes.dart';
 import '../data/demo_item_compositions.dart';
+import '../data/demo_item_example.dart';
 import '../data/demo_item_groups.dart';
 import '../data/demo_items_on_sale.dart';
+import '../data/demo_money.dart' show DemoMoney;
 import '../data/demo_order_supply.dart';
 import '../data/demo_orders_domain.dart' show CodeArticle, CodeMatch, CodeMeaning;
 import '../data/demo_stock_candidates.dart';
@@ -168,6 +171,8 @@ class DemoStock {
     supply = DemoOrderSupply(ledger, config, reorder, orders, promised, now);
     goodsKept = DemoGoodsWithCustomer(money, ledger, reversals = DemoStockReversals(ledger));
     itemGroups = DemoItemGroups(id, config, now, namesOf: () async => {for (final i in ledger.itemList) i.id: i.name});
+    final example = DemoItemExample(_exampleBooks(money, conversions));
+    config.exampleOf = (draft) async => ItemExample.fromJson(example.of(draft));
     tags = DemoStockTags(
       tagModeOf: (item) async =>
           (await itemGroups.effective(id, item)).params['tag_mode']?.value
@@ -241,6 +246,28 @@ class DemoStock {
             });
     demoGoodsDeliveryOf(money, () => ledger, now).seeded = seeded;
   }
+
+  /// What an example of an item asks of this business: its goods and groups, the units [conversions] joins,
+  /// and the rates and offers of [money].
+  DemoExampleBooks _exampleBooks(DemoMoney money, DemoUnitConversions conversions) => DemoExampleBooks(
+    parts: compositions.partsRule(),
+    knows: (item) => config.itemNow(item) != null || money.services.any((s) => s.id == item),
+    nameOf: (goods) => [
+      ledger.itemOf(goods.$1)?.name ?? goods.$1,
+      if (goods.$2 case final size?) ?config.variantLabel(goods.$1, size),
+    ].join(' '),
+    sizesOf: config.variantIds,
+    groupValues: itemGroups.valuesOf,
+    unitCodes: () => {for (final u in conversions.unitsOf(id)) u.code},
+    vatPercents: () => {for (final r in money.vatRates) r.id: r.percent},
+    chargesVat: () => viewer.chargesVat,
+    promoOf: (item) {
+      final offer = viewer.usesPromotions ? money.services.where((s) => s.id == item).firstOrNull?.promotion : null;
+      return offer != null && offer.runsOn(ledger.today) ? offer.priceCents : null;
+    },
+    maySetUp: () => viewer.setsUpItems,
+    seesFinances: () => viewer.seesFinances,
+  );
 
   /// What the credit notes of the business [key] bring back from the deliveries that took it out of [store]; [now] is the
   /// clock of the session.
