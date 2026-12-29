@@ -22,7 +22,7 @@ begin
   v_actor := public.customer_quote_actor(p_workspace_id);
   perform public.standalone_invoice_subject(p_workspace_id, p_subject);
   v_lines := public.customer_quote_lines_clean(p_lines);
-  v_header := public.customer_quote_header_clean(p_workspace_id, p_header);
+  v_header := public.document_vat_id_clean(p_workspace_id, p_subject, public.customer_quote_header_clean(p_workspace_id, p_header));
   v_on := coalesce(p_issued_on, public.workspace_today(p_workspace_id));
   -- the business's own validity: the registry's default is the fallback
   v_max := (public.setting_value(p_workspace_id, 'quotes.max_validity_days') #>> '{}')::int;

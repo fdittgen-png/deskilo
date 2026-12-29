@@ -60,3 +60,18 @@ String _withReader(StatutoryNote note, String inReaderLanguage, ReportStrings st
   if (reader == null || note.languages.contains(reader)) return note.text;
   return [if (note.text.isNotEmpty) note.text, inReaderLanguage].join('\n');
 }
+
+/// The sentences that free the goods of [invoice] of VAT, as they were frozen with it.
+List<String> goodsReasonsOf(Invoice invoice) => {
+  for (final t in invoice.vatTotals)
+    if ((t.category == uncl5305UnionGoods || t.category == 'G') && t.exemptionReason.isNotEmpty) t.exemptionReason,
+}.toList();
+
+/// The statutory lines [mentions] of a document whose reason also says the sentences [goods] of its goods: beside services that have a
+/// note of their own the goods keep theirs, and none is said twice.
+Map<String, Object?> withGoodsReasons(Map<String, Object?> mentions, List<String> goods) => mentions.map((key, value) => MapEntry(
+  key,
+  key != 'exemption_reason' || goods.isEmpty
+      ? value
+      : [if ('$value'.isNotEmpty) value, ...goods.where((g) => !'$value'.contains(g))].join('\n'),
+));

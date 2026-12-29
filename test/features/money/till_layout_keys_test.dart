@@ -24,12 +24,14 @@ import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../helpers/mock_providers.dart';
 import '../../helpers/pump_app.dart';
 import '../../helpers/real_async.dart';
+import 'till_phone_harness.dart' show closeTillKeypad, openTillTool;
 
 final _en = AppLocalizationsEn();
 const _till = 'till-1';
@@ -155,12 +157,16 @@ void main() {
 
   testWidgets('a quantity typed on the keypad goes with the next item, once', (tester) async {
     final calls = await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true);
+    await openTillTool(tester, TillWidgetKind.keypad);
     for (final k in ['1', '.', '5']) {
       await tester.ensureVisible(find.byKey(ValueKey('till-keypad-$k')));
       await tester.tap(find.byKey(ValueKey('till-keypad-$k')));
       await tester.pump();
     }
     expect(tester.widget<Text>(find.byKey(const ValueKey('till-keypad-shown'))).data, '1.5');
+    final opened = find.byKey(const ValueKey('till-keypad-done')).evaluate().isNotEmpty;
+    await closeTillKeypad(tester);
+    expect(find.byKey(const ValueKey('till-tool-typed')), opened ? findsOneWidget : findsNothing, reason: 'the key of a small cell says what is typed');
     await tester.ensureVisible(find.text('Oat milk'));
     await tester.tap(find.text('Oat milk'));
     await tester.tap(find.text('Oat milk'));
@@ -170,6 +176,7 @@ void main() {
   testWidgets('the calculator puts its result onto the last line as its quantity', (tester) async {
     await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true);
     await tester.runAsync(() => _session.add(itemId: 'demo-item-milk', name: 'Oat milk', unit: 'l'));
+    await openTillTool(tester, TillWidgetKind.calculator);
     for (final k in ['till-calc-2', 'till-calc-multiply', 'till-calc-3', 'till-calc-equals']) {
       await tester.ensureVisible(find.byKey(ValueKey(k)));
       await tester.tap(find.byKey(ValueKey(k)));
@@ -189,6 +196,7 @@ void main() {
     unawaited(_session.add(itemId: 'demo-item-beans', name: 'Beans', unit: 'kg'));
     await _settle(tester);
     final selection = ProviderScope.containerOf(tester.element(find.byKey(const ValueKey('till-layout-keys')))).read(tillSelectionProvider)..select(0, _session.state.value.lines);
+    await openTillTool(tester, TillWidgetKind.calculator);
     for (final k in ['till-calc-2', 'till-calc-multiply', 'till-calc-3', 'till-calc-equals']) {
       await tester.ensureVisible(find.byKey(ValueKey(k)));
       await tester.tap(find.byKey(ValueKey(k)));
@@ -210,26 +218,28 @@ void main() {
     unawaited(_session.add(itemId: 'demo-item-milk', name: 'Oat milk', unit: 'l'));
     await _settle(tester);
     final before = _session.state.value.draft?.totals.grossMinor;
+    await openTillTool(tester, TillWidgetKind.calculator);
     for (final k in ['till-calc-1', 'till-calc-.', 'till-calc-5', 'till-calc-equals']) {
       await tester.ensureVisible(find.byKey(ValueKey(k)));
       await tester.tap(find.byKey(ValueKey(k)));
       await tester.pump();
     }
+    // the words of both buttons are whole, on two lines where the cell is narrow
+    for (final words in [_en.tillLayoutCalcPrice, _en.tillLayoutCalcPush]) {
+      expect(tester.renderObject<RenderParagraph>(find.descendant(of: find.text(words), matching: find.byType(RichText))).didExceedMaxLines, isFalse, reason: words);
+    }
     await tester.ensureVisible(find.byKey(const ValueKey('till-calc-price')));
     await tester.tap(find.byKey(const ValueKey('till-calc-price')));
+    await _settle(tester);
     await tester.pump();
     expect(find.text(_en.tillPriceNotAllowed), findsOneWidget, reason: 'without the right: refused in words');
-    // a phone's narrow cell cuts the button's words on one line; a screen reader hears them whole
-    final semantics = tester.ensureSemantics();
-    expect(find.bySemanticsLabel(_en.tillLayoutCalcPrice), findsOneWidget);
-    expect(find.bySemanticsLabel(_en.tillLayoutCalcPush), findsOneWidget);
-    semantics.dispose();
     expect(find.byKey(const ValueKey('till-price-amount')), findsNothing, reason: 'and no price dialog opens');
     expect(_session.state.value.draft?.totals.grossMinor, before, reason: 'the line keeps the item\'s price');
 
     await _open(tester, await tester.runAsync(_published) as DemoTillLayouts, on: true, permissions: {WorkspacePermission.overrideTillPrice});
     unawaited(_session.add(itemId: 'demo-item-milk', name: 'Oat milk', unit: 'l'));
     await _settle(tester);
+    await openTillTool(tester, TillWidgetKind.calculator);
     for (final k in ['till-calc-1', 'till-calc-.', 'till-calc-5', 'till-calc-equals']) {
       await tester.ensureVisible(find.byKey(ValueKey(k)));
       await tester.tap(find.byKey(ValueKey(k)));

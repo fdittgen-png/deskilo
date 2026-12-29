@@ -19,6 +19,7 @@ const _records = {
   'bankLines': ['bank_statement_lines', 'bank_statements'],
   'vatReturns': ['vat_declarations'],
   'accountingConnections': ['accounting_connections'],
+  'goodsProofs': ['goods_proof_records', 'invoices'],
   'rightsRequests': ['rights_requests'],
   'linkRequests': ['billing_party_links', 'party_links'],
   // what is on order keeps goods from being low

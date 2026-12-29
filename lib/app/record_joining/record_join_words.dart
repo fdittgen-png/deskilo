@@ -34,6 +34,7 @@ String recordJoinKindText(AppLocalizations l10n, String kind, int n) => switch (
   'item_codes' => l10n.recordJoinKindItemCodes(n),
   'remote_links' => l10n.recordJoinKindRemoteLinks(n),
   'remote_invitations' => l10n.recordJoinKindRemoteInvitations(n),
+  'vat_numbers' => l10n.recordJoinKindVatNumbers(n),
   _ => l10n.recordJoinKindOther(n),
 };
 

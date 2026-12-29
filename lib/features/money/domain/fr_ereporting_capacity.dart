@@ -121,7 +121,9 @@ FrBuyerClass classifyFrBuyer(Invoice invoice, String homeCountry) {
   if (country == homeCountry.toUpperCase()) {
     return const FrBuyerClass.resolved(FrBuyerKind.b2bDomestic);
   }
-  if ((invoice.buyerParty?.vatId ?? '').trim().isEmpty) {
+  // goods sent abroad without VAT are refused for what they are; a buyer outside the Union has no such number to give
+  final free = invoice.lines.any((line) => line.goodsFreeOfVat != null);
+  if (!free && (invoice.buyerParty?.vatId ?? '').trim().isEmpty) {
     return const FrBuyerClass.unresolved([
       FrUnresolvedReason.buyerVatIdMissing,
     ]);

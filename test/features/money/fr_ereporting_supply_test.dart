@@ -23,11 +23,13 @@ InvoiceLine _line(
   Object? taxPoint,
   String? chargeWith,
   String? abroad,
+  String? freeTo,
+  String category = '',
 }) => InvoiceLine(
   label: supply,
   amountCents: gross ?? net + tax,
   vatPercent: vat,
-  vatCategory: abroad == null ? '' : 'AE',
+  vatCategory: abroad == null ? category : 'AE',
   commercial: commercialLineFromSnapshot({
     'version': 1,
     'line_id': 'l-$supply-$net',
@@ -40,7 +42,10 @@ InvoiceLine _line(
       'base_quantity': '1',
     },
     'supply': supply,
-    'tax_facts': <String, Object?>{'tax_point': ?taxPoint},
+    'tax_facts': <String, Object?>{
+      'tax_point': ?taxPoint,
+      if (freeTo != null) 'free_of_vat': {'kind': category == 'K' ? 'union' : 'export', 'from': 'FR', 'to': freeTo},
+    },
     'amounts': {
       'currency': 'EUR',
       'net_minor': '$net',
@@ -170,6 +175,25 @@ void main() {
     ]);
     expect(r.unresolved.single.reasons, [FrUnresolvedReason.goodsAbroadUnsupported]);
   });
+
+  for (final (id, category, country, capacity) in [
+    ('6u', 'K', 'DE', 'business'),
+    ('6x', 'G', 'US', 'business'),
+    ('6p', 'G', 'US', 'consumer'),
+  ]) {
+    test('goods without VAT to $country ($category, $capacity) are refused as goods abroad and stand under no heading', () {
+      final r = _run([
+        _invoice(
+          id,
+          [_line('goods', 10000, 0, vat: 0, freeTo: country, category: category)],
+          frozen: {..._businessBe, 'buyer_capacity': capacity, 'buyer_country': country},
+          buyer: InvoiceParty(name: 'B', country: country, vatId: country == 'DE' ? 'DE123456789' : ''),
+        ),
+      ]);
+      expect(r.unresolved.single.reasons, [FrUnresolvedReason.goodsAbroadUnsupported]);
+      expect([...r.b2cTransactions, ...r.internationalTransactions, ...r.b2cPayments, ...r.internationalPayments], isEmpty);
+    });
+  }
 
   test('a commercial line this reader cannot interpret is refused, not dropped', () {
     final unreadable = InvoiceLine(

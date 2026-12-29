@@ -45,7 +45,7 @@ class ViesCheck {
 
   /// From the member columns (`vies_status`, …) or the function's answer
   /// (`status`, …).
-  factory ViesCheck.fromRow(Map<String, dynamic> row) {
+  factory ViesCheck.fromRow(Map<String, Object?> row) {
     String text(String key) => (row['vies_$key'] ?? row[key]) as String? ?? '';
     final at = (row['vies_checked_at'] ?? row['checked_at']) as String?;
     return ViesCheck(

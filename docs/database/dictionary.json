@@ -3,14 +3,14 @@
         "counts": {
             "enums": 0,
             "views": 0,
-            "tables": 503,
-            "columns": 8131,
+            "tables": 504,
+            "columns": 8144,
             "domains": 0,
             "partitions": 0,
-            "foreignKeys": 1400
+            "foreignKeys": 1403
         },
         "source": "PostgreSQL catalogues (pg_class, pg_attribute, pg_constraint, pg_index, pg_inherits, pg_type) of the migration replay",
-        "checksum": "c5cc6586d0b5a6ea53f6c570e0f834dcdf533e1c7a452fd00d376ace7b6bfe87",
+        "checksum": "8a3270264e7ae6207d4cf301e4c66f8ee6e00a99365cf0b73844b9df64d59dd5",
         "excluded": [
             "pg_catalog",
             "information_schema",
@@ -19,7 +19,7 @@
             "managed platform schemas (auth, storage, realtime, ...): version-qualified, not application migrations",
             "row values, function bodies, view definitions"
         ],
-        "schemaMarker": 1485,
+        "schemaMarker": 1486,
         "postgresMajor": 17,
         "applicationSchema": "public"
     },
@@ -43156,6 +43156,236 @@
         },
         {
             "kind": "table",
+            "name": "goods_again_credited",
+            "schema": "public",
+            "columns": [
+                {
+                    "name": "id",
+                    "type": "uuid",
+                    "default": "gen_random_uuid()",
+                    "notNull": true,
+                    "position": 1
+                },
+                {
+                    "name": "workspace_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 2
+                },
+                {
+                    "name": "credit_invoice_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 3
+                },
+                {
+                    "name": "delivery_line_id",
+                    "type": "uuid",
+                    "notNull": true,
+                    "position": 4
+                },
+                {
+                    "name": "quantity",
+                    "type": "numeric(18,6)",
+                    "notNull": true,
+                    "position": 5
+                },
+                {
+                    "name": "created_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 6
+                },
+                {
+                    "name": "modified_datetime",
+                    "type": "timestamp with time zone",
+                    "default": "now()",
+                    "notNull": true,
+                    "position": 7
+                },
+                {
+                    "name": "company_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 8
+                },
+                {
+                    "name": "site_id",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 9
+                },
+                {
+                    "name": "created_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 10
+                },
+                {
+                    "name": "modified_by_user",
+                    "type": "uuid",
+                    "notNull": false,
+                    "position": 11
+                }
+            ],
+            "comment": "Goods that were to be sent again and were credited instead: the credit note, the line of the delivery they had left on, and how much, in the unit of the document. Not counted when the credit note is void.",
+            "indexes": [
+                {
+                    "name": "goods_again_credited_credit_invoice_id_delivery_line_id_key",
+                    "valid": true,
+                    "unique": true,
+                    "primary": false,
+                    "definition": "CREATE UNIQUE INDEX goods_again_credited_credit_invoice_id_delivery_line_id_key ON public.goods_again_credited USING btree (credit_invoice_id, delivery_line_id)"
+                },
+                {
+                    "name": "goods_again_credited_line",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX goods_again_credited_line ON public.goods_again_credited USING btree (workspace_id, delivery_line_id)"
+                },
+                {
+                    "name": "goods_again_credited_pkey",
+                    "valid": true,
+                    "unique": true,
+                    "primary": true,
+                    "definition": "CREATE UNIQUE INDEX goods_again_credited_pkey ON public.goods_again_credited USING btree (id)"
+                }
+            ],
+            "constraints": [
+                {
+                    "name": "goods_again_credited_credit_invoice_id_delivery_line_id_key",
+                    "type": "unique",
+                    "columns": [
+                        "credit_invoice_id",
+                        "delivery_line_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "UNIQUE (credit_invoice_id, delivery_line_id)"
+                },
+                {
+                    "name": "goods_again_credited_credit_invoice_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "credit_invoice_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (credit_invoice_id) REFERENCES invoices(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "invoices",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "goods_again_credited_pkey",
+                    "type": "primary key",
+                    "columns": [
+                        "id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "PRIMARY KEY (id)"
+                },
+                {
+                    "name": "goods_again_credited_quantity_check",
+                    "type": "check",
+                    "columns": [
+                        "quantity"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((quantity > (0)::numeric))"
+                },
+                {
+                    "name": "goods_again_credited_workspace_id_delivery_line_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id",
+                        "delivery_line_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id, delivery_line_id) REFERENCES goods_delivery_lines(workspace_id, id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "goods_delivery_lines",
+                        "schema": "public",
+                        "columns": [
+                            "workspace_id",
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "goods_again_credited_workspace_id_fkey",
+                    "type": "foreign key",
+                    "match": "SIMPLE",
+                    "columns": [
+                        "workspace_id"
+                    ],
+                    "onDelete": "CASCADE",
+                    "onUpdate": "NO ACTION",
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "FOREIGN KEY (workspace_id) REFERENCES workspaces(id) ON DELETE CASCADE",
+                    "references": {
+                        "table": "workspaces",
+                        "schema": "public",
+                        "columns": [
+                            "id"
+                        ]
+                    },
+                    "onDeleteColumns": [
+                    ]
+                },
+                {
+                    "name": "system_columns_order",
+                    "type": "check",
+                    "columns": [
+                        "modified_datetime",
+                        "created_datetime"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((modified_datetime >= created_datetime))"
+                },
+                {
+                    "name": "system_company_present",
+                    "type": "check",
+                    "columns": [
+                        "company_id"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK ((company_id IS NOT NULL))"
+                }
+            ]
+        },
+        {
+            "kind": "table",
             "name": "goods_deliveries",
             "schema": "public",
             "columns": [
@@ -85428,6 +85658,14 @@
                     "comment": "The day the linked seller says it ships this line. Told by the seller, never typed here.",
                     "notNull": false,
                     "position": 20
+                },
+                {
+                    "name": "replaced_quantity",
+                    "type": "numeric",
+                    "comment": "How much of what was refused is sent again. It is open on the order until it arrives. Told by the linked supplier, or said by the buyer when the order is not linked.",
+                    "default": "0",
+                    "notNull": true,
+                    "position": 21
                 }
             ],
             "indexes": [
@@ -85573,6 +85811,18 @@
                     "validated": true,
                     "deferrable": false,
                     "definition": "CHECK ((rejected_quantity >= (0)::numeric))"
+                },
+                {
+                    "name": "purchase_order_lines_replaced_quantity_check",
+                    "type": "check",
+                    "columns": [
+                        "replaced_quantity",
+                        "rejected_quantity"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((replaced_quantity >= (0)::numeric) AND (replaced_quantity <= rejected_quantity) AND (scale(replaced_quantity) <= 6)))"
                 },
                 {
                     "name": "purchase_order_lines_service_id_fkey",
@@ -126643,9 +126893,23 @@
                     "type": "uuid",
                     "notNull": false,
                     "position": 15
+                },
+                {
+                    "name": "goods_again",
+                    "type": "boolean",
+                    "comment": "What was said when the goods came back: true, they are sent again on the same document; false, the matter is closed; null, nobody was asked, which counts as closed.",
+                    "notNull": false,
+                    "position": 16
                 }
             ],
             "indexes": [
+                {
+                    "name": "stock_reversals_again",
+                    "valid": true,
+                    "unique": false,
+                    "primary": false,
+                    "definition": "CREATE INDEX stock_reversals_again ON public.stock_reversals USING btree (workspace_id, source_movement_id) WHERE goods_again"
+                },
                 {
                     "name": "stock_reversals_movement_id_key",
                     "valid": true,
@@ -126676,6 +126940,18 @@
                 }
             ],
             "constraints": [
+                {
+                    "name": "stock_reversals_goods_again_check",
+                    "type": "check",
+                    "columns": [
+                        "goods_again",
+                        "kind"
+                    ],
+                    "inherited": false,
+                    "validated": true,
+                    "deferrable": false,
+                    "definition": "CHECK (((goods_again IS NULL) OR (kind = 'customer'::text)))"
+                },
                 {
                     "name": "stock_reversals_kind_check",
                     "type": "check",

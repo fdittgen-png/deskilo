@@ -13,6 +13,8 @@
     "description": "#2356: refusalVatRateVersioned"
   },
   "refusalCalendarRange": "El calendario muestra un periodo más corto a la vez. Elija menos días.",
+  "refusalVatNumberCountry": "Un número de IVA empieza con las dos letras de su país, por ejemplo DE123456789.",
+  "refusalVatNumberFirst": "El primer número de IVA del cliente ya es de este país. Cambie ese número.",
   "refusalRequestOfAnother": "Esta solicitud la envió otra persona. No se ha cambiado nada; iníciela de nuevo usted.",
   "refusalFunctionOff": "La función «{function}» está desactivada en este negocio.",
   "refusalFunctionOffAskOwner": "La función «{function}» está desactivada en este negocio. Pregunte al propietario."

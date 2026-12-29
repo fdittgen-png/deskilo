@@ -10,7 +10,8 @@ class CheckVies {
 
   final ViesRepository _repository;
 
-  /// Throws whatever the repository throws; the caller reports it.
-  Future<ViesCheck> call(String workspaceId, String memberId) =>
-      _repository.checkVies(workspaceId, memberId);
+  /// Checks the first number of the member, or the further one [numberId]. Throws whatever the repository throws; the caller
+  /// reports it.
+  Future<ViesCheck> call(String workspaceId, String memberId, {String? numberId}) =>
+      _repository.checkVies(workspaceId, memberId, numberId: numberId);
 }

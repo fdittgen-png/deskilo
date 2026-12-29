@@ -94,6 +94,27 @@ const attentionWrites = <String, Set<String>>{
     'accounting-connect', 'accounting_connections', 'open_accounting_connection_v1', 'open_hmrc_connection_v1',
     'set_accounting_credentials', 'set_accounting_token_v1',
   },
+  // a paper that proves goods without VAT recorded or taken back, and an invoice issued, cancelled or credited
+  'goodsProofs': {
+    'appointment_book_for_client_v1', 'book_appointment_once', 'cancel_session_booking', 'class_buy_cancel_v1',
+    'class_buy_v1', 'class_reserve_v1', 'class_withdraw_v1', 'close_customer_order_rest_v1',
+    'confirm_customer_order_v1', 'convert_customer_quote_v1', 'create_invoice', 'create_invoice_receipted_v1',
+    'create_invoice_replacement_v1', 'customer_order_rest_preview_v1', 'decide_workspace_application',
+    'decline_event_v1', 'goods_proof_records', 'invoice_customer_order_v1', 'invoice_issue_draft',
+    'invoice_issue_readiness', 'invoices', 'issue_invoice_credit_note_v1', 'issue_order_deposit_v1',
+    'issue_quote_deposit_v1', 'issue_standalone_invoice_v1', 'make_order_deposit_v1', 'move_payment_credit_v1',
+    'order_payment_deposit_v1', 'prepare_order_deposit_v1', 'prepare_order_invoice_v1',
+    'prepare_quote_conversion_v1', 'prepare_quote_deposit_v1', 'preview_invoice_credit_note_v1',
+    'preview_standalone_invoice_v1', 'record_goods_proof_v1', 'record_order_payment_v1', 'request_invoice_issue',
+    'request_invoice_issue_v1', 'request_invoice_void', 'request_invoice_void_v1', 'request_refund_v1',
+    'respond_to_event', 'sell_guest_pass', 'send_customer_quote_v1', 'session_cancel_for_business_v1',
+    'session_change_set_publish', 'session_course_book_v1', 'session_course_cancel_v1',
+    'session_entitlement_sell_v1', 'session_entry_save', 'session_first_class_v1', 'session_join_request_decide_v1',
+    'session_move_booking_v1', 'session_place_settle_v1', 'session_room_hire_invoice_v1',
+    'session_subscriptions_bill_due', 'session_withdrawal_settle_v1', 'settle_invoices', 'settle_invoices_v1',
+    'stuck_decisions_settle_v1', 'take_invoice_payment_v1', 'unallocate_bank_line_v1', 'unmatch_bank_line_in_v1',
+    'withdraw_goods_proof_v1',
+  },
   // a request noted, extended or answered
   'rightsRequests': {
     'complete_rights_request', 'extend_rights_request', 'record_rights_request', 'rights_requests',

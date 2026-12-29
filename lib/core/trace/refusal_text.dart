@@ -147,6 +147,9 @@ enum KnownRefusal {
 
   /// #4456 -- DKG31: a request id sent again by someone other than the person who sent it first; nothing happened.
   requestOfAnother,
+
+  /// DKU25: a further VAT number of a customer that names no country, or the country of the first number.
+  vatNumberCountry,
 }
 
 /// Substrings of server refusals that mean "you may not".
@@ -243,6 +246,7 @@ const Map<String, KnownRefusal> _codedRefusals = {
   DkCode.dkw01: KnownRefusal.choiceInUse,
   // #4456 — a request id answers only the person who sent it.
   DkCode.dkg31: KnownRefusal.requestOfAnother,
+  DkCode.dku25: KnownRefusal.vatNumberCountry,
 };
 
 /// #3811 — the server's refusal code and its DETAIL, for a screen that reads
@@ -316,21 +320,30 @@ String? knownRefusalText(AppLocalizations l10n, Object error, {bool filming = fa
         l10n.refusalMoneyLocaleLocked,
       KnownRefusal.vatRateVersioned =>
         l10n.refusalVatRateVersioned,
-      KnownRefusal.recordsJoin => _recordsJoinText(l10n, error),
       KnownRefusal.retentionKept =>
         l10n.retentionResetRefused(l10n.retentionKeptReview),
       KnownRefusal.privacySelfServiceOff => l10n.privacySelfServiceOff,
       KnownRefusal.creditNoteNothingToRefund => l10n.refusalNothingToRefund,
       KnownRefusal.creditAwaitsApproval => l10n.refusalCreditAwaitsApproval,
       KnownRefusal.einvoiceAccountTaken => l10n.refusalEinvoiceAccountTaken,
+      final KnownRefusal other =>
+        _detailedRefusalText(l10n, other, error) ??
+            _newBusinessRefusalText(l10n, other) ??
+            _depositRefusalText(l10n, other) ??
+            _counterRefusalText(l10n, other),
+      null => null,
+    };
+
+/// The sentence of a refusal whose words depend on the detail the server gives with it in [error], or null for any other.
+String? _detailedRefusalText(AppLocalizations l10n, KnownRefusal refusal, Object error) => switch (refusal) {
+      KnownRefusal.recordsJoin => _recordsJoinText(l10n, error),
+      KnownRefusal.vatNumberCountry => _vatNumberText(l10n, error),
       // Without the number there is nothing to undo by name: the caller keeps its own words.
       KnownRefusal.creditAlreadyUsed => switch (_invoiceNumberIn(error)) {
         final number? => l10n.refusalCreditAlreadyUsed(number),
         null => null,
       },
-      final KnownRefusal other =>
-        _newBusinessRefusalText(l10n, other) ?? _depositRefusalText(l10n, other) ?? _counterRefusalText(l10n, other),
-      null => null,
+      _ => null,
     };
 
 /// Why a business is not created, or null for any other refusal.
@@ -381,6 +394,10 @@ String? _counterRefusalText(AppLocalizations l10n, KnownRefusal refusal) => swit
       KnownRefusal.requestOfAnother => l10n.refusalRequestOfAnother,
       _ => _tillInvoiceRefusalText(l10n, refusal),
     };
+
+/// Why a further VAT number of a customer is not kept: it names no country, or the country of the first number.
+String _vatNumberText(AppLocalizations l10n, Object error) =>
+    serverErrorDetails(error) == 'first' ? l10n.refusalVatNumberFirst : l10n.refusalVatNumberCountry;
 
 /// Why two records are not joined or separated. Where somebody else can do it, it says who: for the person's own record, and
 /// for details they are not shown.

@@ -183,7 +183,7 @@
   "@searchWordsFunctionCustomerQuotes": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Customer quotes\"; words a person would type, not a translation"
   },
-  "searchWordsFunctionSalesOrders": "order confirmation",
+  "searchWordsFunctionSalesOrders": "order confirmation, goods abroad, sale without VAT, EU sale, proof of transport, waybill",
   "@searchWordsFunctionSalesOrders": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the function \"Sales orders\"; words a person would type, not a translation"
   },

@@ -29,6 +29,7 @@
   "recordJoinKindRemoteInvitations": "{n, plural, one{die offene Einladung an ein Unternehmen auf einem anderen Server} other{{n} offene Einladungen an Unternehmen auf anderen Servern}}",
   "recordJoinKindAddresses": "{n, plural, one{1 weitere Adresse} other{{n} weitere Adressen}}",
   "recordJoinKindItemCodes": "{n, plural, one{1 Artikelnummer} other{{n} Artikelnummern}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{1 USt-IdNr.} other{{n} USt-IdNrn.}}",
   "recordJoinKindOther": "{n, plural, one{1 weitere Angabe} other{{n} weitere Angaben}}",
   "recordJoinMoves": "{n, plural, one{{what} wechselt.} other{{what} wechseln.}}",
   "recordJoinMovesNothing": "Es muss nichts wechseln.",

@@ -28,7 +28,9 @@ Vuole sapere, prima di affidarsi, quali fatture DesKilo emette da sé e quali co
 | Una postazione, un ufficio o una sala, qualunque sia il cliente, anche all'estero | Emesse con la Sua IVA: il luogo della prestazione è l'edificio | — |
 | Lavori su un edificio o terreno all'estero, per un'impresa | Emesse senza IVA, dopo che ha confermato che il cliente la deve lì | I clienti privati e una registrazione IVA all'estero, con il Suo commercialista |
 | Uno spazio in un altro paese | Prenotazioni, estratti e pagamenti | Le fatture, con il Suo commercialista |
-| Inversione contabile, esportazione, acquirente esente | Registrato sul membro | Le fatture, con il Suo commercialista |
+| Merce venduta a un cliente all’estero, da un’impresa in Francia o in Germania | Fatturata senza IVA quando [tutte le condizioni](help:user.money.goods-abroad) sono soddisfatte | I casi rifiutati, con il Suo commercialista |
+| Un servizio generico a un'impresa di un altro Paese UE | Emesso senza IVA (inversione contabile), una volta che la sua partita IVA è risultata valida | La fattura senza quella verifica, con il Suo commercialista |
+| Acquirente esente | Registrato sul membro | Le fatture, con il Suo commercialista |
 | Fattura elettronica | Il file EN 16931, inviato alla piattaforma che configura | La scelta della piattaforma e ciò che il sistema nazionale Le chiede |
 | Contabilità | Esportazioni ricostruite da fatture e pagamenti | Il libro mastro, la chiusura e i conti |
 | Dichiarazione IVA | Gli importi, calcolati da fatture e pagamenti | La presentazione all'amministrazione fiscale |
@@ -385,7 +387,7 @@ Prima di applicare l'inversione contabile a un servizio generico per un'impresa 
 
 **Destinatari:** Proprietario
 
-Ogni mese in cui applica l'inversione contabile a servizi per imprese di altri Paesi UE, l'amministrazione si aspetta il loro elenco: gli elenchi Intrastat servizi in Italia, la DES in Francia, la Zusammenfassende Meldung in Germania.
+Ogni mese in cui applica l'inversione contabile a servizi per imprese di altri Paesi UE, o vende loro merce senza IVA, l'amministrazione si aspetta il loro elenco: gli elenchi Intrastat in Italia, la Zusammenfassende Meldung in Germania; in Francia la DES per i servizi e un elenco a parte per la merce.
 
 **Passaggi**
 
@@ -395,9 +397,9 @@ Ogni mese in cui applica l'inversione contabile a servizi per imprese di altri P
 
 **Da sapere**
 
-- L'elenco somma, per mese e per partita IVA del cliente, ciò che le Sue fatture emesse hanno messo in inversione contabile; una postazione con la Sua IVA non compare mai.
+- L'elenco somma, per mese e per partita IVA del cliente, ciò che le Sue fatture emesse hanno messo in inversione contabile e, su una riga a parte, la merce venduta senza IVA in altri Paesi UE; una postazione con la Sua IVA non compare mai.
 - Finché un elenco è dovuto, la **Fatturazione** mostra un avviso: **È dovuto un elenco riepilogativo per** il mese.
-- Il file ha colonne fisse: periodo, paese, partita IVA, cliente, importo, documenti.
+- Il file ha colonne fisse: periodo, paese, partita IVA, cliente, importo, documenti, merce o servizi.
 - Richiede la funzione **Elenchi riepilogativi (Intrastat servizi)**.
 
 **Vedi anche:** [Verifica della partita IVA (VIES)](#verifica-della-partita-iva-vies) · [Inversione contabile per imprese UE](#inversione-contabile-per-imprese-ue)
@@ -1174,7 +1176,7 @@ Fattura un mese a un membro.
 - Un mese si può fatturare una sola volta per membro e un mese ancora in corso Le segnala che le posizioni potrebbero cambiare.
 - Può scegliere chi se n'è andato per i mesi in cui era membro. I mesi successivi non si fatturano qui: gli scriva una [fattura per beni o servizi](help:user.money.invoices.standalone).
 - Se manca un dato obbligatorio, **Completi questi dati prima dell'emissione** lo elenca (indirizzo, partita IVA, fondamento dell'esenzione, aliquota IVA; anche il Paese dello spazio, che deve essere uno Stato membro dell'Unione europea, il Regno Unito, la Svizzera o il Canada).
-- In questa versione l'emissione nell'app è disponibile per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture all'esportazione o a un acquirente esente, e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).
+- In questa versione l'emissione nell'app è disponibile per gli spazi negli Stati membri dell'Unione europea, nel Regno Unito, in Svizzera e in Canada, anche per clienti all'estero: una postazione, un ufficio o una sala porta la Sua IVA ovunque viva il cliente. Le fatture a un acquirente esente, quelle di merce per l'estero che non soddisfa [tutte le condizioni](help:user.money.goods-abroad), e un'inversione contabile senza verifica VIES valida, si emettono fuori dall'app con il Suo commercialista, e un servizio generico a un cliente estero richiede prima la sua qualità (professionista o consumatore).
 - Una fattura emessa è firmata e immutabile.
 
 **Vedi anche:** [L'assistente di chiusura mensile](help:user.invoicing.wizard)

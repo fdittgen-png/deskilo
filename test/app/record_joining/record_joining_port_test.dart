@@ -44,7 +44,12 @@ void main() {
       ...RegExp('[a-z_]+').allMatches(RegExp(r"v_key in array array\[([^\]]+)\]").firstMatch(sql)![1]!).map((m) => m[0]!),
     };
     expect(recordJoinReasonWords.keys.toSet(), reasons);
-    expect(recordJoinKinds, found(rows, r"'moves', '([a-z_]+)'"));
+    // a table that came later brings its row with it
+    final later = [
+      for (final f in Directory('supabase/migrations').listSync().whereType<File>())
+        if (f.path.endsWith('_goods_free_of_vat.sql')) f.readAsStringSync(),
+    ].single;
+    expect(recordJoinKinds, {...found(rows, r"'moves', '([a-z_]+)'"), ...found(later, r"'member_id', 'moves', '([a-z_]+)'")});
   });
 
   test('the answer of the server is read, and what the reader does not see stays unsaid', () {

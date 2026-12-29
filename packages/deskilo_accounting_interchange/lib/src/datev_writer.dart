@@ -231,7 +231,7 @@ class DatevWriter {
     // DATEV dialect would turn them into apostrophes. The id is a uuid.
     if (detail.voucherLinks) fields[19] = '"BEDI ""${invoice.id}"""';
     final vatId = invoice.buyerParty?.vatId ?? '';
-    if (invoice.isReverseCharged && vatId.isNotEmpty) {
+    if ((invoice.isReverseCharged || invoice.sellsGoodsInsideUnion) && vatId.isNotEmpty) {
       fields[39] = _quoted(vatId.replaceAll(' ', ''));
     }
   }

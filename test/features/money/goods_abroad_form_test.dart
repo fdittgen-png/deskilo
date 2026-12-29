@@ -223,12 +223,12 @@ void main() {
     expect(_key('goods-abroad-customer-country'), findsNothing);
   });
 
-  testWidgets('goods for a customer abroad cannot be invoiced: the form says it as the page does, and saves the draft', (tester) async {
+  testWidgets('goods for a customer abroad: the form says that saving tells their VAT, promises nothing, and saves the draft', (tester) async {
     final bench = _Bench(country: 'DE');
     await bench.open(tester, _newQuote);
     await _sellMugs(tester);
-    expect(find.text('These goods cannot be invoiced yet'), findsOneWidget);
-    expect(find.textContaining('only to customers at home'), findsOneWidget);
+    expect(_key('goods-abroad-when-saved'), findsOneWidget);
+    expect(find.textContaining('Without VAT:'), findsNothing);
     await _press(tester, 'quote-save-draft');
     expect(await bench.quotes, 1);
   });
@@ -242,7 +242,13 @@ void main() {
     await _press(tester, 'quote-save-draft');
     expect(await bench.quotes, 1);
     bench.answers.before = (_) async {};
+    // the business's own country and postal code decide too, so they are read again with the rest
+    var reads = 0;
+    ProviderScope.containerOf(tester.element(_key('goods-abroad-retry').first)).listen(myWorkspacesProvider, (_, next) {
+      if (next.isLoading) reads++;
+    });
     await _press(tester, 'goods-abroad-retry');
+    expect(reads, greaterThan(0));
     expect(_key('goods-abroad-unread'), findsNothing);
     expect(_key('goods-abroad-customer-country'), findsOneWidget);
   });

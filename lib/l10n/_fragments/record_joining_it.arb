@@ -29,6 +29,7 @@
   "recordJoinKindRemoteInvitations": "{n, plural, one{l’invito aperto a un’azienda su un altro server} other{{n} inviti aperti ad aziende su altri server}}",
   "recordJoinKindAddresses": "{n, plural, one{1 altro indirizzo} other{{n} altri indirizzi}}",
   "recordJoinKindItemCodes": "{n, plural, one{1 codice articolo} other{{n} codici articolo}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{1 partita IVA} other{{n} partite IVA}}",
   "recordJoinKindOther": "{n, plural, one{1 altro elemento} other{{n} altri elementi}}",
   "recordJoinMoves": "{n, plural, one{Passa alla scheda che resta: {what}.} other{Passano alla scheda che resta: {what}.}}",
   "recordJoinMovesNothing": "Non c’è nulla da trasferire.",

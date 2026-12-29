@@ -130,6 +130,15 @@ void main() {
       expect(words(DkCode.dku24), englishL10n.recordsJoinUsed);
     });
 
+    test('a further VAT number of a customer that is not kept says why (DKU25)', () {
+      PostgrestException refused(String detail) => PostgrestException(message: 'refused', code: DkCode.dku25, details: detail);
+      for (final locale in AppLocalizations.supportedLocales) {
+        final l10n = lookupAppLocalizations(locale);
+        expect(knownRefusalText(l10n, refused('country')), l10n.refusalVatNumberCountry);
+        expect(knownRefusalText(l10n, refused('first')), l10n.refusalVatNumberFirst);
+      }
+    });
+
     test('records still under retention: nothing was deleted (#2571, DKE01)', () {
       final kept = _pg('retention: the books of this space are kept until 2036-12-31', code: DkCode.dke01);
       expect(knownRefusalOf(kept), KnownRefusal.retentionKept);

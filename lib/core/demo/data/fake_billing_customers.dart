@@ -12,6 +12,7 @@ import 'demo_orders_domain.dart';
 import 'demo_preferred_on_move.dart';
 import 'fake_billing_access.dart';
 import 'fake_customer_order_seams.dart' show DemoOneTimeCustomers;
+import 'fake_customer_vat_numbers.dart';
 import 'fake_member_terms.dart' show DemoStanding;
 import 'fake_sales_policies.dart';
 
@@ -59,6 +60,22 @@ class FakeBillingCustomerRepository implements BillingCustomerRepository, DemoOn
     isCustomer: groups.isCustomer,
     requireCustomers: groups.requireCustomers,
   );
+
+  /// The VAT numbers these customers have in other countries.
+  @override
+  late final FakeCustomerVatNumberRepository vatNumbers = FakeCustomerVatNumberRepository(
+    mayManage: () => mayManage(),
+    isCustomer: (workspaceId, subjectId) => of(workspaceId).any((p) => p.subjectId == subjectId),
+    recordOf: (workspaceId, subjectId) {
+      final record = of(workspaceId).where((p) => p.subjectId == subjectId).firstOrNull?.draft;
+      return record == null
+          ? personOf(workspaceId, subjectId)
+          : (vatId: record.vatId, country: record.countryCode);
+    },
+  );
+
+  /// The VAT number and the country a person keeps in their own profile; unset (the widget tests), none.
+  CustomerVatId Function(String workspaceId, String subjectId) personOf = (_, _) => (vatId: '', country: '');
 
   /// Whether these customers and their groups allow partial deliveries.
   @override
@@ -781,6 +798,10 @@ class FakeCustomerAddressRepository implements CustomerAddressRepository {
 
   /// The country of the address [id], '' while it says none or is gone.
   String countryOf(String workspaceId, String id) => _of(workspaceId)[id]?.draft.countryCode ?? '';
+
+  /// The town and the postal code of the address [id], '' while it says none or is gone.
+  ({String town, String postal}) placeOf(String workspaceId, String id) =>
+      (town: _of(workspaceId)[id]?.draft.city ?? '', postal: _of(workspaceId)[id]?.draft.postalCode ?? '');
 
   /// Gives the address [id] the country [code] it lacks, at its next revision; a country that stands is kept.
   void giveCountry(String workspaceId, String id, String code) {

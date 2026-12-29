@@ -177,6 +177,8 @@
   "user.money.quotes": "Angebote",
   "user.money.quotes.deposit": "Anzahlung auf ein Angebot",
   "user.money.orders": "Kundenaufträge",
+  "user.money.goods-abroad": "Ware für ein anderes Land, ohne Umsatzsteuer",
+  "user.money.goods-proofs": "Die Papiere, die den Transport nachweisen",
   "user.money.delivery-charges": "Lieferkosten",
   "user.money.customer-codes": "Codes der Kunden",
   "user.money.orders.linked": "Bestellungen mit verbundenen Betrieben",

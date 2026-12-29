@@ -48,6 +48,7 @@ import 'package:deskilo/features/money/providers/customer_rentals_providers.dart
 import 'package:deskilo/features/money/providers/einvoice_arrival_providers.dart';
 import 'package:deskilo/features/money/providers/einvoice_inbox_providers.dart';
 import 'package:deskilo/features/money/providers/finance_overview_provider.dart';
+import 'package:deskilo/features/money/providers/goods_proof_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
 import 'package:deskilo/features/money/providers/purchase_approval_provider.dart';
 import 'package:deskilo/features/money/providers/rental_charge_providers.dart';
@@ -496,6 +497,30 @@ final _fixtures = <String, _Fixture>{
               // The filed one is the oldest: its age is not a wait.
               createdAt: status == 'filed' ? _since(9) : _since(i),
             ),
+        ],
+      ),
+    ],
+  ),
+  'goodsProofs': _Fixture(
+    _Shape.count,
+    aged: false,
+    (n) => [
+      ...standardTestOverrides(
+        workspace: FakeWorkspaceRepository.withWorkspace(),
+      ),
+      invoicesProvider.overrideWith((ref) async => [Invoice.fromRow({
+        'id': 'free-0', 'workspace_id': 'ws-1', 'member_id': 'c-1', 'issuer_member_id': 'm-1', 'number': 'F-0', 'issued_at': '2026-01-20T09:00:00Z',
+        'period': '2026-01', 'title': 'Goods', 'total_cents': 3000, 'currency': 'EUR', 'member_name': 'Hafen GmbH', 'member_address': '',
+        'workspace_name': 'Atelier', 'workspace_address': '', 'issuer_name': 'Ada', 'signature': '',
+        'lines': [
+          {'label': 'Mugs', 'amount_cents': 3000, 'commercial': {'schema_version': 1, 'version': 1, 'supply': 'goods', 'line_id': 'l-1', 'tax_facts': {
+            'free_of_vat': {'kind': 'union', 'from': 'FR', 'to': 'DE', 'sender': 'business', 'delivered_on': '2026-01-20'}}}},
+        ],
+      })]),
+      goodsProofsMissingProvider.overrideWith(
+        (ref, id) async => [
+          for (var i = 0; i < n; i++)
+            (invoiceId: 'invoice-$i', number: 'F-$i', customer: 'Hafen GmbH', day: DateTime.utc(2026, 2, 10), due: true),
         ],
       ),
     ],

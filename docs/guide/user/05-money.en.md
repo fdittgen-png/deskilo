@@ -1717,7 +1717,7 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 
 **Goods for a customer at home that go to or from another country.** Somebody has to say that the VAT of your own country is right. Save the document, choose **Confirm the home VAT** on its page, and say who sends the goods and why the home VAT is right. Whoever may issue invoices can confirm it; when in doubt, ask your tax adviser first. The name, the day and the reason then stand on the quote, the order and the invoice, for those who issue invoices or see the finances. The customer's print and the e-invoice do not show them. If the goods later go another way, you are asked again.
 
-**Goods for a customer abroad.** DesKilo invoices goods only to customers at home for now. The same holds for a customer at home whose **VAT treatment** is not that of a customer at home: if it was set by mistake, correct it in the customer's record. Otherwise keep the quote or the order as a draft and write the invoice for the goods outside DesKilo, with your accountant. Services for the same customer can go on a document of their own, without the goods.
+**Goods for a customer abroad.** A business in France or Germany invoices them without VAT when every condition is met; the notice in the form names each one that is missing. [Goods for another country, without VAT](help:user.money.goods-abroad) explains the conditions, and what is still refused. A customer at home whose **VAT treatment** is not that of a customer at home stays refused: if it was set by mistake, correct it in the customer's record.
 
 **A line that goes elsewhere, the carrier and its code.** In a document that is delivered, each goods line may name another of the customer's addresses under **Delivery address of this line**; a line that names none goes with the document. One delivery goes to one address, so the delivery sheet groups the lines by address and records a delivery for each. A delivery keeps the address it went to, also when the customer's record changes later. Once the goods have left, **Carrier and tracking code** on the delivery takes the carrier's name and the code to follow it by, which you can change or empty later; the history of the order shows it. The delivery note prints the address, the carrier and the code.
 
@@ -1728,6 +1728,71 @@ An order is no invoice: nothing is owed, booked or paid by it, and it takes no i
 **When the rest never comes.** A confirmed order of which a part was delivered can be closed: open it and choose **Close the rest** under **More**, with the reason. The order then reads **Closed · 6 of 8 delivered**, leaves **Remaining to deliver**, and its invoice takes what was delivered. Before you confirm, the app shows the total of the order now and after closing. Delivery charges keep the amount agreed and are shared again among the goods that were delivered. An order that already has an invoice keeps its rest. When the customer paid more in advance than the delivered goods come to, the app names the difference: pay it back first.
 
 **The order confirmation.** A confirmed order has its document: under **Order confirmation** choose **View** to see it, save it or share it, as with a quote. It carries the order's number, the day it was taken and the day it is wanted by, your customer's own reference, the quote it came from, the lines with what they come to as they were confirmed, the VAT per rate and the payment terms the order names. It is no invoice and carries no invoice number. When the letter standard is on, your customer's address sits in the envelope window. Where a price is below the list price, the list price stands beside it, with the percentage taken off when there is one. When there is a discount on the order, it is printed under the order's dates. The confirmation also names what your customer calls an article: see [Customers' own codes](help:user.money.customer-codes).
+
+<!-- anchor: user.money.goods-abroad -->
+### Goods for another country, without VAT
+
+**Audience:** Administrator · Owner
+
+You sell goods to a customer in another country and want an invoice without VAT, with everything the tax office asks for. This holds for businesses in France and in Germany. VAT is the tax on what you sell; "without VAT" means that you charge none, because the goods are taxed where they arrive.
+
+**When a sale is without VAT**
+
+- **To another country of the European Union.** The goods leave your country for that one. The customer is a business and has a valid VAT number of another EU country than yours. A VAT number is the number a tax office gives a business for this tax; it begins with the letters of its country.
+- **Out of the European Union.** You send the goods yourself, or with a carrier you ordered.
+
+DesKilo takes the VAT away only when every one of these facts is there. It takes nothing for granted, and it names what is missing.
+
+**Steps**
+
+1. Write a quote or an order for the customer, with the goods and the delivery address. The addresses need a country and a complete postal code.
+2. Under **Who sends the goods**, choose **We send them ourselves**, **A carrier we ordered**, **A carrier the customer ordered** or **The customer takes them there**.
+3. Do what the notice asks for. **Check the VAT number** asks the checking service of the European Union.
+4. When the notice says **These goods can be invoiced** and that they are without VAT, send the quote or confirm the order.
+5. Make the invoice from the quote or the order. The VAT number is checked again for the day of the invoice. If the service does not answer, the invoice waits: try again later.
+
+**Example.** You sell 100 mugs at €9.50 to a company in Hamburg, and a carrier you ordered brings them there; your business is in France. With 20 % VAT the invoice would be €1,140.00. Without VAT it is €950.00. The Demo shows this sale in Atelier du Marché.
+
+**Good to know**
+
+- **What the invoice says.** It charges no VAT and says why. For a sale inside the Union it also carries your VAT number and the customer's. The sale goes into your VAT return and into the list of sales to other EU countries.
+- **Several VAT numbers.** A customer registered in more than one country has them all in its record, under **VAT numbers in other countries**. A quote or an order takes the number of the country the goods go to. **VAT number of the customer** in the form lets you choose another one.
+- **What is still refused.** Goods for a private person in another EU country; goods that leave the Union and are collected by the customer or its carrier; a deposit for goods that go abroad; places with VAT rules of their own, such as some islands; goods that go to a third country, not the customer's; and an invoice for such goods written without a quote or an order. Businesses in other countries than France and Germany cannot invoice goods to a customer abroad here yet.
+- **The French sales report.** DesKilo cannot write the file **France e-reporting (B2C, international, payments)** yet for a month with an invoice for goods sold abroad; it names that invoice. The invoice is right and needs no correction: report that month with your accountant.
+- **What you can do then.** Keep the quote or the order as a draft and write the invoice for the goods outside DesKilo, with your accountant. Services for the same customer can go on a document of their own. Instead of a deposit, invoice the goods whole once they are delivered.
+- **You stay responsible.** DesKilo checks the facts it knows; it does not replace advice. When in doubt, your tax adviser decides. Let them also look at the accounting export of these sales before you rely on it.
+
+**See also:** [Sales orders](help:user.money.orders) · [The papers that prove the transport](help:user.money.goods-proofs)
+
+<!-- anchor: user.money.goods-proofs -->
+### The papers that prove the transport
+
+**Audience:** Administrator · Owner
+
+You invoiced goods without VAT and have to be able to show that they really left. Without that proof the tax office can ask you for the VAT later. DesKilo tells you which papers are missing and writes down what each one says.
+
+**Steps**
+
+1. Open the invoice. **Proof of transport** shows each country the goods went to, what is missing and the day to have it by.
+2. Tap **Add a paper**. Choose the kind, and enter who issued it, its number and its date.
+3. Keep the paper itself with your business's records: DesKilo keeps only what it says.
+4. **Invoices without all transport papers** lists every invoice that still lacks one. **What needs you** counts them and leads there.
+
+**Which papers**
+
+- **Inside the European Union:** two papers that agree and come from two issuers who are independent of you, of the customer and of each other, for example the transport document and the payment of the transport. If the customer sends the goods or ordered the carrier, its written statement is needed too. Have them by the 10th of the month after the delivery.
+- **A seller in Germany** can use the customer's confirmation of arrival instead: it is enough alone.
+- **Out of the European Union:** the electronic exit certificate, which customs gives when the goods leave the Union, or another paper your authority accepts.
+
+**Example.** For the 100 mugs sent to Hamburg, the carrier's transport document is recorded. The second paper is missing, so the invoice stands in the list. Once the payment of the transport is recorded, it is gone from there.
+
+**Good to know**
+
+- A missing paper does not change the invoice by itself. What it means for your VAT is for you and your tax adviser to decide.
+- A recorded paper cannot be changed. **Withdraw** it with a reason and add the right one; the withdrawn one stays readable.
+- Whoever may issue invoices records papers; whoever sees the finances can read them. An invoice that is cancelled or credited in full needs none.
+
+**See also:** [Goods for another country, without VAT](help:user.money.goods-abroad) · [What needs you](help:user.collaborate.attention)
 
 <!-- anchor: user.money.delivery-charges -->
 ### Delivery charges
@@ -2325,7 +2390,7 @@ The **Basket** lists what the customer buys, in the order rung up; empty, it say
 <!-- anchor: user.money.till.keys -->
 #### Quick keys
 
-Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings. A till whose keys are laid out shows the keys its layout places; the chips appear on a till without a layout.
+Every item sold at the counter is a key, in the colour its item group gives it. Where items have a till category, chips above the keys show one category at a time; **All** shows every key. A scanner types into **Scan a code**: a scanned code rings up its item as a tap does, and scanning it again adds one more. A code that names nothing, or an item that is not a key, is refused in words. On a phone or a tablet, the camera button beside the field (**Scan with the camera**) reads codes the same way and stays open for the next one; what the till makes of each code is said under the camera. If the camera cannot start, allow camera access for DesKilo in the device's settings. A till whose keys are laid out shows the keys its layout places; the chips appear on a till without a layout. On a phone, a control whose place is too small, such as **Numeric keypad** or **Calculator**, is one key: tap it and it opens in full size.
 
 **When there is nothing to sell yet.** A till without an item on sale says **Nothing to sell yet**, and a category without one says so in its place. **Choose items** opens the list of the items that are kept in stock and have a price: a tick puts an item on sale at the till, taking the tick away takes it off sale, and nothing changes that you did not tick or untick yourself. After **Save** the keys stand on the till at once, and the sale you had begun stays. **New item** makes an item and comes back to the till. An item with sizes or colours is not sold at the till but with an invoice. The till's layout stays as it is: an item without a key on it is under **All items**. Choosing items needs the right to manage the stock; without it the till says whom to ask.
 
@@ -2339,7 +2404,7 @@ To sell it **By price**, tap that choice and type the **Amount asked**, for exam
 <!-- anchor: user.money.till.pay -->
 #### Take cash
 
-**Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card.
+**Take cash** asks the **Cash given**; the notes offered are worked out from the currency, and **Exact amount** takes the total. Less than the total is refused before anything is sent. The till then says the change due, and **Next customer** starts a clean basket. Where card payments are set up, **Take card** pays the same basket by card. On a phone the total, its tax and both keys stay in sight at the bottom, whatever you scroll; only a layout that is whole on the screen keeps them where it placed them.
 
 <!-- anchor: user.money.till.invoice -->
 ### Pay an invoice

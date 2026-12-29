@@ -13,6 +13,7 @@ begin
     delete from public.member_notes where from_member_id = v_id;
     delete from public.workspace_whatsapp_group_marks where member_id = v_id;
     perform public.customer_addresses_erase(p_workspace, v_id);
+    perform public.customer_vat_numbers_erase(p_workspace, v_id);
     perform public.take_on_values_erase(p_workspace, v_id);
     perform public.member_absences_erase(p_workspace, v_id);
     perform public.client_records_erase(p_workspace, v_id);

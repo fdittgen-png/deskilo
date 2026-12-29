@@ -177,6 +177,8 @@
   "user.money.quotes": "Devis",
   "user.money.quotes.deposit": "Un acompte sur un devis",
   "user.money.orders": "Commandes clients",
+  "user.money.goods-abroad": "Marchandise pour un autre pays, sans TVA",
+  "user.money.goods-proofs": "Les documents qui prouvent le transport",
   "user.money.delivery-charges": "Frais de livraison",
   "user.money.customer-codes": "Codes des clients",
   "user.money.orders.linked": "Commandes avec des entreprises liées",

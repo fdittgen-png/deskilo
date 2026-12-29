@@ -419,6 +419,8 @@ const _rentalParts = {'rentals'};
 String _unreadTitle(AppLocalizations l10n, String part) =>
     _rentalParts.contains(part)
         ? l10n.attentionRentalsUnread
+        : part == 'goodsProofs'
+        ? l10n.attentionGoodsProofsUnread
         : _moneyParts.contains(part)
         ? l10n.attentionUnreadMoney(part)
         : _workParts.contains(part)
@@ -442,6 +444,7 @@ String _invoicingTodoTitle(AppLocalizations l10n, Attention item) =>
       'keepOriginals' => l10n.attentionKeepOriginals(item.count),
       'creditNotes' => l10n.attentionIssueCreditNotes(item.count),
       'invoiceRentals' => l10n.attentionInvoiceRentals(item.count),
+      'goodsProofs' => l10n.attentionGoodsProofs(item.count),
       // A kind this build does not word still names where it is done.
       _ => l10n.featureInvoicing,
     };

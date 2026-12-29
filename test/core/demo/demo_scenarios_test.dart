@@ -2376,7 +2376,7 @@ final Map<WorkspaceFeature, _Scenario> _scenarios = {
     (w) async {
       final quotes = w.house(DemoSpaceKey.home).stores.customerQuotes;
       final draft = (await quotes.quotes(demoFirstSpaceId)).firstWhere(
-        (q) => q.status == QuoteStatus.draft,
+        (q) => q.status == QuoteStatus.draft && q.subjectId == 'demo-customer-weiss',
       );
       final rev = draft.draft!;
       final sent = await quotes.send(

@@ -13,6 +13,7 @@
 // order's six mugs leave the store on the Thursday of its week, two are left
 // to deliver (seedDemoOrderDelivery).
 // Atelier Lumi ordered more coffee today than the store has and expects: that order says what it still needs.
+// Nordlicht GmbH in Germany bought mugs: delivered and invoiced without VAT (seed/demo_goods_abroad_seed.dart).
 import '../../features/money/providers/charge_code_providers.dart' show InMemoryChargeCodes;
 import '../time/calendar_days.dart';
 import 'data/demo_customer_item_codes.dart' show DemoCustomerCodeStore;
@@ -33,6 +34,7 @@ import 'demo_spaces.dart';
 import 'seed/demo_customer_code_seed.dart';
 import 'seed/demo_customer_quote_seed.dart' show demoQuoteWithOrder;
 import 'seed/demo_freelancer_seed.dart' show seedFreelancerOrder;
+import 'seed/demo_goods_abroad_seed.dart' show seedDemoGoodsAbroadOrder;
 import 'seed/demo_order_deposit_seed.dart';
 import 'seed/demo_shared_order_seed.dart' show seedDemoSharedDelivery;
 
@@ -89,6 +91,7 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
         goodsDelivered: () => money.standaloneInvoiceCommands.goodsOnDelivery(),
         businessMode: () => customers.handoverMode(),
         addressesOf: customers.documentAddresses,
+        vatIdsOf: customers.vatNumbers.all,
       );
       quotes.handover = handover;
       orders.handoverOfQuote = quotes.handoverOf;
@@ -106,16 +109,16 @@ FakeCustomerOrderRepository demoCustomerOrders(DemoFixture fixture, DemoSpaceKey
       _seedTelephoneOrders(orders, key.id, handover, monday: _mondayOf(now), today: today);
       final accepted = quotes.seededId(key.id, demoQuoteWithOrder);
       orders.seedConfirmedFromQuote(key.id, accepted, on: addCalendarDays(today, -7));
-      return seedPaidDeposit(orders, key.id, now)
-        ..seedConfirmed(
-          key.id,
-          subjectId: 'demo-customer-lumi',
-          lines: [_beansOrdered],
-          orderedOn: today,
-          extras: (requestedOn: addCalendarDays(today, 2), buyerReference: '', notes: ''),
-        )
-        // last: a seeded order must not ask the space's settings, which a screen closed by now may have read
-        ..handover = handover;
+      seedPaidDeposit(orders, key.id, now).seedConfirmed(
+        key.id,
+        subjectId: 'demo-customer-lumi',
+        lines: [_beansOrdered],
+        orderedOn: today,
+        extras: (requestedOn: addCalendarDays(today, 2), buyerReference: '', notes: ''),
+      );
+      seedDemoGoodsAbroadOrder(orders, handover, now);
+      // last: a seeded order must not ask the space's settings, which a screen closed by now may have read
+      return orders..handover = handover;
     });
 
 /// The goods [key]'s space still owes its customers: what is left to deliver of each goods line of its confirmed and

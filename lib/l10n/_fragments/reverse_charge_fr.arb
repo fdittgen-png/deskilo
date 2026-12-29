@@ -8,7 +8,11 @@
   "@reverseChargeSubtitle": {
     "description": "#895 reverse charge: reverseChargeSubtitle"
   },
-  "invoiceGapMissingBuyerVatId": "Le numéro de TVA du client manque — une facture en autoliquidation doit le porter.",
+  "invoiceGapMissingUnionDelivery": "Le jour de la livraison ou le pays où sont allées les marchandises manque — une vente sans TVA à une entreprise d’un autre pays de l’UE doit indiquer les deux.",
+  "@invoiceGapMissingUnionDelivery": {
+    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
+  },
+  "invoiceGapMissingBuyerVatId": "Le numéro de TVA du client manque — sans lui, cette facture ne peut pas être sans TVA.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   }

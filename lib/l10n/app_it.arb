@@ -1041,6 +1041,8 @@
   "@attentionFileVatReturns": {
     "description": "What needs you: the line for VAT returns saved and not filed"
   },
+  "attentionGoodsProofs": "{count, plural, one{Completare i documenti di trasporto di {count} fattura} other{Completare i documenti di trasporto di {count} fatture}}",
+  "attentionGoodsProofsUnread": "Non è stato possibile leggere le fatture senza tutti i documenti di trasporto",
   "attentionInvoiceRentals": "{count, plural, one{Fatturare gli affitti di {count} cliente} other{Fatturare gli affitti di {count} clienti}}",
   "attentionIssue": "{count, plural, one{Fatturare il mese a 1 membro} other{Fatturare il mese a {count} membri}}",
   "@attentionIssue": {
@@ -7373,6 +7375,48 @@
   "customerSupplierPickTitle": "Quale fornitore è questo cliente?",
   "customerSupplierQuestion": "Questo cliente è anche uno dei suoi fornitori?",
   "customerSupplierSuggested": "Stesso nome del cliente",
+  "customerVatNumberAdd": "Nuova partita IVA",
+  "@customerVatNumberAdd": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
+  "customerVatNumberHint": "Inizia con le due lettere del suo Paese, per esempio DE123456789. Sostituisce il numero che il cliente ha già in quel Paese.",
+  "@customerVatNumberHint": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
+  "customerVatNumberRemove": "Rimuovi",
+  "@customerVatNumberRemove": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
+  "customerVatNumberRemoveFailed": "La partita IVA non è stata rimossa. Riprovi.",
+  "@customerVatNumberRemoveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
+  "customerVatNumberRemoveText": "Le fatture già emesse mantengono questo numero. I preventivi e gli ordini aperti prendono un altro numero del cliente.",
+  "@customerVatNumberRemoveText": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
+  "customerVatNumberRemoveTitle": "Rimuovere {number}?",
+  "@customerVatNumberRemoveTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the VAT number as it is recorded, a reference"
+      }
+    }
+  },
+  "customerVatNumberSaveFailed": "La partita IVA non è stata salvata. Riprovi.",
+  "@customerVatNumberSaveFailed": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
+  "customerVatNumbersNone": "Ancora nessuna partita IVA di un altro Paese.",
+  "@customerVatNumbersNone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
+  "customerVatNumbersTitle": "Partite IVA di altri Paesi",
+  "@customerVatNumbersTitle": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
   "customerWithoutName": "Cliente senza nome",
   "dashboardTrendDown": "In calo",
   "dashboardTrendFlat": "Invariato",
@@ -8549,6 +8593,10 @@
   "@documentNoVatExport": {
     "description": "reason in documentNoVatLine: the customer is outside the EU"
   },
+  "documentNoVatGoodsLeave": "la merce lascia l'UE",
+  "@documentNoVatGoodsLeave": {
+    "description": "Why goods carry no VAT: they are sent out of the EU"
+  },
   "documentNoVatLine": "Senza IVA: {reason}",
   "@documentNoVatLine": {
     "description": "under the total of a quote or an order without VAT: why there is none, one of the documentNoVat... reasons or the legal wording",
@@ -8566,6 +8614,10 @@
   "@documentNoVatReverseCharge": {
     "description": "reason in documentNoVatLine: reverse charge"
   },
+  "documentNoVatUnionGoods": "la merce va a un'azienda di un altro paese UE",
+  "@documentNoVatUnionGoods": {
+    "description": "Why goods carry no VAT: they are sold to a business in another EU country"
+  },
   "documentNoVatZeroRate": "l'aliquota è dello 0 %",
   "@documentNoVatZeroRate": {
     "description": "reason in documentNoVatLine: the rate is zero"
@@ -8573,6 +8625,34 @@
   "documentTermsCustomer": "Condizioni del cliente",
   "documentTermsCustomerHelp": "Il profilo di condizioni di pagamento del cliente, altrimenti quello predefinito dell'azienda.",
   "documentTermsLabel": "Condizioni di pagamento",
+  "documentVatIdByItself": "Automatico: {number}",
+  "@documentVatIdByItself": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the VAT number as it is recorded, a reference"
+      }
+    }
+  },
+  "documentVatIdField": "Partita IVA del cliente",
+  "@documentVatIdField": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
+  "documentVatIdGone": "Il cliente non ha più la partita IVA {number}. Ne scelga un’altra.",
+  "@documentVatIdGone": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the VAT number as it is recorded, a reference"
+      }
+    }
+  },
+  "documentVatIdHelper": "In automatico è il numero del Paese in cui va la merce, altrimenti il primo del cliente.",
+  "@documentVatIdHelper": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference"
+  },
   "documentVatRateLine": "IVA {rate}: {amount}",
   "@documentVatRateLine": {
     "description": "under the total of a quote or an order: the VAT of one rate and its amount, both arrive formatted",
@@ -12913,15 +12993,55 @@
   "goodsAbroadAddressGone": "L’indirizzo di consegna scelto non è di questo cliente. Ne scelga un altro.",
   "goodsAbroadAfterSaving": "La conferma viene chiesta dopo il salvataggio.",
   "goodsAbroadAskAddressCountry": "L’indirizzo di consegna non ha un Paese.",
+  "goodsAbroadAskBuyerCapacity": "La scheda del cliente non dice se è un’impresa.",
+  "goodsAbroadAskBuyerVatId": "Manca la partita IVA del cliente.",
   "goodsAbroadAskCustomerCountry": "Il cliente non ha un Paese. Da esso dipende l’IVA della merce.",
+  "goodsAbroadAskFromPostalCode": "Il codice postale del luogo da cui parte la merce manca o è incompleto.",
   "goodsAbroadAskHomeVat": "La merce va da {from} a {to}. Qualcuno deve dire che l’IVA nazionale è quella giusta.",
+  "goodsAbroadAskPostalCode": "Il codice postale del luogo in cui va la merce manca o è incompleto.",
+  "goodsAbroadAskSender": "Non è detto chi spedisce la merce, o non corrisponde alla condizione di consegna.",
+  "goodsAbroadAskVatCheck": "La partita IVA del cliente va verificata. Per una fattura si fa il giorno stesso.",
+  "goodsAbroadAskVatCheckNoAnswer": "Il servizio di verifica dell’UE non ha risposto. La fattura aspetta la risposta.",
+  "goodsAbroadAskVatIdCountry": "La partita IVA del cliente non è di un paese UE.",
+  "goodsAbroadAskVatIdHome": "La partita IVA del cliente è dello stesso paese della Sua impresa. Deve essere di un altro paese UE.",
+  "goodsAbroadAskVatIdInvalid": "Il servizio di verifica dell’UE non conosce la partita IVA del cliente.",
+  "goodsAbroadByIssuer": "Può farlo chi ha il permesso di emettere fatture.",
+  "goodsAbroadByManager": "Può farlo chi ha il permesso di gestire i clienti.",
+  "goodsAbroadByOwner": "Può farlo chi ha il permesso di modificare i dati dell’impresa.",
+  "goodsAbroadByPerson": "Questa persona gestisce i propri dati e può aggiungerlo nel suo profilo.",
+  "goodsAbroadCheckOff": "La verifica delle partite IVA è disattivata. Può attivarla chi gestisce le funzioni dell’impresa.",
   "goodsAbroadConfirming": "Lei conferma che l’IVA del Suo Paese è quella giusta per questa merce, anche se va da {from} a {to}. Il Suo nome e il giorno vengono conservati.",
-  "goodsAbroadCustomerAbroad": "Il cliente è in un altro Paese o non è tassato come un cliente nazionale. Per ora DesKilo fattura merci solo ai clienti del Paese.",
+  "goodsAbroadCustomerAbroad": "Il cliente è in un altro paese o non è tassato come uno nazionale, e DesKilo non ha ancora una regola per questa vendita. Questa merce non si può fatturare qui.",
+  "goodsAbroadDoBusiness": "Aprire i dati della Sua impresa",
+  "goodsAbroadDoCheck": "Verificare la partita IVA",
+  "goodsAbroadDoCheckAgain": "Verificare di nuovo",
+  "goodsAbroadDoCustomer": "Aprire la scheda del cliente",
+  "goodsAbroadDoSender": "Scegliere chi spedisce la merce",
+  "goodsAbroadFactBuyerCapacity": "se il cliente è un’impresa",
+  "goodsAbroadFactBuyerVatId": "la partita IVA del cliente",
+  "goodsAbroadFactCharge": "le spese di consegna stanno accanto a merce con IVA diversa; fatturi questa merce separatamente",
   "goodsAbroadFactCustomerCountry": "il Paese del cliente",
   "goodsAbroadFactDeliveryCountry": "il Paese dell’indirizzo di consegna",
+  "goodsAbroadFactDeposit": "non si può fatturare un acconto per merce che va in un altro paese",
+  "goodsAbroadFactFromPostalCode": "il codice postale del luogo da cui parte la merce",
   "goodsAbroadFactHomeVat": "la merce va in un altro Paese o ne proviene, e nessuno ha ancora confermato l’IVA nazionale",
+  "goodsAbroadFactPostalCode": "il codice postale del luogo in cui va la merce",
+  "goodsAbroadFactPrivate": "il cliente è un privato in un altro paese UE",
+  "goodsAbroadFactSender": "chi spedisce la merce",
+  "goodsAbroadFactSenderCustomer": "il cliente ritira merce che lascia l’Unione europea; senza IVA è solo la merce che spedisce Lei",
+  "goodsAbroadFactTerritory": "la merce parte da un luogo o va in un luogo con regole IVA proprie, che DesKilo non conosce",
+  "goodsAbroadFactThirdCountry": "la merce va in un paese diverso da quello del cliente",
+  "goodsAbroadFactVatCheck": "la verifica di oggi della partita IVA del cliente",
+  "goodsAbroadFactVatCheckNoAnswer": "la verifica della partita IVA del cliente; il servizio dell’UE non ha risposto, quindi la fattura aspetta",
+  "goodsAbroadFactVatIdCountry": "una partita IVA del cliente di un paese UE",
+  "goodsAbroadFactVatIdHome": "una partita IVA del cliente di un altro paese UE; quella indicata è dello stesso paese della Sua impresa",
+  "goodsAbroadFactVatIdInvalid": "una partita IVA valida del cliente; il servizio dell’UE non conosce quella indicata",
+  "goodsAbroadFreeExport": "Senza IVA: Lei spedisce la merce fuori dall’Unione europea, in {country}.",
+  "goodsAbroadFreeNumber": "La partita IVA {number} del cliente è stata verificata ed è valida.",
+  "goodsAbroadFreeUnion": "Senza IVA: merce per un’impresa in {country}.",
   "goodsAbroadGiveCountry": "Aggiungi il Paese",
   "goodsAbroadManagerAdds": "Chi può gestire i clienti può aggiungere il Paese.",
+  "goodsAbroadOrderCan": "Una fattura scritta a mano non sa dove va la merce. Crei un ordine per questo cliente: da lì si può fatturare merce per un altro paese.",
   "goodsAbroadPersonAdds": "Questa persona gestisce i propri dati e aggiunge il Paese nel suo profilo.",
   "goodsAbroadProblemCountry": "Scelga un Paese dall’elenco.",
   "goodsAbroadProblemKept": "Quanto confermato resta com’è. Confermi di nuovo se ora vale altro.",
@@ -12940,10 +13060,30 @@
   "goodsAbroadSenderField": "Chi spedisce la merce",
   "goodsAbroadSenderFromTerm": "Dalla condizione di consegna {term}. Scelga un altro mittente se la merce viene spedita diversamente.",
   "goodsAbroadSenderTermOpen": "Secondo la condizione di consegna {term} è l’azienda a spedire la merce, da sola o con un corriere che incarica. Scelga il caso giusto.",
+  "goodsAbroadSoldWith": "Venduto con la partita IVA {number} del cliente.",
+  "@goodsAbroadSoldWith": {
+    "description": "the VAT numbers a customer has in other countries, and the one a quote or an order is sold with; a number in it is a reference",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the VAT number as it is recorded, a reference"
+      }
+    }
+  },
   "goodsAbroadTitleOk": "Questa merce può essere fatturata",
   "goodsAbroadTitleOpen": "Manca un dato per poter fatturare questa merce",
   "goodsAbroadTitleRefused": "Questa merce non può ancora essere fatturata",
   "goodsAbroadUnread": "DesKilo non ha potuto verificare se questa merce può essere fatturata.",
+  "goodsAbroadWayFromTerm": "Preso dalla condizione di consegna {term}.",
+  "goodsAbroadWayNotTerm": "Non corrisponde alla condizione di consegna {term}. Scelga un altro mittente o un’altra condizione.",
+  "goodsAbroadWayTo": "Dove va la merce?",
+  "goodsAbroadWayToHint": "Il cliente la ritira. Senza paese si intende che resta in {country}.",
+  "goodsAbroadWhenSaved": "Salvi la bozza. Poi qui si legge se questa merce è senza IVA e che cosa manca.",
+  "goodsAbroadWhyDeposit": "Un acconto per merce che va in un altro paese non si può ancora fatturare. Fatturi la merce per intero dopo la consegna.",
+  "goodsAbroadWhyPrivate": "Il cliente è un privato in un altro paese UE. DesKilo non può ancora fatturare merce spedita lì. Se il cliente è un’impresa, lo indichi nella sua scheda.",
+  "goodsAbroadWhySenderCustomer": "La merce che lascia l’Unione europea è senza IVA solo se la spedisce Lei o se ordina Lei il trasporto. In tal caso lo scelga come mittente.",
+  "goodsAbroadWhyTerritory": "La merce parte da un luogo o va in un luogo con regole IVA proprie, per esempio un’isola o Monaco. DesKilo non le conosce. Chieda al Suo commercialista come fatturare questa vendita.",
+  "goodsAbroadWhyThirdCountry": "La merce va in un paese diverso da quello del cliente. DesKilo non può ancora fatturarla. La faccia consegnare nel paese del cliente o chieda al Suo commercialista.",
   "goodsBackAction": "Riprendere la merce",
   "goodsBackNothing": "Tutto di questa consegna è già tornato.",
   "goodsBackWhich": "Quale merce torna indietro?",
@@ -13348,6 +13488,63 @@
       }
     }
   },
+  "goodsProofAdd": "Aggiungi un documento",
+  "goodsProofBy": "Da avere entro il {day}",
+  "goodsProofClosed": "Questa fattura è annullata o interamente accreditata. Non servono documenti.",
+  "goodsProofCompanyHint": "Indichi l’azienda, non una persona.",
+  "goodsProofComplete": "Non manca nulla.",
+  "goodsProofCountry": "Paese in cui è andata la merce",
+  "goodsProofDay": "Data del documento",
+  "goodsProofDelivered": "Consegnata il {day}",
+  "goodsProofGapExit": "Manca: il certificato elettronico di uscita o un altro documento che la Sua amministrazione accetta.",
+  "goodsProofGapSecond": "Manca: un secondo documento di un altro emittente.",
+  "goodsProofGapStatement": "Manca: la dichiarazione scritta del cliente, perché è il cliente che spedisce la merce o ha incaricato il trasportatore.",
+  "goodsProofGapTwo": "Mancano: due documenti di due emittenti diversi.",
+  "goodsProofGapUnknown": "Manca ancora qualcosa. Una versione più recente dell’app mostra che cosa.",
+  "goodsProofIssuer": "Emesso da",
+  "goodsProofKeep": "Conservi il documento stesso tra le carte della Sua azienda: qui si annota solo ciò che dice.",
+  "goodsProofKind": "Tipo di documento",
+  "goodsProofKindArrival": "Conferma di arrivo del cliente",
+  "goodsProofKindAuthority": "Documento di un’autorità",
+  "goodsProofKindCarrierInvoice": "Fattura del trasportatore",
+  "goodsProofKindExit": "Certificato elettronico di uscita",
+  "goodsProofKindInsurance": "Assicurazione del trasporto",
+  "goodsProofKindOther": "Un altro documento",
+  "goodsProofKindPayment": "Pagamento del trasporto",
+  "goodsProofKindStatement": "Dichiarazione scritta del cliente",
+  "goodsProofKindTransport": "Documento di trasporto",
+  "goodsProofKindUnknown": "Un tipo di documento che solo una versione più recente dell’app conosce",
+  "goodsProofKindWarehouse": "Ricevuta di un magazzino",
+  "goodsProofNote": "Nota (facoltativa)",
+  "goodsProofOther": "Registrandolo, Lei si assume la responsabilità che la Sua amministrazione accetti questo documento.",
+  "goodsProofProblemClosed": "Questa fattura è annullata o interamente accreditata e non accetta più documenti.",
+  "goodsProofProblemCountry": "Scelga il paese in cui è andata la merce.",
+  "goodsProofProblemDay": "Indichi il giorno del documento. Non può essere dopo oggi.",
+  "goodsProofProblemIssuer": "Indichi chi ha emesso il documento, con almeno 2 lettere.",
+  "goodsProofProblemKept": "Un documento registrato non può essere modificato. Lo ritiri e aggiunga quello giusto.",
+  "goodsProofProblemKind": "Questo tipo di documento non prova questa consegna.",
+  "goodsProofProblemNoKind": "Scelga il tipo di documento.",
+  "goodsProofProblemNote": "La nota è troppo lunga: al massimo 500 caratteri.",
+  "goodsProofProblemOther": "Non è stato possibile salvare il documento.",
+  "goodsProofProblemReason": "Dica in poche parole perché il documento non vale.",
+  "goodsProofProblemReference": "Indichi il numero del documento, con al massimo 100 caratteri.",
+  "goodsProofProblemRight": "Non può registrare documenti qui: serve il diritto di emettere fatture.",
+  "goodsProofProblemUnknown": "Questo documento non è più registrato qui.",
+  "goodsProofProblemWay": "La merce di questa fattura non è andata in questo paese.",
+  "goodsProofReason": "Perché non vale?",
+  "goodsProofRecordedBy": "Registrato da {name} il {day}",
+  "goodsProofRecordedOn": "Registrato il {day}",
+  "goodsProofReference": "Numero del documento",
+  "goodsProofTitle": "Prova del trasporto",
+  "goodsProofTwo": "I due documenti devono indicare la stessa consegna e provenire da due parti indipendenti dal venditore e dall’acquirente.",
+  "goodsProofWay": "Merce verso: {country}",
+  "goodsProofWithdraw": "Ritira",
+  "goodsProofWithdrawText": "Resta leggibile qui con il Suo motivo, ma non vale più come prova.",
+  "goodsProofWithdrawTitle": "Ritirare questo documento?",
+  "goodsProofWithdrawnBy": "Ritirato da {name} il {day}: {reason}",
+  "goodsProofWithdrawnOn": "Ritirato il {day}: {reason}",
+  "goodsProofsWaitingNone": "A nessuna fattura mancano documenti di trasporto.",
+  "goodsProofsWaitingTitle": "Fatture senza tutti i documenti di trasporto",
   "goodsToDeliverTitle": "Da consegnare",
   "@goodsToDeliverTitle": {
     "description": "#4561 the goods delivery of an invoice or a quote"
@@ -14973,7 +15170,7 @@
   },
   "invoiceGapCreditNoteWithPayments": "Questa nota di credito compensa anche dei pagamenti, cosa che una nota di credito EN 16931 non può esprimere. Emetta l'accredito su un documento a parte.",
   "invoiceGapMissingBuyerCountry": "Manca il paese del cliente.",
-  "invoiceGapMissingBuyerVatId": "Manca la partita IVA del cliente — una fattura in inversione contabile deve indicarla.",
+  "invoiceGapMissingBuyerVatId": "Manca la partita IVA del cliente — senza, questa fattura non può essere senza IVA.",
   "@invoiceGapMissingBuyerVatId": {
     "description": "#895 reverse charge: invoiceGapMissingBuyerVatId"
   },
@@ -14982,6 +15179,10 @@
   "invoiceGapMissingSellerCity": "la città dell'indirizzo dello spazio",
   "invoiceGapMissingSellerCountry": "Manca il paese dello spazio.",
   "invoiceGapMissingSellerPostalCode": "il codice postale dell'indirizzo dello spazio",
+  "invoiceGapMissingUnionDelivery": "Manca il giorno della consegna o il paese in cui è andata la merce — una vendita senza IVA a un’azienda di un altro paese UE deve indicare entrambi.",
+  "@invoiceGapMissingUnionDelivery": {
+    "description": "Goods sold inside the EU without VAT: the day of delivery or the country is missing"
+  },
   "invoiceGapMissingVatId": "Manca la partita IVA — un'azienda che applica l'IVA deve indicarla.",
   "invoiceGapNoChargeLines": "Questa fattura non ha righe di addebito — il mese era interamente coperto dai pagamenti, quindi non c’è nulla da trasmettere.",
   "invoiceGapPublicSectorRefs": "Destinata a una piattaforma pubblica senza numero di impegno né codice servizio — Chorus Pro rifiuta la maggior parte dei depositi senza uno dei due.",
@@ -25461,6 +25662,7 @@
   "recordJoinKindRemoteInvitations": "{n, plural, one{l’invito aperto a un’azienda su un altro server} other{{n} inviti aperti ad aziende su altri server}}",
   "recordJoinKindRemoteLinks": "{n, plural, one{il collegamento con un’azienda su un altro server} other{{n} collegamenti con aziende su altri server}}",
   "recordJoinKindSubscriptions": "{n, plural, one{1 abbonamento} other{{n} abbonamenti}}",
+  "recordJoinKindVatNumbers": "{n, plural, one{1 partita IVA} other{{n} partite IVA}}",
   "recordJoinMore": "{n, plural, one{Corrisponde 1 altra scheda. Scriva di più del nome.} other{Corrispondono altre {n} schede. Scriva di più del nome.}}",
   "recordJoinMoves": "{n, plural, one{Passa alla scheda che resta: {what}.} other{Passano alla scheda che resta: {what}.}}",
   "recordJoinMovesNothing": "Non c’è nulla da trasferire.",
@@ -26215,6 +26417,8 @@
   "refusalTillEnforceRefused": "La messa in servizio si può imporre solo quando sono registrate le prove dell'attività e di ogni cassa, o un'esenzione.",
   "refusalTillNotCommissioned": "Questa cassa non è messa in servizio qui: registrate le sue prove, oppure il titolare concede un'esenzione.",
   "refusalTillOutageCutoff": "La TSE non risponde da prima del termine: le nuove vendite la attendono, o attendono la decisione del titolare di riaprire le vendite.",
+  "refusalVatNumberCountry": "Una partita IVA inizia con le due lettere del suo paese, per esempio DE123456789.",
+  "refusalVatNumberFirst": "La prima partita IVA del cliente è già di questo paese. Modifichi quella.",
   "refusalVatRateVersioned": "Questa aliquota compare già su fatture emesse, quindi la sua percentuale resta invariata. Usi «Modifica per legge» per fissare il nuovo valore da una data. Non è stato salvato nulla.",
   "@refusalVatRateVersioned": {
     "description": "#2356: refusalVatRateVersioned"
@@ -29133,7 +29337,7 @@
   "searchWordsFunctionPublicHolidays": "festa, ponte, natale, chiuso",
   "searchWordsFunctionPurchaseOrders": "comprare, acquisto, riordinare",
   "searchWordsFunctionRoleManagement": "diritti, permessi, chi può",
-  "searchWordsFunctionSalesOrders": "ordinazione, prenotare merce",
+  "searchWordsFunctionSalesOrders": "ordinazione, prenotare merce, vendita all’estero, vendita senza IVA, cessione intracomunitaria, prova del trasporto, lettera di vettura",
   "searchWordsFunctionScheduledExpenses": "abbonamento, internet, telefono, assicurazione, bolletta ricorrente",
   "searchWordsFunctionSessionAppointments": "consulenza, trattamento, visita",
   "searchWordsFunctionSessionPasses": "tessera, dieci lezioni, crediti, pacchetto",

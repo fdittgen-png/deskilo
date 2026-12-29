@@ -56,7 +56,7 @@ void main() {
     expect(report.internationalTransactions.any((t) => t.invoiceNumber == chiara.number), isFalse);
   });
 
-  test('the French business of the Demo has several months to choose from, and the refused one says why', () async {
+  test('the French business of the Demo has several months to choose from, and a refused invoice says why', () async {
     final journey = DemoJourney.start();
     addTearDown(journey.dispose);
     final money = journey.fixture.money;
@@ -72,6 +72,9 @@ void main() {
       for (final m in events.months)
         for (final u in events.within(m, DateTime(m.year, m.month + 1, 0)).unresolved)
           '${u.number} ${u.reasons.map((r) => r.code).join(',')}',
-    ], [endsWith('missing_receipt_allocation')], reason: 'goods and a service in one invoice, paid in its month');
+    ], unorderedEquals([
+      endsWith('missing_receipt_allocation'), // goods and a service in one invoice, paid in its month
+      endsWith('goods_abroad_unsupported'), // the mugs sold to Germany without VAT
+    ]));
   });
 }

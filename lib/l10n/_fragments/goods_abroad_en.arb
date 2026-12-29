@@ -24,7 +24,7 @@
   "@goodsAbroadTitleRefused": {
     "description": "Heading of the notice: the customer is abroad"
   },
-  "goodsAbroadCustomerAbroad": "The customer is in another country or is not taxed as one at home. DesKilo invoices goods only to customers at home for now.",
+  "goodsAbroadCustomerAbroad": "The customer is in another country or is not taxed as one at home, and DesKilo has no rule for this sale yet. These goods cannot be invoiced here.",
   "@goodsAbroadCustomerAbroad": {
     "description": "Why the goods cannot be invoiced"
   },
@@ -177,6 +177,242 @@
   "goodsAbroadSenderTermOpen": "By the delivery term {term} the business sends the goods, itself or with a carrier it ordered. Choose which.",
   "@goodsAbroadSenderTermOpen": {
     "description": "In that sheet: the delivery term leaves two senders open, so none is proposed.",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "goodsAbroadFactSender": "who sends the goods",
+  "@goodsAbroadFactSender": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactFromPostalCode": "the postal code of the place the goods leave from",
+  "@goodsAbroadFactFromPostalCode": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactPostalCode": "the postal code of the place the goods go to",
+  "@goodsAbroadFactPostalCode": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactBuyerCapacity": "whether the customer is a business",
+  "@goodsAbroadFactBuyerCapacity": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactBuyerVatId": "the customer’s VAT number",
+  "@goodsAbroadFactBuyerVatId": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactVatIdHome": "a VAT number of the customer from another EU country; the one given is from your own",
+  "@goodsAbroadFactVatIdHome": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactVatIdCountry": "a VAT number of the customer from an EU country",
+  "@goodsAbroadFactVatIdCountry": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactVatIdInvalid": "a valid VAT number of the customer; the EU checking service does not know the one given",
+  "@goodsAbroadFactVatIdInvalid": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactVatCheck": "the check of the customer’s VAT number today",
+  "@goodsAbroadFactVatCheck": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactVatCheckNoAnswer": "the check of the customer’s VAT number; the EU service did not answer, so the invoice waits",
+  "@goodsAbroadFactVatCheckNoAnswer": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactDeposit": "a deposit cannot be invoiced for goods that go to another country",
+  "@goodsAbroadFactDeposit": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactTerritory": "the goods leave from or go to a place with VAT rules of its own, which DesKilo does not know",
+  "@goodsAbroadFactTerritory": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactSenderCustomer": "the customer collects goods that leave the European Union; only goods you send are without VAT",
+  "@goodsAbroadFactSenderCustomer": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactPrivate": "the customer is a private person in another EU country",
+  "@goodsAbroadFactPrivate": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactThirdCountry": "the goods go to another country than the customer’s",
+  "@goodsAbroadFactThirdCountry": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFactCharge": "the delivery charge stands beside goods with different VAT; invoice these goods separately",
+  "@goodsAbroadFactCharge": {
+    "description": "A missing fact or a refusal of a goods line, after \"line 2: \""
+  },
+  "goodsAbroadFreeUnion": "Without VAT: goods for a business in {country}.",
+  "@goodsAbroadFreeUnion": {
+    "description": "Notice of goods abroad: the goods are without VAT, and why",
+    "placeholders": {
+      "country": {
+        "type": "String",
+        "description": "a country, such as Germany"
+      }
+    }
+  },
+  "goodsAbroadFreeExport": "Without VAT: you send the goods out of the European Union, to {country}.",
+  "@goodsAbroadFreeExport": {
+    "description": "Notice of goods abroad: the goods are without VAT, and why",
+    "placeholders": {
+      "country": {
+        "type": "String",
+        "description": "a country, such as Germany"
+      }
+    }
+  },
+  "goodsAbroadFreeNumber": "The customer’s VAT number {number} was checked and is valid.",
+  "@goodsAbroadFreeNumber": {
+    "description": "Notice of goods abroad: the goods are without VAT because this number, a reference as it is recorded, was checked",
+    "placeholders": {
+      "number": {
+        "type": "String",
+        "description": "the VAT number as it is recorded, a reference"
+      }
+    }
+  },
+  "goodsAbroadWhenSaved": "Save the draft. It then says here whether these goods are without VAT, and what is missing.",
+  "@goodsAbroadWhenSaved": {
+    "description": "Notice of goods abroad"
+  },
+  "goodsAbroadAskSender": "It is not said who sends the goods, or it does not fit the delivery term.",
+  "@goodsAbroadAskSender": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskFromPostalCode": "The postal code of the place the goods leave from is missing or incomplete.",
+  "@goodsAbroadAskFromPostalCode": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskPostalCode": "The postal code of the place the goods go to is missing or incomplete.",
+  "@goodsAbroadAskPostalCode": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskBuyerCapacity": "The customer’s record does not say whether the customer is a business.",
+  "@goodsAbroadAskBuyerCapacity": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskBuyerVatId": "The customer’s VAT number is missing.",
+  "@goodsAbroadAskBuyerVatId": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskVatIdHome": "The customer’s VAT number is from your own country. It must be from another EU country.",
+  "@goodsAbroadAskVatIdHome": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskVatIdCountry": "The customer’s VAT number is not from an EU country.",
+  "@goodsAbroadAskVatIdCountry": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskVatIdInvalid": "The EU checking service does not know the customer’s VAT number.",
+  "@goodsAbroadAskVatIdInvalid": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskVatCheck": "The customer’s VAT number has to be checked. For an invoice this is done on its day.",
+  "@goodsAbroadAskVatCheck": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadAskVatCheckNoAnswer": "The EU checking service did not answer. The invoice waits until it does.",
+  "@goodsAbroadAskVatCheckNoAnswer": {
+    "description": "Notice of goods abroad: a fact that is missing, with a button under it"
+  },
+  "goodsAbroadDoSender": "Choose who sends the goods",
+  "@goodsAbroadDoSender": {
+    "description": "Button in the notice of goods abroad: opens the place where the missing fact is filled in"
+  },
+  "goodsAbroadDoBusiness": "Open your business details",
+  "@goodsAbroadDoBusiness": {
+    "description": "Button in the notice of goods abroad: opens the place where the missing fact is filled in"
+  },
+  "goodsAbroadDoCustomer": "Open the customer’s record",
+  "@goodsAbroadDoCustomer": {
+    "description": "Button in the notice of goods abroad: opens the place where the missing fact is filled in"
+  },
+  "goodsAbroadDoCheck": "Check the VAT number",
+  "@goodsAbroadDoCheck": {
+    "description": "Button in the notice of goods abroad: opens the place where the missing fact is filled in"
+  },
+  "goodsAbroadDoCheckAgain": "Check again",
+  "@goodsAbroadDoCheckAgain": {
+    "description": "Button in the notice of goods abroad: opens the place where the missing fact is filled in"
+  },
+  "goodsAbroadByManager": "Somebody who may manage customers can do this.",
+  "@goodsAbroadByManager": {
+    "description": "Notice of goods abroad, in place of a button: who can fill in the fact"
+  },
+  "goodsAbroadByPerson": "This person keeps their own details and can add this in their profile.",
+  "@goodsAbroadByPerson": {
+    "description": "Notice of goods abroad, in place of a button: who can fill in the fact"
+  },
+  "goodsAbroadByOwner": "Somebody who may change the details of the business can do this.",
+  "@goodsAbroadByOwner": {
+    "description": "Notice of goods abroad, in place of a button: who can fill in the fact"
+  },
+  "goodsAbroadByIssuer": "Somebody who may issue invoices can do this.",
+  "@goodsAbroadByIssuer": {
+    "description": "Notice of goods abroad, in place of a button: who can fill in the fact"
+  },
+  "goodsAbroadCheckOff": "The check of VAT numbers is switched off. Somebody who manages the functions of the business can switch it on.",
+  "@goodsAbroadCheckOff": {
+    "description": "Notice of goods abroad"
+  },
+  "goodsAbroadWhyDeposit": "A deposit for goods that go to another country cannot be invoiced yet. Invoice the goods whole, once they are delivered.",
+  "@goodsAbroadWhyDeposit": {
+    "description": "Notice of goods abroad: why the goods cannot be invoiced, and what can be done today"
+  },
+  "goodsAbroadWhyTerritory": "The goods leave from or go to a place with VAT rules of its own, such as an island or Monaco. DesKilo does not know them. Ask your accountant how to invoice this sale.",
+  "@goodsAbroadWhyTerritory": {
+    "description": "Notice of goods abroad: why the goods cannot be invoiced, and what can be done today"
+  },
+  "goodsAbroadWhySenderCustomer": "Goods that leave the European Union are without VAT only when you send them yourself or order the carrier. If you do, choose it as the sender.",
+  "@goodsAbroadWhySenderCustomer": {
+    "description": "Notice of goods abroad: why the goods cannot be invoiced, and what can be done today"
+  },
+  "goodsAbroadWhyPrivate": "The customer is a private person in another EU country. DesKilo cannot invoice goods sent there yet. If the customer is a business, say so in the customer’s record.",
+  "@goodsAbroadWhyPrivate": {
+    "description": "Notice of goods abroad: why the goods cannot be invoiced, and what can be done today"
+  },
+  "goodsAbroadWhyThirdCountry": "The goods go to another country than the customer’s. DesKilo cannot invoice this yet. Have them delivered in the customer’s country, or ask your accountant.",
+  "@goodsAbroadWhyThirdCountry": {
+    "description": "Notice of goods abroad: why the goods cannot be invoiced, and what can be done today"
+  },
+  "goodsAbroadOrderCan": "An invoice written by hand does not know where the goods go. Make an order for this customer: goods for another country can be invoiced from there.",
+  "@goodsAbroadOrderCan": {
+    "description": "Notice of goods abroad"
+  },
+  "goodsAbroadWayTo": "Where do the goods go?",
+  "@goodsAbroadWayTo": {
+    "description": "Fields of who sends the goods and where they go"
+  },
+  "goodsAbroadWayToHint": "The customer collects them. Without a country they count as staying in {country}.",
+  "@goodsAbroadWayToHint": {
+    "description": "Fields of who sends the goods and where they go",
+    "placeholders": {
+      "country": {
+        "type": "String",
+        "description": "a country, such as Germany"
+      }
+    }
+  },
+  "goodsAbroadWayFromTerm": "Taken from the delivery term {term}.",
+  "@goodsAbroadWayFromTerm": {
+    "description": "Fields of who sends the goods and where they go",
+    "placeholders": {
+      "term": {
+        "type": "String",
+        "description": "the code and the place, such as \"DAP Lyon\""
+      }
+    }
+  },
+  "goodsAbroadWayNotTerm": "This does not fit the delivery term {term}. Choose another sender or another term.",
+  "@goodsAbroadWayNotTerm": {
+    "description": "Fields of who sends the goods and where they go",
     "placeholders": {
       "term": {
         "type": "String",

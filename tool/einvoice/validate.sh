@@ -264,6 +264,11 @@ for why in small exempt outside reverse world mixed; do
   kosit "en16931-ubl-no-vat-credit-$why.xml" "KoSIT 1.6.3, EN 16931 1.3.16 (a credit note without VAT, $why)" -s "$work/xr/scenarios.xml" -r "$work/xr"
   kosit "en16931-cii-no-vat-credit-$why.xml" "KoSIT 1.6.3, EN 16931 1.3.16 (a credit note without VAT, $why)" -s "$work/xr/scenarios.xml" -r "$work/xr"
 done
+# Goods sold to another country without VAT: inside the Union, there beside a service, out of it, and credit notes.
+for way in union union-service export union-credit export-credit; do
+  kosit "en16931-ubl-goods-$way.xml" "KoSIT 1.6.3, EN 16931 1.3.16 (goods without VAT, $way)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+  kosit "en16931-cii-goods-$way.xml" "KoSIT 1.6.3, EN 16931 1.3.16 (goods without VAT, $way)" -s "$work/xr/scenarios.xml" -r "$work/xr"
+done
 kosit xrechnung.xml "KoSIT 1.6.3, XRechnung 3.0.2" -s "$work/xr/scenarios.xml" -r "$work/xr"
 kosit xrechnung-deposit-new-rate-whole.xml "KoSIT 1.6.3, XRechnung 3.0.2 (a rate below zero)" -s "$work/xr/scenarios.xml" -r "$work/xr"
 kosit xrechnung-deposit-received-before.xml "KoSIT 1.6.3, XRechnung 3.0.2 (the day the money came in)" -s "$work/xr/scenarios.xml" -r "$work/xr"

@@ -244,7 +244,7 @@ update public.workspaces set feature_flags = feature_flags || '{"goodsDelivery":
 -- ── a customer abroad ──
 select set_config('o.abroad', pg_temp.order_of('c.abroad', '{"delivery_mode": "pickup"}'), false);
 select is(pg_temp.says('order', current_setting('o.abroad')) || ' / ' || pg_temp.confirm(current_setting('o.abroad')),
-  'refused FR>FR / ERR DKQ06 line_1_goods_cross_border', 'a customer abroad: the page says it, and the order is not confirmed');
+  'open home_vat FR>FR / ERR DKQ06 line_1_goods_home_vat', 'a customer abroad collects: the page asks whether the goods stay, and the order is not confirmed');
 
 -- ── a customer without a country ──
 select set_config('o.blank', pg_temp.order_of('c.blank', '{"delivery_mode": "delivered"}'), false);

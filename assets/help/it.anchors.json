@@ -177,6 +177,8 @@
   "user.money.quotes": "Preventivi",
   "user.money.quotes.deposit": "Un acconto su un preventivo",
   "user.money.orders": "Ordini clienti",
+  "user.money.goods-abroad": "Merce per un altro Paese, senza IVA",
+  "user.money.goods-proofs": "I documenti che provano il trasporto",
   "user.money.delivery-charges": "Spese di consegna",
   "user.money.customer-codes": "Codici dei clienti",
   "user.money.orders.linked": "Ordini con aziende collegate",
