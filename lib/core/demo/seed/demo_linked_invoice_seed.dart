@@ -7,6 +7,7 @@ import 'package:deskilo_accounting_interchange/deskilo_accounting_interchange.da
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show isoDay;
 
+import '../../time/calendar_days.dart';
 import '../data/einvoice_inbox_repository.dart';
 import '../data/fake_billing_party_links.dart';
 import '../data/fake_business_links.dart';
@@ -16,6 +17,7 @@ import '../demo_spaces.dart';
 import 'demo_freelancer_seed.dart';
 import 'demo_party_link_seed.dart';
 import 'demo_practice_seed.dart' show demoPracticeSpace;
+import 'demo_supplier_told_seed.dart';
 import 'purchasing/demo_purchasing_domain.dart';
 
 final _sent = Expando<Map<String, Map<String, LinkedInvoiceDelivery>>>('invoices sent to linked businesses');
@@ -33,22 +35,50 @@ FakeLinkedInvoices demoLinkedInvoices(
   linksOf: demoBillingPartyLinks(fixture).linksOf,
   now: now,
   arrive: (invoice, link) async => _arrive(fixture, invoice, link.targetWorkspaceId),
+  readBySeller: demoSupplierTold(fixture).readBySeller,
   delivered: _sent[fixture] ??= {
     demoFreelancerSpaceId: {
-      demoLindnerInvoiceId: LinkedInvoiceDelivery(
-        fixture.seededAt.subtract(const Duration(days: demoLindnerInvoiceDaysAgo)),
-        businessId: demoPracticeSpaceId,
-        business: demoPracticeSpace().name,
-      ),
+      for (final (id, daysAgo) in const [
+        (demoLindnerInvoiceId, demoLindnerInvoiceDaysAgo),
+        (demoLindnerRefusedInvoiceId, demoLindnerRefusedInvoiceDaysAgo),
+      ])
+        id: LinkedInvoiceDelivery(
+          fixture.seededAt.subtract(Duration(days: daysAgo)),
+          businessId: demoPracticeSpaceId,
+          business: demoPracticeSpace().name,
+        ),
     },
   },
 );
 
-/// Kessler Conseil's delivered invoice, as Kessler Conseil keeps it, in the [inbox] of the practice.
+/// Kessler Conseil's delivered invoices, as Kessler Conseil keeps them, in the [inbox] of the practice: one waits, one was
+/// refused for its due date and came again as a file with the date that was agreed.
 void seedDemoLindnerDelivery(DemoFixture fixture, FakeEInvoiceInboxRepository inbox) {
   final issued = fixture.space(DemoSpaceKey.freelancer).money.invoices;
-  final invoice = issued.singleWhere((i) => i.id == demoLindnerInvoiceId);
-  inbox.deliver(_entryOf(fixture, invoice, demoPracticeKesslerSupplier(), inbox));
+  final supplier = demoPracticeKesslerSupplier();
+  for (final id in const [demoLindnerInvoiceId, demoLindnerRefusedInvoiceId]) {
+    inbox.deliver(_entryOf(fixture, issued.singleWhere((i) => i.id == id), supplier, inbox));
+  }
+  final refused = inbox.documents.first;
+  inbox.documents.first = refused.copyWith(status: InboxStatus.rejected, rejectReason: demoLindnerRefusedReason);
+  final agreed = addCalendarDays(DateTime.parse(refused.issueDate), demoLindnerAgreedDueIn);
+  InboxDocument again([SameNumberAs? as]) => InboxDocument(
+    id: 'demo-inbox-lindner-again',
+    number: refused.number,
+    issueDate: refused.issueDate,
+    currency: refused.currency,
+    supplierName: refused.supplierName,
+    supplierId: refused.supplierId,
+    supplierNumber: refused.supplierNumber,
+    grossCents: refused.grossCents,
+    netCents: refused.netCents,
+    taxCents: refused.taxCents,
+    dueDate: isoDay(agreed),
+    status: InboxStatus.received,
+    checkReasons: const [InboxCheck.sameNumber],
+    sameNumberAs: as,
+  );
+  inbox.documents.insert(0, again(inbox.sameNumberAs(again())));
 }
 
 /// Hands [invoice] to the Demo business [buyer] and answers as the server does: nothing without a supplier linked there, or
@@ -68,7 +98,21 @@ LinkedDeliveryState _arrive(DemoFixture fixture, Invoice invoice, String buyer) 
     _entryOf(fixture, invoice, supplier, buying.inbox),
     creditedEntry: credited == null ? null : _entryId(credited),
   );
+  _noteArrival(fixture, invoice, buyer, supplier.id);
   return LinkedDeliveryState.delivered;
+}
+
+/// Notes for what the supplier is told that [invoice] is in the inbox of [buyer], by its link with [supplierId].
+void _noteArrival(DemoFixture fixture, Invoice invoice, String buyer, String supplierId) {
+  final links = demoPartyLinks(fixture, fixture.stores.at(DemoSpaceKey.home).buying.suppliers);
+  final link = links.supplierLinkWith(buyer, supplierId, invoice.workspaceId);
+  if (link == null) return;
+  demoSupplierToldBook(fixture).arrived(_entryId(invoice.id), (
+    seller: invoice.workspaceId,
+    buyer: buyer,
+    invoiceId: invoice.id,
+    linkId: link,
+  ));
 }
 
 /// The visitor's rights over what linked businesses sent to [id].
@@ -104,42 +148,49 @@ LinkedInvoiceEntry _entryOf(
   final stated = _plain(invoice.sellerParty?.vatId ?? '');
   final recorded = _plain(supplier.taxIdentifier);
   final buyer = invoice.buyerParty;
-  return LinkedInvoiceEntry(
-    document: InboxDocument(
-      id: _entryId(invoice.id),
-      number: invoice.number,
-      issueDate: isoDay(invoice.issuedAt),
-      currency: invoice.currency,
-      supplierName: invoice.workspaceName,
-      supplierId: supplier.id,
-      supplierNumber: supplier.number,
-      grossCents: gross,
-      netCents: net,
-      taxCents: gross - net,
-      dueDate: switch (invoice.dueOn) {
-        final due? => isoDay(due),
-        null => null,
-      },
-      status: InboxStatus.received,
-      documentType: credited == null ? '380' : '381',
-      isDelivered: true,
-      isFile: false,
-      origins: const {InboxOrigin.linked},
-      checkReasons: [
-        if (inbox.documents.any((d) => d.supplierId == supplier.id && _plain(d.number) == _plain(invoice.number)))
-          InboxCheck.sameNumber,
-        if (stated.isNotEmpty && recorded.isNotEmpty && stated != recorded) InboxCheck.taxNumber,
-      ],
-    ),
-    lines: _linesOf(invoice),
+  final lines = _linesOf(invoice);
+  final accounts = demoPayToOf(invoice, seller.paymentInstructions);
+  InboxDocument document([SameNumberAs? as]) => InboxDocument(
+    id: _entryId(invoice.id),
+    number: invoice.number,
+    issueDate: isoDay(invoice.issuedAt),
+    currency: invoice.currency,
+    supplierName: invoice.workspaceName,
+    supplierId: supplier.id,
+    supplierNumber: supplier.number,
+    grossCents: gross,
+    netCents: net,
+    taxCents: gross - net,
+    dueDate: switch (invoice.dueOn) {
+      final due? => isoDay(due),
+      null => null,
+    },
+    status: InboxStatus.received,
+    documentType: credited == null ? '380' : '381',
+    isDelivered: true,
+    isFile: false,
+    origins: const {InboxOrigin.linked},
+    sameNumberAs: as,
+    checkReasons: [
+      if (inbox.documents.any((d) => d.supplierId == supplier.id && _plain(d.number) == _plain(invoice.number)))
+        InboxCheck.sameNumber,
+      if (stated.isNotEmpty && recorded.isNotEmpty && stated != recorded) InboxCheck.taxNumber,
+    ],
+  );
+  LinkedInvoiceEntry entry(InboxDocument document) => LinkedInvoiceEntry(
+    document: document,
+    lines: lines,
     supplierName: supplier.name,
     orderReference: switch (buyer?.orderReference ?? '') {
       '' => buyer?.reference ?? '',
       final order => order,
     },
     creditedNumber: corrects?.number ?? '',
-    accounts: demoPayToOf(invoice, seller.paymentInstructions),
+    accounts: accounts,
   );
+  final alone = document();
+  final as = inbox.sameNumberAs(alone, entry: entry(alone));
+  return entry(as == null ? alone : document(as));
 }
 
 /// The one of [orders] to [supplierId] whose number stands in what its invoice says of an order; null for none or several.
