@@ -117,8 +117,10 @@ class DemoDrawerDay {
     final sold = sessions.fold<int>(0, (a, s) => a + s.cashSales);
     final card = sessions.fold<int>(0, (a, s) => a + s.cardSales);
     final numbers = [for (final s in sessions) ...s.receipts];
+    final id = _s.id('day');
+    _s.closeReceipts[id] = numbers.toSet();
     return DayReport(
-      dayCloseId: _s.id('day'),
+      dayCloseId: id,
       number: 'DC-${(_s.closes.length + 1).toString().padLeft(4, '0')}',
       businessDate: businessDate,
       sessions: [

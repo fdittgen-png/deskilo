@@ -16,6 +16,7 @@ import 'package:deskilo/features/money/domain/fr_ereporting_capacity.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_journal.dart';
 import 'package:deskilo/features/money/presentation/accounting_export_refusals.dart';
 import 'package:deskilo/features/money/providers/book_period_providers.dart';
+import 'package:deskilo/features/money/providers/till_sales_left_out_providers.dart';
 import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/domain/workspace_permission.dart';
 import 'package:deskilo/features/workspace/providers/workspace_providers.dart';
@@ -29,6 +30,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../helpers/demo_money.dart';
 import '../../helpers/mock_providers.dart';
+import 'till_in_returns_fake.dart';
 
 const _button = ValueKey('snack-way-out');
 const _keeper = '/money/accounting/chart?step=keeper';
@@ -347,6 +349,7 @@ Future<GoRouter> _app(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(money: money, workspace: workspace),
+        tillSalesLeftOutReaderProvider.overrideWithValue(FakeTill()),
         bookPeriodRepositoryProvider.overrideWithValue(_NoPeriods()),
         enabledFeaturesSyncProvider.overrideWithValue(
           effectiveFeatures(WorkspaceFeature.values.toSet().difference(off)),
@@ -444,6 +447,7 @@ void main() {
       FrUnresolvedReason.capacityUnknown,
       FrUnresolvedReason.buyerCountryMissing,
       FrUnresolvedReason.buyerVatIdMissing,
+      FrUnresolvedReason.tillCustomerUnknown,
     };
     for (final reason in FrUnresolvedReason.values) {
       expect(of(reason), recorded.contains(reason) ? ExportFix.customers : null, reason: reason.name);

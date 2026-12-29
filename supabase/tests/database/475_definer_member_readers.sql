@@ -84,6 +84,10 @@ insert into listed (sig, reason) values
    'names the subject whose payment money in on a bank line is, under the right to match payments (bank_import_actor): a customer-only subject is a legitimate payer; one of another business or departed is refused (#5136)'),
   ('feature_records_v1(uuid,text[])',
    'counts the records of a function under manageConfiguration: members are read only to tell the customers met once from those on file; no row, no name'),
+  ('till_in_returns_v1(uuid,date,date)',
+   'what the returns hold of the till, under viewFinances or exportData: of the customer a receipt names only whether they are a business or a private person decides, and the answer names the receipt, never the customer'),
+  ('vat_declaration_take_till_v1(uuid)',
+   'an owner takes the till of a declared period into the next return: command_actor lets only an active member through, and members is read once more to see that this one is an owner'),
   ('workspace_readiness(uuid)',
    'counts under the configuration right; no row, no name'),
   ('save_purchase_draft_v1(uuid,uuid,integer,jsonb)',
@@ -333,7 +337,7 @@ select is((select string_agg(r.sig || ':' || r.tier, ', ' order by r.sig) from p
   'a reader is found whatever its name''s form and however it became definer; each rule is seen in its source');
 select ok((select count(*) from pg_temp.readers() where tier = 'service') > 50, 'the service-only readers are read');
 select ok((select count(*) from pg_temp.readers() where tier in ('own row', 'status gate')) > 100, 'the own-row and status-gated readers are read');
-select ok((select count(*) from listed) = 116, 'the list holds 116 reasoned exceptions');
+select ok((select count(*) from listed) = 118, 'the list holds 118 reasoned exceptions');
 
 select * from finish();
 rollback;

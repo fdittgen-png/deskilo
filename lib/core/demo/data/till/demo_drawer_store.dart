@@ -87,6 +87,9 @@ class DemoDrawerStore {
   final Map<String, DemoDrawerSession> sessions = {};
   final Map<String, Object> answered = {};
   final List<(String, DayReport)> closes = [];
+
+  /// The numbers of the receipts each close holds, by the id of the close.
+  final Map<String, Set<String>> closeReceipts = {};
   int _ids = 0;
 
   /// #4514 (0999) -- the business's cash reasons: the built-in ones, then its own.

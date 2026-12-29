@@ -25,6 +25,7 @@ import '../providers/fr_report_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/till_sales_left_out_providers.dart';
 import 'widgets/accounting_export_sheet.dart' show accountingFormatName;
+import 'widgets/till_in_return_section.dart';
 import 'widgets/till_sales_left_out_section.dart';
 
 /// The file in the accountant's folder that says which sales at the till are not in it.
@@ -70,9 +71,9 @@ class ExportTillSales extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        TillSalesLeftOutSection(period: whole, heading: '$year', books: local != null),
+        TillSalesLeftOutSection(period: whole, heading: '$year', books: local != null, documents: local == null),
         if (local != null && fromDocuments.isNotEmpty)
-          TillSalesLeftOutSection(period: whole, heading: '$year · ${fromDocuments.join(', ')}'),
+          TillSalesLeftOutSection(period: whole, heading: '$year · ${fromDocuments.join(', ')}', documents: true),
         if (apart)
           TillSalesLeftOutSection(
             books: true,
@@ -148,6 +149,10 @@ class _SalesReportMonthState extends ConsumerState<SalesReportMonth> {
             itemKey: (m) => ValueKey('sales-report-month-${yearMonth(m.year, m.month)}'),
             onChanged: _choose,
           ),
+        TillInReturnSection(
+          period: (workspaceId: widget.workspaceId, from: month.from, to: month.to),
+          heading: _periodName(context, month.from, month.to),
+        ),
         TillSalesLeftOutSection(
           period: (workspaceId: widget.workspaceId, from: month.from, to: month.to, issuerSiteId: null),
           heading: _periodName(context, month.from, month.to),

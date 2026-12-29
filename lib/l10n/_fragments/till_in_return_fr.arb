@@ -1,0 +1,16 @@
+{
+  "@@locale": "fr",
+  "tillInReturnSales": "{count, plural, one{{count} vente à la caisse, {amount} au total, est comprise ici.} other{{count} ventes à la caisse, {amount} au total, sont comprises ici.}}",
+  "tillInReturnCorrections": "{count, plural, one{{count} correction à la caisse, qui a repris {amount}, est comprise ici.} other{{count} corrections à la caisse, qui ont repris {amount} au total, sont comprises ici.}}",
+  "tillInReturnStored": "{amount} de cette déclaration ont été vendus à la caisse, TVA comprise.",
+  "tillDayNotClosed": "{day}, {till} : non clôturée. Les ventes de ce jour, {amount}, sont comprises ici et pas encore dans les livres.",
+  "tillInReturnUnread": "Ce que la caisse apporte ici n’a pas pu être lu.",
+  "tillTakeIn": "Les reprendre dans la prochaine déclaration",
+  "tillTakeInTitle": "Reprendre les ventes à la caisse dans la prochaine déclaration ?",
+  "tillTakeInBody": "Cette déclaration a été déposée sans ces ventes et reste telle quelle. La prochaine déclaration les comprendra comme régularisation. Ne le faites que si vous ne les avez pas déclarées autrement, par exemple à partir des rapports de journée. Cette action est définitive.",
+  "tillTakenIn": "La prochaine déclaration comprendra les ventes à la caisse comme régularisation.",
+  "frEReportingReceiptBusiness": "{number} : un ticket de caisse pour une entreprise ; reprenez la vente à la caisse et établissez une facture",
+  "frEReportingReceiptCustomerUnknown": "{number} : un ticket de caisse pour un client qui n’est enregistré ni comme entreprise ni comme particulier ; indiquez-le dans la fiche du client",
+  "vatReturnHoldsTill": "Cette case contient aussi des ventes en caisse, qui n’ont pas de document ici. Dessous figurent seulement ses factures : leur somme n’est pas le montant de la case.",
+  "vatReturnTillInvoicesDiffer": "Les factures, taxe comprise : déclaré {declared} · aujourd’hui {today} · {difference} {direction, select, more{de plus} other{de moins}} depuis la déclaration."
+}

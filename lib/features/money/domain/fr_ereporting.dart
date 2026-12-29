@@ -35,6 +35,9 @@ import 'package:xml/xml.dart';
 
 import 'fr_ereporting_capacity.dart';
 import 'fr_ereporting_events.dart';
+import 'fr_ereporting_supply.dart';
+import 'fr_ereporting_till.dart';
+import 'till_in_returns.dart';
 
 export 'fr_ereporting_events.dart' show EReportingBasis;
 
@@ -225,14 +228,19 @@ class FrEReport {
   }
 }
 
-/// The report of [start]..[end] cut out of [events], for whoever has read them already to know the months.
+/// The report of [start]..[end] cut out of [events], for whoever has read them already to know the months, with what the
+/// [till] sold to private persons on these days.
 FrEReport frEReportOf(
   FrReportEvents events, {
   required DateTime start,
   required DateTime end,
   required String currency,
+  TillInReturns? till,
 }) {
   final (:sales, :money, :unresolved) = events.within(start, end);
+  bool inside(DateTime day) => !day.isBefore(start) && !day.isAfter(end);
+  final sold = till?.days.where((d) => inside(d.day)) ?? const <TillReportDay>[];
+  final paid = events.onReceipts ? till?.money.where((d) => inside(d.day)) : null;
   final b2cSales = <(DateTime, String, double), FrTransaction>{};
   final intlSales = <FrTransaction>[];
   for (final a in sales) {
@@ -266,10 +274,23 @@ FrEReport frEReportOf(
     }
   }
 
-  final received = _receipts(events, money);
+  for (final d in sold) {
+    final category = frTillCategory(goods: d.goods, percent: d.percent);
+    final seen = b2cSales[(d.day, category, d.percent)];
+    b2cSales[(d.day, category, d.percent)] = FrTransaction(
+      on: d.day,
+      category: category,
+      percent: d.percent,
+      netCents: (seen?.netCents ?? 0) + d.netCents,
+      vatCents: (seen?.vatCents ?? 0) + d.taxCents,
+      count: (seen?.count ?? 0) + d.receipts,
+    );
+  }
+
+  final received = _receipts(events, money, paid ?? const []);
 
   return FrEReport(
-    unresolved: unresolved,
+    unresolved: [...unresolved, if (till != null) ...frTillUnresolved(till, inside)],
     start: start,
     end: end,
     currency: currency,
@@ -296,12 +317,13 @@ int _byDayThenNumber(DateTime a, DateTime b, String numa, String numb) {
   return d != 0 ? d : numa.compareTo(numb);
 }
 
-/// The money received, from the tax-point [receipts] of services and deposits:
-/// private customers aggregated per day and rate, businesses abroad per
-/// invoice.
+/// The money received, from the tax-point [receipts] of services and deposits
+/// and from the [till]: private customers aggregated per day and rate,
+/// businesses abroad per invoice.
 ({List<FrPayment> b2c, List<FrPayment> international}) _receipts(
   FrReportEvents events,
   Iterable<VatTaxPointAmount> receipts,
+  Iterable<TillReportMoney> till,
 ) {
   final b2c = <(DateTime, double), FrPayment>{};
   final international = <FrPayment>[];
@@ -329,6 +351,15 @@ int _byDayThenNumber(DateTime a, DateTime b, String numa, String numb) {
         ),
       );
     }
+  }
+  for (final d in till) {
+    final seen = b2c[(d.day, d.percent)];
+    b2c[(d.day, d.percent)] = FrPayment(
+      on: d.day,
+      percent: d.percent,
+      grossCents: (seen?.grossCents ?? 0) + d.grossCents,
+      vatCents: (seen?.vatCents ?? 0) + d.taxCents,
+    );
   }
   return (b2c: b2c.values.toList(), international: international);
 }

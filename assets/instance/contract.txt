@@ -7022,7 +7022,7 @@ routine public.kpi_cost_allocation_lines(p_workspace_id uuid, p_from text, p_to 
 routine public.kpi_costs_summary(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:16dcaa9d08d8
 routine public.kpi_counter_today(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:221a32f30b78
 routine public.kpi_customer_quality(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9ad8f7d321bd
-routine public.kpi_finance_summary(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9de72dcc1fa1
+routine public.kpi_finance_summary(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:56404b583ae2
 routine public.kpi_invoice_net(p_vat_totals jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:c48dbdb9b8d1
 routine public.kpi_item_margins(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:5b67d096abea
 routine public.kpi_memberships_current(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:63b3d50a44c6
@@ -7049,6 +7049,7 @@ routine public.kpi_session_sale_rows_v1(p_workspace_id uuid, p_from timestamp wi
 routine public.kpi_session_sales(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_cut text, p_filter_by text, p_filter_value text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:9305c2b0f4e3
 routine public.kpi_sessions(p_workspace_id uuid, p_from timestamp with time zone, p_to timestamp with time zone, p_cut text, p_filter_by text, p_filter_value text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:c2378243bed5
 routine public.kpi_stock_below_minimum(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:ac71ee8cf90e
+routine public.kpi_till_figures(p_workspace_id uuid, p_since timestamp with time zone, p_until timestamp with time zone, p_currency text) -> jsonb | function | definer | stable | exec:service_role | body:7eec5dce2c6b
 routine public.kpi_vendor_quality(p_workspace_id uuid, p_from text, p_to text) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:fe39663ad6a4
 routine public.label_format_guard() -> trigger | function | definer | volatile | exec:service_role | body:8f8212b1ec68
 routine public.lease_actor(p_workspace_id uuid, p_write boolean) -> uuid | function | definer | stable | exec:service_role | body:60a893c64c97
@@ -9251,9 +9252,11 @@ routine public.till_category_in_force(s services) -> text | function | invoker |
 routine public.till_category_known() -> trigger | function | definer | volatile | exec:service_role | body:722b0f05ee6e
 routine public.till_category_save_v1(p_workspace_id uuid, p_code text, p_name text, p_sort_order integer, p_archived boolean) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:a2a1f9604f60
 routine public.till_day_left_out(p_workspace_id uuid, p_day date) -> boolean | function | definer | stable | exec:service_role | body:9fe940ff4b5b
+routine public.till_day_undeclared(p_workspace_id uuid, p_day date) -> boolean | function | definer | stable | exec:service_role | body:ca3d3cfa6c5b
 routine public.till_deposit_left(p_session_id uuid) -> bigint | function | definer | stable | exec:service_role | body:fe259a8c873b
 routine public.till_deposit_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_currency text, p_unassigned boolean) -> TABLE(day date, loose boolean, entry jsonb) | function | definer | stable | exec:service_role | body:fc88477a2f58
 routine public.till_deposits_open(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:1ee2e3b53675
+routine public.till_in_returns_v1(p_workspace_id uuid, p_from date, p_to date) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:f12ff638aa6e
 routine public.till_layout_functions() -> SETOF text | function | invoker | immutable | exec:service_role | body:98a5ac6a6fb5
 routine public.till_layout_kinds() -> TABLE(kind text, min_cols integer, min_rows integer) | function | invoker | immutable | exec:service_role | body:d3df071d1c14
 routine public.till_layout_max_bytes() -> integer | function | invoker | immutable | exec:service_role | body:c09ad6eba05a
@@ -9266,8 +9269,12 @@ routine public.till_match_never_edited() -> trigger | function | definer | volat
 routine public.till_postings(p_workspace_id uuid, p_issuer_site_id uuid, p_from date, p_to date, p_country text, p_tz text, p_currency text, p_unassigned boolean, p_unissued datemultirange) -> jsonb | function | definer | stable | exec:service_role | body:0d5889749989
 routine public.till_reason_has_account(p_issuer_site_id uuid, p_reason text, p_role text, p_qualifier text, p_day date) -> boolean | function | definer | stable | exec:service_role | body:429b38d238ee
 routine public.till_receipt_split(p_workspace_id uuid, p_payer_id uuid, p_ledger_id uuid, p_day date, p_from bigint, p_cents bigint) -> jsonb | function | definer | stable | exec:service_role | body:9ea1d53ae9b3
-routine public.till_sales_left_out_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid) -> TABLE(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint) | function | definer | stable | exec:authenticated,service_role | body:7e66634cc2ed
+routine public.till_report_months_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:7c0d830842f1
+routine public.till_return_receipts(p_workspace_id uuid, p_from date, p_to date) -> TABLE(id uuid, kind text, number text, currency text, day date, total_minor bigint, sale_id uuid, subject_id uuid, site_id uuid, till_name text, day_open boolean, left_out boolean) | function | definer | stable | exec:service_role | body:88f4acc4daca
+routine public.till_sales_left_out_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid) -> TABLE(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint) | function | definer | stable | exec:authenticated,service_role | body:d47ed0be767f
 routine public.till_sales_not_in_books_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid) -> TABLE(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint) | function | definer | stable | exec:authenticated,service_role | body:236c4e858ac2
+routine public.till_sales_not_in_documents_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid) -> TABLE(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint) | function | definer | stable | exec:authenticated,service_role | body:982c785fc6d0
+routine public.till_sales_not_in_returns_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid) -> TABLE(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint) | function | definer | stable | exec:authenticated,service_role | body:e8d637d026b2
 routine public.till_session_moves(p_workspace_id uuid, p_issuer_site_id uuid, p_tz text, p_unassigned boolean) -> TABLE(close_id uuid, number text, final_at timestamp with time zone, loose boolean, day date, n integer, role text, qualifier text, reason text, amount bigint) | function | definer | stable | exec:service_role | body:b29fb351ceda
 routine public.till_terminal_approve_v1(p_terminal_id uuid, p_fingerprint text) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:7c11a3828256
 routine public.till_terminal_cashier_asked(p_terminal_id uuid) -> boolean | function | definer | stable | exec:service_role | body:c1de93ce315c
@@ -9300,6 +9307,7 @@ routine public.till_terminal_status_v1(p_device_id uuid, p_secret text) -> jsonb
 routine public.till_terminal_tag_v1(p_device_id uuid, p_secret text) -> jsonb | function | definer | volatile | exec:service_role | body:6047ed8135de
 routine public.till_terminals_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:21e755beb71b
 routine public.till_transit_matched(p_workspace_id uuid, p_issuer_site_id uuid, p_unassigned boolean, p_to date) -> TABLE(qualifier text, amount bigint) | function | definer | stable | exec:service_role | body:c03cecc8d6df
+routine public.till_vat_amounts(p_workspace_id uuid, p_from date, p_to date) -> TABLE(tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:0cfb612bc163
 routine public.time_zone_name_exact(p_name text) -> boolean | function | invoker | volatile | exec:authenticated,service_role | body:4de8b08742b1
 routine public.toggle_message_star(p_kind text, p_message_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:88ca42478a05
 routine public.touch_conversation() -> trigger | function | definer | volatile | exec:authenticated,service_role | body:1a8384fd9011
@@ -9382,6 +9390,7 @@ routine public.valuation_batch_json(b asset_valuation_batches) -> jsonb | functi
 routine public.valuation_bridge(r asset_valuation_rows) -> text | function | invoker | immutable | exec:service_role | body:42be3c1c13ba
 routine public.vat_acquisition_split(p_net bigint, p_percent numeric, p_share numeric) -> TABLE(tax_cents bigint, deductible_cents bigint) | function | invoker | immutable | exec:service_role | body:08a0f34cd310
 routine public.vat_components_entry(p_country text, p_percent numeric, p_net bigint, p_vat bigint, p_on date) -> jsonb | function | invoker | stable | exec:service_role | body:d4847ce999db
+routine public.vat_declaration_take_till_v1(p_declaration_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:f5835e03e92e
 routine public.vat_declarations_guard() -> trigger | function | invoker | volatile | exec:service_role | body:1715919aa6fc
 routine public.vat_filing_facts_check(p_facts jsonb) -> void | function | invoker | immutable | exec:service_role | body:8bb299b79758
 routine public.vat_filing_profile_at(p_workspace_id uuid, p_country text, p_day date) -> vat_filing_profiles | function | invoker | stable | exec:service_role | body:ea3e21e49aa8
@@ -9404,13 +9413,13 @@ routine public.vat_rate_id_by_label(p_workspace_id uuid, p_label text) -> uuid |
 routine public.vat_rate_in_business() -> trigger | function | definer | volatile | exec:service_role | body:9e59f419927a
 routine public.vat_rate_in_force(p_rate_id uuid, p_date date) -> numeric | function | definer | stable | exec:service_role | body:cdcf63ee9bc5
 routine public.vat_rate_percent_at(p_rate_id uuid, p_date date) -> numeric | function | definer | stable | exec:service_role | body:89d0065cfc67
-routine public.vat_return_amounts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:7e277a2876e3
+routine public.vat_return_amounts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:6e054fc77c1a
 routine public.vat_return_entries_guard() -> trigger | function | invoker | volatile | exec:service_role | body:809594bfdd22
 routine public.vat_return_filer(p_workspace_id uuid, p_period_end date) -> jsonb | function | invoker | stable | exec:service_role | body:ec905acd430e
 routine public.vat_return_lines(p_workspace_id uuid, p_start date, p_end date) -> TABLE(direction text, invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, correction boolean, corrects uuid, gross_cents bigint, net_cents bigint) | function | definer | stable | exec:service_role | body:c82496bdd503
 routine public.vat_return_parts(p_workspace_id uuid, p_start date, p_end date) -> TABLE(invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint, at_delivery boolean) | function | definer | stable | exec:service_role | body:556c076737bb
 routine public.vat_return_states_apart(p_country text) -> boolean | function | invoker | immutable | exec:service_role | body:317cbd2a3982
-routine public.vat_return_summary(p_workspace_id uuid, p_start date, p_end date) -> TABLE(lines jsonb, total_net_cents integer, total_vat_cents integer, invoice_count integer) | function | definer | stable | exec:service_role | body:bc37de6a5d74
+routine public.vat_return_summary(p_workspace_id uuid, p_start date, p_end date) -> TABLE(lines jsonb, total_net_cents integer, total_vat_cents integer, invoice_count integer) | function | definer | stable | exec:service_role | body:9f379764fde3
 routine public.vat_return_untaxed_category(p_line jsonb, p_buyer_country text, p_seller_country text) -> text | function | invoker | immutable | exec:service_role | body:15f9b8d7958f
 routine public.vat_split_net(p_gross bigint, p_percent numeric) -> bigint | function | invoker | immutable | exec:authenticated,service_role | body:9614bff5ba9f
 routine public.vat_tax_point(p_period text) -> date | function | invoker | stable | exec:authenticated,service_role | body:55f2a0c0157c

@@ -21,6 +21,8 @@ class VatBoxDocuments {
     required this.box,
     required this.documents,
     required this.today,
+    this.holdsTill = false,
+    this.besideTill,
   });
 
   /// The box as the return declared it.
@@ -32,6 +34,14 @@ class VatBoxDocuments {
   /// The box filled from the documents today; null when the box is not
   /// compared (it is made of purchases, a category or a correction).
   final VatFormBox? today;
+
+  /// Whether the box holds sales at the till: they have no document in the list, so its documents alone say nothing
+  /// against what was declared.
+  final bool holdsTill;
+
+  /// What the invoices of a box that [holdsTill] came to when it was declared, and what they come to today, tax included: a
+  /// line keeps only that sum of its till sales. Null where the box holds no sale at the till or is not made of plain sales.
+  final ({int declared, int today})? besideTill;
 
   /// The box's declared figure: its base where it has one, else its tax.
   int get declared => box.hasBase ? box.netCents : box.vatCents;
@@ -93,14 +103,23 @@ List<VatBoxDocuments> vatBoxDocuments(
     for (final box in declared)
       () {
         final lines = feeding[box.code] ?? const <VatDeclarationLine>[];
-        final compared = lines.isNotEmpty && lines.every(_plainSale);
+        final holdsTill = lines.any((l) => l.tillGrossCents != 0);
+        final plain = lines.isNotEmpty && lines.every(_plainSale);
+        final documents = [
+          for (final a in inPeriod)
+            if (_standsBehind(a, lines)) a,
+        ];
         return VatBoxDocuments(
           box: box,
-          documents: [
-            for (final a in inPeriod)
-              if (_standsBehind(a, lines)) a,
-          ],
-          today: compared ? today[box.code] ?? _empty(box) : null,
+          documents: documents,
+          today: plain && !holdsTill ? today[box.code] ?? _empty(box) : null,
+          holdsTill: holdsTill,
+          besideTill: plain && holdsTill
+              ? (
+                  declared: lines.fold(0, (sum, l) => sum + l.grossCents - l.tillGrossCents),
+                  today: documents.fold(0, (sum, a) => sum + a.grossCents),
+                )
+              : null,
         );
       }(),
   ];

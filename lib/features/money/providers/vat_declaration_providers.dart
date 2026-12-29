@@ -8,6 +8,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../core/data/read_to_end.dart';
 import '../../../core/files/file_saver.dart';
+import '../../../core/state/settled_value.dart';
 import '../../../core/time/clock.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../application/save_vat_filing_file.dart';
@@ -131,6 +132,12 @@ final vatTaxPointsTodayProvider =
         dayOf: context.calendar.dateOf,
       );
     }), name: 'vatTaxPointsTodayProvider');
+
+/// Whether the person is an active owner, alone or with others: only they change what the next return corrects.
+final ownsBusinessProvider = Provider.autoDispose<bool>((ref) {
+  final me = ref.watch(myMemberProvider).settled;
+  return me != null && me.actsAsOwner;
+});
 
 /// #3616 — the return [declarationId] with the documents behind each of its
 /// boxes; null while it is not found among the space's returns. Its documents

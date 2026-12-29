@@ -6694,6 +6694,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'The same rules as the workspace status report, computed once on the server.';
 
   @override
+  String biFinanceTillReceived(String amount) {
+    return 'Received for sales at the till, not in this figure: $amount. An invoice paid at the till is in this figure.';
+  }
+
+  @override
+  String biFinanceTillSales(int count, String amount, String corrections) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          'Sales at the till, not in this figure: $amount from $count sales, with corrections of $corrections taken off',
+      one:
+          'Sales at the till, not in this figure: $amount from 1 sale, with corrections of $corrections taken off',
+      zero:
+          'Sales at the till, not in this figure: $amount, with corrections of $corrections taken off',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get biForbidden => 'You may not read this analysis in this workspace.';
 
   @override
@@ -25068,6 +25088,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String frEReportingDocumentUnsupportedCommercialLine(String number) {
     return '$number: a line this version cannot read';
+  }
+
+  @override
+  String frEReportingReceiptBusiness(String number) {
+    return '$number: a receipt from the till for a business; take the sale back at the till and make an invoice for it';
+  }
+
+  @override
+  String frEReportingReceiptCustomerUnknown(String number) {
+    return '$number: a receipt from the till for a customer who is recorded neither as a business nor as a private person; record it with the customer';
   }
 
   @override
@@ -76426,6 +76456,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tillDayNone => 'No day has been closed yet.';
 
   @override
+  String tillDayNotClosed(String day, String till, String amount) {
+    return '$day, $till: not closed. What it sold, $amount, is in here and not yet in the books.';
+  }
+
+  @override
   String get tillDayOpen => 'Close the day';
 
   @override
@@ -77104,6 +77139,39 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillGapUnknown => 'not accepted';
+
+  @override
+  String tillInReturnCorrections(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other:
+          '$count corrections at the till, which took back $amount in total, are in here.',
+      one:
+          '$count correction at the till, which took back $amount, is in here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillInReturnSales(int count, String amount) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sales at the till, $amount in total, are in here.',
+      one: '$count sale at the till, $amount in total, is in here.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String tillInReturnStored(String amount) {
+    return '$amount of this return was sold at the till, VAT included.';
+  }
+
+  @override
+  String get tillInReturnUnread =>
+      'What the till adds in here could not be read.';
 
   @override
   String tillItemsCanBeSold(int count) {
@@ -78322,6 +78390,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tillSoldTitle => 'Sold';
+
+  @override
+  String get tillTakeIn => 'Take them into the next return';
+
+  @override
+  String get tillTakeInBody =>
+      'This return was declared without these sales and stays as it was declared. The next return will hold them as a correction. Do this only if you have not declared them in another way, for example from the day reports. It cannot be undone.';
+
+  @override
+  String get tillTakeInTitle =>
+      'Take the sales at the till into the next return?';
+
+  @override
+  String get tillTakenIn =>
+      'The next return will hold the sales at the till as a correction.';
 
   @override
   String tillTaxIncluded(String amount) {
@@ -80569,11 +80652,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vatReturnDocumentsTitle => 'Documents of this period at this rate';
 
   @override
+  String get vatReturnHoldsTill =>
+      'This box also holds sales at the till, which have no document here. Below are its invoices alone, so they do not add up to it.';
+
+  @override
   String get vatReturnNotCompared =>
       'This box is made of purchases, a category or a correction: its documents are not added up here.';
 
   @override
   String get vatReturnOpen => 'Open the return';
+
+  @override
+  String vatReturnTillInvoicesDiffer(
+    String declared,
+    String today,
+    String difference,
+    String direction,
+  ) {
+    String _temp0 = intl.Intl.selectLogic(direction, {
+      'more': 'more',
+      'other': 'less',
+    });
+    return 'The invoices, tax included: declared $declared · today $today · $difference $_temp0 since the return.';
+  }
 
   @override
   String get vatSaved => 'VAT rates saved.';
