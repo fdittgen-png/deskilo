@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/navigation/routes.dart';
+import '../../../../core/state/settled_value.dart';
 import '../../domain/workspace_feature.dart';
 import '../../providers/workspace_providers.dart';
 
@@ -19,7 +20,7 @@ class BusinessMoveRow extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final open =
-        (ref.watch(myMemberProvider).value?.isOwner ?? false) &&
+        (ref.watch(myMemberProvider).settled?.isOwner ?? false) &&
         ref.watch(enabledFeaturesSyncProvider).contains(WorkspaceFeature.businessesOnOtherServers);
     if (!open) return const SizedBox.shrink();
     final l10n = context.l10n;
