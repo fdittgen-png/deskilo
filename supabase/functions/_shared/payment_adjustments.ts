@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// The refunds, disputes and dispute fees of an online payment, as every payment
+// provider's reader hands them over and as the database keeps them
+// (payment_adjustment_put_v1). A running total is never added up: each one is
+// known by the provider's own number, so a report that comes twice, late or in
+// another order changes the state of its record and nothing else.
+import { describeError, logLine } from "./log.ts";
+import { PROVIDER_CALL_TIMEOUT_MS } from "./limits.ts";
+
+type Row = Record<string, unknown>;
+
+/** One refund, dispute or dispute fee, in the words the database keeps. */
+export type Adjustment = {
+  kind: "refund" | "dispute" | "fee";
+  /** The provider's own number of it. */
+  number: string;
+  /** A refund is open, done or failed; a dispute open, won, lost or ended (its
+   * outcome not reported); a fee done, or failed once it was given back. */
+  state: "open" | "done" | "failed" | "won" | "lost" | "ended";
+  /** In minor units of [currency]; both null when the amount was not reported. */
+  amountCents: number | null;
+  currency: string | null;
+  /** The provider's day, as an ISO time; null when not reported. */
+  at: string | null;
+  /** One word of the provider; null when it said none. */
+  reason: string | null;
+};
+
+/** The provider could not be read. [refused]: it answered, and will answer the
+ * same next time (a key without the right, a number it does not know); else it
+ * was away and the report has to come again. */
+export class AdjustmentsUnread extends Error {
+  constructor(readonly refused: boolean, readonly status: number | null) {
+    super(`refunds and disputes not read: ${status ?? "no answer"}`);
+  }
+}
+
+/** The JSON at [url], or [AdjustmentsUnread]. */
+export async function readJson(fetchFn: typeof fetch, url: string, token: string): Promise<Row> {
+  let res: Response;
+  try {
+    res = await fetchFn(url, {
+      headers: { Authorization: `Bearer ${token}` },
+      signal: AbortSignal.timeout(PROVIDER_CALL_TIMEOUT_MS),
+    });
+  } catch {
+    throw new AdjustmentsUnread(false, null);
+  }
+  if (!res.ok) {
+    await res.body?.cancel();
+    throw new AdjustmentsUnread([401, 403, 404].includes(res.status), res.status);
+  }
+  try {
+    return (await res.json()) as Row;
+  } catch {
+    throw new AdjustmentsUnread(false, res.status);
+  }
+}
+
+/** The word [value] says, or null when it is no single word: a sentence could
+ * name a person and is never handed on. */
+export const reasonWord = (value: unknown): string | null =>
+  typeof value === "string" && /^[A-Za-z0-9_.]{1,60}$/.test(value) ? value : null;
+
+/** [value] as an ISO time, or null when it is none. */
+export function isoTime(value: unknown): string | null {
+  if (typeof value !== "string" && typeof value !== "number") return null;
+  // Stripe counts seconds, the others write the time out.
+  const time = new Date(typeof value === "number" ? value * 1000 : value);
+  return Number.isNaN(time.getTime()) ? null : time.toISOString();
+}
+
+/** What an event says itself, replaced by what was [read] from the provider
+ * for the same number: the reading is the newer word. */
+export function readOver(told: Adjustment[], read: Adjustment[]): Adjustment[] {
+  const key = (a: Adjustment) => `${a.kind} ${a.number}`;
+  const known = new Set(read.map(key));
+  return [...told.filter((a) => !known.has(key(a))), ...read];
+}
+
+/** The one call this needs of the service role. */
+type Db = {
+  rpc: (fn: string, args: Row) => PromiseLike<{ data: unknown; error: unknown }>;
+};
+
+/** Keeps each of [list] on the payment [intentId]. False when one was not
+ * kept: the function [fn] then has the provider report again, and what was kept
+ * already stays one record. */
+export async function putAdjustments(db: Db, fn: string, intentId: string, list: Adjustment[]): Promise<boolean> {
+  for (const a of list) {
+    const { data, error } = await db.rpc("payment_adjustment_put_v1", {
+      p_intent_id: intentId,
+      p_kind: a.kind,
+      p_number: a.number,
+      p_state: a.state,
+      p_amount_cents: a.amountCents,
+      p_currency: a.currency,
+      p_occurred_at: a.at,
+      p_reason: a.reason,
+    });
+    if (error) {
+      logLine("error", fn, "adjustment_not_kept", { number: a.number, error: describeError(error) });
+      return false;
+    }
+    logLine("info", fn, "adjustment_kept", { kind: a.kind, number: a.number, state: a.state, payment: data });
+  }
+  return true;
+}

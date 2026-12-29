@@ -12,7 +12,8 @@ declare
 begin
   select * into v_intent from public.payment_intents where provider = p_provider and order_id = p_order_id for update;
   if v_intent.id is null then return null; end if;
-  if not exists (select 1 from public.payment_adjustments a where a.intent_id = v_intent.id and a.kind = v_kind) then
+  if not exists (select 1 from public.payment_adjustments a where a.intent_id = v_intent.id and a.kind = v_kind
+                    and public.payment_adjustment_holds(a.state)) then
     insert into public.payment_adjustments (workspace_id, intent_id, provider, kind, state, reason)
     values (v_intent.workspace_id, v_intent.id, v_intent.provider, v_kind, case v_kind when 'dispute' then 'open' else 'done' end,
             substring(p_reason from '^[A-Za-z0-9_.]{1,60}'));

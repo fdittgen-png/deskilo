@@ -71,9 +71,20 @@ insert into public.export_tables (table_name, required_permission) values
 -- END EXPORT TABLE ROWS
 
 -- ── 2. what the records say of their payment ─────────────────────────────
+-- Whether a refund or a dispute in [p_state] took or holds money of its payment. Only a refund that failed and a dispute that was won do not.
+create function public.payment_adjustment_holds(p_state text)
+returns boolean
+language sql
+immutable
+set search_path to 'public'
+as $fn$ select p_state in ('open', 'done', 'lost', 'ended') $fn$;
+revoke execute on function public.payment_adjustment_holds(text) from public, anon, authenticated;
+comment on function public.payment_adjustment_holds(text) is 'Whether a refund or a dispute in this state took or holds money of its payment.';
+
 -- Sets the payment [p_intent_id] to what its records say and answers its status: reversed while at least one of them took or holds money,
--- captured when none does. A payment that is not captured yet stays as it is. The first reason stays for good; without one, [p_told] is it,
--- or else the kind and the amount of the first record. A fee holds nothing of the payment. The caller holds the payment's lock.
+-- captured when none does. A payment that is not captured yet stays as it is, and one that stays reversed keeps its reason and what a person
+-- marked. A payment that turns reversed takes the reason and the day from the record that causes it ([p_told] is the reason where given), and
+-- waits for a person: whoever looked before looked at another reversal. A fee holds nothing. The caller holds the payment's lock.
 create function public.payment_follows_adjustments(p_intent_id uuid, p_told text default null)
 returns text
 language plpgsql
@@ -82,23 +93,24 @@ set search_path to 'public'
 as $fn$
 declare
   v_status text;
-  v_first public.payment_adjustments;
+  v_cause public.payment_adjustments;
 begin
   select status into v_status from public.payment_intents where id = p_intent_id;
-  select * into v_first from public.payment_adjustments
-   where intent_id = p_intent_id and kind <> 'fee' and state in ('open', 'done', 'lost', 'ended')
+  -- Nothing holds money of a captured payment, so the one that does now is the cause; of several kept before the payment, the first.
+  select * into v_cause from public.payment_adjustments
+   where intent_id = p_intent_id and kind <> 'fee' and public.payment_adjustment_holds(state)
    order by first_reported_at, id limit 1;
-  if v_status = 'captured' and v_first.id is not null then
+  if v_status = 'captured' and v_cause.id is not null then
     update public.payment_intents
-       set status = 'reversed', reversed_at = now(),
+       set status = 'reversed', reversed_at = v_cause.last_reported_at, reversal_reviewed_at = null,
            -- its last two words are the amount and the currency: released apps read them there
-           reversal_reason = coalesce(nullif(reversal_reason, ''), nullif(left(p_told, 200), ''),
-             concat_ws(' ', case v_first.kind when 'dispute' then 'chargeback' else 'refund' end,
-                       round(v_first.amount_cents / power(10::numeric, public.currency_minor_digits(v_first.currency)),
-                             public.currency_minor_digits(v_first.currency))::text, v_first.currency))
+           reversal_reason = coalesce(nullif(left(p_told, 200), ''),
+             concat_ws(' ', case v_cause.kind when 'dispute' then 'chargeback' else 'refund' end,
+                       round(v_cause.amount_cents / power(10::numeric, public.currency_minor_digits(v_cause.currency)),
+                             public.currency_minor_digits(v_cause.currency))::text, v_cause.currency))
      where id = p_intent_id
     returning status into v_status;
-  elsif v_status = 'reversed' and v_first.id is null then
+  elsif v_status = 'reversed' and v_cause.id is null then
     update public.payment_intents set status = 'captured' where id = p_intent_id returning status into v_status;
   end if;
   return v_status;
@@ -110,10 +122,13 @@ comment on function public.payment_follows_adjustments(uuid, text) is
 
 -- ── 3. the one writer ────────────────────────────────────────────────────
 -- Keeps one refund, dispute or dispute fee as the provider told it, on the payment [p_intent_id], and answers the payment's status.
--- The provider's number [p_number] is known: its record takes the new state. The number is new: a record of the same kind that was reported
--- without a number is this one, told better, and is taken over; otherwise a record is added.
+-- The provider's number [p_number] is known: its record takes the new state. Otherwise a record is added.
+-- A record of the same kind that was reported without a number says that money is held. A numbered one that holds money is that report, told
+-- better, and takes it over. One that holds none (a refund that failed, a dispute that was won) stands beside it and lets nothing go, unless
+-- [p_only_one] says that the function has read the provider's complete list of this payment and found nothing else of this kind in it.
 create function public.payment_adjustment_put_v1(p_intent_id uuid, p_kind text, p_number text, p_state text,
-  p_amount_cents bigint default null, p_currency text default null, p_occurred_at timestamptz default null, p_reason text default null)
+  p_amount_cents bigint default null, p_currency text default null, p_occurred_at timestamptz default null, p_reason text default null,
+  p_only_one boolean default false)
 returns text
 language plpgsql
 security definer
@@ -122,6 +137,8 @@ as $fn$
 declare
   v_intent public.payment_intents;
   v_old public.payment_adjustments;
+  v_unnumbered uuid;
+  v_state text := p_state;
   v_currency text := case when p_amount_cents is not null then upper(p_currency) end;
   v_reason text := case when p_reason ~ '^[A-Za-z0-9_.]{1,60}$' then p_reason end;
 begin
@@ -138,22 +155,32 @@ begin
   end if;
   select * into v_old from public.payment_adjustments
    where provider = v_intent.provider and kind = p_kind and provider_number = p_number;
-  if v_old.id is null then
-    select * into v_old from public.payment_adjustments
-     where intent_id = v_intent.id and kind = p_kind and provider_number is null;
-  elsif v_old.intent_id <> v_intent.id then
+  if v_old.intent_id <> v_intent.id then
     raise exception 'this number belongs to another payment' using errcode = 'DK409';
+  end if;
+  -- Reports come in any order and carry no time of their own. "open" is always the older word: it never replaces a final state. Between two
+  -- final states the one just read from the provider holds.
+  if p_state = 'open' and v_old.id is not null then
+    v_state := v_old.state;
+  end if;
+  if public.payment_adjustment_holds(v_state) or p_only_one then
+    select id into v_unnumbered from public.payment_adjustments
+     where intent_id = v_intent.id and kind = p_kind and provider_number is null;
+    if v_old.id is null then
+      v_old.id := v_unnumbered;
+    else
+      -- the number has its record already: the report without one is that record and goes
+      delete from public.payment_adjustments where id = v_unnumbered;
+    end if;
   end if;
   if v_old.id is null then
     insert into public.payment_adjustments
       (workspace_id, intent_id, provider, provider_number, kind, amount_cents, currency, state, occurred_at, reason)
-    values (v_intent.workspace_id, v_intent.id, v_intent.provider, p_number, p_kind, p_amount_cents, v_currency, p_state, p_occurred_at, v_reason);
+    values (v_intent.workspace_id, v_intent.id, v_intent.provider, p_number, p_kind, p_amount_cents, v_currency, v_state, p_occurred_at, v_reason);
   else
     update public.payment_adjustments
        set provider_number = p_number,
-           -- Reports come in any order and carry no time of their own. "open" is always the older word: it never replaces a final state.
-           -- Between two final states the one just read from the provider holds. A state without a number was only a guess.
-           state = case when p_state = 'open' and provider_number is not null then state else p_state end,
+           state = v_state,
            amount_cents = coalesce(p_amount_cents, amount_cents),
            currency = coalesce(v_currency, currency),
            occurred_at = coalesce(p_occurred_at, occurred_at),
@@ -164,14 +191,14 @@ begin
   return public.payment_follows_adjustments(v_intent.id);
 end;
 $fn$;
-revoke execute on function public.payment_adjustment_put_v1(uuid, text, text, text, bigint, text, timestamptz, text) from public, anon, authenticated;
-grant execute on function public.payment_adjustment_put_v1(uuid, text, text, text, bigint, text, timestamptz, text) to service_role;
-comment on function public.payment_adjustment_put_v1(uuid, text, text, text, bigint, text, timestamptz, text) is
+revoke execute on function public.payment_adjustment_put_v1(uuid, text, text, text, bigint, text, timestamptz, text, boolean) from public, anon, authenticated;
+grant execute on function public.payment_adjustment_put_v1(uuid, text, text, text, bigint, text, timestamptz, text, boolean) to service_role;
+comment on function public.payment_adjustment_put_v1(uuid, text, text, text, bigint, text, timestamptz, text, boolean) is
   'Keeps one refund, dispute or dispute fee a payment provider reported, by the provider''s own number. Service role only.';
 
 -- restates 0757
--- The report of a function delivered before the records: a payment, a reason, no number. It is kept as one record per kind, its amount not
--- reported. Once a number of its kind is known it says nothing new, and the payment follows the numbers.
+-- A report without the provider's number: a payment and a reason. It is kept as one record, its amount not reported, unless a record of its
+-- kind already holds money of the payment. A refund that failed or a dispute that was won holds none, so the report is kept beside it.
 create or replace function public.mark_payment_reversed(p_provider text, p_order_id text, p_reason text)
 returns text
 language plpgsql
@@ -184,7 +211,8 @@ declare
 begin
   select * into v_intent from public.payment_intents where provider = p_provider and order_id = p_order_id for update;
   if v_intent.id is null then return null; end if;
-  if not exists (select 1 from public.payment_adjustments a where a.intent_id = v_intent.id and a.kind = v_kind) then
+  if not exists (select 1 from public.payment_adjustments a where a.intent_id = v_intent.id and a.kind = v_kind
+                    and public.payment_adjustment_holds(a.state)) then
     insert into public.payment_adjustments (workspace_id, intent_id, provider, kind, state, reason)
     values (v_intent.workspace_id, v_intent.id, v_intent.provider, v_kind, case v_kind when 'dispute' then 'open' else 'done' end,
             substring(p_reason from '^[A-Za-z0-9_.]{1,60}'));
