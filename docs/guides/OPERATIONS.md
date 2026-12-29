@@ -262,12 +262,20 @@ Every step of the tool asks for a **pass**. Take it on the server you are workin
 | 1 | Operator, new server | `business_move.py place <business id> --name "<name of this server>" --country DE --key <publishable key>` prints one line. Give it to the owner | the old server |
 | 2 | Owner, old server | Reads name, address and country, and agrees with the second factor | the old server |
 | 3 | Operator, old server | Puts the business to rest with the reason "it moves to another server" | nobody |
-| 4 | Operator, old server, more than two hours later | `business_move.py out <business id> <folder> --last <place>` makes the last copy, with the files. Every older copy is worthless from then on | nobody |
-| 5 | Operator, new server | `business_move.py in <folder> --owner <user id>` prints the receipt | nobody |
+| 4 | Operator, old server, more than two hours later | `business_move.py out <business id> <folder> --last <place>` makes the last copy, with the files, and the first sheet for the owner. Every older copy is worthless from then on | nobody |
+| 5 | Operator, new server | `business_move.py in <folder> --owner <user id>` prints the receipt and writes the second sheet for the owner | nobody |
+| | Owner | **Reads both sheets, side by side, and says yes.** Without that yes nobody gives the release | nobody |
 | | Operator, new server | **Make a backup of the new server now.** If it is lost after step 6, only this backup brings the business back | nobody |
 | 6 | Operator, old server | `business_move.py release '<receipt>'` lets the business go, for good, and shows the release | nobody |
 | 7 | Operator, new server | `business_move.py start <place>` asks for the release. The business works, and its jobs go on from the last day they did | the new server |
 
+- **The sheets for the owner.** `out` writes `owner-sheet-old-server.txt` into the folder of the copy, `in` writes
+  `owner-sheet-new-server.txt` beside it; each names the file at its end. They are one page each, in the language of the business:
+  how many people, bookings, invoices, payments, goods, entries and files there are, the balance of the books, the value of the stock,
+  the open amounts of customers and the last number of each kind of document. Each server counts for itself, and only the lines
+  "Server" and "Day" may differ. When another figure differs, `in` marks the line with "!", names what the old server had, keeps
+  nothing and ends with exit 1. Print both, or send them to the owner over a way you would use for a balance sheet: no name of a
+  member or customer is on them, but the figures of the business are. Delete them together with the folder.
 - **The answer was lost**: call the same step again. It writes nothing twice and shows the same.
 - **Step 4 refuses** while the business rests for less than the setting "Minutes a business rests before its last copy" (120), while
   a message waits for a partner, which it names, or while something is half done.
