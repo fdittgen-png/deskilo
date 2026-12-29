@@ -6,28 +6,15 @@ CREATE OR REPLACE FUNCTION public.till_sales_left_out_v1(p_workspace_id uuid, p_
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-#variable_conflict use_column
-declare
-  v_unassigned boolean;
 begin
-  -- one of the two rights is enough; without the one, the refusal is about the other
   perform public.command_actor(p_workspace_id,
     case when public.has_permission(p_workspace_id, 'exportData') then 'exportData' else 'viewFinances' end,
     null, 'you may not read the books');
-  if p_from is null or p_to is null or p_to < p_from then
-    raise exception 'a period runs from a day to a later one' using errcode = 'DKN02', detail = 'period';
+  if p_issuer_site_id is null and p_from = date_trunc('month', p_from)::date and p_to = (p_from + interval '1 month')::date - 1
+     and exists (select 1 from public.workspaces w where w.id = p_workspace_id and upper(btrim(w.country_code)) = 'FR')
+     and exists (select 1 from public.till_return_receipts(p_workspace_id, p_from, p_to) r where not r.left_out) then
+    raise exception 'update the app first: its French sales report does not hold the sales at the till' using errcode = 'DKN02', detail = 'app_outdated';
   end if;
-  if p_issuer_site_id is not null and not exists (select 1 from public.sites s where s.id = p_issuer_site_id and s.workspace_id = p_workspace_id) then
-    raise exception 'unknown issuer' using errcode = 'DKA03', detail = 'issuer_unknown';
-  end if;
-  v_unassigned := p_issuer_site_id is not null and public.period_check_takes_unassigned(p_workspace_id, p_issuer_site_id);
-  return query
-    select r.currency,
-           count(*) filter (where r.kind = 'sale'), coalesce(sum(r.total_minor) filter (where r.kind = 'sale'), 0)::bigint,
-           count(*) filter (where r.kind = 'correction'), coalesce(sum(r.total_minor) filter (where r.kind = 'correction'), 0)::bigint
-      from public.till_return_receipts(p_workspace_id, p_from, p_to) r
-     where r.left_out and (p_issuer_site_id is null or r.site_id = p_issuer_site_id or (r.site_id is null and v_unassigned))
-     group by r.currency
-     order by r.currency;
+  return query select * from public.till_sales_not_in_returns_v1(p_workspace_id, p_from, p_to, p_issuer_site_id);
 end;
 $function$

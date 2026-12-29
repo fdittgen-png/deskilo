@@ -1,11 +1,12 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- risk: transforming
 -- apps: additive
--- (one column on vat_declarations; vat_return_entries.invoice_id may be empty; one index on counter_refunds; three new functions for apps,
---  till_in_returns_v1, till_report_months_v1 and vat_declaration_take_till_v1; helpers; vat_return_amounts and till_sales_left_out_v1 restated;
---  vat_return_summary and kpi_finance_summary patched)
--- An app of the last release asks till_sales_left_out_v1 and says the right thing on its VAT return. Its French sales report and its files written
--- from the documents still hold no sale of the till, and from now on it no longer says so, until it is updated.
+-- (one column on vat_declarations; vat_return_entries.invoice_id may be empty; one index on counter_refunds; four new functions for apps,
+--  till_in_returns_v1, till_report_months_v1, till_sales_not_in_returns_v1 and vat_declaration_take_till_v1; helpers; vat_return_amounts and
+--  till_sales_left_out_v1 restated; vat_return_summary and kpi_finance_summary patched)
+-- An app of the last release says the right thing on its VAT return. Its French sales report still holds no sale of the till: beside a month
+-- that has some it says that it could not read how many are missing. Its files written from the documents hold none either and say nothing of it
+-- until the app is updated: they and the French report are made on the device from the documents of a year, which every export reads the same way.
 --
 -- What is sold at the till stands in the VAT return, in the French sales report and in the financial figures.
 --   * Sales and corrections count with the rate and the category frozen on their lines, each on its own local day, whether or not somebody
@@ -152,8 +153,8 @@ end
 $patch$;
 
 -- ── what a page says about the till beside a return, and the French report ──
--- restates 1425: the same question and answer, over the receipts the returns leave out
-create or replace function public.till_sales_left_out_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid default null)
+-- What the returns leave out of the till, for a page that shows a return.
+create or replace function public.till_sales_not_in_returns_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid default null)
 returns table(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint)
 language plpgsql stable security definer set search_path = public as $fn$
 #variable_conflict use_column
@@ -179,6 +180,26 @@ begin
      where r.left_out and (p_issuer_site_id is null or r.site_id = p_issuer_site_id or (r.site_id is null and v_unassigned))
      group by r.currency
      order by r.currency;
+end;
+$fn$;
+
+-- restates 1425: the question of an app of the last release, which does not say whether it asks for its VAT return or for its French sales
+-- report. The answer is the one for the return, which holds the till now: naming those sales as missing would have them added twice. The French
+-- report that app writes holds none of them and is made for one whole month of the business, so for such a month with sales at the till the
+-- question is refused, and the app says that it does not know how many are missing instead of saying nothing.
+create or replace function public.till_sales_left_out_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid default null)
+returns table(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint)
+language plpgsql stable security definer set search_path = public as $fn$
+begin
+  perform public.command_actor(p_workspace_id,
+    case when public.has_permission(p_workspace_id, 'exportData') then 'exportData' else 'viewFinances' end,
+    null, 'you may not read the books');
+  if p_issuer_site_id is null and p_from = date_trunc('month', p_from)::date and p_to = (p_from + interval '1 month')::date - 1
+     and exists (select 1 from public.workspaces w where w.id = p_workspace_id and upper(btrim(w.country_code)) = 'FR')
+     and exists (select 1 from public.till_return_receipts(p_workspace_id, p_from, p_to) r where not r.left_out) then
+    raise exception 'update the app first: its French sales report does not hold the sales at the till' using errcode = 'DKN02', detail = 'app_outdated';
+  end if;
+  return query select * from public.till_sales_not_in_returns_v1(p_workspace_id, p_from, p_to, p_issuer_site_id);
 end;
 $fn$;
 
@@ -388,6 +409,8 @@ revoke execute on function public.vat_return_amounts(uuid, date, date) from publ
 revoke execute on function public.kpi_till_figures(uuid, timestamptz, timestamptz, text) from public, anon, authenticated;
 revoke execute on function public.till_sales_left_out_v1(uuid, date, date, uuid) from public, anon;
 grant execute on function public.till_sales_left_out_v1(uuid, date, date, uuid) to authenticated;
+revoke execute on function public.till_sales_not_in_returns_v1(uuid, date, date, uuid) from public, anon;
+grant execute on function public.till_sales_not_in_returns_v1(uuid, date, date, uuid) to authenticated;
 revoke execute on function public.till_sales_not_in_documents_v1(uuid, date, date, uuid) from public, anon;
 grant execute on function public.till_sales_not_in_documents_v1(uuid, date, date, uuid) to authenticated;
 revoke execute on function public.till_in_returns_v1(uuid, date, date) from public, anon;

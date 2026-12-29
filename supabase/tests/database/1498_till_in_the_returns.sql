@@ -4,7 +4,7 @@
 -- closed. The return, the books and what the French sales report is made of come to the same cent. test/features/money/till_month_agrees_test.dart
 -- reads the answer between the two marks below and makes the French report of it.
 begin;
-select plan(35);
+select plan(41);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
@@ -85,7 +85,7 @@ create function pg_temp.told(p_from date, p_to date) returns text language sql a
 create function pg_temp.declared(p_from date) returns public.vat_declarations language sql as $$
   select d from public.vat_declarations d where d.workspace_id = pg_temp.u(101) and d.period_start = p_from $$;
 create function pg_temp.left_out(p_from date, p_to date) returns text language sql as $$
-  select string_agg(concat_ws(' ', sale_count, sale_minor, correction_count, correction_minor), ' | ') from public.till_sales_left_out_v1(pg_temp.u(101), p_from, p_to) $$;
+  select string_agg(concat_ws(' ', sale_count, sale_minor, correction_count, correction_minor), ' | ') from public.till_sales_not_in_returns_v1(pg_temp.u(101), p_from, p_to) $$;
 
 insert into public.setting_values(scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.fiscal_obligation', '"none"');
 
@@ -164,6 +164,21 @@ select is(pg_temp.left_out('2026-10-01', '2026-10-31'), '1 1200 0 0', 'the sales
 select is(pg_temp.left_out('2026-11-01', '2026-11-30'), null, 'nothing of November is left out');
 select is((select concat_ws(' ', sale_count, sale_minor, correction_count, correction_minor) from public.till_sales_not_in_documents_v1(pg_temp.u(101), '2026-10-01', '2026-11-30')),
   '4 14055 1 3600', 'a file written from the documents is still told of every sale');
+
+-- an app of the last release asks one question for its VAT return and for its French sales report, which lacks the till
+create function pg_temp.old_app(p_from date, p_to date) returns text language sql as $$
+  select string_agg(concat_ws(' ', sale_count, sale_minor, correction_count, correction_minor), ' | ') from public.till_sales_left_out_v1(pg_temp.u(101), p_from, p_to) $$;
+select throws_ok($$select * from public.till_sales_left_out_v1(pg_temp.u(101), '2026-11-01', '2026-11-30')$$, 'DKN02', null,
+  'an app of the last release is not told that nothing is missing from the French report of a month with sales at the till');
+select is(pg_temp.old_app('2026-09-01', '2026-09-30'), null, 'a month without a sale at the till is answered as before');
+select is(pg_temp.old_app('2026-10-01', '2026-10-31'), '1 1200 0 0', 'and so is a month whose return was declared without the till');
+select is(pg_temp.old_app('2026-10-01', '2026-12-31'), '1 1200 0 0', 'the return of a quarter is told of what it leaves out');
+select pg_temp.put('workspaces', pg_temp.u(101), $$country_code = 'DE'$$);
+select is(pg_temp.old_app('2026-11-01', '2026-11-30'), null, 'a business elsewhere has no French report to be wrong');
+select pg_temp.put('workspaces', pg_temp.u(101), $$country_code = 'FR'$$);
+select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(77), 'role', 'authenticated')::text, true);
+select throws_ok($$select * from public.till_sales_not_in_returns_v1(pg_temp.u(101), '2026-10-01', '2026-10-31')$$, 'DKN01', null, 'a stranger is told nothing');
+select set_config('request.jwt.claims', json_build_object('sub', pg_temp.u(1), 'role', 'authenticated')::text, true);
 
 -- a return declared after the change is locked with the till in it; a receipt that comes later is a correction of the next
 select isnt(public.save_vat_declaration(pg_temp.u(101), '2026-11-01', '2026-11-30'), null, 'November is prepared');

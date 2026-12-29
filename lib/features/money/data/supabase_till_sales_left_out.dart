@@ -10,7 +10,10 @@ import '../domain/till_sales_left_out.dart';
 import 'supabase_till_in_returns.dart';
 
 /// Counts the sales the returns leave out: of periods declared before the till stood in returns.
-const _notInReturns = 'till_sales_left_out_v1';
+const _notInReturns = 'till_sales_not_in_returns_v1';
+
+/// The one count of a server without the three others, which has the till in neither books nor returns: every sale.
+const _released = 'till_sales_left_out_v1';
 
 /// Counts every sale at the till, which a file written from the documents alone leaves out.
 const _allSales = 'till_sales_not_in_documents_v1';
@@ -44,14 +47,16 @@ class SupabaseTillSalesLeftOut implements TillSalesCounts {
 
   @override
   Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async {
-    if (!books && !documents) return _read(_notInReturns, period);
-    // A server without the one or the other has the till in neither books nor returns, and its first count is of every sale.
-    final function = books ? _notInBooks : _allSales;
+    final function = books
+        ? _notInBooks
+        : documents
+        ? _allSales
+        : _notInReturns;
     return callOrReleased(
       _client,
       function: function,
       call: () => _read(function, period),
-      released: () => _read(_notInReturns, period),
+      released: () => _read(_released, period),
     );
   }
 

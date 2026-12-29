@@ -152,10 +152,10 @@ void main() {
   });
 
   test('a return asks for what returns leave out, a file from the documents for every sale, also of an older server', () async {
-    final now = _server({'till_sales_left_out_v1', 'till_sales_not_in_documents_v1'});
+    final now = _server({'till_sales_not_in_returns_v1', 'till_sales_not_in_documents_v1'});
     await now.returns.read(_december);
     await now.returns.ofDocuments.read(_december);
-    expect(now.asked, ['till_sales_left_out_v1', 'till_sales_not_in_documents_v1']);
+    expect(now.asked, ['till_sales_not_in_returns_v1', 'till_sales_not_in_documents_v1']);
     final older = _server({'till_sales_left_out_v1'});
     expect((await older.returns.ofDocuments.read(_december)).single.sales, 3);
     expect(older.asked, ['till_sales_not_in_documents_v1', 'till_sales_left_out_v1']);
