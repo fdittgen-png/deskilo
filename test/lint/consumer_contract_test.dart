@@ -21,6 +21,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../../tool/consumer_contract.dart';
+import '../../tool/consumer_contract/answer_releases.dart';
 import '../../tool/consumer_contract/extract.dart';
 import '../../tool/migration_apps.dart';
 import 'lint_sources.dart';
@@ -88,7 +89,10 @@ void main() {
 
   test('a meant difference says which release, function and path it is about, and why', () {
     for (final line in jsonDecode(File(_meant).readAsStringSync()) as List) {
-      expect((line as Map).keys, unorderedEquals(['release', 'function', 'path', 'reason']));
+      // With "difference" it is about a kind of value (consumer_answer_kinds_test.dart), without about a name.
+      final keys = [...(line as Map).keys]..remove('difference');
+      expect(keys, unorderedEquals(['release', 'function', 'path', 'reason']));
+      expect(line['difference'], anyOf(isNull, isIn([for (final d in AnswerDifference.values) d.name])));
       expect((line['reason'] as String).trim(), isNotEmpty, reason: '$line');
     }
   });

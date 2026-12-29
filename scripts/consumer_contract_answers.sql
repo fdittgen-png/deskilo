@@ -4,13 +4,14 @@
 -- A HINT OF COVERAGE, NOT A PROOF: a name counts as given when it stands anywhere in the text of the function or of a
 -- public function it calls: as a quoted text, as an alias or a column of a list, or as a column of a table or type the
 -- function turns into an object. A name that moved into a nested object, or that only one branch still gives, is NOT
--- found here, and the kinds of value are not looked at. Definitions of one function name are taken together.
+-- found here, and the kinds of value are not looked at: for the functions a business cannot do without, that is what
+-- supabase/tests/database/*_answers_*.sql holds on real answers. Definitions of one function name are taken together.
 --
 -- scripts/consumer_contract_check.sh fills three tables of this session before it runs this file:
 --   cc_release (name, contract)   each release with the contract extracted from its tag. Its "not_given" are the paths
 --                                 for which the server of that release had no name itself: a reader shared by several
 --                                 answers asks each of them for everything. Nobody lost those, so they are not judged.
---   cc_meant (line)               the differences that are meant: release, function, path, reason
+--   cc_meant (line)               the names that are meant to be gone: release, function, path, reason
 --   cc_planted (name, of, was, becomes, tail)   functions that exist only as a text: a copy of the function "of" in
 --                                 which "was" is replaced and "tail" is added, to prove that the check can fail
 -- All of it lives in tables of the session; the schema is not touched. A row of the answer is
@@ -175,12 +176,15 @@ select m.line ->> 'release', m.line ->> 'function', m.line ->> 'path', '' from c
     where m.line ->> 'release' = x.release and m.line ->> 'function' = x.fn and m.line ->> 'path' = x.path)
 union all
 select r.name, '', case when r.contract ? 'answers' then format(
-         '%s names of the answers of %s functions judged; not judged: %s names its own server does not give, %s that are data, %s functions whose answer is not followed',
+         '%s names of the answers of %s functions judged; not judged: %s names its own server does not give, %s that are data, %s functions whose answer is not followed; the kinds of value of %s functions are known, not known for %s',
          (select count(*) from cc_read x where x.release = r.name and x.last <> '*'),
          (select count(distinct x.fn) from cc_read x where x.release = r.name and x.last <> '*'),
          (select count(*) from jsonb_each(r.contract -> 'not_given') g, jsonb_array_elements(g.value)),
          (select count(*) from cc_read x where x.release = r.name and x.last = '*'),
-         jsonb_array_length(coalesce(r.contract -> 'answers_not_followed', '[]')))
+         jsonb_array_length(coalesce(r.contract -> 'answers_not_followed', '[]')),
+         (select count(*) from jsonb_object_keys(coalesce(r.contract -> 'answer_kinds', '{}'))),
+         (select count(*) || coalesce(': ' || string_agg(f, ', '), '')
+            from jsonb_array_elements_text(coalesce(r.contract -> 'answer_kinds_not_known', '[]')) f))
        else 'answers not known' end, ''
   from cc_release r
 order by 1, 2, 3;

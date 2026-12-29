@@ -18,11 +18,16 @@
 // exists and accepts the parameters it sends, and a column it reads or writes
 // is still there. A name an answer is read by still stands in the text of its
 // function.
+//
+// The kinds of value of the answers that must not go wrong go along as
+// "answer_kinds": the notes of the tree (tool/consumer_answers.dart), or for a
+// tag from before the notes those its contract has already.
 import 'dart:convert';
 import 'dart:io';
 
 import 'package:analyzer/dart/analysis/utilities.dart';
 
+import 'consumer_contract/answer_releases.dart';
 import 'consumer_contract/answers.dart';
 import 'consumer_contract/extract.dart';
 import 'consumer_contract/source_tree.dart';
@@ -135,10 +140,9 @@ void main(List<String> args) {
     json['not_given'] = notGivenOf(File(lines).readAsLinesSync());
   }
   if (out != null) {
-    if (File(out).existsSync()) {
-      final before = jsonDecode(File(out).readAsStringSync());
-      keepDeclared(json, before as Map<String, Object?>);
-    }
+    final before = File(out).existsSync() ? jsonDecode(File(out).readAsStringSync()) as Map<String, Object?> : null;
+    if (before != null) keepDeclared(json, before);
+    putKinds(json, root, before);
     File(out)
       ..createSync(recursive: true)
       ..writeAsStringSync(

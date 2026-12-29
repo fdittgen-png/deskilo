@@ -152,7 +152,8 @@ release:
 
 - a name that is still somewhere in the text counts as given. A name that moved
   into another object, a value of another kind and a value that became empty
-  are not seen; they stay the review's to catch (rules 2 and 3);
+  are found only for the functions of the notes below; for every other function
+  they stay the review's to catch (rules 2 and 3);
 - the names the server of the release itself did not give are not judged. A
   reader that serves several answers asks each of them for everything; these
   names stand under `not_given` in the contract;
@@ -166,6 +167,45 @@ A contract is written in three steps: `tool/consumer_contract.dart --root TREE
 --source TAG --write FILE` on the tree of the tag, `consumer_contract_check.sh
 DB --not-given FILE` on a database with the migrations of that tag, and the
 first command again with `--not-given` and those lines.
+
+**The answers that must not go wrong** are held by what they really contain.
+For sign-in and businesses, bookings, invoices and payments, the till and the
+doors, the functions whose answer decides whether a person gets in, books,
+issues or is paid for an invoice, sells or opens a door have notes in
+`contracts/consumer/answers/<area>.json`: per function the cases it was asked
+in, and per path the kind of the value (text, number, flag, list, object), the
+cases in which it may be empty and those in which it may be missing. `chosen`
+in each file says which functions of the area and why. The notes hold no
+contents, only names and kinds.
+
+- *The database gives them.* `supabase/tests/database/*_answers_*.sql`, one file
+  per area, seeds a small business, asks each function in each case as the
+  person the app asks for, and compares every element of every list. A noted
+  name that is gone or moved, another kind and an empty value the notes do not
+  allow are red with the function, the case and the path. A name that was only
+  added passes.
+- *A release still gets them.* The contract of a release carries as
+  `answer_kinds` what the server of its tag answered to the same questions.
+  `test/lint/consumer_answer_kinds_test.dart` holds today's notes to them for
+  what the app of the release reads; a name gone, of another kind, now empty or
+  now missing is red with the release, the function, the path and the reader.
+- *The app reads them.* `test/core/data/consumer_answer_readers_test.dart` gives
+  a sample of each noted case to the reader the app uses: it may neither fail
+  nor ask for a name the notes do not have.
+
+After a meant change of such an answer, `dart run tool/consumer_answers.dart`
+takes the notes from the test's own output (its header says how), and a
+difference from a release has its line in `answers_meant.json` with
+`difference`: `gone`, `kind`, `empty` or `missing`. A contract written by
+`tool/consumer_contract.dart` takes the notes of its tree along.
+
+Not proved by it: what a value means, such as an amount in another unit or a
+new word for a state; the functions outside the notes, of which only the names
+are checked; tables the app reads directly, and edge functions. Where no case
+fills a value or gives a list two elements, the notes say `not known`, and
+`not_seen` lists what the app reads and no case showed. A reader that takes a
+wrong value for an absent one does not fail on it, so the comparison of the
+answers has to find it, not the sample.
 
 ### 5. Everything that has a version of its own
 Measured in the code on master `55fc2cd68`; each row's *field* is the wire

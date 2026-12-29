@@ -14,6 +14,9 @@
 # This is a hint of coverage and no proof (what it cannot see: the header of consumer_contract_answers.sql). A
 # difference that is meant has its line with a reason in contracts/consumer/answers_meant.json. A contract without
 # "answers" is named as "answers not known": a green check says nothing about the answers of that release.
+# A line with "difference" is about a kind of value, which this check does not look at: those of the answers that must
+# not go wrong are held by supabase/tests/database/*_answers_*.sql and test/lint/consumer_answer_kinds_test.dart. The
+# output says for each release how many functions that is, and names those whose kinds are not known.
 #
 #   bash scripts/consumer_contract_check.sh "$DB_URL" --not-given CONTRACT.json
 #
@@ -47,7 +50,7 @@ check_answers() {
     echo 'create temp table cc_meant (line jsonb);'
     cat "$tmp/planted.sql"
     for f in "$tmp/planted_meant.json" "$meant"; do
-      printf 'insert into cc_meant select jsonb_array_elements($cc$'; cat "$f"; printf '$cc$::jsonb);\n'
+      printf 'insert into cc_meant select l from jsonb_array_elements($cc$'; cat "$f"; printf '$cc$::jsonb) l where not l ? '\''difference'\'';\n'
     done
     for f in "$@"; do
       printf "insert into cc_release values ('%s', " "$(basename "$f" .json)"
@@ -79,7 +82,8 @@ cat > "$tmp/planted_answers.json" <<'EOF'
 EOF
 cat > "$tmp/planted_meant.json" <<'EOF'
 [{"release": "planted_answers", "function": "planted_meant", "path": "available", "reason": "planted"},
- {"release": "planted_answers", "function": "planted_added", "path": "available", "reason": "not needed"}]
+ {"release": "planted_answers", "function": "planted_added", "path": "available", "reason": "not needed"},
+ {"release": "planted_answers", "function": "planted_added", "path": "sends[].available", "difference": "kind", "reason": "not about a name"}]
 EOF
 if [ "${2:-}" = --not-given ]; then
   echo '[]' > "$tmp/none.json"
