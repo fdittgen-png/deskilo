@@ -2163,19 +2163,22 @@ Una modifica è stata rifiutata, oppure uno dei due ordini non ha potuto ricever
 
 **Destinatari:** Amministratore · Proprietario
 
-Accetta comunque ogni ordine e ogni modifica di un’azienda collegata. Un interruttore nel collegamento lo fa senza che nessuno prema un pulsante.
+Accetta comunque gli ordini e le piccole modifiche di un’azienda collegata. Un interruttore nel collegamento lo fa senza che nessuno prema un pulsante, fino al limite che Lei stabilisce.
 
 **Passaggi**
 
 1. Apra il cliente o il fornitore e scelga **Gestire** in **Azienda collegata**.
 2. Attivi **Riprendere automaticamente ciò che … invia sugli ordini**. Sotto è scritto da quando è attivo e da chi è stato attivato.
-3. Lo disattivi nello stesso posto quando vuole.
+3. Scelga **Fissa il limite** e indichi fino a quale percentuale, fino a quale importo, o entrambi. Senza limite ogni modifica Le viene chiesta.
+4. Lo disattivi nello stesso posto quando vuole.
 
 **Da sapere**
 
 - **Chi può attivarlo.** All’inizio è disattivato. Per un cliente Le serve il diritto **Emettere fatture e riconciliare pagamenti**, per un fornitore il diritto **Registrare le fatture dei fornitori**.
-- **Che cosa viene ripreso.** Un ordine che arriva diventa la Sua bozza. La modifica di un fornitore entra nel Suo ordine di acquisto; quella di un cliente crea una bozza modificata del Suo ordine di vendita. Un annullamento viene seguito. La scheda dice allora **Ripreso automaticamente.**
-- **Che cosa aspetta Lei.** Un preventivo, sempre; e nulla viene confermato automaticamente. Aspetta anche ciò che non si può riprendere, per esempio una modifica di merce che figura su una fattura, e aspetta tutto quando la persona che l’ha attivato non c’è più o ha perso il diritto.
+- **Che cosa viene ripreso.** Un ordine che arriva diventa la Sua bozza. La modifica di un fornitore entro il limite entra nel Suo ordine di acquisto; quella di un cliente crea una bozza modificata del Suo ordine di vendita. Un annullamento viene seguito. La scheda dice allora **Ripreso automaticamente**, per una modifica con il limite entro cui era.
+- **Come si misura il limite.** Sempre rispetto all’ordine come è stato inviato la prima volta, in più e in meno: così molte piccole modifiche non si sommano senza essere viste. La percentuale vale per il totale e per quantità e prezzo di ogni riga. L’importo vale per il totale e, riga per riga, per quanto un nuovo prezzo e una nuova quantità costano in più o in meno. Un prezzo più alto con una quantità minore si vede quindi anche se il totale resta uguale.
+- **Che cosa aspetta Lei.** Un preventivo, sempre; e nulla viene confermato automaticamente. Una modifica oltre il limite aspetta, e la scheda dice perché. Un’altra valuta, un altro articolo, un’altra variante o unità, e una riga aggiunta o tolta aspettano sempre. Aspetta anche ciò che non si può riprendere, per esempio una modifica di merce che figura su una fattura, e aspetta tutto quando la persona che l’ha attivato non c’è più o ha perso il diritto.
+- **Attivato prima che esistesse il limite.** Il limite parte allora da 0 %, e le modifiche Le vengono chieste. Un avviso nel collegamento lo dice finché Lei non sceglie **Ho capito** o stabilisce un limite.
 - **Quando termina.** Termina con il collegamento.
 
 **Vedi anche:** [Lavorare con un’azienda collegata](help:user.money.customers.link) · [Quando cambia un ordine condiviso](help:user.money.orders.changes)

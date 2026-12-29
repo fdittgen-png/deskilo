@@ -12,6 +12,7 @@ declare
   v_side text;
   v_me uuid;
   v_told jsonb;
+  v_weighed jsonb;
 begin
   select * into v_row from public.interworkspace_orders o where o.id = p_id;
   if v_row.state = 'proposed' and p_change_id is null and v_row.origin <> 'quote' then
@@ -22,6 +23,11 @@ begin
   end if;
   v_me := public.interworkspace_auto(v_row, v_side);
   if v_me is null then return v_row; end if;
+  if v_change.kind = 'revise' then
+    v_weighed := public.interworkspace_weigh(v_row, v_change.side, v_change.payload, public.interworkspace_limit_of(case v_side when 'seller' then v_row.billing_link_id else v_row.party_link_id end));
+    update public.interworkspace_changes c set limits = nullif(v_weighed, '{}') where c.id = v_change.id;
+    if v_weighed ? 'asks' then return v_row; end if;
+  end if;
   begin
     if v_change.id is null then
       perform public.interworkspace_accept(v_row, v_me, v_row.version, md5(v_row.id::text || ':' || v_row.version || ':auto')::uuid, true);

@@ -454,4 +454,10 @@ abstract interface class CounterpartRepository {
   /// Switches [on] or off, at the open business's own link [linkId], that what the linked business sends is taken over by
   /// itself; how it stands then, null for off.
   Future<LinkAutoAccept?> setAutoAccept(String workspaceId, String linkId, {required bool on, required String requestId});
+
+  /// Sets up to where a change is taken over by itself at the own link [linkId].
+  Future<void> setAutoLimit(String workspaceId, String linkId, LinkAutoLimit limit, {required String requestId});
+
+  /// Confirms the notice that changes ask since the limit came; the limit stays.
+  Future<void> confirmAutoLimit(String workspaceId, String linkId, {required String requestId});
 }

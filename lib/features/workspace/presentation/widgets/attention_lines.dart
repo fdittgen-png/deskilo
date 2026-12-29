@@ -328,6 +328,7 @@ String _attentionTitle(AppLocalizations l10n, Attention item, AppFormat format) 
       AttentionAction.checkOtherServerMessage => l10n.attentionOtherServerMessage,
       AttentionAction.answerOtherServerOrder => l10n.attentionOtherServerOrder(item.business),
       AttentionAction.checkOtherServerOrder => l10n.attentionOtherServerOrderCheck(item.business),
+      AttentionAction.setLinkLimit => l10n.attentionLinkLimit(item.business),
       AttentionAction.renewAssistantAccess =>
         l10n.attentionRenewAssistantAccess,
       AttentionAction.takeOfferedPlaces =>
@@ -485,7 +486,7 @@ String _usualRoute(AttentionAction action) => switch (action) {
       AttentionAction.answerRightsRequests => '/members/privacy',
       AttentionAction.answerLinkRequests => '/settings/customer-links',
       AttentionAction.takeOutOfGroup => '/workspace-settings',
-      AttentionAction.agreeToOtherServer || AttentionAction.checkOtherServerMessage => '/settings/customer-links',
+      AttentionAction.agreeToOtherServer || AttentionAction.checkOtherServerMessage || AttentionAction.setLinkLimit => '/settings/customer-links',
       AttentionAction.answerOtherServerOrder || AttentionAction.checkOtherServerOrder => Routes.moneyOrders,
       AttentionAction.renewAssistantAccess => '/assistants/connect',
       AttentionAction.takeOfferedPlaces => Routes.sessionBooking,

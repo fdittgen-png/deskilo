@@ -217,6 +217,16 @@ dependencies and bindings. `test/lint/template_coverage_test.dart` holds
 every feature, permission, policy column, exported table column,
 client-written JSON key, `workspaces` column and entity to a record there.
 
+## Settings of one link — class E, never carried
+
+What a business settles with one linked partner stands at that link, is set
+there by whoever writes its orders, and goes with no template.
+
+| setting | home | class |
+|---|---|---|
+| what comes in is taken over by itself | `party_links.auto_accept`, `billing_party_links.auto_accept`; off at first | E |
+| up to how many percent, and up to which amount, a change is taken over by itself | `party_links` and `billing_party_links`: `auto_limit_percent`, `auto_limit_cents`; none at first, so every change asks. A link that was switched on before the limit existed starts at 0 % | E |
+
 ## Personal preferences — class D, never carried
 
 The issue's earlier text said regional formats were per device. They are

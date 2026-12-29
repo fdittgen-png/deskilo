@@ -438,6 +438,7 @@ void main() {
       AttentionAction.receiveTransfers: '/stock/transfers',
       AttentionAction.answerRightsRequests: '/members/privacy',
       AttentionAction.answerLinkRequests: '/settings/customer-links',
+      AttentionAction.setLinkLimit: '/settings/customer-links',
       AttentionAction.renewAssistantAccess: '/assistants/connect',
       AttentionAction.takeOfferedPlaces: '/sessions/book',
       AttentionAction.checkLostBookings: '/reserve',
