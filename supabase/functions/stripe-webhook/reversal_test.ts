@@ -32,6 +32,8 @@ function fakeAdmin(opts: { credentials?: Result; rpc?: Result } = {}) {
       return chain;
     },
     rpc(name: string, args: Record<string, unknown>) {
+      // asked before every booking: the business is still here
+      if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null });
       calls.push({ name, args });
       return Promise.resolve(opts.rpc ?? { data: "reversed", error: null });
     },

@@ -40820,6 +40820,174 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get moveConnAccounting => 'Accounting program';
+
+  @override
+  String get moveConnAccountingDo =>
+      'The books come along. You sign in to the program again.';
+
+  @override
+  String get moveConnAgain => 'Connected again';
+
+  @override
+  String get moveConnAssistantsDo =>
+      'Each person allows their assistant again on the new server.';
+
+  @override
+  String get moveConnAtRest =>
+      'Nothing can be connected until the business has started here.';
+
+  @override
+  String get moveConnBadges => 'Cards of the members';
+
+  @override
+  String get moveConnBadgesDo =>
+      'Printed codes stay good. Each card is read in once more.';
+
+  @override
+  String get moveConnBoards => 'Boards for badges';
+
+  @override
+  String get moveConnBoardsDo =>
+      'What they show comes along. You set up each board again with a new code.';
+
+  @override
+  String get moveConnCalendars => 'Calendars people subscribed to';
+
+  @override
+  String get moveConnCalendarsDo =>
+      'The appointments come along. Each person adds their calendar address again.';
+
+  @override
+  String get moveConnEinvoices => 'Account for electronic invoices';
+
+  @override
+  String get moveConnEinvoicesDo =>
+      'Invoices and what became of them come along. You enter the key of the account.';
+
+  @override
+  String get moveConnGroupAssistants => 'Assistants and calendars';
+
+  @override
+  String get moveConnGroupEinvoices => 'Electronic invoices';
+
+  @override
+  String get moveConnGroupOthers => 'Partners and invitations';
+
+  @override
+  String get moveConnGroupTills => 'Tills and boards';
+
+  @override
+  String get moveConnIntroArrived =>
+      'Keys, codes and devices stayed on the old server. A line changes by itself once the connection is there.';
+
+  @override
+  String get moveConnIntroLeaving =>
+      'Keys, codes and devices do not move with the business. After the move you connect this again on the new server.';
+
+  @override
+  String get moveConnInvitations => 'Open invitations';
+
+  @override
+  String get moveConnInvitationsDo =>
+      'Codes that were given out are no longer good. You invite these people again.';
+
+  @override
+  String get moveConnNone => 'Nothing has to be connected again.';
+
+  @override
+  String moveConnOpen(String name) {
+    return 'Open: $name';
+  }
+
+  @override
+  String moveConnPart(int now, int had) {
+    String _temp0 = intl.Intl.pluralLogic(
+      now,
+      locale: localeName,
+      other: '$now',
+      one: '$now',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      had,
+      locale: localeName,
+      other: '$had',
+      one: '$had',
+    );
+    return '$_temp0 of $_temp1 connected again';
+  }
+
+  @override
+  String get moveConnPartners => 'Businesses on other servers';
+
+  @override
+  String get moveConnPartnersDo =>
+      'Orders come along. You send each partner a new invitation, and they agree to the new server.';
+
+  @override
+  String get moveConnPayments => 'Payment account';
+
+  @override
+  String get moveConnPaymentsDo =>
+      'Payments already made and open ones come along. You enter the keys and, at Stripe and PayPal, the new address for notices.';
+
+  @override
+  String get moveConnPublicPageDo =>
+      'The text comes along. You publish the page here, and point an address of your own to this server.';
+
+  @override
+  String get moveConnTerminals => 'Till displays';
+
+  @override
+  String get moveConnTerminalsDo =>
+      'Receipts and the journal come along. You pair each device with a new code. Ask your tax adviser what else has to be done.';
+
+  @override
+  String get moveConnTitleArrived => 'Connected again';
+
+  @override
+  String get moveConnTitleLeaving => 'What you will connect again';
+
+  @override
+  String get moveConnTse => 'Security device of the till (TSE)';
+
+  @override
+  String get moveConnTseDo =>
+      'The journal and its signatures come along. You connect the device again. Ask your tax adviser what else has to be done.';
+
+  @override
+  String get moveConnUnknown =>
+      'The copy does not say what the business was connected to. Look at payments, electronic invoices and tills yourself.';
+
+  @override
+  String get moveConnWaits => 'Waits';
+
+  @override
+  String get moveLateByItself => 'The new server books it by itself.';
+
+  @override
+  String get moveLateChargeback => 'Chargeback';
+
+  @override
+  String get moveLateCompare =>
+      'Compare it by hand with the books on the new server.';
+
+  @override
+  String get moveLateIntro =>
+      'A payment provider still reported this here after the business had left.';
+
+  @override
+  String moveLateLine(String kind, String number, String provider, String day) {
+    return '$kind $number, $provider, $day';
+  }
+
+  @override
+  String get moveLatePayout => 'Payout to your bank';
+
+  @override
+  String get moveLateTitle => 'Arrived late';
+
+  @override
   String movePeopleCode(String date) {
     return 'Came on $date';
   }
@@ -40961,6 +41129,37 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String movePeopleWithoutTest(String date) {
     return 'Came on $date without a code, in the test room';
+  }
+
+  @override
+  String moveRunCounts(int invoices, int reminders, int entries) {
+    String _temp0 = intl.Intl.pluralLogic(
+      invoices,
+      locale: localeName,
+      other: '$invoices',
+      one: '$invoices',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      reminders,
+      locale: localeName,
+      other: '$reminders',
+      one: '$reminders',
+    );
+    String _temp2 = intl.Intl.pluralLogic(
+      entries,
+      locale: localeName,
+      other: '$entries',
+      one: '$entries',
+    );
+    return 'When the business starts here, these are due. Invoices: $_temp0. Reminders: $_temp1. Recurring entries: $_temp2.';
+  }
+
+  @override
+  String get moveRunTitle => 'What the first run does';
+
+  @override
+  String moveRunWaits(String names) {
+    return 'This waits until it is connected again: $names.';
   }
 
   @override

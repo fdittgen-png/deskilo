@@ -58,6 +58,7 @@ def facts(rule, business):
     {stops}
     union all select {len(rule.stops)} + o.n, o.said from public.business_move_unfinished({businesses}) with ordinality o(said, n)) s),
   'left', jsonb_build_object({left}),
+  'connections', public.business_connections_here({businesses}),
   'sequences', (select coalesce(jsonb_object_agg(sequencename, coalesce(last_value, 0)), '{{}}') from pg_catalog.pg_sequences where schemaname = 'public'),
   'files', (select coalesce(jsonb_object_agg(bucket_id, n), '{{}}') from (
     select bucket_id, count(*) as n from storage.objects
@@ -210,7 +211,7 @@ def out(db, business, path, place=None):
             listed_at = moment.strftime('%Y-%m-%dT%H:%M:%SZ')
             missing = note_missing(rule, folder, held, files) + after_the_rest(listing, now['at_rest'], f'{moment:%Y-%m-%dT%H:%M:%SZ}')
         manifest = {
-            'files': files, 'buckets': buckets, 'files_listed_at': listed_at, 'format': 5, 'figures': seen, 'move': move, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
+            'connections': now['connections'], 'files': files, 'buckets': buckets, 'files_listed_at': listed_at, 'format': 6, 'figures': seen, 'move': move, 'owner': now.get('owner'), 'answers': said, 'made_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'server': now['server'], 'schema': now['schema'],
             'fingerprint': fingerprint(now['columns']), 'columns': now['columns'], 'businesses': now['businesses'],
             'sequences': now['sequences'], 'files_not_here': {} if service else now['files'], 'left_behind': now['left'], 'tables': held,
             # Who rested when this was read, and the tables that grow at rest all the same: a comparison of two copies expects

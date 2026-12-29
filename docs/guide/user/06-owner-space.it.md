@@ -1834,6 +1834,9 @@ Dalle impostazioni della sua attività lei la lascia trasferire su un altro serv
 **Da sapere**
 
 - Un’attività con membri non viene ancora trasferita.
+- La pagina indica che cosa ricollega sul nuovo server: conto di pagamento, fatture elettroniche, casse, pannelli e altro. Una riga passa da sola a **Di nuovo collegato**.
+- Prima della partenza indica quante fatture, solleciti e registrazioni ricorrenti crea la prima esecuzione.
+- Se un fornitore segnala ancora un pagamento al vecchio server, compare lì in **Arrivato in ritardo**. Il nuovo server lo registra da solo. Rimborsi e storni li confronta a mano.
 - Quando dà il suo accordo non si sposta nulla. Finché il vecchio server non lascia andare l’attività, può accettare un altro posto, e l’attività può restare dov’è.
 - Dopo l’ultimo passo nessuno può più scrivere sul vecchio server.
 - Il codice apre la copia una sola volta. L’app lo mostra solo in questa pagina e non lo conserva sul suo dispositivo.

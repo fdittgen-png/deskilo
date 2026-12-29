@@ -7282,6 +7282,9 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 **Gut zu wissen**
 
 - Ein Betrieb mit Mitgliedern zieht noch nicht um.
+- Die Seite nennt, was Sie auf dem neuen Server neu verbinden: Zahlungskonto, E-Rechnungen, Kassen, Tafeln und anderes. Eine Zeile wechselt von selbst auf **Wieder verbunden**.
+- Vor dem Start steht dort, wie viele Rechnungen, Mahnungen und wiederkehrende Einträge der erste Lauf macht.
+- Meldet ein Zahlungsanbieter dem alten Server noch eine Zahlung, steht sie dort unter **Spät angekommen**. Der neue Server bucht sie von selbst. Erstattungen und Rückbuchungen vergleichen Sie von Hand.
 - Mit Ihrer Zustimmung zieht noch nichts um. Bis der alte Server den Betrieb abgibt, können Sie einem anderen Platz zustimmen, und der Betrieb kann bleiben, wo er ist.
 - Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
 - Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.

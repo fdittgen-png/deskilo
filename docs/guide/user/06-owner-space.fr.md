@@ -1834,6 +1834,9 @@ Depuis les réglages de votre entreprise, vous la laissez déménager vers un au
 **Bon à savoir**
 
 - Une entreprise avec des membres ne déménage pas encore.
+- La page indique ce que vous reconnectez sur le nouveau serveur : compte de paiement, factures électroniques, caisses, bornes et autres. Une ligne passe d’elle-même à **De nouveau connecté**.
+- Avant le démarrage, elle indique combien de factures, de relances et d’écritures récurrentes le premier passage crée.
+- Si un prestataire signale encore un paiement à l’ancien serveur, il figure là-bas sous **Arrivé en retard**. Le nouveau serveur le comptabilise de lui-même. Vous comparez à la main les remboursements et les rétrofacturations.
 - Rien ne déménage quand vous donnez votre accord. Tant que l’ancien serveur n’a pas laissé partir l’entreprise, vous pouvez accepter une autre place, et l’entreprise peut rester où elle est.
 - Après la dernière étape, plus personne ne peut écrire sur l’ancien serveur.
 - Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.

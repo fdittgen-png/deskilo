@@ -5,6 +5,7 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
 import 'package:meta/meta.dart';
 
+import 'business_connections.dart';
 import 'business_move_people.dart';
 
 /// Why a pasted text is no place on another server.
@@ -178,6 +179,9 @@ abstract interface class BusinessMoveRepository {
 
   /// The names of the businesses that ended a membership of the caller in the last thirty days.
   Future<List<String>> endedAccess();
+
+  /// What the business of [workspaceId] connects again after a move, for its owner. A server from before it refuses the call as unknown.
+  Future<BusinessConnections> connections(String workspaceId);
 
   /// Agrees that this business goes to [place].
   Future<void> agree(String workspaceId, NewServerPlace place);

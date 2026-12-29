@@ -70,7 +70,7 @@ Future<StandInRun> _run(List<String> arguments, {String level = 'Ground', Map<St
         'FACTS': jsonEncode({
           'schema': 1493, 'server': _business, 'columns': _columns(), 'flagged': <String>[], 'businesses': [_business], 'owner': _business,
           'stops': <String>[], 'sequences': <String, int>{}, 'files': <String, int>{},
-          'now': '2026-12-28T12:00:00+00:00', 'left': {'member_badges': 2}, 'at_rest': <Object>[], 'written_at_rest': ['data_access_log'], ...facts,
+          'now': '2026-12-28T12:00:00+00:00', 'left': {'member_badges': 2}, 'connections': [{'kind': 'boards', 'name': '', 'count': 2}], 'at_rest': <Object>[], 'written_at_rest': ['data_access_log'], ...facts,
         }),
         'SECRETS': jsonEncode([_secret]),
         'FIGURES': jsonEncode({'at': '2026-12-28T12:00:00Z', 'rooms': {_business: _figures}}),

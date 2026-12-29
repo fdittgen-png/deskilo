@@ -12,7 +12,7 @@ PRINT = re.compile(r'[0-9a-f]{32}')
 NAME = re.compile(r'[a-z_][a-z0-9_-]*')
 MOMENT = re.compile(r'\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ')
 PARTS = {'format', 'made_at', 'server', 'schema', 'fingerprint', 'columns', 'businesses', 'owner', 'answers', 'sequences', 'files_not_here',
-         'left_behind', 'tables', 'at_rest', 'written_at_rest', 'files', 'buckets', 'files_listed_at', 'move', 'figures'}
+         'left_behind', 'connections', 'tables', 'at_rest', 'written_at_rest', 'files', 'buckets', 'files_listed_at', 'move', 'figures'}
 
 
 def number(value):
@@ -81,12 +81,15 @@ def whole(m):
     move = lambda v: v is None or (type(v) is dict and set(v) == {'business', 'place', 'server', 'release', 'people'}
                                    and v['business'] in m['businesses'] and an_id(v['place'])
                                    and an_id(v['server']) and text(v['release'], SUM) and each(v['people'], an_id, lambda p: text(p, SUM)))
+    # What the business was connected to there: a kind, the name of a provider or a program, and how many.
+    connection = lambda c: (type(c) is dict and set(c) == {'kind', 'name', 'count'} and text(c['kind'], NAME) and words(c['name']) and number(c['count']))
     said = m.get('answers')
     return (
         set(m) == PARTS and move(m['move']) and moment(m['made_at']) and an_id(m['server']) and number(m['schema']) and text(m['fingerprint'], SUM)
         and many(m['businesses'], an_id) and 1 <= len(set(m['businesses'])) == len(m['businesses']) <= 2
         and (m['owner'] is None or an_id(m['owner']))
         and all(each(m[part], name, number) for part in ('sequences', 'files_not_here', 'left_behind'))
+        and many(m['connections'], connection)
         and each(m['columns'], name, lambda t: each(t, name, column)) and each(m['tables'], name, table)
         and many(m['at_rest'], rest) and many(m['written_at_rest'], name)
         and (m['files'] is None or many(m['files'], file) and len({(f['bucket'], f['path']) for f in m['files']}) == len(m['files']))
