@@ -34,6 +34,6 @@ begin
   if v_num is null then
     raise exception 'no conversion from % to % is defined for this item', p_unit, v_inventory using errcode = 'DKG02';
   end if;
-  return round(p_price::numeric * v_num / v_den)::bigint;
+  return public.pack_price(p_price, null, v_num, v_den);
 end;
 $function$
