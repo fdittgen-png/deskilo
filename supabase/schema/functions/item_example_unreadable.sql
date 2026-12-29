@@ -33,5 +33,27 @@ AS $function$
            where coalesce(c.e ->> 'quantity', '') !~ '^[0-9]{1,12}(\.[0-9]{1,6})?$'
               or coalesce(c.e ->> 'waste_percent', '0') !~ '^[0-9]{1,3}(\.[0-9]{1,6})?$'
               or c.e ->> 'item_id' = p_draft ->> 'item_id'
-              or not exists (select 1 from public.services s where s.workspace_id = p_workspace_id and s.id::text = c.e ->> 'item_id')) x
+              -- the ids are compared as text: one that is no uuid is unreadable, not an error
+              or not exists (select 1 from public.services s
+                              where s.workspace_id = p_workspace_id and s.id::text = c.e ->> 'item_id'
+                                and (coalesce(c.e ->> 'variant_id', '') = ''
+                                     or exists (select 1 from public.item_variants v where v.workspace_id = p_workspace_id
+                                                   and v.item_id = s.id and v.id::text = c.e ->> 'variant_id'))
+                                and exists (select 1 from public.unit_factor(p_workspace_id, s.id, nullif(c.e ->> 'unit', ''), s.inventory_unit)))
+          union all
+          select 7, 0, 'group_id' where coalesce(p_draft ->> 'group_id', '') <> ''
+             and not exists (select 1 from public.item_groups g where g.workspace_id = p_workspace_id and g.id::text = p_draft ->> 'group_id')
+          union all
+          select 8, 0, 'variant' where coalesce(p_draft #>> '{variant,id}', '') <> ''
+             and not exists (select 1 from public.item_variants v where v.workspace_id = p_workspace_id
+                                and v.item_id::text = p_draft ->> 'item_id' and v.id::text = p_draft #>> '{variant,id}')
+          union all
+          select 9, n.ord, n.field
+            from (select k.ord, k.name as field, p_draft ->> k.name as code
+                    from (values (1::bigint, 'inventory_unit'), (2, 'sale_unit'), (3, 'purchase_unit')) k (ord, name)
+                  union all
+                  select 3 + u.ord, format('units[%s].unit', u.ord - 1), u.e ->> 'unit'
+                    from jsonb_array_elements(p_draft -> 'units') with ordinality u (e, ord)) n
+           where coalesce(n.code, '') <> ''
+             and not exists (select 1 from public.workspace_units w where w.workspace_id = p_workspace_id and w.code = n.code)) x
 $function$

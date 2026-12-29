@@ -7146,7 +7146,7 @@ routine public.item_effective_settings_v1(p_workspace_id uuid, p_item_id uuid) -
 routine public.item_enough_for(p_item_id uuid, p_variant_id uuid) -> bigint | function | definer | stable | exec:service_role | body:235f051266a1
 routine public.item_example_factor(p_workspace_id uuid, p_draft jsonb, p_followed jsonb, p_unit text) -> TABLE(num bigint, den bigint) | function | definer | stable | exec:service_role | body:d2c16c9f9e5b
 routine public.item_example_parts(p_workspace_id uuid, p_draft jsonb) -> jsonb | function | definer | stable | exec:service_role | body:bb256486b3a3
-routine public.item_example_unreadable(p_workspace_id uuid, p_draft jsonb) -> jsonb | function | definer | stable | exec:service_role | body:cb17cefc9671
+routine public.item_example_unreadable(p_workspace_id uuid, p_draft jsonb) -> jsonb | function | definer | stable | exec:service_role | body:9ba886b17d67
 routine public.item_example_v1(p_workspace_id uuid, p_draft jsonb) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:0c700e1201d2
 routine public.item_example_whole(p_value jsonb) -> bigint | function | invoker | immutable | exec:service_role | body:a7aa374ec253
 routine public.item_group_actor(p_workspace_id uuid) -> uuid | function | definer | stable | exec:service_role | body:dab6df7c13a7

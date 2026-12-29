@@ -3,7 +3,7 @@
 -- arrive and leave in earnest, at the prices an invoice line gets, and stock and amounts are compared. Then who may ask, the money only the finances see, the
 -- hints, and what a draft that cannot be read answers. Rolled back.
 begin;
-select plan(18);
+select plan(34);
 create or replace function pg_temp.u(n int) returns uuid language sql immutable strict as $f$
   select format('00000000-0000-4000-8000-%s', lpad(n::text, 12, '0'))::uuid
 $f$;
@@ -88,7 +88,8 @@ insert into public.members (id, workspace_id, user_id, is_owner, is_admin, statu
 insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key) values (pg_temp.u(801), pg_temp.u(101), 'Standard', 20, 'S', true, 'standard');
 insert into public.setting_values (scope, workspace_id, key, value) values ('workspace', pg_temp.u(101), 'counter.fiscal_obligation', '"none"'::jsonb);
 insert into public.workspace_units (workspace_id, code, label, dimension, factor_num, factor_den)
-select pg_temp.u(101), c, c, 'package', 1, 1 from unnest(array['bottle', 'box', 'pack', 'tray', 'piece', 'pair', 'roll', 'carton']) c on conflict do nothing;
+select pg_temp.u(101), c, c, 'package', 1, 1 from unnest(array['bottle', 'box', 'pack', 'tray', 'piece', 'pair', 'roll', 'carton']) c
+union all select pg_temp.u(102), 'bottle', 'bottle', 'package', 1, 1 on conflict do nothing;
 insert into public.services (id, workspace_id, name, price_cents, active, stockable, sellable, inventory_unit) values
   (pg_temp.u(301), pg_temp.u(101), 'Water', 200, true, true, true, 'bottle'), (pg_temp.u(302), pg_temp.u(101), 'Shirt', 1999, true, true, true, 'piece'),
   (pg_temp.u(303), pg_temp.u(101), 'Paper', 1000, true, true, true, 'roll'), (pg_temp.u(304), pg_temp.u(101), 'Basket', 2500, true, true, true, 'piece'),
@@ -149,5 +150,42 @@ select is(pg_temp.example('{"inventory_unit": "bottle", "stockable": true, "sold
 -- a business without VAT: nothing is taken off the price
 select is(pg_temp.example('{"inventory_unit": "bottle", "stockable": true, "sold": true, "price_cents": 200, "cost": {"minor": 1800, "num": 12, "den": 1}}', 2, 102)::jsonb #>> '{lines,1,earned_minor}',
   '50', 'a business without VAT earns the whole price less what it paid');
+
+-- another business, with an item, a size, a group, a unit and a rate of its own, and names nobody else may read
+insert into public.vat_rates (id, workspace_id, label, percent, category, is_default, group_key) values (pg_temp.u(802), pg_temp.u(102), 'Theirs', 7, 'S', true, 'standard');
+insert into public.workspace_units (workspace_id, code, label, dimension, factor_num, factor_den)
+select pg_temp.u(102), c, c, 'package', 1, 1 from unnest(array['bottle', 'box', 'crate']) c on conflict do nothing;
+insert into public.unit_conversions (workspace_id, from_unit, to_unit, factor_num, factor_den) values (pg_temp.u(102), 'crate', 'bottle', 24, 1);
+insert into public.services (id, workspace_id, name, price_cents, active, stockable, sellable, inventory_unit) values
+  (pg_temp.u(401), pg_temp.u(102), 'Theirs', 4321, true, true, true, 'bottle');
+insert into public.item_variants (id, workspace_id, item_id, canonical, price_cents) values (pg_temp.u(611), pg_temp.u(102), pg_temp.u(401), 'size:theirs', 4321);
+insert into public.item_groups (id, workspace_id, name, default_purchase_unit, default_purchase_factor_num, default_purchase_factor_den)
+values (pg_temp.u(411), pg_temp.u(102), 'Theirs', 'crate', 24, 1);
+-- one component of a draft: p_unit of the item p_item in the size p_variant
+create or replace function pg_temp.part(p_item text, p_variant text default null, p_unit text default 'roll') returns jsonb language sql as $f$
+  select jsonb_build_object('components', jsonb_build_array(jsonb_build_object('item_id', p_item, 'variant_id', p_variant, 'unit', p_unit, 'quantity', '1')))
+$f$;
+-- the whole answer is compared, so that nothing of the other business can stand beside the field
+select is(pg_temp.example(pg_temp.form(301) || c.patch), case when c.field is null then 'ERR DKG04 '
+    else jsonb_build_object('unreadable', jsonb_build_array(c.field), 'lines', '[]'::jsonb, 'hints', '[]'::jsonb, 'parts', '[]'::jsonb)::text end, c.what)
+  from (values
+    (1, 'the example takes no item of another business', null, jsonb_build_object('item_id', pg_temp.u(401))),
+    (2, 'and no id that is none', null, '{"item_id": "x"}'::jsonb),
+    (3, 'the example takes only a size of the item itself', 'variant', jsonb_build_object('variant', jsonb_build_object('id', pg_temp.u(611)))),
+    (4, 'and not one of another item here', 'variant', jsonb_build_object('variant', jsonb_build_object('id', pg_temp.u(601)))),
+    (5, 'the example takes only a group of the business', 'group_id', jsonb_build_object('group_id', pg_temp.u(411))),
+    (6, 'the example takes only a VAT rate of the business', 'vat_rate_id', jsonb_build_object('vat_rate_id', pg_temp.u(802))),
+    (7, 'a unit it is bought in is one of the business', 'purchase_unit', '{"purchase_unit": "crate"}'::jsonb),
+    (8, 'a unit it is counted in is one of the business', 'inventory_unit', '{"inventory_unit": "crate", "units": []}'::jsonb),
+    (9, 'a pack is a unit of the business', 'units[0].unit', '{"units": [{"unit": "crate", "factor_num": 24, "factor_den": 1}]}'::jsonb),
+    (10, 'a component is an item of the business', 'components[0]', pg_temp.part(pg_temp.u(401)::text, null, 'bottle')),
+    (11, 'a component is an item at all', 'components[0]', pg_temp.part('x')),
+    (12, 'a component takes no size of another business', 'components[0]', pg_temp.part(pg_temp.u(303)::text, pg_temp.u(611)::text)),
+    (13, 'a component takes only sizes of the item itself', 'components[0]', pg_temp.part(pg_temp.u(303)::text, pg_temp.u(601)::text)),
+    (14, 'a size of a component that is no id is not looked up', 'components[0]', pg_temp.part(pg_temp.u(303)::text, 'x')),
+    (15, 'a component comes in a unit the business can convert', 'components[0]', pg_temp.part(pg_temp.u(303)::text, null, 'crate'))) c (n, what, field, patch)
+ order by c.n;
+select is(pg_temp.example(pg_temp.form(301) || pg_temp.part(pg_temp.u(302)::text, pg_temp.u(601)::text, 'pair'))::jsonb #>> '{parts,0,quantity}', '2',
+  'a size of the component itself is taken');
 select * from finish();
 rollback;
