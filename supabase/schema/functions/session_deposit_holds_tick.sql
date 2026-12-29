@@ -9,13 +9,21 @@ AS $function$
 declare
   v_id uuid;
   v_lapsed int := 0;
+  v_started timestamptz := clock_timestamp();
+  v_failures jsonb := '[]'::jsonb;
 begin
   for v_id in select d.id from public.session_deposits d where d.state = 'held' and d.hold_until <= now() order by d.hold_until, d.id
   loop
-    if public.session_deposit_lapse(v_id) then
-      v_lapsed := v_lapsed + 1;
-    end if;
+    begin
+      if public.session_deposit_lapse(v_id) then
+        v_lapsed := v_lapsed + 1;
+      end if;
+    exception when others then
+      if public.maintenance_run_ends(sqlstate) then raise; end if;
+      v_failures := v_failures || public.maintenance_failure('deposit', v_id::text, sqlstate);
+    end;
   end loop;
+  perform public.maintenance_run_keep('session-deposit-holds', v_started, v_lapsed, v_failures);
   return jsonb_build_object('holds_lapsed', v_lapsed);
 end;
 $function$

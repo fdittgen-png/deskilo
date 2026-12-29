@@ -10,6 +10,8 @@ declare
   v_id uuid;
   v_lapsed int := 0;
   v_failed int := 0;
+  v_started timestamptz := clock_timestamp();
+  v_failures jsonb := '[]'::jsonb;
 begin
   for v_id in select d.id from public.session_place_purchases d where d.state = 'held' and d.hold_until <= now()
                order by d.hold_until, d.id
@@ -25,9 +27,10 @@ begin
     exception when sqlstate 'DK000' or plpgsql_error or integrity_constraint_violation or data_exception
                 or insufficient_privilege then
       v_failed := v_failed + 1;
-      raise warning 'class place purchase % could not be let go: %', v_id, sqlstate;
+      v_failures := v_failures || public.maintenance_failure('place_purchase', v_id::text, sqlstate);
     end;
   end loop;
+  perform public.maintenance_run_keep('class-purchase-holds', v_started, v_lapsed, v_failures);
   return jsonb_build_object('holds_lapsed', v_lapsed, 'holds_failed', v_failed);
 end;
 $function$

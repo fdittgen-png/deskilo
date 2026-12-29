@@ -234,6 +234,9 @@ jobs:
           GITLEAKS_BIN: ${{ runner.temp }}/secret-scanner/gitleaks
           SCAN_BASE: ${{ github.event.pull_request.base.sha }}
           SCAN_HEAD: ${{ github.event.pull_request.head.sha }}
+          # No speed limit here: the scan asks for every content of the range
+          # at once, and the server is silent for minutes while it packs them.
+          GIT_HTTP_LOW_SPEED_LIMIT: "0"
         run: |
           bash scripts/secret_scan_check.sh
           bash scripts/secret_scan.sh "$SCAN_BASE" "$SCAN_HEAD"
