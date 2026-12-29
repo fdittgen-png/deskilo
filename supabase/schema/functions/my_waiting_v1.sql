@@ -129,7 +129,11 @@ begin
                                          -- until this side has opened the new invitation
                                          (l.moved_to is not null and l.ended_at is null and h.link_id is null and not exists (
                                             select 1 from public.remote_link_handshakes n where n.link_id = l.link_id and not n.inviting), l.moved_said_at),
-                                         (l.state = 'waiting_us' and public.is_admin_of(l.workspace_id), l.created_datetime),
+                                         -- until the invitation is made
+                                         (public.remote_link_needs_invitation(l) and h.link_id is null and public.is_admin_of(l.workspace_id) and not exists (
+                                            select 1 from public.remote_link_invitations i where i.link_id = l.link_id and i.used_at is null and i.revoked_at is null
+                                               and i.expires_at > now()), l.created_datetime),
+                                         (l.state = 'waiting_us' and l.active_at is null and public.is_admin_of(l.workspace_id), l.created_datetime),
                                          (h.link_id is not null and l.ended_at is null and public.is_admin_of(l.workspace_id), null)
                                  union all select true, r from public.remote_orders_waiting(l.link_id) r) w(waits, since)
              where me.user_id = auth.uid() and me.status = 'active' and w.waits

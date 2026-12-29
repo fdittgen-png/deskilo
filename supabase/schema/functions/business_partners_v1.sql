@@ -9,9 +9,12 @@ AS $function$
 declare
   v_rooms uuid[] := array(select w.id from public.workspaces w
                            where w.id = p_workspace_id or w.pair_id = (select x.pair_id from public.workspaces x where x.id = p_workspace_id));
+  v_main uuid := public.business_rest_main_room(v_rooms);
   v_left boolean := public.business_moved_away(p_workspace_id);
 begin
-  if public.mcp_is_delegated() or not exists (select 1 from public.members m where m.workspace_id = any (v_rooms) and m.user_id = auth.uid()
+  -- the owner of the live room, as business_move_owner_require asks, but without the second factor: nothing is changed and no secret is
+  -- shown, and the app on the new server reads this from the old one over a session that was not raised again
+  if public.mcp_is_delegated() or not exists (select 1 from public.members m where m.workspace_id = v_main and m.user_id = auth.uid()
                                                                                and m.is_owner and m.status = 'active') then
     raise exception 'only the owner reads who was told' using errcode = 'DKN01';
   end if;

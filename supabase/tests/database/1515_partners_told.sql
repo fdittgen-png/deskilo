@@ -154,6 +154,10 @@ select is(pg_temp.as_user(1, format('select public.remote_link_accept_v1(%L, %L,
   format('deskilo://connect?server=c.example.org&link=%s#%s', pg_temp.u(31), pg_temp.v('ticket')), pg_temp.u(11), pg_temp.u(71))), 'active', 'the partner opens the new invitation');
 select is(pg_temp.as_user(1, $q$select jsonb_path_query_first(public.my_waiting_v1(), '$[*].other_servers.count')::text$q$), '0', 'nothing is left to do here');
 select is(pg_temp.take() ->> 'origin', 'https://c.example.org', 'the claim goes to the server of the invitation');
+select is(pg_temp.settled('{"outcome": "moved", "answer": {"address": "https://d.example.org"}}'), 'pending', 'that server says "moved": the claim waits as with a server that rests');
+select is(pg_temp.l(31, 'moved_to'), 'https://c.example.org', 'and only the address both agreed on speaks of the link: the sentence is as it was');
+update public.business_outbox set next_attempt_at = now() where link_id = pg_temp.u(31) and kind = 'link.claim';
+select is(pg_temp.take() ->> 'origin', 'https://c.example.org', 'the claim is tried again');
 select is(pg_temp.settled(jsonb_build_object('outcome', 'applied', 'answer', jsonb_build_object('nonce', repeat('cd', 32), 'generation', 2, 'side', 'seller', 'card',
   jsonb_build_object('name', 'Bean Partner', 'country', 'DE', 'environment', 'test', 'origin', 'https://c.example.org', 'installation_id', pg_temp.u(92), 'trade_business_id', pg_temp.u(91))))),
   'delivered', 'and is answered');
@@ -229,8 +233,36 @@ select is((select count(*)::int from public.business_outbox where kind = 'link.m
 select is((select count(*)::int from public.business_outbox where workspace_id = pg_temp.v('go')::uuid and kind = 'link.resumed'), 2, 'who can be reached hears that the link goes on');
 select is((select count(*)::int from jsonb_array_elements(pg_temp.as_user(2, $q$select (public.remote_links_v1(pg_temp.v('go')::uuid) -> 'links')::text$q$)::jsonb) x where (x ->> 'needs_invitation')::boolean), 2,
   'the links without keys ask for a new invitation');
+select is(pg_temp.as_user(2, $q$select jsonb_path_query_first(public.my_waiting_v1(), '$[*].other_servers.count')::text$q$), '2', 'and stand under what needs the owner');
 select is(pg_temp.as_user(2, format('select public.remote_link_agree_v1(%L, null)::text', pg_temp.u(44))) like '{%"replayed": true%', true, 'nobody agrees to a link nobody answered');
 select is(pg_temp.as_user(2, format('select (public.remote_link_renew_v1(%L, %L) ->> ''link_text'') like ''deskilo://connect?%%''', pg_temp.u(44), pg_temp.u(72))), 'true', 'its owner makes the invitation');
+select is(pg_temp.as_user(2, $q$select jsonb_path_query_first(public.my_waiting_v1(), '$[*].other_servers.count')::text$q$), '1', 'and that link needs nobody any more');
+-- as the copy leaves it on the new server: agreed once, and waiting for this side
+set local session_replication_role = replica;
+update public.remote_business_links set state = 'waiting_us' where link_id = pg_temp.u(41);
+set local session_replication_role = origin;
+select is(pg_temp.as_user(2, $q$select jsonb_path_query_first(public.my_waiting_v1(), '$[*].other_servers.count')::text$q$), '1', 'a link that came with a move is counted once');
+select is(pg_temp.as_user(2, format('select public.remote_link_agree_v1(%L, null)::text', pg_temp.u(41))) like 'ERR DKR14%', true, 'and cannot be agreed to before the other side answered');
+
+
+-- a business of two rooms: who owns only the room for trying things reads nothing of the live one
+select isnt(pg_temp.as_user(2, format('select public.create_workspace_once(%L, ''Two rooms'', ''FR'', ''EUR'', ''Europe/Paris'', ''dev'', true, ''{"environmentPairs": true}'')::text', pg_temp.u(7))) like 'ERR%', true, 'a business with two rooms');
+select pg_temp.keep('live', (select id::text from public.workspaces where name = 'Two rooms' order by (environment = 'dev') limit 1)),
+       pg_temp.keep('trying', (select id::text from public.workspaces where name = 'Two rooms' order by (environment = 'dev') desc limit 1));
+insert into public.suppliers (id, workspace_id, supplier_number, name) values (pg_temp.u(25), pg_temp.v('live')::uuid, 'S-1', 'Supplier');
+select pg_temp.link(45, 'live', 25, 'Eva');
+update public.remote_business_links set out_secret_id = null where link_id = pg_temp.u(45);
+insert into public.members (workspace_id, user_id, status) values (pg_temp.v('trying')::uuid, pg_temp.u(3), 'active');
+set local session_replication_role = replica;
+update public.members set is_owner = true where workspace_id = pg_temp.v('trying')::uuid and user_id = pg_temp.u(3);
+set local session_replication_role = origin;
+create or replace function pg_temp.partners(n int, p_ws text) returns text language sql as $f$
+  select pg_temp.as_user(n, format('select public.business_partners_v1(%L) #>> ''{partners,0,name}''', pg_temp.v(p_ws)), 'aal1')
+$f$;
+select is(pg_temp.partners(2, 'live'), 'Eva', 'the owner of the business reads its partners');
+select is(pg_temp.partners(2, 'trying'), 'Eva', 'from either room');
+select is(pg_temp.partners(3, 'live') like 'ERR DKN01%', true, 'the owner of the other room alone does not');
+select is(pg_temp.partners(3, 'trying') like 'ERR DKN01%', true, 'nor by asking from that room');
 
 select * from finish();
 rollback;

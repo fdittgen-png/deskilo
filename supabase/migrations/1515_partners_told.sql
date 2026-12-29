@@ -45,6 +45,14 @@ $fn$;
 revoke execute on function public.remote_link_moved(uuid, text) from public, anon, authenticated, service_role;
 comment on function public.remote_link_moved(uuid, text) is 'Keeps beside a link where the other business says it is now; changes neither address, keys nor state.';
 
+-- Whether a link both agreed to has no keys here: it came with a move, or its keys went when its business had left and came back.
+create function public.remote_link_needs_invitation(l public.remote_business_links)
+returns boolean language sql stable security definer set search_path = '' as $fn$
+  select l.active_at is not null and l.ended_at is null and l.out_secret_id is null and not public.business_moved_away(l.workspace_id)
+$fn$;
+revoke execute on function public.remote_link_needs_invitation(public.remote_business_links) from public, anon, authenticated, service_role;
+comment on function public.remote_link_needs_invitation(public.remote_business_links) is 'Whether both sides have to agree to a link again, by a new invitation, before anything is sent over it.';
+
 select pg_temp.patch('public.remote_link_told(uuid, jsonb)', array[
   [$a$'link.agreed', 'link.paused', 'link.resumed')$a$, $a$'link.agreed', 'link.paused', 'link.resumed', 'link.moved')$a$],
   [$a$    return '{"outcome": "superseded"}';
@@ -65,14 +73,18 @@ select pg_temp.patch('public.remote_link_agree_v1(uuid, text)', array[
 select pg_temp.patch('public.remote_links_v1(uuid)', array[
   [$a$'attention_at', l.attention_at,$a$,
   $a$'attention_at', l.attention_at, 'moved_to', l.moved_to, 'moved_said_at', l.moved_said_at,
-              -- it came with a move, or its keys went with one: both agree again
-              'needs_invitation', l.active_at is not null and l.ended_at is null and l.out_secret_id is null,$a$]]);
+              'needs_invitation', public.remote_link_needs_invitation(l),$a$]]);
 select pg_temp.patch('public.my_waiting_v1()', array[
   [$a$(values (l.attention is not null and l.ended_at is null, l.attention_at),$a$,
   $a$(values (l.attention is not null and l.ended_at is null and l.moved_to is null, l.attention_at),
                                          -- until this side has opened the new invitation
                                          (l.moved_to is not null and l.ended_at is null and h.link_id is null and not exists (
-                                            select 1 from public.remote_link_handshakes n where n.link_id = l.link_id and not n.inviting), l.moved_said_at),$a$]]);
+                                            select 1 from public.remote_link_handshakes n where n.link_id = l.link_id and not n.inviting), l.moved_said_at),
+                                         -- until the invitation is made
+                                         (public.remote_link_needs_invitation(l) and h.link_id is null and public.is_admin_of(l.workspace_id) and not exists (
+                                            select 1 from public.remote_link_invitations i where i.link_id = l.link_id and i.used_at is null and i.revoked_at is null
+                                               and i.expires_at > now()), l.created_datetime),$a$],
+  [$a$(l.state = 'waiting_us' and public.is_admin_of(l.workspace_id)$a$, $a$(l.state = 'waiting_us' and l.active_at is null and public.is_admin_of(l.workspace_id)$a$]]);
 
 -- an order that waits for this says so on its own page
 select pg_temp.patch('public.remote_order_json(public.remote_orders)', array[
@@ -194,8 +206,9 @@ select pg_temp.patch('public.business_outbox_settle(uuid, uuid, jsonb)', array[
   end if;
   if o.kind = 'link.moved' then
     return public.business_moved_settled(o, v_outcome);
-  elsif v_outcome = 'moved' then
-    -- this word came over the address of the link, like every answer; the message waits as with a server that rests
+  elsif v_outcome = 'moved' and public.business_outbox_origin(o) = l.peer_origin then
+    -- only the address both agreed on speaks of the link. A claim goes to the server of an invitation: whatever that one answers,
+    -- the message waits as with a server that rests
     perform public.remote_link_moved(l.link_id, v_answer ->> 'address');
   end if;$a$]]);
 
@@ -255,9 +268,12 @@ returns jsonb language plpgsql stable security definer set search_path = public 
 declare
   v_rooms uuid[] := array(select w.id from public.workspaces w
                            where w.id = p_workspace_id or w.pair_id = (select x.pair_id from public.workspaces x where x.id = p_workspace_id));
+  v_main uuid := public.business_rest_main_room(v_rooms);
   v_left boolean := public.business_moved_away(p_workspace_id);
 begin
-  if public.mcp_is_delegated() or not exists (select 1 from public.members m where m.workspace_id = any (v_rooms) and m.user_id = auth.uid()
+  -- the owner of the live room, as business_move_owner_require asks, but without the second factor: nothing is changed and no secret is
+  -- shown, and the app on the new server reads this from the old one over a session that was not raised again
+  if public.mcp_is_delegated() or not exists (select 1 from public.members m where m.workspace_id = v_main and m.user_id = auth.uid()
                                                                                and m.is_owner and m.status = 'active') then
     raise exception 'only the owner reads who was told' using errcode = 'DKN01';
   end if;
