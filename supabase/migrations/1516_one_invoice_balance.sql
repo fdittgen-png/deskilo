@@ -86,6 +86,23 @@ revoke execute on function public.invoice_balance(uuid) from public, anon, authe
 comment on function public.invoice_balance(uuid) is
   'Internal: where the money of one invoice or credit note stands. Who shows it checks the right to read it first.';
 
+-- The same for many invoices at once, for a page or a calendar that shows a list of them: one line for each invoice named that exists,
+-- in no order. It asks the balance of one, so that there is one rule and not two.
+create function public.invoice_balances(p_invoice_ids uuid[])
+ returns table(invoice_id uuid, total bigint, paid bigint, credited bigint, given_up bigint, waiting bigint, to_collect bigint,
+               to_pay_back bigint, payout_waiting bigint, currency text)
+ language sql
+ stable security definer
+ set search_path to 'public'
+as $fn$
+  select n.id, b.total, b.paid, b.credited, b.given_up, b.waiting, b.to_collect, b.to_pay_back, b.payout_waiting, b.currency
+    from (select distinct x.id from unnest(p_invoice_ids) x(id)) n
+   cross join lateral public.invoice_balance(n.id) b
+$fn$;
+revoke execute on function public.invoice_balances(uuid[]) from public, anon, authenticated;
+comment on function public.invoice_balances(uuid[]) is
+  'Internal: invoice_balance for many invoices at once. Who shows it checks the right to read each of them first.';
+
 -- The same sum as before, in a language that keeps its plan: the lists ask it once for each invoice.
 CREATE OR REPLACE FUNCTION public.invoice_settled_cents(p_invoice_id uuid)
  RETURNS bigint

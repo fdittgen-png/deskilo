@@ -6,7 +6,7 @@
 -- figure of the overview, on the customer's own page and for the reminders. Three orders of 100.00: one credited whole of
 -- which 40.00 were paid back, one whose last 60.00 were given up, one whose last 60.00 wait for their approval. Rolled back.
 begin;
-select plan(98);
+select plan(103);
 
 create function pg_temp.u(n int) returns uuid language sql immutable as $$
   select ('00000000-0000-4000-8000-00574200' || lpad(n::text, 4, '0'))::uuid;
@@ -351,11 +351,11 @@ select is((select d ->> 'state' from jsonb_array_elements(public.project_documen
   'given_up', 'the list of the project says so of its invoice, as the order does');
 -- every state of an order's invoice is said by both in the same word: open, a part paid, paid whole
 create function pg_temp.same_word() returns text language sql as $f$
-  select string_agg(distinct coalesce(d ->> 'state', '-') || ' ' || (public.customer_order_payment(o) ->> 'state'), ', ')
-    from public.customer_orders o
-    join public.customer_order_invoicings i on i.order_id = o.id
-    cross join lateral jsonb_array_elements(public.project_documents(o.workspace_id, o.project_id) -> 'documents') d
-   where o.workspace_id = pg_temp.u(101) and d ->> 'id' = i.invoice_id::text and d ->> 'state' <> public.customer_order_payment(o) ->> 'state'
+  -- the project is asked once and by its name: asked order by order, an order without a project could come first
+  select string_agg(distinct coalesce(d ->> 'state', '-') || ' ' || (public.customer_order_payment(i.order_id) ->> 'state'), ', ')
+    from jsonb_array_elements(public.project_documents(pg_temp.u(101), pg_temp.u(601)) -> 'documents') d
+    join public.customer_order_invoicings i on i.invoice_id::text = d ->> 'id'
+   where d ->> 'state' <> public.customer_order_payment(i.order_id) ->> 'state'
 $f$;
 update public.customer_orders o set project_id = pg_temp.u(601), order_type = 'project'
  where o.workspace_id = pg_temp.u(101) and exists (select 1 from public.customer_order_invoicings i where i.order_id = o.id);
@@ -367,6 +367,22 @@ select is((select string_agg(c || ' ' || pg_temp.figure(c), ', ' order by c) fro
      from unnest(array['EUR', 'USD']) c), 'what customers owe is the sum of the list, currency by currency');
 select ok(not has_function_privilege('authenticated', 'public.invoice_balance(uuid)', 'execute') and not has_function_privilege('anon', 'public.invoice_balance(uuid)', 'execute'),
   'nobody asks the balance itself: who shows it checks the right first');
+
+-- ── many invoices at once ────────────────────────────────────────────────
+select is((select count(*)::int from public.invoice_balances((select array_agg(i.id) from public.invoices i where i.workspace_id = pg_temp.u(101)))),
+  (select count(*)::int from public.invoices i where i.workspace_id = pg_temp.u(101)), 'asked for many invoices, it answers once for each');
+select is((select count(*)::int from public.invoices i
+             join public.invoice_balances((select array_agg(x.id) from public.invoices x where x.workspace_id = pg_temp.u(101))) m on m.invoice_id = i.id
+             cross join lateral public.invoice_balance(i.id) b
+            where i.workspace_id = pg_temp.u(101)
+              and (m.total, m.paid, m.credited, m.given_up, m.waiting, m.to_collect, m.to_pay_back, m.payout_waiting, m.currency)
+                  is distinct from (b.total, b.paid, b.credited, b.given_up, b.waiting, b.to_collect, b.to_pay_back, b.payout_waiting, b.currency)),
+  0, 'and says of each what the balance of that one invoice says');
+select is((select count(*)::int from public.invoice_balances(array[pg_temp.inv('b'), pg_temp.inv('b'), null, pg_temp.u(999)])), 1,
+  'an invoice named twice is one line, an unknown one none');
+select is((select count(*)::int from public.invoice_balances(null)), 0, 'asked for none, it says nothing');
+select ok(not has_function_privilege('authenticated', 'public.invoice_balances(uuid[])', 'execute') and not has_function_privilege('anon', 'public.invoice_balances(uuid[])', 'execute'),
+  'nor does anybody ask for many of them: who shows them checks the right first');
 
 select * from finish();
 rollback;
