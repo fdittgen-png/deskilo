@@ -25,6 +25,11 @@ import 'stock_item_form_fields.dart';
 import 'stock_item_units_section.dart';
 import 'stock_unit_picker.dart';
 
+/// The fields of the stock settings no group sets, by the name a refusal gives them.
+abstract final class StockItemFieldName {
+  static const stockable = 'stockable';
+}
+
 /// One pack of the item as it is typed.
 class ItemPackRow {
   ItemPackRow(StockUnitDraft u, this.money)

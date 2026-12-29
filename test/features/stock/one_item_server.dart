@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // A server of one item, for the tests of its form and of its save.
+import 'package:deskilo/core/failure/item_column.dart';
+import 'package:deskilo/core/failure/moved_value.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
@@ -71,9 +73,16 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
 
   @override
   Future<void> change(String itemId, StockServiceChange change, {required StockServiceFacts seen}) async {
-    expect(seen.priceCents, price, reason: 'the form starts from the price that is stored');
+    // as the server compares: a price that is not the one seen is told, unless it is the one asked for
+    if (seen.priceCents != price && change.priceCents != price) {
+      throw StockServiceMoved([MovedValue(column: ItemColumn.price, seen: seen.priceCents, now: price)]);
+    }
     price = change.priceCents ?? price;
     log.add('service $price');
+    if (loses == 'service') {
+      loses = null;
+      throw Exception('connection closed');
+    }
   }
 
   @override
@@ -108,11 +117,15 @@ class OneItemServer implements StockServiceCreator, StockConfigCommands, StockRe
 class OneItemCompositions implements ItemCompositions {
   final asked = <(int, int)>[];
 
+  /// What the item is made of as it is stored; null for nothing.
+  ItemComposition? kept;
+
   @override
-  Future<List<ItemComposition>> compositions(String workspaceId, String itemId) async => const [];
+  Future<List<ItemComposition>> compositions(String workspaceId, String itemId) async => [?kept];
 
   @override
   Future<int> save(String workspaceId, {required String itemId, required String? variantId, required int expectedRevision, required String requestId, required List<CompositionPartDraft> parts}) async {
+    if (kept case final now? when now.revision != expectedRevision) throw const StockConfigStale();
     asked.add((expectedRevision, parts.length));
     return expectedRevision + 1;
   }

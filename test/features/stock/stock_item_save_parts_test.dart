@@ -4,6 +4,7 @@
 import 'package:deskilo/features/stock/application/stock_item_save.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -13,8 +14,8 @@ const _red = StockVariant(id: null, values: {'colour': 'red'}, priceCents: null,
 const _blue = StockVariant(id: null, values: {'colour': 'blue'}, priceCents: 900, active: true, label: '');
 
 /// A shirt as its form holds it.
-StockItemValues _shirt({String code = 'S-1', String? group = 'g-1', List<StockVariant> variants = const [_red, _blue], bool parts = true}) => StockItemValues(
-  name: 'Shirt', priceCents: 1000, vatRateId: 'r-1', unit: 'piece', barcode: 'B-1',
+StockItemValues _shirt({String code = 'S-1', String? group = 'g-1', List<StockVariant> variants = const [_red, _blue], bool parts = true, int price = 1000}) => StockItemValues(
+  name: 'Shirt', priceCents: price, vatRateId: 'r-1', unit: 'piece', barcode: 'B-1',
   more: !parts ? const StockItemMore() : StockItemMore(groupId: group, tracking: 'lot', codes: [StockCodeDraft(code: code, kind: 'own')], variants: variants),
 );
 
@@ -36,6 +37,32 @@ void main() {
     expect(s.log, ['create sellable=false 1000', 'group', 'service 1000', 'variants', 'settings sellable=false', 'settings sellable=true']);
     expect(s.held!.tracking, 'lot');
     expect(s.held!.codes.map((c) => c.code), ['B-1', 'S-1']);
+  });
+
+  test('the answer to the price is lost, Save again: nobody else is blamed, one item, on sale at the typed price', () async {
+    final s = OneItemServer()..loses = 'service';
+    final save = _save(s);
+    await expectLater(save.save(_shirt()), throwsA(isNot(isA<StockServiceMoved>())));
+    expect(s.held!.sellable, isFalse);
+    await save.save(_shirt());
+    expect((s.made, s.price, s.held!.sellable), (1, 1000, true));
+  });
+
+  test('the answer to the price is lost and another price is typed: it is a change of the own price', () async {
+    final s = OneItemServer()..loses = 'service';
+    final save = _save(s);
+    await expectLater(save.save(_shirt()), throwsA(isNot(isA<StockServiceMoved>())));
+    await save.save(_shirt(price: 1200));
+    expect((s.made, s.price, s.held!.sellable), (1, 1200, true));
+  });
+
+  test('a price somebody else named after the lost answer is still told', () async {
+    final s = OneItemServer()..loses = 'service';
+    final save = _save(s);
+    await expectLater(save.save(_shirt()), throwsA(isNot(isA<StockServiceMoved>())));
+    s.price = 700;
+    await expectLater(save.save(_shirt(price: 1200)), throwsA(isA<StockServiceMoved>()));
+    expect((s.price, s.held!.sellable), (700, false));
   });
 
   test('the refused last code, then fixed, then a lost answer: one item, its variants once, on sale only at the end', () async {

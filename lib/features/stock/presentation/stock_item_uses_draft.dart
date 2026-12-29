@@ -14,6 +14,7 @@ import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
 import '../domain/group_unit_defaults.dart';
 import '../domain/item_composition.dart';
+import '../domain/item_group_params.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_config_commands.dart';
@@ -60,21 +61,27 @@ class StockItemUsesSetup {
   final StockFormRead<ItemComposition>? compositions;
 }
 
+/// The item whose uses are shown, as the form was opened with it: its id is empty while it is not made, [stored] is null then
+/// and where its further parts are not known. [unitCodes] are the units and [currency] the money its packs are typed in.
+typedef StockItemOfUses = ({String itemId, String unit, Set<String> unitCodes, String currency, StockItemConfig? config, StockItemMore? stored});
+
 /// The uses of one open form.
 class StockItemUsesDraft {
-  StockItemUsesDraft(this.setup, this.save, this.format, {required this.itemId, required this.unit, required this.unitCodes, required String currency, required StockItemConfig? config, required StockItemMore? stored})
-    : stored = stored ?? const StockItemMore() {
-    final from = this.stored;
+  StockItemUsesDraft(this.setup, this.save, this.format, StockItemOfUses item)
+    : itemId = item.itemId,
+      unit = item.unit,
+      stored = item.stored ?? const StockItemMore() {
+    final from = stored;
     settings = ItemSettingsDraft(
       StockItemConfig(
         itemId: itemId, revision: 0, stockable: from.stockable, purchasable: true, sellable: true, inventoryUnit: unit,
-        tracking: from.tracking, shelfLifeDays: from.shelfLifeDays, units: from.units, codes: from.codes, movedSince: config?.movedSince,
+        tracking: from.tracking, shelfLifeDays: from.shelfLifeDays, units: from.units, codes: from.codes, movedSince: item.config?.movedSince,
       ),
       groupUnits: GroupUnitDefaults.none,
       workspaceId: setup.workspaceId,
-      unitCodes: {...unitCodes, for (final u in from.units) u.unit},
+      unitCodes: {...item.unitCodes, for (final u in from.units) u.unit},
       lotsOn: setup.lots,
-      money: (currency: currency, locale: format.locale),
+      money: (currency: item.currency, locale: format.locale),
     );
     _switchAsStored();
   }
@@ -84,7 +91,6 @@ class StockItemUsesDraft {
   final AppFormat format;
   final String itemId;
   final String unit;
-  final Set<String> unitCodes;
 
   /// The further parts as they are stored, as far as the form knows.
   StockItemMore stored;
@@ -147,13 +153,16 @@ class StockItemUsesDraft {
     await openStored();
   }
 
-  /// What the whole item is made of, as it was read.
-  ItemComposition? get _whole => setup.compositions?.value?.where((c) => c.variantId == null).firstOrNull;
+  /// What somebody else made the whole item of while the form was open, once it was read; null while nobody did.
+  ({ItemComposition? made})? _remade;
+
+  /// What the whole item is made of, as it was read last.
+  ItemComposition? get _whole => _remade != null ? _remade!.made : setup.compositions?.value?.where((c) => c.variantId == null).firstOrNull;
 
   /// Whether something of [use] is stored, which switching it off takes away.
   bool holds(StockItemUse use) => switch (use) {
     StockItemUse.keep => itemId.isNotEmpty && stored.stockable,
-    StockItemUse.lots => stored.tracking != 'none',
+    StockItemUse.lots => ItemTracking.of(stored.tracking) != ItemTracking.none,
     StockItemUse.packs => stored.units.isNotEmpty || stored.codes.any((c) => c.variantId == null),
     StockItemUse.variants => stored.variants.isNotEmpty,
     StockItemUse.components => stored.components.isNotEmpty,
@@ -177,7 +186,7 @@ class StockItemUsesDraft {
   void turn(StockItemUse use, {required bool on, required VoidCallback refresh}) {
     on ? _on.add(use) : _on.remove(use);
     if (use == StockItemUse.keep) settings.stockable = on;
-    if (use == StockItemUse.lots && on && settings.tracking == 'none') settings.tracking = 'lot';
+    if (use == StockItemUse.lots && on && ItemTracking.of(settings.tracking) == ItemTracking.none) settings.tracking = ItemTracking.lot.name;
     if (use == StockItemUse.packs && on && settings.units.isEmpty && settings.codes.every((c) => c.variantId != null)) {
       settings.units.add(ItemPackRow(const StockUnitDraft(unit: '', factorNum: 1, factorDen: 1), settings.money));
     }
@@ -212,7 +221,7 @@ class StockItemUsesDraft {
     return StockItemMore(
       groupId: stored.groupId,
       stockable: isOn(StockItemUse.keep),
-      tracking: !followed ? stored.tracking : isOn(StockItemUse.lots) ? typed.tracking : 'none',
+      tracking: !followed ? stored.tracking : isOn(StockItemUse.lots) ? typed.tracking : ItemTracking.none.name,
       shelfLifeDays: !followed ? stored.shelfLifeDays : isOn(StockItemUse.lots) ? typed.shelfLifeDays : null,
       units: isOn(StockItemUse.packs) ? typed.units : const [],
       codes: [for (final i in _sentCodes(sizes: sizes)) typed.codes[i]],
@@ -236,19 +245,25 @@ class StockItemUsesDraft {
     final typed = settings.validate(l10n);
     return {
       for (final e in typed.entries)
-        if (isOn(e.key == 'shelf_life_days' ? StockItemUse.lots : StockItemUse.packs)) e.key: e.value,
+        if (isOn(_isTracking(e.key) ? StockItemUse.lots : StockItemUse.packs)) e.key: e.value,
       if (isOn(StockItemUse.variants)) ...?variants?.validate(l10n),
       if (isOn(StockItemUse.components)) ...?components?.validate(l10n),
     };
   }
+
+  /// Whether the field [field] of the settings says how the goods are told apart.
+  static bool _isTracking(String field) => switch (ItemGroupParam.of(field)) {
+    ItemGroupParam.tracking || ItemGroupParam.shelfLifeDays => true,
+    _ => false,
+  };
 
   /// The use the part [part] belongs to when [field] of it was refused; null when it is none of these.
   StockItemUse? _useOf(StockItemPart part, String field) => switch (part) {
     StockItemPart.variants => StockItemUse.variants,
     StockItemPart.components => StockItemUse.components,
     StockItemPart.settings when field.startsWith('units') || field.startsWith('codes') => StockItemUse.packs,
-    StockItemPart.settings when field == 'tracking' || field == 'shelf_life_days' => StockItemUse.lots,
-    StockItemPart.settings when field == 'stockable' => StockItemUse.keep,
+    StockItemPart.settings when _isTracking(field) => StockItemUse.lots,
+    StockItemPart.settings when field == StockItemFieldName.stockable => StockItemUse.keep,
     _ => null,
   };
 
@@ -271,8 +286,8 @@ class StockItemUsesDraft {
   static String refusedKey(StockItemUse use) => 'use.${use.name}';
 
   /// Somebody else changed the parts from [before] to [now]: rows nobody touched here take what is stored now, touched ones
-  /// stay. Answers what is stored now of each use they changed.
-  Future<List<({StockItemUse use, String now})>> takeOver(StockItemMore before, StockItemMore now) async {
+  /// stay. [made] is what the item is made of now. Answers what is stored now of each use they changed.
+  Future<List<({StockItemUse use, String now})>> takeOver(StockItemMore before, StockItemMore now, {ItemComposition? made}) async {
     final mine = more;
     final told = <({StockItemUse use, String now})>[];
     String packs(StockItemMore m) => StockItemMore(units: m.units, codes: m.codes).settingsWords;
@@ -301,10 +316,19 @@ class StockItemUsesDraft {
       }
     }
     if (before.componentWords != now.componentWords) {
-      final items = {for (final i in setup.items.value ?? const <StockItem>[]) i.id: i.name}; // empty-ok: the number then names it
-      told.add((use: StockItemUse.components, now: [for (final (n, c) in now.components.indexed) items[c.itemId] ?? '${n + 1}'].join(', ')));
+      told.add((use: StockItemUse.components, now: [for (final p in made?.parts ?? const <CompositionPart>[]) '${p.itemName} (${format.quantity(p.quantity)})'].join(', '))); // empty-ok: nothing is left of them
+      await _takeComponents(made, untouched: mine.componentWords == before.componentWords);
     }
     return told;
+  }
+
+  /// Shows [made] in the place of the components when nobody touched them here.
+  Future<void> _takeComponents(ItemComposition? made, {required bool untouched}) async {
+    _remade = (made: made);
+    if (!untouched) return;
+    _follow(StockItemUse.components);
+    final rows = components;
+    rows == null ? await (isOn(StockItemUse.components) ? _open(StockItemUse.components) : Future<void>.value()) : await rows.start(made);
   }
 
   /// Switches [use] as it is stored now.

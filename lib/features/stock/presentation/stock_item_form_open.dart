@@ -48,20 +48,21 @@ StockItemSave _saves(WidgetRef ref, StockServiceCreator services, String workspa
   registry: ref.read(stockRegistryProvider),
   workspaceId: workspaceId,
   itemId: itemId,
-  compositions: ref.read(itemCompositionsProvider),
+  // asked for the components only where items are made of others
+  compositions: ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.stockRecipes) ? ref.read(itemCompositionsProvider) : null,
   compositionRevision: revision,
   stored: start?.values,
   config: start?.config,
 );
 
 /// What the uses of an item need; for the stored item [itemId] with its variants and components, read or said to be unread.
-Future<StockItemUsesSetup> _usesOf(BuildContext context, WidgetRef ref, String workspaceId, {String? itemId}) async {
+Future<StockItemUsesSetup> _usesOf(BuildContext context, String workspaceId, {String? itemId}) async {
   final container = ProviderScope.containerOf(context, listen: false);
-  final commands = ref.read(stockConfigCommandsProvider);
-  final features = ref.read(enabledFeaturesSyncProvider);
+  final commands = container.read(stockConfigCommandsProvider);
+  final features = container.read(enabledFeaturesSyncProvider);
   final recipes = features.contains(WorkspaceFeature.stockRecipes);
-  final compositions = ref.read(itemCompositionsProvider);
-  final variants = itemId == null ? null : StockFormRead<StockVariant>(() => commands.variants(workspaceId, itemId));
+  final compositions = container.read(itemCompositionsProvider);
+  final variants = itemId == null ? null : StockFormRead<StockVariant>(() => StockReads(commands).variants(workspaceId, itemId));
   final made = itemId == null || !recipes ? null : StockFormRead<ItemComposition>(() => compositions.compositions(workspaceId, itemId));
   await Future.wait([?variants?.read(), ?made?.read()]);
   return StockItemUsesSetup(
@@ -108,7 +109,7 @@ abstract final class StockItemForms {
           fallback: (_) => null,
         );
         if (!context.mounted) return null;
-        final uses = await _usesOf(context, ref, workspaceId);
+        final uses = await _usesOf(context, workspaceId);
         if (!context.mounted) return null;
         final saves = _saves(ref, services, workspaceId);
         final made = await StockItemForm.show(
@@ -160,51 +161,24 @@ abstract final class StockItemForms {
         final stock = await _stockSide(commands, workspaceId, itemId, needed: mayStock);
         if (!context.mounted) return false;
         if (facts == null || (mayStock && stock == null)) return _notRead(context);
-        final group = await guardRead<GroupUnitDefaults>(
-          domain: 'stock',
-          message: 'the group units of an item were not read for its form',
-          read: () => StockReads(commands, groups: groups).groupUnits(workspaceId, itemId),
-          fallback: (_) => GroupUnitDefaults.none, // empty-ok: the sale unit then reads as the unit itself
-        );
+        final group = await _groupUnits(StockReads(commands, groups: groups), workspaceId, itemId);
         if (!context.mounted) return false;
         final lists = await _lists(context, services, workspaceId, keepRate: facts.vatRateId);
         final chargesVat = await services.chargesVat(workspaceId);
         final config = stock?.config;
-        final units = <String, WorkspaceUnit>{};
-        for (final keep in {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit}) {
-          for (final u in await pickableUnitsOf(ref, workspaceId, keep: keep)) {
-            units.putIfAbsent(u.code, () => u);
-          }
-        }
+        final units = await _unitsWith(ref, workspaceId, {config?.inventoryUnit, config?.ownSale?.unit, group.saleUnit});
         if (!context.mounted) return false;
-        final uses = mayStock ? await _usesOf(context, ref, workspaceId, itemId: itemId) : null;
+        final uses = mayStock ? await _usesOf(context, workspaceId, itemId: itemId) : null;
         if (!context.mounted) return false;
         final whole = uses?.compositions?.value?.where((c) => c.variantId == null).firstOrNull;
-        final StockItemFormStart start = (
-          values: StockItemValues(
-            name: facts.name,
-            priceCents: facts.priceCents,
-            vatRateId: facts.vatRateId,
-            description: facts.description,
-            unit: config?.inventoryUnit ?? '',
-            barcode: config == null ? '' : itemBarcode(config)?.code ?? '',
-            home: stock?.home,
-            saleUnit: config?.ownSale?.unit ?? '',
-            sellable: config?.sellable ?? true,
-            purchasable: config?.purchasable ?? true,
-            more: uses == null || config == null
-                ? null
-                : StockItemMore.of(config, barcode: itemBarcode(config), variants: uses.variants?.value ?? const [], components: componentDrafts(whole)), // empty-ok: the form says itself that they were not read
-          ),
-          config: config,
-        );
+        final start = _startOf(facts, stock, uses, whole);
         final saved = await StockItemForm.show(
           context,
           _saves(ref, services, workspaceId, itemId: itemId, start: start, revision: whole?.revision ?? 0),
           StockItemFormSetup(
             vat: lists.vat,
             places: lists.places,
-            units: units.values.toList(),
+            units: units,
             separator: ref.read(stockAddressSeparatorProvider),
             currency: ref.read(currentWorkspaceProvider).value?.currencyCode ?? '',
             unit: start.values.unit,
@@ -224,6 +198,50 @@ abstract final class StockItemForms {
       fallback: (_) => _notRead(context),
     );
   }
+}
+
+/// The units the item's group gives it; none where they could not be read.
+Future<GroupUnitDefaults> _groupUnits(StockReads reads, String workspaceId, String itemId) => guardRead<GroupUnitDefaults>(
+  domain: 'stock',
+  message: 'the group units of an item were not read for its form',
+  read: () => reads.groupUnits(workspaceId, itemId),
+  fallback: (_) => GroupUnitDefaults.none, // empty-ok: the sale unit then reads as the unit itself
+);
+
+/// The units the form offers, those of [kept] among them although they are no longer offered elsewhere.
+Future<List<WorkspaceUnit>> _unitsWith(WidgetRef ref, String workspaceId, Set<String?> kept) async {
+  final units = <String, WorkspaceUnit>{};
+  for (final keep in kept) {
+    for (final u in await pickableUnitsOf(ref, workspaceId, keep: keep)) {
+      units.putIfAbsent(u.code, () => u);
+    }
+  }
+  return units.values.toList();
+}
+
+/// The stored item as its form starts from it: its service in [facts], its [stock] side, and what [uses] and [whole] read of
+/// its variants and components.
+StockItemFormStart _startOf(StockServiceFacts facts, ({StockItemConfig config, String? home})? stock, StockItemUsesSetup? uses, ItemComposition? whole) {
+  final config = stock?.config;
+  final barcode = config == null ? null : itemBarcode(config);
+  return (
+    values: StockItemValues(
+      name: facts.name,
+      priceCents: facts.priceCents,
+      vatRateId: facts.vatRateId,
+      description: facts.description,
+      unit: config?.inventoryUnit ?? '',
+      barcode: barcode?.code ?? '',
+      home: stock?.home,
+      saleUnit: config?.ownSale?.unit ?? '',
+      sellable: config?.sellable ?? true,
+      purchasable: config?.purchasable ?? true,
+      more: uses == null || config == null
+          ? null
+          : StockItemMore.of(config, barcode: barcode, variants: uses.variants?.value ?? const [], components: componentDrafts(whole)), // empty-ok: the form says itself that they were not read
+    ),
+    config: config,
+  );
 }
 
 /// The stock settings and the home place of an item. Where the person may not change them ([needed] is false) a read

@@ -45,7 +45,7 @@ class StockItemUsesSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final beside = box.maxWidth >= _besideFrom;
+      final beside = box.maxWidth >= _besideFrom; // content-fit: the switches and one column of fields side by side
       final rows = [
         Text(context.l10n.stockItemUsesTitle, style: Theme.of(context).textTheme.titleMedium),
         trade,

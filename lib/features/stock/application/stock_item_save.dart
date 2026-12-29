@@ -4,6 +4,7 @@
 // business already has (its service, its stock settings, its sale unit, its home place), each only when its part
 // changed. When one is refused after another went through, what is saved is remembered and only the rest is sent next.
 import '../../../core/backend/write_may_be_saved.dart';
+import '../../../core/failure/item_column.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/guarded.dart';
 import '../domain/item_composition.dart';
@@ -22,11 +23,14 @@ export 'stock_item_values.dart';
 /// Somebody else changed the stock settings of the item since the form read them, so nothing of them was saved. The
 /// next save starts from [config], what is stored now.
 class StockItemMoved {
-  const StockItemMoved(this.settings, this.config);
+  const StockItemMoved(this.settings, this.config, {this.made});
 
   /// The item as the form had read it, and with the settings stored now.
   final ({StockItemValues before, StockItemValues now}) settings;
   final StockItemConfig config;
+
+  /// What the item is made of now, with the names of its components; null for nothing, and where it was not read.
+  final ItemComposition? made;
 }
 
 /// The code the form shows as the item's barcode: the first one of the item itself in the unit it is counted in.
@@ -82,6 +86,9 @@ class StockItemSave {
 
   /// What somebody else had changed when the last save was refused for it; null when it was not, or could not be read.
   StockItemMoved? moved;
+
+  /// What the last change of the item's service said, by column, while it is not known whether it was stored.
+  Map<String, Object?>? _unanswered;
 
   /// The new item as it was sent, while it is not known to be made.
   ({StockItemValues values, String request, bool mayBeMade})? _sent;
@@ -157,16 +164,15 @@ class StockItemSave {
   /// What somebody else made of the settings, read again and from now on what the item is changed from; null when they
   /// cannot be read, and then the next save is refused as this one was.
   Future<StockItemMoved?> _readMoved(StockItemPart part) async {
-    final read = await guardRead<({StockItemConfig? config, List<StockVariant>? variants, ItemComposition? made})?>(
+    final whole = await _wholeNow();
+    if (whole == null && part == StockItemPart.components) return null;
+    final read = await guardRead<({StockItemConfig? config, List<StockVariant>? variants})?>(
       domain: 'stock',
       message: 'the changed settings of an item could not be read again',
       read: () async => (
         config: await commands.item(workspaceId, itemId!),
         // a variant that somebody else changed moves the revision of the item too: it is never written over unseen
         variants: _stored?.more == null ? null : await commands.variants(workspaceId, itemId!),
-        made: part != StockItemPart.components
-            ? null
-            : (await _port(compositions).compositions(workspaceId, itemId!)).where((c) => c.variantId == null).firstOrNull,
       ),
       fallback: (_) => null,
     );
@@ -174,13 +180,25 @@ class StockItemSave {
     if (read == null || config == null) return null;
     final before = _stored!;
     var now = _withSettings(before, config);
-    if (part == StockItemPart.components) _compositionRevision = read.made?.revision ?? 0;
+    if (whole != null) _compositionRevision = whole.made?.revision ?? 0;
     if (now.more case final more?) {
-      now = now.withMore(more.copyWith(variants: read.variants, components: part == StockItemPart.components ? componentDrafts(read.made) : null));
+      now = now.withMore(more.copyWith(variants: read.variants, components: whole == null ? null : componentDrafts(whole.made)));
     }
     _config = config;
     _stored = now;
-    return StockItemMoved((before: before, now: now), config);
+    return StockItemMoved((before: before, now: now), config, made: whole?.made);
+  }
+
+  /// What the whole item is made of by now; null where the form carries no components or they could not be read.
+  Future<({ItemComposition? made})?> _wholeNow() async {
+    final port = compositions;
+    if (port == null || _stored?.more == null) return null;
+    return guardRead<({ItemComposition? made})?>(
+      domain: 'stock',
+      message: 'the components of an item could not be read again',
+      read: () async => (made: (await port.compositions(workspaceId, itemId!)).where((c) => c.variantId == null).firstOrNull),
+      fallback: (_) => null,
+    );
   }
 
   /// [values] with the unit, the barcode, the sale unit and whether it is sold and bought as [config] has them.
@@ -250,16 +268,7 @@ class StockItemSave {
       case StockItemPart.item:
         break;
       case StockItemPart.service:
-        await services.change(
-          item,
-          StockServiceChange(
-            name: values.name == stored.name ? null : values.name,
-            priceCents: values.priceCents == stored.priceCents ? null : values.priceCents,
-            vatRateId: values.vatRateId == stored.vatRateId ? null : values.vatRateId,
-            description: values.description == stored.description ? null : values.description,
-          ),
-          seen: (name: stored.name, priceCents: stored.priceCents, vatRateId: stored.vatRateId ?? '', description: stored.description),
-        );
+        await _changeService(item, values, stored);
       case StockItemPart.settings || StockItemPart.onSale:
         final config = await _settings(item);
         await commands.saveItem(workspaceId, _changed(config, values), _request(part, (values.unit, values.barcode, values.sellable, values.purchasable, values.more?.settingsWords)));
@@ -302,6 +311,44 @@ class StockItemSave {
         await registry.setHome(workspaceId, itemId: item, variantId: null, placeId: values.home, requestId: _request(part, values.home));
     }
   }
+
+  /// Sends the name, the price, the rate and the description that differ from [stored]. The change carries no request, so
+  /// after a lost answer what is stored may be this form's own word: then it counts as stored and only the rest is sent.
+  Future<void> _changeService(String item, StockItemValues values, StockItemValues stored) async {
+    final change = StockServiceChange(
+      name: values.name == stored.name ? null : values.name,
+      priceCents: values.priceCents == stored.priceCents ? null : values.priceCents,
+      vatRateId: values.vatRateId == stored.vatRateId ? null : values.vatRateId,
+      description: values.description == stored.description ? null : values.description,
+    );
+    final before = _unanswered;
+    _unanswered = null;
+    if (change.isEmpty) return;
+    try {
+      await services.change(
+        item,
+        change,
+        seen: (name: stored.name, priceCents: stored.priceCents, vatRateId: stored.vatRateId ?? '', description: stored.description),
+      );
+    } on StockServiceMoved catch (e, st) {
+      final own = {for (final v in e.values) v.column: v.now};
+      if (before == null || own.isEmpty || own.entries.any((v) => !before.containsKey(v.key) || before[v.key] != v.value)) {
+        Error.throwWithStackTrace(e, st);
+      }
+      await _changeService(item, values, stored.told(own));
+    } catch (e, st) {
+      if (writeMayBeSaved(e)) _unanswered = {...?before, ..._said(change)};
+      Error.throwWithStackTrace(e, st);
+    }
+  }
+
+  /// What [change] says, by column.
+  static Map<String, Object?> _said(StockServiceChange change) => {
+    ItemColumn.name: ?change.name,
+    ItemColumn.price: ?change.priceCents,
+    ItemColumn.vatRate: ?change.vatRateId,
+    ItemColumn.description: ?change.description,
+  };
 
   /// [port], which a form that carries its part was given.
   T _port<T>(T? port) => port ?? (throw StateError('the form carries a part whose port it was not given'));

@@ -52,11 +52,10 @@ class StockItemFormDraft {
       }) {
     presetHome();
     if (setup.uses case final given?) {
-      uses = StockItemUsesDraft(
-        given, save, format,
+      uses = StockItemUsesDraft(given, save, format, (
         itemId: save.itemId ?? '', unit: unit, unitCodes: {for (final u in setup.units) u.code}, currency: setup.currency,
         config: start?.config, stored: start?.values.more,
-      );
+      ));
     }
   }
 
@@ -175,53 +174,67 @@ class StockItemFormDraft {
     unfinished = false;
     // a new item is not made at a rate nobody could see
     if (start == null && sold && setup.chargesVat && setup.vat.value == null) return l10n.stockReadFailed;
-    List<({StockItemUse use, String now})> theirs = const [];
-    return guardSave(
-      domain: 'stock',
-      message: 'an item was not saved',
-      action: () async {
-        // first, because the values read next take from what is stored what the person does not see or may not change
-        save.tell(movedValues.handOver());
-        try {
-          await save.save(values);
-        } catch (_) {
-          unfinished = start == null && save.itemId != null && save.waitsForSale(values);
-          // the rows somebody else changed are taken over here, because new ones may have to be read first
-          final (before, now) = (save.moved?.settings.before.more, save.moved?.settings.now.more);
-          if (before != null && now != null) theirs = await uses?.takeOver(before, now) ?? const [];
-          rethrow;
-        }
-      },
-      problem: (e) {
-        final partly = save.saved.isNotEmpty;
-        if (e case StockServiceMoved(values: final now) when now.isNotEmpty) {
-          // a note stands under its field, so the field has to be there
-          if (now.any((v) => v.column == ItemColumn.description)) more = true;
-          movedValues.refused(now);
-          return partly ? l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, save.open(values)), l10n.movedValuesTitle) : '';
-        }
-        final moved = save.moved;
-        final reason = moved != null
-            ? _takeOver(l10n, moved, theirs)
-            : e is StockServiceMoved
-            ? l10n.refusalChangedMeanwhile
-            : stockProblemText(l10n, e, notDone: partly ? '' : null);
-        final open = save.open(values);
-        final field = _refusedField(e, open.firstOrNull);
-        if (!partly || open.isEmpty) {
-          // said under its field where the form shows it; after a part was saved the whole sentence stands above the buttons
-          if (field != null) refused = {field: reason};
-          return reason;
-        }
-        final said = [
-          l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim(),
-          if (unfinished) l10n.stockItemNotOnSaleYet,
-        ].join(' ');
-        // the form shows either a field's words or those above its buttons: at a use the whole sentence stands there
-        if (field != null && field.startsWith(RegExp(r'use\.|units|codes|variants|parts'))) refused = {field: said};
-        return said;
-      },
-    );
+    _theirs = const [];
+    return guardSave(domain: 'stock', message: 'an item was not saved', action: _send, problem: (e) => _problem(l10n, e));
+  }
+
+  /// What somebody else changed of the uses, as the last refused save found it.
+  List<({StockItemUse use, String now})> _theirs = const [];
+
+  /// Sends what the form holds. After a refusal the rows somebody else changed are taken over here, because new ones may
+  /// have to be read before the refusal is said.
+  Future<void> _send() async {
+    // first, because the values read next take from what is stored what the person does not see or may not change
+    save.tell(movedValues.handOver());
+    try {
+      await save.save(values);
+    } catch (e, st) {
+      unfinished = start == null && save.itemId != null && save.waitsForSale(values);
+      if (save.moved case final moved?) await _takeUses(moved);
+      Error.throwWithStackTrace(e, st);
+    }
+  }
+
+  /// Takes over what [moved] says of the uses, and remembers what of it is told.
+  Future<void> _takeUses(StockItemMoved moved) async {
+    final (before, now) = (moved.settings.before.more, moved.settings.now.more);
+    if (before == null || now == null) return;
+    _theirs = await uses?.takeOver(before, now, made: moved.made) ?? const [];
+  }
+
+  /// What the refusal [e] of a save says; empty when it stands under the fields somebody else changed.
+  String _problem(AppLocalizations l10n, Object e) {
+    if (e case StockServiceMoved(values: final now) when now.isNotEmpty) {
+      // a note stands under its field, so the field has to be there
+      if (now.any((v) => v.column == ItemColumn.description)) more = true;
+      movedValues.refused(now);
+      return save.saved.isEmpty ? '' : l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, save.open(values)), l10n.movedValuesTitle);
+    }
+    final reason = _reason(l10n, e);
+    final open = save.open(values);
+    final field = _refusedField(e, open.firstOrNull);
+    if (save.saved.isNotEmpty && open.isNotEmpty) return _partly(l10n, reason, open, field);
+    // said under its field where the form shows it; after a part was saved the whole sentence stands above the buttons
+    if (field != null) refused = {field: reason};
+    return reason;
+  }
+
+  /// Why a save was refused with [e], in one sentence.
+  String _reason(AppLocalizations l10n, Object e) {
+    if (save.moved case final moved?) return _takeOver(l10n, moved, _theirs);
+    if (e is StockServiceMoved) return l10n.refusalChangedMeanwhile;
+    return stockProblemText(l10n, e, notDone: save.saved.isEmpty ? null : '');
+  }
+
+  /// The [reason] a save stopped half way, with what is saved, what is [open], and that a new item is not on sale yet. The
+  /// form shows either a field's words or those above its buttons: at a use the whole sentence stands at its [field].
+  String _partly(AppLocalizations l10n, String reason, List<StockItemPart> open, String? field) {
+    final said = [
+      l10n.stockItemFormPartly(_parts(l10n, save.saved), _parts(l10n, open), reason).trim(),
+      if (unfinished) l10n.stockItemNotOnSaleYet,
+    ].join(' ');
+    if (field != null && field.startsWith(RegExp(r'use\.|units|codes|variants|parts'))) refused = {field: said};
+    return said;
   }
 
   /// Puts what somebody else stored into its field.

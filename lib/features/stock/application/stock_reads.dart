@@ -88,6 +88,9 @@ class StockReads {
   /// The business's dimensions (colour, size).
   Future<List<StockDimension>> dimensions(String workspaceId) => _config.dimensions(workspaceId);
 
+  /// Every variant of an item as it is stored, those switched off among them.
+  Future<List<StockVariant>> variants(String workspaceId, String itemId) => _config.variants(workspaceId, itemId);
+
   /// The variants of an item a sheet offers: the active ones the server has saved.
   Future<List<StockVariant>> activeVariants(String workspaceId, String itemId) async => [
     for (final v in await _config.variants(workspaceId, itemId))

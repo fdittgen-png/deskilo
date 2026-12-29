@@ -9,7 +9,9 @@ import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
 import 'package:deskilo/features/stock/presentation/stock_item_form.dart';
+import 'package:deskilo/features/stock/presentation/stock_quantity_field.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -57,12 +59,18 @@ StockItemConfig _stored({int revision = 1, List<StockUnitDraft> units = const [_
   shelfLifeDays: null, units: units, codes: const [StockCodeDraft(code: '111', kind: 'own', variantId: 'v-s')], movedSince: movedSince,
 );
 
+/// The stored item made of [amount] pieces of thread.
+ItemComposition _madeOf(String amount, {int revision = 1}) => ItemComposition(
+  variantId: null, revision: revision,
+  parts: [CompositionPart(itemId: 'i-2', itemName: 'Thread', quantity: ExactQuantity.parse(amount), unit: 'piece', wastePercent: ExactQuantity.zero)],
+);
+
 /// Opens the form: for a new item, or for [stored].
-Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false}) async {
+Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, OneItemCompositions? made}) async {
   final vat = StockFormRead<StockVatChoice>(() async => const []);
   final places = StockFormRead<StockPlaceConfig>(() async => const []);
   await Future.wait([vat.read(), places.read()]);
-  final made = OneItemCompositions();
+  final compositionsOf = made ?? OneItemCompositions();
   if (stored != null) {
     shop
       ..held = stored
@@ -70,10 +78,10 @@ Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390,
   }
   final values = stored == null
       ? null
-      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', more: StockItemMore.of(stored, variants: variantsFail ? const [] : shop.kept));
+      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', more: StockItemMore.of(stored, variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
   var fails = variantsFail;
   final variants = StockFormRead<StockVariant>(() async => fails ? throw StateError('not read') : shop.kept);
-  final compositions = StockFormRead<ItemComposition>(() async => const []);
+  final compositions = StockFormRead<ItemComposition>(() => compositionsOf.compositions('ws-1', 'i-1'));
   await Future.wait([variants.read(), compositions.read()]);
   fails = false;
   await pumpApp(
@@ -84,7 +92,7 @@ Future<void> _open(WidgetTester tester, _Shop shop, {Size size = const Size(390,
           key: const ValueKey('open'),
           onPressed: () => StockItemForm.show(
             context,
-            StockItemSave(services: shop, commands: shop, registry: shop, workspaceId: 'ws-1', compositions: made, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
+            StockItemSave(services: shop, commands: shop, registry: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
             StockItemFormSetup(
               vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', chargesVat: false,
               units: [...pickableUnits(builtInUnits, unitsOn: false)],
@@ -241,6 +249,41 @@ void main() {
     await _tap(tester, 'stock-new-item-save');
     expect(shop.held!.units.single.factorNum, 8);
     expect(shop.kept, hasLength(2));
+  });
+
+  /// The field of how much of the first component goes in.
+  final amount = find.descendant(of: find.byWidgetPredicate((w) => w is StockQuantityField && w.fieldKey == 'parts[0].quantity'), matching: find.byType(EditableText));
+
+  /// What is typed there.
+  String typed(WidgetTester tester) => tester.widget<EditableText>(amount).controller.text;
+
+  testWidgets('somebody else changed the components: untouched they take the new amount, and the typed pack stays', (tester) async {
+    final shop = _Shop();
+    final made = OneItemCompositions()..kept = _madeOf('2');
+    await _open(tester, shop, stored: _stored(), made: made);
+    expect(typed(tester), '2');
+    await tester.enterText(_key('stock-unit-0-num'), '8');
+    shop.held = _stored(revision: 2);
+    made.kept = _madeOf('5', revision: 2);
+    await _tap(tester, 'stock-new-item-save');
+    expect(find.textContaining(_en.stockItemUseComponents), findsWidgets);
+    expect(typed(tester), '5');
+    await _tap(tester, 'stock-new-item-save');
+    expect(shop.held!.units.single.factorNum, 8);
+    expect(made.asked, isEmpty);
+  });
+
+  testWidgets('somebody else changed the components the person is typing: it is told, and what was typed stays', (tester) async {
+    final shop = _Shop();
+    final made = OneItemCompositions()..kept = _madeOf('2');
+    await _open(tester, shop, stored: _stored(), made: made);
+    await tester.enterText(amount, '3');
+    made.kept = _madeOf('5', revision: 2);
+    await _tap(tester, 'stock-new-item-save');
+    expect(made.asked, isEmpty);
+    expect(typed(tester), '3');
+    await _tap(tester, 'stock-new-item-save');
+    expect(made.asked, [(2, 1)]);
   });
 
   testWidgets('sizes that could not be read are unknown, not none, and are read again', (tester) async {
