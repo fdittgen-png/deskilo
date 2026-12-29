@@ -18,10 +18,12 @@ import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_page.dart';
+import '../domain/stock_reorder.dart';
 import '../domain/stock_variants.dart';
 import 'item_composition_draft.dart';
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_draft.dart';
+import 'stock_item_reorder_fields.dart';
 import 'stock_item_settings_draft.dart';
 import 'stock_variants_draft.dart';
 
@@ -41,6 +43,7 @@ class StockItemUsesSetup {
     this.variants,
     this.compositions,
     this.group,
+    this.reorder,
   });
 
   final ProviderContainer container;
@@ -60,6 +63,9 @@ class StockItemUsesSetup {
   /// What is stored of the item, read before the form opens; null for a new item.
   final StockFormRead<StockVariant>? variants;
   final StockFormRead<ItemComposition>? compositions;
+
+  /// The reorder points of the business, read before the form opens; null where none are used and for whoever may not set them.
+  final StockFormRead<StockReorderPoint>? reorder;
 
   /// The groups items take values from; null where the business has none.
   final StockItemGroupSetup? group;
@@ -109,6 +115,9 @@ class StockItemUsesDraft {
   CompositionDraft? components;
 
   final Set<StockItemUse> _on = {};
+
+  /// When it is ordered again; null where that is not shown.
+  StockItemReorderDraft? reorder;
 
   /// The group of the item and what it gives; null where the business has none.
   StockItemGroupDraft? group;
@@ -261,6 +270,7 @@ class StockItemUsesDraft {
       codes: [for (final i in _sentCodes(sizes: sizes)) typed.codes[i]],
       variants: _rowsOf(StockItemUse.variants, variants?.variants, stored.variants),
       components: setup.components ? _rowsOf(StockItemUse.components, components?.parts, stored.components) : stored.components,
+      reorder: isOn(StockItemUse.keep) ? reorder?.values ?? stored.reorder : stored.reorder,
     );
   }
 
@@ -385,5 +395,6 @@ class StockItemUsesDraft {
     settings.dispose();
     variants?.dispose();
     components?.dispose();
+    reorder?.dispose();
   }
 }

@@ -6,6 +6,7 @@ import 'package:deskilo/features/stock/data/stock_refusals.dart';
 import 'package:deskilo/features/stock/domain/item_composition.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
+import 'package:deskilo/features/stock/domain/stock_reorder.dart';
 import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
@@ -125,7 +126,7 @@ String? usesSource(WidgetTester tester, String parameter) {
 bool usesFollowed(WidgetTester tester) => tester.widget<SwitchListTile>(usesKey('stock-item-use-lots')).value;
 
 /// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT, unless [chargesVat] says it does not; [homes] are its places.
-Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
+Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, StockReorder? reorder, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
   final vat = StockFormRead<StockVatChoice>(() async => rates ?? const []);
   final places = StockFormRead<StockPlaceConfig>(() async => homes);
   await Future.wait([vat.read(), places.read()]);
@@ -138,7 +139,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
   }
   final values = stored == null
       ? null
-      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', home: home, purchaseUnit: stored.ownPurchase?.unit ?? '', more: StockItemMore.of(stored, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
+      : StockItemValues(name: 'Shirt', priceCents: 1500, vatRateId: '', unit: 'piece', home: home, purchaseUnit: stored.ownPurchase?.unit ?? '', more: StockItemMore.of(stored, reorder: {for (final p in await reorder?.points('ws-1') ?? const <StockReorderPoint>[]) p.siteId: reorderValuesOf({p.siteId: p})[p.siteId]!}, groupId: shop.drinks?.isEmpty ?? true ? null : 'g-drinks', variants: variantsFail ? const [] : shop.kept, components: componentDrafts(made?.kept)));
   var fails = variantsFail;
   final variants = StockFormRead<StockVariant>(() async => fails ? throw StateError('not read') : shop.kept);
   final compositions = StockFormRead<ItemComposition>(() => compositionsOf.compositions('ws-1', 'i-1'));
@@ -147,6 +148,9 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
       ? null
       : StockItemGroupSetup(groups: StockFormRead(() => shop.groups('ws-1')), effective: stored == null ? null : StockFormRead(() async => [await shop.effective('ws-1', 'i-1')]), costs: stored == null || !mayPrices ? null : StockFormRead(() => shop.mappings('ws-1')), mayPrices: mayPrices);
   await group?.read();
+  final points = reorder == null ? null : StockFormRead<StockReorderPoint>(() => reorder.points('ws-1'));
+  await points?.read();
+  final ordered = reorder == null ? null : StockItemReorderSave(reorder, points: reorderPointsOf(points!.value ?? const [], stored == null ? '' : 'i-1'));
   fails = false;
   await pumpApp(
     tester,
@@ -156,14 +160,14 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
           key: const ValueKey('open'),
           onPressed: () => StockItemForm.show(
             context,
-            StockItemSave(services: shop, commands: shop, registry: shop, groups: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
+            StockItemSave(reorder: ordered, services: shop, commands: shop, registry: shop, groups: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
             StockItemFormSetup(
               vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', chargesVat: chargesVat ?? rates != null, lastRate: lastRate,
               units: pickableUnits(const [...builtInUnits, _box], unitsOn: false),
               uses: StockItemUsesSetup(
                 container: ProviderScope.containerOf(context, listen: false), commands: shop, workspaceId: 'ws-1', lots: lots, components: recipes,
                 dimensions: StockFormRead(() => shop.dimensions('ws-1')), items: StockFormRead(() async => const []),
-                variants: stored == null ? null : variants, compositions: stored == null ? null : compositions, group: group,
+                variants: stored == null ? null : variants, compositions: stored == null ? null : compositions, group: group, reorder: points,
               ),
             ),
             start: values == null ? null : (values: values, config: stored),

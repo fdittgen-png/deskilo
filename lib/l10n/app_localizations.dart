@@ -106722,6 +106722,12 @@ abstract class AppLocalizations {
   /// **'purchase unit'**
   String get stockItemPartPurchaseUnit;
 
+  /// One part of an item that a save stored or did not: the reorder point
+  ///
+  /// In en, this message translates to:
+  /// **'reorder point'**
+  String get stockItemPartReorder;
+
   /// A part of an item, in the list of what was saved
   ///
   /// In en, this message translates to:
@@ -106787,6 +106793,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use the proposal: {price}'**
   String stockItemPriceUse(String price);
+
+  /// Under the reorder point in the form of an item, after somebody else changed it: the value stored now
+  ///
+  /// In en, this message translates to:
+  /// **'Stored now: {quantity}'**
+  String stockItemReorderNow(String quantity);
 
   /// #4480 the page of one stock item: the title of one of its sections
   ///

@@ -4892,6 +4892,7 @@ Map<String, _Getter> _part6() => {
   'stockEditCodeUnit': (l) => l.stockEditCodeUnit,
   'stockExpiryScopeExpiring': (l) => l.stockExpiryScopeExpiring,
   'stockItemFormServiceSettings': (l) => l.stockItemFormServiceSettings,
+  'stockItemPartReorder': (l) => l.stockItemPartReorder,
   'stockLossCauseExpired': (l) => l.stockLossCauseExpired,
   'stockMappingOtherCurrency': (l) => l.stockMappingOtherCurrency,
   'stockMappingVariant': (l) => l.stockMappingVariant,

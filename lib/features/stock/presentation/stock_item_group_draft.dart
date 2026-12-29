@@ -175,7 +175,7 @@ class StockItemGroupDraft {
   List<({String parameter, Object value})> get others => [
     for (final p in [...itemGroupEditable, ...itemGroupUnits, ...itemGroupProposals])
       if (!_fields.containsKey(p) && !_own.contains(p) && !(_priced.contains(ItemGroupParam.of(p)) && (!setup.mayPrices || saysPrice())))
-        if (given(p) case final from?) (parameter: p, value: from.value),
+        if (given(p) case final from? when !(saysReorder() && _reordered.contains(ItemGroupParam.of(p)))) (parameter: p, value: from.value),
   ];
 
   /// The values that say what an item is sold for: only for whoever may see that.
@@ -199,6 +199,12 @@ class StockItemGroupDraft {
       _fields[e.key] = (read: f.read, put: f.put, fixed: f.fixed, live: f.live, base: stored.value);
     }
   }
+
+  /// The values that say when an item is ordered again.
+  static const _reordered = {ItemGroupParam.reorderPointDefault, ItemGroupParam.reorderQuantityDefault};
+
+  /// Whether the form has the fields of the reorder point.
+  bool Function() saysReorder = () => false;
 
   /// Whether the form says itself what the margin and the rounding make of the price.
   bool Function() saysPrice = () => false;

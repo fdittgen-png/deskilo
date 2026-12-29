@@ -91750,6 +91750,10 @@
   "@stockItemPartPurchaseUnit": {
     "description": "A part of an item, in the list of what was saved"
   },
+  "stockItemPartReorder": "reorder point",
+  "@stockItemPartReorder": {
+    "description": "One part of an item that a save stored or did not: the reorder point"
+  },
   "stockItemPartSaleUnit": "sale unit",
   "@stockItemPartSaleUnit": {
     "description": "A part of an item, in the list of what was saved"
@@ -91841,6 +91845,15 @@
       "price": {
         "type": "String",
         "example": "€6.00"
+      }
+    }
+  },
+  "stockItemReorderNow": "Stored now: {quantity}",
+  "@stockItemReorderNow": {
+    "description": "Under the reorder point in the form of an item, after somebody else changed it: the value stored now",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
       }
     }
   },

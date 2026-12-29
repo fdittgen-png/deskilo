@@ -32,6 +32,7 @@ import 'stock_item_form_fields.dart';
 import 'stock_item_form_setup.dart';
 import 'stock_item_group_field.dart';
 import 'stock_item_price_proposal.dart';
+import 'stock_item_reorder_fields.dart';
 import 'stock_item_uses_draft.dart' show StockItemUse;
 import 'stock_item_uses_section.dart';
 
@@ -88,6 +89,7 @@ extension _ItemFormFields on StockItemFormDraft {
     // whatever changed, the cost, the group, the rate or the unit, the proposed price follows it before it is drawn
     void refresh() {
       pricing?.sync();
+      uses?.reorder?.sync();
       redraw();
     }
 
@@ -164,7 +166,7 @@ extension _ItemFormFields on StockItemFormDraft {
         ?_line(context, ItemGroupParam.inventoryUnit.wire),
         if (uses case final uses?) ...[
           const FormGap(),
-          StockItemUsesSection(uses: uses, trade: _uses(context, refresh), home: _home(l10n, refresh), enabled: setup.mayStock, refresh: refresh, opening: opening),
+          StockItemUsesSection(uses: uses, trade: _uses(context, refresh), home: [..._home(l10n, refresh), if (uses.reorder case final reorder?) StockItemReorderFields(draft: reorder, separator: setup.separator, enabled: setup.mayStock, refresh: refresh)], enabled: setup.mayStock, refresh: refresh, opening: opening),
         ] else
           ..._home(l10n, refresh),
       ],

@@ -70700,6 +70700,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemPartPurchaseUnit => 'Einkaufseinheit';
 
   @override
+  String get stockItemPartReorder => 'Meldebestand';
+
+  @override
   String get stockItemPartSaleUnit => 'Verkaufseinheit';
 
   @override
@@ -70742,6 +70745,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String stockItemPriceUse(String price) {
     return 'Vorschlag übernehmen: $price';
+  }
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Jetzt gespeichert: $quantity';
   }
 
   @override

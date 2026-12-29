@@ -296,6 +296,19 @@
       }
     }
   },
+  "stockItemPartReorder": "reorder point",
+  "@stockItemPartReorder": {
+    "description": "One part of an item that a save stored or did not: the reorder point"
+  },
+  "stockItemReorderNow": "Stored now: {quantity}",
+  "@stockItemReorderNow": {
+    "description": "Under the reorder point in the form of an item, after somebody else changed it: the value stored now",
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
   "stockItemPriceUse": "Use the proposal: {price}",
   "@stockItemPriceUse": {
     "description": "Button under the price of an item: puts the proposed price in the place of the one typed.",

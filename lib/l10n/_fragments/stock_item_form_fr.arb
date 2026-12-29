@@ -47,5 +47,7 @@
   "stockItemPriceFromNet": "À partir de {cost} hors TVA avec une marge de {margin} et une TVA de {rate}",
   "stockItemPriceRounded": "{sentence}, arrondi à {step}",
   "stockItemPriceEnding": "{sentence}, arrondi pour finir par {ending}",
+  "stockItemPartReorder": "seuil de réapprovisionnement",
+  "stockItemReorderNow": "Enregistré maintenant : {quantity}",
   "stockItemPriceUse": "Utiliser la proposition : {price}"
 }

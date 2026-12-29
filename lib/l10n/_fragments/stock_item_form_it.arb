@@ -47,5 +47,7 @@
   "stockItemPriceFromNet": "Da {cost} IVA esclusa con un margine del {margin} e IVA del {rate}",
   "stockItemPriceRounded": "{sentence}, arrotondato a {step}",
   "stockItemPriceEnding": "{sentence}, arrotondato per finire in {ending}",
+  "stockItemPartReorder": "punto di riordino",
+  "stockItemReorderNow": "Salvato ora: {quantity}",
   "stockItemPriceUse": "Usa la proposta: {price}"
 }

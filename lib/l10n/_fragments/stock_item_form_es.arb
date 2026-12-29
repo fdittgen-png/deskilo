@@ -47,5 +47,7 @@
   "stockItemPriceFromNet": "A partir de {cost} sin IVA con un margen de {margin} y un IVA de {rate}",
   "stockItemPriceRounded": "{sentence}, redondeado a {step}",
   "stockItemPriceEnding": "{sentence}, redondeado para terminar en {ending}",
+  "stockItemPartReorder": "punto de pedido",
+  "stockItemReorderNow": "Guardado ahora: {quantity}",
   "stockItemPriceUse": "Usar la propuesta: {price}"
 }
