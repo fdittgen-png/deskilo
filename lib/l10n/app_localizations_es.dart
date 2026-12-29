@@ -70964,6 +70964,21 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => '¿Cuánto paga por una unidad?';
+
+  @override
+  String get stockItemCostHelp =>
+      'Con IVA. Solo sirve para calcular el precio y no se guarda.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'Sin IVA. Solo sirve para calcular el precio y no se guarda.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'Este artículo tiene varios precios de compra. Escriba el que sirve para calcular el precio.';
+
+  @override
   String get stockItemEditDetails => 'Editar el artículo';
 
   @override
@@ -71123,6 +71138,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get stockItemPartPurchaseUnit => 'unidad de compra';
 
   @override
+  String get stockItemPartReorder => 'punto de pedido';
+
+  @override
   String get stockItemPartSaleUnit => 'unidad de venta';
 
   @override
@@ -71142,6 +71160,40 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get stockItemPriceAsk =>
       '¿Cuánto cuesta? Introduzca 0 si es gratuito.';
+
+  @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, redondeado para terminar en $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'A partir de $cost con un margen de $margin';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'A partir de $cost sin IVA con un margen de $margin y un IVA de $rate';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, redondeado a $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Usar la propuesta: $price';
+  }
+
+  @override
+  String get stockItemReorderHelp =>
+      'Cuando quedan esos o menos, el artículo está en la lista de lo que hay que pedir.';
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Guardado ahora: $quantity';
+  }
 
   @override
   String get stockItemSectionGroupTags => 'Grupo y etiquetas';

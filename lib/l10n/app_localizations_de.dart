@@ -71170,6 +71170,21 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => 'Was zahlen Sie für eins?';
+
+  @override
+  String get stockItemCostHelp =>
+      'Mit MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'Ohne MwSt. Dient nur dazu, den Preis zu berechnen, und wird nicht gespeichert.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'Dieser Artikel hat mehrere Einkaufspreise. Geben Sie den ein, aus dem der Preis berechnet wird.';
+
+  @override
   String get stockItemEditDetails => 'Artikel bearbeiten';
 
   @override
@@ -71330,6 +71345,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get stockItemPartPurchaseUnit => 'Einkaufseinheit';
 
   @override
+  String get stockItemPartReorder => 'Meldebestand';
+
+  @override
   String get stockItemPartSaleUnit => 'Verkaufseinheit';
 
   @override
@@ -71348,6 +71366,40 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get stockItemPriceAsk =>
       'Was kostet er? Geben Sie 0 ein, wenn er kostenlos ist.';
+
+  @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, gerundet auf die Endung $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'Aus $cost mit $margin Aufschlag';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'Aus $cost ohne MwSt. mit $margin Aufschlag und $rate MwSt.';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, gerundet auf $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Vorschlag übernehmen: $price';
+  }
+
+  @override
+  String get stockItemReorderHelp =>
+      'Sind nur noch so viele da oder weniger, steht der Artikel auf der Liste zum Nachbestellen.';
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Jetzt gespeichert: $quantity';
+  }
 
   @override
   String get stockItemSectionGroupTags => 'Gruppe und Tags';

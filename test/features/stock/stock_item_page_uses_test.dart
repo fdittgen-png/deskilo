@@ -36,7 +36,10 @@ class _PageShop extends UsesShop {
   Future<StockHomes> homes(String workspaceId, List<String> itemIds) async => (items: const <String, String>{}, variants: const <String, String>{});
 
   @override
-  Future<List<StockPlaceConfig>> places(String workspaceId) async => const [];
+  Future<List<StockPlaceConfig>> places(String workspaceId) async => sites;
+
+  /// The sites of the business.
+  List<StockPlaceConfig> sites = const [];
 }
 
 /// The reorder points of the business: one, of four, for the item.
@@ -168,6 +171,20 @@ void main() {
       });
     }
   }
+
+  testWidgets('Change of keep opens the form where the reorder point stands, with the value the page shows', (tester) async {
+    const site = StockPlaceConfig(id: 's-1', revision: 1, kind: 'warehouse', code: 'S', name: 'Shop', barcode: null, parentId: null, active: true, virtual: false, addressPath: 'S');
+    await _page(tester, _PageShop()..held = _packed..sites = const [site]);
+    expect(_said(tester, 'keep'), contains('4'));
+    await usesTap(tester, 'stock-item-change-keep');
+    await settleStock(tester);
+    expect(_focusIn('stock-item-form-at-keep'), isTrue);
+    expect(_focusSeen(tester), isTrue);
+    final point = find.descendant(of: usesKey('stock-item-form-at-keep'), matching: usesKey('stock-item-form-reorder-point-s-1'));
+    expect(tester.widget<EditableText>(find.descendant(of: point, matching: find.byType(EditableText))).controller.text, '4');
+    expect(tester.getRect(point).bottom, lessThanOrEqualTo(844), reason: 'the field is seen without scrolling');
+    expect(tester.getRect(point).top, greaterThanOrEqualTo(0));
+  });
 
   testWidgets('who may not change the item sees the uses without Change', (tester) async {
     await _page(tester, _PageShop()..held = _packed, held: const {WorkspacePermission.viewStock});

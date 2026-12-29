@@ -71288,6 +71288,21 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get stockItemCost => 'Combien payez-vous pour une unité ?';
+
+  @override
+  String get stockItemCostHelp =>
+      'TVA comprise. Sert uniquement à calculer le prix et n’est pas enregistré.';
+
+  @override
+  String get stockItemCostHelpNet =>
+      'Hors TVA. Sert uniquement à calculer le prix et n’est pas enregistré.';
+
+  @override
+  String get stockItemCostSeveral =>
+      'Cet article a plusieurs prix d’achat. Saisissez celui à partir duquel le prix est calculé.';
+
+  @override
   String get stockItemEditDetails => 'Modifier l’article';
 
   @override
@@ -71448,6 +71463,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get stockItemPartPurchaseUnit => 'unité d\'achat';
 
   @override
+  String get stockItemPartReorder => 'seuil de réapprovisionnement';
+
+  @override
   String get stockItemPartSaleUnit => 'unité de vente';
 
   @override
@@ -71466,6 +71484,40 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get stockItemPriceAsk =>
       'Combien coûte-t-il ? Saisissez 0 s’il est gratuit.';
+
+  @override
+  String stockItemPriceEnding(String sentence, String ending) {
+    return '$sentence, arrondi pour finir par $ending';
+  }
+
+  @override
+  String stockItemPriceFrom(String cost, String margin) {
+    return 'À partir de $cost avec une marge de $margin';
+  }
+
+  @override
+  String stockItemPriceFromNet(String cost, String margin, String rate) {
+    return 'À partir de $cost hors TVA avec une marge de $margin et une TVA de $rate';
+  }
+
+  @override
+  String stockItemPriceRounded(String sentence, String step) {
+    return '$sentence, arrondi à $step';
+  }
+
+  @override
+  String stockItemPriceUse(String price) {
+    return 'Utiliser la proposition : $price';
+  }
+
+  @override
+  String get stockItemReorderHelp =>
+      'Quand il en reste autant ou moins, l’article est sur la liste de ce qu’il faut commander.';
+
+  @override
+  String stockItemReorderNow(String quantity) {
+    return 'Enregistré maintenant : $quantity';
+  }
 
   @override
   String get stockItemSectionGroupTags => 'Groupe et puces';

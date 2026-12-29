@@ -64,11 +64,7 @@ void main() {
   });
 
   testWidgets('every value a group can set reaches the form, or is named as set in the group only', (tester) async {
-    const values = {
-      'tracking': 'expiry', 'shelf_life_days': 180, 'inventory_unit': 'kg', 'home_zone_id': 'p-1', 'sold_by_weight': true, 'till_shows_stock': true,
-      'tag_mode': 'per_batch', 'supply_class': 'general', 'price_rounding': '0.05', 'vat_rate_id': 'r-1', 'default_purchase_vat_rate_id': 'r-1', 'label_template': 'tag_58',
-    };
-    final shop = UsesShop()..drinks = usesDrinks({for (final p in ItemGroupParam.values) if (p != ItemGroupParam.unknown) p.wire: values[p.wire] ?? 7, groupParamSaleUnit: 'box'});
+    final shop = UsesShop()..drinks = usesDrinks(usesEveryParam);
     await usesOpen(tester, shop);
     await usesChoose(tester, 'stock-item-form-group', 'Drinks');
     await usesTap(tester, 'stock-item-form-more');
@@ -80,6 +76,15 @@ void main() {
       expect(usesSource(tester, p.wire) == usesEn.itemGroupFrom('Drinks'), !named, reason: '${p.wire} stands at its field or is named, one of the two');
     }
     expect(usesSource(tester, groupParamSaleUnit), usesEn.itemGroupFrom('Drinks'));
+    // with a cost the margin and the rounding are in the proposed price, which says so: they are no longer the group's alone
+    await tester.ensureVisible(usesKey('stock-item-cost'));
+    await tester.enterText(usesKey('stock-item-cost'), '4');
+    await settleStock(tester);
+    expect(usesKey('stock-item-price-from'), findsOneWidget);
+    final left = tester.widget<Text>(usesKey('stock-item-form-group-only')).data!;
+    for (final p in [ItemGroupParam.targetMargin, ItemGroupParam.priceRounding]) {
+      expect(left, isNot(contains(itemGroupParamLabel(usesEn, p.wire))));
+    }
   });
 
   testWidgets('a group changed meanwhile: nothing is saved, it is told, the typed name stays and the values are read again', (tester) async {

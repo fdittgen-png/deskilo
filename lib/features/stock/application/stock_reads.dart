@@ -113,6 +113,12 @@ class StockReads {
     );
   }
 
+  /// What the suppliers of the business sell the item as, each with its buying price.
+  Future<List<SupplierItemMapping>> articlesOf(String workspaceId, String itemId) async => [
+    for (final m in await _config.mappings(workspaceId))
+      if (m.itemId == itemId) m,
+  ];
+
   /// The unit goods of the item are received in, its own or its group's; none where there are no groups or none is named.
   Future<String?> _receiveUnit(String workspaceId, String itemId) async {
     final groups = _groups;

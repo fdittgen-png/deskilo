@@ -220,6 +220,8 @@ void main() {
             ),
           ),
         );
+        await tester.ensureVisible(find.byKey(const ValueKey('item-group-old-group'))); // the group stands below the first screen
+        await tester.pump();
         await _tap(tester, 'item-group-old-group');
         expect(tester.takeException(), isNull);
         expect(find.descendant(of: find.byKey(const ValueKey('item-group-purchase-unit')), matching: find.text('carton')), findsWidgets);
