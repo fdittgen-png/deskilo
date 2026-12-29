@@ -21,7 +21,7 @@ declare
 begin
   if auth.uid() is not null then
     if p_workspace_id is null then
-      raise exception 'workspace required';
+      raise exception 'workspace required' using errcode = 'DKX13', detail = 'request';
     end if;
     if not public.has_permission(p_workspace_id, 'issueInvoices') then
       raise exception 'not an admin of this workspace' using errcode = 'DKN01';

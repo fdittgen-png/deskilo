@@ -15,7 +15,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('maintenance_run_keep:' || p_job, 0));
   select * into v_last from public.maintenance_runs r where r.job = p_job order by r.finished_at desc limit 1;
   -- the latest row is the one that finished last, also when the clock of the server was put back between two runs
-  v_finished := greatest(clock_timestamp(), v_last.finished_at + interval '1 microsecond');
+  v_finished := greatest(clock_timestamp(), v_last.finished_at + make_interval(secs => 0.000001));
   -- a record that only met another run was not tried: what stood about it still stands, and it is no failure of its own
   select coalesce(jsonb_agg(jsonb_build_object('item', x.item, 'reason', x.reason, 'since', x.since) order by x.item collate "C"), '[]'::jsonb)
     into v_failures

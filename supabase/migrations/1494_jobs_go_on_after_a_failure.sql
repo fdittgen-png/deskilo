@@ -11,6 +11,9 @@
 -- one business still gets the failure itself.
 -- An app of the last release calls the same functions with the same arguments and gets the same answers.
 
+-- No person reads a row of the two tables that get columns here: they have no grant, so the new columns need none.
+-- audience: all row readers
+
 -- ── 1. the record of the jobs ───────────────────────────────────────────────────────────────────────────────────────
 alter table public.maintenance_runs add column repeats integer not null default 0 check (repeats >= 0);
 comment on column public.maintenance_runs.repeats is
@@ -67,7 +70,7 @@ begin
   perform pg_advisory_xact_lock(hashtextextended('maintenance_run_keep:' || p_job, 0));
   select * into v_last from public.maintenance_runs r where r.job = p_job order by r.finished_at desc limit 1;
   -- the latest row is the one that finished last, also when the clock of the server was put back between two runs
-  v_finished := greatest(clock_timestamp(), v_last.finished_at + interval '1 microsecond');
+  v_finished := greatest(clock_timestamp(), v_last.finished_at + make_interval(secs => 0.000001));
   -- a record that only met another run was not tried: what stood about it still stands, and it is no failure of its own
   select coalesce(jsonb_agg(jsonb_build_object('item', x.item, 'reason', x.reason, 'since', x.since) order by x.item collate "C"), '[]'::jsonb)
     into v_failures
@@ -121,7 +124,7 @@ declare
 begin
   if auth.uid() is not null then
     if p_workspace_id is null then
-      raise exception 'workspace required';
+      raise exception 'workspace required' using errcode = 'DKX13', detail = 'request';
     end if;
     if not public.has_permission(p_workspace_id, 'issueInvoices') then
       raise exception 'not an admin of this workspace' using errcode = 'DKN01';
@@ -213,6 +216,8 @@ begin
   return v_total;
 end;
 $function$;
+revoke execute on function public.sweep_payment_reminders(uuid) from public, anon;
+grant execute on function public.sweep_payment_reminders(uuid) to authenticated;
 
 -- restates 0631
 create or replace function public.reconcile_reminder_attempts()
@@ -243,7 +248,7 @@ begin
       select r.status_code, r.timed_out, r.error_msg, r.content into v_resp
         from net._http_response r where r.id = v_a.net_request_id;
       if not found then
-        if v_a.at > now() - interval '1 hour' then continue; end if;
+        if v_a.at > now() - make_interval(hours => 1) then continue; end if;
         v_outcome := 'unknown';
         v_detail := 'the push queue gave no answer within an hour';
       elsif v_resp.status_code = 202 then
@@ -273,6 +278,7 @@ begin
   perform public.maintenance_run_keep('reminder-reconcile', v_started, v_count, v_failures);
   return v_count;
 end $function$;
+revoke execute on function public.reconcile_reminder_attempts() from public, anon, authenticated;
 
 -- restates 0863
 create or replace function public.einvoice_sweep()
@@ -323,6 +329,7 @@ begin
   return jsonb_build_object('expired', v_expired, 'told', v_told);
 end;
 $function$;
+revoke execute on function public.einvoice_sweep() from public, anon, authenticated;
 
 -- ── 3. the studio ───────────────────────────────────────────────────────────────────────────────────────────────────
 -- restates 1097
@@ -371,6 +378,7 @@ begin
   return v_closed;
 end;
 $function$;
+revoke execute on function public.session_attendance_close_tick() from public, anon, authenticated;
 
 -- restates 1297
 create or replace function public.session_offers_tick()
@@ -453,6 +461,7 @@ begin
   return jsonb_build_object('offers_lapsed', v_lapsed, 'sessions_called_off', v_called);
 end;
 $function$;
+revoke execute on function public.session_offers_tick() from public, anon, authenticated;
 
 -- restates 1257
 create or replace function public.session_join_requests_lapse_tick()
@@ -487,6 +496,7 @@ begin
   return v_count;
 end;
 $function$;
+revoke execute on function public.session_join_requests_lapse_tick() from public, anon, authenticated;
 
 -- restates 1186
 create or replace function public.session_deposit_holds_tick()
@@ -516,6 +526,7 @@ begin
   return jsonb_build_object('holds_lapsed', v_lapsed);
 end;
 $function$;
+revoke execute on function public.session_deposit_holds_tick() from public, anon, authenticated;
 
 -- restates 1265
 create or replace function public.session_place_purchase_holds_tick()
@@ -552,10 +563,11 @@ begin
   return jsonb_build_object('holds_lapsed', v_lapsed, 'holds_failed', v_failed);
 end;
 $function$;
+revoke execute on function public.session_place_purchase_holds_tick() from public, anon, authenticated;
 
 -- The answers of the push function, each delivery on its own: how many were written down, and which could not be.
-create function public.session_notice_answers(OUT answered integer, OUT failures jsonb)
- RETURNS record
+create function public.session_notice_answers()
+ RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
@@ -630,8 +642,7 @@ begin
       v_failures := v_failures || public.maintenance_failure('notice_delivery', v_d.id::text, sqlstate);
     end;
   end loop;
-  answered := v_count;
-  failures := v_failures;
+  return jsonb_build_object('answered', v_count, 'failures', v_failures);
 end;
 $function$;
 revoke execute on function public.session_notice_answers() from public, anon, authenticated;
@@ -641,10 +652,11 @@ comment on function public.session_notice_answers() is
 -- restates 1166
 create or replace function public.session_notice_reconcile()
 returns integer language sql security definer set search_path = public as $function$
-  select a.answered from public.session_notice_answers() a
+  select (public.session_notice_answers() ->> 'answered')::integer
 $function$;
+revoke execute on function public.session_notice_reconcile() from public, anon, authenticated;
 
--- restates 1257: 75 of 128 lines change
+-- restates 1257: 78 of 131 lines change
 create or replace function public.session_notices_dispatch(p_limit integer DEFAULT 200)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -658,6 +670,7 @@ declare
   v_s public.sessions;
   v_reason text;
   v_event uuid;
+  v_answers jsonb;
   v_answered int;
   v_ending int := 0;
   v_retried int := 0;
@@ -667,7 +680,9 @@ declare
   v_started timestamptz := clock_timestamp();
   v_failures jsonb := '[]'::jsonb;
 begin
-  select a.answered, a.failures into v_answered, v_failures from public.session_notice_answers() a;
+  v_answers := public.session_notice_answers();
+  v_answered := (v_answers ->> 'answered')::int;
+  v_failures := v_answers -> 'failures';
   -- one statement for all passes that end: when it fails, the notices that wait are still sent
   begin
     v_ending := public.session_pass_endings_queue(p_limit);
@@ -773,6 +788,7 @@ begin
                             'sent', v_sent, 'dropped', v_dropped);
 end;
 $function$;
+revoke execute on function public.session_notices_dispatch(integer) from public, anon, authenticated;
 
 -- ── 4. the stock ────────────────────────────────────────────────────────────────────────────────────────────────────
 -- restates 0873
@@ -851,6 +867,7 @@ begin
   return v_n;
 end;
 $function$;
+revoke execute on function public.stock_cycle_counts_due(uuid) from public, anon, authenticated;
 
 -- ── 5. the linked installations ─────────────────────────────────────────────────────────────────────────────────────
 -- restates 0579: 74 of 119 lines change
@@ -973,6 +990,7 @@ begin
   return jsonb_build_object('settled', v_settled, 'sent', v_sent);
 end;
 $function$;
+revoke execute on function public.identity_status_drain() from public, anon, authenticated;
 
 -- restates 0880
 create or replace function public.identity_status_reissue()
@@ -1037,6 +1055,7 @@ begin
   return v_count;
 end;
 $function$;
+revoke execute on function public.identity_status_reissue() from public, anon, authenticated;
 
 -- restates 0579
 create or replace function public.membership_fact_reconcile()
@@ -1110,6 +1129,7 @@ begin
   return jsonb_build_object('changed', v_changed, 'renewed', v_renewed);
 end;
 $function$;
+revoke execute on function public.membership_fact_reconcile() from public, anon, authenticated;
 
 -- restates 0579: 71 of 119 lines change
 create or replace function public.membership_fact_drain()
@@ -1231,6 +1251,7 @@ begin
   return jsonb_build_object('settled', v_settled, 'sent', v_sent);
 end;
 $function$;
+revoke execute on function public.membership_fact_drain() from public, anon, authenticated;
 
 -- restates 0579: 71 of 119 lines change
 create or replace function public.membership_snapshot_drain()
@@ -1352,6 +1373,7 @@ begin
   return jsonb_build_object('settled', v_settled, 'sent', v_sent);
 end;
 $function$;
+revoke execute on function public.membership_snapshot_drain() from public, anon, authenticated;
 
 -- ── 6. the files without an original ────────────────────────────────────────────────────────────────────────────────
 alter table public.maintenance_state
@@ -1386,7 +1408,7 @@ declare
   v_place_name text;
 begin
   if p_lease_seconds is null or p_lease_seconds < 1 then
-    raise exception 'a lease is required' using errcode = '22023';
+    raise exception 'a lease is required' using errcode = 'DKX13', detail = 'request';
   end if;
   insert into public.maintenance_state (job) values ('invoice-originals-sweep')
   on conflict do nothing;
@@ -1443,6 +1465,7 @@ begin
          v_candidates;
 end;
 $function$;
+revoke execute on function public.invoice_originals_sweep_claim_v1(integer) from public, anon, authenticated;
 
 -- restates 0799
 create or replace function public.maintenance_finish_v1(p_job text, p_lease_token uuid, p_started_at timestamp with time zone, p_counts jsonb, p_failures jsonb)
@@ -1456,7 +1479,7 @@ declare
 begin
   if p_counts is null or jsonb_typeof(p_counts) <> 'object'
      or jsonb_typeof(coalesce(p_failures, '[]'::jsonb)) <> 'array' then
-    raise exception 'counts and failures are required' using errcode = '22023';
+    raise exception 'counts and failures are required' using errcode = 'DKX13', detail = 'request';
   end if;
   select * into v_state from public.maintenance_state where job = p_job for update;
   if not found or v_state.lease_token is distinct from p_lease_token then
@@ -1479,5 +1502,6 @@ begin
   return true;
 end;
 $function$;
+revoke execute on function public.maintenance_finish_v1(text, uuid, timestamptz, jsonb, jsonb) from public, anon, authenticated;
 
 select public.set_deskilo_schema_version(1494);

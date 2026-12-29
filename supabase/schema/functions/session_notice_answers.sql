@@ -1,7 +1,7 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- Written by scripts/function_snapshot.py from pg_get_functiondef: never edited by hand (#4397).
-CREATE OR REPLACE FUNCTION public.session_notice_answers(OUT answered integer, OUT failures jsonb)
- RETURNS record
+CREATE OR REPLACE FUNCTION public.session_notice_answers()
+ RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
  SET search_path TO 'public'
@@ -76,7 +76,6 @@ begin
       v_failures := v_failures || public.maintenance_failure('notice_delivery', v_d.id::text, sqlstate);
     end;
   end loop;
-  answered := v_count;
-  failures := v_failures;
+  return jsonb_build_object('answered', v_count, 'failures', v_failures);
 end;
 $function$

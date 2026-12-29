@@ -6,5 +6,5 @@ CREATE OR REPLACE FUNCTION public.session_notice_reconcile()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-  select a.answered from public.session_notice_answers() a
+  select (public.session_notice_answers() ->> 'answered')::integer
 $function$

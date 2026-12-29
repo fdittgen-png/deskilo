@@ -13,6 +13,7 @@ declare
   v_s public.sessions;
   v_reason text;
   v_event uuid;
+  v_answers jsonb;
   v_answered int;
   v_ending int := 0;
   v_retried int := 0;
@@ -22,7 +23,9 @@ declare
   v_started timestamptz := clock_timestamp();
   v_failures jsonb := '[]'::jsonb;
 begin
-  select a.answered, a.failures into v_answered, v_failures from public.session_notice_answers() a;
+  v_answers := public.session_notice_answers();
+  v_answered := (v_answers ->> 'answered')::int;
+  v_failures := v_answers -> 'failures';
   -- one statement for all passes that end: when it fails, the notices that wait are still sent
   begin
     v_ending := public.session_pass_endings_queue(p_limit);

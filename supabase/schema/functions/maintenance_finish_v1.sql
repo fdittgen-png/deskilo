@@ -11,7 +11,7 @@ declare
 begin
   if p_counts is null or jsonb_typeof(p_counts) <> 'object'
      or jsonb_typeof(coalesce(p_failures, '[]'::jsonb)) <> 'array' then
-    raise exception 'counts and failures are required' using errcode = '22023';
+    raise exception 'counts and failures are required' using errcode = 'DKX13', detail = 'request';
   end if;
   select * into v_state from public.maintenance_state where job = p_job for update;
   if not found or v_state.lease_token is distinct from p_lease_token then

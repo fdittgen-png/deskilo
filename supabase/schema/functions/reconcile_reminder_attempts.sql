@@ -28,7 +28,7 @@ begin
       select r.status_code, r.timed_out, r.error_msg, r.content into v_resp
         from net._http_response r where r.id = v_a.net_request_id;
       if not found then
-        if v_a.at > now() - interval '1 hour' then continue; end if;
+        if v_a.at > now() - make_interval(hours => 1) then continue; end if;
         v_outcome := 'unknown';
         v_detail := 'the push queue gave no answer within an hour';
       elsif v_resp.status_code = 202 then

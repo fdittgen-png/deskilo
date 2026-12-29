@@ -15,7 +15,7 @@ declare
   v_place_name text;
 begin
   if p_lease_seconds is null or p_lease_seconds < 1 then
-    raise exception 'a lease is required' using errcode = '22023';
+    raise exception 'a lease is required' using errcode = 'DKX13', detail = 'request';
   end if;
   insert into public.maintenance_state (job) values ('invoice-originals-sweep')
   on conflict do nothing;
