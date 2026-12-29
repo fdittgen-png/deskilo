@@ -71,6 +71,9 @@ jobs:
       packages: read
     steps:
       - uses: actions/checkout@v7
+        env: # as in quality.yml: a transfer below 500,000 bytes a second for 60 seconds is given up and tried again
+          GIT_HTTP_LOW_SPEED_LIMIT: "500000"
+          GIT_HTTP_LOW_SPEED_TIME: "60"
       # The versions quality.yml pins: the replay must be the same one.
       - uses: ./.github/actions/supabase-cli
       - uses: ./.github/actions/deno

@@ -196,9 +196,13 @@ create or replace function pg_temp.rent(p_req int, p_customer int, p_from text, 
   select pg_temp.j(pg_temp.as_user(1, format('select public.space_rental_book_v1(%L, %L, %L, %L, null, %L, %L)::text',
     pg_temp.u(101), pg_temp.u(p_req), pg_temp.u(p_customer), pg_temp.u(502), p_from, p_to))) ->> 'reservation_id'
 $f$;
-select set_config('t.r1', pg_temp.rent(851, 301, '2027-01-12 09:00+01', '2027-01-12 11:00+01'), false);
-select set_config('t.r2', pg_temp.rent(852, 301, '2027-01-13 09:00+01', '2027-01-13 11:00+01'), false);
-select set_config('t.r3', pg_temp.rent(853, 302, '2027-01-14 09:00+01', '2027-01-14 11:00+01'), false);
+-- an hour on a day of next week, Monday is 1, by the clock of the business: always ahead, and never on a weekend
+create function pg_temp.next_week(p_weekday int, p_hour int) returns text language sql stable as $f$
+  select ((date_trunc('week', now() at time zone 'Europe/Berlin') + make_interval(days => 6 + p_weekday, hours => p_hour)) at time zone 'Europe/Berlin')::text
+$f$;
+select set_config('t.r1', pg_temp.rent(851, 301, pg_temp.next_week(2, 9), pg_temp.next_week(2, 11)), false);
+select set_config('t.r2', pg_temp.rent(852, 301, pg_temp.next_week(3, 9), pg_temp.next_week(3, 11)), false);
+select set_config('t.r3', pg_temp.rent(853, 302, pg_temp.next_week(4, 9), pg_temp.next_week(4, 11)), false);
 select is(pg_temp.keys(pg_temp.j(pg_temp.rentals(2, 102)) -> 0), 'business link_id rentals', 'a linked customer reads its rentals by link');
 select is(jsonb_array_length(pg_temp.j(pg_temp.rentals(2, 102)) -> 0 -> 'rentals'), 2, 'its own two, not another customer''s');
 select is(pg_temp.keys(pg_temp.j(pg_temp.rentals(2, 102)) #> '{0,rentals,0}'), 'charge_cents currency from place until',
