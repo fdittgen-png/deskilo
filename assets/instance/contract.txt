@@ -6268,7 +6268,7 @@ routine public.customer_order_contact_set(p_workspace_id uuid, p_subject uuid, p
 routine public.customer_order_currency_set(p_workspace_id uuid, p_order customer_orders, p_rev customer_order_revisions) -> customer_order_revisions | function | invoker | volatile | exec:service_role | body:9e0a3af86bd2
 routine public.customer_order_delivery(o customer_orders) -> jsonb | function | definer | stable | exec:service_role | body:868c600bb8f3
 routine public.customer_order_discount_check(p_workspace_id uuid, p_order uuid, p_header jsonb) -> void | function | definer | stable | exec:service_role | body:92dcc62f0613
-routine public.customer_order_events(o customer_orders) -> TABLE(kind text, at timestamp with time zone, rank integer, id uuid, member_id uuid, revision integer, reason text, delivery_id uuid, invoice_id uuid, invoice_number text) | function | invoker | stable | exec:service_role | body:8a1229fc94de
+routine public.customer_order_events(o customer_orders) -> TABLE(kind text, at timestamp with time zone, rank integer, id uuid, member_id uuid, revision integer, reason text, delivery_id uuid, invoice_id uuid, invoice_number text) | function | invoker | stable | exec:service_role | body:15bb340fe887
 routine public.customer_order_frozen() -> trigger | function | invoker | volatile | exec:service_role | body:6d1000d85326
 routine public.customer_order_header_clean(p_workspace_id uuid, p_header jsonb) -> jsonb | function | invoker | stable | exec:service_role | body:0854874daf68
 routine public.customer_order_header_defaults(p_workspace_id uuid, p_subject uuid) -> jsonb | function | invoker | stable | exec:service_role | body:bc8be848bb84
@@ -6655,7 +6655,7 @@ routine public.goods_home_vat_said(p_quote_id uuid, p_order_id uuid) -> jsonb | 
 routine public.goods_home_vat_told(p_record goods_home_vat_records) -> jsonb | function | definer | stable | exec:service_role | body:1a98b1532492
 routine public.goods_may_go_again(p_workspace_id uuid, p_movement_id uuid) -> boolean | function | definer | stable | exec:service_role | body:e27ce2c4ac59
 routine public.goods_movement_again(p_workspace_id uuid, p_movement_id uuid) -> numeric | function | definer | stable | exec:service_role | body:51471733467f
-routine public.goods_movement_back(p_workspace_id uuid, p_movement_id uuid) -> TABLE(quantity numeric, goods_again boolean) | function | definer | stable | exec:service_role | body:5870787414ee
+routine public.goods_movement_back(p_workspace_id uuid, p_movement_id uuid) -> TABLE(quantity numeric, goods_again boolean) | function | definer | stable | exec:service_role | body:839b8e333e24
 routine public.goods_place_state(p_country text, p_postal text, p_on date) -> text | function | definer | stable | exec:service_role | body:404279e835ec
 routine public.goods_proof_invoice(p_workspace_id uuid, p_invoice_id uuid) -> invoices | function | definer | stable | exec:service_role | body:ab59af9b0878
 routine public.goods_proof_kinds(p_way text, p_alone boolean) -> text[] | function | invoker | immutable | exec:service_role | body:8c4e2f67f9c5

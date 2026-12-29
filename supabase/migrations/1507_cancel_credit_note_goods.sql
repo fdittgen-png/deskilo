@@ -9,10 +9,12 @@
 
 -- ── what is out and what is back ─────────────────────────────────────────
 -- What came back of the goods of a movement and is still back. A corrected return puts goods out again by a movement of its
--- own, and they may come back from there once more, so the chain is followed to its end.
+-- own, and they may come back from there once more, so the chain is followed to its end. In plpgsql, which keeps its plan: every
+-- line that came back asks this, and a function in plain SQL is planned again for each.
 create or replace function public.goods_movement_back(p_workspace_id uuid, p_movement_id uuid)
-returns table (quantity numeric, goods_again boolean) language sql stable security definer set search_path to '' as $function$
-  with recursive went as (
+returns table (quantity numeric, goods_again boolean) language plpgsql stable security definer set search_path to '' as $function$
+begin
+  return query with recursive went as (
     select p_movement_id as id
     union
     select c.movement_id from went w
@@ -22,6 +24,7 @@ returns table (quantity numeric, goods_again boolean) language sql stable securi
   select r.quantity - coalesce((select sum(c.quantity) from public.stock_reversals c
                                  where c.workspace_id = p_workspace_id and c.source_movement_id = r.movement_id), 0), r.goods_again
     from went w join public.stock_reversals r on r.workspace_id = p_workspace_id and r.source_movement_id = w.id;
+end;
 $function$;
 revoke execute on function public.goods_movement_back(uuid, uuid) from public, anon, authenticated;
 -- The movement by which the goods of a movement first left, however often they came back and went out since; a movement that
@@ -914,8 +917,12 @@ AS $function$
     select e.id, e.created_at as at, e.actor_member_id as member_id, (e.payload ->> 'invoice_id')::uuid as invoice_id, e.payload ->> 'number' as invoice_number,
            (x.closing ->> 'at')::timestamptz as closed_at, (x.closing ->> 'by')::uuid as closed_by,
            (x.closing ->> 'revision')::integer as revision, x.closing ->> 'reason' as reason
-      from public.events e cross join lateral (select e.payload -> 'order_opened_again' as closing) x
-     where e.workspace_id = o.workspace_id and e.type = 'invoice_void' and x.closing ->> 'order_id' = o.id::text
+      -- the event is written with the cancellation of a credit note of this order, at the same moment: found by its time
+      from public.customer_order_invoicings v
+      join public.invoices c on c.workspace_id = o.workspace_id and c.credit_of_invoice_id = v.invoice_id and c.voided_at is not null
+      join public.events e on e.workspace_id = o.workspace_id and e.created_at = c.voided_at and e.type = 'invoice_void'
+     cross join lateral (select e.payload -> 'order_opened_again' as closing) x
+     where v.order_id = o.id and x.closing ->> 'order_id' = o.id::text
   )
   -- the creation and an amendment are stamped with the account that wrote the row: its member here
   select 'created', o.created_datetime, 0, o.id,

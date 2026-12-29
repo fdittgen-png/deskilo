@@ -10,8 +10,12 @@ AS $function$
     select e.id, e.created_at as at, e.actor_member_id as member_id, (e.payload ->> 'invoice_id')::uuid as invoice_id, e.payload ->> 'number' as invoice_number,
            (x.closing ->> 'at')::timestamptz as closed_at, (x.closing ->> 'by')::uuid as closed_by,
            (x.closing ->> 'revision')::integer as revision, x.closing ->> 'reason' as reason
-      from public.events e cross join lateral (select e.payload -> 'order_opened_again' as closing) x
-     where e.workspace_id = o.workspace_id and e.type = 'invoice_void' and x.closing ->> 'order_id' = o.id::text
+      -- the event is written with the cancellation of a credit note of this order, at the same moment: found by its time
+      from public.customer_order_invoicings v
+      join public.invoices c on c.workspace_id = o.workspace_id and c.credit_of_invoice_id = v.invoice_id and c.voided_at is not null
+      join public.events e on e.workspace_id = o.workspace_id and e.created_at = c.voided_at and e.type = 'invoice_void'
+     cross join lateral (select e.payload -> 'order_opened_again' as closing) x
+     where v.order_id = o.id and x.closing ->> 'order_id' = o.id::text
   )
   -- the creation and an amendment are stamped with the account that wrote the row: its member here
   select 'created', o.created_datetime, 0, o.id,
