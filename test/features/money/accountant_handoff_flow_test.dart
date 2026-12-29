@@ -74,7 +74,11 @@ _openPreflight(
     ProviderScope(
       overrides: [
         ...standardTestOverrides(money: money, workspace: workspace),
-        if (till != null) tillSalesLeftOutReaderProvider.overrideWithValue(till),
+        if (till != null) ...[
+          tillSalesLeftOutReaderProvider.overrideWithValue(till),
+          // the books hold every sale of the till: only the documents leave them out
+          tillSalesNotInBooksReaderProvider.overrideWithValue(const _TillInTheBooks()),
+        ],
         if (book != null) ...[
           periodCheckReaderProvider.overrideWithValue(book.check),
           bookPeriodRepositoryProvider.overrideWithValue(book.log),
@@ -150,6 +154,14 @@ class _Till implements TillSalesLeftOutReader {
     asked.add(period);
     return [(currency: 'EUR', sales: 40, salesMinor: 12345, corrections: 0, correctionsMinor: 0)];
   }
+}
+
+/// The count of the sales the books do not hold, for books that hold them all.
+class _TillInTheBooks implements TillSalesLeftOutReader {
+  const _TillInTheBooks();
+
+  @override
+  Future<List<TillSalesLeftOut>> read(TillSalesPeriod period) async => const [];
 }
 
 /// Pays the first invoice in part from a kept credit and gives up the rest.
