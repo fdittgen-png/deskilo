@@ -41250,6 +41250,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'If you have not come yet, ask the owner of the business to let you in.';
 
   @override
+  String get movedServerUnknown =>
+      'The app cannot say where this business is: the server it was on is not connected to this app. Connect that server again, or ask the owner of the business.';
+
+  @override
   String movedValueActive(String on) {
     String _temp0 = intl.Intl.selectLogic(on, {
       'yes': 'active',

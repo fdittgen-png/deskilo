@@ -428,6 +428,7 @@ List<Override> standardTestOverrides({
   FakeInstanceRepository? instance,
   FakeBusinessMoveRepository? businessMove,
   FakeOldRecordsRepository? oldRecords,
+  bool severalMoveServers = false,
   FakeRemoteLinks? remoteLinks,
   FakeRemoteOrders? remoteOrders,
   FakeLocalSetupRepository? localSetup,
@@ -719,6 +720,8 @@ List<Override> standardTestOverrides({
         .overrideWithValue(mcpOnboarding ?? FakeMcpOnboardingRepository()),
     instanceRepositoryProvider.overrideWithValue(instance ?? FakeInstanceRepository()),
     businessMoveRepositoryProvider.overrideWithValue(businessMove ?? FakeBusinessMoveRepository()),
+    // a test with several servers names the clients and the pool itself
+    if (!severalMoveServers) oneMoveServer(),
     oldRecordsRepositoryProvider.overrideWithValue(oldRecords ?? FakeOldRecordsRepository()),
     activeMcpTargetProvider
         .overrideWith((ref) => fixedMcpTarget(ref, kTestInstallationId)),

@@ -36,7 +36,10 @@ List<GoRoute> settingsValuesRoutes(RouteEnv env) => [
   // open to whoever is signed in: once the old records are gone nobody belongs to the business here
   GoRoute(
     path: '${Routes.businessMoved}/:business',
-    builder: (context, state) => BusinessMovedScreen(business: state.pathParameters['business'], actions: const [AccountPortalEntry()]),
+    builder: (context, state) => BusinessMovedScreen(
+      elsewhere: (server: state.uri.queryParameters['server'] ?? '', business: state.pathParameters['business']!),
+      actions: const [AccountPortalEntry()],
+    ),
   ),
   GoRoute(
     path: Routes.oldRecords,

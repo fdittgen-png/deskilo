@@ -21268,6 +21268,7 @@
   "movedRecordsAsked": "À partir du {date}, il est demandé au propriétaire si les anciennes données de ce serveur peuvent être supprimées. Allez avant sur le nouveau serveur.",
   "movedRecordsGo": "Les anciennes données de ce serveur sont supprimées à partir du {date}. Ensuite, votre code ne fonctionne plus. Allez avant sur le nouveau serveur.",
   "movedRecordsGone": "Si vous n’êtes pas encore venu, demandez au propriétaire de l’établissement de vous laisser entrer.",
+  "movedServerUnknown": "L’application ne peut pas dire où se trouve cette entreprise : le serveur où elle était n’est pas connecté à cette application. Reconnectez ce serveur ou demandez au propriétaire de l’entreprise.",
   "movedValueActive": "{on, select, yes{actif} other{inactif}}",
   "movedValueBy": "Modifié par {name} le {date}.",
   "movedValueKeep": "Garder ma saisie",

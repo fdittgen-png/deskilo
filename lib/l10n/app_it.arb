@@ -21268,6 +21268,7 @@
   "movedRecordsAsked": "Dal {date} si chiede al titolare se i vecchi dati su questo server si possono cancellare. Vada prima sul nuovo server.",
   "movedRecordsGo": "I vecchi dati su questo server si cancellano dal {date}. Dopo il Suo codice non vale più. Vada prima sul nuovo server.",
   "movedRecordsGone": "Se non è ancora arrivato, chieda al titolare dell’attività di farLa entrare.",
+  "movedServerUnknown": "L’app non può dire dove si trova questa attività: il server su cui era non è collegato a questa app. Ricolleghi quel server o chieda al proprietario dell’attività.",
   "movedValueActive": "{on, select, yes{attivo} other{non attivo}}",
   "movedValueBy": "Modificato da {name} il {date}.",
   "movedValueKeep": "Tieni il mio",

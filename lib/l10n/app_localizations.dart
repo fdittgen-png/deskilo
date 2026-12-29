@@ -63036,6 +63036,12 @@ abstract class AppLocalizations {
   /// **'If you have not come yet, ask the owner of the business to let you in.'**
   String get movedRecordsGone;
 
+  /// The page of a moved business, when the server that knows it is not connected
+  ///
+  /// In en, this message translates to:
+  /// **'The app cannot say where this business is: the server it was on is not connected to this app. Connect that server again, or ask the owner of the business.'**
+  String get movedServerUnknown;
+
   /// In movedValueSentence: whether the item is active.
   ///
   /// In en, this message translates to:

@@ -59,8 +59,8 @@ abstract final class Routes {
   /// Where a business is that this server has let go, for each of its members.
   static const businessMoved = '/moved';
 
-  /// The same for the business with this number, which need not be the selected one.
-  static String businessMovedOf(String business) => '/moved/$business';
+  /// The same for the business with this number on the server with the number [server], which need not be the selected one.
+  static String businessMovedOf(String business, {required String server}) => '/moved/$business?server=${Uri.encodeQueryComponent(server)}';
 
   /// The question about the old records of a business that moved, for its owner.
   static const oldRecords = '/settings/old-records';

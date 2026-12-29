@@ -34,5 +34,6 @@
   "refusalOldNotMoved": "Cet établissement n’a pas déménagé, ou il est revenu. Ses données restent.",
   "refusalOldRecordsGo": "Les anciennes données sont déjà en cours de suppression. On ne peut plus revenir en arrière.",
   "refusalOldNotAsked": "La question n’est pas encore posée. Rouvrez cette page le jour indiqué.",
-  "refusalOldName": "Ce n’est pas le nom de l’établissement."
+  "refusalOldName": "Ce n’est pas le nom de l’établissement.",
+  "movedServerUnknown": "L’application ne peut pas dire où se trouve cette entreprise : le serveur où elle était n’est pas connecté à cette application. Reconnectez ce serveur ou demandez au propriétaire de l’entreprise."
 }

@@ -11,6 +11,7 @@ import '../features/workspace/domain/business_connections.dart';
 import '../features/workspace/domain/business_move.dart';
 import '../features/workspace/domain/business_move_people.dart';
 import '../features/workspace/domain/business_partners.dart';
+import '../features/workspace/providers/ended_access_provider.dart' show askMoveServerProvider;
 
 /// The line the made-up new server of the Demo gave out for the business [business].
 @visibleForTesting
@@ -172,8 +173,14 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
 /// The move of a business in the Demo.
 List<Override> demoMoveOverrides() => [
   businessMoveRepositoryProvider.overrideWithValue(FakeBusinessMoveRepository()),
+  oneMoveServer(),
   installationAtProvider.overrideWithValue((_) async => demoNewServer),
   // the businesses of the Demo have names for numbers, which no server would take: the line carries an invented one
   offeredPlaceLineProvider.overrideWithValue((_) => demoPlaceLine('0d9c7a44-2b63-4e19-8c5d-6a7e21b3f402')),
   moveAsksSecondFactorProvider.overrideWithValue(false),
 ];
+
+/// The Demo and most tests have one server: whichever number is named, it is the one that answers.
+Override oneMoveServer() => askMoveServerProvider.overrideWith(
+  (ref) => ({required server, required business}) => ref.read(businessMoveRepositoryProvider).moved(business),
+);

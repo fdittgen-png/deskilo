@@ -41521,6 +41521,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Si todavía no ha llegado, pida al propietario del negocio que le deje entrar.';
 
   @override
+  String get movedServerUnknown =>
+      'La aplicación no puede decir dónde está este negocio: el servidor en el que estaba no está conectado a esta aplicación. Vuelva a conectar ese servidor o pregunte al propietario del negocio.';
+
+  @override
   String movedValueActive(String on) {
     String _temp0 = intl.Intl.selectLogic(on, {
       'yes': 'activo',

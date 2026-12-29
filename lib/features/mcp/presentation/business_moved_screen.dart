@@ -24,6 +24,7 @@ import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../workspace/domain/business_move.dart';
 import '../../workspace/domain/workspace_feature.dart';
+import '../../workspace/providers/ended_access_provider.dart';
 import '../../workspace/providers/workspace_providers.dart';
 import '../providers/business_moved_providers.dart';
 import 'widgets/moved_code.dart';
@@ -31,11 +32,11 @@ import 'widgets/moved_go_there.dart';
 
 /// Where the selected business is now, for each of its members.
 class BusinessMovedScreen extends ConsumerWidget {
-  const BusinessMovedScreen({this.actions = const [], this.business, super.key});
+  const BusinessMovedScreen({this.actions = const [], this.elsewhere, super.key});
 
-  /// The number of the business, when it is not the selected one: a message or a notice about a business whose old records are gone here
-  /// opens the page although nobody belongs to it any more. Null: the selected business.
-  final String? business;
+  /// The server and the number of the business, when it is not the selected one: a message or a notice about a business whose old records
+  /// are gone opens the page although nobody belongs to it any more. Only that server is asked. Null: the selected business.
+  final ({String server, String business})? elsewhere;
 
   /// What stands in the bar beside the title: the way to the other businesses and to the own account.
   final List<Widget> actions;
@@ -50,9 +51,13 @@ class BusinessMovedScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final workspace = ref.watch(currentWorkspaceProvider).settled;
-    final id = business ?? workspace?.id;
-    final here = workspace != null && workspace.id == id;
-    final read = id == null ? null : ref.watch(businessMovedProvider(id));
+    final id = elsewhere?.business ?? workspace?.id;
+    final here = elsewhere == null;
+    final read = switch ((elsewhere, id)) {
+      (final asked?, _) => ref.watch(movedOnServerProvider(asked)),
+      (_, final id?) => ref.watch(businessMovedProvider(id)),
+      _ => null,
+    };
     return Scaffold(
       appBar: pageBar(context, title: l10n.businessMovedTitle, actions: actions),
       body: id == null || read == null
@@ -65,7 +70,7 @@ class BusinessMovedScreen extends ConsumerWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(here ? workspace.name : read.value?.business ?? '', style: Theme.of(context).textTheme.titleLarge),
+                        child: Text((here ? workspace?.name : read.value?.business) ?? '', style: Theme.of(context).textTheme.titleLarge),
                       ),
                       HelpDot(l10n.businessMovedTitle, anchor: HelpAnchor.workspaceMoved),
                     ],
@@ -73,9 +78,9 @@ class BusinessMovedScreen extends ConsumerWidget {
                   const SizedBox(height: AppSpacing.md),
                   AsyncReadBody<BusinessMoved?>.part(
                     value: read,
-                    onRetry: () => ref.read(readMovedAgainProvider)(id),
+                    onRetry: () => elsewhere == null ? ref.read(readMovedAgainProvider)(id) : ref.invalidate(movedOnServerProvider(elsewhere!)),
                     retryKey: const ValueKey('business-moved-retry'),
-                    refusal: (error) => knownRefusalText(l10n, error),
+                    refusal: (error) => error is MoveServerUnknown ? l10n.movedServerUnknown : knownRefusalText(l10n, error),
                     data: (moved) => moved == null ? Text(l10n.businessMovedNot) : _WhereNow(id, moved, here: here),
                   ),
                   if (here && !(read.value?.gone ?? false)) ...[

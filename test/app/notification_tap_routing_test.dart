@@ -35,7 +35,11 @@ class _Harness {
     this.signedIn = true,
     this.mine = const {'ws-a', 'ws-b'},
     this.connected = const {},
+    this.lists = true,
   });
+
+  /// Whether a connected server still lists the business for the account.
+  final bool lists;
 
   final bool signedIn;
   final Set<String> mine;
@@ -49,7 +53,7 @@ class _Harness {
             homeInstallationId: 'inst-home',
             homeWorkspaceIds: () async => mine,
             connectedSourceOf: (id) async => connected[id],
-            verifyConnected: (_, _) async => true,
+            verifyConnected: (_, _) async => lists,
           )
         : null,
     selectLocal: selected.add,
@@ -84,7 +88,11 @@ void main() {
       final gone = _Harness(mine: {'ws-b'});
       await gone.opener.open(_tap('inst-home', 'ws-a', kind: kind));
       expect(gone.selected, isEmpty);
-      expect(gone.went, ['/moved/ws-a']);
+      expect(gone.went, ['/moved/ws-a?server=inst-home']);
+      final connected = _Harness(connected: {'inst-c': 'https://c.example'}, lists: false);
+      await connected.opener.open(_tap('inst-c', 'ws-a', kind: kind));
+      expect(connected.selected, isEmpty);
+      expect(connected.went, ['/moved/ws-a?server=inst-c'], reason: 'the server that sent it is asked, not the one that is open');
     });
   }
 

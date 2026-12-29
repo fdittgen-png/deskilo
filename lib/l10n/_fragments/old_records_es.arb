@@ -34,5 +34,6 @@
   "refusalOldNotMoved": "Este negocio no se ha mudado o ha vuelto. Sus datos se quedan.",
   "refusalOldRecordsGo": "Los datos antiguos ya se están borrando. Esto no se puede retirar.",
   "refusalOldNotAsked": "La pregunta todavía no ha llegado. Abra esta página de nuevo el día indicado.",
-  "refusalOldName": "Este no es el nombre del negocio."
+  "refusalOldName": "Este no es el nombre del negocio.",
+  "movedServerUnknown": "La aplicación no puede decir dónde está este negocio: el servidor en el que estaba no está conectado a esta aplicación. Vuelva a conectar ese servidor o pregunte al propietario del negocio."
 }

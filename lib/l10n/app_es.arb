@@ -21268,6 +21268,7 @@
   "movedRecordsAsked": "A partir del {date} se pregunta al propietario si los datos antiguos de este servidor se pueden borrar. Vaya antes al nuevo servidor.",
   "movedRecordsGo": "Los datos antiguos de este servidor se borran a partir del {date}. Después su código ya no vale. Vaya antes al nuevo servidor.",
   "movedRecordsGone": "Si todavía no ha llegado, pida al propietario del negocio que le deje entrar.",
+  "movedServerUnknown": "La aplicación no puede decir dónde está este negocio: el servidor en el que estaba no está conectado a esta aplicación. Vuelva a conectar ese servidor o pregunte al propietario del negocio.",
   "movedValueActive": "{on, select, yes{activo} other{inactivo}}",
   "movedValueBy": "Modificado por {name} el {date}.",
   "movedValueKeep": "Conservar lo mío",

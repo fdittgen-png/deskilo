@@ -55052,6 +55052,10 @@
   "@movedRecordsGone": {
     "description": "For a member who has not come when the old records are gone."
   },
+  "movedServerUnknown": "The app cannot say where this business is: the server it was on is not connected to this app. Connect that server again, or ask the owner of the business.",
+  "@movedServerUnknown": {
+    "description": "The page of a moved business, when the server that knows it is not connected"
+  },
   "movedValueActive": "{on, select, yes{active} other{not active}}",
   "@movedValueActive": {
     "description": "In movedValueSentence: whether the item is active.",

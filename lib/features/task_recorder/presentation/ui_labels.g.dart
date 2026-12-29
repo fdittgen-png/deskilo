@@ -2525,6 +2525,7 @@ Map<String, _Getter> _part3() => {
   'moveConnBadgesDo': (l) => l.moveConnBadgesDo,
   'moveConnInvitationsDo': (l) => l.moveConnInvitationsDo,
   'moveConnTerminals': (l) => l.moveConnTerminals,
+  'movedServerUnknown': (l) => l.movedServerUnknown,
   'myBusinessDeclared': (l) => l.myBusinessDeclared,
   'myInvoicesTitle': (l) => l.myInvoicesTitle,
   'myReservationsCheckInDone': (l) => l.myReservationsCheckInDone,

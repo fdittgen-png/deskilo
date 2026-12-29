@@ -21268,6 +21268,7 @@
   "movedRecordsAsked": "Ab dem {date} wird der Inhaber gefragt, ob die alten Daten auf diesem Server gelöscht werden dürfen. Gehen Sie vorher auf den neuen Server.",
   "movedRecordsGo": "Die alten Daten auf diesem Server werden ab dem {date} gelöscht. Danach gilt Ihr Code nicht mehr. Gehen Sie vorher auf den neuen Server.",
   "movedRecordsGone": "Wenn Sie noch nicht gekommen sind, bitten Sie den Inhaber des Betriebs, Sie einzulassen.",
+  "movedServerUnknown": "Die App kann nicht sagen, wo dieser Betrieb ist: Der Server, auf dem er war, ist nicht mit dieser App verbunden. Verbinden Sie den Server wieder oder fragen Sie den Inhaber des Betriebs.",
   "movedValueActive": "{on, select, yes{aktiv} other{nicht aktiv}}",
   "movedValueBy": "Geändert von {name} am {date}.",
   "movedValueKeep": "Meine Angabe behalten",

@@ -162,7 +162,7 @@ void main() {
   group('what members read', () {
     /// Shows the page of the moved business, or the one of the business with the number [business].
     Future<void> open(WidgetTester tester, BusinessMoved moved, {String? business}) async {
-      await pumpApp(tester, BusinessMovedScreen(business: business), size: const Size(390, 844), locale: const Locale('en'), overrides: [
+      await pumpApp(tester, BusinessMovedScreen(elsewhere: business == null ? null : (server: 'inst-home', business: business)), size: const Size(390, 844), locale: const Locale('en'), overrides: [
         ...standardTestOverrides(workspace: FakeWorkspaceRepository.withWorkspace(), businessMove: FakeBusinessMoveRepository()..gone = moved),
         enabledFeaturesSyncProvider.overrideWithValue({WorkspaceFeature.businessesOnOtherServers}),
       ]);

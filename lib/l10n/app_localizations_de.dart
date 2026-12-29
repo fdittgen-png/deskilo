@@ -41661,6 +41661,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wenn Sie noch nicht gekommen sind, bitten Sie den Inhaber des Betriebs, Sie einzulassen.';
 
   @override
+  String get movedServerUnknown =>
+      'Die App kann nicht sagen, wo dieser Betrieb ist: Der Server, auf dem er war, ist nicht mit dieser App verbunden. Verbinden Sie den Server wieder oder fragen Sie den Inhaber des Betriebs.';
+
+  @override
   String movedValueActive(String on) {
     String _temp0 = intl.Intl.selectLogic(on, {
       'yes': 'aktiv',

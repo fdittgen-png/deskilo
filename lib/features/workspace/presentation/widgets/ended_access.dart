@@ -35,7 +35,7 @@ class EndedAccess extends ConsumerWidget {
             text: context.l10n.movedGoneNotice(gone.business),
             actionLabel: context.l10n.movedGoneShow,
             actionKey: const ValueKey('moved-gone-show'),
-            onAction: () => unawaited(context.push(Routes.businessMovedOf(gone.id))),
+            onAction: () => unawaited(context.push(Routes.businessMovedOf(gone.id, server: gone.server))),
           ),
       ],
     );

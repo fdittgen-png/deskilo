@@ -20552,6 +20552,7 @@ const Set<String> uiLabelKeys = {
   'moveRunTitle',
   'movedGoneShow',
   'movedRecordsGone',
+  'movedServerUnknown',
   'movedValueKeep',
   'movedValueNone',
   'movedValueStandardRate',

@@ -219,5 +219,9 @@
   "refusalOldName": "This is not the name of the business.",
   "@refusalOldName": {
     "description": "Refused: the typed name is another one."
+  },
+  "movedServerUnknown": "The app cannot say where this business is: the server it was on is not connected to this app. Connect that server again, or ask the owner of the business.",
+  "@movedServerUnknown": {
+    "description": "The page of a moved business, when the server that knows it is not connected"
   }
 }

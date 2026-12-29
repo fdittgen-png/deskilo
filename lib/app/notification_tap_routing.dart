@@ -15,6 +15,7 @@ import 'package:meta/meta.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../core/backend/connected_installation_providers.dart';
+import '../core/backend/connected_installations.dart' show ConnectionFailure, ConnectionFailureReason;
 import '../core/backend/context_client_providers.dart';
 import '../core/navigation/routes.dart';
 import '../core/notifications/notification_taps.dart';
@@ -64,8 +65,8 @@ class NotificationTapOpener {
         // A connected workspace was selected by its verification already.
         if (source == null) selectLocal(reference.workspaceId);
         go(location);
-      case OpenMovedBusiness(:final workspaceId):
-        go(Routes.businessMovedOf(workspaceId));
+      case OpenMovedBusiness(:final workspaceId, :final installationId):
+        go(Routes.businessMovedOf(workspaceId, server: installationId));
       case NeutralLanding(:final reason):
         TraceLogger.instance.log(TraceLevel.info, 'push',
             'notification tap: neutral landing (${reason.name})');
@@ -108,11 +109,15 @@ Future<TapFacts?> _facts(Ref ref) async {
     },
     // Entering reads the workspace through that installation's own pinned
     // client and session, and selects it only when it is there.
-    verifyConnected: (source, workspaceId) async =>
-        await ref
-            .read(connectedSpaceEntryProvider.notifier)
-            .enter(source, workspaceId) !=
-        null,
+    verifyConnected: (source, workspaceId) async {
+      try {
+        return await ref.read(connectedSpaceEntryProvider.notifier).enter(source, workspaceId) != null;
+      } on ConnectionFailure catch (e) {
+        // that server answered and does not list the business for this account: no failure of the connection
+        if (e.reason == ConnectionFailureReason.denied) return false;
+        rethrow;
+      }
+    },
   );
 }
 
