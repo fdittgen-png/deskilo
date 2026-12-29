@@ -161,11 +161,29 @@ void main() {
 
   test('a business that is not there, one tied to another and a table nobody decided about are not copied', () async {
     expect((await _run(['out', _business, copy()], facts: {'businesses': <String>[]})).exitCode, 1);
-    final tied = await _run(['out', _business, copy()], facts: {'stops': ['it has orders with another business on this server']});
-    _ended(tied, 1, contains('orders with another business'));
+    final tied = await _run(['out', _business, copy()], facts: {
+      'stops': ['an order is not finished: sales order SO-7 of the business x, purchase order 2026-0004 of this business', 'the link with the business x is still open']
+    });
+    _ended(tied, 1, allOf(contains('sales order SO-7 of the business x, purchase order 2026-0004 of this business'), contains('the link with the business x')));
     final newer = await _run(['out', _business, copy()], facts: {'columns': {..._columns(), 'brand_new': <String, Object>{}}});
     _ended(newer, 2, contains('brand_new'));
     expect(Directory(copy()).existsSync(), isFalse);
+  });
+
+  test('the server says what is open with a neighbour; a shared row alone stops no copy, and none may be there on arrival', () async {
+    final said = await _parts(r'''
+from lib.business_copy import lists
+from lib.business_move_out import facts
+from lib.business_move_proof import tied
+rule = lists()
+asked = facts(rule, '00000000-0000-4000-8000-000000000001')[1]
+print('public.business_move_unfinished(' in asked, any(f'public."{name}"' in asked for name, _ in rule.shared), len(rule.shared))
+class Talk:
+    def ask(self, sql):
+        return [name for name, _ in rule.shared if f'public."{name}"' in sql]
+print(sorted(tied(Talk(), rule, 'array[]::uuid[]')) == sorted(name for name, _ in rule.shared))
+''');
+    expect(said, ['True False 8', 'True']);
   });
 
   test('look refuses a copy without its manifest and one that was changed', () async {
