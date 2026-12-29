@@ -54170,9 +54170,27 @@
       }
     }
   },
+  "moveAccessEnded": "{name}: The business has ended this membership. If that is a mistake, ask the business.",
+  "@moveAccessEnded": {
+    "description": "Told to the person whose membership the business ended. Neutral: no reason, nobody blamed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "movePeopleCode": "Came on {date}",
   "@movePeopleCode": {
     "description": "A person who confirmed with the code.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleCodeUntil": "A new code waits until {date}",
+  "@movePeopleCodeUntil": {
+    "description": "At a person who has not come: a code of the owner is good until this day.",
     "placeholders": {
       "date": {
         "type": "String"
@@ -54200,13 +54218,103 @@
       }
     }
   },
+  "movePeopleEnd": "End this membership",
+  "@movePeopleEnd": {
+    "description": "Button of the owner: ends the membership of a wrong person."
+  },
+  "movePeopleEndFailed": "The membership was not ended. Check your connection and try again.",
+  "@movePeopleEndFailed": {
+    "description": "The membership was not ended, for a reason the app does not know."
+  },
+  "movePeopleEndForGood": "After this only a new code from you lets the person in, and what is personal from the old server never comes back.",
+  "@movePeopleEndForGood": {
+    "description": "What the owner has to know before ending the membership."
+  },
+  "movePeopleEndMeans": "This account loses the business at once, and the member record is as it was before. Its badges end too: make new ones. What the account did stays in the history under its name.",
+  "@movePeopleEndMeans": {
+    "description": "What ending the membership does."
+  },
+  "movePeopleEndReason": "Reason, for the history",
+  "@movePeopleEndReason": {
+    "description": "Label of the field for the reason."
+  },
+  "movePeopleEndTitle": "End the membership of {name}?",
+  "@movePeopleEndTitle": {
+    "description": "Title of that dialog.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleEndedOn": "Ended on {date}. {reason}",
+  "@movePeopleEndedOn": {
+    "description": "The day and the reason of an ended membership.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleEndedTitle": "Ended memberships",
+  "@movePeopleEndedTitle": {
+    "description": "Heading over the memberships the owner ended after the move."
+  },
   "movePeopleNameless": "Without a name",
   "@movePeopleNameless": {
     "description": "A person of whom no name is known."
   },
+  "movePeopleNewCode": "New code",
+  "@movePeopleNewCode": {
+    "description": "Button of the owner at a person who has not come after the move."
+  },
+  "movePeopleNewCodeFailed": "No code was made. Check your connection and try again.",
+  "@movePeopleNewCodeFailed": {
+    "description": "The code could not be made, for a reason the app does not know."
+  },
+  "movePeopleNewCodeMake": "Make the code",
+  "@movePeopleNewCodeMake": {
+    "description": "Button that makes the code."
+  },
+  "movePeopleNewCodeMeans": "With this code somebody becomes a member here without the old server. It works once and for seven days, and a newer code ends it. What is personal, such as stars and favourites, waits for the code of the old server.",
+  "@movePeopleNewCodeMeans": {
+    "description": "What a code of the owner gives, before it is made."
+  },
+  "movePeopleNewCodeRights": "This person has administrative rights. Whoever types the code gets them.",
+  "@movePeopleNewCodeRights": {
+    "description": "Warning in the same dialog, when the member record has administrative rights."
+  },
+  "movePeopleNewCodeShown": "This code is shown only now and is good until {date}. Give it to the person yourself. They type it on the page “{page}”.",
+  "@movePeopleNewCodeShown": {
+    "description": "Under the code of the owner. {page} is the title of the page on which it is typed.",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      },
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "movePeopleNewCodeTitle": "New code for {name}",
+  "@movePeopleNewCodeTitle": {
+    "description": "Title of the dialog in which the owner makes a code for one person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "movePeopleNone": "Nobody has this name.",
   "@movePeopleNone": {
     "description": "The search found nobody."
+  },
+  "movePeopleOther": "Somebody else has the code of this person. Ask who came.",
+  "@movePeopleOther": {
+    "description": "At a person who came with a code of the owner, when another account gave the code of the old server."
   },
   "movePeoplePaused": "Has not come yet. The membership is paused, so the old server shows no code.",
   "@movePeoplePaused": {
@@ -71303,9 +71411,22 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveCodeExpired": "This code was good until {day}. Ask the owner of the business for a new one.",
+  "@refusalMoveCodeExpired": {
+    "description": "DKR36, reason expired: a code of the owner after seven days.",
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
   "refusalMoveCodeMember": "This account is a member of the business already. Sign in with the account the code belongs to.",
   "@refusalMoveCodeMember": {
     "description": "DKR30, reason member_already"
+  },
+  "refusalMoveCodeReplaced": "There is a newer code. Ask the owner of the business for it.",
+  "@refusalMoveCodeReplaced": {
+    "description": "DKR36, reason replaced."
   },
   "refusalMoveCodeRests": "The business does not work here at the moment. Try again later.",
   "@refusalMoveCodeRests": {
@@ -71337,6 +71458,26 @@
       }
     }
   },
+  "refusalMoveEndLate": "This is possible for thirty days after somebody came. End the membership in the member list.",
+  "@refusalMoveEndLate": {
+    "description": "DKR36, reason too_late."
+  },
+  "refusalMoveEndNotHere": "Nobody came for this person with a code in the last thirty days.",
+  "@refusalMoveEndNotHere": {
+    "description": "DKR36, reason not_here."
+  },
+  "refusalMoveEndReason": "Say in a few words why this membership ends.",
+  "@refusalMoveEndReason": {
+    "description": "DKR36, reason reason_missing."
+  },
+  "refusalMoveEndSelf": "The membership of an owner is not ended here.",
+  "@refusalMoveEndSelf": {
+    "description": "DKR36, reason self."
+  },
+  "refusalMoveEnded": "The business has ended this membership. If that is a mistake, ask the business.",
+  "@refusalMoveEnded": {
+    "description": "DKR35, reason ended: a code of a membership the owner ended."
+  },
   "refusalMoveGone": "The business does not let this membership in any more. Ask its owner.",
   "@refusalMoveGone": {
     "description": "DKR35: the membership ended meanwhile, or a rule of the business refuses it"
@@ -71352,6 +71493,14 @@
   "refusalMoveOtherBusiness": "This place was made for another business.",
   "@refusalMoveOtherBusiness": {
     "description": "DKR27, reason other_business"
+  },
+  "refusalMoveOwnerTaken": "Somebody has come for this person meanwhile. Read the list again.",
+  "@refusalMoveOwnerTaken": {
+    "description": "DKR36, reason taken: somebody holds the member record."
+  },
+  "refusalMoveOwnerUnknown": "This person did not come with the business. Invite them instead.",
+  "@refusalMoveOwnerUnknown": {
+    "description": "DKR36, reason unknown: the owner asks for a code for somebody who did not come with the business."
   },
   "refusalMovePaused": "Your membership is paused, so there is no code for you. Ask the owner of the business.",
   "@refusalMovePaused": {

@@ -39,13 +39,15 @@ final confirmMoveCodeProvider = Provider<Future<MoveAnswer> Function(String code
 );
 
 /// Who of the business has come; null when it did not come from another server, or when this server keeps no such list.
-final businessMovePeopleProvider = FutureProvider.autoDispose.family<List<MovedPerson>?, String>(
+final businessMovePeopleProvider = FutureProvider.autoDispose.family<MovedPeople?, String>(
   (ref, workspaceId) async {
     final filmed = ref.watch(recordingPrivacyProvider);
     final repository = ref.watch(businessMoveRepositoryProvider);
     try {
       final people = await repository.people(workspaceId);
-      return filmed ? people?.map((p) => p.named(recordingName(p.memberId, p.name))).toList() : people;
+      if (!filmed || people == null) return people;
+      // what an owner wrote about somebody is not filmed
+      return MovedPeople([for (final p in people.people) p.named(recordingName(p.memberId, p.name))]);
     } on Object catch (error, st) {
       if (serverErrorCode(error) != PgCode.pgrstFunctionNotFound) rethrow;
       TraceLogger.instance.log(TraceLevel.info, 'instance', 'this server does not tell who has come', error: error, stackTrace: st);
@@ -59,4 +61,32 @@ final businessMovePeopleProvider = FutureProvider.autoDispose.family<List<MovedP
 /// Reads once more who has come.
 final readMovePeopleAgainProvider = Provider<void Function(String workspaceId)>(
   (ref) => (workspaceId) => ref.invalidate(businessMovePeopleProvider(workspaceId)),
+);
+
+/// Makes a code of the owner for one member record. While the app is filmed it is an invented one.
+final makeOwnerCodeProvider = Provider<Future<OwnerCode> Function(String workspaceId, String memberId)>(
+  (ref) => (workspaceId, memberId) async {
+    final made = await ref.read(businessMoveRepositoryProvider).ownerCode(workspaceId, memberId);
+    return ref.read(recordingPrivacyProvider) ? OwnerCode(recordingReference(made.code), made.until) : made;
+  },
+);
+
+/// Ends the membership a wrong person took, with the reason of the owner.
+final endMovedMembershipProvider = Provider<Future<void> Function(String workspaceId, String memberId, String reason)>(
+  (ref) => (workspaceId, memberId, reason) => ref.read(businessMoveRepositoryProvider).endMembership(workspaceId, memberId, reason),
+);
+
+/// The businesses that ended a membership of the signed-in person after a move. Nothing when this server cannot say it: the notice is
+/// no reason to hold up a page.
+final endedAccessProvider = FutureProvider.autoDispose<List<String>>(
+  (ref) async {
+    try {
+      return await ref.watch(businessMoveRepositoryProvider).endedAccess();
+    } on Object catch (error, st) {
+      TraceLogger.instance.log(TraceLevel.info, 'instance', 'ended memberships not read', error: error, stackTrace: st);
+      return const [];
+    }
+  },
+  retry: (_, _) => null,
+  name: 'endedAccessProvider',
 );

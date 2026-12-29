@@ -41088,8 +41088,18 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String moveAccessEnded(String name) {
+    return '$name : L’établissement a mis fin à cette adhésion. S’il s’agit d’une erreur, adressez-vous à l’établissement.';
+  }
+
+  @override
   String movePeopleCode(String date) {
     return 'Arrivé le $date';
+  }
+
+  @override
+  String movePeopleCodeUntil(String date) {
+    return 'Un nouveau code est valable jusqu’au $date';
   }
 
   @override
@@ -41121,10 +41131,73 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get movePeopleEnd => 'Mettre fin à l’adhésion';
+
+  @override
+  String get movePeopleEndFailed =>
+      'L’adhésion n’a pas pris fin. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get movePeopleEndForGood =>
+      'Ensuite, seul un nouveau code de votre part permet d’entrer, et ce qui est personnel sur l’ancien serveur ne reviendra jamais.';
+
+  @override
+  String get movePeopleEndMeans =>
+      'Ce compte perd aussitôt l’établissement, et la fiche du membre redevient comme avant. Ses badges ne sont plus valables : créez-en de nouveaux. Ce que le compte a fait reste à son nom dans l’historique.';
+
+  @override
+  String get movePeopleEndReason => 'Motif, pour l’historique';
+
+  @override
+  String movePeopleEndTitle(String name) {
+    return 'Mettre fin à l’adhésion de $name ?';
+  }
+
+  @override
+  String movePeopleEndedOn(String date, String reason) {
+    return 'Terminée le $date. $reason';
+  }
+
+  @override
+  String get movePeopleEndedTitle => 'Adhésions terminées';
+
+  @override
   String get movePeopleNameless => 'Sans nom';
 
   @override
+  String get movePeopleNewCode => 'Nouveau code';
+
+  @override
+  String get movePeopleNewCodeFailed =>
+      'Aucun code n’a été créé. Vérifiez votre connexion et réessayez.';
+
+  @override
+  String get movePeopleNewCodeMake => 'Créer le code';
+
+  @override
+  String get movePeopleNewCodeMeans =>
+      'Avec ce code, une personne devient membre ici sans l’ancien serveur. Il sert une seule fois, pendant sept jours, et un code plus récent y met fin. Ce qui est personnel, comme les étoiles et les favoris, attend le code de l’ancien serveur.';
+
+  @override
+  String get movePeopleNewCodeRights =>
+      'Cette personne a des droits d’administration. Qui saisit le code les obtient.';
+
+  @override
+  String movePeopleNewCodeShown(String date, String page) {
+    return 'Ce code ne s’affiche que maintenant et reste valable jusqu’au $date. Remettez-le vous-même à la personne. Elle le saisit sur la page « $page ».';
+  }
+
+  @override
+  String movePeopleNewCodeTitle(String name) {
+    return 'Nouveau code pour $name';
+  }
+
+  @override
   String get movePeopleNone => 'Personne ne porte ce nom.';
+
+  @override
+  String get movePeopleOther =>
+      'Quelqu’un d’autre a le code de cette personne. Demandez qui est venu.';
 
   @override
   String get movePeoplePaused =>
@@ -54329,8 +54402,17 @@ class AppLocalizationsFr extends AppLocalizations {
       'La devise et le pays sont figés dès que l\'espace a émis un document ou enregistré de l\'argent. Rien n\'a été enregistré.';
 
   @override
+  String refusalMoveCodeExpired(String day) {
+    return 'Ce code était valable jusqu’au $day. Demandez-en un nouveau au propriétaire de l’établissement.';
+  }
+
+  @override
   String get refusalMoveCodeMember =>
       'Ce compte est déjà membre de l’entreprise. Connectez-vous avec le compte auquel appartient le code.';
+
+  @override
+  String get refusalMoveCodeReplaced =>
+      'Il existe un code plus récent. Demandez-le au propriétaire de l’établissement.';
 
   @override
   String get refusalMoveCodeRests =>
@@ -54355,6 +54437,26 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get refusalMoveEndLate =>
+      'C’est possible pendant trente jours après l’arrivée. Mettez fin à l’adhésion dans la liste des membres.';
+
+  @override
+  String get refusalMoveEndNotHere =>
+      'Personne n’est venu avec un code pour cette personne ces trente derniers jours.';
+
+  @override
+  String get refusalMoveEndReason =>
+      'Dites en quelques mots pourquoi cette adhésion prend fin.';
+
+  @override
+  String get refusalMoveEndSelf =>
+      'L’adhésion d’un propriétaire ne prend pas fin ici.';
+
+  @override
+  String get refusalMoveEnded =>
+      'L’établissement a mis fin à cette adhésion. S’il s’agit d’une erreur, adressez-vous à l’établissement.';
+
+  @override
   String get refusalMoveGone =>
       'L’entreprise n’accepte plus cette adhésion. Demandez au propriétaire.';
 
@@ -54369,6 +54471,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalMoveOtherBusiness =>
       'Cette place a été préparée pour une autre entreprise.';
+
+  @override
+  String get refusalMoveOwnerTaken =>
+      'Quelqu’un est venu entre-temps pour cette personne. Relisez la liste.';
+
+  @override
+  String get refusalMoveOwnerUnknown =>
+      'Cette personne n’est pas venue avec l’établissement. Invitez-la plutôt.';
 
   @override
   String get refusalMovePaused =>

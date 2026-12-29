@@ -14,6 +14,7 @@ import '../../../core/theme/app_typography.dart';
 import '../../../core/ui/async_read_body.dart';
 import '../../../core/ui/empty_state.dart';
 import '../../../core/ui/loading_view.dart';
+import '../../mcp/presentation/widgets/ended_access.dart';
 import '../../profile/presentation/widgets/personal_avatar.dart';
 import '../../profile/providers/profile_providers.dart';
 import '../../visits/presentation/my_visits_section.dart';
@@ -97,6 +98,7 @@ class MeHomeTab extends ConsumerWidget {
             padding: AppSpacing.gutterAll,
             children: [
               const _MeHeader(),
+              const EndedAccess(),
               const FinanceGlance(),
               const SizedBox(height: AppSpacing.xl),
               Padding(

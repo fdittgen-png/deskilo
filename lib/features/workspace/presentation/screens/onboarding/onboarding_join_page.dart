@@ -10,6 +10,7 @@ import '../../../../../core/theme/app_spacing.dart';
 import '../../../../../core/ui/adaptive/page_measure.dart';
 import '../../../../../core/ui/kit/page_bar.dart';
 import '../../../../../core/ui/wizard_navigation.dart';
+import '../../../../mcp/presentation/widgets/ended_access.dart';
 import '../../widgets/invitation_join_panel.dart';
 
 /// The page of a person who joins.
@@ -43,6 +44,7 @@ class OnboardingJoinPage extends StatelessWidget {
             spacing: AppSpacing.xl,
             children: [
               modeSwitch,
+              const EndedAccess(),
               InvitationJoinPanel(code: code, navigation: navigation),
               TextButton(
                 key: const ValueKey('onboarding-member-before'),

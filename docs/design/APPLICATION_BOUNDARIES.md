@@ -54,6 +54,7 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `me -> auth`
 - `me -> directory`
 - `me -> events`
+- `me -> mcp`
 - `me -> members`
 - `me -> money`
 - `me -> profile`
@@ -105,6 +106,7 @@ The direction is the dependency: `a -> b` means files in `a` import `b`. A pair 
 - `workspace -> auth`
 - `workspace -> directory`
 - `workspace -> events`
+- `workspace -> mcp`
 - `workspace -> money`
 - `workspace -> plan`
 - `workspace -> profile`
@@ -116,6 +118,7 @@ Reciprocal:
 - `directory <-> workspace`
 - `events <-> money`
 - `events <-> workspace`
+- `mcp <-> workspace`
 - `money <-> plan`
 - `money <-> workspace`
 - `plan <-> reservations`
