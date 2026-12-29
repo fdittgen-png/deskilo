@@ -9,7 +9,7 @@ AS $function$
 begin
   perform public.mcp_require_native();
   if auth.uid() is null
-     or not exists (select 1 from public.public_workspace_cards where workspace_id = p_workspace) then
+     or not public.public_card_shown(p_workspace) then
     raise exception 'workspace not published' using errcode = '55000';
   end if;
   if not public.feature_operation_allowed(p_workspace, 'spaceInquiries', 'accept_new') then

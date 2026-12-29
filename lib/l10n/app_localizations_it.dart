@@ -10966,6 +10966,34 @@ class AppLocalizationsIt extends AppLocalizations {
       'Questo server non può ancora lasciar andare un’attività. Il suo gestore deve prima aggiornarlo.';
 
   @override
+  String get businessMovedCopy => 'Copia l’indirizzo';
+
+  @override
+  String get businessMovedData => 'Ottieni i miei dati';
+
+  @override
+  String get businessMovedLook => 'Vedi l’attività com’era';
+
+  @override
+  String get businessMovedMeans =>
+      'Qui non si può più modificare nulla. Ciò che vede qui è lo stato di quel giorno.';
+
+  @override
+  String get businessMovedNot => 'Questa attività non si è trasferita.';
+
+  @override
+  String get businessMovedSignIn =>
+      'Per continuare con l’attività, acceda al nuovo server con il suo indirizzo.';
+
+  @override
+  String get businessMovedTitle => 'Questa attività si è trasferita';
+
+  @override
+  String businessMovedTo(String name, String address, String date) {
+    return 'Questa attività è ora presso $name, $address, dal $date.';
+  }
+
+  @override
   String get businessRestAlready => 'Questa azienda è già a riposo.';
 
   @override

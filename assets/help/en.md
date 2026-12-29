@@ -7284,6 +7284,18 @@ You let your business move to another DesKilo server from the settings of the bu
 
 **See also:** [Who does what](help:setup.owner.move)
 
+### When your business has moved
+
+**Audience:** Everyone
+
+A business can move to another DesKilo server. When you open it here afterwards, a page tells you first where it is now and since when. Nothing can be changed here any more; what you see is the state of that day.
+
+1. Press **Copy the address** and sign in on the new server with it.
+2. Press **Get my data** to download what is stored about you here.
+3. Press **See the business as it was** to look at it. You can read, not change.
+
+The owner also finds the way to **Move to another server** there.
+
 ### Public workspace page
 
 **Audience:** Owner

@@ -7284,6 +7284,18 @@ In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Serve
 
 **Siehe auch:** [Wer was tut](help:setup.owner.move)
 
+### Wenn Ihr Betrieb umgezogen ist
+
+**Zielgruppe:** Alle
+
+Ein Betrieb kann auf einen anderen DesKilo-Server umziehen. Öffnen Sie ihn danach hier, sagt Ihnen zuerst eine Seite, wo er jetzt ist und seit wann. Hier lässt sich nichts mehr ändern; was Sie sehen, ist der Stand dieses Tages.
+
+1. Drücken Sie **Adresse kopieren** und melden Sie sich damit auf dem neuen Server an.
+2. Drücken Sie **Meine Daten holen**, um herunterzuladen, was hier über Sie gespeichert ist.
+3. Drücken Sie **Den Betrieb ansehen, wie er war**, um ihn anzusehen. Sie können lesen, nicht ändern.
+
+Der Inhaber findet dort auch den Weg zu **Umzug auf einen anderen Server**.
+
 ### Öffentliche Workspace-Seite
 
 **Zielgruppe:** Inhaber

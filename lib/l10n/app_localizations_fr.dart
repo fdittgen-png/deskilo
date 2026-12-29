@@ -10997,6 +10997,34 @@ class AppLocalizationsFr extends AppLocalizations {
       'Ce serveur ne peut pas encore laisser partir une entreprise. Son opérateur doit d’abord le mettre à jour.';
 
   @override
+  String get businessMovedCopy => 'Copier l’adresse';
+
+  @override
+  String get businessMovedData => 'Obtenir mes données';
+
+  @override
+  String get businessMovedLook => 'Voir l’établissement tel qu’il était';
+
+  @override
+  String get businessMovedMeans =>
+      'Plus rien ne peut être modifié ici. Ce que vous voyez ici est l’état de ce jour-là.';
+
+  @override
+  String get businessMovedNot => 'Cet établissement n’a pas déménagé.';
+
+  @override
+  String get businessMovedSignIn =>
+      'Pour continuer avec l’établissement, connectez-vous au nouveau serveur avec son adresse.';
+
+  @override
+  String get businessMovedTitle => 'Cet établissement a déménagé';
+
+  @override
+  String businessMovedTo(String name, String address, String date) {
+    return 'Cet établissement est désormais chez $name, $address, depuis le $date.';
+  }
+
+  @override
   String get businessRestAlready => 'Cette entreprise est déjà au repos.';
 
   @override

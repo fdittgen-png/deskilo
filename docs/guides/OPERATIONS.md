@@ -269,6 +269,8 @@ Every step of the tool asks for a **pass**. Take it on the server you are workin
 | 6 | Operator, old server | `business_move.py release '<receipt>'` lets the business go, for good, and shows the release | nobody |
 | 7 | Operator, new server | `business_move.py start <place>` asks for the release. The business works, and its jobs go on from the last day they did | the new server |
 
+- **After step 6** each member who opens the business on the old server first reads where it is now, and gets one push that says it has
+  moved, without its name; its public card, its free places and its dates in the calendar feeds are no longer shown there.
 - **The sheets for the owner.** `out` writes `owner-sheet-old-server.txt` into the folder of the copy, `in` writes
   `owner-sheet-new-server.txt` beside it; each names the file at its end. They are one page each, in the language of the business:
   how many people, bookings, invoices, payments, goods, entries and files there are, the balance of the books, the value of the stock,

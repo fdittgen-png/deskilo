@@ -16,6 +16,7 @@ import '../core/observe/task_observer.dart' show taskObserver;
 import '../core/trace/trace_place.dart';
 import '../features/auth/providers/auth_providers.dart';
 import '../features/kiosk/providers/kiosk_mode.dart';
+import '../features/mcp/providers/business_moved_providers.dart';
 import '../features/profile/providers/profile_providers.dart';
 import '../features/workspace/providers/workspace_providers.dart';
 import '../features/workspace/providers/workspace_schema_providers.dart';
@@ -115,6 +116,8 @@ GoRouter router(Ref ref) {
     // a wall tablet — re-evaluate when it resolves or changes.
     ..listen(myMemberProvider, (_, _) => reask())
     ..listen(activeWorkspaceIdProvider, (_, _) => reask()) // #1823
+    // Whether the business has moved to another server, and whether the person looks into it all the same.
+    ..listen(movedFactProvider, (_, _) => reask())
     // Kiosk gate: the accept/reject decision moves the pad between the
     // gate, the locked kiosk view, and the normal app.
     ..listen(kioskModeProvider, (_, _) => reask())

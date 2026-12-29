@@ -67,7 +67,8 @@ void main() {
       }
       final expected = switch (rule.kind) {
         // A membership still pending reaches no destination: no desk.
-        RouteClass.workspace when rule.pattern == '/pending' =>
+        // Nor does the first page of a business that has moved.
+        RouteClass.workspace when rule.pattern == '/pending' || rule.pattern == '/moved' =>
           RouteChrome.account,
         RouteClass.workspace =>
           rule.pattern.startsWith('/kiosk')

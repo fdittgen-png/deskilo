@@ -36,7 +36,8 @@ begin
         end order by x.n)
         from (select e.i, e.n, encode(extensions.digest('deskilo-me|' || (e.i ->> 'key'), 'sha256'), 'hex') || '@deskilo.app' as uid
                 from jsonb_array_elements(v_page -> 'items') with ordinality e(i, n)) x
-       where case
+       where coalesce(x.i ->> 'business_id', '') not in (select r.workspace_id::text from public.businesses_at_rest r where r.reason = 'moved_away')
+         and case
          -- what somebody asked for or decided is no date another calendar has to keep free
          when x.i ->> 'kind' in ('request', 'decision') then false
          -- busy: only what takes the person's time, with no word of what or where; a day without an hour takes none
