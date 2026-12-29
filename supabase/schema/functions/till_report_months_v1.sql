@@ -18,7 +18,7 @@ begin
       select (select min(r.finalized_at) from public.counter_receipts r where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind in ('sale', 'correction')) as at
       union all
       select (select min(r.finalized_at) from public.counter_receipts r where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind in ('sale', 'correction')
-                 and r.finalized_at >= (date_trunc('month', s.at at time zone v_tz) + interval '1 month') at time zone v_tz)
+                 and r.finalized_at >= (date_trunc('month', s.at at time zone v_tz) + make_interval(months => 1)) at time zone v_tz)
         from sold s where s.at is not null
     ), days as (
       select (s.at at time zone v_tz)::date as day from sold s where s.at is not null

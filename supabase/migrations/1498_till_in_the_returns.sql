@@ -101,6 +101,7 @@ language sql stable security definer set search_path = public as $fn$
   having sum(x.gross) <> 0 or sum(x.net) <> 0;
 $fn$;
 
+-- restates 1412: the amounts of the invoices as they were, and the till's after them
 create or replace function public.vat_return_amounts(p_workspace_id uuid, p_start date, p_end date)
 returns table(invoice_id uuid, tax_point date, percent numeric, category text, credit_note boolean, gross_cents bigint, net_cents bigint)
 language sql stable security definer set search_path = public as $fn$
@@ -140,6 +141,7 @@ end
 $patch$;
 
 -- ── what a page says about the till beside a return, and the French report ──
+-- restates 1425: the same question and answer, over the receipts the returns leave out
 create or replace function public.till_sales_left_out_v1(p_workspace_id uuid, p_from date, p_to date, p_issuer_site_id uuid default null)
 returns table(currency text, sale_count bigint, sale_minor bigint, correction_count bigint, correction_minor bigint)
 language plpgsql stable security definer set search_path = public as $fn$
@@ -316,7 +318,7 @@ begin
       select (select min(r.finalized_at) from public.counter_receipts r where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind in ('sale', 'correction')) as at
       union all
       select (select min(r.finalized_at) from public.counter_receipts r where r.workspace_id = p_workspace_id and r.state = 'finalized' and r.kind in ('sale', 'correction')
-                 and r.finalized_at >= (date_trunc('month', s.at at time zone v_tz) + interval '1 month') at time zone v_tz)
+                 and r.finalized_at >= (date_trunc('month', s.at at time zone v_tz) + make_interval(months => 1)) at time zone v_tz)
         from sold s where s.at is not null
     ), days as (
       select (s.at at time zone v_tz)::date as day from sold s where s.at is not null
@@ -333,11 +335,11 @@ create or replace function public.vat_declaration_take_till_v1(p_declaration_id 
 returns boolean language plpgsql security definer set search_path = public as $fn$
 declare
   d public.vat_declarations;
+  v_me uuid;
 begin
   select * into d from public.vat_declarations x where x.id = p_declaration_id for update;
-  if d.id is null or auth.uid() is null or public.mcp_is_delegated() or not exists (
-       select 1 from public.members m where m.workspace_id = d.workspace_id and m.user_id = auth.uid() and m.status = 'active'
-          and (m.is_owner or coalesce(m.co_owner, 'none') = 'active')) then
+  v_me := public.command_actor(d.workspace_id, 'viewFinances', 'vatDeclarations', 'you may not change what the next VAT return corrects');
+  if not exists (select 1 from public.members m where m.id = v_me and (m.is_owner or coalesce(m.co_owner, 'none') = 'active')) then
     raise exception 'only the owner changes what the next VAT return corrects' using errcode = 'DKN01';
   end if;
   if not d.till_left_out then return false; end if;
