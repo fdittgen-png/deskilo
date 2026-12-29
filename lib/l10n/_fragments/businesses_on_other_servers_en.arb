@@ -1,0 +1,419 @@
+{
+  "@@locale": "en",
+  "featureBusinessesOnOtherServersTitle": "Businesses on other servers",
+  "@featureBusinessesOnOtherServersTitle": {
+    "description": "the name of the feature switch businessesOnOtherServers"
+  },
+  "attentionOtherServersUnread": "The connections with businesses on other servers could not be read",
+  "@attentionOtherServersUnread": {
+    "description": "Needs you: the connections with businesses on other servers could not be read"
+  },
+  "featureBusinessesOnOtherServersDesc": "Connect a supplier or a customer with their business on another DesKilo server. This is being tried out.",
+  "@featureBusinessesOnOtherServersDesc": {
+    "description": "what the feature switch businessesOnOtherServers does, on the features page"
+  },
+  "refusalOtherServerNotNamed": "These two servers do not work together yet. The operator of each server names the other one first.",
+  "@refusalOtherServerNotNamed": {
+    "description": "DKR06: one of the two servers does not name the other among the servers it works with"
+  },
+  "refusalOtherServerInvitation": "This invitation can no longer be used, or it is not complete. Ask the other business for a new one.",
+  "@refusalOtherServerInvitation": {
+    "description": "DKR07: the invitation was used, has run out or cannot be read"
+  },
+  "refusalOtherServerSilent": "The other server does not answer. Try again later.",
+  "@refusalOtherServerSilent": {
+    "description": "DKR08: the other server gave no answer"
+  },
+  "refusalOtherServerLiveWithTest": "A live business connects only with a live business, and a test business only with a test business.",
+  "@refusalOtherServerLiveWithTest": {
+    "description": "DKR09: a live business and a test business"
+  },
+  "refusalOtherServerOwn": "This invitation comes from your own server. It is meant for a business on another server.",
+  "@refusalOtherServerOwn": {
+    "description": "DKR10: the invitation was made on this very server or by this very business"
+  },
+  "refusalOtherServerPartyLinked": "This supplier or customer is already connected with a business on another server. End that connection first.",
+  "@refusalOtherServerPartyLinked": {
+    "description": "DKR11: this supplier or customer has a link already, here or on the other server"
+  },
+  "refusalOtherServerLinkState": "The connection does not allow this now: it is not agreed to by both, or it has ended.",
+  "@refusalOtherServerLinkState": {
+    "description": "DKR12: the link is not in a state for this: not agreed to yet, or ended"
+  },
+  "refusalOtherServerNoAddress": "This server does not know its own address yet. Its operator finishes the setup first.",
+  "@refusalOtherServerNoAddress": {
+    "description": "DKR13: this server does not know its own public address"
+  },
+  "refusalOtherServerCardChanged": "What the other business says about itself has changed. Look at it again before you agree.",
+  "@refusalOtherServerCardChanged": {
+    "description": "DKR14: what the other business says of itself changed since it was shown"
+  },
+  "refusalOtherServerOtherBusiness": "This invitation is from a different business than the one you are connected with.",
+  "@refusalOtherServerOtherBusiness": {
+    "description": "DKR15: the business that answered is not the one of the link"
+  },
+  "refusalOtherServerDeclined": "The other server did not accept this. Ask the other business to look at it with their operator.",
+  "@refusalOtherServerDeclined": {
+    "description": "DKR16: the other server refused, for a reason that lies there"
+  },
+  "refusalLinkedServersAddress": "The address of a server is https:// and its name, for example https://desk.example.org, with nothing after it.",
+  "@refusalLinkedServersAddress": {
+    "description": "DKS02, reason server_address: a text in the list of other servers is no address of a server"
+  },
+  "refusalLinkedServersOwn": "This is the address of this server. Enter the addresses of other servers.",
+  "@refusalLinkedServersOwn": {
+    "description": "DKS02, reason own_server: the operator named this very server"
+  },
+  "refusalLinkedServersTooMany": "These are more servers than the list holds. Take out those you no longer need.",
+  "@refusalLinkedServersTooMany": {
+    "description": "DKS02, reason too_many: the list of other servers is longer than the server keeps"
+  },
+  "searchWordsFunctionBusinessesOnOtherServers": "other server, own server, connect, supplier, customer, partner, invitation",
+  "@searchWordsFunctionBusinessesOnOtherServers": {
+    "description": "search words of the function businessesOnOtherServers"
+  },
+  "settingLabelInstanceLinkedServers": "Other servers this server works with",
+  "@settingLabelInstanceLinkedServers": {
+    "description": "Setting of the installation instance.linked_servers: its name"
+  },
+  "settingHintInstanceLinkedServers": "Businesses here can connect only with businesses on these servers. The server's operator changes the list.",
+  "@settingHintInstanceLinkedServers": {
+    "description": "Setting of the installation instance.linked_servers: what it decides and who changes it"
+  },
+  "settingLabelInstanceLinkInvitationDays": "Days an invitation to another server stays open",
+  "@settingLabelInstanceLinkInvitationDays": {
+    "description": "Setting of the installation instance.link_invitation_days: its name"
+  },
+  "settingHintInstanceLinkInvitationDays": "After these days nobody can use the invitation any more, and a new one is made.",
+  "@settingHintInstanceLinkInvitationDays": {
+    "description": "Setting of the installation instance.link_invitation_days: what it decides"
+  },
+  "settingLabelInstanceLinkTellAfterDays": "Days before a message that does not arrive is reported",
+  "@settingLabelInstanceLinkTellAfterDays": {
+    "description": "Setting of the installation instance.link_tell_after_days: its name"
+  },
+  "settingHintInstanceLinkTellAfterDays": "When another server has not answered for this long, the connection says so. The message is still tried again.",
+  "@settingHintInstanceLinkTellAfterDays": {
+    "description": "Setting of the installation instance.link_tell_after_days: what it decides"
+  },
+  "searchWordsSettingInstanceLinks": "other server, server address, connect, invitation, message",
+  "@searchWordsSettingInstanceLinks": {
+    "description": "search words of the settings of connections with businesses on other servers"
+  },
+  "otherServerConnectAction": "Connect business",
+  "@otherServerConnectAction": {
+    "description": "the button on a supplier or a customer that begins a connection with their business"
+  },
+  "otherServerWhere": "Where is the other business?",
+  "@otherServerWhere": {
+    "description": "the question where the other business is"
+  },
+  "otherServerHere": "On this server",
+  "@otherServerHere": {
+    "description": "choice: the other business is on this server"
+  },
+  "otherServerHereHint": "The other business gives you its code.",
+  "@otherServerHereHint": {
+    "description": "what the choice of this server means"
+  },
+  "otherServerThere": "On another server",
+  "@otherServerThere": {
+    "description": "choice: the other business is on another server"
+  },
+  "otherServerThereHint": "You send an invitation or open one you received. This is being tried out.",
+  "@otherServerThereHint": {
+    "description": "what the choice of another server means"
+  },
+  "otherServerNoList": "No other server is named yet. Name it in Diagnostics, under Businesses.",
+  "@otherServerNoList": {
+    "description": "an operator reads why no other server can be chosen"
+  },
+  "otherServerNoAddress": "This server does not know its own address. The setup of the server writes it with the address of its functions (push setup); run that step again.",
+  "@otherServerNoAddress": {
+    "description": "an operator reads where the address of this server is set"
+  },
+  "otherServersEmpty": "No other server is named. Businesses here connect only with businesses on this server.",
+  "@otherServersEmpty": {
+    "description": "the list of other servers is empty"
+  },
+  "otherServersAdd": "Add server",
+  "@otherServersAdd": {
+    "description": "the button that adds a server"
+  },
+  "otherServersAddress": "Address of the server",
+  "@otherServersAddress": {
+    "description": "the field of the address of a server"
+  },
+  "otherServersRemove": "Remove server",
+  "@otherServersRemove": {
+    "description": "the button that takes a server off the list"
+  },
+  "otherServersRemoveAsk": "Messages to {server} then wait until you add it again. No connection ends.",
+  "@otherServersRemoveAsk": {
+    "description": "asked before a server is taken off the list",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "otherServersNotSaved": "The list was not saved. Try again.",
+  "@otherServersNotSaved": {
+    "description": "the list of servers was not stored"
+  },
+  "otherServerWaitingUs": "Waiting for you to agree",
+  "@otherServerWaitingUs": {
+    "description": "a connection waits for this business"
+  },
+  "otherServerWaitingThem": "Waiting for the other business",
+  "@otherServerWaitingThem": {
+    "description": "a connection waits for the other business"
+  },
+  "otherServerActive": "Connected",
+  "@otherServerActive": {
+    "description": "a connection both agreed to"
+  },
+  "otherServerPausedUs": "Paused by you",
+  "@otherServerPausedUs": {
+    "description": "a connection this business paused"
+  },
+  "otherServerPausedThem": "Paused by the other business",
+  "@otherServerPausedThem": {
+    "description": "a connection the other business paused"
+  },
+  "otherServerEnded": "Ended",
+  "@otherServerEnded": {
+    "description": "a connection that ended"
+  },
+  "otherServerFrom": "Received from {server}",
+  "@otherServerFrom": {
+    "description": "heads what the other server says of the other business",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "otherServerTax": "Tax number",
+  "@otherServerTax": {
+    "description": "the tax number of the other business"
+  },
+  "otherServerKind": "Kind",
+  "@otherServerKind": {
+    "description": "whether the other business is live or for tests"
+  },
+  "otherServerLive": "Live business",
+  "@otherServerLive": {
+    "description": "the other business is a real one"
+  },
+  "otherServerTest": "Test business",
+  "@otherServerTest": {
+    "description": "the other business is for tests"
+  },
+  "otherServerNotSaid": "not given",
+  "@otherServerNotSaid": {
+    "description": "a detail the other business did not give"
+  },
+  "otherServerCheck": "Check this with the business over a contact you know, for example by phone, before you agree.",
+  "@otherServerCheck": {
+    "description": "asks the person to check the other business"
+  },
+  "otherServerAgree": "Agree",
+  "@otherServerAgree": {
+    "description": "the button that agrees to a connection"
+  },
+  "otherServerLook": "Look and agree",
+  "@otherServerLook": {
+    "description": "opens what the other business says of itself, to agree or not"
+  },
+  "otherServerOnlyAdmin": "Only an admin of your business can agree. Ask one of them.",
+  "@otherServerOnlyAdmin": {
+    "description": "a person who is no admin reads who can agree"
+  },
+  "otherServerInvite": "Make an invitation",
+  "@otherServerInvite": {
+    "description": "the choice and button that make an invitation"
+  },
+  "otherServerInviteHint": "The other business opens it in its own app and agrees. Then you agree too.",
+  "@otherServerInviteHint": {
+    "description": "what making an invitation does"
+  },
+  "otherServerInvitation": "Invitation",
+  "@otherServerInvitation": {
+    "description": "title of a page about an invitation"
+  },
+  "otherServerInvitationOnce": "Give this only to the business you mean. It works once, until {date}, and is shown only now.",
+  "@otherServerInvitationOnce": {
+    "description": "stands with the text of a new invitation",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "otherServerInvitationShown": "This invitation was shown already. Make a new one if you no longer have it.",
+  "@otherServerInvitationShown": {
+    "description": "the same invitation was made before and is not shown again"
+  },
+  "otherServerInvitationOpen": "An invitation is open until {date}",
+  "@otherServerInvitationOpen": {
+    "description": "an invitation nobody used yet",
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "otherServerInvitationNew": "Make a new one",
+  "@otherServerInvitationNew": {
+    "description": "makes another invitation; the open one stops working"
+  },
+  "otherServerWithdraw": "Withdraw invitation",
+  "@otherServerWithdraw": {
+    "description": "takes an open invitation back"
+  },
+  "otherServerCode": "Code to scan with the invitation",
+  "@otherServerCode": {
+    "description": "what a screen reader says of the code to scan"
+  },
+  "otherServerCopied": "Invitation copied",
+  "@otherServerCopied": {
+    "description": "the text of the invitation is on the clipboard"
+  },
+  "otherServerOpen": "Open an invitation",
+  "@otherServerOpen": {
+    "description": "the choice and button that open an invitation"
+  },
+  "otherServerOpenHint": "You paste the text you received, or scan its code.",
+  "@otherServerOpenHint": {
+    "description": "what opening an invitation does"
+  },
+  "otherServerScan": "Scan code",
+  "@otherServerScan": {
+    "description": "scans the code of an invitation"
+  },
+  "otherServerWhich": "Your business",
+  "@otherServerWhich": {
+    "description": "which own business is connected"
+  },
+  "otherServerShow": "Show business",
+  "@otherServerShow": {
+    "description": "shows the business behind an invitation"
+  },
+  "otherServerPickSupplier": "Which supplier is this?",
+  "@otherServerPickSupplier": {
+    "description": "which own supplier the other business is"
+  },
+  "otherServerPickCustomer": "Which customer is this?",
+  "@otherServerPickCustomer": {
+    "description": "which own customer the other business is"
+  },
+  "otherServerPickMissing": "Choose one, or make a new one.",
+  "@otherServerPickMissing": {
+    "description": "nothing was chosen for the other business"
+  },
+  "otherServerWantsSupplier": "This business wants to be your supplier. Open the invitation at a supplier.",
+  "@otherServerWantsSupplier": {
+    "description": "the invitation was opened at a customer, but the other business sells"
+  },
+  "otherServerWantsCustomer": "This business wants to be your customer. Open the invitation at a customer.",
+  "@otherServerWantsCustomer": {
+    "description": "the invitation was opened at a supplier, but the other business buys"
+  },
+  "otherServerAccepted": "Agreed. The other business agrees next.",
+  "@otherServerAccepted": {
+    "description": "this side agreed to an invitation"
+  },
+  "otherServerPause": "Pause",
+  "@otherServerPause": {
+    "description": "pauses a connection"
+  },
+  "otherServerResume": "Go on",
+  "@otherServerResume": {
+    "description": "resumes a paused connection"
+  },
+  "otherServerRenew": "Renew keys",
+  "@otherServerRenew": {
+    "description": "makes an invitation that gives a connection new keys"
+  },
+  "otherServerRenewHint": "For a business with a new server, or when somebody may have seen the keys. Open orders go on.",
+  "@otherServerRenewHint": {
+    "description": "says why keys are renewed"
+  },
+  "otherServerRenewUs": "New keys wait for you to agree",
+  "@otherServerRenewUs": {
+    "description": "new keys wait for this business"
+  },
+  "otherServerRenewThem": "New keys wait for the other business",
+  "@otherServerRenewThem": {
+    "description": "new keys wait for the other business"
+  },
+  "otherServerMoved": "This business has another server now.",
+  "@otherServerMoved": {
+    "description": "the other business has another server than before"
+  },
+  "otherServerOldAddress": "Until now: {server}",
+  "@otherServerOldAddress": {
+    "description": "the address until now, above the new one",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "otherServerNewAddress": "New: {server}",
+  "@otherServerNewAddress": {
+    "description": "the new address, below the old one",
+    "placeholders": {
+      "server": {
+        "type": "String"
+      }
+    }
+  },
+  "otherServerChanged": "Different now: {fields}",
+  "@otherServerChanged": {
+    "description": "names what differs since it was shown",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "otherServerEnd": "End connection",
+  "@otherServerEnd": {
+    "description": "ends a connection"
+  },
+  "otherServerEndAsk": "No order and no answer goes between you and {business} after that. A new connection needs a new invitation.",
+  "@otherServerEndAsk": {
+    "description": "asked before a connection ends",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherServerNotArrived": "A message did not arrive",
+  "@otherServerNotArrived": {
+    "description": "a message to the other server did not arrive"
+  },
+  "otherServerNotArrivedSilent": "The other server has not answered for days. The message is sent again by itself. Ask the business whether its server is running.",
+  "@otherServerNotArrivedSilent": {
+    "description": "what to do when the other server is silent"
+  },
+  "otherServerNotArrivedRefused": "The other server did not take it. Ask the business to look at it with its operator; new keys often help.",
+  "@otherServerNotArrivedRefused": {
+    "description": "what to do when the other server refused a message"
+  },
+  "otherServerNotDone": "This was not done. Try again.",
+  "@otherServerNotDone": {
+    "description": "a step with a connection failed for an unknown reason"
+  },
+  "attentionOtherServerAgree": "Agree to a connection with a business on another server",
+  "@attentionOtherServerAgree": {
+    "description": "a connection with a business on another server waits for this side"
+  },
+  "attentionOtherServerMessage": "A message to a business on another server did not arrive",
+  "@attentionOtherServerMessage": {
+    "description": "a message to a business on another server did not arrive"
+  }
+}

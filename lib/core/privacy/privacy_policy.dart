@@ -6,7 +6,7 @@ import '../links/external_hosts.dart';
 /// again on demand (Settings → Privacy & data, the in-app help, the
 /// guide site, privacy.html). Bump [kPrivacyPolicyVersion] whenever the TEXT
 /// changes: every account is then asked again, once.
-const kPrivacyPolicyVersion = '2026-12-27';
+const kPrivacyPolicyVersion = '2026-12-29';
 
 /// #4205 — the published policy page (the store listings, the README and the
 /// help point at it); the assistant screens link it.
@@ -42,6 +42,10 @@ List<PrivacySection> privacySections(AppLocalizations l10n) => [
         l10n.consentWhoTitle,
         l10n.consentWhoBody,
         l10n.consentWhoBodyPublic,
+      ),
+      PrivacySection(
+        l10n.consentServersTitle,
+        l10n.consentServersBody,
       ),
       PrivacySection(
         l10n.messagesTitle,

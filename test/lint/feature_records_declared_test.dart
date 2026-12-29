@@ -47,6 +47,7 @@ const Map<String, Set<String>> _withoutRecords = {
     'onlinePayments', 'accountingConnectors', 'mtdSubmission', 'viesVerification', 'mcpAccess', 'webMcp', 'kioskMode',
     'kioskEnrolment', 'nfcBadges', 'qrBadges', 'nfcSeatTags', 'spaceQrCodes', 'badgeSignIn',
     'counterEmbeddedTerminal', 'counterTseDe', 'counterIscaFr', 'environmentPairs', 'deployments',
+    'businessesOnOtherServers',
     'memberEnvironments',
   },
   'how the app looks or guides, nothing is written with it': {

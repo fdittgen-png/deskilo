@@ -202,7 +202,7 @@ List<Step> preflightSteps(
       select('dart run tool/build_help.dart', p);
       select('dart run tool/build_guide_site.dart', p);
     }
-    if (p.startsWith('supabase/migrations/') || p == 'tool/build_dk_codes.dart') {
+    if (p.startsWith('supabase/migrations/') || (p.startsWith('supabase/functions/') && p.endsWith('.ts')) || p == 'tool/build_dk_codes.dart') {
       // a migration may raise a code the app reads by its constant (#4417)
       select('dart run tool/build_dk_codes.dart', p);
     }

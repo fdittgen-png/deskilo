@@ -1,0 +1,429 @@
+{
+  "chosen": "What decides whether an invoice is issued, sent and paid, and what a member is told they owe: the previews and acts of issuing, taking and matching a payment, sending by e-mail, and the statements. Lists for statistics and export, tables read directly and edge functions are not among them.",
+  "functions": {
+    "apply_payment_to_invoices": {
+      "cases": [
+        "a payment on an invoice"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "invoices": "number",
+        "left_cents": "number"
+      }
+    },
+    "business_receivables_page_v1": {
+      "cases": [
+        "open invoices",
+        "more on the next page",
+        "nothing in the currency"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "next": {
+          "kind": "object",
+          "empty": [
+            "nothing in the currency",
+            "open invoices"
+          ]
+        },
+        "next.id": "text",
+        "next.issued_at": "text",
+        "rows": {
+          "kind": "list",
+          "least": {
+            "more on the next page": 1,
+            "open invoices": 2
+          }
+        },
+        "rows[]": "object",
+        "rows[].awaiting_cents": "number",
+        "rows[].currency": "text",
+        "rows[].due_on": "text",
+        "rows[].invoice_id": "text",
+        "rows[].issued_at": "text",
+        "rows[].member_id": "text",
+        "rows[].member_name": "text",
+        "rows[].number": "text",
+        "rows[].state": "text",
+        "rows[].still_due_cents": "number",
+        "rows[].total_cents": "number"
+      }
+    },
+    "customer_statement_v1": {
+      "cases": [
+        "open invoices, payments and a credit",
+        "no invoice"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "as_of": "text",
+        "currencies": {
+          "kind": "list",
+          "least": {
+            "open invoices, payments and a credit": 2
+          }
+        },
+        "currencies[]": "object",
+        "currencies[].balance_cents": "number",
+        "currencies[].credits": "list",
+        "currencies[].credits[]": "object",
+        "currencies[].credits[].category": "text",
+        "currencies[].credits[].description": "text",
+        "currencies[].credits[].ledger_id": "text",
+        "currencies[].credits[].left_cents": "number",
+        "currencies[].credits[].on": "text",
+        "currencies[].currency": "text",
+        "currencies[].invoices": {
+          "kind": "list",
+          "least": {
+            "open invoices, payments and a credit": 1
+          }
+        },
+        "currencies[].invoices[]": "object",
+        "currencies[].invoices[].allocations": "list",
+        "currencies[].invoices[].allocations[]": "object",
+        "currencies[].invoices[].allocations[].amount_cents": "number",
+        "currencies[].invoices[].allocations[].awaiting_approval": "flag",
+        "currencies[].invoices[].allocations[].on": "text",
+        "currencies[].invoices[].allocations[].payment_id": "text",
+        "currencies[].invoices[].credited": "flag",
+        "currencies[].invoices[].due_on": "text",
+        "currencies[].invoices[].invoice_id": "text",
+        "currencies[].invoices[].issued_at": "text",
+        "currencies[].invoices[].number": "text",
+        "currencies[].invoices[].state": "text",
+        "currencies[].invoices[].still_due_cents": "number",
+        "currencies[].invoices[].total_cents": "number",
+        "currencies[].still_due_cents": "number",
+        "currencies[].unapplied_cents": "number",
+        "member_id": "text"
+      }
+    },
+    "invoice_email_state_v1": {
+      "cases": [
+        "no sender is set",
+        "nothing sent yet",
+        "available with two sends",
+        "no address"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "address_problem": "text",
+        "available": "flag",
+        "reason": "text",
+        "recipient": "text",
+        "sends": {
+          "kind": "list",
+          "least": {
+            "available with two sends": 2
+          }
+        },
+        "sends[]": "object",
+        "sends[].created_at": "text",
+        "sends[].finished_at": {
+          "kind": "text",
+          "empty": [
+            "available with two sends"
+          ]
+        },
+        "sends[].id": "text",
+        "sends[].invoice_id": "text",
+        "sends[].kind": "text",
+        "sends[].reason": "text",
+        "sends[].recipient": "text",
+        "sends[].state": "text"
+      }
+    },
+    "issue_standalone_invoice_v1": {
+      "cases": [
+        "issued",
+        "asked again"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "invoice_id": "text",
+        "number": "text",
+        "replayed": "flag"
+      }
+    },
+    "member_account": {
+      "cases": [
+        "nothing yet",
+        "invoices and payments"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "credit_cents": "number",
+        "net_position_cents": "number",
+        "open_invoices": {
+          "kind": "list",
+          "least": {
+            "invoices and payments": 2
+          }
+        },
+        "open_invoices[]": "object",
+        "open_invoices[].invoice_id": "text",
+        "open_invoices[].number": "text",
+        "open_invoices[].paid_cents": "number",
+        "open_invoices[].period": {
+          "kind": "text",
+          "empty": [
+            "invoices and payments"
+          ]
+        },
+        "open_invoices[].remaining_cents": "number",
+        "open_invoices[].total_cents": "number",
+        "open_total_cents": "number",
+        "refunds_due_cents": "number"
+      }
+    },
+    "member_statement": {
+      "cases": [
+        "two charges and two payments",
+        "a price of their own"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "accessory_supplement_cents": "number",
+        "balance_cents": "number",
+        "credits_cents": "number",
+        "desk_supplement_cents": "number",
+        "discount_percent": "number",
+        "extra_half_days": "number",
+        "fee_cents": "number",
+        "granted_half_days": "number",
+        "included_half_days": "number",
+        "level_supplement_cents": "number",
+        "negotiated": "object",
+        "negotiated.active": "flag",
+        "negotiated.applied": "flag",
+        "negotiated.default_fee_cents": "number",
+        "negotiated.default_overage_fee_cents": "number",
+        "negotiated.discount_percent": {
+          "kind": "number",
+          "empty": [
+            "two charges and two payments"
+          ]
+        },
+        "negotiated.fee_cents": {
+          "kind": "number",
+          "empty": [
+            "two charges and two payments"
+          ]
+        },
+        "negotiated.overage_fee_cents": {
+          "kind": "number",
+          "empty": [
+            "two charges and two payments"
+          ]
+        },
+        "negotiated.valid_from": {
+          "kind": "text",
+          "empty": [
+            "two charges and two payments"
+          ]
+        },
+        "office_supplement_cents": "number",
+        "open_days": "number",
+        "overage_cents": "number",
+        "overage_policy": "text",
+        "overage_rate_cents": "number",
+        "period": "text",
+        "remaining_half_days": "number",
+        "subscription_pct": "number",
+        "used_half_days": "number"
+      }
+    },
+    "payment_credentials_status": {
+      "cases": [
+        "no provider",
+        "two providers"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "*": "object",
+        "*.configured": "flag",
+        "*.public": "object",
+        "*.secret_keys": {
+          "kind": "list",
+          "least": {
+            "two providers": 2
+          }
+        },
+        "*.secret_keys[]": "text"
+      }
+    },
+    "payment_invoice_capacity_v1": {
+      "cases": [
+        "a payment not used yet",
+        "a payment used in part"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "a payment not used yet": 2,
+            "a payment used in part": 2
+          }
+        },
+        "[]": "object",
+        "[].can_take": "flag",
+        "[].invoice_id": "text",
+        "[].still_due_cents": "number"
+      }
+    },
+    "preview_invoice": {
+      "cases": [
+        "two charges and two payments",
+        "a price of their own"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "lines": {
+          "kind": "list",
+          "least": {
+            "a price of their own": 1,
+            "two charges and two payments": 2
+          }
+        },
+        "lines[]": "object",
+        "lines[].amount_cents": "number",
+        "lines[].kind": "text",
+        "lines[].label": "text",
+        "lines[].quantity": "number",
+        "lines[].vat_percent": "number",
+        "total_cents": "number"
+      }
+    },
+    "preview_standalone_invoice_v1": {
+      "cases": [
+        "a draft without lines",
+        "a business without address and number",
+        "two lines"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "missing": {
+          "kind": "list",
+          "least": {
+            "a business without address and number": 2,
+            "a draft without lines": 1
+          }
+        },
+        "missing[]": "text",
+        "preview": {
+          "kind": "object",
+          "empty": [
+            "a business without address and number",
+            "a draft without lines"
+          ]
+        },
+        "preview.currency": "text",
+        "preview.lines": {
+          "kind": "list",
+          "least": {
+            "two lines": 2
+          }
+        },
+        "preview.lines[]": "object",
+        "preview.lines[].amount_cents": "number",
+        "preview.lines[].commercial": "object",
+        "preview.lines[].commercial.*": "several kinds",
+        "preview.lines[].commercial.*.*": "several kinds",
+        "preview.lines[].commercial.description": "text",
+        "preview.lines[].kind": "text",
+        "preview.lines[].label": "text",
+        "preview.lines[].quantity": "number",
+        "preview.lines[].vat_category": "text",
+        "preview.lines[].vat_percent": "number",
+        "preview.total_cents": "number",
+        "preview.vat_totals": {
+          "kind": "list",
+          "least": {
+            "two lines": 2
+          }
+        },
+        "preview.vat_totals[]": "object",
+        "preview.vat_totals[].category": "text",
+        "preview.vat_totals[].gross_cents": "number",
+        "preview.vat_totals[].net_cents": "number",
+        "preview.vat_totals[].percent": "number",
+        "preview.vat_totals[].vat_cents": "number"
+      },
+      "not_seen": [
+        "preview.lines[].commercial.*.role",
+        "preview.lines[].net_cents",
+        "preview.lines[].sells",
+        "preview.lines[].source_number",
+        "preview.lines[].tax_cents",
+        "preview.lines[].text"
+      ]
+    },
+    "request_invoice_issue_v1": {
+      "cases": [
+        "the first month",
+        "asked again",
+        "it waits for approval"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "event_id": {
+          "kind": "text",
+          "missing": [
+            "asked again",
+            "the first month"
+          ]
+        },
+        "invoice_id": {
+          "kind": "text",
+          "missing": [
+            "it waits for approval"
+          ]
+        },
+        "pending": "flag"
+      }
+    },
+    "resolve_invoice_email_v1": {
+      "cases": [
+        "the second did not arrive"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "created_at": "text",
+        "finished_at": "text",
+        "id": "text",
+        "invoice_id": "text",
+        "kind": "text",
+        "reason": "text",
+        "recipient": "text",
+        "state": "text"
+      }
+    },
+    "take_invoice_payment_v1": {
+      "cases": [
+        "a part of an invoice",
+        "the rest of it",
+        "asked again",
+        "it waits for approval"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "due_after_cents": "number",
+        "excess_cents": "number",
+        "invoice_id": "text",
+        "matched_cents": "number",
+        "payment_id": "text",
+        "replayed": "flag",
+        "state": "text",
+        "waiting_event_id": {
+          "kind": "text",
+          "empty": [
+            "a part of an invoice",
+            "asked again",
+            "the rest of it"
+          ]
+        }
+      }
+    }
+  }
+}

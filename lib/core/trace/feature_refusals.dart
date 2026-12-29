@@ -7,6 +7,7 @@
 // Core names no feature's code.
 import '../../l10n/app_localizations.dart';
 import 'refusal_action.dart';
+import 'trace_logger.dart';
 
 /// The sentence for a refusal [code] a feature owns, with the refusal's
 /// [details] (the server's JSON detail, when it said one), or null when the
@@ -44,7 +45,7 @@ abstract final class FeatureRefusals {
   /// The first registered table's sentence for [code]; while the app is filmed ([filming]) the tables for it come first.
   static String? wordsFor(AppLocalizations l10n, String code, String? details, {bool filming = false}) {
     for (final words in [if (filming) ..._filmed, ..._words]) {
-      final said = words(l10n, code, details);
+      final said = _read(code, details, (known) => words(l10n, code, known));
       if (said != null) return said;
     }
     return null;
@@ -57,9 +58,20 @@ abstract final class FeatureRefusals {
     String? details,
   ) {
     for (final link in _links) {
-      final action = link(l10n, code, details);
+      final action = _read(code, details, (known) => link(l10n, code, known));
       if (action != null) return action;
     }
     return null;
+  }
+
+  /// What a table [says] of a refusal. Details of a shape this app does not know, as a newer server may send them, count
+  /// as none: the table then gives its general sentence for [code], and the person still reads one.
+  static T? _read<T>(String code, String? details, T? Function(String? details) says) {
+    try {
+      return says(details);
+    } on Object catch (e, st) {
+      TraceLogger.instance.warn('refusal', 'details of $code not understood', error: e, stackTrace: st);
+      return says(null);
+    }
   }
 }

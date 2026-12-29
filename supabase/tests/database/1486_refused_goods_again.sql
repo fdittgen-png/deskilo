@@ -4,7 +4,7 @@
 -- invoiced, one invoice and no credit note. Then what closes the matter, what a credit note, a void or a correction does to goods
 -- that are still to be sent again, and the buyer whose order is not linked. A desk costs the seller 2.50. Rolled back.
 begin;
-select plan(97);
+select plan(101);
 
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
@@ -588,6 +588,26 @@ select is(pg_temp.again(4, 104, (select id from t where k = 'v'), '1'), 'ERR DKG
 select is(pg_temp.again(2, 102, (pg_temp.purchase('q')).id, '1') || '; ' || pg_temp.books('q', '1', '1', '{"again": true}'), 'ERR DKG32 {"reason": "linked"}; ERR DKG32 {"reason": "linked"}', 'on a linked order the supplier says it');
 select is(left(pg_temp.again(3, 102, (pg_temp.purchase('q')).id, '1'), 9) || '; ' || pg_temp.again(4, 104, (pg_temp.purchase('q')).id, '1'), 'ERR 42501; ERR DKG32 {"reason": "unknown"}',
   'neither somebody without the right nor another business');
+
+-- ── orders in which a return and a receipt missed each other ────────────────────────────────────────────
+-- as they stood before the return waited for the receipt: 3 refused and taken back to go again, and the buyer's order complete
+create temp table missed_before as select k, null::text as was from unnest(array['w1', 'w2']) k;
+do $do$ begin perform pg_temp.refused_three('w1'), pg_temp.refused_three('w2'); perform pg_temp.buyer_closes('w2'); end $do$;
+update missed_before set was = pg_temp.at_buyer(k);
+update public.purchase_order_lines l set replaced_quantity = 0 where l.order_id = (pg_temp.purchase('w1')).id;
+update public.purchase_orders p set state = 'received' where p.id = (pg_temp.purchase('w1')).id;
+select isnt(pg_temp.at_buyer('w1'), (select was from missed_before where k = 'w1'), 'the buyer''s order reads complete although 3 are still to come');
+create temp table others_before as select p.id, to_jsonb(p) as o, (select jsonb_agg(to_jsonb(l) order by l.id) from public.purchase_order_lines l where l.order_id = p.id) as lines
+  from public.purchase_orders p where p.id <> (pg_temp.purchase('w1')).id;
+do $do$
+begin
+  perform public.interworkspace_replaced_settle(o) from public.interworkspace_orders o where public.interworkspace_tells(o);
+end $do$;
+select is(pg_temp.at_buyer('w1'), (select was from missed_before where k = 'w1'), 'put right once, the 3 are open again');
+select is(pg_temp.at_buyer('w2'), (select was from missed_before where k = 'w2'), 'an order whose rest the buyer closed stays closed');
+select is((select count(*) from others_before b join public.purchase_orders p on p.id = b.id
+            where to_jsonb(p) <> b.o or (select jsonb_agg(to_jsonb(l) order by l.id) from public.purchase_order_lines l where l.order_id = p.id) is distinct from b.lines),
+  0::bigint, 'and no other order changes');
 
 select * from finish();
 rollback;

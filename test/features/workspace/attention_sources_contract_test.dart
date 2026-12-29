@@ -13,6 +13,7 @@ import 'package:deskilo/app/route_access.dart';
 import 'package:deskilo/app/route_classes.dart';
 import 'package:deskilo/app/router.dart';
 import 'package:deskilo/core/backend/operation_context.dart';
+import 'package:deskilo/core/demo/data/fake_remote_links.dart';
 import 'package:deskilo/core/demo/data/local_setup_repository.dart';
 import 'package:deskilo/core/time/clock.dart';
 import 'package:deskilo/features/auth/domain/database_capabilities.dart';
@@ -685,6 +686,9 @@ final _fixtures = <String, _Fixture>{
       ),
     ],
   ),
+  // a message to a business on another server that did not arrive
+  'otherServers': _otherServers(RemoteSide.buyer),
+  'otherServerCustomers': _otherServers(RemoteSide.seller),
   'openSessions': _Fixture(
     _Shape.count,
     aged: false,
@@ -1043,6 +1047,26 @@ class _Refusals extends ClosedPageNotices {
   }
 }
 
+/// Messages to businesses on other servers that did not arrive, on one [side].
+_Fixture _otherServers(RemoteSide side) => _Fixture(
+  _Shape.perRecord,
+  (n) => standardTestOverrides(
+    workspace: FakeWorkspaceRepository.withWorkspace(),
+    remoteLinks: FakeRemoteLinks(now: () => _now, links: [
+      for (var i = 0; i < n; i++)
+        RemoteLink(
+          id: 'link-$i',
+          side: side,
+          partyId: 'party-$i',
+          state: RemoteLinkState.active,
+          business: const OtherBusiness(server: 'https://werkhof.example'),
+          attention: RemoteLinkTrouble.undelivered,
+          attentionAt: _since(i),
+        ),
+    ]),
+  ),
+);
+
 void main() {
   test('every registered source has a fixture, and every fixture a source', () {
     expect({for (final s in _registered()) s.id}, _fixtures.keys.toSet());
@@ -1063,6 +1087,8 @@ void main() {
       'stockTransfers',
       'rightsRequests',
       'whatsappLeavers',
+      'otherServers',
+      'otherServerCustomers',
       'linkRequests',
       'assistantAccess',
       'lostBookings',

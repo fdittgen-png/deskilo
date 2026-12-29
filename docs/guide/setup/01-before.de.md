@@ -208,5 +208,6 @@ Sie möchten wissen, wen Sie wofür ansprechen. Drei Personen können beteiligt 
 - Auf einer gemeinsam genutzten Installation ist der Betreiber meist der der Plattform, nicht Sie.
 - Administratoren handeln im Rahmen der Berechtigungen, die der Inhaber ihnen in der [Rollenmatrix](help:user.roles.matrix) gegeben hat.
 - Steht in einem Abschnitt **Der Serverbetreiber**, kann die App es von Ihrem Bildschirm aus nicht erledigen.
+- Betreiben Sie einen eigenen Server und möchte sich ein Unternehmen dort mit einem Unternehmen auf einem anderen Server verbinden, braucht Ihr Server zuerst ein Geheimnis und zwei Funktionen: [die Schritte für Betreiber](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (auf Englisch). Danach nennt der Betreiber jedes Servers den anderen in der [Diagnose](help:user.advanced.diagnostics) unter **Betriebe**. Was die Unternehmen dann tun, steht unter [Mit einem Unternehmen auf einem anderen Server verbinden](help:user.money.customers.other-server).
 
 **Siehe auch:** [Festlegen, wer was darf](help:user.roles.matrix) · [Berechtigungen für Deployments](help:user.advanced.deploy-permissions)

@@ -98,7 +98,7 @@ void main() {
 
   test('DkCode holds exactly the codes the migrations raise (SQL and Dart cannot differ)', () {
     final generated = File('lib/core/codes/dk_code.dart').readAsStringSync();
-    final fromSql = raisedCodes('supabase/migrations');
+    final fromSql = raisedCodes('supabase/migrations', functions: 'supabase/functions');
     final inDart = RegExp(r"static const \w+ = '(DK[A-Z0-9]{3})';")
         .allMatches(generated)
         .map((m) => m.group(1)!)

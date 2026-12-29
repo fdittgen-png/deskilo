@@ -1267,8 +1267,131 @@ Quando un Suo cliente, fornitore o insegnante è un’azienda che usa anch’ess
 - Chiedere richiede il permesso di gestire i clienti fatturati per un cliente, gli acquisti per un fornitore e i servizi per un insegnante.
 - Un codice errato, usato, scaduto o revocato è rifiutato con le stesse parole. Chiedere di nuovo dopo una risposta persa chiede una volta sola; dopo un rifiuto usi un codice nuovo.
 - Ciascuna parte termina il collegamento con **Termina il collegamento**. Cessano allora i suoi dati, i messaggi dalla scheda e l’elenco di ciò che si noleggia. Le Sue schede e i Suoi documenti restano.
+- Se la Sua azienda può collegarsi anche ad altri server, il pulsante si chiama **Collega azienda** invece di **Gestire** e chiede prima dov’è l’altra azienda: scelga **Su questo server**. Per l’altra via veda [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server).
 
 **Vedere anche:** [Clienti fatturati](help:user.money.customers.billing) · [Accesso con account per un cliente fatturato](help:user.money.customers.access) · [Una fattura di un’azienda collegata](help:user.money.purchases.linked) · [Ordini con aziende collegate](help:user.money.orders.linked)
+
+<!-- anchor: user.money.customers.other-server -->
+### Collegarsi a un’azienda su un altro server
+
+**Destinatari:** Amministratore · Proprietario
+
+Un Suo fornitore o cliente usa anch’esso DesKilo, ma su un altro server. Lei collega le due aziende: ognuna conferma chi è l’altra e su quale server lavora.
+
+> **Attenzione** È in prova. Gli ordini non passano ancora tra le due: arriva con la prossima parte. Fino ad allora li invii come oggi.
+
+**Passaggi**
+
+1. Prima i gestori dei due server indicano ognuno il server dell’altro, vedere [Diagnostica](help:user.advanced.diagnostics). Prima di questo l’app non propone alcun collegamento.
+2. Attivi **Ordini con aziende collegate**, poi **Aziende su altri server**, in [Funzionalità](app:/features).
+3. Apra il fornitore o il cliente e scelga **Collega azienda** in **Azienda collegata**.
+4. In **Su un altro server** scelga **Crea un invito** o **Apri un invito**. Un’azienda lo crea, l’altra lo apre e acconsente; poi acconsente anche la prima.
+
+**Da sapere**
+
+- **Chi può farlo.** Creare e aprire un invito richiede il diritto **Registrare le fatture dei fornitori** per un fornitore e **Gestire i clienti fatturati** per un cliente. Solo un admin dell’azienda può acconsentire.
+- **Che cosa vede l’altra azienda.** Il nome, il paese e il codice fiscale della Sua azienda, l’indirizzo del Suo server e se è un’azienda reale o di prova. Nient’altro della Sua azienda.
+- Un’azienda reale si collega solo a un’azienda reale, una di prova solo a una di prova.
+- Per un’azienda sul Suo stesso server scelga **Su questo server** e [lavori con un’azienda collegata](help:user.money.customers.link).
+
+**Vedere anche:** [Invitare un’azienda su un altro server](help:user.money.customers.other-server.invite) · [Aprire un invito](help:user.money.customers.other-server.open) · [Guarda e acconsenti](help:user.money.customers.other-server.agree) · [Sospendere, rinnovare o terminare un collegamento](help:user.money.customers.other-server.state)
+
+<!-- anchor: user.money.customers.other-server.invite -->
+### Invitare un’azienda su un altro server
+
+**Destinatari:** Amministratore · Proprietario
+
+Lei crea un invito e lo manda all’altra azienda per una via di cui si fida.
+
+**Passaggi**
+
+1. Apra il fornitore o il cliente, scelga **Collega azienda**, poi **Crea un invito**, e confermi con **Crea un invito**.
+2. La pagina mostra l’invito come testo e come codice. Usi **Copia** o **Condividi**, oppure lasci che l’altra azienda scansioni il codice dal Suo schermo.
+3. Lo mandi solo alla persona interessata, per una via di cui si fida, per esempio al numero o all’indirizzo che ha già usato con lei.
+4. Quando l’altra azienda ha acconsentito, il fornitore o il cliente mostra **In attesa del Suo consenso**, e l’app glielo ricorda: **Acconsentire al collegamento con un’azienda su un altro server**. Prosegua con [Guarda e acconsenti](help:user.money.customers.other-server.agree).
+
+**Da sapere**
+
+- L’invito è mostrato solo questa volta. Vale una volta, per sette giorni se il gestore non ha fissato un altro termine. Se non lo ha più, scelga **Creane un altro**: quello vecchio allora non vale più.
+- Chi ha l’invito può leggere il nome, il paese e il codice fiscale della Sua azienda e l’indirizzo del Suo server, e può rispondere al posto dell’azienda interessata. Per questo Lei confronta i dati prima di acconsentire.
+- Se è arrivato alla persona sbagliata, scelga **Ritira l’invito**. Da quel momento non apre più nulla.
+
+**Vedere anche:** [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server)
+
+<!-- anchor: user.money.customers.other-server.open -->
+### Aprire un invito da un altro server
+
+**Destinatari:** Amministratore · Proprietario
+
+Un’altra azienda Le ha mandato un invito. Lei guarda chi è e acconsente.
+
+**Passaggi**
+
+1. Apra il fornitore o il cliente di cui si tratta, scelga **Collega azienda**, poi **Apri un invito**. Se non ha ancora una scheda, apra **Spazio di lavoro**, poi **Aziende collegate**, e scelga lì **Apri un invito**.
+2. Incolli il testo in **Invito**, oppure usi **Scansiona codice** se il Suo dispositivo ha una fotocamera adatta.
+3. Scelga **Mostra azienda**. Vede i dati sotto **Ricevuto da** e il nome dell’altro server.
+4. Se la pagina chiede quale fornitore o cliente è, ne scelga uno o ne crei uno nuovo; quello nuovo è già compilato con questi dati.
+5. Confronti i dati come descritto in [Guarda e acconsenti](help:user.money.customers.other-server.agree). Poi un admin sceglie **Acconsenti**, e la scheda mostra **In attesa dell’altra azienda**.
+
+**Da sapere**
+
+- **Mostra azienda** comunica al server da cui viene l’invito solo l’indirizzo e il numero tecnico del Suo server e se la Sua è un’azienda di prova. Il nome, il paese e il codice fiscale della Sua azienda partono solo quando un admin sceglie **Acconsenti**.
+- Se l’altra azienda vuole essere il Suo fornitore, apra l’invito presso un fornitore; se vuole essere un Suo cliente, presso un cliente. La pagina lo dice quando non è quello giusto.
+- Un invito già usato, ritirato, scaduto o incompleto non si può aprire. Ne chieda uno nuovo.
+
+**Vedere anche:** [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server)
+
+<!-- anchor: user.money.customers.other-server.agree -->
+### Guarda e acconsenti
+
+**Destinatari:** Amministratore · Proprietario
+
+Prima di acconsentire Lei si accerta che l’azienda dietro l’invito sia quella che conosce.
+
+**Passaggi**
+
+1. Apra il fornitore o il cliente e scelga **Guarda e acconsenti**. Se ha aperto un invito, gli stessi dati stanno su quella pagina.
+2. Legga ciò che sta sotto **Ricevuto da**: il nome, il paese, il **Codice fiscale**, il server e se è un’**Azienda reale**.
+3. Chieda all’azienda se è tutto giusto, tramite un contatto che conosce già, per esempio al telefono. Non usi un numero o un indirizzo arrivati con l’invito.
+4. Se è tutto giusto, un admin sceglie **Acconsenti**. La scheda mostra **Collegata** appena l’altro server ha risposto.
+
+**Da sapere**
+
+- **Ricevuto da** nomina il server che ha inviato i dati. Nessuno ha verificato se il nome e il codice fiscale sono veri: a questo serve la Sua telefonata.
+- Se nel frattempo l’altra azienda dice di sé qualcosa di diverso, non si conclude nulla. La pagina mostra i dati nuovi e nomina ciò che è **Ora diverso**. Confronti di nuovo.
+- Se qualcosa non va, non acconsenta. Scelga **Termina il collegamento** nella scheda e avvisi l’azienda che conosce.
+
+**Vedere anche:** [Invitare un’azienda su un altro server](help:user.money.customers.other-server.invite) · [Sospendere, rinnovare o terminare un collegamento](help:user.money.customers.other-server.state)
+
+<!-- anchor: user.money.customers.other-server.state -->
+### Sospendere, rinnovare o terminare un collegamento
+
+**Destinatari:** Amministratore · Proprietario
+
+Il fornitore o il cliente mostra a che punto è il collegamento con l’altro server, e Lei decide come prosegue.
+
+| Che cosa dice | Che cosa significa |
+|---|---|
+| **In attesa del Suo consenso** | L’altra azienda ha acconsentito. Un admin della Sua azienda guarda e acconsente. |
+| **In attesa dell’altra azienda** | Lei ha acconsentito; manca ancora la risposta dell’altra parte. |
+| **Collegata** | Entrambe hanno acconsentito. |
+| **Sospeso da Lei**, **Sospeso dall’altra azienda** | Il collegamento resta, ma non si scambia nulla finché la parte che lo ha sospeso non lo riprende. |
+| **Terminato** | Il collegamento è finito. Uno nuovo richiede un nuovo invito. |
+
+**Passaggi**
+
+1. Per fermarsi un po’, scelga **Sospendi**. **Riprendi** lo rimette in funzione.
+2. Per avere nuove chiavi, scelga **Rinnova le chiavi** e mandi il nuovo invito come il primo. L’altra azienda lo apre, ed entrambe acconsentono di nuovo. Fino ad allora valgono le chiavi di prima.
+3. Per chiudere del tutto, scelga **Termina il collegamento** e confermi. L’altra azienda viene avvisata. Il Suo fornitore o cliente e tutti i documenti restano.
+
+**Da sapere**
+
+- **Quando servono nuove chiavi.** Un telefono o una casella di posta con l’invito è finito in mani sbagliate, oppure l’altra azienda è passata a un altro server. Se ha un sospetto, scelga prima **Sospendi**, poi **Rinnova le chiavi**, e **Riprendi** quando entrambe hanno acconsentito.
+- **Un altro server.** La pagina dice allora **Questa azienda ha ora un altro server.** e mostra il vecchio indirizzo e il nuovo. Chieda all’azienda del nuovo indirizzo, tramite un contatto che conosce, prima di acconsentire.
+- **Un messaggio non è arrivato.** Se l’altro server tace a lungo, il messaggio viene inviato di nuovo da solo: chieda all’azienda se il suo server funziona. Se l’altro server non ha accettato il messaggio, chieda all’azienda di guardarlo con il suo gestore; nuove chiavi spesso aiutano.
+- **Sospendi** e **Termina il collegamento** funzionano anche dopo che **Aziende su altri server** è stata disattivata.
+
+**Vedere anche:** [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server)
 
 <!-- anchor: user.money.invoices.linked -->
 ### Inviare una fattura direttamente a un’azienda collegata

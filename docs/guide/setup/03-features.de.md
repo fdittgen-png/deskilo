@@ -554,6 +554,7 @@ Sie möchten einen Ort, der für die wichtigsten Funktionen sagt, was Mitglieder
 | **USt-Voranmeldungen** | Die periodische Erklärung. | **USt-Verwaltung** | Abrechnungsadministrator:in |
 | **USt-Gruppen**, **USt-Satzversionen**, **USt nach Kunde** | Feinere Umsatzsteuerbehandlung. | **USt-Verwaltung** | Abrechnungsadministrator:in |
 | **Bestellungen mit verbundenen Betrieben** | Ein Angebot oder eine Bestellung geht an einen verbundenen Betrieb, der annimmt und seinen eigenen Beleg hat (Beta). | **Kundenaufträge** beim Verkäufer, **Bei Lieferanten bestellen** beim Käufer, eine Verknüpfung der beiden | Inhaber |
+| **Betriebe auf anderen Servern** | Ein Lieferant oder Kunde wird mit seinem Unternehmen auf einem anderen DesKilo-Server verbunden (Beta). | **Bestellungen mit verbundenen Betrieben**, der andere Server vom Betreiber genannt | Inhaber |
 
 *Dokumente und Informationen, Betrieb, Integrationen*
 

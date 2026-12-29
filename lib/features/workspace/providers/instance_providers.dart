@@ -67,6 +67,21 @@ final changeInstanceCapacityProvider = Provider<Future<void> Function({required 
   },
 );
 
+/// The other servers this one names, for its operator; null from a server that has no such list yet.
+final linkedServersProvider = FutureProvider.autoDispose<LinkedServers?>(
+  (ref) => ref.watch(instanceRepositoryProvider).linkedServers(),
+  retry: (_, _) => null,
+  name: 'linkedServersProvider',
+);
+
+/// The operator stores the whole list of other servers; it is read again.
+final changeLinkedServersProvider = Provider<Future<void> Function(List<String> servers)>(
+  (ref) => (servers) async {
+    await ref.read(instanceRepositoryProvider).setLinkedServers(servers);
+    ref.invalidate(linkedServersProvider);
+  },
+);
+
 /// What the owner asks of the instance's roles (#1829).
 @Riverpod(keepAlive: true)
 InstanceRoles instanceRoles(Ref ref) =>

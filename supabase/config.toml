@@ -86,6 +86,16 @@ verify_jwt = false
 [functions.federation-inbox]
 verify_jwt = false
 
+# A message of a business on another server: its authority is the envelope,
+# signed with the key of the link and checked by business_inbox_accept.
+[functions.business-inbox]
+verify_jwt = false
+
+# The messages to businesses on other servers; the database job calls it with
+# the anon key and the Vault secret, a person with their own session.
+[functions.business-outbox]
+verify_jwt = true
+
 [functions.me-calendar-feed]
 verify_jwt = false
 

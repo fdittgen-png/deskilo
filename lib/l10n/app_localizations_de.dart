@@ -2524,6 +2524,18 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get attentionOtherServerAgree =>
+      'Einer Verbindung mit einem Unternehmen auf einem anderen Server zustimmen';
+
+  @override
+  String get attentionOtherServerMessage =>
+      'Eine Nachricht an ein Unternehmen auf einem anderen Server kam nicht an';
+
+  @override
+  String get attentionOtherServersUnread =>
+      'Die Verbindungen mit Unternehmen auf anderen Servern konnten nicht gelesen werden';
+
+  @override
   String attentionPayMyDocuments(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -12997,6 +13009,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get consentRightsTitle => 'Ihre Rechte';
 
   @override
+  String get consentServersBody =>
+      'Verbindet sich ein Unternehmen hier mit einem auf einem anderen Server, erhält dieser Server den Namen, das Land und die Steuernummer des Unternehmens, die Adresse seines Servers und ob es ein Test-Unternehmen ist, später auch die Bestellungen zwischen den beiden. Bevor beide zugestimmt haben, gehen nur diese Angaben hinaus: Wer eine Einladung des Unternehmens hat, kann sie lesen, und ein Admin, der einer Einladung zustimmt, sendet sie an den Server, von dem die Einladung kommt.';
+
+  @override
+  String get consentServersTitle => 'Unternehmen auf anderen Servern';
+
+  @override
   String get consentTitle => 'Ihre Daten, Ihre Rechte';
 
   @override
@@ -22042,6 +22061,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get featureBookingPoliciesTitle => 'Buchungsregeln';
 
   @override
+  String get featureBusinessesOnOtherServersDesc =>
+      'Verbinden Sie einen Lieferanten oder Kunden mit seinem Betrieb auf einem anderen DesKilo-Server. Das wird gerade erprobt.';
+
+  @override
+  String get featureBusinessesOnOtherServersTitle =>
+      'Betriebe auf anderen Servern';
+
+  @override
   String get featureBusinessesSummaryDesc =>
       'Wer zwei oder mehr Unternehmen führt, öffnet die App auf einer Übersicht aller: die Buchungen und Sitzungen des Tages, was auf einen wartet, und die offenen Beträge, jeweils in der eigenen Währung. Ein Tippen öffnet ein Unternehmen. Ausgeschaltet öffnet die App im zuletzt genutzten Unternehmen.';
 
@@ -23875,6 +23902,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get featureWhenOffBookingPolicies =>
       'Die gespeicherten Regeln für vergangene Buchungen, minutengenaue Buchungen und Check-outs gelten weiter; nur die Seite dafür entfällt.';
+
+  @override
+  String get featureWhenOffBusinessesOnOtherServers =>
+      'Bestehende Verbindungen bleiben, wie sie sind, und lassen sich anhalten oder beenden; nur neue sind nicht möglich.';
 
   @override
   String get featureWhenOffCaptureProtection =>
@@ -42518,6 +42549,244 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get otherServerAccepted =>
+      'Zugestimmt. Als Nächstes stimmt das andere Unternehmen zu.';
+
+  @override
+  String get otherServerActive => 'Verbunden';
+
+  @override
+  String get otherServerAgree => 'Zustimmen';
+
+  @override
+  String otherServerChanged(String fields) {
+    return 'Jetzt anders: $fields';
+  }
+
+  @override
+  String get otherServerCheck =>
+      'Prüfen Sie das mit dem Unternehmen über einen Kontakt, den Sie kennen, zum Beispiel am Telefon, bevor Sie zustimmen.';
+
+  @override
+  String get otherServerCode => 'Code zum Scannen mit der Einladung';
+
+  @override
+  String get otherServerConnectAction => 'Unternehmen verbinden';
+
+  @override
+  String get otherServerCopied => 'Einladung kopiert';
+
+  @override
+  String get otherServerEnd => 'Verbindung beenden';
+
+  @override
+  String otherServerEndAsk(String business) {
+    return 'Danach geht keine Bestellung und keine Antwort mehr zwischen Ihnen und $business. Eine neue Verbindung braucht eine neue Einladung.';
+  }
+
+  @override
+  String get otherServerEnded => 'Beendet';
+
+  @override
+  String otherServerFrom(String server) {
+    return 'Erhalten von $server';
+  }
+
+  @override
+  String get otherServerHere => 'Auf diesem Server';
+
+  @override
+  String get otherServerHereHint =>
+      'Das andere Unternehmen gibt Ihnen seinen Code.';
+
+  @override
+  String get otherServerInvitation => 'Einladung';
+
+  @override
+  String get otherServerInvitationNew => 'Neue erstellen';
+
+  @override
+  String otherServerInvitationOnce(String date) {
+    return 'Geben Sie das nur dem gemeinten Unternehmen. Es gilt einmal, bis $date, und wird nur jetzt gezeigt.';
+  }
+
+  @override
+  String otherServerInvitationOpen(String date) {
+    return 'Eine Einladung ist offen bis $date';
+  }
+
+  @override
+  String get otherServerInvitationShown =>
+      'Diese Einladung wurde schon gezeigt. Erstellen Sie eine neue, wenn Sie sie nicht mehr haben.';
+
+  @override
+  String get otherServerInvite => 'Einladung erstellen';
+
+  @override
+  String get otherServerInviteHint =>
+      'Das andere Unternehmen öffnet sie in seiner App und stimmt zu. Dann stimmen auch Sie zu.';
+
+  @override
+  String get otherServerKind => 'Art';
+
+  @override
+  String get otherServerLive => 'Echtes Unternehmen';
+
+  @override
+  String get otherServerLook => 'Ansehen und zustimmen';
+
+  @override
+  String get otherServerMoved =>
+      'Dieses Unternehmen hat jetzt einen anderen Server.';
+
+  @override
+  String otherServerNewAddress(String server) {
+    return 'Neu: $server';
+  }
+
+  @override
+  String get otherServerNoAddress =>
+      'Dieser Server kennt seine eigene Adresse nicht. Die Einrichtung des Servers schreibt sie mit der Adresse seiner Funktionen (Push-Einrichtung); führen Sie diesen Schritt noch einmal aus.';
+
+  @override
+  String get otherServerNoList =>
+      'Es ist noch kein anderer Server genannt. Nennen Sie ihn in der Diagnose unter Betriebe.';
+
+  @override
+  String get otherServerNotArrived => 'Eine Nachricht kam nicht an';
+
+  @override
+  String get otherServerNotArrivedRefused =>
+      'Der andere Server hat sie nicht angenommen. Bitten Sie das Unternehmen, das mit seinem Betreiber anzusehen; neue Schlüssel helfen oft.';
+
+  @override
+  String get otherServerNotArrivedSilent =>
+      'Der andere Server antwortet seit Tagen nicht. Die Nachricht wird von selbst noch einmal gesendet. Fragen Sie das Unternehmen, ob sein Server läuft.';
+
+  @override
+  String get otherServerNotDone =>
+      'Das wurde nicht ausgeführt. Versuchen Sie es noch einmal.';
+
+  @override
+  String get otherServerNotSaid => 'nicht angegeben';
+
+  @override
+  String otherServerOldAddress(String server) {
+    return 'Bisher: $server';
+  }
+
+  @override
+  String get otherServerOnlyAdmin =>
+      'Nur ein Admin Ihres Unternehmens kann zustimmen. Fragen Sie einen davon.';
+
+  @override
+  String get otherServerOpen => 'Einladung öffnen';
+
+  @override
+  String get otherServerOpenHint =>
+      'Sie fügen den erhaltenen Text ein oder scannen den Code.';
+
+  @override
+  String get otherServerPause => 'Anhalten';
+
+  @override
+  String get otherServerPausedThem => 'Vom anderen Unternehmen angehalten';
+
+  @override
+  String get otherServerPausedUs => 'Von Ihnen angehalten';
+
+  @override
+  String get otherServerPickCustomer => 'Welcher Kunde ist das?';
+
+  @override
+  String get otherServerPickMissing =>
+      'Wählen Sie einen aus oder legen Sie einen neuen an.';
+
+  @override
+  String get otherServerPickSupplier => 'Welcher Lieferant ist das?';
+
+  @override
+  String get otherServerRenew => 'Schlüssel erneuern';
+
+  @override
+  String get otherServerRenewHint =>
+      'Für ein Unternehmen mit neuem Server oder wenn jemand die Schlüssel gesehen haben könnte. Offene Bestellungen laufen weiter.';
+
+  @override
+  String get otherServerRenewThem =>
+      'Neue Schlüssel warten auf das andere Unternehmen';
+
+  @override
+  String get otherServerRenewUs => 'Neue Schlüssel warten auf Ihre Zustimmung';
+
+  @override
+  String get otherServerResume => 'Fortsetzen';
+
+  @override
+  String get otherServerScan => 'Code scannen';
+
+  @override
+  String get otherServerShow => 'Unternehmen anzeigen';
+
+  @override
+  String get otherServerTax => 'Steuernummer';
+
+  @override
+  String get otherServerTest => 'Test-Unternehmen';
+
+  @override
+  String get otherServerThere => 'Auf einem anderen Server';
+
+  @override
+  String get otherServerThereHint =>
+      'Sie senden eine Einladung oder öffnen eine erhaltene. Das wird gerade erprobt.';
+
+  @override
+  String get otherServerWaitingThem => 'Wartet auf das andere Unternehmen';
+
+  @override
+  String get otherServerWaitingUs => 'Wartet auf Ihre Zustimmung';
+
+  @override
+  String get otherServerWantsCustomer =>
+      'Dieses Unternehmen möchte Ihr Kunde sein. Öffnen Sie die Einladung bei einem Kunden.';
+
+  @override
+  String get otherServerWantsSupplier =>
+      'Dieses Unternehmen möchte Ihr Lieferant sein. Öffnen Sie die Einladung bei einem Lieferanten.';
+
+  @override
+  String get otherServerWhere => 'Wo ist das andere Unternehmen?';
+
+  @override
+  String get otherServerWhich => 'Ihr Unternehmen';
+
+  @override
+  String get otherServerWithdraw => 'Einladung zurückziehen';
+
+  @override
+  String get otherServersAdd => 'Server hinzufügen';
+
+  @override
+  String get otherServersAddress => 'Adresse des Servers';
+
+  @override
+  String get otherServersEmpty =>
+      'Es ist kein anderer Server genannt. Unternehmen hier verbinden sich nur mit Unternehmen auf diesem Server.';
+
+  @override
+  String get otherServersNotSaved =>
+      'Die Liste wurde nicht gespeichert. Versuchen Sie es noch einmal.';
+
+  @override
+  String get otherServersRemove => 'Server entfernen';
+
+  @override
+  String otherServersRemoveAsk(String server) {
+    return 'Nachrichten an $server warten dann, bis Sie ihn wieder hinzufügen. Keine Verbindung endet.';
+  }
+
+  @override
   String get overagePolicyBlocked => 'Weitere Buchung sperren';
 
   @override
@@ -51313,6 +51582,28 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String recordJoinKindRemoteInvitations(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n offene Einladungen an Unternehmen auf anderen Servern',
+      one: 'die offene Einladung an ein Unternehmen auf einem anderen Server',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String recordJoinKindRemoteLinks(int n) {
+    String _temp0 = intl.Intl.pluralLogic(
+      n,
+      locale: localeName,
+      other: '$n Verbindungen mit Unternehmen auf anderen Servern',
+      one: 'die Verbindung mit einem Unternehmen auf einem anderen Server',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String recordJoinKindSubscriptions(int n) {
     String _temp0 = intl.Intl.pluralLogic(
       n,
@@ -51406,6 +51697,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get recordJoinReasonBothBooked =>
       'Beide sind in derselben Stunde gebucht. Stornieren Sie eine der beiden Buchungen.';
+
+  @override
+  String get recordJoinReasonBothConnected =>
+      'Beide haben eine Verbindung mit einem Unternehmen auf einem anderen Server oder eine offene Einladung dorthin. Beenden Sie zuerst bei einem der beiden die Verbindung oder ziehen Sie die Einladung zurück.';
 
   @override
   String get recordJoinReasonBothLinked =>
@@ -51536,6 +51831,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'customer_contacts': 'eine Kontaktperson',
       'customer_addresses': 'eine Adresse',
       'customer_item_codes': 'eine Artikelnummer',
+      'remote_business_links': 'eine Verbindung mit einem anderen Server',
+      'remote_link_invitations': 'eine Einladung an einen anderen Server',
       'other': 'etwas anderes',
     });
     return '$_temp0';
@@ -52558,6 +52855,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get refusalInboxAlreadyHere => 'Diese Rechnung ist schon im Eingang.';
 
   @override
+  String get refusalLinkedServersAddress =>
+      'Die Adresse eines Servers besteht aus https:// und seinem Namen, zum Beispiel https://desk.example.org, ohne etwas dahinter.';
+
+  @override
+  String get refusalLinkedServersOwn =>
+      'Das ist die Adresse dieses Servers. Geben Sie die Adressen anderer Server ein.';
+
+  @override
+  String get refusalLinkedServersTooMany =>
+      'Das sind mehr Server, als die Liste fasst. Nehmen Sie heraus, was Sie nicht mehr brauchen.';
+
+  @override
   String refusalMainStoreExpired(String held, String asked) {
     return 'Das Hauptlager enthält nur $held von den $asked, die dieser Verkauf verlangt, die verkäuflich sind: der Rest ist abgelaufen. Nichts wurde entnommen und der Verkauf wurde nicht bestätigt.';
   }
@@ -52589,6 +52898,50 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get refusalOrderDepositUnpaid =>
       'Eine Anzahlungsrechnung zu diesem Auftrag ist noch offen. Erfassen Sie die Zahlung bei dieser Rechnung.';
+
+  @override
+  String get refusalOtherServerCardChanged =>
+      'Die Angaben des anderen Betriebs haben sich geändert. Sehen Sie sie noch einmal an, bevor Sie zustimmen.';
+
+  @override
+  String get refusalOtherServerDeclined =>
+      'Der andere Server hat das nicht angenommen. Bitten Sie den anderen Betrieb, das mit seinem Betreiber zu prüfen.';
+
+  @override
+  String get refusalOtherServerInvitation =>
+      'Diese Einladung gilt nicht mehr oder ist nicht vollständig. Bitten Sie den anderen Betrieb um eine neue.';
+
+  @override
+  String get refusalOtherServerLinkState =>
+      'Die Verbindung lässt das jetzt nicht zu: Nicht beide haben zugestimmt, oder sie ist beendet.';
+
+  @override
+  String get refusalOtherServerLiveWithTest =>
+      'Ein echter Betrieb verbindet sich nur mit einem echten, ein Testbetrieb nur mit einem Testbetrieb.';
+
+  @override
+  String get refusalOtherServerNoAddress =>
+      'Dieser Server kennt seine eigene Adresse noch nicht. Zuerst schließt sein Betreiber die Einrichtung ab.';
+
+  @override
+  String get refusalOtherServerNotNamed =>
+      'Diese beiden Server arbeiten noch nicht zusammen. Zuerst trägt der Betreiber jedes Servers den anderen ein.';
+
+  @override
+  String get refusalOtherServerOtherBusiness =>
+      'Diese Einladung stammt von einem anderen Betrieb als dem, mit dem Sie verbunden sind.';
+
+  @override
+  String get refusalOtherServerOwn =>
+      'Diese Einladung stammt von Ihrem eigenen Server. Sie ist für einen Betrieb auf einem anderen Server gedacht.';
+
+  @override
+  String get refusalOtherServerPartyLinked =>
+      'Dieser Lieferant oder Kunde ist schon mit einem Betrieb auf einem anderen Server verbunden. Beenden Sie zuerst diese Verbindung.';
+
+  @override
+  String get refusalOtherServerSilent =>
+      'Der andere Server antwortet nicht. Versuchen Sie es später noch einmal.';
 
   @override
   String get refusalPayableHeld =>
@@ -57485,6 +57838,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'adressbuch, kundenkartei, debitoren, zum mitglied machen';
 
   @override
+  String get searchWordsFunctionBusinessesOnOtherServers =>
+      'anderer Server, eigener Server, verbinden, Lieferant, Kunde, Partner, Einladung';
+
+  @override
   String get searchWordsFunctionCalendarFileExport =>
       'ical, outlook, google kalender';
 
@@ -57727,6 +58084,10 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get searchWordsSettingInstanceBusinesses =>
       'server voll, kapazität, grenze, wie viele, neuer betrieb, server schließen, mandanten';
+
+  @override
+  String get searchWordsSettingInstanceLinks =>
+      'anderer Server, Serveradresse, verbinden, Einladung, Nachricht';
 
   @override
   String get searchWordsSettingLocaleDefaultCurrency =>
@@ -62099,6 +62460,18 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sekunden zwischen zwei Aktualisierungen der Identitätsstatus, die ein Workspace-Server hält. Unter der Gültigkeit halten.';
 
   @override
+  String get settingHintInstanceLinkInvitationDays =>
+      'Nach diesen Tagen kann niemand die Einladung mehr nutzen, und eine neue ist nötig.';
+
+  @override
+  String get settingHintInstanceLinkTellAfterDays =>
+      'Antwortet ein anderer Server so lange nicht, steht das an der Verbindung. Die Nachricht wird weiter versucht.';
+
+  @override
+  String get settingHintInstanceLinkedServers =>
+      'Betriebe hier können sich nur mit Betrieben auf diesen Servern verbinden. Der Betreiber des Servers ändert die Liste.';
+
+  @override
   String get settingHintInstanceMaxBusinesses =>
       'Wie viele Betriebe dieser Server aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.';
 
@@ -62922,6 +63295,18 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get settingLabelIdentityStatusReconcileSeconds =>
       'Aktualisierung des Identitätsstatus';
+
+  @override
+  String get settingLabelInstanceLinkInvitationDays =>
+      'Tage, die eine Einladung an einen anderen Server gilt';
+
+  @override
+  String get settingLabelInstanceLinkTellAfterDays =>
+      'Tage, bis eine nicht zugestellte Nachricht gemeldet wird';
+
+  @override
+  String get settingLabelInstanceLinkedServers =>
+      'Andere Server, mit denen dieser Server arbeitet';
 
   @override
   String get settingLabelInstanceMaxBusinesses => 'Betriebe auf diesem Server';

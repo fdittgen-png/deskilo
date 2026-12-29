@@ -23,8 +23,9 @@ const _budget = 0;
 /// RATCHET: the quoted codes the tests still spell (test/lint excepted:
 /// its fixtures spell a code on purpose). What is left: a code no table knows on
 /// purpose (DKC99), the code of a later version that an error report must still name (DK999: no migration raises it, so
-/// no constant can exist), and a standard code the app does not react to (22P02). Only falls.
-const _testBudget = 3;
+/// no constant can exist), the code no server has that a refusal of a newer server is tested with (DKZ99: a constant
+/// would make it a known one), and a standard code the app does not react to (22P02). Only falls.
+const _testBudget = 4;
 
 /// The quoted codes of [source]: comment lines and what follows a trailing `//` are not code.
 List<String> quotedCodes(String source) => [

@@ -208,5 +208,6 @@ Vuole sapere a chi rivolgersi per che cosa. Possono essere coinvolte tre persone
 - In un’installazione condivisa l’operatore è di solito quello della piattaforma, non Lei.
 - Gli amministratori agiscono nei limiti dei permessi che il proprietario ha dato loro nella [matrice dei ruoli](help:user.roles.matrix).
 - Se una sezione dice **L’operatore del server**, l’app non può farlo dalla sua schermata.
+- Se ha un server proprio e un’azienda che vi si trova vuole collegarsi a un’azienda su un altro server, al Suo server servono prima un segreto e due funzioni: [i passaggi per gli operatori](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (in inglese). Poi l’operatore di ogni server indica l’altro in [Diagnostica](help:user.advanced.diagnostics), sotto **Aziende**. Che cosa fanno poi le aziende sta in [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server).
 
 **Vedi anche:** [Decidere chi può fare che cosa](help:user.roles.matrix) · [Permessi di rilascio](help:user.advanced.deploy-permissions)

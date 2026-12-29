@@ -1,0 +1,374 @@
+{
+  "chosen": "What opens a door or lets a person in: the check-ins of a class at the tablet, by a member of the team and by themselves, the roster they are read from, the tablet of a coworking space and its badge, and the passes and visits of guests. Lists for statistics and export, tables read directly and edge functions are not among them.",
+  "functions": {
+    "enrol_kiosk_device_v1": {
+      "cases": [
+        "a tablet"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "credential": "text",
+        "device_id": "text"
+      }
+    },
+    "issue_my_badge": {
+      "cases": [
+        "a badge of their own"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "badge_id": "text",
+        "token": "text"
+      }
+    },
+    "kiosk_act": {
+      "cases": [
+        "checked in on a free seat",
+        "checked out",
+        "a whole level waits for a decision"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "pending": {
+          "kind": "flag",
+          "missing": [
+            "checked in on a free seat",
+            "checked out"
+          ]
+        },
+        "reservation_id": "text"
+      }
+    },
+    "kiosk_devices_v1": {
+      "cases": [
+        "no tablet yet",
+        "two tablets, one switched off"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "two tablets, one switched off": 2
+          }
+        },
+        "[]": "object",
+        "[].enrolled_at": "text",
+        "[].enrolled_by": "text",
+        "[].id": "text",
+        "[].last_used_at": {
+          "kind": "text",
+          "empty": [
+            "two tablets, one switched off"
+          ]
+        },
+        "[].name": "text",
+        "[].revoked_at": {
+          "kind": "text",
+          "empty": [
+            "two tablets, one switched off"
+          ]
+        }
+      }
+    },
+    "kiosk_identify": {
+      "cases": [
+        "a member"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "display_name": "text",
+        "has_avatar": "flag",
+        "user_id": "text"
+      }
+    },
+    "my_guest_participations": {
+      "cases": [
+        "no visit",
+        "one decided, one asked for, one given back"
+      ],
+      "paths": {
+        "(answer)": {
+          "kind": "list",
+          "least": {
+            "one decided, one asked for, one given back": 2
+          }
+        },
+        "[]": "object",
+        "[].cancelled_at": {
+          "kind": "text",
+          "empty": [
+            "one decided, one asked for, one given back"
+          ]
+        },
+        "[].decided_at": {
+          "kind": "text",
+          "empty": [
+            "one decided, one asked for, one given back"
+          ]
+        },
+        "[].ends_at": "text",
+        "[].id": "text",
+        "[].message": "text",
+        "[].requested_at": "text",
+        "[].revision": "number",
+        "[].site_id": {
+          "kind": "text",
+          "empty": [
+            "one decided, one asked for, one given back"
+          ]
+        },
+        "[].site_name": {
+          "kind": "text",
+          "empty": [
+            "one decided, one asked for, one given back"
+          ]
+        },
+        "[].starts_at": "text",
+        "[].status": "text",
+        "[].workspace_id": "text",
+        "[].workspace_name": "text"
+      }
+    },
+    "sell_guest_pass": {
+      "cases": [
+        "two days",
+        "paid at the desk"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "amount_cents": "number",
+        "invoice_id": "text",
+        "member_id": "text",
+        "pass_id": "text",
+        "payment_event_id": {
+          "kind": "text",
+          "empty": [
+            "two days"
+          ]
+        },
+        "replayed": "flag",
+        "reservation_ids": {
+          "kind": "list",
+          "least": {
+            "paid at the desk": 1,
+            "two days": 2
+          }
+        },
+        "reservation_ids[]": "text",
+        "units": "number"
+      }
+    },
+    "session_check_in_door_v1": {
+      "cases": [
+        "the badge at the tablet",
+        "asked again"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "checked_in_at": "text",
+        "member_id": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "pending"
+      ]
+    },
+    "session_check_in_me_v1": {
+      "cases": [
+        "by themselves"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "cancel_deadline",
+        "deposit",
+        "deposit.amount_minor",
+        "deposit.currency",
+        "deposit.invoice_id",
+        "deposit.number",
+        "held_until",
+        "late",
+        "waiting_position"
+      ]
+    },
+    "session_check_in_v1": {
+      "cases": [
+        "by whoever leads"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "checked_in_at": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "pending"
+      ]
+    },
+    "session_late_check_in_v1": {
+      "cases": [
+        "it waits for a decision",
+        "by whoever decides"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "pending": "flag",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "checked_in_at"
+      ]
+    },
+    "session_mark_attendance_v1": {
+      "cases": [
+        "did not come"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "checked_in_at",
+        "pending"
+      ]
+    },
+    "session_roster_v1": {
+      "cases": [
+        "two booked",
+        "paid by invoice",
+        "one here, one not"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "capacity": "number",
+        "closes_at": "text",
+        "ends_at": "text",
+        "leaders": {
+          "kind": "list",
+          "least": {
+            "one here, one not": 2,
+            "paid by invoice": 1,
+            "two booked": 2
+          }
+        },
+        "leaders[]": "object",
+        "leaders[].name": "text",
+        "leaders[].practitioner_id": "text",
+        "leaders[].role": "text",
+        "places": {
+          "kind": "list",
+          "least": {
+            "one here, one not": 2,
+            "paid by invoice": 1,
+            "two booked": 2
+          }
+        },
+        "places[]": "object",
+        "places[].booking_id": "text",
+        "places[].checked_in_at": {
+          "kind": "text",
+          "empty": [
+            "paid by invoice",
+            "two booked"
+          ]
+        },
+        "places[].checked_in_via": {
+          "kind": "text",
+          "empty": [
+            "paid by invoice",
+            "two booked"
+          ]
+        },
+        "places[].currency": "text",
+        "places[].member_id": "text",
+        "places[].open_minor": {
+          "kind": "number",
+          "empty": [
+            "one here, one not",
+            "paid by invoice",
+            "two booked"
+          ]
+        },
+        "places[].paid_by": {
+          "kind": "object",
+          "empty": [
+            "one here, one not",
+            "two booked"
+          ]
+        },
+        "places[].paid_by.credited": {
+          "kind": "flag",
+          "missing": [
+            "one here, one not",
+            "two booked"
+          ]
+        },
+        "places[].paid_by.kind": "text",
+        "places[].paid_by.left": {
+          "kind": "number",
+          "missing": [
+            "paid by invoice"
+          ]
+        },
+        "places[].paid_by.number": {
+          "kind": "text",
+          "missing": [
+            "one here, one not",
+            "two booked"
+          ]
+        },
+        "places[].pass_held": "flag",
+        "places[].person": "text",
+        "places[].state": "text",
+        "practitioner": "text",
+        "room": "text",
+        "service": "text",
+        "session_id": "text",
+        "starts_at": "text",
+        "state": "text"
+      },
+      "not_seen": [
+        "course_owed",
+        "course_owed[].booking_id",
+        "course_owed[].course",
+        "course_owed[].currency",
+        "course_owed[].member_id",
+        "course_owed[].open_minor",
+        "course_owed[].paid_by",
+        "course_owed[].paid_by.credited",
+        "course_owed[].paid_by.kind",
+        "course_owed[].paid_by.left",
+        "course_owed[].paid_by.number",
+        "course_owed[].pass_held",
+        "course_owed[].person",
+        "places[].course"
+      ]
+    },
+    "session_walk_in_v1": {
+      "cases": [
+        "somebody new"
+      ],
+      "paths": {
+        "(answer)": "object",
+        "booking_id": "text",
+        "checked_in_at": "text",
+        "replayed": "flag",
+        "state": "text"
+      },
+      "not_seen": [
+        "pending"
+      ]
+    }
+  }
+}
