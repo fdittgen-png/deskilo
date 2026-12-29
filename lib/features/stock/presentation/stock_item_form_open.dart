@@ -109,6 +109,9 @@ Future<void> Function(String itemId) _holderOf(BuildContext context, WidgetRef r
   if (context.mounted) await StockItemForms.openItem(context, ref, workspaceId: workspaceId, itemId: itemId);
 };
 
+/// Whether the business sells at the till.
+bool _tillOn(WidgetRef ref) => ref.read(enabledFeaturesSyncProvider).contains(WorkspaceFeature.counterReceipts);
+
 /// Says that the form could not be opened, and answers that nothing was saved.
 bool _notRead(BuildContext context) {
   if (context.mounted) AppSnack.error(context, context.l10n.stockReadFailed);
@@ -151,6 +154,8 @@ abstract final class StockItemForms {
             chargesVat: chargesVat,
             lastRate: lastRate,
             uses: uses,
+            example: uses.example,
+            tillOn: _tillOn(ref),
           ),
           onOpenItem: _holderOf(context, ref, workspaceId),
         );
@@ -216,6 +221,8 @@ abstract final class StockItemForms {
             mayServices: held.contains(WorkspacePermission.manageServices),
             mayStock: mayStock,
             uses: uses,
+            example: uses?.example,
+            tillOn: _tillOn(ref),
             at: at,
           ),
           start: start,

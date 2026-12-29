@@ -7,6 +7,7 @@ import '../application/stock_item_save.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_service_creator.dart';
 import '../domain/workspace_units.dart';
+import 'stock_item_example.dart' show ItemExampleAsk;
 import 'stock_item_form_at.dart';
 import 'stock_item_uses_draft.dart';
 
@@ -50,6 +51,8 @@ class StockItemFormSetup {
     this.mayServices = true,
     this.mayStock = true,
     this.uses,
+    this.example,
+    this.tillOn = false,
     this.at,
   });
 
@@ -79,6 +82,12 @@ class StockItemFormSetup {
 
   /// What the uses of the item need; null for a person who may not change the stock: only selling and buying is shown then.
   final StockItemUsesSetup? uses;
+
+  /// Works out what buying and selling the item does; null where no example is shown.
+  final ItemExampleAsk? example;
+
+  /// Whether the business sells at the till, which takes single pieces only.
+  final bool tillOn;
 
   /// The place the form opens at; null for its start.
   final StockItemFormPlace? at;

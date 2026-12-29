@@ -11,6 +11,7 @@ import 'package:deskilo/features/stock/domain/stock_reorder.dart';
 import 'package:deskilo/features/stock/domain/stock_service_creator.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/features/stock/domain/workspace_units.dart';
+import 'package:deskilo/features/stock/presentation/stock_item_example.dart' show ItemExampleAsk;
 import 'package:deskilo/features/stock/presentation/stock_item_form.dart';
 import 'package:deskilo/features/stock/presentation/stock_item_group_draft.dart';
 import 'package:deskilo/l10n/app_localizations_en.dart';
@@ -140,7 +141,7 @@ const _paramValues = <String, Object?>{
 };
 
 /// Opens the form: for a new item, or for [stored]. With [rates] the business charges VAT, unless [chargesVat] says it does not; [homes] are its places.
-Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, StockReorder? reorder, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
+Future<void> usesOpen(WidgetTester tester, UsesShop shop, {ItemExampleAsk? example, bool tillOn = false, Size size = const Size(390, 844), double text = 1, StockItemConfig? stored, bool lots = true, bool recipes = true, bool variantsFail = false, bool mayPrices = true, OneItemCompositions? made, List<StockVatChoice>? rates, bool? chargesVat, StockReorder? reorder, String? lastRate, List<StockPlaceConfig> homes = const [], String? home, List<StockVariant> sizes = const [usesSmall]}) async {
   final vat = StockFormRead<StockVatChoice>(() async => rates ?? const []);
   final places = StockFormRead<StockPlaceConfig>(() async => homes);
   await Future.wait([vat.read(), places.read()]);
@@ -176,7 +177,7 @@ Future<void> usesOpen(WidgetTester tester, UsesShop shop, {Size size = const Siz
             context,
             StockItemSave(reorder: ordered, services: shop, commands: shop, registry: shop, groups: shop, workspaceId: 'ws-1', compositions: compositionsOf, compositionRevision: made?.kept?.revision ?? 0, itemId: stored == null ? null : 'i-1', stored: values, config: stored),
             StockItemFormSetup(
-              vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', chargesVat: chargesVat ?? rates != null, lastRate: lastRate,
+              vat: vat, places: places, separator: '-', currency: 'EUR', unit: 'piece', example: example, tillOn: tillOn, chargesVat: chargesVat ?? rates != null, lastRate: lastRate,
               units: pickableUnits(const [...builtInUnits, _box], unitsOn: false),
               uses: StockItemUsesSetup(
                 container: ProviderScope.containerOf(context, listen: false), commands: shop, workspaceId: 'ws-1', lots: lots, components: recipes,

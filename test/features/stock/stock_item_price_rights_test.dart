@@ -5,6 +5,7 @@
 import 'package:deskilo/core/demo/data/demo_money.dart';
 import 'package:deskilo/features/money/domain/service_item.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart' show allServicesProvider, vatRatesProvider;
+import 'package:deskilo/features/stock/domain/item_example.dart';
 import 'package:deskilo/features/stock/domain/item_groups.dart';
 import 'package:deskilo/features/stock/domain/stock_config.dart';
 import 'package:deskilo/features/stock/domain/stock_reorder.dart';
@@ -29,6 +30,15 @@ import 'stock_items_fakes.dart';
 /// The stock settings of the wine, with one supplier's price that counts how often it is read.
 class _Priced extends FakeItemConfig {
   int read = 0;
+
+  /// The draft the example was asked for last.
+  Map<String, Object?>? asked;
+
+  @override
+  Future<ItemExample?> itemExample(String workspaceId, Map<String, Object?> draft) async {
+    asked = draft;
+    return const ItemExample(lines: [ItemExampleLine(arrives: false, quantity: '1', unit: 'piece', stock: '9', amountMinor: 700)]);
+  }
 
   @override
   Future<StockItemConfig?> item(String workspaceId, String itemId) async => FakeItemConfig.wine;
@@ -136,6 +146,19 @@ void main() {
     final config = await _open(tester, {WorkspacePermission.manageServices, WorkspacePermission.viewFinances});
     expect(config.read, 1);
     expect(usesKey('stock-item-price-from'), findsOneWidget);
+  });
+
+  testWidgets('the form its page opens shows the example, and sends the buying price only for whoever sees the finances', (tester) async {
+    for (final may in [true, false]) {
+      final config = await _open(tester, {WorkspacePermission.manageServices, if (may) WorkspacePermission.viewFinances});
+      await tester.pump(const Duration(milliseconds: 500));
+      await settleStock(tester);
+      expect(tester.widget<Text>(usesKey('stock-item-example-0')).data, contains('7.00'));
+      expect(config.asked, containsPair('item_id', 'i-Wine'));
+      expect(config.asked?['cost'], may ? {'minor': 400, 'num': 1, 'den': 1} : null);
+      expect(config.asked!.containsKey('cost'), may);
+      await tester.pumpWidget(const SizedBox());
+    }
   });
 
   testWidgets('the reorder point is read and shown only for whoever may change the stock', (tester) async {

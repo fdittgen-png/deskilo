@@ -3,7 +3,9 @@
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../core/data/released_call.dart';
 import '../../../core/data/server_names.dart';
+import '../domain/item_example.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
@@ -18,6 +20,17 @@ class SupabaseStockConfigCommands implements StockConfigCommands {
   SupabaseStockConfigCommands(this._client);
 
   final SupabaseClient _client;
+
+  @override
+  Future<ItemExample?> itemExample(String workspaceId, Map<String, Object?> draft) => StockRpc(_client).guard(
+    'the example of an item',
+    () => callOrReleased<ItemExample?>(
+      _client,
+      function: 'item_example_v1',
+      call: () async => ItemExample.fromJson(await _client.rpc<Object?>('item_example_v1', params: {'p_workspace_id': workspaceId, 'p_draft': draft})),
+      released: () async => null,
+    ),
+  );
 
   /// #4401 -- one call: the item with its units and its codes, through the foreign keys.
   @override

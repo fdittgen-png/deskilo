@@ -13,6 +13,7 @@ import '../../../core/ui/form_kit.dart';
 import '../../../l10n/app_localizations.dart';
 import '../application/stock_item_save.dart';
 import '../domain/item_composition.dart';
+import '../domain/item_example.dart';
 import '../domain/item_group_params.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_check.dart';
@@ -69,6 +70,9 @@ class StockItemUsesSetup {
 
   /// The groups items take values from; null where the business has none.
   final StockItemGroupSetup? group;
+
+  /// Works out what buying and selling the item of [draft] does; null on a server that cannot.
+  Future<ItemExample?> example(Map<String, Object?> draft) => commands.itemExample(workspaceId, draft);
 }
 
 /// The item whose uses are shown, as the form was opened with it: its id is empty while it is not made, [stored] is null then

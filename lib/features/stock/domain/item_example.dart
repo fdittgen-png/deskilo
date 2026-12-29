@@ -1,0 +1,110 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+//
+// What buying and selling an item will do to the stock and the money, worked out from the draft of its form before anything
+// is saved. The answer holds numbers and codes; the words are the form's.
+import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show JsonReader;
+
+/// One step of the example: goods that arrive, or one that is sold.
+class ItemExampleLine {
+  const ItemExampleLine({required this.arrives, required this.quantity, required this.unit, this.holds, this.stock, this.amountMinor, this.earnedMinor});
+
+  /// Whether the goods arrive; else one is sold.
+  final bool arrives;
+
+  /// How many, as an exact number.
+  final String quantity;
+
+  /// The code of the unit they come in.
+  final String unit;
+
+  /// How many of the counted unit one of [unit] holds; null where it is the counted unit itself.
+  final String? holds;
+
+  /// What is in stock afterwards; null where none is kept, or where more would leave than is there.
+  final String? stock;
+
+  /// What the customer pays; null for goods that arrive.
+  final int? amountMinor;
+
+  /// What is left of it before VAT after the buying price; null where that price is not known or not for this person.
+  final int? earnedMinor;
+
+  /// Reads a line of the answer.
+  static ItemExampleLine fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'item_example_v1.lines');
+    return ItemExampleLine(
+      arrives: r.string('kind') == 'arrives',
+      quantity: r.string('quantity'),
+      unit: r.string('unit'),
+      holds: r.stringOrNull('holds'),
+      stock: r.stringOrNull('stock'),
+      amountMinor: r.intOrNull('amount_minor'),
+      earnedMinor: r.intOrNull('earned_minor'),
+    );
+  }
+}
+
+/// Something worth a second look before saving; never a refusal.
+class ItemExampleHint {
+  const ItemExampleHint({required this.code, this.unit = '', this.amountMinor = 0, this.otherMinor = 0, this.num = 0, this.den = 1});
+
+  static const packDearer = 'pack_dearer';
+  static const underCost = 'under_cost';
+  static const remainder = 'remainder';
+  static const promotion = 'promotion';
+
+  /// Which hint it is; one this version does not know is not shown.
+  final String code;
+  final String unit;
+
+  /// The amount the hint is about, and the one it is compared with.
+  final int amountMinor;
+  final int otherMinor;
+
+  /// The factor that leaves a remainder.
+  final int num;
+  final int den;
+
+  /// Reads a hint of the answer.
+  static ItemExampleHint fromJson(Object? json) {
+    final r = JsonReader.of(json, context: 'item_example_v1.hints');
+    return ItemExampleHint(
+      code: r.string('code'),
+      unit: r.stringOrNull('unit') ?? '',
+      amountMinor: r.intOrNull('amount_minor') ?? 0,
+      otherMinor: r.intOrNull('other_minor') ?? 0,
+      num: r.intOrNull('num') ?? 0,
+      den: r.intOrNull('den') ?? 1,
+    );
+  }
+}
+
+/// What leaves the stock of another item when one is sold.
+typedef ItemExamplePart = ({String name, String quantity, String unit});
+
+/// The whole example.
+class ItemExample {
+  const ItemExample({this.lines = const [], this.hints = const [], this.parts = const [], this.unreadable = const []});
+
+  final List<ItemExampleLine> lines;
+  final List<ItemExampleHint> hints;
+  final List<ItemExamplePart> parts;
+
+  /// The fields of the draft that could not be read, by name; with one of them there are no lines.
+  final List<String> unreadable;
+
+  /// Reads the answer of the server; one of another shape throws and is never shown as an empty example.
+  static ItemExample fromJson(Object? json) {
+    if (json is! Map) throw const FormatException('item_example_v1 did not answer an object');
+    List<Object?> list(String key) => json[key] is List ? json[key] as List<Object?> : throw FormatException('item_example_v1 answered no list of $key');
+    return ItemExample(
+      lines: [for (final l in list('lines')) ItemExampleLine.fromJson(l)],
+      hints: [for (final h in list('hints')) ItemExampleHint.fromJson(h)],
+      parts: [
+        for (final p in list('parts'))
+          if (JsonReader.of(p, context: 'item_example_v1.parts') case final r) (name: r.string('name'), quantity: r.string('quantity'), unit: r.string('unit')),
+      ],
+      unreadable: [for (final f in list('unreadable')) '$f'],
+    );
+  }
+}

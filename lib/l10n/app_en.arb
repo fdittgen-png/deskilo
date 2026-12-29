@@ -92502,6 +92502,199 @@
   "@stockItemEditTags": {
     "description": "#4480 the page of one stock item: a section's worded action, which opens that section's editor"
   },
+  "stockItemExampleArrives": "{count, plural, =1{1 × {what} arrives} other{{count} × {what} arrive}}: {stock} in stock",
+  "@stockItemExampleArrives": {
+    "description": "The first line of the example: count of a unit or pack (what) arrive, and what is in stock then with its unit, as in: 2 × box of 12 arrive: 24 bottle in stock",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "what": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleEarned": "Earned before VAT: {amount}",
+  "@stockItemExampleEarned": {
+    "description": "Under a line about one sold: the price before VAT less the buying price; can be negative",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleEarnedNoVat": "Earned: {amount}",
+  "@stockItemExampleEarnedNoVat": {
+    "description": "Under a line about one sold in a business that charges no VAT: the price less the buying price; can be negative",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleFailed": "The example could not be worked out. You can save the item all the same.",
+  "@stockItemExampleFailed": {
+    "description": "Said in place of the example when it could not be worked out; a button to try again stands below"
+  },
+  "stockItemExampleFieldCost": "Buying price",
+  "@stockItemExampleFieldCost": {
+    "description": "What the example calls the buying price when it cannot be read"
+  },
+  "stockItemExampleFieldPack": "What a pack holds or costs",
+  "@stockItemExampleFieldPack": {
+    "description": "What the example calls a pack whose content, unit or price cannot be read"
+  },
+  "stockItemExampleFieldPart": "An item it is made of",
+  "@stockItemExampleFieldPart": {
+    "description": "What the example calls an item this one is made of, when its amount cannot be read"
+  },
+  "stockItemExampleFieldSize": "Price of a size or colour",
+  "@stockItemExampleFieldSize": {
+    "description": "What the example calls the price of a size or colour that cannot be read"
+  },
+  "stockItemExampleOneSize": "The example is for one size or colour, at its own price if it has one.",
+  "@stockItemExampleOneSize": {
+    "description": "Under the example of an item that comes in sizes or colours"
+  },
+  "stockItemExamplePack": "{unit} of {holds}",
+  "@stockItemExamplePack": {
+    "description": "A pack with what it holds, as in: box of 12. It stands inside the sentence about goods that arrive",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "holds": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExamplePackDearer": "1 × {unit} costs {amount}. Its pieces one by one cost {other}, which is less. You can save it all the same.",
+  "@stockItemExamplePackDearer": {
+    "description": "A hint: a pack costs more than the pieces in it bought one by one (other); saving is still possible",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleParts": "When one is sold, this leaves the stock:",
+  "@stockItemExampleParts": {
+    "description": "Above the list of the items that leave the stock when one of an item made of others is sold"
+  },
+  "stockItemExamplePromotion": "This item is on special offer today, and the example uses that price. You can save it all the same.",
+  "@stockItemExamplePromotion": {
+    "description": "A hint: the item has a special offer today and the example counts its price; saving is still possible"
+  },
+  "stockItemExampleRemainder": "1 × {unit} is {fraction} × {counted}, not a whole number: the stock can show long decimals. You can save it all the same.",
+  "@stockItemExampleRemainder": {
+    "description": "A hint: a pack holds no whole number of the counted unit, as in: 1 × carton is 1/3 of: roll; saving is still possible",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "fraction": {
+        "type": "String"
+      },
+      "counted": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleSold": "1 × {what} is sold: {stock} left, {amount}",
+  "@stockItemExampleSold": {
+    "description": "A line of the example: one unit or pack is sold, what is left in stock with its unit, and what the customer pays",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleSoldInvoice": "1 × {what} is sold on an invoice: {stock} left, {amount}",
+  "@stockItemExampleSoldInvoice": {
+    "description": "As the line about one sold, for a pack in a business with a till: the till sells single pieces only, a pack is sold on an invoice",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "stock": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleSoldInvoiceMoney": "1 × {what} is sold on an invoice: {amount}",
+  "@stockItemExampleSoldInvoiceMoney": {
+    "description": "As the line about one pack sold on an invoice, without a stock",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleSoldMoney": "1 × {what} is sold: {amount}",
+  "@stockItemExampleSoldMoney": {
+    "description": "A line of the example for something without a stock: one is sold and what the customer pays",
+    "placeholders": {
+      "what": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleTitle": "Example",
+  "@stockItemExampleTitle": {
+    "description": "The heading of the block in the form of an item that shows with an example what buying and selling it does"
+  },
+  "stockItemExampleUnderCost": "1 × {unit} brings in {amount} before VAT, but costs you {other}: you lose money on it. You can save it all the same.",
+  "@stockItemExampleUnderCost": {
+    "description": "A hint: what is left of the price before VAT (amount) is less than the buying price (other); saving is still possible",
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "other": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleUnreadable": "No example yet, because this cannot be read: {fields}",
+  "@stockItemExampleUnreadable": {
+    "description": "Said in place of the example while fields of the form hold something that is no number; fields names them",
+    "placeholders": {
+      "fields": {
+        "type": "String"
+      }
+    }
+  },
+  "stockItemExampleWaiting": "The example is being worked out again",
+  "@stockItemExampleWaiting": {
+    "description": "Read out for the small sign beside the heading of the example while a newer example is worked out"
+  },
   "stockItemFactBarcode": "Barcode",
   "@stockItemFactBarcode": {
     "description": "#4480 the page of one stock item: the label above one of its facts"

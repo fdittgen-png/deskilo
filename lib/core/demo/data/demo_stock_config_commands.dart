@@ -6,6 +6,7 @@
 // is refused, and a content that is not valid is refused with its field and
 // reason as the server does (the same local check). Nothing leaves the
 // process. Another Demo business keeps no stock, so it reads nothing.
+import 'package:deskilo/features/stock/domain/item_example.dart';
 import 'package:deskilo/features/stock/domain/stock_config_check.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
@@ -49,6 +50,12 @@ class DemoStockConfigCommands implements StockConfigCommands, SupplierTermsReade
 
   /// #4442 -- whether an item of the business has [code] as a packaging unit (a box of 6): a unit of measure cannot take it.
   bool packages(String businessId, String code) => _mine(businessId) && _items.values.any((i) => i.units.any((u) => u.unit == code));
+
+  /// Works out the example of an item from its draft; set by the space, which knows the groups and the rates too.
+  Future<ItemExample> Function(Map<String, Object?> draft)? exampleOf;
+
+  @override
+  Future<ItemExample?> itemExample(String workspaceId, Map<String, Object?> draft) async => exampleOf?.call(draft);
 
   /// Told the settings of an item each time they are saved: the business's catalogue holds the switches too.
   void Function(StockItemConfig saved)? onItemSaved;
