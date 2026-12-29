@@ -31583,7 +31583,7 @@
   "@featureWhenOffBookingPolicies": {
     "description": "what the feature bookingPolicies does when it is off, under \"When it is off\" and in the list of features"
   },
-  "featureWhenOffBusinessesOnOtherServers": "Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.",
+  "featureWhenOffBusinessesOnOtherServers": "Connections stay and can be paused or ended; new ones cannot be made. Orders cannot be sent over them any more, but one that is under way can still be answered or taken back on its page.",
   "@featureWhenOffBusinessesOnOtherServers": {
     "description": "what the feature businessesOnOtherServers does when it is off, under \"When it is off\" and in the list of features"
   },
@@ -56380,6 +56380,15 @@
     "description": "state with the supplier's reason",
     "placeholders": {
       "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderDeliverTo": "Deliver to: {address}",
+  "@otherOrderDeliverTo": {
+    "description": "on the sales order that came from another server: where the buyer wants the goods, in one line",
+    "placeholders": {
+      "address": {
         "type": "String"
       }
     }

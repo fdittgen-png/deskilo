@@ -5979,6 +5979,7 @@ const Set<String> uiKeys = {
   'remote-order-decline',
   'remote-order-decline-confirm',
   'remote-order-decline-reason',
+  'remote-order-delivery',
   'remote-order-draft-again',
   'remote-order-from',
   'remote-order-lines-open',

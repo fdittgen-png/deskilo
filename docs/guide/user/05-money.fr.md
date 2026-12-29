@@ -1467,6 +1467,7 @@ Il vous faut le droit **Émettre les factures et rapprocher les paiements**, et 
 
 **Bon à savoir**
 
+- **Où va la marchandise.** La commande indique **À livrer à** avec l'adresse de l'acheteur. Le brouillon ne la reprend pas de lui-même : saisissez-la si vous livrez.
 - **Vous confirmez ce qui a été commandé.** Le texte, la quantité et le prix restent tels que l’acheteur les a envoyés, sans remise et sans les frais que DesKilo ajoute sinon de lui-même. Si autre chose doit valoir, refusez et dites ce que vous pouvez proposer.
 - **Vendre tel qu'écrit** ne rattache la ligne à aucun de vos articles ; votre stock ne la compte donc pas.
 - **Reprise.** Si l’acheteur reprend la commande avant votre réponse, le brouillon disparaît de lui-même. Une fois que vous avez confirmé, aucun des deux côtés ne peut modifier la commande tant que la connexion dure.
@@ -1526,6 +1527,7 @@ Deux entreprises connectées sur des serveurs différents échangent des command
 - **Suspendue.** Rien ne passe, dans aucun sens. Une commande ou une réponse en route attend et part après **Reprendre**. Une nouvelle commande peut partir par e-mail entre-temps.
 - **Terminée.** Les commandes auxquelles personne n’avait répondu indiquent **À vérifier** des deux côtés. Les commandes confirmées restent telles quelles.
 - **L’autre serveur se tait.** Le message est renvoyé tout seul. Vous n’avez pas à envoyer la commande une deuxième fois.
+- **Désactivé.** Sans **undefined**, plus aucune commande ne part ni n'est reçue. Une commande en route peut encore recevoir sa réponse ou être reprise sur sa page.
 
 **Voir aussi:** [Commander à un fournisseur sur un autre serveur](help:user.money.customers.other-server.order) · [Répondre à une commande d’un autre serveur](help:user.money.customers.other-server.order-answer) · [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server)
 

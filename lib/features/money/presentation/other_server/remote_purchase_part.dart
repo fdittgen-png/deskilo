@@ -21,6 +21,7 @@ import '../../providers/agreed_articles_provider.dart' show agreedArticlesProvid
 import '../../providers/remote_link_providers.dart';
 import '../../providers/remote_order_providers.dart';
 import '../widgets/remember_agreed_articles.dart';
+import 'connect_business.dart' show otherServersOn;
 import 'remote_link_words.dart';
 import 'remote_order_words.dart';
 
@@ -108,7 +109,10 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
     final l10n = context.l10n;
     final read = ref.watch(remoteOrderProvider(_key)).settledRead;
     final linksRead = ref.watch(remoteLinksProvider(widget.workspaceId));
+    final on = otherServersOn(ref);
     if (read.error ?? linksRead.error case final error?) {
+      // without the function there is hardly ever such an order, and its page is not to speak of one
+      if (!on) return const SizedBox.shrink();
       return ReadFailureBanner(
         error: error,
         retryKey: const ValueKey('remote-order-retry'),
@@ -127,7 +131,7 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
     final sending = draft && (round == null || round.canSendAgain);
     final children = [
       if (round != null) ..._round(round, draft: draft),
-      if (sending && link != null) ..._way(link),
+      if (on && sending && link != null) ..._way(link),
       if (_problem case final problem?) RemoteLinkProblem(problem, key: const ValueKey('remote-order-problem')),
     ];
     if (children.isEmpty) return const SizedBox.shrink();
@@ -148,7 +152,7 @@ class _RemotePurchasePartState extends ConsumerState<RemotePurchasePart> {
     return [
       RemoteOrderStanding(order: round),
       if (round.canTakeBack) Text(l10n.otherOrderNotAccepted, key: const ValueKey('remote-order-not-accepted')),
-      if (draft && round.canSendAgain) Text(l10n.otherOrderDraftAgain, key: const ValueKey('remote-order-draft-again')),
+      if (draft && round.canSendAgain && otherServersOn(ref)) Text(l10n.otherOrderDraftAgain, key: const ValueKey('remote-order-draft-again')),
       if (round.state == RemoteOrderState.confirmed) RemoteOrderChoices(order: round),
       if (round.canTakeBack || (round.reason != null && !round.seen))
         RemoteOrderButtons([

@@ -252,12 +252,22 @@ void main() {
     }
   });
 
-  testWidgets('nothing of it with the function off, and nothing without the right to purchases', (tester) async {
-    for (final (on, right) in const [(false, true), (true, false)]) {
-      final buyer = await _Buyer.withRounds((id) => [_round(id, RemoteOrderState.declined, because: 'Sold out')]);
-      await buyer.pump(tester, on: on, right: right);
-      expect(find.byKey(const ValueKey('remote-purchase-part')), findsNothing);
-      await tester.pumpWidget(const SizedBox.shrink());
-    }
+  testWidgets('nothing of it without the right to purchases', (tester) async {
+    final buyer = await _Buyer.withRounds((id) => [_round(id, RemoteOrderState.declined, because: 'Sold out')]);
+    await buyer.pump(tester, right: false);
+    expect(find.byKey(const ValueKey('remote-purchase-part')), findsNothing);
+  });
+
+  testWidgets('with the function off nothing is sent, but an order under way is still taken back', (tester) async {
+    final idle = await _Buyer.withRounds();
+    await idle.pump(tester, on: false);
+    expect(find.byKey(const ValueKey('remote-purchase-part')), findsNothing);
+    await tester.pumpWidget(const SizedBox.shrink());
+    final buyer = await _Buyer.withRounds((id) => [_round(id, RemoteOrderState.received)]);
+    await buyer.pump(tester, on: false);
+    await _tap(tester, 'remote-order-back');
+    await _tap(tester, 'remote-order-back-confirm');
+    expect(buyer.server.orders.single.canTakeBack, isFalse);
+    expect(find.byKey(const ValueKey('remote-order-send')), findsNothing);
   });
 }

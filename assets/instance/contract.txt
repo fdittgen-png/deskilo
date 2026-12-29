@@ -7986,7 +7986,7 @@ routine public.remote_order_send_v1(p_purchase_order_id uuid, p_request_id uuid)
 routine public.remote_order_settled(o business_outbox, p_outcome text, p_answer jsonb) -> boolean | function | definer | volatile | exec:service_role | body:dc383e93c840
 routine public.remote_order_taken(l remote_business_links, p_body jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:50659b423e4b
 routine public.remote_order_terms(p_order purchase_orders) -> jsonb | function | definer | stable | exec:service_role | body:602dbe33246c
-routine public.remote_order_terms_ok(p_terms jsonb) -> boolean | function | invoker | stable | exec:service_role | body:0086a9c648bd
+routine public.remote_order_terms_ok(p_terms jsonb) -> boolean | function | invoker | stable | exec:service_role | body:087c7a427e7c
 routine public.remote_order_to_answer(p_sales_order_id uuid) -> remote_orders | function | definer | volatile | exec:service_role | body:90cb7472265d
 routine public.remote_order_unit_known(p_workspace_id uuid, p_item uuid, p_unit text) -> boolean | function | definer | stable | exec:service_role | body:1dc3e48eb78a
 routine public.remote_order_withdraw_v1(p_purchase_order_id uuid) -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:13810a79c18c

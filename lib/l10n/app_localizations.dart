@@ -36492,7 +36492,7 @@ abstract class AppLocalizations {
   /// what the feature businessesOnOtherServers does when it is off, under "When it is off" and in the list of features
   ///
   /// In en, this message translates to:
-  /// **'Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.'**
+  /// **'Connections stay and can be paused or ended; new ones cannot be made. Orders cannot be sent over them any more, but one that is under way can still be answered or taken back on its page.'**
   String get featureWhenOffBusinessesOnOtherServers;
 
   /// what the feature captureProtection does when it is off, under "When it is off" and in the list of features
@@ -64735,6 +64735,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Declined: {reason}'**
   String otherOrderDeclinedBecause(String reason);
+
+  /// on the sales order that came from another server: where the buyer wants the goods, in one line
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver to: {address}'**
+  String otherOrderDeliverTo(String address);
 
   /// why a line is marked
   ///

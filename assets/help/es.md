@@ -3981,6 +3981,7 @@ Necesita el derecho **Emitir facturas y conciliar pagos**, y tener activados **P
 
 **Conviene saber**
 
+- **Adónde va la mercancía.** El pedido dice **Entregar en** con la dirección del comprador. El borrador no la toma por sí solo: introdúzcala allí si hace la entrega.
 - **Usted confirma lo que se pidió.** El texto, la cantidad y el precio quedan como los envió el comprador, sin descuento y sin los cargos que DesKilo añade otras veces por sí solo. Si debe valer otra cosa, rechace y diga qué puede ofrecer.
 - **Vender como está escrito** no une la línea a ningún artículo suyo; por eso sus existencias no la cuentan.
 - **Retirado.** Si el comprador retira el pedido antes de que usted responda, el borrador desaparece solo. Una vez confirmado, ninguna de las dos partes puede cambiar el pedido mientras dure la conexión.
@@ -4038,6 +4039,7 @@ Dos empresas conectadas en servidores distintos intercambian pedidos, pero todav
 - **En pausa.** No pasa nada en ningún sentido. Un pedido o una respuesta que estaba en camino espera y sale después de **Reanudar**. Mientras tanto, un pedido nuevo puede ir por correo.
 - **Terminada.** Los pedidos que nadie había contestado dicen **Revisar** en las dos partes. Los pedidos confirmados se quedan como están.
 - **El otro servidor calla.** El mensaje se envía de nuevo solo. No hace falta que envíe el pedido por segunda vez.
+- **Desactivado.** Sin **undefined** ya no se envía ni se acepta ningún pedido. Un pedido en camino aún se puede responder o retirar en su página.
 
 **Véase también:** [Pedir a un proveedor en otro servidor](help:user.money.customers.other-server.order) · [Responder a un pedido de otro servidor](help:user.money.customers.other-server.order-answer) · [Conectarse con una empresa en otro servidor](help:user.money.customers.other-server)
 

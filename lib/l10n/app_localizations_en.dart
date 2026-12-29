@@ -23594,7 +23594,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get featureWhenOffBusinessesOnOtherServers =>
-      'Connections that exist stay as they are and can be paused or ended; only new ones cannot be made.';
+      'Connections stay and can be paused or ended; new ones cannot be made. Orders cannot be sent over them any more, but one that is under way can still be answered or taken back on its page.';
 
   @override
   String get featureWhenOffCaptureProtection =>
@@ -42162,6 +42162,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String otherOrderDeclinedBecause(String reason) {
     return 'Declined: $reason';
+  }
+
+  @override
+  String otherOrderDeliverTo(String address) {
+    return 'Deliver to: $address';
   }
 
   @override

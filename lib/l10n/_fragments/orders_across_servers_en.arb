@@ -190,6 +190,15 @@
       }
     }
   },
+  "otherOrderDeliverTo": "Deliver to: {address}",
+  "@otherOrderDeliverTo": {
+    "description": "on the sales order that came from another server: where the buyer wants the goods, in one line",
+    "placeholders": {
+      "address": {
+        "type": "String"
+      }
+    }
+  },
   "otherOrderLinesOpen": "{count, plural, one{One line needs your choice before you can confirm.} other{{count} lines need your choice before you can confirm.}}",
   "@otherOrderLinesOpen": {
     "description": "how many lines keep the order from being confirmed",

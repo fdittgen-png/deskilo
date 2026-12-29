@@ -4158,6 +4158,7 @@ You need the right **Issue invoices & match payments**, and **Sales orders** and
 
 **Good to know**
 
+- **Where the goods go.** The order says **Deliver to** with the address of the buyer's business. The draft does not take it over by itself: enter it there when you deliver.
 - **You confirm what was ordered.** Text, quantity and price stay as the buyer sent them, without a discount and without the charges DesKilo otherwise adds by itself. If something else is to apply, decline and say what you can offer.
 - **Sell it as written** ties the line to no item of yours, so your stock does not count it.
 - **Taken back.** If the buyer takes the order back before you answer, the draft goes away by itself. After you confirmed, neither side can change the order as long as the connection lasts.
@@ -4217,6 +4218,7 @@ Two connected businesses on different servers exchange orders, and not yet every
 - **Paused.** Nothing goes either way. An order or an answer that was under way waits and goes out after **Go on**. A new order can go by e-mail meanwhile.
 - **Ended.** Orders nobody had answered read **Please check** on both sides. Confirmed orders stay as they are.
 - **The other server is silent.** The message is sent again by itself. You do not need to send the order a second time.
+- **Switched off.** Without **undefined** no order is sent or taken any more. An order that is under way can still be answered or taken back on its page.
 
 **See also:** [Order from a supplier on another server](#order-from-a-supplier-on-another-server) · [Answer an order from another server](#answer-an-order-from-another-server) · [Connect with a business on another server](#connect-with-a-business-on-another-server)
 

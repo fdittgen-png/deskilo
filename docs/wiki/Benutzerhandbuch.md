@@ -4158,6 +4158,7 @@ Sie brauchen das Recht **Rechnungen ausstellen & Zahlungen zuordnen**, und unter
 
 **Gut zu wissen**
 
+- **Wohin die Ware geht.** Die Bestellung sagt **Liefern an** mit der Adresse des Käufers. Der Entwurf übernimmt sie nicht von selbst: Tragen Sie sie dort ein, wenn Sie liefern.
 - **Sie bestätigen, was bestellt wurde.** Text, Menge und Preis bleiben so, wie der Käufer sie gesendet hat, ohne Rabatt und ohne die Zuschläge, die DesKilo sonst von selbst ergänzt. Soll etwas anderes gelten, lehnen Sie ab und sagen, was Sie anbieten können.
 - **So verkaufen, wie es dasteht** verknüpft die Position mit keinem Ihrer Artikel; Ihr Lager zählt sie deshalb nicht.
 - **Zurückgenommen.** Nimmt der Käufer die Bestellung zurück, bevor Sie antworten, verschwindet der Entwurf von selbst. Haben Sie bestätigt, kann keine Seite die Bestellung mehr ändern, solange die Verbindung besteht.
@@ -4217,6 +4218,7 @@ Zwei verbundene Unternehmen auf verschiedenen Servern tauschen Bestellungen aus,
 - **Angehalten.** Es geht nichts hin und nichts her. Eine Bestellung oder Antwort, die unterwegs war, wartet und geht nach **Fortsetzen** hinaus. Eine neue Bestellung kann solange per E-Mail gehen.
 - **Beendet.** Bei Bestellungen, die noch niemand beantwortet hatte, steht auf beiden Seiten **Bitte prüfen**. Bestätigte Bestellungen bleiben, wie sie sind.
 - **Der andere Server schweigt.** Die Nachricht wird von selbst noch einmal gesendet. Sie müssen die Bestellung nicht ein zweites Mal senden.
+- **Ausgeschaltet.** Ohne **undefined** wird keine Bestellung mehr gesendet oder angenommen. Eine Bestellung, die unterwegs ist, lässt sich auf ihrer Seite noch beantworten oder zurücknehmen.
 
 **Siehe auch:** [Bei einem Lieferanten auf einem anderen Server bestellen](#bei-einem-lieferanten-auf-einem-anderen-server-bestellen) · [Eine Bestellung von einem anderen Server beantworten](#eine-bestellung-von-einem-anderen-server-beantworten) · [Mit einem Unternehmen auf einem anderen Server verbinden](#mit-einem-unternehmen-auf-einem-anderen-server-verbinden)
 

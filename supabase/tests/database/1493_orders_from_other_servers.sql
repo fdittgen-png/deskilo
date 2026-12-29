@@ -2,7 +2,7 @@
 -- An order from a customer on another server, seen from the supplier; the buyer's server is imitated. One draft for one order however
 -- often it is told, the lines a person has to choose, the confirmation of exactly the terms, the refusal, the way back. Rolled back.
 begin;
-select plan(62);
+select plan(65);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8492-%s', lpad(n::text, 12, '0'))::uuid
@@ -120,6 +120,9 @@ select is(pg_temp.place(100, 1, '[]') ->> 'outcome', 'malformed', 'an order with
 select is(pg_temp.place(100, 1, jsonb_build_array(pg_temp.line(1, 'ONE', '{"quantity": "-1"}'))) ->> 'outcome', 'malformed', 'a quantity below nothing');
 select is(pg_temp.place(100, 1, jsonb_build_array(pg_temp.line(1, 'ONE'), pg_temp.line(1, 'ONE'))) ->> 'outcome', 'malformed', 'one line twice');
 select is(pg_temp.place(100, 1, jsonb_build_array(pg_temp.line(1, 'ONE')), '{}', '{"fingerprint": "x"}') ->> 'outcome', 'malformed', 'a fingerprint of other terms');
+select is(pg_temp.place(100, 1, jsonb_build_array(pg_temp.line(1, 'ONE', '{"description": 7}'))) ->> 'outcome', 'malformed', 'a description that is no text');
+select is(pg_temp.place(100, 1, jsonb_build_array(pg_temp.line(1, 'ONE')), '{"delivery": "Lyon"}') ->> 'outcome', 'malformed', 'an address that is no address');
+select is(pg_temp.place(100, 1, jsonb_build_array(pg_temp.line(1, 'ONE')), '{"delivery": {"city": 7}}') ->> 'outcome', 'malformed', 'nor one with a part that is no text');
 select is(pg_temp.place(100, 1, (select jsonb_agg(pg_temp.line(n, 'ONE')) from generate_series(1, 101) n)) ->> 'outcome', 'too_many_lines', 'more than a hundred lines');
 select is(pg_temp.place(100, 1, jsonb_build_array(pg_temp.line(1, 'ONE')), '{"currency": "CHF"}'), '{"answer": {"currency": "EUR"}, "outcome": "currency_differs"}', 'another currency, with the one that is taken');
 do $do$ begin update public.workspaces set feature_flags = feature_flags || '{"salesOrders": false}' where id = pg_temp.v('ws')::uuid; end $do$;

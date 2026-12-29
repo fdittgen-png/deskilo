@@ -93,6 +93,16 @@ RemoteOrder recordingRemoteOrder(RemoteOrder order) => RemoteOrder(
         },
       ),
   ],
+  delivery: switch (order.delivery) {
+    final to? => (
+      name: recordingName(order.partyId, to.name),
+      street: recordingReference(to.street),
+      postalCode: recordingReference(to.postalCode),
+      city: recordingReference(to.city),
+      country: to.country,
+    ),
+    null => null,
+  },
   actedAt: order.actedAt,
   seen: order.seen,
 );

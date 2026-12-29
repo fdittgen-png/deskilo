@@ -15,6 +15,7 @@ import 'package:deskilo/features/money/presentation/screens/customer_order_scree
 import 'package:deskilo/features/money/providers/billing_customer_providers.dart';
 import 'package:deskilo/features/money/providers/customer_order_providers.dart';
 import 'package:deskilo/features/money/providers/money_providers.dart';
+import 'package:deskilo/features/money/providers/recorded_other_servers.dart';
 import 'package:deskilo/features/stock/domain/stock_config_commands.dart';
 import 'package:deskilo/features/stock/domain/stock_variants.dart';
 import 'package:deskilo/features/stock/providers/stock_providers.dart' show stockConfigCommandsProvider;
@@ -64,7 +65,8 @@ class _Stock extends Fake implements StockConfigCommands {
 FakeRemoteOrders _server({RemoteOrderState state = RemoteOrderState.open, int doubtful = 0, RemoteOrderCheck? reason}) =>
     FakeRemoteOrders(now: () => _now, orders: [
       RemoteOrder(id: 'r', side: RemoteSide.seller, state: state, sentAt: _now, documentId: 'order-1', business: 'Nordlicht',
-          fingerprint: 'f', reason: reason, lines: [
+          fingerprint: 'f', reason: reason,
+          delivery: (name: 'Nordlicht', street: 'Hafenweg 3', postalCode: '20457', city: 'Hamburg', country: 'DE'), lines: [
         const RemoteOrderLine(id: 'clear', description: 'Tea'),
         for (var i = 0; i < doubtful; i++)
           RemoteOrderLine(id: 'l$i', description: 'Apron for the kitchen $i', doubts: const [RemoteLineDoubt.variantMissing]),
@@ -224,11 +226,24 @@ void main() {
     expect(_by('remote-order-seen'), findsNothing);
   });
 
-  testWidgets('nothing of it with the function off, and nothing without the right to invoices', (tester) async {
-    for (final (on, right) in const [(false, true), (true, false)]) {
-      await _pump(tester, _server(), on: on, right: right);
-      expect(_by('remote-sale-part'), findsNothing);
-      await tester.pumpWidget(const SizedBox.shrink());
+  testWidgets('nothing of it without the right to invoices', (tester) async {
+    await _pump(tester, _server(), right: false);
+    expect(_by('remote-sale-part'), findsNothing);
+  });
+
+  testWidgets('with the function off an order that waits is still confirmed here', (tester) async {
+    final server = _server();
+    await _pump(tester, server, on: false);
+    await _tap(tester, 'remote-order-confirm');
+    expect(server.orders.single.state, RemoteOrderState.confirmed);
+  });
+
+  testWidgets('the supplier reads where the goods go, and a film shows none of it', (tester) async {
+    await _pump(tester, _server());
+    expect(tester.widget<Text>(_by('remote-order-delivery')).data, _l10n.otherOrderDeliverTo('Nordlicht, Hafenweg 3, 20457 Hamburg, Germany'));
+    final filmed = recordingRemoteOrder(_server().orders.single).delivery!;
+    for (final said in ['Nordlicht', 'Hafenweg 3', '20457', 'Hamburg']) {
+      expect('$filmed', isNot(contains(said)));
     }
   });
 

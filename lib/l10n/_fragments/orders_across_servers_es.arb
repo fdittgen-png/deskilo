@@ -34,6 +34,7 @@
   "otherOrderCheckMessage": "El otro servidor no pudo leer el mensaje. Pida a ambos operadores que comparen sus versiones y, mientras tanto, aclare el pedido con la otra empresa.",
   "otherOrderEmailUnderWay": "Puede que un correo de este pedido esté en camino. Diga primero si llegó.",
   "otherOrderFrom": "De {business}, recibido {time}",
+  "otherOrderDeliverTo": "Entregar en: {address}",
   "otherOrderLinesOpen": "{count, plural, one{Una línea necesita su elección antes de poder confirmar.} other{{count} líneas necesitan su elección antes de poder confirmar.}}",
   "otherOrderConfirm": "Confirmar el pedido",
   "otherOrderDecline": "Rechazar",

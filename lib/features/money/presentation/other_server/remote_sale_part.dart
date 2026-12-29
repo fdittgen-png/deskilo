@@ -27,6 +27,7 @@ import '../../domain/customer_order.dart';
 import '../../providers/remote_order_providers.dart';
 import '../orders/order_text.dart';
 import '../standalone/line_asks.dart';
+import 'connect_business.dart' show otherServersOn;
 import 'remote_line_sheet.dart';
 import 'remote_link_words.dart';
 import 'remote_order_words.dart';
@@ -140,6 +141,8 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
     final l10n = context.l10n;
     final read = ref.watch(remoteOrderProvider(_key)).settledRead;
     if (read.error case final error?) {
+      // without the function there is hardly ever such an order, and its page is not to speak of one
+      if (!otherServersOn(ref)) return const SizedBox.shrink();
       return ReadFailureBanner(
         error: error,
         retryKey: const ValueKey('remote-order-retry'),
@@ -161,6 +164,9 @@ class _RemoteSalePartState extends ConsumerState<RemoteSalePart> {
               key: const ValueKey('remote-order-from'),
               style: Theme.of(context).textTheme.titleSmall,
             ),
+            if (order.delivery case final to?)
+              if (remoteDeliveryText(context, to) case final said when said.isNotEmpty)
+                Text(l10n.otherOrderDeliverTo(said), key: const ValueKey('remote-order-delivery')),
             if (order.state == RemoteOrderState.open) ..._answer(order) else RemoteOrderStanding(order: order),
             if (order.state == RemoteOrderState.confirmed) RemoteOrderChoices(order: order),
             if (order.reason != null && !order.seen)

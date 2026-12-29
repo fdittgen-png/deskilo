@@ -4158,6 +4158,7 @@ Le serve il diritto **Emettere fatture e riconciliare pagamenti**, e **Ordini cl
 
 **Da sapere**
 
+- **Dove va la merce.** L'ordine indica **Consegnare a** con l'indirizzo dell'acquirente. La bozza non lo riprende da sola: lo inserisca lì se consegna.
 - **Lei conferma ciò che è stato ordinato.** Testo, quantità e prezzo restano come li ha inviati l’acquirente, senza sconto e senza i supplementi che DesKilo altrimenti aggiunge da solo. Se deve valere altro, rifiuti e dica che cosa può offrire.
 - **Vendi come scritto** non lega la riga a nessun Suo articolo; il Suo magazzino quindi non la conta.
 - **Ritirato.** Se l’acquirente ritira l’ordine prima della Sua risposta, la bozza scompare da sola. Dopo la conferma nessuna delle due parti può modificare l’ordine finché dura il collegamento.
@@ -4217,6 +4218,7 @@ Due aziende collegate su server diversi si scambiano ordini, ma non ancora tutto
 - **In pausa.** Non passa nulla, in nessuna direzione. Un ordine o una risposta in viaggio attende e parte dopo **Riprendi**. Nel frattempo un nuovo ordine può andare per e-mail.
 - **Terminato.** Gli ordini a cui nessuno aveva risposto dicono **Da controllare** da entrambe le parti. Gli ordini confermati restano come sono.
 - **L’altro server tace.** Il messaggio viene inviato di nuovo da solo. Non serve inviare l’ordine una seconda volta.
+- **Disattivato.** Senza **undefined** non parte né arriva più alcun ordine. A un ordine in corso si può ancora rispondere, o ritirarlo, nella sua pagina.
 
 **Vedere anche:** [Ordinare a un fornitore su un altro server](#ordinare-a-un-fornitore-su-un-altro-server) · [Rispondere a un ordine da un altro server](#rispondere-a-un-ordine-da-un-altro-server) · [Collegarsi a un’azienda su un altro server](#collegarsi-a-unazienda-su-un-altro-server)
 

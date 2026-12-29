@@ -34,6 +34,7 @@
   "otherOrderCheckMessage": "L'altro server non ha potuto leggere il messaggio. Chieda ai due gestori di confrontare le versioni e intanto chiarisca l'ordine con l'altra azienda.",
   "otherOrderEmailUnderWay": "Un'e-mail di questo ordine potrebbe essere in viaggio. Dica prima se è arrivata.",
   "otherOrderFrom": "Da {business}, ricevuto {time}",
+  "otherOrderDeliverTo": "Consegnare a: {address}",
   "otherOrderLinesOpen": "{count, plural, one{Una riga richiede la Sua scelta prima di poter confermare.} other{{count} righe richiedono la Sua scelta prima di poter confermare.}}",
   "otherOrderConfirm": "Conferma l'ordine",
   "otherOrderDecline": "Rifiuta",

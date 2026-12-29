@@ -96,6 +96,7 @@ FakeRemoteOrders _seed(DemoFixture fixture) {
         partyId: demoConnectedCustomerId,
         business: 'Atelier Lumi',
         fingerprint: 'demo-terms-lumi',
+        delivery: (name: 'Atelier Lumi', street: '4 rue des Tilleuls', postalCode: '34120', city: 'Pézenas', country: 'FR'),
         lines: [
           for (final line in asked.lines)
             RemoteOrderLine(

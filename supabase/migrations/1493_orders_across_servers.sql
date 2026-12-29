@@ -120,8 +120,12 @@ returns boolean language sql stable set search_path = '' as $fn$
     else coalesce(p_terms ->> 'currency', '') ~ '^[A-Z]{3}$' and coalesce(length(p_terms ->> 'reference'), 0) <= 200
      and pg_input_is_valid(coalesce(p_terms ->> 'wanted_on', '2000-01-01'), 'date')
      and jsonb_array_length(p_terms -> 'lines') > 0
+     and case coalesce(jsonb_typeof(p_terms -> 'delivery'), 'none') when 'none' then true
+           when 'object' then not exists (select 1 from jsonb_each(p_terms -> 'delivery') d where jsonb_typeof(d.value) <> 'string' or length(d.value #>> '{}') > 500)
+           else false end
      and (select count(distinct e ->> 'id') = count(*) and bool_and(coalesce(jsonb_typeof(e) = 'object'
              and pg_input_is_valid(coalesce(e ->> 'id', ''), 'uuid') and length(coalesce(e ->> 'description', '')) <= 500
+             and coalesce(jsonb_typeof(e -> 'description'), 'string') = 'string' and coalesce(jsonb_typeof(e -> 'article_code'), 'string') = 'string'
              and coalesce(e ->> 'quantity', '') ~ '^[0-9]{1,9}([.][0-9]{1,9})?$' and (e ->> 'quantity') ~ '[1-9]'
              and coalesce(e ->> 'unit_price_cents', '') ~ '^[0-9]{1,12}$'
              and length(coalesce(e ->> 'article_code', '')) <= 200 and length(coalesce(e ->> 'buyer_code', '')) <= 200

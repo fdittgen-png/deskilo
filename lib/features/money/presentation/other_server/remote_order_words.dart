@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/failure/app_failure.dart';
+import '../../../../core/i18n/country_names.dart';
 import '../../../../core/i18n/format_controller.dart';
 import '../../../../core/l10n/context_l10n.dart';
 import '../../../../core/state/settled_value.dart';
@@ -23,9 +24,17 @@ import '../screens/money_view_data.dart';
 import 'connect_business.dart' show otherServersOn;
 import 'remote_link_words.dart';
 
-/// Whether this person reads the orders with other servers of one side: the function is on, and they hold its [right].
-bool mayReadRemoteOrders(WidgetRef ref, String right) =>
-    otherServersOn(ref) && MoneyViewData.purchasePermissionNames(ref).contains(right);
+/// Where the goods go, in one line; empty when nothing of the address was sent.
+String remoteDeliveryText(BuildContext context, RemoteDelivery to) => [
+  to.name,
+  to.street,
+  [to.postalCode, to.city].where((part) => part.isNotEmpty).join(' '),
+  if (to.country.isNotEmpty) localizedCountryName(context.l10n, to.country),
+].where((part) => part.isNotEmpty).join(', ');
+
+/// Whether this person reads the orders with other servers of one side, by its [right]. The page of an order asks for no more:
+/// what is under way is answered or taken back there after the function was switched off as well.
+bool mayReadRemoteOrders(WidgetRef ref, String right) => MoneyViewData.purchasePermissionNames(ref).contains(right);
 
 /// Where [state] is, in two or three words.
 String _stateText(AppLocalizations l10n, RemoteOrderState state) => switch (state) {
@@ -78,7 +87,8 @@ StatusTone _toneOf(RemoteOrderState state) => switch (state) {
 
 /// The orders of [workspaceId] with other servers, for its list of orders; none without the function or the [right], and none
 /// while they are not read: a list says the state it knows, and the page of an order says a read that failed.
-List<RemoteOrder> remoteOrdersListed(WidgetRef ref, String workspaceId, String right) => mayReadRemoteOrders(ref, right)
+List<RemoteOrder> remoteOrdersListed(WidgetRef ref, String workspaceId, String right) =>
+    otherServersOn(ref) && mayReadRemoteOrders(ref, right)
     ? ref.watch(remoteOrdersProvider(workspaceId)).settled ?? const <RemoteOrder>[] // empty-ok: as above
     : const <RemoteOrder>[];
 

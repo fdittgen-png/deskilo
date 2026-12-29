@@ -116,6 +116,9 @@ class RemoteOrderLine {
   bool get open => doubts.isNotEmpty && choice == null;
 }
 
+/// Where the buyer wants the goods, as it was sent; every part may be empty.
+typedef RemoteDelivery = ({String name, String street, String postalCode, String city, String country});
+
 /// One order with a business on another server.
 @immutable
 class RemoteOrder {
@@ -131,6 +134,7 @@ class RemoteOrder {
     this.reason,
     this.declinedBecause = '',
     this.lines = const [],
+    this.delivery,
     this.actedAt,
     this.seen = false,
   });
@@ -141,6 +145,7 @@ class RemoteOrder {
     final side = r.string('side') == RemoteSide.buyer.name ? RemoteSide.buyer : RemoteSide.seller;
     final state = RemoteOrderState.of(r.string('state'));
     final answer = r.objectOrNull('answer');
+    final delivery = r.objectOrNull('terms')?.objectOrNull('delivery');
     // the supplier's own list says what is in doubt and what was chosen; the buyer has the choices in the answer
     final said = {
       for (final e in side == RemoteSide.seller ? r.listOrAbsent('lines') : answer?.listOrAbsent('lines') ?? const <Object?>[])
@@ -161,6 +166,15 @@ class RemoteOrder {
         for (final e in r.objectOrNull('terms')?.listOrAbsent('lines') ?? const <Object?>[])
           _line(JsonReader.of(e, context: 'remote_orders_v1'), said, side),
       ],
+      delivery: delivery == null
+          ? null
+          : (
+              name: delivery.stringOr('name'),
+              street: delivery.stringOr('street'),
+              postalCode: delivery.stringOr('postal_code'),
+              city: delivery.stringOr('city'),
+              country: delivery.stringOr('country'),
+            ),
       actedAt: r.dateTimeOrNull('acted_at'),
       seen: r.stringOrNull('seen_at') != null,
     );
@@ -208,6 +222,9 @@ class RemoteOrder {
   /// The supplier's reason for declining.
   final String declinedBecause;
   final List<RemoteOrderLine> lines;
+
+  /// Where the goods go; null when the buyer's server named no address.
+  final RemoteDelivery? delivery;
 
   /// When it came into its state, once something happened after it was sent.
   final DateTime? actedAt;
