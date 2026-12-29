@@ -288,6 +288,10 @@ class StockItemFormDraft {
         StockItemPart.settings => l10n.stockItemPartSettings,
         StockItemPart.saleUnit => l10n.stockItemPartSaleUnit,
         StockItemPart.home => l10n.stockItemPartHome,
+        StockItemPart.group => l10n.stockItemPartGroup,
+        StockItemPart.variants => l10n.stockItemPartVariants,
+        StockItemPart.components => l10n.stockItemPartComponents,
+        StockItemPart.onSale => l10n.stockItemPartOnSale,
       },
   ].join(', ');
 }

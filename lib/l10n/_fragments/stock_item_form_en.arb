@@ -74,6 +74,22 @@
     "description": "A part of an item, in the list of what was saved"
   },
   "stockItemPartHome": "home place",
+  "stockItemPartGroup": "group",
+  "@stockItemPartGroup": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartVariants": "sizes and colours",
+  "@stockItemPartVariants": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartComponents": "what it is made of",
+  "@stockItemPartComponents": {
+    "description": "A part of an item, in the list of what was saved"
+  },
+  "stockItemPartOnSale": "that it is for sale",
+  "@stockItemPartOnSale": {
+    "description": "A part of an item, in the list of what was saved"
+  },
   "@stockItemPartHome": {
     "description": "A part of an item, in the list of what was saved"
   },

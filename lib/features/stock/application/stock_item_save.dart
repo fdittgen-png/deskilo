@@ -7,14 +7,22 @@ import '../../../core/backend/write_may_be_saved.dart';
 import '../../../core/failure/item_column.dart';
 import '../../../core/ids/request_id.dart';
 import '../../../core/trace/guarded.dart';
+import '../domain/item_composition.dart';
+import '../domain/item_groups.dart';
 import '../domain/stock_config.dart';
 import '../domain/stock_config_commands.dart';
 import '../domain/stock_drafts.dart';
 import '../domain/stock_registry.dart';
 import '../domain/stock_service_creator.dart';
+import '../domain/stock_variants.dart';
+import 'stock_item_more.dart';
+
+export 'stock_item_more.dart';
 
 /// The parts an item is saved in, in the order they are sent.
-enum StockItemPart { item, service, settings, saleUnit, home }
+///
+/// An item with further parts goes on sale with [onSale], after everything else: nothing unfinished is ever sold.
+enum StockItemPart { item, group, service, variants, settings, saleUnit, home, components, onSale }
 
 /// What the form of an item holds, as it is saved.
 class StockItemValues {
@@ -29,6 +37,7 @@ class StockItemValues {
     this.saleUnit = '',
     this.sellable = true,
     this.purchasable = true,
+    this.more,
   });
 
   final String name;
@@ -56,15 +65,21 @@ class StockItemValues {
   /// Whether it is offered where something is bought.
   final bool purchasable;
 
+  /// The further parts of the item; null where the form does not show them, and then none of them is sent.
+  final StockItemMore? more;
+
+  /// Whether a new item is made in more than one command.
+  bool get _inParts => !(more?.isEmpty ?? true);
+
   /// What one command makes of a new item: everything but the description and the sale unit.
   NewStockItemDraft get draft => NewStockItemDraft(
     name: name,
-    priceCents: sellable ? priceCents : null,
+    priceCents: sellable ? priceCents : null, // named although the item is held back: it goes on sale at this price
     vatRateId: vatRateId,
     inventoryUnit: unit,
     barcode: barcode.isEmpty ? null : barcode,
     homeLocationId: home,
-    sellable: sellable,
+    sellable: sellable && !_inParts,
     purchasable: purchasable,
   );
 
@@ -80,6 +95,7 @@ class StockItemValues {
     purchasable: purchasable,
     saleUnit: saleUnit,
     home: home,
+    more: more,
   );
 
   /// Whether the service of the item (its name, price, rate or description) differs from [stored].
@@ -87,19 +103,48 @@ class StockItemValues {
       name != stored.name || priceCents != stored.priceCents || vatRateId != stored.vatRateId || description != stored.description;
 
   /// Whether the stock settings of the item differ from [stored].
-  bool _otherSettings(StockItemValues stored) =>
-      unit != stored.unit || barcode != stored.barcode || sellable != stored.sellable || purchasable != stored.purchasable;
+  bool _otherSettings(StockItemValues stored) => sellable != stored.sellable || _otherSettingsButSale(stored);
+
+  /// The same, whatever they say about the sale.
+  bool _otherSettingsButSale(StockItemValues stored) =>
+      unit != stored.unit ||
+      barcode != stored.barcode ||
+      purchasable != stored.purchasable ||
+      more != null && more!.settingsWords != (stored.more ?? const StockItemMore()).settingsWords;
 
   /// The parts in which this differs from [stored], in the order they are sent. The price goes before the settings, so
   /// that an item put on sale has its price first; one taken off sale is taken off first, whatever else changed with it.
-  /// A save that stops half way so never leaves an item on sale at a price nobody meant.
+  /// A save that stops half way so never leaves an item on sale at a price nobody meant. One with further parts to send
+  /// goes on sale after all of them.
   List<StockItemPart> changedFrom(StockItemValues stored) => [
     if (stored.sellable && !sellable) StockItemPart.settings,
+    if (_otherGroup(stored)) StockItemPart.group,
     if (_otherService(stored)) StockItemPart.service,
-    if (_otherSettings(stored) && (sellable || !stored.sellable)) StockItemPart.settings,
+    if (_otherVariants(stored)) StockItemPart.variants,
+    if (_saleLast(stored) ? _otherSettingsButSale(stored) : _otherSettings(stored) && (sellable || !stored.sellable)) StockItemPart.settings,
     if (saleUnit != stored.saleUnit) StockItemPart.saleUnit,
     if (home != stored.home) StockItemPart.home,
+    if (_otherComponents(stored)) StockItemPart.components,
+    if (_saleLast(stored)) StockItemPart.onSale,
   ];
+
+  /// Whether the item goes on sale by a part of its own, the last one: whenever its form carries further parts.
+  bool _saleLast(StockItemValues stored) => more != null && sellable && !stored.sellable;
+
+  /// Whether the item goes into another group, or out of its group.
+  bool _otherGroup(StockItemValues stored) => more != null && more!.groupId != stored.more?.groupId;
+
+  /// Whether a variant was added, changed or left out.
+  bool _otherVariants(StockItemValues stored) => more != null && more!.variantWords != (stored.more ?? const StockItemMore()).variantWords;
+
+  /// Whether what the item is made of differs.
+  bool _otherComponents(StockItemValues stored) => more != null && more!.componentWords != (stored.more ?? const StockItemMore()).componentWords;
+
+  /// These values, not on sale yet.
+  StockItemValues get _heldBack => StockItemValues(
+    name: name, priceCents: priceCents, vatRateId: vatRateId, unit: unit, barcode: barcode, home: home,
+    description: description, saleUnit: saleUnit, sellable: false, purchasable: purchasable, more: more,
+  );
 
   /// These values with [part] as [other] has it.
   StockItemValues _with(StockItemPart part, StockItemValues other) {
@@ -112,11 +157,25 @@ class StockItemValues {
       description: service.description,
       unit: settings.unit,
       barcode: settings.barcode,
-      sellable: settings.sellable,
+      sellable: part == StockItemPart.onSale ? other.sellable : settings.sellable,
       purchasable: settings.purchasable,
+      more: _moreWith(part, other.more),
       saleUnit: part == StockItemPart.saleUnit ? other.saleUnit : saleUnit,
       home: part == StockItemPart.home ? other.home : home,
     );
+  }
+
+  /// The further parts with the one [part] stored as [sent] has it.
+  StockItemMore? _moreWith(StockItemPart part, StockItemMore? sent) {
+    if (sent == null) return more;
+    final held = more ?? const StockItemMore();
+    return switch (part) {
+      StockItemPart.group => held.copyWith(group: (id: sent.groupId)),
+      StockItemPart.settings => held.copyWith(settings: sent),
+      StockItemPart.variants => held.copyWith(variants: sent.variants),
+      StockItemPart.components => held.copyWith(components: sent.components),
+      _ => more,
+    };
   }
 }
 
@@ -151,12 +210,27 @@ class StockItemSave {
     this.itemId,
     this._stored,
     this._config,
+    this.groups,
+    this.compositions,
+    this._compositionRevision = 0,
   });
 
   final StockServiceCreator services;
   final StockConfigCommands commands;
   final StockRegistry registry;
   final String workspaceId;
+
+  /// The item groups; null where the business has none, and then no form carries a group.
+  final ItemGroups? groups;
+
+  /// What items are made of; null where that is not used.
+  final ItemCompositions? compositions;
+
+  /// The revision of the components as they were read; 0 for none.
+  int _compositionRevision;
+
+  /// The variants as they were last sent, with the ids they had then: the same request has to say the same again.
+  ({String request, List<StockVariant> variants})? _sentVariants;
 
   /// The item; null until a new one is made.
   String? itemId;
@@ -194,9 +268,12 @@ class StockItemSave {
   Future<void> save(StockItemValues values) async {
     moved = null;
     if (itemId == null) await _make(values);
-    for (final part in values.changedFrom(_stored!)) {
+    // asked again after each part: a group writes some of the settings itself, and what it wrote is not sent once more
+    while (values.changedFrom(_stored!).firstOrNull case final part?) {
+      // held back until its last part, whatever else is sent before
+      final sending = part == StockItemPart.settings && values._saleLast(_stored!) ? values._heldBack : values;
       try {
-        await _send(part, values);
+        await _send(part, sending);
       } on StockConfigStale {
         _requests.remove(part);
         moved = await _readMoved();
@@ -206,9 +283,23 @@ class StockItemSave {
         _requests.remove(part);
         rethrow;
       }
-      _stored = _stored!._with(part, values);
+      _stored = _stored!._with(part, sending);
+      if (part == StockItemPart.group) await _afterGroup();
       if (!saved.contains(part)) saved.add(part);
     }
+  }
+
+  /// Reads what the group wrote into the item. Without an answer the settings of the form are simply sent.
+  Future<void> _afterGroup() async {
+    final config = await guardRead<StockItemConfig?>(
+      domain: 'stock',
+      message: 'the settings of an item were not read after its group changed',
+      read: () => commands.item(workspaceId, itemId!),
+      fallback: (_) => null,
+    );
+    if (config == null) return;
+    _config = config;
+    _stored = _withSettings(_stored!, config);
   }
 
   /// What somebody else made of the settings, read again and from now on what the item is changed from; null when they
@@ -240,6 +331,7 @@ class StockItemSave {
     saleUnit: config.ownSale?.unit ?? '',
     sellable: config.sellable,
     purchasable: config.purchasable,
+    more: values.more?.copyWith(settings: StockItemMore.of(config, barcode: itemBarcode(config))),
   );
 
   /// Makes the item. After an answer that got lost the first words are sent again under their own request, so nothing
@@ -266,8 +358,9 @@ class StockItemSave {
       unit: made.unit,
       barcode: made.barcode,
       home: made.home,
-      sellable: made.sellable,
+      sellable: made.draft.sellable,
       purchasable: made.purchasable,
+      more: made.more == null ? null : const StockItemMore(),
     );
     saved.add(StockItemPart.item);
   }
@@ -302,10 +395,33 @@ class StockItemSave {
           ),
           seen: (name: stored.name, priceCents: stored.priceCents, vatRateId: stored.vatRateId ?? '', description: stored.description),
         );
-      case StockItemPart.settings:
+      case StockItemPart.settings || StockItemPart.onSale:
         final config = await _settings(item);
-        await commands.saveItem(workspaceId, _changed(config, values), _request(part, (values.unit, values.barcode, values.sellable, values.purchasable)));
+        await commands.saveItem(workspaceId, _changed(config, values), _request(part, (values.unit, values.barcode, values.sellable, values.purchasable, values.more?.settingsWords)));
         _config = null; // its revision has moved: read again before the next command that names it
+      case StockItemPart.group:
+        final to = values.more!.groupId;
+        final config = await _settings(item);
+        await _port(groups).assign(workspaceId, requestId: _request(part, to), itemId: item, expectedRevision: config.revision, groupId: to);
+        _config = null;
+      case StockItemPart.variants:
+        final config = await _settings(item);
+        final request = _request(part, values.more!.variantWords);
+        final sent = _sentVariants;
+        final variants = sent != null && sent.request == request ? sent.variants : await _named(item, values.more!.variants);
+        _sentVariants = (request: request, variants: variants);
+        await commands.saveVariants(workspaceId, item, variants: variants, expectedRevision: config.revision, requestId: request);
+        _config = null;
+      case StockItemPart.components:
+        final parts = values.more!.components;
+        _compositionRevision = await _port(compositions).save(
+          workspaceId,
+          itemId: item,
+          variantId: null,
+          expectedRevision: _compositionRevision,
+          requestId: _request(part, values.more!.componentWords),
+          parts: parts,
+        );
       case StockItemPart.saleUnit:
         final config = await _settings(item);
         final unit = values.saleUnit;
@@ -322,13 +438,26 @@ class StockItemSave {
     }
   }
 
+  /// [port], which a form that carries its part was given.
+  T _port<T>(T? port) => port ?? (throw StateError('the form carries a part whose port it was not given'));
+
+  /// [variants] with the ids of those that are stored already, so that a later change does not make them a second time.
+  Future<List<StockVariant>> _named(String item, List<StockVariant> variants) async {
+    if (!variants.any((v) => v.id == null)) return variants;
+    final ids = {for (final v in await commands.variants(workspaceId, item)) variantKey(v): v.id};
+    return [
+      for (final v in variants)
+        v.id != null ? v : StockVariant(id: ids[variantKey(v)], values: v.values, priceCents: v.priceCents, active: v.active, label: v.label),
+    ];
+  }
+
   /// The item's stock settings, read once per revision.
   Future<StockItemConfig> _settings(String item) async =>
       _config ??= await commands.item(workspaceId, item) ?? (throw StateError('the settings of the item are not there'));
 
   /// [config] with the unit, the barcode and the two switches of [values]; every other setting, unit and code as it is stored.
   StockItemConfig _changed(StockItemConfig config, StockItemValues values) {
-    final held = itemBarcode(config);
+    final held = itemBarcode(config), more = values.more;
     return StockItemConfig(
       itemId: config.itemId,
       revision: config.revision,
@@ -336,13 +465,16 @@ class StockItemSave {
       purchasable: values.purchasable,
       sellable: values.sellable,
       inventoryUnit: values.unit,
-      tracking: config.tracking,
-      shelfLifeDays: config.shelfLifeDays,
-      units: config.units,
+      tracking: more?.tracking ?? config.tracking,
+      shelfLifeDays: more == null ? config.shelfLifeDays : more.shelfLifeDays,
+      units: more?.units ?? config.units,
       codes: [
-        for (final c in config.codes)
+        if (more != null) ...[
+          if (values.barcode.isNotEmpty) held == null ? StockCodeDraft(code: values.barcode, kind: 'own') : _code(values.barcode, held),
+          ...more.codes,
+        ] else for (final c in config.codes)
           if (!identical(c, held)) c else if (values.barcode.isNotEmpty) _code(values.barcode, held!),
-        if (held == null && values.barcode.isNotEmpty) StockCodeDraft(code: values.barcode, kind: 'own'),
+        if (more == null && held == null && values.barcode.isNotEmpty) StockCodeDraft(code: values.barcode, kind: 'own'),
       ],
     );
   }
