@@ -410,4 +410,4 @@ revoke execute on function public.item_example_parts(uuid, jsonb) from public, a
 revoke execute on function public.item_example_v1(uuid, jsonb) from public, anon;
 grant execute on function public.item_example_v1(uuid, jsonb) to authenticated;
 
-select public.set_deskilo_schema_version(1522);
+select public.set_deskilo_schema_version(1523);
