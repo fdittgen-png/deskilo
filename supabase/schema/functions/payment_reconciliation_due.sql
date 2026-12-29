@@ -7,14 +7,19 @@ CREATE OR REPLACE FUNCTION public.payment_reconciliation_due(p_workspace_id uuid
  SET search_path TO ''
 AS $function$
   select i.id, c.last_checked_at, i.created_at
-    from public.payment_intents i
+    from (select o.id from public.payment_intents o
+           where o.workspace_id = p_workspace_id and o.status = 'created'
+             and case when o.order_id like 'pending:%'
+                      then o.created_at < now() - public.payment_resend_window()
+                      else o.created_at < now() - public.payment_read_after(o.provider) end
+          union
+          select a.intent_id from public.payment_adjustments a
+            join public.payment_intents p on p.id = a.intent_id and p.status in ('captured', 'reversed')
+           where a.workspace_id = p_workspace_id and a.state = 'open'
+             and a.first_reported_at > now() - public.payment_adjustment_asked_for()) t
+    join public.payment_intents i on i.id = t.id
     left join public.payment_reconciliation_checks c on c.intent_id = i.id
-   where i.workspace_id = p_workspace_id
-     and i.status = 'created'
-     and public.payment_open_lifetime(i.provider) is not null
-     and case when i.order_id like 'pending:%'
-              then i.created_at < now() - public.payment_resend_window()
-              else i.created_at < now() - public.payment_read_after(i.provider) end
+   where public.payment_open_lifetime(i.provider) is not null
      and (c.last_checked_at is null
           or c.last_checked_at < now() - case
                when i.created_at > now() - public.payment_open_lifetime(i.provider)

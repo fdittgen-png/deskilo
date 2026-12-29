@@ -1,10 +1,10 @@
 -- SPDX-License-Identifier: AGPL-3.0-or-later
 -- utc-date-file: the assertions hold with the business's day one day ahead of and one day behind the database's (workspace_today forced to current_date +/- 1 on the dev project, #4384)
 -- #3905 (0757): a payment the provider reverses is recorded on its online
--- payment, once, and only when it was captured; a capture event of a reversed
+-- payment, and only when it was captured; each report is kept as a record; a capture event of a reversed
 -- payment credits nothing. Rolled back.
 begin;
-select plan(9);
+select plan(11);
 
 create function pg_temp.u(n int) returns uuid language sql as $$
   select ('00000000-0000-4000-8000-00003905' || lpad(n::text, 4, '0'))::uuid;
@@ -45,10 +45,16 @@ select set_config('t.at', (select reversed_at::text from public.payment_intents 
 select public.mark_payment_reversed('stripe', 'rev-captured', 'charge.refunded');
 select is(pg_temp.state('rev-captured') || ' ' || (select (reversed_at::text = current_setting('t.at'))::text
             from public.payment_intents where order_id = 'rev-captured'),
-  'reversed charge.dispute.created true', 'a second report changes nothing');
+  'reversed charge.dispute.created true', 'the first reason stays, and its day');
+select is((select string_agg(kind || ' ' || state, ', ' order by kind collate "C") from public.payment_adjustments a
+             join public.payment_intents i on i.id = a.intent_id where i.order_id = 'rev-captured'), 'dispute open, refund done',
+  'the second report is a record of its own');
 select is(public.mark_payment_reversed('stripe', 'rev-created', 'charge.refunded'), 'created',
   'a reversal reported before the capture answers "created", so the provider asks again');
 select is(pg_temp.state('rev-created'), 'created -', 'a payment that was not captured is never marked reversed');
+select is((select kind || ' ' || state from public.payment_adjustments a
+             join public.payment_intents i on i.id = a.intent_id where i.order_id = 'rev-created'), 'refund done',
+  'the report is kept all the same, and joins the payment when it arrives');
 
 select is((select count(*)::int from public.ledger_entries where workspace_id = pg_temp.u(101)), 1,
   'the capture credited the member once');

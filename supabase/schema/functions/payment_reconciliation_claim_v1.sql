@@ -20,6 +20,10 @@ begin
   select distinct i.workspace_id from public.payment_intents i
    where i.status = 'created' and not public.business_at_rest(i.workspace_id)
   on conflict do nothing;
+  insert into public.payment_reconciliation_state (workspace_id)
+  select distinct a.workspace_id from public.payment_adjustments a
+   where a.state = 'open' and not public.business_at_rest(a.workspace_id)
+  on conflict do nothing;
   select s.workspace_id into v_ws
     from public.payment_reconciliation_state s
    where (s.lease_until is null or s.lease_until < now())
@@ -48,6 +52,8 @@ begin
   select v_ws, v_token, coalesce(jsonb_agg(jsonb_build_object(
            'id', i.id, 'provider', i.provider, 'order_id', i.order_id,
            'amount_cents', i.amount_cents, 'currency', i.currency, 'reference', i.reference,
+           'capture_id', i.capture_id,
+           'ask', case when i.status = 'created' then 'payment' else 'adjustments' end,
            -- a PayPal order that answers not-found may be ended now ...
            'gone_may_end', i.provider = 'paypal' and i.created_at < now() - public.payment_paypal_gone_after(),
            -- ... if this job saw it created or approved under these credentials
