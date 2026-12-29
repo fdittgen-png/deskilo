@@ -186,14 +186,15 @@ abstract interface class StockReversals {
   /// What each movement allows to be reversed.
   Future<Map<String, StockReversible>> reversible(String workspaceId, List<String> movementIds);
 
-  /// Makes (or answers again) one logical return.
+  /// Makes (or answers again) one logical return, dated [occurredAt]; without it, now.
   Future<StockReturnResult> makeReturn(
     String workspaceId,
     String returnId,
     StockReturnKind kind,
     List<StockReturnLineDraft> lines,
-    String requestId,
-  );
+    String requestId, {
+    DateTime? occurredAt,
+  });
 
   /// The counts of the business, newest first.
   Future<List<StockCountRow>> counts(String workspaceId);

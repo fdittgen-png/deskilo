@@ -42,6 +42,7 @@ const helpAnchorIndex = <String>{
   MoneyHelpAnchor.moneyStandaloneInvoice,
   MoneyHelpAnchor.moneyStandalonePayment,
   MoneyHelpAnchor.moneyInvoiceCreditNote,
+  MoneyHelpAnchor.moneyInvoiceGoodsCancelled,
   MoneyHelpAnchor.moneyPayBack,
   MoneyHelpAnchor.moneyQuotes,
   MoneyHelpAnchor.moneyQuoteDeposit,

@@ -176,6 +176,7 @@
   "user.money.invoices.linked": "Envoyer une facture directement à une entreprise liée",
   "user.money.invoices.standalone": "Une facture client sans mois",
   "user.money.invoices.goods": "Des biens sur une facture",
+  "user.money.invoices.goods-cancelled": "La marchandise d'une facture annulée",
   "user.money.invoices.credit-note": "Avoirs",
   "user.money.invoices.pay-back": "Rembourser un avoir au client",
   "user.money.invoices.keep-credit": "Garder le montant en crédit",

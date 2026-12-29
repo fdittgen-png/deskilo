@@ -41,7 +41,7 @@ begin
   end if;
 
   if p_kind = 'invoice_void' then
-    v_res := public.request_invoice_void(p_invoice_id, coalesce(p_text, ''));
+    v_res := public.request_invoice_void(p_invoice_id, coalesce(p_text, ''), p_part);
   else
     v_res := public.request_refund(p_invoice_id, coalesce(p_text, ''), (p_part ->> 'amount_cents')::integer,
       (p_part ->> 'day')::date, p_part ->> 'way');

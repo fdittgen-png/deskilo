@@ -55,7 +55,13 @@ class DemoStandaloneIssue {
       for (final l in p['lines']! as List) invoiceLineFromSnapshot(l as Map),
     ];
     // #4433, #4436 -- the goods leave the store, and what each line took is frozen with the invoice
-    if (_b.goodsOnDelivery()) _b.onDelivery.add(id);
+    // goods the customer already has are not delivered once more: they come to the store and leave with this invoice
+    final again = _b.goodsAgain(draftId);
+    if (again != null) {
+      await again();
+    } else if (_b.goodsOnDelivery()) {
+      _b.onDelivery.add(id);
+    }
     final sold = _b.onDelivery.contains(id)
         ? const <DemoSoldLine>[]
         : demoSoldLines(d.draft.lines, _b.goods);

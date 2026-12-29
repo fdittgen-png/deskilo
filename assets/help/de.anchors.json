@@ -176,6 +176,7 @@
   "user.money.invoices.linked": "Eine Rechnung direkt an ein verknüpftes Unternehmen senden",
   "user.money.invoices.standalone": "Eine Kundenrechnung ohne Monat",
   "user.money.invoices.goods": "Waren auf einer Rechnung",
+  "user.money.invoices.goods-cancelled": "Ware einer stornierten Rechnung",
   "user.money.invoices.credit-note": "Gutschriften",
   "user.money.invoices.pay-back": "Eine Gutschrift zurückzahlen",
   "user.money.invoices.keep-credit": "Den Betrag als Guthaben behalten",
