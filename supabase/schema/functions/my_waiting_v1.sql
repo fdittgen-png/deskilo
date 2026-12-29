@@ -125,7 +125,10 @@ begin
               join public.remote_business_links l on l.workspace_id = me.workspace_id and (l.ended_at is null or exists (select 1 from public.remote_orders_waiting(l.link_id)))
               left join public.remote_link_handshakes h on h.link_id = l.link_id and h.inviting and l.active_at is not null
                    and h.generation > l.generation
-              cross join lateral (values (l.attention is not null and l.ended_at is null, l.attention_at),
+              cross join lateral (values (l.attention is not null and l.ended_at is null and l.moved_to is null, l.attention_at),
+                                         -- until this side has opened the new invitation
+                                         (l.moved_to is not null and l.ended_at is null and h.link_id is null and not exists (
+                                            select 1 from public.remote_link_handshakes n where n.link_id = l.link_id and not n.inviting), l.moved_said_at),
                                          (l.state = 'waiting_us' and public.is_admin_of(l.workspace_id), l.created_datetime),
                                          (h.link_id is not null and l.ended_at is null and public.is_admin_of(l.workspace_id), null)
                                  union all select true, r from public.remote_orders_waiting(l.link_id) r) w(waits, since)

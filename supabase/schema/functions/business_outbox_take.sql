@@ -10,6 +10,7 @@ declare
   o public.business_outbox;
   l public.remote_business_links;
   v_key text;
+  v_lets text;
 begin
   perform pg_advisory_xact_lock(hashtextextended('business_outbox_take', 0));
   -- a server the operator took off the list gets nothing; its messages wait
@@ -19,8 +20,10 @@ begin
      and (b.state = 'pending' or (b.state = 'sending' and b.lease_until < now()));
   select b.* into o from public.business_outbox b join public.remote_business_links k on k.link_id = b.link_id
    where b.next_attempt_at <= now() and (b.state = 'pending' or (b.state = 'sending' and b.lease_until < now()))
-     and (p_event_id is null or b.event_id = p_event_id) and not public.business_at_rest(b.workspace_id)
-     and (b.kind like 'link.%' or k.state = 'active')
+     and (p_event_id is null or b.event_id = p_event_id) and public.business_outbox_may_go(b.workspace_id, b.kind)
+     and (b.kind <> 'link.moved' or public.business_outbox_origin(b) = any (public.instance_linked_servers()))
+     -- a business that says it is elsewhere gets no order until both agreed again: they wait here
+     and (b.kind like 'link.%' or (k.state = 'active' and k.moved_to is null))
      -- a claim and an agreement go first; the rest in its order, once there are keys and the agreement has been answered
      and (b.kind in ('link.claim', 'link.agreed')
           or (k.out_secret_id is not null
@@ -33,9 +36,11 @@ begin
   if o.event_id is null then
     return null;
   end if;
+  v_lets := public.business_moved_lets(array[o.workspace_id]);
   update public.business_outbox set state = 'sending', attempts = attempts + 1, lease_token = gen_random_uuid(),
          lease_until = now() + make_interval(secs => p_lease_seconds)
    where event_id = o.event_id returning * into o;
+  perform set_config('deskilo.rest_lets', v_lets, true);
   select * into l from public.remote_business_links where link_id = o.link_id;
   if o.kind = 'link.claim' then
     -- only the ticket names the server that made it

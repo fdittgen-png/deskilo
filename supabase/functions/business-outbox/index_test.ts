@@ -180,3 +180,15 @@ Deno.test("an order for a business at rest on another server waits, and arrives 
   const again = outbox([message("order")]);
   assertEquals((await (await handle(post({}, asJob), deps(again.db, there))).json()).sent, { delivered: 1 });
 });
+
+Deno.test("the old server of a business that moved says where it is: the message waits, and the database hears the address", async () => {
+  const answer = { address: "https://new.example.org" };
+  const there = () => Promise.resolve(Response.json({ outcome: "moved", answer }, { status: 503 }));
+  const one = outbox([message("order")]);
+  assertEquals((await (await handle(post({}, asJob), deps(one.db, there))).json()).sent, { pending: 1 });
+  assertEquals(one.answers.order, { outcome: "moved", answer });
+  // a person who opens an invitation of that server reads the same as when it does not answer
+  const opened = personDb({ url: `${B}/functions/v1/business-inbox`, headers: {}, body: "{}", server: B });
+  const res = await handle(post({ action: "open", link: "x" }, asPerson), deps(one.db, there, opened));
+  assertEquals([res.status, (await res.json()).code], [409, "DKR08"]);
+});
