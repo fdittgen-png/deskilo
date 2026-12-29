@@ -14442,6 +14442,7 @@
   "instanceBlock": "Sperren",
   "instanceBlockerNoAdmin": "ein Datenbankadministrator",
   "instanceBlockersList": "Es fehlt noch: {blockers}",
+  "instanceBundleUnusable": "Diese Installation der App ist unvollständig: Die Datei, mit der sie einen Server einrichtet und prüft, gehört zu einer anderen Version. Installieren Sie die neueste Version der App und versuchen Sie es dann erneut.",
   "instanceBusinessesClosed": "Der Server ist geschlossen: Niemand kann hier einen Betrieb anlegen.",
   "instanceBusinessesFull": "Der Server ist voll: Niemand kann hier einen Betrieb anlegen.",
   "instanceBusinessesOf": "{businesses} von {limit, plural, one{{limit} Betrieb} other{{limit} Betrieben}}",

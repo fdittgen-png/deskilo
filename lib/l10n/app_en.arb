@@ -37781,6 +37781,10 @@
       }
     }
   },
+  "instanceBundleUnusable": "This installation of the app is incomplete: the file it sets up and checks a server with belongs to another version. Install the newest version of the app, then try again.",
+  "@instanceBundleUnusable": {
+    "description": "Shown when a server is set up or checked and the file inside the app belongs to another version of the app"
+  },
   "instanceBusinessesClosed": "The server is closed: nobody can create a business here.",
   "@instanceBusinessesClosed": {
     "description": "Diagnostics page: the operator closed the server to new businesses"
