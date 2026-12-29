@@ -45,9 +45,11 @@ def read_back(talk, rows):
 
 
 def tied(talk, rule, rooms):
-    """Asks of the written rows what out asks before it copies: a business tied to an organisation or to another business does not come."""
+    """Asks of the written rows what out asks before it copies: a business tied to an organisation does not come. A row it shares with
+    another business stays on the old server, so none may be here."""
+    ties = rule.stops + [[table, condition, f'{table}: a row here ties it to another business'] for table, condition in rule.shared]
     asked = ' union all '.join(f"select {n} as n, {literal(said)} as said where exists (select 1 from public.{quoted(table)} where "
-                               f"{condition.replace(':businesses', rooms)})" for n, (table, condition, said) in enumerate(rule.stops))
+                               f"{condition.replace(':businesses', rooms)})" for n, (table, condition, said) in enumerate(ties))
     return talk.ask(f'select s.said from ({asked}) s order by s.n;')
 
 

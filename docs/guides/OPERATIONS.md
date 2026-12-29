@@ -163,8 +163,8 @@ python3 -B scripts/business_move.py clear <number of the move> --folder ~/moves/
 python3 -B scripts/business_move.py clear-files ~/moves/house                       # only after an in that never ended
 ```
 
-- `out` changes nothing. A business that belongs to an organisation or is linked with another one on the same server is
-  refused, with the reason. A text that holds a stored key is named, and no copy is made.
+- `out` changes nothing. A business that belongs to an organisation, or that has something open with another one on the same
+  server, is refused, with the reason (see "Before the rest: what is open with a neighbour"). A text that holds a stored key is named, and no copy is made.
 - **The files need all three values of one server**: change all three when you go from the old server to the new one. The script
   stops when the storage and the database are not the same server. Without the address and the key `out` copies the rows only and
   says that the files are missing, and `in` says it again. A picture that a group has stays with the person who put it there.
@@ -268,6 +268,21 @@ Every step of the tool asks for a **pass**. Take it on the server you are workin
 | | Operator, new server | **Make a backup of the new server now.** If it is lost after step 6, only this backup brings the business back | nobody |
 | 6 | Operator, old server | `business_move.py release '<receipt>'` lets the business go, for good, and shows the release | nobody |
 | 7 | Operator, new server | `business_move.py start <place>` asks for the release. The business works, and its jobs go on from the last day they did | the new server |
+
+**Before the rest: what is open with a neighbour.** Run `out` once without `--last` before step 3: while the business rests, nobody can
+finish anything. With another business of the same server, four things stop the copy. Each is one line, with the numbers of the
+documents of both businesses and the id of the other one:
+
+| The line says | What the two do |
+|---|---|
+| an order is proposed and not answered | The one asked accepts or refuses it |
+| an order is not finished | The buyer books in what came, closes the rest or cancels; the seller invoices the order, closes its rest or cancels it. Or one of them ends the link: each then goes on with its own document alone |
+| goods are on their way and not booked in | The buyer books them in, or closes the rest of its order; ending the link does not settle this |
+| the link with the business ... is still open | One of the two ends it, last of all, for the supplier and for the customer |
+
+What is finished stops nothing. The business takes its own orders, invoices, goods movements and payments along, whole. What the two
+shared (the link, the linked order, what was said of a delivery) stays on the old server with the one that stays, which reads it as
+before. An invoice that came over the link keeps the number it has at the seller, but nothing there can be opened from the new server.
 
 - **After step 6** each member who opens the business on the old server first reads where it is now, and gets one push that says it has
   moved, without its name; its public card, its free places and its dates in the calendar feeds are no longer shown there.
