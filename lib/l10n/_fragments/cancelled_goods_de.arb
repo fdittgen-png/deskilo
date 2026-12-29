@@ -81,5 +81,31 @@
   "stockReversalCondition": "Zustand der Ware (optional)",
   "@stockReversalCondition": {
     "description": "Goods of a cancelled invoice: stockReversalCondition"
+  },
+  "stockReversalDay": "Tag der Rückgabe",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Wählen Sie einen Tag vom {first} bis heute: Die Ware ging am {first} hinaus.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgain": "Die Ware der stornierten Rechnung {number} ist wieder beim Kunden.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Liste zeigen",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
   }
 }

@@ -39787,6 +39787,18 @@ abstract class AppLocalizations {
   /// **'These goods are no longer with the customer. The list is read again.'**
   String get goodsNotOut;
 
+  /// Goods of a cancelled invoice: goodsOutAgain
+  ///
+  /// In en, this message translates to:
+  /// **'The goods of cancelled invoice {number} are with the customer again.'**
+  String goodsOutAgain(String number);
+
+  /// Goods of a cancelled invoice: goodsOutAgainShow
+  ///
+  /// In en, this message translates to:
+  /// **'Show the list'**
+  String get goodsOutAgainShow;
+
   /// Button: record a paper
   ///
   /// In en, this message translates to:
@@ -108021,6 +108033,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Return from the customer'**
   String get stockReversalCustomerTitle;
+
+  /// Goods of a cancelled invoice: stockReversalDay
+  ///
+  /// In en, this message translates to:
+  /// **'Day the goods came back'**
+  String get stockReversalDay;
+
+  /// Goods of a cancelled invoice: stockReversalDayRange
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a day from {first} to today: the goods left on {first}.'**
+  String stockReversalDayRange(String first);
 
   /// #4172 stock returns and counts screens
   ///

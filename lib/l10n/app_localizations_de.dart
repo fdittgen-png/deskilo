@@ -26112,6 +26112,14 @@ class AppLocalizationsDe extends AppLocalizations {
       'Diese Ware ist nicht mehr beim Kunden. Die Liste wird neu gelesen.';
 
   @override
+  String goodsOutAgain(String number) {
+    return 'Die Ware der stornierten Rechnung $number ist wieder beim Kunden.';
+  }
+
+  @override
+  String get goodsOutAgainShow => 'Liste zeigen';
+
+  @override
   String get goodsProofAdd => 'Papier hinzufügen';
 
   @override
@@ -71439,6 +71447,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get stockReversalCustomerTitle => 'Rückgabe vom Kunden';
+
+  @override
+  String get stockReversalDay => 'Tag der Rückgabe';
+
+  @override
+  String stockReversalDayRange(String first) {
+    return 'Wählen Sie einen Tag vom $first bis heute: Die Ware ging am $first hinaus.';
+  }
 
   @override
   String stockReversalEntry(String kind, String quantity, String unit) {

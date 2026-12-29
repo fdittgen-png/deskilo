@@ -34664,6 +34664,19 @@
   "@goodsNotOut": {
     "description": "Goods of a cancelled invoice: goodsNotOut"
   },
+  "goodsOutAgain": "The goods of cancelled invoice {number} are with the customer again.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Show the list",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
+  },
   "goodsProofAdd": "Add a paper",
   "@goodsProofAdd": {
     "description": "Button: record a paper"
@@ -92705,6 +92718,19 @@
   "stockReversalCustomerTitle": "Return from the customer",
   "@stockReversalCustomerTitle": {
     "description": "#4172 stock returns and counts screens"
+  },
+  "stockReversalDay": "Day the goods came back",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Choose a day from {first} to today: the goods left on {first}.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
   },
   "stockReversalEntry": "{kind}: {quantity} {unit}",
   "@stockReversalEntry": {

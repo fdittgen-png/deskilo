@@ -13554,6 +13554,19 @@
   "@goodsNotOut": {
     "description": "Goods of a cancelled invoice: goodsNotOut"
   },
+  "goodsOutAgain": "Die Ware der stornierten Rechnung {number} ist wieder beim Kunden.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Liste zeigen",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
+  },
   "goodsProofAdd": "Papier hinzufügen",
   "goodsProofBy": "Bis {day} nötig",
   "goodsProofClosed": "Diese Rechnung ist storniert oder vollständig gutgeschrieben. Es sind keine Papiere nötig.",
@@ -35740,6 +35753,19 @@
   "stockReversalCorrectionTitle": "Eine Bewegung korrigieren",
   "stockReversalCustomerOpen": "Rückgabe vom Kunden",
   "stockReversalCustomerTitle": "Rückgabe vom Kunden",
+  "stockReversalDay": "Tag der Rückgabe",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Wählen Sie einen Tag vom {first} bis heute: Die Ware ging am {first} hinaus.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
+  },
   "stockReversalEntry": "{kind}: {quantity} {unit}",
   "stockReversalFully": "Diese Bewegung ist vollständig rückgängig gemacht.",
   "stockReversalKindCorrection": "Korrigiert",

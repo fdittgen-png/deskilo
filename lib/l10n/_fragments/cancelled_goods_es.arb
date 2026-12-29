@@ -81,5 +81,31 @@
   "stockReversalCondition": "Estado de la mercancía (opcional)",
   "@stockReversalCondition": {
     "description": "Goods of a cancelled invoice: stockReversalCondition"
+  },
+  "stockReversalDay": "Día de la devolución",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Elija un día entre el {first} y hoy: la mercancía salió el {first}.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgain": "La mercancía de la factura anulada {number} está de nuevo con el cliente.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Ver la lista",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
   }
 }

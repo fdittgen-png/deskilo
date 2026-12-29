@@ -7,6 +7,7 @@ import 'dart:async' show unawaited;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/data/server_error.dart' show serverErrorDetails;
 import '../../../core/i18n/app_format.dart';
 import '../../../core/i18n/format_controller.dart';
 import '../../../core/l10n/context_l10n.dart';
@@ -15,6 +16,7 @@ import '../../../core/realtime/saved_to.dart';
 import '../../../core/theme/app_spacing.dart';
 import '../../../core/trace/guarded.dart';
 import '../../../core/trace/refusal_text.dart';
+import '../../../core/ui/app_snack.dart';
 import '../../../core/ui/async_read_body.dart' show ReadFailureBanner;
 import '../domain/goods_with_customer.dart';
 import '../providers/goods_with_customer_providers.dart';
@@ -123,24 +125,28 @@ class _GoodsWithCustomerSectionState extends ConsumerState<GoodsWithCustomerSect
 
   /// Reads again what a change of these goods shows: this list, the stock, the invoices and the deliveries.
   void _readAgain() {
-    ref.invalidate(goodsWithCustomerProvider);
     unawaited(savedTo(ref, const ['invoices', 'stock_movements', 'goods_deliveries']));
   }
+
+  /// Why the goods could not be drafted again: only the server knows that they are gone, anything else has its usual words.
+  String _refused(Object error) => (serverErrorDetails(error) ?? '').contains('goods_not_out')
+      ? context.l10n.goodsNotOut
+      : guardedFailureText(context.l10n, error, otherwise: context.l10n.workspaceGenericError);
 
   /// Makes the draft that invoices the goods of [g]'s invoice again and opens it.
   Future<void> _invoiceAgain(GoodsWithCustomer g) async {
     setState(() => _drafting = true);
     Map<String, Object?>? draft;
-    await runGuarded(
-      context,
+    final refused = await guardSave(
       domain: 'money',
       message: 'the goods could not be drafted again',
-      errorText: context.l10n.goodsNotOut,
+      problem: (e) => mounted ? _refused(e) : '',
       action: () async =>
           draft = await ref.read(goodsWithCustomerPortProvider).draftAgain(widget.workspaceId, g.invoiceId),
     );
     if (!mounted) return;
     setState(() => _drafting = false);
+    if (refused != null) AppSnack.error(context, refused);
     if (draft case final made?) await goodsAgainDraftPage.open<void>(context, made);
     if (mounted) _readAgain();
   }

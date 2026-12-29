@@ -81,5 +81,31 @@
   "stockReversalCondition": "Condition of the goods (optional)",
   "@stockReversalCondition": {
     "description": "Goods of a cancelled invoice: stockReversalCondition"
+  },
+  "stockReversalDay": "Day the goods came back",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Choose a day from {first} to today: the goods left on {first}.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgain": "The goods of cancelled invoice {number} are with the customer again.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Show the list",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
   }
 }

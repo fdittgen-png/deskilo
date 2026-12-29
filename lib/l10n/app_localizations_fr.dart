@@ -26131,6 +26131,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Cette marchandise n’est plus chez le client. La liste est relue.';
 
   @override
+  String goodsOutAgain(String number) {
+    return 'La marchandise de la facture annulée $number est de nouveau chez le client.';
+  }
+
+  @override
+  String get goodsOutAgainShow => 'Voir la liste';
+
+  @override
   String get goodsProofAdd => 'Ajouter un document';
 
   @override
@@ -71548,6 +71556,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get stockReversalCustomerTitle => 'Retour du client';
+
+  @override
+  String get stockReversalDay => 'Jour du retour';
+
+  @override
+  String stockReversalDayRange(String first) {
+    return 'Choisissez un jour du $first à aujourd’hui : la marchandise est partie le $first.';
+  }
 
   @override
   String stockReversalEntry(String kind, String quantity, String unit) {

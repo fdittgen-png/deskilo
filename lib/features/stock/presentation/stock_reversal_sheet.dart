@@ -30,6 +30,7 @@ import '../domain/stock_reversals.dart';
 import '../domain/stock_sites.dart';
 import '../domain/stock_vocabularies.dart';
 import 'stock_config_text.dart';
+import 'stock_day.dart';
 import 'stock_move_sheets.dart' show StockPickField;
 import 'stock_place_text.dart';
 import 'stock_quantity_field.dart';
@@ -52,6 +53,7 @@ Future<bool> showStockReversalSheet(
   required StockReversible allows,
   required StockReturnKind kind,
   required List<StockPlaceConfig> places,
+  required StockReturnDays days,
 }) {
   final l10n = context.l10n;
   final draft = _ReversalDraft(
@@ -59,6 +61,7 @@ Future<bool> showStockReversalSheet(
     allows: allows,
     kind: kind,
     places: stockRealPlaces(places),
+    days: days,
     format: appFormatOf(context),
   );
   return showAppFormSheet(
@@ -85,8 +88,10 @@ class _ReversalDraft {
     required this.allows,
     required this.kind,
     required this.places,
+    required this.days,
     required this.format,
-  }) : fields = FormControllers({'quantity': format.quantity(allows.remaining, grouped: false), 'note': ''});
+  }) : day = days.today,
+       fields = FormControllers({'quantity': format.quantity(allows.remaining, grouped: false), 'note': ''});
 
   /// The question whether the goods are sent again, as the form's problems name it.
   static const _answer = 'again';
@@ -95,6 +100,16 @@ class _ReversalDraft {
   final StockReversible allows;
   final StockReturnKind kind;
   final List<StockPlaceConfig> places;
+
+  /// The days the goods can have come back on.
+  final StockReturnDays days;
+
+  /// The day the customer's goods came back: today until another is chosen; null while none can be read.
+  DateTime? day;
+
+  /// Why the typed day cannot be read or is not among [days].
+  DateInputProblem? dayProblem;
+
   /// The member's format: what the quantity field is written and read in.
   final AppFormat format;
   String get locale => format.locale;
@@ -144,12 +159,19 @@ class _ReversalDraft {
     final q = quantity;
     return {
       if (needsPlace && place == null) 'place': l10n.stockRequiredPlace,
+      if (day == null) 'day': _dayText(l10n),
       if (q == null || q <= ExactQuantity.zero) 'quantity': stockRefusalText(l10n, StockRefusal.quantityInvalid),
       if (q != null && q > allows.remaining) 'quantity': l10n.stockReversalMoreThanRemains(format.shownQuantity(allows.remaining), _unit(l10n)),
       if (asksAgain && again == null) _answer: l10n.stockReversalAgainMissing,
       if (tooMuchAgain) _answer: _acceptedText(l10n, allows.againMost!),
     };
   }
+
+  /// What is wrong with the day that was typed.
+  String _dayText(AppLocalizations l10n) => switch (dayProblem) {
+    DateInputProblem.outOfRange || null => l10n.stockReversalDayRange(format.date(days.first)),
+    final problem => dateInputProblemText(l10n, problem),
+  };
 
   Future<String?> submit(AppLocalizations l10n, StockReversals reversals, String workspaceId) async {
     return guardSave(
@@ -172,6 +194,7 @@ class _ReversalDraft {
             ),
           ],
           requestId,
+          occurredAt: kind == StockReturnKind.customer ? days.at(day!) : null,
         );
       },
       problem: (e) => _againRefusal(l10n, e) ?? stockProblemText(l10n, e),
@@ -274,6 +297,23 @@ class _ReversalDraft {
           options: options,
           onPicked: (v) {
             place = v;
+            refresh();
+          },
+        ),
+        const FormGap(),
+      ],
+      if (kind == StockReturnKind.customer) ...[
+        AppDateField(
+          key: const ValueKey('stock-reversal-day'),
+          fieldKey: 'day',
+          label: l10n.stockReversalDay,
+          value: day,
+          first: days.first,
+          last: days.today,
+          isRequired: true,
+          onChanged: (read) {
+            day = read.date;
+            dayProblem = read.problem;
             refresh();
           },
         ),

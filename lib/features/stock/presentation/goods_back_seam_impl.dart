@@ -13,6 +13,7 @@ import '../../workspace/providers/workspace_providers.dart';
 import '../domain/stock_page.dart';
 import '../domain/stock_reversals.dart';
 import '../providers/stock_providers.dart';
+import 'stock_day.dart';
 import 'stock_reversal_sheet.dart';
 import 'stock_sheet_opener.dart';
 
@@ -60,6 +61,7 @@ class StockGoodsBackSeam implements GoodsBackSeam {
         allows: chosen.allows,
         kind: StockReturnKind.customer,
         places: choices.places,
+        days: StockReturnDays.since(ref, chosen.row.occurredAt),
       ),
       reads: [
         stockReversibleProvider((workspaceId: workspaceId, movementId: chosen.row.id)),

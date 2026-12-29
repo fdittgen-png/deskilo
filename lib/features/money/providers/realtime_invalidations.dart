@@ -18,6 +18,7 @@ import 'former_member_providers.dart';
 import 'goods_abroad_providers.dart' show goodsAbroadFactsProvider;
 import 'goods_delivery_providers.dart';
 import 'goods_proof_providers.dart';
+import 'goods_with_customer_providers.dart';
 import 'money_providers.dart';
 import 'month_bills_provider.dart';
 import 'order_payments_left_out_providers.dart';
@@ -205,6 +206,11 @@ final moneyInvalidations = [
     [salesContributionProvider],
   ),
   InvalidationContribution(const ['goods_deliveries', 'stock_movements'], [goodsDeliveriesProvider, goodsDeliveryFactsProvider]),
+  // What a customer keeps of a cancelled invoice changes with the invoice and with every way its goods take.
+  InvalidationContribution(
+    const ['invoices', 'goods_deliveries', 'stock_movements'],
+    [goodsWithCustomerProvider, goodsOfInvoiceProvider],
+  ),
   InvalidationContribution(
     const ['billing_customers'],
     [billingCustomersProvider, billingCustomersWithOneTimeProvider, billingCustomersAsSentProvider],

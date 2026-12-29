@@ -25847,6 +25847,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'These goods are no longer with the customer. The list is read again.';
 
   @override
+  String goodsOutAgain(String number) {
+    return 'The goods of cancelled invoice $number are with the customer again.';
+  }
+
+  @override
+  String get goodsOutAgainShow => 'Show the list';
+
+  @override
   String get goodsProofAdd => 'Add a paper';
 
   @override
@@ -70699,6 +70707,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stockReversalCustomerTitle => 'Return from the customer';
+
+  @override
+  String get stockReversalDay => 'Day the goods came back';
+
+  @override
+  String stockReversalDayRange(String first) {
+    return 'Choose a day from $first to today: the goods left on $first.';
+  }
 
   @override
   String stockReversalEntry(String kind, String quantity, String unit) {

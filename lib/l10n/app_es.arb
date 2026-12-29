@@ -13554,6 +13554,19 @@
   "@goodsNotOut": {
     "description": "Goods of a cancelled invoice: goodsNotOut"
   },
+  "goodsOutAgain": "La mercancía de la factura anulada {number} está de nuevo con el cliente.",
+  "@goodsOutAgain": {
+    "description": "Goods of a cancelled invoice: goodsOutAgain",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "goodsOutAgainShow": "Ver la lista",
+  "@goodsOutAgainShow": {
+    "description": "Goods of a cancelled invoice: goodsOutAgainShow"
+  },
   "goodsProofAdd": "Añadir un documento",
   "goodsProofBy": "Necesarios hasta el {day}",
   "goodsProofClosed": "Esta factura está anulada o abonada por completo. No hacen falta documentos.",
@@ -35740,6 +35753,19 @@
   "stockReversalCorrectionTitle": "Corregir un movimiento",
   "stockReversalCustomerOpen": "Devolución del cliente",
   "stockReversalCustomerTitle": "Devolución del cliente",
+  "stockReversalDay": "Día de la devolución",
+  "@stockReversalDay": {
+    "description": "Goods of a cancelled invoice: stockReversalDay"
+  },
+  "stockReversalDayRange": "Elija un día entre el {first} y hoy: la mercancía salió el {first}.",
+  "@stockReversalDayRange": {
+    "description": "Goods of a cancelled invoice: stockReversalDayRange",
+    "placeholders": {
+      "first": {
+        "type": "String"
+      }
+    }
+  },
   "stockReversalEntry": "{kind}: {quantity} {unit}",
   "stockReversalFully": "Este movimiento está totalmente revertido.",
   "stockReversalKindCorrection": "Corregido",

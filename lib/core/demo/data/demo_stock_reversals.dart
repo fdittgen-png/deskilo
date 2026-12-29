@@ -64,9 +64,10 @@ class DemoStockReversals implements StockReversals {
     String returnId,
     StockReturnKind kind,
     List<StockReturnLineDraft> lines,
-    String requestId,
-  ) async {
-    final made = _answers.onceSync(requestId, () => _run(workspaceId, DkCode.dkg07, 'a return has lines', (book) => book.makeReturn(returnId, kind, lines)));
+    String requestId, {
+    DateTime? occurredAt,
+  }) async {
+    final made = _answers.onceSync(requestId, () => _run(workspaceId, DkCode.dkg07, 'a return has lines', (book) => book.makeReturn(returnId, kind, lines, at: occurredAt)));
     await _ledger.onBack?.call();
     return made;
   }

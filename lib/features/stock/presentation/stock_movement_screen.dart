@@ -19,6 +19,7 @@ import '../../../core/theme/app_spacing.dart';
 import '../../../core/ui/kit/page_bar.dart';
 import '../../../core/ui/loading_view.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../money/presentation/goods_out_again_notice.dart';
 import '../../workspace/domain/workspace_feature.dart';
 import '../../workspace/domain/workspace_permission.dart';
 import '../../workspace/providers/workspace_providers.dart';
@@ -223,21 +224,30 @@ class _Reversals extends ConsumerWidget {
     StockReturnKind.correction || null => l10n.stockReversalKindCorrection,
   };
 
-  Future<void> _open(BuildContext context, WidgetRef ref, StockReversible allows, StockReturnKind kind) => StockSheetOpener(ref).open(
-    context,
-    movement.workspaceId,
-    what: 'return',
-    sheet: (choices) => showStockReversalSheet(
+  /// Opens the form of [kind]. Goods of a cancelled invoice whose return is corrected are with the customer again: that is said.
+  Future<void> _open(BuildContext context, WidgetRef ref, StockReversible allows, StockReturnKind kind) async {
+    var made = false;
+    await StockSheetOpener(ref).open(
       context,
-      ref.read(stockReversalsProvider),
-      source: movement,
-      allows: allows,
-      kind: kind,
-      places: choices.places,
-    ),
-    reads: [
-      stockReversibleProvider((workspaceId: movement.workspaceId, movementId: movement.id)),
-      ...stockLedgerReads,
-    ],
-  );
+      movement.workspaceId,
+      what: 'return',
+      sheet: (choices) async => made = await showStockReversalSheet(
+        context,
+        ref.read(stockReversalsProvider),
+        source: movement,
+        allows: allows,
+        kind: kind,
+        places: choices.places,
+        days: StockReturnDays.since(ref, movement.occurredAt),
+      ),
+      reads: [
+        stockReversibleProvider((workspaceId: movement.workspaceId, movementId: movement.id)),
+        ...stockLedgerReads,
+      ],
+    );
+    final corrected = made && kind == StockReturnKind.correction && movement.reason == 'return_in';
+    if (movement.causes['invoice'] case final invoice? when corrected && context.mounted) {
+      await sayGoodsOutAgain(context, ref, invoice);
+    }
+  }
 }

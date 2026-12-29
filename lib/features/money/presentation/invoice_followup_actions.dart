@@ -36,7 +36,6 @@ import '../application/unassigned_money.dart';
 import '../domain/dunning.dart';
 import '../domain/invoice_balance.dart' show invoiceBalanceOf;
 import '../providers/credit_move_providers.dart';
-import '../providers/goods_with_customer_providers.dart';
 import '../providers/money_providers.dart';
 import '../providers/money_workspace_seam.dart';
 import '../providers/rental_charge_providers.dart' show rentalsToInvoiceProvider;
@@ -185,16 +184,13 @@ Future<void> voidInvoiceWithConfirm(
     failureText: l10n.workspaceGenericError,
     refusalText: (r) => invoiceVoidRefusalText(l10n, r, invoice),
   );
-  // a refusal too may mean that the goods moved meanwhile
-  if (choice.goods != null) ref.invalidate(goodsOfInvoiceProvider);
+  // the goods that came back are in the stock again; a refusal too may mean that they moved meanwhile
+  if (choice.goods != null) unawaited(savedTo(ref, const ['invoices', 'stock_movements', 'goods_deliveries']));
   if (!done) return;
   // the rentals the invoice billed wait for another one
   ref
     ..invalidate(invoicesProvider)
-    ..invalidate(rentalsToInvoiceProvider)
-    ..invalidate(goodsWithCustomerProvider);
-  // the goods that came back are in the stock again
-  if (choice.goods != null) unawaited(savedTo(ref, const ['invoices', 'stock_movements', 'goods_deliveries']));
+    ..invalidate(rentalsToInvoiceProvider);
 }
 
 
