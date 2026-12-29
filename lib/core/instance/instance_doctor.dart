@@ -44,9 +44,8 @@ class InstanceDoctor {
   /// Accounts unconfirmed for longer than this are stuck, not in flight.
   static const Duration stuckAfter = Duration(hours: 24);
 
-  /// Storage buckets the schema's policies are written against. A
-  /// missing one is not a slow avatar: the upload fails and the member
-  /// is told nothing useful (0036, 0043).
+  /// Storage buckets the schema's policies are written against. Without
+  /// one the upload fails and the member is told nothing useful.
   static const Set<String> expectedBuckets = {
     'avatars',
     'floor-plans',
