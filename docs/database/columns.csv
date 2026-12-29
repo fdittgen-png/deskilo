@@ -720,6 +720,9 @@ public,billing_party_links,table,17,modified_by_user,uuid,false,,,,false,,
 public,billing_party_links,table,18,auto_accept,boolean,true,false,,,false,,"Whether this business takes over by itself what the linked buyer sends about orders, since when and switched on by whom. A new link starts off."
 public,billing_party_links,table,19,auto_accept_since,timestamp with time zone,false,,,,false,,
 public,billing_party_links,table,20,auto_accept_by,uuid,false,,,,false,public.members.id,
+public,billing_party_links,table,21,auto_limit_percent,"numeric(4,1)",false,,,,false,,"Up to how many percent of the order as it was first sent a change is taken over by itself; null gives no such limit. With auto_limit_cents null too, every change waits."
+public,billing_party_links,table,22,auto_limit_cents,bigint,false,,,,false,,"Up to which amount, in the smallest unit of the order's currency, its net total, and what the new price or the new quantity of one line comes to, may differ from the order as it was first sent; null gives no such limit."
+public,billing_party_links,table,23,auto_limit_notice,boolean,true,false,,,false,,"Whether it still has to be said that changes ask since the limit came, on a link that was switched on before. Ends when somebody confirms it or sets a limit."
 public,billing_refusals,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,billing_refusals,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,billing_refusals,table,3,member_id,uuid,false,,,,false,public.members.id,
@@ -2918,6 +2921,7 @@ public,interworkspace_changes,table,28,company_id,uuid,false,,,,false,,
 public,interworkspace_changes,table,29,site_id,uuid,false,,,,false,,
 public,interworkspace_changes,table,30,created_by_user,uuid,false,,,,false,,
 public,interworkspace_changes,table,31,modified_by_user,uuid,false,,,,false,,
+public,interworkspace_changes,table,32,limits,jsonb,false,,,,false,,"The limit a change was weighed by (percent, cents) and, where a person is asked, why: asks with was, now and line. Null where no limit was looked at. Read by the side that answers alone."
 public,interworkspace_deliveries,table,1,id,uuid,true,gen_random_uuid(),,,true,,
 public,interworkspace_deliveries,table,2,workspace_id,uuid,true,,,,false,public.workspaces.id,
 public,interworkspace_deliveries,table,3,order_id,uuid,true,,,,false,public.interworkspace_orders.id,
@@ -4422,6 +4426,9 @@ public,party_links,table,22,auto_accept,boolean,true,false,,,false,,"Whether thi
 public,party_links,table,23,auto_accept_since,timestamp with time zone,false,,,,false,,
 public,party_links,table,24,auto_accept_by,uuid,false,,,,false,public.members.id,
 public,party_links,table,25,hours_shared_from,date,false,,,,false,,"The first day whose hours the host shares, in its own calendar; empty on a share made before a day could be named, which counts from the day the link was confirmed."
+public,party_links,table,26,auto_limit_percent,"numeric(4,1)",false,,,,false,,"Up to how many percent of the order as it was first sent a change is taken over by itself; null gives no such limit. With auto_limit_cents null too, every change waits."
+public,party_links,table,27,auto_limit_cents,bigint,false,,,,false,,"Up to which amount, in the smallest unit of the order's currency, its net total, and what the new price or the new quantity of one line comes to, may differ from the order as it was first sent; null gives no such limit."
+public,party_links,table,28,auto_limit_notice,boolean,true,false,,,false,,"Whether it still has to be said that changes ask since the limit came, on a link that was switched on before. Ends when somebody confirms it or sets a limit."
 public,payment_credentials,table,1,workspace_id,uuid,true,,,,true,public.workspaces.id,
 public,payment_credentials,table,2,provider,text,true,,,,true,,
 public,payment_credentials,table,3,config,jsonb,true,'{}'::jsonb,,,false,,
