@@ -533,4 +533,4 @@ grant execute on function public.small_business_turnover_v1(uuid, int) to authen
 revoke execute on function public.small_business_till_told_v1(uuid, int, text) from public, anon;
 grant execute on function public.small_business_till_told_v1(uuid, int, text) to authenticated;
 
-select public.set_deskilo_schema_version(1502);
+select public.set_deskilo_schema_version(1503);
