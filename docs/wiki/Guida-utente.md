@@ -4083,6 +4083,7 @@ Il fornitore o il cliente mostra a che punto è il collegamento con l’altro se
 - **Un altro server.** La pagina dice allora **Questa azienda ha ora un altro server.** e mostra il vecchio indirizzo e il nuovo. Chieda all’azienda del nuovo indirizzo, tramite un contatto che conosce, prima di acconsentire.
 - **Un messaggio non è arrivato.** Se l’altro server tace a lungo, il messaggio viene inviato di nuovo da solo: chieda all’azienda se il suo server funziona. Se l’altro server non ha accettato il messaggio, chieda all’azienda di guardarlo con il suo gestore; nuove chiavi spesso aiutano.
 - **Sospendi** e **Termina il collegamento** funzionano anche dopo che **Aziende su altri server** è stata disattivata.
+- Se l’altra azienda si è trasferita, la scheda indica dove si trova ora e che serve il suo nuovo invito. L’indirizzo è un testo da confrontare: chieda conferma tramite un contatto che conosce prima di aprire l’invito. Gli ordini aspettano finché entrambi non hanno accettato di nuovo.
 
 **Vedere anche:** [Collegarsi a un’azienda su un altro server](#collegarsi-a-unazienda-su-un-altro-server) · [Che cosa passa tra due server](#che-cosa-passa-tra-due-server)
 
@@ -7622,6 +7623,11 @@ Dalle impostazioni della sua attività lei la lascia trasferire su un altro serv
 **Da sapere**
 
 - Un’attività con membri non viene ancora trasferita.
+- La pagina indica che cosa ricollega sul nuovo server: conto di pagamento, fatture elettroniche, casse, pannelli e altro. Una riga passa da sola a **Di nuovo collegato**.
+- Prima della partenza indica quante fatture, solleciti e registrazioni ricorrenti crea la prima esecuzione.
+- Se un fornitore segnala ancora un pagamento al vecchio server, compare lì in **Arrivato in ritardo**. Il nuovo server lo registra da solo. Rimborsi e storni li confronta a mano.
+- **Partner su altri server** indica, per ogni azienda collegata, se il vecchio server le ha detto dove si trova Lei ora. **Non raggiunto** significa: la informi Lei.
+- Le chiavi non si spostano. Sul nuovo server scelga **Creare l’invito** accanto a ogni partner e lo invii tramite un contatto che conosce. Quando entrambi hanno accettato, gli ordini aperti proseguono da soli.
 - Quando dà il suo accordo non si sposta nulla. Finché il vecchio server non lascia andare l’attività, può accettare un altro posto, e l’attività può restare dov’è.
 - Dopo l’ultimo passo nessuno può più scrivere sul vecchio server.
 - Il codice apre la copia una sola volta. L’app lo mostra solo in questa pagina e non lo conserva sul suo dispositivo.

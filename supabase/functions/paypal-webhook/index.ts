@@ -34,6 +34,7 @@ import { paypalApi } from "../_shared/providers.ts";
 import { paypalFeeOf } from "../_shared/provider_settlement.ts";
 import { approvedOrderMatches, captureApprovedOrder, paypalMatches } from "../_shared/paypal_capture.ts";
 import { attachOrder, intentIdOf, provisionalIntent } from "../_shared/provisional_intent.ts";
+import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 import { guard } from "../_shared/serve.ts";
 
@@ -241,6 +242,15 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     logLine("info", FN, "test_event_ignored");
     return respond("ok", 200);
   }
+  // Before anything is captured: the new server captures what was approved. An amount that is not the intent's goes on below.
+  const late = isReversalEvent(event.event_type)
+    ? event.event_type === "PAYMENT.CAPTURE.REFUNDED" ? "refund" : "chargeback"
+    : event.event_type === "PAYMENT.CAPTURE.COMPLETED"
+    ? paypalMatches(intent, resource.amount as Money) ? "payment" : null
+    : event.event_type === "CHECKOUT.ORDER.APPROVED"
+    ? approvedOrderMatches(intent, resource) ? "payment" : null
+    : "none";
+  if (late && await tookLate(admin, FN, { provider: "paypal", number: attachTo || orderId, kind: late, intent: attach })) return respond("ok", 200);
   if (attach) {
     const { error, outcome } = await attachOrder(admin, attach, attachTo);
     if (error) {

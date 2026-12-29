@@ -34,6 +34,8 @@ function fakeAdmin(opts: {
       return chain;
     },
     rpc(name: string) {
+      // asked before every booking: the business is still here
+      if (name === "payment_late_note_v1" && !opts.rpc?.[name]) return Promise.resolve({ data: false, error: null });
       rpcCalls.push(name);
       return Promise.resolve(opts.rpc?.[name] ?? { data: null, error: null });
     },
@@ -269,7 +271,7 @@ Deno.test("a payout event signed by a workspace's secret is recorded, not looked
       };
       return chain;
     },
-    rpc(name: string) { rpcs.push(name); return Promise.resolve({ data: { reconciled: true }, error: null }); },
+    rpc(name: string) { if (name === "payment_late_note_v1") return Promise.resolve({ data: false, error: null }); rpcs.push(name); return Promise.resolve({ data: { reconciled: true }, error: null }); },
   };
   const body = JSON.stringify({ type: "payout.paid", data: { object: { id: "po_1", amount: 1000, currency: "eur", arrival_date: 1773532800 } } });
   const req = new Request("http://x/stripe-webhook", { method: "POST", body, headers: { "stripe-signature": await signed(body) } });
@@ -332,5 +334,21 @@ Deno.test("#4412 stripe-webhook: a thrown error answers the envelope and no inte
     assertEquals(/secret|sb_|wrong/i.test(text), false);
   } finally {
     console.error = saved;
+  }
+});
+
+Deno.test("a business that has left: the notice is accepted each time and books nothing here", async () => {
+  const fake = fakeAdmin({ rpc: { payment_late_note_v1: { data: true, error: null } } });
+  const event = { type: "checkout.session.completed", created: NOW, data: { object: { id: "cs_1", payment_status: "paid", amount_total: 1200 } } };
+  for (let i = 0; i < 3; i++) assertEquals((await call(fake, event)).status, 200);
+  assertEquals(fake.rpcCalls, Array(3).fill("payment_late_note_v1"));
+});
+
+Deno.test("a business that only rests, or a database that cannot say: the refused write asks the provider to come again", async () => {
+  const refused = { data: null, error: { message: "at rest", code: "DKR24" } };
+  const event = { type: "checkout.session.completed", created: NOW, data: { object: { id: "cs_1", payment_status: "paid", amount_total: 1200 } } };
+  for (const said of [{ data: false, error: null }, { data: null, error: { message: "no such function" } }]) {
+    const fake = fakeAdmin({ rpc: { payment_late_note_v1: said, settle_online_payment: refused } });
+    assertEquals((await call(fake, event)).status, 500);
   }
 });

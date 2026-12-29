@@ -22,6 +22,7 @@
 import type { SupabaseClient } from "npm:@supabase/supabase-js@2";
 import { toMajor } from "../_shared/money.ts";
 import { allowsTestPayments } from "../_shared/test_payments.ts";
+import { tookLate } from "../_shared/late_payment.ts";
 import { describeError, logLine } from "../_shared/log.ts";
 
 const FN = "stripe-webhook";
@@ -141,6 +142,8 @@ export async function handleReversal(
     logLine("info", FN, "reversal_no_session_of_ours_ignoring");
     return new Response("ok", { status: 200 });
   }
+  const kind = event.type === "charge.refunded" ? "refund" : "chargeback";
+  if (await tookLate(admin, FN, { provider: "stripe", number: session, kind })) return new Response("ok", { status: 200 });
   const { data: state, error: markError } = await admin.rpc("mark_payment_reversed", {
     p_provider: "stripe",
     p_order_id: session,

@@ -7,6 +7,7 @@ CREATE OR REPLACE FUNCTION public.tables_open_at_rest()
  SET search_path TO 'public'
 AS $function$
   values ('businesses_at_rest', 'says who is at rest'),
+         ('business_late_payments', 'what a provider still says of a business that has left'),
          ('badge_auth_attempts', 'a limit of this server against guessing'),
          ('public_availability_reads', 'a limit of this server for a public page'),
          ('realtime_deletions', 'a short-lived mark for open apps'),

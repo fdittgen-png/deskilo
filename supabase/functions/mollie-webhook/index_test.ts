@@ -188,3 +188,17 @@ Deno.test("a payment that failed while the business is at rest is asked for agai
   const failed = () => Promise.resolve(Response.json({ ...payment({ deskilo_intent: INTENT }), status: "failed" }));
   assertEquals((await call(f, "", failed)).status, 500);
 });
+
+Deno.test("a business that has left: the notice is kept and accepted, nothing is attached, captured or booked here", async () => {
+  const f = fake();
+  const before = JSON.stringify(f.rows);
+  const asked: Array<[string, Record<string, unknown>]> = [];
+  f.admin.rpc = ((name: string, args: Record<string, unknown>) => {
+    asked.push([name, args]);
+    return Promise.resolve({ data: true, error: null });
+    // deno-lint-ignore no-explicit-any
+  }) as any;
+  assertEquals((await call(f, `?intent=${INTENT}`)).status, 200);
+  assertEquals(asked.map(([name, args]) => [name, args.p_number, args.p_kind, args.p_intent]), [["payment_late_note_v1", "tr_late", "payment", INTENT]]);
+  assertEquals(JSON.stringify(f.rows), before);
+});

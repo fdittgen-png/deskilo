@@ -156,7 +156,9 @@ AttentionSource _otherServersAttention({
               record: link.id,
               route: _recordOf(link),
             ),
-          if (link.attention != null)
+          ..._newKeysAttention(id, read, link),
+          // where a business has moved, its messages wait for that and nothing else
+          if (link.attention != null && link.movedTo == null)
             Attention(
               kind: AttentionKind.person,
               subject: id,
@@ -169,6 +171,30 @@ AttentionSource _otherServersAttention({
     ];
   },
 );
+
+/// What [link] needs after a move, in the source [subject]: to ask the business where it is now, or to invite it again.
+List<Attention> _newKeysAttention(String subject, RemoteLinks read, RemoteLink link) => [
+  if (read.asksWhereItIs(link))
+    Attention(
+      kind: AttentionKind.person,
+      subject: subject,
+      action: AttentionAction.askMovedPartner,
+      record: '${link.id}-moved',
+      route: _recordOf(link),
+      waitingSince: link.movedSaidAt,
+      business: link.business.name ?? link.business.serverName,
+      address: link.movedTo ?? '',
+    ),
+  if (read.asksForInvitation(link))
+    Attention(
+      kind: AttentionKind.person,
+      subject: subject,
+      action: AttentionAction.invitePartnerAgain,
+      record: '${link.id}-invite',
+      route: _recordOf(link),
+      business: link.business.name ?? link.business.serverName,
+    ),
+];
 
 /// The orders from customers on other servers that need an answer or a look, for whoever makes the invoices. They are a source
 /// of their own beside the customers, because the page of a sales order opens with another right than the list of customers.

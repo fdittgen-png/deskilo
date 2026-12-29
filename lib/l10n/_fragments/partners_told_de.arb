@@ -1,0 +1,17 @@
+{
+  "partnerMovedSays": "{name} sagt, das Unternehmen sei jetzt unter {address}. Fragen Sie dort über einen Kontakt nach, den Sie kennen, und öffnen Sie dann die neue Einladung.",
+  "partnerMovedOrdersWait": "Bestellungen mit diesem Unternehmen warten, bis Sie beide neu zugestimmt haben. Es geht nichts verloren.",
+  "partnerMovedOrderWaits": "{name} sagt, das Unternehmen sei auf einen anderen Server umgezogen. Diese Bestellung wartet, bis Sie beide neu zugestimmt haben.",
+  "partnerNeedsInvitation": "Braucht eine neue Einladung",
+  "partnerNeedsInvitationDo": "Die Schlüssel dieser Verbindung sind nicht auf diesem Server. Erstellen Sie unten neue Schlüssel und geben Sie die Einladung dem anderen Unternehmen. Offene Bestellungen warten so lange.",
+  "attentionPartnerInvite": "{name} neu einladen: Die Verbindung braucht neue Schlüssel",
+  "movePartnersTitle": "Partner auf anderen Servern",
+  "movePartnersIntroLeft": "Dieser Server sagt jedem Partner einmal, wo Ihr Unternehmen jetzt ist.",
+  "movePartnersIntroArrived": "Jeder Partner stimmt diesem Server einmal zu. Erstellen Sie für jeden eine Einladung und senden Sie sie über einen Kontakt, den er kennt.",
+  "movePartnerTold": "Informiert am {day}",
+  "movePartnerOnItsWay": "Die Nachricht ist unterwegs",
+  "movePartnerNotReached": "Nicht erreicht. Bitte sagen Sie es dort selbst.",
+  "movePartnerUnknown": "Nur Ihr alter Server weiß, ob der Partner informiert ist. Sehen Sie dort nach oder sagen Sie es selbst.",
+  "movePartnerAgreed": "Hat neu zugestimmt",
+  "movePartnerInvite": "Einladung für {name} erstellen"
+}

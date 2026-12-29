@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 //
 // The Demo's connections with businesses on another server. The reference business is connected with its coffee roaster there,
-// so is its customer Atelier Lumi, its cleaning company opened an invitation and waits for a yes, and an invitation to the customer Nordlicht is open. The other
+// so is its customer Atelier Lumi, which says it has moved to a server of its own, its cleaning company opened an invitation and waits for a yes, and an invitation to the customer Nordlicht is open. The other
 // server is the one the Demo's Diagnostics names. Nothing goes over a network: what the other side would do is not played.
 import 'package:meta/meta.dart';
 
@@ -33,6 +33,9 @@ const demoOtherServersCountry = 'FR';
 
 /// For how long the coffee roaster is connected, and for how long the open invitation can still be used.
 const _connectedDays = 12, _invitationDaysLeft = 2;
+
+/// Since when Atelier Lumi says it has moved.
+const _movedDays = 1;
 
 final _linksOf = Expando<FakeRemoteLinks>();
 
@@ -67,6 +70,9 @@ FakeRemoteLinks demoRemoteLinks(DemoFixture fixture, DateTime Function() now) =>
         taxNumber: 'FR12345678901',
       ),
       agreedAt: now().subtract(const Duration(days: _connectedDays)),
+      // it says it has moved; orders wait until both agreed again
+      movedTo: 'https://atelier-lumi.example',
+      movedSaidAt: now().subtract(const Duration(days: _movedDays)),
     ),
     const RemoteLink(
       id: 'demo-remote-cleaning',

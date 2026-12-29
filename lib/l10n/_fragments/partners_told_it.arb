@@ -1,0 +1,17 @@
+{
+  "partnerMovedSays": "{name} dice di trovarsi ora all’indirizzo {address}. Chieda conferma tramite un contatto che conosce, poi apra il loro nuovo invito.",
+  "partnerMovedOrdersWait": "Gli ordini con questa azienda aspettano finché entrambi non avrete accettato di nuovo. Non va perso nulla.",
+  "partnerMovedOrderWaits": "{name} dice di essersi trasferita su un altro server. Questo ordine aspetta finché entrambi non avrete accettato di nuovo.",
+  "partnerNeedsInvitation": "Serve un nuovo invito",
+  "partnerNeedsInvitationDo": "Le chiavi di questo collegamento non sono su questo server. Crei nuove chiavi qui sotto e consegni l’invito all’altra azienda. Gli ordini aperti aspettano fino ad allora.",
+  "attentionPartnerInvite": "Invitare di nuovo {name}: il collegamento ha bisogno di nuove chiavi",
+  "movePartnersTitle": "Partner su altri server",
+  "movePartnersIntroLeft": "Questo server comunica una volta a ogni partner dove si trova ora la Sua azienda.",
+  "movePartnersIntroArrived": "Ogni partner accetta questo server una volta. Crei un invito per ciascuno e lo invii tramite un contatto che conosce.",
+  "movePartnerTold": "Informato il {day}",
+  "movePartnerOnItsWay": "Il messaggio è in viaggio",
+  "movePartnerNotReached": "Non raggiunto. Lo informi Lei, per favore.",
+  "movePartnerUnknown": "Solo il Suo vecchio server sa se è stato informato. Guardi lì oppure lo informi Lei.",
+  "movePartnerAgreed": "Ha accettato di nuovo",
+  "movePartnerInvite": "Creare l’invito per {name}"
+}

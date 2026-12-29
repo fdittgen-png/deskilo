@@ -16,6 +16,7 @@ const Map<String, String> _asksForBoth = {
   // one part of the answer or of the work belongs to the second function, the rest works without it
   'admin_create_reservation_for':
       'booking for somebody else, and moving between levels, are two parts of booking a place',
+  'business_first_run': 'each number asks for the function of its own job; without one it is nought',
   'calendar_items': 'each kind of entry of the calendar is shown with its own function',
   'counter_receipt_finalize_v1':
       'a till without sessions or without stock still sells; each is asked for its own lines',

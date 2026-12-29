@@ -7,8 +7,10 @@ import 'package:meta/meta.dart';
 
 import '../core/codes/dk_code.dart';
 import '../features/mcp/providers/business_move_providers.dart';
+import '../features/workspace/domain/business_connections.dart';
 import '../features/workspace/domain/business_move.dart';
 import '../features/workspace/domain/business_move_people.dart';
+import '../features/workspace/domain/business_partners.dart';
 
 /// The line the made-up new server of the Demo gave out for the business [business].
 @visibleForTesting
@@ -78,6 +80,55 @@ class FakeBusinessMoveRepository implements BusinessMoveRepository {
 
   @override
   Future<MovedPeople?> people(String workspaceId) async => come == null ? null : MovedPeople(come!, ended: ended);
+
+  /// What is connected again: two wait, one is there, and one payment arrived late.
+  BusinessConnections connected = BusinessConnections(
+    arrived: true,
+    connections: const [
+      BusinessConnection(kind: ConnectionKind.payments, name: 'stripe', had: 1, now: 1),
+      BusinessConnection(kind: ConnectionKind.einvoices, had: 1, now: 0),
+      BusinessConnection(kind: ConnectionKind.boards, had: 2, now: 1),
+    ],
+    late: [
+      LatePayment(provider: 'stripe', number: 'cs_demo_a1b2c3', kind: LateKind.payment, day: DateTime.utc(2026, 11, 3), byItself: true),
+    ],
+  );
+
+  @override
+  Future<BusinessConnections> connections(String workspaceId) async => connected;
+
+  /// The partners: one agreed again, one was told, one has to be told by a person. They are the ones the Demo is connected with; their
+  /// ids stand as text, because this file is in the first download and the Demo's data is not.
+  BusinessPartners told = BusinessPartners(
+    left: false,
+    partners: [
+      const BusinessPartner(
+        linkId: 'demo-agreed',
+        partyId: 'demo-supplier-coffee',
+        supplier: true,
+        name: 'Torréfaction du Port',
+        news: PartnerNews.agreed,
+      ),
+      BusinessPartner(
+        linkId: 'demo-told',
+        partyId: 'demo-customer-lumi',
+        supplier: false,
+        name: 'Atelier Lumi',
+        news: PartnerNews.told,
+        toldAt: DateTime.utc(2026, 11, 2),
+      ),
+      const BusinessPartner(
+        linkId: 'demo-silent',
+        partyId: 'demo-supplier-cleaning',
+        supplier: true,
+        name: 'Propre & Net',
+        news: PartnerNews.notReached,
+      ),
+    ],
+  );
+
+  @override
+  Future<BusinessPartners> partners(String workspaceId) async => told;
 
   /// The memberships the owner ended.
   List<EndedMembership> ended = [];

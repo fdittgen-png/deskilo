@@ -1392,6 +1392,7 @@ La fiche du fournisseur ou du client montre où en est la connexion avec l’aut
 - **Un autre serveur.** La page indique alors **Cette entreprise a maintenant un autre serveur.** et montre l’ancienne adresse et la nouvelle. Interrogez l’entreprise sur la nouvelle adresse par un contact que vous connaissez avant de donner votre accord.
 - **Un message n’est pas arrivé.** Si l’autre serveur se tait longtemps, le message est renvoyé tout seul : demandez à l’entreprise si son serveur fonctionne. Si l’autre serveur n’a pas accepté le message, demandez à l’entreprise de voir cela avec son exploitant ; de nouvelles clés aident souvent.
 - **Suspendre** et **Terminer la connexion** restent possibles après l’arrêt de **Entreprises sur d'autres serveurs**.
+- Quand l’autre entreprise a déménagé, la fiche indique où elle est maintenant et qu’il vous faut sa nouvelle invitation. L’adresse est un texte à comparer : demandez par un contact que vous connaissez avant d’ouvrir l’invitation. Les commandes attendent que les deux aient accepté à nouveau.
 
 **Voir aussi:** [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server) · [Ce qui passe entre deux serveurs](help:user.money.customers.other-server.exchange)
 

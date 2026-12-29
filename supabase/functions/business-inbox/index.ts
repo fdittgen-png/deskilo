@@ -54,6 +54,8 @@ export const STATUS: Record<string, number> = {
   order_refused: 422,
   // nothing was taken and nothing is refused: a sender that hears 5xx brings the same message again
   at_rest: 503,
+  // the same for a business that is on another server now; its address goes along for a sender that knows the word
+  moved: 503,
 };
 
 export interface Deps {
@@ -88,8 +90,8 @@ export async function handle(req: Request, deps: Deps = defaultDeps): Promise<Re
     logLine("error", FN, "unknown_outcome", { outcome });
     return ok({ outcome: "unavailable" }, 500);
   }
-  // only what was taken has an answer: a refusal says its word and nothing else
-  return ok(status === 200 && result?.answer ? { outcome, answer: result.answer } : { outcome }, status);
+  // only what was taken has an answer, and a business that moved its address: a refusal says its word and nothing else
+  return ok((status === 200 || outcome === "moved") && result?.answer ? { outcome, answer: result.answer } : { outcome }, status);
 }
 
 /** The function as it is served: whatever [handle] throws is the envelope of an error. */

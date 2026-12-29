@@ -78,6 +78,7 @@ final Set<String> _exported = {
 /// disagree with in review.
 const Map<String, String> _notExported = {
   'businesses_at_rest': 'that the operator of the server put the business to rest, why, and their own note: a state of this server, which nobody in the business reads and a copy must not carry',
+  'business_late_payments': 'what a payment provider still said on this server of a business that had left: the owner reads it on the page of the move, and the payments themselves are in the books of the new server',
   'business_moves': 'from which server the business came to this one, and when: written by the move alone; a copy of the business carries it on, a workbook has no use for it',
   'record_origins': 'which record came with which move, so that a reference of the old server still finds it: ids only, written by the move and carried on by the next copy of the business',
   'business_move_owner_codes': 'the prints of the codes the owner made after a move: keys to a membership, each good for seven days',

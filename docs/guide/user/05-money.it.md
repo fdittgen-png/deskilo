@@ -1392,6 +1392,7 @@ Il fornitore o il cliente mostra a che punto è il collegamento con l’altro se
 - **Un altro server.** La pagina dice allora **Questa azienda ha ora un altro server.** e mostra il vecchio indirizzo e il nuovo. Chieda all’azienda del nuovo indirizzo, tramite un contatto che conosce, prima di acconsentire.
 - **Un messaggio non è arrivato.** Se l’altro server tace a lungo, il messaggio viene inviato di nuovo da solo: chieda all’azienda se il suo server funziona. Se l’altro server non ha accettato il messaggio, chieda all’azienda di guardarlo con il suo gestore; nuove chiavi spesso aiutano.
 - **Sospendi** e **Termina il collegamento** funzionano anche dopo che **Aziende su altri server** è stata disattivata.
+- Se l’altra azienda si è trasferita, la scheda indica dove si trova ora e che serve il suo nuovo invito. L’indirizzo è un testo da confrontare: chieda conferma tramite un contatto che conosce prima di aprire l’invito. Gli ordini aspettano finché entrambi non hanno accettato di nuovo.
 
 **Vedere anche:** [Collegarsi a un’azienda su un altro server](help:user.money.customers.other-server) · [Che cosa passa tra due server](help:user.money.customers.other-server.exchange)
 

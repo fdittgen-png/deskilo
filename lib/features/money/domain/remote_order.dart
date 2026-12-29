@@ -137,6 +137,7 @@ class RemoteOrder {
     this.delivery,
     this.actedAt,
     this.seen = false,
+    this.partnerMoved = false,
   });
 
   /// One entry of the server's list.
@@ -177,6 +178,7 @@ class RemoteOrder {
             ),
       actedAt: r.dateTimeOrNull('acted_at'),
       seen: r.stringOrNull('seen_at') != null,
+      partnerMoved: r.stringOrNull('moved_to') != null,
     );
   }
 
@@ -258,6 +260,17 @@ class RemoteOrder {
 
   /// The two agreed that nothing comes of it: declined or taken back.
   bool get isOver => state == RemoteOrderState.declined || state == RemoteOrderState.withdrawn;
+
+  /// The other business says it is on another server now, and nothing goes there before both agreed again.
+  final bool partnerMoved;
+
+  /// Something of this order waits for that: it was not answered yet, or is on its way.
+  bool get waitsForMove =>
+      partnerMoved &&
+      switch (state) {
+        RemoteOrderState.sending || RemoteOrderState.received || RemoteOrderState.withdrawing || RemoteOrderState.open => true,
+        _ => false,
+      };
 
   /// Something is to be done for it here: answer it, or look at it.
   bool get waitsForUs => state == RemoteOrderState.open || state == RemoteOrderState.check && !seen;
