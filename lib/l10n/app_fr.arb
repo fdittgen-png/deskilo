@@ -25782,7 +25782,7 @@
   "quoteDepositDiffers": "Les taux de TVA ont changé depuis l'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l'émettre.",
   "quoteDepositGivenUp": "Payée en partie, {amount} abandonnés",
   "@quoteDepositGivenUp": {
-    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
     "placeholders": {
       "amount": {
         "type": "String"

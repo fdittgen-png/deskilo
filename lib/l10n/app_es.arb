@@ -25782,7 +25782,7 @@
   "quoteDepositDiffers": "Los tipos de IVA han cambiado desde que se aceptó el presupuesto, por lo que este anticipo se reparte de otro modo. Revíselo antes de emitirlo.",
   "quoteDepositGivenUp": "Pagada en parte, {amount} condonados",
   "@quoteDepositGivenUp": {
-    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
     "placeholders": {
       "amount": {
         "type": "String"

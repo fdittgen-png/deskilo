@@ -124,16 +124,6 @@ typedef InvoiceJourneyFacts = ({
   Map<String, InvoiceMatch> matches,
 });
 
-/// Whether a further payment of invoice [invoiceId] waits for its approval among [events]. The first one waits as the
-/// match of the invoice itself.
-bool invoicePartWaits(String invoiceId, Iterable<WorkspaceEvent> events) => events.any(
-  (e) =>
-      e.type == EventType.invoicePayment &&
-      e.isPending &&
-      e.payload['invoice_id'] == invoiceId &&
-      '${e.payload['additional']}' == 'true',
-);
-
 /// The facts of an invoice no payment event mentions.
 const InvoiceJourneyFacts noJourneyFacts = (
   declaredCents: 0,
@@ -168,12 +158,14 @@ InvoiceJourneyFacts withCredits(
 /// the invoice (a payment recorded before issue was netted into the
 /// document itself, 0063) — or after the standing partial match, which
 /// consumed what came before it. [memberHasLogin] says whether the invoice's
-/// member can confirm a payment recorded for them.
+/// member can confirm a payment recorded for them, [partWaiting] whether a
+/// further payment of this invoice waits for its approval.
 InvoiceJourneyFacts journeyFactsOf(
   Invoice invoice,
   InvoiceMatch? match,
   Iterable<WorkspaceEvent> events, {
   bool memberHasLogin = true,
+  bool partWaiting = false,
 }) {
   var declared = 0;
   var recordedForMember = 0;
@@ -185,7 +177,6 @@ InvoiceJourneyFacts journeyFactsOf(
           match.writeoffAt == null
       ? match.matchedAt
       : invoice.issuedAt;
-  final partWaiting = invoicePartWaits(invoice.id, events);
   for (final event in events) {
     if (event.type == EventType.invoiceWriteoff) {
       if (event.isPending &&

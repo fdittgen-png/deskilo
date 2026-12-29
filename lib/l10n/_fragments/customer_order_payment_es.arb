@@ -30,7 +30,7 @@
   },
   "quoteDepositGivenUp": "Pagada en parte, {amount} condonados",
   "@quoteDepositGivenUp": {
-    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
     "placeholders": {
       "amount": {
         "type": "String"

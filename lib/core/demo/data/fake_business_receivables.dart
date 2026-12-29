@@ -43,7 +43,13 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
       final was = byCurrency[i.currency] ?? (collect: 0, declared: 0, refund: 0, waits: 0, n: 0);
       final isClaimed = i.totalCents >= 0 && claimed.contains(i.id);
       byCurrency[i.currency] = i.totalCents < 0
-          ? (collect: was.collect, declared: was.declared, refund: was.refund + cents, waits: was.waits + back, n: was.n + 1)
+          ? (
+              collect: was.collect,
+              declared: was.declared,
+              refund: was.refund + cents,
+              waits: was.waits + back,
+              n: was.n + 1,
+            )
           : (
               collect: was.collect + (isClaimed ? 0 : cents),
               declared: was.declared + (isClaimed ? cents : 0),

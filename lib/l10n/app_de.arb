@@ -25782,7 +25782,7 @@
   "quoteDepositDiffers": "Die MwSt.-Sätze haben sich seit der Annahme des Angebots geändert, daher wird diese Anzahlung anders aufgeteilt. Prüfen Sie sie, bevor Sie sie ausstellen.",
   "quoteDepositGivenUp": "Teilweise bezahlt, {amount} erlassen",
   "@quoteDepositGivenUp": {
-    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
     "placeholders": {
       "amount": {
         "type": "String"

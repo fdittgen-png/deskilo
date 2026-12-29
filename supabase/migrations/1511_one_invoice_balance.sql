@@ -24,6 +24,14 @@ begin
 end
 $fn$;
 
+-- One change at a place that is found whatever its spacing: for a function stated long ago.
+create or replace function pg_temp.place_replace(p_def text, p_pattern text, p_new text) returns text language plpgsql as $fn$
+begin
+  if (select count(*) from regexp_matches(p_def, p_pattern, 'gi')) is distinct from 1 then return null; end if;
+  return regexp_replace(p_def, p_pattern, p_new, 'i');
+end
+$fn$;
+
 -- ── 1. the balance ───────────────────────────────────────────────────────
 -- Where the money of one document stands, in its own currency. For an invoice, total (its credit notes taken off) is paid + given_up +
 -- waiting + to_collect. An overpayment is no figure below zero: paid, or waiting, is then more than total and to_collect is 0; what is
@@ -114,6 +122,7 @@ $function$;
 
 -- What may still be collected on an invoice: nothing once its rest was given up, once it was cancelled or once another invoice settles
 -- it. "What was not paid" is another question: to_collect + given_up of the balance.
+-- restates 1299
 create or replace function public.invoice_still_due_cents(p_invoice_id uuid)
 returns bigint language sql stable security definer set search_path = public as $fn$
   select b.to_collect from public.invoice_balance(p_invoice_id) b
@@ -176,6 +185,7 @@ $function$;
 revoke execute on function public.business_receivable_rows(uuid) from public, anon, authenticated;
 
 -- The sums of that list, one row for each currency.
+-- restates 0830
 CREATE OR REPLACE FUNCTION public.business_receivables_summary_v1(p_workspace_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -220,6 +230,7 @@ select pg_temp.patch('public.business_receivables_page_v1(uuid,text,text,timesta
   $a$'awaiting_cents', awaiting_cents, 'refund_waiting_cents', payout_waiting_cents, 'state', bucket$a$]]);
 
 -- What customers owe, on the overview.
+-- restates 1361
 CREATE OR REPLACE FUNCTION public.kpi_open_receivables(p_workspace_id uuid, p_from text, p_to text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -255,6 +266,7 @@ select pg_temp.patch('public.my_finance_overview_v2()', array[
 
 -- ── 3. the order and its deposit ─────────────────────────────────────────
 -- The payment of an order's invoice: what was paid, what is open, what was given up.
+-- restates 1284
 CREATE OR REPLACE FUNCTION public.customer_order_payment(o customer_orders)
  RETURNS jsonb
  LANGUAGE sql
@@ -327,6 +339,7 @@ AS $function$
 $function$;
 
 -- The deposit invoices of an order.
+-- restates 1467
 CREATE OR REPLACE FUNCTION public.order_deposits_json(p_order customer_orders)
  RETURNS jsonb
  LANGUAGE sql
@@ -351,6 +364,7 @@ AS $function$
 $function$;
 
 -- Refuses money on an order while money can still come in on one of its deposits.
+-- restates 1467
 CREATE OR REPLACE FUNCTION public.order_deposit_unpaid_refused(p_order customer_orders)
  RETURNS void
  LANGUAGE plpgsql
@@ -395,66 +409,21 @@ $fn$;
 revoke execute on function public.invoice_writeoff_waiting_refused(uuid) from public, anon, authenticated;
 
 -- Asks for the rest of an invoice to be given up.
-CREATE OR REPLACE FUNCTION public.request_invoice_writeoff(p_invoice_id uuid, p_reason text DEFAULT ''::text)
- RETURNS uuid
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+do $patch$
 declare
-  v_invoice public.invoices;
-  v_match public.invoice_matches;
-  v_actor public.members;
-  v_id uuid;
-begin
-  select * into v_invoice from public.invoices where id = p_invoice_id;
-  if v_invoice.id is null then raise exception 'unknown invoice'; end if;
-  -- #816 — the same permission as every other invoicing act; the
-  -- message the client already maps.
-  begin
-    v_actor := public.issuing_member(v_invoice.workspace_id);
-  exception when others then
-    raise exception 'only admins may cancel outstanding amounts' using errcode = 'DKN01';
-  end;
+  v_def text := pg_temp.place_replace(pg_get_functiondef('public.request_invoice_writeoff(uuid,text)'::regprocedure),
+    $a$\n(\s*select \* into v_match from public\.invoice_matches)$a$, $n$
   perform public.invoice_writeoff_waiting_refused(p_invoice_id);
-  select * into v_match from public.invoice_matches
-    where invoice_id = p_invoice_id;
-  if v_match.invoice_id is null or v_match.status <> 'confirmed'
-     or v_match.resolution <> 'under_accepted' then
-    raise exception 'no partially paid match to write off';
-  end if;
-  if v_match.writeoff_at is not null then
-    raise exception 'remainder already cancelled';
-  end if;
-  if public.invoice_still_due_cents(p_invoice_id) <= 0 then
-    raise exception 'nothing is due on this invoice' using errcode = 'DKI06';
-  end if;
-  if exists (select 1 from public.events
-              where type = 'invoice_writeoff' and status = 'pending'
-                and (payload->>'invoice_id')::uuid = p_invoice_id) then
-    raise exception 'write-off already requested';
-  end if;
-  insert into public.events
-    (workspace_id, type, action, actor_member_id, subject_member_id,
-     payload, status)
-  values (
-    v_invoice.workspace_id, 'invoice_writeoff', 'submitted',
-    v_actor.id, v_invoice.member_id,
-    jsonb_build_object(
-      'invoice_id', v_invoice.id,
-      'number', v_invoice.number,
-      'amount_cents', public.invoice_still_due_cents(p_invoice_id),
-      'reason', left(coalesce(p_reason, ''), 300)
-    ),
-    'pending'
-  )
-  returning id into v_id;
-  return v_id;
-end;
-$function$;
+\1$n$);
+begin
+  if v_def is null then raise exception 'request_invoice_writeoff(uuid,text): the place is not there exactly once' using errcode = 'DK409'; end if;
+  execute v_def;
+end
+$patch$;
 
 -- Keeps what may still be collected at the moment the rest is given up, so the books write off that and nothing else. A payment that
 -- came in since the request was made is decided first.
+-- restates 1314
 create or replace function public.invoice_match_writeoff_amount()
 returns trigger language plpgsql security definer set search_path = public as $fn$
 begin
@@ -465,6 +434,7 @@ end
 $fn$;
 
 -- A further payment that is approved still fits what was not paid.
+-- restates 0718
 CREATE OR REPLACE FUNCTION public.recheck_invoice_payment_part()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -592,86 +562,31 @@ begin
 end $function$;
 
 -- Records a reminder a person wrote.
-CREATE OR REPLACE FUNCTION public.record_invoice_reminder(p_invoice_id uuid)
- RETURNS void
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO 'public'
-AS $function$
+do $patch$
 declare
-  v_invoice public.invoices;
-  v_actor public.members;
-  v_actor_name text;
-  v_state jsonb;
-  v_level int;
-  v_event_id uuid;
-  v_reminder_id uuid;
-  v_intent_id uuid;
+  v_def text := pg_temp.place_replace(pg_get_functiondef('public.record_invoice_reminder(uuid)'::regprocedure),
+  $a$'other', 'mixed_currency'\)$a$, $n$'other', 'mixed_currency', 'pending_payment')$n$);
 begin
-  select * into v_invoice from public.invoices where id = p_invoice_id;
-  if v_invoice.id is null then raise exception 'not a member'; end if;
-  v_actor := public.issuing_member(v_invoice.workspace_id);
-  if v_invoice.voided_at is not null then
-    raise exception 'invoice is voided' using errcode = 'DKI03';
-  end if;
-  if v_invoice.settled_by_invoice_id is not null then
-    raise exception 'invoice is settled';
-  end if;
-  select coalesce(display_name, '') into v_actor_name
-    from public.profiles where id = v_actor.user_id;
-  -- #926: the invoice row lock makes state -> level -> insert atomic
-  -- against a concurrent sweep or a second admin; the state is read
-  -- AFTER the lock, so a payment or hold that arrived meanwhile wins.
-  perform 1 from public.invoices where id = p_invoice_id for update;
-  v_state := public.invoice_dunning_state_core(p_invoice_id, now());
-  if (v_state ->> 'collectible_cents')::int = 0 then
-    raise exception 'nothing is outstanding on this invoice';
-  end if;
-  if v_state ->> 'hold' in ('dispute', 'identity_error', 'insolvency', 'other', 'mixed_currency', 'pending_payment') then
-    raise exception 'this invoice is on hold: %', v_state ->> 'hold';
-  end if;
-  v_level := least((v_state ->> 'reminders_sent')::int + 1, (v_state ->> 'levels')::int);
-  insert into public.invoice_reminders
-    (workspace_id, invoice_id, by_name, automatic, level)
-  values (v_invoice.workspace_id, p_invoice_id, v_actor_name, false, v_level)
-  returning id into v_reminder_id;
-  insert into public.reminder_intents
-    (workspace_id, invoice_id, reminder_id, level, origin, status, collectible_cents, currency)
-  values (v_invoice.workspace_id, p_invoice_id, v_reminder_id, v_level, 'manual',
-          'declared_delivered', (v_state ->> 'collectible_cents')::int, v_invoice.currency)
-  returning id into v_intent_id;
-  insert into public.reminder_attempts (workspace_id, intent_id, channel, outcome, detail)
-  values (v_invoice.workspace_id, v_intent_id, 'share', 'declared_delivered',
-          'the sender confirmed the share sheet completed; not a receipt');
-  insert into public.events
-    (workspace_id, type, action, actor_member_id, subject_member_id, payload, status)
-  values
-    (v_invoice.workspace_id, 'invoice_reminder', 'created', v_actor.id,
-     v_invoice.member_id,
-     jsonb_build_object(
-       'invoice_id', v_invoice.id,
-       'number', v_invoice.number,
-       'level', v_level,
-       'levels', (v_state ->> 'levels')::int,
-       'amount_cents', (v_state ->> 'collectible_cents')::int,
-       'currency', v_invoice.currency,
-       'issued_at', v_invoice.issued_at,
-       'due_on', v_state -> 'due_on',
-       'phase', v_state ->> 'phase',
-       'days_overdue', v_state -> 'days_overdue',
-       'intent_id', v_intent_id,
-       'automatic', false),
-     'applied')
-  returning id into v_event_id;
-  perform public.reminder_queue_push(v_intent_id, v_event_id);
-  -- The share declaration is the stronger statement; a push outcome does
-  -- not overwrite it.
-  update public.reminder_intents set status = 'declared_delivered' where id = v_intent_id;
-end;
-$function$;
+  if v_def is null then raise exception 'record_invoice_reminder(uuid): the place is not there exactly once' using errcode = 'DK409'; end if;
+  execute v_def;
+end
+$patch$;
 
 -- A reminder by e-mail obeys the same holds.
 select pg_temp.patch('public.begin_reminder_email_v1(uuid,uuid,integer,text,uuid)', array[array[
   $a$'other', 'mixed_currency')$a$, $a$'other', 'mixed_currency', 'pending_payment')$a$]]);
+
+-- The rights of the functions stated again stay as they were; nobody without an account calls any of them.
+revoke execute on function public.invoice_settled_cents(uuid) from public, anon;
+revoke execute on function public.invoice_still_due_cents(uuid) from public, anon;
+revoke execute on function public.business_receivables_summary_v1(uuid) from public, anon;
+revoke execute on function public.kpi_open_receivables(uuid, text, text) from public, anon;
+revoke execute on function public.customer_order_payment(customer_orders) from public, anon;
+revoke execute on function public.quote_deposit_json(uuid) from public, anon;
+revoke execute on function public.order_deposits_json(customer_orders) from public, anon;
+revoke execute on function public.order_deposit_unpaid_refused(customer_orders) from public, anon;
+revoke execute on function public.invoice_match_writeoff_amount() from public, anon;
+revoke execute on function public.recheck_invoice_payment_part() from public, anon;
+revoke execute on function public.invoice_dunning_state_core(uuid, timestamp with time zone) from public, anon;
 
 select public.set_deskilo_schema_version(1511);

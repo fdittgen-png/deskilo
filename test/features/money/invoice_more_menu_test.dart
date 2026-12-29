@@ -7,6 +7,7 @@
 // THIS invoice's own match; one write-off at a time; no proforma on a
 // part-paid invoice; and Details shows the settlement trail the old sheet did.
 import 'package:deskilo/core/ui/adaptive/task_choice.dart';
+import 'package:deskilo/features/events/data/asked_refund.dart';
 import 'package:deskilo/features/events/domain/workspace_event.dart';
 import 'package:deskilo/features/events/providers/event_providers.dart';
 import 'package:deskilo/features/money/application/receivables.dart';
@@ -375,7 +376,7 @@ void main() {
       rules: const DunningRules(),
       now: DateTime(2026, 10, 25),
       dayOf: (d) => DateTime(d.year, d.month, d.day),
-      eventFactsOf: (i, m) => (journey: journeyFactsOf(i, m, events), declaration: null),
+      eventFactsOf: (i, m) => (journey: journeyFactsOf(i, m, events, partWaiting: furtherPaymentsOf(events).contains(i.id)), declaration: null),
     ).read([_invoice('0064')]).single;
     final today = DateTime(2026, 10, 25);
     expect(reminderToShare(read(const []), ReminderMode.byHand), isTrue, reason: 'part paid and late');

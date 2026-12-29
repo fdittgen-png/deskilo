@@ -6,11 +6,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/context_l10n.dart';
-import '../../../events/domain/workspace_event.dart';
-import '../../../events/providers/event_providers.dart';
 import '../../application/receivables.dart';
+import '../../providers/pay_back_providers.dart';
 import '../invoice_actions.dart';
-import '../invoice_journey.dart';
 
 /// A write-off is offered on a part-paid invoice while none already waits for
 /// its approval (one at a time).
@@ -37,7 +35,6 @@ List<(String, String?, VoidCallback?)> writeOffEntries(
   ];
 }
 
-/// Whether a further payment of [invoice] waits for its approval, as far as the feed was read: with the feed unread
-/// nothing is claimed, and the server refuses with words of its own.
+/// Whether a further payment of [invoice] is known to wait for its approval.
 bool furtherPaymentWaits(WidgetRef ref, Invoice invoice) =>
-    invoicePartWaits(invoice.id, ref.watch(eventsProvider).value ?? const <WorkspaceEvent>[]);
+    ref.watch(furtherPaymentsKnownProvider).contains(invoice.id);

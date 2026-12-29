@@ -78436,7 +78436,7 @@ abstract class AppLocalizations {
   /// **'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.'**
   String get quoteDepositDiffers;
 
-  /// the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money
+  /// the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money
   ///
   /// In en, this message translates to:
   /// **'Paid in part, {amount} given up'**

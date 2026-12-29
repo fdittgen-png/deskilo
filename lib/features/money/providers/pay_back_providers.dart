@@ -95,6 +95,13 @@ final payBackReadProvider = Provider.autoDispose<PayBackRead>((ref) {
   );
 });
 
+/// The invoices of which a further payment is known to wait for its approval. While the requests are unread none is
+/// claimed: the server refuses then, with words of its own.
+final furtherPaymentsKnownProvider = Provider.autoDispose<Set<String>>((ref) {
+  final read = ref.watch(furtherPaymentsProvider);
+  return read.hasValue ? read.requireValue : const {};
+});
+
 /// The payouts that were sent and whose answer is not known, by credit note: a
 /// form opened again by the account that sent one goes on with its request.
 final outstandingPayBacksProvider =

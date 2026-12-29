@@ -25782,7 +25782,7 @@
   "quoteDepositDiffers": "Le aliquote IVA sono cambiate da quando il preventivo è stato accettato: questo acconto si ripartisce diversamente. Lo verifichi prima di emetterlo.",
   "quoteDepositGivenUp": "Pagata in parte, {amount} abbuonati",
   "@quoteDepositGivenUp": {
-    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up: how much of it, as money",
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
     "placeholders": {
       "amount": {
         "type": "String"

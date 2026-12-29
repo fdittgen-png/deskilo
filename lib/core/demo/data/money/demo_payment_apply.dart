@@ -213,9 +213,8 @@ DemoInvoiceBalance demoInvoiceBalance(DemoMoney m, Invoice document) {
     final waits = counts && match != null && match.pending && match.settles == MatchResolution.refunded;
     final first = waits ? match.paidCents.abs() : 0;
     // the first payout waits as the match too, and is off what is due already; every further one is its part alone
-    final parts = (counts ? m.creditNoteRefundsStore[document.id] ?? const <CreditNoteRefund>[] : const <CreditNoteRefund>[])
-        .where((p) => p.pending)
-        .fold(0, (sum, p) => sum + p.amountCents);
+    final recorded = m.creditNoteRefundsStore[document.id] ?? const <CreditNoteRefund>[];
+    final parts = recorded.where((p) => counts && p.pending).fold(0, (sum, p) => sum + p.amountCents);
     final further = max(0, parts - first);
     return (
       total: 0,
