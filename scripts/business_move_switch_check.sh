@@ -13,7 +13,9 @@ b=${2:?$usage}
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 scratch=$(mktemp -d)
 owner=00000000-0000-4000-8000-00000000d0e1
-operator=00000000-0000-4000-8000-00000000d0e5
+# an account has another number on each server
+operator_a=00000000-0000-4000-8000-00000000d0e5
+operator_b=00000000-0000-4000-8000-00000000d0e6
 anna=00000000-0000-4000-8000-00000000d0f1
 export BUSINESS_MOVE_LEFT_FILE="$scratch/left.json"
 # shellcheck source=scripts/lib/business_move_shared.sh
@@ -23,7 +25,7 @@ tidy() {
   sql "$1" "begin;
 set local session_replication_role = replica;
 delete from public.business_places; delete from public.business_departures; delete from public.business_move_passes;
-delete from public.platform_admins where user_id = '$operator';
+delete from public.platform_admins where user_id in ('$operator_a', '$operator_b');
 delete from public.push_config where anon_key = 'move switch check';
 commit;" > /dev/null
   take_away "$1"
@@ -58,7 +60,7 @@ writers() {
 step() { ends "$1" "$2" "$3"; writers "$4" "$1"; }
 on_a() { BUSINESS_MOVE_PASS=$pass_a move "$a" "$@"; }
 on_b() { BUSINESS_MOVE_PASS=$pass_b move "$b" "$@"; }
-wake_a() { as_person "$a" "$operator" "select public.operator_wake_business_v1('$business') ->> 'at_rest';"; }
+wake_a() { as_person "$a" "$operator_a" "select public.operator_wake_business_v1('$business') ->> 'at_rest';"; }
 
 tidy "$a"
 tidy "$b"
@@ -67,6 +69,7 @@ business=$(sql "$a" "select id from public.workspaces where name = 'Restore A';"
 at_home=$(sql "$a" "select user_id from public.members where workspace_id = '$business' and is_owner;")
 number "$b" 00000000-0000-4000-8000-00000000d0b0
 for db in "$a" "$b"; do
+  operator=$([[ "$db" == "$a" ]] && echo "$operator_a" || echo "$operator_b")
   sign_up "$db" "$operator" move-operator
   address=$([[ "$db" == "$a" ]] && echo https://old.example || echo https://new.example)
   sql "$db" "insert into public.platform_admins (user_id) values ('$operator');
@@ -76,8 +79,8 @@ done
 sign_up "$a" "$anna" move-anna
 sign_up "$b" "$owner" move-owner
 sql "$a" "insert into public.members (workspace_id, user_id, status) values ('$business', '$anna', 'active');" > /dev/null
-pass_a=$(as_person "$a" "$operator" "select public.operator_move_pass_v1() ->> 'pass';")
-pass_b=$(as_person "$b" "$operator" "select public.operator_move_pass_v1() ->> 'pass';")
+pass_a=$(as_person "$a" "$operator_a" "select public.operator_move_pass_v1() ->> 'pass';")
+pass_b=$(as_person "$b" "$operator_b" "select public.operator_move_pass_v1() ->> 'pass';")
 writers 1 'before the move'
 
 # to_the_place: B makes a place, the owner agrees on A, and the business rests there long enough. The place in place.
@@ -90,7 +93,7 @@ to_the_place() {
   on_a out "$business" "$scratch/early" --last "$place"
   step 'a last copy without the yes of the owner' 1 'not_agreed' 1
   as_person "$a" "$at_home" "select public.business_move_agree_v1('$business', '$text') ->> 'address';" > /dev/null
-  as_person "$a" "$operator" "select public.operator_rest_business_v1('$business', 'moving_away') ->> 'reason';" > /dev/null
+  as_person "$a" "$operator_a" "select public.operator_rest_business_v1('$business', 'moving_away') ->> 'reason';" > /dev/null
   writers 0 'the business rests'
   on_a out "$business" "$scratch/early" --last "$place"
   step 'a last copy too early' 1 'too_early' 0
