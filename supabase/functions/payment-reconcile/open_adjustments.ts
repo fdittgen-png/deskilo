@@ -46,6 +46,7 @@ export async function readOpenAdjustments(intent: OpenIntent, cfg: Row, deps: Re
     if (reading.list.length + reading.complete.length === 0) return unreadable("refused");
     return { kind: "adjustments", back: { reading, sums: [] } };
   } catch (e) {
+    // handled: the run records the reason with the payment and logs how many.
     return unreadOf(e);
   }
 }

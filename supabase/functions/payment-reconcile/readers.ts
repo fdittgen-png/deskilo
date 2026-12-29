@@ -146,6 +146,7 @@ async function withWhatWentBack(
       ? decided
       : { ...decided, back: { reading, sums } };
   } catch (e) {
+    // handled: the run records the reason with the payment and logs how many.
     return unreadOf(e);
   }
 }

@@ -49,6 +49,7 @@ function isPaypalAddress(url: string): boolean {
     const { protocol, hostname } = new URL(url);
     return protocol === "https:" && (hostname === "paypal.com" || hostname.endsWith(".paypal.com"));
   } catch {
+    // handled: what is no address is none of PayPal's.
     return false;
   }
 }

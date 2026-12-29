@@ -119,6 +119,7 @@ async function verifier(event: Row, headers: Headers, deps: ReversalDeps): Promi
       if (status === "SUCCESS") return { cfg, token };
     } catch (e) {
       // An account PayPal refuses verifies nothing; one that cannot be asked now may.
+      logLine("info", FN, "reversal_account_did_not_verify", { error: describeError(e) });
       if (!(e instanceof PaypalUnanswered && e.refused)) unasked = e;
     }
   }
