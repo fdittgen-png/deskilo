@@ -117,7 +117,8 @@ begin
       'receipt_line_id', v_src.receipt_line_id, 'purchase_line_id', v_src.purchase_line_id));
 
     if p_kind = 'customer' then
-      if v_src.reason <> 'sale' or not exists (select 1 from public.stock_locations l
+      -- goods a corrected return put back with the customer come back as the sold ones do
+      if v_src.reason not in ('sale', 'correction') or not exists (select 1 from public.stock_locations l
            where l.id = v_src.to_location_id and l.kind = 'customer') then
         raise exception 'line %: a customer return follows a sale', v_no using errcode = 'DKG18';
       end if;
