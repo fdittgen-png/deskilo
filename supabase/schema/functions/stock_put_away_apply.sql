@@ -157,7 +157,9 @@ begin
     if nullif(e ->> 'variant_id', '') is not null and (e ->> 'variant_id') !~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$' then
       perform public.stock_config_refuse(format('allocations[%s].variant_id', i - 1), 'variant_unknown');
     end if;
-    v_var := nullif(e ->> 'variant_id', '')::uuid;
+    -- none named: the one that was ordered; another one that arrived stays with the allocation, the order is not rewritten
+    v_var := coalesce(nullif(e ->> 'variant_id', '')::uuid, (select x.id from public.item_variants x
+      where x.id = v_ol.variant_id and x.item_id = v_item.id and x.active));
     if v_var is not null and not exists (select 1 from public.item_variants x
          where x.id = v_var and x.item_id = v_item.id and x.workspace_id = p_workspace_id and x.active) then
       perform public.stock_config_refuse(format('allocations[%s].variant_id', i - 1), 'variant_unknown');

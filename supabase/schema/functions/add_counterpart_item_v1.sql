@@ -69,7 +69,9 @@ begin
          and public.unit_is_convertible(p_workspace_id, v_item, l.unit) order by (l.line_no = v_no) desc, l.line_no limit 1;
       if v_line_id is not null then
         perform public.purchase_order_no_send_in_flight(v_order.id);
-        update public.purchase_order_lines set service_id = v_item where id = v_line_id;
+        update public.purchase_order_lines set service_id = v_item, variant_id = (select x.id
+          from public.interworkspace_line_item(p_workspace_id, v_supplier, v_row.items, v_line) f
+          join public.item_variants x on x.id = f.variant_id and x.item_id = v_item and x.active) where id = v_line_id;
         -- a form that is open on the draft hears that it changed, rather than saving its line without the item
         update public.purchase_orders set revision = revision + 1 where id = v_order.id;
         v_said := 'named';

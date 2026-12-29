@@ -102,7 +102,7 @@ class PurchaseOrderLineRow extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         spacing: AppSpacing.sm,
         children: [
-          Expanded(flex: 5, child: line.item(context)),
+          Expanded(flex: 5, child: line.itemAndVariant(context)),
           Expanded(flex: 2, child: line.quantity(context)),
           Expanded(flex: 3, child: line.unit(context)),
           Expanded(flex: 3, child: line.price(context)),
@@ -148,7 +148,7 @@ class PurchaseOrderLineCard extends StatelessWidget {
             ],
           ),
           const FormGap.small(),
-          line.item(context),
+          line.itemAndVariant(context),
           const FormGap(),
           _pair(line.quantity(context), line.unit(context)),
           const FormGap(),

@@ -3259,6 +3259,7 @@ The goods of an order have come and you want to say what arrived, and have it in
 - An order in another currency has no known cost: enter the total in your own currency, or leave it.
 - If the connection drops while you save, the form says that the delivery may be saved. Tap **Check**: it reads the order again.
 - The order's page shows each item once: what was ordered, received, rejected and is in stock, its price and its total before VAT, or including the tax in a business that is not registered for VAT. Tap the quantity in stock to see where the goods went.
+- **The variant you order.** If an item comes in several colours or sizes, the line asks which one you want, and the order, its printed page and the receipt say it. When the goods arrive, the form starts with the ordered variant; choose another one if something else came, and the order stays as it was. With a linked business the variant goes along: if the supplier picks another one, you are asked first, and what the supplier has no code for the supplier chooses before it confirms.
 - A draft has no number yet. It reads the day it was started, its lines and its total, so you can tell two drafts apart.
 - Once goods were accepted and no bill names the order, **Record the supplier's bill** opens the bill with the supplier and the order chosen.
 - A bill recorded for the order stands on its page with its number, its state and its amount; so does a credit note. Tap it to open it, and **Back** returns to the order. A bill that was withdrawn is not named.
@@ -5127,6 +5128,18 @@ You want to say what an item is, what it costs, and whether you sell it, buy it 
 - **I sell this** offers the item on an invoice, a quote and an order, and in the till. Switch it off for what you use up yourself: the form asks no price then, and the list says **Not sold**. A price from before is kept and is there again when you switch it on.
 - **I buy this** offers the item on a purchase order and on a supplier bill.
 - A line that has the item already keeps it and says **No longer sold** or **No longer bought**. Nothing you have written changes.
+
+**What do you do with it?** Below these fields each use of the item has a switch, and a use you switch on opens its own fields in the same form.
+
+- **I keep it in stock**: its home place.
+- **It has batches or a best-before date**: by lot or by expiry date, and the shelf life.
+- **In boxes or packs**: each pack with the number it holds, its price and its code.
+- **In sizes or colours**: one line for each size or colour.
+- **Made of other items**: what goes in, and how much.
+
+**The group.** Choose the **Group** of the item, and what the group says goes into the fields: how goods are told apart, the shelf life, the unit, the VAT rate, the sale unit and, for a new item, the home place. Where the group says nothing, the group above it counts. Under such a field stands **From Drinks**. Change the value and the line says **Own value**; **Use the group’s value** takes it back. What you typed before you chose the group stays. What the group gives without a field in this form is listed under it.
+
+**Save** stores all of it. A new item with further uses goes on sale last. If a part is refused, the form names it, says what is saved already, and **Save** goes on from there. If you close the form before that, the item stays in the list, not on sale. A use you switch off says what the save takes away.
 
 **The price.** An item you sell needs one. If you leave it empty, the form asks: *What does it cost? Enter 0 if it is free.* With 0 the item is free of charge: the list, the item's page, the till and your public page say **Free of charge**. An invoice, a quote and a receipt show the amount.
 

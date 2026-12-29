@@ -53,16 +53,17 @@ class SharedOrderDrive {
     _persona = persona;
   }
 
-  /// The order of [desks] desks, [until] the two are that far.
-  static Future<SharedOrderDrive> make([SharedOrderUntil until = SharedOrderUntil.confirmed, int desks = 5]) async {
+  /// The order of [desks] desks, or of the line [first] in their place, made once [before] ran, [until] the two are that far.
+  static Future<SharedOrderDrive> make([SharedOrderUntil until = SharedOrderUntil.confirmed, int desks = 5, PurchaseOrderLineDraft? first, void Function(SharedOrderDrive)? before]) async {
     final o = SharedOrderDrive()..buyer();
+    before?.call(o);
     final draft = await o.purchases.save(
       sharedOrderBuyer,
       o.request,
       PurchaseOrderDraft(
         supplierId: 'demo-supplier-mats',
         lines: [
-          PurchaseOrderLineDraft(description: 'Desk', quantity: desks.toDouble(), unit: 'pc', unitPriceCents: 10000),
+          first ?? PurchaseOrderLineDraft(description: 'Desk', quantity: desks.toDouble(), unit: 'pc', unitPriceCents: 10000),
           const PurchaseOrderLineDraft(description: 'Lamp', quantity: 2, unit: 'pc', unitPriceCents: 3000),
         ],
       ),

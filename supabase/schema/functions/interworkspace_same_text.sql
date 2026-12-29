@@ -6,7 +6,8 @@ CREATE OR REPLACE FUNCTION public.interworkspace_same_text(p_a jsonb, p_b jsonb)
  IMMUTABLE
  SET search_path TO ''
 AS $function$
-  select coalesce(case when p_a #>> '{unit,code}' is not distinct from p_b #>> '{unit,code}' then left(btrim(p_a ->> 'description'), 300) = left(btrim(p_b ->> 'description'), 300)
-    when p_b -> 'unit' is null then left(public.interworkspace_line_text(p_a, false), 300) = left(btrim(p_b ->> 'description'), 300)
-    when p_a -> 'unit' is null then left(public.interworkspace_line_text(p_b, false), 300) = left(btrim(p_a ->> 'description'), 300) end, false);
+  select coalesce(bool_or(case when a.l #>> '{unit,code}' is not distinct from b.l #>> '{unit,code}' then left(btrim(a.l ->> 'description'), 300) = left(btrim(b.l ->> 'description'), 300)
+    when b.l -> 'unit' is null then left(public.interworkspace_line_text(a.l, false), 300) = left(btrim(b.l ->> 'description'), 300)
+    when a.l -> 'unit' is null then left(public.interworkspace_line_text(b.l, false), 300) = left(btrim(a.l ->> 'description'), 300) end), false)
+    from (values (p_a), (public.interworkspace_variant_text(p_a))) a(l) cross join (values (p_b), (public.interworkspace_variant_text(p_b))) b(l);
 $function$
