@@ -5303,6 +5303,8 @@
   "businessLinksAskedTitle": "Aziende collegate",
   "businessMailSenderSubtitle": "Il mittente dei suoi ordini e dei solleciti via e-mail",
   "businessMailSenderWhere": "Invio e-mail, nelle impostazioni dell'attività",
+  "businessMovePassAction": "Pass per la riga di comando",
+  "businessMovePassText": "I passaggi di un trasferimento tra due server chiedono questo pass. Vale 15 minuti e viene mostrato una sola volta. Non lo dia a nessuno: con esso lo strumento agisce a Suo nome.",
   "businessRestAlready": "Questa azienda è già a riposo.",
   "businessRestArrived": "È arrivata da un altro server",
   "businessRestArrivedWhy": "Questa copia è arrivata da un altro server e non è partita. Parte quando il trasferimento è concluso, non risvegliandola.",
@@ -5322,6 +5324,8 @@
   "businessRestLeftUnknown": "{count, plural, one{{count} altra operazione non è conclusa. Aggiorni l'app per leggere quale} other{{count} altre operazioni non sono concluse. Aggiorni l'app per leggere quali}}",
   "businessRestLocked": "Vedrà questo elenco dopo un codice della sua app di autenticazione.",
   "businessRestLook": "Mostra l'azienda",
+  "businessRestMoved": "Ha lasciato questo server",
+  "businessRestMovedWhy": "Questo server ha lasciato andare l’azienda. Riprende qui solo con il codice che il nuovo server dà quando restituisce la copia.",
   "businessRestMoving": "Si trasferisce su un altro server",
   "businessRestNoTest": "Non ha uno spazio di prova.",
   "businessRestNotDone": "Non è certo che sia stato fatto. Guardi l'elenco, poi riprovi.",
@@ -26316,6 +26320,13 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveNotOwner": "Solo il proprietario decide dove va l’azienda.",
+  "refusalMoveOtherBusiness": "Questo posto è stato preparato per un’altra azienda.",
+  "refusalMovePlaceTaken": "Questo posto è occupato o è già stato usato. Ne chieda uno nuovo al gestore del nuovo server.",
+  "refusalMovePlaceText": "Questa non è la riga del nuovo server, o non è completa. Copi la riga intera.",
+  "refusalMoveReleased": "Questo server ha già lasciato andare l’azienda.",
+  "refusalMoveSameServer": "Questo posto è su questo stesso server.",
+  "refusalMoveSecondFactor": "Confermi prima con il Suo secondo fattore.",
   "refusalNothingToRefund": "Non c'è nulla da rimborsare su questa nota di credito: riduce quanto resta dovuto sulla sua fattura.",
   "@refusalNothingToRefund": {
     "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
@@ -29649,6 +29660,7 @@
   "searchWordsSettingDunningFirstAfterDays": "scaduto, non pagato, insoluto, in ritardo",
   "searchWordsSettingInstanceBusinesses": "server pieno, capacità, limite, quante, nuova azienda, chiudere il server, tenant",
   "searchWordsSettingInstanceLinks": "altro server, indirizzo del server, collegare, invito, messaggio",
+  "searchWordsSettingInstanceMoveRest": "trasferimento, altro server, ultima copia, riposo",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franco svizzero, sterlina, dollaro",
   "searchWordsSettingMenuMemberFirstActivity": "pagina iniziale, home, prima pagina",
   "searchWordsSettingMenuStaffFirstActivity": "pagina iniziale, home, prima pagina",
@@ -31594,6 +31606,7 @@
   "settingHintInstanceLinkTellAfterDays": "Se un altro server non risponde per questo tempo, il collegamento lo indica. L'invio del messaggio continua a essere tentato.",
   "settingHintInstanceLinkedServers": "Le aziende di questo server possono collegarsi solo con aziende su questi server. Il gestore del server modifica l'elenco.",
   "settingHintInstanceMaxBusinesses": "Quante aziende accetta questo server. Il gestore del server lo modifica in Diagnostica.",
+  "settingHintInstanceMoveRestMinutes": "Un’azienda che si trasferisce su un altro server riposa per questo tempo prima della sua ultima copia. Un caricamento permesso prima del riposo può ancora finire in questo tempo.",
   "settingHintInstanceNewBusinesses": "Se questo server accetta nuove aziende. Il gestore del server lo modifica in Diagnostica.",
   "settingHintKpiCapacityRangeDays": "Fissato dalla piattaforma: il periodo più lungo che un indicatore di capacità può coprire. Delimita la richiesta.",
   "@settingHintKpiCapacityRangeDays": {
@@ -32008,6 +32021,7 @@
   "settingLabelInstanceLinkTellAfterDays": "Giorni prima di segnalare un messaggio che non arriva",
   "settingLabelInstanceLinkedServers": "Altri server con cui lavora questo server",
   "settingLabelInstanceMaxBusinesses": "Aziende su questo server",
+  "settingLabelInstanceMoveRestMinutes": "Minuti di riposo di un’azienda prima della sua ultima copia",
   "settingLabelInstanceNewBusinesses": "Nuove aziende su questo server",
   "settingLabelKpiCapacityRangeDays": "Periodo dell’indicatore di capacità",
   "@settingLabelKpiCapacityRangeDays": {

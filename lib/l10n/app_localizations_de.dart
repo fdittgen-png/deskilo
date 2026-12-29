@@ -10871,6 +10871,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'E-Mail-Versand, in den Unternehmenseinstellungen';
 
   @override
+  String get businessMovePassAction => 'Pass für die Befehlszeile';
+
+  @override
+  String get businessMovePassText =>
+      'Die Schritte eines Umzugs zwischen zwei Servern fragen nach diesem Pass. Er gilt 15 Minuten und wird einmal gezeigt. Geben Sie ihn niemandem: Mit ihm handelt das Werkzeug in Ihrem Namen.';
+
+  @override
   String get businessRestAlready => 'Dieser Betrieb ruht schon.';
 
   @override
@@ -11006,6 +11013,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get businessRestLook => 'Betrieb zeigen';
+
+  @override
+  String get businessRestMoved => 'Er hat diesen Server verlassen';
+
+  @override
+  String get businessRestMovedWhy =>
+      'Dieser Server hat den Betrieb abgegeben. Er geht hier nur mit dem Code weiter, den der neue Server ausgibt, wenn er die Kopie zurückgibt.';
 
   @override
   String get businessRestMoving => 'Er zieht auf einen anderen Server um';
@@ -53889,6 +53903,34 @@ class AppLocalizationsDe extends AppLocalizations {
       'Währung und Land stehen fest, sobald dieser Space ein Dokument ausgestellt oder Geld erfasst hat. Es wurde nichts gespeichert.';
 
   @override
+  String get refusalMoveNotOwner =>
+      'Nur wem der Betrieb gehört, entscheidet, wohin er geht.';
+
+  @override
+  String get refusalMoveOtherBusiness =>
+      'Dieser Platz wurde für einen anderen Betrieb gemacht.';
+
+  @override
+  String get refusalMovePlaceTaken =>
+      'Dieser Platz ist vergeben oder wurde schon benutzt. Bitten Sie den Betreiber des neuen Servers um einen neuen.';
+
+  @override
+  String get refusalMovePlaceText =>
+      'Das ist nicht die Zeile vom neuen Server, oder nicht die ganze. Kopieren Sie die ganze Zeile.';
+
+  @override
+  String get refusalMoveReleased =>
+      'Dieser Server hat den Betrieb schon abgegeben.';
+
+  @override
+  String get refusalMoveSameServer =>
+      'Dieser Platz ist auf genau diesem Server.';
+
+  @override
+  String get refusalMoveSecondFactor =>
+      'Bestätigen Sie zuerst mit Ihrem zweiten Faktor.';
+
+  @override
   String get refusalNothingToRefund =>
       'Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.';
 
@@ -59155,6 +59197,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'anderer Server, Serveradresse, verbinden, Einladung, Nachricht';
 
   @override
+  String get searchWordsSettingInstanceMoveRest =>
+      'Umzug, anderer Server, letzte Kopie, Ruhe';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency =>
       'euro, franken, pfund, dollar';
 
@@ -63541,6 +63587,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wie viele Betriebe dieser Server aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.';
 
   @override
+  String get settingHintInstanceMoveRestMinutes =>
+      'So lange ruht ein Betrieb, der auf einen anderen Server umzieht, bevor seine letzte Kopie entsteht. In dieser Zeit kann ein Hochladen, das vorher erlaubt wurde, noch enden.';
+
+  @override
   String get settingHintInstanceNewBusinesses =>
       'Ob dieser Server neue Betriebe aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.';
 
@@ -64375,6 +64425,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingLabelInstanceMaxBusinesses => 'Betriebe auf diesem Server';
+
+  @override
+  String get settingLabelInstanceMoveRestMinutes =>
+      'Minuten, die ein Betrieb vor seiner letzten Kopie ruht';
 
   @override
   String get settingLabelInstanceNewBusinesses =>

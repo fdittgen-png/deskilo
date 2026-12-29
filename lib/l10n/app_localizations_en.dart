@@ -10767,6 +10767,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'E-mail sending, in the business settings';
 
   @override
+  String get businessMovePassAction => 'Pass for the command line';
+
+  @override
+  String get businessMovePassText =>
+      'The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.';
+
+  @override
   String get businessRestAlready => 'This business is at rest already.';
 
   @override
@@ -10902,6 +10909,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessRestLook => 'Show business';
+
+  @override
+  String get businessRestMoved => 'It has left this server';
+
+  @override
+  String get businessRestMovedWhy =>
+      'This server has let the business go. It goes on here only with the code the new server gives out when it hands the copy back.';
 
   @override
   String get businessRestMoving => 'It moves to another server';
@@ -53365,6 +53379,33 @@ class AppLocalizationsEn extends AppLocalizations {
       'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.';
 
   @override
+  String get refusalMoveNotOwner =>
+      'Only the owner decides where the business goes.';
+
+  @override
+  String get refusalMoveOtherBusiness =>
+      'This place was made for another business.';
+
+  @override
+  String get refusalMovePlaceTaken =>
+      'This place is taken or was used before. Ask the operator of the new server for a new one.';
+
+  @override
+  String get refusalMovePlaceText =>
+      'This is not the line from the new server, or not all of it. Copy the whole line.';
+
+  @override
+  String get refusalMoveReleased =>
+      'This server has let the business go already.';
+
+  @override
+  String get refusalMoveSameServer => 'This place is on this very server.';
+
+  @override
+  String get refusalMoveSecondFactor =>
+      'Confirm with your second factor first.';
+
+  @override
   String get refusalNothingToRefund =>
       'Nothing is to be paid back on this credit note: it lowers what its invoice still owes.';
 
@@ -58565,6 +58606,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'other server, server address, connect, invitation, message';
 
   @override
+  String get searchWordsSettingInstanceMoveRest =>
+      'move, other server, last copy, rest';
+
+  @override
   String get searchWordsSettingLocaleDefaultCurrency => 'euro, pound, dollar';
 
   @override
@@ -62908,6 +62953,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'How many businesses this server takes. The server\'s operator changes it under Diagnostics.';
 
   @override
+  String get settingHintInstanceMoveRestMinutes =>
+      'A business that moves to another server rests this long before its last copy is made. An upload that was allowed before the rest can still end in this time.';
+
+  @override
   String get settingHintInstanceNewBusinesses =>
       'Whether this server takes new businesses. The server\'s operator changes it under Diagnostics.';
 
@@ -63737,6 +63786,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingLabelInstanceMaxBusinesses => 'Businesses on this server';
+
+  @override
+  String get settingLabelInstanceMoveRestMinutes =>
+      'Minutes a business rests before its last copy';
 
   @override
   String get settingLabelInstanceNewBusinesses =>

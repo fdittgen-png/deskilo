@@ -161,6 +161,7 @@ stays | me_meetings, personal_invoice_group_items, personal_invoice_groups | bel
 stays | platform_admins, presence, privacy_notice_acknowledgments | belongs to a person or an operator, not to one business
 stays | profile_birthdays, profiles, public_person_cards | belongs to a person or an operator, not to one business
 stays | workspace_creation_requests | belongs to a person or an operator, not to one business
+stays | business_departures, business_move_passes, business_places | which businesses left this server or have a place on it, and who runs the switch
 stays | database_administrators, database_authority_audit, enrolled_installations | how this server works and whom it trusts
 stays | federation_inbox_receipts, federation_keys, identity_authority, identity_bindings | how this server works and whom it trusts
 stays | identity_federation_clients, identity_status_assertions, identity_status_outbox | how this server works and whom it trusts

@@ -14240,6 +14240,14 @@
   "@businessMailSenderWhere": {
     "description": "#3673 the business's one e-mail sender"
   },
+  "businessMovePassAction": "Pass for the command line",
+  "@businessMovePassAction": {
+    "description": "Button and title: a code with which the tool on the command line acts for the operator"
+  },
+  "businessMovePassText": "The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.",
+  "@businessMovePassText": {
+    "description": "Under the pass for the command line"
+  },
   "businessRestAlready": "This business is at rest already.",
   "@businessRestAlready": {
     "description": "the business rests already"
@@ -14360,6 +14368,14 @@
   "businessRestLook": "Show business",
   "@businessRestLook": {
     "description": "the button that shows the business of the number"
+  },
+  "businessRestMoved": "It has left this server",
+  "@businessRestMoved": {
+    "description": "Why a business rests: it went to another server for good"
+  },
+  "businessRestMovedWhy": "This server has let the business go. It goes on here only with the code the new server gives out when it hands the copy back.",
+  "@businessRestMovedWhy": {
+    "description": "Beside a business that left: why it has no button to wake it; also the answer when waking it is refused (DKR26, reason moved_away)"
   },
   "businessRestMoving": "It moves to another server",
   "@businessRestMoving": {
@@ -70796,6 +70812,34 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveNotOwner": "Only the owner decides where the business goes.",
+  "@refusalMoveNotOwner": {
+    "description": "DKR27, reason not_owner"
+  },
+  "refusalMoveOtherBusiness": "This place was made for another business.",
+  "@refusalMoveOtherBusiness": {
+    "description": "DKR27, reason other_business"
+  },
+  "refusalMovePlaceTaken": "This place is taken or was used before. Ask the operator of the new server for a new one.",
+  "@refusalMovePlaceTaken": {
+    "description": "DKR27, reason place_taken"
+  },
+  "refusalMovePlaceText": "This is not the line from the new server, or not all of it. Copy the whole line.",
+  "@refusalMovePlaceText": {
+    "description": "DKR27, reason place_text"
+  },
+  "refusalMoveReleased": "This server has let the business go already.",
+  "@refusalMoveReleased": {
+    "description": "DKR27, reason released"
+  },
+  "refusalMoveSameServer": "This place is on this very server.",
+  "@refusalMoveSameServer": {
+    "description": "DKR27, reason same_server"
+  },
+  "refusalMoveSecondFactor": "Confirm with your second factor first.",
+  "@refusalMoveSecondFactor": {
+    "description": "DKR27, reason second_factor"
+  },
   "refusalNothingToRefund": "Nothing is to be paid back on this credit note: it lowers what its invoice still owes.",
   "@refusalNothingToRefund": {
     "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
@@ -77232,6 +77276,10 @@
   "@searchWordsSettingInstanceLinks": {
     "description": "search words of the settings of connections with businesses on other servers"
   },
+  "searchWordsSettingInstanceMoveRest": "move, other server, last copy, rest",
+  "@searchWordsSettingInstanceMoveRest": {
+    "description": "Everyday words that lead to the setting instance.move_rest_minutes"
+  },
   "searchWordsSettingLocaleDefaultCurrency": "euro, pound, dollar",
   "@searchWordsSettingLocaleDefaultCurrency": {
     "description": "never shown: everyday words, separated by commas, that lead the search to the setting \"Default currency\"; words a person would type, not a translation"
@@ -82939,6 +82987,10 @@
   "@settingHintInstanceMaxBusinesses": {
     "description": "Setting of the installation instance.max_businesses: what it decides and where it is changed"
   },
+  "settingHintInstanceMoveRestMinutes": "A business that moves to another server rests this long before its last copy is made. An upload that was allowed before the rest can still end in this time.",
+  "@settingHintInstanceMoveRestMinutes": {
+    "description": "Setting of the installation instance.move_rest_minutes: what it decides"
+  },
   "settingHintInstanceNewBusinesses": "Whether this server takes new businesses. The server's operator changes it under Diagnostics.",
   "@settingHintInstanceNewBusinesses": {
     "description": "Setting of the installation instance.new_businesses: what it decides and where it is changed"
@@ -83814,6 +83866,10 @@
   "settingLabelInstanceMaxBusinesses": "Businesses on this server",
   "@settingLabelInstanceMaxBusinesses": {
     "description": "Setting of the installation instance.max_businesses: its name"
+  },
+  "settingLabelInstanceMoveRestMinutes": "Minutes a business rests before its last copy",
+  "@settingLabelInstanceMoveRestMinutes": {
+    "description": "Setting of the installation instance.move_rest_minutes: its name"
   },
   "settingLabelInstanceNewBusinesses": "New businesses on this server",
   "@settingLabelInstanceNewBusinesses": {

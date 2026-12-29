@@ -5303,6 +5303,8 @@
   "businessLinksAskedTitle": "Verknüpfte Unternehmen",
   "businessMailSenderSubtitle": "Der Absender Ihrer Bestellungen und Mahnungen per E-Mail",
   "businessMailSenderWhere": "E-Mail-Versand, in den Unternehmenseinstellungen",
+  "businessMovePassAction": "Pass für die Befehlszeile",
+  "businessMovePassText": "Die Schritte eines Umzugs zwischen zwei Servern fragen nach diesem Pass. Er gilt 15 Minuten und wird einmal gezeigt. Geben Sie ihn niemandem: Mit ihm handelt das Werkzeug in Ihrem Namen.",
   "businessRestAlready": "Dieser Betrieb ruht schon.",
   "businessRestArrived": "Er kam von einem anderen Server",
   "businessRestArrivedWhy": "Diese Kopie kam von einem anderen Server und hat noch nicht begonnen. Sie beginnt, wenn der Umzug abgeschlossen wird, nicht durch Wecken.",
@@ -5322,6 +5324,8 @@
   "businessRestLeftUnknown": "{count, plural, one{{count} weiterer Vorgang ist nicht abgeschlossen. Aktualisieren Sie die App, um zu lesen, welcher} other{{count} weitere Vorgänge sind nicht abgeschlossen. Aktualisieren Sie die App, um zu lesen, welche}}",
   "businessRestLocked": "Diese Liste sehen Sie nach einem Code aus Ihrer Authentifizierungs-App.",
   "businessRestLook": "Betrieb zeigen",
+  "businessRestMoved": "Er hat diesen Server verlassen",
+  "businessRestMovedWhy": "Dieser Server hat den Betrieb abgegeben. Er geht hier nur mit dem Code weiter, den der neue Server ausgibt, wenn er die Kopie zurückgibt.",
   "businessRestMoving": "Er zieht auf einen anderen Server um",
   "businessRestNoTest": "Er hat keinen Testraum.",
   "businessRestNotDone": "Es ist nicht sicher, ob das geschehen ist. Sehen Sie in die Liste und versuchen Sie es dann noch einmal.",
@@ -26316,6 +26320,13 @@
   "@refusalMoneyLocaleLocked": {
     "description": "#2332: refusalMoneyLocaleLocked"
   },
+  "refusalMoveNotOwner": "Nur wem der Betrieb gehört, entscheidet, wohin er geht.",
+  "refusalMoveOtherBusiness": "Dieser Platz wurde für einen anderen Betrieb gemacht.",
+  "refusalMovePlaceTaken": "Dieser Platz ist vergeben oder wurde schon benutzt. Bitten Sie den Betreiber des neuen Servers um einen neuen.",
+  "refusalMovePlaceText": "Das ist nicht die Zeile vom neuen Server, oder nicht die ganze. Kopieren Sie die ganze Zeile.",
+  "refusalMoveReleased": "Dieser Server hat den Betrieb schon abgegeben.",
+  "refusalMoveSameServer": "Dieser Platz ist auf genau diesem Server.",
+  "refusalMoveSecondFactor": "Bestätigen Sie zuerst mit Ihrem zweiten Faktor.",
   "refusalNothingToRefund": "Auf diese Gutschrift ist nichts zurückzuzahlen: Sie mindert, was auf ihrer Rechnung noch offen ist.",
   "@refusalNothingToRefund": {
     "description": "Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid"
@@ -29649,6 +29660,7 @@
   "searchWordsSettingDunningFirstAfterDays": "überfällig, unbezahlt, zahlungsverzug, mahnen",
   "searchWordsSettingInstanceBusinesses": "server voll, kapazität, grenze, wie viele, neuer betrieb, server schließen, mandanten",
   "searchWordsSettingInstanceLinks": "anderer Server, Serveradresse, verbinden, Einladung, Nachricht",
+  "searchWordsSettingInstanceMoveRest": "Umzug, anderer Server, letzte Kopie, Ruhe",
   "searchWordsSettingLocaleDefaultCurrency": "euro, franken, pfund, dollar",
   "searchWordsSettingMenuMemberFirstActivity": "startseite, hauptseite, erste seite",
   "searchWordsSettingMenuStaffFirstActivity": "startseite, hauptseite, erste seite",
@@ -31594,6 +31606,7 @@
   "settingHintInstanceLinkTellAfterDays": "Antwortet ein anderer Server so lange nicht, steht das an der Verbindung. Die Nachricht wird weiter versucht.",
   "settingHintInstanceLinkedServers": "Betriebe hier können sich nur mit Betrieben auf diesen Servern verbinden. Der Betreiber des Servers ändert die Liste.",
   "settingHintInstanceMaxBusinesses": "Wie viele Betriebe dieser Server aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.",
+  "settingHintInstanceMoveRestMinutes": "So lange ruht ein Betrieb, der auf einen anderen Server umzieht, bevor seine letzte Kopie entsteht. In dieser Zeit kann ein Hochladen, das vorher erlaubt wurde, noch enden.",
   "settingHintInstanceNewBusinesses": "Ob dieser Server neue Betriebe aufnimmt. Der Betreiber des Servers ändert es unter Diagnose.",
   "settingHintKpiCapacityRangeDays": "Von der Plattform festgelegt: der längste Zeitraum, den eine Kapazitätskennzahl abdecken darf. Er begrenzt die Abfrage.",
   "@settingHintKpiCapacityRangeDays": {
@@ -32008,6 +32021,7 @@
   "settingLabelInstanceLinkTellAfterDays": "Tage, bis eine nicht zugestellte Nachricht gemeldet wird",
   "settingLabelInstanceLinkedServers": "Andere Server, mit denen dieser Server arbeitet",
   "settingLabelInstanceMaxBusinesses": "Betriebe auf diesem Server",
+  "settingLabelInstanceMoveRestMinutes": "Minuten, die ein Betrieb vor seiner letzten Kopie ruht",
   "settingLabelInstanceNewBusinesses": "Neue Betriebe auf diesem Server",
   "settingLabelKpiCapacityRangeDays": "Zeitraum der Kapazitätskennzahl",
   "@settingLabelKpiCapacityRangeDays": {

@@ -15979,6 +15979,18 @@ abstract class AppLocalizations {
   /// **'E-mail sending, in the business settings'**
   String get businessMailSenderWhere;
 
+  /// Button and title: a code with which the tool on the command line acts for the operator
+  ///
+  /// In en, this message translates to:
+  /// **'Pass for the command line'**
+  String get businessMovePassAction;
+
+  /// Under the pass for the command line
+  ///
+  /// In en, this message translates to:
+  /// **'The steps of a move between two servers ask for this pass. It works for 15 minutes and is shown once. Give it to nobody: with it the tool acts in your name.'**
+  String get businessMovePassText;
+
   /// the business rests already
   ///
   /// In en, this message translates to:
@@ -16092,6 +16104,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Show business'**
   String get businessRestLook;
+
+  /// Why a business rests: it went to another server for good
+  ///
+  /// In en, this message translates to:
+  /// **'It has left this server'**
+  String get businessRestMoved;
+
+  /// Beside a business that left: why it has no button to wake it; also the answer when waking it is refused (DKR26, reason moved_away)
+  ///
+  /// In en, this message translates to:
+  /// **'This server has let the business go. It goes on here only with the code the new server gives out when it hands the copy back.'**
+  String get businessRestMovedWhy;
 
   /// reason: the business moves to another server
   ///
@@ -81298,6 +81322,48 @@ abstract class AppLocalizations {
   /// **'The currency and the country are fixed once this space has issued a document or recorded money. Nothing was saved.'**
   String get refusalMoneyLocaleLocked;
 
+  /// DKR27, reason not_owner
+  ///
+  /// In en, this message translates to:
+  /// **'Only the owner decides where the business goes.'**
+  String get refusalMoveNotOwner;
+
+  /// DKR27, reason other_business
+  ///
+  /// In en, this message translates to:
+  /// **'This place was made for another business.'**
+  String get refusalMoveOtherBusiness;
+
+  /// DKR27, reason place_taken
+  ///
+  /// In en, this message translates to:
+  /// **'This place is taken or was used before. Ask the operator of the new server for a new one.'**
+  String get refusalMovePlaceTaken;
+
+  /// DKR27, reason place_text
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the line from the new server, or not all of it. Copy the whole line.'**
+  String get refusalMovePlaceText;
+
+  /// DKR27, reason released
+  ///
+  /// In en, this message translates to:
+  /// **'This server has let the business go already.'**
+  String get refusalMoveReleased;
+
+  /// DKR27, reason same_server
+  ///
+  /// In en, this message translates to:
+  /// **'This place is on this very server.'**
+  String get refusalMoveSameServer;
+
+  /// DKR27, reason second_factor
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm with your second factor first.'**
+  String get refusalMoveSecondFactor;
+
   /// Refusal DKI11: a payout of a credit note is asked for while nothing is to be paid back on it, because the credit note only lowers what its invoice still owes or because its invoice is not paid
   ///
   /// In en, this message translates to:
@@ -89102,6 +89168,12 @@ abstract class AppLocalizations {
   /// **'other server, server address, connect, invitation, message'**
   String get searchWordsSettingInstanceLinks;
 
+  /// Everyday words that lead to the setting instance.move_rest_minutes
+  ///
+  /// In en, this message translates to:
+  /// **'move, other server, last copy, rest'**
+  String get searchWordsSettingInstanceMoveRest;
+
   /// never shown: everyday words, separated by commas, that lead the search to the setting "Default currency"; words a person would type, not a translation
   ///
   /// In en, this message translates to:
@@ -95719,6 +95791,12 @@ abstract class AppLocalizations {
   /// **'How many businesses this server takes. The server\'s operator changes it under Diagnostics.'**
   String get settingHintInstanceMaxBusinesses;
 
+  /// Setting of the installation instance.move_rest_minutes: what it decides
+  ///
+  /// In en, this message translates to:
+  /// **'A business that moves to another server rests this long before its last copy is made. An upload that was allowed before the rest can still end in this time.'**
+  String get settingHintInstanceMoveRestMinutes;
+
   /// Setting of the installation instance.new_businesses: what it decides and where it is changed
   ///
   /// In en, this message translates to:
@@ -97032,6 +97110,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Businesses on this server'**
   String get settingLabelInstanceMaxBusinesses;
+
+  /// Setting of the installation instance.move_rest_minutes: its name
+  ///
+  /// In en, this message translates to:
+  /// **'Minutes a business rests before its last copy'**
+  String get settingLabelInstanceMoveRestMinutes;
 
   /// Setting of the installation instance.new_businesses: its name
   ///
