@@ -42,6 +42,7 @@ returns setof timestamptz language sql stable security definer set search_path t
   select public.remote_order_waits_since(o) from public.remote_orders o
    where o.link_id = p_link_id and public.remote_order_waits_since(o) is not null
 $function$;
+revoke execute on function public.remote_orders_waiting(uuid) from public, anon, authenticated;
 
 -- What waits in one business for the signed-in person of its connections and orders with other servers. Beside the sum, one
 -- part for each thing the person may act on: agree (a connection, new keys, an invitation to make), messages (one that did
@@ -161,6 +162,7 @@ begin
        from public.remote_business_links l where l.workspace_id = p_workspace_id and l.side = any (v_sides)), '[]'));
 end;
 $function$;
+revoke execute on function public.remote_links_v1(uuid) from public, anon;
 
 -- restates 1492: 5 of 151 lines change
 CREATE OR REPLACE FUNCTION public.my_waiting_v1()
@@ -314,5 +316,6 @@ begin
       from b), '[]'::jsonb);
 end;
 $function$;
+revoke execute on function public.my_waiting_v1() from public, anon;
 
 select public.set_deskilo_schema_version(1522);

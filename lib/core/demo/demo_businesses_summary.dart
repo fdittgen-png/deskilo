@@ -4,8 +4,6 @@
 // bookings of each business on the Demo's day, what is owed to it from that business's own overview figure (the one
 // the organisation overview shows, so the two never differ), in its own currency, and why figures are withheld. Beside
 // it, what waits for the persona in each business, as Me lists it.
-import 'package:deskilo/features/money/domain/remote_link.dart' show RemoteSide;
-import 'package:deskilo/features/workspace/domain/workspace_feature.dart';
 import 'package:deskilo/features/workspace/providers/businesses_summary_providers.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show yearMonth;
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -14,6 +12,7 @@ import 'package:meta/meta.dart' show visibleForTesting;
 import '../storage/start_page_store.dart';
 import '../text/collation.dart';
 import 'data/demo_overview_kpi_repository.dart';
+import 'data/demo_workspace_domain.dart' show WorkspaceFeature, effectiveFeatures, resolveEnabledFeatures;
 import 'data/fake_counterparts.dart' show Counterpart;
 import 'dataset/demo_dataset_domain.dart' show Member, MemberStatus, eventsAwaitingDecisionBy, mayDecideAlone;
 import 'demo_fixture.dart';
@@ -87,31 +86,35 @@ class DemoMyWaiting implements MyWaitingPort {
     return [
       ?_part(OtherServersPart.agree, [
         for (final l in links.waiting)
-          if (l.waitsForUs && links.mayAgree || links.asksForInvitation(l)) (side: l.side, record: l.partyId, since: null),
+          if (l.waitsForUs && links.mayAgree || links.asksForInvitation(l))
+            (side: l.side.name, record: l.partyId, since: null),
       ]),
       ?_part(OtherServersPart.messages, [
         for (final l in links.waiting)
           if (l.attention != null && l.movedTo == null)
-            (side: l.side, record: l.partyId, since: l.attentionAt)
+            (side: l.side.name, record: l.partyId, since: l.attentionAt)
           else if (links.asksWhereItIs(l))
-            (side: l.side, record: l.partyId, since: l.movedSaidAt),
+            (side: l.side.name, record: l.partyId, since: l.movedSaidAt),
       ]),
       ?_part(OtherServersPart.orders, [
         for (final o in orders)
-          if (o.waitsForUs) (side: o.side, record: o.documentId, since: o.since),
+          if (o.waitsForUs) (side: o.side.name, record: o.documentId, since: o.since),
       ]),
     ];
   }
 
   /// One [part] with [waits]: its side and its record where there is only one; null when nothing waits.
-  static OtherServersWaiting? _part(OtherServersPart part, List<({RemoteSide side, String? record, DateTime? since})> waits) {
+  static OtherServersWaiting? _part(
+    OtherServersPart part,
+    List<({String side, String? record, DateTime? since})> waits,
+  ) {
     if (waits.isEmpty) return null;
     final sides = {for (final w in waits) w.side}, records = {for (final w in waits) w.record};
     return OtherServersWaiting(
       part: part,
       count: waits.length,
       since: ([for (final w in waits) ?w.since]..sort()).firstOrNull,
-      side: sides.length == 1 ? OtherServersSide.values.byName(sides.single.name) : null,
+      side: sides.length == 1 ? OtherServersSide.values.byName(sides.single) : null,
       record: records.length == 1 ? records.single : null,
     );
   }
