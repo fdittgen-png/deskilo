@@ -54,7 +54,8 @@ export async function readJson(fetchFn: typeof fetch, url: string, token: string
   }
   if (!res.ok) {
     await res.body?.cancel();
-    throw new AdjustmentsUnread([401, 403, 404].includes(res.status), res.status);
+    const passing = res.status >= 500 || res.status === 408 || res.status === 429;
+    throw new AdjustmentsUnread(!passing, res.status);
   }
   try {
     return (await res.json()) as Row;
@@ -90,6 +91,18 @@ export type Pages = { rows: Row[]; whole: boolean };
 /** One page of a list as its entries; null when the answer holds no list. */
 export const pageOf = (value: unknown): Row[] | null =>
   Array.isArray(value) ? value.filter((row) => row !== null && typeof row === "object") as Row[] : null;
+
+/** What [pages] reads, or an empty list that is not whole when the provider
+ * refuses it for good: a key may read refunds and not disputes, and one refused
+ * list never takes the other one away. */
+export async function unlessRefused(pages: Promise<Pages>): Promise<Pages> {
+  try {
+    return await pages;
+  } catch (e) {
+    if (e instanceof AdjustmentsUnread && e.refused) return { rows: [], whole: false };
+    throw e;
+  }
+}
 
 /** The [pages] of one [kind] as a reading, each entry read by [read]. An entry
  * that cannot be read may hold money, so the list then counts as cut off. */
@@ -141,6 +154,42 @@ export async function putAdjustments(db: Db, fn: string, intentId: string, readi
       return false;
     }
     logLine("info", fn, "adjustment_kept", { kind: a.kind, number: a.number, state: a.state, payment: data });
+  }
+  return true;
+}
+
+/** A payment as the database knows it. */
+export type KeptPayment = { id: string; provider: string; order_id: string };
+
+/** What a provider says went back of a payment without a number of it: its
+ * kind, and the reason a person reads. */
+export type Unnumbered = { kind: "refund" | "dispute"; reason: string };
+
+/** Keeps the whole report of [payment]: each of the [reading], and what was
+ * only [told] as a sum when the reading names nothing of that kind (its list
+ * was refused, or does not show it yet). That one is kept with its amount not
+ * reported, and the first number read later takes it over. False when something
+ * was not kept: the provider then has to report again. */
+export async function keepReport(
+  db: Db,
+  fn: string,
+  payment: KeptPayment,
+  reading: Reading,
+  told: Unnumbered[] = [],
+): Promise<boolean> {
+  if (!(await putAdjustments(db, fn, payment.id, reading))) return false;
+  for (const { kind, reason } of told) {
+    if (reading.list.some((a) => a.kind === kind)) continue;
+    const { error } = await db.rpc("mark_payment_reversed", {
+      p_provider: payment.provider,
+      p_order_id: payment.order_id,
+      p_reason: reason,
+    });
+    if (error) {
+      logLine("error", fn, "reversal_record_failed", { error: describeError(error) });
+      return false;
+    }
+    logLine("info", fn, "reversal_without_a_number", { kind });
   }
   return true;
 }

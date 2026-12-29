@@ -6,7 +6,7 @@
 // spec: docs.stripe.com "Refund object", "Dispute object", "List all refunds",
 // "List all disputes" (`payment_intent` filter) -- field names as documented,
 // not verified against a live account.
-import { type Adjustment, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together } from "./payment_adjustments.ts";
+import { type Adjustment, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together, unlessRefused } from "./payment_adjustments.ts";
 
 type Row = Record<string, unknown>;
 
@@ -89,8 +89,8 @@ export async function readStripeAdjustments(
   paymentIntent: string,
 ): Promise<Reading> {
   const [refunds, disputes] = await Promise.all([
-    listOf(fetchFn, base, key, "refunds", paymentIntent),
-    listOf(fetchFn, base, key, "disputes", paymentIntent),
+    unlessRefused(listOf(fetchFn, base, key, "refunds", paymentIntent)),
+    unlessRefused(listOf(fetchFn, base, key, "disputes", paymentIntent)),
   ]);
   return together(readingOf("refund", refunds, stripeRefund), readingOf("dispute", disputes, stripeDispute));
 }

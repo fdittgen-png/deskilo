@@ -140,6 +140,15 @@ Deno.test("a list that was cut off or holds what cannot be read is never complet
   assertEquals(await paypal({}, {}), []);
 });
 
+Deno.test("one list refused for good leaves the other one standing, a passing failure does not", async () => {
+  const read = (disputes: number) => readStripeAdjustments(provider({ "/v1/refunds": { data: [{ id: "re_1", status: "succeeded" }] }, "/v1/disputes": disputes }), "https://stripe.test", "k", "pi_1");
+  for (const status of [400, 401, 403, 404]) {
+    const reading = await read(status);
+    assertEquals([reading.list.length, reading.complete], [1, ["refund"]]);
+  }
+  for (const status of [408, 429, 500, 503]) await assertRejects(() => read(status), AdjustmentsUnread);
+});
+
 Deno.test("nothing else holds money: said only of a complete list, of the same kind and of another number", () => {
   const one = (kind: "refund" | "dispute", number: string, state: "open" | "done" | "failed" | "won" | "lost" | "ended") =>
     ({ kind, number, state, amountCents: 5, currency: "EUR", at: null, reason: null });

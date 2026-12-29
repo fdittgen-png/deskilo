@@ -7,6 +7,9 @@
 // `afterRead` runs once after read number `afterReadAt` (1 by default) of
 // payment_intents: the place a test puts the order request's own late write.
 // `readError` makes every read of payment_intents fail.
+// It keeps refunds and disputes as the database does (payment_adjustment_put_v1,
+// mark_payment_reversed): one record per number, a final state never opened
+// again, the payment reversed while one of them holds money. `kept()` names them.
 
 type Row = Record<string, unknown>;
 
@@ -14,6 +17,8 @@ export type IntentsFake = {
   rows: Row[];
   rpcCalls: Array<{ name: string; args: Row }>;
   reads: number;
+  /** Every record kept, as "kind number state amount currency". */
+  kept: () => string[];
   // deno-lint-ignore no-explicit-any
   admin: any;
 };
@@ -21,15 +26,48 @@ export type IntentsFake = {
 export function intentsFake(opts: {
   rows: Row[];
   credentials: Row;
+  /** What a read of every business's credentials answers: workspace_id, config. */
+  businesses?: Row[];
   afterRead?: (rows: Row[]) => void;
   afterReadAt?: number;
   readError?: boolean;
   rpcErrors?: Record<string, string>;
 }): IntentsFake {
+  const records = new Map<string, { row: Row; state: string; money: string }>();
+  /** Sets the payment [row] to what its records say, and answers its status. */
+  const follow = (row: Row) => {
+    const held = [...records.values()].some((r) => r.row === row && !["failed", "won"].includes(r.state));
+    if (held && row.status === "captured") row.status = "reversed";
+    if (!held && row.status === "reversed") row.status = "captured";
+    return row.status;
+  };
+  /** What the database's own functions do to the rows. */
+  const written = (name: string, args: Row): unknown => {
+    const row = fake.rows.find((r) => name === "payment_adjustment_put_v1" ? r.id === args.p_intent_id : r.order_id === args.p_order_id);
+    if (!row) return null;
+    if (name === "settle_online_payment") {
+      if (row.status === "created") row.status = "captured";
+      return follow(row) && null;
+    }
+    if (name === "mark_payment_reversed") {
+      const kind = /dispute|chargeback/i.test(String(args.p_reason)) ? "dispute" : "refund";
+      const known = [...records].some(([key, r]) => r.row === row && key.startsWith(kind) && !["failed", "won"].includes(r.state));
+      if (!known) records.set(`${kind} -`, { row, state: kind === "dispute" ? "open" : "done", money: "?" });
+      return follow(row);
+    }
+    if (name !== "payment_adjustment_put_v1") return null;
+    const key = `${args.p_kind} ${args.p_number}`;
+    const state = args.p_state === "open" ? records.get(key)?.state ?? "open" : String(args.p_state);
+    if (args.p_whole_list_no_other_holds || (args.p_kind !== "fee" && !["failed", "won"].includes(state))) records.delete(`${args.p_kind} -`);
+    // a fee holds nothing, so it stands on no payment here
+    records.set(key, { row: args.p_kind === "fee" ? {} : row, state, money: `${args.p_amount_cents} ${args.p_currency}` });
+    return follow(row);
+  };
   const fake: IntentsFake = {
     rows: opts.rows,
     rpcCalls: [],
     reads: 0,
+    kept: () => [...records].map(([key, r]) => `${key} ${r.state} ${r.money}`),
     admin: null,
   };
   let lateWriteDone = false;
@@ -92,7 +130,12 @@ export function intentsFake(opts: {
         then: (
           resolve: (v: unknown) => unknown,
           reject?: (e: unknown) => unknown,
-        ) => Promise.resolve(run()).then(resolve, reject),
+        ) =>
+          Promise.resolve(
+            table === "payment_credentials"
+              ? { data: opts.businesses ?? [{ workspace_id: "ws-1", config: opts.credentials }], error: null }
+              : run(),
+          ).then(resolve, reject),
       };
       return chain;
     },
@@ -102,7 +145,7 @@ export function intentsFake(opts: {
       fake.rpcCalls.push({ name, args });
       const message = opts.rpcErrors?.[name];
       return Promise.resolve({
-        data: null,
+        data: message ? null : written(name, args),
         error: message ? { message } : null,
       });
     },

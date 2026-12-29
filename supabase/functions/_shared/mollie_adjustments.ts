@@ -8,7 +8,7 @@
 // field names as documented, not verified against a live account. A chargeback
 // has no state and no fee there: only `reversedAt` says that it was reversed.
 import { toMinor } from "./money.ts";
-import { type Adjustment, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together } from "./payment_adjustments.ts";
+import { type Adjustment, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together, unlessRefused } from "./payment_adjustments.ts";
 import { mollieApi } from "./providers.ts";
 
 type Row = Record<string, unknown>;
@@ -67,8 +67,8 @@ async function listOf(fetchFn: typeof fetch, key: string, paymentId: string, nam
 /** The refunds and chargebacks Mollie has of [paymentId], read with [key]. */
 export async function readMollieAdjustments(fetchFn: typeof fetch, key: string, paymentId: string): Promise<Reading> {
   const [refunds, chargebacks] = await Promise.all([
-    listOf(fetchFn, key, paymentId, "refunds"),
-    listOf(fetchFn, key, paymentId, "chargebacks"),
+    unlessRefused(listOf(fetchFn, key, paymentId, "refunds")),
+    unlessRefused(listOf(fetchFn, key, paymentId, "chargebacks")),
   ]);
   return together(readingOf("refund", refunds, mollieRefund), readingOf("dispute", chargebacks, mollieChargeback));
 }

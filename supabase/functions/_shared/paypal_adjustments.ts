@@ -9,7 +9,7 @@
 // `dispute_outcome.outcome_code`) -- field names as documented, not verified
 // against a live account.
 import { toMinor } from "./money.ts";
-import { type Adjustment, AdjustmentsUnread, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together } from "./payment_adjustments.ts";
+import { type Adjustment, isoTime, pageOf, type Pages, readingOf, readJson, type Reading, reasonWord, together, unlessRefused } from "./payment_adjustments.ts";
 
 type Row = Record<string, unknown>;
 
@@ -62,7 +62,7 @@ export function paypalDispute(dispute: Row): Adjustment[] {
 /** The refunds the body of an [order] names, of every capture of it. An order
  * without its captures says nothing of refunds; one with them and no list of
  * refunds has none. */
-export function refundsOfOrder(order: Row): Reading {
+function refundsOfOrder(order: Row): Pages {
   const units = pageOf(order.purchase_units) ?? [];
   const pages: Pages = { rows: [], whole: units.length > 0 };
   for (const unit of units) {
@@ -71,34 +71,29 @@ export function refundsOfOrder(order: Row): Reading {
     pages.rows.push(...(refunds ?? []));
     pages.whole &&= refunds !== null && (refunds.length > 0 || pageOf(payments.captures) !== null);
   }
-  return readingOf("refund", pages, (refund) => paypalRefund(refund));
+  return pages;
 }
 
-/** The disputes PayPal has of the capture [captureId]. An account that may not
- * read disputes has none to tell here: they come with their own events. The list
- * counts as whole only when it was read and names no further page. */
-export async function readPaypalDisputes(fetchFn: typeof fetch, base: string, token: string, captureId: string): Promise<Reading> {
-  try {
-    const list = await readJson(
-      fetchFn,
-      `${base}/v1/customer/disputes?disputed_transaction_id=${encodeURIComponent(captureId)}`,
-      token,
-    );
-    const items = pageOf(list.items);
-    const numbers = (items ?? []).map((d) => d.dispute_id).filter((id) => typeof id === "string") as string[];
-    const rows = await Promise.all(
-      numbers.map((id) => readJson(fetchFn, `${base}/v1/customer/disputes/${encodeURIComponent(id)}`, token)),
-    );
-    const more = (pageOf(list.links) ?? []).some((link) => link.rel === "next");
-    return readingOf("dispute", { rows, whole: items !== null && numbers.length === items.length && !more }, paypalDispute);
-  } catch (e) {
-    if (e instanceof AdjustmentsUnread && e.refused) return { list: [], complete: [] };
-    throw e;
-  }
+/** The disputes PayPal has of the capture [captureId], each read whole. The
+ * list is whole only when it names no further page. */
+async function disputesOf(fetchFn: typeof fetch, base: string, token: string, captureId: string): Promise<Pages> {
+  const list = await readJson(
+    fetchFn,
+    `${base}/v1/customer/disputes?disputed_transaction_id=${encodeURIComponent(captureId)}`,
+    token,
+  );
+  const items = pageOf(list.items);
+  const numbers = (items ?? []).map((d) => d.dispute_id).filter((id) => typeof id === "string") as string[];
+  const rows = await Promise.all(
+    numbers.map((id) => readJson(fetchFn, `${base}/v1/customer/disputes/${encodeURIComponent(id)}`, token)),
+  );
+  const more = (pageOf(list.links) ?? []).some((link) => link.rel === "next");
+  return { rows, whole: items !== null && numbers.length === items.length && !more };
 }
 
 /** The refunds and disputes PayPal has of the payment with [orderId], and of
- * its capture where that is known. */
+ * its capture where that is known. What the account may not read is left out
+ * and never counts as a whole list: disputes come with their own events. */
 export async function readPaypalAdjustments(
   fetchFn: typeof fetch,
   base: string,
@@ -106,9 +101,13 @@ export async function readPaypalAdjustments(
   orderId: string,
   captureId: string | null,
 ): Promise<Reading> {
-  const [order, disputes] = await Promise.all([
-    readJson(fetchFn, `${base}/v2/checkout/orders/${encodeURIComponent(orderId)}`, token),
-    captureId ? readPaypalDisputes(fetchFn, base, token, captureId) : Promise.resolve<Reading>({ list: [], complete: [] }),
+  const unread: Pages = { rows: [], whole: false };
+  const [refunds, disputes] = await Promise.all([
+    unlessRefused(readJson(fetchFn, `${base}/v2/checkout/orders/${encodeURIComponent(orderId)}`, token).then(refundsOfOrder)),
+    captureId ? unlessRefused(disputesOf(fetchFn, base, token, captureId)) : unread,
   ]);
-  return together(refundsOfOrder(order), disputes);
+  return together(
+    readingOf("refund", refunds, (refund) => paypalRefund(refund)),
+    readingOf("dispute", disputes, paypalDispute),
+  );
 }
