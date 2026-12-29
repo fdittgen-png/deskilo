@@ -198,3 +198,11 @@ demoStockWorthOf(Ref ref, {required bool reads}) {
 /// How many goods of [workspaceId] stand on its page of what to order again.
 Future<int> demoGoodsToReorder(Ref ref, String workspaceId) async =>
     (await ref.read(stockReorderProvider).low(workspaceId)).length;
+
+/// The variants of an item with their names, also those out of use, from the stock of the business [ref] has open: what a
+/// line of a purchase order is checked against.
+DemoVariantsOf demoItemVariants(Ref ref) =>
+    (workspaceId, itemId) async => [
+      for (final v in await ref.read(stockConfigCommandsProvider).variants(workspaceId, itemId))
+        if (v.id case final id?) (id: id, label: v.label, active: v.active),
+    ];

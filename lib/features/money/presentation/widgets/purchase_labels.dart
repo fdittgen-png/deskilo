@@ -115,7 +115,7 @@ final BigInt _oneInMicro = BigInt.from(10).pow(exactQuantityScale);
 /// What arrived of [line] against what was ordered, each with its unit ("Coffee beans: 20 kg of 40 kg received").
 String purchaseOrderReceivedText(AppLocalizations l10n, AppFormat format, PurchaseOrderLine line) =>
     l10n.purchaseOrderLineReceived(
-      line.description,
+      line.text,
       purchaseQuantityInUnit(l10n, format, line.receivedQuantity, line.unit),
       purchaseQuantityInUnit(l10n, format, line.ordered, line.unit),
     );

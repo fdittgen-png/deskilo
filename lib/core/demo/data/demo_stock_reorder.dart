@@ -354,6 +354,7 @@ class DemoStockReorder implements StockReorder {
       if (article.leadDays case final days? when days > lead) lead = days;
       drafted.add((
         itemId: l.itemId,
+        variantId: l.variantId,
         description: '${article.ref} ${l.itemName}',
         unit: article.unit,
         quantity: demoBought(l.quantity, minimum: article.minimum, multiple: article.multiple),

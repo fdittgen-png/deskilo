@@ -52,7 +52,7 @@ CounterpartTerms demoPurchaseTerms(PurchaseOrder order) => demoSharedTerms(
       if (order.state != PurchaseOrderState.closed || !l.receivedQuantity.isZero)
         CounterpartLine(
           id: '${l.lineNo}',
-          description: l.description,
+          description: l.text,
           quantity: order.state == PurchaseOrderState.closed ? num.parse(l.receivedQuantity.text) : _whole(l.quantity),
           unit: l.unit,
           unitPriceCents: l.unitPriceCents,
@@ -190,6 +190,27 @@ class DemoSharedDocuments implements SharedOrderDocuments {
     );
   }
 
+  /// The buyer's line [lineNo] as [sale] states it. What the buyer had there ([was]) keeps its item, its variant and what arrived;
+  /// where it is an [other] thing by its words, neither the item nor the variant stays.
+  PurchaseOrderLine _agreedLine(int lineNo, CounterpartLine sale, PurchaseOrderLine? was, {required bool other}) =>
+      PurchaseOrderLine(
+        lineNo: lineNo,
+        serviceId: other ? null : was?.serviceId,
+        // the same words are the same variant, and the line goes on saying it beside its text
+        variantId: other ? null : was?.variantId,
+        variant: other ? '' : was?.variant ?? '',
+        description: other ? sale.description : was?.description ?? sale.description,
+        quantity: sale.quantity.toDouble(),
+        unit: sale.unit,
+        unitPriceCents: sale.unitPriceCents,
+        vatRatePercent: was?.vatRatePercent,
+        vatRateId: was?.vatRateId,
+        sellerShipsOn: was?.sellerShipsOn,
+        receivedQuantity: was?.receivedQuantity,
+        rejectedQuantity: was?.rejectedQuantity,
+        replacedQuantity: was?.replacedQuantity,
+      );
+
   @override
   Future<SharedOrderHold?> intoPurchaseOrder(SharedOrderRow row, CounterpartTerms terms) async {
     SharedOrderHold held(CounterpartSyncReason reason, [int? line, String bill = '']) =>
@@ -226,22 +247,7 @@ class DemoSharedDocuments implements SharedOrderDocuments {
       if (was == null) added.add(next);
       final lineNo = was?.lineNo ?? next++;
       matches[sale.id] = '$lineNo';
-      lines.add(
-        PurchaseOrderLine(
-          lineNo: lineNo,
-          serviceId: other ? null : was?.serviceId,
-          description: sale.description,
-          quantity: sale.quantity.toDouble(),
-          unit: sale.unit,
-          unitPriceCents: sale.unitPriceCents,
-          vatRatePercent: was?.vatRatePercent,
-          vatRateId: was?.vatRateId,
-          sellerShipsOn: was?.sellerShipsOn,
-          receivedQuantity: was?.receivedQuantity,
-          rejectedQuantity: was?.rejectedQuantity,
-          replacedQuantity: was?.replacedQuantity,
-        ),
-      );
+      lines.add(_agreedLine(lineNo, sale, was, other: other));
     }
     _purchases(row).agreed(order.id, lines..sort((a, b) => a.lineNo.compareTo(b.lineNo)), expectedOn: terms.wantedOn);
     row.matches = matches;
