@@ -1106,7 +1106,7 @@ You want one place that says, for the main features, what members get, what it n
 | **VAT declarations** | The periodic return. | **VAT management** | Billing administrator |
 | **VAT groups**, **VAT rate versions**, **VAT by counterparty** | Finer VAT handling. | **VAT management** | Billing administrator |
 | **Orders with linked businesses** | A quote or an order goes to a linked business, which accepts it and has its own order (Beta). | **Sales orders** at the seller, **Order from suppliers** at the buyer, a link between the two | Owner |
-| **Businesses on other servers** | A supplier or a customer is connected with its business on another DesKilo server (Beta). | **Orders with linked businesses**, the other server named by the operator | Owner |
+| **Businesses on other servers** | A supplier or a customer is connected with its business on another DesKilo server; purchase orders go there and are answered there (Beta). | **Orders with linked businesses**, the other server named by the operator | Owner |
 
 *Documents & information, Operations, Integrations*
 
