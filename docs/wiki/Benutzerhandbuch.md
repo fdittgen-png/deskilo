@@ -7581,6 +7581,27 @@ Sie haben den Plan über ein Foto gezeichnet und möchten, dass der Raum durch d
 
 **Siehe auch:** [Räume, Tische und Plätze zeichnen](#räume-tische-und-plätze-zeichnen)
 
+<!-- anchor: user.workspace.settings.move -->
+### Einen Betrieb auf einen anderen Server umziehen
+
+**Zielgruppe:** Inhaber
+
+In den Einstellungen des Betriebs lassen Sie ihn auf einen anderen DesKilo-Server umziehen. Den Rest erledigen die Betreiber der beiden Server.
+
+1. Schalten Sie in den Funktionen **Betriebe auf anderen Servern** ein.
+2. Öffnen Sie **Workspace**, **Betrieb**, **Umzug auf einen anderen Server**.
+3. Drücken Sie **Zeile des neuen Servers eingeben**, fügen Sie die ganze Zeile ein und drücken Sie **Server prüfen**. Die App fragt den Server unter dieser Adresse, wer er ist.
+4. Lesen Sie Name, Adresse und Land. Drücken Sie **Zustimmen** und bestätigen Sie mit Ihrem zweiten Faktor.
+
+**Gut zu wissen**
+
+- Ein Betrieb mit Mitgliedern zieht noch nicht um.
+- Mit Ihrer Zustimmung zieht noch nichts um. Bis der alte Server den Betrieb abgibt, können Sie einem anderen Platz zustimmen, und der Betrieb kann bleiben, wo er ist.
+- Nach dem letzten Schritt kann auf dem alten Server niemand mehr etwas ändern.
+- Der Code öffnet die Kopie ein einziges Mal. Die App zeigt ihn nur auf dieser Seite und speichert ihn nirgends auf Ihrem Gerät.
+
+**Siehe auch:** [Wer was tut](Einrichtungsanleitung#einen-betrieb-auf-einen-anderen-server-umziehen)
+
 <!-- anchor: user.workspace.settings.public-page -->
 ### Öffentliche Workspace-Seite
 

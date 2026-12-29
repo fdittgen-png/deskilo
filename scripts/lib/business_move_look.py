@@ -81,7 +81,7 @@ class Copy:
             raise CannotLook('the manifest is longer than any this script writes')
         try:
             m = json.loads(file.read_text(encoding='utf-8'))
-            if type(m) is dict and m.get('format') != 3:
+            if type(m) is dict and m.get('format') != 4:
                 raise CannotLook('the copy was made by another version of this script')
             good = whole(m)
             same = good and fingerprint(m['columns']) == m['fingerprint']

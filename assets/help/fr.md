@@ -7244,6 +7244,26 @@ Vous avez dessiné le plan sur une photo et voulez que la pièce apparaisse à t
 
 **Voir aussi:** [Dessiner pièces, tables et places](help:user.space.editor.rooms)
 
+### Déménager une entreprise vers un autre serveur
+
+**Public:** Propriétaire
+
+Depuis les réglages de votre entreprise, vous la laissez déménager vers un autre serveur DesKilo. Les opérateurs des deux serveurs font le reste.
+
+1. Activez **Entreprises sur d'autres serveurs** dans les fonctions.
+2. Ouvrez **Espace**, **Activité**, **Déménager vers un autre serveur**.
+3. Appuyez sur **Saisir la ligne du nouveau serveur**, collez la ligne entière et appuyez sur **Vérifier le serveur**. L’application demande au serveur de cette adresse qui il est.
+4. Lisez le nom, l’adresse et le pays. Appuyez sur **Donner mon accord** et confirmez avec votre second facteur.
+
+**Bon à savoir**
+
+- Une entreprise avec des membres ne déménage pas encore.
+- Rien ne déménage quand vous donnez votre accord. Tant que l’ancien serveur n’a pas laissé partir l’entreprise, vous pouvez accepter une autre place, et l’entreprise peut rester où elle est.
+- Après la dernière étape, plus personne ne peut écrire sur l’ancien serveur.
+- Le code ouvre la copie une seule fois. L’application ne le montre que sur cette page et ne le garde nulle part sur votre appareil.
+
+**Voir aussi :** [Qui fait quoi](help:setup.owner.move)
+
 ### Page publique de l'espace
 
 **Public:** Propriétaire
@@ -11566,6 +11586,25 @@ Vous voulez savoir qui appeler pour quoi. Trois personnes peuvent intervenir, et
 - Le Diagnostic dit sous **Tâches** si le serveur fait son travail régulier, comme les rappels et les factures : [Les tâches de l'installation](help:user.advanced.jobs).
 
 **Voir aussi :** [Décider qui peut faire quoi](help:user.roles.matrix) · [Permissions de déploiement](help:user.advanced.deploy-permissions)
+
+### Déménager une entreprise vers un autre serveur
+
+**Public:** Propriétaire · Opérateur·rice
+
+Une entreprise peut aller tout entière sur un autre serveur DesKilo, avec tout ce qu’elle contient. Le propriétaire donne son accord dans l’application ; les opérateurs des deux serveurs font le travail.
+
+| Qui | Ce qu’il fait |
+|---|---|
+| **Opérateur du nouveau serveur** | Prépare une place pour cette seule entreprise et donne au propriétaire une ligne de texte. |
+| **Propriétaire** | Donne son accord pour le nouveau serveur dans l’application. |
+| **Opérateur de l’ancien serveur** | Met l’entreprise au repos et fait la dernière copie. |
+| **Opérateur du nouveau serveur** | Installe la copie et renvoie un reçu. |
+| **Opérateur de l’ancien serveur** | Laisse partir l’entreprise avec ce reçu. |
+| **Propriétaire** | Lit le code sur la même page et le donne à l’opérateur du nouveau serveur, qui démarre l’entreprise avec lui. |
+
+Une entreprise avec des membres ne déménage pas encore.
+
+**Voir aussi :** [Les étapes du propriétaire](help:user.workspace.settings.move)
 
 ## Construire le lieu
 
