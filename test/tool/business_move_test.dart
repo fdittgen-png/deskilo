@@ -23,6 +23,7 @@ const _secret = 'sk_marked_value_1';
 /// names the server; $BREAKS: the connection ends in the middle of the copy; $SLOW: the copy waits to be stopped.
 const _psql = r'''
 SCRIPT=$PPID
+if [ -n "$BUSINESS_MOVE_SERVICE_KEY" ]; then echo "it has the key of the storage" >&2; exit 3; fi
 in=$(cat)
 if [ -n "$DOWN" ]; then echo "connection to server at \"$PGHOST\" failed for $PGPASSWORD" >&2; exit 2; fi
 case "$in" in *"read only"*"row_security = off"*) ;; *) echo "it may write" >&2; exit 3 ;; esac
@@ -62,7 +63,7 @@ Future<StandInRun> _run(List<String> arguments, {String level = 'Ground', Map<St
         'FACTS': jsonEncode({
           'schema': 1493, 'server': _business, 'columns': _columns(), 'flagged': <String>[], 'businesses': [_business], 'owner': _business,
           'stops': <String>[], 'sequences': <String, int>{}, 'files': <String, int>{},
-          'left': {'member_badges': 2}, 'at_rest': <Object>[], 'written_at_rest': ['data_access_log'], ...facts,
+          'now': '2026-12-28T12:00:00+00:00', 'left': {'member_badges': 2}, 'at_rest': <Object>[], 'written_at_rest': ['data_access_log'], ...facts,
         }),
         'SECRETS': jsonEncode([_secret]),
         'LEVEL': level,
@@ -92,7 +93,7 @@ void main() {
   test('a copy is a new folder for its owner only, with a manifest', () async {
     final run = await _run(['out', _business, copy()]);
     expect(run.exitCode, 0, reason: run.output);
-    expect(run.output, allOf(contains('personal data in plain text'), contains('Delete it'), contains('member_badges: 2 rows stay behind'), isNot(contains(_password))));
+    expect(run.output, allOf(contains('personal data in plain text'), contains('Delete it'), contains('The files are missing'), contains('member_badges: 2 rows stay behind'), isNot(contains(_password))));
     for (final entry in [Directory(copy()), ...Directory(copy()).listSync(recursive: true)]) {
       expect(entry.statSync().mode & 0x3f, 0, reason: entry.path);
     }
@@ -126,6 +127,27 @@ void main() {
       expect(run.exitCode, 2, reason: '$how ${run.output}');
       expect(Directory(copy()).existsSync(), isFalse, reason: how);
     }
+  });
+
+  test('with the address and the key of the storage the files are in the copy, and look asks for both', () async {
+    final storage = Directory('${place.path}/storage')..createSync();
+    File('${storage.path}/floor-plans/${Uri.encodeComponent('$_business/Plan Süd')}')
+      ..createSync(recursive: true)
+      ..writeAsStringSync('plan');
+    final server = await Process.start('python3', ['-B', 'test/tool/storage_stand_in.py', storage.path, 'a-service-key']);
+    addTearDown(server.kill);
+    final address = await server.stdout.transform(utf8.decoder).transform(const LineSplitter()).first;
+    final both = {'BUSINESS_MOVE_STORAGE_URL': address, 'BUSINESS_MOVE_SERVICE_KEY': 'a-service-key'};
+    final columns = {..._columns(), 'levels': {'background_path': ['text', false, false], 'id': ['uuid', true, false]}};
+    final run = await _run(['out', _business, copy()], facts: {'files': {'floor-plans': 1}, 'columns': columns}, more: both);
+    _ended(run, 0, allOf(contains('1 files of the business are in it, 4 bytes'), contains('levels.background_path: 1 file(s)'), isNot(contains('Süd')), isNot(contains('a-service-key'))));
+    expect(File('${copy()}/files/000000').readAsStringSync(), 'plan');
+    final made = jsonDecode(File('${copy()}/manifest.json').readAsStringSync()) as Map<String, dynamic>;
+    expect(made['files_listed_at'], startsWith('2026-12-28T12:0'));
+    _ended(await _run(['look', copy()]), 2, contains('BUSINESS_MOVE_STORAGE_URL and BUSINESS_MOVE_SERVICE_KEY of this server have to be given'));
+    final wrong = await _run(['out', _business, '${copy()}2'], facts: {'files': {'floor-plans': 2}}, more: both);
+    _ended(wrong, 2, contains('is another server'));
+    expect(Directory('${copy()}2').existsSync(), isFalse);
   });
 
   test('the address is never said, and never taken as an argument', () async {
@@ -163,7 +185,8 @@ void main() {
     final good = file.readAsStringSync();
     final changes = <String, Object?>{
       'server': '${_business.replaceAll('-', '')}\n', 'made_at': 'yesterday', 'owner': 7, 'schema': '1493', 'businesses': ['x'],
-      'sequences': {'a b': 1}, 'files_not_here': {'levels': -1}, 'answers': <String>[], 'at_rest': [<String, Object>{}], 'more': 1,
+      'sequences': {'a b': 1}, 'files_not_here': {'levels': -1}, 'answers': <String>[], 'at_rest': [<String, Object>{}], 'more': 1, 'buckets': {'floor-plans': [1]},
+      'files': [{'bucket': 'floor-plans', 'path': '$_business/../plan', 'size': 1, 'type': 'image/png', 'sha256': 'a' * 64}],
     };
     for (final MapEntry(key: name, value: part) in changes.entries) {
       file.writeAsStringSync(jsonEncode({...jsonDecode(good) as Map<String, dynamic>, name: part}));
@@ -172,6 +195,16 @@ void main() {
     }
     file.writeAsStringSync(good);
     _ended(await _run(['look', copy()], more: {'DOWN': '1'}), 2, isNot(contains('manifest')));
+  });
+
+  test('a manifest that lists another business than its rows is refused before the server is asked', () async {
+    expect((await _run(['out', _business, copy()])).exitCode, 0);
+    final file = File('${copy()}/manifest.json');
+    final manifest = jsonDecode(file.readAsStringSync()) as Map<String, dynamic>;
+    file.writeAsStringSync(jsonEncode({...manifest, 'businesses': [_business, '00000000-0000-4000-8000-000000000009']}));
+    for (final step in [['look', copy()], ['in', copy(), '--owner', _business], ['clear-files', copy()]]) {
+      _ended(await _run(step, more: {'DOWN': '1'}), 2, contains('not the businesses of its rows'));
+    }
   });
 
   test('only whole lines with every field are sent as rows', () async {

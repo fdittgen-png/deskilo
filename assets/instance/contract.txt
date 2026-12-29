@@ -6568,6 +6568,10 @@ routine public.field_definitions_export(p_workspace_id uuid) -> jsonb | function
 routine public.field_definitions_import(p_workspace_id uuid, p_definitions jsonb, p_mode text) -> void | function | definer | volatile | exec:service_role | body:7db24f71807d
 routine public.field_named_validators() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:da8e3e411961
 routine public.field_validation_keys() -> text[] | function | invoker | immutable | exec:authenticated,service_role | body:43485317584a
+routine public.file_at_rest(p_bucket text, p_name text) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:3aaf467564d0
+routine public.file_business(p_bucket text, p_name text) -> uuid | function | invoker | stable | exec:authenticated,service_role | body:574adfebc50a
+routine public.file_business_rests(p_workspace_id uuid) -> text | function | definer | volatile | exec:service_role | body:26054882f252
+routine public.file_change_allowed(p_bucket text, p_name text, p_id uuid) -> boolean | function | definer | volatile | exec:authenticated,service_role | body:3031d7ee5845
 routine public.file_vat_declaration_hmrc_v1(p_declaration_id uuid, p_actor_user uuid, p_receipt text) -> void | function | definer | volatile | exec:service_role | body:9c19380b225b
 routine public.finalize_identity_binding() -> jsonb | function | definer | volatile | exec:authenticated,service_role | body:e6791abc4a02
 routine public.financial_command_outcome_v1(p_workspace_id uuid, p_request_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:81b89fcc4b71

@@ -19,6 +19,7 @@ import uuid
 
 from lib.business_copy import CannotLook, Refused, as_data, field, fingerprint, lists, literal, plain, quoted, value
 from lib.business_ids import ids
+from lib.business_move_files import bring_files, in_database, service_for
 from lib.business_move_look import KEYS, ROOM, Copy, asked, room
 from lib.business_move_proof import answered, read_back, tied, without_target
 from lib.business_move_rows import NULL, Rows
@@ -138,11 +139,28 @@ def refuse_faults(faults, end):
         raise Refused(*faults[:40], end)
 
 
+def files_first(db, copy, owner, print_of_copy):
+    """Brings the files before the transaction of the rows begins, once the questions of look have found nothing. A break from here to the
+    commit leaves files below a folder no business owns, and nothing else. Returns how many were written."""
+    service = service_for(copy.held)
+    if not service:
+        return 0
+    done = finished(db, copy, print_of_copy)
+    if not done:
+        missing, _, _ = asked(db, copy, owner)
+        if missing:
+            raise Refused(*missing, 'does not fit: nothing was written')
+        # The rows are read into the transaction again and tell it what they hold.
+        copy.tables = {}
+    return bring_files(db, service, copy, done)
+
+
 def bring(db, path, owner):
     """Writes the copy into the server, or compares it when it is there already. Returns the exit."""
     start = time.monotonic()
     copy = Copy(path, lists())
     print_of_copy = fingerprint(copy.manifest)
+    brought = files_first(db, copy, owner, print_of_copy)
     with db.talk() as talk:
         talk.ask(WRITE)
         done = finished(talk, copy, print_of_copy)
@@ -172,6 +190,8 @@ def bring(db, path, owner):
         refuse_faults(faults_of(talk, rows, keys), 'the server is as before: nothing was kept')
         note_the_move(talk, rows, print_of_copy)
         lay_to_rest(talk, rows)
+        if in_database(talk, copy.held) != len(copy.held):
+            raise Refused('files of the business went away meanwhile: nothing was written, call it again')
         lifted = lift(talk, rows)
         try:
             talk.ask('commit;')
@@ -179,6 +199,8 @@ def bring(db, path, owner):
             raise CannotLook(f'{e}, at the very end: call it again, it says whether the business is there') from None
     filled = [t for t, n in rows.counts.items() if n]
     print(f'arrived: move {rows.move}, {sum(rows.counts.values())} rows of {len(filled)} tables, each read back and compared, {time.monotonic() - start:.1f} s')
+    if copy.held:
+        print(f'{len(copy.held)} file(s), each read back and compared; {brought} of them written now.')
     print('It is at rest: nobody writes to it, no job runs for it, nothing is sent in its name. The old server is as before.')
     print(f'{len({old for _, old, _ in rows.people()} - {rows.old_owner})} person(s) come without a sign-in; {len(rows.waiting)} row(s) wait for their person.')
     for line in [*notes, *(f'{name} was lifted to the value of the old server' for name in lifted)]:

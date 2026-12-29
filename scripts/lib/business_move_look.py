@@ -14,9 +14,10 @@ import stat
 from lib.business_copy import COLUMNS, CannotLook, as_data, fingerprint, lists, literal, parts_of, plain, quoted, value
 from lib.business_ids import Strangers, as_written, ids_in
 from lib.business_manifest import whole
+from lib.business_move_files import files_fit, said_missing, service_for, whole_files, without_file
 
-# So many rows go into one question, and so many bytes are a manifest: today's has less than one million.
-ROWS, MANIFEST = 5000, 16_000_000
+# So many rows go into one question, and so many bytes are a manifest: one million, and 300 for each file of the business.
+ROWS, MANIFEST = 5000, 64_000_000
 # Unique values that get a new one when the business is written there: worth a word at most, no obstacle.
 MADE_ANEW = {'workspaces (invite_code)': 'the code to join is taken there: the business gets a new one, printed ones have to be replaced',
              'workspaces (network_id)': None, 'guest_participation_audit (id)': None}
@@ -65,6 +66,9 @@ class Copy:
         self.schema, self.files = self.manifest['schema'], sum(self.manifest['files_not_here'].values())
         self.names = [*rule.copied(), 'people']
         self._files()
+        self._rooms()
+        self.held = self.manifest['files'] or []
+        whole_files(self.folder, self.held, regular)
         # What the values are is known once the server has said it: see fits_catalogue.
         self.tables = {}
 
@@ -77,7 +81,7 @@ class Copy:
             raise CannotLook('the manifest is longer than any this script writes')
         try:
             m = json.loads(file.read_text(encoding='utf-8'))
-            if type(m) is dict and m.get('format') != 2:
+            if type(m) is dict and m.get('format') != 3:
                 raise CannotLook('the copy was made by another version of this script')
             good = whole(m)
             same = good and fingerprint(m['columns']) == m['fingerprint']
@@ -113,6 +117,16 @@ class Copy:
                 raise CannotLook(f'{table} is no text: make a new copy') from None
             if digest.hexdigest() != held[table]['sha256'] or rows != held[table]['rows'] or fields != {len(held[table]['columns'])}:
                 raise CannotLook(f'{table} is not as it was copied: make a new copy')
+
+    def _rooms(self):
+        """Refuses a manifest that lists other businesses than the rows bring. The folders of the files follow from this list."""
+        held, rooms = self.manifest['tables']['workspaces'], set()
+        if held['rows'] and 'id' in held['columns']:
+            place = held['columns'].index('id')
+            with open(self.folder / 'tables' / 'workspaces.copy', encoding='utf-8', newline='\n') as file:
+                rooms = {line.rstrip('\n').split('\t')[place] for line in file}
+        if rooms != set(self.manifest['businesses']):
+            raise CannotLook('the businesses of the manifest are not the businesses of its rows: make a new copy')
 
     def fits_catalogue(self, there):
         """Takes the columns and their types from the server and refuses a copy that says anything else. Same schema number only."""
@@ -267,13 +281,20 @@ def asked(db, copy, owner):
         missing.append('no confirmed sign-in with the user id given as --owner: the owner signs up on the server first' if owner else
                        "the owner's sign-in on the server is not named: the owner signs up there, then --owner USER_ID")
     if copy.files:
-        notes.append(f'{copy.files} files of the business are not in the copy')
+        notes.append(f'{copy.files} files of the business are not in the copy: they are missing here too')
+    if copy.tables and copy.manifest['files'] is not None:
+        notes += said_missing(without_file(copy.rule, copy.folder, copy.manifest['tables'], copy.held))
     return missing, notes, there
 
 
 def look(db, path, owner):
     """Compares the copy with the server and prints what is missing. Returns the exit: 0 fits, 1 does not."""
-    missing, notes, _ = asked(db, Copy(path, lists()), owner)
+    copy = Copy(path, lists())
+    service = service_for(copy.held)
+    missing, notes, _ = asked(db, copy, owner)
+    if service:
+        more, said = files_fit(service, copy)
+        missing, notes = missing + more, notes + said
     for line in missing:
         print(f'- {plain(line)}')
     for line in notes:

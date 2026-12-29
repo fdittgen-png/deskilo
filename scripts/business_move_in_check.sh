@@ -13,6 +13,7 @@ b=${2:?$usage}
 [[ "$a" != "$b" ]] || { echo "::error::a move needs two databases" >&2; exit 1; }
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 scratch=$(mktemp -d)
+servers=()
 owner=00000000-0000-4000-8000-00000000d0e1
 elsewhere=00000000-0000-4000-8000-00000000d0e2
 anna=00000000-0000-4000-8000-00000000d0f1
@@ -23,6 +24,7 @@ check='business move in' && . scripts/lib/business_move_shared.sh
 cleanup() {
   local original_status=$?
   { take_away "$a" && take_away "$b"; } || { echo "::error::the databases were not left as they were" >&2; original_status=1; }
+  [[ ${#servers[@]} == 0 ]] || kill "${servers[@]}" 2> /dev/null || true
   rm -rf "$scratch"
   exit "$original_status"
 }
@@ -160,6 +162,50 @@ sql "$b" "update public.businesses_at_rest set reason = 'arrived' where workspac
 taken "$move_id" 'Restore A'
 ends 'the business is taken away' 0 'taken away'
 [[ "$(sql "$b" "select count(*) from public.workspaces where id = '$business';")" == 0 && "$before" == "$(sql "$b" "$rest")" ]] || fail 'not only the business was taken away'
+
+# With its files: two small storage services stand beside the databases and keep a row there for each file, as a real one does.
+SERVICE=files-of-the-check
+# storage NAME DATABASE: starts one and leaves its address in the file NAME.url.
+storage() {
+  mkdir "$scratch/$1"
+  python3 -B test/tool/storage_stand_in.py "$scratch/$1" "$SERVICE" "$2" > "$scratch/$1.url" &
+  servers+=($!)
+  for _ in $(seq 50); do [[ ! -s "$scratch/$1.url" ]] || return 0; sleep 0.1; done
+  fail "the storage service $1 did not start"
+}
+storage storage-a "$a"
+storage storage-b "$b"
+at_a=$(cat "$scratch/storage-a.url") at_b=$(cat "$scratch/storage-b.url")
+curl -sf -o /dev/null -H "apikey: $SERVICE" -H "Authorization: Bearer $SERVICE" -H 'Content-Type: image/png' --data-binary 'a plan' \
+  "$at_a/storage/v1/object/floor-plans/$business/Plan%20S%C3%BCd" || fail 'the file could not be put'
+files_at_b() { sql "$b" "select count(*) from storage.objects where name like '$business/%';"; }
+export BUSINESS_MOVE_SERVICE_KEY="$SERVICE" BUSINESS_MOVE_STORAGE_URL="$at_a"
+move "$a" out "$business" "$scratch/with-files"
+ends 'the files are copied' 0 '1 files of the business are in it'
+export BUSINESS_MOVE_STORAGE_URL="$at_b"
+PATH="$scratch/bin:$PATH" move "$b" in "$scratch/with-files" --owner "$owner"
+ends 'the connection breaks after the files' 2
+[[ "$(files_at_b)" == 1 && "$(sql "$b" "select count(*) from public.workspaces where id = '$business';")" == 0 ]] || fail 'a broken run left more than files'
+move "$b" clear-files "$scratch/with-files"
+ends 'the files of a broken run are taken away' 0 'taken away: 1 file(s)'
+[[ "$(files_at_b)" == 0 ]] || fail 'a file stayed'
+move "$b" in "$scratch/with-files" --owner "$owner"
+ends 'the business comes in with its files' 0 '1 file(s), each read back and compared; 1 of them written now'
+move "$b" in "$scratch/with-files" --owner "$owner"
+ends 'a second run with files' 0 'already here'
+move "$b" clear-files "$scratch/with-files"
+ends 'the files of a business that is there' 1 'owns the folder'
+move_id=$(sql "$b" "select id from public.business_moves where workspace_id = '$business';")
+move "$b" clear "$move_id" < /dev/null
+ends 'taken away without a word on its files' 1 '--folder'
+move "$b" clear "$move_id" --folder "$scratch/with-files" <<< 'Restore A'
+ends 'the business is taken away with its files' 0 'taken away: 1 file(s)'
+[[ "$(files_at_b)" == 0 && "$before" == "$(sql "$b" "$rest")" ]] || fail 'not only the business and its files were taken away'
+move "$b" clear "$move_id" --folder "$scratch/with-files" < /dev/null
+ends 'taken away twice' 0 'gone already'
+unset BUSINESS_MOVE_SERVICE_KEY BUSINESS_MOVE_STORAGE_URL
+sql "$a" "begin; select set_config('storage.allow_delete_query', 'true', true); delete from storage.objects where name like '$business/%'; commit;" > /dev/null
+
 move "$b" in "$scratch/copy" --owner "$owner"
 ends 'the business comes in again' 0 'arrived'
 
