@@ -13,6 +13,8 @@
 // source that holds less than asked refuses the whole command and moves
 // nothing, as the server does. Another Demo business keeps no ledger.
 import 'package:deskilo/features/stock/domain/stock_ledger.dart';
+import 'package:deskilo/features/stock/domain/stock_reversal_book.dart';
+import 'package:deskilo/features/stock/domain/stock_reversals.dart' show StockReturnKind;
 import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, LineTrackKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -27,6 +29,7 @@ import 'demo_stock_config_commands.dart';
 import 'demo_stock_domain.dart';
 import 'demo_stock_ids.dart';
 import 'demo_unit_conversions.dart';
+import 'money/demo_credit_returns.dart';
 import 'money/demo_standalone_invoice_commands.dart' show DemoInvoiceGoods;
 import 'till/demo_till_goods.dart';
 
@@ -355,11 +358,32 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
     return all;
   }
 
-  /// How much of the movement [id] came back by a return or a correction, less what was undone of those; unset, nothing.
-  ExactQuantity Function(String id) reversedOf = (_) => ExactQuantity.zero;
+  /// The returns and the counts of the business: one book, whoever brings the goods back.
+  late final StockReversalBook returns = StockReversalBook(core);
 
-  /// How much of the movement [id] came back to be sent again, less what was undone of it; unset, nothing.
-  ExactQuantity Function(String id) againOf = (_) => ExactQuantity.zero;
+  /// What the credit notes brought back, each as a return of that book.
+  late final DemoCreditReturns credits = DemoCreditReturns(this);
+
+  /// How much of the movement [id] came back by a return or a correction, less what was undone of those.
+  ExactQuantity reversedOf(String id) => returns.backOf(id);
+
+  /// How much of the movement [id] lies here to be sent again: what came back for that, less what was undone of it and what
+  /// credit notes took off its order.
+  ExactQuantity againOf(String id) => credits.againOf(id);
+
+  /// What of the movement [id] is still out, less [other] that came back beside the book of returns, and of the movements by
+  /// which a corrected return put its goods back with the customer.
+  List<DemoGoodsOut> stillOut(String id, {ExactQuantity? other}) {
+    final moved = core.movement(id), known = returns.reversible([id])[id];
+    if (moved == null || known == null) return const [];
+    final left = known.remaining - (other ?? ExactQuantity.zero);
+    final back = returns.reversible([for (final r in known.reversals) r.movementId]).values;
+    return [
+      if (left > ExactQuantity.zero) (movementId: id, from: moved.fromLocationId, at: moved.occurredAt, left: left),
+      for (final r in back.expand((b) => b.reversals))
+        if (r.kind == StockReturnKind.correction.wire) ...stillOut(r.movementId),
+    ];
+  }
 
   /// The deliveries of the order that became an invoice: what it credits left on them. Unset, none.
   Iterable<String> Function(String invoiceId) deliveriesOf = (_) => const [];
@@ -562,23 +586,11 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
   @override
   Future<void> returnOnCredit(
     String creditId,
-    List<({String itemId, ExactQuantity quantity})> lines, {
+    List<DemoCreditedGoods> lines, {
     String? to,
     String? soldOn,
   }) async {
-    final causes = {'invoice': creditId};
-    for (final l in lines) {
-      final known = [
-        if (soldOn != null)
-          for (final document in [soldOn, ...deliveriesOf(soldOn)]) ...sold.of(document, itemId: l.itemId),
-      ];
-      if (known.isNotEmpty) {
-        _giveBack(known, l.quantity, causes, to: to);
-      } else if (!isComposed(l.itemId)) {
-        core.book(DemoStockPost(item: itemOf(l.itemId)!, quantity: l.quantity, from: DemoStockPlace.customer,
-            to: to ?? DemoStockPlace.main, reason: 'return_in', causes: causes));
-      }
-    }
+    credits.take(creditId, lines, to: to, soldOn: soldOn);
     await onBack?.call();
   }
 

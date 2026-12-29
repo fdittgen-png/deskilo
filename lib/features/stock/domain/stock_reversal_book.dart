@@ -52,11 +52,39 @@ class StockReversalBook {
   ].fold(ExactQuantity.zero, (a, b) => a + b);
 
 
-  /// How much of [movementId] is back, or with [again] of that what is sent again, less what a correction undid of it.
+  /// How much of [movementId] is back, or with [again] of that what is sent again, less what a correction undid of it. What
+  /// a correction put back with the customer may come back from there once more: that counts too.
   ExactQuantity backOf(String movementId, {bool again = false}) => [
-    for (final e in _bySource[movementId] ?? const <StockReversalEntry>[])
+    for (final e in _bySource[movementId] ?? const <StockReversalEntry>[]) ...[
       if (!again || (e.again ?? false)) e.quantity - _reversed(e.movementId),
+      for (final c in _bySource[e.movementId] ?? const <StockReversalEntry>[])
+        if (c.kind == StockReturnKind.correction.wire) backOf(c.movementId, again: again),
+    ],
   ].fold(ExactQuantity.zero, (a, b) => a + b);
+
+  /// The movement by which the goods of [movementId] first left, however often they came back and went out since; a
+  /// movement that reverses nothing is its own.
+  String firstLeft(String movementId) {
+    final before = _bySource.entries.where((s) => s.value.any((e) => e.movementId == movementId)).firstOrNull;
+    return before == null ? movementId : firstLeft(before.key);
+  }
+
+  /// How much of what [movementId] brought is not reversed again.
+  ExactQuantity leftOf(String movementId) =>
+      (_ledger.movement(movementId)?.quantity ?? ExactQuantity.zero) - _reversed(movementId);
+
+  /// Opens the goods that came back by the [movementIds] on their delivery again, when a person said so afterwards. Never
+  /// back: goods that are open stay it.
+  void goAgain(Iterable<String> movementIds) {
+    for (final entries in _bySource.values) {
+      for (final (i, e) in entries.indexed) {
+        if (!movementIds.contains(e.movementId)) continue;
+        entries[i] = StockReversalEntry(
+          returnId: e.returnId, lineId: e.lineId, kind: e.kind, quantity: e.quantity, movementId: e.movementId, again: true, //
+        );
+      }
+    }
+  }
 
   /// Whether goods that left with this movement can be sent again on their order; whoever keeps the deliveries says so.
   bool Function(String movementId) mayGoAgain = (_) => false;

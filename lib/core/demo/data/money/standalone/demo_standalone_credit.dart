@@ -12,6 +12,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' show PostgrestException;
 import '../../../../codes/dk_code.dart';
 import '../../demo_money.dart';
 import '../../demo_stock_ids.dart';
+import '../demo_credit_returns.dart' show DemoCreditedGoods;
 import '../demo_frozen_terms.dart' show demoCreditedFacts;
 import '../demo_payment_apply.dart';
 import 'demo_standalone_book.dart';
@@ -156,7 +157,7 @@ class DemoStandaloneCredit {
       creditOfInvoiceId: invoiceId,
       settledByInvoiceId: null,
     );
-    final hasGoods = _goodsOf(invoiceId, credited).isNotEmpty;
+    final hasGoods = _goodsOf(invoiceId, credited).any((g) => !g.quantity.isZero);
     _m.invoices.insert(0, note);
     try {
       return CreditNotePreview(
@@ -185,31 +186,30 @@ class DemoStandaloneCredit {
   }
 
   /// The goods the credited lines sold, in their inventory unit: what goes back into the stock.
-  List<({String itemId, ExactQuantity quantity})> _goodsOf(
-    String invoiceId,
-    List<InvoiceLine> credited,
-  ) {
+  List<DemoCreditedGoods> _goodsOf(String invoiceId, List<InvoiceLine> credited) {
     final sold = {
       for (final d in _b.drafts.values)
         if (d.invoiceId == invoiceId)
           for (final l in d.draft.lines)
-            if (l.supply == 'goods' && l.itemId != null && l.lineId != null)
-              l.lineId!: l,
+            if (l.supply == 'goods' && l.itemId != null && l.lineId != null) l.lineId!: l,
     };
-    final back = <({String itemId, ExactQuantity quantity})>[];
+    ExactQuantity counted(StandaloneLine l, ExactQuantity q) => _b.goods?.inInventoryUnit(l.itemId!, l.unitCode, q) ?? q;
+    final back = <DemoCreditedGoods>[];
     for (final line in credited) {
       final c = line.commercial! as CommercialLineV1;
       final l = sold[c.creditsLineId];
       if (l == null) continue;
       final asked = ExactQuantity.parse(c.quantity.text);
-      final out = _b.onDelivery.contains(invoiceId)
-          ? _b.deliveredOf?.call(invoiceId, c.creditsLineId)
-          : null;
-      final q = out != null && out < asked ? out : asked;
-      if (q.isZero) continue;
+      final out = _b.onDelivery.contains(invoiceId) ? _b.deliveredOf?.call(invoiceId, c.creditsLineId) : null;
       back.add((
+        lineId: c.lineId,
         itemId: l.itemId!,
-        quantity: _b.goods?.inInventoryUnit(l.itemId!, l.unitCode, q) ?? q,
+        quantity: counted(l, out != null && out < asked ? out : asked),
+        asked: counted(l, asked),
+        invoiced: [
+          for (final s in sold.values)
+            if (s.itemId == l.itemId) counted(s, ExactQuantity.parse(s.quantity)),
+        ].fold(ExactQuantity.zero, (a, b) => a + b),
       ));
     }
     return back;

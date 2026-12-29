@@ -5,6 +5,7 @@ import 'package:deskilo_invoice_model/deskilo_invoice_model.dart';
 
 import '../../../validation/pending_validation.dart';
 import '../demo_money.dart';
+import 'demo_credit_note_goods.dart' show demoVoidRefused;
 import 'demo_credit_note_refund.dart';
 import 'demo_deliveries_domain.dart' show CreditGoodsAnswers, GoodsAnswers;
 
@@ -96,9 +97,11 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     GoodsAnswers? goods,
     CreditGoodsAnswers? creditGoods,
   }) => _once(invoiceId, requestId, () async {
-    // the Demo asks nothing about a credit note (DemoCreditNoteGoods): an answer about one is a mistake of the caller
-    if (creditGoods != null) throw UnsupportedError('the Demo does not ask where the goods of a credit note are');
-    final move = await _repo.standaloneInvoiceCommands.goodsAtVoid(invoiceId, goods);
+    final note = _repo.invoices.any((i) => i.id == invoiceId && i.creditOfInvoiceId != null);
+    // a credit note is answered in words of its own: those of the other kind of document answer nothing
+    if ((note ? goods : creditGoods) != null) throw demoVoidRefused('goods_unanswered');
+    final commands = _repo.standaloneInvoiceCommands;
+    final move = note ? await commands.creditGoodsAtVoid(invoiceId, creditGoods) : await commands.goodsAtVoid(invoiceId, goods);
     await _repo.invoiceCommands.voidInvoice(invoiceId);
     await move();
   });

@@ -271,7 +271,9 @@ void main() {
     await shop.ledger.sellOnInvoice('inv', [(n: 1, itemId: _set, quantity: _q('3'))]);
     expect(shop.held(_beans), (_q(beans) - _q('0.3')).text);
     Future<void> credit(String id) =>
-        shop.ledger.returnOnCredit(id, [(itemId: _set, quantity: _q('1'))], soldOn: 'inv');
+        shop.ledger.returnOnCredit(id, [
+          (lineId: 'l', itemId: _set, quantity: _q('1'), asked: _q('1'), invoiced: _q('3')),
+        ], soldOn: 'inv');
     await credit('c1');
     expect(shop.held(_beans), (_q(beans) - _q('0.2')).text);
     await credit('c2');
@@ -288,7 +290,9 @@ void main() {
     await shop.ledger.sellOnInvoice('old', [(n: 1, itemId: _shirt, quantity: _q('2'))]);
     await shop.compose(_shirt, 0, {_syrup: ('1', 'third')});
     final syrup = shop.held(_syrup);
-    await shop.ledger.returnOnCredit('back', [(itemId: _shirt, quantity: _q('2'))], soldOn: 'old');
+    await shop.ledger.returnOnCredit('back', [
+      (lineId: 'l', itemId: _shirt, quantity: _q('2'), asked: _q('2'), invoiced: _q('2')),
+    ], soldOn: 'old');
     expect((shop.held(_shirt), shop.held(_syrup)), ('2', syrup));
   });
 
