@@ -141,9 +141,20 @@ jobs:
       QUEUE_RUN: ${{ github.event_name == 'workflow_dispatch' && (startsWith(github.ref, 'refs/heads/train/') || startsWith(github.ref, 'refs/heads/check/')) }}
     steps:
       - uses: actions/checkout@v7
+        id: checkout
+        continue-on-error: true
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
+      # The action tries its fetch three times, but not the checkout, which is what brings the file contents here.
+      - name: The checkout again, after a slow transfer was given up
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "0"
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1
         with:
           sdk: "3.13.4" # the Dart of Flutter 3.47.5 (#3473; pinned by workflow_pins_test)
@@ -219,9 +230,20 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        id: checkout
+        continue-on-error: true
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
+      # The action tries its fetch three times, but not the checkout, which is what brings the file contents here.
+      - name: The checkout again, after a slow transfer was given up
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "0"
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - name: Restore the pinned secret scanner's archive
         uses: actions/cache@v6
         with:
@@ -261,9 +283,20 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
+        id: checkout
+        continue-on-error: true
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
+      # The action tries its fetch three times, but not the checkout, which is what brings the file contents here.
+      - name: The checkout again, after a slow transfer was given up
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "0"
+        with:
+          fetch-depth: 0
+          filter: blob:none
       # #3677 -- no tool or AI mention in the range's commit messages, nor in
       # the pull request's title and text; a master push reads the pushed
       # commits, so a merge that carried one is seen at once.
@@ -519,9 +552,20 @@ jobs:
     timeout-minutes: ${{ (github.event_name == 'schedule' || inputs.bundle == 'off') && 60 || 30 }}
     steps:
       - uses: actions/checkout@v7
+        id: checkout
+        continue-on-error: true
         with:
           fetch-depth: 0
           filter: blob:none # every commit, file contents only when read
+      # The action tries its fetch three times, but not the checkout, which is what brings the file contents here.
+      - name: The checkout again, after a slow transfer was given up
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
+        env:
+          GIT_HTTP_LOW_SPEED_LIMIT: "0"
+        with:
+          fetch-depth: 0
+          filter: blob:none
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
         with:
           flutter-version: ${{ env.FLUTTER_VERSION }}
