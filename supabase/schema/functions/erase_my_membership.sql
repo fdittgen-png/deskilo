@@ -19,6 +19,7 @@ begin
   if v_me.is_owner then
     raise exception 'an owner must hand the workspace over before leaving' using errcode = 'DKN01';
   end if;
+  perform public.rest_lets_person(p_workspace_id);
   update public.reservations set status = 'cancelled'
    where member_id = v_me.id and status in ('reserved', 'checked_in');
   perform public.member_records_erase(p_workspace_id, v_me.id);

@@ -15,7 +15,7 @@ declare
 begin
   for e in
     select t.id, t.workspace_id from public.session_timetable_entries t
-     where t.retired_at is null and public.feature_effective(t.workspace_id, 'sessions')
+     where t.retired_at is null and public.feature_effective(t.workspace_id, 'sessions') and not public.business_at_rest(t.workspace_id)
      order by t.workspace_id, t.id
   loop
     v_state := null;

@@ -10,7 +10,7 @@ declare
   v_cfg public.push_config;
   v_secret text;
 begin
-  if not exists (select 1 from public.business_outbox o where o.next_attempt_at <= now()
+  if not exists (select 1 from public.business_outbox o where o.next_attempt_at <= now() and not public.business_at_rest(o.workspace_id)
                     and (o.state = 'pending' or (o.state = 'sending' and o.lease_until < now()))) then
     return 'idle';
   end if;

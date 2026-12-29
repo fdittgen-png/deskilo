@@ -13,6 +13,7 @@ declare
 begin
   perform public.customer_contacts_write_guard(p_workspace_id);
   v_digest := md5(p_workspace_id::text || '|' || coalesce(p_id::text, ''));
+  perform public.rest_lets_person(p_workspace_id);
   v_done := public.request_begin(p_workspace_id, p_request_id, 'customer_contact_erase', v_digest);
   if v_done is not null then
     return v_done || jsonb_build_object('replayed', true);
