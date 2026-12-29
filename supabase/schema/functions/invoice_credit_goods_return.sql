@@ -87,7 +87,8 @@ begin
        where x.workspace_id = p_workspace_id and x.id in (select sm.movement_id from public.invoice_goods_out(p_workspace_id, p_invoice_id) sm
                  where sm.invoice_line_id::text = v_line)
          and x.item_id = k.item_id and x.variant_id is not distinct from k.variant_id
-       order by x.request_id, x.line_no, x.part
+       -- the sales first, then what a corrected return or a cancelled credit note put back with the customer
+       order by x.reason <> 'sale', x.request_id, x.line_no, x.part
     loop
       exit when v_left <= 0;
       continue when m.still_out <= 0;

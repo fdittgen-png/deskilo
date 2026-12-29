@@ -6840,7 +6840,7 @@ routine public.invitation_preview(p_code text) -> jsonb | function | definer | s
 routine public.invitation_state(p_code text) -> jsonb | function | definer | stable | exec:service_role | body:acc7d077ddfe
 routine public.invoice_charge_fact(p_line jsonb, p_lines jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:df063649e592
 routine public.invoice_charges_settled(p_lines jsonb, p_deposit jsonb) -> jsonb | function | invoker | immutable | exec:service_role | body:b9a844e43548
-routine public.invoice_credit_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid, p_credit_id uuid) -> integer | function | definer | volatile | exec:service_role | body:f32b4fa117f4
+routine public.invoice_credit_goods_return(p_workspace_id uuid, p_actor uuid, p_invoice_id uuid, p_credit_id uuid) -> integer | function | definer | volatile | exec:service_role | body:764e0fbcae10
 routine public.invoice_credit_note_lines_core(p_workspace_id uuid, p_invoice_id uuid, p_request_id uuid, p_lines jsonb, p_actor members, p_reason text, p_goods jsonb) -> jsonb | function | definer | volatile | exec:service_role | body:64ab2c36ea26
 routine public.invoice_credit_note_whole_core(p_workspace_id uuid, p_invoice_id uuid, p_actor members, p_request_id uuid) -> uuid | function | definer | volatile | exec:service_role | body:6049368a8b1a
 routine public.invoice_customer_address(p_invoice_id uuid) -> jsonb | function | definer | stable | exec:service_role | body:c8afabcbc516
