@@ -3290,6 +3290,24 @@
   "@attentionOtherServerMessage": {
     "description": "a message to a business on another server did not arrive"
   },
+  "attentionOtherServerOrder": "Answer the order from {business}",
+  "@attentionOtherServerOrder": {
+    "description": "what needs you: an order from another server waits for an answer",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "attentionOtherServerOrderCheck": "Check the order with {business}",
+  "@attentionOtherServerOrderCheck": {
+    "description": "what needs you: an order with another server has to be looked at",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
   "attentionOtherServersUnread": "The connections with businesses on other servers could not be read",
   "@attentionOtherServersUnread": {
     "description": "Needs you: the connections with businesses on other servers could not be read"
@@ -56235,6 +56253,269 @@
         "type": "String"
       }
     }
+  },
+  "otherOrderAsWritten": "Sell it as written",
+  "@otherOrderAsWritten": {
+    "description": "choice: the line is sold as the buyer wrote it"
+  },
+  "otherOrderCheck": "Please check",
+  "@otherOrderCheck": {
+    "description": "state: a person has to look"
+  },
+  "otherOrderCheckAnswer": "An answer came that does not fit this order, so nothing was changed. Ask the other business what stands on their side.",
+  "@otherOrderCheckAnswer": {
+    "description": "please check: an answer does not fit"
+  },
+  "otherOrderCheckCancelled": "This order was confirmed and then cancelled here. The other business does not learn it by itself: tell them.",
+  "@otherOrderCheckCancelled": {
+    "description": "please check: a confirmed order was cancelled on this side"
+  },
+  "otherOrderCheckCurrency": "The supplier takes orders in another currency. Change the currency, or send the order another way.",
+  "@otherOrderCheckCurrency": {
+    "description": "please check: another currency"
+  },
+  "otherOrderCheckEnded": "The connection ended while the order was under way. Ask the other business whether they have the order before anything is sent again.",
+  "@otherOrderCheckEnded": {
+    "description": "please check: the connection ended"
+  },
+  "otherOrderCheckLines": "The other server takes fewer lines in one order. Split it into several orders.",
+  "@otherOrderCheckLines": {
+    "description": "please check: too many lines for the other server"
+  },
+  "otherOrderCheckMessage": "The other server could not read the message. Ask both operators to compare their versions, and settle the order with the other business meanwhile.",
+  "@otherOrderCheckMessage": {
+    "description": "please check: the other server could not read the message"
+  },
+  "otherOrderCheckNotTaken": "The other business takes no orders from other servers at the moment. Ask them to switch that on, or send the order another way.",
+  "@otherOrderCheckNotTaken": {
+    "description": "please check: the supplier takes no such orders"
+  },
+  "otherOrderCheckRefused": "The supplier's server could not make a draft of this order. Ask the supplier what is missing there, then send it again.",
+  "@otherOrderCheckRefused": {
+    "description": "please check: no draft could be made of the order there"
+  },
+  "otherOrderCheckTerms": "The two servers hold different orders under the same name. Compare the lines with the other business and agree which order counts.",
+  "@otherOrderCheckTerms": {
+    "description": "please check: both servers hold something else"
+  },
+  "otherOrderCheckTest": "One side is a live business and the other a test business. They exchange nothing: connect with the right side of the other business.",
+  "@otherOrderCheckTest": {
+    "description": "please check: a live and a test business"
+  },
+  "otherOrderChoose": "Choose",
+  "@otherOrderChoose": {
+    "description": "button on a marked line, and of the sheet"
+  },
+  "otherOrderChooseItem": "Search for an item",
+  "@otherOrderChooseItem": {
+    "description": "search field in the sheet"
+  },
+  "otherOrderChooseMissing": "Choose an item, or sell it as written.",
+  "@otherOrderChooseMissing": {
+    "description": "nothing was chosen in the sheet"
+  },
+  "otherOrderChooseVariant": "Variant",
+  "@otherOrderChooseVariant": {
+    "description": "field: the variant of the chosen item"
+  },
+  "otherOrderChooseVariantMissing": "This item has several variants. Choose one.",
+  "@otherOrderChooseVariantMissing": {
+    "description": "the variant is missing"
+  },
+  "otherOrderChosenItem": "{line}: {item}",
+  "@otherOrderChosenItem": {
+    "description": "a line of the order and the item it became",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      },
+      "item": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderChosenTitle": "What was chosen",
+  "@otherOrderChosenTitle": {
+    "description": "heading over the lines something was chosen for"
+  },
+  "otherOrderChosenWritten": "{line}: sold as written",
+  "@otherOrderChosenWritten": {
+    "description": "a line of the order that is sold as it was written",
+    "placeholders": {
+      "line": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderConfirm": "Confirm the order",
+  "@otherOrderConfirm": {
+    "description": "button: the supplier confirms the order"
+  },
+  "otherOrderConfirmed": "Confirmed",
+  "@otherOrderConfirmed": {
+    "description": "state: the supplier confirmed"
+  },
+  "otherOrderDecline": "Decline",
+  "@otherOrderDecline": {
+    "description": "button and title: the supplier declines the order"
+  },
+  "otherOrderDeclineHint": "The buyer reads this. The draft here goes away.",
+  "@otherOrderDeclineHint": {
+    "description": "under the field with the reason"
+  },
+  "otherOrderDeclineMissing": "Say why, so that the buyer knows what to do.",
+  "@otherOrderDeclineMissing": {
+    "description": "the reason is missing"
+  },
+  "otherOrderDeclineReason": "Why you decline",
+  "@otherOrderDeclineReason": {
+    "description": "field: why the order is declined"
+  },
+  "otherOrderDeclined": "Declined",
+  "@otherOrderDeclined": {
+    "description": "state: the supplier declined, in a list"
+  },
+  "otherOrderDeclinedBecause": "Declined: {reason}",
+  "@otherOrderDeclinedBecause": {
+    "description": "state with the supplier's reason",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderDoubtNoItem": "No item here has this code.",
+  "@otherOrderDoubtNoItem": {
+    "description": "why a line is marked"
+  },
+  "otherOrderDoubtOther": "The line cannot be told exactly.",
+  "@otherOrderDoubtOther": {
+    "description": "why a line is marked, for a reason this app does not know"
+  },
+  "otherOrderDoubtSeveral": "The code fits several items.",
+  "@otherOrderDoubtSeveral": {
+    "description": "why a line is marked"
+  },
+  "otherOrderDoubtUnit": "The unit is not known here.",
+  "@otherOrderDoubtUnit": {
+    "description": "why a line is marked"
+  },
+  "otherOrderDoubtVariant": "The item has several variants, and the order names none.",
+  "@otherOrderDoubtVariant": {
+    "description": "why a line is marked"
+  },
+  "otherOrderDraftAgain": "The order is a draft again. You can change it and send it once more.",
+  "@otherOrderDraftAgain": {
+    "description": "under a declined or taken back order"
+  },
+  "otherOrderEmailUnderWay": "An e-mail of this order may be on its way. Say first whether it arrived.",
+  "@otherOrderEmailUnderWay": {
+    "description": "DKR19 while an e-mail of the same order has no outcome"
+  },
+  "otherOrderFrom": "From {business}, received {time}",
+  "@otherOrderFrom": {
+    "description": "who sent the sales order from another server, and when it came",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderLinesOpen": "{count, plural, one{One line needs your choice before you can confirm.} other{{count} lines need your choice before you can confirm.}}",
+  "@otherOrderLinesOpen": {
+    "description": "how many lines keep the order from being confirmed",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "otherOrderNotAccepted": "Received does not mean accepted: the order counts once the supplier confirms it.",
+  "@otherOrderNotAccepted": {
+    "description": "while the buyer waits: received is not accepted"
+  },
+  "otherOrderOpen": "Waits for your answer",
+  "@otherOrderOpen": {
+    "description": "state on the supplier's side: nobody answered yet"
+  },
+  "otherOrderReceived": "Received",
+  "@otherOrderReceived": {
+    "description": "state: the supplier's server has the order, nobody confirmed it"
+  },
+  "otherOrderSeen": "I have looked at it",
+  "@otherOrderSeen": {
+    "description": "button on an order that has to be checked"
+  },
+  "otherOrderSend": "Send to the supplier's server",
+  "@otherOrderSend": {
+    "description": "the first way to send a draft purchase order to a supplier on another server"
+  },
+  "otherOrderSendHint": "{business} gets the order on their own server and answers there.",
+  "@otherOrderSendHint": {
+    "description": "under the button that sends",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderSending": "Waiting to be delivered",
+  "@otherOrderSending": {
+    "description": "state of an order that has not arrived yet"
+  },
+  "otherOrderStateAt": "{state} · {time}",
+  "@otherOrderStateAt": {
+    "description": "where an order stands and since when",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderTakeBack": "Take the order back",
+  "@otherOrderTakeBack": {
+    "description": "button and title: take an order back nobody confirmed"
+  },
+  "otherOrderTakeBackAsk": "{business} may confirm the order before this reaches them. Then the order stands, and you read that here.",
+  "@otherOrderTakeBackAsk": {
+    "description": "the question before an order is taken back",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderWayPaused": "The connection with {business} is paused, so the order cannot go to their server now.",
+  "@otherOrderWayPaused": {
+    "description": "why an order cannot go to the server now",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderWayWaits": "The order can go to the server of {business} once both sides have agreed to the connection.",
+  "@otherOrderWayWaits": {
+    "description": "why an order cannot go to the server yet",
+    "placeholders": {
+      "business": {
+        "type": "String"
+      }
+    }
+  },
+  "otherOrderWithdrawing": "Being taken back",
+  "@otherOrderWithdrawing": {
+    "description": "state: the buyer asked for the order back"
+  },
+  "otherOrderWithdrawn": "Taken back",
+  "@otherOrderWithdrawn": {
+    "description": "state: the order was taken back"
   },
   "otherServerAccepted": "Agreed. The other business agrees next.",
   "@otherServerAccepted": {

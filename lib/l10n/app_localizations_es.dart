@@ -2493,6 +2493,16 @@ class AppLocalizationsEs extends AppLocalizations {
       'Un mensaje a una empresa en otro servidor no ha llegado';
 
   @override
+  String attentionOtherServerOrder(String business) {
+    return 'Responder al pedido de $business';
+  }
+
+  @override
+  String attentionOtherServerOrderCheck(String business) {
+    return 'Revisar el pedido con $business';
+  }
+
+  @override
   String get attentionOtherServersUnread =>
       'No se pudieron leer las conexiones con empresas en otros servidores';
 
@@ -42316,6 +42326,204 @@ class AppLocalizationsEs extends AppLocalizations {
   String organisationYourRole(String role) {
     return 'Usted: $role';
   }
+
+  @override
+  String get otherOrderAsWritten => 'Vender como está escrito';
+
+  @override
+  String get otherOrderCheck => 'Revisar';
+
+  @override
+  String get otherOrderCheckAnswer =>
+      'Llegó una respuesta que no encaja con este pedido, por eso no se cambió nada. Pregunte a la otra empresa qué consta allí.';
+
+  @override
+  String get otherOrderCheckCancelled =>
+      'Este pedido estaba confirmado y después se anuló aquí. La otra empresa no se entera por sí sola: avísele.';
+
+  @override
+  String get otherOrderCheckCurrency =>
+      'El proveedor acepta pedidos en otra moneda. Cambie la moneda o envíe el pedido de otra forma.';
+
+  @override
+  String get otherOrderCheckEnded =>
+      'La conexión terminó mientras el pedido estaba en camino. Pregunte a la otra empresa si tiene el pedido antes de enviar algo de nuevo.';
+
+  @override
+  String get otherOrderCheckLines =>
+      'El otro servidor acepta menos líneas por pedido. Divídalo en varios pedidos.';
+
+  @override
+  String get otherOrderCheckMessage =>
+      'El otro servidor no pudo leer el mensaje. Pida a ambos operadores que comparen sus versiones y, mientras tanto, aclare el pedido con la otra empresa.';
+
+  @override
+  String get otherOrderCheckNotTaken =>
+      'La otra empresa no acepta ahora pedidos de otros servidores. Pídale que lo active o envíe el pedido de otra forma.';
+
+  @override
+  String get otherOrderCheckRefused =>
+      'El servidor del proveedor no pudo hacer un borrador de este pedido. Pregunte al proveedor qué falta allí y envíelo de nuevo.';
+
+  @override
+  String get otherOrderCheckTerms =>
+      'Los dos servidores tienen pedidos distintos con el mismo nombre. Compare las líneas con la otra empresa y acuerden cuál vale.';
+
+  @override
+  String get otherOrderCheckTest =>
+      'Una parte es una empresa real y la otra una de prueba. No intercambian nada: conéctese con la parte correcta de la otra empresa.';
+
+  @override
+  String get otherOrderChoose => 'Elegir';
+
+  @override
+  String get otherOrderChooseItem => 'Buscar un artículo';
+
+  @override
+  String get otherOrderChooseMissing =>
+      'Elija un artículo o véndalo como está escrito.';
+
+  @override
+  String get otherOrderChooseVariant => 'Variante';
+
+  @override
+  String get otherOrderChooseVariantMissing =>
+      'Este artículo tiene varias variantes. Elija una.';
+
+  @override
+  String otherOrderChosenItem(String line, String item) {
+    return '$line: $item';
+  }
+
+  @override
+  String get otherOrderChosenTitle => 'Lo que se eligió';
+
+  @override
+  String otherOrderChosenWritten(String line) {
+    return '$line: se vende como está escrito';
+  }
+
+  @override
+  String get otherOrderConfirm => 'Confirmar el pedido';
+
+  @override
+  String get otherOrderConfirmed => 'Confirmado';
+
+  @override
+  String get otherOrderDecline => 'Rechazar';
+
+  @override
+  String get otherOrderDeclineHint =>
+      'El comprador leerá esto. El borrador de aquí desaparece.';
+
+  @override
+  String get otherOrderDeclineMissing =>
+      'Diga por qué, para que el comprador sepa qué hacer.';
+
+  @override
+  String get otherOrderDeclineReason => 'Por qué rechaza';
+
+  @override
+  String get otherOrderDeclined => 'Rechazado';
+
+  @override
+  String otherOrderDeclinedBecause(String reason) {
+    return 'Rechazado: $reason';
+  }
+
+  @override
+  String get otherOrderDoubtNoItem =>
+      'Ningún artículo de aquí tiene este código.';
+
+  @override
+  String get otherOrderDoubtOther => 'La línea no está clara.';
+
+  @override
+  String get otherOrderDoubtSeveral => 'El código encaja con varios artículos.';
+
+  @override
+  String get otherOrderDoubtUnit => 'La unidad no se conoce aquí.';
+
+  @override
+  String get otherOrderDoubtVariant =>
+      'El artículo tiene varias variantes y el pedido no nombra ninguna.';
+
+  @override
+  String get otherOrderDraftAgain =>
+      'El pedido vuelve a ser un borrador. Puede cambiarlo y enviarlo de nuevo.';
+
+  @override
+  String get otherOrderEmailUnderWay =>
+      'Puede que un correo de este pedido esté en camino. Diga primero si llegó.';
+
+  @override
+  String otherOrderFrom(String business, String time) {
+    return 'De $business, recibido $time';
+  }
+
+  @override
+  String otherOrderLinesOpen(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas necesitan su elección antes de poder confirmar.',
+      one: 'Una línea necesita su elección antes de poder confirmar.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get otherOrderNotAccepted =>
+      'Recibido no significa aceptado: el pedido vale cuando el proveedor lo confirma.';
+
+  @override
+  String get otherOrderOpen => 'Espera su respuesta';
+
+  @override
+  String get otherOrderReceived => 'Recibido';
+
+  @override
+  String get otherOrderSeen => 'Ya lo he revisado';
+
+  @override
+  String get otherOrderSend => 'Enviar al servidor del proveedor';
+
+  @override
+  String otherOrderSendHint(String business) {
+    return '$business recibe el pedido en su propio servidor y responde allí.';
+  }
+
+  @override
+  String get otherOrderSending => 'Pendiente de entrega';
+
+  @override
+  String otherOrderStateAt(String state, String time) {
+    return '$state · $time';
+  }
+
+  @override
+  String get otherOrderTakeBack => 'Retirar el pedido';
+
+  @override
+  String otherOrderTakeBackAsk(String business) {
+    return '$business puede confirmar el pedido antes de que esto le llegue. Entonces el pedido vale, y lo leerá aquí.';
+  }
+
+  @override
+  String otherOrderWayPaused(String business) {
+    return 'La conexión con $business está en pausa, por eso el pedido no puede ir ahora a su servidor.';
+  }
+
+  @override
+  String otherOrderWayWaits(String business) {
+    return 'El pedido podrá ir al servidor de $business cuando ambas partes hayan aceptado la conexión.';
+  }
+
+  @override
+  String get otherOrderWithdrawing => 'Se está retirando';
+
+  @override
+  String get otherOrderWithdrawn => 'Retirado';
 
   @override
   String get otherServerAccepted => 'Aceptado. Ahora acepta la otra empresa.';
