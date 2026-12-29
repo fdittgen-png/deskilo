@@ -7,10 +7,10 @@ CREATE OR REPLACE FUNCTION public.outside_with_chosen_date_guard()
  SET search_path TO 'public'
 AS $function$
 begin
-  -- Held, so that a date chosen at the same time waits and then finds the live connection.
-  if tg_table_name = 'counter_tse_connections' then
-    if to_jsonb(new) ->> 'environment' is distinct from 'live' then return new; end if;
-    perform 1 from public.workspaces w where w.id = new.workspace_id for no key update;
+  if tg_table_name = 'counter_tse_connections' and to_jsonb(new) ->> 'environment' is distinct from 'live' then return new; end if;
+  -- A return whose handover was let through before is still written down as filed.
+  if tg_table_name = 'vat_declarations' then
+    if exists (select 1 from public.hmrc_submissions s where s.declaration_id = new.id) then return new; end if;
   end if;
   perform public.refuse_outside_with_chosen_date(new.workspace_id, tg_argv[0]);
   return new;

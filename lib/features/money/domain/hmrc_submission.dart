@@ -123,6 +123,9 @@ enum HmrcRefusal {
   busy,
   inFlight,
   acceptedForOtherFigures,
+
+  /// The business stands on a date somebody chose, so nothing goes out.
+  chosenDate,
   fraudHeadersMissing,
   unreachable,
   other,

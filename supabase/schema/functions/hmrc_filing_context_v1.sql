@@ -15,7 +15,6 @@ begin
   select * into d from public.vat_declarations where id = p_declaration_id;
   if d.id is null then raise exception 'unknown declaration' using errcode = 'P0002'; end if;
   perform public.hmrc_actor(d.workspace_id);
-  perform public.refuse_outside_with_chosen_date(d.workspace_id, 'vat_return');
   if d.status <> 'prepared' then
     raise exception 'prepare the return before filing it (or it is filed already)' using errcode = 'DKA03';
   end if;

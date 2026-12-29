@@ -70,6 +70,8 @@ begin
         v_state := public.invoice_dunning_state_core(v_inv.id, public.business_now(v_ws.id));
         if not coalesce((v_state ->> 'automatic_allowed')::boolean, false) then continue; end if;
         v_level := (v_state ->> 'level_due')::int;
+        -- one reminder for each stage, also when a date that went back passes the same days again
+        continue when exists (select 1 from public.invoice_reminders r where r.invoice_id = v_inv.id and r.level >= v_level);
 
         insert into public.invoice_reminders (workspace_id, invoice_id, by_name, automatic, level, sent_at)
         values (v_ws.id, v_inv.id, '', true, v_level, public.business_now(v_ws.id))

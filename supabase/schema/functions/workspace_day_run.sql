@@ -23,6 +23,7 @@ declare
   v_row public.workspace_clock_days;
   v_code text;
   v_message text;
+  v_tries jsonb;
 begin
   perform public.workspace_clock_hold(p_workspace_id);
   select * into c from public.workspace_clocks w where w.workspace_id = p_workspace_id for update;
@@ -45,7 +46,7 @@ begin
     for v_job in
       select j.* from public.workspace_day_jobs() j
        where not exists (select 1 from public.workspace_clock_days d
-                          where d.workspace_id = p_workspace_id and d.day = v_day and d.job = j.job and d.outcome = 'done')
+                          where d.workspace_id = p_workspace_id and d.day = v_day and d.job = j.job and d.outcome = 'done' and d.counts)
        order by j.place
     loop
       -- The moment this job has on that day of the business; nothing is dated after the moment the business then stands on.
@@ -72,12 +73,13 @@ begin
     v_ran := v_ran || v_row;
   end;
   perform set_config('request.jwt.claims', v_claims, true), set_config('request.jwt.claim.sub', v_sub, true);
-  if v_code is null then delete from public.workspace_clock_days d where d.workspace_id = p_workspace_id and d.day = v_day and d.job = 'day'; end if;
-  insert into public.workspace_clock_days as d (workspace_id, day, job, place, business_at, started_at, finished_at, outcome, made, code, message)
-  select r.workspace_id, r.day, r.job, r.place, r.business_at, r.started_at, r.finished_at, r.outcome, r.made, r.code, r.message from unnest(v_ran) r
-  on conflict (workspace_id, day, job) do update
-    set place = excluded.place, business_at = excluded.business_at, started_at = excluded.started_at, finished_at = excluded.finished_at,
-        outcome = excluded.outcome, made = excluded.made, code = excluded.code, message = excluded.message, tries = d.tries + 1;
+  -- Each run is a line of its own: the one before it stays as the record and no longer counts.
+  select coalesce(jsonb_object_agg(d.job, d.tries), '{}') into v_tries from public.workspace_clock_days d where d.workspace_id = p_workspace_id and d.day = v_day and d.counts;
+  update public.workspace_clock_days d set counts = false
+   where d.workspace_id = p_workspace_id and d.day = v_day and d.counts and (d.job = 'day' or d.job in (select r.job from unnest(v_ran) r));
+  insert into public.workspace_clock_days (workspace_id, day, job, place, business_at, started_at, finished_at, outcome, made, code, message, tries)
+  select r.workspace_id, r.day, r.job, r.place, r.business_at, r.started_at, r.finished_at, r.outcome, r.made, r.code, r.message,
+         1 + coalesce((v_tries ->> r.job)::integer, 0) from unnest(v_ran) r;
   perform set_config('deskilo.clock', '', true);
 end
 $function$

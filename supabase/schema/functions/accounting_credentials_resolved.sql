@@ -11,7 +11,6 @@ declare
 begin
   select * into c from public.accounting_connections where id = p_connection_id;
   if c.id is null then return null; end if;
-  perform public.refuse_outside_with_chosen_date(c.workspace_id, 'accounting');
   return jsonb_build_object(
     'id', c.id, 'workspace_id', c.workspace_id, 'issuer_site_id', c.issuer_site_id,
     'target_id', c.target_id, 'auth_kind', c.auth_kind, 'status', c.status,

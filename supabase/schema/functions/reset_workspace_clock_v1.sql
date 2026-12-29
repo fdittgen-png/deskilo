@@ -12,7 +12,7 @@ begin
      set chosen_at = null, stands_at = null, moved_at = clock_timestamp(), arrived = true, runs = false, set_at = clock_timestamp(), set_by = auth.uid()
    where w.workspace_id = p_workspace_id and w.chosen_at is not null;
   perform set_config('deskilo.clock', '', true);
-  perform public.billing_look_again_from(p_workspace_id, public.workspace_today(p_workspace_id));
+  perform public.workspace_days_again_from(p_workspace_id, public.workspace_today(p_workspace_id));
   return public.workspace_clock_v1(p_workspace_id);
 end
 $function$

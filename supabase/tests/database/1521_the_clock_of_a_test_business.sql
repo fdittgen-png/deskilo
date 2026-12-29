@@ -115,7 +115,7 @@ select is((select max(tries) || ' ' || count(*) from public.workspace_clock_days
 select is(pg_temp.run_(1, 1) || ' ' || pg_temp.made(), '0 1/1', 'the next day adds nothing');
 select is(pg_temp.set_(1, 1, '2026-05-28T16:30') || pg_temp.set_(1, 1, '2026-06-02T16:30') || pg_temp.run_(1, 1) || pg_temp.run_(1, 1) || pg_temp.run_(1, 1) || pg_temp.run_(1, 1) || pg_temp.run_(1, 1) || ' ' || pg_temp.made(),
   'okok43210 1/1', 'the same days again: nothing comes twice');
-select is((select r.looked_through::text from public.billing_runs r where r.workspace_id = pg_temp.u(101)), '2026-05-28', 'going back, the invoices look again from that day');
+select is((select r.looked_through::text from public.billing_runs r where r.workspace_id = pg_temp.u(101)), '2026-06-02', 'the invoices looked again up to the day reached');
 
 -- ── the numbers, and a closed month ──
 delete from public.number_sequences where workspace_id = pg_temp.u(101) and journal = 'invoice';
@@ -136,7 +136,7 @@ select is(pg_temp.as_(0, format('insert into public.counter_tse_connections (wor
 insert into public.counter_tse_connections (workspace_id, tss_id, environment) values (pg_temp.u(102), gen_random_uuid(), 'live');
 select is(pg_temp.set_(1, 2, '2027-01-31T16:30'), 'ERR DKT02 live_tse', 'and no date with a live signing unit');
 select throws_ok(format('select public.refuse_outside_with_chosen_date(%L, ''accounting'')', pg_temp.u(101)), 'DKT05', null, 'nothing goes to accounting');
-select is((select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and proname in ('accounting_credentials_resolved', 'hmrc_filing_context_v1', 'counter_tse_connect_v1') and prosrc like '%refuse_outside_with_chosen_date%'), 3, 'the three ways out ask');
+select is((select count(*)::int from pg_proc where pronamespace = 'public'::regnamespace and proname in ('record_accounting_delivery', 'claim_hmrc_submission_v2', 'counter_tse_connect_v1') and prosrc like '%refuse_outside_with_chosen_date%'), 3, 'the three ways out ask');
 
 -- ── the header of the app only refuses ──
 create function pg_temp.header_(p_user int, p_header text, p_method text default 'POST', p_path text default '/rpc/x') returns text language sql as $f$

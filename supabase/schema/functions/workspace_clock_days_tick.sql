@@ -16,7 +16,7 @@ begin
        and not public.business_at_rest(c.workspace_id)
        -- a day that stopped waits for somebody to look at it, and is not tried every minute
        and not exists (select 1 from public.workspace_clock_days d
-                        where d.workspace_id = c.workspace_id and d.outcome = 'failed'
+                        where d.workspace_id = c.workspace_id and d.outcome = 'failed' and d.counts
                           and d.day = (c.stands_at at time zone public.workspace_zone(c.workspace_id))::date + 1)
      order by c.workspace_id
   loop

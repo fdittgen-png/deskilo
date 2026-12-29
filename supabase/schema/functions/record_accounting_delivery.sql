@@ -20,6 +20,7 @@ declare
 begin
   select * into c from public.accounting_connections where id = p_connection_id;
   if c.id is null then raise exception 'unknown connection' using errcode = 'P0002'; end if;
+  if p_status = 'generated' then perform public.refuse_outside_with_chosen_date(c.workspace_id, 'accounting'); end if;
   if p_status not in ('generated', 'sent', 'acknowledged', 'conflict', 'failed') then
     raise exception 'unknown delivery status %', p_status using errcode = '22023';
   end if;

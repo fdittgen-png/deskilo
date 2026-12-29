@@ -15,7 +15,7 @@ begin
   end if;
   select * into c from public.workspace_clocks w where w.workspace_id = p_workspace_id;
   select d.day, d.job, d.code into v_stuck from public.workspace_clock_days d
-   where d.workspace_id = p_workspace_id and d.outcome = 'failed' and c.chosen_at is not null
+   where d.workspace_id = p_workspace_id and d.outcome = 'failed' and d.counts and c.chosen_at is not null
      and d.day = (c.stands_at at time zone public.workspace_zone(p_workspace_id))::date + 1
    order by d.place limit 1;
   return jsonb_build_object(
