@@ -1837,6 +1837,8 @@ Desde los ajustes de su negocio, usted lo deja trasladar a otro servidor DesKilo
 - La página indica lo que vuelve a conectar en el nuevo servidor: cuenta de pagos, facturas electrónicas, cajas, paneles y más. Una línea cambia sola a **Conectado de nuevo**.
 - Antes de empezar indica cuántas facturas, recordatorios y apuntes periódicos hace la primera ejecución.
 - Si un proveedor comunica aún un pago al servidor antiguo, aparece allí en **Llegó tarde**. El nuevo servidor lo contabiliza solo. Los reembolsos y los contracargos los compara usted a mano.
+- **Socios en otros servidores** indica, para cada empresa conectada, si el servidor antiguo le dijo dónde está usted ahora. **No se le pudo avisar** significa: avísele usted.
+- Las claves no se trasladan. En el nuevo servidor elija **Crear la invitación** junto a cada socio y envíela por un contacto que conozca. Cuando ambos han aceptado, los pedidos abiertos siguen solos.
 - Nada se traslada cuando da su acuerdo. Hasta que el servidor antiguo deje ir el negocio, puede aceptar otro lugar, y el negocio puede quedarse donde está.
 - Después del último paso, nadie puede escribir en el servidor antiguo.
 - El código abre la copia una sola vez. La aplicación lo muestra solo en esta página y no lo guarda en su dispositivo.
