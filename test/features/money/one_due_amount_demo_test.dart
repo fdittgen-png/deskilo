@@ -293,6 +293,25 @@ void main() {
     expect((await receivables.page('ws-1', books.of('a').currency)).rows, isEmpty);
   });
 
+  test('an invoice whose rest waits for approval stays in the list, with what waits', () async {
+    final books = await _Books.open();
+    books.issue('a', 10000);
+    await books.pay('a', 4000, MatchResolution.underAccepted);
+    final first = books.money.invoiceMatchesStore['a']!;
+    final receivables = FakeBusinessReceivablesRepository((_) => books.money);
+    // what the list and its sum say while [cents] more wait
+    Future<(ReceivableState?, int, int, int)> waiting(int cents) async {
+      books.money.invoiceMatchPaymentsStore['a'] = [first, first.copyWith(paidCents: cents, status: 'pending')];
+      final row = (await receivables.page('ws-1', books.of('a').currency)).rows.single;
+      final sum = (await receivables.summary('ws-1')).rows.single;
+      expect((sum.toCollectCents, sum.awaitingCents), (row.stillDueCents, row.awaitingCents));
+      return (row.state, row.stillDueCents, row.awaitingCents, sum.receivableCents);
+    }
+
+    expect(await waiting(2000), (ReceivableState.toCollect, 4000, 2000, 6000));
+    expect(await waiting(6000), (ReceivableState.awaiting, 0, 6000, 6000));
+  });
+
   test('while a further payment waits no reminder goes out and the rest cannot be given up', () async {
     final books = await _Books.open();
     final events = FakeEventRepository();

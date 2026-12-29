@@ -33,19 +33,20 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
   @override
   Future<BusinessReceivables> summary(String workspaceId) async {
     final money = _readable(workspaceId);
-    final byCurrency = <String, ({int collect, int declared, int refund, int waits, int n})>{};
+    final byCurrency = <String, ({int collect, int declared, int awaiting, int refund, int waits, int n})>{};
     final claimed = _claimedInvoiceIds(money);
     for (final Invoice i in money.invoices) {
       if (i.isVoided || i.settledByInvoiceId != null) continue;
       final cents = _openCents(money, i);
-      final back = demoInvoiceBalance(money, i).payoutWaiting;
-      if (cents <= 0 && back <= 0) continue;
-      final was = byCurrency[i.currency] ?? (collect: 0, declared: 0, refund: 0, waits: 0, n: 0);
+      final (:waiting, payoutWaiting: back) = _waitingOf(money, i);
+      if (cents <= 0 && waiting <= 0 && back <= 0) continue;
+      final was = byCurrency[i.currency] ?? (collect: 0, declared: 0, awaiting: 0, refund: 0, waits: 0, n: 0);
       final isClaimed = i.totalCents >= 0 && claimed.contains(i.id);
       byCurrency[i.currency] = i.totalCents < 0
           ? (
               collect: was.collect,
               declared: was.declared,
+              awaiting: was.awaiting,
               refund: was.refund + cents,
               waits: was.waits + back,
               n: was.n + 1,
@@ -53,6 +54,7 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
           : (
               collect: was.collect + (isClaimed ? 0 : cents),
               declared: was.declared + (isClaimed ? cents : 0),
+              awaiting: was.awaiting + waiting,
               refund: was.refund,
               waits: was.waits,
               n: was.n + 1,
@@ -67,7 +69,7 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
             toCollectCents: e.value.collect,
             declaredCents: e.value.declared,
             receivedUnmatchedCents: 0,
-            awaitingCents: 0,
+            awaitingCents: e.value.awaiting,
             refundDueCents: e.value.refund,
             refundWaitingCents: e.value.waits,
             invoices: e.value.n,
@@ -81,6 +83,13 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
   static int _openCents(DemoMoney money, Invoice i) {
     final balance = demoInvoiceBalance(money, i);
     return i.totalCents >= 0 ? balance.toCollect : balance.toPayBack;
+  }
+
+  /// What waits for its approval on [i]: payments of an invoice, payouts of a credit note. An invoice that such payments
+  /// cover whole stays in the list with them.
+  static ({int waiting, int payoutWaiting}) _waitingOf(DemoMoney money, Invoice i) {
+    final balance = demoInvoiceBalance(money, i);
+    return (waiting: balance.waiting, payoutWaiting: balance.payoutWaiting);
   }
 
   /// The invoices a payment declared and not withdrawn names: the server buckets
@@ -108,13 +117,15 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
       }
       final credit = i.totalCents < 0;
       final cents = _openCents(money, i);
-      final back = demoInvoiceBalance(money, i).payoutWaiting;
-      if (cents <= 0 && back <= 0) continue;
+      final (:waiting, payoutWaiting: back) = _waitingOf(money, i);
+      if (cents <= 0 && waiting <= 0 && back <= 0) continue;
       final rowState = credit
           ? ReceivableState.refundDue
           : claimed.contains(i.id)
           ? ReceivableState.declared
-          : ReceivableState.toCollect;
+          : cents > 0
+          ? ReceivableState.toCollect
+          : ReceivableState.awaiting;
       if (state != null && state != rowState) continue;
       rows.add(
         ReceivableInvoiceRow(
@@ -127,7 +138,7 @@ class FakeBusinessReceivablesRepository implements BusinessReceivablesRepository
           currency: i.currency,
           totalCents: i.totalCents,
           stillDueCents: cents,
-          awaitingCents: 0,
+          awaitingCents: waiting,
           refundWaitingCents: back,
           state: rowState,
         ),
