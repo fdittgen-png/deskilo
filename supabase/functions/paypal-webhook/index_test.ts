@@ -222,3 +222,11 @@ Deno.test("#4412 paypal-webhook: a thrown error answers the envelope and no inte
     console.error = saved;
   }
 });
+
+Deno.test("what PayPal tells of a business at rest is asked for again: a capture, and an order that was voided", async () => {
+  const atRest = "this business is at rest: nothing is lost, and nothing can be changed until it goes on";
+  const f = fake({ rpcErrors: { settle_online_payment: atRest, mark_payment_failed: atRest } });
+  assertEquals((await call(f, capture(INTENT))).status, 500);
+  const voided = { event_type: "CHECKOUT.ORDER.VOIDED", resource: { id: "O-LATE" } };
+  assertEquals((await call(f, voided)).status, 500);
+});

@@ -5764,7 +5764,7 @@ routine public.business_contract_for_update(p_workspace_id uuid, p_schedule_id u
 routine public.business_day(p_workspace_id uuid, p_at timestamp with time zone) -> date | function | definer | stable | exec:service_role | body:e3bc627edf07
 routine public.business_document_language(p_locale text, p_country text, p_on date) -> text | function | definer | stable | exec:service_role | body:aa4b68900fc1
 routine public.business_environment(p_workspace_id uuid) -> text | function | definer | stable | exec:service_role | body:edf4da75a15c
-routine public.business_inbox_accept(p_method text, p_path text, p_headers jsonb, p_body_b64 text) -> jsonb | function | definer | volatile | exec:service_role | body:8477a996b2f8
+routine public.business_inbox_accept(p_method text, p_path text, p_headers jsonb, p_body_b64 text) -> jsonb | function | definer | volatile | exec:service_role | body:2d76592c07c1
 routine public.business_kind_setting_check() -> trigger | function | invoker | volatile | exec:service_role | body:50eaa3943a8a
 routine public.business_kinds_profile_check() -> trigger | function | invoker | volatile | exec:service_role | body:ef13acf7a64a
 routine public.business_kinds_profile_version() -> trigger | function | invoker | volatile | exec:service_role | body:884d0ef1c153
@@ -5797,7 +5797,7 @@ routine public.business_rest_guard() -> trigger | function | definer | volatile 
 routine public.business_rest_guard_truncate() -> trigger | function | definer | volatile | exec:service_role | body:e8c643465e30
 routine public.business_rest_lock(p_businesses uuid[]) -> void | function | definer | volatile | exec:service_role | body:4595cf3b424f
 routine public.business_rest_note(p_businesses uuid[], p_action text, p_detail jsonb) -> void | function | definer | volatile | exec:service_role | body:a416179ca102
-routine public.business_rest_obstacles(p_businesses uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:267b00051c9c
+routine public.business_rest_obstacles(p_businesses uuid[]) -> jsonb | function | definer | stable | exec:service_role | body:a02691d5d321
 routine public.business_rest_rooms(p_workspace_id uuid) -> uuid[] | function | definer | stable | exec:service_role | body:c75e7225bbfe
 routine public.business_rest_v1(p_workspace_id uuid) -> jsonb | function | definer | stable | exec:authenticated,service_role | body:e8b3c533eb8a
 routine public.businesses_of_row(p_table text, p_row jsonb) -> uuid[] | function | definer | stable | exec:service_role | body:130bff8c83ae

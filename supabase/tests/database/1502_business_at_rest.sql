@@ -3,7 +3,7 @@
 -- to rest and wakes, a person who leaves or is erased does not wait, and the marks of a reader are left out without an error.
 -- Two transactions at once are tested in scripts/business_rest_race.sh. Rolled back.
 begin;
-select plan(71);
+select plan(76);
 
 create or replace function pg_temp.u(n int) returns uuid language sql immutable as $f$
   select format('00000000-0000-4000-8502-%s', lpad(n::text, 12, '0'))::uuid
@@ -56,6 +56,8 @@ begin
   update public.workspaces set feature_flags = feature_flags || '{"billingCustomers": true, "invoicing": true, "moneyTab": true, "salesOrders": true, "standaloneInvoicing": true}'
    where id = pg_temp.shop('Rest shop');
   insert into public.customer_contacts (id, workspace_id, member_id, name) values (pg_temp.u(22), pg_temp.shop('Rest shop'), pg_temp.person('Rest shop', 2), 'Con Tact');
+  insert into public.payment_intents (id, workspace_id, member_id, provider, order_id, period, amount_cents, currency)
+  values (pg_temp.u(24), pg_temp.shop('Rest shop'), pg_temp.person('Rest shop', 2), 'mollie', 'tr_rest', '2026-12', 1000, 'EUR');
 end $$;
 
 -- ── every table has it ──────────────────────────────────────────────────────────────────────────────────────────────
@@ -148,6 +150,14 @@ select is(public.businesses_of_row('interworkspace_orders', jsonb_build_object('
   array[pg_temp.u(31), pg_temp.u(32)], 'what stands between two businesses belongs to both');
 select is(pg_temp.as_user(2, format('update public.workspaces set name = ''Other'' where id = %L returning name', pg_temp.shop('Rest shop'))), 'ERR DKR24 at_rest', 'a person signed in is told so');
 
+-- ── from outside ────────────────────────────────────────────────────────────────────────────────────────────────────
+-- the provider is not told that all is well, so it says the same again
+create or replace function pg_temp.paid() returns text language sql as $f$
+  select pg_temp.writes('select public.settle_online_payment(''mollie'', ''tr_rest'', ''tr_rest'', 1000)') $f$;
+select is(pg_temp.paid(), 'DKR24', 'a payment that comes in at rest is not taken');
+select is(pg_temp.writes('select public.mark_payment_failed(''mollie'', ''tr_rest'')'), 'DKR24', 'nor one that failed');
+select is((select status from public.payment_intents where order_id = 'tr_rest'), 'created', 'it stays open, so the reconciliation asks for it as well');
+
 -- ── reading ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 select is(pg_temp.on('Rest shop', 'insert into public.data_access_log (workspace_id, actor_member_id, subject_member_id, category) select workspace_id, id, id, ''profile'' from public.members where workspace_id = %L limit 1'),
   '1', 'the record of who read is written');
@@ -205,6 +215,8 @@ update public.businesses_at_rest set reason = 'moving_away';
 select is(pg_temp.wake(1), 'false', 'the operator wakes it');
 select is((select count(*)::int from public.businesses_at_rest), 0, 'both rooms');
 select is(pg_temp.on('Rest shop', 'update public.rest_probe set note = ''again'' where workspace_id = %L'), '1', 'it is written again');
+select is(pg_temp.paid() || ' ' || pg_temp.paid(), '1 1', 'the payment comes again, and once more');
+select is((select count(*) || ' ' || sum(l.amount_cents) from public.ledger_entries l where l.workspace_id = pg_temp.shop('Rest shop')), '1 1000', 'and is booked once');
 select is((select count(*)::int from public.events where type = 'business_rest' and payload ->> 'change' = 'woken'), 2, 'the activity log says it went on');
 select is((select count(*)::int from public.database_authority_audit where action = 'business_woken'), 1, 'and so does the audit of the server');
 select * from finish();

@@ -47,8 +47,8 @@ const _notForTheApp = <String, String>{
       'a guard no screen offers: the invoice draft of a quote changes and '
       'issues only through the quote, never in the invoice editor (0828)',
   'DKR26':
-      'the operator of the server puts a business to rest or wakes it in the SQL console, as OPERATIONS.md says; '
-      'the app has no page for it',
+      'the operator of the server puts a business to rest or wakes it with a call of their own, as OPERATIONS.md '
+      'says; the app has no page for it',
   'DKR02':
       'an operator\'s refusal: a personal home cannot drop the '
       'workspace host role while it holds workspaces (0559)',

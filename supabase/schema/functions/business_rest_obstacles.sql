@@ -16,6 +16,9 @@ AS $function$
           select 'purchase_order_on_its_way', count(*) from public.purchase_order_sends s
            where s.workspace_id = any (p_businesses) and s.state = 'pending'
           union all
+          select 'invoice_on_its_way', count(*) from public.invoice_email_sends e
+           where e.workspace_id = any (p_businesses) and e.state = 'pending'
+          union all
           select 'reminder_on_its_way', count(*) from public.reminder_intents i
            where i.workspace_id = any (p_businesses) and i.status = 'queued'
           union all

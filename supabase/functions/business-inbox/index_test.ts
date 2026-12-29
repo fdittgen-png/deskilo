@@ -87,3 +87,8 @@ Deno.test("a thrown error answers the envelope and none of its words", async () 
     console.error = saved;
   }
 });
+
+Deno.test("a business at rest takes nothing for now: an answer after which the other server sends again", async () => {
+  const res = await post(database({ data: { outcome: "at_rest" }, error: null }), "{}");
+  assertEquals(res, { status: 503, body: { outcome: "at_rest" } });
+});

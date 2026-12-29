@@ -463,6 +463,16 @@ select pg_temp.patch('public.remote_link_secrets_purge()', array[
   [$a$   where ended_at < now()$a$,
   $a$   where not public.business_at_rest(workspace_id) and ended_at < now()$a$]]);
 
+-- A message of another server is looked at only when its business does not rest. Without this the draft of an order would meet the
+-- guard inside a savepoint that turns every refusal of a rule into the word "order_refused", which ends the order for good.
+select pg_temp.patch('public.business_inbox_accept(text, text, jsonb, text)', array[
+  [$a$  v_link := (v ->> 'link_id')::uuid;$a$,
+  $a$  v_link := (v ->> 'link_id')::uuid;
+  -- nothing is kept and nothing is refused: the other server sends the same message again until this business goes on
+  if public.business_at_rest((select l.workspace_id from public.remote_business_links l where l.link_id = v_link)) then
+    return '{"outcome": "at_rest"}';
+  end if;$a$]]);
+
 -- ── 5. the entry in the activity log ────────────────────────────────────────────────────────────────────────────────
 do $types$
 declare
@@ -507,6 +517,9 @@ returns jsonb language sql stable security definer set search_path = public as $
           union all
           select 'purchase_order_on_its_way', count(*) from public.purchase_order_sends s
            where s.workspace_id = any (p_businesses) and s.state = 'pending'
+          union all
+          select 'invoice_on_its_way', count(*) from public.invoice_email_sends e
+           where e.workspace_id = any (p_businesses) and e.state = 'pending'
           union all
           select 'reminder_on_its_way', count(*) from public.reminder_intents i
            where i.workspace_id = any (p_businesses) and i.status = 'queued'

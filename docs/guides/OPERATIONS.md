@@ -163,6 +163,51 @@ python3 -B scripts/business_move.py look ~/moves/house --owner <user id of the o
 - **Delete it** (`rm -r ~/moves/house`, and the packed file) as soon as you have looked, and tell the other operator to do the
   same. A run that is stopped removes its folder; after a crash of the machine a folder without `manifest.json` may be left.
 
+## A business at rest
+
+You can put one business to rest: everything in it can be read, and nothing can be changed until you wake it. Before a move that
+is what makes the last copy complete. Its test room rests with it; the other businesses on the server work on.
+
+Only the operator can do it, with the second factor. The app has no page for it yet: you call the server yourself, on your own
+computer.
+
+```bash
+export URL=https://PROJECT-REF.supabase.co KEY=<the public key of the app>
+call() { curl -sS -X POST "$URL/$1" -H "apikey: $KEY" -H "Authorization: Bearer ${TOKEN:-$KEY}" -H 'Content-Type: application/json' -d @-; }
+# Sign in as the operator, then confirm with the code of your authenticator app. The answers carry access_token, user.factors[0].id and id.
+read -r MAIL; read -rs PASSWORD
+jq -n --arg e "$MAIL" --arg p "$PASSWORD" '{email: $e, password: $p}' | call 'auth/v1/token?grant_type=password' > signin.json
+TOKEN=$(jq -r .access_token signin.json); FACTOR=$(jq -r '.user.factors[0].id' signin.json); rm signin.json
+CHALLENGE=$(echo '{}' | call "auth/v1/factors/$FACTOR/challenge" | jq -r .id)
+read -r CODE; TOKEN=$(jq -n --arg c "$CHALLENGE" --arg o "$CODE" '{challenge_id: $c, code: $o}' | call "auth/v1/factors/$FACTOR/verify" | jq -r .access_token)
+# Rest (the reason is moving_away, arrived or other; the note is for you and is shown to nobody in the business), and later wake.
+echo '{"p_workspace_id": "<business id>", "p_reason": "moving_away", "p_note": ""}' | call rest/v1/rpc/operator_rest_business_v1
+echo '{"p_workspace_id": "<business id>"}' | call rest/v1/rpc/operator_wake_business_v1
+```
+
+- **DKR26, half_done**: something has to end first, and the answer names it: a payment, an e-invoice or an e-mail being sent, a
+  message to another server. Wait for it, then ask again.
+- **DKR25, busy**: somebody was writing for more than two seconds. Nothing was changed; ask again in a moment. A backup that is
+  running makes the server answer this until it has ended.
+- **DKR26, arrived**: a copy that came from another server does not start by waking it. It starts with the switch of its move.
+
+**What people see.** Reading, searching, printing and exporting work as before. Whoever changes something reads that the business
+is at rest, that nothing is lost and that you can be asked. The activity log says when it was put to rest and when it went on.
+A person can still leave the business and have their data erased: that right does not wait, and the server counts it without a name.
+Who read or exported personal data is recorded at rest too. **What is recorded after the last copy stays on the old server.**
+
+**What arrives meanwhile.**
+
+- Payments: the provider is told to try again (Stripe and PayPal do so for about three days, Mollie for about a day). After waking,
+  the reconciliation asks the provider for every payment that is still open, so a payment is booked, once, however long the rest
+  was. A refund or a chargeback is not asked for again: after a rest of more than a day compare them with the provider.
+- Orders and answers from businesses on other servers wait there and arrive after waking.
+- E-invoices from suppliers stay with the e-invoicing service and are fetched after waking.
+- Jobs pass the business by. After waking, recurring invoices and entries are made up for each month or date they were due, once; a reminder goes out for
+  the step that is due then, not for every day that was missed.
+- A device that worked offline: sales of the till wait on the device. A check-in to a session is refused when the device sends it,
+  and is not sent again: enter it by hand after waking.
+
 ## Rollback
 
 **The schema does not roll back, and that is deliberate.** There are no
