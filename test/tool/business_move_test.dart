@@ -223,7 +223,7 @@ print(sorted(tied(Talk(), rule, 'array[]::uuid[]')) == sorted(name for name, _ i
     final good = file.readAsStringSync();
     final changes = <String, Object?>{
       'server': '${_business.replaceAll('-', '')}\n', 'made_at': 'yesterday', 'owner': 7, 'schema': '1493', 'businesses': ['x'],
-      'sequences': {'a b': 1}, 'files_not_here': {'levels': -1}, 'answers': <String>[], 'at_rest': [<String, Object>{}], 'more': 1, 'figures': {'at': "2026'", 'rooms': {_business: _figures}}, 'buckets': {'floor-plans': [1]},
+      'sequences': {'a b': 1}, 'files_not_here': {'levels': -1}, 'answers': <String>[], 'move': {'business': _business, 'place': _business, 'server': _business, 'release': 'a' * 64, 'people': {_business: 'the code itself'}}, 'at_rest': [<String, Object>{}], 'more': 1, 'figures': {'at': "2026'", 'rooms': {_business: _figures}}, 'buckets': {'floor-plans': [1]},
       'files': [{'bucket': 'floor-plans', 'path': '$_business/../plan', 'size': 1, 'type': 'image/png', 'sha256': 'a' * 64}],
     };
     for (final MapEntry(key: name, value: part) in changes.entries) {
@@ -243,6 +243,26 @@ print(sorted(tied(Talk(), rule, 'array[]::uuid[]')) == sorted(name for name, _ i
     for (final step in [['look', copy()], ['in', copy(), '--owner', _business], ['clear-files', copy()]]) {
       _ended(await _run(step, more: {'DOWN': '1'}), 2, contains('not the businesses of its rows'));
     }
+  });
+
+  test('the codes of a copy are those of its members with a sign-in, one for a person', () async {
+    final said = await _parts(r'''
+from types import SimpleNamespace
+from lib.business_copy import NULL, CannotLook
+from lib.business_move_rows import Rows
+a, b, other = 'a' * 64, 'b' * 64, 'c' * 64
+def prints(people):
+    rows = Rows.__new__(Rows)
+    rows.members = {'m1': {'user_id': 'ann'}, 'm2': {'user_id': 'ann'}, 'm3': {'user_id': 'ben'}, 'm4': {'user_id': NULL}}
+    rows.copy = SimpleNamespace(manifest={'move': people if people is None else {'people': people}})
+    try:
+        return len(rows._prints())
+    except CannotLook:
+        return 'refused'
+for people in [None, {}, {'m1': a, 'm2': a, 'm3': b}, {'m1': a, 'm3': a}, {'m1': a, 'm2': b}, {'m4': a}, {'m9': other}]:
+    print(prints(people))
+''');
+    expect(said, ['0', '0', '3', 'refused', 'refused', 'refused', 'refused']);
   });
 
   test('only whole lines with every field are sent as rows', () async {
