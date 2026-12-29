@@ -478,6 +478,46 @@ of invitations that ran out and of connections that ended a month ago. To change
 the secret, set both places again; between the two the calls are refused, and
 what waits goes out afterwards.
 
+## The jobs of the installation
+
+The database does part of the work by itself, with the scheduler `pg_cron`:
+the function `public.scheduled_jobs()` lists every job of this version with
+its time and its command. What each did, when it last ran and what is stuck
+stands in the app under **Diagnostics**, **Jobs**, and `doctor` reports what is
+wrong. The user guide says what each message means:
+[The jobs of the installation](../wiki/User-Guide.md#the-jobs-of-the-installation).
+
+The migrations schedule the jobs only where `pg_cron` is there at that moment.
+Switched on later (dashboard, **Database**, **Extensions**), it knows none of
+them. This line in the **SQL Editor** schedules what is missing and leaves the
+others as they are:
+
+```sql
+select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);
+```
+
+This one switches on again what somebody paused:
+
+```sql
+select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;
+```
+
+A job that is **not set up** calls an edge function and finds no address or no
+secret. The address is the row `push_config`, which
+`dart run tool/instance.dart push --ref PROJECT-REF` writes. The secret is one
+long random value (`openssl rand -hex 32`) in two places, equal in both: the
+dashboard under **Edge Functions**, **Secrets**, and the Vault, with
+`select vault.create_secret('THE LONG VALUE', 'NAME IN THE VAULT');`
+
+| Job | Function to deliver | Secret of the function | Name in the Vault |
+|---|---|---|---|
+| `deskilo-settlement-poll` | `settlement-poll` | `SETTLEMENT_POLL_SECRET` | `deskilo_settlement_poll_secret` |
+| `deskilo-payment-reconcile` | `payment-reconcile` | `PAYMENT_RECONCILE_SECRET` | `deskilo_payment_reconcile_secret` |
+| `deskilo-invoice-originals-sweep` | `maintenance` | `MAINTENANCE_SECRET` | `deskilo_maintenance_secret` |
+| `deskilo-counter-journal-sign` | `counter-journal-sign` | `COUNTER_JOURNAL_SECRET` | `deskilo_counter_journal_secret` |
+| `deskilo-einvoice-receive` | `receive-e-invoice` | `EINVOICE_RECEIVE_SECRET` | `deskilo_einvoice_receive_secret` |
+| `deskilo-business-outbox` | `business-outbox` | `BUSINESS_OUTBOX_SECRET` | `deskilo_business_outbox_secret` |
+
 ## What is deliberately not here
 
 **No Docker Compose.** DesKilo is a Supabase application, not a

@@ -11112,6 +11112,7 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 3. **Rendimiento** lista los formularios abiertos en el periodo elegido (el último día, la última semana o las dos últimas), primero los más lentos: cuántas veces se abrió cada uno, cuánto tardó normalmente en mostrarse y cuánto tardaron las aperturas lentas.
 4. Toque un formulario para ver en qué se fue su tiempo: los datos que cargó, las llamadas al servidor, las tareas como un PDF y los fotogramas lentos, cada uno con su total, su caso lento y el más largo, y luego las esperas más largas del formulario.
 5. **Empresas** muestra lo lleno que está el servidor: cuántas empresas tiene y cuántas admite, el tamaño de la base de datos, las personas con una cuenta y las tablas más grandes. **Cambiar el límite** fija el número y, con **Admitir nuevas empresas**, cierra o abre el servidor. Le pide su segundo factor. Debajo, **Otros servidores con los que trabaja este servidor** nombra los servidores cuyas empresas pueden conectarse con las de aquí: **Añadir servidor** y **Quitar servidor** cambian la lista.
+6. **Tareas** muestra lo que el servidor hace por sí mismo, cuándo se ejecutó cada tarea por última vez y qué está atascado: [Las tareas de la instalación](#las-tareas-de-la-instalación).
 
 **Conviene saber**
 
@@ -11121,6 +11122,42 @@ Usted gestiona la instalación y quiere ver, en un solo lugar, qué falló en la
 - Un servidor admite 50 empresas mientras usted no cambie el número; una empresa y su copia de prueba cuentan como una. Recibe un aviso al 80 por ciento y cuando el servidor está lleno. Un número menor o un servidor cerrado solo impide nuevas empresas: las que existen siguen funcionando.
 
 **Véase también:** [Informes de error](#informes-de-error)
+
+<!-- anchor: user.advanced.jobs -->
+### Las tareas de la instalación
+
+**Público:** Operador/a
+
+Su servidor hace una parte del trabajo por sí mismo, a horas fijas: recordatorios de pago, facturas pendientes, plazas libres para la lista de espera. Usted quiere ver que lo hace y saber qué hacer cuando no.
+
+**Pasos**
+
+1. Abra **Diagnóstico** y luego **Tareas**. Las que alguien debe mirar están en **Para revisar**, las demás en **Nada que hacer**. Cada una dice qué hace, cuándo se ejecutó por última vez y, si lleva la cuenta, cuánto ha hecho.
+2. Busque en esta tabla lo que dice la tarea:
+
+| Lo que dice | Lo que significa | Qué hacer |
+|---|---|---|
+| **Este servidor no hace nada por sí mismo** | La base de datos no tiene planificador, la parte que inicia las tareas a su hora. Se llama pg_cron. | Actívelo (paso 3) y luego registre las tareas (paso 4). |
+| **Sin programar** | El planificador no conoce esta tarea, por ejemplo porque se activó después de instalar el servidor. | Registre las tareas que faltan (paso 4). |
+| **Desactivada en el planificador** | Alguien puso la tarea en pausa. | Actívela de nuevo (paso 5), salvo que sea intencionado. |
+| **Con retraso** | Durante el doble del intervalo previsto no empezó ninguna ejecución. | Una sola tarea: quizá sigue en marcha una ejecución larga, vuelva a mirar una hora más tarde. Varias tareas: el planificador está parado, reinicie la base de datos en su panel. |
+| **falló y lo deshizo todo** | La última ejecución se interrumpió y no quedó nada de lo que había empezado. | La siguiente ejecución lo intenta de nuevo. Si también falla, lea el registro de la base de datos a la hora indicada (panel de Supabase, Logs, Postgres): allí está el error completo. |
+| **atascado** o **atascados** | La tarea hizo todo lo demás. Estos registros los intenta de nuevo en cada ejecución. | Toque la tarea: cada registro muestra su tipo, el motivo y un identificador para copiar. Diga a la empresa qué hay que corregir. Si el motivo remite al registro de la base de datos, mire allí a la hora de la última ejecución. |
+| **Sin configurar en este servidor** | La tarea llama a una función de su servidor, y falta su dirección o su secreto. No es un fallo mientras nadie la use. | Para usarla, siga [los pasos para operadores](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (en inglés). |
+
+3. Para activar el planificador: panel de Supabase, Database, Extensions, pg_cron. Todos los proyectos de Supabase lo tienen. En un servidor Postgres propio, pg_cron debe estar instalado antes e iniciarse con el servidor. Las siguientes ejecuciones hacen entonces lo pendiente: salen los recordatorios y las facturas que esperaban.
+4. Para registrar las tareas que faltan, ejecute esto en el editor SQL. Las tareas que ya están quedan como están: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Para activar de nuevo las tareas en pausa, ejecute esto en el editor SQL: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Conviene saber**
+
+- La página no nombra ninguna empresa ni persona, solo identificadores. El servidor la niega a todos menos a su operador.
+- Sin planificador, una parte del trabajo se hace cuando alguien abre Finanzas; la tarea dice entonces **Se hace cuando alguien abre Finanzas**. Las demás esperan.
+- **archivos encontrados, nada eliminado** no es un fallo: la limpieza solo informa de los archivos que no pertenecen a ninguna factura.
+- Una tarea con un nombre técnico en lugar de una frase viene de un servidor más nuevo que su aplicación. Actualice la aplicación.
+- La comprobación del servidor informa de lo mismo: **Ejecutar la comprobación de seguridad** en la aplicación, o `dart run tool/instance.dart doctor` en un terminal.
+
+**Véase también:** [Diagnóstico](#diagnóstico) · [Quién hace qué](Guia-de-puesta-en-marcha#quién-hace-qué)
 
 <!-- anchor: user.advanced.recorder -->
 ### El grabador de tareas y las visitas guiadas

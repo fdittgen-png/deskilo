@@ -10563,6 +10563,7 @@ Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal pa
 3. **Temps de chargement** liste les formulaires ouverts dans la période choisie (le dernier jour, la dernière semaine ou les deux dernières), les plus lents d'abord : combien de fois chacun a été ouvert, le temps habituel d'affichage et celui des ouvertures lentes.
 4. Touchez un formulaire pour voir où son temps est passé : les données chargées, les appels au serveur, les tâches comme un PDF et les images lentes, chacun avec son total, son cas lent et son plus long, puis les attentes les plus longues du formulaire.
 5. **Entreprises** montre à quel point le serveur est rempli : combien d'entreprises il héberge et combien il en accepte, la taille de la base de données, les personnes ayant un compte et les tables les plus grandes. **Modifier la limite** fixe le nombre et, avec **Accepter de nouvelles entreprises**, ferme ou ouvre le serveur. Votre second facteur est demandé. En dessous, **Autres serveurs avec lesquels ce serveur travaille** nomme les serveurs dont les entreprises peuvent se connecter à celles d’ici : **Ajouter un serveur** et **Retirer le serveur** changent la liste.
+6. **Tâches** montre ce que le serveur fait de lui-même, la dernière exécution de chaque tâche et ce qui est bloqué : [Les tâches de l'installation](help:user.advanced.jobs).
 
 **Bon à savoir**
 
@@ -10572,6 +10573,41 @@ Vous gérez l'installation et voulez voir, au même endroit, ce qui s'est mal pa
 - Un serveur accepte 50 entreprises tant que vous ne changez pas ce nombre ; une entreprise et sa copie de test comptent pour une. Vous recevez un avis à 80 pour cent et quand le serveur est plein. Un nombre plus bas ou un serveur fermé bloque seulement les nouvelles entreprises : celles qui existent continuent.
 
 **Voir aussi:** [Rapports d'erreur](help:user.advanced.error-reports)
+
+### Les tâches de l'installation
+
+**Public:** Opérateur·rice
+
+Votre serveur fait une partie du travail de lui-même, à heures fixes : rappels de paiement, factures à émettre, places de cours libres pour la liste d'attente. Vous voulez voir qu'il le fait, et savoir quoi faire sinon.
+
+**Étapes**
+
+1. Ouvrez **Diagnostic**, puis **Tâches**. Celles que quelqu'un doit regarder figurent sous **À regarder**, les autres sous **Rien à faire**. Chacune dit ce qu'elle fait, sa dernière exécution et, quand elle compte, combien elle a traité.
+2. Cherchez dans ce tableau ce que dit la tâche :
+
+| Ce qu'elle dit | Ce que cela signifie | Que faire |
+|---|---|---|
+| **Ce serveur ne fait rien de lui-même** | La base de données n'a pas de planificateur, la partie qui lance les tâches à leur heure. Il s'appelle pg_cron. | Activez-le (étape 3), puis inscrivez les tâches (étape 4). |
+| **Non planifiée** | Le planificateur ne connaît pas cette tâche, par exemple parce qu'il a été activé après l'installation du serveur. | Inscrivez les tâches manquantes (étape 4). |
+| **Désactivée dans le planificateur** | Quelqu'un a mis la tâche en pause. | Réactivez-la (étape 5), sauf si c'est voulu. |
+| **En retard** | Aucune exécution n'a commencé pendant deux fois l'intervalle prévu. | Une seule tâche : une longue exécution est peut-être en cours, revenez une heure plus tard. Plusieurs tâches : le planificateur est à l'arrêt, redémarrez la base de données dans son tableau de bord. |
+| **a échoué et a tout annulé** | La dernière exécution s'est interrompue, et rien de ce qu'elle avait commencé n'est resté. | L'exécution suivante réessaie. Si elle échoue aussi, lisez le journal de la base de données à l'heure indiquée (tableau de bord Supabase, Logs, Postgres) : l'erreur complète s'y trouve. |
+| **bloqué** ou **bloqués** | La tâche a fait tout le reste. Elle réessaie ces éléments à chaque exécution. | Touchez la tâche : chaque élément montre son genre, la raison et un identifiant à copier. Dites à l'entreprise ce qu'il faut corriger. Si la raison renvoie au journal, regardez-y à l'heure de la dernière exécution. |
+| **Pas configurée sur ce serveur** | La tâche appelle une fonction de votre serveur, dont l'adresse ou le secret manque. Ce n'est pas une erreur tant que personne ne s'en sert. | Pour l'utiliser, suivez [les étapes pour les opérateurs](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (en anglais). |
+
+3. Pour activer le planificateur : tableau de bord Supabase, Database, Extensions, pg_cron. Chaque projet Supabase l'a. Sur votre propre serveur Postgres, pg_cron doit d'abord être installé et démarrer avec le serveur. Les exécutions suivantes font alors ce qui est dû : les rappels et les factures en attente partent.
+4. Pour inscrire les tâches manquantes, exécutez ceci dans l'éditeur SQL. Les tâches déjà présentes restent telles quelles : `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Pour réactiver les tâches en pause, exécutez ceci dans l'éditeur SQL : `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Bon à savoir**
+
+- La page ne nomme ni entreprise ni personne, seulement des identifiants. Le serveur la refuse à tous sauf à son opérateur.
+- Sans planificateur, une partie du travail se fait quand quelqu'un ouvre les Finances ; la tâche indique alors **Se fait quand quelqu'un ouvre les Finances**. Les autres attendent.
+- **fichiers trouvés, rien de supprimé** n'est pas une erreur : le nettoyage signale seulement les fichiers qui n'appartiennent à aucune facture.
+- Une tâche avec un nom technique au lieu d'une phrase vient d'un serveur plus récent que votre application. Mettez l'application à jour.
+- Le contrôle du serveur signale la même chose : **Lancer le contrôle de sécurité** dans l'application, ou `dart run tool/instance.dart doctor` dans un terminal.
+
+**Voir aussi:** [Diagnostic](help:user.advanced.diagnostics) · [Qui fait quoi](help:setup.before.who)
 
 ### L'enregistreur de tâches et les visites guidées
 
@@ -11322,6 +11358,7 @@ Vous voulez savoir qui appeler pour quoi. Trois personnes peuvent intervenir, et
 - Les administrateurs agissent dans les limites des permissions que le propriétaire leur a données dans la [matrice des rôles](help:user.roles.matrix).
 - Quand une section parle de **L’opérateur du serveur**, l’application ne peut pas le faire depuis votre écran.
 - Si vous avez votre propre serveur et qu’une entreprise y veut se connecter à une entreprise sur un autre serveur, il faut d’abord à votre serveur un secret et deux fonctions : [les étapes pour les opérateurs](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#businesses-on-other-servers-the-messages-between-two-servers) (en anglais). Ensuite, l’opérateur de chaque serveur indique l’autre dans [Diagnostic](help:user.advanced.diagnostics), sous **Entreprises**. Ce que font alors les entreprises se trouve sous [Se connecter à une entreprise sur un autre serveur](help:user.money.customers.other-server).
+- Le Diagnostic dit sous **Tâches** si le serveur fait son travail régulier, comme les rappels et les factures : [Les tâches de l'installation](help:user.advanced.jobs).
 
 **Voir aussi :** [Décider qui peut faire quoi](help:user.roles.matrix) · [Permissions de déploiement](help:user.advanced.deploy-permissions)
 

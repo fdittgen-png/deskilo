@@ -11112,6 +11112,7 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 3. **Prestazioni** elenca i moduli aperti nel periodo scelto (l'ultimo giorno, l'ultima settimana o le ultime due), prima i più lenti: quante volte è stato aperto ciascuno, quanto ha impiegato di solito a comparire e quanto le aperture lente.
 4. Tocchi un modulo per vedere dove è andato il suo tempo: i dati caricati, le chiamate al server, le attività come un PDF e i fotogrammi lenti, ognuno con il totale, il caso lento e il più lungo, poi le attese più lunghe del modulo.
 5. **Aziende** mostra quanto è pieno il server: quante aziende ospita e quante ne accetta, la dimensione del database, le persone con un account e le tabelle più grandi. **Modifica il limite** stabilisce il numero e, con **Accetta nuove aziende**, chiude o apre il server. Serve il suo secondo fattore. Sotto, **Altri server con cui lavora questo server** nomina i server le cui aziende possono collegarsi con quelle di qui: **Aggiungi server** e **Rimuovi server** cambiano l’elenco.
+6. **Attività** mostra che cosa fa il server da solo, l'ultima esecuzione di ogni attività e che cosa è bloccato: [Le attività dell'installazione](#le-attività-dellinstallazione).
 
 **Da sapere**
 
@@ -11121,6 +11122,42 @@ Gestisce l'installazione e vuole vedere, in un solo posto, cosa è andato storto
 - Un server accetta 50 aziende finché lei non cambia il numero; un'azienda e la sua copia di prova contano come una. Riceve un avviso all'80 per cento e quando il server è pieno. Un numero più basso o un server chiuso blocca solo le nuove aziende: quelle presenti continuano.
 
 **Vedi anche:** [Segnalazioni di errore](#segnalazioni-di-errore)
+
+<!-- anchor: user.advanced.jobs -->
+### Le attività dell'installazione
+
+**Destinatari:** Operatore
+
+Il Suo server fa da solo una parte del lavoro, a orari fissi: solleciti di pagamento, fatture da emettere, posti liberi per la lista d'attesa. Vuole vedere che lo faccia e sapere che cosa fare quando non succede.
+
+**Passaggi**
+
+1. Apra **Diagnostica**, poi **Attività**. Quelle che qualcuno deve guardare stanno sotto **Da controllare**, le altre sotto **Niente da fare**. Ognuna dice che cosa fa, quando è partita l'ultima volta e, se tiene il conto, quanto ha fatto.
+2. Cerchi in questa tabella che cosa dice l'attività:
+
+| Che cosa dice | Che cosa significa | Che cosa fare |
+|---|---|---|
+| **Questo server non fa nulla da solo** | Il database non ha un pianificatore, la parte che avvia le attività alla loro ora. Si chiama pg_cron. | Lo attivi (passaggio 3), poi inserisca le attività (passaggio 4). |
+| **Non pianificata** | Il pianificatore non conosce questa attività, per esempio perché è stato attivato dopo l'installazione del server. | Inserisca le attività mancanti (passaggio 4). |
+| **Disattivata nel pianificatore** | Qualcuno ha messo in pausa l'attività. | La riattivi (passaggio 5), a meno che sia voluto. |
+| **In ritardo** | Per il doppio dell'intervallo previsto non è iniziata nessuna esecuzione. | Una sola attività: forse un'esecuzione lunga è ancora in corso, guardi di nuovo un'ora dopo. Più attività: il pianificatore è fermo, riavvii il database nel suo pannello. |
+| **è fallita e ha annullato tutto** | L'ultima esecuzione si è interrotta e non è rimasto nulla di ciò che aveva iniziato. | L'esecuzione successiva riprova. Se fallisce anche quella, legga il registro del database all'ora indicata (pannello di Supabase, Logs, Postgres): lì c'è l'errore completo. |
+| **bloccato** o **bloccati** | L'attività ha fatto tutto il resto. Riprova questi elementi a ogni esecuzione. | Tocchi l'attività: ogni elemento mostra il tipo, il motivo e un identificativo da copiare. Dica all'azienda che cosa va corretto. Se il motivo rimanda al registro, guardi lì all'ora dell'ultima esecuzione. |
+| **Non configurata su questo server** | L'attività chiama una funzione del Suo server, e ne manca l'indirizzo o il segreto. Non è un errore finché nessuno la usa. | Per usarla, segua [i passaggi per gli operatori](https://github.com/fdittgen-png/deskilo/blob/master/docs/guides/OPERATIONS.md#the-jobs-of-the-installation) (in inglese). |
+
+3. Per attivare il pianificatore: pannello di Supabase, Database, Extensions, pg_cron. Ogni progetto Supabase lo ha. Su un server Postgres proprio, pg_cron deve prima essere installato e avviarsi con il server. Le esecuzioni successive fanno allora ciò che è dovuto: partono i solleciti e le fatture in attesa.
+4. Per inserire le attività mancanti, esegua questo nell'editor SQL. Le attività già presenti restano come sono: `select cron.schedule(j.job, j.schedule, j.command) from public.scheduled_jobs() j where not exists (select 1 from cron.job c where c.jobname = j.job);`
+5. Per riattivare le attività in pausa, esegua questo nell'editor SQL: `select cron.alter_job(jobid, active := true) from cron.job where jobname like 'deskilo-%' and not active;`
+
+**Da sapere**
+
+- La pagina non nomina nessuna azienda e nessuna persona, solo identificativi. Il server la rifiuta a tutti tranne che al suo operatore.
+- Senza pianificatore, una parte del lavoro si fa quando qualcuno apre Finanze; l'attività dice allora **Si fa quando qualcuno apre Finanze**. Le altre aspettano.
+- **file trovati, nulla rimosso** non è un errore: la pulizia segnala soltanto i file che non appartengono a nessuna fattura.
+- Un'attività con un nome tecnico invece di una frase viene da un server più recente della Sua app. Aggiorni l'app.
+- Il controllo del server segnala le stesse cose: **Avvia il controllo di sicurezza** nell'app, oppure `dart run tool/instance.dart doctor` in un terminale.
+
+**Vedi anche:** [Diagnostica](#diagnostica) · [Chi fa che cosa](Guida-di-avvio#chi-fa-che-cosa)
 
 <!-- anchor: user.advanced.recorder -->
 ### Il registratore di attività e le visite guidate
