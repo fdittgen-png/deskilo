@@ -14,14 +14,6 @@ AS $function$
        and me.user_id = auth.uid()
        and me.status = 'active'
      where target.id = p_member_id
-       and (
-         case when coalesce(target.managed_access->'roles', 'null'::jsonb) = 'null'::jsonb
-              then (me.is_owner or me.co_owner = 'active' or me.is_admin)
-              else ((target.managed_access->'roles' ? 'owner'
-                     and (me.is_owner or me.co_owner = 'active'))
-                 or (target.managed_access->'roles' ? 'admin' and me.is_admin))
-         end
-         or coalesce(target.managed_access->'members', '[]'::jsonb) ? me.id::text
-       )
+       and public.member_may_manage_profile(me, target)
   );
 $function$
