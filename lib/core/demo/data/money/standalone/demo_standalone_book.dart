@@ -56,7 +56,8 @@ class DemoStandaloneBook {
   Future<Future<void> Function()> Function(String invoiceId, GoodsAnswers? answers) goodsAtVoid = (_, _) async => () async {};
 
   /// The same for a credit note to cancel, whose goods lie here.
-  Future<Future<void> Function()> Function(String creditId, CreditGoodsAnswers? answers) creditGoodsAtVoid = (_, _) async => () async {};
+  Future<Future<void> Function()> Function(String creditId, CreditGoodsAnswers? answers) creditGoodsAtVoid =
+      (_, _) async => () async {};
 
   /// What brings the goods of a draft to the store when it invoices goods again that a cancelled invoice left with the
   /// customer; null for any other draft.

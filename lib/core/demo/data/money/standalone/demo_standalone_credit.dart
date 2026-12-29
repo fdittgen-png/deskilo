@@ -193,7 +193,8 @@ class DemoStandaloneCredit {
           for (final l in d.draft.lines)
             if (l.supply == 'goods' && l.itemId != null && l.lineId != null) l.lineId!: l,
     };
-    ExactQuantity counted(StandaloneLine l, ExactQuantity q) => _b.goods?.inInventoryUnit(l.itemId!, l.unitCode, q) ?? q;
+    ExactQuantity counted(StandaloneLine l, ExactQuantity q) =>
+        _b.goods?.inInventoryUnit(l.itemId!, l.unitCode, q) ?? q;
     final back = <DemoCreditedGoods>[];
     for (final line in credited) {
       final c = line.commercial! as CommercialLineV1;

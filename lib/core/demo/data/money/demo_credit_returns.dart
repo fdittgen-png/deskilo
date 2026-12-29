@@ -5,7 +5,7 @@
 // to be sent again are taken off their order first, and only the rest comes in from the customer.
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 
-import '../../../../features/stock/domain/stock_reversals.dart';
+import '../../../../features/stock/domain/stock_reversal_book.dart' show StockReturnLineDraft;
 import '../demo_sold_parts.dart';
 import '../demo_stock_ids.dart' show DemoStockPlace;
 import '../demo_stock_ledger.dart';
@@ -79,7 +79,8 @@ class DemoCreditReturns {
   ExactQuantity _againIn(DemoSoldGoods goods) {
     ExactQuantity? least;
     for (final moved in partsOf([goods]).values) {
-      final part = _share(goods.quantity, _sum(moved.map((m) => againOf(m.movementId))), _sum(moved.map((m) => m.quantity)));
+      final again = _sum(moved.map((m) => againOf(m.movementId)));
+      final part = _share(goods.quantity, again, _sum(moved.map((m) => m.quantity)));
       least = least == null ? part : _least(least, part);
     }
     return least ?? ExactQuantity.zero;
@@ -108,14 +109,14 @@ class DemoCreditReturns {
           left = left - some;
           from.add(mine.first.lineId);
           drafts.add((
-            lineId: '$creditId-${o.movementId}', sourceMovementId: o.movementId, quantity: some.text, locationId: to ?? o.from, note: '', again: null, //
+            lineId: '$creditId-${o.movementId}', sourceMovementId: o.movementId, quantity: some.text,
+            locationId: to ?? o.from, note: '', again: null, //
           ));
         }
       }
     }
     if (drafts.isEmpty) return;
-    final made = _ledger.returns.makeReturn('credit-$creditId', StockReturnKind.customer, drafts, invoiceId: creditId);
-    for (final (i, id) in made.movementIds.indexed) {
+    for (final (i, id) in _ledger.bringBack(creditId, drafts).indexed) {
       note.moved.add((lineId: from[i], sourceId: drafts[i].sourceMovementId, movementId: id));
     }
   }

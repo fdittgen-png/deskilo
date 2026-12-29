@@ -10,7 +10,6 @@
 // other content under the same identity is refused. What a command refuses, it
 // refuses whole and moves nothing. Nothing leaves the process.
 import 'package:deskilo/features/stock/domain/stock_reversal_book.dart';
-import 'package:deskilo/features/stock/domain/stock_reversals.dart';
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart' show ExactQuantity;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
@@ -125,7 +124,10 @@ class DemoStockReversals implements StockReversals {
       StockReturnKind.correction,
       [
         for (final p in parts)
-          (lineId: 'gone-${p.movementId}', sourceMovementId: p.movementId, quantity: p.still.text, locationId: null, note: '', again: null), //
+          (
+            lineId: 'gone-${p.movementId}', sourceMovementId: p.movementId, quantity: p.still.text,
+            locationId: null, note: '', again: null, //
+          ),
       ],
       invoiceId: creditId,
     ));

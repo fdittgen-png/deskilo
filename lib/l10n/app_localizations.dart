@@ -22216,7 +22216,7 @@ abstract class AppLocalizations {
   /// **'{amount} to pay back'**
   String creditStoryToPayBack(String amount);
 
-  /// Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice.
+  /// Question before a credit note is marked erroneous; the same as invoiceVoidConfirm for an invoice. number is the reference of the credit note.
   ///
   /// In en, this message translates to:
   /// **'Mark credit note {number} as erroneous? This cannot be undone.'**
@@ -22252,7 +22252,7 @@ abstract class AppLocalizations {
   /// **'No longer at {place}: {goods}. Nothing was cancelled.'**
   String creditVoidGoodsNotThere(String goods, String place);
 
-  /// Below a line of goods of a credit note to cancel that left on a closed order. The words in quotes are the answer creditVoidGoodsHere.
+  /// Below a line of goods of a credit note to cancel that left on a closed order; number is the reference of the order. The words in quotes are the answer creditVoidGoodsHere.
   ///
   /// In en, this message translates to:
   /// **'Order {number} is closed. “Stay here” opens it again.'**

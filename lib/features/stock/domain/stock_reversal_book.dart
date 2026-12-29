@@ -12,6 +12,9 @@ import 'stock_ledger.dart';
 import 'stock_page.dart';
 import 'stock_reversals.dart';
 
+// whoever writes in the book names its returns and counts by these
+export 'stock_reversals.dart';
+
 /// A refusal the server raises under a code of its own rather than with a reason: a return or a count (DKG04, DKG05,
 /// DKG07, DKG16 to DKG20).
 final class StockCodeRefused implements TypedRefusal {

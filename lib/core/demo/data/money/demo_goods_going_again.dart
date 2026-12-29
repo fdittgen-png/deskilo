@@ -23,7 +23,8 @@ class DemoGoodsGoingAgain {
   ({String deliveryId, String lineId, DemoSoldGoods goods, String movementId})? _saleOf(String movementId) {
     final first = _store.firstLeft(movementId);
     final sale = _store.saleOf(first);
-    return sale == null ? null : (deliveryId: sale.deliveryId, lineId: sale.lineId, goods: sale.goods, movementId: first);
+    if (sale == null) return null;
+    return (deliveryId: sale.deliveryId, lineId: sale.lineId, goods: sale.goods, movementId: first);
   }
 
   /// Whether goods that lie here, how much [here] of each movement they first left with, can all be sent again on their

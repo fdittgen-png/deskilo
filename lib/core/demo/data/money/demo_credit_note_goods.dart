@@ -59,14 +59,16 @@ class DemoCreditNoteGoods implements CreditNoteGoodsPort {
     if (note == null || note.isVoided) return const [];
     final back = _ledger.credits.backOf(id);
     return [
-      for (final lineId in {for (final b in back) b.lineId}) _lineOf(note, lineId, [for (final b in back) if (b.lineId == lineId) b]),
+      for (final lineId in {for (final b in back) b.lineId})
+        _lineOf(note, lineId, [for (final b in back) if (b.lineId == lineId) b]),
     ];
   }
 
   /// The line [lineId] of [note], of which [back] lies here.
   _Here _lineOf(Invoice note, String lineId, List<DemoCreditedBack> back) {
     final (:soldOn, :goods) = _ledger.credits.lineOf(note.id, lineId)!;
-    final line = note.lines.map((l) => l.commercial).whereType<CommercialLineV1>().firstWhere((l) => l.lineId == lineId);
+    final lines = note.lines.map((l) => l.commercial).whereType<CommercialLineV1>();
+    final line = lines.firstWhere((l) => l.lineId == lineId);
     final sold = _ledger.credits.soldOf(soldOn, goods.itemId);
     final here = <(String, String?), ExactQuantity>{}, first = <String, ExactQuantity>{};
     for (final b in back) {
@@ -110,7 +112,13 @@ class DemoCreditNoteGoods implements CreditNoteGoodsPort {
   }
 
   /// The part of [gone] that [here] is of [sold], counted as the line counts: [line] of it is [stock] in the store.
-  static ExactQuantity _inLine(ExactQuantity gone, ExactQuantity here, ExactQuantity sold, ExactQuantity line, ExactQuantity stock) {
+  static ExactQuantity _inLine(
+    ExactQuantity gone,
+    ExactQuantity here,
+    ExactQuantity sold,
+    ExactQuantity line,
+    ExactQuantity stock,
+  ) {
     final whole = sold.micro * stock.micro;
     return ExactQuantity.fromMicro((gone.micro * here.micro * line.micro * BigInt.two + whole) ~/ (whole * BigInt.two));
   }

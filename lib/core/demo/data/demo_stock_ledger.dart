@@ -14,7 +14,6 @@
 // nothing, as the server does. Another Demo business keeps no ledger.
 import 'package:deskilo/features/stock/domain/stock_ledger.dart';
 import 'package:deskilo/features/stock/domain/stock_reversal_book.dart';
-import 'package:deskilo/features/stock/domain/stock_reversals.dart' show StockReturnKind;
 import 'package:deskilo/features/stock/domain/unit_conversions.dart';
 import 'package:deskilo_invoice_model/deskilo_invoice_model.dart' show LineTrack, LineTrackKind;
 import 'package:deskilo_money_kernel/deskilo_money_kernel.dart';
@@ -360,6 +359,10 @@ class DemoStockLedger implements DemoInvoiceGoods, DemoCounterGoods {
 
   /// The returns and the counts of the business: one book, whoever brings the goods back.
   late final StockReversalBook returns = StockReversalBook(core);
+
+  /// Books in that book what the credit note [creditId] brings back on [lines], and answers the movements made.
+  List<String> bringBack(String creditId, List<StockReturnLineDraft> lines) =>
+      returns.makeReturn('credit-$creditId', StockReturnKind.customer, lines, invoiceId: creditId).movementIds;
 
   /// What the credit notes brought back, each as a return of that book.
   late final DemoCreditReturns credits = DemoCreditReturns(this);

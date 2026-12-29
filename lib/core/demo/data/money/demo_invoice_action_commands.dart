@@ -101,7 +101,9 @@ class FakeInvoiceActionCommands implements InvoiceActionCommands {
     // a credit note is answered in words of its own: those of the other kind of document answer nothing
     if ((note ? goods : creditGoods) != null) throw demoVoidRefused('goods_unanswered');
     final commands = _repo.standaloneInvoiceCommands;
-    final move = note ? await commands.creditGoodsAtVoid(invoiceId, creditGoods) : await commands.goodsAtVoid(invoiceId, goods);
+    final move = note
+        ? await commands.creditGoodsAtVoid(invoiceId, creditGoods)
+        : await commands.goodsAtVoid(invoiceId, goods);
     await _repo.invoiceCommands.voidInvoice(invoiceId);
     await move();
   });
