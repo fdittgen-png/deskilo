@@ -1702,7 +1702,7 @@ L'azienda deve del denaro a un cliente per una nota di credito. Lei registra qua
 
 - Il resto rimane aperto. La nota di credito resta in **Pagare i rimborsi** finché tutto è rimborsato. La sua pagina elenca ogni parte con importo, giorno e modalità.
 - DesKilo registra il rimborso, ma non invia il denaro. Faccia il bonifico presso la Sua banca.
-- Può servire l'approvazione di una seconda persona, secondo la regola per **Rimborso** nelle [Regole di validazione](help:user.validation.overview). Il rimborso conta quando è approvato; fino ad allora non se ne può indicare un altro per questa nota di credito.
+- Può servire l'approvazione di una seconda persona, secondo la regola per **Rimborso** nelle [Regole di validazione](help:user.validation.overview). Il rimborso conta quando è approvato; fino ad allora non se ne può indicare un altro per questa nota di credito. Nel frattempo la nota di credito resta nell'elenco di quanto devono i clienti, con il rimborso in attesa; ne esce quando tutto è rimborsato.
 - Il limite **Solo oltre questo importo** conta insieme tutte le parti di una nota di credito. Anche una parte piccola richiede quindi l'approvazione appena le parti raggiungono il limite.
 
 **Vedi anche:** [Note di credito](help:user.money.invoices.credit-note) · [Tenere l'importo come credito](help:user.money.invoices.keep-credit)
@@ -1777,6 +1777,8 @@ Il suo cliente ha accettato un preventivo e paga una parte prima che Lei cominci
 **Che cosa dice il preventivo.** Il preventivo mostra **Acconto** con il suo importo e la sua fattura, che si apre da lì. L'ordine lo elenca sotto **Acconti**, con la sua IVA. Sotto si legge come è pagato: non ancora pagato e il giorno di scadenza, pagato in parte e ciò che resta da pagare, **Un pagamento è in attesa di approvazione.** oppure il giorno del pagamento.
 
 **Se non è pagato.** Il resto si può fatturare solo quando l'acconto è pagato per intero. Fino ad allora **Controllare la fattura** dice che cosa manca e offre due vie: **Registra un pagamento**, oppure **Annulla la fattura di acconto** con una nota di credito. Poi fattura il tutto o chiede un altro acconto. Se un pagamento è in attesa di approvazione, prima va approvato.
+
+**Quando il suo resto è abbuonato.** Il cliente ha pagato una parte dell'acconto e **Stralcia il resto** sulla sua fattura è stato approvato. L'ordine nomina allora i due importi, per esempio «40,00 pagati, 60,00 abbuonati», non si chiede più nulla e il resto dell'ordine si può fatturare. La fattura finale detrae l'acconto intero, non solo quanto è stato pagato: la parte abbuonata è una perdita della Sua impresa e il cliente non la deve più.
 
 **Restituirlo.** Finché il resto non è fatturato, emetta una nota di credito sulla fattura di acconto e rimborsi il denaro. Dopo si accredita prima la fattura finale: tutto ciò che è tornato in una sola nota di credito, insieme alla riga che detrae l'acconto. Poi si può accreditare la fattura di acconto.
 

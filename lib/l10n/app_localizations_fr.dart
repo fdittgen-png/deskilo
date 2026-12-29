@@ -32215,6 +32215,14 @@ class AppLocalizationsFr extends AppLocalizations {
       'Suspendue : aucune relance ne part tant que vous ne la libérez pas';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'Un autre paiement attend sa validation. Tant qu\'il n\'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'Un paiement attend sa validation. Tant qu\'il n\'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné.';
+
+  @override
   String get invoicePageNowRefund => 'L’entreprise doit ce remboursement';
 
   @override
@@ -41764,6 +41772,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get myBusinessReceived => 'Reçu, pas encore rapproché';
 
   @override
+  String get myBusinessRefundWaits => 'Remboursement en attente de validation';
+
+  @override
   String get myBusinessRefunds => 'Remboursements dus aux clients';
 
   @override
@@ -43457,6 +43468,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Revenir à la commande';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid payés, $givenUp abandonnés';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -49114,6 +49130,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profilesTitle => 'Profils';
 
   @override
+  String get projectDocumentGivenUp => 'Reste abandonné';
+
+  @override
   String get projectMilestoneAccept => 'Enregistrer l\'acceptation';
 
   @override
@@ -52443,6 +52462,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'Les taux de TVA ont changé depuis l\'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l\'émettre.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Payée en partie, $amount abandonnés';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -56122,6 +56146,10 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'Cet achat a pris fin sans paiement : il n’y a rien à rétracter.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'Un paiement de cette facture attend sa validation. Validez-le ou refusez-le d\'abord, vous pourrez ensuite abandonner le reste.';
 
   @override
   String get regionalClock => 'Horloge';

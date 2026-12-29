@@ -1702,7 +1702,7 @@ La empresa debe dinero a un cliente por una rectificativa. Usted registra cuánt
 
 - El resto sigue abierto. La rectificativa permanece en **Pagar reembolsos** hasta que se haya devuelto todo. Su página muestra cada parte con su importe, su día y su forma.
 - DesKilo registra la devolución, pero no envía el dinero. Haga la transferencia en su banco.
-- Puede que una segunda persona deba aprobar, según la regla para **Reembolso** en las [Reglas de validación](help:user.validation.overview). La devolución cuenta cuando se aprueba; hasta entonces no se puede indicar otra para esta rectificativa.
+- Puede que una segunda persona deba aprobar, según la regla para **Reembolso** en las [Reglas de validación](help:user.validation.overview). La devolución cuenta cuando se aprueba; hasta entonces no se puede indicar otra para esta rectificativa. Mientras espera, la rectificativa sigue en la lista de lo que deben los clientes, con la devolución pendiente; sale de ella cuando se ha devuelto todo.
 - El límite **Solo por encima de este importe** cuenta juntas todas las partes de una rectificativa. Por eso también una parte pequeña necesita la aprobación en cuanto las partes alcanzan el límite.
 
 **Véase también:** [Facturas rectificativas](help:user.money.invoices.credit-note) · [Guardar el importe como crédito](help:user.money.invoices.keep-credit)
@@ -1777,6 +1777,8 @@ Su cliente aceptó un presupuesto y paga una parte antes de que usted empiece. E
 **Qué dice el presupuesto.** El presupuesto muestra **Anticipo** con su importe y su factura, que se abre desde ahí. El pedido lo enumera en **Anticipos**, con su IVA. Debajo se lee cómo está pagado: aún sin pagar y el día en que vence, pagado en parte y lo que queda por pagar, **Hay un pago a la espera de aprobación.** o el día en que se pagó.
 
 **Si no está pagado.** El resto solo se puede facturar cuando el anticipo está pagado por completo. Hasta entonces **Comprobar la factura** dice lo que falta y ofrece dos caminos: **Registrar un pago**, o **Anular la factura de anticipo** con una factura rectificativa. Después factura el conjunto o pide otro anticipo. Si un pago espera aprobación, primero hay que aprobarlo.
+
+**Cuando se condona su resto.** El cliente pagó una parte del anticipo y se aprobó **Dar por perdido el resto** en su factura. El pedido nombra entonces los dos importes, por ejemplo «40,00 pagados, 60,00 condonados», ya no se reclama nada y el resto del pedido se puede facturar. La factura final descuenta el anticipo entero, no solo lo pagado: la parte condonada es una pérdida de su empresa y el cliente ya no la debe.
 
 **Devolverlo.** Mientras el resto no esté facturado, emita una factura rectificativa de la factura de anticipo y devuelva el dinero. Después se abona primero la factura final: todo lo que se devolvió en una sola rectificativa, junto con la línea que descuenta el anticipo. Entonces se puede abonar la factura de anticipo.
 

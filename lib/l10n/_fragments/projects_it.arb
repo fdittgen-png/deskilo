@@ -214,5 +214,6 @@
   "projectWorkExport": "Esporta (CSV)",
   "projectWorkPrint": "Stampa (PDF)",
   "projectWorkPrintFailed": "Non è stato possibile preparare l’elenco per la stampa. Riprova.",
-  "projectWorkCounted": "{time} contate, per giorno di lavoro"
+  "projectWorkCounted": "{time} contate, per giorno di lavoro",
+  "projectDocumentGivenUp": "Resto abbuonato"
 }

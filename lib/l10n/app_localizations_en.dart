@@ -31856,6 +31856,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'On hold: no reminder goes out until you release it';
 
   @override
+  String get invoicePageNowPartWaits =>
+      'A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.';
+
+  @override
+  String get invoicePageNowPaymentWaits =>
+      'A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.';
+
+  @override
   String get invoicePageNowRefund => 'The business owes this refund';
 
   @override
@@ -41310,6 +41318,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get myBusinessReceived => 'Received, not yet matched';
 
   @override
+  String get myBusinessRefundWaits => 'Payout waits for approval';
+
+  @override
   String get myBusinessRefunds => 'Refunds due to customers';
 
   @override
@@ -42989,6 +43000,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get orderPaymentBack => 'Back to the order';
+
+  @override
+  String orderPaymentGivenUp(String paid, String givenUp) {
+    return '$paid paid, $givenUp given up';
+  }
 
   @override
   String get orderPaymentMethodFact =>
@@ -48582,6 +48598,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profilesTitle => 'Profiles';
 
   @override
+  String get projectDocumentGivenUp => 'Rest given up';
+
+  @override
   String get projectMilestoneAccept => 'Record acceptance';
 
   @override
@@ -51875,6 +51894,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get quoteDepositDiffers =>
       'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.';
+
+  @override
+  String quoteDepositGivenUp(String amount) {
+    return 'Paid in part, $amount given up';
+  }
 
   @override
   String get quoteDepositIntro =>
@@ -55528,6 +55552,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get refusalWithdrawEnded =>
       'This purchase ended unpaid: there is nothing to withdraw from.';
+
+  @override
+  String get refusalWriteoffPaymentWaits =>
+      'A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.';
 
   @override
   String get regionalClock => 'Clock';

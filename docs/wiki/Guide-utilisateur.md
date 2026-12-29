@@ -4393,7 +4393,7 @@ L'entreprise doit de l'argent à un client sur un avoir. Vous enregistrez combie
 
 - Le reste demeure ouvert. L'avoir reste dans **Rembourser les avoirs** jusqu'à ce que tout soit remboursé. Sa page cite chaque partie avec son montant, son jour et son mode.
 - DesKilo enregistre le remboursement, mais n'envoie pas l'argent. Faites le virement auprès de votre banque.
-- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](#règles-de-validation-domaine-par-domaine). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir.
+- Une seconde personne doit parfois valider, selon la règle pour **Remboursement** dans les [Règles de validation](#règles-de-validation-domaine-par-domaine). Le remboursement compte dès qu'il est validé ; d'ici là, aucun autre ne peut être saisi pour cet avoir. En attendant, l'avoir reste dans la liste de ce que doivent les clients, avec le remboursement qui attend ; il la quitte une fois tout remboursé.
 - Le seuil **Seulement au-delà de ce montant** compte toutes les parties d'un avoir ensemble. Même une petite partie demande donc la validation dès que les parties atteignent le seuil.
 
 **Voir aussi:** [Avoirs](#avoirs) · [Garder le montant en crédit](#garder-le-montant-en-crédit)
@@ -4468,6 +4468,8 @@ Votre client a accepté un devis et règle une partie avant que vous commenciez.
 **Ce que dit le devis.** Le devis montre **Acompte** avec son montant et sa facture, qui s'ouvre de là. La commande le liste sous **Acomptes**, avec sa TVA. En dessous figure l'état du paiement : pas encore payé et le jour de l'échéance, payé en partie et ce qui reste dû, **Un paiement attend une validation.** ou le jour du paiement.
 
 **S'il n'est pas payé.** Le reste ne peut être facturé qu'une fois l'acompte entièrement payé. D'ici là, **Vérifier la facture** dit ce qui reste dû et propose deux issues : **Enregistrer un paiement**, ou **Annuler la facture d’acompte** par un avoir. Ensuite vous facturez le tout, ou vous demandez un nouvel acompte. Si un paiement attend une validation, il doit d'abord être validé.
+
+**Quand son reste est abandonné.** Le client a payé une partie de l'acompte, et **Passer le reste en perte** sur sa facture a été validé. La commande nomme alors les deux montants, par exemple « 40,00 payés, 60,00 abandonnés », plus rien n'est réclamé et le reste de la commande peut être facturé. La facture finale déduit l'acompte entier, pas seulement ce qui a été payé : la part abandonnée est une perte de votre entreprise, le client ne la doit plus.
 
 **Le rendre.** Tant que le reste n'est pas facturé, émettez un avoir sur la facture d'acompte et remboursez l'argent. Ensuite, la facture finale est créditée d'abord : tout ce qui est revenu dans un seul avoir, avec la ligne qui déduit l'acompte. La facture d'acompte peut alors être créditée.
 
@@ -10426,6 +10428,7 @@ Vous ouvrez une facture et voyez où elle en est, ce qui s'est passé et la seul
 - Quand la page dit que le client n'a pas d'adresse, ou qu'une adresse n'est pas complète, **Saisir l'adresse e-mail** ouvre la fiche où elle se saisit. Un client qui a un compte tient lui-même son adresse à jour.
 - Depuis le côté test, la facture vous parvient à vous, pas au client, et la page le dit avant l'envoi : voir [À quoi sert un espace de test](#à-quoi-sert-un-espace-de-test).
 - Suspendue, aucune relance ne part tant que vous ne la levez pas.
+- Tant qu'un autre paiement attend sa validation, aucune relance ne part, ni partagée ni par e-mail, et **Passer le reste en perte** n'est pas proposé. La page dit pourquoi. Refusez le paiement, et les deux reviennent.
 - Le remplacement ou l'annulation sont proposés tant que rien n'est rapproché de la facture, **Passer le reste en perte** dès qu'une partie a été payée. Une facture ne se modifie jamais. Si sa marchandise est partie, l'annulation demande où elle est : voir [La marchandise d'une facture annulée](#la-marchandise-dune-facture-annulée).
 - Un client qui dit avoir payé attend votre réponse : vérifiez votre banque, puis **Confirmer le paiement** ou **Non reçu**. Seule une personne qui peut en décider maintenant a ces boutons ; les autres lisent **Attend une seconde validation**.
 - **Règles fiscales appliquées**, replié sous les montants, nomme les règles fiscales datées selon lesquelles la facture ou l'avoir a été établi : la règle, le jour où sa version commence et le jour auquel elle a été lue. Un avoir nomme celles de la facture qu'il corrige. Un document plus ancien n'a pas cette partie. Pour imprimer ces lignes, placez le champ `tax_rules` dans votre modèle de facture ; aucun modèle prêt à l'emploi ne les imprime.

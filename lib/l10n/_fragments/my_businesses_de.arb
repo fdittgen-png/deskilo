@@ -19,5 +19,6 @@
   "myBusinessPayablesUnavailable": "Was dieser Betrieb zu zahlen hat, konnte nicht gelesen werden. Das heißt nicht, dass nichts zu zahlen ist.",
   "myBusinessIssued": "Ausgestellt am {date}",
   "myBusinessDetailEmpty": "Keine Zeilen.",
-  "myBusinessDetailRefused": "Sie dürfen diese Zeilen nicht lesen."
+  "myBusinessDetailRefused": "Sie dürfen diese Zeilen nicht lesen.",
+  "myBusinessRefundWaits": "Auszahlung wartet auf Freigabe"
 }

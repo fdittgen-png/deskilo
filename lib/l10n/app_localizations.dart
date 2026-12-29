@@ -48430,6 +48430,18 @@ abstract class AppLocalizations {
   /// **'On hold: no reminder goes out until you release it'**
   String get invoicePageNowHold;
 
+  /// the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval
+  ///
+  /// In en, this message translates to:
+  /// **'A further payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.'**
+  String get invoicePageNowPartWaits;
+
+  /// the invoice page's line on what is awaited now: the first payment of an invoice waits for its approval
+  ///
+  /// In en, this message translates to:
+  /// **'A payment waits for approval. Until it is decided, no reminder goes out and the rest cannot be given up.'**
+  String get invoicePageNowPaymentWaits;
+
   /// #3587 R1-d story's now line
   ///
   /// In en, this message translates to:
@@ -63126,6 +63138,12 @@ abstract class AppLocalizations {
   /// **'Received, not yet matched'**
   String get myBusinessReceived;
 
+  /// Me › My businesses: what the business pays back to its customers and what still waits for its approval, beside its amount
+  ///
+  /// In en, this message translates to:
+  /// **'Payout waits for approval'**
+  String get myBusinessRefundWaits;
+
   /// Me › My businesses: the receivables of each business (#4167)
   ///
   /// In en, this message translates to:
@@ -65831,6 +65849,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to the order'**
   String get orderPaymentBack;
+
+  /// an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money
+  ///
+  /// In en, this message translates to:
+  /// **'{paid} paid, {givenUp} given up'**
+  String orderPaymentGivenUp(String paid, String givenUp);
 
   /// what an order refused for its payment method lacks, inside the sentence that says the order is not complete
   ///
@@ -74174,6 +74198,12 @@ abstract class AppLocalizations {
   /// **'Profiles'**
   String get profilesTitle;
 
+  /// state of an invoice in the list of a project: a part was paid and the rest was given up
+  ///
+  /// In en, this message translates to:
+  /// **'Rest given up'**
+  String get projectDocumentGivenUp;
+
   /// button and form title
   ///
   /// In en, this message translates to:
@@ -79327,6 +79357,12 @@ abstract class AppLocalizations {
   /// **'The VAT rates changed since the quote was accepted, so this deposit is split differently. Review it before you issue it.'**
   String get quoteDepositDiffers;
 
+  /// the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money
+  ///
+  /// In en, this message translates to:
+  /// **'Paid in part, {amount} given up'**
+  String quoteDepositGivenUp(String amount);
+
   /// deposit on a quote: what the form of a deposit says first
   ///
   /// In en, this message translates to:
@@ -84300,6 +84336,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This purchase ended unpaid: there is nothing to withdraw from.'**
   String get refusalWithdrawEnded;
+
+  /// Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval
+  ///
+  /// In en, this message translates to:
+  /// **'A payment of this invoice waits for approval. Approve or refuse it first, then you can give up the rest.'**
+  String get refusalWriteoffPaymentWaits;
 
   /// #711 - globalization
   ///

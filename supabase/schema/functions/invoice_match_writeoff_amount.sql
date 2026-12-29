@@ -7,6 +7,7 @@ CREATE OR REPLACE FUNCTION public.invoice_match_writeoff_amount()
  SET search_path TO 'public'
 AS $function$
 begin
+  perform public.invoice_writeoff_waiting_refused(new.invoice_id);
   new.writeoff_cents := public.invoice_still_due_cents(new.invoice_id);
   return new;
 end

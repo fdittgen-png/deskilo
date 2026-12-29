@@ -325,7 +325,7 @@ do $t$ begin
 end $t$;
 select is(pg_temp.prepare(current_setting('q.t')) #> '{preview,missing}', '["deposit_unpaid"]', 'a payment that awaits its approval takes nothing off');
 select is(pg_temp.quote_deposit(current_setting('q.t')) - array['invoice_id', 'number', 'asked_on', 'due_on', 'percent', 'net_minor', 'vat_minor', 'currency'],
-          '{"state": "awaiting_approval", "due_minor": 30000, "amount_minor": 30000, "credited_minor": 0, "paid_on": null}', 'and the quote says it is awaited');
+          '{"state": "awaiting_approval", "due_minor": 30000, "amount_minor": 30000, "credited_minor": 0, "given_up_minor": 0, "paid_on": null}', 'and the quote says it is awaited');
 update public.invoice_matches set status = 'confirmed' where invoice_id = current_setting('d.t')::uuid;
 select is(pg_temp.prepare(current_setting('q.t')) #>> '{preview,preview,total_cents}', '70000', 'approved, it is taken off');
 do $k$ begin

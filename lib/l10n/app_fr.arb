@@ -16240,6 +16240,11 @@
   "@invoicePageNowHold": {
     "description": "#3587 R1-d story's now line"
   },
+  "invoicePageNowPartWaits": "Un autre paiement attend sa validation. Tant qu'il n'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné.",
+  "@invoicePageNowPartWaits": {
+    "description": "the invoice page's line on what is awaited now: a further payment of a part-paid invoice waits for its approval"
+  },
+  "invoicePageNowPaymentWaits": "Un paiement attend sa validation. Tant qu'il n'est pas traité, aucun rappel ne part et le reste ne peut pas être abandonné.",
   "invoicePageNowRefund": "L’entreprise doit ce remboursement",
   "@invoicePageNowRefund": {
     "description": "#3587 R1-d story's now line"
@@ -21283,6 +21288,7 @@
   "myBusinessPayablesRefused": "Ce que cette entreprise doit payer ne vous est pas accessible.",
   "myBusinessPayablesUnavailable": "Ce que cette entreprise doit payer n'a pas pu être lu. Cela ne veut pas dire qu'il n'y a rien à payer.",
   "myBusinessReceived": "Reçu, pas encore rapproché",
+  "myBusinessRefundWaits": "Remboursement en attente de validation",
   "myBusinessRefunds": "Remboursements dus aux clients",
   "myBusinessRetry": "Réessayer",
   "myBusinessStillOwed": "Encore dû",
@@ -22057,6 +22063,18 @@
   "orderPageTitle": "Commande {number}",
   "orderPaymentAlreadySent": "La réponse au premier paiement envoyé s'est perdue, et il est peut-être déjà enregistré. Rien de plus n'a été enregistré maintenant. Revenez à la commande et regardez ses paiements avant d'en enregistrer un autre.",
   "orderPaymentBack": "Revenir à la commande",
+  "orderPaymentGivenUp": "{paid} payés, {givenUp} abandonnés",
+  "@orderPaymentGivenUp": {
+    "description": "an invoiced order whose invoice was paid in part and the rest given up: what was paid and what was given up, as money",
+    "placeholders": {
+      "paid": {
+        "type": "String"
+      },
+      "givenUp": {
+        "type": "String"
+      }
+    }
+  },
   "orderPaymentMethodFact": "le moyen de paiement, qui est l'un des moyens de la liste",
   "orderPaymentMethodField": "Moyen de paiement",
   "orderPaymentMethodFromCustomer": "Le moyen habituel du client. Une nouvelle commande le prend, sauf si vous en choisissez un autre.",
@@ -24397,6 +24415,7 @@
     "description": "#974 profiles site: profilesSitePick"
   },
   "profilesTitle": "Profils",
+  "projectDocumentGivenUp": "Reste abandonné",
   "projectMilestoneAccept": "Enregistrer l'acceptation",
   "projectMilestoneAccepted": "Accepté",
   "projectMilestoneAcceptedBy": "Accepté par",
@@ -26003,6 +26022,15 @@
   "quoteDepositByShare": "Un pourcentage",
   "quoteDepositCredited": "{amount} ont fait l'objet d'un avoir.",
   "quoteDepositDiffers": "Les taux de TVA ont changé depuis l'acceptation du devis : cet acompte se répartit autrement. Vérifiez-le avant de l'émettre.",
+  "quoteDepositGivenUp": "Payée en partie, {amount} abandonnés",
+  "@quoteDepositGivenUp": {
+    "description": "the payment of a deposit invoice of a quote or an order whose rest was given up; amount arrives formatted as money",
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "quoteDepositIntro": "L'acompte fait l'objet de sa propre facture, avec sa TVA. Une fois payé, il est déduit de la facture finale. Rien n'est émis avant votre confirmation.",
   "quoteDepositInvoiceRest": "Facturer le reste",
   "quoteDepositPaid": "Payé.",
@@ -27113,6 +27141,10 @@
   },
   "refusalWithdrawClosed": "Le dernier jour pour envoyer ici un avis pour cet achat est passé.",
   "refusalWithdrawEnded": "Cet achat a pris fin sans paiement : il n’y a rien à rétracter.",
+  "refusalWriteoffPaymentWaits": "Un paiement de cette facture attend sa validation. Validez-le ou refusez-le d'abord, vous pourrez ensuite abandonner le reste.",
+  "@refusalWriteoffPaymentWaits": {
+    "description": "Refusal DKI17, also shown on the invoice's page: the rest of an invoice cannot be given up while a payment of it waits for its approval"
+  },
   "regionalClock": "Horloge",
   "@regionalClock": {
     "description": "#711 - globalization"

@@ -29,7 +29,7 @@ begin
    where x.invoice_id in (select d.invoice_id from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d) order by x.invoice_id for update;
   for v_d in select * from public.order_deposits_standing(p_draft.origin_order_id, v_quote) d order by d.asked_at, d.id loop
     v_count := v_count + 1;
-    if public.invoice_settled_cents(v_d.invoice_id) < (select i.total_cents from public.invoices i where i.id = v_d.invoice_id) then
+    if (select b.total > b.paid + b.given_up from public.invoice_balance(v_d.invoice_id) b) then
       return '{"lines": [], "missing": ["deposit_unpaid"]}'::jsonb;
     end if;
     if v_d.currency is distinct from p_currency then return '{"lines": [], "missing": ["currency"]}'::jsonb; end if;

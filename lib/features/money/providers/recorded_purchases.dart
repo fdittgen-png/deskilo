@@ -160,6 +160,7 @@ ReceivableInvoiceRow recordingReceivable(ReceivableInvoiceRow row) => Receivable
   totalCents: row.totalCents,
   stillDueCents: row.stillDueCents,
   awaitingCents: row.awaitingCents,
+  refundWaitingCents: row.refundWaitingCents,
   state: row.state,
 );
 

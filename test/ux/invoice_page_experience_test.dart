@@ -83,6 +83,7 @@ const _declaredFacts = (
     memberHasLogin: true,
     registeredCents: 0,
     writeoffPending: false,
+    partWaiting: false,
     credits: <Invoice>[],
     matches: <String, InvoiceMatch>{},
   ),

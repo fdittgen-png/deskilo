@@ -269,6 +269,12 @@ class _Currency extends StatelessWidget {
             amount(row.refundDueCents), valueKey: 'my-business-refund-${row.currency}',
             onTap: () => onState(ReceivableState.refundDue),
           ),
+        if (row.refundWaitingCents != 0)
+          _Line(
+            l10n.myBusinessRefundWaits,
+            amount(row.refundWaitingCents), valueKey: 'my-business-refund-waits-${row.currency}',
+            onTap: () => onState(ReceivableState.refundDue),
+          ),
       ],
     );
   }

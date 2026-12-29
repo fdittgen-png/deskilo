@@ -32,6 +32,9 @@ enum ProjectInvoiceState {
   partlyPaid('partly'),
   unpaid('unpaid'),
 
+  /// A part was paid and the rest was given up: it was never paid whole, and nothing is asked for it any more.
+  givenUp('given_up'),
+
   /// A state a newer server names and this app does not know: it is said by the server's word.
   unknown('');
 

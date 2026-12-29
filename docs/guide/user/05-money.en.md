@@ -1702,7 +1702,7 @@ The business owes a customer money on a credit note. You record how much is paid
 
 - The rest stays open. The credit note stays in **Pay out refunds** until everything is paid back. Its page lists each part with its amount, its day and its way.
 - DesKilo records the payout; it does not send the money. Make the transfer at your bank.
-- A second person may have to approve, as set for **Refund** in [Validation rules](help:user.validation.overview). The payout counts once it is approved, and until then no other one can be entered for this credit note.
+- A second person may have to approve, as set for **Refund** in [Validation rules](help:user.validation.overview). The payout counts once it is approved, and until then no other one can be entered for this credit note. While it waits, the credit note stays in the list of what customers owe, with the payout that waits; it leaves once everything is paid back.
 - The limit **Only above this amount** counts all parts of a credit note together. A small part therefore also needs the approval once the parts reach the limit.
 
 **See also:** [Credit notes](help:user.money.invoices.credit-note) · [Keep the amount as credit](help:user.money.invoices.keep-credit)
@@ -1777,6 +1777,8 @@ Your customer accepted a quote and pays a part before you begin. That part gets 
 **What the quote says.** The quote shows **Deposit** with its amount and its invoice, which opens from there. The order lists it under **Deposits**, with its VAT. Below it stands how it is paid: not paid yet and the day it is due, partly paid and what is still due, **A payment waits for approval.**, or the day it was paid.
 
 **When it is not paid.** The rest can be invoiced only once the deposit is paid in full. Until then **Check the invoice** says what is due and offers two ways: **Record a payment**, or **Cancel the deposit invoice** with a credit note. After that you invoice the whole, or ask for another deposit. While a payment waits for approval, it has to be approved first.
+
+**When the rest of it is given up.** The customer paid a part of the deposit, and **Write off the rest** on its invoice was approved. The order then names both amounts, for example "40.00 paid, 60.00 given up", nothing is asked for any more, and the rest of the order can be invoiced. The final invoice takes off the whole deposit, not only what was paid: the part given up is a loss of your business, and the customer does not owe it again.
 
 **Give it back.** Before the rest is invoiced, issue a credit note on the deposit invoice and pay the money back. Afterwards the final invoice is credited first: everything that came back in one credit note, together with the line that takes the deposit off. Then the deposit invoice can be credited.
 
